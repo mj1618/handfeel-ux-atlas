@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drag-to-Place Add Button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dpa { position: relative; width: 100%; height: 100%; min-height: 480px; overflow: clip; background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .dpa button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+  .dpa [hidden] { display: none !important; }
+
+  .dpa-top { position: absolute; z-index: 3; inset: 0 0 auto; height: 92px; background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .dpa-status { height: 46px; padding: 8px 30px 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 650; }
+  .dpa-nav { display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 0 10px 0 22px; font-size: 16px; color: var(--text-muted); }
+  .dpa .dpa-inboxlink { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 12px; color: var(--accent); font-weight: 600; border-radius: 12px; }
+  .dpa-inboxlink b { min-width: 1.2ch; font-variant-numeric: tabular-nums; }
+  .dpa-bump { animation: dpa-bump 420ms var(--ease-spring); }
+  @keyframes dpa-bump { from { scale: 1.7; } }
+
+  .dpa-scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding: 100px 0 150px; }
+  .dpa-scroll::-webkit-scrollbar { display: none; }
+  .dpa-head { display: flex; align-items: center; gap: 12px; padding: 0 22px 14px; }
+  .dpa-head h1 { margin: 0; font: 650 30px/1.15 var(--font-ui); letter-spacing: -.02em; }
+  .dpa-head p { margin: 2px 0 0; font-size: 15px; color: var(--text-muted); }
+  .dpa-gauge { flex: none; width: 34px; height: 34px; margin-left: auto; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); }
+  .dpa-gauge path { transition: transform var(--dur-3) var(--ease-spring); }
+
+  .dpa-list { position: relative; list-style: none; margin: 0; padding: 0; }
+  .dpa-row { position: relative; z-index: 1; display: flex; align-items: center; height: 48px; padding: 0 20px 0 8px; background: var(--surface); font-size: 17px; will-change: transform; }
+  .dpa-row.is-head { height: 58px; padding: 16px 22px 0; color: var(--accent); }
+  .dpa-row.is-head h2 { flex: 1; margin: 0; height: 100%; display: flex; align-items: center; border-bottom: 1px solid var(--border); font-size: 18px; font-weight: 650; }
+  .dpa .dpa-check { flex: none; width: 44px; height: 46px; display: grid; place-items: center; border-radius: 12px; }
+  .dpa-check i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--text-muted); transition: background var(--dur-1), border-color var(--dur-1), scale var(--dur-2) var(--ease-spring); }
+  .dpa-check:active i { scale: .8; }
+  .dpa-check svg { opacity: 0; color: var(--on-accent); }
+  .dpa-check[aria-checked="true"] i { background: var(--accent); border-color: var(--accent); }
+  .dpa-check[aria-checked="true"] svg { opacity: 1; }
+  .dpa-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; }
+  .is-done .dpa-text { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .dpa-tag { flex: none; margin-left: 8px; padding: 2px 8px; border-radius: 8px; background: var(--surface-2); color: var(--text-muted); font-size: 13px; }
+
+  .dpa-row::before { content: ""; position: absolute; z-index: -1; inset: 1px 8px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 13%, var(--surface)); opacity: 0; transition: opacity 500ms; pointer-events: none; }
+  .dpa-row.is-head::before { inset: 9px 8px 1px; }
+  .dpa-row { isolation: isolate; }
+  .dpa-row.is-new::before { opacity: 1; transition: none; }
+  .dpa-row input { flex: 1; min-width: 0; height: 44px; padding: 0 0 0 4px; border: 0; outline: 0; background: none; font: inherit; color: var(--text); caret-color: var(--accent); user-select: text; -webkit-user-select: text; }
+  .dpa-row.is-head input { padding: 0; font-weight: 650; font-size: 18px; color: var(--accent); }
+  .dpa-row input::placeholder, .dpa-card input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dpa-row.is-landing input { caret-color: transparent; }
+  .dpa-row.is-landing input::placeholder { color: transparent; }
+  .dpa-row.is-landing .dpa-check { visibility: hidden; }
+  .dpa-row.is-new .dpa-check i { border-color: var(--accent); }
+
+  /* the place where it will land */
+  .dpa-slot { position: absolute; left: 8px; right: 8px; top: 0; display: flex; align-items: center; border-radius: 12px; background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--accent); font-size: 15px; font-weight: 600; opacity: 0; transition: opacity 120ms; pointer-events: none; will-change: transform; }
+  .dpa-slot.is-on { opacity: 1; }
+  .dpa-slot i { width: 22px; height: 22px; margin: 0 15px 0 11px; border: 2px dashed currentColor; border-radius: 7px; opacity: .8; }
+  .dpa-slot.is-head { font-size: 18px; font-weight: 650; }
+  .dpa-slot.is-head i { width: 0; height: 0; margin: 0 0 0 118px; border: 0; }
+
+  /* the button. It is the thing you carry, and what it turns into */
+  .dpa .dpa-add { position: absolute; z-index: 6; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; touch-action: none; border-radius: 30px; will-change: transform; }
+  .dpa-puck { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; translate: -50% -50%; border-radius: 30px; background: var(--accent); box-shadow: 0 4px 12px rgb(0 0 0 / .25); transition: width 220ms var(--ease-spring), height 220ms var(--ease-spring), box-shadow 160ms, scale 220ms var(--ease-spring); }
+  .dpa-puck::before, .dpa-puck::after, .dpa-ghost::before, .dpa-ghost::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 2px; background: var(--on-accent); }
+  .dpa-puck::before { width: 24px; height: 3.5px; margin: -1.75px -12px; transition: width 180ms, margin 180ms; }
+  .dpa-puck::after { width: 3.5px; height: 24px; margin: -12px -1.75px; transition: scale 160ms var(--ease-out); }
+  .dpa-add.is-down .dpa-puck { scale: .94; }
+  .dpa-add.is-up .dpa-puck { scale: 1.08; box-shadow: 0 14px 30px rgb(0 0 0 / .32); }
+  .dpa-add.is-bar .dpa-puck { width: 96px; height: 38px; }
+  .dpa-add.is-bar .dpa-puck::before { width: 52px; margin: -1.75px -26px; }
+  .dpa-add.is-bar .dpa-puck::after { scale: 1 0; }
+  .dpa-add.is-in .dpa-puck { scale: .58; box-shadow: none; }
+  .is-carrying .dpa-add { outline: 0; }
+  .dpa-add.is-gone { visibility: hidden; }
+  .dpa-add.is-back .dpa-puck { animation: dpa-grow 420ms var(--ease-spring); }
+  @keyframes dpa-grow { from { scale: 0; } }
+
+  .dpa-home { position: absolute; z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px dashed var(--text-muted); background: var(--surface); color: var(--text-muted); opacity: 0; transition: opacity 160ms, scale 220ms var(--ease-spring); pointer-events: none; }
+  .is-carrying .dpa-home { opacity: 1; }
+  .dpa-home.is-on { scale: 1.18; color: var(--text); border-color: var(--text); }
+  .dpa-tray { position: absolute; z-index: 4; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 22px; background: var(--surface-2); color: var(--text); opacity: 0; scale: .5; transition: opacity 160ms, scale 320ms var(--ease-spring), background 140ms; pointer-events: none; }
+  .dpa-tray span { position: absolute; left: 50%; bottom: 100%; translate: -50% -8px; padding: 4px 10px; border-radius: 9px; background: var(--text); color: var(--surface); font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 120ms; white-space: nowrap; }
+  .is-carrying .dpa-tray { opacity: 1; scale: 1; }
+  .is-carrying .dpa-tray.is-on { scale: 1.3; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
+  .dpa-tray.is-on span { opacity: 1; scale: .77; }
+
+  .dpa-ghost { position: absolute; z-index: 7; background: var(--accent); pointer-events: none; }
+  .dpa-ghost::before { width: calc(24px * var(--h, 1)); height: 3px; margin: -1.5px 0 0 calc(-12px * var(--h, 1)); }
+  .dpa-ghost::after { display: none; }
+  .dpa-caret { position: absolute; z-index: 8; border-radius: 2px; background: var(--on-accent); pointer-events: none; }
+
+  .dpa-toast { position: absolute; z-index: 5; left: 14px; right: 92px; bottom: 44px; height: 54px; padding: 0 4px 0 16px; display: flex; align-items: center; border-radius: 16px; background: var(--text); color: var(--surface); animation: dpa-up 220ms var(--ease-out); }
+  .dpa-toast div { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; }
+  .dpa-toast b { display: block; font-size: 15px; }
+  .dpa-toast div > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dpa-toast span { display: block; }
+  .dpa .dpa-toast button { flex: none; width: 60px; height: 46px; border-radius: 12px; font-weight: 700; font-size: 15px; }
+  .dpa-toast button:focus-visible { outline-color: var(--surface); outline-offset: -4px; }
+  @keyframes dpa-up { from { opacity: 0; transform: translateY(12px); } }
+
+  .dpa-shade { position: absolute; z-index: 8; inset: 0; background: rgb(0 0 0 / .32); animation: dpa-fade 180ms; }
+  @keyframes dpa-fade { from { opacity: 0; } }
+  .dpa-card { position: absolute; z-index: 9; left: 12px; right: 12px; bottom: 40px; padding: 18px 18px 14px; border-radius: 24px; background: var(--surface); box-shadow: 0 16px 50px rgb(0 0 0 / .35); transform-origin: 34px 100%; animation: dpa-card 300ms var(--ease-out); }
+  @keyframes dpa-card { from { opacity: 0; transform: scale(.2) translateY(40px); } }
+  .dpa-card h2 { margin: 0 0 10px; font-size: 18px; }
+  .dpa-card input { width: 100%; height: 50px; padding: 0 14px; border: 2px solid var(--accent); border-radius: 14px; background: none; outline: 0; font-size: 17px; caret-color: var(--accent); user-select: text; -webkit-user-select: text; }
+  .dpa-card ul { list-style: none; margin: 10px 0 0; padding: 0; max-height: 168px; overflow-y: auto; font-size: 16px; }
+  .dpa-card li { display: flex; align-items: center; min-height: 42px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .dpa-card li:last-child { border: 0; }
+  .dpa-card div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .dpa .dpa-card div button { height: 46px; padding: 0 20px; border-radius: 23px; font-weight: 600; }
+  .dpa .dpa-card div button:last-child { background: var(--accent); color: var(--on-accent); }
+
+  .dpa-finger { position: absolute; z-index: 9; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; background: rgb(128 128 128 / .45); border: 2px solid rgb(255 255 255 / .55); box-shadow: 0 2px 8px rgb(0 0 0 / .3); opacity: 0; transition: opacity 160ms; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) { .dpa *, .dpa *::before, .dpa *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="dpa" id="dpa">
+  <div class="dpa-scroll" id="dpa-scroll">
+    <header class="dpa-head">
+      <div><h1>Island weekend</h1><p id="dpa-left"></p></div>
+      <svg class="dpa-gauge" viewBox="0 0 34 34" aria-hidden="true"><path id="dpa-water" d="M-10 0c5-3 9-3 14 0s9 3 14 0 9-3 14 0 9 3 14 0v40H-10z" fill="currentColor"/></svg>
+    </header>
+    <ul class="dpa-list" id="dpa-list" aria-label="To-dos"></ul>
+  </div>
+
+  <div class="dpa-top">
+    <div class="dpa-status" aria-hidden="true"><span>21:07</span><svg width="50" height="14" viewBox="0 0 50 14" fill="currentColor"><rect y="9" width="3.5" height="5" rx="1"/><rect x="5" y="6" width="3.5" height="8" rx="1"/><rect x="10" y="3" width="3.5" height="11" rx="1"/><rect x="15" width="3.5" height="14" rx="1"/><rect x="25" y="1" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="27.5" y="3.5" width="15" height="7" rx="1.5"/><rect x="47.5" y="5" width="2" height="4" rx="1"/></svg></div>
+    <div class="dpa-nav"><span>Tidewise</span><button type="button" class="dpa-inboxlink" id="dpa-link"></button></div>
+  </div>
+
+  <div class="dpa-home" id="dpa-home"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></div>
+  <div class="dpa-tray" id="dpa-tray" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17 8 6h14l4 11v7H4zM4 17h7c0 5 8 5 8 0h7"/></svg><span>Inbox</span></div>
+  <div class="dpa-toast" id="dpa-toast" hidden><div><b></b><span></span></div><button type="button">Undo</button></div>
+  <button type="button" class="dpa-add" id="dpa-add" aria-label="Add to-do at the end" aria-description="Drag to choose the place. With a keyboard, press Up or Shift Enter to choose the place."><span class="dpa-puck"></span></button>
+
+  <div id="dpa-sheet" hidden>
+    <div class="dpa-shade" id="dpa-shade"></div>
+    <form class="dpa-card" role="dialog" aria-modal="true" aria-label="Inbox"><h2>Inbox</h2><input id="dpa-note" type="text" placeholder="Something to sort out later" aria-label="New inbox item" autocomplete="off" enterkeyhint="done"><ul id="dpa-notes"></ul><div><button type="button" id="dpa-shut">Close</button><button type="submit">Save</button></div></form>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dpa-' + id);
+  const root = document.getElementById('dpa'), list = $('list'), scroll = $('scroll'), add = $('add');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ROW = 48, HEAD = 58; // every row is exactly as tall as the slot that announced it, so nothing jumps on a drop
+
+  /* ---- the plan ---- */
+  const row = (text, o = {}) => ({ text, y: 0, v: 0, ...o });
+  const head = (text) => row(text, { head: true });
+  let rows = [
+    head('Before Friday'), row('Book the 07:40 ferry', { done: true }), row('Borrow the big stove', { done: true }), row('Freeze the chilli', { tag: 'Wed' }), row('Split the fuel money'), row('Download the offline map'),
+    head('Ferry day'), row('Pick up Noor at the station'), row('Fill the water cans'), row('Park by the lower ramp'),
+    head('Camp'), row('Tents up before dark'), row('Hang the food from a branch'), row('Ask about the sauna key'), row('Rinse the wetsuits')
+  ];
+  const inbox = ['Is the shop open on Sunday?', 'Find the head torch', 'Noor is allergic to nuts'];
+  const tall = (r) => r.head ? HEAD : ROW;
+  const TICK = '<i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 7.5 3 3 6-7"/></svg></i>';
+
+  function make(r) {
+    const li = r.el = document.createElement('li');
+    li.className = 'dpa-row' + (r.head ? ' is-head' : '');
+    fill(r);
+    return li;
+  }
+  function fill(r) {
+    const li = r.el;
+    li.classList.toggle('is-done', !!r.done);
+    if (r.head) { li.innerHTML = '<h2></h2>'; li.firstChild.textContent = r.text; return; }
+    li.innerHTML = `<button type="button" class="dpa-check" role="checkbox" aria-checked="${!!r.done}">${TICK}</button><span class="dpa-text"></span>${r.tag ? `<span class="dpa-tag">${r.tag}</span>` : ''}`;
+    li.children[1].textContent = r.text; li.firstChild.setAttribute('aria-label', r.text);
+  }
+  function count() {
+    const all = rows.filter((r) => !r.head && !r.fresh), left = all.filter((r) => !r.done).length;
+    $('left').textContent = left ? `${left} of ${all.length} still to do` : 'All done. Go and catch the ferry';
+    $('water').style.transform = `translateY(${30 - 28 * (1 - left / (all.length || 1))}px)`;
+    $('link').innerHTML = `<svg width="20" height="20" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 8 6h14l4 11v7H4zM4 17h7c0 5 8 5 8 0h7"/></svg>Inbox <b>${inbox.length}</b>`;
+  }
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.dpa-check'), r = b && rows.find((o) => o.el.contains(b));
+    if (!r || r.fresh) return;
+    r.done = !r.done; b.setAttribute('aria-checked', r.done); r.el.classList.toggle('is-done', r.done);
+    count();
+  });
+
+  /* ---- one loop: rows, slot, button and the handover all move in it ---- */
+  const slot = document.createElement('li');
+  slot.className = 'dpa-slot'; slot.setAttribute('aria-hidden', 'true'); slot.innerHTML = '<i></i><span></span>';
+  let at = null;                     // { i, head } while a place is being offered
+  let slotY = 0, slotV = 0;
+  let W = 390, H = 844;
+  const home = () => ({ x: W - 50, y: H - 72 }), tray = () => ({ x: 50, y: H - 72 });
+  const fab = { x: 0, y: 0, vx: 0, vy: 0, sx: 0, sy: 0 }; // sx, sy: speed, for the stretch
+  let carry = null, keys = null, fly = null, scrollGoal = null, raf = 0, before = 0;
+
+  const topOf = (i) => rows.slice(0, i).reduce((s, r) => s + tall(r), 0); // where row i sits when nothing is parted
+  const slotTall = () => at ? (at.head ? HEAD : ROW) : 0;
+  const listTop = () => list.offsetTop - scroll.scrollTop; // on screen
+
+  const spring = (o, p, v, to, k, damp, dt) => { for (let n = 0; n < 4; n++) { o[v] += (k * (to - o[p]) - damp * o[v]) * dt / 4; o[p] += o[v] * dt / 4; } if (Math.abs(to - o[p]) < .2 && Math.abs(o[v]) < 4) { o[p] = to; o[v] = 0; } return o[p] !== to; };
+
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, .001, .032), still = hf.reducedMotion;
+    before = now;
+    let busy = false;
+    if (carry) { autoscroll(dt); aim(); busy = true; }
+    if (scrollGoal !== null) {
+      const goal = clamp(scrollGoal, 0, scroll.scrollHeight - scroll.clientHeight), d = goal - scroll.scrollTop;
+      if (still || Math.abs(d) < 1.5) { scroll.scrollTop = goal; scrollGoal = null; } else { const s = d * (1 - Math.exp(-dt * 14)); scroll.scrollTop += Math.sign(d) * Math.max(1, Math.abs(s)); busy = true; }
+    }
+    // Rows part around the slot. Neighbours answer first, rows further away follow a moment later.
+    rows.forEach((r, i) => {
+      const to = at && i >= at.i ? slotTall() : 0;
+      if (r.y !== to || r.v) {
+        if (still) { r.y = to; r.v = 0; } else { const k = 760 / (1 + .16 * Math.min(8, Math.abs(i - (at ? at.i : i)))); busy = spring(r, 'y', 'v', to, k, 2 * Math.sqrt(k) * .74, dt) || busy; }
+        r.el.style.transform = r.y ? `translateY(${r.y}px)` : '';
+      }
+    });
+    if (at) {
+      const o = { slotY, slotV }, to = topOf(at.i);
+      if (still) o.slotY = to; else busy = spring(o, 'slotY', 'slotV', to, 900, 50, dt) || busy;
+      slotY = o.slotY; slotV = o.slotV;
+      slot.style.transform = `translateY(${slotY}px)`;
+    }
+    if (!carry) {
+      const to = keys ? { x: W - (at.head ? 66 : 46), y: listTop() + topOf(at.i) + slotTall() / 2 } : home();
+      if (still) { fab.x = to.x; fab.y = to.y; fab.vx = fab.vy = 0; } else { busy = spring(fab, 'x', 'vx', to.x, 420, 32, dt) || busy; busy = spring(fab, 'y', 'vy', to.y, 420, 32, dt) || busy; }
+      fab.sx *= .8; fab.sy *= .8;
+    }
+    drawFab();
+    if (fly) busy = fly(now) || busy;
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now() - 8; raf = requestAnimationFrame(frame); } };
+  function drawFab() { // a carried button leans into its own speed, like something with weight
+    const s = Math.hypot(fab.sx, fab.sy), a = Math.atan2(fab.sy, fab.sx), k = hf.reducedMotion ? 0 : clamp(s / 9000, 0, .16);
+    add.style.transform = `translate3d(${fab.x}px, ${fab.y}px, 0)` + (k > .004 ? ` rotate(${a}rad) scale(${1 + k}, ${1 - k}) rotate(${-a}rad)` : '');
+  }
+
+  /* ---- offering a place ---- */
+  function offer(next) {
+    const same = next === at || (next && at && next.i === at.i && next.head === at.head);
+    if (same) return;
+    const was = at;
+    at = next;
+    slot.classList.toggle('is-on', !!at);
+    if (at) {
+      slot.classList.toggle('is-head', at.head);
+      slot.style.height = slotTall() - 2 + 'px'; slot.style.marginTop = '1px';
+      slot.lastChild.textContent = at.head ? 'New heading' : 'New to-do';
+      if (!was) { slotY = topOf(at.i); slotV = 0; }
+      if (carry && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(was && was.head !== at.head ? 14 : 6);
+    }
+    wake();
+  }
+  // The slot stays until the button is past the middle of the next row, so a trembling hand does not make it flicker.
+  function indexAt(y) {
+    if (!at) { let i = 0, t = 0; while (i < rows.length && y > t + tall(rows[i]) / 2) t += tall(rows[i++]); return i; }
+    let i = at.i, t = topOf(i);
+    while (i > 0 && y < t - tall(rows[i - 1]) / 2) t -= tall(rows[--i]);
+    while (i < rows.length && y > t + slotTall() + tall(rows[i]) / 2) t += tall(rows[i++]);
+    return i;
+  }
+  const nameOf = (r) => r.text || 'the new one';
+  function where(i, list = rows) {
+    const a = list[i - 1], b = list[i];
+    if (a && b) return `Between ${nameOf(a)} and ${nameOf(b)}`;
+    return a ? `At the end, after ${nameOf(a)}` : b ? `At the top, above ${nameOf(b)}` : 'First in the list';
+  }
+
+  /* ---- carrying ---- */
+  function aim() {
+    const c = carry, h = home(), t = tray();
+    c.lift += ((c.touch ? 34 : 6) - c.lift) * (hf.reducedMotion ? 1 : .22); // rises clear of the thumb that covers it
+    let x = c.x - c.dx * (1 - c.lift / 40), y = c.y - c.lift;
+    const toHome = Math.hypot(x - h.x, y - h.y), toTray = Math.hypot(c.x - t.x, c.y - 14 - t.y);
+    if (toHome > 74) c.away = true;
+    c.goal = toTray < 62 ? 'inbox' : toHome < 48 ? 'home' : y < listTop() - 12 || c.y < 92 ? 'cancel' : 'list';
+    const bar = c.goal === 'list' && x < (c.head ? 78 : 62);
+    c.pull += ((c.goal === 'inbox' ? .82 : 0) - c.pull) * (hf.reducedMotion ? 1 : .24); // the tray draws the button in, and lets it go just as smoothly
+    x += (t.x - x) * c.pull; y += (t.y - y) * c.pull;
+    if (bar) x = Math.max(x, 58);
+    c.head = bar;
+    add.classList.toggle('is-bar', bar);
+    add.classList.toggle('is-in', c.goal === 'inbox');
+    $('tray').classList.toggle('is-on', c.goal === 'inbox');
+    $('home').classList.toggle('is-on', c.away && (c.goal === 'home' || c.goal === 'cancel'));
+    offer(c.goal === 'list' ? { i: indexAt(y - listTop()), head: bar } : null);
+    fab.sx += ((x - fab.x) * 60 - fab.sx) * .3; fab.sy += ((y - fab.y) * 60 - fab.sy) * .3;
+    fab.x = x; fab.y = y;
+  }
+  function autoscroll(dt) {
+    const c = carry, y = fab.y;
+    if (y < H - 200) c.high = true;
+    if (!c.high || (c.goal !== 'list' && c.goal !== 'cancel')) return;
+    const up = clamp((175 - y) / 70, 0, 1), down = clamp((y - (H - 170)) / 80, 0, 1);
+    const speed = c.x > 96 && c.x < W - 90 || up ? (down ** 1.4 - up ** 1.4) * 900 : 0;
+    if (speed) scroll.scrollTop += speed * dt;
+  }
+  function pickUp(e) {
+    finish();
+    hideToast();
+    carry = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: e.clientX - fab.x, lift: e.clientY - fab.y, touch: e.pointerType !== 'mouse', goal: 'home', pull: 0, away: false, high: false, head: false };
+    root.classList.add('is-carrying'); add.classList.add('is-up');
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12);
+    wake();
+  }
+  function putDown(goal) {
+    const c = carry, spotAt = at;
+    carry = null;
+    root.classList.remove('is-carrying');
+    add.classList.remove('is-up', 'is-down', 'is-in');
+    $('tray').classList.remove('is-on'); $('home').classList.remove('is-on');
+    if (goal === 'list' && spotAt) { insert(spotAt.i, spotAt.head); }
+    else { offer(null); add.classList.remove('is-bar'); if (goal === 'inbox') { renew(); openInbox(); } else if (c.away) hf.announce('Nothing added'); }
+    wake();
+  }
+
+  let press = null;
+  const local = (e) => { const o = root.getBoundingClientRect(); return { pointerId: e.pointerId, pointerType: e.pointerType, clientX: e.clientX - o.left, clientY: e.clientY - o.top }; };
+  add.addEventListener('pointerdown', (e) => {
+    if (e.button || press) return;
+    if (keys) endKeys();
+    press = { id: e.pointerId, ...local(e) };
+    add.setPointerCapture(e.pointerId);
+    add.classList.add('is-down');
+  });
+  add.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== press?.id || press.over) return;
+    const p = local(e);
+    if (!press.on) { if (Math.hypot(p.clientX - press.clientX, p.clientY - press.clientY) < 8) return; press.on = true; pickUp({ ...press, pointerId: press.id }); }
+    carry.x = p.clientX; carry.y = p.clientY;
+    wake();
+  });
+  const release = (e) => {
+    if (e.pointerId !== press?.id) return;
+    const p = press;
+    press = null; add.classList.remove('is-down');
+    if (p.over) return;
+    if (e.type === 'pointercancel') { if (p.on) putDown('cancel'); return; }
+    if (p.on) { const l = local(e); carry.x = l.clientX; carry.y = l.clientY; aim(); putDown(carry.goal); }
+  };
+  add.addEventListener('pointerup', release);
+  add.addEventListener('pointercancel', release);
+  let dragged = 0;
+  add.addEventListener('pointerup', () => { dragged = performance.now(); }, true);
+  add.addEventListener('mousedown', (e) => e.preventDefault()); // the new row takes the focus, not the button
+  add.addEventListener('click', (e) => { // a tap, or Enter
+    if (keys || (wasDrag && performance.now() - dragged < 400)) { wasDrag = false; return; }
+    finish(); hideToast();
+    insert(rows.length, false);
+  });
+  let wasDrag = false;
+  add.addEventListener('pointermove', () => { if (press?.on) wasDrag = true; });
+  add.addEventListener('pointerdown', () => { wasDrag = false; }, true);
+  root.addEventListener('contextmenu', (e) => { if (!e.target.closest('input')) e.preventDefault(); });
+
+  /* ---- the handover. The plus comes apart: its circle becomes the checkbox, its upright becomes the caret ---- */
+  let draft = null;
+  function insert(i, isHead) {
+    const r = row('', { head: isHead, fresh: true, fromY: 0 });
+    draft = r;
+    rows.splice(i, 0, r);
+    const li = document.createElement('li');
+    r.el = li;
+    li.className = 'dpa-row is-new is-landing' + (isHead ? ' is-head' : '');
+    li.innerHTML = `${isHead ? '' : `<span class="dpa-check" aria-hidden="true">${TICK}</span>`}<input type="text" autocomplete="off" enterkeyhint="done" placeholder="${isHead ? 'Heading' : 'New to-do'}" aria-label="${isHead ? 'New heading' : 'New to-do'}. ${where(i, rows.filter((o) => o !== r)).replace(/"/g, '&quot;')}">`;
+    list.insertBefore(li, rows[i + 1]?.el ?? null);
+    // The rows below already moved aside for the slot. Now the new row does the pushing, so take that offset off.
+    const parted = at ? tall(r) : 0;
+    rows.slice(i + 1).forEach((o) => { o.y -= parted; o.el.style.transform = o.y ? `translateY(${o.y}px)` : ''; });
+    at = null; slot.classList.remove('is-on'); slot.style.transition = 'none'; void slot.offsetWidth; slot.style.transition = ''; // the row is the slot now
+    const input = li.querySelector('input');
+    input.addEventListener('keydown', (e) => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); add.focus({ preventScroll: true }); }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); input.value = ''; finish(); add.focus({ preventScroll: true }); }
+    });
+    input.addEventListener('blur', () => { if (document.hasFocus()) finish(); });
+    if (!hf.preview) input.focus({ preventScroll: true });
+    keepInView(i, tall(r));
+    morph(r, isHead);
+  }
+  function keepInView(i, h) {
+    const y = listTop() + topOf(i), low = Math.min(H - 120, H * .74);
+    if (y + h > low) scrollGoal = scroll.scrollTop + y + h - low; else if (y < 100) scrollGoal = scroll.scrollTop + y - 110;
+    wake();
+  }
+  function morph(r, isHead) {
+    const land = () => { r.el.classList.remove('is-landing'); };
+    const box = add.querySelector('.dpa-puck').getBoundingClientRect(), o = root.getBoundingClientRect();
+    const from = { x: box.left - o.left + box.width / 2, y: box.top - o.top + box.height / 2, w: box.width, h: box.height };
+    renew();
+    if (hf.reducedMotion) return land();
+    const g = document.createElement('div'), c = document.createElement('div');
+    g.className = 'dpa-ghost'; c.className = 'dpa-caret'; root.append(g, c);
+    const t0 = performance.now(), TIME = 260;
+    fly = (now) => {
+      const k = clamp((now - t0) / TIME, 0, 1), s = 1 - Math.pow(1 - k, 3), late = clamp((k - .35) / .65, 0, 1);
+      const i = rows.indexOf(r), mix = (a, b) => a + (b - a) * s;
+      if (i < 0 || k === 1) { g.remove(); c.remove(); fly = null; land(); return false; }
+      const y = listTop() + topOf(i) + (isHead ? 16 + 21 : ROW / 2);
+      const goal = isHead ? { x: W / 2, y: listTop() + topOf(i) + HEAD - .5, w: W - 44, h: 1.5 } : { x: 30, y, w: 22, h: 22 };
+      const w = mix(from.w, goal.w), h = mix(from.h, goal.h);
+      Object.assign(g.style, { left: mix(from.x, goal.x) - w / 2 + 'px', top: mix(from.y, goal.y) - h / 2 + 'px', width: w + 'px', height: h + 'px', borderRadius: (isHead ? h / 2 : mix(from.h / 2, 7)) + 'px', background: `color-mix(in srgb, var(--accent) ${isHead ? 100 : Math.round((1 - late) * 100)}%, transparent)`, boxShadow: `inset 0 0 0 2px var(--accent)` });
+      g.style.setProperty('--h', Math.max(0, 1 - k * 2.2));
+      const cx = mix(from.x, isHead ? 23 : 57), cw = mix(3.5, 2), ch = mix(isHead ? 4 : 24, 21);
+      Object.assign(c.style, { left: cx - cw / 2 + 'px', top: mix(from.y, y) - ch / 2 + 'px', width: cw + 'px', height: ch + 'px', background: `color-mix(in srgb, var(--accent) ${Math.round(clamp(s * 1.3, 0, 1) * 100)}%, var(--on-accent))` });
+      return true;
+    };
+    wake();
+  }
+  let renewTimer;
+  function renew() { // a fresh button grows in the corner
+    const h = home();
+    add.classList.remove('is-bar', 'is-back'); add.classList.add('is-gone');
+    Object.assign(fab, { x: h.x, y: h.y, vx: 0, vy: 0, sx: 0, sy: 0 }); drawFab();
+    clearTimeout(renewTimer);
+    renewTimer = setTimeout(() => { add.classList.remove('is-gone'); add.classList.add('is-back'); }, hf.reducedMotion ? 0 : 170);
+  }
+
+  function takeOut(r) { // the inverse of insert: the gap it leaves closes by itself
+    const i = rows.indexOf(r);
+    if (i < 0) return;
+    rows.splice(i, 1); r.el.remove();
+    rows.slice(i).forEach((o) => { o.y += tall(r); o.el.style.transform = `translateY(${o.y}px)`; });
+    count(); wake();
+  }
+  function finish(byEnter) { // save what is there; an empty row was never meant
+    const r = draft;
+    if (!r) return;
+    draft = null;
+    const text = r.el.querySelector('input').value.trim();
+    if (!text) { takeOut(r); hf.announce('Nothing added'); return; }
+    r.text = text; r.fresh = false;
+    fill(r); count();
+    r.el.classList.remove('is-landing'); void r.el.offsetWidth; r.el.classList.remove('is-new');
+    const i = rows.indexOf(r);
+    toast(`Added “${text}”`, i ? `After ${rows[i - 1].text}` : 'At the top', () => takeOut(r));
+  }
+
+  /* ---- undo ---- */
+  let undo, toastTimer;
+  function hideToast() { clearTimeout(toastTimer); $('toast').hidden = true; }
+  function toast(title, sub, fn) {
+    const el = $('toast');
+    hideToast(); void el.offsetWidth;
+    el.querySelector('b').textContent = title; el.querySelector('span').textContent = sub;
+    undo = fn; el.hidden = false;
+    hf.announce(`${title}. ${sub}. Undo is available.`);
+    const wait = () => { toastTimer = setTimeout(() => el.contains(document.activeElement) ? wait() : hideToast(), 6000); };
+    wait();
+  }
+  $('toast').lastElementChild.addEventListener('click', () => { hideToast(); undo?.(); hf.announce('Undone'); add.focus({ preventScroll: true }); });
+
+  /* ---- inbox ---- */
+  function openInbox() {
+    finish(); hideToast();
+    $('notes').innerHTML = ''; inbox.slice(-3).reverse().forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('notes').append(li); });
+    $('sheet').hidden = false; $('note').value = '';
+    for (const el of root.children) if (el !== $('sheet')) el.inert = true;
+    if (!hf.preview) $('note').focus({ preventScroll: true });
+  }
+  function shutInbox() { $('sheet').hidden = true; for (const el of root.children) el.inert = false; if (!hf.preview) add.focus({ preventScroll: true }); }
+  $('link').addEventListener('click', openInbox);
+  $('shut').addEventListener('click', shutInbox);
+  $('shade').addEventListener('click', shutInbox);
+  $('sheet').querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = $('note').value.trim();
+    if (!text) return shutInbox();
+    inbox.push(text);
+    shutInbox(); count();
+    $('link').querySelector('b').classList.add('dpa-bump');
+    toast(`“${text}” is in the inbox`, `${inbox.length} to sort out later`, () => { inbox.splice(inbox.lastIndexOf(text), 1); count(); });
+  });
+
+  /* ---- keyboard: carry the same slot with the arrows ---- */
+  function startKeys(i) { finish(); hideToast(); keys = true; add.classList.add('is-up'); offer({ i, head: false }); showKeys('Choose a place. '); }
+  function endKeys(silent) { keys = null; add.classList.remove('is-up', 'is-bar'); offer(null); if (!silent) hf.announce('Nothing added'); wake(); }
+  function showKeys(lead = '') { add.classList.toggle('is-bar', at.head); keepInView(at.i, slotTall()); hf.announce(`${lead}${at.head ? 'New heading. ' : ''}${where(at.i)}`); wake(); }
+  add.addEventListener('blur', () => { if (keys) endKeys(true); });
+  add.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.shiftKey || e.repeat)) { e.preventDefault(); if (!keys && !e.repeat) startKeys(rows.length); else if (keys && !e.repeat) dropKeys(); e.stopPropagation(); } });
+  function dropKeys() { const p = at; keys = null; add.classList.remove('is-up'); insert(p.i, p.head); }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') {
+      if (carry) { press.over = true; putDown('cancel'); } else if (keys) endKeys(); else if (!$('sheet').hidden) shutInbox();
+      return;
+    }
+    if (!keys) { if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && document.activeElement === add) { e.preventDefault(); startKeys(e.key === 'ArrowUp' ? rows.length - 1 : 0); } return; }
+    if (e.key === 'ArrowUp') offer({ i: Math.max(0, at.i - 1), head: at.head });
+    else if (e.key === 'ArrowDown') offer({ i: Math.min(rows.length, at.i + 1), head: at.head });
+    else if (e.key === 'Home') offer({ i: 0, head: at.head });
+    else if (e.key === 'End') offer({ i: rows.length, head: at.head });
+    else if (e.key === 'ArrowLeft') offer({ i: at.i, head: true });
+    else if (e.key === 'ArrowRight') offer({ i: at.i, head: false });
+    else if (e.key === 'i') { endKeys(true); openInbox(); e.preventDefault(); return; }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return dropKeys(); }
+    else return;
+    e.preventDefault(); showKeys();
+  });
+  $('sheet').addEventListener('keydown', (e) => { // keep Tab inside the card
+    if (e.key !== 'Tab') return;
+    const all = [...$('sheet').querySelectorAll('input, button')], i = all.indexOf(document.activeElement), to = i + (e.shiftKey ? -1 : 1);
+    if (to < 0 || to >= all.length) { e.preventDefault(); all.at(to < 0 ? -1 : 0).focus(); }
+  });
+
+  /* ---- start ---- */
+  function place() {
+    W = root.clientWidth; H = root.clientHeight;
+    const h = home(), t = tray();
+    $('home').style.left = h.x + 'px'; $('home').style.top = h.y + 'px'; $('tray').style.left = t.x + 'px'; $('tray').style.top = t.y + 'px';
+    if (!carry && !keys) { fab.x = h.x; fab.y = h.y; } drawFab();
+  }
+  list.append(slot, ...rows.map(make));
+  addEventListener('resize', place);
+  place(); count();
+
+  /* Gallery card: carry the plus to one gap, think again, drop it in another, write two words. */
+  if (hf.preview) {
+    const f = document.createElement('div');
+    f.className = 'dpa-finger'; root.append(f);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const ready = () => hf.paused ? new Promise((r) => { const off = hf.on('resume', () => { off(); r(); }); }) : null;
+    const to = (x, y) => { f.style.transform = `translate(${x}px, ${y}px)`; };
+    const slide = (x, y, ms) => new Promise((done) => {
+      const x0 = carry.x, y0 = carry.y, t0 = performance.now(), step = (t) => {
+        const k = clamp((t - t0) / ms, 0, 1), s = k * k * (3 - 2 * k);
+        carry.x = x0 + (x - x0) * s; carry.y = y0 + (y - y0) * s; to(carry.x, carry.y);
+        k < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    const gap = (i) => listTop() + topOf(i) + ROW / 2 + 34;
+    if (hf.reducedMotion) offer({ i: 8, head: false }); else (async () => {
+      await wait(500);
+      for (;;) {
+        await ready();
+        const h = home();
+        to(h.x, h.y); f.style.opacity = 1; add.classList.add('is-down'); await wait(260);
+        pickUp({ pointerId: -1, clientX: h.x, clientY: h.y, pointerType: 'touch' });
+        await slide(236, gap(8), 620); await wait(750);
+        await slide(214, gap(4), 560); await wait(700);
+        f.style.opacity = 0; putDown('list'); const r = draft; await wait(520);
+        const input = r.el.querySelector('input');
+        for (const ch of 'Buy ice') { input.value += ch; await wait(95); }
+        await wait(450); finish(); await wait(2100);
+        await ready();
+        hideToast(); takeOut(r); await wait(1100);
+      }
+    })();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

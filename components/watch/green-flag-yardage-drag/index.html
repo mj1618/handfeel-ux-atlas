@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag the Flag Yardage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .gfy {
+    /* Turf and sand keep their hue because they mean something, but lean on the theme for depth. */
+    --turf: color-mix(in oklab, #4d9c54 62%, var(--bg)); --tier: color-mix(in oklab, #63b167 74%, var(--bg));
+    --rough: color-mix(in oklab, #3c7a45 46%, var(--bg)); --sand: color-mix(in oklab, #dcc283 78%, var(--bg));
+    position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none; line-height: 1.2; font-variant-numeric: tabular-nums;
+  }
+  .gfy [hidden] { display: none !important; }
+  .gfy button { border: 0; padding: 0; margin: 0; background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: manipulation; font-weight: 650; }
+  .gfy button:active { filter: brightness(.9); }
+  .gfy button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .gfy svg { display: block; }
+  .gfy .ln { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- the hole ---- */
+  .gfy-hole { position: absolute; inset: 0; display: grid; grid-template: 24px 1fr 44px / minmax(0, 1fr) 62px; gap: 4px 6px; padding: 12px 12px 8px; }
+  .gfy-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 15px; white-space: nowrap; }
+  .gfy-top b { font-weight: 750; } .gfy-top span { color: var(--text-muted); font-size: 13px; }
+  .gfy-wind { margin-left: auto; display: flex; align-items: center; gap: 3px; }
+  .gfy-wind svg { color: var(--text); }
+  .gfy-nums { display: grid; grid-template-rows: 22px 56px 38px 22px; align-content: center; padding-left: 8px; }
+  .gfy-end { display: flex; align-items: baseline; gap: 7px; font-size: 21px; line-height: 22px; font-weight: 600; }
+  .gfy-end small { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .gfy-main { margin: 0; font-size: 58px; line-height: 56px; font-weight: 750; letter-spacing: -.035em; margin-left: -3px; }
+  .gfy-set { align-self: center; justify-self: start; display: flex; align-items: center; gap: 5px; height: 38px; font-size: 14px; color: var(--text-muted); }
+  .gfy .gfy-set button { height: 38px; padding: 0 13px; border-radius: 19px; font-size: 14px; color: var(--text); white-space: nowrap; }
+  .gfy .gfy-thumb { position: relative; background: var(--rough); border-radius: 14px; overflow: hidden; }
+  .gfy-foot { grid-column: 1 / -1; display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; }
+  .gfy .gfy-foot button { border-radius: 22px; height: 44px; display: grid; place-items: center; }
+  .gfy .gfy-foot button[aria-disabled="true"] { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); cursor: default; }
+  .gfy .gfy-go { background: var(--accent); color: var(--on-accent); font-size: 16px; }
+
+  /* ---- the green ---- */
+  .gfy-green { position: absolute; inset: 0; background: var(--rough); }
+  .gfy-map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: default; }
+  .gfy-map.can { cursor: grab; } .gfy-map.is-held { cursor: grabbing; }
+  .gfy-panel { position: absolute; inset: 0 0 auto; height: 66px; background: var(--bg); display: flex; align-items: center; padding: 6px 14px 0 18px; gap: 10px; pointer-events: none; }
+  .gfy-live { font-size: 54px; line-height: 54px; font-weight: 750; letter-spacing: -.03em; }
+  .gfy-live.up { transform: translateY(-3px); } .gfy-live.dn { transform: translateY(3px); }
+  .gfy-off { font-size: 13px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+  .gfy-off b { display: flex; align-items: center; gap: 4px; color: var(--text); font-size: 14px; font-weight: 700; }
+  .gfy-rail { position: absolute; right: 0; top: 66px; width: 34px; height: 141px; background: var(--bg); border-radius: 0 0 0 12px; pointer-events: none; }
+  .gfy-rail svg { position: absolute; inset: 0; overflow: visible; }
+  .gfy-rail text { font-size: 12px; font-weight: 600; fill: var(--text); text-anchor: middle; }
+  .gfy-bar { position: absolute; left: 12px; right: 12px; bottom: 5px; display: grid; grid-template-columns: 44px 44px 1fr; gap: 6px; pointer-events: none; }
+  .gfy .gfy-bar button { pointer-events: auto; height: 38px; border-radius: 19px; font-size: 15px; display: grid; place-items: center; background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  .gfy .gfy-bar .gfy-done { grid-column: 3; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 16px; }
+  .gfy-pin { position: absolute; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; pointer-events: none; }
+  .gfy-pin:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; box-shadow: 0 0 0 5px var(--bg); }
+</style>
+
+<main class="gfy" id="gfy">
+  <section class="gfy-hole" id="gfy-hole" aria-label="Hole" tabindex="-1" style="outline:0">
+    <header class="gfy-top"><b id="gfy-name"></b><span id="gfy-par"></span><span class="gfy-wind" id="gfy-wind" role="img"></span></header>
+    <div class="gfy-nums">
+      <div class="gfy-end"><span id="gfy-back"></span><small>Back</small></div>
+      <p class="gfy-main" id="gfy-main"></p>
+      <div class="gfy-set" id="gfy-set"></div>
+      <div class="gfy-end"><span id="gfy-front"></span><small>Front</small></div>
+    </div>
+    <button type="button" class="gfy-thumb" id="gfy-thumb" aria-label="View the green"></button>
+    <div class="gfy-foot">
+      <button type="button" id="gfy-prev" aria-label="Previous hole"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M12.500 4l-6 6l6 6"/></svg></button>
+      <button type="button" class="gfy-go" id="gfy-go">Move flag</button>
+      <button type="button" id="gfy-next" aria-label="Next hole"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M7.500 4l6 6l-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="gfy-green" id="gfy-green" aria-label="Green" hidden>
+    <svg class="gfy-map" id="gfy-map" aria-hidden="true">
+      <defs>
+        <clipPath id="gfy-clip"><path id="gfy-clipd"/></clipPath>
+        <clipPath id="gfy-round"><circle r="35"/></clipPath>
+        <pattern id="gfy-mow" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="2" height="4" fill="#fff" opacity=".09"/></pattern>
+        <pattern id="gfy-dots" width="1.100" height="1.100" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx=".55" cy=".55" r=".16" fill="#4a3608" opacity=".7"/></pattern>
+      </defs>
+      <g id="gfy-world"><g id="gfy-land"></g></g>
+      <g id="gfy-flag"></g>
+      <g id="gfy-loupe" style="display:none">
+        <circle r="38" fill="var(--bg)"/>
+        <g clip-path="url(#gfy-round)"><rect x="-35" y="-35" width="70" height="70" fill="var(--rough)"/><use href="#gfy-land" id="gfy-close"/></g>
+        <path d="M-35 0H-6M6 0H35M0 -35V-6M0 6V35" stroke="var(--text)" stroke-width="1.500" fill="none"/><circle r="4.500" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
+        <circle r="35.500" fill="none" stroke="var(--text)" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="gfy-pin" id="gfy-pin" role="slider" tabindex="0" aria-label="Flag" aria-roledescription="flag on the green"></div>
+    <div class="gfy-panel" aria-hidden="true"><div class="gfy-live" id="gfy-live"></div><div class="gfy-off" id="gfy-off"></div></div>
+    <div class="gfy-rail" aria-hidden="true"><svg width="34" height="138"><text x="16" y="16" id="gfy-rb"></text><text x="16" y="137" id="gfy-rf"></text>
+      <path d="M22 27V125" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/><path id="gfy-half" d="M18 0H26" stroke="var(--text-muted)" stroke-width="2"/>
+      <path id="gfy-tick" d="M0 0L9 -6V6Z" fill="var(--accent-2)" stroke="var(--bg)" stroke-width="1.500"/></svg></div>
+    <div class="gfy-bar">
+      <button type="button" id="gfy-zoom"></button>
+      <button type="button" id="gfy-undo" aria-label="Undo flag move" hidden><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="ln" d="M7.500 3.500L3.500 7.500l4 4M4 7.500h8.500a5 5 0 0 1 0 10H8"/></svg></button>
+      <button type="button" class="gfy-done" id="gfy-done">Done</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.getElementById('gfy'), $ = (id) => document.getElementById('gfy-' + id);
+  const map = $('map'), pin = $('pin');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const still = () => hf.reducedMotion;
+
+  /* ---- the course, in metres. The player stands at 0,0 and the green is straight ahead ----
+     Outlines are given around the middle of each green. */
+  const HOLES = [
+    { no: 6, par: 5, mid: 487, wind: 200, ridge: 5, sand: [[-14, 1, 3, 6, 10], [13.5, -6, 2.6, 4, -30]],
+      green: [[0, 11], [6, 10], [9.5, 5], [10, -1], [8, -7], [3, -10.6], [0, -11], [-5, -10], [-9, -6], [-10, 0], [-9, 6], [-5, 10]] },
+    { no: 7, par: 3, mid: 148, wind: 90, ridge: 4, sand: [[-8.6, -6.6, 4.4, 2.7, -28]],
+      green: [[0, 10], [5, 9.7], [9.6, 7.4], [12, 2.8], [11.4, -2.4], [8, -6.8], [3.4, -8.8], [0, -9], [-2.6, -7.8], [-4.2, -5], [-7, -2.8], [-10.6, -.6], [-12, 3], [-10, 7.2], [-5.4, 9.5]] },
+    { no: 8, par: 4, mid: 352, wind: 318, ridge: 3, sand: [[11.6, -6, 4, 2.8, 35], [-13, 4, 2.6, 5, 0]],
+      green: [[0, 10], [5, 10.4], [9.4, 8], [11, 3], [9, -1.6], [6.4, -4.4], [4.2, -8], [0, -10], [-5, -9], [-9, -5], [-10, 1], [-8.4, 6.4], [-4.4, 9.4]] },
+  ];
+  for (const h of HOLES) {
+    const p = h.green, n = p.length;
+    h.line = []; // a smooth closed curve through the points, as a fine polygon
+    for (let i = 0; i < n; i++) for (let s = 0; s < 12; s++) {
+      const [a, b, c, d] = [p[(i + n - 1) % n], p[i], p[(i + 1) % n], p[(i + 2) % n]], t = s / 12;
+      h.line.push([0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)));
+    }
+    h.front = h.mid + p.find((q) => !q[0] && q[1] < 0)[1]; h.back = h.mid + p.find((q) => !q[0] && q[1] > 0)[1];
+    h.flag = null; // null: nobody has said, so the middle
+    h.past = [];
+  }
+  const inside = (h, x, y) => { let on = false; for (let i = 0, j = h.line.length - 1; i < h.line.length; j = i++) { const [ax, ay] = h.line[i], [bx, by] = h.line[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) on = !on; } return on; };
+  function toEdge(h, x, y) {
+    let best = { d: 1e9 };
+    h.line.forEach((a, i) => {
+      const b = h.line[(i + 1) % h.line.length], dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy), 0, 1);
+      const px = a[0] + dx * t, py = a[1] + dy * t, d = Math.hypot(x - px, y - py);
+      if (d < best.d) best = { d, x: px, y: py, i };
+    });
+    return best;
+  }
+  // A hole is never cut right on the edge, so the cup stops 0.4 m short and slides along.
+  function hold(h, x, y) {
+    const e = toEdge(h, x, y), on = inside(h, x, y);
+    if (on && e.d >= 0.4) return { x, y, edge: -1 };
+    const nx = (on ? x - e.x : e.x - x) / (e.d || 1), ny = (on ? y - e.y : e.y - y) / (e.d || 1);
+    return { x: e.x + nx * 0.4, y: e.y + ny * 0.4, edge: e.i };
+  }
+  const away = (h, p) => Math.round(Math.hypot(p.x, h.mid + p.y));
+  const MIDDLE = { x: 0, y: 0 };
+
+  let hole = HOLES[1], view = 'hole';
+  let cup = { ...MIDDLE };           // where the flag is drawn, relative to the middle of the green
+  let glide = null;                  // { from, to, t, ms }
+  let edge = -1, edgeLit = 0, rimAt = 0; // which bit of the outline is being pushed on, and which bit is lit
+  let lift = 0, liftV = 0, lifted = false, lean = 0, leanTo = 0, wave = 0;
+  let zoom = 0, cam = { x: 0, y: .5, k: 6 };
+  const ZOOMS = [0, 10, 17], LABEL = ['1x', '2x', '3x'];
+  const MX = 87, MY = 142;           // screen position of the camera centre
+  let shown = 0, raf = 0, before = 0, held = null, loupe = null;
+  // 1x fits the green exactly between the two ends of the scale on the right, so line and tick are level.
+  const TOP = 26.6, LONG = 98.8;
+  const fit = () => ({ x: 0, y: (hole.front + hole.back) / 2 - hole.mid, k: LONG / (hole.back - hole.front) });
+  const now = () => performance.now();
+  const sx = (x) => MX + (x - cam.x) * cam.k, sy = (y) => MY - (y - cam.y) * cam.k;
+
+  /* ---- drawing the land ---- */
+  const poly = (pts) => 'M' + pts.map((p) => p.map((v) => v.toFixed(2)).join(' ')).join('L') + 'Z';
+  function land(h, id) {
+    const d = poly(h.line), r = h.ridge;
+    const ticks = Array.from({ length: 15 }, (_, i) => { const x = -13 + i * 1.9, y = r + Math.sin(x * .32) * 1.1; return `M${x} ${y}l.2 -1.3`; }).join('');
+    const crest = Array.from({ length: 27 }, (_, i) => { const x = -13 + i, y = r + Math.sin(x * .32) * 1.1; return `${i ? 'L' : 'M'}${x} ${y.toFixed(2)}`; }).join('');
+    return `<path d="${d}" fill="none" stroke="var(--turf)" stroke-width="3" opacity=".55"/><path d="${d}" fill="var(--turf)"/>
+      <g clip-path="url(#${id})"><path d="${crest}L20 20H-20Z" fill="var(--tier)"/><path d="${ticks}${crest}" fill="none" stroke="var(--text)" stroke-width=".16" opacity=".55"/><rect x="-20" y="-20" width="40" height="40" fill="url(#gfy-mow)"/></g>
+      <path d="${d}" fill="none" stroke="var(--text)" stroke-width=".3" opacity=".7"/>
+      ${h.sand.map(([x, y, a, b, t]) => `<g transform="translate(${x} ${y}) rotate(${t})"><path d="M${-a} 0C${-a} ${b * 1.2} ${-a * .3} ${b * .7} 0 ${b}S${a} ${b} ${a} 0S${a * .4} ${-b * .8} 0 ${-b}S${-a} ${-b} ${-a} 0Z" fill="var(--sand)" stroke="var(--text)" stroke-width=".22"/><path d="M${-a * .85} 0C${-a * .85} ${b} ${-a * .3} ${b * .55} 0 ${b * .82}S${a * .85} ${b * .8} ${a * .85} 0S${a * .4} ${-b * .65} 0 ${-b * .82}S${-a * .85} ${-b * .8} ${-a * .85} 0Z" fill="url(#gfy-dots)"/></g>`).join('')}`;
+  }
+  // A little pennant in screen pixels, planted at 0,0. Solid when somebody placed it, hollow when it is only a guess.
+  function pennant(solid, size = 1, up = 0, tilt = 0, flap = 0) {
+    const n = 6, L = 21 * size, H = 13 * size, top = -36 * size, wob = (i) => Math.sin(now() / 70 - i * 1.1) * flap * i / n * 2.4;
+    let a = '', b = '';
+    for (let i = 0; i <= n; i++) { const x = i / n * L, w = wob(i), half = H / 2 * (1 - .75 * i / n); a += `L${x.toFixed(1)} ${(top + H / 2 - half + w).toFixed(1)}`; b = `L${x.toFixed(1)} ${(top + H / 2 + half + w).toFixed(1)}` + b; }
+    return `<g transform="translate(0 ${-up}) rotate(${tilt})"><path d="M0 0V${top - 1}" stroke="var(--bg)" stroke-width="${5.4 * size}" stroke-linecap="round"/><path d="M${a.slice(1)}${b}Z" fill="${solid ? 'var(--accent-2)' : 'var(--bg)'}" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M0 0V${top - 1}" stroke="var(--text)" stroke-width="${2.4 * size}" stroke-linecap="round"/><path d="M${a.slice(1)}${b}Z" fill="${solid ? 'var(--accent-2)' : 'var(--bg)'}" stroke="${solid ? 'var(--accent-2)' : 'var(--text)'}" stroke-width="1.600" stroke-linejoin="round"/></g>`;
+  }
+
+  /* ---- the hole screen ---- */
+  let shownMain = 0, countT;
+  function paintHole(count) {
+    const h = hole, p = h.flag || MIDDLE, d = away(h, p);
+    $('name').textContent = `Hole ${h.no}`; $('par').textContent = `Par ${h.par}`;
+    $('wind').innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><g transform="rotate(${h.wind} 8 8)"><path class="ln" d="M8 14V3M3.800 7L8 2.500L12.200 7"/></g></svg><span>14 km/h</span>`;
+    $('wind').setAttribute('aria-label', `Wind 14 kilometres an hour, ${{ 90: 'from the left', 200: 'into your face', 318: 'helping, towards the left' }[h.wind]}`);
+    $('back').textContent = h.back; $('front').textContent = h.front;
+    clearInterval(countT);
+    if (count && !still() && shownMain !== d) { // counts over to the new figure, so the change is seen
+      const from = shownMain, t0 = now() + 160;
+      countT = setInterval(() => { const t = clamp((now() - t0) / 420, 0, 1); shownMain = Math.round(lerp(from, d, 1 - (1 - t) ** 3)); $('main').textContent = shownMain; if (t === 1) clearInterval(countT); }, 16);
+    } else { shownMain = d; $('main').textContent = d; }
+    $('main').setAttribute('aria-label', `${d} metres to the flag, ${h.flag ? 'placed today' : 'centre of the green'}`);
+    $('set').innerHTML = h.wasReset ? '<button type="button">Undo reset</button>' : h.flag ? '<button type="button" aria-label="Reset flag to the centre">Reset flag</button>' : `<svg width="16" height="20" viewBox="-3 -20 16 22" aria-hidden="true"><path d="M0 0V-18L10 -14.500L0 -11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>To centre`;
+    const b = $('set').querySelector('button');
+    if (b) b.onclick = () => { if (h.wasReset) { h.flag = h.wasReset; h.wasReset = null; say(`Flag back at ${away(h, h.flag)} metres`); } else reset(h); paintHole(true); $('set').querySelector('button')?.focus({ preventScroll: true }); };
+    const k = 2.150, gx = 31, gy = 47, fx = gx + p.x * k, fy = gy - p.y * k;
+    $('thumb').innerHTML = `<svg width="62" height="144" viewBox="0 0 62 144" aria-hidden="true" style="position:absolute;left:0;top:0">
+      <path d="M22 118C14 100 20 84 23 70H40C44 84 46 100 40 118Z" fill="var(--turf)" opacity=".5"/><path d="M31 126L${fx} ${fy}" stroke="var(--text)" stroke-width="1.500" stroke-dasharray="1.500 4" stroke-linecap="round"/>
+      <defs><clipPath id="gfy-tc"><path d="${poly(h.line)}"/></clipPath></defs><g transform="translate(${gx} ${gy}) scale(${k} ${-k})">${land(h, 'gfy-tc')}</g>
+      <rect x="25" y="123" width="12" height="7" rx="2" fill="var(--text)"/><g transform="translate(${fx} ${fy})"><circle r="3" fill="var(--text)"/>${pennant(!!h.flag, .62)}</g></svg>`;
+    $('thumb').setAttribute('aria-label', `View the green. Flag ${h.flag ? 'placed today' : 'at the centre'}`);
+    const i = HOLES.indexOf(h);
+    $('prev').setAttribute('aria-disabled', i === 0); $('next').setAttribute('aria-disabled', i === HOLES.length - 1);
+  }
+  let resetT;
+  function reset(h) {
+    h.wasReset = h.flag; h.flag = null; h.past = [];
+    say(`Flag back to the centre, ${away(h, MIDDLE)} metres`);
+    clearTimeout(resetT);
+    const end = () => { if ($('set').contains(document.activeElement) && document.hasFocus()) { resetT = setTimeout(end, 1500); return; } h.wasReset = null; if (view === 'hole') paintHole(); };
+    resetT = setTimeout(end, 8000);
+  }
+  function turnTo(step) {
+    const i = HOLES.indexOf(hole) + step;
+    if (!HOLES[i]) return;
+    hole.wasReset = null;
+    hole = HOLES[i];
+    paintHole();
+    if (!still()) $('hole').querySelector('.gfy-nums').animate([{ transform: `translateX(${step * 22}px)`, opacity: .2 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    say(`Hole ${hole.no}, par ${hole.par}, ${shownMain} metres to ${hole.flag ? 'the flag' : 'the centre'}`);
+  }
+  let sayT;
+  function say(text) { if (hf.preview) return; clearTimeout(sayT); sayT = setTimeout(() => hf.announce(text), 120); }
+
+  /* ---- the green screen ---- */
+  function readout(force) {
+    const h = hole, d = away(h, cup);
+    if (d !== shown || force) {
+      if (!force) { // one short tick per metre: up for farther, down for nearer
+        const el = $('live');
+        if (!still()) { el.className = `gfy-live ${d > shown ? 'up' : 'dn'}`; clearTimeout(readout.t); readout.t = setTimeout(() => { el.className = 'gfy-live'; }, 55); }
+        if (held?.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(6);
+      }
+      shown = d; $('live').textContent = d;
+    }
+    const along = d - away(h, MIDDLE), side = Math.round(cup.x), placed = !!h.flag || held?.moved || glide;
+    const text = `<b>${placed ? 'Today' : 'Centre'}</b>${along ? `${Math.abs(along)} ${along > 0 ? 'long' : 'short'}<br>` : ''}${side ? `${Math.abs(side)} ${side > 0 ? 'right' : 'left'}` : along ? '' : placed ? 'at centre' : 'not set yet'}`;
+    if (readout.was !== text) { readout.was = text; $('off').innerHTML = text; }
+    pin.setAttribute('aria-valuenow', d);
+    pin.setAttribute('aria-valuetext', `${d} metres${along ? `, ${Math.abs(along)} metres ${along > 0 ? 'past' : 'short of'} centre` : ''}${side ? `, ${Math.abs(side)} metres ${side > 0 ? 'right' : 'left'}` : ''}${edge >= 0 ? ', at the edge' : ''}`);
+  }
+  function draw() {
+    const h = hole, X = sx(cup.x), Y = sy(cup.y);
+    $('world').setAttribute('transform', `translate(${sx(0)} ${sy(0)}) scale(${cam.k} ${-cam.k})`);
+    // Everything on this line is the same distance away.
+    const r = Math.hypot(cup.x, h.mid + cup.y), ax = 40, ay = Math.sqrt(r * r - ax * ax) - h.mid;
+    iso.setAttribute('d', `M${-ax} ${ay}A${r} ${r} 0 0 0 ${ax} ${ay}`);
+    const px = 1 / cam.k;
+    iso.setAttribute('stroke-width', (1.6 + lift * .8) * px); iso.setAttribute('stroke-dasharray', `${4 * px} ${4 * px}`);
+    iso.style.opacity = .55 + .45 * clamp(lift, 0, 1);
+    if (edge >= 0) rimAt = edge;
+    if (edgeLit > .02) {
+      const n = h.line.length, span = 13, pts = Array.from({ length: span * 2 + 1 }, (_, i) => h.line[(rimAt + i - span + n) % n]);
+      const d = 'M' + pts.map((p) => p.join(' ')).join('L');
+      for (const [el, w] of [[rimB, 9], [rim, 5]]) { el.setAttribute('d', d); el.setAttribute('stroke-width', w * px); el.style.opacity = edgeLit; }
+    } else rim.style.opacity = rimB.style.opacity = 0;
+
+    const up = clamp(lift, -.2, 1.3) * 8;
+    $('flag').setAttribute('transform', `translate(${X} ${Y})`);
+    $('flag').innerHTML = `${lift > .03 ? `<ellipse cx="${up * .9}" cy="${up * .25}" rx="${4 + up * .5}" ry="${2.500 + up * .15}" fill="#000" opacity=".32"/><path d="M0 0V${-up}" stroke="var(--text)" stroke-width="1.500" stroke-dasharray="2 2"/>` : ''}<circle r="4.500" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>${pennant(!!h.flag || held?.moved || glide, .88, up, lean, wave)}`;
+    pin.style.transform = `translate(${X}px, ${Y}px)`;
+    const t = clamp((h.back - shownExact()) / (h.back - h.front), 0, 1);
+    $('tick').setAttribute('transform', `translate(23 ${TOP + t * LONG}) scale(${1 + clamp(lift, 0, 1) * .25})`);
+
+    if (loupe) {
+      $('loupe').setAttribute('transform', `translate(${loupe.x} ${loupe.y}) scale(${loupe.s})`);
+      const k = Math.max(cam.k * 1.9, 14);
+      $('close').setAttribute('transform', `translate(${-cup.x * k} ${cup.y * k}) scale(${k} ${-k})`);
+    }
+  }
+  const shownExact = () => Math.hypot(cup.x, hole.mid + cup.y);
+
+  const NS = 'http://www.w3.org/2000/svg';
+  let iso, rim, rimB;
+  function build() {
+    const g = $('land');
+    $('clipd').setAttribute('d', poly(hole.line));
+    g.innerHTML = land(hole, 'gfy-clip');
+    const add = (stroke) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('fill', 'none'); p.style.stroke = stroke; p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); g.append(p); return p; };
+    iso = add('var(--text)'); iso.setAttribute('stroke-linecap', 'butt'); rimB = add('var(--bg)'); rim = add('var(--accent)');
+    $('rb').textContent = hole.back; $('rf').textContent = hole.front;
+    $('half').setAttribute('transform', `translate(0 ${TOP + LONG * (hole.back - hole.mid) / (hole.back - hole.front)})`);
+    pin.setAttribute('aria-valuemin', hole.front); pin.setAttribute('aria-valuemax', hole.back);
+  }
+
+  /* ---- motion ---- */
+  function goal() { // where the camera wants to be
+    if (!zoom) return fit();
+    const k = ZOOMS[zoom];
+    if (!held?.moved) { const at = glide?.to || cup; return { x: at.x, y: at.y, k }; }
+    // While dragging the ground stays still, unless the flag gets near the edge of what can be seen.
+    const lx = 52 / k, up = 36 / k, dn = 44 / k;
+    return { x: clamp(cam.x, cup.x - lx, cup.x + lx), y: clamp(cam.y, cup.y - up, cup.y + dn), k };
+  }
+  function frame(t) {
+    const dt = clamp((t - before) / 1000, .001, .034);
+    before = t;
+    const g = goal();
+    if (still()) { cam = g; lift = lifted ? 1 : 0; liftV = lean = wave = 0; if (glide) { Object.assign(cup, glide.to); settle(); } edgeLit = (held?.moved && edge >= 0) || t < edgeUntil ? 1 : 0; } else {
+      const e = 1 - Math.exp(-dt / .055);
+      cam.x += (g.x - cam.x) * e; cam.y += (g.y - cam.y) * e; cam.k *= (g.k / cam.k) ** e;
+      if (glide) {
+        const p = clamp((t - glide.t) / glide.ms, 0, 1), q = glide.soft ? p * p * (3 - 2 * p) : 1 - (1 - p) ** 3;
+        leanTo = clamp((glide.to.x - glide.from.x) * -1.2, -14, 14) * (1 - p);
+        cup.x = lerp(glide.from.x, glide.to.x, q); cup.y = lerp(glide.from.y, glide.to.y, q);
+        if (p === 1) settle();
+      }
+      const k = lifted ? 700 : 900, c = 2 * Math.sqrt(k) * (lifted ? .75 : .42); // picked up softly, planted with a small thud
+      for (let i = 0; i < 4; i++) { liftV += (k * ((lifted ? 1 : 0) - lift) - c * liftV) * dt / 4; lift += liftV * dt / 4; }
+      if (!lifted && Math.abs(lift) < .01 && Math.abs(liftV) < .1) lift = liftV = 0;
+      lean += (leanTo - lean) * (1 - Math.exp(-dt / .05));
+      if (!held?.pull) leanTo *= Math.exp(-dt / .09);
+      if (Math.abs(lean) < .05 && Math.abs(leanTo) < .05) lean = leanTo = 0;
+      wave += ((lifted || glide ? 1 : 0) - wave) * (1 - Math.exp(-dt / (lifted ? .08 : .3)));
+      if (wave < .02) wave = 0;
+      const lit = (edge >= 0 && held?.moved) || t < edgeUntil ? 1 : 0;
+      edgeLit += (lit - edgeLit) * (1 - Math.exp(-dt / (lit ? .02 : .12)));
+      if (edgeLit < .02) edgeLit = 0;
+    }
+    if (loupe) placeLoupe(dt);
+    readout(); draw();
+    const moving = Math.abs(g.x - cam.x) + Math.abs(g.y - cam.y) > .01 || Math.abs(g.k - cam.k) > .01;
+    if (!moving) cam = { ...g };
+    raf = view === 'green' && (held || glide || moving || t < edgeUntil || lift || lean || wave || edgeLit || loupe || lifted) && !hf.paused ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf && !hf.paused && view === 'green') { before = now() - 8; raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', wake);
+
+  /* A finger hides the very thing it is placing, so a round window shows it beside the finger. */
+  function placeLoupe(dt) {
+    if (!held) { loupe.s -= dt / .1; if (loupe.s <= 0 || still()) { loupe = null; $('loupe').style.display = 'none'; } return; }
+    const X = sx(cup.x), Y = sy(cup.y), over = held.y - 80 > 104;
+    if (over) loupe.side = 0; else if (!loupe.side) loupe.side = X < 100 ? 1 : -1; else if (loupe.side > 0 ? X > 116 : X < 60) loupe.side *= -1;
+    const to = over ? { x: clamp(held.x, 42, 132), y: held.y - 80 } : { x: clamp(held.x + loupe.side * 74, 40, 136), y: clamp(held.y - 26, 106, 170) };
+    const e = loupe.s ? 1 - Math.exp(-dt / .045) : 1;
+    loupe.x += (to.x - loupe.x) * e; loupe.y += (to.y - loupe.y) * e;
+    loupe.s = still() ? 1 : Math.min(1, loupe.s + dt / .09);
+  }
+
+  let edgeUntil = 0;
+  function remember(burst) {
+    const h = hole, t = now();
+    if (burst && t - (remember.t || 0) < 1200) { remember.t = t; return; } // a run of nudges is one step back
+    remember.t = burst ? t : 0;
+    h.past.push(h.flag && { ...h.flag });
+    if (h.past.length > 20) h.past.shift();
+    paintUndo();
+  }
+  const paintUndo = () => { $('undo').hidden = !hole.past.length; };
+  function settle() { // the flag has arrived
+    const { to } = glide;
+    glide = null; cup = { x: to.x, y: to.y };
+    if (!held) lifted = false;
+  }
+  function send(x, y, ms = 160) { // glide there and keep it
+    const p = hold(hole, x, y);
+    edge = p.edge; if (edge >= 0) edgeUntil = now() + 450;
+    hole.flag = { x: p.x, y: p.y };
+    glide = { from: { ...cup }, to: { x: p.x, y: p.y }, t: now(), ms };
+    lifted = true;
+    wake();
+  }
+  function undo() {
+    if (!hole.past.length) return;
+    const back = hole.past.pop();
+    remember.t = 0;
+    const to = back || MIDDLE;
+    send(to.x, to.y, 200);
+    edge = -1; glide.to = { ...to };
+    hole.flag = back;
+    paintUndo();
+    if ($('undo').hidden && document.activeElement === document.body && !hf.preview) pin.focus({ preventScroll: true });
+    say(`Undone. ${away(hole, to)} metres`);
+  }
+  function setZoom(z) {
+    const next = clamp(z, 0, 2);
+    if (next === zoom) { if (!still()) $('zoom').animate([{ transform: 'scale(1)' }, { transform: 'scale(.86)' }, { transform: 'scale(1)' }], 140); return; }
+    zoom = next; paintZoom(); wake();
+    say(`Zoom ${LABEL[zoom]}`);
+  }
+  const paintZoom = () => { $('zoom').textContent = LABEL[zoom]; $('zoom').setAttribute('aria-label', `Zoom ${LABEL[zoom]}. ${zoom < 2 ? 'Zoom in' : 'Back to 1x'}`); };
+
+  /* ---- in and out: the picture on the hole screen opens up into the green ---- */
+  let openedAt = -1e4, busy = null;
+  const keyhole = () => { const a = root.getBoundingClientRect(), b = $('thumb').getBoundingClientRect(); return { css: `inset(${b.top - a.top}px ${a.right - b.right}px ${a.bottom - b.bottom}px ${b.left - a.left}px round 14px)`, x: b.left - a.left + 31, y: b.top - a.top + 47 }; };
+  function open() {
+    if (view === 'green') return;
+    busy?.finish();
+    const from = keyhole();
+    view = 'green'; openedAt = now(); hole.wasReset = null;
+    zoom = 0; glide = null; edge = -1; edgeLit = lift = lean = 0; lifted = false; remember.t = 0;
+    cup = { ...(hole.flag || MIDDLE) };
+    build(); paintZoom(); paintUndo(); readout(true);
+    $('green').hidden = false; $('hole').inert = true;
+    if (still() || hf.preview) cam = goal(); else {
+      const k = 2.15; cam = { k, x: (MX - from.x) / k, y: (from.y - MY) / k };
+      busy = $('green').animate([{ clipPath: from.css }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    draw(); wake();
+    if (!hf.preview) pin.focus({ preventScroll: true });
+  }
+  function shut() {
+    if (view !== 'green') return;
+    if (glide) settle();
+    held = null; loupe = null; $('loupe').style.display = 'none'; map.classList.remove('is-held');
+    view = 'hole'; cancelAnimationFrame(raf); raf = 0;
+    $('hole').inert = false;
+    paintHole(true);
+    const d = away(hole, hole.flag || MIDDLE);
+    say(hole.flag ? `Saved for this round. ${d} metres to the flag` : `${d} metres to the centre`);
+    if (!hf.preview) $('go').focus({ preventScroll: true });
+    const end = () => { if (view === 'hole') $('green').hidden = true; };
+    if (still()) return end();
+    busy = $('green').animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { opacity: 1, offset: .7 }, { clipPath: keyhole().css, opacity: 0 }], { duration: 230, easing: 'cubic-bezier(.4,0,.2,1)' });
+    busy.onfinish = end;
+  }
+
+  /* ---- finger or mouse on the green ---- */
+  const local = (e) => { const b = map.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  const ground = (p) => ({ x: cam.x + (p.x - MX) / cam.k, y: cam.y - (p.y - MY) / cam.k });
+  function reach(p) { // on the green, or close enough to the flag itself
+    const m = ground(p), X = sx(cup.x), Y = sy(cup.y);
+    return Math.hypot(p.x - X, p.y - Y) < 30 || (Math.abs(p.x - X - 8) < 22 && p.y > Y - 48 && p.y < Y) || inside(hole, m.x, m.y);
+  }
+  map.addEventListener('pointerdown', (e) => {
+    if (e.button || held || view !== 'green') return;
+    const p = local(e);
+    if (!reach(p)) { const m = ground(p); if (!glide) edge = -1; rimAt = toEdge(hole, m.x, m.y).i; edgeUntil = now() + 260; wake(); return; } // off the green: light the edge that says so
+    if (glide) settle();
+    try { map.setPointerCapture(e.pointerId); } catch {}
+    held = { id: e.pointerId, touch: e.pointerType !== 'mouse', x: p.x, y: p.y, x0: p.x, y0: p.y, t: e.timeStamp, trail: [], was: hole.flag && { ...hole.flag } };
+    map.classList.add('is-held');
+    lifted = Math.hypot(p.x - sx(cup.x), p.y - sy(cup.y)) < 44; // it comes up when touched, before it moves
+    wake();
+  });
+  map.addEventListener('pointermove', (e) => {
+    const p = local(e);
+    if (!held) { map.classList.toggle('can', reach(p)); return; }
+    if (e.pointerId !== held.id) return;
+    if (!held.moved) {
+      if (Math.hypot(p.x - held.x0, p.y - held.y0) < 4) return;
+      remember(false);
+      held.moved = true; held.from = { ...cup }; held.x0 = p.x; held.y0 = p.y; // start from here, so nothing jumps
+      lifted = true;
+      if (held.touch && Math.hypot(p.x - sx(cup.x), p.y - sy(cup.y)) < 40) { loupe = { x: p.x, y: p.y, s: 0, side: 0 }; $('loupe').style.display = ''; }
+    }
+    const dx = p.x - held.x;
+    held.x = p.x; held.y = p.y;
+    const want = { x: held.from.x + (p.x - held.x0) / cam.k, y: held.from.y - (p.y - held.y0) / cam.k };
+    const at = hold(hole, want.x, want.y);
+    edge = at.edge;
+    // Pushed against the edge the pole bends after the finger. Otherwise it trails behind it.
+    held.pull = edge >= 0;
+    leanTo = held.pull ? clamp((want.x - at.x) * cam.k * .5, -24, 24) : clamp(leanTo - dx * 1.2, -20, 20);
+    cup = { x: at.x, y: at.y };
+    hole.flag = { ...cup };
+    held.trail.push({ t: e.timeStamp, x: p.x, y: p.y, cup: { ...cup } });
+    if (held.trail.length > 24) held.trail.shift();
+    readout(); // the number never waits for the next frame
+    wake();
+  });
+  function drop(e) {
+    if (e.pointerId !== held?.id) return;
+    const h = held, p = local(e);
+    held = null; map.classList.remove('is-held');
+    if (e.type === 'pointercancel') { if (h.moved) { hole.past.pop(); hole.flag = h.was; const to = h.was || MIDDLE; glide = { from: { ...cup }, to: { ...to }, t: now(), ms: 160 }; paintUndo(); } }
+    else if (h.moved) {
+      // A finger rolls as it leaves the glass. Keep where it rested just before that.
+      const rest = [...h.trail].reverse().find((s) => e.timeStamp - s.t > 70), end = h.trail.at(-1);
+      if (h.touch && rest && Math.hypot(end.x - rest.x, end.y - rest.y) < 5) { cup = { ...rest.cup }; hole.flag = { ...cup }; }
+      edgeUntil = now() + 250;
+      say(pin.getAttribute('aria-valuetext'));
+    } else if (e.timeStamp - h.t < 500 && Math.hypot(p.x - sx(cup.x), p.y - sy(cup.y)) > 9) {
+      const m = ground(p);
+      if (inside(hole, m.x, m.y)) { remember(false); send(m.x, m.y); say(`${away(hole, hole.flag)} metres`); }
+    }
+    if (!glide) lifted = false;
+    wake();
+  }
+  map.addEventListener('pointerup', drop); map.addEventListener('pointercancel', drop);
+
+  /* ---- buttons, keys, crown ---- */
+  $('thumb').onclick = $('go').onclick = open;
+  $('done').onclick = shut;
+  $('undo').onclick = undo;
+  $('zoom').onclick = () => setZoom((zoom + 1) % 3);
+  $('prev').onclick = () => turnTo(-1); $('next').onclick = () => turnTo(1);
+
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && view === 'green') { e.preventDefault(); undo(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const onButton = document.activeElement?.matches?.('button');
+    if (view === 'hole') {
+      if (e.key === 'Enter' && !onButton && !e.repeat) { e.preventDefault(); open(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); turnTo(e.key === 'ArrowLeft' ? -1 : 1); }
+      return;
+    }
+    const move = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (move && !held) {
+      e.preventDefault();
+      if (glide) settle();
+      const p = { ...cup }, want = { x: p.x + move[0], y: p.y + move[1] }, at = hold(hole, want.x, want.y);
+      remember(true);
+      leanTo = move[0] * -8;
+      if (at.edge >= 0 && Math.hypot(at.x - p.x, at.y - p.y) < .3) { edge = at.edge; edgeUntil = now() + 450; leanTo = move[0] * 16; liftV = 5; wake(); readout(); } // no more green that way
+      else send(want.x, want.y, 80);
+    } else if (e.key === '+' || e.key === '=') setZoom(zoom + 1);
+    else if (e.key === '-') setZoom(zoom - 1);
+    else if (e.key === 'Escape') { e.preventDefault(); shut(); }
+    else if (e.key === 'Enter' && !onButton && !e.repeat && now() - openedAt > 250) { e.preventDefault(); setZoom((zoom + 1) % 3); }
+  });
+  let turnedAt = 0, owed = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const t = e.timeStamp;
+    if (t - turnedAt > 220) owed = 0;
+    turnedAt = t; owed += e.deltaY;
+    if (Math.abs(owed) < 30 || t - (setZoom.t || 0) < 170) return;
+    setZoom.t = t; const dir = owed < 0 ? 1 : -1; owed = 0;
+    if (view === 'hole') { if (dir > 0) open(); } else if (now() - openedAt > 300) setZoom(zoom + dir); // turning in from the hole opens the green
+  }, { passive: false });
+  hf.on('theme', () => { if (view === 'green') draw(); });
+
+  /* ---- start ---- */
+  paintHole();
+
+  /* Gallery card: from the middle to the back left, along the edge, to the front right, and home. */
+  if (hf.preview) {
+    open();
+    const path = [[-8, 6.5], [-2, 8.6], [7.5, -4.6], [0, 0]];
+    let i = 0, timer;
+    if (still()) { hole.flag = { x: -7, y: 6 }; cup = { ...hole.flag }; readout(true); draw(); } else {
+      const play = () => { timer = setTimeout(() => { const [x, y] = path[i++ % path.length]; send(x, y, 1500); glide.soft = true; play(); }, i ? 2700 : 700); };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

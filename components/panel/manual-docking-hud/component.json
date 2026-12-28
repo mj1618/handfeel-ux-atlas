@@ -1,0 +1,138 @@
+{
+  "id": "manual-docking-hud",
+  "name": "Manual Docking HUD",
+  "origin": "sourced",
+  "summary": "Fly a capsule to a docking port by nulling the green error numbers with tiny thruster taps and lots of patience.",
+  "description": "A camera view with a docking overlay: green numbers say how far each axis is from right, blue numbers say how fast it is changing, and both carry an arrow that matches a button on the pads. Six directions of movement and three rotations are tapped, not held, and nothing slows down until you cancel it. A hollow ghost of the target shows where it will be in five seconds, each axis goes quiet once it is good, and a centre toggle on each pad swaps large and small pulses.",
+  "formFactors": [
+    "panel",
+    "tablet",
+    "spatial"
+  ],
+  "category": "controls",
+  "domains": [
+    "astronomy",
+    "science",
+    "games"
+  ],
+  "styles": [
+    "hud",
+    "minimal"
+  ],
+  "interactions": [
+    "tap",
+    "long-press",
+    "keyboard",
+    "gamepad",
+    "glance"
+  ],
+  "aka": [
+    "docking simulator",
+    "rendezvous HUD",
+    "six degrees of freedom control",
+    "6DOF pads",
+    "error and rate display",
+    "spacecraft touch controls",
+    "RCS thruster pad"
+  ],
+  "tags": [
+    "inertia",
+    "error vs rate",
+    "precision toggle",
+    "colour-coded roles",
+    "patience",
+    "nulling"
+  ],
+  "sources": [
+    {
+      "title": "SPACEX - ISS Docking Simulator",
+      "url": "https://iss-sim.spacex.com/",
+      "product": "ISS Docking Simulator (Crew Dragon manual interface)",
+      "publisher": "SpaceX",
+      "howUsed": "Web simulator of the crew's manual docking interface. Rotation pad on the right, translation pad on the left, each with a precision toggle in the middle. Green figures are the corrections still needed, blue ones are rates. Docking succeeds with every green figure under 0.2 and an approach rate slower than 0.2 m/s; slow down inside 5 m.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "You can dock a SpaceX Crew Dragon at the space station in this free simulator",
+      "url": "https://www.space.com/spacex-crew-dragon-docking-simulator-online.html",
+      "product": "ISS Docking Simulator",
+      "publisher": "Space.com",
+      "howUsed": "News write-up describing the green corrections, blue rates and green diamond target on the docking adapter, and the advice to avoid large movements close to the station. Notes that real capsules normally dock by themselves with manual control as a fallback.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Fictional vehicle and station in simple 3D line and fill, starting 40 m out. Arrows instead of plus and minus signs, buttons that turn green when they would help, the five-second ghost, the range track with a slow zone, a stop-turning assist, a time scale, automatic small pulses inside 10 m, and a second try from 10 m are ours. No orbital mechanics and no copied interface artwork. Pulse sizes are our own.",
+  "whenToUse": [
+    "Controlling something with momentum, where error and rate both matter",
+    "Small discrete corrections are safer than continuous input",
+    "Training people to wait and observe before acting again"
+  ],
+  "whenNotToUse": [
+    "Systems that stop when you let go: rates would confuse",
+    "Time-critical tasks with untrained users",
+    "When automation can do the job and the person only needs to supervise"
+  ],
+  "a11y": "Every pulse is a labelled button with a key, fires on press, and repeats at most four times a second. Each plate is one labelled image that says what to correct and which way it drifts (Yaw: correct 6.0 degrees left, drifting left at 0.5 degrees per second). P reads every number at once, and the new rate is announced after each pulse. Green and blue are backed by position, size, units and arrows, and an aligned axis also says good. The result is a dialog that takes focus and gives the exact reasons. With reduced motion the view does not jolt and numbers do not kick, but the ship still moves. Known gaps: the arrows on the plates are not text, P has no visible button for touch screen readers, there is no pause key (firing nothing at zero rates is a pause), and range is only announced when asked or when a threshold is passed.",
+  "controls": [
+    {
+      "input": "W A S D / Move pad",
+      "does": "One pulse up, left, down or right"
+    },
+    {
+      "input": "R / F, or Forward / Back",
+      "does": "One pulse towards or away from the station"
+    },
+    {
+      "input": "Arrow keys / Turn pad",
+      "does": "One pulse of pitch or yaw"
+    },
+    {
+      "input": "Q / E, or the pad corners",
+      "does": "Roll left or right"
+    },
+    {
+      "input": "Hold any of these",
+      "does": "Repeats, four pulses a second at most"
+    },
+    {
+      "input": "X, or a pad centre",
+      "does": "Large or small pulses. X sets both pads, the centre only its own"
+    },
+    {
+      "input": "N",
+      "does": "Stop turning: fires counter pulses until all three rotations rest"
+    },
+    {
+      "input": "1x 2x 4x",
+      "does": "Speeds up time while waiting. Drops to normal inside 5 m"
+    },
+    {
+      "input": "P",
+      "does": "Reads out range, errors and rates (screen reader)"
+    },
+    {
+      "input": "Enter",
+      "does": "After a run: chosen button, or start over"
+    },
+    {
+      "input": "Sound",
+      "does": "Thruster puffs, off at first"
+    }
+  ],
+  "simulates": "Touchscreen pads are pointer buttons. On a gamepad the D-pad is pitch and yaw, the shoulders are roll and X swaps pulse size. Thruster pulses are discrete velocity changes with no damping: moves 0.02 or 0.10 m/s, turns 0.1 or 0.5 degrees per second.",
+  "portingNotes": "Physics is a few lines: constant rates, integrated at a fixed step. Use SceneKit, RealityKit or three.js for the view and native buttons for pads. Fire on press, not release. Add haptic ticks per pulse, stronger for large.",
+  "tasks": [
+    "Bring roll, pitch and yaw errors under 0.2 and hold them there",
+    "Dock successfully from 40 m",
+    "Without using the assist, stop a drift you caused on purpose",
+    "Recover from a large pulse fired by mistake near the station"
+  ],
+  "related": [
+    "azimuth-thrust-setpoint",
+    "swath-lightbar-steering",
+    "planisphere-star-wheel"
+  ],
+  "created": "2026-12-28"
+}

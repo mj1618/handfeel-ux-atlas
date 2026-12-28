@@ -1,0 +1,137 @@
+{
+  "id": "transit-reach-meetup-map",
+  "name": "Transit Reach and Meet-up Map",
+  "origin": "sourced",
+  "summary": "Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people.",
+  "description": "A travel-time map. Wherever the pin stands, the parts of the city you can reach on foot and by public transport light up and the rest stays dim. Move the slider and islands of light open around distant stops. A list of places re-sorts as you go, with a cut line at the chosen minutes. Add a second person and switch to Overlap to see only what both can reach, fairest split first.",
+  "formFactors": [
+    "desktop",
+    "tablet"
+  ],
+  "category": "maps-location",
+  "domains": [
+    "travel",
+    "social"
+  ],
+  "styles": [
+    "swiss",
+    "dense-pro"
+  ],
+  "interactions": [
+    "drag",
+    "tap",
+    "keyboard",
+    "hover"
+  ],
+  "aka": [
+    "isochrone map",
+    "travel time map",
+    "reachability map",
+    "commute map",
+    "how far can I go",
+    "meet in the middle map"
+  ],
+  "tags": [
+    "live-compute",
+    "what-if",
+    "spatial-query",
+    "transit",
+    "overlap"
+  ],
+  "sources": [
+    {
+      "title": "mapnificient travel time map",
+      "url": "https://www.designboom.com/technology/mapnificient-travel-time-map/",
+      "product": "Mapnificent",
+      "publisher": "designboom",
+      "howUsed": "Start by address or by dropping a pointer, then set a slider from one minute to three hours; the area estimated from transit timetables appears as a lit bubble. Bicycle access and the longest acceptable walk to a stop are settings.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Mapnificient: Be There in 15 Minutes",
+      "url": "https://dc.urbanturf.com/articles/blog/mapnificient_be_there_in_15_minutes/2653",
+      "product": "Mapnificent",
+      "publisher": "UrbanTurf",
+      "howUsed": "A property site uses it to judge neighbourhoods by reach, and singles out the meet-up mode: plot two locations, choose the intersection, and only the area both can reach stays highlighted.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How far can I travel in 15 minutes or 1 hour? This map shows you",
+      "url": "https://traveltime.com/blog/how-far-can-i-travel-in-15-minutes-or-1-hour",
+      "product": "TravelTime",
+      "publisher": "TravelTime",
+      "howUsed": "The pin can be dragged to reshape the area, a second shape can be layered for another person, and an intersection filter leaves only places inside both.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Runs on an invented city with average waits instead of real timetables. Walking follows a distance field that crosses the river only at two bridges, but ignores individual streets. Adds the route behind any point, the sorted list with its cut line, and a fairness order for meeting up, which are ours. There is no address search and no bicycle setting, and the map does not pan or zoom.",
+  "whenToUse": [
+    "The question is 'where could I go' rather than 'how do I get to X'",
+    "Choosing a home, office or meeting place by time instead of distance",
+    "Showing how unevenly a network serves a city"
+  ],
+  "whenNotToUse": [
+    "A single known destination: use a route planner",
+    "Decisions that need live disruption or exact timetable accuracy",
+    "Screens too small to see the shape and its gaps"
+  ],
+  "controls": [
+    {
+      "input": "Drag a pin",
+      "does": "Recomputes the reach live. Dropped in water, the pin slides to the nearest bank"
+    },
+    {
+      "input": "Press anywhere on the map",
+      "does": "The selected pin flies there; keep dragging to sweep"
+    },
+    {
+      "input": "Minutes slider",
+      "does": "5 to 60 minutes. Ticks above it mark when each place lights up"
+    },
+    {
+      "input": "Set N min",
+      "does": "Jumps to the minute when the next place lights up"
+    },
+    {
+      "input": "Hover a point, or pick a place on the map or in the list",
+      "does": "Shows the journey time and the lines used"
+    },
+    {
+      "input": "Add Amara / Each reach / Overlap",
+      "does": "Compares two starts, or shows only the shared reach"
+    },
+    {
+      "input": "Longest walk 5 / 10 / 15 / 20",
+      "does": "Limits every single walk"
+    },
+    {
+      "input": "Tab to a pin, then arrow keys",
+      "does": "Nudges it; Shift for bigger steps; it hops over the river"
+    },
+    {
+      "input": "[ and ]",
+      "does": "A minute less or more"
+    },
+    {
+      "input": "Undo move, Ctrl/Cmd+Z",
+      "does": "Takes back pin moves. Escape cancels a drag or closes a route"
+    }
+  ],
+  "portingNotes": "Compute walking time from every station once, station arrival times once per pin move with Dijkstra, and on each slider change only take the best remaining minutes per grid cell and draw its contour. Real data: GTFS plus a router such as RAPTOR. MapLibre custom layer on web, MKOverlayRenderer on iOS, canvas overlay on Android.",
+  "tasks": [
+    "Find how many minutes you need before the airport lights up from the starting pin",
+    "Move the pin so that the harbour steps are reachable within 20 minutes",
+    "Add Amara, switch to the overlap and find the cafe with the fairest split at 35 minutes",
+    "Work out which lines get you to a lit island far from the pin"
+  ],
+  "related": [
+    "crosshair-forecast-map",
+    "wander-ring-ticket",
+    "green-flag-yardage-drag"
+  ],
+  "created": "2026-12-28",
+  "a11y": "Pins are focusable buttons moved with arrow keys, the minutes are a native range input, and every place is a button in a list that reads its times (up and down arrows move through it), so nothing depends on seeing the map. The result is announced 400 ms after the last change. The two people differ in pin shape, letter and outline style as well as colour. With reduced motion the reach changes at once, without glides or rings. Known gaps: transit lines on the map are told apart by colour, with names in the legend and route card; the shape of the reachable area has no text form beyond the list; list order is frozen for screen readers while focus is inside it; place markers on the map are pointer only because the list repeats them."
+}

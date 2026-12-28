@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooftop Commons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .paf {
+    display: grid; grid-template: 52px 164px minmax(0, 1fr) / minmax(0, 1fr) 240px;
+    height: 100vh; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.35;
+  }
+  .paf [hidden] { display: none !important; }
+  .paf button { cursor: pointer; touch-action: manipulation; }
+
+  .paf-bar { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 16px; border-bottom: 2px solid var(--border); background: var(--surface); }
+  .paf-bar h1 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .paf-bar p { flex: 1; min-width: 0; margin: 0 0 0 8px; color: var(--text-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .paf-tool {
+    display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .paf-tool kbd { min-width: 18px; padding: 1px 4px; border: 1px solid var(--border); border-bottom-width: 3px; background: var(--surface); color: var(--text-muted); font: 600 11px/14px var(--font-mono); text-align: center; }
+  .paf-tool:hover kbd { border-color: var(--text-muted); color: var(--text); }
+  .paf-tool:active kbd, .paf-tool.is-down kbd { border-bottom-width: 1px; transform: translateY(2px); }
+  .paf-tool[aria-pressed=true] kbd { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .paf-tool[aria-pressed=true] { box-shadow: inset 0 -4px 0 -1px var(--accent); }
+
+  /* Who you can hear. Pictures fade with distance, names never do. */
+  .paf-strip { position: relative; overflow: hidden; background: var(--surface-2); border-bottom: 2px solid var(--border); }
+  .paf-tile { position: absolute; left: 12px; top: 12px; width: 148px; will-change: transform; transition: transform 420ms var(--ease-out); }
+  .paf-pic { position: relative; width: 148px; height: 112px; transform-origin: 50% 100%; }
+  .paf-pic canvas { display: block; width: 148px; height: 112px; image-rendering: pixelated; }
+  .paf-pic::after { content: ""; position: absolute; inset: 0; border: 4px solid transparent; }
+  .paf-tile.is-talking .paf-pic::after { border-color: var(--accent); }
+  .paf-tile p { display: flex; justify-content: space-between; gap: 6px; margin: 5px 4px 0 0; font-size: 13px; line-height: 18px; white-space: nowrap; }
+  .paf-tile p span { color: var(--text-muted); }
+  .paf-alone { position: absolute; left: 184px; top: 58px; margin: 0; color: var(--text-muted); }
+
+  .paf-floor { position: relative; overflow: hidden; background: var(--bg); touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .paf-floor:focus-visible { outline-offset: -4px; }
+  .paf-world { position: absolute; left: 0; top: 0; width: 960px; height: 544px; will-change: transform; }
+  .paf-world > canvas { position: absolute; inset: 0; width: 960px; height: 544px; image-rendering: pixelated; }
+  .paf-tag { position: absolute; left: 0; top: 0; padding: 0 5px; background: var(--surface); color: var(--text); font-size: 12px; line-height: 17px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+  .paf-tag.is-you { background: var(--accent); color: var(--on-accent); }
+
+  .paf-say {
+    position: absolute; left: 0; top: 0; width: max-content; max-width: 232px; padding: 6px 10px 7px; pointer-events: none;
+    background: var(--surface); color: var(--text); box-shadow: 0 0 0 2px var(--text); font-size: 14px; line-height: 19px;
+  }
+  .paf-say::after { content: ""; position: absolute; left: var(--tail, 50%); top: 100%; width: 6px; height: 6px; margin-left: -3px; background: var(--surface); box-shadow: -2px 0 var(--text), 2px 0 var(--text), 0 2px var(--text); }
+  .paf-say.is-under::after { top: -6px; box-shadow: -2px 0 var(--text), 2px 0 var(--text), 0 -2px var(--text); }
+  .paf-say b { display: block; font-size: 12px; line-height: 15px; color: var(--text-muted); }
+  /* A word you cannot make out keeps its place as a row of dots, so it can sharpen without the line jumping. */
+  .paf-w { background: radial-gradient(circle, var(--text-muted) 1.2px, transparent 1.6px) 0 60% / 6px 6px repeat-x; }
+  .paf-w > span { opacity: 0; filter: blur(4px); transition: opacity 200ms, filter 200ms; }
+  .paf-w.is-clear { background: none; }
+  .paf-w.is-clear > span { opacity: 1; filter: none; }
+
+  .paf-sign { position: absolute; left: 0; top: 0; padding: 3px 10px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+  .paf-knock { position: absolute; left: 0; top: 0; height: 44px; padding: 0 14px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, var(--text)); }
+  .paf-knock:active { box-shadow: none; margin-top: 4px; }
+
+  .paf-side { grid-area: 1 / 2 / 4 / 3; display: flex; flex-direction: column; min-height: 0; border-left: 2px solid var(--border); background: var(--surface); }
+  .paf-side h2 { flex: none; display: flex; justify-content: space-between; margin: 0; padding: 0 14px; height: 40px; align-items: center; font-size: 13px; font-weight: 700; }
+  .paf-side h2 span { font-weight: 400; color: var(--text-muted); }
+  .paf-people { flex: none; margin: 0; padding: 0; list-style: none; }
+  .paf-people button { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 0 8px; width: 100%; height: 44px; padding: 0 14px 0 10px; border: 0; background: none; color: var(--text); text-align: left; font-size: 14px; line-height: 17px; }
+  .paf-people button:hover { background: var(--surface-2); }
+  .paf-people button:focus-visible { outline-offset: -3px; }
+  .paf-people canvas { width: 24px; height: 32px; image-rendering: pixelated; }
+  .paf-people b { display: block; font-weight: 600; }
+  .paf-people small { display: block; font-size: 12px; color: var(--text-muted); }
+  .paf-bars { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .paf-bars i { width: 4px; background: var(--border); }
+  .paf-bars i:nth-child(1) { height: 5px; } .paf-bars i:nth-child(2) { height: 10px; } .paf-bars i:nth-child(3) { height: 15px; }
+  .paf-bars i.is-on { background: var(--accent); }
+  .paf-go { display: none; font-size: 12px; font-weight: 700; color: var(--accent); }
+  .paf-people button:is(:hover, :focus-visible) .paf-go { display: block; }
+  .paf-people button:is(:hover, :focus-visible) .paf-bars { display: none; }
+  .paf-heard { flex: 1; min-height: 0; margin: 0; padding: 0 14px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-size: 13px; line-height: 17px; -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
+  .paf-heard p { margin: 0; }
+  .paf-heard p b { font-weight: 600; } .paf-heard p { color: var(--text-muted); } .paf-heard p:last-child { color: var(--text); }
+  .paf-side h2.paf-h { border-top: 2px solid var(--border); }
+
+  @media (max-width: 1060px) { .paf-bar p { display: none; } }
+  @media (max-width: 760px) { .paf { grid-template-columns: minmax(0, 1fr); } .paf-side { display: none; } .paf-tool span { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .paf *, .paf *::after { transition: none !important; } }
+</style>
+
+<main class="paf">
+  <header class="paf-bar">
+    <h1>Rooftop Commons</h1><p>Low Fell Skywatchers, after hours</p>
+    <button class="paf-tool" type="button" id="paf-wave"><kbd>Space</kbd><span>Wave</span></button>
+    <button class="paf-tool" type="button" id="paf-quiet" aria-pressed="false"><kbd>Q</kbd><span>Quiet</span></button>
+    <button class="paf-tool" type="button" id="paf-ghost" aria-pressed="false"><kbd>G</kbd><span>Ghost</span></button>
+    <button class="paf-tool" type="button" id="paf-sound" aria-pressed="false"><kbd>M</kbd><span>Murmur</span></button>
+  </header>
+
+  <section class="paf-strip" id="paf-strip" aria-label="In earshot"><p class="paf-alone" id="paf-alone" hidden>Nobody in earshot. Wind, mostly.</p></section>
+
+  <div class="paf-floor" id="paf-floor" tabindex="0" role="application" aria-label="Rooftop floor. Arrow keys walk. The people list next to it does the same without steering.">
+    <div class="paf-world" id="paf-world">
+      <canvas id="paf-map" width="480" height="272" aria-hidden="true"></canvas>
+      <div id="paf-tags" aria-hidden="true"></div>
+      <div class="paf-sign" id="paf-sign" hidden></div>
+      <button class="paf-knock" id="paf-knock" type="button" hidden>Knock</button>
+    </div>
+  </div>
+
+  <aside class="paf-side">
+    <h2>On the roof <span id="paf-count"></span></h2>
+    <ul class="paf-people" id="paf-people"></ul>
+    <h2 class="paf-h">What you caught</h2>
+    <div class="paf-heard" id="paf-heard" role="log" aria-label="Captions of what you heard"></div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('paf-' + id);
+  const W = 30, H = 17, T = 16, SCALE = 2, PX = T * SCALE; // art pixels per tile, then doubled on screen
+  const STEP_MS = 140, FULL = 2, EDGE = 5, DROP = 5.5;     // hearing in tiles: full strength, first heard, let go
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+  /* ---- the roof ----  # edge  o big telescope  t small telescope  c laptop table  u urn table
+                         h hedge  G dome glass  D dome door  O dome telescope  k low table  l lamp post */
+  const MAP = [
+    '##############################',
+    '#....................GGGGGGGG#',
+    '#....................G.....OG#',
+    '#..oo.......t..t..t..G.....OG#',
+    '#..oo................G......G#',
+    '#....................G......G#',
+    '#....................GGDGGGGG#',
+    '#.....cc..........l..........#',
+    '#............................#',
+    '#....................hhhhhhhh#',
+    '#h...................h.......#',
+    '#h...................h.......#',
+    '#............uu..............#',
+    '#.......................kk...#',
+    '#....................h.......#',
+    '#h......hh...........h.......#',
+    '##############################',
+  ];
+  const DOOR = { x: 23, y: 6 }, LAMP = { x: 18, y: 8 }, SEATS = [[23, 11], [24, 11], [25, 11], [26, 11]];
+  const zone = (x, y) => x >= 22 && x <= 28 && y >= 10 && y <= 15 ? 'sofa' : x >= 22 && x <= 27 && y >= 2 && y <= 5 ? 'dome' : '';
+
+  /* ---- the people ---- */
+  const S = ['#f3cfb3', '#d9a47a', '#a66f47', '#6f4630', '#e8b894'], K = { ink: '#2a2320', brown: '#6b4226', red: '#a8482a', grey: '#a9a7a3', fair: '#d7ae5c' };
+  const talks = [
+    { place: 'Laptop table', hello: 'Oh good, a witness. Come and look at this.', lines: [
+      [1, 'Right, this is my comet photo. Forty minutes of tracking.'], [0, 'Tobiah. That comet has a tail going the wrong way.'],
+      [1, 'It is a very independent comet.'], [2, 'Zoom in. The comet has a little light at each end.'], [1, 'Twin nuclei. Rare, I am told.'],
+      [0, 'It also says Fell Air down the side.'], [2, 'You tracked the ten-fifteen flight for forty minutes.'], [1, 'And you have to admit the tracking is superb.'],
+      [0, 'The real comet is two fists to the left, behind your thumb.'], [2, 'Keep it. We can hang it next to the streetlight nebula.'],
+      [1, 'Clear again on Thursday. Comet or bust.'], [0, 'Photograph the bus. It holds still.']] },
+    { place: 'Small telescopes', hello: 'Careful where you step, we are hunting a lens cap.', lines: [
+      [0, 'It was in my left pocket. I always use my left pocket.'], [1, 'You said that about the thermos.'], [0, 'Seventy millimetres, black, completely round.'],
+      [1, 'So the one thing nobody can find on a dark roof.'], [0, 'I put tape on the lens cap so I would see it. Black tape.'], [1, 'Colm. Is it on the telescope?'],
+      [0, 'Of course it is not on the tele... give me a second.'], [1, 'You have been admiring a lens cap for twenty minutes.'], [0, 'I did think the sky was unusually calm.'], [1, 'This is going in the newsletter.']] },
+    { place: 'Tea urn', hello: 'Cup? Fair warning, it is older than the stars.', lines: [
+      [0, 'Milk first stops the cup from cracking.'], [1, 'That was true of cups in 1780.'], [0, 'And are we better people now, Idris?'], [1, 'We have better cups.'],
+      [0, 'That urn has been stewing since half past seven.'], [1, 'Then it is not tea any more, it is wood stain.'], [0, 'Put a slice of lemon in it.'],
+      [1, 'Lemon and milk? Hester, that is cheese.'], [0, 'Let us vote. All in favour of milk first?'], [1, 'You cannot count the urn as a member.']] },
+    { place: 'Sofa corner', zone: 'sofa', hello: 'Hey. This corner stays in this corner, all right?', lines: [
+      [0, 'I have not told the others. They offered me the job up north.'], [1, 'The observatory? Ruta, that is the one you wanted.'], [0, 'It starts in February. When it is dark all day.'],
+      [1, 'You run an astronomy club. Dark is the good part.'], [0, 'Who does the newsletter if I go?'], [1, 'Someone worse. We will survive it.'],
+      [0, 'You could come up in March and see the lights.'], [1, 'I am already looking at trains.'], [0, 'I have to answer them by Friday.'], [1, 'Then you have until Friday to stop grinning about it.']] },
+    { place: 'Dome', zone: 'dome', hello: 'In, in, quick. Mind the dark.', lines: [
+      [0, 'Two hundred and ten seconds. Two hundred and eleven.'], [0, 'Do not lean on the rail, it wobbles the whole galaxy.'], [0, 'That smudge there is older than soup.'],
+      [0, 'Somebody opened the door at second ninety. I am not naming Colm.'], [0, 'Red torch only, please. White light costs me ten minutes.'], [0, 'One more frame, then I will try some of that terrible tea.']] },
+  ];
+  const person = (name, talk, x, y, dir, look, pitch) => ({ name, talk, x, y, hx: x, hy: y, px: x, py: y, dir, home: dir, look, pitch, vol: 0, on: false, wave: 0, mouth: 0, rank: -1 });
+  const guests = [
+    person('Maren', 0, 5, 7, 'right', { skin: S[0], hair: K.red, top: 'c3', long: 1 }, 210), person('Tobiah', 0, 8, 7, 'left', { skin: S[2], hair: K.ink, top: 'c4', beard: 1 }, 115), person('Ines', 0, 7, 6, 'down', { skin: S[1], hair: K.ink, top: 'c1', glasses: 1, long: 1 }, 190),
+    person('Colm', 1, 14, 5, 'right', { skin: S[4], hair: K.grey, top: 'c6', hat: 'c4' }, 105), person('Pru', 1, 16, 5, 'left', { skin: S[3], hair: K.ink, top: 'c5', glasses: 1 }, 225),
+    person('Hester', 2, 12, 12, 'right', { skin: S[0], hair: K.grey, top: 'c2', long: 1 }, 180), person('Idris', 2, 15, 12, 'left', { skin: S[3], hair: K.ink, top: 'c6', beard: 1 }, 100),
+    person('Ruta', 3, 24, 11, 'right', { skin: S[1], hair: K.brown, top: 'c4', long: 1 }, 205), person('Joss', 3, 26, 11, 'left', { skin: S[4], hair: K.fair, top: 'c3' }, 130),
+    person('Ferelith', 4, 25, 4, 'up', { skin: S[2], hair: K.ink, top: 'c1', hat: 'c5' }, 195),
+  ];
+  talks.forEach((t, i) => { t.who = guests.filter((g) => g.talk === i); t.at = (i * 5) % t.lines.length; t.left = 200 + i * 650; t.greeted = false; t.awayFor = 0; t.now = null; });
+  const me = { name: 'You', you: true, x: 9, y: 10, px: 9, py: 10, dir: 'up', look: { skin: S[4], hair: K.brown, top: 'accent', hat: 'accent-2' }, wave: 0, mouth: 0, walk: 0 };
+
+  /* ---- colour ---- */
+  let C = {};
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(v * t + y[i] * (1 - t)).toString(16).padStart(2, '0')).join(''); };
+  const light = (h) => { const [r, g, b] = rgb(h); return r * 0.3 + g * 0.6 + b * 0.1; };
+  function readTheme() {
+    const css = getComputedStyle(document.documentElement);
+    const full = (v) => (v = v.trim(), v.length === 4 ? '#' + [...v.slice(1)].map((c) => c + c).join('') : v.slice(0, 7));
+    for (const k of ['bg', 'surface', 'surface-2', 'text', 'text-muted', 'border', 'accent', 'accent-2', 'good', 'bad', 'info', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6']) C[k] = full(css.getPropertyValue('--' + k));
+    const dark = light(C.text) < light(C.bg) ? C.text : C.bg, pale = dark === C.text ? C.surface : C.text;
+    C.dark = mix(dark, '#000000', 0.55); C.pale = pale;
+    C.floor = mix(C['surface-2'], C.bg, 0.55); C.floor2 = mix(C['surface-2'], C.bg, 0.75); C.seam = mix(C.border, C.floor, 0.6);
+    C.wall = mix(C['text-muted'], C['surface-2'], 0.35); C.wallTop = mix(C['text-muted'], C['surface-2'], 0.6);
+    C.wood = mix(C.c4, C.dark, 0.55); C.leaf = mix(C.good, C.dark, 0.7); C.leaf2 = mix(C.good, C.pale, 0.8);
+  }
+
+  /* ---- pixel drawing ---- */
+  const map = $('map').getContext('2d');
+  const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
+  const box = (g, col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  let base; // everything that never moves
+
+  function drawBase() {
+    base = sheet(W * T, H * T);
+    const g = base;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const X = x * T, Y = y * T, z = zone(x, y);
+      let a = C.floor, b = C.floor2;
+      if (z === 'sofa') { a = mix(C.c5, C.floor, 0.3); b = mix(C.c5, C.floor, 0.22); }
+      if (z === 'dome') { a = mix(C.bad, mix(C.dark, C.floor, 0.45), 0.16); b = mix(C.bad, mix(C.dark, C.floor, 0.52), 0.16); }
+      if (z === 'sofa') box(g, (x + y) % 2 ? a : b, X, Y, T, T);
+      else { // deck planks, staggered
+        box(g, a, X, Y, T, T); box(g, b, X, Y + 8, T, 8);
+        box(g, z ? a : C.seam, X, Y + 7, T, 1); box(g, z ? b : C.seam, X, Y + 15, T, 1);
+        if ((x + y * 3) % 4 === 0) box(g, C.seam, X + 5, Y, 1, 7);
+        if ((x + y * 5) % 4 === 2) box(g, C.seam, X + 11, Y + 8, 1, 7);
+      }
+    }
+    // sky and skyline over the parapet
+    box(g, mix(C.info, C.dark, 0.18), 0, 0, W * T, 10);
+    for (let i = 0; i < 70; i++) box(g, i % 5 ? mix(C.pale, C.dark, 0.5) : C.pale, (i * 97) % 480, (i * 31) % 9, 1, 1);
+    for (let i = 0, x = 0; x < 480; i++) { const w = 8 + (i * 7) % 13, h = 2 + (i * 5) % 6; box(g, C.dark, x, 10 - h, w, h); if (i % 3 === 0) box(g, C.c4, x + 3, 11 - h, 1, 1); x += w + (i * 3) % 6; }
+    const wall = (x, y, w, h) => { box(g, C.wall, x, y, w, h); box(g, C.wallTop, x, y, w, 3); };
+    wall(0, 10, 480, 6); wall(0, 10, 7, 262); wall(473, 10, 7, 262); wall(0, 262, 480, 10);
+    box(g, C.wall, 0, 16, 6, 250); box(g, C.wall, 474, 16, 6, 250);
+    // rug fringe, lamp spot
+    for (let y = 10; y < 16; y++) if (y === 12 || y === 13) box(g, C.c5, 22 * T, y * T, 2, T);
+    for (let r = 7; r > 0; r--) { g.globalAlpha = 0.16; g.fillStyle = C.c4; g.beginPath(); g.arc(LAMP.x * T + 8, LAMP.y * T + 9, r * 1.7, 0, 7); g.fill(); } g.globalAlpha = 1;
+    for (const [x, y] of SEATS) { box(g, mix(C.c5, C.dark, 0.75), x * T, y * T - 5, T, 9); box(g, C.c5, x * T + 1, y * T + 4, T - 2, 9); box(g, mix(C.c5, C.dark, 0.6), x * T, y * T + 13, T, 3); }
+    box(g, mix(C.c5, C.dark, 0.6), 23 * T - 4, 11 * T - 2, 5, 18); box(g, mix(C.c5, C.dark, 0.6), 27 * T - 1, 11 * T - 2, 5, 18);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const X = x * T, Y = y * T, c = MAP[y][x];
+      if (c === 'h') { box(g, C.wood, X, Y + 9, T, 7); box(g, C.leaf, X, Y - 3, T, 13); for (let i = 0; i < 9; i++) box(g, C.leaf2, X + (i * 5 + x * 3) % 15, Y - 2 + (i * 7 + x) % 10, 2, 1); }
+      if (c === 'G') { const low = y === 6 || y === 1; box(g, mix(C.info, C.floor, 0.4), X, Y, T, T); box(g, mix(C.info, C.pale, 0.3), X, Y, T, 2); if (low) box(g, mix(C.pale, C.info, 0.6), X + 3, Y + 4, 1, 8), box(g, mix(C.pale, C.info, 0.6), X + 5, Y + 4, 1, 5); box(g, C.wallTop, X, Y, x === 21 ? 2 : 1, T); box(g, C.wall, X, Y + 13, T, 3); }
+      if (c === 't') scope(g, X + 8, Y + 14, 11, x === 15 ? 1 : -1, C.c6);
+      if (c === 'l') { box(g, C.dark, X + 7, Y - 8, 2, 22); box(g, C.dark, X + 5, Y + 13, 6, 2); box(g, C.c4, X + 4, Y - 13, 8, 6); box(g, C.pale, X + 6, Y - 12, 4, 3); }
+    }
+    scope(g, 4 * T, 5 * T - 2, 26, 1, C.c2);
+    scope(g, 27 * T + 6, 4 * T - 2, 22, -1, C.pale);
+    const table = (x, y, w) => { box(g, C.wood, x * T, y * T + 3, w * T, 8); box(g, mix(C.wood, C.pale, 0.75), x * T, y * T + 2, w * T, 2); box(g, C.dark, x * T + 2, y * T + 11, 2, 4); box(g, C.dark, (x + w) * T - 4, y * T + 11, 2, 4); };
+    table(6, 7, 2); box(g, C.dark, 6 * T + 1, 7 * T - 5, 12, 9); box(g, C.info, 6 * T + 2, 7 * T - 4, 10, 6); box(g, C.pale, 6 * T + 4, 7 * T - 2, 1, 1); box(g, C.pale, 6 * T + 8, 7 * T - 1, 1, 1); box(g, C.wallTop, 6 * T, 7 * T + 4, 14, 2);
+    table(13, 12, 2); box(g, C.wallTop, 13 * T + 5, 12 * T - 9, 9, 12); box(g, C.pale, 13 * T + 6, 12 * T - 8, 2, 9); box(g, C.wood, 13 * T + 8, 12 * T - 11, 3, 2); for (const i of [2, 7, 11]) box(g, C.pale, 14 * T + i, 12 * T + 1, 3, 3);
+    table(24, 13, 2); box(g, C.c4, 25 * T - 1, 13 * T - 2, 2, 4); box(g, C.pale, 25 * T + 6, 13 * T + 2, 3, 3);
+  }
+  function scope(g, x, y, len, way, col) { // tripod and tube
+    const h = Math.round(len * 0.55);
+    for (const s of [-1, 0, 1]) for (let i = 0; i < h; i++) box(g, C.dark, x + Math.round(s * i * 0.55), y - h + i, 1, 1);
+    const thick = Math.max(3, Math.round(len / 4));
+    for (let i = 0; i < len; i++) { const X = x + way * (i - Math.round(len * 0.4)), Y = y - h - Math.round((i - len * 0.4) * 0.6); box(g, C.dark, X, Y - thick - 1, 1, thick + 2); box(g, i > len - 4 ? C.dark : col, X, Y - thick, 1, thick); box(g, mix(col, C.pale, 0.6), X, Y - thick, 1, 1); }
+  }
+
+  let sprites = new Map();
+  function sprite(p, frame, talk, arm) {
+    const key = [p.name, p.dir, frame, talk, arm].join();
+    if (sprites.has(key)) return sprites.get(key);
+    const s = sheet(18, 24), L = p.look, top = C[L.top], shade = mix(top, C.dark, 0.7), leg = mix(C.dark, C['text-muted'], 0.75), eye = '#1c1613';
+    const b = (c, x, y, w, h) => box(s, c, x + 3, y + 4, w, h), d = p.dir, side = d === 'left' ? -1 : 1;
+    b(leg, 3, 14, 2, frame === 1 ? 2 : 4); b(leg, 7, 14, 2, frame === 2 ? 2 : 4);
+    b(top, 2, 9, 8, 6); b(shade, 2, 13, 8, 2); b(shade, 1, 9, 1, 4); if (!arm) b(shade, 10, 9, 1, 4); else { b(shade, 10, 5 - arm, 1, 5 + arm); b(L.skin, 10, 3 - arm, 2, 2); }
+    b(L.skin, 2, 2, 8, 7);
+    if (d === 'up') b(L.hair, 1, 1, 10, L.long ? 9 : 6);
+    else {
+      b(L.hair, 1, 0, 10, 3); b(L.hair, 1, 2, 1, L.long ? 8 : 3); b(L.hair, 10, 2, 1, L.long ? 8 : 3);
+      if (d !== 'down') b(L.hair, side < 0 ? 8 : 2, 2, 2, L.long ? 7 : 4);
+      const ex = d === 'down' ? [4, 7] : side < 0 ? [2, 5] : [6, 9];
+      for (const x of ex) { if (L.glasses) b(C.pale, x - (x > 8 ? 1 : 0), 4, 2, 3); b(eye, x, 5, 1, 2); }
+      if (L.beard) b(L.hair, 2, 7, 8, 3);
+      b(talk ? '#7d2f2a' : mix(L.skin, eye, 0.6), d === 'down' ? 5 : side < 0 ? 3 : 7, 7, 2, talk ? 2 : 1);
+    }
+    if (L.hat) { b(C[L.hat], 1, -1, 10, 4); b(mix(C[L.hat], C.pale, 0.6), 1, 2, 10, 1); b(mix(C[L.hat], C.pale, 0.6), 5, -3, 2, 2); }
+    const o = sheet(18, 24), sil = sheet(18, 24); // one dark pixel all round, or people melt into the planks
+    sil.drawImage(s.canvas, 0, 0); sil.globalCompositeOperation = 'source-in'; box(sil, C.dark, 0, 0, 18, 24);
+    for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) o.drawImage(sil.canvas, x, y);
+    o.drawImage(s.canvas, 0, 0);
+    sprites.set(key, o.canvas);
+    return o.canvas;
+  }
+
+  function face(ctx, p, talk, blink) { // the "video": 37 x 28 art pixels
+    const L = p.look, top = C[L.top], b = (c, x, y, w, h) => box(ctx, c, x, y, w, h), eye = '#1c1613', sh = mix(L.skin, '#5a2a18', 0.8);
+    b(mix(top, C['surface-2'], 0.28), 0, 0, 37, 28); b(mix(top, C['surface-2'], 0.4), 0, 19, 37, 9);
+    for (const x of [4, 13, 22, 31]) b(C.c4, x, 2 + (x % 3), 1, 1);
+    if (L.long) b(L.hair, 9, 8, 19, 16);
+    b(top, 6, 22, 25, 6); b(mix(top, C.dark, 0.75), 6, 26, 25, 2); b(sh, 15, 19, 7, 4);
+    b(L.skin, 11, 6, 15, 14); b(L.hair, 10, 4, 17, 4); b(L.hair, 10, 6, 2, 7); b(L.hair, 25, 6, 2, 7);
+    if (L.beard) b(L.hair, 11, 15, 15, 6);
+    for (const x of [14, 21]) { if (L.glasses) { b(C.dark, x - 1, 10, 4, 4); b(C.pale, x, 11, 2, 2); } b(blink ? sh : eye, x, blink ? 12 : 11, 2, blink ? 1 : 2); }
+    b(sh, 18, 13, 1, 2);
+    b(talk ? '#7d2f2a' : sh, 16, 17, 5, talk || 1); if (talk > 1) b('#f4ece4', 16, 17, 5, 1);
+    if (L.hat) { b(C[L.hat], 10, 1, 17, 6); b(mix(C[L.hat], C.pale, 0.6), 10, 6, 17, 2); b(mix(C[L.hat], C.pale, 0.6), 17, 0, 3, 2); }
+  }
+
+  /* ---- DOM for people ---- */
+  const el = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; parent?.append(n); return n; };
+  for (const p of [...guests, me]) {
+    p.tag = el('div', 'paf-tag' + (p.you ? ' is-you' : ''), $('tags')); p.tag.textContent = p.name;
+    p.tile = el('div', 'paf-tile'); p.tile.hidden = !p.you;
+    p.pic = el('div', 'paf-pic', p.tile); const c = el('canvas', '', p.pic); c.width = 37; c.height = 28; c.setAttribute('aria-hidden', 'true'); p.cam = c.getContext('2d');
+    p.cap = el('p', '', p.tile); p.cap.append(p.name + ' '); p.note = el('span', '', p.cap);
+    $('strip').append(p.tile);
+  }
+  for (const g of guests) {
+    const li = el('li', '', $('people')); g.btn = el('button', '', li); g.btn.type = 'button';
+    const c = el('canvas', '', g.btn); c.width = 12; c.height = 16; g.icon = c.getContext('2d');
+    const t = el('span', '', g.btn); el('b', '', t).textContent = g.name; g.where = el('small', '', t);
+    const bars = el('span', 'paf-bars', g.btn); g.bars = [0, 1, 2].map(() => el('i', '', bars)); el('span', 'paf-go', g.btn).textContent = 'Walk to';
+    g.btn.addEventListener('click', () => walkToPerson(g));
+  }
+  for (const t of talks) { t.say = el('div', 'paf-say', $('world')); t.say.hidden = true; t.say.setAttribute('aria-hidden', 'true'); }
+  const doorSay = el('div', 'paf-say', $('world')); doorSay.hidden = true;
+
+  /* ---- time that stops with the page ---- */
+  let clock = 0, later = [];
+  const after = (ms, fn) => later.push({ at: clock + ms, fn });
+
+  /* ---- walking ---- */
+  const DIR = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  let ghost = false, quiet = false, doorOpen = false, knocked = false;
+  const guestAt = (x, y) => guests.find((g) => g.x === x && g.y === y);
+  const solid = (x, y) => { const c = MAP[y]?.[x]; return !c || (c === 'D' ? !(doorOpen || zone(me.x, me.y) === 'dome') : c !== '.'); };
+  const blocked = (x, y) => solid(x, y) || (!ghost && !!guestAt(x, y));
+
+  function route(goal) { // breadth first; when the goal cannot be reached, as near as possible
+    const key = (x, y) => y * W + x, from = new Map([[key(me.x, me.y), null]]), queue = [[me.x, me.y]];
+    let best = null, bestD = 1e9;
+    for (const [x, y] of queue) {
+      const d = goal(x, y); // 0 is there
+      if (d < bestD && !guestAt(x, y)) { bestD = d; best = [x, y]; if (!d) break; }
+      for (const [dx, dy] of Object.values(DIR)) { const k = key(x + dx, y + dy); if (!from.has(k) && !blocked(x + dx, y + dy)) { from.set(k, [x, y]); queue.push([x + dx, y + dy]); } }
+    }
+    const path = [];
+    for (let at = best; at && from.get(key(...at)); at = from.get(key(...at))) path.unshift(at);
+    return { path, exact: bestD === 0 };
+  }
+  let path = [], pending = null, held = [], buffer = null, t = 0, step = null, pushing = 0, bump = null, ringT = 0, lastMark = null;
+  function walkTo(x, y) { pending = null; const r = route((a, b) => Math.hypot(a - x, b - y)); path = r.path; if (MAP[y]?.[x] === 'D' && !r.exact) pending = { door: true }; if (!path.length && pending) arrived(); }
+  function walkToPerson(g) {
+    pending = { guest: g };
+    const beside = route((a, b) => { const d = Math.abs(a - g.x) + Math.abs(b - g.y), odd = zone(a, b) !== zone(g.x, g.y); return d === 1 && !odd ? 0 : d + (odd ? 3 : 0); });
+    if (!beside.exact && talks[g.talk].zone === 'dome') path = route((a, b) => Math.hypot(a - DOOR.x, b - DOOR.y - 1)).path; else path = beside.path;
+    if (!path.length) arrived();
+  }
+  function tryStep(d, now) {
+    const [dx, dy] = DIR[d], x = me.x + dx, y = me.y + dy;
+    me.dir = d;
+    if (!blocked(x, y)) { step = { fx: me.x, fy: me.y, x, y }; t = 0; pushing = 0; me.x = x; me.y = y; me.walk++; return true; }
+    if (!bump) { bump = { dx, dy, t: 0 }; }
+    const g = guestAt(x, y); // lean on somebody for a second and they make room
+    if (g && !solid(x, y)) { pushing += now; if (pushing > 800) { pushing = 0; makeRoom(g); } } else pushing = 0;
+    return false;
+  }
+  function makeRoom(g) {
+    const spot = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([a, b]) => [g.x + a, g.y + b]).find(([a, b]) => !solid(a, b) && !guestAt(a, b) && !(a === me.x && b === me.y) && zone(a, b) === zone(g.x, g.y));
+    if (spot) { [g.x, g.y] = spot; g.moved = true; }
+  }
+  function arrived() { // came to rest
+    ringT = 1700;
+    const g = pending?.guest, atDoor = me.x === DOOR.x && me.y === DOOR.y + 1;
+    if (pending && atDoor && !doorOpen && (pending.door || talks[g?.talk]?.zone === 'dome')) { me.dir = 'up'; knock(); return; }
+    if (g && Math.abs(g.x - me.x) + Math.abs(g.y - me.y) === 1) me.dir = Object.keys(DIR).find((d) => DIR[d][0] === g.x - me.x && DIR[d][1] === g.y - me.y);
+    pending = null;
+    refresh();
+  }
+  function knock() {
+    if (knocked || doorOpen) return;
+    knocked = true; $('knock').hidden = true; doorSay.hidden = false;
+    doorSay.innerHTML = '<b>Ferelith, through the glass</b>Two seconds, shutter is open...';
+    hf.announce('You knock. Ferelith: two seconds, shutter is open.');
+    click(180); after(140, () => click(180));
+    after(2300, () => {
+      doorOpen = true; doorSay.innerHTML = '<b>Ferelith</b>Right. In you come.'; hf.announce('The dome door is open.');
+      after(1600, () => { doorSay.hidden = true; });
+      if (pending?.guest) walkToPerson(pending.guest); else if (pending?.door) { pending = null; path = [[DOOR.x, DOOR.y], [DOOR.x, DOOR.y - 1]]; }
+    });
+  }
+
+  /* ---- hearing ---- */
+  const dist = (g) => Math.hypot(g.px - me.px, g.py - me.py);
+  function loudness(g) {
+    const a = zone(me.x, me.y), b = zone(g.x, g.y);
+    if (a || b) return a === b ? 1 : 0;      // a private area goes by membership, not distance
+    if (quiet) return dist(g) < 1.5 ? 1 : 0;
+    return smooth((EDGE - dist(g)) / (EDGE - FULL));
+  }
+  const onLamp = () => me.x === LAMP.x && me.y === LAMP.y;
+  const audience = () => onLamp() ? guests : guests.filter((g) => g.on);
+
+  function connect() { // who is on the line. Joins at 5 tiles, lets go at 5.5, so an edge never flickers
+    let changed = false;
+    for (const g of guests) {
+      const l = loudness(g), open = !quiet && !zone(me.x, me.y) && !zone(g.x, g.y);
+      const on = l > 0.001 || (g.on && open && dist(g) <= DROP);
+      if (on !== g.on) { g.on = on; changed = true; if (on) g.tile.hidden = false; }
+    }
+    if (changed) { refresh(); saySoon(); }
+  }
+  let told = '', sayAt = 0;
+  const saySoon = () => { sayAt = clock + 700; };
+  const names = (l) => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
+  function sayWho() {
+    const z = zone(me.x, me.y), who = guests.filter((g) => g.on).map((g) => g.name), key = z + who;
+    if (key === told) return; told = key;
+    if (!hf.preview) hf.announce((z ? 'Private. ' : '') + (who.length ? `In earshot: ${names(who)}.` : 'Nobody in earshot.'));
+  }
+
+  function refresh() { // text that only changes when somebody has moved
+    const z = zone(me.x, me.y), n = audience().length;
+    me.note.textContent = onLamp() ? 'heard by all' : n ? `heard by ${n}` : 'heard by nobody';
+    $('alone').hidden = guests.some((g) => g.on);
+    $('count').textContent = `${guests.length} and you`;
+    for (const g of guests) {
+      const place = talks[g.talk].place, d = Math.max(1, Math.round(dist(g))), shut = talks[g.talk].zone && !g.on;
+      const how = z && g.on ? 'with you' : shut ? 'private' : `${d} tile${d > 1 ? 's' : ''}`;
+      g.where.textContent = `${place}, ${how}`;
+      g.btn.setAttribute('aria-label', `Walk to ${g.name}. ${place}, ${how}, ${g.on ? 'in earshot' : 'out of earshot'}`);
+    }
+    const sign = $('sign'), lamp = onLamp();
+    sign.hidden = !z && !lamp && !(quiet);
+    sign.textContent = z ? `Private: ${guests.filter((g) => g.on).length + 1} here` : lamp ? 'On the lamp: the whole roof hears you' : 'Quiet: only the next tile';
+    if (z) at(sign, z === 'sofa' ? 25.4 : 25, z === 'sofa' ? 15.05 : 5.1); 
+    else if (lamp) at(sign, 18.5, 9.6);
+    const byDoor = !doorOpen && !knocked && !z && Math.abs(me.x - DOOR.x) <= 1 && me.y === DOOR.y + 1;
+    $('knock').hidden = !byDoor; at($('knock'), DOOR.x + 2.6, DOOR.y + 1.1);
+  }
+  const at = (node, x, y) => { node.style.transform = `translate(${x * PX}px, ${y * PX}px) translateX(-50%)`; };
+
+  /* ---- conversations ---- */
+  const clear = (seed, v) => v > 0.12 + ((seed * 0.618) % 1) * 0.66; // each word has its own moment of becoming clear
+  function speak(tk, who, text) {
+    const g = tk.who[who], ms = 1300 + text.length * 52;
+    tk.now = { g, text, ms, age: 0, best: 0, seed: (text.length * 7) % 13 };
+    tk.say.innerHTML = '<b></b>'; tk.say.firstChild.textContent = g.name;
+    tk.words = text.split(' ').map((w, i) => { const s = el('span', 'paf-w', tk.say); if (i) s.before(' '); el('span', '', s).textContent = w; return s; });
+    murmur(g, ms);
+    for (const o of tk.who) if (o !== g && !tk.attending) o.dir = face4(o, g);
+  }
+  const face4 = (a, b) => { const x = b.px - a.px, y = b.py - a.py; return Math.abs(x) >= Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up'; };
+  function converse(tk, dt) {
+    const near = tk.who.some((g) => g.vol > 0.9 && (zone(me.x, me.y) || dist(g) <= 2.3)) && !step;
+    if (near) tk.awayFor = 0; else tk.awayFor += dt;
+    if (tk.awayFor > 15000) tk.greeted = false;
+    if (near && !tk.greeted) { // they look up, one says hello, then they carry on
+      tk.greeted = true; tk.attending = 2600;
+      for (const g of tk.who) g.dir = face4(g, me);
+      caught(tk); tk.now = null; tk.left = 260; tk.next = [tk.who.reduce((a, g, i) => dist(g) < dist(tk.who[a]) ? i : a, 0), tk.hello]; // whoever is closest
+    }
+    if (tk.attending) { tk.attending = Math.max(0, tk.attending - dt); if (!tk.attending) for (const g of tk.who) g.dir = g.home; }
+    if (tk.now) {
+      tk.now.age += dt; tk.now.best = Math.max(tk.now.best, tk.now.g.vol);
+      if (tk.now.age > tk.now.ms) { caught(tk); tk.now = null; tk.left = 420; }
+    } else if ((tk.left -= dt) <= 0) {
+      if (tk.next) { speak(tk, ...tk.next); tk.next = null; }
+      else { speak(tk, ...tk.lines[tk.at]); tk.at = (tk.at + 1) % tk.lines.length; if (!tk.at) tk.left = 4000; }
+    }
+    const n = tk.now, v = n ? n.g.vol : 0, show = !!n && v > 0.04 && n.g.on && tk.words.some((w, i) => clear(i + n.seed + 1, v));
+    tk.say.hidden = !show; tk.say.style.zIndex = Math.round(v * 9); // the clearest voice is on top
+    if (show) {
+      tk.words.forEach((w, i) => w.classList.toggle('is-clear', clear(i + n.seed + 1, v)));
+      const w = tk.say.offsetWidth, h = tk.say.offsetHeight, x = (n.g.px + 0.5) * PX, topY = Math.min(...tk.who.map((g) => g.py)) * PX - 18;
+      const left = clamp(x - w / 2, 8, W * PX - w - 8), lowY = Math.max(...tk.who.map((g) => g.py)) * PX + PX + 30;
+      const mx = me.px * PX, my = me.py * PX, hides = (y, pad) => mx + 32 + pad > left && mx - pad < left + w && my + 52 + pad > y && my - 18 - pad < y + h;
+      tk.under = tk.under ? hides(topY - h, 10) || topY - h < 0 : hides(topY - h, 0); // never talk over the person who came to listen
+      tk.say.classList.toggle('is-under', tk.under);
+      tk.say.style.transform = `translate(${Math.round(left)}px, ${Math.round(tk.under ? lowY : Math.max(4, topY - h))}px)`;
+      tk.say.style.setProperty('--tail', clamp(x - left, 10, w - 10) + 'px');
+    }
+  }
+  function caught(tk) { // the transcript keeps only what you really made out
+    const n = tk.now; if (!n || n.best < 0.3) return;
+    const p = document.createElement('p'), b = el('b', '', p); b.textContent = n.g.name + ' ';
+    p.append(n.text.split(' ').map((w, i) => clear(i + n.seed + 1, n.best) ? w : '...').join(' ').replace(/(\.\.\. )+\.\.\./g, '...'));
+    $('heard').append(p); while ($('heard').children.length > 9) $('heard').firstChild.remove();
+  }
+
+  /* ---- waving: see how far you carry ---- */
+  let pulse = null;
+  function wave() {
+    me.wave = 900; const who = audience();
+    pulse = { t: 0, r: onLamp() ? 30 : quiet ? 1.5 : EDGE };
+    for (const g of who) after(220 + dist(g) * 45 + Math.random() * 260, () => { g.dir = face4(g, me); g.wave = 1000; const tk = talks[g.talk]; tk.attending = Math.max(tk.attending || 0, 1500); });
+    if (!hf.preview) hf.announce(who.length ? `${who.length === guests.length ? 'Everybody' : names(who.map((g) => g.name))} waved back.` : 'You wave. Nobody is near enough to notice.');
+  }
+
+  /* ---- murmurs, off until asked for ---- */
+  let audio = null, sound = false;
+  function setSound(on) {
+    sound = on; $('sound').setAttribute('aria-pressed', on);
+    if (on && !audio) {
+      const ac = new (window.AudioContext || window.webkitAudioContext)(), out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination);
+      const noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      audio = { ac, out };
+      for (const g of guests) {
+        const o = ac.createOscillator(), n = ac.createBufferSource(), ng = ac.createGain(), f = ac.createBiquadFilter(), f2 = ac.createBiquadFilter(), syl = ac.createGain(), vol = ac.createGain(), pan = ac.createStereoPanner();
+        o.type = 'sawtooth'; o.frequency.value = g.pitch; n.buffer = noise; n.loop = true; ng.gain.value = 0.25; f.type = 'bandpass'; f.frequency.value = 420 + g.pitch; f.Q.value = 1.4; f2.type = 'lowpass'; f2.frequency.value = 900; syl.gain.value = 0; vol.gain.value = 0;
+        o.connect(f); n.connect(ng).connect(f); f.connect(f2).connect(syl).connect(vol).connect(pan).connect(out); o.start(); n.start();
+        g.voice = { o, f, syl, vol, pan };
+      }
+    }
+    if (!audio) return;
+    if (on) audio.ac.resume();
+    audio.out.gain.setTargetAtTime(on ? 0.22 : 0, audio.ac.currentTime, 0.08);
+  }
+  function murmur(g, ms) { // the tune of a sentence without the words
+    if (!sound || !audio) return;
+    const now = audio.ac.currentTime, { syl, o, f } = g.voice;
+    syl.gain.cancelScheduledValues(now);
+    for (let s = 0.05; s < ms / 1000 - 0.5; s += 0.13 + Math.random() * 0.11) {
+      syl.gain.setTargetAtTime(Math.random() < 0.12 ? 0 : 0.5 + Math.random() * 0.5, now + s, 0.025); syl.gain.setTargetAtTime(0.05, now + s + 0.09, 0.03);
+      o.frequency.setTargetAtTime(g.pitch * (1.12 - s / 40 + Math.random() * 0.16), now + s, 0.04); f.frequency.setTargetAtTime(320 + g.pitch + Math.random() * 500, now + s, 0.03);
+    }
+    syl.gain.setTargetAtTime(0, now + ms / 1000 - 0.4, 0.05);
+  }
+  function click(freq) {
+    if (!sound || !audio) return;
+    const { ac, out } = audio, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = freq; g.gain.setValueAtTime(0.8, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09); o.connect(g).connect(out); o.start(); o.stop(ac.currentTime + 0.1);
+  }
+
+  /* ---- one frame ---- */
+  let dim = 0, dimZone = '', before = 0, raf = 0, swapAt = 0, wanted = '', orderNow = '', hoverTile = null, cam = { x: 0, y: 0 };
+  const floor = $('floor'), world = $('world');
+  function move(dt) {
+    let left = dt;
+    if (bump && (bump.t += dt) > (held.length ? 420 : 150)) bump = null;
+    for (let guard = 0; guard < 4 && left > 0; guard++) {
+      if (step) { t += left / STEP_MS; if (t < 1) return; left = (t - 1) * STEP_MS; step = null; if (!held.length && !buffer && !path.length) { arrived(); return; } refresh(); }
+      const d = buffer || held.at(-1); buffer = null;
+      if (d) { path = []; pending = null; if (!tryStep(d, left)) { if (me.wasMoving) refresh(); return; } }
+      else if (path.length) {
+        const [x, y] = path[0], dir = Object.keys(DIR).find((k) => DIR[k][0] === x - me.x && DIR[k][1] === y - me.y);
+        if (!dir || blocked(x, y)) { const g = pending?.guest; path = []; if (g) walkToPerson(g); return; }
+        path.shift(); tryStep(dir, left);
+      } else return;
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(60, now - before || 16); before = now; clock += dt;
+    if (later.length) { const due = later.filter((l) => l.at <= clock); if (due.length) { later = later.filter((l) => l.at > clock); due.forEach((l) => l.fn()); } }
+    move(dt);
+    const e = step ? t : 1;
+    me.px = step ? step.fx + (step.x - step.fx) * e : me.x; me.py = step ? step.fy + (step.y - step.fy) * e : me.y;
+    for (const g of guests) {
+      const s = dt / STEP_MS / 1.6; g.px += clamp(g.x - g.px, -s, s); g.py += clamp(g.y - g.py, -s, s);
+      if (g.moved && dist(g) > 3 && !guestAt(g.hx, g.hy)) { g.x = g.hx; g.y = g.hy; g.moved = false; g.dir = g.home; }
+    }
+    if (doorOpen && !zone(me.x, me.y) && Math.hypot(me.x - DOOR.x, me.y - DOOR.y) > 3) { doorOpen = knocked = false; }
+    connect();
+    if (sayAt && clock > sayAt) { sayAt = 0; sayWho(); }
+    for (const g of guests) {
+      const to = loudness(g); g.vol += (to - g.vol) * (1 - Math.exp(-dt / 70)); if (Math.abs(to - g.vol) < 0.004) g.vol = to;
+      if (g.voice) { g.voice.vol.gain.setTargetAtTime(g.vol ** 1.5, audio.ac.currentTime, 0.04); g.voice.pan.pan.setTargetAtTime(clamp((g.px - me.px) / 5, -0.9, 0.9), audio.ac.currentTime, 0.04); }
+    }
+    talks.forEach((tk) => converse(tk, dt));
+    draw(dt); strip();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function strip() {
+    const here = guests.filter((g) => g.on);
+    const order = [...here].sort((a, b) => dist(a) - dist(b)).map((g) => g.name).join();
+    const newcomers = here.some((g) => g.rank < 0) || guests.some((g) => !g.on && g.rank >= 0);
+    if (order !== wanted) { wanted = order; swapAt = clock + 600; } // a rank has to hold for 600 ms, or the tiles shuffle under your eyes
+    if (newcomers || (order !== orderNow && clock > swapAt)) {
+      const list = newcomers ? [...here].sort((a, b) => (a.rank < 0 ? 99 : a.rank) - (b.rank < 0 ? 99 : b.rank)) : order.split(',').map((n) => guests.find((g) => g.name === n));
+      for (const g of guests) if (!g.on) { g.rank = -1; g.tile.hidden = true; }
+      list.forEach((g, i) => {
+        if (g.rank < 0) { g.tile.style.transition = 'none'; g.tile.style.transform = `translateX(${(i + 1) * 164}px)`; g.tile.offsetWidth; g.tile.style.transition = ''; }
+        g.rank = i; g.tile.style.transform = `translateX(${(i + 1) * 164}px)`;
+      });
+      orderNow = list.map((g) => g.name).join();
+    }
+    for (const p of [me, ...here]) {
+      const now = talks[p.talk]?.now, talk = now?.g === p && now.age < now.ms - 500, beat = Math.floor(clock / 110);
+      const mouth = talk ? 1 + (beat * 7 + p.name.length) % 3 : 0, blink = (clock + p.name.length * 700) % 3700 < 130, key = `${mouth}${blink}${hf.theme}`;
+      if (key !== p.drawn) { p.drawn = key; face(p.cam, p, mouth, blink); }
+      p.tile.classList.toggle('is-talking', talk && p.vol > 0.35);
+      if (p.you) continue;
+      const v = p.vol; p.pic.style.opacity = 0.22 + 0.78 * v; p.pic.style.filter = v > 0.97 ? '' : `blur(${((1 - v) * 6).toFixed(1)}px)`; p.pic.style.transform = `scale(${(0.74 + 0.26 * v).toFixed(3)})`;
+      const word = v > 0.9 ? 'clear' : v > 0.4 ? 'half heard' : 'faint'; if (p.note.textContent !== word) p.note.textContent = word;
+    }
+    for (const g of guests) { const lv = g.vol > 0.9 ? 3 : g.vol > 0.4 ? 2 : g.on ? 1 : 0; if (lv !== g.lv) { g.lv = lv; g.bars.forEach((b, i) => b.classList.toggle('is-on', i < lv)); } }
+  }
+
+  function ring(r, col, alpha, fill) {
+    const cx = (me.px + 0.5) * T, cy = (me.py + 0.5) * T + 2, n = Math.max(12, Math.round(r * T * 2.2));
+    if (fill) { map.globalAlpha = fill; map.fillStyle = col; map.beginPath(); map.arc(cx, cy, r * T, 0, 7); map.fill(); }
+    map.globalAlpha = alpha; map.fillStyle = col;
+    for (let i = 0; i < n; i++) if (i % 4 < 2) map.fillRect(Math.round(cx + Math.cos(i / n * 6.283) * r * T), Math.round(cy + Math.sin(i / n * 6.283) * r * T), 1, 1);
+    map.globalAlpha = 1;
+  }
+  function draw(dt) {
+    const still = hf.reducedMotion, z = zone(me.x, me.y);
+    map.drawImage(base.canvas, 0, 0);
+    // door
+    const dx = DOOR.x * T, dy = DOOR.y * T;
+    box(map, doorOpen || z === 'dome' ? C.dark : C.wood, dx + 1, dy, 14, 16); if (doorOpen || z === 'dome') box(map, C.wood, dx + 1, dy, 3, 16); else { box(map, mix(C.info, C.pale, 0.5), dx + 4, dy + 2, 8, 7); box(map, C.c4, dx + 11, dy + 11, 2, 2); }
+    // where you carry
+    if (ringT > 0 && !step) ringT -= dt;
+    const a = step ? 0.35 : clamp(ringT / 500, 0, 1);
+    if (!z) { if (quiet) ring(1.5, C.accent, 0.9, 0.16); else { ring(EDGE, C.accent, 0.35 + a * 0.6, 0.03 + a * 0.09); if (a) ring(FULL, C.accent, a * 0.7, a * 0.1); } }
+    if (pulse) { pulse.t += dt / (pulse.r > 9 ? 900 : 420); if (pulse.t >= 1) pulse = null; else ring(still ? pulse.r : pulse.r * smooth(pulse.t), C['accent-2'], 1 - pulse.t * 0.7, 0.12 * (1 - pulse.t)); }
+    // the way there
+    if (path.length) {
+      path.forEach(([x, y]) => box(map, C.accent, x * T + 7, y * T + 9, 2, 2));
+      const [x, y] = path.at(-1); map.strokeStyle = C.accent; map.strokeRect(x * T + 2.5, y * T + 2.5, 11, 11);
+    } else if (hoverTile && !step) { const [x, y] = hoverTile; if (!solid(x, y)) { map.globalAlpha = 0.7; map.strokeStyle = C['text-muted']; map.strokeRect(x * T + 1.5, y * T + 1.5, 13, 13); map.globalAlpha = 1; } }
+    // steam and lights
+    for (let i = 0; i < 3; i++) { const u = still ? i / 3 : ((clock / 1800 + i / 3) % 1); map.globalAlpha = 0.5 * (1 - u); box(map, C['text-muted'], 13 * T + 9 + Math.round(Math.sin(u * 7 + i) * 2), 12 * T - 13 - Math.round(u * 12), 1, 2); } map.globalAlpha = 1;
+    for (let x = 10; x < 21 * T - 4; x += 3) { const u = (x % 82) / 82, y = 15 + Math.round(Math.sin(u * Math.PI) * 9); box(map, C.dark, x, y, 2, 1); if (x % 4 === 0) { box(map, C.c4, x, y + 1, 2, 2); map.globalAlpha = 0.16 + (still ? 0 : 0.08 * Math.sin(clock / 700 + x)); box(map, C.c4, x - 2, y - 1, 6, 6); map.globalAlpha = 1; } }
+    // people, back to front
+    for (const p of [...guests, me].sort((p, q) => p.py - q.py || (p.you ? 1 : -1))) {
+      const n = talks[p.talk]?.now, talking = n?.g === p && n.age < n.ms - 500, moving = p.you ? !!step : p.px !== p.x || p.py !== p.y;
+      p.wave = Math.max(0, p.wave - dt);
+      const walkFrame = !moving ? 0 : p.you ? (t < 0.6 ? 1 + me.walk % 2 : 0) : 1 + Math.floor(clock / 120) % 2;
+      let x = p.px * T + 8 - 9, y = p.py * T + T - 23;
+      if (!still && moving && walkFrame) y -= 1;
+      if (!still && talking && Math.floor(clock / 220) % 3 === 0) y -= 1;
+      if (p.you && bump && !still) { const k = Math.sin(clamp(bump.t / 150, 0, 1) * Math.PI) * 4; x += bump.dx * k; y += bump.dy * k; }
+      map.globalAlpha = 0.28; box(map, C.dark, Math.round(p.px * T) + 3, Math.round(p.py * T) + 14, 10, 2); map.globalAlpha = p.you && ghost ? 0.5 : 1;
+      map.drawImage(sprite(p, walkFrame, talking && Math.floor(clock / 130) % 2 === 0 ? 1 : 0, p.wave ? 1 + (still ? 0 : Math.floor(p.wave / 130) % 2) : 0), Math.round(x), Math.round(y));
+      map.globalAlpha = 1;
+      if (talking && talks[p.talk].say.hidden) for (let i = 0; i < 3; i++) { const h = still ? 3 : 2 + Math.round(2 + 2 * Math.sin(clock / 110 + i * 1.9)); box(map, C.dark, Math.round(p.px * T) + 3 + i * 4, Math.round(p.py * T) - 13 - (h >> 1), 3, h + 2); box(map, C.pale, Math.round(p.px * T) + 4 + i * 4, Math.round(p.py * T) - 12 - (h >> 1), 1, h); }
+      const pos = `${p.px},${p.py}`; if (pos !== p.tagAt) { p.tagAt = pos; p.tag.style.transform = `translate(${(p.px + 0.5) * PX}px, ${(p.py + 1) * PX + 3}px) translateX(-50%)`; }
+    }
+    // a private area shuts the rest of the roof out
+    if (z) dimZone = z;
+    dim = still ? (z ? 1 : 0) : clamp(dim + (z ? dt : -dt) / 260, 0, 1);
+    if (dim) {
+      const [x, y, w, h] = dimZone === 'sofa' ? [21, 9, 8, 7] : [21, 1, 8, 6];
+      map.globalAlpha = 0.66 * dim; map.fillStyle = C.dark; map.beginPath(); map.rect(0, 0, W * T, H * T); map.rect(x * T, y * T, w * T, h * T); map.fill('evenodd'); map.globalAlpha = 1;
+    }
+    for (const g of guests) { const o = z && !g.on; if (o !== g.off) { g.off = o; g.tag.style.visibility = o ? 'hidden' : ''; } }
+    if (quiet && !z && !onLamp()) at($('sign'), me.px + 0.5, me.py + 1.8);
+    if (!doorSay.hidden) { const w = doorSay.offsetWidth, h = doorSay.offsetHeight; doorSay.style.transform = `translate(${DOOR.x * PX + 16 - w / 2}px, ${DOOR.y * PX - h - 6}px)`; }
+    const vw = floor.clientWidth, vh = floor.clientHeight, side = (v, size, p) => size <= v ? (v - size) / 2 : -clamp(p * PX + 16 - v / 2, 0, size - v);
+    cam = { x: Math.round(side(vw, W * PX, me.px)), y: Math.round(side(vh, H * PX, me.py)) };
+    world.style.transform = `translate(${cam.x}px, ${cam.y}px)`;
+  }
+
+  /* ---- input ---- */
+  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' };
+  const setQuiet = (on) => { quiet = on; $('quiet').setAttribute('aria-pressed', on); refresh(); if (!on) ringT = 1500; hf.announce(on ? 'Quiet mode. Only the next tile can hear you.' : 'Quiet mode off.'); };
+  const setGhost = (on) => { if (ghost === on) return; ghost = on; $('ghost').setAttribute('aria-pressed', on); if (!on) { const g = guestAt(me.x, me.y); if (g) makeRoom(g); } };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, dir = KEYS[k], onButton = e.target.closest?.('button');
+    if (dir) { e.preventDefault(); if (e.repeat) return; stopTour(); held = held.filter((d) => d !== dir); held.push(dir); buffer = dir; bump = null; path = []; pending = null; return; }
+    if (e.repeat) { if (k === ' ' && !onButton) e.preventDefault(); return; }
+    if (k === 'q') setQuiet(!quiet);
+    else if (k === 'g') setGhost(true);
+    else if (k === 'm') setSound(!sound);
+    else if (k === ' ' && !onButton) { e.preventDefault(); wave(); $('wave').classList.add('is-down'); }
+    else if (k === 'Enter' && !onButton && !$('knock').hidden) { pending = { door: true }; knock(); }
+    else if (k === 'Escape') { path = []; pending = null; }
+  });
+  addEventListener('keyup', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (KEYS[k]) held = held.filter((d) => d !== KEYS[k]);
+    if (k === 'g') setGhost(false);
+    if (k === ' ') $('wave').classList.remove('is-down');
+  });
+  addEventListener('blur', () => { held = []; setGhost(false); });
+  $('wave').addEventListener('click', wave);
+  $('quiet').addEventListener('click', () => setQuiet(!quiet));
+  $('ghost').addEventListener('click', () => setGhost(!ghost));
+  $('sound').addEventListener('click', () => setSound(!sound));
+  $('knock').addEventListener('click', () => { pending = { door: true }; knock(); floor.focus({ preventScroll: true }); });
+
+  const tileAt = (e) => { const r = floor.getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left - cam.x) / PX), 0, W - 1), clamp(Math.floor((e.clientY - r.top - cam.y) / PX), 0, H - 1)]; };
+  let finger = null;
+  floor.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('button')) return;
+    stopTour(); floor.setPointerCapture(e.pointerId);
+    const [x, y] = tileAt(e), g = guestAt(x, y) || guestAt(x, y + 1); // heads reach into the tile above
+    finger = { id: e.pointerId, at: x + ',' + y, person: !!g };
+    if (g) walkToPerson(g); else walkTo(x, y);
+  });
+  floor.addEventListener('pointermove', (e) => {
+    const tile = tileAt(e); if (e.pointerType === 'mouse') hoverTile = tile;
+    if (finger?.id === e.pointerId && tile.join() !== finger.at) { finger.at = tile.join(); walkTo(...tile); } // keep the button down and you follow the pointer
+  });
+  for (const type of ['pointerup', 'pointercancel']) floor.addEventListener(type, () => { finger = null; });
+  floor.addEventListener('pointerleave', () => { hoverTile = null; });
+
+  /* ---- start ---- */
+  let tour = null;
+  function stopTour() { tour = null; }
+  function theme() { readTheme(); sprites = new Map(); drawBase(); for (const p of [...guests, me]) p.drawn = ''; for (const g of guests) { const d = g.dir; g.dir = 'down'; g.icon.clearRect(0, 0, 12, 16); g.icon.drawImage(sprite(g, 0, 0, 0), -3, -1); g.dir = d; } }
+  theme(); hf.on('theme', theme);
+  ringT = 3200; refresh();
+  const run = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; held = []; if (audio) audio.ac.suspend(); });
+  hf.on('resume', () => { if (audio && sound) audio.ac.resume(); run(); });
+  if (hf.preview) { // a stroll from the laptop to the tea and back
+    me.x = me.px = 6; me.y = me.py = 8;
+    const stops = [[13, 13], [11, 8], [6, 8]]; tour = 0;
+    if (!hf.reducedMotion) { const go = () => { if (tour === null) return; walkTo(...stops[tour++ % 3]); after(6500, go); }; after(3500, go); }
+  }
+  if (!hf.paused) run(); else frame(performance.now()), cancelAnimationFrame(raf), raf = 0;
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

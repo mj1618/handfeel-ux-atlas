@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attache Grid Inventory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .agi-room {
+    position: fixed; inset: 0; overflow: hidden; color: var(--text); user-select: none; -webkit-user-select: none;
+    --shell: color-mix(in srgb, var(--text) 26%, var(--surface-2));
+    --foam: color-mix(in srgb, var(--text) 9%, var(--surface-2));
+    --wood: color-mix(in srgb, var(--c4) 22%, var(--surface));
+    background: repeating-linear-gradient(90deg, transparent 0 118px, color-mix(in srgb, var(--text) 9%, transparent) 118px 120px), color-mix(in srgb, var(--c4) 8%, var(--bg));
+  }
+  /* One fixed 960 x 600 stage, scaled to whatever screen it gets. */
+  .agi { position: absolute; left: 50%; top: 50%; width: 960px; height: 600px; margin: -300px 0 0 -480px; transform-origin: center; }
+  .agi-head { position: absolute; top: 12px; height: 44px; display: flex; flex-direction: column; justify-content: center; line-height: 21px; }
+  .agi-head h1, .agi-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+  .agi-head p { margin: 0; font-size: 15px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .agi-head p b { color: var(--text); font-weight: 600; }
+
+  .agi-shell, .agi-bench { position: absolute; top: 64px; height: 420px; }
+  .agi-shell {
+    left: 24px; width: 588px; border-radius: 18px; background: linear-gradient(#ffffff2e, #0000 12%, #0000 86%, #0003), var(--shell);
+    box-shadow: 0 14px 30px #0005, 0 2px 0 #0004, inset 0 0 0 1.5px color-mix(in srgb, var(--text) 30%, transparent);
+  }
+  .agi-shell::before, .agi-bench::before { content: ""; position: absolute; }
+  .agi-shell::before { inset: 11px; border-radius: 8px; background: var(--foam); box-shadow: inset 0 5px 14px #0006, inset 0 0 0 1px #0004; }
+  .agi-rivet { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff9, #0005 70%); }
+  .agi-latch { position: absolute; bottom: -9px; width: 62px; height: 20px; perspective: 90px; }
+  .agi-latch i { position: absolute; inset: 0; border-radius: 4px; transform-origin: 50% 100%; transform: rotateX(-62deg); background: linear-gradient(#fff8, #0000 40%, #0004), color-mix(in srgb, var(--text) 45%, var(--surface)); box-shadow: 0 2px 4px #0006; transition: transform .16s var(--ease-spring); }
+  .agi-latch:nth-of-type(2) i { transition-delay: .11s; }
+  .is-packed .agi-latch i { transform: none; }
+  .agi-bench { left: 636px; width: 300px; border-radius: 6px; background: repeating-linear-gradient(0deg, #0000 0 26px, #0000000d 26px 27px, #0000 27px 41px, #ffffff12 41px 42px), var(--wood); box-shadow: 0 10px 22px #0004, inset 0 0 0 1.5px color-mix(in srgb, var(--text) 22%, transparent); }
+
+  .agi-board { position: absolute; left: 38px; top: 78px; width: 888px; height: 392px; touch-action: none; cursor: grab; }
+  .agi-board.is-held { cursor: grabbing; }
+  .agi-board:focus { outline: 0; }
+  .agi-cells { position: absolute; top: 0; height: 392px; pointer-events: none; }
+  .agi-cells.is-case { left: 0; width: 560px; background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--text) 42%, transparent) 1.6px, transparent 2px) 0 0 / 56px 56px, linear-gradient(90deg, color-mix(in srgb, var(--text) 15%, transparent) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(color-mix(in srgb, var(--text) 15%, transparent) 1px, transparent 1px) 0 0 / 56px 56px; }
+  .agi-cells.is-bench { left: 608px; width: 280px; background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--text) 34%, transparent) 1.6px, transparent 2px) 0 0 / 56px 56px; }
+
+  .agi-gap { position: absolute; border: 2px dashed color-mix(in srgb, var(--text) 38%, transparent); border-radius: 8px; transition: left .2s, top .2s, width .2s, height .2s; }
+  .agi-recess { position: absolute; border-radius: 9px; background: #0000002b; box-shadow: inset 0 3px 7px #0006, 0 1px 0 #ffffff24; }
+  .agi-recess.is-bench { background: none; box-shadow: none; }
+  .agi-recess.is-origin { background: none; box-shadow: none; outline: 2px dashed var(--text-muted); outline-offset: -4px; }
+
+  .agi-item { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; filter: drop-shadow(0 2px 2px #0006); pointer-events: none; }
+  .agi-item.is-held { z-index: 5; filter: drop-shadow(0 16px 12px #0007); }
+  .agi-item.is-landing { z-index: 4; }
+  .agi-item svg { position: absolute; display: block; overflow: visible; }
+  .agi-count { position: absolute; transform: translate(-50%, -50%); padding: 0 6px; border-radius: 5px; background: var(--surface); color: var(--text); font-size: 14px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 0 0 1px #0003; }
+
+  .agi-foot { position: absolute; z-index: 3; border-radius: 10px; box-shadow: 0 0 0 3px var(--tone), 0 0 0 5px color-mix(in srgb, var(--bg) 65%, transparent); background: color-mix(in srgb, var(--tone) 34%, transparent); }
+  .agi-foot.is-good, .agi-verdict.is-good { --tone: var(--good); }
+  .agi-foot.is-info, .agi-verdict.is-info { --tone: var(--info); }
+  .agi-foot.is-bad, .agi-verdict.is-bad { --tone: var(--bad); }
+  /* Drawn over the lifted item: these exact squares are the problem. */
+  .agi-clash { position: absolute; z-index: 6; width: 56px; height: 56px; background: repeating-linear-gradient(45deg, var(--bad) 0 4px, color-mix(in srgb, var(--surface) 55%, transparent) 4px 9.9px); opacity: .62; pointer-events: none; }
+  .agi-cursor { position: absolute; z-index: 7; border-radius: 11px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px color-mix(in srgb, var(--bg) 80%, transparent); transition: left 70ms var(--ease-out), top 70ms var(--ease-out), width 70ms var(--ease-out), height 70ms var(--ease-out); pointer-events: none; }
+  .agi-cursor.is-quiet { transition: none; opacity: .75; }
+
+  .agi-strip { position: absolute; left: 24px; right: 24px; top: 498px; height: 92px; display: grid; grid-template-columns: 1fr 412px; gap: 18px; }
+  .agi-info { min-width: 0; padding: 8px 16px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); display: grid; align-content: center; white-space: nowrap; }
+  .agi-info h3 { margin: 0; font-size: 20px; line-height: 27px; font-weight: 700; }
+  .agi-info h3 span { margin-left: 8px; font-size: 15px; font-weight: 500; color: var(--text-muted); }
+  .agi-info p { margin: 0; font-size: 15px; line-height: 26px; color: var(--text-muted); }
+  .agi-verdict { color: var(--tone, var(--text)); font-size: 16px; line-height: 26px; font-weight: 700; }
+  .agi-verdict:not(:empty) + p { display: none; }
+  .agi-verdict svg { width: 15px; height: 15px; margin-right: 5px; vertical-align: -2px; }
+  .agi-keys { display: grid; grid-template: 1fr 1fr / repeat(3, 1fr); gap: 4px 6px; }
+  .agi-keys button {
+    display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 10px 0 7px; border: 0; border-radius: 9px; background: var(--surface); color: var(--text);
+    font-size: 15px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--border), 0 2px 0 color-mix(in srgb, var(--text) 22%, transparent); cursor: pointer; touch-action: manipulation;
+  }
+  .agi-keys button:active, .agi-keys button.is-hit { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--border); }
+  .agi-keys kbd { flex: none; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px; display: grid; place-items: center; font: 700 14px/1 var(--font-ui); background: var(--text); color: var(--bg); }
+  .agi-keys button[aria-disabled=true] { color: var(--text-muted); background: transparent; box-shadow: inset 0 0 0 1px var(--border); }
+  .agi-keys button[aria-disabled=true] kbd { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .agi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .agi [hidden] { display: none; }
+  .agi-fade { transition: opacity .4s; }
+  @media (prefers-reduced-motion: reduce) { .agi *, .agi-fade { transition: none !important; } }
+</style>
+
+<main class="agi-room">
+  <div class="agi agi-fade" id="agi">
+    <header class="agi-head" style="left:28px"><h1>Hard case</h1><p id="agi-space"></p></header>
+    <header class="agi-head" style="left:640px"><h2>On the bench</h2><p id="agi-finds"></p></header>
+    <div class="agi-shell"><span class="agi-latch" style="left:96px"><i></i></span><span class="agi-latch" style="right:96px"><i></i></span>
+      <b class="agi-rivet" style="left:4px;top:30px"></b><b class="agi-rivet" style="right:4px;top:30px"></b><b class="agi-rivet" style="left:4px;bottom:30px"></b><b class="agi-rivet" style="right:4px;bottom:30px"></b></div>
+    <div class="agi-bench"></div>
+    <div class="agi-board" id="agi-board" role="application" tabindex="0" aria-label="Case, 10 by 7 squares, with the bench on its right" aria-describedby="agi-help">
+      <div class="agi-cells is-case"></div><div class="agi-cells is-bench"></div>
+      <div class="agi-gap" id="agi-gap" aria-hidden="true"></div>
+      <div id="agi-recesses" aria-hidden="true"></div>
+      <div id="agi-items" aria-hidden="true"></div>
+      <div class="agi-foot" id="agi-foot" hidden></div>
+      <div id="agi-clashes" aria-hidden="true"></div>
+      <div class="agi-cursor" id="agi-cursor"></div>
+    </div>
+    <p class="agi-sr" id="agi-help">Arrow keys move. Enter lifts and places. Q and E turn. Escape puts back, or undoes. X combines. Y sorts.</p>
+    <div class="agi-sr"><h2>Contents</h2><ul id="agi-list"></ul></div>
+    <section class="agi-strip" aria-label="Selected item">
+      <div class="agi-info"><h3 id="agi-name"></h3><div class="agi-verdict" id="agi-verdict"></div><p id="agi-note"></p></div>
+      <div class="agi-keys" id="agi-keys">
+        <button type="button" data-do="act"><kbd>A</kbd><span></span></button>
+        <button type="button" data-do="back"><kbd>B</kbd><span></span></button>
+        <button type="button" data-do="left" aria-label="Turn left"><kbd>LB</kbd><span>Turn left</span></button>
+        <button type="button" data-do="merge"><kbd>X</kbd><span>Combine</span></button>
+        <button type="button" data-do="sort"><kbd>Y</kbd><span>Auto-sort</span></button>
+        <button type="button" data-do="right" aria-label="Turn right"><kbd>RB</kbd><span>Turn right</span></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('agi-' + id);
+  const stage = document.getElementById('agi'), board = $('board');
+  const C = 56, CW = 10, BW = 5, COLS = CW + BW, H = 7, SHIFT = 48; // the bench is columns 10 to 14, 48 px further right
+  const FULL = 20;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const px = (col) => col * C + (col >= CW ? SHIFT : 0);
+
+  /* ---- drawings, all in their unturned position ---- */
+  const c = (n, dark = 0) => dark ? `color-mix(in srgb, var(--c${n}) ${100 - dark}%, #000)` : `var(--c${n})`;
+  const steel = 'color-mix(in srgb, var(--text) 45%, var(--surface))', dark = 'color-mix(in srgb, var(--text) 30%, #14181c)', pale = 'color-mix(in srgb, var(--surface) 80%, #e8dfc8)';
+  const r = (x, y, w, h, rx, fill, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="fill:${fill}" ${more}/>`;
+  const shine = (x, y, w, h, rx = 3) => r(x, y, w, h, rx, '#fff', 'opacity=".3"'), shade = (x, y, w, h, rx = 3) => r(x, y, w, h, rx, '#000', 'opacity=".24"');
+  const line = (d, stroke, w = 3, more = '') => `<path d="${d}" style="fill:none;stroke:${stroke}" stroke-width="${w}" stroke-linecap="round" ${more}/>`;
+  const ART = {
+    tripod: () => [10, 23, 36].map((y) => r(74, y, 300, 10, 5, steel) + shine(78, y + 1, 290, 3) + r(178, y - 1, 18, 12, 3, dark) + r(290, y - 1, 14, 12, 3, dark) + r(368, y, 18, 10, 5, dark)).join('') +
+      r(56, 7, 40, 42, 8, c(5, 35)) + r(30, 13, 32, 30, 6, dark) + shine(60, 10, 32, 6) + r(6, 9, 26, 38, 5, c(5)) + shine(9, 12, 20, 5) + r(232, 5, 16, 46, 3, c(2)) + shade(232, 40, 16, 11),
+    scope: () => r(8, 38, 34, 36, 7, dark) + r(36, 30, 66, 52, 9, c(1, 45)) + r(96, 22, 118, 68, 10, c(1, 20)) + r(204, 10, 66, 92, 12, c(1, 45)) + r(262, 14, 11, 84, 5, dark) + shine(100, 28, 100, 10, 5) + shine(210, 18, 48, 10, 5) + shade(98, 74, 114, 14, 6) + shade(206, 84, 56, 16, 6) +
+      r(120, 12, 40, 14, 5, dark) + [126, 134, 142, 150].map((x) => r(x, 13, 3, 12, 1, steel)).join('') + r(48, 30, 6, 52, 1, '#000', 'opacity=".3"') + r(60, 30, 6, 52, 1, '#000', 'opacity=".3"') + r(172, 22, 10, 68, 1, c(4)),
+    net: () => r(6, 49, 108, 14, 7, c(4, 25)) + shine(12, 51, 96, 4) + r(6, 47, 34, 18, 6, dark) + `<ellipse cx="162" cy="56" rx="53" ry="46" style="fill:color-mix(in srgb, var(--surface) 55%, transparent)"/>` +
+      [124, 138, 152, 166, 180, 194, 206].map((x) => { const h = Math.sqrt(1 - ((x - 162) / 53) ** 2) * 45; return line(`M${x} ${56 - h}Q${x + (x - 162) * .1} 56 ${x} ${56 + h}`, 'var(--text)', 1.4, 'opacity=".6"'); }).join('') +
+      [22, 34, 46, 56, 66, 78, 90].map((y) => { const w = Math.sqrt(1 - ((y - 56) / 46) ** 2) * 52; return line(`M${162 - w} ${y}h${2 * w}`, 'var(--text)', 1.4, 'opacity=".6"'); }).join('') + `<ellipse cx="162" cy="56" rx="53" ry="46" style="fill:none;stroke:${c(3, 25)}" stroke-width="8"/><path d="M118 32A53 46 0 0 1 200 26" style="fill:none;stroke:#fff" opacity=".4" stroke-width="2.5"/>`,
+    press: () => r(8, 8, 152, 152, 6, pale) + [14, 44, 74, 104, 134].map((x) => r(x, 6, 20, 156, 3, c(4, 28)) + shine(x + 2, 8, 4, 152, 1)).join('') + [18, 62, 106, 138].map((y) => r(6, y, 156, 16, 3, c(4, 8)) + shine(8, y + 1, 152, 4, 1) + shade(8, y + 13, 152, 3, 1)).join('') +
+      line('M92 58C108 40 128 40 140 22', c(3, 40), 3) + `<path d="M104 46q-4-18 10-24q8 12-4 24zM118 38q14 10 26-2q-10-14-24-2z" style="fill:${c(3)}"/>` + [42, 112].map((x) => r(x, 2, 14, 164, 2, dark) + r(x - 4, 80, 22, 24, 3, steel) + r(x, 86, 14, 12, 1, dark)).join(''),
+    notebook: () => r(16, 10, 86, 94, 3, pale) + r(10, 7, 88, 98, 7, c(2, 25)) + r(10, 7, 14, 98, 6, c(2, 48)) + shine(26, 10, 68, 5) + r(36, 26, 46, 26, 3, pale) + line('M42 35h34M42 43h22', '#0008', 2) + r(86, 7, 6, 98, 1, dark),
+    lantern: () => line('M20 60C10 4 102 4 92 60', steel, 5) + r(34, 22, 44, 18, 6, c(2, 30)) + r(20, 36, 72, 18, 6, c(2)) + shine(24, 38, 64, 5) + r(24, 54, 64, 74, 8, 'color-mix(in srgb, var(--c4) 40%, #fff6d8)') + `<path d="M56 74c14 18 12 38 0 42c-12-4-14-24 0-42z" style="fill:${c(4)}"/><path d="M56 92c6 9 5 20 0 23c-5-3-6-14 0-23z" fill="#fffbe6"/>` + shine(30, 58, 7, 64) + line('M42 54v74M70 54v74', dark, 2.5) + r(16, 126, 80, 30, 7, c(2)) + shine(20, 129, 72, 6) + shade(16, 146, 80, 10, 5) + `<circle cx="78" cy="141" r="6" style="fill:${steel}"/>`,
+    thermos: () => r(12, 6, 32, 34, 7, steel) + shine(16, 9, 6, 28) + r(9, 38, 38, 122, 9, c(6, 15)) + r(9, 40, 38, 8, 2, dark) + r(9, 96, 38, 24, 0, pale) + r(9, 101, 38, 5, 0, c(2)) + shine(14, 50, 7, 104, 3) + shade(38, 48, 9, 108, 4),
+    tubes: (it) => r(5, 6, 102, 44, 5, c(6, 45)) + r(10, 11, 92, 34, 3, pale) + Array.from({ length: 10 }, (_, i) => { const on = it.n > i * 2; return r(12.5 + i * 9, 14, 6.5, 28, 3, on ? c(3) : 'transparent', on ? '' : 'stroke="#0006" stroke-dasharray="2 2"') + (on ? r(12.5 + i * 9, 13, 6.5, 7, 2, dark) : ''); }).join(''),
+    tin: () => r(7, 12, 98, 90, 13, c(3, 22)) + shine(14, 16, 84, 8, 4) + shade(8, 86, 96, 15, 8) + r(42, 6, 28, 12, 4, steel) + `<circle cx="56" cy="58" r="27" style="fill:${pale}"/>` + r(50, 41, 12, 34, 2, c(3, 30)) + r(39, 52, 34, 12, 2, c(3, 30)),
+    rope: () => [44, 35, 26, 17].map((q) => `<circle cx="56" cy="56" r="${q}" fill="none" style="stroke:${c(4, 20)}" stroke-width="10"/><circle cx="56" cy="56" r="${q}" fill="none" stroke="#fff" opacity=".35" stroke-width="7" stroke-dasharray="3 5"/><circle cx="56" cy="56" r="${q - 4.8}" fill="none" stroke="#000" opacity=".4" stroke-width="1.5"/>`).join('') + r(46, 4, 20, 40, 4, c(2, 15)) + shine(48, 6, 4, 36),
+    apple: () => `<path d="M28 16C16 8 6 18 8 31c2 13 11 20 20 17c9 3 18-4 20-17c2-13-8-23-20-15z" style="fill:${c(2)}"/><path d="M14 22c-3 5-2 12 1 16" fill="none" stroke="#fff" opacity=".5" stroke-width="3.5" stroke-linecap="round"/>` + line('M28 17C28 11 30 8 33 6', dark, 3) + `<path d="M31 11q8-7 14-1q-8 6-14 1z" style="fill:${c(3)}"/>`,
+    jar: () => r(14, 26, 84, 80, 14, 'color-mix(in srgb, var(--c6) 25%, var(--surface))') + `<ellipse cx="48" cy="82" rx="21" ry="14" style="fill:${c(5, 45)}"/><ellipse cx="70" cy="88" rx="17" ry="11" style="fill:${c(5, 30)}"/>` + line('M38 78l12 6M66 84l10 3M54 74l6 8', pale, 2.5) + shine(20, 34, 8, 60, 4) + r(20, 8, 72, 22, 6, c(5)) + shine(24, 11, 64, 5) + shade(20, 23, 72, 7),
+    feather: () => r(6, 9, 156, 38, 12, 'color-mix(in srgb, var(--c1) 18%, var(--surface))') + `<path d="M30 30C54 10 104 12 138 22C116 38 66 46 30 30z" style="fill:${c(1, 10)}"/>` + line('M22 31C60 30 100 26 136 22', pale, 2.5) + line('M62 28l-8 9M80 27l-8 11M98 25l-7 11M70 27l-10-9M90 25l-10-9', '#0005', 1.6) + shine(16, 12, 136, 5) + r(4, 7, 16, 42, 5, dark) + r(148, 7, 16, 42, 5, dark),
+  };
+  const KIND = {
+    tripod: [7, 1, 'Tripod', 'The awkward one. Seven squares in a line.'], scope: [5, 2, 'Field scope', 'Finds bitterns two reed beds away.'],
+    net: [4, 2, 'Sweep net', 'For moths. Dry it before you pack it.'], press: [3, 3, 'Plant press', 'Found under the hide floor. Still works.'],
+    notebook: [2, 2, 'Notebook', 'Eleven pages left.'], lantern: [2, 3, 'Lantern', 'Half a tank. Happy on its side.'], thermos: [1, 3, 'Thermos', 'Nettle tea, still warm.'],
+    tubes: [2, 1, 'Specimen tubes', 'One box holds 20.'], tin: [2, 2, 'First aid tin', 'Mostly plasters.'], rope: [2, 2, 'Rope', 'Twelve metres, coiled.'],
+    apple: [1, 1, 'Apple', 'Fits anywhere.'], jar: [2, 2, 'Pellet jar', 'Barn owl. Two voles, by the look of it.'], feather: [3, 1, 'Feather tube', 'One jay primary, very blue.'],
+  };
+
+  /* ---- the model: rectangles on 15 x 7 squares, knowing nothing about pixels ---- */
+  const START = [['scope', 0, 4, 0], ['net', 5, 5, 0], ['tripod', 3, 0, 0], ['lantern', 5, 1, 0], ['notebook', 3, 2, 0], ['tin', 7, 2, 0], ['rope', 1, 2, 0], ['thermos', 5, 4, 1], ['tubes', 8, 1, 0, 14], ['tubes', 2, 6, 0, 5], ['apple', 0, 6, 0], ['apple', 1, 6, 0], ['press', 11, 2, 0]];
+  const FINDS = ['jar', 'feather'];
+  let items, history = [], found, held = null, cur = { x: 11, y: 2 }, sorted = false, uid = 0;
+  const size = (it, t = it.turn) => { const [w, h] = KIND[it.kind]; return t % 2 ? [h, w] : [w, h]; };
+  const rect = (it) => { const [w, h] = size(it); return { x: it.x, y: it.y, w, h }; };
+  const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const at = (x, y) => items.find((it) => it !== held?.it && hits(rect(it), { x, y, w: 1, h: 1 }));
+  const under = (q, not) => items.filter((it) => it !== not && hits(rect(it), q));
+  const inside = (q) => q.y >= 0 && q.y + q.h <= H && (q.x >= 0 && q.x + q.w <= CW || q.x >= CW && q.x + q.w <= COLS);
+  const packed = () => items.every((it) => it.x < CW);
+  const save = () => ({ found, items: items.map((it) => ({ ...it })) });
+  const title = (it) => KIND[it.kind][2];
+  const span = (it) => size(it).join(' x ');
+
+  function space() {
+    const grid = Array.from({ length: H }, () => Array(CW).fill(0));
+    for (const it of items) { if (it === held?.it) continue; const q = rect(it); for (let y = q.y; y < q.y + q.h; y++) for (let x = q.x; x < Math.min(CW, q.x + q.w); x++) grid[y][x] = 1; }
+    let free = 0, best = { x: 0, y: 0, w: 0, h: 0 };
+    for (let y = 0; y < H; y++) for (let x = 0; x < CW; x++) {
+      if (grid[y][x]) continue;
+      free++;
+      let w = CW - x;
+      for (let h = 1; y + h <= H && w; h++) { let k = 0; while (k < w && !grid[y + h - 1][x + k]) k++; w = k; if (w * h > best.w * best.h) best = { x, y, w, h }; }
+    }
+    return { free, best };
+  }
+  // What would happen if it were let go here. The footprint, the text and the drop itself all ask this.
+  function judge(q = held.q) {
+    if (!q) return { type: 'off', others: [] };
+    if (!inside(q)) return { type: 'blocked', others: [], edge: true };
+    const others = under(q, held.it), one = others[0];
+    if (!one) return { type: 'free', others };
+    if (others.length > 1) return { type: 'blocked', others };
+    if (one.kind === 'tubes' && held.it.kind === 'tubes' && one.n < FULL) return { type: 'merge', others };
+    return { type: 'swap', others };
+  }
+
+  /* ---- pictures: every item is a spring on a pivot, so it turns about the finger and big things trail a little ---- */
+  let raf = 0, before = 0;
+  const layer = $('items'), views = new Map();
+  function view(it) {
+    let v = views.get(it.id);
+    if (v) return v;
+    const [w, h] = KIND[it.kind], el = document.createElement('div');
+    el.className = 'agi-item';
+    el.innerHTML = `<svg width="${w * C}" height="${h * C}" viewBox="0 0 ${w * C} ${h * C}" style="left:${-w * C / 2}px;top:${-h * C / 2}px"></svg>` + (it.kind === 'tubes' ? '<span class="agi-count"></span>' : '');
+    layer.append(el);
+    v = { el, svg: el.firstChild, tag: el.querySelector('.agi-count'), lx: 0, ly: 0, x: 0, y: 0, vx: 0, vy: 0, a: it.turn * 90, va: 0, s: 1, vs: 0, tilt: 0, n: -1, area: w * h, fresh: true };
+    views.set(it.id, v);
+    return v;
+  }
+  const spin = (x, y, deg) => { const a = deg * Math.PI / 180, k = Math.cos(a), s = Math.sin(a); return [x * k - y * s, x * s + y * k]; };
+  const middle = (q) => [px(q.x) + q.w * C / 2, (q.y + q.h / 2) * C];
+  // Change the point an item hangs from without moving the picture.
+  function hang(v, x, y) {
+    const [ox, oy] = spin(v.lx, v.ly, v.a), cx = v.x - ox, cy = v.y - oy, [lx, ly] = spin(x - cx, y - cy, -v.a);
+    v.lx = lx; v.ly = ly; v.x = x; v.y = y;
+  }
+  function goal(it, v) { // where the pivot wants to be
+    if (it === held?.it && held.ptr) return [held.px, held.py];
+    const [cx, cy] = middle(it === held?.it ? held.q : rect(it)), [ox, oy] = spin(v.lx, v.ly, it.turn * 90);
+    return [cx + ox, cy + oy];
+  }
+  function frame(now) {
+    const dt = Math.min(.032, (now - before) / 1000 || .016) / 4;
+    before = now;
+    let busy = false;
+    for (const it of items) {
+      const v = view(it), up = it === held?.it, [gx, gy] = goal(it, v), ga = it.turn * 90, gs = up ? 1.04 : 1;
+      if (hf.reducedMotion || v.fresh) { v.x = gx; v.y = gy; v.a = ga; v.s = gs; v.vx = v.vy = v.va = v.vs = v.tilt = 0; v.fresh = false; } else {
+        const w = up ? 74 - v.area * 2.6 : v.slow ? 17 : 52;
+        for (let i = 0; i < 4; i++) {
+          v.vx += (w * w * (gx - v.x) - 2 * w * v.vx) * dt; v.x += v.vx * dt;
+          v.vy += (w * w * (gy - v.y) - 2 * w * v.vy) * dt; v.y += v.vy * dt;
+          v.va += (44 * 44 * (ga - v.a) - 78 * v.va) * dt; v.a += v.va * dt;
+          v.vs += (46 * 46 * (gs - v.s) - 62 * v.vs) * dt; v.s += v.vs * dt;
+        }
+        const lean = up ? clamp(v.vx * .0016, -2.4, 2.4) : 0;
+        v.tilt += (lean - v.tilt) * .22;
+        const still = Math.abs(gx - v.x) + Math.abs(gy - v.y) < .08 && Math.abs(v.vx) + Math.abs(v.vy) < 2 && Math.abs(ga - v.a) < .05 && Math.abs(gs - v.s) < .0006 && Math.abs(v.tilt) < .02;
+        if (still) { v.x = gx; v.y = gy; v.a = ga; v.s = gs; v.vx = v.vy = v.va = v.vs = v.tilt = 0; v.slow = false; v.el.classList.remove('is-landing'); } else busy = true;
+      }
+      const [ox, oy] = spin(v.lx, v.ly, v.a), lift = (v.s - 1) / .04 * 6;
+      v.el.style.transform = `translate(${(v.x - ox + (v.shake || 0)).toFixed(2)}px, ${(v.y - oy - lift).toFixed(2)}px) scale(${v.s.toFixed(4)})`;
+      v.svg.style.transform = `rotate(${(v.a + v.tilt).toFixed(2)}deg)`;
+      if (v.shakeAt) { const t = (now - v.shakeAt) / 140; v.shake = t < 1 && !hf.reducedMotion ? Math.sin(t * Math.PI * 4) * 3 : 0; if (t < 1) busy = true; else v.shakeAt = 0; }
+    }
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  const box = (el, q, grow = 0) => { el.style.left = px(q.x) - grow + 'px'; el.style.top = q.y * C - grow + 'px'; el.style.width = q.w * C + 2 * grow + 'px'; el.style.height = q.h * C + 2 * grow + 'px'; };
+  const names = (list) => [...new Set(list.map((it) => it.kind === 'apple' && list.filter((o) => o.kind === 'apple').length > 1 ? 'both apples' : title(it).toLowerCase()))].reduce((s, n, i, a) => s + (i ? i === a.length - 1 ? ' and ' : ', ' : '') + n, '');
+  const ICON = { good: 'M2 8l4 4l7-9', info: 'M3 5h9l-3-3M12 10H3l3 3', bad: 'M3 3l9 9M12 3l-9 9' };
+  let message = '', messageTone = '';
+
+  function paint() {
+    for (const [id, v] of views) if (!items.some((it) => it.id === id)) { v.el.remove(); views.delete(id); }
+    $('recesses').innerHTML = '';
+    for (const it of items) {
+      const v = view(it), up = it === held?.it;
+      v.el.classList.toggle('is-held', up);
+      if (v.n !== it.n || !v.svg.firstChild) { v.n = it.n; v.svg.innerHTML = ART[it.kind](it); if (v.tag) v.tag.textContent = `${it.n}/${FULL}`; }
+      const hole = document.createElement('div');
+      hole.className = 'agi-recess' + (up ? ' is-origin' : '') + (it.x >= CW ? ' is-bench' : '');
+      box(hole, rect(it), -2);
+      if (up && held.homeless) continue; // swapped out: its old place is taken
+      $('recesses').append(hole);
+    }
+    const s = space(), fits = s.best.w ? `${s.best.w} x ${s.best.h}` : 'none';
+    $('space').innerHTML = `<b>${s.free}</b> squares free, largest gap <b>${fits}</b>`;
+    $('gap').hidden = !s.best.w; if (s.best.w) box($('gap'), s.best, -5);
+    const out = items.filter((it) => it.x >= CW && it !== held?.it || it === held?.it && held.it.x >= CW).length, done = packed() && !held;
+    $('finds').textContent = out ? `${out} ${out === 1 ? 'thing' : 'things'} left to pack` : done && found === FINDS.length ? 'Nothing left behind' : 'Clear';
+    stage.classList.toggle('is-packed', done);
+    board.classList.toggle('is-held', !!held);
+
+    /* cursor, footprint, verdict */
+    const over = held ? null : at(cur.x, cur.y), it = held?.it || over, j = held && judge();
+    $('cursor').hidden = !!held;
+    if (!held) box($('cursor'), over ? rect(over) : { ...cur, w: 1, h: 1 }, over ? -1 : -4);
+    const tone = !j ? '' : j.type === 'free' ? 'good' : j.type === 'blocked' ? 'bad' : j.type === 'off' ? '' : 'info';
+    $('foot').hidden = !j || !held.q;
+    $('foot').className = 'agi-foot is-' + tone;
+    if (j && held.q) box($('foot'), held.q, 1);
+    $('clashes').innerHTML = '';
+    if (j?.type === 'blocked') for (let y = held.q.y; y < held.q.y + held.q.h; y++) for (let x = held.q.x; x < held.q.x + held.q.w; x++) if (at(x, y)) { const d = document.createElement('div'); d.className = 'agi-clash'; d.style.left = px(x) + 'px'; d.style.top = y * C + 'px'; $('clashes').append(d); }
+
+    let say = '', t = tone;
+    if (j) say = { free: held.q?.x >= CW ? 'Leave on the bench' : 'Fits', off: 'Let go to put back', blocked: `Blocked by ${names(j.others)}`, swap: `Swaps with ${names(j.others)}`, merge: j.others[0] && `${held.it.n} + ${j.others[0].n} makes ${Math.min(FULL, held.it.n + j.others[0].n)}` }[j.type];
+    else if (message) { say = message; t = messageTone; }
+    else if (over && over.x >= CW) { const [w, h] = size(over), f = room(over); say = f ? 'There is room for it' : s.free < w * h ? `Needs ${w * h} squares` : `Needs a clear ${w} x ${h}`; t = f ? 'good' : 'bad'; }
+    $('verdict').className = 'agi-verdict is-' + t;
+    $('verdict').innerHTML = say ? (ICON[t] ? `<svg viewBox="0 0 15 15" aria-hidden="true"><path d="${ICON[t]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : '') + say : '';
+    $('name').innerHTML = it ? `${title(it)}<span>${it.kind === 'tubes' ? `${it.n} of ${FULL}, ` : ''}${span(it)}</span>` : `Empty ${cur.x < CW ? 'foam' : 'bench'}`;
+    $('note').textContent = it ? KIND[it.kind][3] : cur.x < CW ? `Row ${cur.y + 1}, column ${cur.x + 1}` : 'Put things here to make room.';
+
+    const twin = partner(it);
+    const labels = { act: held ? { swap: 'Swap', merge: 'Combine' }[j.type] || 'Place' : 'Lift', back: held ? 'Put back' : 'Undo', sort: sorted && !held ? 'Unsort' : 'Auto-sort' };
+    const can = { act: held ? j.type !== 'blocked' && j.type !== 'off' : !!over, back: !!held || history.length > 0, left: !!held, right: !!held, merge: !!twin, sort: !held };
+    for (const b of $('keys').children) { const k = b.dataset.do; if (labels[k]) b.lastChild.textContent = labels[k]; b.setAttribute('aria-disabled', !can[k]); }
+    $('list').innerHTML = items.map((o) => `<li>${title(o)}${o.kind === 'tubes' ? `, ${o.n} of ${FULL}` : ''}, ${size(o).join(' by ')}, ${o === held?.it ? 'lifted' : where(o)}</li>`).join('');
+    wake();
+  }
+  const where = (q) => q.x < CW ? `row ${q.y + 1} column ${q.x + 1}` : `on the bench, row ${q.y + 1} column ${q.x - CW + 1}`;
+  const partner = (it) => it?.kind === 'tubes' && it.n < FULL ? items.find((o) => o !== it && o.kind === 'tubes' && o.n < FULL) : null;
+  function room(it) { for (const t of [0, 1]) { const [w, h] = size(it, t); for (let y = 0; y + h <= H; y++) for (let x = 0; x + w <= CW; x++) if (!under({ x, y, w, h }, it).length) return { x, y, t }; } return null; }
+
+  let wipe;
+  function tell(text, tone = '', aloud = text) {
+    message = text; messageTone = tone; clearTimeout(wipe);
+    if (text) wipe = setTimeout(() => { message = ''; paint(); }, tone === 'info' ? 6000 : 3200);
+    if (aloud && !hf.preview) hf.announce(aloud);
+  }
+  function speak() {
+    if (hf.preview) return;
+    if (!held) { const o = at(cur.x, cur.y); return hf.announce(o ? `${title(o)}${o.kind === 'tubes' ? `, ${o.n} of ${FULL}` : ''}, ${size(o).join(' by ')}, ${where(o)}` : `Empty, ${where(cur)}`); }
+    if (held.q) hf.announce(`${title(held.it)}, ${size(held.it).join(' by ')}, ${where(held.q)}, ${$('verdict').textContent}`);
+  }
+
+  /* ---- actions ---- */
+  function lift(it, ptr) {
+    const v = view(it), q = rect(it);
+    held = { it, before: save(), cell: { ...cur }, q, home: { x: it.x, y: it.y, turn: it.turn }, ptr: !!ptr };
+    message = ''; sorted = false;
+    if (ptr) { held.px = ptr.x; held.py = ptr.y; hang(v, ptr.x, ptr.y); } else { cur.x = clamp(cur.x, q.x, q.x + q.w - 1); cur.y = clamp(cur.y, q.y, q.y + q.h - 1); hang(v, px(cur.x) + C / 2, cur.y * C + C / 2); }
+    paint();
+  }
+  function finish(text) {
+    history.push(held.before); if (history.length > 60) history.shift();
+    held = null;
+    tell(text, 'good', `${text}. ${space().free} squares free.`);
+    paint(); arrive();
+  }
+  function thump(it) { // whatever is next to a heavy thing feels it land
+    const q = rect(it), g = { x: q.x - 1, y: q.y - 1, w: q.w + 2, h: q.h + 2 }, v = view(it), [mx, my] = middle(q);
+    v.el.classList.add('is-landing');
+    for (const o of under(g, it)) { const [ox, oy] = middle(rect(o)), d = Math.hypot(ox - mx, oy - my) || 1, p = v.area * 38; view(o).vx += (ox - mx) / d * p; view(o).vy += (oy - my) / d * p; }
+  }
+  function place() {
+    const j = judge(), it = held.it, v = view(it);
+    if (j.type === 'off') return putBack();
+    if (j.type === 'blocked') { v.shakeAt = performance.now(); wake(); if (!hf.preview) hf.announce(`Does not fit. ${$('verdict').textContent}`); return false; }
+    if (j.type === 'merge') return merge(it, j.others[0]);
+    it.x = held.q.x; it.y = held.q.y;
+    if (held.ptr) { cur.x = clamp(cur.x, it.x, it.x + held.q.w - 1); cur.y = clamp(cur.y, it.y, it.y + held.q.h - 1); }
+    thump(it);
+    if (j.type === 'free') { finish(it.x < CW ? `${title(it)} packed` : `${title(it)} on the bench`); return true; }
+    /* swap: what was here is now in the hand */
+    const next = j.others[0], w = view(next), q = rect(next);
+    const { before, cell, ptr, px: hx, py: hy } = held;
+    held = { it: next, before, cell, q, home: { x: next.x, y: next.y, turn: next.turn }, ptr, px: hx, py: hy, homeless: true };
+    if (ptr) { const [cx, cy] = middle(q); hang(w, clamp(hx, cx - q.w * C / 2 + 8, cx + q.w * C / 2 - 8), clamp(hy, cy - q.h * C / 2 + 8, cy + q.h * C / 2 - 8)); follow(hx, hy); } else {
+      cur.x = clamp(cur.x, q.x, q.x + q.w - 1); cur.y = clamp(cur.y, q.y, q.y + q.h - 1); hang(w, px(cur.x) + C / 2, cur.y * C + C / 2);
+    }
+    paint();
+    if (!hf.preview) hf.announce(`${title(it)} placed. ${title(next)} lifted.`);
+    return true;
+  }
+  function putBack() {
+    if (!held) return;
+    const it = held.it, name = title(it);
+    cur = held.cell; // the cursor goes home too
+    restore(held.before); // the whole swap chain goes back, not only the last link
+    tell(`${name} put back`, '', `${name} put back. Nothing changed.`);
+    paint();
+  }
+  function restore(s) {
+    const old = new Map(items.map((it) => [it.id, it]));
+    items = s.items.map((it) => Object.assign(old.get(it.id) || {}, it));
+    found = s.found; held = null;
+    clearTimeout(arriving);
+  }
+  function undo() {
+    if (!history.length) { tell('Nothing to undo'); return paint(); }
+    restore(history.pop()); sorted = false;
+    tell('Undone'); paint(); if (packed()) arrive();
+  }
+  function turn(dir) {
+    if (!held) return;
+    const it = held.it, { x, y, w, h } = held.q || rect(it), gx = cur.x - x, gy = cur.y - y;
+    it.turn += dir;
+    if (held.ptr) follow(held.px, held.py); else {
+      const [nx, ny] = dir > 0 ? [h - 1 - gy, gx] : [gy, w - 1 - gx];
+      settle({ x: cur.x - nx, y: cur.y - ny, w: h, h: w });
+    }
+    paint(); speak();
+  }
+  // Keep a lifted item wholly on one of the two surfaces.
+  function settle(q) {
+    const bench = cur.x >= CW && q.w <= BW;
+    q.x = bench ? clamp(q.x, CW, COLS - q.w) : clamp(q.x, 0, CW - q.w);
+    q.y = clamp(q.y, 0, H - q.h);
+    held.q = q;
+    cur.x = clamp(cur.x, q.x, q.x + q.w - 1); cur.y = clamp(cur.y, q.y, q.y + q.h - 1);
+  }
+  function merge(from, into) {
+    const start = held?.before || save(), moved = Math.min(from.n, FULL - into.n);
+    into.n += moved; from.n -= moved;
+    if (!from.n) items = items.filter((it) => it !== from); else if (held) { from.x = held.home.x; from.y = held.home.y; from.turn = held.home.turn; }
+    held = { before: start };
+    cur = { x: into.x, y: into.y };
+    view(into).vs = 1.6; // a small swallow
+    finish(from.n ? `One full box, ${from.n} left over` : `${into.n} of ${FULL} in one box`);
+  }
+  function combine() {
+    const it = held?.it || at(cur.x, cur.y), other = partner(it);
+    if (!other) { tell(it?.kind === 'tubes' ? 'No other box to combine with' : 'Only specimen tubes combine'); return paint(); }
+    merge(held ? it : other, held ? other : it);
+  }
+  function sort() {
+    if (held) { tell('Put it down first'); return paint(); }
+    if (sorted) return undo(); // the same button takes it back
+    const mine = items.filter((it) => it.x < CW), start = save();
+    const tries = [(a) => { const [w, h] = KIND[a.kind]; return w * h; }, (a) => Math.max(...size(a)), (a) => KIND[a.kind][1] * 20 + KIND[a.kind][0]];
+    for (const by of tries) {
+      const done = [], ok = [...mine].sort((a, b) => by(b) - by(a) || a.id - b.id).every((it) => {
+        for (let y = 0; y < H; y++) for (let x = 0; x < CW; x++) for (const t of [0, 1]) {
+          const [w, h] = size(it, t), q = { it, x, y, w, h, t };
+          if (x + w <= CW && y + h <= H && !done.some((d) => hits(d, q))) { done.push(q); return true; }
+        }
+        return false;
+      });
+      if (!ok) continue;
+      for (const d of done) { d.it.x = d.x; d.it.y = d.y; if (Math.abs(d.it.turn) % 2 !== d.t) d.it.turn += d.it.turn > 0 ? -1 : 1; view(d.it).slow = true; }
+      history.push(start); sorted = true;
+      const s = space();
+      tell(`Sorted, largest gap ${s.best.w} x ${s.best.h}`, 'good'); return paint();
+    }
+    tell('No tidier way to pack this', 'bad'); paint();
+  }
+  /* A clear bench does not stay clear for long. */
+  let arriving;
+  function arrive() {
+    clearTimeout(arriving);
+    if (!packed() || held || hf.preview) return;
+    if (found === FINDS.length) { tell(`Latched, ${space().free} squares to spare`, 'good'); return paint(); }
+    arriving = setTimeout(() => {
+      if (held || !packed()) return;
+      const it = { id: ++uid, kind: FINDS[found++], x: CW + 1, y: 2, turn: 0 };
+      items.push(it);
+      const v = view(it); v.fresh = false; [v.x, v.y] = middle(rect(it)); v.x += hf.reducedMotion ? 0 : 340; v.slow = true;
+      tell(`New find: ${title(it).toLowerCase()}`, 'info'); paint();
+    }, 1500);
+  }
+
+  /* ---- moving with a D-pad ---- */
+  function move(dx, dy) {
+    if (held) {
+      if (held.ptr) grabKeys();
+      const { x, y, w, h } = held.q, bench = x >= CW;
+      let nx = x + dx, ny = y + dy;
+      if (dx > 0 && !bench && nx + w > CW) { if (w > BW) { tell('', '', ''); view(held.it).shakeAt = performance.now(); wake(); return hf.announce('Too wide for the bench. Turn it first.'); } nx = CW; } // hop across the hinge
+      if (dx < 0 && bench && nx < CW) nx = CW - w;
+      if (nx < 0 || nx + w > COLS || ny < 0 || ny + h > H) return bump(dx, dy);
+      cur.x += nx - x; cur.y += ny - y;
+      held.q = { x: nx, y: ny, w, h };
+    } else {
+      const o = at(cur.x, cur.y), q = o ? rect(o) : { ...cur, w: 1, h: 1 }; // step over a big item in one press, in the same row
+      const nx = dx > 0 ? q.x + q.w : dx < 0 ? q.x - 1 : cur.x, ny = dy > 0 ? q.y + q.h : dy < 0 ? q.y - 1 : cur.y;
+      if (nx < 0 || nx >= COLS || ny < 0 || ny >= H) return;
+      cur = { x: nx, y: ny };
+    }
+    message = '';
+    $('cursor').classList.remove('is-quiet');
+    paint(); speak();
+  }
+  function bump(dx, dy) { const v = view(held.it); v.vx += dx * 260; v.vy += dy * 260; wake(); }
+  function grabKeys() { // from hand to D-pad: carry on from the footprint
+    held.ptr = false;
+    if (!held.q) held.q = { ...rect(held.it) };
+    settle(held.q);
+    hang(view(held.it), ...spinPivot());
+  }
+  const spinPivot = () => { const v = view(held.it), [ox, oy] = spin(v.lx, v.ly, v.a); return [v.x - ox, v.y - oy]; };
+
+  /* ---- pointer: drag, or click to pick up and click to put down ---- */
+  let press = null, scale = 1;
+  const point = (e) => { const b = board.getBoundingClientRect(); return { x: (e.clientX - b.left) / scale, y: (e.clientY - b.top) / scale }; };
+  function cell(p, slack = 30) {
+    if (p.y < -slack || p.y > H * C + slack) return null;
+    const y = clamp(Math.floor(p.y / C), 0, H - 1), left = CW * C;
+    if (p.x >= -slack && p.x < left + SHIFT / 2) return { x: clamp(Math.floor(p.x / C), 0, CW - 1), y };
+    if (p.x >= left + SHIFT / 2 && p.x <= left + SHIFT + BW * C + slack) return { x: CW + clamp(Math.floor((p.x - left - SHIFT) / C), 0, BW - 1), y };
+    return null;
+  }
+  function follow(x, y) {
+    held.ptr = true; held.px = x; held.py = y;
+    const v = view(held.it), [ox, oy] = spin(v.lx, v.ly, held.it.turn * 90), [w, h] = size(held.it), on = cell({ x, y });
+    if (!on) { held.q = null; return; }
+    const bench = on.x >= CW, left = x - ox - w * C / 2 - (bench ? CW * C + SHIFT : 0);
+    if (bench && w > BW) { held.q = null; return; }
+    cur = on;
+    const fx = left / C, fy = (y - oy - h * C / 2) / C, from = bench ? CW : 0, wide = bench ? BW : CW;
+    held.q = { x: from + clamp(Math.round(fx), 0, wide - w), y: clamp(Math.round(fy), 0, H - h), w, h };
+    if (judge().type === 'blocked') { // nearly over a hole it fits: lean into the hole
+      let near = .95;
+      for (let i = Math.floor(fx); i <= fx + 1; i++) for (let j = Math.floor(fy); j <= fy + 1; j++) {
+        const q = { x: from + i, y: j, w, h }, d = Math.hypot(i - fx, j - fy);
+        if (i >= 0 && i + w <= wide && d < near && inside(q) && !under(q, held.it).length) { near = d; held.q = q; }
+      }
+    }
+    cur = { x: clamp(cur.x, held.q.x, held.q.x + w - 1), y: clamp(cur.y, held.q.y, held.q.y + h - 1) };
+  }
+  board.addEventListener('pointerdown', (e) => {
+    if (e.button || press) return;
+    const p = point(e), on = cell(p);
+    board.setPointerCapture(e.pointerId);
+    press = { id: e.pointerId, x: p.x, y: p.y, moved: false, lifted: false };
+    $('cursor').classList.add('is-quiet');
+    if (held) {
+      const v = view(held.it), [cx, cy] = spinPivot(), [w, h] = size(held.it);
+      if (Math.abs(p.x - cx) < w * C / 2 + 8 && Math.abs(p.y - cy) < h * C / 2 + 8) hang(v, p.x, p.y); // took hold of it again
+      follow(p.x, p.y); return paint();
+    }
+    if (!on) return;
+    cur = on; message = '';
+    const it = at(on.x, on.y);
+    if (it) { press.lifted = true; lift(it, p); } else paint();
+  });
+  board.addEventListener('pointermove', (e) => {
+    const p = point(e);
+    if (press && e.pointerId !== press.id) return;
+    if (!press && e.pointerType !== 'mouse') return;
+    if (press && Math.hypot(p.x - press.x, p.y - press.y) > 6) press.moved = true;
+    if (held) { follow(p.x, p.y); return paint(); }
+    const on = cell(p, 0);
+    if (on && (on.x !== cur.x || on.y !== cur.y)) { const a = at(cur.x, cur.y), b = at(on.x, on.y); cur = on; $('cursor').classList.add('is-quiet'); if (a !== b || !a) { message = ''; paint(); } }
+  });
+  const letGo = (e) => {
+    if (e.pointerId !== press?.id) return;
+    const { moved, lifted } = press;
+    press = null;
+    if (!held) return;
+    if (e.type === 'pointercancel') return putBack();
+    if (lifted && !moved) return speak(); // a click picks it up and keeps it in the hand
+    if (place() === false) { grabKeys(); paint(); } // refused: it waits over the squares it was refused
+  };
+  board.addEventListener('pointerup', letGo);
+  board.addEventListener('pointercancel', letGo);
+  addEventListener('contextmenu', (e) => { e.preventDefault(); turn(1); });
+
+  /* ---- buttons and keys ---- */
+  const DO = {
+    act: () => held ? place() : at(cur.x, cur.y) ? (lift(at(cur.x, cur.y)), speak()) : (tell('Nothing here to lift'), paint()),
+    back: () => held ? putBack() : undo(), left: () => turn(-1), right: () => turn(1), merge: combine, sort,
+  };
+  for (const b of $('keys').children) {
+    b.addEventListener('mousedown', (e) => e.preventDefault()); // a click must not take the D-pad away from the case
+    b.addEventListener('click', () => { if (held?.ptr) grabKeys(); DO[b.dataset.do](); });
+  }
+  const flash = (k) => { const b = $('keys').querySelector(`[data-do=${k}]`); b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 90); };
+  const KEYS = { Enter: 'act', ' ': 'act', Escape: 'back', q: 'left', e: 'right', x: 'merge', y: 'sort', z: 'undo' };
+  const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  let repeat, down = '';
+  const stopRepeat = () => { clearTimeout(repeat); down = ''; };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (e.ctrlKey || e.metaKey) { if (k === 'z') { e.preventDefault(); if (!e.repeat) held ? putBack() : undo(); } return; }
+    if (e.altKey) return;
+    const onButton = document.activeElement?.closest?.('#agi-keys');
+    if (onButton && (k === 'Enter' || k === ' ')) return; // tabbed to a button: it does what it says
+    if (ARROWS[k]) {
+      e.preventDefault();
+      if (e.repeat || k === down) return; // the gallery D-pad repeats without saying so
+      if (onButton) board.focus();
+      stopRepeat(); down = k;
+      move(...ARROWS[k]);
+      const again = () => { move(...ARROWS[k]); repeat = setTimeout(again, 82); };
+      repeat = setTimeout(again, 250);
+    } else if (KEYS[k]) {
+      e.preventDefault();
+      if (e.repeat || k === down) return; // the gallery D-pad repeats without saying so
+      if (KEYS[k] === 'undo') return held ? putBack() : undo();
+      if (held?.ptr && !press && KEYS[k] === 'act') { place(); } else DO[KEYS[k]]();
+      flash(KEYS[k]);
+    }
+  });
+  addEventListener('keyup', (e) => { if (e.key === down) stopRepeat(); });
+  addEventListener('blur', stopRepeat);
+  board.addEventListener('focus', () => { if (board.matches(':focus-visible')) speak(); });
+
+  /* ---- start ---- */
+  function fit() { scale = Math.min(innerWidth / 960, innerHeight / 600); stage.style.transform = `scale(${scale})`; }
+  addEventListener('resize', fit);
+  function reset() {
+    items = START.map(([kind, x, y, turn, n]) => ({ id: ++uid, kind, x, y, turn, n }));
+    held = null; history = []; found = 0; sorted = false; message = ''; cur = { x: 12, y: 3 };
+    paint();
+  }
+  fit(); reset();
+
+  /* Gallery card: the press will not go in. Turn the lantern on its side, nudge the tin, and it does. */
+  if (hf.preview) {
+    const goTo = (x, y) => () => { cur = { x, y }; paint(); }, up = () => lift(at(cur.x, cur.y)), m = (dx, dy) => () => move(dx, dy);
+    const times = (n, dx, dy, gap = 95) => Array.from({ length: n }, () => [gap, m(dx, dy)]);
+    const press3 = () => { up(); };
+    const script = [[0, () => { reset(); press3(); }], ...times(6, -1, 0, 0), [1300, place], [900, putBack], [500, goTo(5, 2)], [450, up], [450, () => turn(1)], ...times(6, -1, 0), ...times(2, 0, -1), [350, place],
+      [500, goTo(8, 3)], [350, up], [250, m(1, 0)], [350, place], [500, goTo(12, 3)], [400, press3], ...times(4, -1, 0), [150, m(0, -1)], [400, place], [2600, () => { stage.style.opacity = 0; }], [450, () => { stage.style.opacity = 1; }]];
+    let i = 0, timer;
+    const play = () => { const [gap, act] = script[i % script.length]; timer = setTimeout(() => { act(); i++; play(); }, gap); };
+    if (hf.reducedMotion) { press3(); for (let k = 0; k < 6; k++) move(-1, 0); } else {
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); play(); });
+      while (i < 7) script[i++][1]();
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

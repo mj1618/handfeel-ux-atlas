@@ -13,6 +13,7 @@ const titled = (key) => key.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCas
 // URL parameter, taxonomy group, heading, and how to read the values off a component.
 export const FACETS = [
   { key: 'form', group: 'formFactors', title: 'Form factor', of: (c) => c.formFactors },
+  { key: 'level', group: 'levels', title: 'Level', of: (c) => (c.level ? [c.level] : []) }, // one at a time, shown above the grid
   { key: 'origin', group: 'origins', title: 'Origin', of: (c) => [c.origin] },
   { key: 'cat', group: 'categories', title: 'Category', of: (c) => [c.category] },
   { key: 'input', group: 'interactions', title: 'Interaction', of: (c) => c.interactions },
@@ -42,7 +43,7 @@ export async function loadData() {
     item.hay = [
       [12, c.name], [9, item.aka.join(' | ')], [6, item.tags.join(' ')],
       [5, `${words('formFactors', c.formFactors)} ${words('categories', [c.category])} ${words('interactions', item.interactions)}`],
-      [4, `${words('domains', item.domains)} ${words('styles', item.styles)} ${words('origins', [c.origin])}`],
+      [4, `${words('domains', item.domains)} ${words('styles', item.styles)} ${words('origins', [c.origin])} ${words('levels', c.level ? [c.level] : [])}`],
       [3, c.summary ?? ''], [2, `${c.id} ${(c.sources ?? []).map((s) => `${s.product} ${s.publisher}`).join(' ')}`],
       [1, `${c.description ?? ''} ${c.review?.feel ?? ''}`],
     ].map(([w, s]) => [w, s.toLowerCase()]);
@@ -58,7 +59,7 @@ export async function loadData() {
     ...f, options: Object.keys(taxonomy[f.group] ?? {}).map((k) => ({ key: k, label: label(f.group, k), hint: hint(f.group, k) })),
   }));
   facets[0].options = forms.map((k) => ({ key: k, label: devices[k].label, hint: devices[k].description }));
-  return { items, byId: new Map(items.map((c) => [c.id, c])), themes, devices, forms, facets, label, hint, taxonomy };
+  return { items, hasLevels: items.some((c) => c.level), byId: new Map(items.map((c) => [c.id, c])), themes, devices, forms, facets, label, hint, taxonomy };
 }
 
 const terms = (q) => q.toLowerCase().split(/[^\p{L}\p{N}+#.-]+/u).filter(Boolean);
@@ -95,6 +96,7 @@ export function query(data, state) {
     const tally = counts[f.key] = {};
     for (const c of found) if (passes(c, f.key)) for (const v of f.of(c)) tally[v] = (tally[v] ?? 0) + 1;
   }
+  const everyLevel = found.filter((c) => passes(c, 'level')).length; // includes entries that have no level yet
 
   // With devices chosen, pieces made for them come before pieces that merely also work there.
   const guest = (c) => (state.form.length && !state.form.includes(c.form) ? 1 : 0);
@@ -108,7 +110,7 @@ export function query(data, state) {
     new: (a, b) => (b.created ?? '').localeCompare(a.created ?? '') || byMix(a, b),
   };
   results.sort(order[state.sort] ?? byMix);
-  return { results, counts };
+  return { results, counts, everyLevel };
 }
 
 /* ---- State in the URL ---- */
@@ -126,6 +128,7 @@ export function readUrl(data) {
     const known = new Set(f.options.map((o) => o.key));
     s[f.key] = [...new Set((p.get(f.key) ?? '').split(','))].filter((k) => known.has(k));
   }
+  s.level = data.hasLevels ? s.level.slice(0, 1) : [];
   const id = p.get('c') || (location.hash.match(/^#\/c\/([a-z0-9-]+)$/) ?? [])[1];
   if (data.byId.has(id)) s.c = id;
   return s;

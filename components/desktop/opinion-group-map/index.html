@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commonground: Quay Street</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ogm { display: grid; grid-template: 76px minmax(0, 1fr) / 372px minmax(0, 1fr) 376px; height: 100vh; min-height: 660px; background: var(--bg); color: var(--text); font-size: 15px; line-height: 20px; overflow: hidden; }
+  .ogm h1, .ogm h2, .ogm p, .ogm ul { margin: 0; padding: 0; list-style: none; }
+  .ogm [hidden] { display: none !important; }
+  .ogm button { cursor: pointer; touch-action: manipulation; border-radius: 0; }
+  .ogm-head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; border-bottom: 3px solid var(--text); }
+  .ogm-head p { padding-left: 24px; font-weight: 700; }
+  .ogm-head h1 { font-size: 21px; line-height: 25px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  .ogm-head span { padding: 0 24px; color: var(--text-muted); text-align: right; }
+
+  /* ---- answer ---- */
+  .ogm-ask { display: flex; flex-direction: column; min-width: 0; padding: 24px; }
+  .ogm-deck { position: relative; flex: 1 1 250px; min-height: 200px; max-height: 300px; }
+  .ogm-card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px 20px; background: var(--accent); color: var(--on-accent); }
+  .ogm-card p { font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; text-wrap: pretty; }
+  .ogm-card span { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .ogm-card.is-last { background: var(--surface); color: var(--text); overflow: auto; justify-content: flex-start; gap: 10px; }
+  .ogm-card.is-last p { font-size: 24px; line-height: 28px; } .ogm-card.is-last span { font-size: 15px; }
+  .ogm-fly { z-index: 2; pointer-events: none; }
+  .ogm-votes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 3px; }
+  .ogm-votes button { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; height: 76px; padding: 10px 12px; border: 0; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 700; transition: background var(--dur-1), color var(--dur-1); }
+  .ogm-votes button svg { display: block; }
+  .ogm-votes button:hover, .ogm-votes button.is-hit { background: var(--accent-2); color: var(--on-accent-2); }
+  .ogm-votes button:active { transform: translateY(2px); }
+  .ogm-votes button:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; transform: none; }
+  .ogm-back { align-self: flex-start; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+  .ogm-back:disabled { color: var(--text-muted); text-decoration: none; cursor: default; }
+  .ogm-write { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--text); }
+  .ogm-write label { display: flex; justify-content: space-between; font-weight: 700; } .ogm-write label span { font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ogm-write div { display: flex; gap: 3px; margin-top: 8px; }
+  .ogm-write textarea { flex: 1; min-width: 0; height: 64px; padding: 8px 10px; border: 1px solid var(--text-muted); border-radius: 0; background: var(--surface); resize: none; line-height: 20px; }
+  .ogm-write textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .ogm-write button { width: 64px; border: 0; background: var(--text); color: var(--bg); font-weight: 700; }
+  .ogm-write button:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .ogm-hint { min-height: 40px; padding-top: 8px !important; font-size: 14px; color: var(--text-muted); }
+  .ogm-hint b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+  /* ---- map ---- */
+  .ogm-mid { display: flex; flex-direction: column; min-width: 0; border: solid var(--border); border-width: 0 1px; }
+  .ogm-map { position: relative; flex: 1; min-height: 0; cursor: pointer; }
+  .ogm-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ogm-g { background: color-mix(in srgb, var(--bg) 82%, transparent) !important; position: absolute; left: 0; top: 0; min-width: 48px; height: 44px; padding: 0 6px; border: 0; background: none; color: var(--text); display: flex; align-items: baseline; gap: 5px; font-size: 14px; font-variant-numeric: tabular-nums; line-height: 44px; }
+  .ogm-g b { font-size: 34px; letter-spacing: -.03em; } .ogm-g[aria-pressed=true] { background: var(--text) !important; color: var(--bg); }
+  .ogm-you { position: absolute; left: 0; top: 0; padding: 0 6px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; line-height: 20px; white-space: nowrap; pointer-events: none; }
+  .ogm-key { position: absolute; left: 20px; bottom: 8px; display: flex; gap: 16px; font-size: 13px; color: var(--text-muted); pointer-events: none; background: var(--bg); }
+  .ogm-key span { display: flex; align-items: center; gap: 6px; }
+  .ogm-why { flex: none; height: 148px; padding: 14px 24px 0; border-top: 1px solid var(--text); }
+  .ogm-why p { font-size: 21px; line-height: 27px; font-weight: 600; letter-spacing: -.01em; text-wrap: pretty; }
+  .ogm-why span { display: block; margin-top: 6px; color: var(--text-muted); font-size: 14px; }
+
+  /* ---- reading ---- */
+  .ogm-read { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .ogm-tabs { flex: none; display: grid; grid-template-columns: 1.4fr repeat(var(--n, 3), 1fr) 1.9fr; }
+  .ogm-tabs button { height: 48px; border: 0; border-bottom: 1px solid var(--text); background: none; color: var(--text); font-weight: 600; }
+  .ogm-tabs button[aria-selected=true] { background: var(--text); color: var(--bg); }
+  .ogm-tabs button:hover:not([aria-selected=true]) { background: var(--surface-2); }
+  .ogm-tabs button:focus-visible, .ogm-row:focus-visible { outline-offset: -3px; }
+  .ogm-panel { flex: 1; overflow: hidden auto; padding: 16px 20px 20px; }
+  .ogm-panel:focus-visible { outline-offset: -3px; }
+  .ogm-sum { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 0 12px; padding-bottom: 14px; }
+  .ogm-sum b { display: block; font-size: 40px; line-height: 44px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .ogm-sum span { color: var(--text-muted); font-size: 14px; }
+  .ogm-lead { padding-bottom: 14px !important; color: var(--text-muted); } .ogm-lead b { color: var(--text); }
+  .ogm-panel li { border-top: 1px solid var(--border); }
+  .ogm-line { padding: 10px 0 12px !important; margin-top: 0; border-top: 3px solid var(--text) !important; color: var(--text-muted); font-size: 14px; }
+  .ogm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; width: 100%; padding: 11px 0 12px; border: 0; background: none; color: var(--text); text-align: left; font-size: 15px; line-height: 19px; }
+  .ogm-row:hover, .ogm-row[aria-pressed=true] { box-shadow: inset 4px 0 var(--accent), -12px 0 var(--surface-2), 12px 0 var(--surface-2); background: var(--surface-2); padding-left: 12px; }
+  .ogm-row strong { font-size: 24px; line-height: 24px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .ogm-bars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 12px; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
+  .ogm-bars > span { display: block; color: var(--text-muted); } .ogm-bars > span.is-me { color: var(--text); font-weight: 700; }
+  .ogm-bar { display: flex; height: 7px; margin-top: 4px; background: var(--surface-2); }
+  .ogm-bar i { background: var(--accent); } .ogm-bar i + i { background: repeating-linear-gradient(90deg, var(--text-muted) 0 1px, transparent 1px 4px); } .ogm-bar i + i + i { background: var(--accent-2); }
+  .ogm-mine { padding: 11px 0 8px; }
+  .ogm-seg { display: flex; gap: 2px; margin-top: 7px; }
+  .ogm-seg button { height: 30px; padding: 0 10px; border: 0; background: var(--surface-2); color: var(--text-muted); font-size: 13px; font-weight: 600; }
+  .ogm-seg button:hover { color: var(--text); } .ogm-seg button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+
+  @media (max-width: 1100px) { .ogm { grid-template-columns: 312px minmax(0, 1fr) 316px; } .ogm-ask { padding: 16px; } .ogm-head p { padding-left: 16px; } .ogm-card p { font-size: 25px; line-height: 29px; } .ogm-votes button { padding: 8px 9px; font-size: 15px; } .ogm-seg button { height: 44px; } }
+  @media (max-width: 860px) {
+    .ogm { height: auto; overflow: visible; grid-template: auto auto auto / minmax(0, 1fr); } .ogm-head { display: block; padding: 14px 16px; } .ogm-head p, .ogm-head span { padding: 0; text-align: left; }
+    .ogm-mid { border-width: 1px 0; } .ogm-map { flex: none; height: min(100vw, 480px); } .ogm-deck { flex-basis: 220px; min-height: 220px; } .ogm-write { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ogm * { transition: none !important; } }
+</style>
+
+<main class="ogm">
+  <header class="ogm-head"><p>Commonground</p><h1>What should happen to Quay Street on summer weekends?</h1><span id="ogm-total"></span></header>
+
+  <section class="ogm-ask" aria-label="Your answer">
+    <div class="ogm-deck" id="ogm-deck"><div class="ogm-card" id="ogm-card"><p id="ogm-now"></p><span id="ogm-count"></span></div></div>
+    <div class="ogm-votes" role="group" aria-label="Vote" aria-describedby="ogm-now">
+      <button type="button" data-v="1" aria-keyshortcuts="a"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg>Agree</button>
+      <button type="button" data-v="-1" aria-keyshortcuts="d"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="none" stroke="currentColor" stroke-width="3"/></svg>Disagree</button>
+      <button type="button" data-v="0" aria-keyshortcuts="p"><svg width="16" height="16" aria-hidden="true"><path d="M1 8h14" stroke="currentColor" stroke-width="3"/></svg>Pass</button>
+    </div>
+    <button class="ogm-back" id="ogm-back" type="button" aria-keyshortcuts="u">Take back last vote</button>
+    <form class="ogm-write" id="ogm-write">
+      <label for="ogm-text">Something missing? Say it <span id="ogm-left">140</span></label>
+      <div><textarea id="ogm-text" maxlength="140" placeholder="One idea others can agree or disagree with" aria-describedby="ogm-hint"></textarea><button type="submit" id="ogm-add" disabled>Add</button></div>
+      <p class="ogm-hint" id="ogm-hint"></p>
+    </form>
+  </section>
+
+  <section class="ogm-mid" aria-label="Map of everybody, close together means similar votes">
+    <div class="ogm-map" id="ogm-map"><canvas id="ogm-dots" aria-hidden="true"></canvas><div class="ogm-you" id="ogm-you"></div>
+      <div class="ogm-key" id="ogm-key" aria-hidden="true" hidden><span><svg width="10" height="10"><circle cx="5" cy="5" r="4.500" fill="var(--accent)"/></svg>agree</span><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.500" fill="none" stroke="var(--accent-2)" stroke-width="2"/></svg>disagree</span><span><svg width="10" height="10"><path d="M1 5h8" stroke="var(--text-muted)" stroke-width="2"/></svg>passed or not asked</span></div>
+    </div>
+    <div class="ogm-why"><p id="ogm-why"></p><span id="ogm-sub"></span></div>
+  </section>
+
+  <section class="ogm-read" aria-label="Who thinks what">
+    <div class="ogm-tabs" id="ogm-tabs" role="tablist" aria-label="Whose view"></div>
+    <div class="ogm-panel" id="ogm-panel" role="tabpanel" tabindex="0"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('ogm-' + id);
+  const el = (tag, cls, parent, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; parent?.append(n); return n; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pct = (v) => Math.round(v * 100) + '%';
+
+  /* ---- the town: 24 statements, and how likely each of three leanings is to agree ---- */
+  const T = [
+    ['Close Quay Street to cars from ten until six', .18, .86, .9], ['Delivery vans need a guaranteed window every morning', .93, .55, .4], ['The noise after eleven is the real problem', .3, .94, .22],
+    ['Live music on the quay should run until midnight', .42, .08, .9], ['Older residents must still be dropped at their own door', .95, .98, .93], ['Shops here depend on people who arrive by car', .92, .34, .12],
+    ['Take out parking spaces and put in benches', .1, .62, .91], ['Residents should decide this, not visitors', .5, .93, .1], ['Try it for one summer before deciding anything', .93, .9, .95],
+    ['Cafes should be allowed tables in the road', .74, .24, .93], ['The town already does too much for tourists', .12, .84, .14], ['Run a free shuttle from the station car park', .92, .88, .97],
+    ['A quiet street would be bad for trade', .88, .1, .16], ['Bikes need their own lane along the harbour wall', .3, .36, .9], ['Empty the bins twice a day in July', .97, .98, .95],
+    ['Residents need permits that guarantee a space', .42, .95, .24], ['The market should be weekly, not monthly', .84, .2, .8], ['I avoid Quay Street on Saturdays', .08, .88, .3],
+    ['Keep one lane open for the fishing boats to unload', .94, .92, .84], ['Fewer signs, slower cars, everybody shares the street', .3, .3, .84], ['Coaches should stop on the ring road, not the quay', .32, .92, .62],
+    ['Business rates should fall if the street closes', .95, .4, .42], ['Put drinking water and toilets by the slipway', .9, .93, .98], ['The harbour is for working, not for strolling', .62, .52, .06],
+  ];
+  const ORDER = [8, 5, 13, 3, 2, 12, 0, 4, 17, 9, 1, 6, 11, 10, 16, 22, 7, 20, 14, 21, 19, 15, 18, 23];
+  let s = 7; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const N = T.length, people = [];
+  [54, 71, 59].forEach((n, lean) => { for (let i = 0; i < n; i++) { const firm = .74 + rnd() * .28; people.push({ lean, v: T.map((t) => rnd() < .18 ? null : rnd() < .08 ? 0 : rnd() < .5 + (t[1 + lean] - .5) * firm ? 1 : -1) }); } });
+
+  /* ---- the maths: two principal axes, then k-means. Leanings above are never looked at again ---- */
+  const mean = T.map((_, j) => { const a = people.map((p) => p.v[j]).filter(Boolean); return a.reduce((x, c) => x + c, 0) / a.length; });
+  const X = people.map((p) => p.v.map((c, j) => c ? c - mean[j] : 0));
+  function axis(not) { // power iteration
+    let w = T.map((_, j) => Math.sin(j * 1.7 + 1));
+    for (let k = 0; k < 120; k++) {
+      const p = X.map((r) => r.reduce((a, c, j) => a + c * w[j], 0)); let n = w.map((_, j) => X.reduce((a, r, i) => a + r[j] * p[i], 0));
+      if (not) { const d = n.reduce((a, c, j) => a + c * not[j], 0); n = n.map((c, j) => c - d * not[j]); }
+      const l = Math.hypot(...n); w = n.map((c) => c / l);
+    }
+    return w;
+  }
+  const ax = axis(), ay = axis(ax);
+  // Few votes are scaled up so that silence does not pull you to the middle. Passes count as silence.
+  const place = (v, shy) => { let x = 0, y = 0, n = 0; for (let j = 0; j < N; j++) if (v[j]) { n++; x += (v[j] - mean[j]) * ax[j]; y += (v[j] - mean[j]) * ay[j]; } const k = n ? Math.sqrt(N / n) * (shy ? n / (n + 1.5) : 1) : 0; return [x * k, y * k]; };
+  people.forEach((p) => { [p.x, p.y] = place(p.v); });
+  function kmeans(k) {
+    let best = null;
+    for (let r = 0; r < 6; r++) {
+      let c = Array.from({ length: k }, () => { const p = people[Math.floor(rnd() * people.length)]; return [p.x, p.y]; }), l;
+      for (let i = 0; i < 30; i++) { l = people.map((p) => c.reduce((b, q, j) => Math.hypot(p.x - q[0], p.y - q[1]) < Math.hypot(p.x - c[b][0], p.y - c[b][1]) ? j : b, 0)); c = c.map((q, j) => { const m = people.filter((_, i2) => l[i2] === j); return m.length ? [m.reduce((a, p) => a + p.x, 0) / m.length, m.reduce((a, p) => a + p.y, 0) / m.length] : q; }); }
+      const e = people.reduce((a, p, i) => a + Math.hypot(p.x - c[l[i]][0], p.y - c[l[i]][1]) ** 2, 0); if (!best || e < best.e) best = { e, c, l };
+    }
+    let sil = 0; // how well separated the groups are decides how many there are
+    people.forEach((p, i) => { const d = Array(k).fill(0), n = Array(k).fill(0); people.forEach((q, j) => { if (i !== j) { d[best.l[j]] += Math.hypot(p.x - q.x, p.y - q.y); n[best.l[j]]++; } }); const own = best.l[i], a = d[own] / (n[own] || 1), b = Math.min(...d.map((x, j) => j === own ? Infinity : x / (n[j] || 1))); sil += (b - a) / Math.max(a, b) / people.length; });
+    return { ...best, sil };
+  }
+  const fit = [2, 3, 4].map(kmeans).reduce((a, b) => b.sil > a.sil ? b : a);
+  const groups = fit.c.map((c, i) => ({ c, who: people.filter((_, j) => fit.l[j] === i) })).sort((a, b) => b.who.length - a.who.length);
+  groups.forEach((g, i) => { g.name = 'ABCD'[i]; g.col = ['--c3', '--c5', '--c4', '--c6'][i]; g.dash = [[], [7, 4], [2, 4], [10, 3, 2, 3]][i]; g.who.forEach((p) => { p.g = g; }); });
+  document.querySelector('.ogm').style.setProperty('--n', groups.length);
+  const texts = T.map((t) => t[0]);
+  const share = (g, j) => { let a = 0, d = 0, p = 0; for (const q of g.who) { const v = q.v[j]; if (v === 1) a++; else if (v === -1) d++; else if (v === 0) p++; } const n = a + d + p || 1; return { a: a / n, d: d / n, p: p / n, n: a + d + p }; };
+
+  /* ---- you ---- */
+  const mine = {}; let trail = [[0, 0]], history = [], nearest = null;
+  const cast = () => Object.values(mine).filter(Boolean).length;
+  const home = () => cast() < 4 ? null : groups.reduce((a, g) => { const [x, y] = trail.at(-1); return Math.hypot(x - g.c[0], y - g.c[1]) < Math.hypot(x - a.c[0], y - a.c[1]) ? g : a; });
+  const accord = (g) => { const js = Object.keys(mine).filter((j) => mine[j]); return js.length ? js.reduce((a, j) => { const h = share(g, j); return a + (mine[j] === 1 ? h.a : h.d) / (h.a + h.d || 1); }, 0) / js.length : 0; };
+  const next = () => ORDER.find((j) => mine[j] === undefined);
+  const DID = { 1: 'Agreeing', '-1': 'Disagreeing', 0: 'Passing' };
+
+  function explain(j, v, from, to) {
+    if (!v) return ['Passing leaves you where you are.', 'It counts as an answer, not as a vote against.'];
+    const moved = Math.hypot(to[0] - from[0], to[1] - from[1]), like = (g) => { const h = share(g, j); return (v === 1 ? h.a : h.d) / (h.a + h.d || 1); };
+    const near = groups.map((g) => [g, Math.hypot(from[0] - g.c[0], from[1] - g.c[1]) - Math.hypot(to[0] - g.c[0], to[1] - g.c[1])]).sort((a, b) => b[1] - a[1])[0][0];
+    const verb = v === 1 ? 'agree' : 'disagree', low = Math.min(...groups.map(like));
+    if (low > .7) return [`${DID[v]} hardly sets you apart: at least ${pct(low)} of every group does the same.`, 'Common ground shows up as standing still.'];
+    if (moved < .22) return [`${DID[v]} hardly moved you.`, `${groups.map((g) => `${g.name} ${pct(like(g))}`).join(', ')} ${verb} too.`];
+    const g = near, l = like(g);
+    return l > .5 ? [`${DID[v]} put you nearer ${g.name}, where ${pct(l)} ${verb} too.`, `Elsewhere: ${groups.filter((o) => o !== g).map((o) => `${o.name} ${pct(like(o))}`).join(', ')}.`]
+      : [`${DID[v]} moved you away from ${groups.map((o) => [o, like(o)]).sort((a, b) => a[1] - b[1])[0][0].name}, toward ${g.name}.`, `Even in ${g.name} only ${pct(l)} ${verb}.`];
+  }
+  function settle(j, v, words) { // recompute after any change
+    const from = trail.at(-1), before = nearest, to = place(ORDER.map((_, i) => mine[i] ?? null), true);
+    if (Math.hypot(to[0] - from[0], to[1] - from[1]) > .001) { trail.push(to); if (trail.length > 14) trail.shift(); }
+    const now = home(), said = words || explain(j, v, from, to);
+    nearest = now;
+    if (now && now !== before) { if (before) { said.unshift(`You crossed over. You are now nearest ${now.name}.`); said.pop(); } else said.splice(0, 2, `You are now nearest ${now.name}.`, 'Four votes are enough for a first guess. The next ones sharpen it.'); } // the news goes first, the reason below it
+    $('why').textContent = said[0]; $('sub').textContent = said[1];
+    if (!hf.reducedMotion) $('why').animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (!hf.preview) hf.announce(said.join(' '));
+    flash = { j, t: 0 }; goal = to; refresh();
+  }
+  function vote(v) {
+    const j = next(); if (j === undefined) return;
+    const btn = document.querySelector(`.ogm-votes [data-v="${v}"]`), card = $('card');
+    if (!hf.reducedMotion) { // the card goes into the answer; the next one is already underneath
+      const f = card.cloneNode(true); f.removeAttribute('id'); f.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id')); f.classList.add('ogm-fly'); f.setAttribute('aria-hidden', 'true'); $('deck').append(f);
+      const a = card.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      f.style.transformOrigin = '0 0';
+      f.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .6 }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width}, ${b.height / a.height})`, opacity: 0 }], { duration: 230, easing: 'cubic-bezier(.45,0,.7,.6)' }).onfinish = () => f.remove();
+      card.firstElementChild.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: 60, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    btn.classList.add('is-hit'); setTimeout(() => btn.classList.remove('is-hit'), 200);
+    mine[j] = v; history.push(j); settle(j, v);
+    if (next() === undefined) $('deck').scrollIntoView?.({ block: 'nearest' });
+  }
+  function takeBack() {
+    const j = history.pop(); if (j === undefined) return;
+    delete mine[j]; if (view === 'mine') list();
+    settle(j, 0, ['Taken back.', 'The statement is on the table again.']);
+    if (!hf.reducedMotion) $('card').animate([{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function change(j, v) { if (mine[j] === v) return; mine[j] = v; settle(j, v); }
+
+  /* ---- left column ---- */
+  function refresh() {
+    const j = next(), card = $('card'), done = Object.keys(mine).length, g = home();
+    card.classList.toggle('is-last', j === undefined);
+    document.querySelectorAll('.ogm-votes button').forEach((b) => { b.disabled = j === undefined; });
+    if (j === undefined) {
+      const odd = g ? Object.keys(mine).filter((i) => mine[i]).map((i) => { const h = share(g, i); return [i, mine[i] === 1 ? h.a : h.d]; }).sort((a, b) => a[1] - b[1]).slice(0, 2) : [];
+      $('now').textContent = g ? `That is all 24. You sit nearest ${g.name}.` : 'That is all 24. You kept your cards close.';
+      $('count').innerHTML = ''; if (odd.length) { el('b', '', $('count'), `Where you part ways with ${g.name}: `); $('count').append(odd.map(([i, h]) => `you ${mine[i] === 1 ? 'agree' : 'disagree'} that "${texts[i]}" (${pct(h)} do)`).join('; ') + '. Could you write one that every group would back?'); }
+    } else { $('now').textContent = texts[j]; $('count').textContent = `${done + 1} of ${N}`; }
+    $('back').disabled = !history.length;
+    const need = 4 - cast();
+    $('you').textContent = g ? `You, nearest ${g.name}` : `You, ${need} more vote${need > 1 ? 's' : ''} to place`;
+    if (view === 'mine') list();
+  }
+
+  /* ---- right column ---- */
+  let view = 'mine', tint = null, flash = null, pinned = null;
+  const TABS = [['mine', 'Yours'], ...groups.map((g) => [g.name, g.name]), ['all', 'Everyone']];
+  TABS.forEach(([k, label], i) => {
+    const b = el('button', '', $('tabs'), label); b.type = 'button'; b.id = 'ogm-tab-' + k; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'ogm-panel'); if (k.length === 1) b.setAttribute('aria-label', `Group ${k}`);
+    b.onclick = () => open(k);
+    b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const to = TABS[(i + d + TABS.length) % TABS.length][0]; open(to); $('tab-' + to).focus(); } };
+  });
+  function open(k) { view = k; pinned = tint = null; $('panel').scrollTop = 0; list(); if (!hf.preview && k !== 'mine') hf.announce($('panel').querySelector('.ogm-lead')?.textContent || ''); }
+  function row(ul, j, me, big) {
+    const b = el('button', 'ogm-row', el('li', '', ul)); b.type = 'button'; b.setAttribute('aria-pressed', pinned === j);
+    el('span', '', b, texts[j]); if (big) el('strong', '', b, big);
+    const bars = el('span', 'ogm-bars', b);
+    for (const g of groups) { const h = share(g, j), c = el('span', g === me ? 'is-me' : '', bars, `${g.name} ${pct(h.a)} agree`), bar = el('span', 'ogm-bar', c); for (const v of [h.a, h.p, h.d]) el('i', '', bar).style.width = v * 100 + '%'; }
+    b.onpointerenter = (e) => { if (e.pointerType !== 'touch') tint = j; }; b.onpointerleave = () => { tint = null; }; b.onfocus = () => { if (b.matches(':focus-visible')) tint = j; }; b.onblur = () => { tint = null; };
+    b.onclick = () => { pinned = pinned === j ? null : j; tint = null; [...$('panel').querySelectorAll('.ogm-row')].forEach((r) => r.setAttribute('aria-pressed', r === b && pinned === j)); };
+  }
+  function list() {
+    const box = $('panel'), had = box.contains(document.activeElement) && document.activeElement.dataset.key, top = box.scrollTop; box.textContent = '';
+    TABS.forEach(([k]) => { const b = $('tab-' + k); b.setAttribute('aria-selected', k === view); b.tabIndex = k === view ? 0 : -1; }); box.setAttribute('aria-labelledby', 'ogm-tab-' + view);
+    groups.forEach((g) => g.btn?.setAttribute('aria-pressed', g.name === view));
+    if (view === 'mine') {
+      const sum = el('div', 'ogm-sum', box); for (const g of groups) { const d = el('div', '', sum); el('b', '', d, cast() < 4 ? '\u2013' : pct(accord(g))); el('span', '', d, `alike with ${g.name}`); }
+      const ul = el('ul', '', box);
+      for (const j of [...history].reverse()) {
+        const li = el('li', 'ogm-mine', ul); el('div', '', li, texts[j]); const seg = el('div', 'ogm-seg', li); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', `Your vote on: ${texts[j]}`);
+        for (const [v, t] of [[1, 'Agree'], [-1, 'Disagree'], [0, 'Pass']]) { const b = el('button', '', seg, t); b.type = 'button'; b.dataset.key = `${j}:${v}`; b.setAttribute('aria-pressed', mine[j] === v); b.onclick = () => change(j, v); }
+        li.onpointerenter = (e) => { if (e.pointerType !== 'touch') tint = j; }; li.onpointerleave = () => { tint = null; };
+      }
+      if (!history.length) el('p', 'ogm-lead', ul, 'Your votes collect here, and you can change any of them.');
+    } else if (view === 'all') {
+      const p = el('p', 'ogm-lead', box); el('b', '', p, 'What everybody can live with. '); p.append('Ranked by support in the group that likes it least, so a favourite of one group cannot win.');
+      const ul = el('ul', '', box), low = (j) => Math.min(...groups.map((g) => share(g, j).a)); let cut = false;
+      for (const j of texts.map((_, i) => i).filter((i) => share(groups[0], i).n > 5).sort((a, b) => low(b) - low(a))) { if (!cut && low(j) < .5) { cut = true; el('li', 'ogm-line', ul, 'From here on, at least one group mostly does not agree.'); } row(ul, j, home(), pct(low(j))); }
+    } else {
+      const g = groups.find((x) => x.name === view), rest = (j) => { const o = groups.filter((x) => x !== g).map((x) => share(x, j).a); return o.reduce((a, c) => a + c, 0) / o.length; };
+      const p = el('p', 'ogm-lead', box); el('b', '', p, `${g.who.length} people in ${g.name}. `); p.append(`What sets them apart from the others${cast() >= 4 ? `. You vote alike ${pct(accord(g))} of the time` : ''}.`);
+      const ul = el('ul', '', box); texts.map((_, i) => i).slice(0, N).sort((a, b) => Math.abs(share(g, b).a - rest(b)) - Math.abs(share(g, a).a - rest(a))).slice(0, 5).forEach((j) => row(ul, j, g));
+    }
+    box.scrollTop = top; if (had) box.querySelector(`[data-key="${had}"]`)?.focus({ preventScroll: true });
+  }
+
+  /* ---- writing one ---- */
+  let own = null;
+  $('text').addEventListener('input', () => {
+    const t = $('text').value; $('left').textContent = 140 - t.length; $('add').disabled = t.trim().length < 8;
+    $('hint').textContent = /\b(and|but)\b/i.test(t) && t.trim().split(/\s+/).length > 6 ? `"${t.match(/\b(and|but)\b/i)[0]}" often joins two ideas. People can only answer one.` : own ? own.said : '';
+  });
+  $('text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('write').requestSubmit(); } if (e.key === 'Escape') $('text').blur(); });
+  $('write').addEventListener('submit', (e) => {
+    e.preventDefault(); const t = $('text').value.trim().replace(/\s+/g, ' '); if (t.length < 8) return;
+    if (texts.some((x) => x.toLowerCase() === t.toLowerCase())) { $('hint').textContent = 'Somebody already said exactly that.'; return; }
+    const j = texts.push(t) - 1, near = home(), like = groups.map((g) => g === near ? .84 : .3 + rnd() * .5); people.forEach((p) => { p.v[j] = null; });
+    $('text').value = ''; $('left').textContent = '140'; $('add').disabled = true;
+    own = { j, like, queue: [...people].sort(() => rnd() - .5).slice(0, 96), total: 0, clock: 0, said: '' }; report(); hf.announce('Added. Others are being asked now.');
+  });
+  function report() { const c = { 1: 0, '-1': 0, 0: 0 }; people.forEach((p) => { const v = p.v[own.j]; if (v !== null) c[v]++; }); own.total = c[1] + c[-1] + c[0]; own.said = own.total ? `Yours has ${own.total} answers: ${c[1]} agree, ${c[-1]} disagree, ${c[0]} pass.` : 'Yours is out. Others are being asked now.'; if (!$('text').value) $('hint').textContent = own.said; }
+  function trickle(dt) { // about ten seconds of other people reading it
+    if (!own?.queue.length) return; own.clock += dt; if (own.clock < 100) return; own.clock = 0;
+    const p = own.queue.pop(), r = rnd(); p.v[own.j] = r < .08 ? 0 : rnd() < own.like[groups.indexOf(p.g)] ? 1 : -1; p.pop = 1; report();
+    if (!own.queue.length) { if (view === 'all') list(); if (!hf.preview) hf.announce(own.said); }
+  }
+
+  /* ---- the map ---- */
+  const cv = $('dots'), g2 = cv.getContext('2d'), wrap = $('map'); let W = 0, H = 0, k = 1, ox = 0, oy = 0, col = {};
+  groups.forEach((g, i) => { const b = el('button', 'ogm-g', wrap); el('b', '', b, g.name); b.append(String(g.who.length)); b.type = 'button'; b.setAttribute('aria-label', `Group ${g.name}, ${g.who.length} people`); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-keyshortcuts', i + 1); b.onclick = (e) => { e.stopPropagation(); open(view === g.name ? 'mine' : g.name); }; g.btn = b; });
+  const sx = (x) => ox + x * k, sy = (y) => oy + y * k;
+  function measure() {
+    W = wrap.clientWidth; H = wrap.clientHeight; const d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; g2.setTransform(d, 0, 0, d, 0, 0);
+    const xs = people.map((p) => p.x), ys = people.map((p) => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    k = Math.min((W - 104) / (x1 - x0), (H - 84) / (y1 - y0)); ox = W / 2 - (x0 + x1) / 2 * k; oy = H / 2 - 4 - (y0 + y1) / 2 * k;
+    const css = getComputedStyle(document.documentElement); for (const c of ['--bg', '--text', '--text-muted', '--border', '--accent', '--accent-2', '--c3', '--c4', '--c5', '--c6']) col[c] = css.getPropertyValue(c).trim();
+    for (const g of groups) {
+      const pts = [...g.who].sort((a, b) => Math.hypot(a.x - g.c[0], a.y - g.c[1]) - Math.hypot(b.x - g.c[0], b.y - g.c[1])).slice(0, Math.ceil(g.who.length * .94)).map((p) => [sx(p.x), sy(p.y)]);
+      g.path = new Path2D(); // a soft outline: the farthest member in every direction, plus some air
+      for (let i = 0; i < 96; i++) { const a = i / 96 * 6.2832, c = Math.cos(a), n = Math.sin(a), far = pts.reduce((m, p) => p[0] * c + p[1] * n > m[0] * c + m[1] * n ? p : m); g.path[i ? 'lineTo' : 'moveTo'](far[0] + c * 13, far[1] + n * 13); } g.path.closePath();
+      const dx = sx(g.c[0]) - W / 2, dy = sy(g.c[1]) - H / 2, l = Math.hypot(dx, dy) || 1, far = Math.max(...pts.map((p) => (p[0] - W / 2) * dx / l + (p[1] - H / 2) * dy / l));
+      g.at = [clamp(W / 2 + dx / l * (far + 44) - 34, 4, W - 76), clamp(H / 2 + dy / l * (far + 34) - 22, 4, H - 48)]; g.btn.style.transform = `translate(${g.at[0]}px, ${g.at[1]}px)`;
+    }
+  }
+  let goal = [0, 0], me = [0, 0], vel = [0, 0], time = 0, before = 0, raf = 0, mixT = 0, mixJ = null;
+  function draw(dt) {
+    time += dt; const still = hf.reducedMotion;
+    if (still) me = [...goal]; else for (let n = 0; n < 4; n++) for (const i of [0, 1]) { vel[i] += ((goal[i] - me[i]) * 95 - vel[i] * 14) * dt / 4000; me[i] += vel[i] * dt / 4000; } // a spring with a little give
+    if (flash && (flash.t += dt) > 1150) flash = null;
+    const j = tint ?? pinned ?? flash?.j ?? null; if (j !== null) mixJ = j; mixT = still ? (j === null ? 0 : 1) : clamp(mixT + (j === null ? -dt : dt) / 160, 0, 1); // colour by vote, then back to colour by group
+    $('key').hidden = mixT < .5;
+    g2.clearRect(0, 0, W, H);
+    const sel = groups.find((g) => g.name === view);
+    for (const g of groups) { const on = !sel || sel === g; g2.globalAlpha = on ? .13 : .05; g2.fillStyle = col[g.col]; g2.fill(g.path); g2.globalAlpha = on ? 1 : .35; g2.strokeStyle = col[g.col]; g2.lineWidth = sel === g ? 3 : 1.75; g2.setLineDash(g.dash); g2.stroke(g.path); } g2.setLineDash([]);
+    for (let i = 0; i < people.length; i++) {
+      const p = people[i], b = still ? 0 : 1.1, x = sx(p.x) + Math.sin(time / 1300 + i * 1.7) * b, y = sy(p.y) + Math.cos(time / 1500 + i * 2.3) * b, on = !sel || p.g === sel ? 1 : .28; p.pop = Math.max(0, (p.pop || 0) - dt / 500);
+      if (mixT < 1) { g2.globalAlpha = on * (1 - mixT); g2.fillStyle = col[p.g.col]; g2.beginPath(); g2.arc(x, y, 3.4 + p.pop * 4, 0, 7); g2.fill(); }
+      if (mixT > 0) {
+        const v = p.v[mixJ]; g2.globalAlpha = mixT * on;
+        if (v === 1) { g2.fillStyle = col['--accent']; g2.beginPath(); g2.arc(x, y, 3 + mixT * 1.6, 0, 7); g2.fill(); }
+        else if (v === -1) { g2.strokeStyle = col['--accent-2']; g2.lineWidth = 2; g2.beginPath(); g2.arc(x, y, 3.6, 0, 7); g2.stroke(); }
+        else { g2.fillStyle = col['--text-muted']; g2.fillRect(x - 3, y - .75, 6, 1.5); }
+      }
+    }
+    // where you have been
+    g2.globalAlpha = 1; g2.lineJoin = 'round'; const line = [...trail.slice(0, -1), me];
+    if (line.length > 1) { for (const [w, c] of [[5, '--bg'], [2, '--text']]) { g2.lineWidth = w; g2.strokeStyle = col[c]; g2.beginPath(); line.forEach(([x, y], i) => g2[i ? 'lineTo' : 'moveTo'](sx(x), sy(y))); g2.stroke(); } for (const [x, y] of line.slice(0, -1)) { g2.fillStyle = col['--bg']; g2.strokeStyle = col['--text']; g2.lineWidth = 1.5; g2.beginPath(); g2.arc(sx(x), sy(y), 3, 0, 7); g2.fill(); g2.stroke(); } }
+    const X0 = sx(me[0]), Y0 = sy(me[1]), sure = cast() >= 4, beat = flash && !still ? Math.sin(clamp(flash.t / 420, 0, 1) * Math.PI) * 4 : 0;
+    g2.fillStyle = col['--bg']; g2.beginPath(); g2.arc(X0, Y0, 12 + beat, 0, 7); g2.fill(); g2.fillStyle = g2.strokeStyle = col['--accent']; g2.lineWidth = 3; g2.beginPath(); g2.arc(X0, Y0, 8 + beat, 0, 7); if (sure) g2.fill(); else { g2.setLineDash([4, 3]); g2.stroke(); g2.setLineDash([]); }
+    const tag = $('you'), w = tag.offsetWidth; tag.style.transform = `translate(${clamp(X0 + 16, 4, W - w - 4)}px, ${X0 + 16 + w > W - 4 ? Y0 + 16 : Y0 - 10}px)`;
+  }
+  const hit = (e) => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; return groups.find((g) => g2.isPointInPath(g.path, (e.clientX - r.left) * d, (e.clientY - r.top) * d)); };
+  wrap.addEventListener('click', (e) => { const g = hit(e); open(g && g.name !== view ? g.name : 'mine'); });
+  wrap.addEventListener('pointermove', (e) => { wrap.style.cursor = hit(e) ? 'pointer' : 'default'; });
+  new ResizeObserver(() => { measure(); draw(0); }).observe(wrap); hf.on('theme', () => { measure(); draw(0); });
+
+  /* ---- input ---- */
+  document.querySelectorAll('.ogm-votes button').forEach((b) => { b.onclick = () => vote(+b.dataset.v); });
+  $('back').onclick = takeBack;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('textarea')) return;
+    const key = e.key.toLowerCase(); if (e.repeat) return;
+    if (key === 'a') vote(1); else if (key === 'd') vote(-1); else if (key === 'p') vote(0); else if (key === 'u') takeBack();
+    else if (key === 'c') open('all'); else if (key === 'escape') open('mine'); else if (groups[key - 1]) open(groups[key - 1].name);
+  });
+
+  /* ---- start: three answers in, one short of being placed ---- */
+  $('total').textContent = `${people.length} people so far`;
+  function reset() { nearest = null; for (const j in mine) delete mine[j]; history = []; trail = [[0, 0]]; for (const [j, v] of [[8, 1], [5, -1], [13, 1]]) { mine[j] = v; history.push(j); trail.push(place(ORDER.map((_, i) => mine[i] ?? null), true)); } goal = trail.at(-1); $('why').textContent = 'Close together means voting alike.'; $('sub').textContent = 'Nothing else is known about anybody here. The groups come out of the votes.'; flash = null; }
+  reset(); me = [...goal]; measure(); refresh(); list();
+  let auto = null; // gallery card
+  function frame(now) { const dt = Math.min(50, now - before || 16); before = now; trickle(dt); auto?.(dt); draw(dt); raf = requestAnimationFrame(frame); }
+  const run = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', run);
+  if (hf.preview && !hf.reducedMotion) {
+    const moves = [1, -1, -1, 1, 1, -1, 1, 'all', 'hold', 'reset']; let i = 0, t = 500;
+    auto = (dt) => { if ((t -= dt) > 0) return; const m = moves[i++ % moves.length]; t = 2100; if (m === 'all') { open('all'); pinned = 14; list(); t = 3400; } else if (m === 'hold') { open('A'); t = 2600; } else if (m === 'reset') { view = 'mine'; pinned = null; reset(); refresh(); list(); } else vote(m); };
+  }
+  if (!hf.paused) run(); else draw(0);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

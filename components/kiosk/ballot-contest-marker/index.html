@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballot Contest Marker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .bcm {
+    --k: 1; --row: calc(84px * var(--k)); --gap: 12px; --pad: 32px;
+    position: relative; display: grid; grid-template-rows: auto 1fr auto; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text); font-size: calc(20px * var(--k)); line-height: 1.3;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  }
+  .bcm[data-size="1"] { --k: 1.2; }
+  .bcm[data-size="2"] { --k: 1.4; }
+  .bcm[data-contrast] {
+    --bg: #000; --surface: #0d0d0d; --surface-2: #1f1f1f; --text: #fff; --text-muted: #e0e0e0; --border: #fff;
+    --accent: #ffe600; --on-accent: #000; --warn: #ffc400; --shadow: 0 0 0 2px #fff;
+  }
+  :where(.bcm) button {
+    position: relative; border: 0; margin: 0; padding: 0 20px; border-radius: var(--radius); background: transparent; color: inherit;
+    font-weight: 600; line-height: 1.2; cursor: pointer; touch-action: none;
+  }
+  .bcm :focus-visible { outline: 5px solid var(--text); outline-offset: 3px; }
+  .bcm h1:focus, .bcm h2:focus { outline: 0; }
+  .bcm svg { display: block; }
+
+  /* ---- bars: the same three things in the same three places on every page ---- */
+  .bcm-top { display: flex; gap: 4px; padding: 10px calc(var(--pad) - 20px); border-bottom: 2px solid var(--text); font-size: calc(18px * min(var(--k), 1.2)); }
+  .bcm-top button { min-height: 64px; }
+  .bcm-top button:last-child { margin-left: auto; }
+  .bcm-top button.is-down, .bcm-quiet.is-down { background: var(--surface-2); }
+  .bcm-top button[aria-expanded="true"] { background: var(--text); color: var(--bg); }
+  .bcm-foot { display: grid; grid-template-columns: 1fr auto 1.5fr; align-items: center; gap: 20px; padding: 16px var(--pad) 20px; border-top: 2px solid var(--text); }
+  .bcm-foot button { min-height: 84px; }
+  .bcm-where { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; }
+  .bcm-line { background: var(--bg); box-shadow: inset 0 0 0 2px var(--text); }
+  .bcm-line.is-down { background: var(--surface-2); }
+  .bcm-main { background: var(--text); color: var(--bg); font-size: calc(26px * min(var(--k), 1.2)); }
+  .bcm-main > span { display: block; }
+  .bcm button { transition: transform var(--dur-1) var(--ease-out), opacity var(--dur-2); }
+  .bcm button.is-down { transform: scale(.985) translateY(1px); }
+  .bcm button[aria-disabled="true"] { visibility: hidden; }
+
+  /* ---- one contest ---- */
+  .bcm-page { min-height: 0; padding: 28px var(--pad) 20px; display: grid; grid-template-rows: auto 1fr; gap: 20px; }
+  .bcm-page h1 { margin: 0; font: 700 calc(42px * min(var(--k), 1.25))/1.08 var(--font-display); letter-spacing: -.015em; text-wrap: balance; }
+  .bcm-count { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; font-size: calc(22px * var(--k)); }
+  .bcm-count p { margin: 0; }
+  .bcm-left { display: inline-block; padding: 0 .35em; border-radius: 4px; background: color-mix(in oklab, var(--accent) 20%, var(--bg)); font-weight: 800; font-size: 1.2em; font-variant-numeric: tabular-nums; }
+  .bcm-seats { display: flex; gap: 6px; }
+  .bcm-seats i { width: 28px; height: 28px; border: 3px solid var(--text); position: relative; }
+  .bcm-seats i::after { content: ""; position: absolute; inset: 2px; background: var(--accent); transform: scale(0); transition: transform var(--dur-3) var(--ease-spring); }
+  .bcm-seats i.is-full::after { transform: none; }
+
+  .bcm-body { min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+  .bcm-view { overflow: hidden; margin: -8px; padding: 8px; flex: none; }
+  .bcm-track { display: grid; gap: var(--gap); transition: transform 380ms var(--ease-out); }
+  .bcm .bcm-row {
+    height: var(--row); padding: 0 24px 0 18px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 20px; text-align: left;
+    background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-muted); overflow: hidden;
+  }
+  .bcm-row::before { /* the mark is a sweep of ink that starts at the box */
+    content: ""; position: absolute; inset: 0; background: var(--accent); clip-path: circle(0 at 42px 50%); transition: clip-path 340ms var(--ease-out);
+  }
+  .bcm-row[aria-checked="true"]::before { clip-path: circle(170% at 42px 50%); }
+  .bcm-row[aria-checked="true"] { color: var(--on-accent); }
+  .bcm-row > * { position: relative; }
+  .bcm-row b { display: block; font-weight: 700; font-size: calc(25px * var(--k)); }
+  .bcm-row small { display: block; font-size: calc(18px * var(--k)); font-weight: 400; }
+  .bcm-box { width: 48px; height: 48px; border: 3px solid currentColor; border-radius: calc(var(--radius) / 3); display: grid; place-items: center; transition: background var(--dur-1); }
+  .bcm-box path { stroke-dasharray: 38; stroke-dashoffset: 38; transition: stroke-dashoffset 240ms 60ms var(--ease-out); }
+  .bcm-row.is-down { background: var(--surface-2); }
+  .bcm-row.is-down:not([aria-checked="true"]) .bcm-box { background: color-mix(in oklab, var(--accent) 30%, var(--surface)); }
+  .bcm-row[aria-checked="true"] .bcm-box { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
+  .bcm-row[aria-checked="true"] .bcm-box path { stroke-dashoffset: 0; }
+  .bcm .bcm-row.is-asked { box-shadow: inset 0 0 0 5px var(--text); }
+
+  .bcm-more { flex: none; min-height: calc(64px * min(var(--k), 1.2)); display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--surface-2); }
+  .bcm-more span { font-weight: 400; }
+  .bcm-more.is-down { background: var(--border); }
+  .bcm button.bcm-more[aria-disabled="true"] { visibility: visible; pointer-events: none; background: transparent; color: var(--text-muted); font-weight: 400; }
+
+  /* ---- review ---- */
+  .bcm-review { overflow-y: auto; display: grid; align-content: start; gap: 16px; margin: -8px; padding: 8px; overscroll-behavior: contain; }
+  .bcm .bcm-block { width: 100%; padding: 20px 24px; text-align: left; background: var(--surface); box-shadow: inset 0 0 0 2px var(--text-muted); font-weight: 400; touch-action: pan-y; }
+  .bcm-block.is-down { background: var(--surface-2); }
+  .bcm-block h2 { margin: 0 0 10px; font-size: calc(24px * var(--k)); line-height: 1.2; }
+  .bcm-block ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .bcm-block li { display: flex; gap: 12px; align-items: center; font-size: calc(22px * var(--k)); }
+  .bcm-block li svg { flex: none; color: var(--accent); }
+  .bcm-under { display: block; margin: 12px -10px 0; padding: 10px; border-left: 8px solid var(--warn); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); }
+  .bcm-go { display: block; margin-top: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .bcm-block.is-back { animation: bcm-back 1800ms var(--ease-out); }
+  @keyframes bcm-back { 0%, 45% { box-shadow: inset 0 0 0 7px var(--accent); } }
+
+  .bcm-done { align-content: center; grid-template-rows: auto; justify-items: start; }
+  .bcm-done p { margin: 0; font-size: calc(24px * var(--k)); max-width: 24em; }
+  .bcm-stamp { width: 132px; height: 132px; border: 8px solid var(--accent); color: var(--accent); display: grid; place-items: center; transform: rotate(-6deg); }
+
+  /* ---- messages ---- */
+  .bcm-veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .bcm-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow: auto; padding: 26px var(--pad) 24px; display: grid; gap: 14px;
+    background: color-mix(in oklab, var(--accent) 10%, var(--surface)); border-top: 6px solid var(--text); font-size: calc(21px * var(--k));
+    box-shadow: 0 -18px 40px rgb(0 0 0 / .18);
+  }
+  .bcm-sheet.is-top { bottom: auto; border-top: 0; border-bottom: 6px solid var(--text); box-shadow: 0 18px 40px rgb(0 0 0 / .18); }
+  .bcm-sheet h2 { margin: 0; font: 700 calc(32px * min(var(--k), 1.25))/1.15 var(--font-display); }
+  .bcm-sheet p { margin: 0; text-wrap: pretty; }
+  .bcm-sheet button { min-height: 72px; }
+  .bcm-pair { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
+  .bcm-ask { background: var(--text); color: var(--bg); }
+  .bcm-keep { display: grid; gap: 10px; }
+  .bcm .bcm-drop { display: grid; grid-template-columns: 40px 1fr auto; gap: 16px; align-items: center; text-align: left; background: var(--accent); color: var(--on-accent); }
+  .bcm .bcm-drop[aria-pressed="false"] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .bcm-drop em { font-style: normal; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+  .bcm-drop[aria-pressed="false"] path { opacity: 0; }
+  .bcm-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .bcm-opts button[aria-checked="true"], .bcm-opts button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .bcm-set { display: grid; gap: 10px; }
+
+  .bcm-keys { display: grid; gap: 6px; }
+  .bcm-keys > div { display: flex; justify-content: center; gap: 6px; }
+  .bcm .bcm-keys button { flex: 0 1 62px; min-width: 0; min-height: 68px; padding: 0; background: var(--bg); box-shadow: inset 0 0 0 2px var(--text-muted); font-size: 26px; }
+  .bcm .bcm-keys button.is-down { background: var(--text); color: var(--bg); transform: none; }
+  .bcm .bcm-keys .is-wide { flex: 0 1 260px; font-size: 20px; }
+  .bcm input { width: 100%; height: 76px; padding: 0 18px; border: 3px solid var(--text); border-radius: var(--radius); background: var(--bg); color: var(--text); font-size: 28px; font-weight: 700; }
+
+  /* A landscape tablet puts the question beside the names, so the list keeps its height. */
+  @media (min-aspect-ratio: 1/1) {
+    .bcm-page { grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px; }
+    .bcm-page.bcm-done { grid-template: auto / 1fr; }
+    .bcm-count { flex-direction: column; align-items: start; }
+    .bcm-foot button { min-height: 68px; }
+    .bcm-foot, .bcm-top { padding-block: 8px; }
+    .bcm-sheet { left: auto; width: calc((100% - 96px) * .63 + 64px); } /* the names' column: the count stays readable beside it */
+  }
+  @media (prefers-reduced-motion: reduce) { .bcm *, .bcm *::before, .bcm *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="bcm" id="bcm">
+  <header class="bcm-top" id="bcm-top">
+    <button type="button" data-act="settings" aria-expanded="false">Settings</button>
+    <button type="button" data-act="help" aria-expanded="false">Help</button>
+    <button type="button" data-act="review">Review your votes</button>
+  </header>
+  <main class="bcm-page" id="bcm-page"></main>
+  <footer class="bcm-foot" id="bcm-foot">
+    <button type="button" class="bcm-line" data-act="back">Back</button>
+    <span class="bcm-where" id="bcm-where"></span>
+    <button type="button" class="bcm-main" data-act="next"><span id="bcm-word"></span></button>
+  </footer>
+  <div id="bcm-over"></div>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('bcm'), $ = (id) => document.getElementById('bcm-' + id);
+  const page = $('page'), over = $('over');
+  const TICK = (s = 34) => `<svg width="${s}" height="${s}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M5 18l8 8L29 8"/></svg>`;
+  const ARROW = (d) => `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="${d < 0 ? 'M3 15l8-8 8 8' : 'M3 7l8 8 8-8'}"/></svg>`;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  const WRITE = 'write-in';
+  const people = (list) => [...list.map(([name, note]) => ({ id: name, name, note })), { id: WRITE, name: 'Write in another name', note: '' }];
+  const CONTESTS = [
+    { title: 'Harbour Council', max: 3, options: people([
+      ['Rufus Amadi', 'Boat builder'], ['Ines Caldwell', 'School cook'], ['Dov Halpern', 'Harbour pilot'], ['Petra Lindqvist', 'Nurse'],
+      ['Carys Nwosu', 'Bookkeeper'], ['Bram Oduya', 'Teacher'], ['Lucia Penhaligon', 'Farmer'], ['Tomas Reyk', 'Electrician'],
+      ['Mei Sorensen', 'Shop owner'], ['Owen Tarrant', 'Retired postman'], ['Edith Vance', 'Net maker']]) },
+    { title: 'Library Board', max: 1, options: people([['Jonah Abara', 'Archivist'], ['Freya Mott', 'Printer'], ['Silas Okonjo', 'Bus driver'], ['Greta Wynn', 'Piano tuner']]) },
+    { title: 'Question 1: Shall the town keep the Saturday ferry running through winter?', short: 'Question 1: Saturday ferry in winter', max: 1, question: true,
+      options: [{ id: 'yes', name: 'Yes', note: 'Keep the winter ferry' }, { id: 'no', name: 'No', note: 'Stop the ferry from November to March' }] }
+  ];
+
+  let marks, typed, at, view, fromReview, top, per = 5, sheet = null, rows = [];
+  function blank() { marks = CONTESTS.map(() => []); typed = CONTESTS.map(() => ''); at = 0; view = 'contest'; fromReview = false; top = 0; }
+  blank();
+
+  const contest = () => CONTESTS[at], mine = () => marks[at];
+  const left = (i = at) => CONTESTS[i].max - marks[i].length;
+  const nameOf = (id, i = at) => id === WRITE ? (typed[i] || 'a name you write in') : CONTESTS[i].options.find((o) => o.id === id).name;
+  const choices = (n) => `${n} ${n === 1 ? 'choice' : 'choices'}`;
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true }); };
+
+  /* ---------- pages ---------- */
+  function show(dir = 0) {
+    closeSheet(false);
+    rows = [];
+    page.className = 'bcm-page' + (view === 'done' ? ' bcm-done' : '');
+    if (view === 'contest') drawContest(); else if (view === 'review') drawReview(); else drawDone();
+    $('foot').hidden = $('top').hidden = view === 'done';
+    root.style.gridTemplateRows = view === 'done' ? '1fr' : '';
+    bars();
+    if (dir && !hf.reducedMotion) page.animate([{ transform: `translateX(${dir * 56}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (dir) focus(page.querySelector('h1'));
+  }
+
+  function drawContest() {
+    const c = contest();
+    page.innerHTML = `<div><h1 id="bcm-title" tabindex="-1">${c.title}</h1>
+      <div class="bcm-count" id="bcm-count"><span class="bcm-seats" aria-hidden="true">${'<i></i>'.repeat(c.max)}</span>
+      <p>${c.max > 1 ? `Vote for up to ${c.max}.` : c.question ? 'Vote yes or no.' : 'Vote for 1.'} You have <span class="bcm-left" id="bcm-left"></span> <span id="bcm-leftword"></span> left.</p></div></div>
+      <div class="bcm-body" id="bcm-body">
+        <button type="button" class="bcm-more" data-act="up"></button>
+        <div class="bcm-view"><div class="bcm-track" role="group" aria-labelledby="bcm-title" aria-describedby="bcm-count">${c.options.map((o) =>
+          `<button type="button" class="bcm-row" role="checkbox" data-act="mark" data-id="${esc(o.id)}"><span class="bcm-box">${TICK()}</span><span><b></b><small></small></span></button>`).join('')}</div></div>
+        <button type="button" class="bcm-more" data-act="down"></button></div>`;
+    rows = [...page.querySelectorAll('.bcm-row')];
+    fit(false);
+  }
+
+  /* Whole rows only: half a name at the edge of the list is a name somebody will miss. */
+  function fit(animate = true) {
+    if (view !== 'contest') return;
+    const body = $('body'), n = rows.length, gap = 12, h = rows[0].offsetHeight + gap, more = page.querySelectorAll('.bcm-more');
+    more.forEach((m) => { m.hidden = false; });
+    const room = body.clientHeight + gap, extra = 2 * (more[0].offsetHeight + gap);
+    const all = Math.floor(room / h) >= n;
+    per = all ? n : Math.max(2, Math.min(n, Math.floor((room - extra) / h)));
+    more.forEach((m) => { m.style.display = all ? 'none' : ''; });
+    body.querySelector('.bcm-view').style.height = per * h - gap + 16 + 'px';
+    slide(top, animate);
+  }
+  function slide(to, animate = true) {
+    const n = rows.length, track = page.querySelector('.bcm-track');
+    top = Math.max(0, Math.min(n - per, to));
+    if (!animate) track.style.transition = 'none';
+    track.style.transform = `translateY(${-top * (rows[0].offsetHeight + 12)}px)`;
+    if (!animate) { track.offsetWidth; track.style.transition = ''; }
+    sync();
+  }
+  const seen = (i) => i >= top && i < top + per;
+  function reveal(i) { if (!seen(i)) slide(i < top ? i : i - per + 1); }
+
+  function sync() {
+    if (view !== 'contest') return bars();
+    const c = contest(), n = left();
+    rows.forEach((row, i) => {
+      const o = c.options[i], on = mine().includes(o.id);
+      row.setAttribute('aria-checked', on);
+      row.inert = !seen(i);
+      row.classList.toggle('is-asked', sheet?.kind === 'full' && sheet.asked === o.id && !on);
+      row.querySelector('b').textContent = o.id === WRITE && typed[at] ? typed[at] : o.name;
+      const small = row.querySelector('small');
+      small.textContent = o.id === WRITE && typed[at] ? 'Written in by you' : o.note;
+      small.hidden = !small.textContent;
+    });
+    $('left').textContent = n;
+    $('leftword').textContent = n === 1 ? 'choice' : 'choices';
+    page.querySelectorAll('.bcm-seats i').forEach((el, i) => el.classList.toggle('is-full', i < mine().length));
+    const out = (from, to) => c.options.slice(from, to).filter((o) => mine().includes(o.id)).length;
+    const [up, down] = page.querySelectorAll('.bcm-more');
+    for (const [btn, count, chosen, dir, end] of [[up, top, out(0, top), -1, 'Start of the list'], [down, rows.length - top - per, out(top + per), 1, 'End of the list']]) {
+      btn.setAttribute('aria-disabled', !count);
+      btn.innerHTML = count ? `${ARROW(dir)}See more names <span>${count} ${dir < 0 ? 'above' : 'below'}${chosen ? `, ${chosen} of them yours` : ''}</span>` : end;
+    }
+    bars();
+  }
+
+  function bars() {
+    const review = view === 'review';
+    $('where').textContent = review ? 'Review' : `${at + 1} of ${CONTESTS.length}`;
+    root.querySelector('[data-act=back]').setAttribute('aria-disabled', view === 'contest' && at === 0 && !fromReview);
+    root.querySelector('.bcm-top [data-act=review]').setAttribute('aria-disabled', review);
+    const word = review ? 'Cast your vote' : fromReview ? 'Return to review' : mine().length ? 'Next' : 'Skip';
+    const el = $('word');
+    if (el.textContent !== word) {
+      const first = !el.textContent;
+      el.textContent = word;
+      if (!first && !hf.reducedMotion) el.animate([{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    }
+  }
+
+  function drawReview() {
+    page.innerHTML = `<div><h1 tabindex="-1">Review your votes</h1><div class="bcm-count"><p>Touch a contest to change it.</p></div></div>
+      <div class="bcm-review" id="bcm-review">${CONTESTS.map((c, i) => {
+        const n = marks[i].length, rest = left(i);
+        const under = !n ? 'You did not vote in this contest.' : rest ? `You voted for ${n} ${n === 1 ? 'person' : 'people'}. You can vote for ${rest} more.` : '';
+        return `<button type="button" class="bcm-block" data-act="fix" data-i="${i}"><h2>${c.short || c.title}</h2>
+          ${n ? `<ul>${marks[i].map((id) => `<li>${TICK(24)}${esc(nameOf(id, i))}</li>`).join('')}</ul>` : ''}
+          ${under ? `<span class="bcm-under">${under}</span>` : ''}<span class="bcm-go">${n ? (rest ? 'Add or change votes' : 'Change') : 'Vote in this contest'}</span></button>`;
+      }).join('')}</div>`;
+  }
+  function drawDone() {
+    page.innerHTML = `<div class="bcm-stamp">${TICK(84)}</div><h1 tabindex="-1">Your sample ballot is recorded</h1>
+      <p>Thank you for voting in Little Merrow. You can walk away now.</p><button type="button" class="bcm-line" style="min-height:84px" data-act="restart">Start a new sample ballot</button>`;
+  }
+
+  /* ---------- marking ---------- */
+  function mark(id) {
+    const m = mine(), i = m.indexOf(id);
+    if (i >= 0) {                                   // taking a mark off is always allowed
+      m.splice(i, 1);
+      say(id, 'removed');
+      if (sheet?.kind === 'full') drawSheet();
+      return sync();
+    }
+    if (left() < 1) return refuse(id);              // and going over never changes a thing
+    if (id === WRITE) return openSheet({ kind: 'write' });
+    m.push(id);
+    say(id, 'chosen');
+    if (sheet?.kind === 'full') closeSheet(false);
+    sync();
+  }
+  const say = (id, what) => hf.announce(`${nameOf(id)} ${what}. ${choices(left())} left.`);
+
+  function refuse(id) {
+    const kept = [...mine()];
+    openSheet({ kind: 'full', asked: id, kept });
+    sync();
+    if (hf.reducedMotion) return;
+    // A stiff key: the row gives a little and comes back. The rows that hold your choices answer.
+    const row = (x) => rows[contest().options.findIndex((o) => o.id === x)];
+    row(id).animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    kept.forEach((x) => row(x).querySelector('.bcm-box').animate([{ transform: 'none' }, { transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 420, delay: 120, easing: 'ease-out' }));
+  }
+
+  /* ---------- messages ---------- */
+  let opener = null, openedAt = -Infinity;
+  const MODAL = ['cast', 'idle', 'write', 'help'];
+  function openSheet(next) {
+    if (!sheet) opener = document.activeElement;
+    sheet = next; openedAt = performance.now();
+    drawSheet(true);
+    const modal = MODAL.includes(sheet.kind);
+    for (const el of [$('top'), page, $('foot')]) el.inert = modal;
+    focus(over.querySelector(sheet.kind === 'write' ? 'input' : 'h2'));
+  }
+  function closeSheet(back = true) {
+    if (!sheet) return;
+    const was = sheet;
+    sheet = null;
+    over.innerHTML = '';
+    for (const el of [$('top'), page, $('foot')]) el.inert = false;
+    for (const b of $('top').querySelectorAll('[aria-expanded]')) b.setAttribute('aria-expanded', 'false');
+    if (back) {
+      if (was.kind === 'full') { const i = contest().options.findIndex((o) => o.id === was.asked); reveal(i); sync(); focus(rows[i]); }
+      else focus(opener?.isConnected ? opener : page.querySelector('h1'));
+    }
+  }
+
+  const SHEETS = {
+    full(s) {
+      const n = left(), who = s.asked === WRITE ? 'the name you write in' : esc(nameOf(s.asked)), one = contest().max === 1;
+      return `<h2 id="bcm-h" tabindex="-1">${n ? `${choices(n)} left` : `You already chose ${contest().max}`}</h2>
+        <p>${n ? `You can choose ${who} now.` : `${one ? `Uncheck your choice.` : 'Uncheck one you do not want.'} Then choose ${who}.`}</p>
+        <div class="bcm-keep" role="group" aria-label="Your choices">${s.kept.map((id) => {
+          const on = mine().includes(id);
+          return `<button type="button" class="bcm-drop" data-act="drop" data-id="${esc(id)}" aria-pressed="${on}">${TICK()}<span>${esc(nameOf(id))}</span><em>${on ? 'Uncheck' : 'Put back'}</em></button>`;
+        }).join('')}</div>
+        <div class="bcm-pair">${n ? `<button type="button" class="bcm-ask" data-act="take">${s.asked === WRITE ? 'Write in a name' : `Choose ${who}`}</button>` : '<span></span>'}
+        <button type="button" class="bcm-line" data-act="close">Close</button></div>`;
+    },
+    cast() {
+      const missed = CONTESTS.filter((c, i) => !marks[i].length).map((c) => c.short || c.title);
+      return `<h2 id="bcm-h" tabindex="-1">Cast your vote now?</h2><p>You cannot change it afterwards.${missed.length ? ` You did not vote in: <b>${missed.join(', ')}</b>.` : ''}</p>
+        <button type="button" class="bcm-main" style="min-height:92px" data-act="cast">Yes, cast my vote</button>
+        <div class="bcm-pair"><span></span><button type="button" class="bcm-line" data-act="close">Not yet</button></div>`;
+    },
+    idle: () => `<h2 id="bcm-h" tabindex="-1">Are you still there?</h2><p>Your marks are still here. Nothing has been cast.</p>
+      <div class="bcm-pair"><button type="button" class="bcm-main" data-act="close">Keep voting</button><button type="button" class="bcm-line" data-act="restart">Start over</button></div>`,
+    help: () => `<h2 id="bcm-h" tabindex="-1">How to vote</h2><p>Touch a name to choose it. Touch it again to uncheck it.</p><p>You can skip a contest and come back to it.</p><p>Nothing is final until you cast your vote on the review page.</p>
+      <p>Need a person? Raise your hand and a poll worker will come.</p><div class="bcm-pair"><span></span><button type="button" class="bcm-line" data-act="close">Close</button></div>`,
+    settings: () => `<h2 id="bcm-h" tabindex="-1">Settings</h2>
+      <div class="bcm-set"><span id="bcm-sz">Text size</span><div class="bcm-opts" role="radiogroup" aria-labelledby="bcm-sz">${['Standard', 'Large', 'Largest'].map((t, i) =>
+        `<button type="button" class="bcm-line" role="radio" data-act="size" data-i="${i}" aria-checked="${+(root.dataset.size || 0) === i}" style="font-size:${20 + i * 5}px">${t}</button>`).join('')}</div></div>
+      <div class="bcm-pair"><button type="button" class="bcm-line" data-act="contrast" aria-pressed="${'contrast' in root.dataset}">High contrast: ${'contrast' in root.dataset ? 'on' : 'off'}</button><button type="button" class="bcm-line" data-act="close">Close</button></div>`,
+    write: () => `<h2 id="bcm-h" tabindex="-1">Write in a name</h2><input id="bcm-name" aria-labelledby="bcm-h" inputmode="none" autocomplete="off" spellcheck="false" maxlength="28">
+      <div class="bcm-keys">${['QWERTYUIOP', 'ASDFGHJKL', "ZXCVBNM-'"].map((r) => `<div>${[...r].map((k) => `<button type="button" data-act="key" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}
+      <div><button type="button" class="is-wide" data-act="key" data-k=" ">Space</button><button type="button" class="is-wide" data-act="key" data-k="del">Delete</button></div></div>
+      <div class="bcm-pair"><button type="button" class="bcm-main" data-act="use">Choose this name</button><button type="button" class="bcm-line" data-act="close">Cancel</button></div>`
+  };
+  function drawSheet(enter = false) {
+    const k = sheet.kind, high = k === 'settings' || k === 'help';
+    const had = !enter && document.activeElement?.closest?.('.bcm-sheet') && document.activeElement;
+    const keep = had && [had.dataset.act, had.dataset.id, had.dataset.i];
+    over.innerHTML = `${MODAL.includes(k) ? '<div class="bcm-veil"></div>' : ''}<section class="bcm-sheet${high ? ' is-top' : ''}" role="dialog" aria-modal="${MODAL.includes(k)}" aria-labelledby="bcm-h">${SHEETS[k](sheet)}</section>`;
+    const el = over.querySelector('.bcm-sheet');
+    if (high) el.style.top = $('top').offsetHeight + 'px';
+    if (k === 'full') el.style.bottom = $('foot').offsetHeight + 'px'; // the bottom bar never goes away while marking
+    if (k === 'write') $('name').value = typed[at];
+    for (const b of $('top').querySelectorAll('[aria-expanded]')) b.setAttribute('aria-expanded', b.dataset.act === k);
+    if (enter && !hf.reducedMotion) el.animate([{ transform: `translateY(${high ? -40 : 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (keep) focus([...el.querySelectorAll('button')].find((b) => b.dataset.act === keep[0] && b.dataset.id === keep[1] && b.dataset.i === keep[2]) || el.querySelector('h2'));
+  }
+
+  /* ---------- what every button does ---------- */
+  function toReview(back) {
+    const was = at;
+    view = 'review'; fromReview = false;
+    show(back ? -1 : 1);
+    if (!back) return;
+    const block = page.querySelectorAll('.bcm-block')[was]; // out and back: land on the block you left from
+    block.scrollIntoView({ block: 'nearest' });
+    block.classList.add('is-back');
+    focus(block);
+  }
+  function goTo(i, dir) { at = i; top = 0; view = 'contest'; show(dir); }
+
+  const ACT = {
+    mark: (b) => mark(b.dataset.id),
+    drop(b) {
+      const id = b.dataset.id, m = mine(), i = m.indexOf(id);
+      if (i >= 0) m.splice(i, 1); else if (left() > 0) m.push(id); else return;
+      say(id, i >= 0 ? 'removed' : 'chosen again');
+      drawSheet(); sync();
+    },
+    take() {                                         // the explicit second yes
+      const id = sheet.asked;
+      if (id === WRITE) { closeSheet(false); return openSheet({ kind: 'write' }); }
+      closeSheet(false);
+      const i = contest().options.findIndex((o) => o.id === id);
+      reveal(i); focus(rows[i]);
+      mark(id);
+    },
+    up: () => slide(top - (per - 1)), down: () => slide(top + (per - 1)),  // one name stays in view as a handhold
+    back() { if (fromReview) toReview(true); else if (view === 'review') goTo(CONTESTS.length - 1, -1); else if (at) goTo(at - 1, -1); },
+    next() {
+      if (view === 'review') return openSheet({ kind: 'cast' });
+      if (fromReview) return toReview(true);
+      if (at < CONTESTS.length - 1) goTo(at + 1, 1); else toReview(false);
+    },
+    review() { if (view === 'contest') fromReview ? toReview(true) : toReview(false); },
+    fix(b) { fromReview = true; goTo(+b.dataset.i, 1); },
+    settings: () => sheet?.kind === 'settings' ? closeSheet() : openSheet({ kind: 'settings' }),
+    help: () => openSheet({ kind: 'help' }),
+    size(b) { root.dataset.size = b.dataset.i; drawSheet(); fit(false); },
+    contrast() { root.toggleAttribute('data-contrast'); drawSheet(); },
+    key(b) {
+      const input = $('name'), k = b.dataset.k, v = input.value;
+      if (k === 'del') input.value = v.slice(0, -1);
+      else if (v.length < 28) input.value = v + (/(^|[\s\-'])$/.test(v) ? k : k.toLowerCase());
+    },
+    use() {
+      const name = $('name').value.trim().replace(/\s+/g, ' ');
+      if (!name) return focus($('name'));
+      typed[at] = name;
+      closeSheet(false);
+      reveal(rows.length - 1); mine().push(WRITE); sync(); say(WRITE, 'chosen'); focus(rows.at(-1));
+    },
+    cast() { view = 'done'; show(1); },
+    close: () => closeSheet(),
+    restart() { blank(); show(-1); }
+  };
+
+  /* A shaky hand often lands twice. The same control does nothing again for 250 ms, and page turns for 600 ms. */
+  let lastKey = '', lastAt = -Infinity;
+  function activate(btn) {
+    const a = btn.dataset.act, key = a + '|' + (btn.dataset.id || btn.dataset.i || btn.dataset.k || ''), now = performance.now();
+    const wait = ['next', 'back', 'review', 'cast', 'restart'].includes(a) ? 600 : a === 'key' ? 90 : 250;
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    if (over.contains(btn) && now - openedAt < 350) return; // the second landing must not answer a message nobody has read
+    if (key === lastKey && now - lastAt < wait) { lastAt = now; return; }
+    lastKey = key; lastAt = now;
+    if (a !== 'key') focus(btn);
+    ACT[a](btn);
+  }
+
+  /* Acts when the finger lifts inside the button. A finger that wobbles but stays inside still counts, and sliding off cancels:
+     native taps are stricter about wobble, so the pointer is followed here. */
+  let press = null, tapped = 0;
+  const inside = (e, r) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  root.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (e.button || press || !btn) return;
+    press = { btn, id: e.pointerId, rect: btn.getBoundingClientRect() };
+    btn.classList.add('is-down');
+    if (e.target.closest('.bcm-keys')) e.preventDefault(); // the caret stays in the field
+  });
+  // The browser would focus whatever is under the finger after the page has already changed. activate() does it instead.
+  root.addEventListener('mousedown', (e) => { if (!e.target.closest('input')) e.preventDefault(); });
+  addEventListener('pointermove', (e) => { if (press?.id === e.pointerId) press.btn.classList.toggle('is-down', inside(e, press.rect)); });
+  const lift = (e) => {
+    if (press?.id !== e.pointerId) return;
+    const { btn, rect } = press;
+    press = null;
+    btn.classList.remove('is-down');
+    tapped = performance.now();
+    if (e.type === 'pointerup' && inside(e, rect) && btn.isConnected) activate(btn);
+  };
+  addEventListener('pointerup', lift);
+  addEventListener('pointercancel', lift);
+  root.addEventListener('click', (e) => { // keyboard, switch and screen reader clicks arrive without a pointer
+    const btn = e.target.closest('[data-act]');
+    if (btn && (!e.detail || performance.now() - tapped > 700)) activate(btn);
+  });
+
+  /* ---------- keyboard ---------- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, on = document.activeElement;
+    if (k === 'Escape' && sheet) { e.preventDefault(); return closeSheet(); }
+    if (on?.matches?.('input')) { if (k === 'Enter') { e.preventDefault(); ACT.use(); } return; }
+    if ((k === 'Enter' || k === ' ') && e.repeat && on?.dataset?.act) return e.preventDefault();
+    if (!/^(Arrow|Page)/.test(k)) {
+      if (sheet && MODAL.includes(sheet.kind) && k === 'Tab') { // keep Tab inside a modal message
+        const f = [...over.querySelectorAll('button, input')], end = e.shiftKey ? f[0] : f.at(-1);
+        if (on === end || !over.contains(on) || (e.shiftKey && on.matches('h2'))) { e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus(); }
+      }
+      return;
+    }
+    const step = { ArrowUp: -1, ArrowDown: 1 }[k];
+    if (sheet) {
+      const f = [...over.querySelectorAll('button')], dir = step || { ArrowLeft: -1, ArrowRight: 1 }[k];
+      if (dir) { e.preventDefault(); f[(f.indexOf(on) + dir + f.length) % f.length].focus(); if (on?.getAttribute('role') === 'radio' && document.activeElement.getAttribute('role') === 'radio') ACT.size(document.activeElement); }
+      return;
+    }
+    if (view === 'done') return;
+    e.preventDefault();
+    if (k === 'ArrowRight') { if (!e.repeat) root.querySelector('[data-act=next]').click(); }
+    else if (k === 'ArrowLeft') { if (!e.repeat) root.querySelector('[data-act=back]').click(); }
+    else if (view === 'review') { const b = [...page.querySelectorAll('.bcm-block')], i = b.indexOf(on); if (step) { const t = b[i < 0 ? 0 : Math.max(0, Math.min(b.length - 1, i + step))]; t.focus(); t.scrollIntoView({ block: 'nearest' }); } }
+    else if (step) { const i = rows.indexOf(on), t = i < 0 ? (step > 0 ? top : top + per - 1) : Math.max(0, Math.min(rows.length - 1, i + step)); reveal(t); rows[t].focus({ preventScroll: true }); }
+    else { ACT[k === 'PageUp' ? 'up' : 'down'](); rows[k === 'PageUp' ? top : top + per - 1].focus({ preventScroll: true }); }
+  });
+  let turn = 0;
+  root.addEventListener('wheel', (e) => { // a mouse on a desk, not a kiosk
+    if (view !== 'contest' || sheet || per >= rows.length) return;
+    turn += e.deltaY;
+    if (Math.abs(turn) < 80) return;
+    slide(top + Math.sign(turn)); turn = 0;
+  }, { passive: true });
+
+  /* ---------- a voter who walked away ---------- */
+  const IDLE = (+new URLSearchParams(location.search).get('idle') || 120) * 1000;
+  let idle;
+  const awake = () => {
+    clearTimeout(idle);
+    if (!hf.preview) idle = setTimeout(() => { if (view !== 'done' && !(view === 'contest' && !marks.flat().length && at === 0)) { closeSheet(false); openSheet({ kind: 'idle' }); } }, IDLE);
+  };
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, awake, true);
+  awake();
+
+  addEventListener('resize', () => fit(false));
+  show();
+
+  /* Gallery card: a third choice, a refused fourth, and the swap done by hand. */
+  if (hf.preview) {
+    const start = () => { closeSheet(false); marks[0] = ['Rufus Amadi', 'Petra Lindqvist']; sync(); };
+    start();
+    const tap = (sel) => {
+      const el = root.querySelector(sel);
+      if (!el) return;
+      el.classList.add('is-down');
+      setTimeout(() => { el.classList.remove('is-down'); if (el.isConnected) ACT[el.dataset.act](el); }, 220);
+    };
+    const script = [[1300, () => tap('[data-id="Dov Halpern"]')], [1700, () => tap('[data-id="Ines Caldwell"]')], [2600, () => tap('.bcm-drop[data-id="Petra Lindqvist"]')],
+      [2000, () => tap('.bcm-ask')], [3200, start]];
+    let i = 0, timer;
+    const play = () => { timer = setTimeout(() => { script[i % script.length][1](); i++; play(); }, script[i % script.length][0]); };
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', play);
+    if (!hf.paused && !hf.reducedMotion) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

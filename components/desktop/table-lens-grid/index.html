@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Lens Data Grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tlg { display: grid; grid-template: 54px minmax(0, 1fr) 38px / minmax(0, 1fr); height: 100%; background: var(--bg); color: var(--text); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .tlg [hidden] { display: none !important; }
+  .tlg-top { display: flex; align-items: center; gap: 14px; padding: 0 16px 0 34px; }
+  .tlg-top h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  .tlg-top p { margin: 0 auto 0 0; color: var(--text-muted); }
+  .tlg-find { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * .4); }
+  .tlg-find:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .tlg-find input { width: 178px; border: 0; padding: 0; background: none; outline: 0; font-size: 14px; user-select: text; -webkit-user-select: text; }
+  .tlg-find input::placeholder { color: var(--text-muted); opacity: 1; } .tlg-find input::-webkit-search-cancel-button { display: none; }
+  .tlg-find span { color: var(--text-muted); white-space: nowrap; }
+  .tlg-find svg { flex: none; color: var(--text-muted); }
+  .tlg-btn { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) * .4); background: var(--surface); font-weight: 550; cursor: pointer; }
+  .tlg-btn:hover { border-color: var(--text); } .tlg-btn[aria-disabled=true] { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
+
+  .tlg-grid { display: grid; grid-template-rows: 38px minmax(0, 1fr); min-height: 0; outline-offset: -3px; }
+  .tlg-head { display: grid; border-block: 1px solid var(--text); background: var(--bg); }
+  .tlg-th { position: relative; display: flex; min-width: 0; }
+  .tlg-sort { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; padding: 0 0 0 1px; border: 0; background: none; font-weight: 650; text-align: left; white-space: nowrap; cursor: pointer; }
+  .tlg-sort small { font-weight: 400; font-size: 12px; color: var(--text-muted); }
+  .tlg-sort:hover b { text-decoration: underline; text-underline-offset: 3px; } .tlg-sort b { font-weight: 650; }
+  .tlg-sort:focus-visible, .tlg-wide:focus-visible { outline-offset: -3px; }
+  .tlg-sort i { display: none; align-items: center; gap: 2px; font-style: normal; font-size: 11px; }
+  .tlg-th[data-rank] i { display: inline-flex; } .tlg-th[data-rank="1"] .tlg-sort { color: var(--accent); }
+  .tlg-sort svg { transition: rotate var(--dur-2); } .tlg-th[data-dir="1"] .tlg-sort svg { rotate: 180deg; }
+  .tlg-wide { flex: none; width: 24px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; opacity: 0; }
+  .tlg-th:hover .tlg-wide, .tlg-wide:focus-visible, .tlg-wide[aria-pressed=true] { opacity: 1; } .tlg-wide:hover { color: var(--text); }
+  @media (hover: none) { .tlg-wide { opacity: 1; } }
+  .tlg-wide svg { display: block; margin: auto; }
+
+  .tlg-body { position: relative; min-height: 0; overflow: hidden; touch-action: none; cursor: default; }
+  .tlg-grid:focus-visible { outline: 0; } .tlg-grid:focus-visible .tlg-body::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); pointer-events: none; }
+  .tlg-body canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tlg-r { position: absolute; left: 0; right: 0; top: 0; display: grid; align-items: center; pointer-events: none; will-change: transform; }
+  .tlg-r span { padding: 0 12px 2px 0; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tlg-r .is-n { text-align: right; } .tlg-r .is-bad { color: var(--bad); font-weight: 700; padding-right: 32px; } .tlg-r .is-none { color: var(--text-muted); font-style: italic; }
+  .tlg-r.is-at { font-weight: 650; }
+  .tlg-un, .tlg-grip { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tlg-un { left: 6px; top: 0; width: 24px; height: 24px; color: var(--accent); }
+  .tlg-un:hover { background: var(--surface-2); border-radius: 4px; } .tlg-un svg { display: block; margin: auto; }
+  .tlg-grip { right: 0; top: 0; width: 30px; height: 12px; cursor: ns-resize; touch-action: none; }
+  .tlg-grip::before { content: ""; position: absolute; left: 4px; right: 6px; top: 4px; height: 4px; border-radius: 2px; background: var(--accent); }
+  .tlg-grip:hover::before { top: 3px; height: 6px; border-radius: 3px; }
+
+  .tlg-say { display: flex; align-items: center; padding: 0 16px 0 34px; border-top: 1px solid var(--text); font-size: 14px; white-space: nowrap; overflow: hidden; }
+  .tlg-say b { font-weight: 650; } .tlg-say em { font-style: normal; color: var(--bad); font-weight: 650; }
+  .tlg-say span { overflow: hidden; text-overflow: ellipsis; } .tlg-say small { margin-left: auto; padding-left: 16px; font-size: 13px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .tlg * { transition: none !important; } }
+</style>
+
+<main class="tlg" id="tlg">
+  <header class="tlg-top">
+    <h1>Harrowmere street trees</h1><p>240 trees, May 2026 survey</p>
+    <label class="tlg-find"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="tlg-q" type="search" placeholder="Highlight, e.g. cherry quay" aria-label="Highlight trees" autocomplete="off" spellcheck="false"><span id="tlg-hits" role="status"></span></label>
+    <button type="button" class="tlg-btn" id="tlg-survey">Survey order</button>
+    <button type="button" class="tlg-btn" id="tlg-clear">Clear pins</button>
+  </header>
+  <div class="tlg-grid" id="tlg-grid" role="grid" tabindex="0" aria-label="Street trees" aria-rowcount="241" aria-colcount="9" aria-multiselectable="true">
+    <div class="tlg-head" id="tlg-head" role="row" aria-rowindex="1"></div>
+    <div class="tlg-body" id="tlg-body" role="rowgroup"><canvas id="tlg-cv" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="tlg-say"><span id="tlg-say"></span><small id="tlg-pos"></small></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tlg-' + id);
+  const grid = $('grid'), body = $('body'), cv = $('cv'), ctx = cv.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+
+  /* ==== 240 made-up trees, the same every time ==== */
+  let seed = 7741;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const norm = (m, s) => m + s * Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.2832 * rnd());
+  const SPECIES = ['Lime', 'London plane', 'Field maple', 'Silver birch', 'Hornbeam', 'Cherry'], DISTRICT = ['Market', 'Mill Fields', 'Northgate', 'Old Quay', 'Riverside'];
+  const GROW = [[24, 42, 2.5, 146], [27, 46, 3.1, 146], [14, 34, 1.9, 110], [17, 24, 2.0, 70], [18, 42, 1.8, 130], [9, 20, 1.9, 60]]; // full height, years to get there, girth a year, oldest
+  const N = 240, NOW = 2026, NOREAD = [12, 41, 66, 98, 133, 170, 199, 226];
+  const trees = Array.from({ length: N }, (_, i) => {
+    let sp = Math.floor(rnd() * 6), di = Math.floor(rnd() * 5);
+    if (i % 20 === 3) { sp = 5; di = 3; }
+    if (i === 87) sp = 1;
+    if (i === 190) sp = 0;
+    const [top, k, g, old] = GROW[sp];
+    let age = Math.round(3 + (old - 6) * rnd() ** 1.6);
+    if (i === 87) age = 56; if (i === 151) age = 64 % old; if (i === 190) age = 151; if (i === 58) age = 1;
+    const grown = 1 - Math.exp(-age / k), t = {
+      id: i, tag: 'HM-' + String(i + 1).padStart(4, '0'), species: sp, district: di, planted: NOW - age,
+      height: Math.max(1.6, +(top * grown * norm(1, .06) + 1).toFixed(1)), girth: Math.round((9 + g * age) * norm(1, .06)),
+      canopy: Math.max(.8, +(top * .5 * grown * norm(1, .24) + .6).toFixed(1)),
+      health: Math.round(sp === 5 && di === 3 ? clamp(norm(25, 7), 9, 38) : clamp(norm(76, 9), 46, 98)), pruned: 1 + Math.floor(rnd() * 71),
+    };
+    if (i === 87) t.girth = 1840;        // typed with a stray zero
+    if (i === 151) t.planted = 2062;     // meant 1962
+    if (NOREAD.includes(i)) t.health = null;
+    t.find = `${t.tag} ${SPECIES[sp]} ${DISTRICT[di]}`.toLowerCase();
+    return t;
+  });
+  const COLS = [
+    { key: 'tag', name: 'Tag', type: 'text', weight: 77 },
+    { key: 'species', name: 'Species', type: 'cat', of: SPECIES, weight: 142, hue: true },
+    { key: 'district', name: 'District', type: 'cat', of: DISTRICT, weight: 134 },
+    { key: 'planted', name: 'Planted', type: 'year', weight: 118 },
+    { key: 'height', name: 'Height', unit: 'm', type: 'num', weight: 122, fix: 1 },
+    { key: 'girth', name: 'Girth', unit: 'cm', type: 'num', weight: 122 },
+    { key: 'canopy', name: 'Canopy', unit: 'm', type: 'num', weight: 122, fix: 1 },
+    { key: 'health', name: 'Health', unit: '0-100', type: 'num', weight: 126, cap: 100 },
+    { key: 'pruned', name: 'Pruned', unit: 'months ago', type: 'num', weight: 134 },
+  ];
+  for (const c of COLS) {
+    if (c.type === 'text' || c.type === 'cat') continue;
+    const v = trees.map((t) => t[c.key]).filter((x) => x != null).sort((a, b) => a - b);
+    c.min = v[0]; c.max = v.at(-1); c.mid = v[v.length >> 1]; c.none = N - v.length;
+    // One wild value must not flatten the rest, so the scale stops at the 99th percentile and the wild bar is drawn broken.
+    c.cap ??= c.type === 'year' ? NOW : v[Math.floor(N * .99)]; c.floor = c.type === 'year' ? 1870 : 0;
+  }
+  const wild = (c, v) => c.type === 'year' ? v > NOW : c.type === 'num' && v > c.cap * 1.5;
+  const text = (c, t) => { const v = t[c.key]; return c.type === 'cat' ? c.of[v] : v == null ? 'no reading' : c.fix ? v.toFixed(c.fix) : String(v); };
+
+  /* ==== layout: one pure function from row index to y, shared by drawing and hit testing ==== */
+  const RH = 24, LEFT = 34, RIGHT = 30, SOFT = 3.4;
+  let W = 0, H = 0, s = 96, n = 9, sAim = s, nAim = n;   // the lens covers rows s to s+n, both fractional
+  const pos = Float64Array.from({ length: N }, (_, i) => i); // where each tree is now, fractional while sorting
+  let order = trees.map((t) => t.id);
+  let pins = [];                                         // { id, up, down, open } open eases 0..1
+  const Ys = new Float64Array(N + 1), Ws = new Float64Array(N);
+  const pinRows = () => pins.reduce((a, p) => a + (p.gone ? 0 : 1 + p.up + p.down), 0);
+  const most = () => clamp(Math.floor((H - .85 * N) / (RH - .85) - 2.3 - pinRows()), 3, 17); // rows outside never get thinner than 0.85 px
+  function layout(at = s) {
+    let sum = 0;
+    for (let i = 0; i < N; i++) {
+      const d = Math.max(at - i, i + 1 - at - n, 0);
+      Ws[i] = d < SOFT ? (1 - d / SOFT) ** 2.3 : 0;
+    }
+    for (const p of pins) {
+      const a = pos[p.id] - p.up, b = pos[p.id] + p.down + 1;
+      for (let i = Math.max(0, Math.floor(a)); i < Math.min(N, b); i++) Ws[i] = Math.max(Ws[i], p.open * (Math.min(b, i + 1) - Math.max(a, i)));
+    }
+    for (let i = 0; i < N; i++) sum += Ws[i];
+    const thin = (H - RH * sum) / (N - sum);
+    for (let i = 0; i < N; i++) Ys[i + 1] = Ys[i] + lerp(thin, RH, Ws[i]);
+  }
+  const yOf = (f) => { const i = clamp(Math.floor(f), 0, N - 1); return Ys[i] + (Ys[i + 1] - Ys[i]) * (f - i); };
+  const rowAt = (y) => { let a = 0, b = N; while (b - a > 1) { const m = (a + b) >> 1; if (Ys[m] <= y) a = m; else b = m; } return a + clamp((y - Ys[a]) / (Ys[a + 1] - Ys[a]), 0, .999); };
+  // Find the lens position where test() turns true, between a and b.
+  function solve(a, b, test) { for (let i = 0; i < 22; i++) { const m = (a + b) / 2; layout(m); if (test(m)) b = m; else a = m; } s = clamp((a + b) / 2, 0, N - n); layout(); }
+
+  /* The lens is a pane you push. Inside it the rows hold still, so any of them can be pointed at.
+     Lean near its top or bottom and it travels, the row under the pointer staying there. When the hand rests the
+     lens settles on whole rows. Leaning a row and a half in means that never changes which row is pointed at. */
+  function push(y, lean = Math.min(1.5, n / 3) * RH) {
+    layout();
+    if (y < yOf(s) + lean) solve(0, s, (m) => yOf(m) + lean >= y);
+    else if (y > yOf(s + n) - lean) solve(s, N - n, (m) => yOf(m + n) - lean >= y);
+    sAim = s; settle();
+  }
+  let restTimer;
+  const settle = () => { clearTimeout(restTimer); restTimer = setTimeout(() => { if (n !== nAim) return settle(); sAim = clamp(Math.round(s), 0, Math.max(0, N - n)); wake(); }, 80); };
+
+  /* ==== state ==== */
+  let at = 100;                    // position of the focused row
+  let pointer = null, sorting = null, query = '', match = null, edge = null, headTip = null, notice = '', noticeTimer;
+  let sortKeys = [];               // [{ c, dir }] newest first, two at most
+  let wide = -1, colAim = null, raf = 0, before = 0, keyed = false;
+
+  /* ==== drawing ==== */
+  const ink = {};
+  function readInk() { const g = getComputedStyle(document.documentElement); for (const k of ['bg', 'surface', 'surface-2', 'text', 'text-muted', 'border', 'accent', 'accent-2', 'bad', 'warn', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6']) ink[k] = g.getPropertyValue('--' + k).trim(); }
+  const share = (c, v) => clamp((v - c.floor) / (c.cap - c.floor), 0, 1);
+
+  /* One mark. thick is its height; the shape depends on the column's type. */
+  function mark(c, t, y, h) {
+    const v = t[c.key], room = c.w - 14;
+    if (c.type === 'cat') { const k = room / c.of.length; ctx.rect(c.x + v * k, y, k - 2, h); }
+    else if (v == null) return;
+    else if (c.type === 'year') ctx.rect(c.x + share(c, v) * (room - 12), y, wild(c, v) ? 0 : 5, h);
+    else ctx.rect(c.x, y, Math.max(1, share(c, v) * (wild(c, v) ? room - 14 : room)), h);
+  }
+  function draw() {
+    const dpr = cv.width / W;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const top = yOf(s), bot = yOf(s + n), right = W - RIGHT;
+    const Y = new Float64Array(N), D = new Float64Array(N), O = new Float64Array(N);
+    for (let id = 0; id < N; id++) { const p = clamp(pos[id], 0, N - 1), i = Math.floor(p), f = p - i, j = Math.min(N - 1, i + 1); Y[id] = lerp(Ys[i], Ys[j], f); D[id] = lerp(Ys[i + 1] - Ys[i], Ys[j + 1] - Ys[j], f); O[id] = lerp(Ws[i], Ws[j], f); }
+
+    // Panes behind open rows
+    ctx.fillStyle = ink.surface;
+    ctx.fillRect(LEFT - 8, top, right - LEFT + 8, bot - top);
+    for (const p of pins) { const a = yOf(Math.max(0, pos[p.id] - p.up)), b = yOf(Math.min(N, pos[p.id] + p.down + 1)); ctx.fillStyle = ink.surface; ctx.fillRect(0, a, W, b - a); }
+    if (!sorting) { ctx.fillStyle = ink['surface-2']; ctx.fillRect(LEFT - 8, Ys[at], right - LEFT + 8, Ys[at + 1] - Ys[at]); }
+
+    // Faint column floors, with a hole where a reading is missing
+    ctx.fillStyle = ink.text;
+    for (const c of COLS) if (c.type !== 'text') { ctx.globalAlpha = .045; ctx.fillRect(c.x, 0, c.w - 14, H); }
+
+    const thinRows = [[], []], openRows = [];
+    for (let id = 0; id < N; id++) (O[id] > .12 ? openRows : thinRows[match && !match.has(id) ? 1 : 0]).push(id);
+    for (const c of COLS) {
+      const main = sortKeys[0]?.c === c;
+      if (c.type === 'text') { // the quiet column carries the search marks
+        if (match) { ctx.globalAlpha = 1; ctx.fillStyle = ink['accent-2']; ctx.beginPath(); for (const id of thinRows[0]) ctx.rect(c.x, Y[id], c.w - 22, D[id]); ctx.fill(); }
+        continue;
+      }
+      thinRows.forEach((ids, dim) => {
+        if (!ids.length) return;
+        ctx.globalAlpha = dim ? .2 : c.type === 'cat' || main ? .92 : .6;
+        // A single path per colour: neighbours fuse into one clean silhouette instead of leaving hairline seams.
+        for (let g = 0; g < (c.hue ? 6 : 1); g++) {
+          ctx.fillStyle = c.hue ? ink['c' + (g + 1)] : main ? ink.accent : ink.text; ctx.beginPath();
+          for (const id of ids) if (!c.hue || trees[id][c.key] === g) mark(c, trees[id], Y[id], D[id]);
+          ctx.fill();
+        }
+      });
+      for (const id of openRows) {
+        const t = trees[id], o = O[id], pad = Math.min(4, D[id] * .16) * o;
+        ctx.fillStyle = c.hue ? ink['c' + (t[c.key] + 1)] : main ? ink.accent : ink.text;
+        ctx.beginPath();
+        if (c.type === 'cat') { const h = lerp(D[id], 3, o); ctx.globalAlpha = match && !match.has(id) ? .3 : .95; mark(c, t, Y[id] + (D[id] - h) * o - (o > .9 ? 1 : 0), h); }
+        else { ctx.globalAlpha = lerp(.6, main ? .26 : .17, Math.min(1, o * 1.2)); mark(c, t, Y[id] + pad, D[id] - pad * 2); }
+        ctx.fill();
+      }
+      // Trouble: a broken bar for a value off the scale, a hole for one that was never taken
+      ctx.globalAlpha = 1;
+      if (c.none || wild(c, c.max)) for (let id = 0; id < N; id++) {
+        const v = trees[id][c.key], h = Math.max(D[id] - (O[id] > .5 ? 8 : 0), 3), y = Y[id] + (D[id] - h) / 2;
+        if (v == null) { ctx.fillStyle = O[id] > .5 ? ink.surface : ink.bg; ctx.fillRect(c.x, Y[id], c.w - 14, D[id]); ctx.fillStyle = ink.warn; ctx.fillRect(c.x, y, 3, h); ctx.fillRect(c.x + 14, y, 3, h); }
+        else if (wild(c, v)) { ctx.fillStyle = ink.bad; const x = c.x + c.w - 14; ctx.fillRect(x - 11, y, 4, h); ctx.fillRect(x - 5, y, 5, h); }
+      }
+    }
+    ctx.globalAlpha = 1;
+    // The edges of the glass
+    ctx.fillStyle = ink.text; ctx.fillRect(LEFT - 8, top - .5, right - LEFT + 8, 1); ctx.fillRect(LEFT - 8, bot - .5, right - LEFT + 8, 1);
+    ctx.fillStyle = ink.accent;
+    for (const p of pins) { const a = yOf(Math.max(0, pos[p.id] - p.up)), b = yOf(Math.min(N, pos[p.id] + p.down + 1)); ctx.fillRect(0, a, 4, Math.max(2, b - a)); ctx.globalAlpha = p.open; ctx.fillRect(4, a - .5, W, 1); ctx.fillRect(4, b - .5, W, 1); ctx.globalAlpha = 1; }
+    rows(Y, D, O); knobs(Y, D);
+  }
+
+  /* Real text for the open rows only. Elements are recycled as the lens moves. */
+  const live = new Map(), spare = [];
+  function rows(Y, D, O) {
+    const want = new Set();
+    for (let id = 0; id < N; id++) if (D[id] > 15 && (!sorting || pins.some((p) => p.id === id))) want.add(id);
+    for (const [id, el] of live) if (!want.has(id)) { live.delete(id); spare.push(el); el.hidden = true; el.removeAttribute('id'); }
+    for (const id of want) {
+      let el = live.get(id);
+      if (!el) {
+        el = spare.pop();
+        if (!el) { el = document.createElement('div'); el.className = 'tlg-r'; el.setAttribute('role', 'row'); COLS.forEach((c, i) => { const x = document.createElement('span'); x.setAttribute('role', 'gridcell'); x.setAttribute('aria-colindex', i + 1); el.append(x); }); body.append(el); }
+        el.hidden = false; el.id = 'tlg-t' + id; live.set(id, el);
+        COLS.forEach((c, i) => { const x = el.children[i], v = trees[id][c.key]; x.textContent = text(c, trees[id]); x.className = (c.type === 'num' || c.type === 'year' ? 'is-n' : '') + (v == null ? ' is-none' : wild(c, v) ? ' is-bad' : ''); });
+      }
+      const p = Math.round(pos[id]);
+      el.style.cssText = `transform:translateY(${Y[id].toFixed(2)}px);height:${D[id].toFixed(2)}px;opacity:${clamp((D[id] - 15) / 7, 0, 1).toFixed(2)};grid-template-columns:${template};padding-left:${LEFT}px`;
+      el.setAttribute('aria-rowindex', p + 2); el.setAttribute('aria-selected', pins.some((q) => q.id === id && !q.gone));
+      el.classList.toggle('is-at', p === at && !sorting);
+    }
+    const now = live.has(order[at]) ? 'tlg-t' + order[at] : '';
+    if (now) grid.setAttribute('aria-activedescendant', now); else grid.removeAttribute('aria-activedescendant');
+  }
+  /* Unpin buttons and the grips that resize a pinned lens. */
+  const kit = new Map();
+  function knobs(Y) {
+    for (const [p, k] of kit) if (!pins.includes(p)) { k.forEach((el) => el.remove()); kit.delete(p); }
+    for (const p of pins) {
+      let k = kit.get(p);
+      if (!k) {
+        const un = document.createElement('button'); un.type = 'button'; un.className = 'tlg-un'; un.setAttribute('aria-label', `Unpin ${trees[p.id].tag}`); un.tabIndex = -1;
+        un.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 1.5h6l-1 4 2 2.5H3l2-2.500zM7 8v5" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+        un.addEventListener('click', () => unpin(p));
+        const grips = [-1, 1].map((dir) => { const g = document.createElement('div'); g.className = 'tlg-grip'; g.title = 'Drag to hold more rows'; g.addEventListener('pointerdown', (e) => { if (e.button || hf.preview) return; e.stopPropagation(); g.setPointerCapture(e.pointerId); edge = { p, dir, el: g, id: e.pointerId }; }); g.addEventListener('pointermove', stretch); for (const t of ['pointerup', 'pointercancel']) g.addEventListener(t, () => { edge = null; }); return g; });
+        k = [un, ...grips]; kit.set(p, k); body.append(...k);
+      }
+      const a = yOf(Math.max(0, pos[p.id] - p.up)), b = yOf(Math.min(N, pos[p.id] + p.down + 1));
+      k[0].style.transform = `translateY(${Y[p.id]}px)`; k[1].style.transform = `translateY(${a - 6}px)`; k[2].style.transform = `translateY(${b - 6}px)`;
+      k.forEach((el) => { el.style.opacity = p.open; el.hidden = !!p.gone; });
+    }
+  }
+  function stretch(e) {
+    if (edge?.id !== e.pointerId) return;
+    const { p, dir } = edge, y = e.clientY - body.getBoundingClientRect().top;
+    layout();
+    // Count in full rows from the pinned tree, so the edge follows the hand at the size of an open row.
+    const home = yOf(pos[p.id] + (dir > 0 ? 1 : 0)), rowsOut = Math.max(0, Math.round((y - home) * dir / RH)), key = dir > 0 ? 'down' : 'up';
+    grow(p, key, rowsOut);
+  }
+  function grow(p, key, to) {
+    const others = pinRows() - p[key], fits = Math.floor((H - .85 * N) / (RH - .85) - 2.3 - 3 - others);
+    p[key] = clamp(to, 0, Math.min(8, Math.max(0, fits), key === 'up' ? pos[p.id] : N - 1 - pos[p.id]));
+    nAim = Math.min(nAim, most()); wake();
+  }
+
+  /* ==== the clock: runs only while something is moving ==== */
+  function frame(now) {
+    const dt = Math.min(40, now - before); before = now;
+    let busy = false;
+    const near = (v, to, ms, eps) => { if (Math.abs(to - v) < eps || hf.reducedMotion) return to; busy = true; return v + (to - v) * (1 - Math.exp(-dt / ms)); };
+    for (const p of pins) p.open = near(p.open, p.gone ? 0 : 1, 55, .01);
+    if (pins.some((p) => p.gone && p.open === 0)) pins = pins.filter((p) => !(p.gone && p.open === 0));
+    if (colAim) { COLS.forEach((c, i) => { c.w = near(c.w, colAim[i], 55, .3); }); place(); if (COLS.every((c, i) => c.w === colAim[i])) colAim = null; }
+    if (sorting) {
+      const t = hf.reducedMotion ? 1 : clamp((now - sorting.t0) / 520, 0, 1), e = t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
+      for (let id = 0; id < N; id++) pos[id] = lerp(sorting.from[id], sorting.to[id], e);
+      if (t === 1) sorting = null; else busy = true;
+    }
+    if (n !== nAim) { // the row under the pointer stays there while the lens grows around it
+      layout(); const y = pointer ?? yOf(at + .5), f = pointer == null ? at + .5 : rowAt(y);
+      n = near(n, nAim, 50, .01); solve(Math.max(0, f - n), Math.min(N - n, f), () => yOf(f) <= y); sAim = s;
+    } else if (s !== sAim) s = near(s, sAim, 45, .004);
+    layout();
+    if (pointer != null && !keyed && !sorting) at = Math.floor(rowAt(pointer));
+    draw(); say();
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+
+  /* ==== words ==== */
+  let said = '';
+  function say() {
+    let html;
+    const c = headTip;
+    if (notice) html = notice;
+    else if (c?.type === 'cat') html = `<b>${c.name}:</b> ${c.of.map((x, i) => `${x} ${trees.filter((t) => t[c.key] === i).length}`).join(', ')}`;
+    else if (c?.type === 'text') html = `<b>Tag:</b> the order the trees were surveyed in, ${trees[0].tag} to ${trees[N - 1].tag}`;
+    else if (c) { const u = c.unit === '0-100' || !c.unit ? '' : ' ' + c.unit, f = (v) => c.fix ? v.toFixed(c.fix) : v; html = `<b>${c.name}:</b> ${f(c.min)} to ${wild(c, c.max) ? `<em>${f(c.max)}</em>` : f(c.max)}${u}, middle value ${f(c.mid)}${u}, ${c.none ? c.none + ' missing' : 'none missing'}`; }
+    else {
+      const t = trees[order[at]], bad = (k, u) => { const col = COLS.find((x) => x.key === k); return wild(col, t[k]) ? `<em>${text(col, t)}${u}</em>` : text(col, t) + u; };
+      html = `<b>${t.tag}</b>, ${SPECIES[t.species].replace(/^(?!London)./, (x) => x.toLowerCase())} in ${DISTRICT[t.district]}, planted ${bad('planted', '')}. ${bad('height', ' m')} tall, girth ${bad('girth', ' cm')}, canopy ${bad('canopy', ' m')}, ${t.health == null ? 'health not read' : 'health ' + t.health}, pruned ${t.pruned} month${t.pruned > 1 ? 's' : ''} ago`;
+    }
+    if (html !== said) { said = html; $('say').innerHTML = html; }
+    $('pos').textContent = `Row ${at + 1} of ${N}`;
+  }
+  function tell(msg) { notice = msg; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { notice = ''; say(); }, 3500); hf.announce(msg); wake(); }
+
+  /* ==== pins ==== */
+  const held = () => pins.filter((p) => !p.gone);
+  function toggle(id) {
+    const p = held().find((q) => q.id === id) ?? held().find((q) => { const d = pos[id] - pos[q.id]; return d >= -q.up && d <= q.down; });
+    if (p) return unpin(p);
+    const full = held().length >= 4 ? held()[0] : null;
+    if (full) full.gone = true;
+    pins.push({ id, up: 0, down: 0, open: Ws[Math.round(pos[id])] > .98 ? 1 : 0 }); nAim = Math.min(nAim, most());
+    if (full) tell(`Four pins at most, so ${trees[full.id].tag} was let go.`); else hf.announce(`${trees[id].tag} pinned`);
+    after();
+  }
+  function unpin(p) { p.gone = true; hf.announce(`${trees[p.id].tag} unpinned`); after(); }
+  function after() { const k = held().length; $('clear').textContent = k ? `Clear ${k} pin${k > 1 ? 's' : ''}` : 'Clear pins'; $('clear').setAttribute('aria-disabled', !k); wake(); }
+  function clearPins() { if (!held().length) return; pins.forEach((p) => { p.gone = true; }); hf.announce('All pins cleared'); after(); }
+
+  /* ==== sorting ==== */
+  function sortBy(c) {
+    const first = c.type === 'text' || c.type === 'cat' ? 1 : -1, now = sortKeys[0];
+    if (now?.c === c) sortKeys = now.dir === first ? [{ c, dir: -first }, ...sortKeys.slice(1)] : [];
+    else sortKeys = [{ c, dir: first }, ...(now ? [now] : [])];
+    resort();
+  }
+  function resort() {
+    order = trees.map((t) => t.id).sort((a, b) => {
+      for (const { c, dir } of sortKeys) { const x = trees[a][c.key], y = trees[b][c.key]; if (x === y) continue; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : 1) * dir; }
+      return a - b;
+    });
+    const to = new Float64Array(N); order.forEach((id, i) => { to[id] = i; });
+    sorting = { from: pos.slice(), to, t0: performance.now() };
+    heads(); wake();
+    const [k, l] = sortKeys;
+    const how = ({ c, dir }) => `${c.name.toLowerCase()}, ${c.type === 'text' || c.type === 'cat' ? (dir > 0 ? 'A to Z' : 'Z to A') : c.type === 'year' ? (dir > 0 ? 'oldest first' : 'newest first') : dir > 0 ? 'smallest first' : 'largest first'}`;
+    hf.announce(k ? `Sorted by ${how(k)}${l ? `, then ${how(l)}` : ''}` : 'Back in survey order');
+  }
+  $('head').innerHTML = COLS.map((c, i) => `<div class="tlg-th" role="columnheader" aria-colindex="${i + 1}"><button type="button" class="tlg-sort"><b>${c.name}</b>${c.unit ? `<small>${c.unit}</small>` : ''}<i aria-hidden="true"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M0 2h9L4.500 8z" fill="currentColor"/></svg><span></span></i></button>${c.type === 'text' ? '' : `<button type="button" class="tlg-wide" aria-pressed="false" aria-label="Widen ${c.name}"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M4 1L1 5l3 4M10 1l3 4-3 4M1.500 5h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}</div>`).join('');
+  const ths = [...$('head').children];
+  function heads() {
+    ths.forEach((th, i) => {
+      const k = sortKeys.findIndex((x) => x.c === COLS[i]);
+      if (k < 0) { delete th.dataset.rank; delete th.dataset.dir; th.removeAttribute('aria-sort'); } else { th.dataset.rank = k + 1; th.dataset.dir = sortKeys[k].dir; if (!k) th.setAttribute('aria-sort', sortKeys[k].dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); }
+      th.querySelector('i span').textContent = sortKeys.length > 1 && k >= 0 ? k + 1 : '';
+    });
+    $('survey').setAttribute('aria-disabled', !sortKeys.length);
+  }
+  ths.forEach((th, i) => {
+    const c = COLS[i], w = th.querySelector('.tlg-wide');
+    th.querySelector('.tlg-sort').addEventListener('click', () => sortBy(c));
+    w?.addEventListener('click', () => { wide = wide === i ? -1 : i; ths.forEach((t, j) => t.querySelector('.tlg-wide')?.setAttribute('aria-pressed', j === wide)); colAim = widths(); wake(); });
+    const tip = (on) => { headTip = on ? c : null; say(); };
+    th.addEventListener('pointerenter', () => tip(true)); th.addEventListener('pointerleave', () => tip(false));
+    th.addEventListener('focusin', () => tip(true)); th.addEventListener('focusout', () => tip(false));
+  });
+  $('survey').addEventListener('click', () => { if (sortKeys.length) { sortKeys = []; resort(); } });
+  $('clear').addEventListener('click', clearPins);
+
+  let template = '';
+  function widths() { const k = COLS.map((c, i) => i ? c.weight * (i === wide ? 2.6 : 1) : 0), sum = k.reduce((a, b) => a + b), tag = COLS[0].weight; return k.map((x, i) => i ? x / sum * (W - LEFT - RIGHT - tag) : tag); }
+  function place() { let x = LEFT; for (const c of COLS) { c.x = x; x += c.w; } template = COLS.map((c) => c.w.toFixed(1) + 'px').join(' '); $('head').style.cssText = `padding-left:${LEFT}px;grid-template-columns:${template}`; }
+
+  /* ==== pointer ==== */
+  const local = (e) => clamp(e.clientY - body.getBoundingClientRect().top, 0, H - .01);
+  let press = null;
+  function follow(y, lean) { keyed = false; pointer = y; push(y, lean); at = Math.floor(rowAt(y)); wake(); }
+  body.addEventListener('pointermove', (e) => {
+    if (hf.preview || edge) return;
+    if (press && Math.abs(e.clientY - press.y) > 6) press.moved = true;
+    if (e.pointerType !== 'mouse' && press?.id !== e.pointerId) return;
+    if (e.pointerType === 'mouse' && e.movementX === 0 && e.movementY === 0 && keyed) return; // the page moved, not the hand
+    follow(local(e));
+  });
+  body.addEventListener('pointerdown', (e) => {
+    if (e.button || hf.preview || edge || press || e.target.closest('.tlg-un')) return;
+    const y = local(e); layout();
+    const was = Ws[Math.floor(rowAt(y))] > .95;
+    if (e.pointerType !== 'mouse') body.setPointerCapture(e.pointerId);
+    follow(y, was ? undefined : n * RH / 2);
+    press = { id: e.pointerId, y: e.clientY, moved: false, open: was || e.pointerType === 'mouse', tree: order[at] };
+  });
+  body.addEventListener('pointerup', (e) => {
+    if (press?.id !== e.pointerId) return;
+    if (!press.moved && press.open && !sorting) toggle(press.tree); // touch: first tap opens, second tap pins
+    if (e.pointerType !== 'mouse') pointer = null;
+    press = null;
+  });
+  body.addEventListener('pointercancel', () => { press = null; pointer = null; });
+  body.addEventListener('pointerleave', () => { pointer = null; press = null; });
+  let turn = 0; // small trackpad steps add up to whole rows
+  const resize = (by) => { turn = Math.sign(by) === Math.sign(turn) ? turn + by : by; const k = Math.trunc(turn); if (!k) return; turn -= k; nAim = clamp(nAim + k, 3, most()); settle(); wake(); };
+  body.addEventListener('wheel', (e) => { if (e.ctrlKey || hf.preview) return; e.preventDefault(); resize(clamp(-e.deltaY, -120, 120) / 50); }, { passive: false });
+
+  /* ==== keyboard ==== */
+  let speakTimer;
+  function goTo(i) {
+    keyed = true; headTip = null; clearTimeout(restTimer); at = clamp(i, 0, N - 1); const lean = Math.min(1, n / 3);
+    sAim = clamp(at < sAim + lean ? at - lean : at + 1 > sAim + n - lean ? at + 1 - n + lean : sAim, 0, N - n); wake();
+    clearTimeout(speakTimer); if (document.activeElement !== grid) speakTimer = setTimeout(() => hf.announce($('say').textContent), 400);
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || hf.preview || e.target === $('q')) return;
+    const p = held().find((q) => q.id === order[at]), block = Math.max(1, Math.round(n) - 1);
+    const onButton = e.target.closest?.('button');
+    if (e.shiftKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { if (p) { grow(p, 'down', p.down + (e.key === 'ArrowDown' ? 1 : -1)); hf.announce(`Pinned lens holds ${p.up + p.down + 1} row${p.up + p.down ? 's' : ''}`); } else tell('Pin this row first, then Shift and the arrows change how many rows it holds.'); }
+    else if (e.key === 'ArrowDown') goTo(at + 1); else if (e.key === 'ArrowUp') goTo(at - 1);
+    else if (e.key === 'PageDown') goTo(at + block); else if (e.key === 'PageUp') goTo(at - block);
+    else if (e.key === 'Home') goTo(0); else if (e.key === 'End') goTo(N - 1);
+    else if (e.key === '+' || e.key === '=') resize(2); else if (e.key === '-') resize(-2);
+    else if (e.key === 'Enter' && !onButton && !e.repeat) toggle(order[at]);
+    else if (e.key === 'Escape') clearPins(); else return;
+    e.preventDefault();
+  });
+
+  /* ==== highlight ==== */
+  $('q').addEventListener('input', () => {
+    query = $('q').value.trim().toLowerCase(); const w = query.split(/\s+/);
+    match = query ? new Set(trees.filter((t) => w.every((x) => t.find.includes(x))).map((t) => t.id)) : null;
+    $('hits').textContent = match ? (match.size ? `${match.size} trees`.replace(/^1 trees/, '1 tree') : 'None') : ''; wake();
+  });
+  $('q').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { $('q').value = ''; $('q').dispatchEvent(new Event('input')); }
+    if (e.key !== 'Enter' || !match?.size) return;
+    let i = at; do i = (i + (e.shiftKey ? N - 1 : 1)) % N; while (!match.has(order[i]));
+    goTo(i); sAim = clamp(i + .5 - n / 2, 0, N - n);
+  });
+
+  /* ==== start ==== */
+  function size() {
+    W = body.clientWidth; H = body.clientHeight; const d = Math.min(3, devicePixelRatio || 1);
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    nAim = Math.min(nAim, most()); n = Math.min(n, nAim); s = sAim = clamp(s, 0, N - n);
+    widths().forEach((w, i) => { COLS[i].w = w; }); colAim = null; place(); layout(); draw(); say();
+  }
+  readInk(); heads(); after(); size();
+  new ResizeObserver(size).observe(body);
+  hf.on('theme', () => { readInk(); wake(); });
+
+  /* Gallery card: sorted by height, two trees pinned, the glass sliding down the curve and back. */
+  if (hf.preview) {
+    sortKeys = [{ c: COLS[4], dir: -1 }]; resort(); order.forEach((id, i) => { pos[id] = i; }); sorting = null;
+    pins = [{ id: order[14], up: 0, down: 0, open: 1 }, { id: order[212], up: 0, down: 0, open: 1 }]; after();
+    let t = .9, last = 0, id = 0;
+    const show = () => { s = sAim = lerp(26, N - n - 40, (1 - Math.cos(t)) / 2); at = Math.floor(s + n / 2); layout(); draw(); say(); };
+    cancelAnimationFrame(raf); raf = 0; show();
+    if (!hf.reducedMotion) {
+      const step = (now) => { t += Math.min(50, now - last) / 3400; last = now; show(); id = requestAnimationFrame(step); };
+      const play = () => { last = performance.now(); id = requestAnimationFrame(step); };
+      hf.on('pause', () => cancelAnimationFrame(id)); hf.on('resume', play); if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

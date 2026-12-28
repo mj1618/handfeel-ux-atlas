@@ -1,0 +1,126 @@
+{
+  "id": "hands-free-light-bar",
+  "name": "Hands-Free Driving Light Bar",
+  "origin": "sourced",
+  "summary": "Hand over the steering, look away at a phone, and see a glowing wheel bar go from calm green to a red demand.",
+  "description": "A steering wheel carries one light bar that says who is steering: green for the car, swelling blue for you, blinking green when your eyes leave the road, blinking red when you must take over. Hold the phone to look at it and the car blurs into the corner of your eye, so only the colour and rhythm of the bar get through. Let go near the lane centre and green grows out of the middle of the blue as the car takes over. Ignore every alert and it stops in its lane and locks the feature out.",
+  "formFactors": [
+    "car"
+  ],
+  "category": "feedback-status",
+  "domains": [
+    "automotive"
+  ],
+  "styles": [
+    "hud",
+    "minimal"
+  ],
+  "interactions": [
+    "drag",
+    "tap",
+    "long-press",
+    "keyboard",
+    "glance"
+  ],
+  "aka": [
+    "ADAS state indicator",
+    "driver attention alert",
+    "driver monitoring escalation",
+    "takeover request",
+    "hands-off indicator",
+    "mode awareness light"
+  ],
+  "tags": [
+    "escalation",
+    "mode-awareness",
+    "peripheral-vision",
+    "safety",
+    "handover",
+    "state-machine"
+  ],
+  "sources": [
+    {
+      "title": "Identify Warning Lights",
+      "url": "https://www.chevrolet.com/support/vehicle/dashboard-lights-signals/warning-lights",
+      "product": "Super Cruise",
+      "publisher": "Chevrolet (General Motors)",
+      "howUsed": "Lists the bar states and matching symbol: solid green while steering for you, flashing green when attention lapses, pulsing blue while you steer yourself, and flashing red with a sound when you must take over.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to Use Super Cruise",
+      "url": "https://www.gmc.com/support/vehicle/driving-safety/driver-assistance/how-to-use-super-cruise",
+      "product": "Super Cruise",
+      "publisher": "GMC (General Motors)",
+      "howUsed": "Explains the three alerts in order. After the last one the car steers and brakes gradually to a stop in its lane, an adviser calls, and the feature stays off until the vehicle is switched off and on again.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Super Cruise: Hands-Free Driver Assistance",
+      "url": "https://www.cadillaccanada.ca/en/supercruise",
+      "product": "Super Cruise",
+      "publisher": "Cadillac Canada (General Motors)",
+      "howUsed": "Explains the manual override: start steering and the bar pulses blue, then centre the car and wait for green before letting go.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Alert timings are compressed and invented; the cited pages give no durations. The driver camera is replaced by a phone you hold down to look at. The adviser call becomes a line of text and the seat pulse a small shake of the picture. The green that grows from the middle during hand-back, the lane tint, the drawn hands and the cyclist are our additions. Beeps are off until the user turns them on.",
+  "whenToUse": [
+    "Automation and a person share one job and it must be obvious who has it",
+    "A warning must be noticed without looking straight at it",
+    "Ignoring a request has to lead to a safe, predictable end state"
+  ],
+  "whenNotToUse": [
+    "Routine notifications: this rhythm and red should stay rare",
+    "Colour as the only signal; red and green look alike to many people",
+    "States that need detail or a choice to resolve"
+  ],
+  "controls": [
+    {
+      "input": "Hands-free button / Enter / A",
+      "does": "Turn hands-free on or off. The car waits until you are centred and let go"
+    },
+    {
+      "input": "Drag the wheel, or hold Left / Right",
+      "does": "Steer yourself. The bar turns blue the moment you touch it"
+    },
+    {
+      "input": "Let go near the lane centre",
+      "does": "Hands the steering back after 0.9 seconds"
+    },
+    {
+      "input": "Hold the phone, or hold L or Q",
+      "does": "Look away from the road. Let go to look back"
+    },
+    {
+      "input": "Grab the wheel, or Enter",
+      "does": "Take over during a red alert"
+    },
+    {
+      "input": "Hold to restart, or hold R or Enter",
+      "does": "Restart the car after it has stopped. Takes 1.5 seconds"
+    },
+    {
+      "input": "Alert sound",
+      "does": "Turns the beeps on or off"
+    }
+  ],
+  "simulates": "The driver-monitoring camera is a phone you hold to look at, which blurs everything else. Hands on the wheel are a pointer drag or the arrow keys. The seat pulse and the lane-edge rumble are a small shake of the picture.",
+  "portingNotes": "A production version is safety-critical and belongs in the vehicle's own real-time software and LED hardware, not an app. For prototypes model it as an explicit state machine (XState, Kotlin sealed classes, Swift enum). On phones, pair with haptics: Core Haptics or VibrationEffect with a different rhythm per level.",
+  "tasks": [
+    "Turn hands-free on and let go of the wheel once the car has it",
+    "Look at the phone until the first alert, then recover without losing hands-free",
+    "Steer around the cyclist, then give the steering back",
+    "Ignore every alert and find out how to get hands-free back"
+  ],
+  "related": [
+    "night-panel-cluster",
+    "driving-state-list",
+    "wheel-match-handover"
+  ],
+  "created": "2026-12-28",
+  "a11y": "The wheel is a focusable slider whose spoken value is the lane position (centred, left, right). Every action has a key: Enter for hands-free or taking over, arrows to steer, L to look away, R to restart. Alerts go to an assertive live region, other changes to a polite one. Each state has its own symbol, title and instruction as well as a colour and rhythm. Blinking stays under three flashes a second. With reduced motion nothing blinks or shakes and the road stands still: attention shows broad blocks on the bar and take-over shows narrow ones, beside the countdown ring. A click without a hold, as sent by switches and screen readers, toggles looking away and restarts the car. Known gaps: the wheel's value follows Left and Right but not Up and Down, instructions are blurred on purpose while you look away, and the cyclist is only drawn and written on screen until it has been passed."
+}

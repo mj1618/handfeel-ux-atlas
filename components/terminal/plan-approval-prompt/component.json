@@ -1,0 +1,113 @@
+{
+  "id": "plan-approval-prompt",
+  "name": "Plan Approval Prompt",
+  "origin": "sourced",
+  "summary": "Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out.",
+  "description": "A coding agent looks around read-only, then stops and prints a numbered plan. The question under it is not simply yes or no: each answer also sets how closely you will supervise the edits. Move up into the plan and type to hang a note under a line, and the first answer turns into sending your notes back. Once approved, the same plan becomes the progress list, so nothing you were reading moves away.",
+  "formFactors": [
+    "terminal",
+    "desktop"
+  ],
+  "category": "ai-agent",
+  "domains": [
+    "developer"
+  ],
+  "styles": [
+    "retro-terminal",
+    "minimal"
+  ],
+  "interactions": [
+    "keyboard",
+    "type",
+    "tap"
+  ],
+  "aka": [
+    "plan mode",
+    "human in the loop approval",
+    "permission mode switcher",
+    "agent plan review",
+    "autonomy selector",
+    "tool permission prompt"
+  ],
+  "tags": [
+    "plan",
+    "approval",
+    "permissions",
+    "autonomy",
+    "line-comments",
+    "tui",
+    "keyboard-first"
+  ],
+  "sources": [
+    {
+      "title": "Choose a permission mode (Claude Code docs)",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "product": "Claude Code",
+      "publisher": "Anthropic",
+      "howUsed": "In plan mode the agent explores and proposes before editing. The approval prompt offers approve with automatic edits, approve with each edit reviewed, or keep planning. Ctrl+G opens the plan in an editor, a sidebar version accepts comments on single lines, and Shift+Tab cycles modes shown in the status bar.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Merges the approval prompt and the sidebar with line comments into one screen, simplifies the modes to three, and edits the plan inline rather than in an external editor. Here Shift+Tab at the prompt only moves the choice and never approves the plan. A pending comment replaces the 'apply automatically' answer, a refused edit comes back a second way, and stopping can put files back: those are our additions. The agent, its replies and its edits are scripted, and comments are matched by keywords.",
+  "whenToUse": [
+    "An agent is about to make many linked changes",
+    "Fixing a misunderstanding costs far less before the work than after",
+    "Users want different supervision for different jobs"
+  ],
+  "whenNotToUse": [
+    "Small reversible edits: just do them and offer undo",
+    "Users cannot judge the plan's content",
+    "Prompts would be so frequent that people approve without reading"
+  ],
+  "a11y": "Every line and answer is a real button with one tab stop per group, and the text fields are real text fields, so input methods and dictation work. Focus is not taken until the first key or click. A live region reports the plan, each reply to a comment, each question and the result. Modes and edit marks use words and symbols as well as colour. The spinner stands still with reduced motion. Known gaps: Shift+Tab changes the mode instead of moving focus back, as terminal agents do, so going backwards means tabbing around. Moving the cursor redraws the plan, which can make a screen reader repeat a line. The diff is read as plain lines without saying which were added or removed.",
+  "controls": [
+    {
+      "input": "Up / Down or 1 to 3",
+      "does": "Choose an answer. Up from the first answer moves into the plan"
+    },
+    {
+      "input": "Enter, or click an answer",
+      "does": "Confirm it. Ignored for the first 0.3 seconds after a question appears"
+    },
+    {
+      "input": "Right, or click a line",
+      "does": "Move into the plan and select a line. Left goes back"
+    },
+    {
+      "input": "Type, then Enter",
+      "does": "Attach a comment to the selected line. Clear it and press Enter to delete it"
+    },
+    {
+      "input": "Ctrl+G or e",
+      "does": "Edit the plan inline. Ctrl+G or Ctrl+Enter saves, Escape discards"
+    },
+    {
+      "input": "y / n / a",
+      "does": "While edits are reviewed: apply, refuse with a reason, or apply this and the rest"
+    },
+    {
+      "input": "Shift+Tab, or click the mode",
+      "does": "At the question: move between answers. While working: switch mode from the next edit"
+    },
+    {
+      "input": "Escape",
+      "does": "Step back, or pause the agent after the current edit"
+    }
+  ],
+  "simulates": "A terminal is drawn as DOM text on a character grid. Browser-reserved keys have single-letter alternatives, and every row can also be clicked.",
+  "portingNotes": "Ink (React), Bubble Tea (Go), Textual (Python) or Ratatui (Rust). Keep the prompt inline in scrollback rather than taking over the full screen, restore the cursor on exit, honour NO_COLOR and do not rely on colour for the active mode.",
+  "tasks": [
+    "Find the risky step in the plan and leave a comment on that line",
+    "Send the plan back and check that the revision answers your comment",
+    "Approve it so that you review each edit yourself",
+    "Refuse one edit, then let the rest run without prompts"
+  ],
+  "related": [
+    "agent-filmstrip-scrubber",
+    "guess-before-approve",
+    "ask-or-guess-line",
+    "ripening-question-tray"
+  ],
+  "created": "2026-12-28"
+}

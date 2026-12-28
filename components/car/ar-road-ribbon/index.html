@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Road Ribbon HUD</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { overflow: hidden; background: var(--bg); }
+  .arr {
+    --lip: light-dark(color-mix(in oklab, var(--text) 88%, var(--bg)), color-mix(in oklab, var(--bg) 62%, #000));
+    --lip-ink: light-dark(var(--bg), var(--text));
+    --lip-key: color-mix(in oklab, var(--lip) 86%, var(--lip-ink));
+    --lip-lamp: light-dark(color-mix(in oklab, var(--accent) 38%, var(--bg)), var(--accent));
+    position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; margin: -270px 0 0 -480px; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
+  }
+  .arr canvas { position: absolute; left: 0; top: 0; width: 960px; height: 480px; cursor: ew-resize; touch-action: none; }
+  .arr-lip { position: absolute; left: 0; top: 436px; width: 960px; height: 104px; pointer-events: none; }
+
+  /* The only thing fixed to the glass: how fast, how far, which way. */
+  .arr-strip {
+    position: absolute; left: 50%; top: 376px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; height: 62px; padding: 0 20px 0 22px;
+    border-radius: 31px; background: color-mix(in srgb, var(--bg) 88%, transparent); white-space: nowrap; pointer-events: none;
+  }
+  .arr-speed { font-size: 38px; line-height: 1; font-weight: 680; min-width: 1.18em; text-align: right; letter-spacing: -.02em; }
+  .arr-limit { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--text-muted); font-size: 20px; font-weight: 650; transition: background var(--dur-2), color var(--dur-2), border-width var(--dur-2); }
+  .arr-limit.is-over { border: 6px solid var(--bad); color: var(--bad); font-weight: 800; }
+  .arr-rule { width: 1.5px; height: 34px; background: var(--border); }
+  .arr-turn { width: 40px; height: 46px; stroke: var(--accent); fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .arr-turn .is-skip { stroke: var(--text-muted); stroke-width: 4; }
+  .arr-far { min-width: 178px; }
+  .arr-far b { display: block; font-size: 30px; line-height: 30px; font-weight: 680; letter-spacing: -.01em; }
+  .arr-far span { display: block; font-size: 18px; line-height: 22px; color: var(--text-muted); }
+  .arr-strip.is-again { animation: arr-again 420ms var(--ease-out); }
+  @keyframes arr-again { 40% { transform: translateX(-50%) scale(1.07); } }
+
+  /* Shown only while the car cannot tell where it is: a plain arrow that claims nothing about the road */
+  .arr-plain { position: absolute; left: 50%; top: 128px; width: 230px; margin-left: -115px; padding: 16px 0 14px; border-radius: 28px; text-align: center; background: color-mix(in srgb, var(--bg) 88%, transparent); opacity: 0; transition: opacity 300ms; pointer-events: none; font-size: 19px; font-weight: 600; }
+  .arr-plain.is-on { opacity: 1; }
+  .arr-plain svg { display: block; width: 104px; height: 104px; margin: 0 auto 6px; stroke: var(--accent); fill: none; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+
+  .arr-wheel { position: absolute; left: 4px; top: 452px; width: 212px; height: 88px; border-radius: 106px 106px 0 0; cursor: grab; touch-action: none; }
+  .arr-wheel:active { cursor: grabbing; }
+  .arr-wheel svg { position: absolute; left: 0; top: 0; width: 212px; height: 88px; overflow: hidden; }
+  .arr-wheel:focus-visible { outline-offset: -2px; }
+  .arr :focus-visible { outline: 3px solid var(--lip-lamp); }
+  .arr-keys { position: absolute; left: 228px; right: 16px; top: 466px; display: flex; gap: 8px; }
+  .arr-keys button {
+    position: relative; height: 62px; min-width: 62px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--lip-key); color: var(--lip-ink); font-size: 18px; line-height: 21px; font-weight: 600; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+    transition: transform 90ms, background var(--dur-1);
+  }
+  .arr-keys button:active { transform: scale(.95); background: color-mix(in oklab, var(--lip) 74%, var(--lip-ink)); }
+  .arr-keys button[aria-pressed] { flex: 1; padding-bottom: 8px; }
+  .arr-keys button[aria-pressed]::after { content: ""; position: absolute; left: 50%; bottom: 9px; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: color-mix(in oklab, var(--lip) 55%, var(--lip-ink)); transition: background var(--dur-1), box-shadow var(--dur-1); }
+  .arr-keys button[aria-pressed="true"]::after { background: var(--lip-lamp); box-shadow: 0 0 9px var(--lip-lamp); }
+  .arr-keys svg { display: block; margin: auto; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: reduce) { .arr *, .arr-strip.is-again { transition: none; animation: none; } }
+</style>
+
+<main class="arr" id="arr">
+  <canvas id="arr-glass" width="960" height="480" role="img" aria-label="Streets of Wexcombe through the windscreen, with route arrows lying on the road"></canvas>
+  <div class="arr-plain" id="arr-plain"><svg viewBox="0 0 104 104" aria-hidden="true"><g id="arr-plainway"><path d="M40 92V54q0-16 16-16h26M64 18l20 20-20 20"/></g></svg>Approximate</div>
+  <div class="arr-strip" id="arr-strip">
+    <span class="arr-speed" id="arr-speed">40</span>
+    <span class="arr-limit" id="arr-limit">50</span>
+    <span class="arr-rule"></span>
+    <svg class="arr-turn" id="arr-turn" viewBox="0 0 40 46" aria-hidden="true"></svg>
+    <span class="arr-far"><b id="arr-far"></b><span id="arr-name"></span></span>
+  </div>
+  <svg class="arr-lip" viewBox="0 0 960 104" aria-hidden="true"><path d="M0 24C260 8 360 4 480 4S700 8 960 24V104H0Z" fill="var(--lip)"/><path d="M0 24C260 8 360 4 480 4S700 8 960 24" fill="none" stroke="var(--lip-ink)" opacity=".22" stroke-width="2"/></svg>
+  <div class="arr-wheel" id="arr-wheel" role="slider" tabindex="0" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Straight">
+    <svg viewBox="0 0 212 88" aria-hidden="true"><g id="arr-spin"><circle cx="106" cy="108" r="92" fill="none" stroke="var(--lip-key)" stroke-width="24"/><circle cx="106" cy="108" r="103" fill="none" stroke="var(--lip-ink)" opacity=".3" stroke-width="1.5"/><path d="M14 112H198M106 108V200" stroke="var(--lip-key)" stroke-width="22"/><circle cx="106" cy="108" r="34" fill="var(--lip-key)"/><path id="arr-top" d="M98 16.400A92 92 0 0 1 114 16.400" fill="none" stroke="var(--lip-ink)" stroke-width="24"/></g></svg>
+  </div>
+  <div class="arr-keys">
+    <button type="button" id="arr-self" aria-pressed="true">Self-steering</button>
+    <button type="button" id="arr-slow" aria-label="Slower"><svg viewBox="0 0 26 26"><path d="M5 13h16"/></svg></button>
+    <button type="button" id="arr-fast" aria-label="Faster"><svg viewBox="0 0 26 26"><path d="M5 13h16M13 5v16"/></svg></button>
+    <button type="button" id="arr-again" aria-label="Repeat the instruction"><svg viewBox="0 0 26 26"><path d="M5 13a8.500 8.500 0 1 0 3-6.500M8 2v5h5"/></svg></button>
+    <button type="button" id="arr-tuck" aria-pressed="true">Tuck behind cars</button>
+    <button type="button" id="arr-fix" aria-pressed="true">Good GPS fix</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('arr-' + id);
+  const root = document.getElementById('arr');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+  const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); }, out = (t) => 1 - (1 - clamp(t)) ** 3;
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+  /* ---- the town. Metres. Every road is a straight line with openings; s runs along it, lat is to its right ---- */
+  const LANE = 1.9, HALF = 4, WALK = 7, R_RIGHT = 6.5, R_LEFT = 9;
+  const LIMIT = 50, SHOW_AT = 180, FAN_AT = 60, NO_FLIGHT = 80;
+  const SPARE = ['Chapel Street', 'Net Loft Lane', 'Cooper Row', 'Bell Street', 'Tide Lane', 'Sluice Road'];
+  let spare = 0;
+  const TOWN = {
+    A: { name: 'Harbour Road', van: 22, opens: [[150, 1, 'Tanner Row', 'stubB'], [195, 1, 'Mill Lane', 'B', true]] },
+    B: { name: 'Mill Lane', van: 50, opens: [[70, 1, 'Cooper Row', 'stubB'], [124, -1, 'Kiln Street', 'C', true]] },
+    C: { name: 'Kiln Street', opens: [[64, 1, 'Quay Road', 'D', true]] },                     // two turns close together: no time for a show
+    D: { name: 'Quay Road', van: 60, goal: 132, opens: [[250, 1, 'Harbour Road', 'A', true]] },
+    stubB: { opens: [[104, -1, 'Weaver Street', 'B', true]] }
+  };
+  let roadId = 1;
+  function makeRoad(kind, name, x, y, h) {
+    const t = TOWN[kind], id = roadId++;
+    return { id, seed: hash(id) * 900, name: name || t.name, x, y, h, fx: Math.sin(h), fy: Math.cos(h), rx: Math.cos(h), ry: -Math.sin(h), goal: t.goal, van: t.van ? { s: t.van, v: 0 } : null,
+      opens: t.opens.map(([s, side, n, to, route]) => ({ s, side, name: n, to, route: !!route })), blocks: null };
+  }
+  const at = (r, s, lat) => [r.x + r.fx * s + r.rx * lat, r.y + r.fy * s + r.ry * lat];
+  function through(r, o) { return o.road ??= makeRoad(o.to, o.name, ...at(r, o.s, 0), r.h + o.side * Math.PI / 2); }
+  const turnAt = (o) => o.side > 0 ? o.s - LANE - R_RIGHT : o.s + LANE - R_LEFT;    // where the wheel has to move
+  const radius = (o) => o.side > 0 ? R_RIGHT : R_LEFT;
+  /* A place on the route, q metres past the point where the turn begins. */
+  function along(r, o, q, lat = LANE) {
+    const R = radius(o), L = R * Math.PI / 2, s0 = turnAt(o);
+    if (q <= 0) return [...at(r, s0 + q, lat), r.h];
+    if (q < L) { const a = q / R; return [...at(r, s0 + R * Math.sin(a), LANE + o.side * R * (1 - Math.cos(a))), r.h + o.side * a]; }
+    const c = through(r, o);
+    return [...at(c, exitS(o) + q - L, LANE), c.h];
+  }
+  const exitS = (o) => o.side > 0 ? LANE + R_RIGHT : R_LEFT - LANE;
+
+  function blocks(r) { // houses on both sides, trimmed back at every opening
+    if (r.blocks) return r.blocks;
+    const list = [];
+    for (const side of [-1, 1]) {
+      let s = 17, i = 0;
+      while (s < 460) {
+        const k = r.seed + i * 3.7 + side * 51, w = 9 + hash(k) * 8, tall = 5.4 + Math.floor(hash(k + 1) * 3) * 2.7;
+        let a = s, b = s + w;
+        for (const o of r.opens) if (o.side === side) { if (a < o.s + 7.5 && b > o.s - 7.5) { if (o.s - 7.5 - a > b - o.s - 7.5) b = o.s - 7.5; else a = o.s + 7.5; } }
+        if (b - a > 3) list.push({ side, a, b, tall, tone: hash(k + 2), k, deep: 9, r, mid: at(r, (a + b) / 2, side * (WALK + 4)) });
+        s += w + (hash(k + 3) > 0.72 ? 3 : 0); i++;
+      }
+    }
+    return r.blocks = list;
+  }
+
+  /* ---- the car ---- */
+  let road = makeRoad('A', null, 0, 0, 0);
+  const car = { s: 24, lat: 0, latV: 0, v: 40 / 3.6, turning: null, q: 0, errX: 0, errY: 0, stop: 0 };
+  let want = 40, self = true, steer = 0, keySteer = 0, grab = null, wheelTurn = 0;
+  let clock = 0, tuck = true, fixOk = true, fix = 1;
+  const cam = { x: 0, y: 0, h: 0 };
+  /* guide: what the arrows are about right now */
+  let guide = null, parting = null, message = null, walker = null, resting = 0;
+
+  function aim(relaunch) {
+    const goal = road.goal && car.s < road.goal + 0.5 && !road.arrived ? road.goal : null;
+    const o = goal ? null : road.opens.find((x) => x.route && turnAt(x) > car.s - 1);
+    if (!o && !goal) { guide = null; return; }
+    if (guide && guide.o === o && guide.goal === goal && !relaunch) return;
+    guide = { o, goal, r: road, born: null, flight: true, fan: 0, spoken: false };
+  }
+  const left = (g = guide) => g ? (g.goal ?? turnAt(g.o)) - car.s : Infinity;
+  function lose() { if (guide?.born != null) parting = { ...guide, t: 0 }; guide = null; }
+
+  function reroute() { // no scolding: the old arrows slide off and a new way in appears
+    const old = guide?.o;
+    lose();
+    message = { text: 'New route', sub: road.name, until: clock + 1.5 };
+    if (old) {
+      old.route = false;
+      if (!road.opens.some((x) => x.route && x.s > car.s + 20)) {
+        road.opens.push({ s: Math.max(car.s + 118, old.s + 60), side: old.side, name: SPARE[spare++ % SPARE.length], to: old.to, route: true });
+        road.blocks = null;
+      }
+    }
+    if (!hf.preview) hf.announce('New route.');
+    aimAt = clock + 0.55;
+  }
+  let aimAt = 0;
+
+  function begin(o) {
+    const wrong = guide?.o && guide.o !== o;
+    if (wrong) { lose(); message = { text: 'New route', sub: o.name, until: clock + 1.6 }; if (!hf.preview) hf.announce('New route.'); }
+    const [x0, y0] = pose(); car.turning = o; car.q = 0; const [x1, y1] = pose();
+    car.errX += x0 - x1; car.errY += y0 - y1;                    // a late grab still flows into the bend
+    if (guide) guide.gone = clock;
+  }
+  function pose() {
+    if (car.turning) return along(road, car.turning, car.q);
+    return [...at(road, car.s, LANE + car.lat), road.h];
+  }
+
+  const target = () => {
+    let v = want;
+    if (car.turning) return Math.min(v, 21);
+    const d = left();
+    if (guide?.goal) { if (d < 45) v = Math.min(v, Math.max(0, Math.sqrt(Math.max(0, d - 0.3) * 2 * 1.9) * 3.6)); }
+    else if (d < 32) v = Math.min(v, mix(21, 30, clamp(d / 32)));
+    // manual driving slows for any opening the driver could take, so there is time to choose
+    if (!self) for (const o of road.opens) { const e = turnAt(o) - car.s; if (e > -3 && e < 26) v = Math.min(v, 27); }
+    if (walker && !walker.done && walker.o === guide?.o && walker.lat < 5 && walker.lat > -0.6 && d < 12) v = 0;
+    return v;
+  };
+
+  function step(dt) {
+    clock += dt;
+    // steering
+    const ask = grab ? grab.steer : keySteer;
+    steer += (ask - steer) * (1 - Math.exp(-dt * (grab ? 24 : 9)));
+    const arrive = guide?.goal && self ? smooth((26 - left()) / 24) * 1.15 : 0, lat = clamp(steer * 1.5, -1.6, 1.5) + arrive;
+    car.latV = (lat - car.lat) * 3.4; if (!car.turning) car.lat += car.latV * dt * clamp(car.v / 5);
+    // speed
+    const v = target() / 3.6;
+    car.v += clamp(v - car.v, -dt * (v === 0 ? 7 : 4.2), dt * 2.7);
+    if (car.v < 0.02) car.v = 0;
+
+    if (car.turning) {
+      const o = car.turning, L = radius(o) * Math.PI / 2;
+      car.q += car.v * dt;
+      if (car.q >= L) {
+        const r = through(road, o);
+        car.s = exitS(o) + car.q - L; car.turning = null; car.lat = 0; road = r;
+        if (r.van) r.van.go = true;
+        parting = null; guide = null; aim();
+      }
+    } else {
+      car.s += car.v * dt;
+      for (const o of road.opens) {
+        const d = turnAt(o) - car.s;
+        if (self ? o === guide?.o && d <= 0 && d > -4 : steer * o.side > 0.42 && ((d <= 0 && d > -3.5))) { begin(o); break; }
+        if (!self && steer * o.side > 0.42 && d > 0 && d < 15) o.asked = true;   // turning in a little early counts
+        if (!self && o.asked && d <= 0 && d > -3.5 && steer * o.side > -0.3) { begin(o); break; }
+      }
+      if (!car.turning && guide?.o && left() < -4.5) reroute();
+      if (guide?.goal && !road.arrived && left() < 0.8 && car.v < 0.4) {
+        road.arrived = true; resting = clock + 5.5; car.v = 0;
+        message = { text: 'Arrived', sub: 'Saltmarsh Observatory', until: resting };
+        if (!hf.preview) hf.announce('Arrived. Saltmarsh Observatory, number 14, on your right.');
+        want0 = want; want = 0;
+      }
+    }
+    if (resting && clock > resting) { resting = 0; want = want0; lose(); aim(); }
+    if (!guide && !car.turning && !resting && clock > aimAt) aim();
+
+    // arrows
+    if (guide && guide.born == null && left() < (guide.goal ? 95 : SHOW_AT)) {
+      guide.born = clock; guide.flight = left() > NO_FLIGHT && !hf.reducedMotion; speak();
+    }
+    if (guide?.o && left() < FAN_AT) guide.fan = Math.min(1.6, guide.fan + dt / (left() < 30 ? 0.3 : 0.5));
+    if (parting) { parting.t += dt / 0.3; if (parting.t > 1) parting = null; }
+    fix = clamp(fix + (fixOk ? dt : -dt) / 0.3);
+
+    // somebody crosses the side road just before the turn
+    const o = guide?.o;
+    if (o && o.side > 0 && left() < 44 && left() > 25 && walker?.o !== o) walker = { o, r: road, lat: 5.6, done: false };
+    if (walker && !walker.done) { walker.lat -= dt * 1.55; if (walker.lat < -6) walker.done = true; }
+
+    // the van keeps its distance and drives straight on
+    const van = road.van;
+    if (van) {
+      const gap = van.s - car.s, hold = 17 + 6 * Math.sin(clock * 0.42);
+      const speed = van.go === false ? 0 : left() < 38 || car.turning ? 10.5 : clamp(car.v + (hold - gap) * 0.55, 0, 16);
+      van.v += clamp(speed - van.v, -dt * 6, dt * 3.4); van.s = Math.max(van.s + van.v * dt, van.go && !car.turning ? car.s + 8.5 : 0);
+      if (gap > 170) road.van = null;
+    }
+
+    // the camera rides on the car, a little softly
+    const [x, y, h] = pose();
+    car.errX *= Math.exp(-dt * 4.5); car.errY *= Math.exp(-dt * 4.5);
+    cam.x = x + car.errX; cam.y = y + car.errY;
+    const face = h + (car.turning ? 0 : car.latV * 0.045);
+    cam.h += Math.atan2(Math.sin(face - cam.h), Math.cos(face - cam.h)) * (1 - Math.exp(-dt * 10));
+    const bend = car.turning ? car.turning.side * 118 * Math.sin(clamp(car.q / (radius(car.turning) * Math.PI / 2)) * Math.PI) ** 0.6 : steer * 75;
+    wheelTurn += (bend - wheelTurn) * (1 - Math.exp(-dt * (grab ? 30 : 10)));
+  }
+  let want0 = 40;
+
+  /* ---- looking at it: one camera for the road and for the arrows, so they cannot drift apart ---- */
+  const cv = $('glass'), g = cv.getContext('2d');
+  const F = 610, CX = 480, HOR = 186, EYE = 1.75, NEAR = 0.6, FAR = 210;
+  let sinH = 0, cosH = 1, C = {};
+  const view = (p) => { const x = p[0] - cam.x, y = p[1] - cam.y; return [x * cosH - y * sinH, (p[2] || 0) - EYE, x * sinH + y * cosH]; };
+  const depth = (x, y) => (x - cam.x) * sinH + (y - cam.y) * cosH;
+  function trace(points) { // project and clip against the bumper
+    const v = points.map(view), o = [];
+    for (let i = 0; i < v.length; i++) {
+      const a = v[i], b = v[(i + 1) % v.length];
+      if (a[2] >= NEAR) o.push(a);
+      if ((a[2] >= NEAR) !== (b[2] >= NEAR)) { const t = (NEAR - a[2]) / (b[2] - a[2]); o.push([mix(a[0], b[0], t), mix(a[1], b[1], t), NEAR]); }
+    }
+    if (o.length < 3) return false;
+    g.beginPath(); for (const p of o) g.lineTo(CX + p[0] * F / p[2], HOR - p[1] * F / p[2]); g.closePath();
+    return true;
+  }
+  const rgb = (c, a = 1) => `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 0} / ${a})`;
+  const blend = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+  const haze = (c, z) => rgb(blend(c, C.low, clamp((z - 25) / (FAR - 25)) ** 0.8));
+  const fill = (pts, color) => { if (trace(pts)) { g.fillStyle = color; g.fill(); } };
+  const ground = (r, s0, s1, a, b, color, z = 0) => fill([[...at(r, s0, a), z], [...at(r, s1, a), z], [...at(r, s1, b), z], [...at(r, s0, b), z]], color);
+
+  function palette() {
+    const probe = document.createElement('i'), px = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    root.append(probe);
+    const c = (v) => { probe.style.color = v; px.clearRect(0, 0, 1, 1); px.fillStyle = getComputedStyle(probe).color; px.fillRect(0, 0, 1, 1); return [...px.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const ld = (a, b) => c(`light-dark(color-mix(in oklab, ${a}), color-mix(in oklab, ${b}))`);
+    C = {
+      dark: getComputedStyle(root).colorScheme.includes('dark'),
+      top: ld('var(--info) 42%, var(--bg)', 'var(--bg) 82%, #000'), low: ld('var(--info) 9%, var(--surface)', 'var(--bg) 62%, var(--c1)'),
+      land: ld('var(--text) 16%, var(--bg)', 'var(--bg) 90%, var(--text)'), walk: ld('var(--text) 10%, var(--surface-2)', 'var(--bg) 78%, var(--text)'),
+      road: ld('var(--text) 30%, var(--bg)', 'var(--bg) 88%, var(--text)'), line: ld('var(--surface) 96%, #fff', 'var(--text) 70%, var(--bg)'),
+      wallA: ld('var(--accent-2) 18%, var(--surface)', 'var(--bg) 84%, var(--c2)'), wallB: ld('var(--warn) 22%, var(--surface-2)', 'var(--bg) 72%, var(--c5)'), pane: ld('var(--info) 45%, var(--surface-2)', 'var(--bg) 88%, #000'), lamp: ld('var(--warn) 30%, #fff', 'var(--warn) 86%, #fff'),
+      van: ld('var(--surface) 80%, var(--text)', 'var(--surface-2) 72%, var(--text)'), glass: ld('var(--text) 78%, var(--info)', 'var(--bg) 70%, #000'), tail: ld('var(--bad) 90%, #fff', 'var(--bad) 92%, #fff'),
+      coat: ld('var(--accent-2) 80%, var(--text)', 'var(--accent-2) 72%, var(--bg)'), skin: ld('var(--text) 62%, var(--bg)', 'var(--text) 64%, var(--bg)'),
+      arrow: ld('var(--accent) 96%, #fff', 'var(--accent) 92%, #fff'), edge: ld('var(--accent) 60%, #000', 'var(--accent) 42%, #000'), hot: ld('var(--accent) 55%, #fff', 'var(--accent) 50%, #fff'),
+      plate: c('var(--accent)'), onPlate: c('var(--on-accent)')
+    };
+    probe.remove();
+  }
+
+  function drawRoads(list) {
+    for (const [r, len] of list) ground(r, r === road ? -20 : HALF, len, -WALK, WALK, rgb(C.walk));
+    for (const [r, len] of list) ground(r, r === road ? -20 : 0, len, -HALF, HALF, rgb(C.road));
+    for (const [r, len] of list) {
+      const from = r === road ? Math.floor((car.s - 8) / 8) * 8 : 8;
+      for (let s = Math.max(8, from); s < Math.min(len, from + 170); s += 8) if (!r.opens.some((o) => Math.abs(o.s - s - 1.5) < 6)) ground(r, s, s + 3.4, -0.08, 0.08, rgb(C.line, 0.85));
+      for (const o of r.opens) if (o.s < len && depth(...at(r, o.s, 0)) < 130) { // zebra across the mouth of each side road
+        const c = r === road || o.road ? through(r, o) : null; if (!c) continue;
+        for (let k = -3; k <= 3; k++) ground(c, 7.4, 9.8, k * 1.12 - 0.3, k * 1.12 + 0.3, rgb(C.line, 0.6));
+      }
+    }
+  }
+  function house(b) {
+    const { r, side, a, b: e, tall, tone, k } = b, n = side * WALK, f = side * (WALK + b.deep), z = depth(...b.mid);
+    const wall = blend(C.wallA, C.wallB, tone), shade = (c, t) => blend(c, C.dark ? [0, 0, 0] : C.glass, t);
+    const box = (s, w) => [...at(r, s, w)];
+    const dz = Math.max(z, 1);
+    // ends first, then the front
+    const near = (car.turning ? 0 : 0), camS = (cam.x - r.x) * r.fx + (cam.y - r.y) * r.fy;
+    if (camS < a) fill([[...box(a, n), 0], [...box(a, f), 0], [...box(a, f), tall], [...box(a, n), tall]], haze(shade(wall, 0.24), dz));
+    if (camS > e) fill([[...box(e, n), 0], [...box(e, f), 0], [...box(e, f), tall], [...box(e, n), tall]], haze(shade(wall, 0.3), dz));
+    fill([[...box(a, n), 0], [...box(e, n), 0], [...box(e, n), tall], [...box(a, n), tall]], haze(wall, dz));
+    fill([[...box(a, n), tall], [...box(e, n), tall], [...box(e, n), tall + 0.35], [...box(a, n), tall + 0.35]], haze(shade(wall, 0.4), dz));
+    if (z > 95 || z < -8) return;
+    const bays = Math.max(1, Math.round((e - a) / 3)), w = (e - a) / bays, m = n - side * 0.03;
+    for (let i = 0; i < bays; i++) for (let j = 0; j * 2.7 + 2.3 < tall; j++) {
+      const lit = hash(k + i * 7.3 + j * 13.1) > (C.dark ? 0.56 : 2), s0 = a + w * (i + 0.24), s1 = a + w * (i + 0.76), u = j * 2.7 + 0.9;
+      const door = j === 0 && i === bays - 1;
+      fill([[...box(s0, m), door ? 0 : u], [...box(s1, m), door ? 0 : u], [...box(s1, m), u + 1.35], [...box(s0, m), u + 1.35]], haze(door ? shade(wall, 0.55) : lit ? C.lamp : C.pane, dz));
+    }
+  }
+  function solid(r, s0, s1, a, b, z0, z1, c) { // an upright box that follows its road
+    const p = (s, l, z) => [...at(r, s, l), z], camS = (cam.x - r.x) * r.fx + (cam.y - r.y) * r.fy, camL = (cam.x - r.x) * r.rx + (cam.y - r.y) * r.ry;
+    if (camL < a) fill([p(s0, a, z0), p(s1, a, z0), p(s1, a, z1), p(s0, a, z1)], rgb(blend(c, [0, 0, 0], 0.32)));
+    if (camL > b) fill([p(s0, b, z0), p(s1, b, z0), p(s1, b, z1), p(s0, b, z1)], rgb(blend(c, [0, 0, 0], 0.32)));
+    if (camS < s0) fill([p(s0, a, z0), p(s0, b, z0), p(s0, b, z1), p(s0, a, z1)], rgb(c));
+  }
+  function drawVan(r, s) {
+    const l = LANE, back = (a, b, z0, z1, c) => fill([[...at(r, s - 0.02, l + a), z0], [...at(r, s - 0.02, l + b), z0], [...at(r, s - 0.02, l + b), z1], [...at(r, s - 0.02, l + a), z1]], rgb(c));
+    ground(r, s - 0.4, s + 5, l - 1.15, l + 1.15, 'rgb(0 0 0 / .4)');
+    for (const x of [-0.75, 0.75]) solid(r, s + 0.3, s + 0.9, l + x - 0.14, l + x + 0.14, 0, 0.5, [18, 18, 20]);
+    solid(r, s, s + 4.8, l - 1, l + 1, 0.32, 2.35, C.van);
+    back(-0.82, -0.08, 1.35, 2.08, C.glass); back(0.08, 0.82, 1.35, 2.08, C.glass);
+    back(-0.012, 0.012, 0.5, 2.3, C.glass); back(-0.98, -0.8, 0.85, 1.25, C.tail); back(0.8, 0.98, 0.85, 1.25, C.tail);
+    back(-0.28, 0.28, 0.62, 0.78, C.line); back(-1, 1, 0.32, 0.46, C.glass);
+  }
+  function drawWalker(w) {
+    const c = through(w.r, w.o), p = [...at(c, 8.6, w.lat), 0], z = depth(p[0], p[1]);
+    if (z < 1) return;
+    const v = view(p), k = F / z, x = CX + v[0] * k, y = HOR - v[1] * k, sw = Math.sin(clock * 7.5) * 0.24 * k;
+    g.strokeStyle = haze(C.glass, z); g.lineCap = 'round'; g.lineWidth = 0.15 * k;
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x, y - 0.85 * k); g.lineTo(x + s * sw, y - 0.05 * k); g.stroke(); }
+    g.fillStyle = haze(C.coat, z); g.beginPath(); g.roundRect(x - 0.23 * k, y - 1.5 * k, 0.46 * k, 0.8 * k, 0.17 * k); g.fill();
+    g.fillStyle = haze(C.skin, z); g.beginPath(); g.arc(x, y - 1.64 * k, 0.14 * k, 0, 7); g.fill();
+  }
+
+  /* ---- the ribbon ---- */
+  const CHEVRON = [[-1, -0.15], [0, 0.5], [1, -0.15], [1, -0.62], [0, 0.03], [-1, -0.62]];
+  function chevron(px, py, h, opt) { // returns the outline in the world: flat on the road, or risen to face the driver
+    const z = Math.max(1, depth(px, py)), long = 3.1 * (opt.stretch || 1);
+    const rise = clamp((z - 7) * 0.03, 0, 1.15);                 // far ones tilt up towards you, or they would be a line
+    let c = [px, py, 0.02 + rise * 0.55], U = [Math.cos(h) * 1.2, -Math.sin(h) * 1.2, 0], V = [Math.sin(h) * long, Math.cos(h) * long, rise];
+    if (opt.up) { const t = smooth(opt.up.t), n = opt.up; c = c.map((v, i) => mix(v, n.c[i], t)); U = U.map((v, i) => mix(v, n.U[i], t)); V = V.map((v, i) => mix(v, n.V[i], t)); }
+    const e = 1.0;
+    return { z: depth(c[0], c[1]), pts: CHEVRON.map(([u, v]) => [c[0] + U[0] * u * e + V[0] * v, c[1] + U[1] * u * e + V[1] * v, Math.max(0.02, c[2] + U[2] * u * e + V[2] * v)]), a: opt.a, hot: opt.hot || 0 };
+  }
+  function ribbon(gd, fade) {
+    const list = [];
+    if (!gd || gd.born == null) return list;
+    const t = clock - gd.born, r = gd.r, here = car.turning ? 0 : -((gd.goal ?? turnAt(gd.o)) - car.s);
+    const slip = (1 - fix) * 2.6 + (gd.t ? gd.t * 3 : 0);          // a bad fix is seen to slide off the road before it goes
+    const wave = hf.reducedMotion ? -999 : ((clock - gd.born) % 1.9) * 62 - 14;
+    const spots = []; for (let q = gd.goal ? -92 : -180; q <= -4; q += 8) spots.push(q);
+    if (gd.o) { const L = radius(gd.o) * Math.PI / 2; spots.push(L * 0.42, L * 0.95, L + 7, L + 14, L + 21); }
+    let n = 0;
+    for (const q of spots) {
+      const now = car.turning ? car.q : here;
+      if (q < now + 1.2) continue;
+      const i = n++; if (q - now > 180) break;
+      const p = gd.flight ? out((t - i * 0.028) / 0.6) : clamp(t / 0.25);
+      if (p <= 0) continue;
+      const k = gd.flight ? mix(now + 2.5, q, p) : q;
+      const place = gd.goal ? [...at(r, gd.goal + k, LANE + smooth((k + 24) / 22) * 1.5), r.h + (k > -24 && k < -2 ? 0.12 : 0)] : along(r, gd.o, k);
+      const x = place[0] + r.rx * slip, y = place[1] + r.ry * slip, z = depth(x, y);
+      if (z < 1.6) continue;
+      const passing = q < -100 ? 1 - clamp((t - 0.9 - (q + 180) / 200) / 0.5) : 1;   // the flight leaves nothing behind on a long straight
+      const bend = q > 0 ? clamp(gd.gone ? (clock - gd.gone) / 0.25 : 0) : 1;        // round the corner they lie flat only once you turn
+      if (passing * bend < 0.02) continue;
+      const a = passing * bend * fade * fix * Math.min(1, p * 1.4) * clamp((z - 1.6) / 4) * clamp(1.25 - z / 115, 0.3, 1);
+      list.push(chevron(x, y, place[2], { a, stretch: gd.flight ? 1 + (1 - p) * 2.2 : 1, hot: Math.max(0, 1 - Math.abs(q - now - wave) / 9) }));
+    }
+    if (gd.o && gd.fan > 0) { // the last one stands up in the right opening and fans out into it
+      const o = gd.o, down = gd.gone ? clamp((clock - gd.gone) / 0.35) : 0;
+      const [bx, by, bh] = along(r, o, -2);
+      for (let i = 3; i >= 0; i--) {
+        const f = hf.reducedMotion ? 1 : out((gd.fan - i * 0.14) / 0.9); if (f <= 0) continue;
+        const [cx, cy] = at(r, o.s - 0.5, o.side > 0 ? LANE + 0.6 + (i + 0.4) * 2.15 : LANE - 1.6 - (i + 0.4) * 2.15), big = 1.02 + i * 0.1;
+        const up = { t: f * (1 - down), c: [cx + r.rx * slip, cy + r.ry * slip, 1.62], U: [0, 0, big * 1.1], V: [r.rx * o.side * 2.25, r.ry * o.side * 2.25, 0] };
+        const pulse = hf.reducedMotion ? 0 : Math.max(0, 1 - Math.abs(((clock * 1.05) % 1.7) * 4 - i - 0.6) / 1.1);
+        list.push(chevron(bx, by, bh, { up, a: fade * fix * f * (1 - down) * 1.05, hot: pulse }));
+      }
+    }
+    return list;
+  }
+  function paintChevron(c) {
+    if (!trace(c.pts)) return;
+    g.lineJoin = 'round';
+    g.globalAlpha = clamp(c.a * (0.74 + c.hot * 0.22)); g.fillStyle = rgb(blend(C.arrow, C.hot, c.hot * 0.7)); g.fill();
+    g.globalAlpha = clamp(c.a * 0.9); g.strokeStyle = rgb(C.edge); g.lineWidth = clamp(34 / c.z, 0.8, 2.4); g.stroke(); g.globalAlpha = 1;
+  }
+  function ghost(c) { // what the van hides stays as a thin trace, so the way is never lost
+    if (!trace(c.pts)) return;
+    g.globalAlpha = c.a * 0.4; g.strokeStyle = rgb(C.arrow); g.lineWidth = 1.6; g.stroke();
+    g.globalAlpha = c.a * 0.1; g.fillStyle = rgb(C.arrow); g.fill(); g.globalAlpha = 1;
+  }
+  function plate(x, y, z, text, a, big) {
+    const v = view([x, y, z]); if (v[2] < 2 || a <= 0.01) return;
+    const k = F / v[2], size = clamp(0.8 * k, 20, big ? 46 : 30), px = clamp(CX + v[0] * k, 90, 870), py = Math.max(size * 1.1, HOR - v[1] * k);
+    g.font = `700 ${size}px ${getComputedStyle(root).fontFamily}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const w = g.measureText(text).width + size * 0.95, h = size * 1.45;
+    g.globalAlpha = a; g.fillStyle = rgb(C.plate); g.beginPath(); g.roundRect(px - w / 2, py - h / 2, w, h, big ? h / 2 : h * 0.28); g.fill();
+    if (big) { g.beginPath(); g.moveTo(px - 9, py + h / 2 - 2); g.lineTo(px, py + h / 2 + 12); g.lineTo(px + 9, py + h / 2 - 2); g.fill(); }
+    g.fillStyle = rgb(C.onPlate); g.fillText(text, px, py + size * 0.05); g.globalAlpha = 1;
+  }
+
+  function scene() {
+    sinH = Math.sin(cam.h); cosH = Math.cos(cam.h);
+    const d = cv.width / 960; g.setTransform(d, 0, 0, d, 0, 0);
+    const sky = g.createLinearGradient(0, 0, 0, HOR); sky.addColorStop(0, rgb(C.top)); sky.addColorStop(1, rgb(C.low));
+    g.fillStyle = sky; g.fillRect(0, 0, 960, HOR + 1);
+    g.fillStyle = rgb(C.land); g.fillRect(0, HOR, 960, 300);
+    // far roofs, fixed to the compass
+    for (let i = -14; i < 15; i++) {
+      const k = Math.floor(cam.h / 0.065) + i, x = CX + Math.tan(k * 0.065 - cam.h) * F, h = 12 + hash(k + 400) * 30;
+      g.fillStyle = rgb(blend(C.low, C.wallB, 0.2 + hash(k) * 0.14)); g.fillRect(x, HOR - h, 42, h + 2);
+    }
+    // which streets can be seen from here
+    const list = [[road, car.s + 230]], homes = [...blocks(road)];
+    for (const o of road.opens) if (o.s < car.s + 190 && o.s > car.s - 14) {
+      const c = through(road, o); list.push([c, 160]);
+      for (const b of blocks(c)) if (b.b < 160) homes.push(b);
+      if (o === car.turning) for (const oo of c.opens) if (oo.s < 150) list.push([through(c, oo), 60]);
+    }
+    drawRoads(list);
+    const fog = g.createLinearGradient(0, HOR, 0, HOR + 42); fog.addColorStop(0, rgb(C.low)); fog.addColorStop(1, rgb(C.low, 0));
+    g.fillStyle = fog; g.fillRect(0, HOR - 1, 960, 44);
+
+    // everything that stands up, far to near. The arrows take their place in the queue.
+    const queue = [];
+    for (const b of homes) { const z = depth(...b.mid); if (z > -10 && z < FAR && Math.abs((b.mid[0] - cam.x) * cosH - (b.mid[1] - cam.y) * sinH) < z * 0.95 + 26) queue.push([z, () => house(b)]); }
+    const arrows = [...ribbon(parting, parting ? 1 - parting.t : 0), ...ribbon(guide, 1)].sort((a, b) => b.z - a.z);
+    if (tuck) for (const c of arrows) queue.push([c.z, () => paintChevron(c)]);
+    const vans = [road]; if (car.turning) vans.push(through(road, car.turning));
+    for (const r of vans) if (r.van) { const z = depth(...at(r, r.van.s, LANE)); if (z < 160) queue.push([z, () => drawVan(r, r.van.s)]); }
+    if (walker && walker.lat > -6) { const c = through(walker.r, walker.o); queue.push([depth(...at(c, 8.6, walker.lat)), () => drawWalker(walker)]); }
+    queue.sort((a, b) => b[0] - a[0]); for (const q of queue) q[1]();
+    if (tuck) arrows.forEach(ghost); else arrows.forEach(paintChevron);
+
+    const o = guide?.o;
+    if (o && guide.fan > 0.3 && !car.turning) { const [x, y] = at(road, o.s, LANE + o.side * 4.6); plate(x, y, 3.9, o.name, clamp((guide.fan - 0.3) * 2) * fix); }
+    if (road.goal && !car.turning && car.s > road.goal - 95 && car.s < road.goal + 3) { const [x, y] = at(road, road.goal + 9, WALK); plate(x, y, 4.4, '14', clamp((car.s - road.goal + 95) / 8) * fix, true); }
+  }
+
+  /* ---- the strip and the voice ---- */
+  const far = (d) => d < 8 ? 'Now' : `${d >= 200 ? Math.round(d / 50) * 50 : Math.max(10, Math.round(d / 10) * 10)} m`;
+  function skipped(o) { return road.opens.filter((x) => x !== o && x.side === o.side && x.s < o.s && turnAt(x) > car.s).length; }
+  let glyphKey = '';
+  function strip() {
+    put($('speed'), String(Math.round(car.v * 3.6)));
+    $('limit').classList.toggle('is-over', car.v * 3.6 > LIMIT + 1);
+    const o = car.turning || guide?.o, msg = message && message.until > clock ? message : null;
+    const d = car.turning ? 0 : left(), n = o && !car.turning ? skipped(o) : 0;
+    const key = msg?.text === 'Arrived' ? 'end' : o ? `${o.side}${Math.min(2, n)}` : guide?.goal ? 'end' : 'on';
+    if (key !== glyphKey) {
+      glyphKey = key;
+      const s = key[0] === '-' ? -1 : 1, k = Number(key.slice(-1)) || 0, x = 20 - s * 9;
+      $('turn').innerHTML = key === 'end' ? '<path d="M20 42 8.500 25a14 14 0 1 1 23 0Z"/><circle cx="20" cy="17" r="2.500"/>' : key === 'on' ? '<path d="M20 42V6M9 16 20 5l11 11"/>'
+        : Array.from({ length: k }, (_, i) => `<path class="is-skip" d="M${x + s * 7} ${36 - i * 8}h${s * 8}"/>`).join('') + `<path d="M${x} 42V18q0-6 ${s * 6}-6h${s * 13}M${x + s * 12} 4l${s * 8} 8 ${s * -8} 8"/>`;
+    }
+    put($('far'), msg ? msg.text : d === Infinity || resting ? 'Straight on' : (fixOk ? '' : 'About ') + (fixOk ? far(d) : d < 25 ? '25 m' : `${Math.round(d / 50) * 50 || 50} m`));
+    put($('name'), msg ? msg.sub : guide?.goal ? 'Number 14, right' : o ? o.name : road.name);
+    $('plain').classList.toggle('is-on', !fixOk && !!(o || guide?.goal));
+    if (o) $('plainway').setAttribute('transform', o.side > 0 ? '' : 'translate(104 0) scale(-1 1)');
+    $('spin').setAttribute('transform', `rotate(${wheelTurn.toFixed(1)} 106 108)`);
+    $('top').setAttribute('stroke', self ? 'var(--lip-ink)' : 'var(--lip-lamp)');
+    const w = $('wheel'), v = Math.round(steer * 100); if (Number(w.getAttribute('aria-valuenow')) !== v) { w.setAttribute('aria-valuenow', v); w.setAttribute('aria-valuetext', Math.abs(v) < 12 ? 'Straight' : v > 0 ? 'Right' : 'Left'); }
+  }
+  const ORD = ['', ', second ', ', third '];
+  function sentence() {
+    if (resting) return 'Arrived. Saltmarsh Observatory.';
+    if (!guide) return `Follow ${road.name}.`;
+    const d = far(left()).replace(' m', ' metres');
+    if (guide.goal) return `In ${d}, Saltmarsh Observatory, number 14, on the right.`;
+    const way = guide.o.side > 0 ? 'right' : 'left', n = skipped(guide.o);
+    return `${d === 'Now' ? 'Now' : 'In ' + d} turn ${way} into ${guide.o.name}${n ? ORD[Math.min(2, n)] + way : ''}.`;
+  }
+  function speak() { if (!hf.preview) hf.announce(sentence()); }
+
+  /* ---- controls. A real one needs none of these ---- */
+  function setSelf(on) {
+    if (self === on) return;
+    self = on; $('self').setAttribute('aria-pressed', on);
+    for (const o of road.opens) o.asked = false;
+    if (!hf.preview) hf.announce(on ? 'Self-steering on' : 'You are steering');
+  }
+  const pace = (d) => { if (resting) return; want = clamp(want + d, 15, 70); };
+  function again() {
+    if (guide) { guide.born = null; guide.fan = 0; if (left() >= SHOW_AT) speak(); } else speak();
+    const el = $('strip'); el.classList.remove('is-again'); void el.offsetWidth; el.classList.add('is-again');
+  }
+  const flip = (id, v) => $(id).setAttribute('aria-pressed', v);
+  const setTuck = () => { tuck = !tuck; flip('tuck', tuck); if (!hf.preview) hf.announce(tuck ? 'Arrows tuck behind traffic' : 'Arrows drawn over traffic'); };
+  const setFix = () => { fixOk = !fixOk; flip('fix', fixOk); if (!hf.preview) hf.announce(fixOk ? 'Position good. Arrows back on the road' : 'Position approximate. ' + sentence()); };
+  $('self').onclick = () => setSelf(!self); $('slow').onclick = () => pace(-5); $('fast').onclick = () => pace(5);
+  $('again').onclick = again; $('tuck').onclick = setTuck; $('fix').onclick = setFix;
+
+  let scale = 1;
+  for (const [el, reach] of [[$('wheel'), 62], [cv, 130]]) {
+    el.addEventListener('pointerdown', (e) => { if (e.button || grab) return; el.setPointerCapture(e.pointerId); grab = { id: e.pointerId, x: e.clientX, y: e.clientY, steer: 0, moved: false, el, pace: 0 }; });
+    el.addEventListener('pointermove', (e) => {
+      if (grab?.id !== e.pointerId) return;
+      const dx = (e.clientX - grab.x) / scale;
+      if (!grab.moved && Math.abs(dx) > 5) { grab.moved = true; setSelf(false); }
+      if (grab.moved) grab.steer = clamp(dx / reach, -1, 1);
+    });
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, (e) => { if (grab?.id === e.pointerId) grab = null; });
+  }
+  let wheelSum = 0;
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); wheelSum += Math.abs(e.deltaY) >= 100 ? Math.sign(e.deltaY) * 40 : e.deltaY; while (Math.abs(wheelSum) >= 40) { const s = Math.sign(wheelSum); wheelSum -= s * 40; pace(-s * 5); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase(), on = e.target.closest?.('button');
+    if (k === 'arrowleft' || k === 'arrowright') { setSelf(false); keySteer = k === 'arrowleft' ? -1 : 1; clearTimeout(keyOff); }
+    else if (k === 'arrowup') pace(e.repeat ? 1 : 5); else if (k === 'arrowdown') pace(e.repeat ? -1 : -5);
+    else if (e.repeat) return;
+    else if (k === 'o') setTuck(); else if (k === 'g') setFix(); else if (k === 's') setSelf(!self);
+    else if (k === 'enter' && !on) again();
+    else return;
+    e.preventDefault();
+  });
+  let keyOff;
+  addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { clearTimeout(keyOff); keyOff = setTimeout(() => { keySteer = 0; }, 220); } }); // a tap is a short, firm turn of the wheel
+  addEventListener('blur', () => { keySteer = 0; grab = null; });
+
+  /* ---- loop ---- */
+  let raf = 0, before = 0, shotAt = -9, was, next;
+  function frame(now) {
+    let rest = Math.min(0.4, (now - before) / 1000); before = now;
+    while (rest > 0) { const dt = Math.min(0.04, rest); rest -= dt; step(dt); }
+    if (!hf.reducedMotion) scene();
+    else { // calm version: a still view, and a cross-fade to the next one
+      if (clock - shotAt > 1.3) { shotAt = clock; was.getContext('2d').drawImage(next, 0, 0); scene(); next.getContext('2d').drawImage(cv, 0, 0); }
+      const t = clamp((clock - shotAt) / 0.4); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(was, 0, 0); g.globalAlpha = t; g.drawImage(next, 0, 0); g.globalAlpha = 1;
+    }
+    strip();
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; keySteer = 0; grab = null; });
+  hf.on('resume', start);
+  hf.on('theme', () => { palette(); shotAt = -9; });
+  function fit() {
+    scale = Math.min(innerWidth / 960, innerHeight / 540);
+    root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+    const d = Math.min(1.75, (devicePixelRatio || 1) * scale); cv.width = 960 * d; cv.height = 480 * d;
+    [was, next] = [0, 1].map(() => Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height })); shotAt = -9;
+  }
+  addEventListener('resize', fit);
+  if (hf.preview) { car.s = 134; road.van.s = 158; car.v = 9; }
+  else road.van.s = car.s + 15;
+  road.van.go = true; road.van.v = car.v;
+  fit(); palette(); aim(); step(0.001); cam.h = 0; scene(); next.getContext('2d').drawImage(cv, 0, 0); strip();
+  if (!hf.paused) start();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

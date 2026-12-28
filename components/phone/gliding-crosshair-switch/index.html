@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gliding Crosshair Switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .gcs {
+    --sea: color-mix(in srgb, var(--info) 15%, var(--bg)); --deep: color-mix(in srgb, var(--info) 24%, var(--bg)); --land: color-mix(in srgb, var(--good) 11%, var(--surface));
+    position: relative; height: 100%; min-height: 560px; overflow: hidden; background: var(--sea); color: var(--text); cursor: default; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none;
+  }
+  .gcs-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gcs-map path { vector-effect: non-scaling-stroke; }
+  .gcs-land { fill: var(--land); stroke: color-mix(in srgb, var(--good) 46%, var(--land)); stroke-width: 1.5; }
+  .gcs-shoal { fill: var(--sea); stroke: color-mix(in srgb, var(--info) 8%, var(--bg)); stroke-linejoin: round; }
+  .gcs-net { fill: none; stroke: color-mix(in srgb, var(--info) 30%, var(--sea)); stroke-width: 1; }
+  .gcs-hill { fill: none; stroke: color-mix(in srgb, var(--good) 28%, var(--land)); stroke-width: 1.2; }
+  .gcs-route { fill: none; stroke: var(--info); stroke-width: 2.2; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .gcs-place { position: absolute; left: 0; top: 0; white-space: nowrap; font: italic 13px/16px var(--font-display); color: color-mix(in srgb, var(--text) 45%, var(--text-muted)); }
+  .gcs-place.is-sea { letter-spacing: .28em; font-size: 15px; }
+
+  .gcs-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .gcs-pin i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 5px solid var(--text); transition: transform 90ms, border-color 90ms; }
+  .gcs-pin.is-small i { left: -5px; top: -5px; width: 10px; height: 10px; border-width: 2.500px; }
+  .gcs-pin b { position: absolute; top: -8px; left: 14px; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; text-shadow: 0 0 3px var(--sea), 0 0 3px var(--sea), 0 0 2px var(--sea); }
+  .gcs-pin.is-small b { left: 10px; font-weight: 500; }
+  .gcs-pin.is-west b { left: auto; right: 14px; }
+  .gcs-pin.is-in i { border-color: var(--accent); transform: scale(1.35); }
+  .gcs-pin.is-chosen i { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+  .gcs-time { position: absolute; left: 32px; top: 16px; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .gcs-search, .gcs-zoom div, .gcs-card, .gcs-list { position: absolute; background: var(--surface); box-shadow: var(--shadow); }
+  .gcs-search { left: 14px; right: 14px; top: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 16px; color: var(--text-muted); max-width: 440px; }
+  .gcs-zoom div { right: 14px; top: 112px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px 14px 0 0; }
+  .gcs-zoom div + div { top: 161px; border-radius: 0 0 14px 14px; }
+  .gcs-list { left: 14px; right: 14px; top: 104px; max-width: 440px; border-radius: 18px; overflow: hidden; }
+  .gcs-list div { height: 56px; padding: 8px 18px; font-size: 16px; line-height: 20px; }
+  .gcs-list div + div { border-top: 1px solid var(--border); }
+  .gcs-list small { display: block; font-size: 13px; color: var(--text-muted); line-height: 18px; }
+  .gcs-card { left: 12px; right: 12px; bottom: 76px; max-width: 440px; min-height: 118px; border-radius: 20px; padding: 14px 16px; }
+  .gcs-card h2 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 650; }
+  .gcs-card p { margin: 1px 0 0; font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  @media (min-width: 700px) { .gcs-card { right: auto; width: 440px; } .gcs-search, .gcs-list { right: auto; width: 440px; } }
+  .gcs-card.is-new { animation: gcs-card .3s var(--ease-out); }
+  @keyframes gcs-card { from { transform: translateY(12px); } }
+  .gcs-boats { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .gcs-boats b { font-size: 22px; line-height: 44px; font-weight: 650; }
+  .gcs-boats span { color: var(--text-muted); }
+  .gcs-remind { margin-left: auto; height: 44px; padding: 0 16px; border-radius: 22px; display: flex; align-items: center; font-size: 14px; font-weight: 600; background: var(--surface-2); }
+  .gcs-remind.is-on { background: var(--good); color: var(--bg); }
+
+  /* the crosshair: a tint alone would vanish on dark sea or pale land, so bands have hard edges with a halo */
+  .gcs-aim { position: absolute; left: 0; top: 0; right: 0; bottom: 64px; overflow: hidden; pointer-events: none; }
+  .gcs-aim div { position: absolute; left: 0; top: 0; will-change: transform; visibility: hidden; }
+  .gcs-aim .is-on { visibility: visible; }
+  .gcs-band { background: color-mix(in srgb, var(--accent) 24%, transparent); transition: background 120ms; }
+  .gcs-band.is-held { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+  .gcs-band.is-hit { background: color-mix(in srgb, var(--accent) 60%, transparent); transition: none; }
+  .gcs-vb { height: 100%; border: solid var(--accent); border-width: 0 2.500px; box-shadow: 0 0 0 1.5px var(--bg); }
+  .gcs-hb { width: 100%; border: solid var(--accent); border-width: 2.500px 0; box-shadow: 0 0 0 1.5px var(--bg); }
+  .gcs-band.is-held { border-style: dashed; box-shadow: none; }
+  .gcs-vl { width: 3px; height: 100%; margin-left: -1.500px; background: var(--accent); box-shadow: 0 0 0 1.5px var(--bg); }
+  .gcs-hl { height: 3px; width: 100%; margin-top: -1.500px; background: var(--accent); box-shadow: 0 0 0 1.5px var(--bg); }
+  .gcs-aim .gcs-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 0 1.5px var(--bg), inset 0 0 0 1.5px var(--bg); }
+  .gcs-ring.is-on { animation: gcs-ring .3s var(--ease-out); }
+  @keyframes gcs-ring { from { scale: 2.200; opacity: 0; } }
+
+  .gcs-menu { position: absolute; left: 12px; width: min(366px, calc(100% - 24px)); padding: 10px 8px 8px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1.5px var(--border); opacity: 0; visibility: hidden; transform: scale(.94); transition: opacity 120ms, transform 160ms var(--ease-out), visibility 0s 120ms; }
+  .gcs-menu.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 120ms, transform 160ms var(--ease-out); }
+  .gcs-menu p { margin: 0 8px 7px; display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+  .gcs-menu p b { font-size: 16px; color: var(--text); font-weight: 650; }
+  .gcs-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .gcs-item { position: relative; height: 76px; border-radius: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding-bottom: 5px; font-size: 12px; line-height: 14px; font-weight: 600; text-align: center; overflow: hidden; }
+  .gcs-item svg { display: block; }
+  .gcs-item.is-lit { background: var(--accent); color: var(--on-accent); }
+  .gcs-item u { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 2px; background: currentColor; transform-origin: 0 50%; transform: scaleX(0); }
+  .gcs-menu.is-dim .gcs-items { opacity: .35; }
+
+  /* the switch itself. It says which of the four presses comes next */
+  .gcs-bar { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 64px; border: 0; border-top: 1.5px solid var(--border); padding: 0 18px 4px 16px; margin: 0; display: flex; align-items: center; gap: 13px; text-align: left; background: var(--surface); color: var(--text); font: inherit; touch-action: none; }
+  .gcs-bar:focus-visible { outline-offset: -4px; }
+  .gcs-lamp { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--accent); display: grid; place-items: center; }
+  .gcs-lamp i { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); transform: scale(.45); transition: transform .35s var(--ease-out); }
+  .gcs-lamp.is-lit i { transform: scale(1.12); transition: none; }
+  .gcs-what { flex: 1; min-width: 0; }
+  .gcs-what b { display: block; font-size: 17px; line-height: 21px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gcs-what small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gcs-steps { flex: none; text-align: right; font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .gcs-steps span { display: flex; gap: 4px; margin-bottom: 4px; justify-content: flex-end; }
+  .gcs-steps i { width: 14px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text) 24%, transparent); }
+  .gcs-steps i.is-done { background: var(--accent); }
+  .gcs-steps i.is-now { background: var(--accent); width: 22px; }
+  .gcs [hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .gcs *, .gcs-ring.is-on, .gcs-card.is-new { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="gcs" id="gcs">
+  <svg class="gcs-map" id="gcs-map" aria-hidden="true"><g id="gcs-world"></g></svg>
+  <div id="gcs-names" aria-hidden="true"></div>
+  <div class="gcs-time">14:05</div>
+  <div class="gcs-search" id="gcs-search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="m13 13 4.500 4.500"/></svg>Search stops</div>
+  <div class="gcs-zoom" aria-hidden="true"><div id="gcs-in"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 10h14M10 3v14"/></svg></div><div id="gcs-out"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 10h14"/></svg></div></div>
+  <section class="gcs-card" id="gcs-card" aria-label="Stop"></section>
+  <div class="gcs-list" id="gcs-list" hidden></div>
+  <div class="gcs-aim" id="gcs-aim" aria-hidden="true">
+    <div class="gcs-band gcs-vb" id="gcs-vb"></div><div class="gcs-band gcs-hb" id="gcs-hb"></div>
+    <div class="gcs-vl" id="gcs-vl"></div><div class="gcs-hl" id="gcs-hl"></div><div class="gcs-ring" id="gcs-ring"></div>
+  </div>
+  <div class="gcs-menu" id="gcs-menu" aria-hidden="true"><p><b id="gcs-hit"></b><span id="gcs-sub"></span></p><div class="gcs-items" id="gcs-items"></div></div>
+  <button class="gcs-bar" id="gcs-bar" type="button" aria-label="Switch">
+    <span class="gcs-lamp" id="gcs-lamp"><i></i></span>
+    <span class="gcs-what"><b id="gcs-stage"></b><small id="gcs-tip"></small></span>
+    <span class="gcs-steps"><span id="gcs-steps"><i></i><i></i><i></i><i></i></span><em id="gcs-speed" style="font-style:normal"></em></span>
+  </button>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('gcs-' + id), root = document.getElementById('gcs');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- Marrow Sound, drawn on a 390 by 844 sheet, with spare coast at the sides for wide screens ---- */
+  const round = (p) => p.map((a, i) => { // closed smooth outline through the points
+    const n = p.length, z = p[(i + n - 1) % n], b = p[(i + 1) % n], c = p[(i + 2) % n];
+    return `${i ? '' : `M${a}`}C${a[0] + (b[0] - z[0]) / 6} ${a[1] + (b[1] - z[1]) / 6} ${b[0] - (c[0] - a[0]) / 6} ${b[1] - (c[1] - a[1]) / 6} ${b}`;
+  }).join('') + 'Z';
+  const LAND = {
+    Mainland: [[-320, -40], [130, -40], [104, 40], [62, 96], [76, 160], [40, 220], [26, 310], [48, 392], [18, 470], [36, 560], [8, 650], [34, 760], [70, 890], [-320, 890]],
+    'East shore': [[720, 430], [520, 452], [372, 500], [342, 566], [356, 640], [318, 716], [336, 890], [720, 890]],
+    Marrow: [[98, 262], [140, 254], [166, 286], [156, 320], [180, 352], [172, 390], [138, 412], [104, 392], [84, 346], [82, 298]],
+    'Tern Isle': [[208, 324], [244, 328], [276, 356], [286, 400], [260, 432], [228, 414], [216, 380], [202, 350]],
+    'Old Light rock': [[244, 292], [256, 288], [264, 298], [256, 308], [243, 304]],
+    Hollin: [[226, 126], [282, 112], [316, 150], [308, 206], [262, 220], [230, 184]],
+    'Eel Flats': [[128, 524], [186, 502], [238, 528], [224, 578], [162, 592], [122, 562]],
+  };
+  const STOPS = [
+    { name: 'Gull Point', x: 158, y: 296, west: true, to: 'Tern Quay', boats: ['14:20', '15:05', '15:50'] },
+    { name: 'Tern Quay', x: 206, y: 336, to: 'Gull Point', boats: ['14:12', '14:42', '15:12'] },
+    { name: 'Saltworks', x: 174, y: 374, west: true, to: 'Cable Bay', boats: ['14:35', '15:35', '16:35'] },
+    { name: 'Old Light', x: 253, y: 298, small: true, to: 'Tern Quay', boats: ['15:00', '17:00'], note: 'On request' },
+    { name: 'Cable Bay', x: 232, y: 410, to: 'Saltworks', boats: ['14:55', '15:55', '16:55'] },
+  ];
+  const outlines = Object.values(LAND).map(round);
+  $('world').innerHTML = `<path class="gcs-net" d="M-300 122H700M-300 322H700M-300 522H700M-300 722H700M-220-100V950M-80-100V950M60-100V950M200-100V950M340-100V950M480-100V950M620-100V950"/>` +
+    [46, 24].map((w) => outlines.map((d) => `<path class="gcs-shoal" d="${d}" data-w="${w}" style="opacity:${w > 30 ? .45 : .8}"/>`).join('')).join('') +
+    `<path class="gcs-route" d="M40 250Q90 236 158 296Q186 306 206 336Q236 324 253 298M206 336Q196 362 174 374Q190 420 232 410M232 410Q300 470 350 566M253 298Q240 250 262 218"/>` +
+    outlines.map((d, i) => `<path class="gcs-land" d="${d}" data-name="${Object.keys(LAND)[i]}"/>`).join('') +
+    '<path class="gcs-hill" d="M108 290q24-16 34 10t4 46-22 36-24-40 8-52zM118 304q12-6 16 10t2 26-10 16-12-22 4-30zM232 350q20-2 30 22t-6 38-20-24-4-36zM250 142q24-10 36 12t-14 40-26-20 4-32zM156 530q26-14 44 6t-20 34-32-14 8-26zM-10 60q50 0 40 60T0 260"/>';
+  const NAMES = [['Marrow', 100, 334], ['Tern Isle', 262, 378], ['Hollin', 268, 168], ['Eel Flats', 180, 548], ['SOUND', 292, 470, 1]].map(([t, x, y, sea]) => {
+    const e = document.createElement('span'); e.className = 'gcs-place' + (sea ? ' is-sea' : ''); e.textContent = t; $('names').append(e); return { e, x, y };
+  });
+  STOPS.forEach((s) => {
+    s.el = document.createElement('div'); s.el.className = 'gcs-pin' + (s.small ? ' is-small' : '') + (s.west ? ' is-west' : '');
+    s.el.innerHTML = `<i></i><b>${s.name}</b>`; $('names').append(s.el);
+  });
+
+  /* ---- the view: where the sheet sits on the screen ---- */
+  let W = 390, H = 780, fit = 1;
+  const view = { s: 1, x: 0, y: 0 };
+  const toScreen = (p) => [p.x * view.s * fit + view.x, p.y * view.s * fit + view.y];
+  function placeMap() {
+    const k = view.s * fit;
+    $('world').setAttribute('transform', `translate(${view.x} ${view.y}) scale(${k})`);
+    $('world').querySelectorAll('.gcs-shoal').forEach((p) => { p.style.strokeWidth = p.dataset.w * k; });
+    NAMES.forEach((n) => { const [x, y] = toScreen(n); n.e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; });
+    STOPS.forEach((s) => { const [x, y] = toScreen(s); s.sx = x; s.sy = y; s.el.style.transform = `translate(${x}px, ${y}px)`; });
+  }
+  const inside = (v) => {
+    const k = v.s * fit;
+    if (v.s === 1) { v.x = (W - 390 * k) / 2; v.y = H * .45 - 350 * k; } // fully zoomed out, the stops are in the middle
+    v.x = clamp(v.x, W - 645 * k, 255 * k); v.y = clamp(v.y, H + 64 - 844 * k, 0);
+    return v;
+  };
+  let fly = null;
+  function zoomTo(s, px, py) {
+    const k = s / view.s, to = inside({ s, x: px - (px - view.x) * k, y: py - (py - view.y) * k });
+    if (hf.reducedMotion) { Object.assign(view, to); placeMap(); return; }
+    fly = { from: { ...view }, to, at: performance.now() };
+  }
+  function flying(now) {
+    if (!fly) return;
+    const t = clamp((now - fly.at) / 420, 0, 1), e = 1 - (1 - t) ** 3;
+    // The scale moves geometrically, so the point under the crosshair stays put all the way.
+    const s = fly.from.s * (fly.to.s / fly.from.s) ** e, w = fly.to.s === fly.from.s ? e : (s - fly.from.s) / (fly.to.s - fly.from.s);
+    view.s = s; view.x = fly.from.x + (fly.to.x - fly.from.x) * w; view.y = fly.from.y + (fly.to.y - fly.from.y) * w;
+    if (t === 1) { Object.assign(view, fly.to); fly = null; }
+    placeMap();
+  }
+  function measure() {
+    W = root.clientWidth; H = root.clientHeight - 64; fit = Math.max(W / 900, root.clientHeight / 844);
+    inside(view); placeMap();
+  }
+
+  /* ---- what is under a point. Pins get some tolerance: the crosshair only has to come close ---- */
+  const SNAP = 22;
+  const boxOf = (el, pad = 0) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { l: r.left - o.left - pad, t: r.top - o.top - pad, r: r.right - o.left + pad, b: r.bottom - o.top + pad }; };
+  const within = (el, x, y, pad) => { const b = boxOf(el, pad); return x >= b.l && x <= b.r && y >= b.t && y <= b.b; };
+  const nearest = (x, y) => STOPS.map((s) => ({ s, d: Math.hypot(s.sx - x, s.sy - y) })).sort((a, b) => a.d - b.d)[0];
+  function under(x, y) {
+    if (!$('list').hidden && within($('list'), x, y)) {
+      const i = [...$('list').children].findIndex((e) => within(e, x, y));
+      if (STOPS[i]) return { name: STOPS[i].name, sub: 'In the list', stop: STOPS[i] };
+      return { name: 'Close the list', sub: 'Button', act: 'close' };
+    }
+    if (within($('search'), x, y)) return { name: 'Search stops', sub: 'Search field', act: 'search' };
+    if (within($('in'), x, y)) return { name: 'Zoom in', sub: 'Map button', act: 'in' };
+    if (within($('out'), x, y)) return { name: 'Zoom out', sub: 'Map button', act: 'out' };
+    if (within($('remind'), x, y, 6)) return { name: reminder ? 'Cancel reminder' : 'Remind me', sub: chosen.name, act: 'remind' };
+    if (within($('card'), x, y)) return { name: chosen.name, sub: 'Timetable card' };
+    const n = nearest(x, y);
+    if (n.d <= SNAP) return { name: n.s.name, sub: n.s.note ? 'Ferry stop, on request' : 'Ferry stop', stop: n.s, at: [n.s.sx, n.s.sy] };
+    const k = view.s * fit, pt = new DOMPoint((x - view.x) / k, (y - view.y) / k);
+    const land = [...document.querySelectorAll('.gcs-land')].reverse().find((p) => p.isPointInFill(pt));
+    return { name: land ? land.dataset.name : 'Open water', sub: `${n.s.name} is the nearest stop` };
+  }
+
+  /* ---- the card ---- */
+  let chosen = STOPS[1], reminder = false;
+  function paintCard(fresh) {
+    const c = $('card'), s = chosen;
+    c.innerHTML = `<h2>${s.name}</h2><p>${fresh ? '' : 'Nearest stop. '}Next boat to ${s.to}${s.note ? ', on request' : ''}</p><div class="gcs-boats"><b>${s.boats[0]}</b><span>${s.boats.slice(1).join('&ensp;')}</span><div class="gcs-remind${reminder ? ' is-on' : ''}" id="gcs-remind">${reminder ? 'Reminder set' : 'Remind me'}</div></div>`;
+    STOPS.forEach((x) => x.el.classList.toggle('is-chosen', x === s && fresh));
+    if (fresh) { c.classList.remove('is-new'); void c.offsetWidth; c.classList.add('is-new'); }
+  }
+  $('list').innerHTML = STOPS.map((s) => `<div>${s.name}<small>Next boat ${s.boats[0]}</small></div>`).join('') + '<div style="line-height:40px">Close the list</div>';
+
+  /* ---- the sweep. Position is a plain function of time: constant speed, no easing, so an arrival can be predicted ---- */
+  const SPEEDS = [2.500, 3.500, 4.500, 6, 8, 11];   // seconds for the first band to cross the screen
+  const FREEZE = 120, LEAD = 400, DEBOUNCE = 250, PASSES = 3, FINE_PASSES = 4, LAPS = 3;
+  let speed = 2;
+  const slow = () => SPEEDS[speed] / 4.5;
+  const bandX = () => Math.max(56, W * .144), bandY = () => bandX() * 1.5;  // the down band is taller and faster: every spot gets the same time inside it
+  const AXIS = { x: { size: () => W, band: bandX, v: () => W / SPEEDS[speed] }, y: { size: () => H, band: bandY, v: () => W / SPEEDS[speed] * 1.5 } };
+  const STAGES = {
+    xBand: ['Across: rough', 'Press when the band is over it'], xFine: ['Across: fine', 'Press when the line is on it'],
+    yBand: ['Down: rough', 'Press when the band is over it'], yFine: ['Down: fine', ''],
+    menu: ['Choose an action', ''], result: ['', ''], paused: ['Resting', 'Press to continue'],
+  };
+  let stage = '', since = 0, gone = 0;           // gone: distance covered in this stage before `since`
+  let restOf = 'xBand';                           // the stage a press resumes after a rest
+  const fix = { xBand: 0, x: 0, yBand: 0, y: 0 };
+  let hit = null, skew = 0, stopped = 0, lit = -1, resultMs = 1500;
+
+  const now = (t = performance.now()) => t - skew;
+  const axisOf = (s) => AXIS[s[0]];
+  const rate = () => stage.endsWith('Band') ? axisOf(stage).v() : axisOf(stage).band() / (2.500 * slow());
+  const covered = (t) => gone + Math.max(0, t - since) / 1000 * rate();
+  const grain = (v, step) => hf.reducedMotion ? Math.floor(v / step) * step : v;   // reduced motion: steps with a pause, not a glide
+
+  const bandAt = (t) => { const a = axisOf(stage), loop = a.size() + a.band(), d = grain(covered(t), 24); return { p: d % loop - a.band(), laps: Math.floor(d / loop) }; };
+  function lineAt(t) {
+    const k = stage[0], a = AXIS[k], lo = Math.max(0, fix[k + 'Band']), hi = Math.min(a.size(), fix[k + 'Band'] + a.band()), len = Math.max(1, hi - lo);
+    const d = grain(covered(t), 8), m = d % (len * 2);
+    return { p: lo + (m < len ? m : len * 2 - m), laps: Math.floor(d / len) };
+  }
+
+  function enter(next, t, from) {
+    stage = next; since = t; gone = 0; lit = -1; tipShown = '';
+    if (next.endsWith('Band')) { const a = axisOf(next); gone = Math.max(0, from === undefined ? a.band() : from + a.band()); since = t + LEAD; } // in view at once, but it waits a moment, or targets at the edge would come too soon
+    if (next.endsWith('Fine')) since = t + FREEZE;
+    const words = STAGES[next];
+    if (words[0]) $('stage').textContent = words[0];
+    $('tip').textContent = words[1];
+    const n = { xBand: 0, xFine: 1, yBand: 2, yFine: 3 }[next === 'paused' ? restOf : next] ?? 4;
+    [...$('steps').children].forEach((e, i) => { e.className = i < n ? 'is-done' : i === n ? 'is-now' : ''; });
+    if (next !== 'menu') $('menu').classList.remove('is-on');
+    const say = { xBand: 'Across, rough', xFine: 'Across, fine', yBand: 'Down, rough', yFine: 'Down, fine', paused: 'Resting. Press to continue' }[next];
+    if (say) tell(say);
+    show();
+    wake();
+  }
+  let sayTimer;
+  const tell = (text, wait = 0) => { clearTimeout(sayTimer); if (!hf.preview) sayTimer = setTimeout(() => hf.announce(text), wait); };
+
+  function show() { // which parts of the crosshair exist in this stage
+    const s = stage === 'paused' ? restOf : stage, late = ['yBand', 'yFine', 'menu'].includes(s), on = (id, v) => $(id).classList.toggle('is-on', v);
+    on('vb', s === 'xBand' || s === 'xFine'); $('vb').classList.toggle('is-held', s === 'xFine');
+    on('hb', s === 'yBand' || s === 'yFine'); $('hb').classList.toggle('is-held', s === 'yFine');
+    on('vl', s === 'xFine' || late); on('hl', s === 'yFine' || s === 'menu'); on('ring', s === 'menu');
+    $('vb').style.width = bandX() + 'px'; $('hb').style.height = bandY() + 'px';
+    if (late) $('vl').style.transform = `translateX(${fix.x}px)`;
+    if (s === 'xFine') $('vb').style.transform = `translateX(${fix.xBand}px)`;
+    if (s === 'yFine') $('hb').style.transform = `translateY(${fix.yBand}px)`;
+  }
+  const flash = (id) => { const e = $(id); e.classList.add('is-hit'); void e.offsetWidth; setTimeout(() => e.classList.remove('is-hit'), FREEZE); };
+
+  /* ---- drawing ---- */
+  let raf = 0, tipShown = '';
+  const wake = () => { if (!raf && !hf.paused) raf = requestAnimationFrame(frame); };
+  function frame(at) {
+    raf = 0;
+    const t = now(at);
+    flying(at);
+    let inBand = () => false;
+    if (stage === 'xBand' || stage === 'yBand') {
+      const b = bandAt(t), across = stage === 'xBand', size = across ? bandX() : bandY();
+      if (b.laps >= PASSES) { restOf = stage; enter('paused', t); return; }
+      $(across ? 'vb' : 'hb').style.transform = across ? `translateX(${b.p}px)` : `translateY(${b.p}px)`;
+      inBand = across ? (s) => s.sx >= b.p && s.sx <= b.p + size : (s) => Math.abs(s.sx - fix.x) <= SNAP && s.sy >= b.p && s.sy <= b.p + size;
+    } else if (stage === 'xFine' || stage === 'yFine') {
+      const l = lineAt(t), across = stage === 'xFine';
+      if (l.laps >= FINE_PASSES) { reband(t); tell(across ? 'Let go. Across, rough' : 'Let go. Down, rough'); $('tip').textContent = 'Let go of the band. It sweeps again'; wake(); return; }
+      $(across ? 'vl' : 'hl').style.transform = across ? `translateX(${l.p}px)` : `translateY(${l.p}px)`;
+      if (across) inBand = (s) => Math.abs(s.sx - l.p) <= SNAP * .8;
+      else { const u = under(fix.x, l.p); inBand = (s) => u.stop === s && !!u.at; if (tipShown !== u.name) { tipShown = u.name; $('tip').textContent = `Now on: ${u.name}`; } }
+    } else if (stage === 'menu') menuFrame(t);
+    else if (stage === 'result' && t - since > resultMs) { enter('xBand', t); }
+    STOPS.forEach((s) => { const v = stage === 'menu' ? hit?.stop === s : inBand(s); if (s.was !== v) { s.was = v; s.el.classList.toggle('is-in', v); } });
+    if (hf.preview) pilot?.(t);
+    if (stage !== 'paused' || fly) wake();
+  }
+
+  /* ---- the menu at the crossing ---- */
+  const svg = (d) => `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ITEMS = [
+    ['tap', 'Tap', svg('<circle cx="13" cy="13" r="3.500" fill="currentColor"/><circle cx="13" cy="13" r="9.500"/>')],
+    ['zoom', 'Zoom in here', svg('<circle cx="11.500" cy="11.500" r="7.500"/><path d="m17 17 6 6M11.500 8.500v6M8.500 11.500h6"/>')],
+    ['slower', 'Slower', svg('<path d="M16 6l-7 7 7 7"/>')],
+    ['faster', 'Faster', svg('<path d="M6 6l7 7-7 7M14 6l7 7-7 7"/>')],
+    ['again', 'Start again', svg('<path d="M5 13a8 8 0 1 0 2.600-5.900"/><path d="M7 2.500v5h5"/>')],
+  ];
+  $('items').innerHTML = ITEMS.map(([id, name, art]) => `<div class="gcs-item" data-id="${id}">${art}<span>${name}</span><u></u></div>`).join('');
+  const itemEls = [...$('items').children], dwell = () => 1200 * Math.max(.75, slow());
+  function openMenu(t) {
+    hit = under(fix.x, fix.y);
+    if (hit.at) { [fix.x, fix.y] = hit.at; } // close enough: jump on to the pin
+    $('hit').textContent = hit.name; $('sub').textContent = hit.sub;
+    itemEls[1].children[1].textContent = view.s < 3.9 ? 'Zoom in here' : 'Zoom out';
+    const m = $('menu'), tall = m.offsetHeight, below = fix.y < H * .55;
+    m.style.top = clamp(below ? fix.y + 40 : fix.y - 40 - tall, 8, H - tall - 8) + 'px';
+    m.style.left = clamp(fix.x - m.offsetWidth / 2, 12, W - m.offsetWidth - 12) + 'px';
+    m.style.transformOrigin = `${fix.x - parseFloat(m.style.left)}px ${below ? -40 : tall + 40}px`;
+    enter('menu', t); since = t + 250;
+    $('hl').style.transform = `translateY(${fix.y}px)`; $('ring').style.transform = `translate(${fix.x}px, ${fix.y}px)`;
+    m.classList.add('is-on');
+    $('stage').textContent = hit.name; paintMenu(0);
+    tell(`${hit.name}, ${hit.sub}. Menu: Tap`);
+  }
+  const itemAt = (t) => { const n = Math.floor(Math.max(0, t - since) / dwell()); return { i: n % 6, lap: Math.floor(n / 6), part: Math.max(0, t - since) / dwell() % 1 }; };
+  function paintMenu(i) {
+    lit = i;
+    itemEls.forEach((e, k) => e.classList.toggle('is-lit', k === i));
+    $('menu').classList.toggle('is-dim', i === 5);
+    $('tip').textContent = i === 5 ? 'Press now to close the menu' : `Press for: ${itemEls[i].children[1].textContent}`;
+  }
+  function menuFrame(t) {
+    const { i, lap, part } = itemAt(t);
+    if (lap >= LAPS) { restOf = 'xBand'; enter('paused', t); return; }
+    if (i !== lit) { paintMenu(i); tell(i === 5 ? 'Close the menu' : itemEls[i].children[1].textContent); }
+    if (i < 5) itemEls[i].lastChild.style.transform = `scaleX(${hf.reducedMotion ? 1 : 1 - part})`;
+  }
+  function done(text, t, tip = '') { enter('result', t); $('stage').textContent = text; $('tip').textContent = tip; tell(text + (tip ? '. ' + tip : '')); }
+  function pick(s, t) {
+    chosen = s; reminder = false; $('list').hidden = true; paintCard(true);
+    done(`${s.name} selected`, t, `Next boat ${s.boats[0]} to ${s.to}`);
+  }
+  function choose(i, t) {
+    const id = ITEMS[i]?.[0];
+    if (!id) { enter('xBand', t); tell('Menu closed. Across, rough'); return; }
+    if (id === 'again') return enter('xBand', t);
+    if (id === 'slower' || id === 'faster') {
+      const was = speed; setSpeed(id === 'slower' ? 1 : -1, t);
+      since = t - i * dwell(); lit = i; // stay on this item, so another press goes one step further
+      $('tip').textContent = was === speed ? (id === 'slower' ? 'This is the slowest' : 'This is the fastest') : `${SPEEDS[speed]} seconds per sweep`;
+      return;
+    }
+    if (id === 'zoom') { const far = view.s > 3.9; zoomTo(far ? 1 : clamp(view.s * 2, 1, 4), fix.x, fix.y); return done(far ? 'Zoomed out' : 'Zoomed in', t, 'The sweep starts again'); }
+    if (hit.stop) return pick(hit.stop, t);
+    if (hit.act === 'in' || hit.act === 'out') { const s = clamp(view.s * (hit.act === 'in' ? 2 : .5), 1, 4), same = s === view.s; zoomTo(s, W / 2, H * .43); return done(same ? 'No more zoom' : hit.act === 'in' ? 'Zoomed in' : 'Zoomed out', t); }
+    if (hit.act === 'search') { $('list').hidden = false; return done('Stops listed', t, 'Sweep to a row'); }
+    if (hit.act === 'close') { $('list').hidden = true; return done('List closed', t); }
+    if (hit.act === 'remind') { reminder = !reminder; const s = chosen, fresh = s.el.classList.contains('is-chosen'); paintCard(false); if (fresh) { s.el.classList.add('is-chosen'); $('card').querySelector('p').firstChild.data = `Next boat to ${s.to}${s.note ? ', on request' : ''}`; } return done(reminder ? 'Reminder set' : 'Reminder cancelled', t, reminder ? `For the ${s.boats[0]} boat` : ''); }
+    done(`Nothing to tap: ${hit.name.toLowerCase() === 'open water' ? 'open water' : hit.name}`, t, hit.sub);
+  }
+
+  /* ---- the switch ---- */
+  let last = -1e9;
+  function press(stamp) {
+    const real = performance.now(), t = now(clamp(stamp || real, real - 120, real)); // stop where it was when the switch closed, not when the script got round to it
+    if (t - last < DEBOUNCE) return;                          // a tremor is one press
+    last = t;
+    const lamp = $('lamp'); lamp.classList.add('is-lit'); void lamp.offsetWidth; setTimeout(() => lamp.classList.remove('is-lit'), 130);
+    if (stage === 'paused') return enter(restOf, t);
+    if (stage === 'result') return enter('xBand', t);
+    if (stage === 'menu') return choose(itemAt(t).i, t);
+    const k = stage[0];
+    if (stage.endsWith('Band')) { fix[stage] = bandAt(t).p; const id = k === 'x' ? 'vb' : 'hb'; enter(k + 'Fine', t); flash(id); return; }
+    fix[k] = lineAt(t).p;
+    if (k === 'x') enter('yBand', t); else openMenu(t);
+  }
+  // Back to the band, a little before where it was stopped: the place that was missed comes round at once.
+  function reband(t) { const k = stage[0]; enter(k + 'Band', t, fix[k + 'Band'] - AXIS[k].v() * 1.300); }
+  function back() {
+    const t = now();
+    if (stage === 'xFine' || stage === 'yFine') return reband(t);
+    if (stage === 'yBand') return enter('xFine', t);
+    if (stage === 'menu') return enter('yFine', t);
+    if (stage === 'paused') return enter(restOf, t);
+    if (stage === 'result') return enter('xBand', t);
+    tell('This is the first step');
+  }
+  function setSpeed(by, t) {
+    const sweeping = /Band|Fine/.test(stage), d = sweeping ? covered(t) : 0;
+    speed = clamp(speed + by, 0, SPEEDS.length - 1);
+    if (sweeping) { gone = d; since = Math.max(t, since); }
+    $('speed').textContent = `${SPEEDS[speed]} s sweep`;
+    tell(`${SPEEDS[speed]} seconds per sweep`);
+  }
+
+  addEventListener('pointerdown', (e) => { if (!e.button) press(e.timeStamp); });
+  addEventListener('contextmenu', (e) => e.preventDefault());
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) press(e.timeStamp); }
+    else if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) back(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); setSpeed(e.key === 'ArrowUp' ? -1 : 1, now()); }
+  });
+  addEventListener('keyup', (e) => { if (e.key === ' ') e.preventDefault(); }); // or the bar would click a second time
+  $('bar').addEventListener('click', (e) => { if (!e.detail) press(e.timeStamp); });  // assistive tech
+
+  // Time stops while nobody can see the sweep.
+  hf.on('pause', () => { stopped = performance.now(); cancelAnimationFrame(raf); raf = 0; });
+  hf.on('resume', () => { skew += performance.now() - stopped; if (fly) fly.at += performance.now() - stopped; wake(); });
+  if (hf.paused) stopped = performance.now();
+  addEventListener('resize', () => { measure(); show(); });
+
+  /* ---- gallery card: four presses to the lighthouse ---- */
+  let pilot = null;
+  if (hf.preview) {
+    const goal = STOPS[3];
+    resultMs = 3400;
+    pilot = (t) => {
+      if (fly) return;
+      if (stage === 'xBand' && bandAt(t).p + bandX() * .5 >= goal.sx && bandAt(t).p < goal.sx) press();
+      else if (stage === 'xFine' && lineAt(t).p >= goal.sx - 1) press();
+      else if (stage === 'yBand' && bandAt(t).p + bandY() * .5 >= goal.sy && bandAt(t).p < goal.sy) press();
+      else if (stage === 'yFine' && lineAt(t).p >= goal.sy - 1) press();
+      else if (stage === 'menu' && t - since > 800) press();
+    };
+  }
+
+  measure(); paintCard(false); setSpeed(0, now()); clearTimeout(sayTimer);
+  if (hf.preview) { fix.x = STOPS[3].sx; enter('yBand', now(), STOPS[3].sy - bandY() / 2 - AXIS.y.v() * (hf.reducedMotion ? .2 : 1)); } else enter('xBand', now());
+  clearTimeout(sayTimer);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

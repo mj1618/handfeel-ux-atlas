@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stalked Radar Disc</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .srd { position: relative; width: 100%; height: 100%; min-height: 620px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 15px; line-height: 20px; user-select: none; -webkit-user-select: none; }
+  .srd canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  .srd canvas.is-over { cursor: pointer; }
+  .srd canvas.is-held { cursor: grabbing; }
+  .srd canvas:focus-visible { outline: 0; } /* the ring is drawn around the disc instead */
+
+  .srd-side { position: absolute; bottom: 20px; width: 212px; pointer-events: none; }
+  .srd-side > * { pointer-events: auto; }
+  .srd-target { left: 24px; }
+  .srd-set { right: 24px; display: grid; gap: 8px; }
+
+  .srd-read { min-height: 196px; pointer-events: none; }
+  .srd-name { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; }
+  .srd-name svg { flex: none; }
+  .srd-kind { margin: 2px 0 12px; color: var(--text-muted); }
+  .srd-far { font-size: 34px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .srd-where { display: grid; gap: 2px; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  .srd-where span:last-child { color: var(--text-muted); }
+
+  .srd button {
+    min-height: 60px; border: 1px solid var(--border); border-radius: calc(var(--radius) * .6); padding: 0 12px;
+    background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer; touch-action: manipulation;
+    transition: transform var(--dur-1) var(--ease-out), background var(--dur-1), color var(--dur-1);
+  }
+  .srd button:hover { border-color: var(--accent); }
+  .srd button:active { transform: translateY(2px) scale(.98); }
+  .srd button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .srd button[aria-disabled="true"] { background: transparent; color: var(--text-muted); cursor: default; }
+  .srd-step { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; text-align: center; }
+  .srd-step button { padding: 0; }
+  .srd-step b { display: block; font-size: 22px; line-height: 26px; font-variant-numeric: tabular-nums; }
+  .srd-step span { color: var(--text-muted); font-size: 14px; }
+  .srd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .srd-key { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 14px; color: var(--text-muted); }
+  .srd-key li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .srd-key svg, .srd-name svg { display: block; overflow: visible; }
+
+  .srd-msg {
+    position: absolute; left: 50%; top: 20px; transform: translate(-50%, -8px); padding: 8px 16px; opacity: 0; pointer-events: none;
+    background: var(--surface); border: 1px solid currentColor; border-radius: calc(var(--radius) * .6); font-weight: 600; white-space: nowrap;
+    transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out);
+  }
+  .srd-msg.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .srd-msg.is-bad { color: var(--bad); }
+  .srd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (prefers-reduced-motion: reduce) { .srd *, .srd button:active { transition: none; } .srd button:active { transform: none; } }
+</style>
+
+<main class="srd" id="srd">
+  <canvas id="srd-cv" tabindex="0" role="application" aria-label="Scanner disc. Arrow keys turn the ship, T picks the next contact." aria-describedby="srd-list"></canvas>
+
+  <section class="srd-side srd-target" aria-label="Target">
+    <div class="srd-read">
+      <h2 class="srd-name"><svg id="srd-glyph" width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"></svg><span id="srd-name"></span></h2>
+      <p class="srd-kind" id="srd-kind"></p>
+      <div class="srd-far" id="srd-far"></div>
+      <div class="srd-where"><span id="srd-dir"></span><span id="srd-high"></span></div>
+    </div>
+    <button type="button" id="srd-next" style="width:100%">Next target</button>
+  </section>
+
+  <section class="srd-side srd-set" aria-label="Scanner settings">
+    <ul class="srd-key" id="srd-key" aria-label="Shapes"></ul>
+    <div class="srd-step" role="group" aria-label="Range">
+      <button type="button" id="srd-nearer" aria-label="Shorter range"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+      <div><b id="srd-range"></b><span>range</span></div>
+      <button type="button" id="srd-farther" aria-label="Longer range"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    </div>
+    <div class="srd-pair">
+      <button type="button" id="srd-log" aria-pressed="false" aria-label="Log scale: spread out what is near">Log scale</button>
+      <button type="button" id="srd-go" aria-pressed="false">Thrust</button>
+    </div>
+  </section>
+
+  <div class="srd-msg" id="srd-msg" aria-hidden="true"></div>
+  <ul class="srd-sr" id="srd-list" aria-label="Contacts"></ul>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('srd-' + id);
+  const root = document.getElementById('srd'), cv = $('cv'), g = cv.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const DEG = Math.PI / 180, TAU = Math.PI * 2;
+
+  /* ---- the world, in metres: x right, y up, z ahead of where the ship starts ---- */
+  const contacts = [
+    { name: 'Osprey Nine',    kind: 'ship',    human: 1, armed: 0, at: [620, 640, 980],    sway: [60, 30, 40, .05] },
+    { name: 'Tamsin’s Folly', kind: 'ship',    human: 1, armed: 1, at: [-560, -620, -1050], sway: [50, 40, 60, .04] },
+    { name: 'Unlisted 44',    kind: 'ship',    human: 0, armed: 0, foe: 1, at: [0, 0, 0], sway: [0, 0, 0, 0] },
+    { name: 'Freight drone A', kind: 'ship',   human: 0, armed: 0, at: [-1480, 260, 120],  sway: [0, 0, 160, .03] },
+    { name: 'Freight drone B', kind: 'ship',   human: 0, armed: 0, at: [-1290, 260, 520],  sway: [0, 0, 160, .03] },
+    { name: 'Freight drone C', kind: 'ship',   human: 0, armed: 0, at: [-1100, 260, 920],  sway: [0, 0, 160, .03] },
+    { name: 'Calder Station', kind: 'station', at: [-1500, 420, 3000], sway: [0, 0, 0, 0] },
+    { name: 'Canister 7',     kind: 'cargo',   at: [330, -150, 380],   sway: [12, 8, 10, .07] },
+    { name: 'Canister 8',     kind: 'cargo',   at: [400, -210, 330],   sway: [10, 10, 8, .06] },
+  ];
+  contacts.forEach((c, i) => { c.id = i; c.p = [0, 0, 0]; c.s = [0, 0, 0]; c.morph = c.armed || 0; c.pulse = 0; c.cross = 0; });
+
+  const ship = { p: [0, 0, 0], R: [1, 0, 0], U: [0, 1, 0], F: [0, 0, 1], speed: 0, thrust: false };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const mix = (a, b, m, n) => a.map((v, i) => v * m + b[i] * n);
+  const unit = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); };
+  const yaw = (a) => { const { F, R } = ship; ship.F = mix(F, R, Math.cos(a), Math.sin(a)); ship.R = mix(R, F, Math.cos(a), -Math.sin(a)); };
+  const pitch = (a) => { const { F, U } = ship; ship.F = mix(F, U, Math.cos(a), Math.sin(a)); ship.U = mix(U, F, Math.cos(a), -Math.sin(a)); };
+  function square() { // rounding errors must not skew the ship over a long flight
+    ship.F = unit(ship.F); ship.U = unit(mix(ship.U, ship.F, 1, -dot(ship.U, ship.F)));
+    const { U, F } = ship; ship.R = [U[1] * F[2] - U[2] * F[1], U[2] * F[0] - U[0] * F[2], U[0] * F[1] - U[1] * F[0]];
+  }
+  const toShip = (v) => [dot(v, ship.R), dot(v, ship.U), dot(v, ship.F)];
+
+  let time = 0;
+  function place() {
+    for (const c of contacts) {
+      if (c.foe) { // circles the ship, closing in and backing off
+        const a = .35 - time * .022, r = 1150 + 480 * Math.cos(time * .05);
+        c.p = [ship.p[0] + Math.sin(a + 1.2) * r, ship.p[1] + 330 * Math.cos(time * .04), ship.p[2] + Math.cos(a + 1.2) * r];
+      } else c.p = c.at.map((v, i) => v + c.sway[i] * Math.sin(time * c.sway[3] * (1 + i * .3)));
+      const was = c.s[1];
+      c.s = toShip(mix(c.p, ship.p, 1, -1));
+      if (was && was * c.s[1] < 0) c.cross = 1; // went through the disc: ripple where it did
+      c.d = Math.hypot(...c.s);
+    }
+  }
+
+  /* ---- scanner ---- */
+  const TILT = .30, LIFT = .5;       // forward distance and height are squashed by these. The 1984 original used 1/4 and 1/2
+  const STEPS = [1000, 2000, 4000, 8000];
+  let step = 1, zoom = Math.log2(STEPS[1]), log = false, logness = 0, rim = 0;
+  let target = 1, hover = -1;
+  let W = 1200, H = 760, cx = 600, cy = 580, RX = 345, eye = 205, FOCAL = 620, dash = 384;
+
+  // Metres to pixels along any direction. Log scale is blended in, so toggling slides everything into place.
+  function reach(d) {
+    const max = 2 ** zoom, lin = d / max, k = 24 / max;
+    return RX * (lin + (Math.log(1 + d * k) / Math.log(25) - lin) * logness);
+  }
+  function onDisc(c) {
+    const out = c.d > 2 ** zoom * 1.001, m = reach(c.d) / (c.d || 1);
+    if (out) {
+      const a = Math.atan2(c.s[0], c.s[2]), x = cx + Math.sin(a) * RX, y = cy - Math.cos(a) * RX * TILT;
+      return { out, x, y, hx: x, hy: y };
+    }
+    const x = cx + c.s[0] * m, y = cy - c.s[2] * m * TILT;
+    return { x, y, hx: x, hy: y - c.s[1] * m * LIFT };
+  }
+  function inView(v) { return v[2] > 1 ? [W / 2 + v[0] / v[2] * FOCAL, eye - v[1] / v[2] * FOCAL] : null; }
+
+  /* ---- words ---- */
+  const metres = (d) => d < 995 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;
+  function heading(c) {
+    const a = Math.atan2(c.s[0], c.s[2]) / DEG, n = Math.abs(a), side = a > 0 ? 'right' : 'left';
+    if (Math.hypot(c.s[0], c.s[2]) < Math.abs(c.s[1]) * .3) return c.s[1] > 0 ? 'overhead' : 'underneath';
+    return n < 12 ? 'ahead' : n > 168 ? 'behind' : n < 60 ? `ahead ${side}` : n > 120 ? `behind ${side}` : side;
+  }
+  const height = (c) => Math.abs(c.s[1]) < 25 ? 'level with you' : `${metres(Math.abs(c.s[1]))} ${c.s[1] > 0 ? 'above' : 'below'}`;
+  const kind = (c) => c.kind === 'station' ? 'Station' : c.kind === 'cargo' ? 'Cargo, adrift'
+    : `${c.human ? 'Human' : 'Computer'}, ${c.armed ? 'armed' : 'stowed'}`;
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+  /* ---- colours come from the theme ---- */
+  let ink = {};
+  function dye() {
+    const s = getComputedStyle(root);
+    for (const k of ['bg', 'surface', 'surface-2', 'text', 'text-muted', 'border', 'accent', 'on-accent', 'accent-2', 'bad', 'info', 'warn']) ink[k] = s.getPropertyValue('--' + k).trim();
+    ink.font = s.fontFamily;
+  }
+  const tint = (c) => c.foe ? ink.bad : c.kind === 'station' ? ink.info : c.kind === 'cargo' ? ink['text-muted'] : ink.text;
+
+  // The head of a stalk. Square to triangle is one path, so a ship arming itself visibly sharpens.
+  function headPath(c, r) {
+    if (c.kind === 'station') return Array.from({ length: 6 }, (_, i) => [Math.cos(i * TAU / 6) * r * 1.2, Math.sin(i * TAU / 6) * r * 1.2]);
+    if (c.kind === 'cargo') return [[-r * .6, -r * .6], [r * .6, -r * .6], [r * .6, r * .6], [-r * .6, r * .6]];
+    const m = c.morph, e = r * (1 + m * .25);
+    return [[-r * (1 - m), -r - m * r * .35], [r * (1 - m), -r - m * r * .35], [e, r * .9], [-e, r * .9]];
+  }
+  const trace = (pts, x, y) => { g.beginPath(); pts.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a, y + b)); g.closePath(); };
+  function head(c, x, y, r, colour) {
+    trace(headPath(c, r), x, y);
+    if (c.human) { g.fillStyle = ink.surface; g.fill(); g.lineWidth = 2.6; g.strokeStyle = colour; g.lineJoin = 'round'; g.stroke(); }
+    else { g.fillStyle = colour; g.fill(); }
+  }
+  const svgHead = (c) => `<path d="M${headPath(c, 7).map((p) => p.map((v) => v.toFixed(1))).join('L')}Z" fill="${c.human ? 'none' : 'currentColor'}" stroke="currentColor" stroke-width="${c.human ? 2.4 : 0}" stroke-linejoin="round"/>`;
+
+  /* ---- space outside ---- */
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 420 }, () => { const z = rnd() * 2 - 1, a = rnd() * TAU, r = Math.sqrt(1 - z * z); return { v: [Math.cos(a) * r, z, Math.sin(a) * r], m: rnd() }; });
+  const dust = Array.from({ length: 46 }, () => [rnd() * 400, rnd() * 400, rnd() * 400]);
+  const PLANET = unit([.62, -.02, .9]);
+  const SHAPES = {
+    ship: { size: 34, v: [[0, 0, 1.4], [-1, 0, -.8], [1, 0, -.8], [0, .5, -.6], [0, -.3, -.6]], e: [[0, 1], [0, 2], [0, 3], [0, 4], [1, 3], [3, 2], [2, 4], [4, 1]] },
+    cargo: { size: 15, v: [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], e: [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]] },
+  };
+  { // a wheel with six spokes
+    const v = [[0, -.5, 0], [0, .9, 0]], e = [[0, 1]];
+    for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; v.push([Math.cos(a), 0, Math.sin(a)]); e.push([2 + i, 2 + (i + 1) % 18]); if (i % 3 === 0) e.push([0, 2 + i]); }
+    SHAPES.station = { size: 330, v, e };
+  }
+
+  function drawSpace() {
+    g.save();
+    g.beginPath(); g.rect(0, 0, W, dash + 30); g.clip();
+    g.fillStyle = ink.bg; g.fillRect(0, 0, W, dash + 30);
+    g.fillStyle = ink.text;
+    for (const s of stars) {
+      const p = inView(toShip(s.v).map((v) => v * 1e4));
+      if (!p || p[1] > dash + 30) continue;
+      const r = 1 + s.m * s.m * 2; g.globalAlpha = .35 + s.m * .55;
+      g.fillRect(p[0] - r / 2, p[1] - r / 2, r, r);
+    }
+    g.globalAlpha = 1;
+
+    const pl = toShip(PLANET), pp = pl[2] > .12 && inView(pl.map((v) => v * 1e4));
+    if (pp) {
+      const r = 128, roll = Math.atan2(ship.R[1], ship.U[1]);
+      g.save(); g.translate(pp[0], pp[1]); g.rotate(roll + .28);
+      const ring = (from, to) => { for (const k of [1.55, 1.7, 1.78]) { g.beginPath(); g.ellipse(0, 0, r * k, r * k * .2, 0, from, to); g.stroke(); } };
+      g.strokeStyle = ink['text-muted']; g.lineWidth = 1.2; ring(Math.PI, TAU);
+      g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = ink.surface; g.fill(); g.save(); g.clip();
+      [[-.72, .1], [-.42, .2], [-.06, .12], [.2, .26], [.62, .14]].forEach(([y, h], i) => {
+        g.fillStyle = i % 2 ? ink.border : ink['surface-2'];
+        g.beginPath(); g.ellipse(0, y * r, r, r * .2, 0, 0, Math.PI); g.lineTo(-r, (y + h) * r); g.ellipse(0, (y + h) * r, r, r * .2, 0, Math.PI, 0, true); g.fill();
+      });
+      g.restore(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); ring(0, Math.PI); g.restore();
+    }
+
+    // a level line around the sky with bearings, so a turn or a climb shows even in empty space
+    g.font = `500 14px ${ink.font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink['text-muted']; g.strokeStyle = ink['text-muted']; g.lineWidth = 1;
+    for (let b = 0; b < 360; b += 5) {
+      const at = (e) => inView(toShip([Math.sin(b * DEG), e, Math.cos(b * DEG)]).map((v) => v * 1e4)), p = at(0), q = at(b % 30 ? .012 : .035);
+      if (!p || !q || p[0] < -40 || p[0] > W + 40) continue;
+      g.globalAlpha = .7; g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); g.globalAlpha = 1;
+      const l = b % 30 === 0 && at(.065); if (l && l[1] < dash - 24) g.fillText(String(b).padStart(3, '0'), ...l);
+    }
+
+    if (ship.speed > 1 && !hf.reducedMotion) {
+      g.strokeStyle = ink['text-muted']; g.lineWidth = 1.2;
+      for (const d of dust) {
+        const v = d.map((q, i) => ((q - ship.p[i]) % 400 + 600) % 400 - 200), a = toShip(v), p = inView(a), q = inView([a[0], a[1], a[2] + ship.speed * .09]);
+        if (p && q && a[2] > 12) { g.globalAlpha = clamp(1.1 - a[2] / 200, 0, .8); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); }
+      }
+      g.globalAlpha = 1;
+    }
+
+    for (const c of [...contacts].sort((a, b) => b.d - a.d)) {
+      const p = inView(c.s); c.view = p && p[0] > -20 && p[0] < W + 20 && p[1] > -20 && p[1] < dash - 6 ? p : null;
+      if (!p) continue;
+      const sh = SHAPES[c.kind], px = sh.size * FOCAL / c.s[2], k = Math.max(1, 9 / px) * sh.size;
+      const pts = sh.v.map((v) => inView(mix(c.s, toShip(v), 1, k)));
+      g.strokeStyle = tint(c); g.lineWidth = 1.4; g.beginPath();
+      for (const [a, b] of sh.e) if (pts[a] && pts[b]) { g.moveTo(...pts[a]); g.lineTo(...pts[b]); }
+      g.stroke();
+    }
+
+    /* reticle: closes up when the nose is on the target */
+    const t = contacts[target], on = lined, mx = W / 2, r = 26 - on * 8;
+    g.strokeStyle = ink.accent; g.lineWidth = 2 + on;
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4 * on; g.beginPath(); g.moveTo(mx + Math.cos(a) * r, eye + Math.sin(a) * r); g.lineTo(mx + Math.cos(a) * (r + 12), eye + Math.sin(a) * (r + 12)); g.stroke(); }
+    g.fillStyle = ink.accent; g.beginPath(); g.arc(mx, eye, 2, 0, TAU); g.fill();
+
+    if (t) {
+      g.font = `600 14px ${ink.font}`; g.textBaseline = 'middle';
+      if (t.view) {
+        const [x, y] = t.view, px = clamp(SHAPES[t.kind].size * FOCAL / t.s[2] * 1.25, 16, 90);
+        brackets(x, y, px + settle * 10);
+        label(t.name, x, y - px - 16, 'center');
+      } else { // which way to turn, on a ring around the nose
+        const a = Math.atan2(-t.s[1], t.s[0]), x = mx + Math.cos(a) * 230, y = eye + Math.sin(a) * 140, b = Math.atan2(y - eye, x - mx);
+        g.save(); g.translate(x, y); g.rotate(b); g.fillStyle = ink.accent; g.beginPath(); g.moveTo(16, 0); g.lineTo(-6, -11); g.lineTo(-1, 0); g.lineTo(-6, 11); g.closePath(); g.fill(); g.restore();
+        label(t.name, x - Math.cos(b) * 18, y - Math.sin(b) * 26, Math.cos(b) > .5 ? 'right' : Math.cos(b) < -.5 ? 'left' : 'center');
+      }
+    }
+    g.restore();
+  }
+  function brackets(x, y, r) {
+    const l = Math.min(10, r * .5); g.strokeStyle = ink.accent; g.lineWidth = 2.4; g.lineJoin = 'miter'; g.beginPath();
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(x + a * r, y + b * (r - l)); g.lineTo(x + a * r, y + b * r); g.lineTo(x + a * (r - l), y + b * r); }
+    g.stroke();
+  }
+  function label(text, x, y, align = 'left', colour = ink.text) { // a plate behind the words, so they read over lines
+    const w = g.measureText(text).width, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    const left = clamp(x0, 10, W - w - 10);
+    g.globalAlpha = .86; g.fillStyle = ink.surface; g.fillRect(left - 5, y - 10, w + 10, 20); g.globalAlpha = 1;
+    g.fillStyle = colour; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(text, left, y + 1);
+  }
+
+  /* ---- the instrument ---- */
+  const ellipse = (r, from = 0, to = TAU) => { g.beginPath(); g.ellipse(cx, cy, r, r * TILT, 0, from, to); };
+  function drawDash() {
+    const edge = (o) => { g.beginPath(); g.moveTo(0, dash + 34 + o); g.quadraticCurveTo(W * .2, dash + 28 + o, W * .29, dash + 6 + o); g.quadraticCurveTo(W / 2, dash - 12 + o, W * .71, dash + 6 + o); g.quadraticCurveTo(W * .8, dash + 28 + o, W, dash + 34 + o); };
+    edge(0); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fillStyle = ink.surface; g.fill();
+    edge(0); g.strokeStyle = ink.border; g.lineWidth = 2; g.stroke();
+    // the projector under the glass
+    g.fillStyle = ink['surface-2']; g.beginPath(); g.ellipse(cx, cy + 132, 150, 26, 0, 0, TAU); g.fill();
+    g.fillStyle = ink.accent; g.globalAlpha = .1; g.beginPath(); g.moveTo(cx - 60, cy + 128); g.lineTo(cx - RX, cy); g.ellipse(cx, cy, RX, RX * TILT, 0, Math.PI, 0, true); g.lineTo(cx + 60, cy + 128); g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.ellipse(cx, cy + 128, 60, 10, 0, 0, TAU); g.fillStyle = ink.accent; g.fill();
+  }
+
+  function stalk(c, q) {
+    const colour = tint(c), sel = c.id === target, up = c.s[1] >= 0, hot = sel || c.id === hover;
+    if (q.out) { // beyond range: only a bearing on the rim
+      const a = Math.atan2(c.s[0], c.s[2]), k = sel ? 1.09 : 1.05;
+      g.strokeStyle = sel ? ink.accent : colour; g.lineWidth = sel ? 5 : 3; g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(cx + Math.sin(a) * RX * k, cy - Math.cos(a) * RX * k * TILT); g.stroke();
+      return;
+    }
+    const gap = up ? 9 : -9;
+    g.strokeStyle = sel ? ink.accent : colour; g.lineWidth = sel ? 4 : 2;
+    g.setLineDash(up ? [] : [5, 4]);
+    if (Math.abs(q.hy - q.y) > 9) { g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(q.hx, q.hy + gap); g.stroke(); }
+    g.setLineDash([]);
+    // the foot, lying flat on the glass
+    g.lineWidth = 2; g.beginPath(); if (Math.abs(q.hy - q.y) > 9) g.ellipse(q.x, q.y, hot ? 9 : 6, (hot ? 9 : 6) * TILT * 1.2, 0, 0, TAU);
+    if (up) { g.fillStyle = sel ? ink.accent : colour; g.fill(); } else g.stroke();
+    if (c.cross > .02) { const r = 8 + (1 - c.cross) * 34; g.globalAlpha = c.cross; g.strokeStyle = colour; g.beginPath(); g.ellipse(q.x, q.y, r, r * TILT, 0, 0, TAU); g.stroke(); g.globalAlpha = 1; }
+    head(c, q.hx, q.hy, hot ? 8.5 : 7.5, colour);
+    if (c.pulse > .02) { g.globalAlpha = c.pulse; g.strokeStyle = colour; g.lineWidth = 3; g.beginPath(); g.arc(q.hx, q.hy, 12 + (1 - c.pulse) * 30, 0, TAU); g.stroke(); g.globalAlpha = 1; }
+  }
+
+  function drawDisc() {
+    const all = contacts.map((c) => ({ c, q: (c.disc = onDisc(c)) })).sort((a, b) => b.c.s[2] - a.c.s[2]);
+    for (const { c, q } of all) if (!q.out && c.s[1] < 0) stalk(c, q);
+
+    // glass
+    ellipse(RX); g.globalAlpha = .34; g.fillStyle = ink['surface-2']; g.fill(); g.globalAlpha = .1; g.fillStyle = ink.accent; g.fill();
+    g.save(); ellipse(RX); g.clip();
+    g.globalAlpha = .13; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx - RX, cy - RX * TILT); g.lineTo(cx + RX, cy - RX * TILT); g.closePath(); g.fill(); // what the window shows
+    g.globalAlpha = .75; g.strokeStyle = ink.accent; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - RX, cy - RX * TILT); g.lineTo(cx, cy); g.lineTo(cx + RX, cy - RX * TILT); g.stroke();
+    g.restore();
+    g.font = `500 14px ${ink.font}`;
+    for (let d = 125; d < 2 ** zoom * .98; d *= 2) { // rings are real distances, so they slide when the range changes
+      const r = reach(d), a = clamp((r - 44) / 30, 0, 1); if (!a) continue;
+      g.globalAlpha = a * .8; g.strokeStyle = ink.accent; g.lineWidth = 1.2; ellipse(r); g.stroke();
+      g.globalAlpha = clamp((r - 74) / 14, 0, 1) * clamp((RX - r) / 60, 0, 1); g.fillStyle = ink['text-muted']; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(d < 1000 ? `${Math.round(d)} m` : `${d / 1000} km`, cx, cy + r * TILT + 9);
+    }
+    g.globalAlpha = 1;
+    g.globalAlpha = .45; g.lineWidth = 2; g.strokeStyle = ink.accent; g.beginPath(); g.ellipse(cx, cy + 6, RX, RX * TILT, 0, 0, Math.PI); g.stroke(); g.globalAlpha = 1; // the edge of the glass
+    if (cv.matches(':focus-visible')) { g.strokeStyle = ink.text; g.lineWidth = 3; g.beginPath(); g.ellipse(cx, cy, RX + 11, RX * TILT + 10, 0, 0, TAU); g.stroke(); }
+    // rim, with ticks fixed to the world so it reads as a turntable
+    g.strokeStyle = ink.accent; g.lineWidth = 3 + rim * 4; ellipse(RX); g.stroke();
+    const north = Math.atan2(ship.F[0], ship.F[2]);
+    for (let i = 0; i < 36; i++) {
+      const a = i * 10 * DEG - north, k = i % 9 === 0 ? .93 : i % 3 === 0 ? .958 : .976;
+      g.lineWidth = i % 9 === 0 ? 3 : 1.4; g.beginPath(); g.moveTo(cx + Math.sin(a) * RX, cy - Math.cos(a) * RX * TILT); g.lineTo(cx + Math.sin(a) * RX * k, cy - Math.cos(a) * RX * k * TILT); g.stroke();
+    }
+    // you
+    g.fillStyle = ink.accent; g.beginPath(); g.moveTo(cx, cy - 9); g.lineTo(cx + 9, cy + 5); g.lineTo(cx, cy + 2); g.lineTo(cx - 9, cy + 5); g.closePath(); g.fill();
+
+    for (const { c, q } of all) if (q.out || c.s[1] >= 0) stalk(c, q);
+
+    g.font = `600 14px ${ink.font}`;
+    const h = contacts[hover], t = contacts[target];
+    const tag = (c, text) => { const q = c.disc, left = q.hx > cx + RX * .55; label(text, q.hx + (left ? -20 : 20), q.hy, left ? 'right' : 'left'); };
+    if (h && h !== t) tag(h, h.name);
+    if (t) {
+      brackets(t.disc.hx, t.disc.hy, 14 + settle * 12);
+      tag(t, t.disc.out ? metres(t.d) : Math.abs(t.s[1]) < 25 ? 'level' : `${t.s[1] < 0 ? '\u2212' : '+'}${metres(Math.abs(t.s[1]))}`);
+    }
+  }
+
+  /* ---- readouts, a few times a second so the digits can be read ---- */
+  let readAt = 0, listAt = 0;
+  function readout() {
+    const t = contacts[target];
+    put($('name'), t ? t.name : 'No target');
+    put($('kind'), t ? kind(t) : 'Pick a contact on the disc');
+    put($('far'), t ? metres(t.d) : '');
+    put($('dir'), t ? (lined > .5 ? 'Dead ahead' : cap(heading(t))) : '');
+    put($('high'), t ? cap(height(t)) : '');
+    $('glyph').innerHTML = t ? svgHead(t) : '';
+    $('glyph').style.color = t ? tint(t) : '';
+    $('glyph').style.display = t ? '' : 'none';
+    put($('go'), ship.thrust ? `${Math.round(ship.speed)} m/s` : 'Thrust');
+  }
+  const describe = (c) => `${c.name}, ${kind(c).toLowerCase()}, ${heading(c)}, ${metres(c.d)}, ${height(c)}`;
+  function list() { const items = [...contacts].sort((a, b) => a.d - b.d).map(describe); const ul = $('list'); while (ul.children.length < items.length) ul.append(document.createElement('li')); items.forEach((s, i) => put(ul.children[i], s)); }
+
+  let msgTimer;
+  function say(text, bad) {
+    const m = $('msg'); put(m, text); m.classList.toggle('is-bad', !!bad); m.classList.add('is-on');
+    clearTimeout(msgTimer); msgTimer = setTimeout(() => m.classList.remove('is-on'), 3200);
+    if (!hf.preview) hf.announce(text);
+  }
+
+  /* ---- actions ---- */
+  let settle = 0, lined = 0, isLined = false;
+  function pick(i) {
+    target = i; settle = hf.reducedMotion ? 0 : 1; isLined = false; readout(); draw();
+    if (!hf.preview) hf.announce(i < 0 ? 'Target cleared' : describe(contacts[i]));
+  }
+  function next(dir = 1) {
+    const order = [...contacts].sort((a, b) => a.d - b.d), i = order.findIndex((c) => c.id === target);
+    pick(order[(i + dir + order.length) % order.length].id);
+  }
+  function setRange(i) {
+    const to = clamp(i, 0, STEPS.length - 1);
+    if (to === step && i !== to) rim = 1; else rim = .5;
+    const moved = to !== step; step = to; showRange();
+    if (moved && !hf.preview) hf.announce(`Range ${STEPS[step] / 1000} ${step ? 'kilometres' : 'kilometre'}`);
+  }
+  function showRange() {
+    put($('range'), `${STEPS[step] / 1000} km`);
+    $('nearer').setAttribute('aria-disabled', step === 0); $('farther').setAttribute('aria-disabled', step === STEPS.length - 1);
+  }
+  function setLog() { log = !log; $('log').setAttribute('aria-pressed', log); if (!hf.preview) hf.announce(log ? 'Log scale. Near things spread out, far things bunch up.' : 'Even scale'); }
+  function thrust(on = !ship.thrust) { ship.thrust = on; $('go').setAttribute('aria-pressed', on); readout(); if (!hf.preview) hf.announce(on ? 'Thrust on' : 'Thrust off'); }
+  $('next').onclick = () => next(); $('nearer').onclick = () => setRange(step - 1); $('farther').onclick = () => setRange(step + 1);
+  $('log').onclick = setLog; $('go').onclick = () => thrust();
+
+  /* ---- flying. A tap nudges by 5 degrees, a held key builds up speed, letting go settles in about 0.3 s ---- */
+  const held = {}, turn = { x: 0, y: 0 }, nudge = { x: 0, y: 0 }, KEYS = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', 1], ArrowDown: ['y', -1] };
+  let steady = false, offNow = 9, offThen = 9; // just let go, and how far off the target the nose is and was when this turn began
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = KEYS[e.key], key = e.key.toLowerCase();
+    if (k) { e.preventDefault(); if (!held[e.key]) { held[e.key] = performance.now(); nudge[k[0]] += k[1] * 5 * DEG; steady = false; offThen = offNow; } return; }
+    if (e.repeat) return;
+    if (key === 't' || key === 'y') next(e.shiftKey ? -1 : 1);
+    else if (key === 'q') setRange(step - 1);
+    else if (key === 'e') setRange(step + 1);
+    else if (key === 'l') setLog();
+    else if (key === 'escape') { if (target >= 0) pick(-1); }
+    else if (key === 'enter' && !e.target.closest?.('button')) { e.preventDefault(); thrust(); }
+  });
+  addEventListener('keyup', (e) => { if (held[e.key]) { delete held[e.key]; steady = true; } });
+  addEventListener('blur', () => { for (const k in held) delete held[k]; });
+
+  let spun = 0, spunAt = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const now = performance.now(); if (now - spunAt > 250) spun = 0; spunAt = now; spun += e.deltaY;
+    if (Math.abs(spun) >= 40) { setRange(step + Math.sign(spun)); spun = -Math.sign(spun) * 60; }
+  }, { passive: false });
+
+  /* ---- pointer: turn the disc like a record, or pull the view around ---- */
+  let grab = null, last = null;
+  const spot = (e) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const bearing = (x, y) => Math.atan2((x - cx) / RX, -(y - cy) / (RX * TILT));
+  function under(x, y, slack = 30) {
+    const score = (c) => {
+      if (y < dash) return c.view ? Math.hypot(c.view[0] - x, c.view[1] - y) : 1e9;
+      const q = c.disc; if (!q) return 1e9;
+      const along = x > q.x - 9 && x < q.x + 9 && y > Math.min(q.y, q.hy) && y < Math.max(q.y, q.hy) ? 14 + Math.abs(x - q.x) : 1e9;
+      return Math.min(Math.hypot(q.hx - x, q.hy - y), Math.hypot(q.x - x, (q.y - y) * 1.5) + 12, along);
+    };
+    return contacts.map((c) => [score(c), c.id]).filter(([d]) => d < slack).sort((a, b) => a[0] - b[0]).map(([, id]) => id);
+  }
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    const [x, y] = spot(e);
+    cv.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, x, y, x0: x, y0: y, disc: y > dash + 20, moved: false, vx: 0, vy: 0, t: e.timeStamp };
+    turn.x = turn.y = nudge.x = nudge.y = 0; steady = false; offThen = offNow;
+  });
+  cv.addEventListener('pointermove', (e) => {
+    const [x, y] = spot(e);
+    if (e.pointerId !== grab?.id) { if (e.pointerType !== 'touch') { hover = under(x, y)[0] ?? -1; cv.classList.toggle('is-over', hover >= 0); } return; }
+    if (!grab.moved) { if (Math.hypot(x - grab.x0, y - grab.y0) < (e.pointerType === 'touch' ? 9 : 5)) return; grab.moved = true; grab.x = x; grab.y = y; hover = -1; cv.classList.add('is-held'); }
+    let ax, ay = 0;
+    if (grab.disc) { // the record: the point under the finger stays under it, except near the hub where it would whirl
+      const near = Math.hypot((x - cx) / RX, (y - cy) / (RX * TILT));
+      ax = -Math.atan2(Math.sin(bearing(x, y) - bearing(grab.x, grab.y)), Math.cos(bearing(x, y) - bearing(grab.x, grab.y))) * clamp(near / .45, 0, 1);
+    } else { ax = -(x - grab.x) / FOCAL; ay = (y - grab.y) / FOCAL; }
+    yaw(ax); pitch(ay);
+    const dt = Math.max(1, e.timeStamp - grab.t) / 1000, k = Math.min(1, dt / .05);
+    grab.vx += (ax / dt - grab.vx) * k; grab.vy += (ay / dt - grab.vy) * k;
+    grab.x = x; grab.y = y; grab.t = e.timeStamp;
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const was = grab; grab = null; cv.classList.remove('is-held');
+    if (e.type === 'pointercancel') return;
+    if (was.moved) {
+      if (e.timeStamp - was.t < 60 && !hf.reducedMotion) { turn.x = clamp(was.vx, -5, 5); turn.y = clamp(was.vy, -5, 5); } // a flick runs on a little
+      steady = true; return;
+    }
+    const found = under(...spot(e)); if (!found.length) return;
+    const again = last && Math.hypot(last[0] - was.x0, last[1] - was.y0) < 14, i = found.indexOf(target);
+    pick(again && i >= 0 ? found[(i + 1) % found.length] : found[0]); // same spot again: the one hiding behind
+    last = [was.x0, was.y0];
+  };
+  cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+  cv.addEventListener('pointerleave', () => { hover = -1; });
+
+  /* ---- time ---- */
+  let raf = 0, before = 0, auto = 0, ticks = 0, intro = 0;
+  const still = () => hf.reducedMotion;
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, .001, .05); before = now; time += dt;
+    for (const [axis, act, top] of [['x', yaw, 62 * DEG], ['y', pitch, 46 * DEG]]) {
+      let want = 0;
+      for (const k in held) if (KEYS[k][0] === axis && now - held[k] > 170) want += KEYS[k][1] * top;
+      if (!grab) turn[axis] += (want - turn[axis]) * (1 - Math.exp(-dt / (want ? .22 : .1)));
+      if (Math.abs(turn[axis]) < .0005) turn[axis] = 0;
+      const n = nudge[axis] * (1 - Math.exp(-dt / .055)); nudge[axis] -= n;
+      if (!grab && (turn[axis] || n)) act(turn[axis] * dt + n);
+    }
+    if (auto) yaw(auto * dt);
+    if (intro) { const n = Math.abs(intro) < .002 ? intro : intro * (1 - Math.exp(-dt / .2)); yaw(n); intro -= n; }
+    square();
+
+    // thrust, and the edge of the survey area
+    const away = Math.hypot(...ship.p), out = away > 5200 && dot(ship.p, ship.F) > 0;
+    if (out && ship.thrust) { thrust(false); say('Edge of the survey area. Turn back.'); }
+    ship.speed += ((ship.thrust ? 140 : 0) - ship.speed) * (1 - Math.exp(-dt / .7)); if (ship.speed < .3 && !ship.thrust) ship.speed = 0;
+    ship.p = mix(ship.p, ship.F, 1, ship.speed * dt);
+    place();
+
+    // the stranger arms itself
+    const foe = contacts[2], armed = time % 70 > 7 ? 1 : 0;
+    if (armed !== foe.armed) { foe.armed = armed; foe.pulse = still() ? 0 : 1; say(`${foe.name}: ${armed ? 'weapons out' : 'weapons stowed'}`, armed); }
+
+    // near enough: the nose drops onto the target by itself
+    const t = contacts[target];
+    if (t) {
+      const ax = Math.atan2(t.s[0], t.s[2]), ay = Math.atan2(t.s[1], Math.hypot(t.s[0], t.s[2])), off = t.s[2] > 0 ? Math.hypot(ax, ay) : 9;
+      offNow = off;
+      const glide = Math.hypot(turn.x, turn.y);
+      if (steady && !grab && Math.hypot(nudge.x, nudge.y) < .01) { // a slow glide past the target is caught too
+        if (off < .12 * DEG || off > offThen || off > 6 * DEG && glide < .02) steady = false; // turning away on purpose is left alone
+        else if (off <= 6 * DEG && glide < 1.8) {
+          turn.x = turn.y = 0; const k = still() ? 1 : 1 - Math.exp(-dt / .07); yaw(ax * k); pitch(ay * k); place();
+        }
+      }
+      const on = off < (isLined ? 3 : 1.5) * DEG;
+      if (on && !isLined && !hf.preview) hf.announce(`${t.name} dead ahead`);
+      isLined = on;
+    } else isLined = false;
+
+    const ease = (v, to, tau) => still() ? to : Math.abs(to - v) < .002 ? to : v + (to - v) * (1 - Math.exp(-dt / tau));
+    lined = ease(lined, isLined ? 1 : 0, .06);
+    zoom = ease(zoom, Math.log2(STEPS[step]), .075); logness = ease(logness, log ? 1 : 0, .075);
+    settle = ease(settle, 0, .07); rim = ease(rim, 0, .1);
+    for (const c of contacts) { c.morph = ease(c.morph, c.armed || 0, .07); c.pulse = ease(c.pulse, 0, .3); c.cross = still() ? 0 : ease(c.cross, 0, .22); }
+
+    draw();
+    if (now - readAt > 160) { readAt = now; readout(); }
+    if (now - listAt > 1000) { listAt = now; list(); }
+    raf = requestAnimationFrame(frame);
+  }
+  function draw() { drawSpace(); drawDash(); drawDisc(); }
+
+  function fit() {
+    const b = root.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    cx = W / 2; cy = H - 180; RX = clamp(W / 2 - 256, 150, 345); dash = H - 376; eye = dash * .54; draw();
+  }
+  const run = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  $('key').innerHTML = [[{ kind: 'ship', morph: 0 }, 'Computer'], [{ kind: 'ship', morph: 0, human: 1 }, 'Human'], [{ kind: 'ship', morph: 0 }, 'Stowed'], [{ kind: 'ship', morph: 1 }, 'Armed']]
+    .map(([c, t]) => `<li><svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden="true">${svgHead(c)}</svg>${t}</li>`).join('');
+
+  dye(); if (hf.preview) { target = 0; time = 1; }
+  place(); showRange(); fit(); readout(); list();
+  hf.on('theme', () => { dye(); draw(); });
+  addEventListener('resize', fit);
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; for (const k in held) delete held[k]; });
+  hf.on('resume', run);
+
+  /* Gallery card: a slow turn, so contacts swing from ahead to behind, with the target moving on every 3 seconds. */
+  if (hf.preview) {
+    if (!hf.reducedMotion) auto = 15 * DEG;
+    setInterval(() => { if (!hf.paused && ++ticks % 3 === 0) next(); }, 1000);
+  }
+  else if (!hf.reducedMotion) { yaw(-.6); intro = .6; } // the disc swings into place: this thing turns
+  if (!hf.paused) run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

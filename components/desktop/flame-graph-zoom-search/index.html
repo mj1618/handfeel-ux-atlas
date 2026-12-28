@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flame Graph with Zoom and Matched Share</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fgz {
+    display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 100%; min-height: 420px; overflow: hidden;
+    background: var(--bg); color: var(--text); font-size: 13px; line-height: 18px;
+  }
+  .fgz button, .fgz input { font: inherit; }
+  .fgz button { cursor: pointer; }
+  .fgz [hidden] { display: none !important; }
+  .fgz kbd { font: 11px/16px var(--font-mono); padding: 0 5px; border: 1px solid var(--border); border-radius: min(4px, var(--radius)); color: var(--text-muted); }
+
+  .fgz-top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .fgz-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fgz-title b { font-size: 15px; font-weight: 650; margin-right: 8px; }
+  .fgz-title span { color: var(--text-muted); }
+  .fgz-btn {
+    display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; white-space: nowrap;
+    border: 1px solid var(--border); border-radius: min(8px, var(--radius)); background: var(--surface); color: var(--text);
+    transition: background var(--dur-1), transform var(--dur-1) var(--ease-out);
+  }
+  .fgz-btn:hover { background: var(--surface-2); }
+  .fgz-btn:active { transform: translateY(1px); }
+  .fgz-btn[aria-disabled=true] { color: var(--text-muted); background: transparent; border-style: dashed; cursor: default; }
+  .fgz-find { position: relative; display: flex; align-items: center; width: 372px; height: 32px; border: 1px solid var(--border); border-radius: min(8px, var(--radius)); background: var(--bg); }
+  .fgz-find:focus-within { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  .fgz-find.is-bad { outline-color: var(--bad); border-color: var(--bad); }
+  .fgz-find > svg { flex: none; margin: 0 8px 0 10px; color: var(--text-muted); }
+  .fgz-find input { flex: 1; min-width: 0; height: 30px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-mono); font-size: 13px; }
+  .fgz-find input::placeholder { color: var(--text-muted); opacity: 1; font-family: var(--font-ui); }
+  .fgz-find button { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-right: 1px; border: 0; border-radius: min(6px, var(--radius)); background: none; color: var(--text-muted); }
+  .fgz-find button:hover { background: var(--surface-2); color: var(--text); }
+  .fgz-find kbd { margin-right: 8px; }
+  .fgz-nth { padding: 0 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fgz-err { position: absolute; z-index: 2; top: 36px; left: 0; right: 0; padding: 6px 10px; border: 1px solid var(--bad); border-radius: min(8px, var(--radius)); background: var(--surface); color: var(--bad); }
+
+  .fgz-key { display: flex; align-items: center; gap: 2px; padding: 6px 10px 2px; }
+  .fgz-key button { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 0; border-radius: min(6px, var(--radius)); background: none; color: var(--text); font-family: var(--font-mono); font-size: 12px; }
+  .fgz-key button:hover { background: var(--surface-2); }
+  .fgz-key button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .fgz-key button[aria-pressed=true] i { box-shadow: 0 0 0 1px var(--on-accent); }
+  .fgz-key i { width: 10px; height: 10px; border-radius: 2px; }
+  .fgz-key p { margin: 0 6px 0 auto; color: var(--text-muted); font-size: 12px; text-align: right; }
+  .fgz-key p s { display: inline-block; width: 16px; height: 3px; margin: 0 5px 0 10px; vertical-align: middle; border-radius: 1px; background: var(--text); text-decoration: none; }
+
+  .fgz-stage { position: relative; margin: 0 16px; outline: 0; min-height: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .fgz-stage canvas { position: absolute; inset: 0; display: block; }
+  .fgz-tree { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .fgz-tree div { position: absolute; } /* sits on the current frame, so a screen reader's own cursor does too */
+
+  .fgz-sum { position: relative; height: 56px; margin: 0 16px; user-select: none; -webkit-user-select: none; }
+  .fgz-sum canvas { position: absolute; inset: 0; }
+  .fgz-total { position: absolute; left: 0; top: 34px; white-space: nowrap; will-change: transform; }
+  .fgz-total b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .fgz-total span { color: var(--text-muted); }
+
+  .fgz-foot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 176px); align-items: center; gap: 22px; height: 66px; padding: 0 16px; border-top: 1px solid var(--border); background: var(--surface); }
+  .fgz-name { min-width: 0; }
+  .fgz-name b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px/20px var(--font-mono); }
+  .fgz-name div { display: flex; align-items: center; gap: 8px; height: 24px; color: var(--text-muted); white-space: nowrap; }
+  .fgz-name button { height: 24px; padding: 0 9px; border: 1px solid var(--border); border-radius: min(6px, var(--radius)); background: var(--surface-2); color: var(--text); font-size: 12px; }
+  .fgz-name button:hover { border-color: var(--text-muted); }
+  .fgz-fact { color: var(--text-muted); font-size: 12px; line-height: 16px; }
+  .fgz-fact div { display: flex; justify-content: space-between; align-items: baseline; }
+  .fgz-fact b { color: var(--text); font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .fgz-fact u { display: block; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; text-decoration: none; }
+  .fgz-fact u i { display: block; height: 100%; border-radius: 2px; background: var(--text); transform-origin: 0 0; transition: transform var(--dur-1) var(--ease-out); }
+  .fgz-fact.is-off { opacity: .001; }
+
+  @media (max-width: 1080px) { .fgz-key p { display: none; } .fgz-foot { grid-template-columns: minmax(0, 1fr) repeat(3, 140px); gap: 14px; } }
+  @media (max-width: 820px) {
+    .fgz-title span { display: none; } .fgz-find { flex: 1 1 200px; width: auto; } .fgz-key { overflow-x: auto; } .fgz-top { gap: 8px; }
+    .fgz-foot { grid-template-columns: repeat(3, 1fr); height: auto; padding: 8px 16px; } .fgz-name { grid-column: 1 / -1; }
+  }
+  @media (pointer: coarse) { .fgz-btn, .fgz-find { height: 44px; } .fgz-find button { width: 40px; height: 40px; } .fgz-key button { height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .fgz * { transition: none !important; } }
+</style>
+
+<main class="fgz" id="fgz">
+  <header class="fgz-top">
+    <div class="fgz-title"><b>Pigeonhole</b><span>processor profile, web-3, 30 seconds</span></div>
+    <button type="button" class="fgz-btn" id="fgz-flip" aria-pressed="false" title="Flip upside down (F)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 12.5h12M3 9h8M5 5.500h4M6 2h2" stroke="currentColor" stroke-width="1.800"/></svg>Flip</button>
+    <button type="button" class="fgz-btn" id="fgz-reset" title="Show the whole profile (0)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1v12M13 1v12M3.500 7h7M5.500 4.700 3.200 7l2.300 2.300M8.500 4.700 10.800 7 8.500 9.300" fill="none" stroke="currentColor" stroke-width="1.600"/></svg>Whole profile</button>
+    <div class="fgz-find" id="fgz-find" role="search">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.500" fill="none" stroke="currentColor" stroke-width="1.600"/><path d="m9.500 9.500 3.500 3.500" stroke="currentColor" stroke-width="1.600"/></svg>
+      <input id="fgz-q" type="text" aria-label="Find functions and add up their share" aria-describedby="fgz-err" placeholder="Find functions and add them up" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <span class="fgz-nth" id="fgz-nth" hidden></span>
+      <button type="button" id="fgz-prev" aria-label="Previous match" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 2 3.500 6l4 4" fill="none" stroke="currentColor" stroke-width="1.800"/></svg></button>
+      <button type="button" id="fgz-next" aria-label="Next match" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.500 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.800"/></svg></button>
+      <button type="button" id="fgz-clear" aria-label="Clear search" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.600"/></svg></button>
+      <kbd id="fgz-slash" aria-hidden="true">/</kbd>
+      <div class="fgz-err" id="fgz-err" role="alert" hidden></div>
+    </div>
+  </header>
+
+  <div class="fgz-key" id="fgz-key" role="group" aria-label="Add up a module"><p>Wider means more samples<s></s>lit edge: running its own code<span style="margin-left:14px">Left to right is A to Z, not time</span></p></div>
+
+  <div class="fgz-stage" id="fgz-stage" role="tree" tabindex="0" aria-label="Flame graph" aria-activedescendant="fgz-cur">
+    <canvas id="fgz-cv" aria-hidden="true"></canvas>
+    <div class="fgz-tree" role="none"><div role="treeitem" id="fgz-cur" aria-selected="true"></div></div>
+  </div>
+
+  <div class="fgz-sum" id="fgz-sum">
+    <canvas id="fgz-sv" aria-hidden="true"></canvas>
+    <div class="fgz-total" id="fgz-total"></div>
+  </div>
+
+  <footer class="fgz-foot" id="fgz-foot">
+    <div class="fgz-name"><b id="fgz-fn"></b><div><span id="fgz-twins"></span><button type="button" id="fgz-same" hidden></button></div></div>
+    <div class="fgz-fact"><div><span>Its own code</span><b id="fgz-self"></b></div><u><i id="fgz-selfbar"></i></u></div>
+    <div class="fgz-fact"><div><span>Of whole profile</span><b id="fgz-all"></b></div><u><i id="fgz-allbar"></i></u></div>
+    <div class="fgz-fact" id="fgz-viewfact"><div><span>Of this view</span><b id="fgz-view"></b></div><u><i id="fgz-viewbar"></i></u></div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fgz-' + id);
+  const stage = $('stage'), cv = $('cv'), sv = $('sv'), g = cv.getContext('2d'), h = sv.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const pct = (n, of = TOTAL) => { const p = n / of * 100; return (p > 0 && p < 0.05 ? '<0.1' : p === 100 || !p ? p : p.toFixed(1)) + '%'; };
+  const count = (n) => n.toLocaleString('en-US');
+
+  /* ---- the profile: "depth name samples-in-its-own-code". A line "@ n k" is a call to the allocator: n samples in stack shape k ---- */
+  const PROFILE = `0 all 0
+1 pigeonhole::main 0
+2 rt::run_workers 7
+3 rt::poll_task 34
+4 rt::steal_work 31
+4 rt::timer_wheel 11
+5 rt::expire 6
+6 rt::wake 4
+7 sys::futex_wake 9
+5 sys::futex_wait 73
+4 http::serve_conn 22
+5 http::tls_accept 12
+6 http::tls_hello 7
+7 http::pick_cipher 3
+7 http::parse_name 4
+6 http::tls_key_share 17
+7 http::x25519 98
+6 http::tls_finish 6
+7 sys::sha256 16
+6 @ 21 0
+5 http::tls_read 9
+6 http::aes_gcm 68
+5 http::close_idle 1
+5 http::read_request 28
+6 http::parse_headers 93
+7 http::intern_name 38
+8 @ 33 0
+7 http::split_line 59
+6 sys::recv 135
+7 sys::copy_to_user 48
+6 @ 47 1
+5 http::write_response 24
+6 http::encode_head 47
+7 text::itoa 11
+7 @ 41 0
+6 http::gzip 51
+7 http::deflate_block 177
+8 http::longest_match 155
+8 @ 56 2
+6 sys::send 117
+7 sys::tcp_push 61
+8 sys::checksum 32
+5 app::dispatch 14
+6 app::log_access 10
+7 text::format 40
+8 text::pad_number 1
+8 @ 65 0
+7 sys::write 55
+6 app::check_session 12
+7 app::verify_token 17
+8 text::base64_decode 32
+8 sys::sha256 137
+8 @ 25 0
+7 db::get_session 9
+8 db::pool_take 7
+9 sys::futex_wait 22
+8 db::exec 12
+9 db::bind_args 16
+10 @ 28 0
+9 sys::send 27
+9 sys::recv 34
+6 app::match_route 20
+7 re::is_match 31
+8 re::run_dfa 45
+7 re::compile 23
+8 re::build_dfa 1094
+9 re::add_state 120
+10 @ 115 2
+9 re::hash_state 57
+8 re::parse 47
+9 re::parse_class 39
+10 @ 31 0
+9 re::parse_group 16
+10 re::parse_class 12
+10 re::parse_group 9
+11 re::parse_class 6
+11 re::parse_group 1
+8 re::to_nfa 26
+9 @ 62 1
+6 app::get_photo 16
+7 app::photo_json 13
+8 text::write_value 28
+9 text::write_map 23
+10 text::escape 34
+10 text::write_value 18
+11 text::write_map 14
+12 text::escape 16
+12 text::write_value 9
+13 text::itoa 6
+13 text::write_list 5
+14 text::write_value 4
+15 text::escape 3
+15 @ 4 0
+11 @ 49 1
+9 @ 78 0
+7 app::load_photo 11
+8 app::cache_get 18
+9 app::hash_key 26
+9 sys::futex_wait 15
+8 db::query 13
+9 db::exec 15
+10 db::bind_args 19
+11 @ 35 0
+10 sys::recv 53
+10 sys::send 24
+9 db::read_rows 26
+10 db::decode_row 73
+11 db::decode_text 43
+12 text::check_utf8 39
+12 @ 127 2
+11 db::decode_time 30
+10 @ 72 1
+9 db::prepare 10
+10 text::hash 17
+10 @ 18 0
+7 app::may_view 22
+8 db::query 6
+9 db::exec 10
+10 sys::recv 31
+10 sys::send 13
+9 db::read_rows 11
+10 db::decode_row 24
+11 @ 36 0
+6 app::find_albums 7
+7 text::fold_case 26
+8 text::check_utf8 10
+7 text::split_words 20
+8 @ 40 0
+7 db::query 5
+8 db::exec 7
+9 db::bind_args 7
+9 sys::recv 26
+9 sys::send 10
+8 db::read_rows 9
+9 db::decode_row 20
+10 @ 30 0
+7 app::albums_json 4
+8 text::write_value 10
+9 text::write_list 7
+10 text::write_map 9
+11 text::escape 14
+11 text::itoa 4
+6 app::home_feed 19
+7 app::load_feed 12
+8 db::query 11
+9 db::exec 14
+10 db::bind_args 12
+10 sys::recv 65
+10 sys::send 20
+9 db::read_rows 22
+10 db::decode_row 80
+11 db::decode_text 36
+12 text::check_utf8 26
+12 @ 103 0
+11 db::decode_time 22
+10 @ 88 1
+7 app::hide_blocked 12
+8 app::block_list 3
+9 app::cache_get 4
+10 app::hash_key 4
+7 app::rank_photos 59
+8 app::score 110
+9 app::age_decay 38
+8 app::sort_by_score 51
+7 app::feed_json 7
+8 text::write_value 26
+9 text::write_list 20
+10 text::write_map 24
+11 text::escape 48
+11 text::itoa 13
+11 @ 94 1
+9 @ 44 0
+6 app::upload_photo 15
+7 app::read_multipart 27
+8 http::find_boundary 80
+8 sys::recv 71
+8 @ 77 1
+7 app::store_original 9
+8 sys::sha256 106
+8 sys::write 77
+9 sys::ext4_write 39
+10 sys::get_page 4
+9 sys::fsync 30
+7 app::make_sizes 12
+8 img::decode_jpeg 24
+9 img::read_exif 7
+10 img::exif_tag 4
+11 img::exif_date 2
+12 text::parse_int 1
+10 @ 13 0
+9 img::huffman 168
+9 img::idct_block 146
+9 img::ycc_to_rgb 78
+9 @ 149 2
+8 img::encode_webp 27
+9 img::predict_block 131
+10 img::block_cost 72
+9 img::token_probs 38
+9 img::write_bits 57
+9 @ 98 0
+8 img::resize 24
+9 img::plan_sizes 6
+10 img::fit_inside 3
+9 img::resample 58
+10 img::columns 88
+11 img::blend_rows 616
+12 img::widen_u8 165
+11 img::clamp_u8 144
+11 @ 201 2
+10 img::rows 73
+11 img::blend_pixels 700
+12 img::widen_u8 132
+11 img::weights 78
+12 img::lanczos 220
+13 img::sinc 109
+12 @ 69 0
+11 @ 183 1
+10 img::to_linear 227
+11 img::gamma_table 57
+9 img::sharpen 168
+10 img::blur_line 185
+10 @ 121 0
+9 img::pick_filter 2
+9 img::strip_alpha 41
+1 pigeonhole::stats 4
+2 app::flush_counters 15
+3 text::format 19
+4 @ 20 0
+3 sys::send 12`;
+  const ALLOC = [
+    [['mem::alloc', 1]],
+    [['mem::alloc', .52], ['mem::refill_bin', .48]],
+    [['mem::realloc', .2], ['mem::alloc', .38], ['mem::refill_bin', .24], ['mem::page_fault', .18]],
+  ];
+  function folded() { // one entry per stack, like a profiler writes them
+    const out = [], path = [];
+    for (const line of PROFILE.split('\n')) {
+      const [d, name, n, shape] = line.split(' ');
+      path.length = +d;
+      if (name !== '@') { path.push(name); if (+n) out.push([path.slice(), +n]); continue; }
+      let left = +n;
+      ALLOC[shape].forEach(([fn, part], i, all) => {
+        path.push(fn);
+        const take = i === all.length - 1 ? left : Math.round(n * part);
+        left -= take;
+        if (take) out.push([path.slice(), take]);
+      });
+    }
+    return out;
+  }
+  function build(stacks) {
+    const root = { name: 'all', kids: new Map(), self: 0, n: 0, d: 0, up: null };
+    for (const [path, n] of stacks) {
+      let at = root; at.n += n;
+      for (const name of path.slice(1)) {
+        if (!at.kids.has(name)) at.kids.set(name, { name, kids: new Map(), self: 0, n: 0, d: at.d + 1, up: at });
+        at = at.kids.get(name); at.n += n;
+      }
+      at.self += n;
+    }
+    const list = [];
+    (function place(node, s) {
+      node.s = s; node.i = list.length; list.push(node);
+      node.kids = [...node.kids.values()].sort((a, b) => a.name < b.name ? -1 : 1);
+      for (const k of node.kids) { place(k, s); s += k.n; }
+    })(root, 0);
+    return list;
+  }
+  const nodes = build(folded()), root = nodes[0], TOTAL = root.n, DEPTH = Math.max(...nodes.map((n) => n.d)) + 1;
+  const rows = Array.from({ length: DEPTH }, (_, d) => nodes.filter((n) => n.d === d)); // each sorted by start
+  const has = (a, b) => { for (; b; b = b.up) if (a === b) return true; return false; };
+  const byName = new Map();
+  for (const n of nodes) byName.set(n.name, [...(byName.get(n.name) || []), n]);
+  const outer = (list) => { const set = new Set(list); return list.filter((n) => { for (let p = n.up; p; p = p.up) if (set.has(p)) return false; return true; }); };
+  const sum = (list) => list.reduce((t, n) => t + n.n, 0);
+  const title = (n) => n === root ? 'whole profile' : n.name;
+
+  /* ---- colour: a module tint, thinned until the text on it is easy to read in any theme ---- */
+  const MODULES = [['app', '--c1'], ['http', '--c2'], ['img', '--c3'], ['db', '--c4'], ['text', '--c5'], ['re', '--c5'], ['mem', '--c6'], ['sys', '--text-muted'], ['rt', '--text-muted']];
+  let ink = {};
+  const hex = (name) => { g.fillStyle = '#000'; g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const c = g.fillStyle; return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); };
+  const mix = (a, b, t) => a.map((v, i) => Math.round(lerp(v, b[i], t)));
+  const css = (c) => `rgb(${c.join(' ')})`;
+  const lum = (c) => c.map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const legible = (fill) => { for (let t = 1; t > 0; t -= .2) { const c = mix(ink.text, ink['text-muted'], t); if (ratio(fill, c) >= 4.6) return c; } return ink.text; };
+  function tint(base, hue, want) { for (let t = want; t > 0; t -= .02) { const c = mix(base, hue, t); if (ratio(c, ink.text) > 4.8) return c; } return base; }
+  function paintbox() {
+    ink = {};
+    for (const k of ['bg', 'surface', 'surface-2', 'text', 'text-muted', 'accent', 'on-accent', 'accent-2', 'border']) ink[k] = hex('--' + k);
+    const by = Object.fromEntries(MODULES.map(([m, v]) => [m, hex(v)]));
+    by.text = mix(by.text, ink['text-muted'], .6); // six chart colours, seven modules that matter
+    for (const n of nodes) {
+      const hue = by[n.name.split('::')[0]] || ink['text-muted'];
+      let hash = 7; for (const ch of n.name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const plain = !by[n.name.split('::')[0]] || /^(sys|rt)::/.test(n.name);
+      n.fill = tint(ink.surface, hue, (plain ? .2 : .4) + (hash % 7) * .014);
+      n.edge = hue;
+      n.faded = mix(n.fill, ink.bg, .62);
+    }
+    for (const b of $('key').querySelectorAll('i')) b.style.background = css(by[b.dataset.m]);
+  }
+
+  /* ---- state ---- */
+  let W = 0, H = 0, ROW = 28, scroll = 0;
+  let a = 0, b = TOTAL;                 // the samples on screen, left and right
+  let zoom = root, trail = [];          // zoomed frame, and where Escape goes back to
+  let cur = root, hover = null, pressed = null, dwell = null;
+  let query = '', matches = [], hits = new Set(), under = new Set(), nth = -1;
+  let flip = 0, flipped = false, dim = 0, gather = 0, shown = 0, pieces = [];
+  const came = new Map();               // which callee you came down from
+
+  /* ---- tweens: one loop, each restartable from wherever it is ---- */
+  const tweens = new Map();
+  let raf = 0;
+  const out3 = (t) => 1 - (1 - t) ** 3, inOut = (t) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+  function tween(key, ms, step, ease = out3, wait = 0) {
+    if (hf.reducedMotion || !ms) { tweens.delete(key); step(1); draw(); return; }
+    tweens.set(key, { t0: performance.now() + wait, ms, step, ease });
+    wake();
+  }
+  const wake = () => { raf ||= requestAnimationFrame(frame); };
+  function frame(now) {
+    raf = 0;
+    for (const [key, t] of tweens) {
+      const p = clamp((now - t.t0) / t.ms, 0, 1);
+      t.step(t.ease(p));
+      if (p === 1) tweens.delete(key);
+    }
+    draw();
+    if (tweens.size) wake();
+  }
+
+  /* ---- geometry ---- */
+  const X = (s) => (s - a) / (b - a) * W;
+  const Y = (d) => lerp(H - (d + 1) * ROW + scroll, d * ROW - scroll, flip);
+  const maxScroll = () => Math.max(0, DEPTH * ROW + 4 - H);
+  function at(x, y) {
+    const d = flipped ? Math.floor((y + scroll) / ROW) : Math.floor((H - y + scroll) / ROW), row = rows[d];
+    if (!row) return null;
+    const s = a + x / W * (b - a);
+    let lo = 0, hi = row.length - 1, best = null;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (row[m].s <= s) { best = row[m]; lo = m + 1; } else hi = m - 1; }
+    if (best && s < best.s + best.n) return best;
+    for (const n of [best, row[lo]]) if (n && Math.min(Math.abs(X(n.s) - x), Math.abs(X(n.s + n.n) - x)) < 2) return n; // thin frames get a little help
+    return null;
+  }
+
+  /* ---- drawing ---- */
+  const FONT = 12;
+  let CW = 7.2, mono = 'monospace';
+  function label(name, room) { // the full name, then the last part, then a cut one, then nothing
+    const n = Math.floor(room / CW);
+    if (name.length <= n) return name;
+    const tail = name.slice(name.lastIndexOf('::') + 2);
+    if (tail.length <= n && tail.length > 1) return tail;
+    return n >= 3 ? tail.slice(0, n - 1) + '\u2026' : '';
+  }
+  function draw() {
+    if (!W) return;
+    const dpr = cv.width / W;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.font = `${FONT}px ${mono}`; g.textBaseline = 'middle';
+    const twins = hover && hover !== root ? byName.get(hover.name) : [];
+    const lit = new Set(twins.length > 1 ? twins : []);
+    for (const n of nodes) {
+      const x0 = X(n.s), x1 = X(n.s + n.n);
+      if (x1 <= 0 || x0 >= W) continue;
+      const y = Y(n.d);
+      if (y > H || y + ROW < 0) continue;
+      const l = Math.max(0, x0), r = Math.min(W, x1), full = r - l, w = Math.max(1, full - (full > 3 ? 1 : 0));
+      const over = n.d < zoom.d && has(n, zoom); // an ancestor of the zoomed frame: the way back
+      const hit = hits.has(n), quiet = dim && !hit ? dim : 0;
+      let fill = over ? n.faded : n.fill, text = over ? legible(fill) : ink.text;
+      if (quiet) { fill = mix(fill, ink.bg, quiet * (under.has(n) ? .45 : .72)); if (quiet > .5) text = legible(fill); }
+      if (hit) { fill = mix(fill, ink.accent, dim || 1); text = dim > .5 || !dim ? ink['on-accent'] : ink.text; }
+      if (n === hover || n === pressed) { const to = hit ? ink.text : n.edge, was = fill; fill = mix(fill, to, n === pressed ? .3 : .16); if (ratio(fill, text) < 4.5) fill = was; }
+      g.fillStyle = css(fill);
+      g.fillRect(l, y, w, ROW - 1);
+      // The lit edge: the part of a frame with nothing on top of it is time spent in its own code.
+      if (n.self && !over) {
+        const e0 = Math.max(0, X(n.s + n.n - n.self)), e1 = l + w;
+        if (e1 - e0 >= 1) { g.fillStyle = css(hit ? ink.text : mix(n.edge, ink.bg, quiet * .6)); g.fillRect(e0, flip > .5 ? y + ROW - 4 : y, e1 - e0, 3); }
+      }
+      if (lit.has(n) && !hit) { g.fillStyle = css(ink.text); g.fillRect(l, flip > .5 ? y : y + ROW - 3, Math.max(2, w), 2); }
+      if (w > 24) {
+        const s = label(title(n), w - 10);
+        if (s) { g.fillStyle = css(text); g.fillText(s, l + 6, y + ROW / 2 + .5); }
+      }
+    }
+    if (document.activeElement === stage || nth >= 0) ring(cur);
+    if (hover && hover !== cur) ring(hover, true);
+    if (dwell) popName(dwell);
+    const cx = clamp(X(cur.s), 0, W), item = $('cur').style;
+    item.left = cx + 'px'; item.top = Y(cur.d) + 'px'; item.width = Math.max(1, clamp(X(cur.s + cur.n), 0, W) - cx) + 'px'; item.height = ROW + 'px';
+    drawSum();
+  }
+  function ring(n, soft) {
+    const x0 = X(n.s), x1 = X(n.s + n.n);
+    if (x1 < 0 || x0 > W) return;
+    let l = Math.max(0, x0), r = Math.min(W, x1);
+    if (r - l < 7) { const m = clamp((l + r) / 2, 4, W - 4); l = m - 3.5; r = m + 3.5; }
+    const y = Y(n.d);
+    g.lineWidth = soft ? 1 : 2; g.strokeStyle = css(ink.text);
+    const k = g.lineWidth / 2;
+    g.strokeRect(l + k, y + k, r - l - 2 * k - (r - l > 8 ? 1 : 0), ROW - 1 - 2 * k);
+    if (!soft && nth >= 0 && r - l < 60) { // a thread from a thin match down to the strip that counts it
+      g.fillStyle = css(ink.text);
+      if (flip < .5) g.fillRect((l + r) / 2 - .5, y + ROW - 1, 1, H - y); else g.fillRect((l + r) / 2 - .5, y + ROW - 1, 1, H - y - ROW);
+    }
+  }
+  function popName(n) {
+    if (label(title(n), Math.min(W, X(n.s + n.n)) - Math.max(0, X(n.s)) - 11) === title(n)) return; // already spelled out
+    const x = Math.max(0, X(n.s)), y = Y(n.d), w = title(n).length * CW + 13, l = clamp(x, 0, Math.max(0, W - w));
+    g.fillStyle = css(ink.text); g.fillRect(l, y - 1, w, ROW + 1);
+    g.fillStyle = css(ink.bg); g.fillText(title(n), l + 6, y + ROW / 2 + .5);
+  }
+
+  /* The strip below: where each match is, and all of them pushed together into one honest block. */
+  function drawSum() {
+    const dpr = sv.width / W;
+    h.setTransform(dpr, 0, 0, dpr, 0, 0);
+    h.clearRect(0, 0, W, 34);
+    if (!query) { // a dimension line: how much is on screen
+      h.fillStyle = css(ink['text-muted']);
+      h.fillRect(0, 10, 1, 14); h.fillRect(W - 1, 10, 1, 14); h.fillRect(0, 16.5, W, 1);
+      return;
+    }
+    h.fillStyle = css(ink['surface-2']); h.fillRect(0, 14, W, 16);
+    pieces.forEach((p, i) => {
+      const x0 = X(p.n.s), x1 = X(p.n.s + p.n.n), seen = x1 > 0 && x0 < W, on = i === nth;
+      h.fillStyle = css(on ? ink.text : ink.accent);
+      if (seen) h.fillRect(clamp(x0, 0, W - 2), on ? 0 : 3, Math.max(2, Math.min(W, x1) - Math.max(0, x0)), on ? 12 : 7);
+      // A wave, left first, so you can watch them queue up.
+      const t = inOut(clamp(gather * 1.6 - .6 * (i / Math.max(1, pieces.length)), 0, 1));
+      const l = lerp(p.n.s / TOTAL * W, p.at / TOTAL * W, t), w = p.n.n / TOTAL * W;
+      h.fillRect(l, 14, Math.max(1, w - (w > 3 ? 1 : 0)), 16);
+    });
+  }
+  let totalW = 0;
+  function writeTotal() {
+    const el = $('total');
+    if (!query) {
+      el.innerHTML = zoom === root ? `<b>${count(TOTAL)}</b> <span>samples on screen, the whole profile</span>` : `<b>${count(zoom.n)}</b> <span>samples on screen, ${pct(zoom.n)} of the profile</span>`;
+      totalW = el.offsetWidth; el.style.transform = `translateX(${(W - totalW) / 2}px)`; return;
+    }
+    const all = sum(matches), here = matches.reduce((t, n) => t + Math.max(0, Math.min(n.s + n.n, zoom.s + zoom.n) - Math.max(n.s, zoom.s)), 0);
+    const live = shown === all ? pct(all) : (shown / TOTAL * 100).toFixed(1) + '%';
+    el.innerHTML = `<b>Matched ${all ? live : '0%'}</b> <span>of all samples${matches.length ? `, in ${matches.length} ${matches.length === 1 ? 'place' : 'places'}` : ', no function has that name'}${zoom !== root && all ? `. Of this view: ${pct(here, zoom.n)}` : ''}</span>`;
+    const end = lerp(0, all / TOTAL * W, clamp(gather * 1.2, 0, 1));
+    totalW = el.offsetWidth;
+    el.style.transform = `translateX(${clamp(end - totalW, 0, W - totalW)}px)`;
+  }
+
+  /* ---- readout ---- */
+  function read() {
+    const n = hover || cur, twins = byName.get(n.name), places = outer(twins);
+    $('fn').textContent = title(n);
+    const same = $('same');
+    $('twins').textContent = n === root ? `${count(n.n)} samples in ${nodes.length - 1} frames` : `${count(n.n)} samples${twins.length > 1 ? `, and in ${twins.length - 1} other ${twins.length === 2 ? 'place' : 'places'}` : ''}`;
+    same.hidden = twins.length < 2;
+    if (!same.hidden) { same.textContent = `Add up all ${twins.length}`; same.dataset.fn = n.name; }
+    $('self').textContent = pct(n.self); $('selfbar').style.transform = `scaleX(${n.self / TOTAL})`;
+    $('all').textContent = pct(n.n); $('allbar').style.transform = `scaleX(${n.n / TOTAL})`;
+    const inside = zoom !== root && n.d >= zoom.d;
+    $('viewfact').classList.toggle('is-off', !inside); $('viewfact').setAttribute('aria-hidden', !inside);
+    $('view').textContent = pct(Math.min(n.n, zoom.n), zoom.n); $('viewbar').style.transform = `scaleX(${Math.min(1, n.n / zoom.n)})`;
+  }
+  function speak() { // the one tree item assistive tech sees is always the current frame
+    const el = $('cur'), sibs = cur.up ? cur.up.kids : [cur];
+    el.setAttribute('aria-level', cur.d + 1);
+    el.setAttribute('aria-setsize', sibs.length); el.setAttribute('aria-posinset', sibs.indexOf(cur) + 1);
+    if (cur.kids.length) el.setAttribute('aria-expanded', 'true'); else el.removeAttribute('aria-expanded');
+    el.ariaLabel = `${title(cur)}, ${count(cur.n)} samples, ${pct(cur.n)} of whole profile${zoom !== root && cur.d >= zoom.d ? `, ${pct(cur.n, zoom.n)} of this view` : ''}${cur.self ? `, ${pct(cur.self)} in its own code` : ''}${hits.has(cur) ? ', matched' : ''}`;
+    if (document.activeElement === stage) hf.announce(el.ariaLabel);
+  }
+  function select(n) {
+    cur = n;
+    const y = (n.d + 1) * ROW;
+    scroll = clamp(clamp(scroll, y - H, y - ROW), 0, maxScroll());
+    read(); speak(); draw();
+  }
+
+  /* ---- zoom ---- */
+  function fly(to, from) {
+    // Hold on to one frame and move its two edges in a straight line across the screen; everything else follows.
+    const held = has(to, from) && to !== from ? from : to, span = b - a, s = held.s, e = held.s + held.n;
+    const p0 = (s - a) / span, p1 = (e - a) / span, q0 = (s - to.s) / to.n, q1 = (e - to.s) / to.n;
+    tween('view', 290, (t) => {
+      if (t === 1) { a = to.s; b = to.s + to.n; return; }
+      const l = lerp(p0, q0, t), r = lerp(p1, q1, t), k = held.n / Math.max(1e-6, r - l);
+      a = s - l * k; b = a + k;
+    });
+  }
+  let zoomedAt = 0;
+  function zoomTo(n, how = 'push') {
+    dwell = null;
+    const from = zoom;
+    if (n === zoom) {
+      if (performance.now() - zoomedAt > 450 && n !== root) { const m = n.n * .012; a -= m; b += m; fly(n, n); } // already full width: a small give, not silence
+      select(n); return;
+    }
+    zoomedAt = performance.now();
+    if (how === 'push') { trail = trail.filter((t) => t !== n && has(t, n)); if (has(from, n)) trail.push(from); }
+    zoom = n;
+    if (n === root) trail = [];
+    $('reset').setAttribute('aria-disabled', zoom === root);
+    fly(n, from);
+    select(has(n, cur) && how !== 'push' ? cur : n);
+    writeTotal();
+    hf.announce(n === root ? 'Whole profile' : `Zoomed to ${n.name}, ${pct(n.n)} of whole profile`);
+  }
+  const back = () => { if (zoom !== root) { const was = zoom; const to = trail.pop() || root; zoomTo(to, 'back'); select(was); return true; } return false; };
+
+  /* ---- search ---- */
+  let gatherTimer;
+  function search(q, settle = 220) {
+    if (q === query && !$('find').classList.contains('is-bad')) return;
+    let re = null;
+    const err = $('err'), box = $('find');
+    try { if (q) re = new RegExp(q, /[A-Z]/.test(q) ? '' : 'i'); } catch (e) {
+      box.classList.add('is-bad'); $('q').setAttribute('aria-invalid', 'true'); err.hidden = false;
+      const why = /unterminated group/i.test(e.message) ? 'a ( is never closed' : /unmatched/i.test(e.message) ? 'a ) has no partner' : /unterminated character class|missing \]/i.test(e.message) ? 'a [ is never closed' : /nothing to repeat/i.test(e.message) ? 'there is nothing before the * or + to repeat' : /at end|\\/i.test(e.message) ? 'it ends in a lone \\' : 'the pattern is not finished';
+      err.textContent = `Not searched: ${why}.${query ? ` Still showing ${query}` : ''}`;
+      return;
+    }
+    box.classList.remove('is-bad'); $('q').removeAttribute('aria-invalid'); err.hidden = true; err.textContent = '';
+    query = q; nth = -1;
+    const all = re ? nodes.filter((n) => n !== root && re.test(n.name)) : [];
+    hits = new Set(all); matches = outer(all).sort((x, y) => x.s - y.s);
+    under = new Set(); for (const m of matches) for (let p = m.up; p; p = p.up) under.add(p);
+    let run = 0; pieces = matches.map((n) => { const p = { n, at: run }; run += n.n; return p; });
+    const d0 = dim, d1 = q ? 1 : 0, s0 = shown, s1 = run;
+    tween('dim', 160, (t) => { dim = lerp(d0, d1, t); });
+    clearTimeout(gatherTimer);
+    if (q) {
+      if (gather > .5 && matches.length === 1) gather = 1; else gather = 0;
+      const g0 = gather;
+      tween('gather', matches.length > 1 ? 720 : 260, (t) => { gather = lerp(g0, 1, t); shown = Math.round(lerp(g0 ? s0 : 0, s1, clamp(t * 1.15, 0, 1))); writeTotal(); }, (t) => t, settle);
+    } else { tweens.delete('gather'); gather = 0; shown = 0; }
+    writeTotal(); steps();
+    for (const k of $('key').querySelectorAll('button')) k.setAttribute('aria-pressed', k.dataset.q === q);
+    gatherTimer = setTimeout(() => { if (query === q && q && !hf.preview) hf.announce(run ? `Matched ${pct(run)} of all samples in ${matches.length} places` : 'No function has that name'); }, 700);
+    draw();
+  }
+  function setSearch(q, settle) { $('q').value = q; search(q, settle); steps(); }
+  function steps() {
+    const typed = !!$('q').value, many = matches.length > 0;
+    $('clear').hidden = !typed; $('slash').hidden = typed;
+    $('prev').hidden = $('next').hidden = $('nth').hidden = !many || !typed;
+    $('nth').textContent = nth < 0 ? `${matches.length}` : `${nth + 1} of ${matches.length}`;
+  }
+  function step(dir) {
+    if (!matches.length) { if (query) hf.announce('No matches'); return; }
+    if (nth < 0 && zoom !== root && dir > 0) { const i = matches.findIndex((m) => has(zoom, m)); nth = i < 0 ? 0 : i; } // start with what is in view
+    else nth = (nth + dir + matches.length + (nth < 0 && dir < 0 ? 1 : 0)) % matches.length;
+    goMatch();
+  }
+  function goMatch() {
+    const m = matches[nth];
+    hover = null; dwell = null;
+    let to = zoom; while (!has(to, m)) to = to.up; // only as far out as needed
+    if (to !== zoom && !has(m, zoom)) { zoomTo(to, 'back'); trail = trail.filter((t) => has(t, to) && t !== to); }
+    select(m); dwell = m; steps(); draw();
+  }
+
+  /* ---- pointer ---- */
+  let dwellTimer, lastType = 'mouse', aim = null;
+  function point(n) {
+    if (n === hover) return;
+    hover = n; dwell = null; clearTimeout(dwellTimer);
+    const over = n && n.d < zoom.d;
+    stage.style.cursor = !n ? 'default' : over ? 'zoom-out' : n === zoom ? 'default' : 'zoom-in';
+    if (n) dwellTimer = setTimeout(() => { // stay a moment and a cut-off name spells itself out
+      const w = Math.min(W, X(n.s + n.n)) - Math.max(0, X(n.s)) - 11;
+      if (hover === n && label(title(n), w) !== title(n)) { dwell = n; draw(); }
+    }, 320);
+    read(); wake();
+  }
+  const spot = (e) => { const r = stage.getBoundingClientRect(); return at(e.clientX - r.left, e.clientY - r.top); };
+  stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' && !hf.preview) point(spot(e)); });
+  stage.addEventListener('pointerleave', () => { point(null); pressed = null; wake(); });
+  stage.addEventListener('pointerdown', (e) => { if (e.button) return; lastType = e.pointerType; pressed = aim = spot(e); wake(); });
+  stage.addEventListener('pointercancel', () => { pressed = null; wake(); });
+  addEventListener('pointerup', () => { if (pressed) setTimeout(() => { pressed = null; wake(); }, 0); });
+  stage.addEventListener('click', (e) => {
+    const n = spot(e);
+    if (!n || n !== aim) return; // pressed on one frame, let go on another: a change of mind
+    if (nth >= 0) { nth = -1; steps(); }
+    if (lastType === 'touch' && n !== cur) { hover = null; select(n); dwell = n; draw(); return; } // fingers cover thin frames: first tap reads, second zooms
+    zoomTo(n);
+  });
+  stage.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || !maxScroll()) return;
+    e.preventDefault();
+    scroll = clamp(scroll + (flipped ? e.deltaY : -e.deltaY), 0, maxScroll());
+    point(spot(e)); wake();
+  }, { passive: false });
+  // The strip is a map as well: click a piece to go to its frame.
+  const piece = (e) => {
+    const r = $('sum').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = -1, near = 9;
+    if (query && y < 34) pieces.forEach((p, i) => {
+      const [l, w] = y > 13 ? [p.at / TOTAL * W, p.n.n / TOTAL * W] : [X(p.n.s), p.n.n / (b - a) * W], d = Math.max(l - x, x - l - w, 0);
+      if (d < near) { near = d; best = i; }
+    });
+    return best;
+  };
+  $('sum').addEventListener('pointermove', (e) => { const i = piece(e); $('sum').style.cursor = i < 0 ? '' : 'pointer'; });
+  $('sum').addEventListener('click', (e) => { const i = piece(e); if (i >= 0) { nth = i; goMatch(); } });
+
+  /* ---- keyboard ---- */
+  const visible = (n) => n.s < zoom.s + zoom.n && n.s + n.n > zoom.s;
+  function move(dir) {
+    let next;
+    if (dir === 'in') {
+      const kids = cur.kids.filter(visible);
+      next = kids.includes(came.get(cur)) ? came.get(cur) : kids.reduce((m, k) => !m || k.n > m.n ? k : m, null);
+    } else if (dir === 'out') { next = cur.up; if (next) came.set(next, cur); } else {
+      const row = rows[cur.d].filter(visible); next = row[row.indexOf(cur) + dir];
+      const beside = cur === zoom && cur.up && cur.up.kids[cur.up.kids.indexOf(cur) + dir];
+      if (!next && beside) { hover = null; zoomTo(beside); return; } // a full-width frame: slide its neighbour in
+    }
+    if (next) { hover = null; dwell = null; clearTimeout(dwellTimer); nth = -1; steps(); select(next); const n = next; dwellTimer = setTimeout(() => { if (cur === n && !hover && label(title(n), Math.min(W, X(n.s + n.n)) - Math.max(0, X(n.s)) - 11) !== title(n)) { dwell = n; draw(); } }, 260); }
+  }
+  function doFlip() {
+    flipped = !flipped; const f0 = flip, f1 = +flipped;
+    $('flip').setAttribute('aria-pressed', flipped);
+    tween('flip', 320, (t) => { flip = lerp(f0, f1, t); }, inOut);
+    hf.announce(flipped ? 'Callers on top' : 'Callers at the bottom');
+  }
+  const reset = () => zoomTo(root, 'back');
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const inBox = e.target === $('q'), onButton = e.target.closest?.('button');
+    if (inBox) {
+      if (e.key === 'Enter') { e.preventDefault(); if (matches.length) { step(e.shiftKey ? -1 : 1); stage.focus(); } }
+      else if (e.key === 'Escape') { e.preventDefault(); if ($('q').value) setSearch(''); else stage.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); stage.focus(); }
+      return;
+    }
+    const k = e.key;
+    if (k === '/') { $('q').focus(); $('q').select(); }
+    else if (k === 'Escape') { if (!back() && query) setSearch(''); }
+    else if (k === '0') reset();
+    else if (k === 'n' || k === 'N') step(e.shiftKey ? -1 : 1);
+    else if (k === 'f' || k === 'F') doFlip();
+    else if (k === 's' || k === 'S') { const n = hover || cur; if (n !== root) sameName(n.name); }
+    else if (k === 'ArrowUp' || k === 'ArrowDown') move((k === 'ArrowUp') !== flipped ? 'in' : 'out');
+    else if (k === 'ArrowLeft') move(-1);
+    else if (k === 'ArrowRight') move(1);
+    else if ((k === 'Enter' || k === ' ') && !onButton) zoomTo(cur);
+    else return;
+    e.preventDefault();
+  });
+  const sameName = (name) => setSearch(`^${name}$`, 0);
+
+  $('q').addEventListener('input', () => { search($('q').value.trim()); steps(); });
+  $('clear').addEventListener('click', () => { setSearch(''); $('q').focus(); });
+  $('next').addEventListener('click', () => step(1));
+  $('prev').addEventListener('click', () => step(-1));
+  $('reset').addEventListener('click', reset);
+  $('flip').addEventListener('click', doFlip);
+  $('same').addEventListener('click', (e) => sameName(e.currentTarget.dataset.fn));
+  stage.addEventListener('focus', draw); stage.addEventListener('blur', draw);
+
+  for (const m of ['app', 'db', 'http', 'img', 'mem', 're', 'rt', 'sys', 'text']) {
+    const el = document.createElement('button');
+    el.type = 'button'; el.dataset.q = `^${m}::`; el.setAttribute('aria-pressed', 'false'); el.title = `Add up everything in ${m}`;
+    el.innerHTML = `<i data-m="${m}"></i>${m}`;
+    el.addEventListener('click', () => setSearch(query === el.dataset.q ? '' : el.dataset.q, 0));
+    $('key').insertBefore(el, $('key').lastElementChild);
+  }
+
+  /* ---- start ---- */
+  function size() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    const dpr = Math.min(3, devicePixelRatio || 1);
+    for (const [c, hh] of [[cv, H], [sv, 56]]) { c.width = Math.round(W * dpr); c.height = Math.round(hh * dpr); c.style.width = W + 'px'; c.style.height = hh + 'px'; }
+    ROW = clamp(Math.floor((H - 10) / DEPTH), matchMedia('(pointer: coarse)').matches ? 32 : 24, 32);
+    scroll = clamp(scroll, 0, maxScroll());
+    mono = getComputedStyle(document.documentElement).getPropertyValue('--font-mono');
+    g.font = `${FONT}px ${mono}`; CW = g.measureText('mmmmmmmmmm').width / 10;
+    writeTotal(); draw();
+  }
+  $('reset').setAttribute('aria-disabled', 'true');
+  paintbox(); size(); read(); speak();
+  hf.on('theme', () => { paintbox(); draw(); });
+  new ResizeObserver(size).observe(stage);
+
+  /* Gallery card: zoom into the resizing branch, come back, add up the allocator. */
+  if (hf.preview) {
+    const find = (n) => nodes.find((x) => x.name === n);
+    const script = [
+      [900, () => point(find('img::resize'))], [500, () => { point(null); zoomTo(find('img::resize')); }], [1900, () => zoomTo(find('img::rows'))], [1700, reset],
+      ...['m', 'me', 'mem', 'mem:', 'mem::'].map((q, i) => [i ? 130 : 900, () => setSearch(q)]), [3600, () => setSearch('')],
+    ];
+    if (hf.reducedMotion) setSearch('mem::');
+    else {
+      let i = 0, timer;
+      setSearch('mem::', 0);
+      const play = () => { const [gap, fn] = script[i % script.length]; timer = setTimeout(() => { fn(); i++; play(); }, gap); };
+      const start = () => { clearTimeout(timer); play(); };
+      i = script.length - 1;
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', start);
+      if (!hf.paused) start();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

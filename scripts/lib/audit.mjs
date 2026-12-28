@@ -2,6 +2,10 @@
 export async function installAudit(context) { await context.addInitScript(source); }
 
 function source() {
+  // Taken before any demo code runs, so a demo that replaces its timers cannot stall the audit.
+  const later = window.setTimeout.bind(window), nextFrame = window.requestAnimationFrame.bind(window);
+  const wait = (ms) => new Promise((r) => later(r, ms));
+
   const INTERACTIVE = 'button, a[href], input:not([type=hidden]), select, textarea, summary, [contenteditable=""], [contenteditable=true], [tabindex]:not([tabindex="-1"]), ' +
     ['button', 'link', 'slider', 'switch', 'checkbox', 'radio', 'tab', 'option', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'spinbutton', 'combobox', 'textbox', 'searchbox', 'treeitem', 'gridcell'].map((r) => `[role=${r}]`).join(', ');
 
@@ -54,14 +58,28 @@ function source() {
     const w = Math.max(r.width, reach(1, 0) + reach(-1, 0) + 1), h = Math.max(r.height, reach(0, 1) + reach(0, -1) + 1);
     return { w: Math.round(w), h: Math.round(h) };
   }
+  // Kept for screen readers only: clipped away, or a 1px box. Nobody aims a pointer at it.
+  const srOnly = (el) => {
+    for (let n = el; n && n !== document.body && n.nodeType === 1; n = n.parentElement) {
+      const r = n.getBoundingClientRect(), st = getComputedStyle(n);
+      if (r.width <= 2 && r.height <= 2 && (n === el || st.overflow !== 'visible')) return true;
+      if (/^inset\((50|100)%/.test(st.clipPath)) return true;
+      const clip = /^rect\(([-\d.]+)px,? ([-\d.]+)px,? ([-\d.]+)px,? ([-\d.]+)px\)$/.exec(st.clip);
+      if (clip && /absolute|fixed/.test(st.position) && (clip[2] - clip[4] <= 1 || clip[3] - clip[1] <= 1)) return true;
+    }
+    return false;
+  };
   const inlineLink = (el) => el.matches('a[href]') && getComputedStyle(el).display === 'inline' && el.parentElement && textOf(el.parentElement).length > textOf(el).length + 8;
 
   function targets() {
     return interactive().filter((el) => !disabled(el)).map((el) => {
-      const s = hitSize(el);
+      const hidden = srOnly(el);
+      // A hidden native input is used through its visible label.
+      const label = hidden && [...(el.labels ?? [])].find((l) => visible(l) && !srOnly(l));
+      const s = hidden && !label ? { w: 0, h: 0 } : hitSize(label || el);
       // A focusable reading or scrolling region is not something you aim at.
       const passive = !el.matches('button, a[href], input, select, textarea, summary, [role]') || el.matches('[role=region], [role=group], [role=img], [role=application], [role=document], [role=log], [role=list], [role=listbox], [role=grid], [role=tabpanel]');
-      return { el: describe(el), w: s.w, h: s.h, min: Math.min(s.w, s.h), covered: !!s.covered, exempt: inlineLink(el) || passive };
+      return { el: describe(el), w: s.w, h: s.h, min: Math.min(s.w, s.h), covered: !!s.covered, exempt: inlineLink(el) || passive || (hidden && !label) };
     });
   }
   const unlabelled = () => interactive().filter((el) => !name(el)).map(describe);
@@ -107,11 +125,11 @@ function source() {
     return layers.reduceRight((under, top) => over(top, under), rgba(getComputedStyle(document.documentElement).backgroundColor)[3] ? rgba(getComputedStyle(document.documentElement).backgroundColor) : [255, 255, 255, 1]);
   }
 
-  function contrast() {
+  function scan() {
     const style = document.createElement('style');
     style.textContent = '*{pointer-events:auto!important}';
     document.head.append(style);
-    const seen = new Set(), out = { min: null, checked: 0, unmeasured: 0, low: [] };
+    const out = { records: [], unmeasured: 0 };
     try {
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) {
@@ -132,16 +150,88 @@ function source() {
         if (bg === null) { out.unmeasured++; continue; }
         const need = size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5;
         const got = Math.round(ratio(over(fg, bg), bg) * 100) / 100;
-        out.checked++;
-        // Normalised to the 4.5 scale so large text at 3:1 does not look like a failure.
-        const norm = need === 3 ? Math.round(got * 150) / 100 : got;
-        if (out.min === null || norm < out.min) out.min = norm;
-        if (got < need) { const text = node.data.trim().slice(0, 30), k = `${text}|${got}`; if (!seen.has(k)) { seen.add(k); out.low.push({ text, ratio: got, need, el: describe(el), px: Math.round(size) }); } }
+        out.records.push({ node, el, text: node.data.trim().slice(0, 30), got, need, px: Math.round(size) });
       }
     } finally { style.remove(); }
+    return out;
+  }
+  function summary({ records, unmeasured }) {
+    const seen = new Set(), out = { min: null, checked: records.length, unmeasured, low: [] };
+    for (const { el, text, got, need, px } of records) {
+      // Normalised to the 4.5 scale so large text at 3:1 does not look like a failure.
+      const norm = need === 3 ? Math.round(got * 150) / 100 : got;
+      if (out.min === null || norm < out.min) out.min = norm;
+      const k = `${text}|${got}`;
+      if (got < need && !seen.has(k)) { seen.add(k); out.low.push({ text, ratio: got, need, el: describe(el), px }); }
+    }
     out.low.sort((a, b) => a.ratio - b.ratio);
     return out;
   }
+  /** One look, right now. */
+  const contrast = () => summary(scan());
+
+  const animated = (el) => document.getAnimations().some((a) => a.playState === 'running' && a.effect?.target?.contains(el));
+  const isLow = (r) => r.got < r.need;
+  /**
+   * Looks again before calling anything low, because text that is fading in or pulsing reads low for a moment.
+   * A reading is dropped when the same text passes on a later look, or when it left the screen while it was fading.
+   */
+  async function contrastSettled(gap = 500) {
+    const first = scan();
+    const suspects = first.records.filter(isLow);
+    if (!suspects.length) return { ...summary(first), cleared: 0 };
+    const busy = new Map(suspects.map((r) => [r, opacityOf(r.el) < 1 || animated(r.el)]));
+    const looks = [];
+    await wait(120); looks.push(scan().records);
+    await wait(gap); await settle(1500); looks.push(scan().records);
+    let cleared = 0;
+    const records = first.records.flatMap((r) => {
+      if (!busy.has(r)) return [r];
+      const [soon, last] = looks.map((l) => l.find((q) => q.node === r.node) ?? l.find((q) => q.el === r.el && q.text === r.text));
+      const passed = [last, soon].find((q) => q && !isLow(q) && q.text === r.text);
+      if (passed) { cleared++; return [passed]; }
+      if (last && isLow(last)) return [[r, soon, last].filter((q) => q && isLow(q)).sort((a, b) => b.got - a.got)[0]];
+      // Gone, or showing something else by now. It was real if it held still while it was there.
+      if (soon ? soon.got === r.got : !busy.get(r)) return [r];
+      cleared++;
+      return [];
+    });
+    return { ...summary({ records, unmeasured: first.unmeasured }), cleared };
+  }
+
+  /* ---- waiting ---- */
+  /** Resolves after n painted frames. On a busy machine this is what says the page has really had time to run. */
+  const frames = (n, max = 10_000) => Promise.race([wait(max), (async () => { for (let i = 0; i < n; i++) await new Promise(nextFrame); })()]);
+  /** Waits until arrival animations and transitions are over, at most `max` ms. Endless and very long ones are not waited for. */
+  async function settle(max = 2500) {
+    const until = performance.now() + max;
+    const running = () => document.getAnimations().filter((a) => {
+      if (a.playState !== 'running' || !a.playbackRate || (a.currentTime !== null && typeof a.currentTime !== 'number')) return false;
+      const end = a.effect?.getComputedTiming().endTime;
+      return Number.isFinite(end) && (a.playbackRate > 0 ? end - (a.currentTime ?? 0) : a.currentTime ?? 0) / Math.abs(a.playbackRate) <= until - performance.now();
+    });
+    for (;;) {
+      let list = running();
+      if (!list.length) { await frames(2, 500); list = running(); } // one animation often starts the next
+      if (!list.length || performance.now() >= until) return !list.length;
+      await Promise.race([Promise.allSettled(list.map((a) => a.finished)), wait(Math.max(0, until - performance.now()))]);
+    }
+  }
+  const overflow = () => ({ x: document.documentElement.scrollWidth - document.documentElement.clientWidth, y: document.documentElement.scrollHeight - document.documentElement.clientHeight });
+  /** Overflow and missing names, seen twice before they count: a demo that is slow to start may still be filling itself in. */
+  async function structure(gap = 600) {
+    let over = overflow(), bare = interactive().filter((el) => !name(el));
+    if (over.x > 1 || over.y > 1 || bare.length) {
+      await Promise.all([wait(gap), frames(20)]);
+      const now = overflow();
+      over = { x: Math.min(over.x, now.x), y: Math.min(over.y, now.y) };
+      // What has left the page in the meantime never had a name while it was there.
+      bare = bare.filter((el) => !el.isConnected || !name(el));
+    }
+    return { over, bare: bare.map(describe) };
+  }
+  /** True for what a native modal dialog has made inert. */
+  const behindModal = (el) => { const open = [...document.querySelectorAll('dialog:modal')].at(-1); return !!open && !open.contains(el); };
 
   const smallText = (min) => {
     const found = new Map();
@@ -156,9 +246,9 @@ function source() {
   };
 
   window.__hfAudit = {
-    describe, name, interactive, targets, unlabelled, contrast, smallText,
+    describe, name, interactive, targets, unlabelled, contrast, contrastSettled, smallText, settle, frames, behindModal,
     focus: () => { const el = document.activeElement; return { el: describe(el), value: el?.getAttribute?.('aria-valuetext') ?? el?.getAttribute?.('aria-valuenow') ?? (el && 'value' in el && el.type !== 'password' && typeof el.value === 'string' && el.value ? el.value.slice(0, 80) : undefined) }; },
     announced: () => [...document.querySelectorAll('[aria-live]:not([aria-live=off]), [role=status], [role=alert], [role=log]')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean),
-    overflow: () => ({ x: document.documentElement.scrollWidth - document.documentElement.clientWidth, y: document.documentElement.scrollHeight - document.documentElement.clientHeight }),
+    overflow, structure,
   };
 }

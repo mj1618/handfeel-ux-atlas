@@ -12,8 +12,9 @@ Repo: `{{REPO}}`. Your batch: `{{BATCH}}`, with these ids: {{IDS}}.
 
 1. `docs/component-spec.md`, all of it. It is the contract.
 2. `components/watch/crown-value-scrubber/`, the worked example.
-3. `kit/devices.json` for the minimum target and text size of your form factor.
-4. Your candidates:
+3. `docs/PRINCIPLES.md`, if anything in your batch is everyday work: a layout, navigation, a menu, a form, a list, a business screen.
+4. `kit/devices.json` for the minimum target and text size of your form factor.
+5. Your candidates:
 
 ```
 cd {{REPO}} && node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1]));const b=d.batches.find(b=>b.key===process.argv[2]);console.log(JSON.stringify(d.candidates.filter(c=>b.ids.includes(c.id)),null,1))' {{BACKLOG}} {{BATCH}}
@@ -23,7 +24,23 @@ cd {{REPO}} && node -e 'const d=JSON.parse(require("fs").readFileSync(process.ar
 
 - `index.html`: get the interaction right before the styling. The first two seconds should show what can be done, without instructions on the screen.
 - `component.json`: start from the candidate. **Remove `buildNotes`.** Remove `viewport` if it is the default. Write `a11y` from what you really built, with its gaps. Correct `description`, `controls`, `simulates` and `differsFromSource` wherever the demo turned out differently.
+- Set `level`: element, component, pattern or layout.
 - Do not write `review.json`. Somebody else tests your work.
+
+**Everyday pieces need every state.** Build them all, make each one reachable by using the demo, and say how in `controls`:
+
+| State | What to get right |
+|---|---|
+| None | Say what will appear here and offer the one thing that starts it. "Nothing yet" and "nothing matches your filter" are different messages |
+| One | It should not look broken or lonely, and words agree: "1 order" |
+| Many | A few hundred. Scrolling, finding and selecting still work, and totals stay in view |
+| Long names | Sixty characters, and a word that cannot be broken. Nothing overlaps, and the full name can be reached |
+| Loading | Keep the shape of the page. Nothing jumps when the content arrives |
+| Error | What failed, what was kept, and a button that tries again. Never show the empty state instead |
+
+Somebody will test these pieces from screenshots alone, without your names for things. Words on buttons have to work for a stranger.
+
+**Layouts need a visible way to change width.** Put a drag handle at the edge or a small narrow / medium / wide switch outside the component markers, hidden when `hf.preview` is true. It works by mouse, touch and keyboard. Use container queries, so that the layout follows its container and not the browser window. Decide what goes first when space runs out: the least important thing. Nothing may become unreachable at any width, and what was selected, typed or scrolled to survives the change.
 
 **Things that often go wrong**
 
@@ -41,6 +58,7 @@ cd {{REPO}} && node -e 'const d=JSON.parse(require("fs").readFileSync(process.ar
 node scripts/check.mjs <id>
 node scripts/shots.mjs <id>
 node scripts/drive.mjs <id> '[{"do":"shot"}]' --out {{SCRATCH}}/<id> --theme ink
+node scripts/drive.mjs <id> '[{"do":"shot"}]' --out {{SCRATCH}}/<id>-narrow --size 390x844   # layouts: also at 768 and 1200 wide
 ```
 
 Fix every `FAIL`, and every `warn` unless you can say why it is right. A `related` id that another batch has not built yet is fine. Look at `preview.jpg` and at the screenshots, and operate the demo with `drive.mjs` (steps are in `scripts/README.md`) to make sure that every task can be done. This is not the user test. It only proves that the demo works.

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line-by-Line Staging Diff</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lsd { width: 100%; height: 100%; min-height: 360px; padding: 12px 10px 6px; display: grid; grid-template: minmax(0, 1fr) auto / 256px minmax(0, 1fr); gap: 6px 10px; overflow: hidden; background: var(--bg); color: var(--text); font: 400 14px/20px var(--font-mono); }
+  .lsd button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  .lsd [hidden] { display: none !important; }
+  .lsd-left { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+  /* boxes with their title sitting in the frame */
+  .lsd-box { position: relative; min-width: 0; min-height: 0; border: 1px solid var(--text-muted); border-radius: calc(var(--radius) * .4); padding: 12px 0 8px; }
+  .lsd-box > h2 { position: absolute; top: -10px; left: 10px; margin: 0; padding: 0 6px; background: var(--bg); font: inherit; color: var(--text-muted); }
+  .lsd-box.is-active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .lsd-box.is-active > h2 { color: var(--accent); font-weight: 700; }
+
+  .lsd .lsd-file { display: block; width: 100%; padding: 5px 12px 7px; }
+  .lsd-file > span { display: flex; justify-content: space-between; gap: 8px; }
+  .lsd-file b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lsd-file em { font-style: normal; color: var(--text-muted); }
+  .lsd-file:hover, .lsd-file[aria-current=true] { background: var(--surface-2); }
+  .lsd-file[aria-current=true] b { font-weight: 700; }
+  .lsd .lsd-file:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .lsd-cells { height: 14px; margin-top: 3px; align-items: end; justify-content: flex-start !important; gap: 2px !important; }
+  .lsd-cells i { flex: 0 1 12px; height: 11px; border: 1.5px solid var(--text-muted); transition: background var(--dur-1); }
+  .lsd-cells i.is-minus { height: 6px; }
+  .lsd-cells i.is-in { background: var(--accent); border-color: var(--accent); }
+  .lsd-cells i.is-sel { box-shadow: 0 3px 0 -1px var(--bg), 0 5px 0 -1px var(--text); }
+
+  .lsd-clean { margin: 2px 12px 4px; color: var(--text-muted); }
+  .lsd-next { padding: 14px 12px 10px; }
+  .lsd-next p { margin: 0 0 10px; color: var(--text-muted); }
+  .lsd-next p b { color: var(--text); font-weight: 700; }
+  .lsd .lsd-next button { width: 100%; height: 32px; padding: 0 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: calc(var(--radius) * .35); }
+  .lsd .lsd-next button[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); font-weight: 400; }
+  .lsd-log { flex: 1; }
+  .lsd-log ol { height: 100%; overflow: hidden; margin: 0; padding: 2px 12px 0; list-style: none; }
+  .lsd-log li { display: flex; gap: 10px; margin-bottom: 7px; }
+  .lsd-log li code { font: inherit; color: var(--warn); }
+
+  .lsd-diff { display: flex; flex-direction: column; padding: 0 0 2px; }
+  .lsd-tabs { flex: none; display: flex; gap: 4px; margin: -11px 0 2px 10px; }
+  .lsd .lsd-tabs button { height: 22px; line-height: 20px; padding: 0 8px; background: var(--bg); color: var(--text-muted); white-space: nowrap; }
+  .lsd-tabs button::after { content: ""; display: block; height: 2px; margin-top: 0; background: transparent; }
+  .lsd-tabs button[aria-pressed=true] { color: var(--accent); font-weight: 700; } .lsd-tabs button[aria-pressed=true]::after { background: var(--accent); }
+  .lsd-tabs button b { display: inline-block; min-width: 2ch; font-weight: 700; color: var(--text); }
+  .lsd-tabs button:hover { color: var(--text); }
+  .lsd-tabs > span { margin-left: auto; margin-right: 12px; padding: 0 8px; height: 22px; background: var(--bg); color: var(--text-muted); }
+
+  .lsd-scroll { position: relative; isolation: isolate; flex: 1; min-height: 0; margin: 0 3px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .lsd-rows { position: relative; min-height: 100%; outline: 0; user-select: none; -webkit-user-select: none; cursor: default; }
+  .lsd-h { height: 28px; padding: 6px 12px 0; color: var(--text-muted); white-space: pre; }
+  .lsd-h b { color: var(--info); font-weight: 400; } .lsd-h.is-sel b, .lsd-h.is-sel { color: var(--text); font-weight: 700; }
+  .lsd-l { display: grid; grid-template-columns: 78px 24px minmax(0, 1fr); height: 20px; white-space: pre; tab-size: 2; color: var(--text-muted); }
+  .lsd-l > :first-child { display: grid; grid-template-columns: 1fr 1fr; text-align: right; color: var(--text-muted); touch-action: none; cursor: ns-resize; }
+  .lsd-l > :nth-child(2) { text-align: center; font-weight: 700; }
+  .lsd-l.is-add, .lsd-l.is-del { color: var(--text); }
+  .lsd-l.is-add > :nth-child(2) { color: var(--good); } .lsd-l.is-del > :nth-child(2) { color: var(--bad); }
+  .lsd-l.is-add > :last-child { background: color-mix(in srgb, var(--good) 12%, transparent); } .lsd-l.is-del > :last-child { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+  .lsd-l mark { color: inherit; font-weight: 700; background: none; box-shadow: inset 0 -2px 0 currentColor; }
+  .lsd-l.is-sel, .lsd-l.is-sel > * { color: var(--text) !important; }
+  .lsd-l.is-sel > :last-child { background: none; }
+  .lsd-l.is-sel.is-add, .lsd-l.is-sel.is-del { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .lsd-band { position: absolute; z-index: -1; left: 0; right: 0; top: 0; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); border-left: 5px solid var(--accent); transition: transform 90ms var(--ease-out), height 90ms var(--ease-out); }
+  .lsd-band.is-sticky { border-left-style: double; border-left-width: 7px; }
+  .lsd:not(.in-diff) .lsd-band { border-left-color: var(--text-muted); background: var(--surface-2); }
+  .lsd .lsd-act { position: absolute; z-index: 2; right: 8px; top: 0; height: 24px; line-height: 24px; padding: 0 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: calc(var(--radius) * .35); white-space: nowrap; transition: transform 90ms var(--ease-out); }
+  .lsd .lsd-act:active { filter: brightness(.9); }
+  .lsd-ghost { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
+  .lsd-ghost .lsd-l { background: color-mix(in srgb, var(--accent) 30%, var(--bg)); color: var(--text); }
+
+  .lsd-calm { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; }
+  .lsd-calm p { margin: 0 0 10px; } .lsd-calm p b { font-weight: 700; }
+  .lsd-calm p span { display: block; color: var(--text-muted); }
+  .lsd .lsd-calm button { height: 32px; padding: 0 12px; background: var(--surface-2); border-radius: calc(var(--radius) * .35); }
+  .lsd-calm kbd, .lsd-keys kbd { font: inherit; font-weight: 700; color: var(--accent); }
+
+  .lsd-foot { grid-column: 1 / -1; }
+  .lsd-say { height: 26px; line-height: 26px; padding: 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lsd-say.is-warn { color: var(--warn); } .lsd-say code { font: inherit; color: var(--warn); }
+  .lsd-form { display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 12px; margin: 0; }
+  .lsd-form label { white-space: nowrap; color: var(--accent); font-weight: 700; }
+  .lsd-form input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--text-muted); border-radius: calc(var(--radius) * .35); background: var(--surface); color: var(--text); font: inherit; caret-color: var(--accent); }
+  .lsd-form input::placeholder { color: var(--text-muted); opacity: 1; }
+  .lsd-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  .lsd .lsd-form button { height: 32px; padding: 0 10px; background: var(--surface-2); border-radius: calc(var(--radius) * .35); }
+  .lsd .lsd-form button[type=submit] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .lsd-keys { display: flex; gap: 2px; height: 32px; padding: 0 4px; }
+  .lsd .lsd-keys button { height: 30px; padding: 0 8px; border-radius: calc(var(--radius) * .35); white-space: nowrap; color: var(--text-muted); }
+  .lsd-keys button:hover { background: var(--surface-2); color: var(--text); }
+  .lsd-keys button[aria-pressed=true] { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 700px) { .lsd { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); } .lsd-log { display: none; } .lsd-keys { overflow-x: auto; } }
+  @media (prefers-reduced-motion: reduce) { .lsd * { transition: none !important; } }
+</style>
+
+<main class="lsd in-diff" id="lsd">
+  <div class="lsd-left">
+    <nav class="lsd-box" id="lsd-filebox" aria-label="Changed files"><h2>Files</h2><div id="lsd-files"></div><p class="lsd-clean" id="lsd-clean" hidden>No changes</p></nav>
+    <section class="lsd-box lsd-next"><h2>Next commit</h2><p id="lsd-sum"></p><button type="button" id="lsd-commit"></button></section>
+    <section class="lsd-box lsd-log"><h2>kelp-scheduler, main</h2><ol id="lsd-log"></ol></section>
+  </div>
+  <section class="lsd-box lsd-diff" id="lsd-diffbox" aria-label="Changes">
+    <div class="lsd-tabs"><button type="button" id="lsd-u" tabindex="-1"></button><button type="button" id="lsd-s" tabindex="-1"></button><span id="lsd-title"></span></div>
+    <div class="lsd-scroll" id="lsd-scroll" tabindex="-1">
+      <div class="lsd-rows" id="lsd-rows" role="listbox" tabindex="0" aria-multiselectable="true"></div>
+      <div class="lsd-band" id="lsd-band" aria-hidden="true"></div>
+      <button type="button" class="lsd-act" id="lsd-act" tabindex="-1"></button>
+      <div class="lsd-calm" id="lsd-calm" hidden></div>
+    </div>
+  </section>
+  <footer class="lsd-foot">
+    <div id="lsd-bar"><div class="lsd-say" id="lsd-say"></div><div class="lsd-keys" id="lsd-keys" role="toolbar" aria-label="Commands"></div></div>
+    <form class="lsd-form" id="lsd-form" hidden autocomplete="off"><label for="lsd-msg" id="lsd-lab"></label><input id="lsd-msg" type="text" maxlength="72" placeholder="what changes, in a few words" spellcheck="false"><button type="submit">Enter commit</button><button type="button" id="lsd-nope">Esc back</button></form>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lsd-' + id);
+  const root = document.getElementById('lsd'), scroller = $('scroll'), box = $('rows'), band = $('band'), act = $('act');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const plural = (n, w = 'line') => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  /* The working tree at the end of a messy afternoon: a real fix, a rename, and two debug lines that must not ship.
+     First column: ' ' unchanged, '-' only in HEAD, '+' only in the working tree. */
+  const WORK = {
+'src/slots.ts': ` import { minutesBetween, parseTime } from './time';
+ import type { Shift, Slot } from './types';
+ 
+-const SLOT_DUR = 30;
++const SLOT_MINUTES = 30;
+ const SURFACE_BREAK = 60;
+ 
+ /** A diver can only be under water once. */
+ export function sameDiver(a: Slot, b: Slot): boolean {
+   return a.diver === b.diver;
+ }
+ 
+ export function length(slot: Slot): number {
+   return minutesBetween(slot.start, slot.end);
+ }
+ 
+ export function overlaps(a: Slot, b: Slot): boolean {
+   if (!sameDiver(a, b)) return false;
+-  // any shared minute is a clash
+-  return a.start <= b.end && b.start <= a.end;
++  console.log('overlap?', a, b);
++  // 10:00-10:30 and 10:30-11:00 only touch
++  return a.start < b.end && b.start < a.end;
+ }
+ 
+ export function rested(a: Slot, b: Slot): boolean {
+   const [first, second] = a.start < b.start ? [a, b] : [b, a];
+   return second.start - first.end >= SURFACE_BREAK;
+ }
+ 
+ /** Cuts a shift into dives. A short tail is dropped. */
+ export function split(shift: Shift): Slot[] {
+   const slots: Slot[] = [];
+   let at = parseTime(shift.from);
+   const until = parseTime(shift.until);
+-  while (at + SLOT_DUR <= until) {
+-    slots.push(slot(shift, at, at + SLOT_DUR));
+-    at += SLOT_DUR + SURFACE_BREAK;
++  while (at + SLOT_MINUTES <= until) {
++    slots.push(slot(shift, at, at + SLOT_MINUTES));
++    at += SLOT_MINUTES + SURFACE_BREAK;
+   }
+   return slots;
+ }
+ 
+ export function clashes(slots: Slot[]): number[][] {
+   const found: number[][] = [];
+   for (let i = 0; i < slots.length; i++)
+     for (let j = i + 1; j < slots.length; j++)
+       if (overlaps(slots[i], slots[j])) found.push([i, j]);
++  console.log('clashes', found.length);
+   return found;
+ }`,
+'test/slots.test.ts': ` import { expect, test } from 'vitest';
+ import { overlaps, split } from '../src/slots';
+ 
+ const dive = (start: number, end: number) => ({ diver: 'ines', start, end });
+ 
+ test('the same half hour is a clash', () => {
+   expect(overlaps(dive(600, 630), dive(615, 645))).toBe(true);
+ });
+ 
++test('back to back is not a clash', () => {
++  expect(overlaps(dive(600, 630), dive(630, 660))).toBe(false);
++});
++
+ test('a short tail is dropped', () => {
+   expect(split({ diver: 'ines', from: '10:00', until: '10:45' })).toHaveLength(1);
+ });`,
+'config/rota.yaml': ` site: north-kelp-bed
+ divers_per_boat: 4
+ max_depth_m: 18
+-log_level: info
++log_level: debug
+ quiet_hours:
+   from: "20:00"
+-  until: "06:00"
++  until: "05:30"
+ tide_source: gauge`,
+  };
+  // Compares two lines word by word. Returns how alike they are and, for each, the words the other does not have.
+  function twin(a, b) {
+    const A = a.match(/[A-Za-z0-9]+|_|\s+|[^\w\s]+/g) ?? [], B = b.match(/[A-Za-z0-9]+|_|\s+|[^\w\s]+/g) ?? [], t = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
+    for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) t[i][j] = A[i] === B[j] ? t[i + 1][j + 1] + A[i].length : Math.max(t[i + 1][j], t[i][j + 1]);
+    const ma = new Set(), mb = new Set();
+    let i = 0, j = 0;
+    while (i < A.length || j < B.length) if (i < A.length && j < B.length && A[i] === B[j]) { i++; j++; } else if (j >= B.length || (i < A.length && t[i + 1][j] >= t[i][j + 1])) ma.add(i++); else mb.add(j++);
+    const parts = (W, m) => W.map((w, k) => [w, m.has(k)]);
+    return { near: t[0][0] / Math.max(a.length, b.length), a: parts(A, ma), b: parts(B, mb) };
+  }
+  function load() {
+    let id = 0;
+    const files = Object.entries(WORK).map(([path, text]) => {
+      const lines = text.split('\n').map((l) => ({ id: ++id, t: l[0], s: l.slice(1), staged: false }));
+      // Which characters changed: compare every removed line with the most similar added line next to it.
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].t !== '-' || lines[i - 1]?.t === '-') continue;
+        let j = i; while (lines[j]?.t === '-') j++; let k = j; while (lines[k]?.t === '+') k++;
+        for (const del of lines.slice(i, j)) {
+          const best = lines.slice(j, k).filter((x) => !x.mark).map((add) => ({ add, ...twin(del.s, add.s) })).sort((x, y) => y.near - x.near)[0];
+          if (best?.near > .5) { del.mark = best.a; best.add.mark = best.b; }
+        }
+      }
+      return { path, lines };
+    });
+    return { files, log: [['7be10c4', 'Drop the short tail of a shift'], ['e2905fa', 'Let a diver swap boats'], ['51c8d03', 'Read tides from the gauge'], ['0ad77e9', 'Rest an hour between dives']] };
+  }
+
+  /* ---- state. The staged flag on each line is the whole index: both views are derived from it every time ---- */
+  let S = load();
+  let ui = { file: 0, side: 'u', mode: 'hunk', cur: 0, anchor: 0, sticky: false };
+  let undo = [], redo = [], draft = '';
+  const file = () => S.files[ui.file];
+  const changed = (f) => f.lines.filter((l) => l.t !== ' ');
+  const pending = (f, side = ui.side) => changed(f).filter((l) => l.staged === (side === 's'));
+
+  /* Unstaged = index to working tree. Staged = HEAD to index. So a staged addition is plain context on the
+     unstaged side, and a staged removal is not there at all, just as git shows it. */
+  function derive(f, side) {
+    const rows = [];
+    let a = 1, b = 1;
+    for (const l of f.lines) {
+      let t = l.t;
+      if (side === 'u') { if (t === '-' && l.staged) continue; if (t === '+' && l.staged) t = ' '; }
+      else { if (t === '+' && !l.staged) continue; if (t === '-' && !l.staged) t = ' '; }
+      rows.push({ l, id: l.id, t, a: t === '+' ? 0 : a++, b: t === '-' ? 0 : b++ });
+    }
+    const hunks = [];
+    rows.forEach((r, i) => {
+      if (r.t === ' ') return;
+      const last = hunks.at(-1);
+      if (last && i - 3 <= last.to + 1) last.to = Math.min(rows.length - 1, i + 3);
+      else hunks.push({ from: Math.max(0, i - 3), to: Math.min(rows.length - 1, i + 3) });
+    });
+    for (const h of hunks) {
+      h.rows = rows.slice(h.from, h.to + 1);
+      const A = h.rows.filter((r) => r.a), B = h.rows.filter((r) => r.b);
+      h.head = `@@ -${A[0]?.a ?? 0},${A.length} +${B[0]?.b ?? 0},${B.length} @@`;
+      h.where = rows.slice(0, rows.findIndex((r, i) => i >= h.from && r.t !== ' ') + 1).reverse().map((r) => /(?:function|test)\W+([\w ]+)|^(\w+):$/.exec(r.l.s)).find(Boolean)?.slice(1).find(Boolean) ?? '';
+      h.ids = h.rows.filter((r) => r.t !== ' ').map((r) => r.id);
+    }
+    return hunks;
+  }
+
+  let hunks = [], flat = [], picked = new Set();
+  const hunkOf = (id) => hunks.findIndex((h) => h.rows.some((r) => r.id === id));
+  function pick() {
+    flat = hunks.flatMap((h) => h.rows);
+    if (!flat.length) { picked = new Set(); return; }
+    if (!flat.some((r) => r.id === ui.cur)) ui.cur = hunks[0].ids[0];
+    if (ui.mode === 'hunk') { const h = hunks[hunkOf(ui.cur)]; ui.cur = h.ids[0]; ui.anchor = 0; ui.sticky = false; picked = new Set(h.ids); return; }
+    let i = flat.findIndex((r) => r.id === ui.cur), j = ui.anchor ? flat.findIndex((r) => r.id === ui.anchor) : i;
+    if (j < 0) { j = i; ui.anchor = 0; ui.sticky = false; }
+    if (i > j) [i, j] = [j, i];
+    picked = new Set(flat.slice(i, j + 1).filter((r) => r.t !== ' ').map((r) => r.id));
+  }
+
+  /* ---- drawing ---- */
+  const still = () => hf.reducedMotion;
+  const code = (l) => l.mark ? l.mark.map(([w, on]) => on ? `<mark>${esc(w)}</mark>` : esc(w)).join('') : esc(l.s);
+  function draw({ moved = null, dir = 1, jump = false } = {}) {
+    const before = new Map();
+    if (!jump && !still()) for (const el of box.children) before.set(el.id, el);
+    const tops = new Map([...before].map(([id, el]) => [id, el.offsetTop]));
+    hunks = derive(file(), ui.side); pick();
+    const on = new Set();
+    if (ui.mode === 'line' && flat.length) { let i = flat.findIndex((r) => r.id === ui.cur), j = ui.anchor ? flat.findIndex((r) => r.id === ui.anchor) : i; if (i > j) [i, j] = [j, i]; flat.slice(i, j + 1).forEach((r) => on.add(r.id)); }
+    const hi = hunkOf(ui.cur);
+    if (ui.mode === 'hunk' && hunks[hi]) hunks[hi].rows.forEach((r) => on.add(r.id));
+
+    box.innerHTML = hunks.map((h, n) => {
+      const all = ui.mode === 'hunk' && n === hi;
+      return `<div class="lsd-h${all ? ' is-sel' : ''}" id="lsd-h${h.ids[0]}" data-h="${n}" role="option" aria-selected="${all}" aria-label="Hunk ${n + 1} of ${hunks.length}${h.where ? ', ' + esc(h.where) : ''}, ${plural(h.ids.length, 'changed line')}"><b>${h.head}</b> ${esc(h.where)}</div>` +
+        h.rows.map((r) => `<div class="lsd-l${r.t === '+' ? ' is-add' : r.t === '-' ? ' is-del' : ''}${on.has(r.id) ? ' is-sel' : ''}" id="lsd-l${r.id}" data-id="${r.id}" role="option" aria-selected="${on.has(r.id)}" aria-label="${r.t === '+' ? 'added' : r.t === '-' ? 'removed' : 'unchanged'}: ${esc(r.l.s.trim()) || 'blank'}"><span aria-hidden="true"><span>${r.a || ''}</span><span>${r.b || ''}</span></span><span aria-hidden="true">${r.t}</span><span aria-hidden="true">${r.t === ' ' ? esc(r.l.s) : code(r.l)}</span></div>`).join('');
+    }).join('');
+
+    // Lines that left slide towards the side they went to; the rest close the gap.
+    if (before.size) {
+      const now = new Set([...box.children].map((el) => el.id));
+      if (moved) for (const [id, el] of before) if (!now.has(id) && moved.has(+el.dataset.id)) {
+        const g = document.createElement('div'); g.className = 'lsd-ghost'; g.style.top = tops.get(id) + 'px'; el.removeAttribute('id'); g.append(el); g.setAttribute('aria-hidden', 'true'); scroller.append(g);
+        g.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${dir * 90}px)`, opacity: 0 }], { duration: 170, easing: 'cubic-bezier(.4,0,.8,.4)' }).onfinish = () => g.remove();
+      }
+      for (const el of box.children) {
+        const was = tops.get(el.id), d = was === undefined ? 0 : was - el.offsetTop;
+        if (d) el.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 130, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        if (moved?.has(+el.dataset.id)) el.animate([{ backgroundColor: getComputedStyle(root).getPropertyValue('--accent') + '66' }, { backgroundColor: 'transparent' }], { duration: 260 });
+      }
+    }
+
+    // The band is the cursor: one block that slides and stretches over whatever will move next.
+    const none = !flat.length, sel = [...box.querySelectorAll('.is-sel')];
+    band.hidden = none; act.hidden = none || !picked.size;
+    if (!none) {
+      const top = sel[0].offsetTop, h = sel.at(-1).offsetTop + sel.at(-1).offsetHeight - top;
+      band.style.transform = `translateY(${top}px)`; band.style.height = h + 'px';
+      band.classList.toggle('is-sticky', ui.sticky);
+      const verb = ui.side === 'u' ? 'Stage' : 'Unstage';
+      act.innerHTML = `${verb} ${ui.mode === 'hunk' ? 'hunk' : picked.size === 1 ? 'line' : picked.size + ' lines'}`;
+      act.setAttribute('aria-label', `${verb} ${plural(picked.size)}`);
+      act.style.transform = `translateY(${top + (ui.mode === 'hunk' ? 3 : -2)}px)`;
+      const head = ui.mode === 'hunk', curEl = head ? sel[0] : $('l' + ui.cur);
+      box.setAttribute('aria-activedescendant', curEl.id);
+      const pad = 44, y0 = head ? top : curEl.offsetTop, y1 = head ? Math.min(top + h, top + scroller.clientHeight - pad) : y0 + 20;
+      if (y0 < scroller.scrollTop + (head ? 0 : pad)) scroller.scrollTop = y0 - (head ? 6 : pad); else if (y1 > scroller.scrollTop + scroller.clientHeight - (head ? 6 : pad)) scroller.scrollTop = y1 - scroller.clientHeight + (head ? 6 : pad);
+    } else box.removeAttribute('aria-activedescendant');
+    box.setAttribute('aria-label', `${ui.side === 'u' ? 'Unstaged' : 'Staged'} changes in ${file().path}`);
+
+    // calm endings
+    $('calm').hidden = !none;
+    if (none) {
+      const other = nextFile(), total = count('s'), left = count('u'), btn = (k, d, t) => `<button type="button" data-do="${d}"><kbd>${k}</kbd> ${t}</button>`;
+      $('calm').innerHTML = !total && !left ? `<p><b>Working tree clean</b><span>Everything is committed.</span></p>`
+        : ui.side === 's' ? `<p><b>Nothing staged in this file</b><span>${esc(file().path)}</span></p>${btn('Tab', 'flip', 'back to unstaged')}`
+        : `<p><b>Nothing left to stage${left ? ' here' : ''}</b><span>${left ? `${pending(file(), 's').length} of ${changed(file()).length} lines staged` : `${plural(total)} ready for the next commit`}</span></p>` + (other >= 0 ? btn('Right', 'next', `next file, ${esc(S.files[other].path)}`) : btn('C', 'commit', `commit ${plural(total)}`)) + btn('Tab', 'flip', 'look at the staged side');
+    }
+
+    /* left column: one cell for every changed line in the repository */
+    if ($('files').children.length !== S.files.length) $('files').innerHTML = S.files.map(() => '<button type="button" class="lsd-file"><span><b></b><em></em></span><span class="lsd-cells" aria-hidden="true"></span></button>').join('');
+    S.files.forEach((f, i) => {
+      const el = $('files').children[i], all = changed(f), inn = all.filter((l) => l.staged).length;
+      el.dataset.i = i; el.setAttribute('aria-current', i === ui.file); el.tabIndex = i === ui.file ? 0 : -1; el.hidden = !all.length;
+      el.querySelector('b').textContent = f.path; el.querySelector('em').textContent = `${inn}/${all.length}`;
+      el.setAttribute('aria-label', `${f.path}, ${inn} of ${plural(all.length)} staged`);
+      const cells = el.lastChild;
+      if (cells.children.length !== all.length) cells.innerHTML = all.map((l) => `<i class="${l.t === '-' ? 'is-minus' : ''}"></i>`).join('');
+      all.forEach((l, k) => { const c = cells.children[k], was = c.classList.contains('is-in'); c.classList.toggle('is-in', l.staged); c.classList.toggle('is-minus', l.t === '-'); c.classList.toggle('is-sel', i === ui.file && picked.has(l.id)); if (was !== l.staged && moved && !still()) c.animate([{ transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+    });
+    const st = S.files.flatMap((f) => pending(f, 's')), plus = st.filter((l) => l.t === '+').length;
+    $('sum').innerHTML = st.length ? `<b>+${plus} \u2212${st.length - plus}</b> in ${plural(S.files.filter((f) => pending(f, 's').length).length, 'file')}` : 'Empty so far';
+    $('commit').textContent = `Commit ${st.length ? plural(st.length) : ''}`; $('commit').setAttribute('aria-disabled', !st.length);
+    $('log').innerHTML = S.log.map(([h, m]) => `<li><code>${h}</code><span>${esc(m)}</span></li>`).join('');
+    $('u').innerHTML = `Unstaged changes <b>${pending(file(), 'u').length}</b>`; $('s').innerHTML = `Staged changes <b>${pending(file(), 's').length}</b>`;
+    $('u').setAttribute('aria-pressed', ui.side === 'u'); $('s').setAttribute('aria-pressed', ui.side === 's');
+    $('title').textContent = changed(file()).length ? file().path : ''; $('clean').hidden = S.files.some((f) => changed(f).length);
+    keys();
+  }
+  const count = (side) => S.files.reduce((n, f) => n + pending(f, side).length, 0);
+  const nextFile = () => { for (let k = 1; k < S.files.length; k++) { const i = (ui.file + k) % S.files.length; if (pending(S.files[i], 'u').length) return i; } return -1; };
+
+  const inFiles = () => $('files').contains(document.activeElement);
+  function keys() {
+    const go = ui.side === 'u' ? 'stage' : 'unstage', what = ui.mode === 'hunk' ? 'hunk' : picked.size > 1 ? `${picked.size} lines` : 'line';
+    const list = inFiles() ? [['Space', 'space', pending(file(), 'u').length ? 'stage whole file' : 'unstage whole file'], ['Enter', 'enter', 'open diff'], ['C', 'commit', 'commit'], ['Z', 'undo', 'undo']]
+      : [['Space', 'space', `${go} ${what}`], ['A', 'mode', ui.mode === 'hunk' ? 'single lines' : 'whole hunks'], ['V', 'range', ui.sticky ? 'end range' : 'range', ui.sticky], ['Tab', 'flip', ui.side === 'u' ? 'staged side' : 'unstaged side'], ['C', 'commit', 'commit'], ['Z', 'undo', 'undo'], ['Esc', 'back', ui.sticky ? 'drop range' : ui.mode === 'line' ? 'whole hunks' : 'files']];
+    const html = list.map(([k, d, t, on]) => `<button type="button" tabindex="-1" data-do="${d}"${on === undefined ? '' : ` aria-pressed="${on}"`}><kbd>${k}</kbd> ${t}</button>`).join('');
+    if ($('keys').dataset.html !== html) { $('keys').innerHTML = html; $('keys').dataset.html = html; }
+  }
+  let sayTimer;
+  function say(text, warn = false, html = '') { $('say').innerHTML = html || esc(text); $('say').classList.toggle('is-warn', warn); if (!hf.preview) hf.announce(text); clearTimeout(sayTimer); if (warn) sayTimer = setTimeout(() => { $('say').textContent = ''; $('say').classList.remove('is-warn'); }, 4000); }
+
+  /* ---- actions ---- */
+  const snap = (what) => ({ what, S: structuredClone(S), ui: { ...ui }, draft });
+  const remember = (what) => { undo.push(snap(what)); redo = []; if (undo.length > 200) undo.shift(); };
+  function transfer(ids, to, f = file()) {
+    const set = new Set(ids);
+    remember(`${to ? 'staging' : 'unstaging'} ${plural(set.size)}`);
+    f.lines.forEach((l) => { if (set.has(l.id)) l.staged = to; });
+    return set;
+  }
+  function space() {
+    if (inFiles()) {
+      const f = file(), to = pending(f, 'u').length > 0, ids = pending(f, to ? 'u' : 's').map((l) => l.id);
+      if (!ids.length) return;
+      const moved = transfer(ids, to); ui.side = 'u'; ui.mode = 'hunk'; draw({ moved, dir: to ? 1 : -1 });
+      return say(`${to ? 'Staged' : 'Unstaged'} all ${plural(ids.length)} of ${f.path}.`);
+    }
+    if (!flat.length) return say(ui.side === 'u' ? 'Nothing left to stage in this file.' : 'Nothing staged in this file.', true);
+    if (!picked.size) return say('That line did not change, so there is nothing to move.', true);
+    const to = ui.side === 'u', order = file().lines, end = Math.max(...order.map((l, i) => picked.has(l.id) ? i : -1));
+    const moved = transfer(picked, to), rest = pending(file()), n = moved.size;
+    ui.cur = (rest.find((l) => order.indexOf(l) > end) ?? rest.at(-1))?.id ?? 0; ui.anchor = 0; ui.sticky = false;
+    draw({ moved, dir: to ? 1 : -1 });
+    say(`${to ? 'Staged' : 'Unstaged'} ${plural(n)}. ${rest.length ? `${rest.length} ${to ? 'left' : 'still staged'} in this file.` : to ? 'Nothing left in this file.' : 'Nothing staged in this file now.'}`);
+  }
+  function step(d, extend = false) {
+    if (!flat.length) { if (d > 0) next(); return; }
+    if (extend) {
+      if (ui.mode === 'hunk') { ui.mode = 'line'; ui.sticky = false; ui.anchor = ui.cur; if (d < 0) { const h = hunks[hunkOf(ui.cur)]; ui.anchor = ui.cur = h.ids.at(-1); } }
+      else if (!ui.anchor) ui.anchor = ui.cur;
+    } else if (ui.mode === 'line' && !ui.sticky) ui.anchor = 0;
+    if (ui.mode === 'hunk') return hop(d);
+    const i = flat.findIndex((r) => r.id === ui.cur); ui.cur = flat[Math.max(0, Math.min(flat.length - 1, i + d))].id;
+    draw({ jump: true });
+  }
+  function hop(d) {
+    if (!flat.length) return d > 0 ? next() : undefined;
+    const h = hunkOf(ui.cur), to = Math.max(0, Math.min(hunks.length - 1, h + d));
+    if (!ui.sticky) ui.anchor = 0;
+    if (to === h && d < 0) scroller.scrollTop = 0;
+    ui.cur = hunks[to].ids[0]; draw({ jump: true });
+  }
+  function next() { const i = nextFile(); if (i >= 0) openFile(i); }
+  function mode() { ui.mode = ui.mode === 'hunk' ? 'line' : 'hunk'; ui.anchor = 0; ui.sticky = false; draw({ jump: true }); say(ui.mode === 'line' ? 'Selecting single lines.' : 'Selecting whole hunks.'); }
+  function range() {
+    if (!flat.length) return;
+    if (ui.sticky) { ui.sticky = false; ui.anchor = 0; say('Range ended.'); }
+    else { ui.mode = 'line'; ui.anchor = ui.anchor || ui.cur; ui.sticky = true; say('Range started. Move to grow it.'); }
+    draw({ jump: true });
+  }
+  function flip(side = ui.side === 'u' ? 's' : 'u') { if (side === ui.side) return; ui.side = side; ui.anchor = 0; ui.sticky = false; ui.cur = 0; scroller.scrollTop = 0; draw({ jump: true }); say(`${side === 'u' ? 'Unstaged' : 'Staged'} changes, ${plural(pending(file()).length)}.`); }
+  function openFile(i) { ui = { ...ui, file: i, cur: 0, anchor: 0, sticky: false, side: 'u', mode: 'hunk' }; scroller.scrollTop = 0; draw({ jump: true }); }
+  function leave() {
+    if (ui.sticky || ui.anchor) { ui.sticky = false; ui.anchor = 0; draw({ jump: true }); }
+    else if (ui.mode === 'line') mode();
+    else { $('files').children[ui.file]?.focus(); }
+  }
+  function travel(from, to, word) {
+    if (!from.length) return say(`Nothing to ${word}.`, true);
+    const was = S, h = from.pop(); to.push(snap(h.what));
+    ({ S, ui, draft } = { S: h.S, ui: { ...h.ui }, draft: h.draft });
+    const old = new Map(was.files.flatMap((f) => f.lines.map((l) => [l.id, l.staged])));
+    const moved = new Set(S.files.flatMap((f) => f.lines.filter((l) => old.get(l.id) !== l.staged).map((l) => l.id)));
+    draw({ moved, dir: -1 });
+    say(`${word === 'undo' ? 'Took back' : 'Did again'}: ${h.what}.`);
+  }
+
+  function ask() {
+    const n = count('s');
+    if (!n) return say('Nothing is staged yet, so there is nothing to commit.', true);
+    $('bar').hidden = true; $('form').hidden = false; $('lab').textContent = `Commit ${plural(n)}`; $('msg').value = draft; $('msg').focus();
+  }
+  function answer(ok) {
+    const text = $('msg').value.trim();
+    if (ok && !text) { $('msg').placeholder = 'a commit needs a message'; hf.announce('A commit needs a message.'); return; }
+    draft = text; $('form').hidden = true; $('bar').hidden = false;
+    if (!ok) { box.focus({ preventScroll: true }); draw({ jump: true }); return; }
+    const n = count('s'), hash = (Math.imul(undo.length + 77, 2654435761) >>> 4).toString(16).padStart(7, 'a').slice(0, 7);
+    remember('the commit'); draft = '';
+    for (const f of S.files) f.lines = f.lines.filter((l) => !(l.t === '-' && l.staged)).map((l) => (l.staged ? { ...l, t: ' ', staged: false } : l));
+    S.log.unshift([hash, text]);
+    if (!changed(file()).length) { const i = S.files.findIndex((f) => changed(f).length); if (i >= 0) ui.file = i; }
+    ui = { ...ui, side: 'u', mode: 'hunk', cur: 0, anchor: 0, sticky: false };
+    draw({ jump: true }); box.focus({ preventScroll: true });
+    const left = count('u');
+    say(`Committed ${plural(n)}: ${text}. ${left ? plural(left) + ' still here' : 'Nothing left over'}.`, false, `<code>${hash}</code> ${esc(text)}. ${left ? `${plural(left)} still here, not committed` : 'Nothing left over'}.`);
+    const li = $('log').firstChild; if (!still()) li.animate([{ transform: 'translateY(-24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  const DO = { space, mode, range, flip: () => flip(), commit: ask, undo: () => travel(undo, redo, 'undo'), back: leave, next, enter: () => box.focus() };
+
+  /* ---- keyboard ---- */
+  addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    const el = document.activeElement, k = e.key;
+    if (el === $('msg')) { if (k === 'Escape') { e.preventDefault(); answer(false); } return; }
+    if (k.toLowerCase() === 'z' && (e.metaKey || e.ctrlKey) && !e.altKey) { e.preventDefault(); return e.shiftKey ? travel(redo, undo, 'redo') : DO.undo(); }
+    if (e.metaKey || e.ctrlKey || e.altKey || !$('form').hidden) return;
+    const files = inFiles(), diff = el === box || el === document.body || el === scroller;
+    if (!files && !diff && (k === 'Enter' || k === ' ' || k === 'Tab')) return; // an ordinary button
+    if (k === 'Tab') { if (el !== box || e.shiftKey) return; flip(); }
+    else if (/^[1-9]$/.test(k)) { const list = [...$('files').children].filter((b) => !b.hidden); if (list[k - 1]) { openFile(+list[k - 1].dataset.i); if (files) list[k - 1].focus(); } }
+    else if (k === ' ') { if (!e.repeat) space(); }
+    else if (k === 'z') DO.undo(); else if (k === 'Z') travel(redo, undo, 'redo');
+    else if (k === 'c' || k === 'C') ask();
+    else if (files) {
+      if (k === 'ArrowDown' || k === 'ArrowUp') { const list = [...$('files').children].filter((b) => !b.hidden), i = list.indexOf(el) + (k === 'ArrowDown' ? 1 : -1); if (list[i]) { openFile(+list[i].dataset.i); list[i].focus(); } }
+      else if (k === 'Enter' || k === 'ArrowRight') box.focus();
+      else return;
+    }
+    else if (k === 'ArrowDown' || k === 'ArrowUp') step(k === 'ArrowDown' ? 1 : -1, e.shiftKey);
+    else if (k === 'ArrowRight' || k === 'ArrowLeft') hop(k === 'ArrowRight' ? 1 : -1);
+    else if (k === 'a' || k === 'A') mode(); else if (k === 'v' || k === 'V') range();
+    else if (k === 'Home' || k === 'End') { if (!flat.length) return; ui.cur = k === 'Home' ? flat[0].id : flat.at(-1).id; if (!ui.sticky) ui.anchor = 0; draw({ jump: true }); }
+    else if (k === 'Escape') leave();
+    else return;
+    e.preventDefault();
+  });
+  const panes = () => { const f = inFiles(); root.classList.toggle('in-diff', !f); $('filebox').classList.toggle('is-active', f); $('diffbox').classList.toggle('is-active', !f && (hf.preview || document.activeElement === box)); keys(); };
+  document.addEventListener('focusin', panes); document.addEventListener('focusout', () => setTimeout(panes, 0));
+
+  /* ---- pointer: press a line to take it, pull to take more ---- */
+  let drag = null;
+  const idAt = (y) => { const r = box.getBoundingClientRect(), at = y - r.top; let best = null; for (const el of box.children) { if (!el.dataset.id) continue; best ??= el; if (el.offsetTop <= at) best = el; } return +best?.dataset.id; };
+  function choose(id, shift) {
+    if (shift && ui.mode === 'line') ui.anchor = ui.anchor || ui.cur; else if (!ui.sticky || ui.mode === 'hunk') { ui.anchor = 0; ui.sticky = false; }
+    ui.mode = 'line'; ui.cur = id; draw({ jump: true });
+  }
+  box.addEventListener('pointerdown', (e) => {
+    const row = e.target.closest('.lsd-l'); if (e.button || !row) return;
+    if (e.pointerType !== 'mouse' && !row.firstChild.contains(e.target)) return; // a finger on the code scrolls; on the numbers it selects
+    box.setPointerCapture(e.pointerId); choose(+row.dataset.id, e.shiftKey);
+    drag = { id: e.pointerId, from: +row.dataset.id, y: e.clientY }; clearInterval(edge); edge = pullOn();
+  });
+  box.addEventListener('pointermove', (e) => { if (drag?.id === e.pointerId) { drag.y = e.clientY; pull(); } });
+  function pull() {
+    const id = idAt(drag.y); if (!id || id === ui.cur) return;
+    if (!ui.anchor) ui.anchor = drag.from; ui.cur = id; draw({ jump: true });
+  }
+  let edge = 0;
+  const pullOn = () => setInterval(() => { // pulling past the edge keeps going
+    const r = scroller.getBoundingClientRect(), d = drag.y < r.top + 16 ? -20 : drag.y > r.bottom - 16 ? 20 : 0;
+    if (d) { scroller.scrollTop += d; pull(); }
+  }, 60);
+  for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, (e) => { if (drag?.id !== e.pointerId) return; clearInterval(edge); if (ui.anchor === ui.cur && !ui.sticky) ui.anchor = 0; drag = null; lifted = e.timeStamp; });
+  let lifted = 0;
+  box.addEventListener('click', (e) => {
+    const head = e.target.closest('.lsd-h'), row = e.target.closest('.lsd-l');
+    if (head) { ui.mode = 'hunk'; ui.cur = hunks[head.dataset.h].ids[0]; draw({ jump: true }); }
+    else if (row && e.timeStamp - lifted > 60) choose(+row.dataset.id, e.shiftKey);
+  });
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.lsd-act, .lsd-tabs button, .lsd-keys button, .lsd-calm button')) e.preventDefault(); });
+  act.addEventListener('click', () => { box.focus({ preventScroll: true }); space(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; if (['flip', 'next'].includes(b.dataset.do)) box.focus({ preventScroll: true }); DO[b.dataset.do](); });
+  $('u').addEventListener('click', () => { box.focus({ preventScroll: true }); flip('u'); }); $('s').addEventListener('click', () => { box.focus({ preventScroll: true }); flip('s'); });
+  $('files').addEventListener('click', (e) => { const b = e.target.closest('.lsd-file'); if (b) { openFile(+b.dataset.i); box.focus({ preventScroll: true }); } });
+  $('commit').addEventListener('click', ask);
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); answer(true); });
+  $('nope').addEventListener('click', () => answer(false));
+
+  draw({ jump: true });
+  if (!hf.preview) box.focus({ preventScroll: true });
+  panes();
+
+  /* Gallery card: skip the rename, take the fix apart line by line, look at the staged side, take it all back. */
+  if (hf.preview) {
+    const reset = () => { S = load(); undo = []; redo = []; ui = { file: 0, side: 'u', mode: 'hunk', cur: 0, anchor: 0, sticky: false }; scroller.scrollTop = 0; space(); };
+    reset();
+    if (!hf.reducedMotion) {
+      const script = [[1500, mode], [600, () => step(1)], [350, () => step(1, true)], [900, () => step(-1, true)], [200, () => step(-1, true)], [900, space], [800, () => step(1)], [500, () => step(1, true)], [900, space], [1400, () => flip()], [2200, () => flip()], [900, mode], [700, () => hop(1)], [800, space], [1600, DO.undo], [700, DO.undo], [700, DO.undo], [1200, reset]];
+      let i = 0, timer;
+      const play = () => { const [wait, fn] = script[i % script.length]; timer = setTimeout(() => { fn(); i++; play(); }, wait); };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); play(); });
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

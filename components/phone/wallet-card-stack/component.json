@@ -1,0 +1,84 @@
+{
+  "id": "wallet-card-stack",
+  "name": "Wallet Card Stack",
+  "origin": "sourced",
+  "summary": "Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front.",
+  "description": "Payment cards and passes overlap like a real card holder, each showing just enough of its top edge to be recognised. Tapping one lifts it to the top while the rest gather in a pile at the bottom edge, and pulling it down loosens the pile again before you let go. Holding and dragging changes the order, and the order has meaning: the payment card at the front is the default, and a small tag travels to whichever card that is.",
+  "formFactors": ["phone"],
+  "category": "commerce",
+  "domains": ["finance", "travel"],
+  "styles": ["native-ios", "skeuomorphic"],
+  "interactions": ["tap", "long-press", "drag", "swipe", "scroll", "keyboard"],
+  "aka": ["Apple Wallet stack", "card tray", "pass stack", "stacked cards", "digital wallet", "card holder UI", "overlapping cards"],
+  "tags": ["payment", "passes", "reorder", "default-card", "spring-motion", "shared-element", "spatial-memory", "undo"],
+  "sources": [
+    {
+      "title": "Change or remove the payment cards that you use with Apple Pay",
+      "url": "https://support.apple.com/en-gb/118219",
+      "product": "Apple Wallet and Apple Pay",
+      "publisher": "Apple Support",
+      "howUsed": "Gives the gesture for setting the default payment card: open Wallet, touch and hold the card, then drag it in front of the others.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Set up cards and passes in Wallet on iPhone",
+      "url": "https://support.apple.com/guide/iphone/set-up-cards-and-passes-iph9b7f53382/ios",
+      "product": "Apple Wallet",
+      "publisher": "Apple",
+      "howUsed": "Describes keeping payment cards, transit cards, passes and keys in one place and rearranging the stack by touching, holding and dragging, with the front of the stack marking the default.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Card Tray Demo",
+      "url": "https://github.com/adib/Card-Tray-Demo",
+      "product": "Card Tray Demo (open source study of Wallet)",
+      "publisher": "Sasmito Adibowo",
+      "howUsed": "An independent Swift recreation of Wallet's card storage with physics-style drag reordering, a back-of-card view and card number validation. Its notes admit a brief layering glitch on drop and poor accessibility.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Wallet.swift",
+      "url": "https://gist.github.com/jordansinger/871802255aba8d5eba269591ab4b9405",
+      "product": "Wallet interaction sketch",
+      "publisher": "Jordan Singer",
+      "howUsed": "A compact SwiftUI sketch of the tap behaviour: a sprung move of the tapped card to the top while the others shift down by a card's height and close up.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Payment near a reader is a simulated state, and all cards are fictional. Adds a visible default tag, move buttons and a Make default button for people who do not drag, and undo after a reorder or removal. A card taken from the middle of the stack slides out from behind its neighbour and back in, so its layer never jumps.",
+  "whenToUse": [
+    "A small set of visually distinct items, roughly 3 to 10, used one at a time",
+    "When order carries meaning, such as a default or priority",
+    "Moments where recognising a colour is faster than reading a list"
+  ],
+  "whenNotToUse": [
+    "Large collections: use a searchable list or grid",
+    "Items that look alike, because only their edges are visible",
+    "Comparing details across several items at once"
+  ],
+  "a11y": "An ordered list of buttons with full names (Harbour Debit, ending 4417, default, 3 of 3), in the same order as the stack. Arrow keys move between cards, Enter opens, Escape closes, Alt with Up or Down reorders, and every result is announced. The open card also has move, Make default and Remove buttons, so dragging is never needed. While a card is out the others are inert. The undo bar waits while it has focus. Card text is black or white, chosen by contrast in each theme. With reduced motion the stack and the card cross-fade. Known gaps: the undo bar leaves after 6 seconds and comes last in the tab order. The drawn codes have a text label but no real content. The two groups are one list, so their headings are read separately from it.",
+  "controls": [
+    { "input": "Tap a card", "does": "Lift it out and show its details" },
+    { "input": "Tap the pile, tap the open card, or swipe it down", "does": "Return it to the stack" },
+    { "input": "Hold a card, then drag", "does": "Change its place. With a mouse there is no need to hold. The front payment card is the default" },
+    { "input": "Up / Down arrows", "does": "Move between cards" },
+    { "input": "Enter / Escape", "does": "Open / close a card" },
+    { "input": "Alt + Up / Down, or the arrows under an open card", "does": "Move the card in the stack" },
+    { "input": "Pay button", "does": "Simulate holding the phone near a reader. The default does not change" },
+    { "input": "Undo", "does": "Offered for 6 seconds after a move, a removal or marking a ticket as used" }
+  ],
+  "simulates": "Contactless payment is a button that plays the ready, reading and done states.",
+  "portingNotes": "SwiftUI: ZStack with offsets, matchedGeometryEffect and LongPressGesture sequenced before DragGesture. Compose: a custom Layout with animatable offsets and detectDragGesturesAfterLongPress. Animate from live values so a second tap can redirect the motion. Real cards and passes belong in PassKit or Google Wallet, not a custom clone.",
+  "tasks": [
+    "Find the train pass and show its code",
+    "Make the travel credit card the default payment card",
+    "Open a card, then put it back without using a close button",
+    "Pay with a card other than the default, without changing the default"
+  ],
+  "related": ["single-line-card-field", "half-and-half-pizza-builder", "blind-pot"],
+  "created": "2026-12-28"
+}

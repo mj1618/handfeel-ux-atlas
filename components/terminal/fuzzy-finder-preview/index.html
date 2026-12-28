@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy Finder with Live Preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ffp { position: relative; width: 100%; height: 100%; min-height: 320px; overflow: hidden; container-type: inline-size; background: var(--bg); color: var(--text); font: 400 14px/20px var(--font-mono); }
+  .ffp button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
+  .ffp [hidden] { display: none !important; }
+
+  /* the shell underneath */
+  .ffp-shell { position: absolute; inset: 0; padding: 14px 16px 12px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .ffp-shell div { flex: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ffp-shell .p { color: var(--good); } .ffp-shell .o { color: var(--text-muted); } .ffp-shell b { color: var(--accent); font-weight: 600; }
+  .ffp .ffp-again { flex: none; text-align: left; height: 32px; margin: 4px -8px 0; padding: 0 8px; border-radius: calc(var(--radius) * .35); display: flex; align-items: center; }
+  .ffp-again .c { width: 9px; height: 18px; margin: 0 12px 0 8px; background: var(--accent); }
+  .ffp-again .o { color: var(--text-muted); }
+  .ffp-again:hover { background: var(--surface-2); }
+  .ffp .ffp-again:focus-visible { outline-offset: -2px; }
+
+  /* the finder */
+  .ffp-ui { position: absolute; inset: 0; padding: 10px 10px 8px 12px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 46fr) minmax(0, 54fr); gap: 10px; background: var(--bg); clip-path: inset(0); transition: clip-path 150ms var(--ease-out), visibility 0s; }
+  .ffp-ui.is-shut { clip-path: inset(100% 0 0 0); visibility: hidden; transition: clip-path 150ms var(--ease-out), visibility 0s 150ms; }
+  .ffp-left { display: flex; flex-direction: column; min-width: 0; }
+
+  .ffp-tray { flex: none; display: flex; flex-wrap: wrap; gap: 4px 6px; max-height: 76px; overflow: hidden; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .ffp .ffp-tray button { max-width: 100%; height: 24px; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--surface-2); border-radius: calc(var(--radius) * .35); color: var(--text); }
+  .ffp .ffp-tray button.is-away { background: none; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
+  .ffp-tray button:hover { text-decoration: line-through; }
+  .ffp-tray span { line-height: 24px; color: var(--text-muted); }
+
+  .ffp-list { flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .ffp-row { flex: none; display: flex; height: 22px; line-height: 22px; white-space: pre; cursor: default; color: var(--text); }
+  .ffp-row i { flex: none; width: 10px; margin-right: 2px; font-style: normal; }
+  .ffp-row .m { width: 22px; margin: 0; text-align: center; color: var(--good); font-weight: 700; }
+  .ffp-row.is-on { background: var(--surface-2); }
+  .ffp-row.is-on i:first-child { background: linear-gradient(var(--accent) 0 0) left / 5px 100% no-repeat; }
+  .ffp-row u { text-decoration: none; color: var(--text-muted); }
+  .ffp-row em { font-style: normal; font-weight: 700; color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+  .ffp-row.is-marked .t { font-weight: 600; }
+
+  .ffp-none { flex: none; padding: 0 0 8px 12px; color: var(--text-muted); }
+  .ffp .ffp-none button { display: block; margin: 6px 0 0 -8px; height: 32px; padding: 0 8px; color: var(--text); background: var(--surface-2); border-radius: calc(var(--radius) * .35); max-width: 100%; overflow: hidden; white-space: pre; text-overflow: ellipsis; }
+  .ffp-none kbd { font: inherit; font-weight: 700; }
+  .ffp-none b { color: var(--accent); font-weight: 600; }
+
+  .ffp-info { flex: none; display: flex; align-items: center; gap: 10px; height: 24px; padding-left: 12px; color: var(--text-muted); white-space: nowrap; }
+  .ffp-info b { font-weight: 600; color: var(--text); }
+  .ffp-info::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .ffp-info .k { color: var(--good); }
+
+  .ffp-prompt { flex: none; display: flex; align-items: center; height: 34px; }
+  .ffp-prompt > b { width: 22px; font-weight: 700; color: var(--accent); }
+  .ffp-field { position: relative; flex: 1; min-width: 0; height: 28px; overflow: hidden; }
+  .ffp-field input, .ffp-ghost { position: absolute; inset: 0; width: 100%; height: 28px; padding: 0; border: 0; border-radius: 0; font: 600 16px/28px var(--font-mono); letter-spacing: 0; white-space: pre; }
+  .ffp-field input { background: none; outline: 0; caret-color: var(--accent); caret-shape: block; }
+  .ffp-field input::placeholder { color: var(--text-muted); font-weight: 400; opacity: 1; }
+  .ffp-ghost { color: transparent; pointer-events: none; }
+  .ffp-ghost s { text-decoration: wavy underline 2px var(--bad); text-underline-offset: 4px; text-decoration-skip-ink: none; }
+  .ffp-ghost q { quotes: none; box-shadow: inset 0 -3px 0 var(--accent-2); }
+  .ffp-ghost .c { display: inline-block; width: 9px; height: 20px; margin-left: 1px; vertical-align: -4px; background: var(--accent); }
+  .ffp-prompt.is-idle > b { color: var(--text-muted); }
+  .ffp .ffp-do { flex: none; height: 28px; margin-left: 6px; padding: 0 8px; color: var(--text-muted); border-radius: calc(var(--radius) * .35); white-space: nowrap; }
+  .ffp-do kbd { font: inherit; font-weight: 700; color: var(--text); }
+  .ffp-do:hover { background: var(--surface-2); color: var(--text); }
+  .ffp .ffp-do.is-main { background: var(--accent); color: var(--on-accent); font-weight: 600; } .ffp-do.is-main kbd { color: inherit; }
+
+  /* preview pane, a rounded box as terminals draw them */
+  .ffp-view { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: calc(var(--radius) * .5); background: var(--surface); }
+  .ffp-view header { flex: none; display: flex; gap: 12px; justify-content: space-between; padding: 7px 12px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; min-height: 34px; }
+  .ffp-view header b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .ffp-view header span { color: var(--text-muted); }
+  .ffp-code { flex: 1; min-height: 0; margin: 0; padding: 6px 0 40px; overflow: auto; font: inherit; font-size: 13px; line-height: 19px; tab-size: 2; scrollbar-width: thin; scrollbar-color: var(--border) transparent; overscroll-behavior: contain; outline-offset: -3px; }
+  .ffp-code div { display: flex; white-space: pre; }
+  .ffp-code div > span:first-child { flex: none; width: 40px; padding-right: 14px; text-align: right; color: var(--text-muted); user-select: none; -webkit-user-select: none; }
+  .ffp-code .k { color: var(--info); } .ffp-code .s { color: var(--good); } .ffp-code .n { color: var(--warn); } .ffp-code .c { color: var(--text-muted); font-style: italic; }
+  .ffp-help { flex: 1; margin: 0; padding: 14px 18px; display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; align-content: start; }
+  .ffp-help dt { font-weight: 700; color: var(--accent); } .ffp-help dd { margin: 0; color: var(--text); }
+  .ffp .ffp-ask { position: absolute; right: 10px; bottom: 8px; height: 26px; padding: 0 8px; background: var(--surface-2); color: var(--text-muted); border-radius: calc(var(--radius) * .35); }
+  .ffp-ask kbd { font: inherit; font-weight: 700; color: var(--text); }
+  .ffp-ask:hover { color: var(--text); }
+
+  @container (max-width: 640px) { .ffp-ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38% minmax(0, 1fr); } .ffp-view { order: -1; } }
+  @media (prefers-reduced-motion: reduce) { .ffp-ui, .ffp-ui.is-shut { transition: none; } }
+</style>
+
+<main class="ffp" id="ffp">
+  <div class="ffp-shell" id="ffp-shell">
+    <div id="ffp-past"></div>
+    <button type="button" class="ffp-again" id="ffp-again"><span class="p">tidepool $</span>&nbsp;edit<span class="c"></span><span class="o">Enter to pick a file</span></button>
+  </div>
+
+  <div class="ffp-ui" id="ffp-ui">
+    <section class="ffp-left" aria-label="Find a file">
+      <div class="ffp-tray" id="ffp-tray" hidden></div>
+      <div class="ffp-list" id="ffp-list" role="listbox" aria-label="Files, best match first" aria-multiselectable="true"></div>
+      <div class="ffp-none" id="ffp-none" hidden>Nothing matches the underlined part.<button type="button" tabindex="-1" id="ffp-back"></button></div>
+      <div class="ffp-info"><span id="ffp-count"></span><span class="k" id="ffp-marks"></span></div>
+      <div class="ffp-prompt" id="ffp-prompt">
+        <b aria-hidden="true">&gt;</b>
+        <div class="ffp-field">
+          <div class="ffp-ghost" id="ffp-ghost" aria-hidden="true"></div>
+          <input id="ffp-q" type="text" role="combobox" aria-expanded="true" aria-controls="ffp-list" aria-autocomplete="list" aria-label="Find a file in tidepool" placeholder="a few letters" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </div>
+        <button type="button" class="ffp-do" tabindex="-1" id="ffp-mark"><kbd>Tab</kbd> mark</button>
+        <button type="button" class="ffp-do is-main" tabindex="-1" id="ffp-open"></button>
+      </div>
+    </section>
+    <section class="ffp-view" aria-label="Preview">
+      <header><b id="ffp-name"></b><span id="ffp-meta"></span></header>
+      <div class="ffp-code" id="ffp-code" tabindex="-1"></div>
+      <dl class="ffp-help" id="ffp-help" hidden>
+        <dt>rpt</dt><dd>letters in order, word starts count most</dd>
+        <dt>berth yaml</dt><dd>both, in any order</dd>
+        <dt>'queue</dt><dd>exactly these letters together</dd>
+        <dt>^docs</dt><dd>path starts with it</dd>
+        <dt>.yaml$</dt><dd>path ends with it</dd>
+        <dt>!staging</dt><dd>leave these out</dd>
+        <dt>.go$ | .rs$</dt><dd>either one</dd>
+        <dt>Dockerfile</dt><dd>a capital makes case count</dd>
+      </dl>
+      <button type="button" class="ffp-ask" tabindex="-1" id="ffp-ask" aria-pressed="false"><kbd>?</kbd> syntax</button>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('ffp-' + id);
+  const input = $('q'), list = $('list'), code = $('code');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---- the repository: a harbour-booking service that does not exist ---- */
+  const SPEC = `
+services/berth-allocator/src|rs|main lib config allocator tide_window retry_policy conflict lease queue metrics error berth_score handover
+services/berth-allocator/tests|rs|retry_policy_test allocator_test conflict_test lease_test tide_window_test
+services/booking-api/src|ts|server router session createBooking cancelBooking holdBerth priceQuote idempotency rateLimit errors healthcheck
+services/booking-api/src/middleware|ts|auth requestId retryAfter cors audit bodyLimit
+services/booking-api/test|ts|createBooking.test cancelBooking.test holdBerth.test priceQuote.test idempotency.test
+services/tide-ingest/ingest|py|__init__ main parser gauges backfill smoothing schema retry publish station_map cli
+services/tide-ingest/tests|py|test_parser test_gauges test_backfill test_smoothing test_publish conftest
+services/notifier/cmd/notifier|go|main flags
+services/notifier/internal|go|dispatch dispatch_test template template_test sms email push quiet_hours quiet_hours_test backoff backoff_test
+services/payments-bridge/src|rs|main lib ledger refund capture receipt webhook currency reconcile error config
+services/payments-bridge/tests|rs|refund_test capture_test webhook_test reconcile_test
+services/mooring-sensor/internal|go|mqtt decode decode_test strain strain_test battery firmware calibrate registry
+services/pilot-roster/src|ts|roster swapShift fatigueRules exportCalendar notifyPilot rosterStore timezone
+services/pilot-roster/test|ts|roster.test swapShift.test fatigueRules.test
+apps/web/src|tsx|App main routes ErrorBoundary
+apps/web/src/components|tsx|BerthCard BerthMap BookingForm BookingSummary Button CalendarStrip ConfirmDialog DraughtField EmptyState HarbourPicker Header LockStatus MooringList Notice PilotBadge PriceBreakdown Receipt Spinner TideChart TidePill Toast VesselForm WindArrow
+apps/web/src/hooks|ts|useBerths useBooking useDebounce useLockStatus useSession useTides useVessel
+apps/web/src/lib|ts|api currency dates geo tideMath units validate
+apps/web/src/pages|tsx|Account Booking Harbour Login NotFound Pilots Receipts Search Vessels
+apps/web/src/styles|css|base berth-map booking print tokens
+apps/web/test|tsx|BerthMap.test BookingForm.test PriceBreakdown.test TideChart.test VesselForm.test
+apps/kiosk/src|tsx|Kiosk CheckIn PrintPass Attract Offline Language Help
+apps/kiosk/src/lib|ts|printer scanner heartbeat reportFault
+infra/@|yaml|berth-allocator booking-api tide-ingest notifier payments-bridge mooring-sensor pilot-roster web kiosk queue cache ingress network-policy autoscaling alerts secrets-map cron-backfill
+infra/modules|tf|cluster database dns queue storage network observability variables outputs
+infra/dashboards|json|berth-occupancy booking-funnel lock-gates payments queue-depth tide-gauges
+docs/runbooks|md|lock-gate-outage queue-backlog tide-gauge-silent payment-replay rotate-secrets restore-database double-booking kiosk-offline
+docs/decisions|md|0001-one-queue-per-harbour 0002-tide-windows-in-sql 0003-lease-not-lock 0004-rust-for-the-allocator 0005-no-shared-models 0006-retry-budget 0007-kiosk-offline-first 0008-price-in-minor-units
+docs/guides|md|getting-started local-harbour-data writing-a-migration on-call release-checklist style-guide glossary
+docs/api|md|bookings berths tides pilots errors webhooks pagination
+proto|proto|berth booking common lock mooring notification payment pilot tide vessel
+scripts|sh|bootstrap deploy lint report-usage reset-db seed-harbours tail-logs wait-for-port
+scripts/release|py|bump_version changelog cut_branch tag_images
+tools/tidegen/src|rs|main curve station output
+.github/workflows|yaml|build deploy-production deploy-staging lint nightly-backfill release test
+locales|json|cy da de en es et fi fr ga is it lv nb nl pl pt sv
+config|toml|default local test ci`;
+  const MIG = 'create_harbours create_berths create_vessels create_bookings add_booking_status create_tides index_tides_station add_vessel_draught create_pilots pilot_shifts add_booking_hold hold_expiry create_payments payment_state refund_reason berth_max_length create_locks lock_state_log add_harbour_timezone booking_price_minor split_vessel_name drop_vessel_legacy_name audit_log audit_log_partition session_tokens expire_sessions notification_prefs quiet_hours sms_opt_out mooring_sensors sensor_readings readings_rollup berth_power berth_water add_power_price pilot_certificates certificate_expiry swap_requests booking_notes note_visibility lease_table add_tide_window backfill_tide_window tide_window_not_null retry_budget retry_budget_index kiosk_devices kiosk_heartbeat pass_prints booking_source fk_booking_vessel vacuum_settings berth_score berth_score_index harbour_closures closure_reason closure_index payment_replay'.split(' ');
+  const paths = [];
+  for (const line of SPEC.trim().split('\n')) {
+    const [dir, ext, stems] = line.split('|');
+    const dirs = dir === 'infra/@' ? ['infra/base', 'infra/staging', 'infra/production', 'infra/preview'] : [dir];
+    for (const d of dirs) for (const s of stems.split(' ')) paths.push(`${d}/${s}.${ext}`);
+  }
+  MIG.forEach((m, i) => paths.push(`db/migrations/${String(i + 1).padStart(4, '0')}_${m}.sql`));
+  for (const s of ['berth-allocator', 'booking-api', 'tide-ingest', 'notifier', 'payments-bridge', 'mooring-sensor', 'pilot-roster']) paths.push(`services/${s}/Dockerfile`, `services/${s}/README.md`);
+  paths.push('README.md', 'Makefile', 'CONTRIBUTING.md', 'docker-compose.yaml', 'apps/web/package.json', 'apps/kiosk/package.json');
+  for (const y of [2026, 2025, 2024]) for (const st of ['aldwick', 'brannish', 'corran', 'dunmere', 'eskerry', 'fennmouth', 'garvie']) for (let m = 1; paths.length < 612 && m <= 12; m++) paths.push(`fixtures/tides/${st}/${y}-${String(m).padStart(2, '0')}.json`);
+
+  /* ---- previews written by hand; everything else is composed from its path ---- */
+  const HAND = {
+'services/berth-allocator/tests/retry_policy_test.rs': `use berth_allocator::retry_policy::{Backoff, RetryPolicy, Verdict};
+use std::time::Duration;
+
+/// A harbour office on a bad connection retries a lot.
+/// The allocator must slow it down without ever locking it out.
+#[test]
+fn waits_longer_after_each_failure() {
+    let policy = RetryPolicy::new(5, Backoff::doubling(200));
+    let waits: Vec<_> = (0..4).map(|n| policy.wait(n)).collect();
+    assert_eq!(waits, [200, 400, 800, 1600].map(Duration::from_millis));
+}
+
+#[test]
+fn gives_up_after_the_budget() {
+    let policy = RetryPolicy::new(3, Backoff::doubling(50));
+    assert_eq!(policy.next(2), Verdict::Again);
+    assert_eq!(policy.next(3), Verdict::GiveUp);
+}
+
+#[test]
+fn never_retries_a_conflict() {
+    // Somebody else has the berth. Asking again will not move their boat.
+    let policy = RetryPolicy::default();
+    assert_eq!(policy.classify(409), Verdict::GiveUp);
+}
+
+#[test]
+fn jitter_stays_inside_the_window() {
+    let policy = RetryPolicy::new(8, Backoff::jittered(100, 0.25));
+    for seed in 0..500 {
+        let ms = policy.wait_with(seed, 1).as_millis();
+        assert!((150..=250).contains(&ms), "{ms} ms from seed {seed}");
+    }
+}`,
+'services/berth-allocator/src/retry_policy.rs': `use std::time::Duration;
+
+/// How often to ask again, and when to stop asking.
+#[derive(Debug, Clone)]
+pub struct RetryPolicy {
+    pub budget: u32,
+    pub backoff: Backoff,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum Verdict { Again, GiveUp }
+
+impl RetryPolicy {
+    pub fn new(budget: u32, backoff: Backoff) -> Self {
+        Self { budget, backoff }
+    }
+
+    pub fn next(&self, attempt: u32) -> Verdict {
+        if attempt < self.budget { Verdict::Again } else { Verdict::GiveUp }
+    }
+
+    /// 409 means the berth is taken. That is an answer, not a fault.
+    pub fn classify(&self, status: u16) -> Verdict {
+        match status {
+            408 | 429 | 500..=599 => Verdict::Again,
+            _ => Verdict::GiveUp,
+        }
+    }
+}`,
+'services/berth-allocator/src/tide_window.rs': `/// The hours in which a hull of this draught can cross the sill.
+pub fn windows(curve: &TideCurve, draught_m: f32, margin_m: f32) -> Vec<Window> {
+    let need = draught_m + margin_m;
+    let mut open = None;
+    let mut out = Vec::new();
+    for point in curve.points() {
+        match (open, point.depth_m >= need) {
+            (None, true) => open = Some(point.at),
+            (Some(from), false) => {
+                out.push(Window { from, until: point.at });
+                open = None;
+            }
+            _ => {}
+        }
+    }
+    out
+}`,
+'services/berth-allocator/src/lease.rs': `/// A berth is leased, never locked. If the holder goes quiet, the lease
+/// runs out and the berth comes back by itself. See decision 0003.
+pub struct Lease {
+    pub berth: BerthId,
+    pub holder: BookingId,
+    pub until: Instant,
+}
+
+impl Lease {
+    pub fn renew(&mut self, now: Instant) -> Result<(), Expired> {
+        if now > self.until { return Err(Expired) }
+        self.until = now + LEASE;
+        Ok(())
+    }
+}`,
+'db/migrations/0042_add_tide_window.sql': `-- 0042: store the tide window with the booking
+-- Computing it on read made the harbour view take 4 seconds in spring tides.
+
+alter table bookings
+  add column tide_window tstzrange;
+
+comment on column bookings.tide_window is
+  'Hours in which this vessel can cross the sill. Null until backfilled.';
+
+create index concurrently bookings_tide_window_idx
+  on bookings using gist (berth_id, tide_window);`,
+'db/migrations/0043_backfill_tide_window.sql': `-- 0043: fill in tide_window for bookings that have not sailed yet
+-- Runs in batches of 500 so the booking desk can keep working.
+
+do $$
+declare done int;
+begin
+  loop
+    update bookings b
+       set tide_window = tide_window_for(b.vessel_id, b.arrives_at)
+     where b.id in (
+       select id from bookings
+        where tide_window is null and arrives_at > now()
+        limit 500 for update skip locked);
+    get diagnostics done = row_count;
+    exit when done = 0;
+    commit;
+  end loop;
+end $$;`,
+'db/migrations/0044_tide_window_not_null.sql': `-- 0044: every future booking must have a window now
+-- Do not run before 0043 reports zero rows left.
+
+alter table bookings
+  add constraint bookings_tide_window_set
+  check (tide_window is not null or arrives_at < '2026-03-01')
+  not valid;
+
+alter table bookings validate constraint bookings_tide_window_set;`,
+'docs/runbooks/lock-gate-outage.md': `# Lock gate outage
+
+Page: harbour-oncall. Goal: no vessel waits outside without knowing why.
+
+## 1. Is it the gate or the sensor?
+
+Open the lock-gates dashboard. If the gate reports "moving" for more
+than four minutes, call the lock keeper before you touch anything.
+
+## 2. Stop new arrivals
+
+    scripts/deploy.sh flag lock-closed --harbour <name>
+
+This pauses new holds. Existing bookings keep their berth.
+
+## 3. Tell the boats that are already on their way
+
+The notifier sends one message per vessel, never more. Check the list
+under "will be told" first: pilots have been woken for nothing before.
+
+## 4. Afterwards
+
+- Remove the flag
+- Look for leases that ran out during the outage
+- Write down what the lock keeper said, in their words`,
+'docs/runbooks/queue-backlog.md': `# Queue backlog
+
+The queue is behind if its oldest message is older than 90 seconds.
+
+1. Look at one message, not the count. Is it the same harbour each time?
+2. A poison message shows up as attempts > 5. Move it, do not delete it.
+3. Only then add workers. More workers on a poison message make it worse.`,
+'infra/staging/queue.yaml': `# Staging: small, cheap, and allowed to lose messages
+kind: Queue
+metadata:
+  name: holds
+  environment: staging
+spec:
+  partitions: 2
+  retention: 6h
+  replicas: 1
+  deadLetter:
+    after: 5
+    to: holds-parked
+  consumers:
+    - name: berth-allocator
+      concurrency: 4`,
+'infra/production/queue.yaml': `# Production: ask in harbour-platform before changing partitions
+kind: Queue
+metadata:
+  name: holds
+  environment: production
+spec:
+  partitions: 24      # one per harbour, see decision 0001
+  retention: 72h
+  replicas: 3
+  deadLetter:
+    after: 5
+    to: holds-parked
+  consumers:
+    - name: berth-allocator
+      concurrency: 16`,
+'infra/production/alerts.yaml': `groups:
+  - name: harbour
+    rules:
+      - alert: HoldsPilingUp
+        expr: queue_oldest_seconds{queue="holds"} > 90
+        for: 3m
+        labels: { page: "yes" }
+        annotations:
+          runbook: docs/runbooks/queue-backlog.md
+      - alert: TideGaugeSilent
+        expr: time() - tide_last_reading_seconds > 1200
+        for: 10m
+        labels: { page: "no" }`,
+'services/booking-api/src/holdBerth.ts': `import { retryAfter } from './middleware/retryAfter';
+import type { Hold, HoldRequest } from './types';
+
+const HOLD_MINUTES = 12;
+
+/** Keeps a berth for twelve minutes while somebody finds their credit card. */
+export async function holdBerth(req: HoldRequest, deps: Deps): Promise<Hold> {
+  const window = await deps.tides.windowFor(req.vessel, req.arrives);
+  if (!window) throw new NoTide(req.arrives);
+
+  const hold = await deps.allocator.lease({
+    harbour: req.harbour,
+    length: req.vessel.length,
+    window,
+    minutes: HOLD_MINUTES,
+  });
+  if (!hold) throw new Full(req.harbour, retryAfter(deps.clock));
+  return hold;
+}`,
+'services/booking-api/src/idempotency.ts': `/** The same key always gets the same answer, even if the phone sent it twice. */
+export async function once<T>(key: string, store: Store, run: () => Promise<T>) {
+  const seen = await store.get<T>(key);
+  if (seen) return seen;
+  const lock = await store.claim(key, 30);
+  if (!lock) throw new StillRunning(key);
+  const result = await run();
+  await store.put(key, result, 86400);
+  return result;
+}`,
+'services/tide-ingest/ingest/smoothing.py': `"""Take the waves out of a tide gauge."""
+
+from statistics import median
+
+
+def smooth(readings, window=7):
+    """Median, not mean: one ferry wash should not move the tide."""
+    half = window // 2
+    out = []
+    for i, r in enumerate(readings):
+        near = readings[max(0, i - half): i + half + 1]
+        out.append(r.at(median(n.metres for n in near)))
+    return out
+
+
+def looks_stuck(readings, minutes=40):
+    # Weed on the float reads as a perfectly calm sea.
+    recent = [r.metres for r in readings if r.age_minutes < minutes]
+    return len(recent) > 4 and max(recent) - min(recent) < 0.005`,
+'services/notifier/internal/quiet_hours.go': `package internal
+
+import "time"
+
+// Quiet reports whether a message can wait until morning.
+// Anything about a vessel arriving in the next three hours cannot.
+func Quiet(now time.Time, prefs Prefs, m Message) bool {
+	if m.Arrives.Sub(now) < 3*time.Hour {
+		return false
+	}
+	h := now.In(prefs.Zone).Hour()
+	return h >= prefs.From || h < prefs.Until
+}`,
+'services/notifier/internal/backoff.go': `package internal
+
+import "time"
+
+var steps = []time.Duration{2, 10, 60, 300}
+
+// Backoff returns how long to wait before attempt n, in seconds.
+func Backoff(n int) (time.Duration, bool) {
+	if n >= len(steps) {
+		return 0, false
+	}
+	return steps[n] * time.Second, true
+}`,
+'services/payments-bridge/src/refund.rs': `/// Refunds follow the harbour's own rule, printed on the receipt.
+pub fn refundable(paid: Minor, arrives: DateTime, now: DateTime) -> Minor {
+    match (arrives - now).num_hours() {
+        h if h >= 72 => paid,
+        h if h >= 24 => paid / 2,
+        _ => Minor::ZERO,
+    }
+}`,
+'apps/web/src/components/TideChart.tsx': `import { useTides } from '../hooks/useTides';
+import { path, sill } from '../lib/tideMath';
+
+type Props = { station: string; draught: number };
+
+/** Water over the sill for the next 24 hours. The filled part is when you fit. */
+export function TideChart({ station, draught }: Props) {
+  const tide = useTides(station);
+  if (!tide) return <p className="wait">Reading the gauge</p>;
+  return (
+    <svg viewBox="0 0 480 120" role="img" aria-label={tide.summary}>
+      <path className="fits" d={path(tide.above(draught))} />
+      <path className="curve" d={path(tide.points)} />
+      <line y1={sill(draught)} y2={sill(draught)} x2="480" />
+    </svg>
+  );
+}`,
+'apps/kiosk/src/lib/reportFault.ts': `/** Printers jam. Say so once, then stay calm until somebody fixes it. */
+const told = new Set<string>();
+
+export function reportFault(part: string, detail: string) {
+  if (told.has(part)) return;
+  told.add(part);
+  queue.push({ kind: 'fault', part, detail, at: Date.now() });
+}`,
+'docs/decisions/0003-lease-not-lock.md': `# 3. Berths are leased, not locked
+
+Status: accepted
+
+## What happened
+
+A kiosk lost power while holding a lock. Berth 14 was "taken" for
+nine days. A 12 metre ketch went to the next harbour instead.
+
+## Decision
+
+Every hold has an end. The holder renews it. Silence frees the berth.
+
+## What it costs
+
+Two people can now briefly believe they have the same berth. The
+allocator settles it: the older lease wins and the other gets a call.`,
+'docs/decisions/0006-retry-budget.md': `# 6. Retries have a budget
+
+Status: accepted
+
+In the spring storm every service retried every other service, and the
+harbour was closed by its own software for forty minutes.
+
+A caller may spend ten percent of its traffic on retries. After that it
+fails quickly and says so. A 409 is never retried.`,
+'scripts/report-usage.sh': `#!/usr/bin/env bash
+# Prints how many nights each harbour sold last month.
+set -euo pipefail
+
+month="\${1:-$(date -v-1m +%Y-%m)}"
+
+psql "$REPORT_DB" --csv <<SQL
+  select harbour, sum(nights) as nights
+    from bookings
+   where to_char(arrives_at, 'YYYY-MM') = '$month'
+   group by harbour order by nights desc;
+SQL`,
+'README.md': `# tidepool
+
+Books berths in small harbours, and knows when the tide lets you in.
+
+    make up        # everything, with three invented harbours
+    make test      # about four minutes
+    make psql      # look around
+
+New here? Start with docs/guides/getting-started.md.
+Something on fire? docs/runbooks/.
+
+## Shape of it
+
+- services/booking-api     talks to people
+- services/berth-allocator decides who gets which berth
+- services/tide-ingest     listens to the gauges
+- services/notifier        wakes people up, reluctantly`,
+'Makefile': `.PHONY: up down test lint psql
+
+up:
+	docker compose up -d --wait
+	scripts/seed-harbours.sh
+
+down:
+	docker compose down
+
+test:
+	cargo test --workspace
+	npm test --workspaces
+	pytest services/tide-ingest
+
+lint:
+	scripts/lint.sh
+
+psql:
+	docker compose exec db psql tidepool`,
+  };
+  const words = (stem) => stem.split(/[^A-Za-z0-9]+|(?<=[a-z])(?=[A-Z])/).filter((w) => w && !/^\d+$/.test(w)).map((w) => w.toLowerCase());
+  const hash = (s) => { let h = 7; for (const c of s) h = Math.imul(h, 31) + c.charCodeAt(0) >>> 0; return h; };
+  function compose(path) {
+    const file = path.slice(path.lastIndexOf('/') + 1), stem = file.replace(/\.\w+$/, ''), ext = file.includes('.') ? file.split('.').pop() : file;
+    const h = hash(path), pick = (arr, n = 0) => arr[(h >>> n * 3) % arr.length];
+    let w = words(stem); if (!w.length) w = ['harbour'];
+    const isTest = w.includes('test') || w.includes('conftest'); w = w.filter((x) => x !== 'test'); if (!w.length) w = ['setup'];
+    const P = w.map((x) => x[0].toUpperCase() + x.slice(1)).join(''), s = w.join('_'), c = P[0].toLowerCase() + P.slice(1), t = w.join(' ');
+    const thing = pick(['berth', 'vessel', 'booking', 'harbour'], 1), field = pick(['length_m', 'draught_m', 'arrives_at', 'harbour_id'], 2), n = 4 + h % 40;
+    const svc = path.split('/')[1] || 'tidepool', env = path.split('/')[1];
+    if (ext === 'rs') return isTest
+      ? `use ${svc.replace(/-/g, '_')}::${s}::*;\n\nfn sample() -> Input {\n    Input { ${thing}: ${n}, ${field}: None }\n}\n\n#[test]\nfn ${s}_accepts_an_ordinary_${thing}() {\n    assert!(check(&sample()).is_ok());\n}\n\n#[test]\nfn ${s}_refuses_a_closed_harbour() {\n    let mut input = sample();\n    input.${thing} = 0;\n    assert_eq!(check(&input), Err(Refused::Closed));\n}\n\n#[test]\nfn ${s}_is_the_same_twice() {\n    let input = sample();\n    assert_eq!(check(&input), check(&input));\n}`
+      : `//! ${P}: ${t} for ${svc}.\n\nuse crate::{config::Config, error::Error};\n\nconst LIMIT: usize = ${n};\n\n#[derive(Debug, Clone)]\npub struct ${P} {\n    ${thing}: u32,\n    ${field}: Option<f32>,\n}\n\nimpl ${P} {\n    pub fn from_config(config: &Config) -> Result<Self, Error> {\n        let ${thing} = config.${thing}.ok_or(Error::Missing("${thing}"))?;\n        Ok(Self { ${thing}, ${field}: None })\n    }\n\n    pub fn next(&mut self) -> Option<u32> {\n        if self.${thing} as usize >= LIMIT {\n            return None;\n        }\n        self.${thing} += 1;\n        Some(self.${thing})\n    }\n}\n\nimpl Default for ${P} {\n    fn default() -> Self {\n        Self { ${thing}: 0, ${field}: None }\n    }\n}`;
+    if (ext === 'go') return isTest
+      ? `package internal\n\nimport "testing"\n\nfunc Test${P}(t *testing.T) {\n\tcases := []struct {\n\t\tname string\n\t\tin   int\n\t\twant bool\n\t}{\n\t\t{"nothing", 0, false},\n\t\t{"one ${thing}", 1, true},\n\t\t{"too many", ${n + 60}, false},\n\t}\n\tfor _, c := range cases {\n\t\tt.Run(c.name, func(t *testing.T) {\n\t\t\tif got := ${P}(c.in); got != c.want {\n\t\t\t\tt.Fatalf("got %v, want %v", got, c.want)\n\t\t\t}\n\t\t})\n\t}\n}`
+      : `package ${file === 'main.go' || file === 'flags.go' ? 'main' : 'internal'}\n\nimport (\n\t"context"\n\t"log/slog"\n)\n\n// ${P} handles ${t} for one ${thing}.\ntype ${P} struct {\n\tlimit int\n\tlog   *slog.Logger\n}\n\nfunc New${P}(log *slog.Logger) *${P} {\n\treturn &${P}{limit: ${n}, log: log}\n}\n\nfunc (x *${P}) Run(ctx context.Context, ids []string) error {\n\tfor i, id := range ids {\n\t\tif i >= x.limit {\n\t\t\tx.log.Warn("${t}: limit reached", "left", len(ids)-i)\n\t\t\treturn nil\n\t\t}\n\t\tif err := x.one(ctx, id); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}`;
+    if (ext === 'py') return `"""${t[0].toUpperCase() + t.slice(1)}."""\n\nfrom dataclasses import dataclass\n\nLIMIT = ${n}\n\n\n@dataclass(frozen=True)\nclass ${P}:\n    ${thing}: str\n    metres: float = 0.0\n\n    def above(self, sill):\n        return max(0.0, self.metres - sill)\n\n\ndef ${isTest ? 'test_' + s.replace(/^test_/, '') + '_keeps_order' : 'read_' + s}(rows${isTest ? '=()' : ''}):\n    seen = set()\n    out = []\n    for row in rows:\n        if row["${thing}"] in seen:\n            continue\n        seen.add(row["${thing}"])\n        out.append(${P}(row["${thing}"], float(row["m"])))\n    ${isTest ? 'assert [o.metres for o in out] == sorted(o.metres for o in out)' : 'return out[:LIMIT]'}`;
+    if (ext === 'ts') return isTest
+      ? `import { describe, expect, it } from 'vitest';\nimport { ${c} } from '../src/${c}';\n\ndescribe('${t}', () => {\n  it('handles an ordinary ${thing}', async () => {\n    const result = await ${c}({ ${thing}: 'b-${n}' });\n    expect(result.ok).toBe(true);\n  });\n\n  it('says why when the harbour is closed', async () => {\n    const result = await ${c}({ ${thing}: 'closed' });\n    expect(result).toEqual({ ok: false, why: 'closed' });\n  });\n});`
+      : `import type { Result } from './types';\n\nconst LIMIT = ${n};\n\nexport interface ${P}Input {\n  ${thing}: string;\n  at?: Date;\n}\n\n/** ${t[0].toUpperCase() + t.slice(1)}, for one ${thing} at a time. */\nexport async function ${c}(input: ${P}Input): Promise<Result> {\n  if (!input.${thing}) {\n    return { ok: false, why: 'missing ${thing}' };\n  }\n  const rows = await load(input.${thing}, LIMIT);\n  const open = rows.filter((row) => row.until > (input.at ?? new Date()));\n  return { ok: open.length > 0, rows: open };\n}\n\nasync function load(id: string, limit: number) {\n  const key = \`${c}:\${id}\`;\n  return cache.get(key) ?? cache.fill(key, limit);\n}`;
+    if (ext === 'tsx') return isTest
+      ? `import { render, screen } from '@testing-library/react';\nimport { ${P} } from '../src/components/${P}';\n\nit('shows the ${thing} by name', () => {\n  render(<${P} ${thing}="Corran ${n}" />);\n  expect(screen.getByText('Corran ${n}')).toBeVisible();\n});\n\nit('can be used without a mouse', async () => {\n  render(<${P} ${thing}="Corran ${n}" />);\n  await user.tab();\n  expect(screen.getByRole('button')).toHaveFocus();\n});`
+      : `import { use${pick(['Berths', 'Booking', 'Session', 'Vessel'], 1)} } from '../hooks';\n\ntype Props = {\n  ${thing}: string;\n  onDone?: () => void;\n};\n\nexport function ${P}({ ${thing}, onDone }: Props) {\n  const { data, error, retry } = use${pick(['Berths', 'Booking', 'Session', 'Vessel'], 1)}(${thing});\n\n  if (error) {\n    return (\n      <section className="${w.join('-')} is-error">\n        <p>The harbour office is not answering.</p>\n        <button onClick={retry}>Try again</button>\n      </section>\n    );\n  }\n\n  return (\n    <section className="${w.join('-')}">\n      <h2>{data?.name ?? ${thing}}</h2>\n      <button onClick={onDone}>Done</button>\n    </section>\n  );\n}`;
+    if (ext === 'yaml') return path.startsWith('.github')
+      ? `name: ${t}\n\non:\n  push:\n    branches: [main]\n\njobs:\n  ${w.join('-')}:\n    runs-on: linux\n    timeout-minutes: ${n}\n    steps:\n      - uses: ./actions/checkout\n      - run: make ${pick(['test', 'lint', 'up'], 1)}`
+      : `# ${stem}, ${env}\nkind: ${pick(['Service', 'Deployment', 'Policy'], 1)}\nmetadata:\n  name: ${stem}\n  environment: ${env}\nspec:\n  replicas: ${env === 'production' ? 3 : 1}\n  resources:\n    memory: ${env === 'production' ? 512 : 128}Mi\n    cpu: ${env === 'production' ? '500m' : '100m'}\n  probe:\n    path: /healthz\n    every: ${5 + n % 20}s\n  env:\n    LOG_LEVEL: ${env === 'production' ? 'warn' : 'debug'}\n    HARBOURS: ${env === 'production' ? 'all' : 'aldwick,corran'}`;
+    if (ext === 'json') return path.startsWith('fixtures')
+      ? `{\n  "station": "${path.split('/')[2]}",\n  "month": "${stem}",\n  "unit": "m",\n  "readings": [\n${Array.from({ length: 26 }, (_, i) => `    { "at": "${stem}-01T${String(i % 24).padStart(2, '0')}:${i > 23 ? '30' : '00'}Z", "m": ${(2.6 + 1.9 * Math.sin(i / 1.98 + h % 6)).toFixed(2)} }`).join(',\n')}\n  ]\n}`
+      : `{\n  "name": "${path.startsWith('locales') ? stem : 'tidepool-' + stem}",\n  "version": ${n},\n  "${thing}": {\n    "title": "${P}",\n    "limit": ${n * 5},\n    "enabled": true\n  },\n  "updated": "2026-11-${10 + n % 18}"\n}`;
+    if (ext === 'sql') return `-- ${stem.slice(0, 4)}: ${t}\n\nbegin;\n\n${/^create/.test(s) || h % 3 === 0 ? `create table ${s.replace(/^create_/, '')} (\n  id bigint generated always as identity primary key,\n  ${thing}_id bigint not null references ${thing}s (id),\n  ${field} numeric(6, 2),\n  created_at timestamptz not null default now()\n);` : `alter table ${thing}s\n  add column ${s.replace(/^add_/, '')} text;\n\nupdate ${thing}s\n   set ${s.replace(/^add_/, '')} = 'unknown'\n where ${s.replace(/^add_/, '')} is null;`}\n\ncreate index ${s}_idx on ${thing}s (created_at);\n\ncommit;`;
+    if (ext === 'md') return `# ${t[0].toUpperCase() + t.slice(1)}\n\nWho this is for: anyone who works on ${thing}s and has ten minutes.\n\n## In short\n\n- One ${thing} has one owner at a time\n- Times are in the harbour's own time zone\n- If in doubt, call the harbour office. They know the boats\n\n## In detail\n\nThe allocator reads this once every ${n} seconds. A change here is live\nwithout a deploy, so ask somebody to read it before you save it.\n\n## Still open\n\n1. What happens to a ${thing} when the clocks change?\n2. Do visiting pilots need their own page?`;
+    if (ext === 'tf') return `variable "${s}_size" {\n  type    = number\n  default = ${n}\n}\n\nresource "harbour_${s}" "main" {\n  name  = "tidepool-${stem}"\n  size  = var.${s}_size\n  zones = ["north", "west"]\n\n  tags = {\n    owner = "harbour-platform"\n  }\n}\n\noutput "${s}_id" {\n  value = harbour_${s}.main.id\n}`;
+    if (ext === 'proto') return `syntax = "proto3";\n\npackage tidepool.${s};\n\nmessage ${P} {\n  string id = 1;\n  string harbour_id = 2;\n  int64 created_at = 3;\n  repeated string notes = 4;\n}\n\nservice ${P}s {\n  rpc Get(Get${P}) returns (${P});\n  rpc Watch(Get${P}) returns (stream ${P});\n}\n\nmessage Get${P} {\n  string id = 1;\n}`;
+    if (ext === 'css') return `/* ${t} */\n.${w.join('-')} {\n  display: grid;\n  gap: ${n}px;\n  color: var(--ink);\n}\n\n.${w.join('-')} > .${thing} {\n  border-left: 3px solid var(--sea);\n  padding: 8px 12px;\n}`;
+    if (ext === 'sh') return `#!/usr/bin/env bash\n# ${t}\nset -euo pipefail\n\ncd "$(dirname "$0")/.."\n\nfor harbour in aldwick corran dunmere; do\n  echo "${t}: $harbour"\n  ./bin/tidepool ${stem} --harbour "$harbour" --limit ${n}\ndone`;
+    if (ext === 'toml') return `# ${stem} settings\n[server]\nport = ${8000 + n}\nworkers = ${1 + n % 8}\n\n[${thing}]\nlimit = ${n}\ntimezone = "harbour"`;
+    return `FROM base/slim:12 AS build\nWORKDIR /src\nCOPY . .\nRUN make ${svc}\n\nFROM base/slim:12\nCOPY --from=build /src/bin/${svc} /usr/local/bin/\nUSER nobody\nEXPOSE ${8000 + n}\nCMD ["${svc}"]`;
+  }
+
+  const recent = Object.keys(HAND).filter((p) => paths.includes(p));
+  // What was edited last comes first, so an empty query is already useful.
+  const order = ['services/berth-allocator/src/lease.rs', 'infra/production/queue.yaml', 'services/booking-api/src/holdBerth.ts', 'docs/runbooks/lock-gate-outage.md', 'apps/web/src/components/TideChart.tsx', 'db/migrations/0043_backfill_tide_window.sql'];
+  const sorted = [...new Set([...order, ...recent.filter((p) => !/retry|test/.test(p)), ...paths])];
+
+  /* ---- scoring ----
+     A match is worth 16. Starting a word adds 8 to 10, continuing a run adds at least 4, every gap costs 3 and then 1 per letter.
+     The best alignment is found exactly (dynamic programming), so the lit letters are the ones that earned the rank. */
+  const HIT = 16, RUN = 4, GAP = 3, MORE = 1, NEVER = -1e6;
+  const items = sorted.map((text, i) => {
+    const bonus = new Uint8Array(text.length);
+    for (let j = 0; j < text.length; j++) {
+      const a = text[j - 1], b = text[j];
+      if (!/[a-z0-9]/i.test(b)) bonus[j] = 6;
+      else if (j === 0 || a === '/') bonus[j] = 10;
+      else if (/[_\-. ]/.test(a)) bonus[j] = 8;
+      else if ((/[a-z]/.test(a) && /[A-Z]/.test(b)) || (/\D/.test(a) && /\d/.test(b))) bonus[j] = 7;
+    }
+    return { i, text, low: text.toLowerCase(), base: text.lastIndexOf('/') + 1, bonus };
+  });
+
+  function fuzzy(item, text, q) {
+    const n = text.length, m = q.length;
+    let k = 0;
+    for (let j = 0; j < n && k < m; j++) if (text[j] === q[k]) k++;
+    if (k < m) return null;
+    const { bonus } = item, from = new Int16Array(m * n);
+    let hit = null, run = null, near = null, nearAt = null;
+    for (let i = 0; i < m; i++) {
+      const h = new Int32Array(n).fill(NEVER), r = new Uint8Array(n), g = new Int32Array(n).fill(NEVER), ga = new Int16Array(n);
+      for (let j = i; j < n; j++) {
+        if (text[j] === q[i]) {
+          if (!i) { h[j] = HIT + bonus[j] * 2; r[j] = bonus[j]; }
+          else {
+            const on = hit[j - 1] + Math.max(bonus[j], run[j - 1], RUN), jump = near[j - 1] + bonus[j];
+            if (on >= jump) { h[j] = on + HIT; r[j] = Math.max(run[j - 1], bonus[j]); from[i * n + j] = j - 1; }
+            else { h[j] = jump + HIT; r[j] = bonus[j]; from[i * n + j] = nearAt[j - 1]; }
+          }
+        }
+        const carried = j ? g[j - 1] - (ga[j - 1] === j - 1 ? GAP : MORE) : NEVER;
+        if (h[j] >= carried) { g[j] = h[j]; ga[j] = j; } else { g[j] = carried; ga[j] = ga[j - 1]; }
+      }
+      hit = h; run = r; near = g; nearAt = ga;
+    }
+    let end = 0;
+    for (let j = 1; j < n; j++) if (hit[j] >= hit[end]) end = j;
+    if (hit[end] < 0) return null;
+    const at = [];
+    for (let i = m - 1, j = end; i >= 0; j = from[i * n + j], i--) at.unshift(j);
+    return { score: hit[end] + (at[0] >= item.base ? 8 : 0), at };
+  }
+  function literal(item, text, term) {
+    const q = term.text; let at = -1;
+    if (term.kind === 'prefix' || term.kind === 'whole') at = text.startsWith(q) && (term.kind !== 'whole' || text.length === q.length) ? 0 : -1;
+    else if (term.kind === 'suffix') at = text.endsWith(q) ? text.length - q.length : -1;
+    else for (let j = text.indexOf(q), best = -1; j >= 0; j = text.indexOf(q, j + 1)) { const b = item.bonus[j] + (j >= item.base ? 5 : 0); if (b > best) { best = b; at = j; } }
+    return at < 0 ? null : { score: q.length * (HIT + RUN) + item.bonus[at] * 2, at: Array.from(q, (_, k) => at + k) };
+  }
+
+  function parse(q) {
+    const cased = /[A-Z]/.test(q), groups = [];
+    let or = false;
+    for (const m of q.matchAll(/\S+/g)) {
+      let t = m[0], not = false, kind = 'fuzzy';
+      if (t === '|') { or = groups.length > 0; continue; }
+      if (t[0] === '!') { not = true; kind = 'exact'; t = t.slice(1); }
+      if (t[0] === "'") { kind = 'exact'; t = t.slice(1); }
+      else if (t[0] === '^') { kind = 'prefix'; t = t.slice(1); }
+      if (t.length > 1 && t.endsWith('$')) { kind = kind === 'prefix' ? 'whole' : 'suffix'; t = t.slice(0, -1); }
+      if (!t || t === '$') continue; // an operator with nothing after it yet: wait for the rest
+      const term = { not, kind, text: cased ? t : t.toLowerCase(), from: m.index, to: m.index + m[0].length };
+      if (or) groups.at(-1).push(term); else groups.push([term]);
+      or = false;
+    }
+    return { cased, groups };
+  }
+  function search(q) {
+    const { cased, groups } = parse(q);
+    if (!groups.length) return items.map((item) => ({ item, at: [], score: 0 }));
+    const out = [];
+    next: for (const item of items) {
+      const text = cased ? item.text : item.low; let score = 0; const at = [];
+      for (const group of groups) {
+        let best = null;
+        for (const term of group) {
+          const r = term.kind === 'fuzzy' ? fuzzy(item, text, term.text) : literal(item, text, term);
+          const got = term.not ? (r ? null : { score: 0, at: [] }) : r;
+          if (got && (!best || got.score > best.score)) best = got;
+        }
+        if (!best) continue next;
+        score += best.score; at.push(...best.at);
+      }
+      out.push({ item, at, score });
+    }
+    return out.sort((a, b) => b.score - a.score || a.item.text.length - b.item.text.length || a.item.i - b.item.i);
+  }
+  /* Nothing left: find the smallest thing to take back, so nobody has to retype the rest. */
+  function wayBack(q) {
+    const tokens = [...q.matchAll(/\S+/g)];
+    if (tokens.length > 1) for (const t of [...tokens].reverse()) {
+      if (t[0] === '|') continue;
+      const rest = (q.slice(0, t.index) + q.slice(t.index + t[0].length)).replace(/\s+/g, ' ').trim(), n = search(rest).length;
+      if (n && parse(rest).groups.length) return { rest, n, from: t.index, to: t.index + t[0].length };
+    }
+    for (let k = q.length - 1; k >= 0; k--) { const rest = q.slice(0, k), n = search(rest).length; if (n) return { rest, n, from: k, to: q.length }; }
+    return { rest: '', n: items.length, from: 0, to: q.length };
+  }
+
+  /* ---- state and drawing ---- */
+  let found = [], cur = 0, top = 0, rows = [], open = true, back = null, help = false;
+  const marks = new Map(); // item -> true, in the order they were marked
+  const ROW = 22; let chars = 48;
+
+  function layout() {
+    const n = Math.max(1, Math.floor(list.clientHeight / ROW));
+    if (rows.length !== n) {
+      list.replaceChildren(...Array.from({ length: n }, (_, i) => {
+        const el = document.createElement('div');
+        el.className = 'ffp-row'; el.id = 'ffp-row-' + i; el.setAttribute('role', 'option');
+        el.innerHTML = '<i></i><i class="m"></i><span class="t"></span>';
+        return el;
+      }));
+      rows = [...list.children];
+    }
+    const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden'; probe.textContent = '0'.repeat(50);
+    list.append(probe); chars = Math.floor((list.clientWidth - 36) / (probe.getBoundingClientRect().width / 50)); probe.remove();
+  }
+  function lit({ item, at }) {
+    const { text, base } = item, on = new Set(at), cut = Math.max(0, text.length - chars) && text.length - chars + 2;
+    let out = '';
+    if (cut) out = at.some((j) => j < cut) ? '<em>..</em>' : '<u>..</u>';
+    for (let j = cut; j < text.length;) {
+      const kind = on.has(j) ? 'em' : j < base ? 'u' : '';
+      let k = j; while (k < text.length && (on.has(k) ? 'em' : k < base ? 'u' : '') === kind) k++;
+      const part = esc(text.slice(j, k)); out += kind ? `<${kind}>${part}</${kind}>` : part; j = k;
+    }
+    return out;
+  }
+  function draw() {
+    const n = rows.length, off = Math.min(2, Math.floor((n - 1) / 2));
+    if (cur < top + off) top = cur - off; else if (cur > top + n - 1 - off) top = cur - n + 1 + off;
+    top = Math.max(0, Math.min(top, found.length - n));
+    rows.forEach((el, i) => {
+      const r = found[top + i];
+      el.style.visibility = r ? '' : 'hidden';
+      if (!r) { el.removeAttribute('aria-selected'); return; }
+      const m = marks.has(r.item);
+      el.classList.toggle('is-on', top + i === cur); el.classList.toggle('is-marked', m);
+      el.children[1].textContent = m ? '+' : '';
+      const html = lit(r); if (el.dataset.html !== html) { el.lastChild.innerHTML = html; el.dataset.html = html; }
+      el.setAttribute('aria-label', r.item.text + (m ? ', marked' : ''));
+      el.setAttribute('aria-selected', m); el.setAttribute('aria-posinset', top + i + 1); el.setAttribute('aria-setsize', found.length);
+    });
+    if (found.length) input.setAttribute('aria-activedescendant', rows[cur - top].id); else input.removeAttribute('aria-activedescendant');
+    $('count').innerHTML = `<b>${found.length}</b>/${items.length}`;
+    const shownSet = marks.size && new Set(found.map((f) => f.item)), away = marks.size ? [...marks.keys()].filter((m) => !shownSet.has(m)).length : 0;
+    $('marks').textContent = marks.size ? `${marks.size} marked${away ? `, ${away} not in this list` : ''}` : '';
+    $('open').innerHTML = found.length ? `<kbd>Enter</kbd> open${marks.size ? ' ' + marks.size : ''}` : '<kbd>Enter</kbd> go back';
+    const trayWas = $('tray').offsetHeight;
+    $('tray').hidden = !marks.size;
+    $('tray').innerHTML = [...marks.keys()].slice(-4).map((m) => `<button type="button" tabindex="-1" data-i="${m.i}" title="Unmark ${esc(m.text)}" class="${shownSet.has(m) ? '' : 'is-away'}">${esc(m.text.slice(m.base))}</button>`).join('') + (marks.size > 4 ? `<span>and ${marks.size - 4} more</span>` : '');
+    if ($('tray').offsetHeight !== trayWas) { layout(); if (rows.length !== n) draw(); }
+  }
+
+  const KEYWORDS = /\b(use|pub|fn|let|mut|struct|enum|impl|match|if|else|for|in|while|loop|return|const|self|Self|import|from|export|function|async|await|type|interface|class|new|throw|def|package|func|range|var|nil|None|Some|Ok|Err|true|false|null|not|and|or|is|begin|end|commit|create|table|index|alter|add|column|update|set|where|select|insert|references|primary|key|default|constraint|check|do|declare|exit|when|message|service|rpc|returns|repeated|syntax|resource|variable|output|FROM|RUN|COPY|WORKDIR|USER|EXPOSE|CMD|kind|metadata|spec|name|on|jobs|steps|groups|rules)\b/;
+  const TOKENS = new RegExp(`(\\/\\/.*|\\/\\*.*|^\\s*#(?!\\[).*|\\s#\\s.*|^\\s*--.*|^\\s*\\*.*|^""".*)|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\`[^\`]*\`)|\\b(\\d[\\d_.]*)\\b|${KEYWORDS.source}`, 'g');
+  function paint(line, prose) {
+    if (prose) return /^#/.test(line) ? `<span class="k">${esc(line)}</span>` : /^ {4}/.test(line) ? `<span class="s">${esc(line)}</span>` : esc(line);
+    let out = '', last = 0;
+    for (const m of line.matchAll(TOKENS)) { out += esc(line.slice(last, m.index)) + `<span class="${m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : 'k'}">${esc(m[0])}</span>`; last = m.index + m[0].length; }
+    return out + esc(line.slice(last));
+  }
+  const cache = new Map(), AGES = ['4 min ago', '26 min ago', '2 h ago', '5 h ago', 'yesterday', '3 days ago', '2 weeks ago', '4 months ago'];
+  let previewed = null, previewTimer;
+  function preview() {
+    const item = found[cur]?.item ?? null;
+    if (item === previewed || help) return;
+    previewed = item;
+    if (!item) { $('name').textContent = ''; $('meta').textContent = ''; code.innerHTML = ''; return; }
+    if (!cache.has(item)) {
+      const src = HAND[item.text] ?? compose(item.text), lines = src.split('\n'), prose = item.text.endsWith('.md');
+      cache.set(item, { n: lines.length, html: lines.map((l, i) => `<div><span aria-hidden="true">${i + 1}</span><span>${paint(l, prose) || ' '}</span></div>`).join('') });
+    }
+    const { n, html } = cache.get(item);
+    $('name').textContent = item.text.slice(item.base);
+    $('meta').textContent = `${n} lines, ${AGES[item.i < 8 ? item.i >> 1 : 3 + hash(item.text) % 5]}`;
+    code.innerHTML = html; code.scrollTop = code.scrollLeft = 0;
+  }
+  function follow(held) { clearTimeout(previewTimer); if (held) previewTimer = setTimeout(preview, 40); else preview(); }
+
+  let sayTimer;
+  function filter(query = input.value) {
+    found = search(query); cur = top = 0;
+    back = found.length ? null : wayBack(query);
+    $('none').hidden = !back;
+    if (back) $('back').innerHTML = back.rest ? `<kbd>Enter</kbd> back to <b>${esc(back.rest)}</b>, ${back.n} ${back.n === 1 ? 'file' : 'files'}` : '<kbd>Enter</kbd> start again';
+    ghost(query);
+    if (query && help) toggleHelp(false);
+    layout(); draw(); follow();
+    clearTimeout(sayTimer);
+    if (!hf.preview && query) sayTimer = setTimeout(() => hf.announce(found.length ? `${found.length} of ${items.length} files. Best: ${found[0].item.text}` : `No files match.${back.rest ? ` Enter goes back to ${back.rest}, ${back.n} files.` : ''}`), 500);
+  }
+  /* Behind the typed text: operators get an underline, the part that kills the result gets a wavy one. */
+  function ghost(q) {
+    let html = '';
+    if (back) html = esc(q.slice(0, back.from)) + `<s>${esc(q.slice(back.from, back.to))}</s>` + esc(q.slice(back.to));
+    else html = q.split(/(\s+)/).map((t) => t === '|' ? `<q>${t}</q>` : t.replace(/^(!?['^]?)([\s\S]*?)(\$?)$/, (_, a, b, c) => (a ? `<q>${esc(a)}</q>` : '') + esc(b) + (c ? `<q>${c}</q>` : ''))).join('');
+    $('ghost').innerHTML = html + (hf.preview ? '<i class="c"></i>' : '');
+    $('ghost').style.transform = `translateX(${-input.scrollLeft}px)`;
+  }
+  const setQuery = (q) => { input.value = q; filter(); };
+  function move(d, held) {
+    if (!found.length) return;
+    const next = Math.max(0, Math.min(found.length - 1, cur + d));
+    if (next !== cur) { cur = next; draw(); follow(held); }
+  }
+  function mark(item) {
+    if (!item) return;
+    if (marks.has(item)) marks.delete(item); else marks.set(item, true);
+    draw();
+    hf.announce(`${marks.has(item) ? 'Marked' : 'Unmarked'} ${item.text.slice(item.base)}. ${marks.size} marked.`);
+  }
+  function toggleHelp(on = !help) {
+    help = on; $('help').hidden = !on; code.hidden = on; $('ask').setAttribute('aria-pressed', on);
+    if (on) { $('name').textContent = 'Search syntax'; $('meta').textContent = ''; } previewed = undefined; if (!on) preview();
+  }
+
+  /* ---- opening, closing, accepting ---- */
+  const past = $('past');
+  const print = (html) => { const d = document.createElement('div'); d.innerHTML = html; past.append(d); while (past.children.length > 40) past.firstChild.remove(); };
+  print('<span class="p">tidepool $</span> git status --short');
+  print('<span class="o"> M services/berth-allocator/src/lease.rs\n M infra/production/queue.yaml\n?? services/booking-api/src/holdBerth.ts</span>');
+  function shut() {
+    open = false; $('ui').classList.add('is-shut'); $('ui').inert = true; input.setAttribute('aria-expanded', 'false');
+    $('again').tabIndex = 0;
+    if (!hf.preview) $('again').focus({ preventScroll: true });
+  }
+  function reopen(seed = '') {
+    open = true; $('ui').inert = false; $('ui').classList.remove('is-shut'); input.setAttribute('aria-expanded', 'true');
+    $('again').tabIndex = -1;
+    setQuery(seed); if (!hf.preview) input.focus({ preventScroll: true });
+  }
+  function accept() {
+    if (back) return setQuery(back.rest);
+    const chosen = marks.size ? [...marks.keys()] : found[cur] ? [found[cur].item] : [];
+    if (!chosen.length) return;
+    print(`<span class="p">tidepool $</span> edit ${chosen.map((c) => `<b>${esc(c.text)}</b>`).join(' \\\n    ')}`);
+    print(`<span class="o">${chosen.length === 1 ? '1 file' : chosen.length + ' files'} open in the editor</span>`);
+    marks.clear(); shut();
+    hf.announce(`Opened ${chosen.length === 1 ? chosen[0].text : chosen.length + ' files'}. Press Enter to find another.`);
+  }
+  function cancel() {
+    const kept = marks.size;
+    print(`<span class="p">tidepool $</span> edit <span class="o">(nothing chosen${kept ? `, ${kept} still marked` : ''})</span>`);
+    shut(); hf.announce(`Finder closed.${kept ? ` ${kept} still marked.` : ''} Press Enter to open it.`);
+  }
+
+  /* ---- input ---- */
+  input.addEventListener('input', () => { if (input.value === '?') { input.value = ''; toggleHelp(); } filter(); });
+  input.addEventListener('scroll', () => { $('ghost').style.transform = `translateX(${-input.scrollLeft}px)`; });
+  input.addEventListener('focus', () => $('prompt').classList.remove('is-idle'));
+  input.addEventListener('blur', () => $('prompt').classList.add('is-idle'));
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.metaKey || e.altKey) return;
+    const k = e.key, ctrl = e.ctrlKey;
+    if (e.shiftKey && (k === 'ArrowUp' || k === 'ArrowDown')) code.scrollTop += k === 'ArrowUp' ? -57 : 57;
+    else if (k === 'PageUp' || k === 'PageDown') code.scrollTop += (k === 'PageUp' ? -1 : 1) * (code.clientHeight - 40);
+    else if (k === 'ArrowUp' || (ctrl && k === 'k')) move(1, e.repeat);
+    else if (k === 'ArrowDown' || (ctrl && k === 'j')) move(-1, e.repeat);
+    else if (k === 'Tab' && !ctrl) { const it = found[cur]?.item; mark(it); move(e.shiftKey ? -1 : 1, e.repeat); }
+    else if (k === 'Enter') { if (!e.repeat) accept(); }
+    else if (k === 'Escape') { if (help) toggleHelp(false); else if (input.value) setQuery(''); else cancel(); }
+    else if (ctrl && k === 'u') setQuery('');
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  $('again').addEventListener('click', () => reopen());
+  $('again').addEventListener('keydown', (e) => {
+    if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); reopen(e.key === '?' ? '' : e.key); if (e.key === '?') toggleHelp(true); }
+  });
+  // A key pressed while nothing has focus still belongs to the prompt.
+  addEventListener('keydown', (e) => {
+    if (document.activeElement !== document.body && document.activeElement !== code || e.metaKey || e.ctrlKey || e.key === 'Tab') return;
+    (open ? input : $('again')).focus({ preventScroll: true });
+  }, true);
+
+  // The mouse never takes focus away from the query.
+  $('ui').addEventListener('mousedown', (e) => { if (e.target !== input && !code.contains(e.target)) { e.preventDefault(); input.focus({ preventScroll: true }); } });
+  const rowAt = (e) => { const el = e.target.closest('.ffp-row'); return el ? top + rows.indexOf(el) : -1; };
+  let taps = { i: -1, t: 0 };
+  list.addEventListener('click', (e) => {
+    const i = rowAt(e); if (i < 0 || !found[i]) return;
+    const gutter = e.clientX < list.getBoundingClientRect().left + 34, item = found[i].item, again = taps.item === item && e.timeStamp - taps.t < 400;
+    cur = i; taps = { item: gutter ? null : item, t: e.timeStamp };
+    if (gutter || e.shiftKey || e.metaKey || e.ctrlKey) mark(item); else draw();
+    follow();
+    if (again) accept();
+  });
+  let spin = 0;
+  list.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault();
+    spin -= e.deltaMode ? e.deltaY * ROW : e.deltaY; const n = Math.trunc(spin / ROW); spin -= n * ROW; if (n) move(n, true);
+  }, { passive: false });
+  let pull = null; // touch: drag the list itself
+  list.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') pull = { y: e.clientY }; });
+  list.addEventListener('pointermove', (e) => { if (!pull) return; const n = Math.trunc((e.clientY - pull.y) / ROW); if (n) { list.setPointerCapture(e.pointerId); pull.y += n * ROW; move(n, true); } });
+  for (const t of ['pointerup', 'pointercancel']) list.addEventListener(t, () => { pull = null; });
+  $('mark').addEventListener('click', () => { mark(found[cur]?.item); move(1); });
+  $('open').addEventListener('click', accept);
+  $('back').addEventListener('click', () => setQuery(back.rest));
+  $('ask').addEventListener('click', () => toggleHelp());
+  $('tray').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) mark(items[b.dataset.i]); });
+
+  $('again').tabIndex = -1;
+  new ResizeObserver(() => { layout(); draw(); }).observe($('ui'));
+  filter();
+  if (!hf.preview) { input.focus({ preventScroll: true }); }
+
+  /* Gallery card: three letters, two steps away from the best match, a mark, and back. */
+  if (hf.preview) {
+    setQuery('rpt');
+    if (!hf.reducedMotion) {
+      const script = [[1900, () => move(1)], [620, () => move(1)], [1500, () => setQuery('rp')], [140, () => setQuery('r')], [140, () => setQuery('')], [1200, () => setQuery('r')], [170, () => setQuery('rp')], [190, () => setQuery('rpt')],
+        [2100, () => setQuery('')], [500, () => setQuery('.')], [110, () => setQuery('.y')], [120, () => setQuery('.ya')], [110, () => setQuery('.yaml')], [160, () => setQuery('.yaml$')], [500, () => setQuery('.yaml$ !')], [260, () => setQuery('.yaml$ !st')], [160, () => setQuery('.yaml$ !stag')], [1800, () => setQuery('')], [400, () => setQuery('r')], [170, () => setQuery('rp')], [190, () => setQuery('rpt')]];
+      let i = 0, timer;
+      const play = () => { const [wait, act] = script[i % script.length]; timer = setTimeout(() => { act(); i++; play(); }, wait); };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); play(); });
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Tray Algebra</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .bta {
+    --c: clamp(72px, 11vw, 112px); --lamp: clamp(46px, 6.6vw, 60px);
+    --tan: color-mix(in oklab, #b07a45 75%, var(--c4)); /* wood has to look like wood, even in a green theme */
+    --wood: color-mix(in oklab, var(--tan) 34%, var(--surface)); --plank: color-mix(in oklab, var(--tan) 58%, var(--surface-2));
+    /* Day cards are the lighter end of the theme and night cards the darker end, whichever way round the theme is. */
+    --day: light-dark(var(--surface), var(--text)); --day-ink: light-dark(var(--text), var(--bg));
+    --night: light-dark(var(--text), var(--bg)); --night-ink: light-dark(var(--bg), var(--text));
+    position: relative; display: grid; grid-template-rows: auto 1fr auto; width: 100%; height: 100%; overflow: hidden;
+    background: linear-gradient(color-mix(in oklab, var(--tan) 10%, var(--bg)), var(--bg) 55%); color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .bta button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: none; -webkit-touch-callout: none; }
+  .bta svg { display: block; }
+  .bta [hidden] { display: none !important; }
+
+  /* ---- lanterns on a cord: one for each box ---- */
+  .bta-top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 0 20px; }
+  .bta-cord { position: relative; display: flex; }
+  .bta-cord > svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--lamp) * .6); pointer-events: none; }
+  .bta-lamp { width: var(--lamp); height: 82px; position: relative; font-weight: 700; font-size: 15px; }
+  .bta-lamp svg { width: 100%; height: 100%; overflow: visible; }
+  .bta-lamp .glass { fill: var(--surface); stroke: var(--text-muted); stroke-width: 2; transition: fill var(--dur-3); }
+  .bta-lamp .iron { stroke: var(--text-muted); stroke-width: 2.5; fill: none; }
+  .bta-lamp .halo { fill: var(--accent); opacity: 0; transition: opacity var(--dur-3); }
+  .bta-lamp.is-lit .glass { fill: var(--accent); stroke: var(--accent); }
+  .bta-lamp.is-lit .halo { opacity: .2; }
+  .bta-lamp text { fill: var(--text); text-anchor: middle; font: 700 15px var(--font-ui); }
+  .bta-lamp.is-lit text { fill: var(--on-accent); }
+  .bta-lamp[aria-current="true"] .glass { stroke: var(--text); stroke-width: 4; }
+  .bta-tools { display: flex; gap: 8px; align-items: center; height: 82px; }
+  .bta-tool { min-width: 76px; height: 52px; padding: 0 14px !important; border-radius: 26px; background: var(--surface-2) !important; box-shadow: inset 0 0 0 1.5px var(--border); font-weight: 600; font-size: 16px; transition: transform var(--dur-1), opacity var(--dur-2); }
+  .bta-tool:active { transform: scale(.94); }
+  .bta-tool[aria-disabled="true"] { background: transparent !important; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
+
+  /* ---- the scales ---- */
+  .bta-board { position: relative; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 3vw, 32px); padding: 62px clamp(12px, 3vw, 32px) 26px; }
+  .bta-beam { position: absolute; top: 14px; left: 25%; right: 25%; height: 12px; border-radius: 6px; background: var(--plank); transform: rotate(var(--turn, 0deg)); transition: transform 700ms var(--ease-spring); }
+  .bta-beam::after { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--wood); border: 4px solid var(--plank); }
+  .bta-tray { position: relative; min-width: 0; border-radius: calc(var(--radius) + 12px); background: var(--wood); padding: 10px; transform: translateY(var(--tip, 0px)); transition: transform 700ms var(--ease-spring); }
+  .bta-tray::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 100%; height: 44px; background: linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--plank) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)) left / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1.5px), var(--plank) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)) right / 50% 100% no-repeat; }
+  .bta-felt {
+    height: 100%; border-radius: calc(var(--radius) + 4px); background: var(--bg); box-shadow: inset 0 4px 14px rgb(0 0 0 / .22), inset 0 0 0 2px transparent;
+    display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: clamp(6px, 1.6vw, 18px); padding: 6px; transition: box-shadow var(--dur-2);
+  }
+  .bta-tray.is-over .bta-felt { box-shadow: inset 0 4px 14px rgb(0 0 0 / .22), inset 0 0 0 4px var(--accent); }
+
+  /* ---- cards ---- */
+  .bta .bta-card, .bta-socket { position: relative; width: var(--c); height: calc(var(--c) * 1.14); border-radius: calc(var(--c) * .15); flex: none; }
+  .bta .bta-card { background: var(--day); color: var(--day-ink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--day-ink) 45%, var(--day)), 0 5px 0 1px color-mix(in srgb, var(--day-ink) 32%, var(--day)); transition: opacity var(--dur-2), translate var(--dur-2) var(--ease-out), rotate var(--dur-2) var(--ease-out); cursor: grab; }
+  .bta .bta-card.is-night { background: radial-gradient(circle at 20% 30%, var(--night-ink) 1.3px, transparent 1.9px), radial-gradient(circle at 82% 78%, var(--night-ink) 1.3px, transparent 1.9px), radial-gradient(circle at 16% 82%, var(--night-ink) 1px, transparent 1.6px), var(--night); color: var(--night-ink); box-shadow: 0 0 0 2px var(--night), inset 0 0 0 3px var(--night-ink), 0 5px 0 1px color-mix(in srgb, var(--night-ink) 45%, var(--night)); }
+  .bta-card > svg { width: 100%; height: 100%; pointer-events: none; }
+  .bta-card .art { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .bta-card .f { fill: var(--art); } .bta-card .g { fill: color-mix(in oklab, var(--art) 55%, var(--day)); }
+  .is-night .f, .is-night .g { fill: none; }
+  .is-night .art { stroke-dasharray: 5 3.6; }
+  .bta-card text { fill: currentColor; stroke: none; text-anchor: middle; font: 700 34px var(--font-display); }
+  .bta-card:active, .bta-socket:active, .bta-box:active, .bta-lamp:active { scale: .95; }
+  .bta-card.is-held { translate: 0 -14px; outline: 4px solid var(--accent); outline-offset: 4px; }
+  .bta-card.is-locked, .bta-box.is-locked { opacity: .45; }
+  .bta .bta-card.is-hint, .bta-socket.is-hint, .bta-swirl.is-hint, .bta-tool.is-hint, .bta-tray.is-hint .bta-felt { animation: bta-hint 900ms ease-in-out 3; }
+  @keyframes bta-hint { 50% { box-shadow: 0 0 0 9px var(--accent); } }
+
+  .bta .bta-box { width: calc(var(--c) * 1.4); height: calc(var(--c) * 1.4); flex: none; border-radius: 12px; }
+  .bta-box > svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .bta-box .wood { fill: var(--plank); stroke: var(--text); stroke-width: 2.4; stroke-linejoin: round; }
+  .bta-box .grain { stroke: var(--text); stroke-width: 1.4; opacity: .4; fill: none; }
+  .bta-box .dark { fill: var(--night); stroke: var(--text); stroke-width: 2; }
+  .bta-box .eye { fill: var(--accent); }
+  .bta-box .lid { transform-origin: 10px 42px; transition: transform 420ms var(--ease-spring); }
+  .bta-box .eyes { transition: transform var(--dur-3) var(--ease-out); animation: bta-blink 4.6s infinite; transform-origin: 50px 62px; }
+  @keyframes bta-blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
+  .bta-box text { fill: var(--text); text-anchor: middle; font: italic 700 27px Georgia, "Times New Roman", serif; }
+  .bta-box.is-ajar .lid { transform: rotate(-9deg); }
+  .bta-box.is-ajar { animation: bta-rattle 1500ms infinite; }
+  @keyframes bta-rattle { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(-2.5deg); } 84% { transform: rotate(2.5deg); } 92% { transform: rotate(-1.5deg); } }
+  .bta-box.is-open .lid { transform: rotate(-104deg); }
+  .bta-box.is-open .eyes { opacity: 0; animation: none; }
+
+  .bta .bta-swirl { width: var(--c); height: var(--c); color: var(--good); flex: none; border-radius: 50%; }
+  .bta-swirl svg { width: 100%; height: 100%; pointer-events: none; animation: bta-spin 3.4s linear infinite; }
+  .bta-swirl:hover svg { animation-duration: 1.2s; }
+  @keyframes bta-spin { to { transform: rotate(-360deg); } }
+
+  .bta .bta-socket { border: 4px dashed var(--accent); background: color-mix(in oklab, var(--accent) 14%, var(--bg)); }
+  .bta .bta-socket.is-asking { animation: bta-ask 1300ms ease-in-out infinite; }
+  .bta-socket > svg { width: 100%; height: 100%; opacity: .55; }
+  .bta-socket .art { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; } .bta-socket .f, .bta-socket .g { fill: none; }
+  .bta-socket text { fill: currentColor; text-anchor: middle; font: 700 34px var(--font-display); }
+  @keyframes bta-ask { 50% { scale: 1.07; background: color-mix(in oklab, var(--accent) 30%, var(--bg)); } }
+  .bta-tether { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .bta-tether path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 13; animation: bta-run 700ms linear infinite; }
+  @keyframes bta-run { to { stroke-dashoffset: -14; } }
+
+  /* ---- the shelf ---- */
+  .bta-shelf { position: relative; min-height: calc(var(--c) * 1.14 + 58px); padding: 10px 20px 24px; display: flex; align-items: flex-end; justify-content: center; gap: 22px; }
+  .bta-shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: var(--plank); }
+  .bta-web { color: var(--text-muted); opacity: .5; margin-bottom: 50px; }
+  .bta-end { align-self: center; width: 100%; max-width: 900px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .bta-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 17px; }
+  .bta-facts li { display: flex; gap: 10px; align-items: center; }
+  .bta-facts svg { color: var(--accent); flex: none; }
+  .bta-facts .no { color: var(--text-muted); } .bta-facts .no svg { color: var(--text-muted); }
+  .bta-go { display: flex; gap: 10px; }
+  .bta .bta-go button { min-height: 60px; padding: 0 22px; border-radius: 30px; font-weight: 700; font-size: 18px; background: var(--surface-2); }
+  .bta .bta-go .is-main { background: var(--accent); color: var(--on-accent); }
+
+  .bta-fly { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .bta-fly > * { position: absolute !important; left: 0; top: 0; }
+  .bta .bta-fly .bta-card { transition: none; box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 45%, transparent), 0 22px 34px rgb(0 0 0 / .34); cursor: grabbing; }
+  .bta-moth { width: 84px; height: 84px; margin: -42px 0 0 -42px; color: var(--text); }
+  .bta-moth .wing { fill: var(--accent); stroke: var(--text); stroke-width: 2; animation: bta-flap 130ms ease-in-out infinite alternate; transform-origin: 40px 40px; }
+  @keyframes bta-flap { to { transform: scaleX(.35); } }
+  .bta-mote { width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--good); }
+
+  /* ---- replay ---- */
+  .bta-replay { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  .bta-paper { width: min(100%, 780px); max-height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 22px; border-radius: calc(var(--radius) + 8px); background: var(--surface); box-shadow: var(--shadow); }
+  .bta-paper h2 { margin: 0; font: 700 24px var(--font-display); }
+  .bta-paper ol { margin: 0; padding: 0; list-style: none; overflow-y: auto; touch-action: pan-y; }
+  .bta-paper li { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+  .bta-paper li small { grid-column: 1 / -1; color: var(--text-muted); font-size: 15px; }
+  .bta-minis { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; --c: 34px; }
+  .bta-minis b { padding: 0 6px; }
+  .bta-minis .bta-card, .bta-minis .bta-box { cursor: default; box-shadow: none; outline: 1px solid var(--text-muted); }
+  .bta-minis .bta-box { width: 38px; height: 38px; outline: 0; }
+  .bta-eq { font: italic 26px/1.2 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+  .bta-paper li:last-child .bta-eq { font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .bta-tools { height: 60px; margin: 0 auto; }
+    .bta-top { justify-content: center; }
+    .bta-paper li { grid-template-columns: 1fr; }
+    .bta-facts { width: 100%; }
+    .bta-go { width: 100%; } .bta-go button { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bta *, .bta *::before { transition: none !important; animation: none !important; } .bta .is-hint, .bta-tray.is-hint .bta-felt { box-shadow: 0 0 0 7px var(--accent) !important; } }
+</style>
+
+<main class="bta" id="bta">
+  <header class="bta-top">
+    <nav class="bta-cord" id="bta-cord" aria-label="Boxes"></nav>
+    <div class="bta-tools">
+      <button type="button" class="bta-tool" id="bta-undo">Undo</button>
+      <button type="button" class="bta-tool" id="bta-hint">Hint</button>
+      <button type="button" class="bta-tool" id="bta-again">Restart</button>
+    </div>
+  </header>
+  <section class="bta-board" id="bta-board">
+    <div class="bta-beam" aria-hidden="true"></div>
+    <div class="bta-tray" data-side="L" role="group" aria-label="Left tray"><div class="bta-felt"></div></div>
+    <div class="bta-tray" data-side="R" role="group" aria-label="Right tray"><div class="bta-felt"></div></div>
+    <svg class="bta-tether" id="bta-tether" aria-hidden="true"><path/></svg>
+  </section>
+  <section class="bta-shelf" id="bta-shelf" role="group" aria-label="Your cards"></section>
+  <div class="bta-fly" id="bta-fly" aria-hidden="true"></div>
+  <div class="bta-replay" id="bta-replay" hidden></div>
+</main>
+
+<script>
+(() => {
+  const root = document.getElementById('bta'), $ = (id) => document.getElementById('bta-' + id);
+  const board = $('board'), shelf = $('shelf'), fly = $('fly'), tether = $('tether').firstElementChild;
+  const trays = { L: board.querySelector('[data-side=L]'), R: board.querySelector('[data-side=R]') };
+  const felt = { L: trays.L.firstElementChild, R: trays.R.firstElementChild };
+  const other = { L: 'R', R: 'L' };
+  const calm = () => hf.reducedMotion;
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  /* ---------- art: day cards are painted, night cards are the same drawing as a constellation ---------- */
+  const ART = {
+    beetle: ['--c2', '<path d="M19 31l-9-5M18 40H8M20 49l-8 6M45 31l9-5M46 40h10M44 49l8 6M28 17l-5-8M36 17l5-8"/><path class="g" d="M23 26a9 9.5 0 0 1 18 0z"/><path class="f" d="M32 25c10 0 14 7 14 15 0 10-6 17-14 17s-14-7-14-17c0-8 4-15 14-15zM32 25v32"/><path d="M25 36h.1M26 46h.1M39 36h.1M38 46h.1" stroke-width="5"/>'],
+    teacup: ['--c6', '<path d="M46 29h4a6.500 6.500 0 0 1 0 13h-5"/><path class="f" d="M12 26h34v9a15 15 0 0 1-15 15h-4a15 15 0 0 1-15-15z"/><path class="g" d="M12 26h34v6H12z"/><path d="M9 55h40M23 19c-4-4 3-6 0-10M34 19c-4-4 3-6 0-10"/>'],
+    acorn: ['--c4', '<path class="f" d="M17 31c0 13 8 21 15 27 7-6 15-14 15-27z"/><path class="g" d="M13 31c0-10 8-16 19-16s19 6 19 16z"/><path d="M32 15c0-4 2-6 6-7M23 24l5 5M33 21l6 8M42 23l2 5"/>'],
+    key: ['--c5', '<path class="f" d="M21 10a12 12 0 1 1-.1 0zM21 18a4 4 0 1 0 .1 0z" fill-rule="evenodd"/><path d="M29.500 30.500L53 54M43 44l7-7M50 51l6-6" stroke-width="4"/>'],
+    snail: ['--c3', '<path class="g" d="M7 53h40c8 0 10-8 9-17l-2-9c-6 0-9 3-9 8 0 5-2 8-6 8z"/><path class="f" d="M26 21a15 15 0 1 1-.1 0z"/><path d="M26 36c1-4 7-3 6 2s-9 6-12 1 0-12 7-12 11 6 10 12M53 27l-3-9M56 27l4-8"/>']
+  };
+  const LETTER = { beetle: 'b', teacup: 't', acorn: 'a', key: 'k', snail: 's' };
+  const night = (t) => (t.k === 'n' ? t.v < 0 : t.s < 0);
+  const mag = (t) => (t.k === 'n' ? String(Math.abs(t.v)) : LETTER[t.k] || t.k);
+  const nameOf = (t) => t.k === 'x' ? 'Box' : t.k === 'swirl' ? 'Swirl' : ART[t.k] ? (night(t) ? 'Night ' : 'Day ') + t.k : (night(t) ? 'minus ' : '') + mag(t);
+  const face = (t) => {
+    const corner = night(t) ? '<path d="M54 6a6.500 6.500 0 1 0 4 9 5.500 5.500 0 0 1-4-9z" fill="currentColor"/>' : '<circle cx="54" cy="11" r="4" fill="currentColor"/><path d="M54 4v-1M54 19v-1M47 11h-1M62 11h-1" stroke="currentColor" stroke-width="2"/>';
+    const y = ART[t.k] ? 0 : 1;
+    return `<svg viewBox="0 ${y ? 0 : -3} 64 72" aria-hidden="true" style="--art:var(${ART[t.k]?.[0] || '--c1'})">${corner}${ART[t.k] ? `<g class="art">${ART[t.k][1]}</g>` : `<text x="${night(t) ? 29 : 32}" y="49">${night(t) ? '\u2212' : ''}${mag(t)}</text>`}</svg>`;
+  };
+  const BOX = (x) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="wood" d="M14 42h72v50H14z"/><path class="grain" d="M14 58h20M66 58h20M14 75h72"/>
+    ${x ? '' : '<rect class="dark" x="31" y="53" width="38" height="18" rx="5"/>'}${x ? '<text x="50" y="82">x</text>' : ''}<g class="eyes" ${x ? 'style="display:none"' : ''}><circle class="eye" cx="43" cy="62" r="4.500"/><circle class="eye" cx="57" cy="62" r="4.500"/></g>
+    <g class="lid"><path class="wood" d="M9 28h82v14H9z"/><path class="grain" d="M15 35h70"/></g></svg>`;
+  const SWIRL = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="9" d="M50 50c0-9 14-9 14 2S47 70 37 61s-8-30 11-36 38 9 37 28-19 36-41 34"/><path stroke-width="5" opacity=".55" d="M12 58C8 36 20 16 40 10"/></svg>';
+
+  /* ---------- levels: every side is a list of signed terms, and the cards are drawn from it ---------- */
+  const d = (k) => ({ k, s: 1 }), n = (k) => ({ k, s: -1 }), num = (v) => ({ k: 'n', v }), X = { k: 'x', s: 1 };
+  const LEVELS = [
+    { L: [X, d('beetle'), n('beetle')], R: [d('acorn')], hand: [], par: 0 },
+    { L: [X, d('teacup')], R: [d('key')], hand: [n('teacup')], par: 1 },
+    { L: [d('acorn')], R: [n('snail'), X], hand: [d('snail')], par: 1 },
+    { L: [X, d('beetle'), d('teacup')], R: [d('key'), d('beetle')], hand: [n('beetle'), n('teacup'), d('beetle')], par: 2 },
+    { L: [X, d('a')], R: [d('b')], hand: [n('a'), n('b')], par: 1 },
+    { L: [X, num(3)], R: [num(7)], hand: [num(-3), num(3)], par: 1 }
+  ];
+  const same = (a, b) => a.k === b.k && a.s === b.s && a.v === b.v;
+  const twins = (a, b) => a.k === b.k && a.k !== 'x' && a.k !== 'swirl' && (a.k === 'n' ? a.v === -b.v : a.s === -b.s);
+  const joins = (a, b) => twins(a, b) || (a.k === 'n' && b.k === 'n');
+
+  let level = 0, L = [], R = [], pending = null, held = null, past = [], log = [], adds = 0, hinted = 0, hintStage = 0, won = false, uid = 0, touched = false;
+  const solved = new Set();
+  const side = (s) => (s === 'L' ? L : R);
+  const where = (id) => L.some((t) => t.id === id) ? 'L' : R.some((t) => t.id === id) ? 'R' : null;
+  const find = (id) => [...L, ...R].find((t) => t.id === id);
+
+  function sum(list) {
+    const t = list.filter((x) => x.k !== 'swirl').sort((a, b) => (b.k === 'x') - (a.k === 'x'));
+    return t.length ? t.map((x, i) => (night(x) ? (i ? ' \u2212 ' : '\u2212') : i ? ' + ' : '') + mag(x)).join('') : '0';
+  }
+  const note = (why) => log.push({ why, L: L.filter((t) => t.k !== 'swirl'), R: R.filter((t) => t.k !== 'swirl') });
+  const save = () => past.push({ L: [...L], R: [...R], log: [...log], adds });
+
+  /* ---------- drawing: elements are kept by id, so a card that moves really moves ---------- */
+  const els = new Map();
+  function make(t) {
+    const el = document.createElement('button');
+    el.type = 'button'; el.dataset.id = t.id; el.dataset.f = '';
+    if (t.k === 'x') { el.className = 'bta-box'; el.innerHTML = BOX(level > 3); }
+    else if (t.k === 'swirl') { el.className = 'bta-swirl'; el.innerHTML = SWIRL; }
+    else { el.className = 'bta-card' + (night(t) ? ' is-night' : ''); el.innerHTML = face(t); }
+    return el;
+  }
+  function slot(id, label, t) {
+    let el = els.get(id);
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.id = id; el.dataset.f = ''; el.className = 'bta-socket'; els.set(id, el); }
+    el.innerHTML = t ? face(t) : '';
+    el.classList.toggle('is-asking', !!t);
+    el.setAttribute('aria-label', label);
+    return el;
+  }
+  const rectOf = (el) => el.getBoundingClientRect();
+
+  /* from: { id: rect } says where a new card is coming from, for instance the finger that dropped it. */
+  function render(from = {}) {
+    const old = new Map([...els].map(([id, el]) => [id, el.isConnected ? rectOf(el) : null]));
+    const alive = new Set();
+    for (const s of ['L', 'R']) {
+      const want = side(s).map((t) => {
+        if (!els.has(t.id)) els.set(t.id, make(t));
+        const el = els.get(t.id), locked = !!pending && pending.id !== t.id;
+        el.setAttribute('aria-label', nameOf(t) + (t.k === 'swirl' ? ', tap to clear' : ''));
+        el.classList.toggle('is-held', held?.id === t.id);
+        el.classList.toggle('is-locked', locked);
+        el.setAttribute('aria-disabled', locked);
+        if (t.k !== 'x' && t.k !== 'swirl') el.setAttribute('aria-pressed', held?.id === t.id);
+        return el;
+      });
+      if (pending && pending.side !== s) want.push(slot('socket', `Empty place. The ${s === 'L' ? 'left' : 'right'} tray needs a ${nameOf(pending.t)} too`, pending.t));
+      if (!pending && held?.from === 'hand') want.push(slot('slot' + s, `Put it on the ${s === 'L' ? 'left' : 'right'} tray`));
+      want.forEach((el, i) => { if (felt[s].children[i] !== el) felt[s].insertBefore(el, felt[s].children[i] || null); alive.add(el.dataset.id); });
+      while (felt[s].children.length > want.length) felt[s].lastChild.remove();
+    }
+    for (const [id, el] of els) if (!alive.has(id)) { el.remove(); els.delete(id); }
+    for (const [id, el] of els) {
+      el.getAnimations().forEach((a) => a.id === 'move' && a.cancel());
+      if (calm()) continue;
+      const to = rectOf(el), was = from[id] || old.get(id);
+      if (was) {
+        const x = was.left + was.width / 2 - to.left - to.width / 2, y = was.top + was.height / 2 - to.top - to.height / 2;
+        if (Math.abs(x) + Math.abs(y) > 1) el.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], { id: 'move', duration: 340, easing: 'cubic-bezier(.2,1.1,.3,1)' });
+      } else el.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { id: 'move', duration: 260, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+    }
+    drawHand(); tilt(); boxMood(); tie();
+    $('undo').setAttribute('aria-disabled', !past.length && !pending);
+    document.querySelectorAll('.bta-lamp').forEach((b, i) => {
+      b.classList.toggle('is-lit', solved.has(i)); b.setAttribute('aria-current', i === level);
+      b.setAttribute('aria-label', `Box ${i + 1}${solved.has(i) ? ', opened' : ''}`);
+    });
+  }
+  function drawHand() {
+    if (won) return;
+    const hand = LEVELS[level].hand;
+    if (shelf.dataset.level !== String(level)) {
+      shelf.dataset.level = level;
+      shelf.innerHTML = hand.length ? '' : '<svg class="bta-web" width="150" height="76" viewBox="0 0 150 76" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 0h150M0 0l75 70L150 0M75 70V0M38 35c12 4 25 4 37 0 12 4 25 4 37 0M20 18c18 5 36 5 55 0 19 5 37 5 55 0"/></svg>';
+      hand.forEach((t, i) => { const el = make({ ...t, id: 'h' + i }); shelf.append(el); });
+    }
+    hand.forEach((t, i) => {
+      const el = shelf.children[i], locked = !!pending && !same(t, pending.t);
+      el.setAttribute('aria-label', nameOf(t) + ', on your shelf');
+      el.setAttribute('aria-pressed', held?.id === 'h' + i);
+      el.classList.toggle('is-held', held?.id === 'h' + i);
+      el.classList.toggle('is-locked', locked);
+      el.setAttribute('aria-disabled', locked);
+    });
+  }
+  /* The scales really tip. A day card is a weight, a night card is a lift. */
+  function tilt(lean) {
+    const p = pending ? { side: pending.side, t: pending.t, by: 16 } : lean ? { ...lean, by: 6 } : null;
+    const v = p ? (p.side === 'L' ? 1 : -1) * (night(p.t) ? -1 : 1) * p.by : 0;
+    trays.L.style.setProperty('--tip', v + 'px'); trays.R.style.setProperty('--tip', -v + 'px');
+    board.style.setProperty('--turn', -Math.atan(v / (board.clientWidth / 4)) * 180 / Math.PI + 'deg');
+  }
+  let tieUntil = 0, tieRaf = 0;
+  function tie() { tieUntil = performance.now() + 900; if (!tieRaf) tieRaf = requestAnimationFrame(drawTie); }
+  function drawTie(now) {
+    tieRaf = now < tieUntil ? requestAnimationFrame(drawTie) : 0;
+    const a = pending && els.get(pending.id), b = els.get('socket');
+    if (!a || !b) return tether.setAttribute('d', '');
+    const o = rectOf(board), p = rectOf(a), q = rectOf(b), y = (r) => r.top - o.top - 4;
+    const x1 = p.left + p.width / 2 - o.left, x2 = q.left + q.width / 2 - o.left, top = Math.min(y(p), y(q)) - 54;
+    tether.setAttribute('d', `M${x1} ${y(p)}C${x1} ${top} ${x2} ${top} ${x2} ${y(q)}`);
+  }
+
+  /* ---------- rules ---------- */
+  const tidy = (list) => !list.some((a, i) => a.k === 'swirl' || list.some((b, j) => j > i && joins(a, b)));
+  const boxSide = () => (L.some((t) => t.k === 'x') ? 'L' : 'R');
+  const alone = () => side(boxSide()).length === 1 && !pending;
+  function boxMood() {
+    const box = els.get(side(boxSide()).find((t) => t.k === 'x')?.id);
+    if (!box) return;
+    box.classList.toggle('is-ajar', alone() && !won && !(tidy(L) && tidy(R)));  // alone, but the other tray has work left
+    box.classList.toggle('is-open', won);
+  }
+  function add(s, t, from, beside) {
+    const card = { ...t, id: 't' + uid++ };
+    const list = [...side(s)], i = list.findIndex((x) => x.id === beside);
+    list.splice(i < 0 ? list.length : i + 1, 0, card);
+    save();
+    s === 'L' ? L = list : R = list;
+    pending = { id: card.id, side: s, t };
+    after(); render(from ? { [card.id]: from } : {});
+    hf.announce(`${nameOf(t)} on the ${s === 'L' ? 'left' : 'right'} tray. The other tray needs the same card.`);
+  }
+  function fill(from) {
+    const s = other[pending.side], card = { ...pending.t, id: 't' + uid++ };
+    from ||= rectOf(els.get('socket'));
+    s === 'L' ? L = [...L, card] : R = [...R, card];
+    note(`Put ${sum([card])} on both sides`);
+    pending = null; adds++;
+    after(); render({ [card.id]: from });
+    hf.announce(`${nameOf(card)} on both trays. Balanced.`);
+    check();
+  }
+  function cancel() {
+    const t = find(pending.id), el = els.get(pending.id), at = rectOf(el), i = LEVELS[level].hand.findIndex((h) => same(h, t));
+    ({ L, R, log, adds } = past.pop());
+    pending = null; after(); render();
+    if (!calm()) shelf.children[i]?.animate([{ transform: `translate(${at.left - rectOf(shelf.children[i]).left}px,${at.top - rectOf(shelf.children[i]).top}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    hf.announce('Card taken back.');
+  }
+  function join(s, a, b, from) {
+    const A = find(a), B = find(b), zero = twins(A, B), elB = els.get(b), at = rectOf(elB);
+    save();
+    const made = zero ? { k: 'swirl', id: 's' + uid++ } : { k: 'n', v: A.v + B.v, id: 't' + uid++ };
+    const list = side(s).filter((t) => t.id !== a).map((t) => (t.id === b ? made : t));
+    const ghosts = calm() ? [] : [[elB, at], [els.get(a), from || rectOf(els.get(a))]].map(([el, r]) => { const g = lift(el, r); g.className += ' is-ghost'; return [g, r]; });
+    s === 'L' ? L = list : R = list;
+    note(zero ? `${sum([A, B].sort((a, b) => night(a) - night(b)))} makes 0` : `${sum([B, A])} makes ${sum([made])}`);
+    after(); render({ [made.id]: at });
+    const el = els.get(made.id);
+    ghosts.forEach(([g, r], i) => {
+      const x = at.left + at.width / 2 - r.left - r.width / 2, y = at.top + at.height / 2 - r.top - r.height / 2, o = origin(r);
+      g.animate([{ transform: `translate(${o.x}px,${o.y}px)`, opacity: 1 }, { transform: `translate(${o.x + x}px,${o.y + y}px) rotate(${i ? -200 : 200}deg) scale(.2)`, opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).onfinish = () => g.remove();
+    });
+    if (!calm()) el.animate([{ transform: 'rotate(-160deg) scale(.2)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+    if (!zero && !calm()) { // count from the old number to the new one
+      const text = el.querySelector('text'), end = text.textContent, step = Math.sign(made.v - B.v);
+      let v = B.v, t = setInterval(() => { v += step; text.textContent = v === made.v ? end : String(v).replace('-', '\u2212'); if (v === made.v) clearInterval(t); }, 90);
+      text.textContent = String(B.v).replace('-', '\u2212');
+    }
+    hf.announce(zero ? `${nameOf(A)} and ${nameOf(B)} turn into a swirl.` : `Together they make ${nameOf(made)}.`);
+    check();
+    return el;
+  }
+  function pop(id) {
+    const s = where(id), el = els.get(id), r = rectOf(el);
+    s === 'L' ? L = L.filter((t) => t.id !== id) : R = R.filter((t) => t.id !== id);
+    after(); render();
+    if (!calm()) {
+      const o = origin(r), x = o.x + r.width / 2, y = o.y + r.height / 2;
+      for (let i = 0; i < 11; i++) {
+        const m = document.createElement('i'), a = i / 11 * 6.283 + .3, far = r.width * (.6 + (i % 3) * .22);
+        m.className = 'bta-mote'; fly.append(m);
+        m.animate([{ transform: `translate(${x}px,${y}px) scale(1.2)` }, { transform: `translate(${x + Math.cos(a) * far}px,${y + Math.sin(a) * far}px) scale(0)` }], { duration: 420, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).onfinish = () => m.remove();
+      }
+      for (const near of side(s)) els.get(near.id).animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: 260, easing: 'ease-out' }); // the tray feels the pop
+    }
+    hf.announce('Gone.');
+    check();
+  }
+  /* Not an error, just a "not yet": what is unfinished moves, and nothing turns red. */
+  function wiggle(el, by = 7) { if (el && !calm()) el.animate([{ translate: '0' }, { translate: `${-by}px` }, { translate: `${by}px` }, { translate: `${-by / 2}px` }, { translate: '0' }], { duration: 340, easing: 'ease-out' }); }
+  function unfinished() { wiggle(els.get('socket'), 10); hf.announce(`The ${pending.side === 'L' ? 'right' : 'left'} tray still needs a ${nameOf(pending.t)}.`); }
+  function bump(el, from) {
+    if (calm() || !el) return;
+    const r = rectOf(el), x = r.left + r.width / 2 - from.left - from.width / 2, y = r.top + r.height / 2 - from.top - from.height / 2, m = Math.hypot(x, y) || 1;
+    el.animate([{ translate: '0' }, { translate: `${x / m * 14}px ${y / m * 14}px` }, { translate: '0' }], { duration: 300, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+  }
+  function after() { held = null; hintStage = 0; touched = true; clearHints(); }
+  const clearHints = () => root.querySelectorAll('.is-hint').forEach((el) => el.classList.remove('is-hint'));
+
+  /* ---------- opening the box ---------- */
+  let finish = null;
+  function check() {
+    boxMood();
+    if (won || !alone() || !tidy(L) || !tidy(R)) return;
+    won = true; solved.add(level);
+    const lamp = $('cord').querySelectorAll('.bta-lamp')[level], box = els.get(side(boxSide())[0].id);
+    boxMood();
+    hf.announce(`The box is alone. It opens. ${sum(L)} = ${sum(R)}.`);
+    const run = level;
+    let done = false;
+    finish = () => { if (done) return; done = true; finish = null; fly.querySelector('.bta-moth')?.remove(); if (level !== run || !won) return; lamp.classList.add('is-lit'); showEnd(); };
+    if (calm()) return finish();
+    lamp.classList.remove('is-lit');
+    const a = origin(rectOf(box)), b = origin(rectOf(lamp)), w = rectOf(box).width, x = a.x + w / 2, y = a.y + w * .4, X2 = b.x + rectOf(lamp).width / 2, Y2 = b.y + 50;
+    const moth = document.createElement('div');
+    moth.className = 'bta-moth';
+    moth.innerHTML = '<svg viewBox="0 0 80 80"><g class="wing"><path d="M40 36C28 12 6 12 6 30c0 10 12 16 34 12zM40 36C52 12 74 12 74 30c0 10-12 16-34 12zM40 42C24 46 18 56 24 63c7 6 14-4 16-18zM40 42c16 4 22 14 16 21-7 6-14-4-16-18z"/></g><path d="M40 30v26M40 31l-7-11M40 31l7-11" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></svg>';
+    fly.append(moth);
+    const sway = x < X2 ? -90 : 90, steps = Array.from({ length: 13 }, (_, i) => {
+      const t = i / 12, u = 1 - t, cx = x + sway * 1.6, cy = Math.min(y, Y2 + 230) - 90;
+      return { transform: `translate(${u * u * x + 2 * u * t * cx + t * t * X2}px,${u * u * y + 2 * u * t * cy + t * t * Y2 + Math.sin(t * 15) * 9 * u}px) rotate(${Math.sin(t * 11) * 14}deg) scale(${t < .1 ? .3 + t * 7 : 1 - t * .55})` };
+    });
+    moth.animate(steps, { duration: 1250, delay: 180, fill: 'both', easing: 'ease-in-out' }).onfinish = () => finish?.();
+  }
+  const STAR = (on) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.700 5.900 6.300.8-4.600 4.400 1.200 6.400L12 17.300l-5.600 3.200 1.200-6.400L3 9.700l6.300-.8z"/></svg>`;
+  function showEnd() {
+    const par = LEVELS[level].par, fact = (on, text) => `<li class="${on ? '' : 'no'}">${STAR(on)}${text}</li>`;
+    shelf.dataset.level = 'end';
+    shelf.innerHTML = `<div class="bta-end"><ul class="bta-facts">${fact(true, 'The box is open')}${fact(adds <= par, `${adds} ${adds === 1 ? 'card' : 'cards'} added, the fewest is ${par}`)}${fact(!hinted, hinted ? 'With a hint' : 'Without a hint')}</ul>
+      <div class="bta-go"><button type="button" id="bta-show" data-f>See it as equations</button><button type="button" class="is-main" id="bta-next" data-f>${level < 5 ? 'Next box' : 'First box'}</button></div></div>`;
+    $('show').onclick = openReplay;
+    $('next').onclick = () => load((level + 1) % 6);
+    if (!hf.preview) $('next').focus({ preventScroll: true });
+    if (!calm()) shelf.firstChild.animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  }
+  function openReplay() {
+    const mini = (t) => t.k === 'x' ? `<span class="bta-box">${BOX(level > 3)}</span>` : `<span class="bta-card${night(t) ? ' is-night' : ''}">${face(t)}</span>`;
+    const minis = (list) => list.length ? list.map(mini).join('') : '<span>empty</span>';
+    $('replay').innerHTML = `<section class="bta-paper" role="dialog" aria-modal="true" aria-label="What you did, as equations"><h2 tabindex="-1">What you did</h2><ol tabindex="0" aria-label="Steps">${log.map((e) =>
+      `<li><small>${e.why}</small><div class="bta-minis" aria-hidden="true">${minis(e.L)}<b>=</b>${minis(e.R)}</div><span class="bta-eq">${sum(e.L)} = ${sum(e.R)}</span></li>`).join('')}</ol>
+      <div class="bta-go" style="justify-content:flex-end"><button type="button" class="is-main" id="bta-shut">Close</button></div></section>`;
+    $('replay').hidden = false;
+    $('shut').onclick = closeReplay;
+    $('shut').focus({ preventScroll: true });
+    if (!calm()) $('replay').querySelectorAll('li').forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 140 + i * 420, fill: 'backwards', easing: 'ease-out' }));
+  }
+  function closeReplay() { $('replay').hidden = true; $('show')?.focus({ preventScroll: true }); }
+
+  function load(i, keep = false) {
+    if (keep) save(); else past = [];
+    const v = LEVELS[i], was = won, lost = shelf.contains(document.activeElement);
+    level = i; pending = held = null; won = false; finish = null; hinted = hinted && keep && !was ? hinted : 0; adds = 0; log = [];
+    fly.innerHTML = '';
+    L = v.L.map((t) => ({ ...t, id: 't' + uid++ })); R = v.R.map((t) => ({ ...t, id: 't' + uid++ }));
+    note('The start');
+    after(); touched = false;
+    render(); nudgeSoon();
+    if (lost && !hf.preview) els.get(side(boxSide()).find((t) => t.k === 'x').id).focus({ preventScroll: true });
+  }
+  function undo() {
+    if (!past.length || !$('replay').hidden) return;
+    if (pending) return cancel();
+    if (won) { won = false; finish = null; fly.innerHTML = ''; }
+    ({ L, R, log, adds } = past.pop());
+    after(); render();
+    hf.announce('Undone.');
+  }
+
+  /* ---------- hint: first the card, then on a second press where it goes ---------- */
+  function advice() {
+    const hand = LEVELS[level].hand, card = (t) => shelf.children[hand.findIndex((h) => same(h, t))];
+    if (pending) return [card(pending.t), els.get('socket')];
+    const home = side(boxSide()).filter((t) => t.s && t.k !== 'x'); // a card beside the box that nothing on the shelf can clear: only undo helps
+    const stuck = home.some((t) => { const net = home.reduce((n, u) => n + (u.k === t.k ? u.s : 0), 0); return net && !hand.some((h) => h.k === t.k && h.s === -Math.sign(net)); });
+    if (stuck && past.length) return [$('undo'), $('undo')];
+    for (const s of ['L', 'R']) { const w = side(s).find((t) => t.k === 'swirl'); if (w) return [els.get(w.id), els.get(w.id)]; }
+    for (const s of ['L', 'R']) for (const test of [twins, joins]) for (const a of side(s)) { const b = side(s).find((t) => t !== a && test(a, t)); if (b) return [els.get(a.id), els.get(b.id)]; }
+    const s = boxSide(), need = side(s).find((t) => t.k !== 'x' && hand.some((h) => twins(h, t)));
+    return need ? [card(hand.find((h) => twins(h, need))), trays[s]] : [$('undo'), $('undo')];
+  }
+  function hint() {
+    if (won) return;
+    hinted++;
+    const [a, b] = advice();
+    clearHints(); a.offsetWidth;
+    a.classList.add('is-hint');
+    if (hintStage++) b.classList.add('is-hint');
+    hf.announce('Hint: ' + (a.getAttribute('aria-label') || a.textContent) + (hintStage > 1 && b !== a ? ', then ' + b.getAttribute('aria-label') : '') + '.');
+  }
+
+  /* ---------- picking up, by finger or by tap ---------- */
+  const infoOf = (el) => {
+    const id = el.dataset.id;
+    return id[0] === 'h' ? { id, from: 'hand', t: LEVELS[level].hand[+id.slice(1)], el } : { id, from: where(id), t: find(id), el };
+  };
+  function tapped(el, byKey) {
+    const id = el.dataset.id;
+    if (won) return;
+    touched = true;
+    if (id === 'socket' || id.startsWith('slot')) {
+      if (held?.from !== 'hand') { if (pending) { unfinished(); wiggle(shelf.children[LEVELS[level].hand.findIndex((h) => same(h, pending.t))], 6); } return; }
+      const t = held.t, at = rectOf(held.el);
+      if (pending) return same(t, pending.t) ? (fill(at), byKey && focusNear()) : unfinished();
+      add(id.at(-1), t, at);
+      if (byKey) shelf.children[LEVELS[level].hand.findIndex((h) => same(h, t))].focus();
+      return;
+    }
+    const me = infoOf(el);
+    if (me.t.k === 'swirl') { if (pending) return unfinished(); pop(id); if (byKey) focusNear(); return; }
+    if (me.t.k === 'x') { drop(); return wiggle(el, 4); }
+    if (held && held.id !== id && held.from !== 'hand' && me.from === held.from) { // second tap: try the two together
+      const a = held;
+      if (joins(a.t, me.t)) { const made = join(me.from, a.id, id); if (byKey && !won) made.focus(); }
+      else { const r = rectOf(a.el); drop(); bump(el, r); hf.announce('Those two do nothing together.'); }
+      return;
+    }
+    if (pending && !(me.from === 'hand' && same(me.t, pending.t))) return id === pending.id ? cancel() : unfinished();
+    held = held?.id === id ? null : me;
+    render();
+    hf.announce(held ? `${nameOf(me.t)} picked up.` : 'Put down.');
+    if (held && pending && byKey) els.get('socket').focus();
+  }
+  function drop() { if (held) { held = null; render(); } }
+  const focusNear = () => { if (!won) (root.querySelector('.bta-swirl') || els.get(side(boxSide())[0].id)).focus(); };
+
+  /* ---------- dragging: the card is under the finger, to the pixel ---------- */
+  const origin = (r) => { const o = rectOf(root); return { x: r.left - o.left, y: r.top - o.top }; };
+  function lift(el, r) {
+    const f = el.cloneNode(true);
+    f.classList.remove('is-held', 'is-hint', 'is-locked'); f.removeAttribute('data-f'); f.removeAttribute('data-id'); f.tabIndex = -1;
+    const o = origin(r);
+    f.style.cssText = `width:${r.width}px;height:${r.height}px;transform:translate(${o.x}px,${o.y}px)`;
+    fly.append(f);
+    return f;
+  }
+  let drag = null;
+  function grab(el, x, y) {
+    if (held) drop();
+    const me = infoOf(el), r = rectOf(el);
+    clearHints(); touched = true;
+    drag = { ...me, r, dx: r.left - x, dy: r.top - y, x, y, vx: 0, tilt: 0, float: lift(el, r), size: r.width, at: r };
+    el.style.visibility = me.from === 'hand' ? '' : 'hidden';
+    if (me.from === 'hand') el.style.opacity = .35;
+    drag.raf = requestAnimationFrame(swing);
+    carry(x, y);
+  }
+  function swing() {
+    if (!drag) return;
+    const want = calm() ? 0 : Math.max(-14, Math.min(14, drag.vx * .9));
+    drag.tilt += (want - drag.tilt) * .2; drag.vx *= .8;
+    paint();
+    drag.raf = requestAnimationFrame(swing);
+  }
+  function paint() {
+    const o = rectOf(root);
+    drag.float.style.transform = `translate(${drag.x + drag.dx - o.left}px,${drag.y + drag.dy - o.top}px) rotate(${drag.tilt - (calm() ? 0 : 2)}deg) scale(1.07)`;
+  }
+  const mid = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+  function carry(x, y) {
+    drag.vx += (x - drag.x) * .5; drag.x = x; drag.y = y;
+    drag.at = { left: x + drag.dx, top: y + drag.dy, width: drag.size, height: drag.size * 1.14 };
+    paint();
+    const [cx, cy] = mid(drag.at);
+    let over = null, near = null, best = Infinity;
+    for (const s of ['L', 'R']) {
+      const r = rectOf(trays[s]);
+      if (cx > r.left && cx < r.right && cy > r.top - 20 && cy < r.bottom + 20) over = s;
+    }
+    for (const t of [...L, ...R]) {
+      if (t.id === drag.id) continue;
+      const el = els.get(t.id), s = where(t.id), [ex, ey] = mid(rectOf(el)), gap = Math.hypot(cx - ex, cy - ey), mate = !pending && joins(drag.t, t) && (drag.from === 'hand' || drag.from === s);
+      // A partner that senses the card leans toward it. That is the whole lesson of level one.
+      const pull = mate && t.k !== 'swirl' && !calm() ? Math.max(0, 1 - gap / (drag.size * 2.6)) : 0;
+      el.style.translate = pull ? `${(cx - ex) / gap * pull * 20}px ${(cy - ey) / gap * pull * 20}px` : '';
+      el.style.rotate = pull ? `${Math.sign(cx - ex) * pull * 9}deg` : '';
+      if (s === over && gap < drag.size * (mate ? 1 : .72) && gap / (mate ? 2 : 1) < best) { best = gap / (mate ? 2 : 1); near = t; }
+    }
+    drag.over = over; drag.near = near;
+    for (const s of ['L', 'R']) trays[s].classList.toggle('is-over', drag.from === 'hand' && over === s && pending?.side !== s);
+    if (!pending) tilt(drag.from === 'hand' && over ? { side: over, t: drag.t } : null);
+  }
+  function release(cancelled) {
+    const g = drag, home = () => {
+      const o = origin(rectOf(g.el));
+      const end = () => { g.float.remove(); g.el.style.visibility = g.el.style.opacity = ''; };
+      if (calm()) return end();
+      g.float.animate([{ transform: g.float.style.transform }, { transform: `translate(${o.x}px,${o.y}px)` }], { duration: 260, easing: 'cubic-bezier(.2,1.25,.35,1)' }).onfinish = end;
+    }, land = () => { g.float.remove(); g.el.style.visibility = g.el.style.opacity = ''; };
+    cancelAnimationFrame(g.raf);
+    drag = null;
+    for (const el of els.values()) el.style.translate = el.style.rotate = '';
+    for (const s of ['L', 'R']) trays[s].classList.remove('is-over');
+    if (!pending) tilt();
+    if (cancelled) return home();
+    if (pending) {
+      if (g.id === pending.id) { if (g.over === g.from) return home(); land(); return cancel(); }
+      if (g.from === 'hand' && same(g.t, pending.t) && g.over === other[pending.side]) { land(); return fill(g.at); }
+      home();
+      if (g.over || g.from !== 'hand') unfinished();
+      return;
+    }
+    if (g.from === 'hand') { if (!g.over) return home(); land(); return add(g.over, g.t, g.at, g.near?.id); }
+    if (g.near && g.over === g.from) {
+      if (joins(g.t, g.near)) { land(); return void join(g.from, g.id, g.near.id, g.at); }
+      bump(els.get(g.near.id), g.at);
+    }
+    home();
+  }
+
+  let press = null, lastUp = 0;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || press || drag) return;
+    if (finish) return finish();
+    const el = e.target.closest('[data-id]');
+    if (!el) { if (!e.target.closest('button')) drop(); return; }
+    if (won) return;
+    if (el.classList.contains('bta-swirl') && !pending) { lastUp = performance.now(); return pop(el.dataset.id); } // on touch-down: a bubble should not wait
+    press = { el, id: e.pointerId, x: e.clientX, y: e.clientY };
+    el.setPointerCapture(e.pointerId);
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== press?.id) return;
+    if (drag) return carry(e.clientX, e.clientY);
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 5 && press.el.classList.contains('bta-card')) {
+      if (pending && press.el.dataset.id !== pending.id && infoOf(press.el).from !== 'hand') { press.off = true; return; }
+      grab(press.el, press.x, press.y); carry(e.clientX, e.clientY);
+    }
+  });
+  const up = (e) => {
+    if (e.pointerId !== press?.id) return;
+    const { el } = press;
+    press = null; lastUp = performance.now();
+    if (drag) return release(e.type !== 'pointerup');
+    if (e.type === 'pointerup') tapped(el);
+  };
+  root.addEventListener('pointerup', up);
+  root.addEventListener('pointercancel', up);
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+  root.addEventListener('click', (e) => { // keyboard and assistive tech
+    const el = e.target.closest('[data-id]');
+    if (el && (!e.detail || performance.now() - lastUp > 700)) tapped(el, true);
+  });
+
+  /* ---------- keyboard ---------- */
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!$('replay').hidden) closeReplay(); else if (held) drop(); else if (pending) cancel(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (!$('replay').hidden) { if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('shut') ? $('replay').querySelector('ol') : $('shut')).focus(); } return; }
+    if (e.repeat && 'zhr'.includes(k)) return;
+    if (k === 'z') return undo();
+    if (k === 'h') return hint();
+    if (k === 'r') return load(level, true);
+    const dir = { arrowup: [0, -1], arrowdown: [0, 1], arrowleft: [-1, 0], arrowright: [1, 0] }[k];
+    if (!dir) return;
+    e.preventDefault();
+    const all = [...root.querySelectorAll('[data-f], .bta-lamp, .bta-tool')], on = document.activeElement;
+    if (!all.includes(on)) return (root.querySelector('.bta-felt .bta-card') || all[0]).focus();
+    const [ox, oy] = mid(rectOf(on));
+    let best = null, low = Infinity;
+    for (const el of all) {
+      if (el === on) continue;
+      const [x, y] = mid(rectOf(el)), along = (x - ox) * dir[0] + (y - oy) * dir[1], off = Math.abs((x - ox) * dir[1]) + Math.abs((y - oy) * dir[0]);
+      if (along > 8 && along + off * 2.2 < low) { low = along + off * 2.2; best = el; }
+    }
+    best?.focus();
+  });
+  $('undo').onclick = undo; $('hint').onclick = hint; $('again').onclick = () => load(level, true);
+
+  /* A shy invitation in the first two boxes, only until somebody touches something. */
+  let nudge;
+  function nudgeSoon() {
+    clearTimeout(nudge);
+    if (hf.preview || calm() || level > 1) return;
+    nudge = setTimeout(() => {
+      if (touched || hf.paused || drag) return;
+      if (level === 1) shelf.children[0].animate([{ translate: '0' }, { translate: '0 -18px' }, { translate: '0' }, { translate: '0 -7px' }, { translate: '0' }], { duration: 700, easing: 'ease-in-out' });
+      else for (const [i, by] of [[1, 1], [2, -1]]) {
+        const a = rectOf(els.get(L[1].id)), b = rectOf(els.get(L[2].id)), x = (b.left - a.left) * by, y = (b.top - a.top) * by, m = Math.hypot(x, y);
+        els.get(L[i].id).animate([{ translate: '0', rotate: '0deg' }, { translate: `${x / m * 11}px ${y / m * 11}px`, rotate: `${by * 5}deg`, offset: .4 }, { translate: `${x / m * 11}px ${y / m * 11}px`, rotate: `${by * 5}deg`, offset: .6 }, { translate: '0', rotate: '0deg' }], { duration: 1100, easing: 'ease-in-out' });
+      }
+      nudgeSoon();
+    }, 1600);
+  }
+
+  /* ---------- start ---------- */
+  $('cord').innerHTML = '<svg viewBox="0 0 600 36" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><path vector-effect="non-scaling-stroke" d="M0 2Q300 34 600 2"/></svg>';
+  LEVELS.forEach((_, i) => {
+    const b = document.createElement('button'), t = (i + .5) / 6, y = 2 + 64 * t * (1 - t); // where the cord hangs above this lantern
+    b.type = 'button'; b.className = 'bta-lamp';
+    b.innerHTML = `<svg viewBox="0 0 60 82" preserveAspectRatio="xMidYMin meet"><circle class="halo" cx="30" cy="${44 + y}" r="28"/><path class="iron" d="M30 ${y}v${22}"/><g transform="translate(0 ${y - 4})"><path class="iron" d="M22 28h16"/><path class="glass" d="M20 32h20l5 9v14l-5 8H20l-5-8V41z"/><text x="30" y="53">${i + 1}</text></g></svg>`;
+    b.onclick = () => load(i);
+    $('cord').append(b);
+  });
+  addEventListener('resize', tie);
+  load(hf.preview ? 1 : 0);
+
+  /* Gallery card: box two, played by a slow and careful hand. */
+  if (hf.preview) {
+    let live = 0;
+    const move = async (el, to, run) => {
+      if (!el || !to || run !== live) return;
+      const a = mid(rectOf(el)), b = mid(rectOf(to)), t0 = performance.now();
+      grab(el, ...a);
+      await new Promise((ok) => { const go = (now) => { if (run !== live || !drag) return ok(); const t = Math.min(1, (now - t0) / 950), k = t * t * (3 - 2 * t); carry(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * 3.14) * 30); t < 1 ? requestAnimationFrame(go) : ok(); }; requestAnimationFrame(go); });
+      if (run === live && drag) { await wait(120); if (drag) release(); }
+    };
+    const play = async () => {
+      const run = ++live, on = () => run === live;
+      while (on()) {
+        load(1); await wait(1000); if (!on()) return;
+        await move(shelf.children[0], els.get(L[1].id), run); await wait(1300); if (!on()) return;
+        await move(shelf.children[0], els.get('socket'), run); await wait(800); if (!on()) return;
+        await move(els.get(L[2]?.id), els.get(L[1]?.id), run); await wait(1000); if (!on()) return;
+        const s = L.find((t) => t.k === 'swirl'); if (s) pop(s.id);
+        await wait(4200);
+      }
+    };
+    hf.on('pause', () => { live++; if (drag) release(true); });
+    hf.on('resume', play);
+    if (!hf.paused && !calm()) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

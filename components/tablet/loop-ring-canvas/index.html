@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Ring Canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lrc {
+    position: relative; display: grid; grid-template-rows: 60px minmax(0, 1fr) 148px; width: 100%; height: 100%; min-height: 560px; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .lrc [hidden] { display: none !important; }
+  .lrc canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .lrc-top { display: flex; align-items: center; gap: 4px; padding: 6px 12px 0 24px; }
+  .lrc-top h1 { margin: 0 auto 0 0; font: 700 20px/24px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lrc-top h1 span { font: 400 14px/24px var(--font-ui); color: var(--text-muted); margin-left: 8px; }
+  .lrc-beats { display: flex; gap: 7px; margin: 0 14px 0 8px; align-items: center; }
+  .lrc-beats i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--text) 18%, transparent); }
+  .lrc-beats i.is-on { background: var(--text); scale: 1.35; }
+  .lrc-tempo { font-size: 14px; color: var(--text-muted); margin-right: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lrc-tempo b { color: var(--text); font-size: 17px; }
+  .lrc-tool { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; }
+  .lrc-tool:hover { background: var(--surface-2); }
+  .lrc-tool[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .lrc-tool[aria-disabled="true"] { color: var(--text-muted); } .lrc-tool[aria-disabled="true"] svg { opacity: .5; }
+
+  .lrc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); padding: 4px 14px; gap: 6px; }
+  .lrc-cell { position: relative; display: grid; place-items: center; min-height: 0; }
+  .lrc-ring { width: var(--d, 200px); height: var(--d, 200px); border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: pointer; touch-action: none; -webkit-touch-callout: none; }
+  .lrc-ring:focus-visible { outline-offset: 5px; }
+  .lrc-more { position: absolute; left: calc(50% + var(--d, 200px) * .5 - 36px); top: calc(50% + var(--d, 200px) * .5 - 36px); width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--text-muted); display: grid; place-items: center; cursor: pointer; }
+  .lrc-more:hover { background: var(--surface-2); color: var(--text); }
+  .lrc-undo { position: absolute; left: 50%; bottom: calc(50% - var(--d, 200px) * .5 - 4px); translate: -50% 0; height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; }
+
+  .lrc-menu { position: absolute; z-index: 3; width: 190px; padding: 6px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .lrc-menu button { display: block; width: 100%; height: 46px; border: 0; border-radius: 12px; background: transparent; text-align: left; padding: 0 14px; font-size: 16px; font-weight: 500; cursor: pointer; }
+  .lrc-menu button:hover { background: var(--surface-2); }
+  .lrc-pill { position: absolute; left: 50%; top: 62px; translate: -50% 0; z-index: 2; border-radius: 20px; padding: 9px 18px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; white-space: nowrap; pointer-events: none; }
+
+  .lrc-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 6px 20px 20px; }
+  .lrc-pad {
+    position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 26px; background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: none; text-align: left;
+    box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--text) 10%, transparent); transition: translate 60ms, box-shadow 60ms;
+  }
+  .lrc.is-rec .lrc-pad { box-shadow: inset 0 0 0 3px var(--bad), inset 0 -8px 0 var(--bad); }
+  .lrc-pad.is-down, .lrc.is-rec .lrc-pad.is-down { translate: 0 4px; box-shadow: inset 0 2px 0 color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 18%, var(--surface-2)); }
+  .lrc.is-rec .lrc-pad.is-down { background: var(--bad); color: var(--bg); }
+  .lrc-pad b { position: absolute; left: 20px; top: 16px; font-size: 19px; line-height: 24px; font-weight: 650; }
+  .lrc-pad kbd { position: absolute; right: 18px; top: 18px; font: 500 14px/20px var(--font-ui); color: inherit; opacity: .8; }
+  .lrc-pad svg { position: absolute; left: 20px; bottom: 20px; pointer-events: none; }
+  .lrc-notes { position: absolute; inset: auto 20px 22px; height: 34px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: end; pointer-events: none; }
+  .lrc-notes i { border-radius: 5px; background: currentColor; opacity: .28; transition: opacity var(--dur-2); }
+  .lrc-notes i.is-on { opacity: 1; transition: none; }
+  @media (hover: none) { .lrc-pad kbd { display: none; } }
+  @media (max-width: 700px) {
+    .lrc { grid-template-rows: 54px minmax(0, 1fr) 130px; } .lrc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 8px; gap: 2px; }
+    .lrc-top { padding: 4px 4px 0 14px; gap: 0; } .lrc-top h1 { font-size: 17px; } .lrc-top h1 span, .lrc-tempo { display: none; } .lrc-tool { width: 44px; }
+    .lrc-pads { gap: 8px; padding: 4px 10px 14px; } .lrc-pad { border-radius: 20px; } .lrc-pad b { left: 12px; top: 12px; font-size: 16px; } .lrc-pad svg { left: 12px; } .lrc-notes { inset: auto 10px 20px; gap: 3px; } .lrc-pad kbd { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lrc * { transition: none !important; } }
+</style>
+
+<main class="lrc" id="lrc">
+  <canvas id="lrc-cv" aria-hidden="true"></canvas>
+  <header class="lrc-top">
+    <h1>Laundromat, 2 am<span>Odd Socks</span></h1>
+    <div class="lrc-beats" id="lrc-beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="lrc-tempo"><b>96</b> bpm</div>
+    <button class="lrc-tool" id="lrc-metro" type="button" aria-pressed="false" aria-label="Metronome"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.500h6l3.500 17h-13zM11 14l6-9M6 14h10"/></svg></button>
+    <button class="lrc-tool" id="lrc-mute" type="button" aria-pressed="false" aria-label="Mute"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500v5h3.500L11 17.500v-13L6.500 8.500z"/><path id="lrc-mute-x" d="M14.500 8a4 4 0 0 1 0 6M17 5.500a8 8 0 0 1 0 11"/></svg></button>
+    <button class="lrc-tool" id="lrc-back" type="button" aria-label="Undo"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 4 3.500 8l4 4M4 8h9a5 5 0 0 1 0 10H8.500"/></svg></button>
+  </header>
+  <section class="lrc-grid" id="lrc-grid" aria-label="Loops"></section>
+  <section class="lrc-pads" id="lrc-pads" aria-label="Pads"></section>
+  <div class="lrc-pill" id="lrc-pill" hidden></div>
+  <div class="lrc-menu" id="lrc-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-do="dub">Add a layer</button>
+    <button type="button" role="menuitem" data-do="merge">Merge into…</button>
+    <button type="button" role="menuitem" data-do="clear">Clear</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lrc-' + id), root = document.getElementById('lrc');
+  const cv = $('cv'), g = cv.getContext('2d'), TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mod = (a, n) => ((a % n) + n) % n;
+  const SPB = 60 / 96, BAR = 4, REC = 8, EARLY = 0.12 / SPB, NEVER = Infinity;
+
+  /* ================= Transport: one clock, in beats ================= */
+  let zero = performance.now() - (hf.preview ? 12.6 : 0.4) * SPB * 1000, heldAt = 0;
+  const beat = () => ((heldAt || performance.now()) - zero) / 1000 / SPB;
+  const nextBar = () => Math.floor(beat() / BAR + 1e-6) * BAR + BAR;
+
+  /* ================= Rings ================= */
+  const COLOURS = [1, 3, 5, 4, 6, 1, 3, 5];
+  const NAME = { thud: 'Thud', clack: 'Clack', hum: 'Hum', glass: 'Glass' };
+  const ev = (t, s, n = 0, d = 0.5, l = 0) => ({ t, s, n, d, l });
+  const blank = () => ({ state: 'empty', events: [], len: REC, start: 0, on: NEVER, off: NEVER, at: 0, q: '', dub: false, vol: 0.8, name: '', layers: 1 });
+  const rings = Array.from({ length: 8 }, (_, i) => Object.assign(blank(), { i, c: COLOURS[i], ox: 0, oy: 0, vx: 0, vy: 0, z: 1, vz: 0, fat: 0, lay: 1, hit: 0, said: 0, showVol: 0, pop: 0 }));
+  const load = (r, name, len, events, playing) => Object.assign(r, { name, len, events, state: playing ? 'play' : 'stop', on: playing ? 0 : NEVER });
+  load(rings[0], 'Beat', 8, [ev(0, 'thud'), ev(1, 'clack'), ev(1.75, 'thud'), ev(2.5, 'thud'), ev(3, 'clack'), ev(4, 'thud'), ev(5, 'clack'), ev(6.5, 'thud'), ev(7, 'clack'), ev(7.75, 'clack')], true);
+  load(rings[1], 'Bass', 8, [ev(0, 'bass', 1, 0.9), ev(1.5, 'bass', 1, 0.4), ev(2.5, 'bass', 2, 0.9), ev(4, 'bass', 0, 0.9), ev(5.5, 'bass', 0, 0.4), ev(6.5, 'bass', 3, 1.2)], true);
+  load(rings[2], 'Chords', 16, [ev(0, 'chord', 0, 3.6), ev(4, 'chord', 1, 3.6), ev(8, 'chord', 2, 3.6), ev(12, 'chord', 3, 3.6)], hf.preview);
+  rings[1].vol = 0.6; rings.forEach((r) => { r.fat = r.vol; });
+
+  const KEEP = ['state', 'len', 'start', 'vol', 'name', 'layers', 'c'];
+  const past = [];
+  const snapshot = () => JSON.stringify(rings.map((r) => ({ ...Object.fromEntries(KEEP.map((k) => [k, r[k]])), state: ['armed', 'rec'].includes(r.state) ? 'empty' : r.state, events: r.state === 'rec' ? [] : r.events })));
+  const remember = (s = snapshot()) => { past.push(s); if (past.length > 60) past.shift(); refresh(); };
+  function undo() {
+    if (!past.length) return; const saved = JSON.parse(past.pop()), b = beat();
+    saved.forEach((s, i) => { const r = rings[i], was = r.state; if (was === 'armed' && s.state === 'empty') return; Object.assign(r, s, { q: '', dub: false, on: s.state === 'play' ? (was === 'play' ? r.on : b) : NEVER, off: NEVER }); if (was !== s.state) r.pop = 1; });
+    hideUndo(); refresh(); hf.announce('Undone');
+  }
+
+  /* ---- what a tap means. The answer is always visible at once, the change waits for the bar ---- */
+  function arm(r) {
+    const busy = rings.find((o) => o.state === 'rec');
+    for (const o of rings) if (o.state === 'armed') Object.assign(o, { state: 'empty' }); // only the latest one records
+    r.state = 'armed'; r.at = busy ? busy.on : nextBar(); r.events = []; r.vol = 0.8; r.start = r.at; r.c = COLOURS[r.i]; if (undoFor === r) hideUndo();
+    hf.announce(`Ring ${r.i + 1} records on the next bar`);
+  }
+  function queue(r, what) { // stop or play on the next bar. Doing it again before then takes it back
+    if (r.q) { r.q = ''; r.off = NEVER; if (r.state === 'stop') r.on = NEVER; return; }
+    r.q = what; r.at = nextBar(); if (what === 'stop') r.off = r.at; else { r.on = r.at; r.off = NEVER; }
+  }
+  function tap(r, now = performance.now()) {
+    if (picking) return choose(r);
+    const again = now - r.tapped < 320; r.tapped = now;
+    if (r.state === 'empty') { if (now - (r.cancelled || -1e4) > 450) arm(r); }
+    else if (r.state === 'armed') { if (!again) { r.state = 'empty'; r.cancelled = now; hf.announce('Cancelled'); } }
+    else if (r.state === 'rec' && !r.events.length) { if (!again) { Object.assign(r, blank()); r.cancelled = now; hf.announce('Cancelled'); } } // nothing played yet: a plain change of mind
+    else if (r.state === 'rec') { if (!again && r.on - nextBar() > 0.1) { r.on = nextBar(); r.len = r.on - r.start; } } // finish early, on the bar
+    else if (r.dub) endDub(r);
+    else if (again && !r.wasDub) { if (r.q) queue(r); layer(r); return; }
+    else queue(r, r.state === 'play' ? 'stop' : 'play');
+    r.wasDub = false; refresh();
+  }
+  function layer(r) {
+    if (r.state !== 'play' && r.state !== 'stop') return; if (r.dub) return endDub(r);
+    r.preDub = snapshot(); r.preLayers = r.layers; r.dub = true; r.layers = r.events.reduce((m, e) => Math.max(m, e.l), 0) + 2; r.dubSince = beat(); r.dubNotes = 0;
+    if (r.state === 'stop') { if (!r.q) queue(r, 'play'); r.dubSince = r.at; } else if (r.q) queue(r);
+    refresh(); hf.announce(`Adding a layer to ring ${r.i + 1}`);
+  }
+  function endDub(r) {
+    r.dub = false; r.wasDub = true; if (r.dubNotes) { remember(r.preDub); hf.announce('Layer added'); } else r.layers = r.preLayers; refresh();
+  }
+  function clear(r) {
+    if (r.state === 'empty') return; if (r.state === 'armed' || r.state === 'rec') { Object.assign(r, blank(), { vol: r.vol }); refresh(); return; }
+    remember(); scatter(r); const name = r.name; Object.assign(r, blank()); hush(r); refresh(); offerUndo(r, 'Undo clear'); hf.announce(`${name} cleared`);
+  }
+  function merge(from, to) {
+    if (from === to || !from.events.length || ['armed', 'rec'].includes(to.state)) return false;
+    remember();
+    if (to.state === 'empty') { // an empty ring is simply a new home
+      const keep = { state: from.state, events: from.events, len: from.len, start: from.start, vol: from.vol, name: from.name, layers: from.layers, on: from.on, off: from.off, q: from.q, at: from.at, c: from.c };
+      Object.assign(to, blank(), keep); Object.assign(from, blank()); from.c = COLOURS[from.i];
+      hf.announce(`${to.name} moved to ring ${to.i + 1}`);
+    } else {
+      const len = Math.max(from.len, to.len), base = to.events.reduce((m, e) => Math.max(m, e.l), 0) + 1, all = [];
+      for (let k = 0; k < len / to.len; k++) for (const e of to.events) all.push({ ...e, t: e.t + k * to.len });
+      for (let k = 0; k < len / from.len; k++) for (const e of from.events) all.push({ ...e, t: mod(from.start + e.t + k * from.len - to.start, len), l: e.l + base, v: (e.v ?? 1) * from.vol / Math.max(to.vol, 0.05), born: beat() - 9, fly: performance.now() });
+      Object.assign(to, { events: all, len, layers: Math.max(...all.map((e) => e.l)) + 1, name: `${to.name.replace(/ \+\d+$/, '')} +${(+(to.name.match(/ \+(\d+)$/)?.[1] || 0)) + 1 + (+(from.name.match(/ \+(\d+)$/)?.[1] || 0))}`, pop: 1 });
+      if (to.state === 'stop' && from.state === 'play') { to.state = 'play'; to.on = beat(); to.off = NEVER; to.q = ''; }
+      ghosts.push({ x: pos(from).x, y: pos(from).y, to, c: from.c, at: performance.now(), fat: from.fat });
+      hf.announce(`${from.name} merged into ring ${to.i + 1}`); Object.assign(from, blank());
+    }
+    from.ox = from.oy = from.vx = from.vy = 0; offerUndo(from, 'Undo merge'); refresh(); return true;
+  }
+
+  function settle() { // state changes that have come due. Called from the timer and from every frame
+    const b = beat();
+    for (const r of rings) {
+      if (r.state === 'armed' && b >= r.at) { Object.assign(r, { state: 'rec', start: r.at, len: REC, on: r.at + REC, off: NEVER, layers: 1 }); r.pre = snapshot(); hf.announce('Recording'); refresh(); }
+      if (r.state === 'rec' && b >= r.on) {
+        for (const h of held.values()) letGo(h, r);
+        r.events = r.events.filter((e) => e.t < r.len);
+        if (!r.events.length) { Object.assign(r, blank()); say('Nothing was played'); refresh(); continue; }
+        const n = {}; r.events.forEach((e) => { n[e.s] = (n[e.s] || 0) + 1; }); r.name = NAME[Object.keys(n).sort((x, y) => n[y] - n[x])[0]];
+        r.state = 'play'; r.pop = 1; remember(r.pre); hf.announce(`Ring ${r.i + 1}, looping`); refresh();
+      }
+      if (r.q && b >= r.at) { r.state = r.q; r.q = ''; if (r.state === 'stop') { r.on = NEVER; r.off = NEVER; } refresh(); }
+      if (r.dub && r.state === 'play' && b - r.dubSince > r.len + 0.5) endDub(r); // a whole lap without a note
+    }
+  }
+
+  /* ================= Sound ================= */
+  let ctx, master, wet, muted = false, doneTo = 0, noiseBuf; const gains = [];
+  const PENTA = [261.63, 311.13, 349.23, 392, 466.16], LOW = [51.91, 65.41, 77.78, 58.27], CHORDS = [[261.6, 311.1, 392], [207.7, 261.6, 311.1], [174.6, 261.6, 349.2], [196, 233.1, 349.2]];
+  function wakeSound() {
+    if (hf.preview || ctx) { if (ctx?.state === 'suspended' && !hf.paused) ctx.resume(); return; }
+    try {
+      ctx = new AudioContext({ latencyHint: 'interactive' }); const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6;
+      master = ctx.createGain(); master.gain.value = 0; master.connect(comp).connect(ctx.destination); if (!muted) master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.5);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const n = noiseBuf.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
+      const room = ctx.createBuffer(2, ctx.sampleRate * 1.4, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = room.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 4; }
+      const verb = ctx.createConvolver(); verb.buffer = room; wet = ctx.createGain(); wet.gain.value = 0.22; wet.connect(verb).connect(master);
+      rings.forEach((r) => { const o = ctx.createGain(); o.gain.value = r.vol; o.connect(master); o.connect(wet); gains.push(o); }); doneTo = beat();
+    } catch { ctx = null; }
+  }
+  const hush = (r) => { const o = gains[r.i]; if (!o) return; o.gain.cancelScheduledValues(0); o.gain.setTargetAtTime(0, ctx.currentTime, 0.02); r.hushed = beat() + 0.5; };
+  function voice(s, n, when, secs, vol, out) { // returns a way to let go of a held note
+    const env = ctx.createGain(); env.connect(out); const G = env.gain; let end = when + secs; const nodes = [];
+    const osc = (type, f, to = env) => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, when); o.connect(to); nodes.push(o); return o; };
+    G.setValueAtTime(0, when);
+    if (s === 'thud') { const o = osc('sine', 150); o.frequency.exponentialRampToValueAtTime(46, when + 0.09); G.linearRampToValueAtTime(vol * 0.95, when + 0.003); G.exponentialRampToValueAtTime(0.001, end = when + 0.38); }
+    else if (s === 'clack') { const b = ctx.createBufferSource(), f = ctx.createBiquadFilter(); b.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.9; b.connect(f).connect(env); nodes.push(b); const o = osc('triangle', 420); o.frequency.exponentialRampToValueAtTime(190, when + 0.05); G.linearRampToValueAtTime(vol * 0.5, when + 0.002); G.exponentialRampToValueAtTime(0.001, end = when + 0.17); }
+    else if (s === 'glass') { const f = PENTA[n] * 2, m = ctx.createGain(); m.gain.setValueAtTime(f * 1.4, when); m.gain.exponentialRampToValueAtTime(1, when + 0.5); osc('sine', f * 2.76, m); const o = osc('sine', f); m.connect(o.frequency); G.linearRampToValueAtTime(vol * 0.26, when + 0.003); G.exponentialRampToValueAtTime(0.001, end = when + 1.3); }
+    else {
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 2; f.connect(env); const bass = s === 'bass', chord = s === 'chord', list = bass ? [LOW[n]] : chord ? CHORDS[n] : [PENTA[n]];
+      f.frequency.setValueAtTime(bass ? 420 : chord ? 700 : 1100, when); if (bass) f.frequency.exponentialRampToValueAtTime(160, when + 0.4);
+      for (const h of list) { osc(bass ? 'sawtooth' : 'triangle', h, f); osc('sawtooth', h * 1.005, f).detune.value = 4; }
+      const top = vol * (bass ? 0.34 : chord ? 0.07 : 0.2); G.linearRampToValueAtTime(top, when + (chord ? 0.18 : 0.02)); G.setTargetAtTime(top * 0.75, when + 0.2, 0.3);
+      if (secs < 90) { G.setTargetAtTime(0, end, 0.09); end += 0.6; }
+    }
+    nodes.forEach((o) => { o.start(when); if (end < when + 90) o.stop(end); });
+    return () => { const t = ctx.currentTime; if (s !== 'hum') return; G.cancelScheduledValues(t); G.setTargetAtTime(0, t, 0.08); nodes.forEach((o) => o.stop(t + 0.6)); };
+  }
+  const click = (when, high) => { const o = ctx.createOscillator(), e = ctx.createGain(); o.frequency.value = high ? 1560 : 1040; e.gain.setValueAtTime(0.11, when); e.gain.exponentialRampToValueAtTime(0.001, when + 0.05); o.connect(e).connect(master); o.start(when); o.stop(when + 0.06); };
+  function schedule() { // a 25 ms timer looking 110 ms ahead: timing never depends on frames
+    if (heldAt) return; settle(); const b = beat();
+    if (!ctx || ctx.state !== 'running') { doneTo = b; return; }
+    const from = Math.max(doneTo, b - 0.1), to = b + 0.11 / SPB; if (to <= from) return; doneTo = to; const when = (x) => Math.max(ctx.currentTime, ctx.currentTime + (x - b) * SPB);
+    for (const r of rings) {
+      if (r.on === NEVER) continue; if (r.hushed && b > r.hushed) { r.hushed = 0; } const lo = Math.max(from, r.on), hi = Math.min(to, r.off); if (hi <= lo) continue;
+      gains[r.i].gain.setTargetAtTime(r.vol, ctx.currentTime, 0.02);
+      for (const e of r.events) { const x = r.start + e.t + Math.ceil((lo - r.start - e.t) / r.len) * r.len; if (x < hi && !(e.born && x < e.born + 0.75)) voice(e.s, e.n, when(x), Math.max(0.12, e.d * SPB), Math.min(1.6, e.v ?? 1), gains[r.i]); }
+    }
+    const count = rings.some((r) => r.state === 'armed' && r.at - b <= BAR); // the count-in always ticks
+    if (metro || count) for (let k = Math.ceil(from); k < to; k++) click(when(k), k % BAR === 0);
+  }
+  setInterval(schedule, 25);
+  let metro = false;
+
+  /* ================= Pads ================= */
+  const held = new Map(); let note = 2;
+  const ICON = { thud: '<circle cx="17" cy="17" r="13" fill="currentColor"/>', clack: '<path d="M17 2l4 9 10-3-6 9 6 9-10-3-4 9-4-9-10 3 6-9-6-9 10 3z" fill="currentColor"/>' };
+  ['thud', 'clack', 'hum', 'glass'].forEach((s, i) => {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'lrc-pad'; el.dataset.s = s; el.setAttribute('aria-label', NAME[s]); el.setAttribute('aria-keyshortcuts', 'ASDF'[i]);
+    el.innerHTML = `<b>${NAME[s]}</b><kbd>${'ASDF'[i]}</kbd>` + (ICON[s] ? `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">${ICON[s]}</svg>` : `<div class="lrc-notes">${[30, 45, 60, 78, 100].map((h) => `<i style="height:${h}%"></i>`).join('')}</div>`);
+    const at = (e) => { const r = el.getBoundingClientRect(); return clamp(Math.floor((e.clientX - r.left - 14) / (r.width - 28) * 5), 0, 4); };
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; el.setPointerCapture(e.pointerId); const n = at(e); if (!ICON[s]) note = n; hitPad(s, n, 'p' + e.pointerId); });
+    el.addEventListener('pointermove', (e) => { const h = held.get('p' + e.pointerId); if (!h || ICON[s]) return; const n = at(e); if (n !== h.n) { note = n; lift('p' + e.pointerId); hitPad(s, n, 'p' + e.pointerId); } }); // slide for the next note
+    for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, (e) => lift('p' + e.pointerId));
+    el.addEventListener('click', (e) => { if (!e.detail) { hitPad(s, note, 'k'); setTimeout(() => lift('k'), 220); } });
+    $('pads').append(el);
+  });
+  const padOf = (s) => $('pads').querySelector(`[data-s=${s}]`);
+  function hitPad(s, n, id) {
+    wakeSound(); const el = padOf(s), b = beat() - (ctx && !muted ? Math.min(0.15, ctx.outputLatency || 0) / SPB : 0), notes = [];
+    el.classList.add('is-down'); const bar = el.querySelectorAll('.lrc-notes i')[n]; bar?.classList.add('is-on');
+    const h = { s, n, b, el, bar, notes }; if (ctx) h.stop = voice(s, n, ctx.currentTime, s === 'hum' ? 99 : 1, 0.9, master);
+    for (const r of rings) {
+      const soon = r.state === 'armed' && r.at - b < EARLY, rec = r.state === 'rec' && b < r.on; if (!soon && !rec && !(r.dub && r.state === 'play')) continue;
+      const raw = soon ? 0 : Math.max(0, b - r.start), grid = Math.round(raw * 4) / 4; // marks appear where you played, then lean most of the way to the nearest sixteenth
+      const e = { ...ev(mod(raw, r.len), s, n, s === 'hum' ? 0.15 : 0.5, r.dub ? r.layers - 1 : 0), to: mod(raw + (grid - raw) * 0.7, r.len), born: b, hot: performance.now() };
+      if (rec && raw + (grid - raw) * 0.7 >= r.on - r.start) e.to = 0;
+      r.events.push(e); notes.push([r, e]); if (r.dub) { r.dubNotes++; r.dubSince = b; }
+    }
+    held.set(id, h);
+  }
+  function letGo(h, only) { for (const [r, e] of h.notes) if (!only || r === only) { if (h.s === 'hum') e.d = clamp(beat() - h.b, 0.2, r.len * 0.95); } if (only) h.notes = h.notes.filter(([r]) => r !== only); }
+  function lift(id) { const h = held.get(id); if (!h) return; held.delete(id); letGo(h); h.stop?.(); if (![...held.values()].some((o) => o.s === h.s)) h.el.classList.remove('is-down'); h.bar?.classList.remove('is-on'); }
+
+  /* ================= Ring gestures ================= */
+  const els = rings.map((r) => {
+    const cell = document.createElement('div'); cell.className = 'lrc-cell';
+    cell.innerHTML = `<button type="button" class="lrc-ring"></button><button type="button" class="lrc-more" aria-haspopup="menu" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></svg></button><button type="button" class="lrc-undo" hidden>Undo</button>`;
+    $('grid').append(cell); const [ring, more, un] = cell.children; un.onclick = undo; more.onclick = () => openMenu(r);
+    ring.addEventListener('click', (e) => { if (!e.detail) { wakeSound(); tap(r, performance.now() + (r.keyed = (r.keyed || 0) + 1000)); } }); // keys and assistive tech never count as a double tap
+    return { cell, ring, more, un };
+  });
+  let D = 200, boxes = [], hand = null; const home = (r) => boxes[r.i], pos = (r) => ({ x: home(r).x + r.ox, y: home(r).y + r.oy });
+  const isOver = (r, p) => Math.hypot(p.x - home(r).x, p.y - home(r).y) < D * 0.56;
+  function layout() {
+    const b = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), c = els[0].cell.getBoundingClientRect();
+    cv.width = b.width * dpr; cv.height = b.height * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); D = Math.floor(Math.min(c.width - 14, c.height - 18, 250)); root.style.setProperty('--d', D + 'px');
+    boxes = els.map(({ cell }) => { const q = cell.getBoundingClientRect(); return { x: q.left - b.left + q.width / 2, y: q.top - b.top + q.height / 2 }; });
+  }
+  rings.forEach((r, i) => {
+    const el = els[i].ring; let p = null; const fingers = new Set();
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button) return; wakeSound(); el.setPointerCapture(e.pointerId); fingers.add(e.pointerId); closeMenu();
+      if (p) { if (!p.kind) { p.kind = 'two'; clearTimeout(p.timer); } return; }
+      p = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: e.timeStamp, kind: '', path: 0, turn: 0, a: null }; r.press = true;
+      p.timer = setTimeout(() => { if (p && !p.kind && r.events.length && r.state !== 'rec') { p.kind = 'lift'; hand = { r, over: null }; navigator.vibrate?.(12); } }, 350);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!p || e.pointerId !== p.id) return; const h = home(r), b = root.getBoundingClientRect(), dx = e.clientX - p.x, dy = e.clientY - p.y; p.path += Math.hypot(dx, dy); p.x = e.clientX; p.y = e.clientY;
+      const far = Math.hypot(p.x - p.x0, p.y - p.y0), cx = p.x - b.left - h.x, cy = p.y - b.top - h.y, a = Math.atan2(cy, cx), da = p.a == null ? 0 : Math.atan2(Math.sin(a - p.a), Math.cos(a - p.a)); p.a = a;
+      if (p.kind === 'lift') { hand.tx = p.x - p.x0; hand.ty = p.y - p.y0; hand.over = rings.find((o) => o !== r && isOver(o, { x: p.x - b.left, y: p.y - b.top }) && !['armed', 'rec'].includes(o.state)) || null; return; }
+      if (Math.hypot(cx, cy) > 14) p.turn += da;
+      if (!p.kind && p.path > 14) { clearTimeout(p.timer); p.kind = p.path / Math.max(1, e.timeStamp - p.t0) > 0.75 ? 'swipe' : 'slow'; }
+      const straight = far / Math.max(p.path, 1);
+      if ((p.kind === 'slow' || (p.kind === 'swipe' && straight < 0.8)) && Math.abs(p.turn) > 0.44 && r.events.length) { p.kind = 'vol'; p.db = 20 * Math.log10(Math.max(r.vol, 0.03)); p.before = snapshot(); p.turn = 0; r.ox = r.oy = 0; }
+      if (p.kind === 'slow' && p.path > 40 && straight > 0.93 && far > D * 0.45 && e.timeStamp - p.t0 < 450) p.kind = 'swipe';
+      if (p.kind === 'swipe' && r.state !== 'empty') { r.sx = (p.x - p.x0) * 0.16; r.sy = (p.y - p.y0) * 0.16; r.torn = clamp(far / (D * 0.5), 0, 1); }
+      if (p.kind === 'vol') setVol(r, p.db + p.turn / (Math.PI / 2) * 6);
+    });
+    const end = (e) => {
+      fingers.delete(e.pointerId); if (!p) return; if (p.kind === 'two') { if (!fingers.size) { const quick = e.timeStamp - p.t0 < 600; p = null; r.press = false; if (quick && r.events.length) layer(r); } return; }
+      if (e.pointerId !== p.id) return; clearTimeout(p.timer); const q = p, cancel = e.type === 'pointercancel'; p = null; r.press = false; r.sx = r.sy = r.torn = 0;
+      if (q.kind === 'lift') { const o = hand.over; hand = null; if (cancel || !o || !merge(r, o)) { /* springs home */ } return; }
+      if (cancel) { if (q.kind === 'vol') { r.vol = JSON.parse(q.before)[r.i].vol; r.showVol = 0; } return; }
+      if (q.kind === 'swipe' && Math.hypot(q.x - q.x0, q.y - q.y0) > D * 0.4 && e.timeStamp - q.t0 < 600) return clear(r);
+      if (q.kind === 'vol') { remember(q.before); r.showVol = performance.now(); hf.announce(`Volume ${Math.round(r.vol * 100)} percent`); return; }
+      if (!q.kind || (q.kind === 'slow' && q.path < 20)) tap(r);
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('focus', () => { focusRing = r; });
+  });
+  let focusRing = rings[0], volTimer, volRing = null;
+  function setVol(r, db) { const v = clamp(10 ** (db / 20), 0, 1); r.vol = v < 0.035 ? 0 : v; if (v >= 1 && !r.full) r.pop = 0.6; r.full = v >= 1; r.showVol = performance.now(); clearTimeout(r.label); r.label = setTimeout(refresh, 80); }
+  function stepVol(r, d) { if (!r.events.length) return; if (volRing !== r) { remember(); volRing = r; } setVol(r, 20 * Math.log10(Math.max(r.vol, 0.036)) + d); clearTimeout(volTimer); volTimer = setTimeout(() => { volRing = null; hf.announce(`Volume ${Math.round(r.vol * 100)} percent`); }, 700); }
+  document.addEventListener('wheel', (e) => {
+    e.preventDefault(); const b = root.getBoundingClientRect(), r = rings.find((o) => isOver(o, { x: e.clientX - b.left, y: e.clientY - b.top })) || focusRing; const d = e.deltaY * (e.deltaMode ? 33 : 1);
+    stepVol(r, -(Math.abs(d) >= 40 ? Math.sign(d) * 1.5 : d / 25));
+  }, { passive: false });
+
+  /* ---- menu, merge by choosing, undo chip, message ---- */
+  let menuFor = null, picking = null, undoFor = null, undoTimer, pillTimer;
+  function openMenu(r) {
+    if (menuFor === r) return closeMenu(true); menuFor = r; const m = $('menu'), h = home(r), b = root.getBoundingClientRect(); m.hidden = false; const mw = m.offsetWidth, mh = m.offsetHeight;
+    m.style.left = clamp(h.x + D / 2 - 30, 8, b.width - mw - 8) + 'px'; m.style.top = clamp(h.y + D / 2 - mh - 20, 60, b.height - mh - 8) + 'px'; m.setAttribute('aria-label', `Ring ${r.i + 1}, ${r.name}`); m.firstElementChild.focus({ preventScroll: true });
+  }
+  function closeMenu(back) { if (!menuFor) return; const r = menuFor; menuFor = null; $('menu').hidden = true; if (back) els[r.i].more.focus(); }
+  $('menu').addEventListener('click', (e) => { const what = e.target.dataset.do, r = menuFor; if (!what) return; closeMenu(); els[r.i].ring.focus({ preventScroll: true }); if (what === 'dub') layer(r); if (what === 'clear') clear(r); if (what === 'merge') pick(r); });
+  $('menu').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], k = [...$('menu').children]; if (d) { e.preventDefault(); e.stopPropagation(); k[mod(k.indexOf(document.activeElement) + d, k.length)].focus(); } if (e.key === 'Tab') { e.preventDefault(); closeMenu(true); } });
+  document.addEventListener('pointerdown', (e) => { if (menuFor && !$('menu').contains(e.target) && !e.target.closest('.lrc-more')) closeMenu(); if (picking && !e.target.closest('.lrc-ring')) pick(null); }, true);
+  function pick(r) { if (r && !r.events.length) return; picking = r; clearTimeout(pillTimer); $('pill').hidden = !r; if (r) { $('pill').textContent = `Merge ${r.name} into which ring?`; hf.announce($('pill').textContent); } refresh(); }
+  function choose(r) { const from = picking; if (r === from) return pick(null); pick(null); merge(from, r); }
+  function say(text) { $('pill').textContent = text; $('pill').hidden = false; hf.announce(text); clearTimeout(pillTimer); pillTimer = setTimeout(() => { $('pill').hidden = true; }, 2600); }
+  function offerUndo(r, label) { hideUndo(); undoFor = r; const el = els[r.i].un; el.textContent = 'Undo'; el.setAttribute('aria-label', label); el.hidden = false; undoTimer = setTimeout(function gone() { if (document.activeElement === el) undoTimer = setTimeout(gone, 2000); else hideUndo(); }, 6000); }
+  function hideUndo() { if (!undoFor) return; clearTimeout(undoTimer); const { un, ring } = els[undoFor.i]; if (document.activeElement === un) ring.focus({ preventScroll: true }); un.hidden = true; undoFor = null; }
+
+  function refresh() {
+    let rec = false;
+    rings.forEach((r, i) => {
+      const { ring, more } = els[i], full = r.events.length && r.state !== 'rec'; rec ||= r.state === 'rec' || (r.dub && r.state === 'play');
+      const words = { empty: 'empty', armed: 'counting in', rec: 'recording', play: r.dub ? 'playing, adding a layer' : r.q ? 'stopping' : 'playing', stop: r.q ? 'starting' : 'stopped' }[r.state];
+      ring.setAttribute('aria-label', `Ring ${i + 1}, ${full ? r.name.replace('+', 'plus ') + ', ' : ''}${words}${full ? `, volume ${Math.round(r.vol * 100)} percent` : ''}`);
+      more.hidden = !full; more.setAttribute('aria-label', `More for ring ${i + 1}`);
+    });
+    root.classList.toggle('is-rec', rec); $('back').setAttribute('aria-disabled', !past.length);
+  }
+  $('back').onclick = undo;
+  $('metro').onclick = () => { wakeSound(); metro = !metro; $('metro').setAttribute('aria-pressed', metro); };
+  $('mute').onclick = () => { muted = !muted; if (!muted) wakeSound(); $('mute').setAttribute('aria-pressed', muted); $('mute-x').setAttribute('d', muted ? 'M14.500 8.500l5 5M19.500 8.500l-5 5' : 'M14.500 8a4 4 0 0 1 0 6M17 5.500a8 8 0 0 1 0 11'); master?.gain.setTargetAtTime(muted ? 0 : 0.55, ctx.currentTime, 0.03); };
+
+  /* ================= Keyboard ================= */
+  const PAD = { a: 'thud', s: 'clack', d: 'hum', f: 'glass' };
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase(), inRing = e.target.closest?.('.lrc-ring');
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); return undo(); } if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (PAD[k]) { if (!e.repeat) hitPad(PAD[k], note, 'k' + k); return; }
+    if (k >= '1' && k <= '5' && k.length === 1) { note = +k - 1; return; }
+    if (k === 'escape') { if (menuFor) closeMenu(true); else if (picking) pick(null); return; }
+    if (menuFor) return;
+    if ((k === 'enter' || k === ' ') && inRing && e.repeat) e.preventDefault();
+    if (k === 'r' && !e.repeat) { wakeSound(); const r = rings.find((o) => o.state === 'empty'); if (r) { arm(r); refresh(); els[r.i].ring.focus({ preventScroll: true }); } else say('All eight rings are full'); return; }
+    const d = { arrowleft: -1, arrowright: 1 }[k]; if (d) { e.preventDefault(); els[mod((inRing ? focusRing.i : -Math.max(d, 0)) + d, 8)].ring.focus({ preventScroll: true }); return; }
+    if (k === 'arrowup' || k === 'arrowdown') { e.preventDefault(); stepVol(focusRing, k === 'arrowup' ? 1.5 : -1.5); return; }
+    if (!inRing) return;
+    if (k === 'o') layer(focusRing); else if (k === 'm') pick(focusRing); else if (k === 'delete' || k === 'backspace') { e.preventDefault(); clear(focusRing); }
+  });
+  addEventListener('keyup', (e) => lift('k' + e.key.toLowerCase())); addEventListener('blur', () => { for (const id of [...held.keys()]) lift(id); });
+
+  /* ================= Drawing ================= */
+  let pal = {}; const readPal = () => { const s = getComputedStyle(document.documentElement); for (const k of ['bg', 'surface-2', 'text', 'text-muted', 'border', 'bad', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'font-ui']) pal[k] = s.getPropertyValue('--' + k).trim(); };
+  const bits = [], ghosts = [], up = -Math.PI / 2;
+  function scatter(r) { if (hf.reducedMotion) return; const p = pos(r), R = D / 2 - 8; for (const e of r.events) for (let k = 0; k < 5; k++) { const a = up + (e.t + k * e.d / 5) / r.len * TAU, q = R * (0.5 + 0.4 * r.vol), s = 160 + Math.random() * 320; bits.push({ x: p.x + Math.cos(a) * q, y: p.y + Math.sin(a) * q, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 3 + Math.random() * 5, c: pal['c' + r.c], life: 1 }); } }
+  const TAIL = { thud: 0.45, clack: 0.28, glass: 1.1 };
+  const donut = (x, y, a, b, from = 0, to = 1) => { g.beginPath(); if (to - from >= 0.9999) { g.arc(x, y, b, 0, TAU); g.arc(x, y, a, TAU, 0, true); } else { g.arc(x, y, b, up + from * TAU, up + to * TAU); g.arc(x, y, a, up + to * TAU, up + from * TAU, true); } g.closePath(); };
+  function mark(x, y, e, len, ro, h, boost) { // a sound as a shape: where it starts, how hard, how long it rings
+    const d = TAIL[e.s] ?? e.d, a0 = up + e.t / len * TAU, span = Math.max(d / len * TAU, 0.05), n = Math.max(5, Math.ceil(span / 0.02)), long = !TAIL[e.s], H = h * boost * ({ thud: 1, clack: 0.8, glass: 0.55, hum: 0.5, bass: 0.62, chord: 0.72 }[e.s]) * (long && e.s !== 'chord' ? 0.75 + e.n * 0.1 : 1), top = [];
+    for (let k = 0; k <= n; k++) { const u = k / n, env = long ? Math.sqrt(clamp(Math.min(u, 1 - u) * span / 0.09, 0, 1)) * (0.93 + 0.07 * Math.cos(u * d * 9)) : (1 - u) ** (e.s === 'glass' ? 1.6 : 1.1) * (e.s === 'clack' ? 0.72 + 0.28 * Math.cos(k * 2) : 1); top.push([a0 + u * span, Math.max(0.8, H * env)]); }
+    g.beginPath(); top.forEach(([a, q], k) => g[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * (ro + q), y + Math.sin(a) * (ro + q))); top.reverse().forEach(([a, q]) => g.lineTo(x + Math.cos(a) * (ro - q), y + Math.sin(a) * (ro - q))); g.closePath(); g.fill(); g.stroke();
+  }
+  function icon(x, y, what, s) {
+    g.beginPath();
+    if (what === 'play') { g.moveTo(x - s * 0.7, y - s); g.lineTo(x + s, y); g.lineTo(x - s * 0.7, y + s); g.closePath(); } else if (what === 'stop') g.rect(x - s * 0.8, y - s * 0.8, s * 1.6, s * 1.6); else if (what === 'rec') g.arc(x, y, s, 0, TAU);
+    g.lineJoin = 'round'; g.lineWidth = 3; g.fill(); if (what !== 'rec') g.stroke();
+  }
+  function plus(x, y, s, w) { g.beginPath(); g.moveTo(x - s, y); g.lineTo(x + s, y); g.moveTo(x, y - s); g.lineTo(x, y + s); g.lineWidth = w; g.lineCap = 'round'; g.stroke(); g.lineCap = 'butt'; }
+
+  function drawRing(r, b, now) {
+    const p = pos(r), R = (D / 2 - 9) * r.z, x = p.x + (r.kx || 0), y = p.y + (r.ky || 0), r0 = R * 0.4, col = pal['c' + r.c], step = hf.reducedMotion, full = r.events.length > 0 || r.state === 'rec', phase = mod(b, BAR) / BAR;
+    if (r.state === 'empty' || r.state === 'armed') {
+      const on = r.state === 'armed'; g.strokeStyle = on ? pal.bad : pal['text-muted']; g.globalAlpha = on ? 1 : 0.75; g.lineWidth = on ? 3 : 2; if (!on) g.setLineDash([R * TAU / 40 * 0.5, R * TAU / 40 * 0.5]); g.beginPath(); g.arc(x, y, R - 1, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+      if (on) { // the wiper always reaches twelve o'clock exactly on the bar
+        g.fillStyle = pal.bad; const wait = r.at - b, ph = wait > BAR ? 0 : step ? Math.floor(phase * 4) / 4 : phase; if (ph > 0) { donut(x, y, r0, R, 0, ph); g.fill(); }
+        g.fillStyle = pal.text; g.textAlign = 'center'; g.textBaseline = 'middle'; const q = 1 + 0.18 * (step ? 0 : (1 - mod(b, 1)) ** 3); g.font = `700 ${R * 0.42 * q}px ${pal['font-ui']}`; g.fillText(Math.max(1, Math.ceil(wait - 1e-6)), x, y + 2);
+      } else { g.strokeStyle = pal.text; plus(x, y, R * 0.13, 3.5); }
+      return;
+    }
+    const kick = 1 + (step ? 0 : r.hit * 0.03), R1 = r0 + (R - r0 - 6) * (0.22 + 0.78 * r.fat) * kick, T = R1 - r0, playing = r.state === 'play', recording = r.state === 'rec', body = recording ? pal.bad : col;
+    const span = recording ? r.on - r.start : r.len, turn = mod(b - r.start, r.len) / r.len, spot = step ? Math.floor(turn * r.len) / r.len : turn;
+    g.beginPath(); g.arc(x, y, R - 1, 0, TAU); g.strokeStyle = r.dub ? pal.bad : pal['text-muted']; g.globalAlpha = r.dub ? 1 : 0.35; g.lineWidth = r.dub ? 4 : 1.5; g.stroke(); g.globalAlpha = 1; // the full-volume line
+    const solid = playing || recording ? (r.q ? [phase, 1] : [0, 1]) : r.q ? [0, phase] : null, L = Math.max(1, r.lay);
+    const layerR = (l) => R1 - T * (Math.min(l, L - 1 + 0.001) % 4 + 0.5) / Math.min(L, 4), h = T / Math.min(L, 4) * 0.44;
+    const marks = (fill, edge) => { g.fillStyle = fill; g.strokeStyle = edge; for (const e of r.events) { const age = mod(b - r.start - e.t, r.len), live = (playing || recording) && b >= r.on - (recording ? 99 : 0), pop = live && !step ? Math.exp(-age * 5) * 0.4 : 0, grow = e.fly && !step ? clamp((now - e.fly - 180) / 220, 0, 1) : 1; g.lineWidth = 1; if (grow) mark(x, y, e, span > r.len ? span : r.len, layerR(e.l), h, (1 + pop) * grow); } };
+    if (!solid || solid[1] - solid[0] < 0.999) { donut(x, y, r0, R1); g.fillStyle = body; g.globalAlpha = 0.12; g.fill(); g.globalAlpha = 1; g.lineWidth = 2.5; g.strokeStyle = body; g.stroke(); marks(body, body); }
+    if (solid && solid[1] > solid[0]) {
+      g.save(); donut(x, y, r0 - 2, R1 + 3, solid[0], solid[1]); g.clip();
+      if (recording) { donut(x, y, r0, R1); g.globalAlpha = 0.35; g.fillStyle = body; g.fill(); g.globalAlpha = 1; donut(x, y, r0, R1, 0, Math.max(0.001, (b - r.start) / span)); g.fill(); } else { donut(x, y, r0, R1); g.fillStyle = body; g.fill(); }
+      marks(pal.bg, pal.bg); g.restore();
+    }
+    if (r.torn) { g.save(); donut(x, y, r0, R1); g.clip(); g.globalAlpha = r.torn * 0.55; g.fillStyle = pal.bg; g.fillRect(x - R, y - R, R * 2, R * 2); g.restore(); g.globalAlpha = 1; }
+    for (let k = 0; k < r.len; k++) { const a = up + k / r.len * TAU, big = k % 4 === 0; g.beginPath(); g.arc(x + Math.cos(a) * (R - 1), y + Math.sin(a) * (R - 1), big ? 3 : 1.75, 0, TAU); g.fillStyle = pal['text-muted']; g.fill(); }
+    if (playing || recording) { const a = up + spot * TAU, c = Math.cos(a), s = Math.sin(a); g.strokeStyle = pal.bg; g.lineWidth = 7; g.beginPath(); g.moveTo(x + c * r0, y + s * r0); g.lineTo(x + c * (R + 1), y + s * (R + 1)); g.stroke(); g.strokeStyle = pal.text; g.lineWidth = 3; g.stroke(); g.beginPath(); g.arc(x + c * R, y + s * R, 6, 0, TAU); g.fillStyle = pal.text; g.fill(); }
+    // the hole: what it is and what it does
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = g.strokeStyle = pal.text; const recent = now - r.showVol < 900;
+    if (recent) { g.font = `700 ${R * 0.24}px ${pal['font-ui']}`; g.fillText(Math.round(r.vol * 100) + '%', x, y + 1); g.lineWidth = 4; g.beginPath(); g.arc(x, y, r0 - 6, up, up + Math.max(0.001, r.vol) * TAU); g.strokeStyle = col; g.stroke(); return; }
+    const left = r.q ? Math.max(1, Math.ceil(r.at - b - 1e-6)) : 0, iy = r.name && !recording ? y - R * 0.1 : y;
+    if (left) { g.font = `700 ${R * 0.26}px ${pal['font-ui']}`; g.fillText(left, x, iy); } else if (recording || r.dub) { g.fillStyle = pal.bad; icon(x, iy, 'rec', R * (0.1 + (step ? 0 : 0.02 * (1 - mod(b, 1))))); if (r.dub) { g.strokeStyle = pal.bg; plus(x, iy, R * 0.055, 2.5); } } else icon(x, iy, playing ? 'play' : 'stop', R * 0.075);
+    if (!recording) { g.fillStyle = pal.text; g.font = `600 ${Math.max(11, R * 0.125)}px ${pal['font-ui']}`; g.fillText(r.name, x, y + R * 0.17, r0 * 1.72); }
+  }
+
+  let raf = 0, last = 0, shownBeat = -1;
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.033, (now - last) / 1000 || 0.016), b = beat(), calm = hf.reducedMotion; last = now; settle(); act?.(b);
+    const whole = Math.floor(mod(b, BAR)); if (whole !== shownBeat) { shownBeat = whole; [...$('beats').children].forEach((el, i) => el.classList.toggle('is-on', i === whole)); }
+    for (const r of rings) {
+      const mine = hand?.r === r, over = hand?.over === r || (picking && picking !== r && r === focusRing && document.activeElement === els[r.i].ring), k = mine ? 900 : 260, damp = mine ? 52 : 17; // tight in the hand, springy on the way home
+      const tx = mine ? hand.tx || 0 : 0, ty = mine ? hand.ty || 0 : 0, tz = (mine || picking === r) ? 0.86 : over ? 1.07 : r.press ? 0.955 : 1;
+      if (calm) { r.ox = tx; r.oy = ty; r.z = tz; } else for (let i = 0; i < 3; i++) { const h = dt / 3; r.vx += (k * (tx - r.ox) - damp * r.vx) * h; r.ox += r.vx * h; r.vy += (k * (ty - r.oy) - damp * r.vy) * h; r.oy += r.vy * h; r.vz += (520 * (tz + (r.pop || 0) * 0.1 - r.z) - 24 * r.vz) * h; r.z += r.vz * h; }
+      r.pop = Math.max(0, (r.pop || 0) - dt * 7); r.kx = (r.kx || 0) + ((r.sx || 0) - (r.kx || 0)) * 0.4; r.ky = (r.ky || 0) + ((r.sy || 0) - (r.ky || 0)) * 0.4;
+      r.fat += (r.vol - r.fat) * (calm ? 1 : 0.35); r.lay += (r.layers - r.lay) * (calm ? 1 : 0.18); r.hit *= Math.exp(-dt * 9);
+      if (r.state === 'play' || r.state === 'rec') for (const e of r.events) { const age = mod(b - r.start - e.t, r.len); if (age < dt / SPB * 1.2 && (e.s === 'thud' || e.s === 'bass')) r.hit = 1; }
+      for (const e of r.events) if (e.to != null && now - e.hot > 140) { let d = mod(e.to - e.t + r.len / 2, r.len) - r.len / 2; if (Math.abs(d) < 0.004 || calm) { e.t = e.to; delete e.to; } else e.t = mod(e.t + d * 0.25, r.len); }
+    }
+    for (const h of held.values()) if (h.s === 'hum') for (const [r, e] of h.notes) e.d = clamp(b - h.b, 0.15, r.len * 0.95);
+    g.clearRect(0, 0, cv.width, cv.height);
+    for (const r of rings) if (hand?.r !== r && Math.abs(r.ox) + Math.abs(r.oy) < 1) drawRing(r, b, now);
+    for (const r of rings) if (hand?.r === r || Math.abs(r.ox) + Math.abs(r.oy) >= 1) { const p = home(r); g.globalAlpha = 0.5; g.strokeStyle = pal['text-muted']; g.lineWidth = 1.5; g.setLineDash([4, 6]); g.beginPath(); g.arc(p.x, p.y, D / 2 - 9, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; const q = pos(r); g.save(); g.shadowColor = 'rgb(0 0 0 / .35)'; g.shadowBlur = 28; g.shadowOffsetY = 10; g.fillStyle = pal.bg; g.beginPath(); g.arc(q.x, q.y, (D / 2 - 9) * r.z, 0, TAU); g.fill(); g.restore(); drawRing(r, b, now); }
+    for (const o of [...ghosts]) { const t = calm ? 1 : (now - o.at) / 300; if (t >= 1) { ghosts.splice(ghosts.indexOf(o), 1); continue; } const u = t * t * (3 - 2 * t), h = home(o.to), q = (D / 2 - 9) * (0.86 - 0.3 * u); donut(o.x + (h.x - o.x) * u, o.y + (h.y - o.y) * u, q * 0.4, q * (0.55 + 0.4 * o.fat)); g.globalAlpha = 1 - u * 0.8; g.fillStyle = pal['c' + o.c]; g.fill(); g.globalAlpha = 1; }
+    for (const o of [...bits]) { o.life -= dt * 1.9; if (o.life <= 0) { bits.splice(bits.indexOf(o), 1); continue; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 0.95; o.vy = o.vy * 0.95 + 14; g.globalAlpha = o.life; g.fillStyle = o.c; g.beginPath(); g.arc(o.x, o.y, o.r * o.life, 0, TAU); g.fill(); } g.globalAlpha = 1;
+    wake();
+  }
+  const wake = () => { if (!raf && !hf.paused) raf = requestAnimationFrame(frame); };
+  hf.on('pause', () => { if (!heldAt) heldAt = performance.now(); for (const id of [...held.keys()]) lift(id); ctx?.suspend(); });
+  hf.on('resume', () => { if (heldAt) { zero += performance.now() - heldAt; heldAt = 0; } doneTo = beat(); ctx?.resume(); wake(); });
+  if (hf.paused) heldAt = performance.now();
+  hf.on('theme', readPal); addEventListener('resize', layout);
+
+  /* A gallery card: ring 4 counts in, collects marks, loops, and is wiped away again */
+  let act = null;
+  if (hf.preview) {
+    const tune = [[0, 'glass', 2, 0.2], [0.75, 'glass', 4, 0.2], [1.5, 'glass', 3, 0.2], [2.5, 'hum', 1, 0.9], [4, 'glass', 2, 0.2], [4.75, 'glass', 4, 0.2], [5.5, 'hum', 3, 1.4], [7.25, 'glass', 0, 0.2]]; let from = 16, k = 0, stage = 0; const r = rings[3]; const offs = [];
+    act = (b) => {
+      if (stage === 0 && b > from - 2.6) { arm(r); refresh(); stage = 1; }
+      if (stage === 1) { while (k < tune.length && b >= from + tune[k][0] + 0.01) { const [t, s, n, d] = tune[k]; hitPad(s, n, 'v' + k); offs.push([from + t + d, 'v' + k]); k++; } if (b > from + 17) { clear(r); hideUndo(); past.length = 0; stage = 0; k = 0; from += 24; } }
+      while (offs.length && b >= offs[0][0]) lift(offs.shift()[1]);
+    };
+  }
+  readPal(); layout(); refresh(); wake();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

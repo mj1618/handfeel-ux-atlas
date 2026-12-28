@@ -1,0 +1,160 @@
+{
+  "id": "line-staging-diff",
+  "name": "Line-by-Line Staging Diff",
+  "origin": "sourced",
+  "summary": "Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit.",
+  "description": "A diff becomes a selectable list with one sliding band as the cursor. The band starts over a whole hunk; one key moves the hunk to the staged side and the band lands on the next. Line mode shrinks it to a single line or a range. Each changed line in the repository is also a small cell beside its file name, and cells fill as lines are staged, so it is always clear what the next commit holds.",
+  "formFactors": [
+    "terminal",
+    "desktop"
+  ],
+  "category": "creation-editing",
+  "domains": [
+    "developer"
+  ],
+  "styles": [
+    "retro-terminal",
+    "dense-pro"
+  ],
+  "interactions": [
+    "keyboard",
+    "tap",
+    "drag",
+    "scroll",
+    "type"
+  ],
+  "aka": [
+    "lazygit staging panel",
+    "interactive staging",
+    "partial staging",
+    "git add -p",
+    "stage hunk",
+    "stage lines",
+    "split commit"
+  ],
+  "tags": [
+    "git",
+    "diff",
+    "range-select",
+    "two-pane",
+    "reversible",
+    "keyboard-first"
+  ],
+  "sources": [
+    {
+      "title": "jesseduffield/lazygit README: Stage hunks or individual lines",
+      "url": "https://github.com/jesseduffield/lazygit",
+      "product": "lazygit",
+      "publisher": "Jesse Duffield",
+      "howUsed": "Focusing a changed file's diff selects a whole hunk first. Space stages it and advances to the next, a switches to line-by-line selection, v selects a range, Tab flips between unstaged and staged changes, Space there unstages, and c commits without leaving the diff.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Lazygit keybindings",
+      "url": "https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Keybindings_en.md",
+      "product": "lazygit",
+      "publisher": "Jesse Duffield",
+      "howUsed": "Lists the diff view keys: previous and next hunk on left and right, toggle hunk selection, toggle range select, toggle staged or unstaged, and discard the selected change.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Lazygit Range Select",
+      "url": "https://github.com/jesseduffield/lazygit/blob/master/docs/Range_Select.md",
+      "product": "lazygit",
+      "publisher": "Jesse Duffield",
+      "howUsed": "Explains two ways to select contiguous items: a sticky range toggled with v and grown with the arrows, and a non-sticky range grown by holding Shift with the arrows.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "One screen with three files and a single diff pane, and an index held in memory instead of a real repository. Our additions: undo and redo that also cover commits, a cell per changed line, a button on the selection that says what it will do, and marks on the words that differ. Discarding changes is left out. Space ignores key repeat, so holding it never stages more than one selection.",
+  "whenToUse": [
+    "Splitting mixed work into clean, reviewable commits",
+    "Any review where parts of a change are accepted separately, such as document edits or config changes",
+    "Expert users who repeat the action many times a day"
+  ],
+  "whenNotToUse": [
+    "People who do not think in diffs; offer whole-item checkboxes",
+    "Changes that only make sense together, where partial acceptance would break things",
+    "Small touch screens, where one-line rows are too thin to hit"
+  ],
+  "a11y": "The diff is a multi-select listbox with aria-activedescendant. Lines are read as added, removed or unchanged with their text, and hunks as 'Hunk 2 of 4, overlaps, 5 changed lines'. Every move, undo and commit is announced with what is left. Additions and removals keep a plus and minus column, and staged cells are filled rather than only coloured. Tab flips sides only while the diff has focus; Escape steps out to the file list, and Shift+Tab leaves backwards. With reduced motion lines move at once. Known gaps: line height is 20px, too thin for reliable touch, line numbers are not spoken, and which words changed inside a line is only visual.",
+  "controls": [
+    {
+      "input": "Up / Down",
+      "does": "Previous or next hunk, or line in line mode"
+    },
+    {
+      "input": "Left / Right",
+      "does": "Previous or next hunk. In a finished file, Right opens the next file"
+    },
+    {
+      "input": "A",
+      "does": "Switch between whole hunks and single lines"
+    },
+    {
+      "input": "V",
+      "does": "Start or end a range that stays while you move"
+    },
+    {
+      "input": "Shift + Up / Down",
+      "does": "Grow a range that ends at the next plain arrow"
+    },
+    {
+      "input": "Space",
+      "does": "Stage the selection, or unstage it on the staged side. In the file list: the whole file"
+    },
+    {
+      "input": "Tab",
+      "does": "Flip between unstaged and staged changes while the diff has focus"
+    },
+    {
+      "input": "C",
+      "does": "Write a message and commit what is staged. Enter commits, Escape goes back"
+    },
+    {
+      "input": "Z / Shift + Z, or Ctrl/Cmd + Z",
+      "does": "Undo / redo, commits included"
+    },
+    {
+      "input": "Escape",
+      "does": "Drop the range, then go back to whole hunks, then step out to the file list"
+    },
+    {
+      "input": "1, 2, 3",
+      "does": "Open that file"
+    },
+    {
+      "input": "Home / End",
+      "does": "First or last line, or hunk"
+    },
+    {
+      "input": "Click a line / drag / Shift-click",
+      "does": "Select a line / a range / up to here. On touch, drag the line numbers"
+    },
+    {
+      "input": "Click a hunk header",
+      "does": "Select the whole hunk"
+    },
+    {
+      "input": "Button on the selection",
+      "does": "Stage or unstage it"
+    }
+  ],
+  "simulates": "",
+  "portingNotes": "For terminals use Bubble Tea, Ratatui or Textual. Keep the source of truth as two texts (index and working tree) and derive the diff again after each move instead of editing patch text in place. With real git, build a partial patch with recalculated hunk headers and pipe it to git apply --cached, adding --reverse to unstage. On the desktop, a Monaco or CodeMirror diff with a gutter button per line is the pointer-friendly equivalent.",
+  "tasks": [
+    "Stage the bug fix hunk but leave the debug logging behind",
+    "Stage exactly two adjacent lines out of a five-line hunk",
+    "Unstage one line you staged by mistake",
+    "Commit the fix, then confirm the leftover changes are still there"
+  ],
+  "related": [
+    "fuzzy-finder-preview",
+    "log-histogram-time-hop",
+    "next-match-multicursor"
+  ],
+  "created": "2026-12-28"
+}

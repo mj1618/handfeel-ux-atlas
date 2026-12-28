@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drink Mixer and Pour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dmp { position: relative; width: 100%; height: 100%; min-height: 540px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .dmp-stage { position: absolute; left: 50%; top: 50%; width: 720px; height: 1080px; margin: -540px 0 0 -360px; font-size: 20px; line-height: 26px; }
+  .dmp canvas { position: absolute; inset: 0; width: 720px; height: 1080px; pointer-events: none; }
+  .dmp [hidden] { display: none !important; }
+  .dmp h1 { position: absolute; left: 32px; top: 22px; margin: 0; font: 700 32px/40px var(--font-display); letter-spacing: -.01em; }
+  .dmp h1 small { display: block; font: 400 18px/22px var(--font-ui); letter-spacing: 0; color: var(--text-muted); }
+  .dmp button { position: absolute; margin: 0; padding: 0; border: 0; color: var(--text); font: 600 20px/24px var(--font-ui); cursor: pointer; touch-action: manipulation; }
+  .dmp button:focus-visible { outline: 5px solid var(--accent); outline-offset: 5px; z-index: 5; }
+
+  /* bubbles: placed by script, so that they can jostle */
+  .dmp-b { left: 0; top: 0; border-radius: 50%; will-change: transform, width; }
+  .dmp-base { background: radial-gradient(circle at 34% 26%, color-mix(in srgb, var(--l) 72%, #fff) 0, var(--l) 46%, color-mix(in srgb, var(--l) 86%, #000) 100%); box-shadow: 0 3px 0 color-mix(in srgb, var(--l) 60%, #000), 0 10px 24px rgb(0 0 0 / .16); }
+  .dmp .dmp-base { color: var(--ink); }
+  .dmp-base svg { position: absolute; left: 50%; top: 12%; width: 44%; height: 44%; transform: translateX(-50%); fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: top var(--dur-2), width var(--dur-2), height var(--dur-2); }
+  .dmp-base svg .k { fill: currentColor; stroke: none; }
+  .dmp-base span { position: absolute; left: 4%; right: 4%; top: 57%; }
+  .dmp-base em { display: none; font-style: normal; }
+  .dmp-base.is-small svg { top: 21%; width: 58%; height: 58%; }
+  .dmp-base.is-small span { display: none; }
+  .dmp-base.is-small em { display: block; position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); font-size: 18px; line-height: 22px; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .dmp-base.is-big { font-size: 24px; line-height: 27px; }
+  .dmp-base.is-on { outline: 5px solid var(--text); outline-offset: 4px; }
+  .dmp-base.is-out { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border); }
+  .dmp .dmp-base.is-out { color: var(--text-muted); }
+  .dmp-base.is-out.is-small em { color: var(--text-muted); }
+  .dmp-flav { background: var(--surface); box-shadow: inset 0 0 0 2px var(--border), 0 6px 16px rgb(0 0 0 / .10); }
+  .dmp .dmp-flav { font-size: 18px; line-height: 22px; }
+  .dmp-flav i { position: absolute; left: 50%; top: 17%; width: 26px; height: 26px; margin-left: -13px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background: var(--l); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--l) 60%, #000); }
+  .dmp-flav.is-none i { background: none; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--text-muted); }
+  .dmp-flav span { position: absolute; left: 0; right: 0; top: 50%; }
+  .dmp-flav small { display: block; font-size: 18px; font-weight: 400; margin-top: -2px; }
+  .dmp-flav.is-on { box-shadow: inset 0 0 0 6px var(--accent), 0 6px 16px rgb(0 0 0 / .10); }
+  .dmp-flav.is-on::after { content: ""; position: absolute; right: -2px; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); }
+  .dmp-flav.is-on::before { content: ""; position: absolute; z-index: 1; right: 9px; top: 4px; width: 9px; height: 15px; border: solid var(--on-accent); border-width: 0 3.5px 3.5px 0; transform: rotate(42deg); }
+  .dmp .dmp-flav.is-out { background: var(--surface-2); color: var(--text-muted); }
+  .dmp-flav.is-out i { opacity: .3; }
+
+  .dmp-key { left: 0; top: 0; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border), 0 3px 0 var(--border); transition: opacity var(--dur-2), background var(--dur-1); }
+  .dmp-key.is-down { background: var(--surface-2); }
+  .dmp-key[aria-disabled="true"] { color: var(--text-muted) !important; background: transparent; box-shadow: inset 0 0 0 2px var(--border); }
+  .dmp-key.is-target { box-shadow: inset 0 0 0 5px var(--accent); }
+  .dmp .dmp-pour { border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 38px/42px var(--font-display); box-shadow: 0 7px 0 color-mix(in srgb, var(--accent) 65%, #000), 0 16px 30px rgb(0 0 0 / .2); transition: background var(--dur-1), box-shadow 90ms; }
+  .dmp-pour small { display: block; font: 500 18px/22px var(--font-ui); }
+  .dmp .dmp-pour.is-flowing { background: var(--bad); color: var(--bg); box-shadow: 0 2px 0 color-mix(in srgb, var(--bad) 65%, #000), 0 6px 12px rgb(0 0 0 / .2); }
+  .dmp .dmp-pour[aria-disabled="true"] { background: var(--surface-2); color: var(--text-muted) !important; font: 600 22px/28px var(--font-ui); box-shadow: inset 0 0 0 2px var(--border); }
+
+  .dmp-say { position: absolute; left: 32px; right: 32px; top: 984px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .dmp-say p { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; }
+  .dmp-say p small { display: block; font-size: 18px; line-height: 24px; font-weight: 400; color: var(--text-muted); }
+  .dmp-say button { position: static; flex: none; min-height: 68px; padding: 0 22px; border-radius: 18px; background: var(--text); color: var(--bg); }
+  .dmp-say.is-new p { animation: dmp-pop 320ms var(--ease-spring); }
+  @keyframes dmp-pop { from { transform: translateY(12px); opacity: 0; } }
+  .dmp-shake { animation: dmp-shake 320ms; }
+  @keyframes dmp-shake { 20% { margin-left: -9px; } 45% { margin-left: 8px; } 70% { margin-left: -5px; } 88% { margin-left: 3px; } }
+  @media (prefers-reduced-motion: reduce) { .dmp *, .dmp button { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="dmp" id="dmp">
+  <div class="dmp-stage" id="dmp-stage">
+    <h1>Fizzworks<small>at the Pinball Diner</small></h1>
+    <canvas id="dmp-cup" role="img" aria-label="An empty cup"></canvas>
+    <div id="dmp-bases" role="group" aria-label="Drinks"></div>
+    <div id="dmp-flavs" role="group" aria-label="Flavours"></div>
+    <div id="dmp-keys" role="group" aria-label="Pouring">
+      <button type="button" class="dmp-key" data-size="S" aria-keyshortcuts="1">Small</button>
+      <button type="button" class="dmp-key" data-size="M" aria-keyshortcuts="2">Medium</button>
+      <button type="button" class="dmp-key" data-size="L" aria-keyshortcuts="3">Large</button>
+      <button type="button" class="dmp-pour" id="dmp-pour"></button>
+      <button type="button" class="dmp-key" id="dmp-ice" aria-keyshortcuts="I">Ice</button>
+      <button type="button" class="dmp-key" id="dmp-new" aria-keyshortcuts="N">New cup</button>
+      <button type="button" class="dmp-key" id="dmp-low" aria-keyshortcuts="L" aria-pressed="false">Low reach</button>
+    </div>
+    <div class="dmp-say" id="dmp-say"><p><span></span><small></small></p><button type="button" hidden></button></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dmp-' + id), root = document.getElementById('dmp'), stage = $('stage');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, still = () => hf.reducedMotion;
+
+  /* ---- the menu. Liquid colours are what they are, whatever the theme ---- */
+  const F = { ginger: ['Ginger', '#d79a2b'], vanilla: ['Vanilla', '#f1dfa8'], lime: ['Lime', '#86c232'], raspberry: ['Raspberry', '#d11f5b'], peach: ['Peach', '#f59e6c'], mint: ['Mint', '#3fb58d'], chilli: ['Chilli', '#c8261a'] };
+  const BASES = [
+    { id: 'cola', name: 'Copper Cola', tiny: 'Cola', l: '#8a3d1a', ink: '#fff', fizz: 1, f: 'vanilla lime raspberry ginger chilli', art: '<path d="M50 50C50 40 64 40 64 52S44 68 36 54S44 24 62 28S86 56 72 74S26 82 18 60"/>' },
+    { id: 'orange', name: 'Blood Orange Fizz', tiny: 'Orange', l: '#c4361a', ink: '#fff', fizz: 1, f: 'ginger vanilla mint raspberry chilli', art: '<circle cx="50" cy="50" r="38"/><path d="M50 50V24M50 50L73 37M50 50L73 63M50 50V76M50 50L27 63M50 50L27 37"/>' },
+    { id: 'lemon', name: 'Cloudy Lemon', tiny: 'Lemon', l: '#f0d95e', ink: '#2b2405', fizz: 1, f: 'ginger raspberry mint peach lime', art: '<path d="M24 74C8 74 8 52 24 52C24 34 50 30 56 46C70 38 84 48 78 60C92 62 88 74 78 74Z"/><path d="M42 24L38 14M60 24L66 14M78 34L88 28"/>' },
+    { id: 'cucumber', name: 'Garden Cucumber', tiny: 'Cucumber', l: '#a5cc88', ink: '#16280c', fizz: 0, f: 'lime mint ginger chilli peach', art: '<circle cx="50" cy="50" r="38"/><g class="k"><ellipse cx="50" cy="32" rx="4" ry="8"/><ellipse cx="50" cy="68" rx="4" ry="8"/><ellipse cx="32" cy="50" rx="8" ry="4"/><ellipse cx="68" cy="50" rx="8" ry="4"/></g>' },
+    { id: 'cherry', name: 'Black Cherry', tiny: 'Sold out', l: '#571030', ink: '#fff', fizz: 1, out: true, f: '', art: '<circle cx="30" cy="68" r="17"/><circle cx="70" cy="68" r="17"/><path d="M32 51C36 32 46 20 60 14C62 30 66 42 70 51"/>' },
+    { id: 'hibiscus', name: 'Iced Hibiscus', tiny: 'Hibiscus', l: '#b3234d', ink: '#fff', fizz: 0, f: 'peach ginger raspberry lime mint', art: '<path d="M50 46C36 30 42 12 50 12S64 30 50 46C66 34 84 42 82 52S62 62 52 50C64 66 58 84 48 84S38 64 48 52C34 64 18 58 18 48S36 36 50 46"/><path d="M50 48L66 26"/>' },
+    { id: 'tonic', name: 'Tonic No. 4', tiny: 'Tonic', l: '#a8cfe6', ink: '#0d2636', fizz: 1, f: 'lime mint peach ginger raspberry', art: '<path d="M58 84V16L22 62H78"/>' },
+    { id: 'plain', name: 'Plain Sparkling', tiny: 'Plain', l: '#dcebee', ink: '#12292f', fizz: 1, f: 'lime raspberry peach mint ginger', art: '<circle cx="36" cy="66" r="18"/><circle cx="68" cy="42" r="12"/><circle cx="42" cy="24" r="8"/><circle cx="72" cy="78" r="6"/>' },
+  ];
+  const SIZES = { S: ['small', 40], M: ['medium', 65], L: ['large', 90] };
+  const stock = { mint: 2 };               // pours left. Everything else outlasts the lunch rush
+  const RATE = 10.5;                        // percent of the cup per second, valve fully open
+
+  /* ---- bubbles on springs ---- */
+  const make = (cls, host, html, label) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'dmp-b ' + cls; el.innerHTML = html; if (label) el.setAttribute('aria-label', label); host.append(el); return { el, x: 360, y: 340, s: 10, vx: 0, vy: 0, vs: 0, tx: 360, ty: 340, ts: 100, ph: Math.random() * 6, wait: 0 }; };
+  for (const b of BASES) {
+    b.o = make('dmp-base', $('bases'), `<svg viewBox="0 0 100 100" aria-hidden="true">${b.art}</svg><span>${b.name}${b.out ? '<br>Out today' : ''}</span><em aria-hidden="true">${b.tiny}</em>`, b.out ? `${b.name}, out today` : b.name + (b.fizz ? '' : ', still'));
+    b.o.el.style.setProperty('--l', b.l); b.o.el.style.setProperty('--ink', b.ink);
+    b.o.el.classList.toggle('is-out', !!b.out);
+    b.o.el.addEventListener('click', () => pickBase(b));
+  }
+  let flavs = [];                           // the six bubbles around the chosen drink
+  const keyEls = Object.fromEntries([...root.querySelectorAll('[data-size]')].map((el) => [el.dataset.size, el]));
+
+  let base = null, flav = null, low = false, picked = false;
+  const LOW_OFF = -424;                     // how far the cup rises to make room for low controls
+  function layout(snap) {
+    const chosen = BASES.indexOf(base);
+    let k = 0;
+    BASES.forEach((b, i) => {
+      const o = b.o;
+      if (low && !base) [o.tx, o.ty, o.ts] = [114 + (i % 4) * 164, i < 4 ? 610 : 730, 112];
+      else if (low) [o.tx, o.ty, o.ts] = [52 + i * 88, 600, 72];
+      else if (!base) [o.tx, o.ty, o.ts] = [i < 3 ? 134 + i * 226 : i < 5 ? 247 + (i - 3) * 226 : 134 + (i - 5) * 226, i < 3 ? 172 : i < 5 ? 318 : 464, 152];
+      else if (i === chosen) [o.tx, o.ty, o.ts] = [360, 374, 212];
+      else { [o.tx, o.ty, o.ts] = [62 + k * 99.3, 132, 72]; k++; }
+      const small = (low || base) && !(i === chosen && !low);
+      o.el.classList.toggle('is-small', !!small); o.el.classList.toggle('is-big', !low && i === chosen); o.el.classList.toggle('is-on', low && i === chosen);
+      if (snap) Object.assign(o, { x: o.tx, y: o.ty, s: o.ts, vx: 0, vy: 0, vs: 0 });
+    });
+    const orbit = [[168, 268], [100, 382], [168, 496], [552, 268], [620, 382], [552, 496]];
+    flavs.forEach((f, i) => {
+      const [x, y] = low ? [67 + i * 117.2, 738] : orbit[i];
+      f.o.tx = x; f.o.ty = y; f.o.ts = 104;
+      if (snap) Object.assign(f.o, { x, y, s: 104 });
+    });
+    const at = low
+      ? { S: [32, 804, 124, 72], M: [164, 804, 124, 72], L: [296, 804, 124, 72], ice: [32, 888, 124, 72], new: [164, 888, 124, 72], low: [296, 888, 124, 72], pour: [474, 796, 176, 176] }
+      : { S: [102, 770, 116, 64], M: [102, 677, 116, 64], L: [102, 585, 116, 64], ice: [508, 884, 82, 72], new: [600, 884, 98, 72], low: [32, 884, 124, 72], pour: [500, 616, 192, 192] };
+    for (const [id, [x, y, w, h]] of Object.entries(at)) { const el = keyEls[id] || $(id); el.style.cssText = `transform:translate(${x}px,${y}px);width:${w}px;height:${h}px`; }
+    $('low').textContent = low ? 'Full height' : 'Low reach';
+    $('low').setAttribute('aria-pressed', String(low));
+  }
+
+  function setFlavours() {
+    flavs.forEach((f) => f.o.el.remove());
+    flavs = base ? ['', ...base.f.split(' ')].map((id, i) => {
+      const gone = id && stock[id] === 0;
+      const o = make('dmp-flav' + (id ? '' : ' is-none'), $('flavs'), `<i></i><span>${id ? F[id][0] : 'As it is'}${gone ? '<small>Gone</small>' : ''}</span>`, id ? F[id][0] + (gone ? ', run out' : '') : 'No flavour');
+      if (id) o.el.style.setProperty('--l', F[id][1]);
+      o.el.classList.toggle('is-out', !!gone);
+      const from = low ? [base.o.tx, base.o.ty] : [360, 374];
+      Object.assign(o, { x: from[0], y: from[1], s: 24, wait: i * 25 });
+      o.el.addEventListener('click', () => pickFlav(id, o));
+      return { id, o };
+    }) : [];
+    markFlav();
+  }
+  const markFlav = () => flavs.forEach((f) => { const on = f.id === (flav || ''); f.o.el.classList.toggle('is-on', on); f.o.el.setAttribute('aria-pressed', String(on)); });
+  function nudge(el) { el.classList.remove('dmp-shake'); void el.offsetWidth; el.classList.add('dmp-shake'); }
+
+  function pickBase(b, f) {
+    awake();
+    if (b.out) {
+      nudge(b.o.el);
+      const c = BASES[0];
+      return say('Black Cherry is out today.', 'Cola with raspberry', () => { pickBase(c, 'raspberry'); }, 'This one comes close.');
+    }
+    halt();
+    const same = b === base;
+    if (!same) {
+      const had = document.activeElement;
+      base = b; flav = null; setFlavours();
+      BASES.forEach((x) => x.o.el.setAttribute('aria-pressed', String(x === b)));
+      b.o.vs += 260;                        // it swells as it is chosen
+      layout(still()); if (had && had.isConnected && !hf.preview) had.focus({ preventScroll: true });
+    }
+    if (f && stock[f] !== 0) { flav = f; markFlav(); }
+    paint();
+    say(cup.vol > 1 ? 'Pour on top for a second layer.' : f ? `${b.name} with ${F[f][0].toLowerCase()}.` : 'Add a flavour, or just pour.');
+  }
+  function pickFlav(id, o) {
+    awake();
+    if (id && stock[id] === 0) { nudge(o.el); return say(`The ${F[id][0].toLowerCase()} has run out.`); }
+    halt();
+    flav = id || null; o.vs += 160; if (!low) { base.o.vs += 90; }
+    markFlav(); paint();
+    say(id ? `${base.name} with ${F[id][0].toLowerCase()}.` : `Just ${base.name}.`);
+  }
+
+  /* ---- the cup ---- */
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const blend = (a, b, t) => a.map((v, i) => Math.round(mix(v, b[i], t)));
+  const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const fresh = () => ({ layers: [], vol: 0, foam: 0, cubes: [], disp: 0 });
+  let cup = fresh();
+  // valve: 'shut' | 'opening' | 'open' | 'closing'.  run: what is in charge while something pours
+  let valve = 0, valveAt = 0, wantOpen = false, head = 0, tail = 0, run = null, spill = [], drips = [], over = 0, bubbles = [], splash = 0, sink = 0, sinkV = 0, slide = 0, sliding = null, off = 0;
+  const level = () => cup.vol + cup.disp, top = () => level() + cup.foam;
+  const drink = () => ({ key: base.id + '+' + (flav || ''), label: base.name + (flav ? ` + ${flav}` : ''), color: flav ? blend(rgb(base.l), rgb(F[flav][1]), .34) : rgb(base.l), fizz: base.fizz });
+  const pouring = () => !!run;
+
+  function start(kind, target) { // kind: 'hand' or a size
+    if (!base || run || sliding) return;
+    if (level() >= 99) return say('That is a full cup already.', 'New cup', newCup);
+    awake();
+    run = { kind, target, stage: 1, from: level(), mark: Math.floor(level() / 25), used: false };
+    open(); paint();
+    say(kind === 'hand' ? 'The last drops fall after you stop.' : `Pouring a ${SIZES[kind][0]}.`, null, null, recipe());
+  }
+  function open() { wantOpen = true; valveAt = performance.now(); }
+  function shut() { wantOpen = false; }
+  function halt() { // anything that must end the pour now
+    if (!run) return;
+    run.halted = true; shut();
+  }
+  function done() {
+    const r = run; run = null;
+    if (r.used && flav && stock[flav] > 0 && --stock[flav] === 0) {
+      const f = flav; flav = null; setFlavours(); if (still()) layout(true); else layout(); paint();
+      return say(`That was the last of the ${f}.`, null, null, recipe());
+    }
+    paint();
+    if (over) return;
+    const v = level(), near = Object.values(SIZES).find(([, l]) => Math.abs(v - l) < 1.6);
+    let t = `${Math.round(v)}% full.`;
+    if (r.kind !== 'hand' && !r.halted) t = `One ${SIZES[r.kind][0]}. Enjoy it.`;
+    else if (v >= 93) t = 'Right under the rim. Steady hand.';
+    else if (near) t = `Spot on ${near[0]}.`;
+    say(t, null, null, recipe());
+  }
+  function recipe() {
+    const sums = new Map(); cup.layers.forEach((l) => sums.set(l.label, (sums.get(l.label) || 0) + l.amt));
+    if (!cup.vol) return '';
+    return [...sums].map(([l, a]) => sums.size > 1 ? `${Math.round(a / cup.vol * 100)}% ${l}` : l).join(', ') + (cup.cubes.length ? ', ice' : '');
+  }
+  function add(amt) {
+    const d = drink(), last = cup.layers.at(-1);
+    if (last?.key === d.key) last.amt += amt; else cup.layers.push({ ...d, amt });
+    cup.vol += amt; if (d.fizz) cup.foam += amt * .8;
+    if (run) run.used = true;
+  }
+  function overflow() {
+    over = 1; shut(); if (run) run.halted = true;
+    const extra = top() - 100; cup.foam = Math.max(0, cup.foam - extra); if (level() > 99.5) { const cut = level() - 99.5; cup.vol -= cut; cup.layers.at(-1).amt -= cut; }
+    for (let i = 0; i < 9; i++) spill.push({ side: i % 2 ? 1 : -1, y: -i * 26, v: 90 + Math.random() * 90, w: 5 + Math.random() * 6, c: cup.layers.at(-1).color });
+    say('That is a full cup. Tray emptied.', null, null, recipe());
+    setTimeout(() => { over = 0; }, 1500);
+  }
+
+  function pourSize(s) {
+    awake();
+    if (run) return halt();
+    if (!base) { nudge(keyEls[s]); return say('Choose a drink first.'); }
+    if (level() >= SIZES[s][1] - 1) { nudge(keyEls[s]); return say(`Already past ${SIZES[s][0]}.`); }
+    start(s, SIZES[s][1]);
+  }
+  function ice() {
+    awake();
+    if (sliding) return;
+    if (cup.cubes.length) return say('Three cubes is plenty.');
+    if (top() > 92) { nudge($('ice')); return say('No room for ice in there.'); }
+    cup.cubes = [-34, 4, 38].map((x, i) => ({ x, h: 430 + i * 90, v: 0, a: Math.random() * 1.2 - .6, i }));
+    if (still()) cup.cubes.forEach((c) => { c.h = 0; });
+    paint(); say(cup.vol ? 'Ice in. Mind the level.' : 'Ice first. Good call.');
+    wake();
+  }
+  function newCup() {
+    awake(); halt(); shut(); run = null; valve = 0; head = tail = 0;
+    if (sliding) return;
+    const swap = () => { cup = fresh(); spill = []; drips = []; bubbles = []; };
+    if (still()) { swap(); } else sliding = { t: performance.now(), swap, swapped: false };
+    paint(); say(base ? 'Fresh cup.' : 'Pick a drink.');
+    wake();
+  }
+
+  /* ---- one line of talk ---- */
+  let act = null;
+  function say(text, action, fn, small = '') {
+    const [p, b] = $('say').children, focused = document.activeElement === b;
+    p.firstChild.textContent = text; p.lastChild.textContent = small;
+    b.hidden = !action; b.textContent = action || ''; act = fn;
+    $('say').classList.remove('is-new'); void p.offsetWidth; $('say').classList.add('is-new');
+    if (focused && !action) $('pour').focus({ preventScroll: true });
+    if (!hf.preview) hf.announce([text, small, action && `${action}?`].filter(Boolean).join(' '));
+  }
+  $('say').lastElementChild.addEventListener('click', () => { const f = act; f?.(); });
+
+  function paint() {
+    const p = $('pour'), on = !!run;
+    p.classList.toggle('is-flowing', on); p.setAttribute('aria-disabled', String(!base));
+    p.innerHTML = !base ? 'Choose<br>a drink' : on ? 'Stop' : 'Pour<small>tap or hold</small>';
+    p.setAttribute('aria-label', !base ? 'Pour. Choose a drink first' : on ? 'Stop' : 'Pour');
+    for (const s in keyEls) { const el = keyEls[s]; el.setAttribute('aria-disabled', String(!base || (!run && level() >= SIZES[s][1] - 1))); el.classList.toggle('is-target', run?.kind === s); }
+    $('ice').setAttribute('aria-disabled', String(!!cup.cubes.length || top() > 92));
+    $('new').setAttribute('aria-disabled', String(!cup.vol && !cup.cubes.length));
+    if (base) base.o.el.style.setProperty('--l', flav ? `rgb(${blend(rgb(base.l), rgb(F[flav][1]), .16)})` : base.l);
+    BASES.forEach((b) => { if (b !== base) b.o.el.style.setProperty('--l', b.l); });
+    $('cup').setAttribute('aria-label', cup.vol ? `Cup ${Math.round(level())} percent full: ${recipe()}` : cup.cubes.length ? 'A cup with ice' : 'An empty cup');
+  }
+
+  /* ---- drawing. The cup stands at x 360, its floor at y 950, its rim 370 higher ---- */
+  const canvas = $('cup'), g = canvas.getContext('2d'), FLOOR = 950, TALL = 370, NOZZLE = 512;
+  let ink = '#000', muted = '#777', surface = '#fff', accent = '#00f';
+  const colours = () => { const s = getComputedStyle(root), v = (n) => s.getPropertyValue(n).trim(); ink = v('--text'); muted = v('--text-muted'); surface = v('--surface'); accent = v('--accent'); };
+  const wallAt = (y) => 82 + 30 * clamp((FLOOR - y) / TALL, 0, 1.1);
+  const yOf = (pct) => FLOOR - pct / 100 * TALL;
+
+  function draw(now) {
+    g.clearRect(0, 0, 720, 1080);
+    const sway = sliding ? slide : 0;
+    g.save(); g.translate(0, off);
+    // nozzle
+    g.fillStyle = muted; g.beginPath(); g.roundRect(338, 470, 44, 30, 6); g.fill(); g.beginPath(); g.roundRect(347, 496, 26, NOZZLE - 496, [0, 0, 6, 6]); g.fill();
+    // drip tray
+    g.strokeStyle = muted; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(224, 966); g.lineTo(496, 966); g.stroke();
+    g.lineWidth = 2; g.beginPath(); for (let x = 244; x < 490; x += 18) { g.moveTo(x, 971); g.lineTo(x - 5, 976); } g.stroke();
+
+    const cy = sink, wave = still() ? 0 : splash;
+    const surf = (x) => yOf(level()) + wave * (Math.sin(x * .07 + now * .012) * 4 + Math.sin(x * .031 - now * .017) * 3);
+    const stream = () => {
+      if (!(head > tail && base)) return;
+      const c = drink().color, w = 4 + 13 * Math.max(valve, .18), end = Math.min(head, yOf(level()) + 6);
+      if (end > tail) { g.fillStyle = css(c, .92); g.beginPath(); g.moveTo(360 - w / 2 - 2, tail); g.lineTo(360 + w / 2 + 2, tail); g.quadraticCurveTo(360 + w / 2 - 1, mix(tail, end, .3), 360 + w / 2 - 1 + (still() ? 0 : Math.sin(now * .03) * 1.2), end); g.lineTo(360 - w / 2 + 1, end); g.quadraticCurveTo(360 - w / 2 + 1, mix(tail, end, .3), 360 - w / 2 - 2, tail); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(360 - w * .22, tail, Math.max(1.5, w * .14), Math.max(0, end - tail)); }
+    };
+    g.save(); g.beginPath(); g.rect(0, 0, 720, FLOOR - TALL + cy); g.clip(); stream(); g.restore(); // above the rim
+    g.translate(sway, cy);
+    const shell = (inset) => { const a = 82 - inset, b = 112 - inset; g.beginPath(); g.moveTo(360 - b, FLOOR - TALL); g.lineTo(360 - a - 1, FLOOR - 22); g.quadraticCurveTo(360 - a, FLOOR - inset, 360 - a + 22, FLOOR - inset); g.lineTo(360 + a - 22, FLOOR - inset); g.quadraticCurveTo(360 + a, FLOOR - inset, 360 + a + 1, FLOOR - 22); g.lineTo(360 + b, FLOOR - TALL); };
+    g.save(); shell(4); g.closePath(); g.clip();
+    g.globalAlpha = .5; g.fillStyle = surface; g.fillRect(230, 560, 260, 400); g.globalAlpha = 1; if (!sway) { g.translate(0, -cy); stream(); g.translate(0, cy); }
+    if (cup.vol > .05) {
+      const grad = g.createLinearGradient(0, FLOOR, 0, yOf(level())); let at = 0;
+      cup.layers.forEach((l, i) => {
+        const a = at / cup.vol, b = (at + l.amt) / cup.vol, soft = Math.min(.05, (b - a) / 2.2);
+        grad.addColorStop(clamp(a + (i ? soft : 0), 0, 1), css(l.color, .9)); grad.addColorStop(clamp(b - (i < cup.layers.length - 1 ? soft : 0), 0, 1), css(l.color, .9)); at += l.amt;
+      });
+      g.fillStyle = grad; g.beginPath(); g.moveTo(240, FLOOR);
+      for (let x = 240; x <= 480; x += 8) g.lineTo(x, surf(x));
+      g.lineTo(480, FLOOR); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.55)';
+      for (const b of bubbles) { g.globalAlpha = .7; g.beginPath(); g.arc(b.x + Math.sin(now * .004 + b.p) * 2, b.y, b.r, 0, 7); g.fill(); }
+      g.globalAlpha = 1;
+    }
+    for (const c of cup.cubes) {
+      const y = FLOOR - 4 - c.h - 24;
+      g.save(); g.translate(360 + c.x, y); g.rotate(c.a + (still() ? 0 : Math.sin(now * .0016 + c.i * 2) * .06 * (cup.vol > 10 ? 1 : 0)));
+      g.fillStyle = 'rgba(225,242,250,.5)'; g.strokeStyle = 'rgba(120,160,180,.9)'; g.lineWidth = 2; g.beginPath(); g.roundRect(-23, -23, 46, 46, 9); g.fill(); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.moveTo(-12, -6); g.lineTo(-12, -12); g.lineTo(-4, -12); g.stroke(); g.restore();
+    }
+    if (cup.foam > .15) {
+      const c = blend(cup.layers.at(-1).color, [255, 255, 255], .78), y0 = yOf(level()), h = cup.foam / 100 * TALL;
+      g.fillStyle = css(c); g.beginPath(); g.moveTo(240, y0 + 5);
+      for (let x = 240; x <= 480; x += 8) g.lineTo(x, y0 - h + Math.sin(x * .4) * Math.min(2.4, h * .3));
+      g.lineTo(480, y0 + 5); g.fill();
+      g.fillStyle = css(blend(c, [255, 255, 255], .6)); for (let i = 0; i < 13; i++) { const x = 262 + i * 16.5, r = Math.min(8, h * .5) * (.6 + ((i * 37) % 10) / 18); g.beginPath(); g.arc(x, y0 - h * (.35 + ((i * 13) % 7) / 14), r, 0, 7); g.fill(); }
+    }
+    g.restore();
+    // glass
+    g.strokeStyle = ink; g.lineWidth = 4; g.lineJoin = 'round'; shell(0); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.24)'; g.lineWidth = 6; g.beginPath(); g.moveTo(272, FLOOR - TALL + 40); g.lineTo(289, FLOOR - 70); g.stroke();
+    for (const s in SIZES) {
+      const y = yOf(SIZES[s][1]), w = wallAt(y), on = run?.kind === s;
+      g.strokeStyle = on ? accent : muted; g.lineWidth = on ? 5 : 3; g.beginPath(); g.moveTo(360 - w + 3, y); g.lineTo(360 - w + 30, y); g.stroke();
+      if (sway) continue;
+      if (off > -40) { g.lineWidth = on ? 5 : 2; g.beginPath(); g.moveTo(220, y); g.lineTo(360 - w - 5, y); g.stroke(); }
+      else if (off < -380) { g.fillStyle = on ? accent : muted; g.font = '600 20px system-ui, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(SIZES[s][0], 360 - w - 14, y); }
+    }
+    for (const s of spill) if (s.y > 0) { const y = FLOOR - TALL + s.y, w = wallAt(y) + 3; g.strokeStyle = css(s.c, .9); g.lineWidth = s.w; g.lineCap = 'round'; const y0 = Math.max(FLOOR - TALL, y - 60); g.beginPath(); g.moveTo(360 + s.side * (wallAt(y0) + 3), y0); g.lineTo(360 + s.side * w, Math.min(y, FLOOR)); g.stroke(); }
+    g.restore();
+    g.save(); g.translate(0, off);
+    for (const d of drips) { g.fillStyle = css(d.c, .95); g.beginPath(); g.ellipse(360, d.y, 3.4, 5.5, 0, 0, 7); g.fill(); }
+    g.restore();
+  }
+
+  /* ---- time ---- */
+  let raf = 0, before = 0, clock = 0;
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(.04, (now - before) / 1000 || .016); before = now; clock += dt;
+    let busy = simulate(now, dt);
+    busy = jostle(now, dt) || busy;
+    draw(now);
+    if (busy && !hf.paused) wake();
+  }
+  const wake = () => { if (!raf) { raf = requestAnimationFrame(frame); if (performance.now() - before > 200) before = performance.now() - 16; } };
+
+  function simulate(now, dt) {
+    // valve: a short delay, then it thickens. Shutting takes a fifth of a second, and that is the skill
+    const was = valve;
+    if (wantOpen) { if (now - valveAt > 110) valve = Math.min(1, valve + dt / .15); } else valve = Math.max(0, valve - dt / .2);
+    const surfaceY = yOf(level());
+    if (valve > 0) { if (!was) { head = NOZZLE; } tail = NOZZLE; head = Math.min(surfaceY + 4, head + 2300 * dt); }
+    else if (head > tail) { tail += 2300 * dt; head = surfaceY + 4; if (tail >= head) { head = tail = 0; if (!still() && cup.layers.length) [0, 170, 420].forEach((ms) => drips.push({ y: NOZZLE, v: 0, wait: ms / 1000, c: cup.layers.at(-1).color })); } }
+    const landed = valve > 0 && head >= surfaceY;
+    if (landed && base) { const empty = !cup.vol; add(RATE * valve * dt); if (empty) paint(); }
+    splash += ((landed ? 1 : 0) - splash) * Math.min(1, dt * (landed ? 9 : 2.4));
+    if (cup.foam) cup.foam *= Math.exp(-dt / .95); if (cup.foam < .05) cup.foam = 0;
+    if (top() > 100 && !over && cup.vol) overflow();
+
+    // a measured pour: 85 percent of the way, let the foam drop, then top up to the line
+    if (run && run.kind !== 'hand' && !run.halted) {
+      const coast = RATE * .1, goal = run.stage === 1 && run.target - run.from > 10 ? run.from + (run.target - run.from) * .85 : run.target;
+      if (wantOpen && level() >= goal - coast) { shut(); run.restAt = now; }
+      else if (!wantOpen && !valve && goal !== run.target && cup.foam < 1.6 && now - run.restAt > 550) { run.stage = 2; open(); }
+      else if (!wantOpen && !valve && goal === run.target) { const d = run.target - level(); if (d > 0 && d < 1) { cup.layers.at(-1).amt += d; cup.vol += d; } done(); }
+    } else if (run && run.halted && !valve && !wantOpen) done();
+    if (run) { const q = Math.floor(level() / 25); if (q > run.mark) { run.mark = q; if (!hf.preview) hf.announce(['', 'A quarter full', 'Half full', 'Three quarters full', 'Full'][q]); } $('say').firstElementChild.lastChild.textContent = recipe(); }
+
+    // ice floats two thirds under
+    const bob = level() / 100 * TALL;
+    let moving = false, sub = 0;
+    for (const c of cup.cubes) {
+      const rest = Math.max(0, bob - 34 + (c.i === 1 ? 5 : 0));
+      if (still()) c.h = rest; else if (c.h > rest + 1 && c.h > bob) { c.v -= 1900 * dt; c.h += c.v * dt; if (c.h <= rest) { c.h = rest; if (c.v < -200) { splash = Math.max(splash, .9); sinkV += 30; } c.v = Math.abs(c.v) > 260 && !cup.vol ? -c.v * .3 : 0; } moving = true; }
+      else { c.v += ((rest - c.h) * 90 - c.v * 9) * dt; c.h = Math.max(0, c.h + c.v * dt); if (Math.abs(c.v) > .6 || Math.abs(rest - c.h) > .5) moving = true; }
+      sub += c.h < bob ? 1 : 0;
+    }
+    const want = cup.vol > 0 ? Math.min(cup.vol * .4, sub * 2.6) : 0;
+    cup.disp += (want - cup.disp) * Math.min(1, dt * 14); if (Math.abs(want - cup.disp) < .02) cup.disp = want;
+
+    if (!still() && cup.vol > 2 && cup.layers.some((l) => l.fizz) && bubbles.length < 34 && Math.random() < dt * (run ? 26 : 9)) bubbles.push({ x: 360 + (Math.random() * 2 - 1) * 78, y: FLOOR - 8, r: 1 + Math.random() * 2.4, v: 40 + Math.random() * 90, p: Math.random() * 6 });
+    bubbles = bubbles.filter((b) => { b.y -= b.v * dt; return b.y > yOf(level()) + 3; });
+    spill = spill.filter((s) => { s.v += 260 * dt; s.y += s.v * dt; return s.y < TALL + 50; });
+    drips = drips.filter((d) => { if ((d.wait -= dt) > 0) return true; d.v += 2400 * dt; d.y += d.v * dt; if (d.y > yOf(level())) { splash = Math.max(splash, .35); return false; } return true; });
+
+    // it gets heavier, and you see it
+    const heavy = cup.vol * .04 + (landed ? .8 : 0);
+    if (still()) sink = 0; else { sinkV += ((heavy - sink) * 260 - sinkV * 15) * dt; sink += sinkV * dt; }
+    if (sliding) {
+      const t = (now - sliding.t) / 340;
+      if (t < 1) slide = -760 * t * t; else { if (!sliding.swapped) { sliding.swapped = true; sliding.swap(); paint(); } const u = clamp(t - 1, 0, 1); slide = 520 * (1 - u) ** 3; if (u >= 1) { sliding = null; slide = 0; sinkV += 20; } }
+    }
+    const goOff = low ? LOW_OFF : 0; off = still() ? goOff : off + (goOff - off) * Math.min(1, dt * 9); if (Math.abs(goOff - off) < .5) off = goOff;
+    return !still() || run || valve || cup.foam || cup.disp !== want || off !== goOff || moving;
+  }
+
+  function jostle(now, dt) {
+    const all = [...BASES.map((b) => b.o), ...flavs.map((f) => f.o)];
+    let busy = false;
+    for (const o of all) {
+      if (still()) { o.x = o.tx; o.y = o.ty; o.s = o.ts; }
+      else {
+        if ((o.wait -= dt * 1000) > 0) { o.el.style.transform = `translate(${o.x - o.s / 2}px,${o.y - o.s / 2}px)`; o.el.style.width = o.el.style.height = o.s + 'px'; busy = true; continue; }
+        for (let i = 0; i < 2; i++) for (const [p, v, t, k, c] of [['x', 'vx', 'tx', 230, 23], ['y', 'vy', 'ty', 230, 23], ['s', 'vs', 'ts', 260, 20]]) { o[v] += ((o[t] - o[p]) * k - o[v] * c) * dt / 2; o[p] += o[v] * dt / 2; }
+      }
+      const s = Math.max(8, o.press ? o.s * .94 : o.s), bob = still() ? 0 : Math.sin(now * .0013 + o.ph) * 2.4;
+      o.el.style.transform = `translate(${(o.x - s / 2).toFixed(1)}px,${(o.y - s / 2 + bob).toFixed(1)}px)`;
+      o.el.style.width = o.el.style.height = s.toFixed(1) + 'px';
+    }
+    return busy || !still();
+  }
+  for (const t of ['pointerdown', 'pointerup', 'pointercancel']) root.addEventListener(t, (e) => {
+    const el = e.target.closest?.('button');
+    for (const o of [...BASES.map((b) => b.o), ...flavs.map((f) => f.o)]) o.press = t === 'pointerdown' && o.el === el;
+    root.querySelectorAll('.dmp-key').forEach((k) => k.classList.toggle('is-down', t === 'pointerdown' && k === el));
+  }, true);
+
+  /* ---- Pour: tap to start and tap to stop, or hold and let go ---- */
+  const pour = $('pour'), HOLD = 350;
+  let press = null;
+  function pressDown(id) {
+    if (press) return;                      // a second finger changes nothing
+    if (!base) { nudge(pour); return say('Choose a drink first.'); }
+    press = { id, at: performance.now(), started: !run };
+    if (run) halt(); else start('hand');
+    wake();
+  }
+  function pressUp(id, cancelled) {
+    if (press?.id !== id) return;
+    if (press.started && (cancelled || performance.now() - press.at > HOLD)) halt();
+    press = null;
+  }
+  pour.addEventListener('pointerdown', (e) => { if (e.button) return; try { pour.setPointerCapture(e.pointerId); } catch {} pressDown(e.pointerId); });
+  pour.addEventListener('pointerup', (e) => pressUp(e.pointerId));
+  pour.addEventListener('pointercancel', (e) => pressUp(e.pointerId, true));
+  pour.addEventListener('contextmenu', (e) => e.preventDefault());
+  pour.addEventListener('click', (e) => { if (e.detail) return; pressDown('click'); press = null; }); // Enter and assistive tech: toggle
+  const cut = () => { press = null; halt(); wake(); };
+  addEventListener('blur', () => { if (!hf.preview) cut(); });
+  hf.on('pause', () => { if (!hf.preview) { cut(); wantOpen = false; } });
+
+  for (const s in keyEls) keyEls[s].addEventListener('click', () => { pourSize(s); wake(); });
+  $('ice').addEventListener('click', ice);
+  $('new').addEventListener('click', () => { if (cup.vol || cup.cubes.length) newCup(); });
+  function reach() { awake(); low = !low; layout(still()); wake(); if (!hf.preview) hf.announce(low ? 'Controls moved to the bottom.' : 'Controls back at full height.'); }
+  $('low').addEventListener('click', reach);
+
+  /* ---- keyboard ---- */
+  function walk(key) { // the nearest button in that direction
+    const all = [...root.querySelectorAll('button:not([hidden])')], from = document.activeElement;
+    if (!all.includes(from)) return (base ? pour : BASES[0].o.el).focus({ preventScroll: true });
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [x, y] = mid(from);
+    let best = null, cost = Infinity;
+    for (const el of all) {
+      if (el === from) continue;
+      const [a, b] = mid(el), dx = a - x, dy = b - y, along = { ArrowLeft: -dx, ArrowRight: dx, ArrowUp: -dy, ArrowDown: dy }[key], side = Math.abs(key === 'ArrowLeft' || key === 'ArrowRight' ? dy : dx);
+      if (along < 14 || side > along * 2.6) continue;
+      const c = along + side * 1.7; if (c < cost) { cost = c; best = el; }
+    }
+    best?.focus({ preventScroll: true });
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    awake();
+    if (e.key.startsWith('Arrow')) { e.preventDefault(); return walk(e.key); }
+    if (e.key === ' ' && (base || !document.activeElement?.closest?.('button'))) { e.preventDefault(); if (!e.repeat) pressDown('space'); return; }
+    if (e.repeat) { if (e.key === 'Enter') e.preventDefault(); return; }
+    const k = e.key.toLowerCase();
+    if ('123'.includes(k)) pourSize('SML'[k - 1]); else if (k === 'i') ice(); else if (k === 'l') reach(); else if (k === 'n') { if (cup.vol || cup.cubes.length) newCup(); } else if (k === 'escape') halt(); else return;
+    wake();
+  });
+  addEventListener('keyup', (e) => { if (e.key === ' ' && base) { e.preventDefault(); pressUp('space'); } });
+
+  /* ---- nobody there? ask first, never in the middle of a pour ---- */
+  let idle, asking = false;
+  function awake() {
+    clearTimeout(idle);
+    if (hf.preview) return;
+    if (asking) { asking = false; say(base ? 'Carry on.' : 'Pick a drink.', null, null, recipe()); }
+    idle = setTimeout(function ask() {
+      if (run) return void (idle = setTimeout(ask, 5000));
+      if (!base && !cup.vol && !low) return;
+      asking = true; say('Still thirsty?', 'Yes, wait', awake, 'Starting again in ten seconds.');
+      idle = setTimeout(() => { asking = false; low = false; base = flav = null; setFlavours(); BASES.forEach((b) => b.o.el.setAttribute('aria-pressed', 'false')); layout(still()); if (cup.vol || cup.cubes.length) newCup(); paint(); say('Pick a drink.'); clearTimeout(idle); wake(); }, 10000);
+    }, 60000);
+  }
+
+  /* ---- start ---- */
+  function size() {
+    const k = Math.min(root.clientWidth / 720, root.clientHeight / 1080), d = Math.min(3, (devicePixelRatio || 1) * Math.max(1, k));
+    stage.style.transform = `scale(${k})`; canvas.width = 720 * d; canvas.height = 1080 * d; g.setTransform(d, 0, 0, d, 0, 0); wake();
+  }
+  BASES.forEach((b) => b.o.el.setAttribute('aria-pressed', 'false'));
+  addEventListener('resize', size);
+  hf.on('theme', () => { colours(); wake(); }); hf.on('resume', wake);
+  colours(); layout(true); paint(); size();
+  $('say').firstElementChild.firstChild.textContent = 'Pick a drink.';
+  awake();
+
+  /* Gallery card: one medium after another, each from a different drink. */
+  if (hf.preview) {
+    const menu = [['orange', 'ginger'], ['hibiscus', 'mint'], ['tonic', 'lime'], ['cola', 'vanilla'], ['cucumber', 'lime'], ['lemon', 'raspberry']];
+    stock.mint = 99;
+    let n = 0, timer, stepAt = 0;
+    const choose = () => { const [b, f] = menu[n++ % menu.length]; pickBase(BASES.find((x) => x.id === b), f); };
+    choose(); layout(true); add(26); if (still()) add(39); cup.foam = 0; paint();
+    const steps = [[700, () => start('M', 65)], [8200, newCup], [1100, choose], [900, () => {}]];
+    const play = () => { const [ms, fn] = steps[stepAt % steps.length]; timer = setTimeout(() => { stepAt++; fn(); wake(); play(); }, ms); };
+    if (!still()) { hf.on('pause', () => { clearTimeout(timer); }); hf.on('resume', () => { clearTimeout(timer); play(); }); if (!hf.paused) play(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

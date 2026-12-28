@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Finger Range Compare</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .trc {
+    --tone: var(--accent);
+    display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 680px; padding: 58px 0 24px;
+    background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .trc[data-dir="up"] { --tone: var(--good); }
+  .trc[data-dir="down"] { --tone: var(--bad); }
+  .trc[data-dir="flat"] { --tone: var(--text-muted); }
+
+  /* The header never changes height: every reading lands on the same two lines. */
+  .trc-head { padding: 0 20px; }
+  .trc-name { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+  .trc-name span { margin-left: 6px; font-weight: 400; color: var(--text-muted); }
+  .trc-big { display: flex; align-items: baseline; height: 52px; font-size: 42px; line-height: 52px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .trc-big svg { flex: none; width: 24px; height: 24px; margin-right: 6px; align-self: center; }
+  .trc-big small { margin-left: 12px; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .trc[data-mode="range"] .trc-big { color: var(--tone); }
+  .trc-sub { height: 24px; font-size: 16px; line-height: 24px; color: var(--text-muted); white-space: nowrap; }
+  .trc-sub b { font-weight: 600; color: var(--tone); }
+  .trc-sub i { font-style: normal; color: var(--text); font-weight: 600; }
+  .trc-swap { animation: trc-in 180ms var(--ease-out); }
+  @keyframes trc-in { from { opacity: 0; } }
+
+  .trc-ranges { display: flex; margin: 14px 12px 2px; }
+  .trc-ranges button {
+    flex: 1; height: 44px; border: 0; padding: 0; background: none; color: var(--text-muted); font-size: 15px; font-weight: 600; cursor: pointer; touch-action: manipulation;
+  }
+  .trc-ranges span { display: grid; place-items: center; height: 32px; margin: 0 3px; border-radius: 16px; }
+  .trc-ranges [aria-pressed="true"] { color: var(--text); }
+  .trc-ranges [aria-pressed="true"] span { background: var(--surface-2); }
+
+  /* pan-y: a vertical swipe still scrolls the page. Sideways, or a short hold, belongs to the chart. */
+  .trc-chart { position: relative; flex: 1 1 300px; min-height: 220px; max-height: 420px; touch-action: pan-y; cursor: crosshair; }
+  .trc-chart > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .trc-line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+  .trc-dim { stroke: var(--text-muted); opacity: .38; }
+  .trc-lit { stroke: var(--tone); }
+  .trc[data-mode="live"] .trc-lit, .trc[data-mode="point"] .trc-lit { stroke: var(--accent); }
+  .trc-fill { fill: url(#trc-grad); opacity: 0; transition: opacity var(--dur-2); }
+  .trc[data-mode="range"] .trc-fill { opacity: 1; }
+  .trc-base { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 2 4; opacity: .8; }
+  .trc-ext { fill: var(--text-muted); font-size: 12px; font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; transition: opacity var(--dur-2); }
+  .trc-rule { stroke: var(--text); stroke-width: 1.5; }
+  .trc-dot { fill: var(--tone); stroke: var(--bg); stroke-width: 3; }
+  .trc[data-mode="point"] .trc-dot, .trc[data-mode="live"] .trc-dot { fill: var(--accent); }
+  .trc-ring { fill: none; stroke: var(--tone); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .trc-now { fill: var(--accent); transition: opacity var(--dur-2); }
+  .trc-now-ring { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; animation: trc-now 1.5s var(--ease-out) .5s 3; }
+  @keyframes trc-now { from { opacity: .45; transform: scale(1); } to { opacity: 0; transform: scale(5); } }
+  .trc:not([data-mode="live"]) :is(.trc-now, .trc-now-ring) { opacity: 0; animation: none; }
+  .trc-rise { stroke: var(--tone); stroke-width: 4; stroke-linecap: round; }
+
+  .trc-axis { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; pointer-events: none; font-size: 12px; line-height: 44px; color: var(--text-muted); }
+  .trc-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; transition: opacity var(--dur-1); }
+
+  .trc-grip { position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; cursor: ew-resize; opacity: 0; outline: 0; }
+  .trc-grip[hidden] { display: none; }
+  .trc-grip::before { content: ""; width: 34px; height: 26px; border-radius: 13px; background: var(--surface); box-shadow: 0 0 0 1.5px var(--text), var(--shadow); }
+  .trc-grip svg { position: absolute; width: 20px; height: 12px; color: var(--text); }
+  .trc.is-pinned .trc-grip, .trc-grip:focus-visible { opacity: 1; }
+  .trc.is-pinned .trc-grip.is-active::before { background: var(--text); }
+  .trc.is-pinned .trc-grip.is-active svg { color: var(--bg); }
+  .trc.is-pinned .trc-grip.is-active { z-index: 1; }
+  .trc-grip:focus-visible::before { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .trc-tools { display: flex; align-items: center; gap: 10px; height: 44px; margin: 8px 20px 0; }
+  .trc-tools button { border: 0; padding: 0; height: 44px; border-radius: 22px; background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .trc-tools button:active { filter: brightness(.92); transform: scale(.97); }
+  .trc-tools .trc-cmp { flex: none; min-width: 112px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 16px; }
+  .trc-cmp[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .trc-cmp svg { width: 18px; height: 18px; }
+  .trc-tip { font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .trc-step { flex: 1; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .trc-step svg { display: block; width: 18px; height: 18px; margin: auto; }
+  .trc [hidden] { display: none; }
+
+  .trc-facts { margin: 18px 20px 0; padding: 0; }
+  .trc-facts div { display: flex; justify-content: space-between; align-items: center; min-height: 42px; border-top: 1px solid var(--border); font-size: 16px; }
+  .trc-facts dt { color: var(--text-muted); }
+  .trc-facts dd { margin: 0; font-weight: 600; }
+  .trc-facts dd small { margin-right: 10px; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .trc-facts dd.is-up { color: var(--good); } .trc-facts dd.is-down { color: var(--bad); }
+
+  /* Gallery card only: shows where the fingers would be. */
+  .trc-finger { position: absolute; left: -26px; top: 58%; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--text) 22%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 45%, transparent); transition: opacity 160ms; pointer-events: none; }
+
+  @media (min-width: 700px) {
+    .trc { padding: 36px 24px 24px; }
+    .trc-chart { max-height: none; }
+    .trc-ranges { max-width: 460px; } .trc-tools { max-width: 520px; }
+    .trc-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 20px; }
+    .trc-facts div { flex-direction: column; align-items: flex-start; justify-content: center; min-height: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .trc *, .trc *::before { animation: none !important; transition: none !important; } .trc-tools button:active { transform: none; } }
+</style>
+
+<main class="trc" id="trc" data-mode="live" data-dir="up">
+  <header class="trc-head">
+    <h1 class="trc-name">Oriel Tidal Energy<span>ORTE</span></h1>
+    <div class="trc-big" id="trc-big"></div>
+    <div class="trc-sub" id="trc-sub"></div>
+  </header>
+
+  <div class="trc-ranges" id="trc-ranges" role="group" aria-label="Time span"></div>
+
+  <div class="trc-chart" id="trc-chart">
+    <svg id="trc-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="trc-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--tone)" stop-opacity=".34"/><stop offset="1" stop-color="var(--tone)" stop-opacity=".02"/></linearGradient>
+        <clipPath id="trc-clip"><rect id="trc-window" x="0" y="-20" width="0" height="900"/></clipPath>
+      </defs>
+      <line id="trc-prev" class="trc-base"/>
+      <path id="trc-dim" class="trc-line trc-dim"/>
+      <g clip-path="url(#trc-clip)"><path id="trc-fill" class="trc-fill"/><path id="trc-lit" class="trc-line trc-lit"/></g>
+      <text id="trc-hi" class="trc-ext"></text><text id="trc-lo" class="trc-ext"></text>
+      <circle id="trc-now-ring" class="trc-now-ring" r="5"/><circle id="trc-now" class="trc-now" r="5"/>
+      <g id="trc-delta"><line id="trc-level" class="trc-base"/><line id="trc-rise" class="trc-rise"/></g>
+      <g id="trc-m0"><line class="trc-rule" y1="0"/><circle class="trc-ring" r="8"/><circle class="trc-dot" r="7"/></g>
+      <g id="trc-m1"><line class="trc-rule" y1="0"/><circle class="trc-ring" r="8"/><circle class="trc-dot" r="7"/></g>
+    </svg>
+    <div class="trc-axis" id="trc-axis" aria-hidden="true"></div>
+    <div class="trc-grip" id="trc-h0" role="slider" tabindex="0"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="trc-grip" id="trc-h1" role="slider" tabindex="0" hidden><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <div class="trc-tools">
+    <button type="button" class="trc-cmp" id="trc-cmp" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15M14 1.5v15M6.5 9h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Compare</span></button>
+    <span class="trc-tip" id="trc-tip" hidden></span>
+    <div class="trc-step" id="trc-step" role="group" aria-label="Move the selected marker" hidden>
+      <button type="button" id="trc-back" aria-label="One point earlier"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.500 9l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="trc-at"></span>
+      <button type="button" id="trc-on" aria-label="One point later"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.500 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+  <dl class="trc-facts">
+    <div><dt>Highest</dt><dd id="trc-f-hi"></dd></div>
+    <div><dt>Lowest</dt><dd id="trc-f-lo"></dd></div>
+    <div><dt>Deepest dip</dt><dd id="trc-f-dip"></dd></div>
+    <div><dt>Your 120 shares</dt><dd id="trc-f-own"></dd></div>
+  </dl>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('trc-' + id);
+  const root = document.getElementById('trc'), chart = $('chart');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* ---- a made-up company, the same every time ---- */
+  let seed = 90210;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const cents = (v) => Math.round(v * 100) / 100;
+  const DAY = 864e5, NOW = Date.UTC(2026, 11, 28), LAST = 84.16, PREV = 82.84;
+  const STORY = [['2021-12-28', 41], ['2022-06-20', 35.5], ['2022-12-12', 44.5], ['2023-07-10', 59], ['2024-02-05', 54], ['2024-10-14', 72], ['2025-06-16', 78], ['2025-12-29', 80.4],
+    ['2026-02-02', 86], ['2026-03-10', 93.8], ['2026-03-12', 88], ['2026-03-13', 71.5], ['2026-03-18', 60.6], ['2026-04-07', 66], ['2026-04-30', 63.5], ['2026-06-08', 71], ['2026-08-03', 77.5], ['2026-09-21', 72.5], ['2026-11-06', 79], ['2026-11-27', 86.2], ['2026-12-11', 80.8], ['2026-12-28', LAST]]
+    .map(([d, p]) => [Date.parse(d), p]);
+  const days = [];
+  for (let t = STORY[0][0], n = 0; t <= NOW; t += DAY) {
+    const d = new Date(t);
+    if (d.getUTCDay() % 6 === 0 || (d.getUTCMonth() === 11 && d.getUTCDate() === 25) || (d.getUTCMonth() === 0 && d.getUTCDate() === 1)) continue;
+    const k = Math.max(1, STORY.findIndex((s) => s[0] >= t)), a = STORY[k - 1], b = STORY[k];
+    n = n * .8 + (rnd() - .5) * .019;
+    days.push({ t, p: cents(lerp(a[1], b[1], (t - a[0]) / (b[0] - a[0])) * (1 + n * Math.min(1, (NOW - t) / DAY / 12))) });
+  }
+  days.at(-1).p = LAST; days.at(-2).p = PREV;
+  // One trading session, wandering from open to close.
+  function session(day, open, close, count, wobble) {
+    let n = 0;
+    return Array.from({ length: count }, (_, i) => {
+      const f = i / (count - 1);
+      n = n * .86 + (rnd() - .5) * wobble;
+      return { t: day + (570 + 390 * f) * 6e4, p: cents(lerp(open, close, f) + n * Math.min(1, 6 * f * (1 - f) * 2)) };
+    });
+  }
+  const today = session(NOW, 83.02, LAST, 79, .34);
+  const week = days.slice(-5).flatMap((d, i) => i === 4 ? today.filter((_, k) => k % 6 === 0) : session(d.t, cents(days[days.length - 6 + i].p + (rnd() - .5) * .8), d.p, 14, .6));
+  const since = (y, m, d) => days.filter((x) => x.t >= Date.UTC(y, m, d));
+  const SPANS = {
+    '1D': { pts: today, from: PREV, live: 'today', name: 'today', fmt: 'time' },
+    '1W': { pts: week, live: 'past week', name: 'past week', fmt: 'daytime' },
+    '1M': { pts: since(2026, 10, 28), live: 'past month', name: 'past month', fmt: 'day' },
+    '3M': { pts: since(2026, 8, 28), live: 'past 3 months', name: 'past 3 months', fmt: 'day' },
+    '1Y': { pts: since(2025, 11, 28), live: 'past year', name: 'past year', fmt: 'day' },
+    '5Y': { pts: days.filter((d, i) => i === days.length - 1 || new Date(d.t).getUTCDay() === 3), live: 'past 5 years', name: 'past 5 years', fmt: 'day' },
+  };
+  for (const s of Object.values(SPANS)) {
+    s.hi = s.pts.reduce((b, x, i) => x.p > s.pts[b].p ? i : b, 0);
+    s.lo = s.pts.reduce((b, x, i) => x.p < s.pts[b].p ? i : b, 0);
+  }
+
+  /* ---- words ---- */
+  const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WD = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+  const clock = (d) => `${d.getUTCHours() % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${d.getUTCHours() < 12 ? 'AM' : 'PM'}`;
+  function when(i, short, year) {
+    const s = SPANS[span], d = new Date(s.pts[i].t), md = `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`;
+    if (s.fmt === 'time') return clock(d);
+    if (s.fmt === 'daytime') return short ? `${md}, ${clock(d)}` : `${WD[d.getUTCDay()]}, ${md}, ${clock(d)}`;
+    return short ? md + (year ? `, ${d.getUTCFullYear()}` : '') : `${WD[d.getUTCDay()]}, ${md}, ${d.getUTCFullYear()}`;
+  }
+  const money = (v) => '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sign = (v) => v > 0 ? '+' : v < 0 ? '\u2212' : '';
+  const pct = (v) => `${sign(+v.toFixed(1))}${Math.abs(v).toFixed(1)}%`;
+  const dirOf = (v) => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+  const ARROW = {
+    up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15H3z" fill="currentColor"/></svg>',
+    down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 3 5h18z" fill="currentColor"/></svg>',
+    flat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3z" fill="currentColor"/></svg>',
+  };
+
+  /* ---- state ---- */
+  let span = '1Y';
+  let m = [null, null];     // marker positions, as indexes into the series
+  let pinned = false;       // Compare is on: the markers stay when nobody touches them
+  let active = 0;           // marker the steppers and the bright grip belong to
+  let lastPair = null;      // the last range somebody held: Compare brings it back
+  let lifting = 0;          // timer: one finger of two has gone
+  const mode = () => m[0] === null ? 'live' : m[1] === null ? 'point' : 'range';
+  const ends = () => m[0] <= m[1] ? [m[0], m[1]] : [m[1], m[0]]; // by time, never by which finger came first
+
+  /* ---- geometry ---- */
+  const PAD = 22, TOP = 24, FOOT = 44 + 22;
+  let W = 390, H = 300, ys = [], scale;
+  const X = (i, n = SPANS[span].pts.length) => PAD + i / (n - 1) * (W - PAD * 2);
+  function fit() {
+    const s = SPANS[span], lo = Math.min(s.pts[s.lo].p, s.from ?? Infinity), hi = Math.max(s.pts[s.hi].p, s.from ?? -Infinity);
+    scale = (p) => TOP + (hi - p) / (hi - lo) * (H - TOP - FOOT);
+    ys = s.pts.map((x) => scale(x.p));
+  }
+  const pathOf = (list) => 'M' + list.map((y, i) => `${X(i, list.length).toFixed(1)} ${y.toFixed(1)}`).join('L');
+  function drawLine(list) {
+    const d = pathOf(list);
+    $('dim').setAttribute('d', d); $('lit').setAttribute('d', d);
+    $('fill').setAttribute('d', `${d}L${W - PAD} ${H - 44}L${PAD} ${H - 44}Z`);
+  }
+  const set = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+  const text = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const html = (el, t) => { if (el._h !== t) { el._h = t; el.innerHTML = t; } };
+
+  function furniture() {
+    const s = SPANS[span], n = s.pts.length;
+    for (const [id, i, dy] of [['hi', s.hi, -10], ['lo', s.lo, 20]]) {
+      const x = X(i);
+      set($(id), { x: clamp(x, 6, W - 6), y: ys[i] + dy, 'text-anchor': x < 40 ? 'start' : x > W - 40 ? 'end' : 'middle' });
+      $(id).textContent = money(s.pts[i].p);
+    }
+    for (const id of ['now', 'now-ring']) set($(id), { cx: X(n - 1), cy: ys[n - 1] });
+    $('prev').style.display = s.from ? '' : 'none';
+    if (s.from) set($('prev'), { x1: 0, x2: W, y1: scale(s.from), y2: scale(s.from) });
+    // Axis: a label where a new hour, day, month or year begins, thinned to what fits.
+    const part = { '1D': (d) => d.getUTCHours(), '1W': (d) => d.getUTCDate(), '1M': (d) => d.getUTCDay() === 1 || d.getUTCDate(), '3M': (d) => d.getUTCMonth(), '1Y': (d) => d.getUTCMonth(), '5Y': (d) => d.getUTCFullYear() }[span];
+    const label = { '1D': (d) => `${d.getUTCHours() % 12 || 12} ${d.getUTCHours() < 12 ? 'AM' : 'PM'}`, '1W': (d) => WD[d.getUTCDay()], '1M': (d) => `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`, '3M': (d) => MON[d.getUTCMonth()], '1Y': (d) => MON[d.getUTCMonth()], '5Y': (d) => String(d.getUTCFullYear()) }[span];
+    let last = -99; const out = [];
+    s.pts.forEach((x, i) => {
+      const d = new Date(x.t), at = X(i);
+      if (i && part(d) === part(new Date(s.pts[i - 1].t))) return;
+      if (span === '1M' && d.getUTCDay() !== 1) return;
+      if (!i && span !== '1W') return;
+      if (at - last < 52 || at < 14 || at > W - 18) return;
+      last = at; out.push(`<span style="left:${at.toFixed(1)}px">${label(d)}</span>`);
+    });
+    $('axis').innerHTML = out.join('');
+  }
+
+  /* ---- drawing the reading ---- */
+  let off0 = 0, off1 = 0, c0 = 0, c1 = 390, raf = 0, t0 = 0; // the bright window slides into place when the question changes
+  let shown = '', wasMode = 'live';
+  function paintWindow() {
+    set($('window'), { x: c0 + off0, width: Math.max(0, c1 + off1 - c0 - off0) });
+  }
+  function ease(now) {
+    const k = Math.exp(-Math.min(40, now - t0) / 48); t0 = now;
+    off0 *= k; off1 *= k;
+    if (Math.abs(off0) < .5 && Math.abs(off1) < .5) off0 = off1 = 0;
+    paintWindow();
+    raf = off0 || off1 ? requestAnimationFrame(ease) : 0;
+  }
+  function render() {
+    const s = SPANS[span], pts = s.pts, n = pts.length, now = mode();
+    const [a, b] = now === 'range' ? ends() : now === 'point' ? [0, m[0]] : [0, n - 1];
+    const from = now === 'range' ? pts[a].p : s.from ?? pts[0].p, diff = cents(pts[b].p - from);
+    root.dataset.mode = now;
+    root.dataset.dir = now === 'point' ? 'flat' : dirOf(diff);
+    root.classList.toggle('is-pinned', pinned);
+
+    // bright window
+    const w0 = now === 'range' ? X(a) : 0, w1 = now === 'live' ? W : X(b);
+    if (now !== wasMode && !hf.reducedMotion) { off0 += c0 - w0; off1 += c1 - w1; if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(ease); } }
+    c0 = w0; c1 = w1; paintWindow();
+
+    // markers
+    [0, 1].forEach((k) => {
+      const g = $('m' + k), h = $('h' + k), i = m[k];
+      g.style.display = i === null ? 'none' : '';
+      const at = i ?? n - 1;
+      if (k) h.hidden = i === null;
+      h.style.transform = `translateX(${X(at)}px)`;
+      h.classList.toggle('is-active', active === k);
+      if (i !== null) {
+        g.setAttribute('transform', `translate(${X(i)} 0)`);
+        g.children[0].setAttribute('y2', H - 44);
+        g.children[1].setAttribute('cy', ys[i]); g.children[2].setAttribute('cy', ys[i]);
+      }
+      set(h, { 'aria-valuemin': 0, 'aria-valuemax': n - 1, 'aria-valuenow': at });
+      h.setAttribute('aria-label', now === 'range' ? (at === a && !(a === b && k) ? 'Start of range' : 'End of range') : 'Chart marker');
+      h.setAttribute('aria-valuetext', `${when(at)}, ${money(pts[at].p)}` + (now === 'range' ? `. ${spoken(a, b)}` : ''));
+    });
+    $('delta').style.display = now === 'range' && a !== b ? '' : 'none';
+    if (now === 'range') {
+      set($('level'), { x1: X(a), x2: X(b), y1: ys[a], y2: ys[a] });
+      set($('rise'), { x1: X(b), x2: X(b), y1: ys[a], y2: ys[b] });
+    }
+    for (const el of $('axis').children) {
+      const x = parseFloat(el.style.left);
+      el.style.opacity = (pinned || document.activeElement === $('h0')) && m.some((i) => i !== null && Math.abs(X(i) - x) < 40) ? 0 : 1;
+    }
+    for (const id of ['hi', 'lo']) { // step aside for a rule that would cross the label
+      const near = m.some((i) => i !== null && Math.abs(X(i) - X(s[id])) < 28);
+      $(id).style.opacity = near ? 0 : now === 'range' && (s[id] < a || s[id] > b) ? .35 : 1;
+    }
+
+    // header
+    let big, sub;
+    if (now === 'range') {
+      const y = new Date(pts[a].t).getUTCFullYear() !== new Date(pts[b].t).getUTCFullYear();
+      const gap = Math.round((pts[b].t - pts[a].t) / DAY), mins = Math.round((pts[b].t - pts[a].t) / 6e4);
+      const long = a === b ? '' : s.fmt === 'time' ? ` \u00b7 ${mins >= 60 ? `${Math.floor(mins / 60)} h ` : ''}${mins % 60 ? `${mins % 60} min` : ''}` : s.fmt === 'day' ? ` \u00b7 ${gap} day${gap === 1 ? '' : 's'}` : '';
+      big = `${ARROW[dirOf(diff)]}<span>${sign(diff)}${money(diff)}</span><small>${pct(diff / from * 100)}</small>`;
+      sub = a === b ? `<i>${when(a)}</i>` : `<i>${when(a, 1, y)}</i> to <i>${when(b, 1, y)}</i>${y && span === '5Y' ? '' : long}`;
+    } else if (now === 'point') {
+      big = `<span>${money(pts[b].p)}</span>`;
+      sub = `<i>${when(b)}</i>${b === s.hi ? ' \u00b7 highest' : b === s.lo ? ' \u00b7 lowest' : ''}`;
+    } else {
+      big = `<span>${money(LAST)}</span>`;
+      sub = `<b>${diff < 0 ? '\u25bc' : '\u25b2'} ${sign(diff)}${money(diff)} (${pct(diff / from * 100)})</b> ${s.live}`;
+    }
+    html($('big'), big); html($('sub'), sub);
+    if (now !== wasMode && now === 'live') for (const id of ['big', 'sub']) { $(id).classList.remove('trc-swap'); void $(id).offsetWidth; $(id).classList.add('trc-swap'); }
+
+    // facts, about whatever is lit
+    const f0 = now === 'range' ? a : 0, f1 = now === 'range' ? b : n - 1;
+    let hi = f0, lo = f0, peak = pts[f0].p, dip = 0;
+    for (let i = f0; i <= f1; i++) { const p = pts[i].p; if (p > pts[hi].p) hi = i; if (p < pts[lo].p) lo = i; peak = Math.max(peak, p); dip = Math.min(dip, p / peak - 1); }
+    html($('f-hi'), `<small>${when(hi, 1, span === '5Y')}</small>${money(pts[hi].p)}`);
+    html($('f-lo'), `<small>${when(lo, 1, span === '5Y')}</small>${money(pts[lo].p)}`);
+    text($('f-dip'), pct(dip * 100));
+    text($('f-own'), now === 'range' ? `${sign(diff)}${money(diff * 120)}` : money(pts[b].p * 120));
+    $('f-own').className = now === 'range' && diff ? `is-${dirOf(diff)}` : '';
+
+    // tools
+    $('cmp').setAttribute('aria-pressed', pinned);
+    text($('cmp').lastElementChild, pinned ? 'Done' : 'Compare');
+    $('step').hidden = !pinned;
+    if (pinned) { text($('at'), when(m[active], 1, span === '5Y')); $('tip').hidden = true; }
+
+    if (now !== 'live' && !hf.preview && !kbd) say(now === 'range' ? spoken(a, b) : `${when(b)}, ${money(pts[b].p)}`);
+    wasMode = now;
+  }
+  function spoken(a, b) {
+    const p = SPANS[span].pts, d = cents(p[b].p - p[a].p);
+    return `${d > 0 ? 'Up' : d < 0 ? 'Down' : 'No change,'} ${money(d)}, ${Math.abs(d / p[a].p * 100).toFixed(1)} percent, ${when(a, 1)} to ${when(b, 1)}`;
+  }
+  let sayTimer, kbd = false; // focused sliders speak for themselves
+  function say(t) { clearTimeout(sayTimer); sayTimer = setTimeout(() => { if (mode() !== 'live') hf.announce(t); }, 550); }
+
+  // Each new point gets a tick: a ring on the dot, and a real tap on phones that allow it.
+  function tick(k, strong) {
+    if (navigator.userActivation?.hasBeenActive && !hf.preview) navigator.vibrate?.(strong ? 14 : 5);
+    if (hf.reducedMotion) return;
+    const ring = $('m' + k).children[1], dot = ring.nextElementSibling;
+    ring.animate([{ opacity: strong ? .9 : .5, transform: 'scale(1)' }, { opacity: 0, transform: `scale(${strong ? 3 : 1.9})` }], { duration: strong ? 380 : 170, easing: 'ease-out' });
+    dot.animate([{ r: strong ? '10px' : '8.500px' }, { r: '7px' }], { duration: strong ? 260 : 110 });
+  }
+  function place(k, i) {
+    const s = SPANS[span];
+    i = clamp(i, 0, s.pts.length - 1);
+    if (m[k] === i) return;
+    m[k] = i;
+    render();
+    tick(k, i === s.hi || i === s.lo || (m[1] !== null && m[0] === m[1]));
+  }
+  // The highest and lowest points are what people hunt for and too thin to hit, so they hold on a little.
+  function nearest(x) {
+    const s = SPANS[span], n = s.pts.length;
+    for (const e of [s.lo, s.hi]) if (Math.abs(x - X(e)) < 5) return e;
+    return clamp(Math.round((x - PAD) / (W - PAD * 2) * (n - 1)), 0, n - 1);
+  }
+
+  let going = 0;
+  function live(delay = 0) {
+    clearTimeout(going); clearTimeout(lifting);
+    if (delay) { going = setTimeout(live, delay); return; }
+    if (mode() === 'range') lastPair = [...m];
+    m = [null, null]; pinned = false; active = 0;
+    clearTimeout(sayTimer);
+    render();
+  }
+
+  /* ---- fingers ---- */
+  const fingers = []; // { id, x0, y0, x, claimed, slot, grab }
+  const xOf = (e) => e.clientX - chart.getBoundingClientRect().left;
+  function claim(f) {
+    if (f.claimed) return;
+    f.claimed = true;
+    clearTimeout(f.timer); clearTimeout(going); clearTimeout(lifting);
+    kbd = false;
+    const taken = fingers.filter((g) => g !== f && g.claimed).map((g) => g.slot);
+    if (pinned) {
+      const free = [0, 1].filter((k) => !taken.includes(k));
+      f.slot = free.sort((p, q) => Math.abs(X(m[p]) - f.x) - Math.abs(X(m[q]) - f.x) || (q === active) - (p === active))[0];
+      active = f.slot;
+      const gap = X(m[f.slot]) - f.x;
+      f.grab = Math.abs(gap) <= 26 ? gap : 0; // picked up by the edge of a grip: it does not jump
+    } else {
+      if (!taken.length) m = [null, null];
+      f.slot = taken.includes(0) ? 1 : 0;
+      f.grab = 0;
+    }
+    if (f.grab) render(); else { place(f.slot, nearest(f.x)); render(); }
+  }
+  const drop = (f) => { clearTimeout(f.timer); fingers.splice(fingers.indexOf(f), 1); };
+
+  chart.addEventListener('pointerdown', (e) => {
+    if (e.button || fingers.length > 1 || stopPreview()) return;
+    try { chart.setPointerCapture(e.pointerId); } catch {}
+    const x = xOf(e), f = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x, touch: e.pointerType === 'touch' };
+    fingers.push(f);
+    if (e.pointerType === 'mouse' && e.shiftKey && !pinned) { // Shift + drag: the press is one end, the drag is the other
+      clearTimeout(going);
+      const i = nearest(x);
+      m = [i, i]; pinned = true; active = 1; kbd = false;
+      Object.assign(f, { claimed: true, slot: 1, grab: 0 });
+      render(); tick(1);
+    } else if (!f.touch) claim(f);
+    else if (fingers.length === 2) fingers.slice().sort((p, q) => p.claimed ? -1 : q.claimed ? 1 : p.x - q.x).forEach(claim); // two fingers can only mean the chart
+    else f.timer = setTimeout(() => claim(f), 110);
+  });
+  chart.addEventListener('pointermove', (e) => {
+    const f = fingers.find((g) => g.id === e.pointerId);
+    if (!f) return;
+    f.x = xOf(e);
+    if (!f.claimed) {
+      const dx = Math.abs(e.clientX - f.x0), dy = Math.abs(e.clientY - f.y0);
+      if (dx > 6 && dx > dy) claim(f); else if (dy > 8) drop(f);
+      return;
+    }
+    place(f.slot, nearest(f.x + f.grab));
+  });
+  function lift(e) {
+    const f = fingers.find((g) => g.id === e.pointerId);
+    if (!f) return;
+    drop(f);
+    if (!f.claimed) { // a quick tap
+      if (e.type !== 'pointerup') return;
+      claim(f);
+      if (!pinned) live(1600);
+      return;
+    }
+    if (pinned) return;
+    if (fingers.some((g) => g.claimed)) {
+      // Two fingers never leave at the same instant. Wait a moment before deciding that one stayed.
+      lastPair = [...m];
+      lifting = setTimeout(() => {
+        const stay = fingers.find((g) => g.claimed);
+        if (!stay) return;
+        m = [m[stay.slot], null]; stay.slot = 0; render();
+      }, 90);
+    } else live(mode() === 'range' ? 500 : 180);
+  }
+  chart.addEventListener('pointerup', lift);
+  chart.addEventListener('pointercancel', lift);
+  chart.addEventListener('touchmove', (e) => { if (fingers.some((f) => f.claimed) && e.cancelable) e.preventDefault(); }, { passive: false }); // no scroll mid-reading
+  chart.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- Compare ---- */
+  let tipped = false;
+  function pin(byKey) {
+    clearTimeout(going);
+    const n = SPANS[span].pts.length - 1;
+    if (mode() !== 'range') m = lastPair ?? [Math.round(n * .3), Math.round(n * .72)];
+    pinned = true; active = 1; kbd = !!byKey;
+    render(); tick(0); tick(1);
+    if (byKey) { $('h1').focus(); }
+  }
+  function done(focus) {
+    live();
+    if (focus) $('h0').focus();
+    if (!tipped) {
+      tipped = true;
+      $('tip').textContent = matchMedia('(pointer: coarse)').matches ? 'Or hold the chart with two fingers' : 'Or hold Shift and drag on the chart';
+      $('tip').hidden = false;
+      setTimeout(() => { $('tip').hidden = true; }, 9000);
+    }
+  }
+  $('cmp').addEventListener('click', (e) => { stopPreview(); if (pinned) done(); else pin(!e.detail && document.hasFocus()); });
+  for (const [id, by] of [['back', -1], ['on', 1]]) {
+    let timer;
+    const go = () => { kbd = false; place(active, m[active] + by); };
+    const stop = () => clearTimeout(timer);
+    $(id).addEventListener('pointerdown', (e) => { if (e.button) return; go(); const again = () => { go(); timer = setTimeout(again, 70); }; timer = setTimeout(again, 380); });
+    for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $(id).addEventListener(t, stop);
+    $(id).addEventListener('click', (e) => { if (!e.detail) go(); });
+    $(id).addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  /* ---- keyboard ---- */
+  [0, 1].forEach((k) => {
+    const h = $('h' + k);
+    h.addEventListener('focus', () => { if (h.matches(':focus-visible')) { active = k; kbd = true; } render(); });
+    h.addEventListener('blur', () => { kbd = false; if (!pinned && !fingers.length && mode() === 'point') live(); else render(); });
+    h.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const s = SPANS[span], n = s.pts.length - 1, at = m[k] ?? n, by = e.shiftKey ? 10 : 1;
+      const to = { ArrowLeft: at - by, ArrowDown: at - by, ArrowRight: at + by, ArrowUp: at + by, PageDown: at - 10, PageUp: at + 10, Home: 0, End: n, h: s.hi, H: s.hi, l: s.lo, L: s.lo }[e.key];
+      if (to === undefined && e.key !== ' ') return;
+      e.preventDefault();
+      clearTimeout(going); kbd = true; active = k;
+      if (to !== undefined) return place(k, to);
+      if (mode() === 'range') { m = [m[k], null]; pinned = false; active = 0; render(); $('h0').focus(); } // lift the other one
+      else { m = [at, at]; pinned = true; active = 1; render(); tick(1); $('h1').focus(); }               // drop a second one here
+    });
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode() !== 'live') { const inside = chart.contains(document.activeElement); if (pinned) done(inside); else live(); } });
+
+  /* ---- time spans ---- */
+  let morph = 0;
+  const thin = (list, k) => Array.from({ length: k }, (_, i) => { const f = i / (k - 1) * (list.length - 1), a = Math.floor(f); return lerp(list[a], list[Math.min(a + 1, list.length - 1)], f - a); });
+  function choose(key, quiet) {
+    const old = ys;
+    span = key; lastPair = null;
+    clearTimeout(going); clearTimeout(lifting); clearTimeout(sayTimer);
+    const was = pinned;
+    m = [null, null]; pinned = false; active = 0; fingers.length = 0;
+    fit(); furniture(); render();
+    if (was) $('tip').hidden = true;
+    for (const b of $('ranges').children) b.setAttribute('aria-pressed', b.dataset.k === key);
+    cancelAnimationFrame(morph);
+    if (quiet) return drawLine(ys);
+    const v = SPANS[key], d = cents(LAST - (v.from ?? v.pts[0].p));
+    hf.announce(`${v.name}: ${d < 0 ? 'down' : 'up'} ${money(d)}`);
+    if (hf.reducedMotion) return drawLine(ys);
+    const a = thin(old, 180), b = thin(ys, 180), start = performance.now();
+    (function flow(now) { // the old line bends into the new one
+      const f = clamp((now - start) / 260, 0, 1), k = 1 - (1 - f) ** 3;
+      if (f >= 1) return drawLine(ys);
+      drawLine(a.map((y, i) => lerp(y, b[i], k)));
+      morph = requestAnimationFrame(flow);
+    })(start);
+  }
+  for (const k of Object.keys(SPANS)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.k = k; b.innerHTML = `<span>${k}</span>`;
+    b.setAttribute('aria-label', k === '1D' ? 'Today' : SPANS[k].name.replace('past', 'Past'));
+    b.addEventListener('click', () => { stopPreview(); choose(k); });
+    $('ranges').append(b);
+  }
+
+  function size() {
+    W = chart.clientWidth; H = chart.clientHeight;
+    cancelAnimationFrame(morph); // a size change mid-morph: just draw the line
+    fit(); drawLine(ys); furniture(); off0 = off1 = 0; render();
+  }
+  choose('1Y', true); size();
+  new ResizeObserver(size).observe(chart);
+
+  /* Gallery card: one finger looks for the bottom, a second one stretches the recovery out to today. */
+  let show = null;
+  function stopPreview() { if (show) { show(); show = null; } return false; }
+  if (hf.preview) {
+    const n = SPANS[span].pts.length - 1, low = SPANS[span].lo;
+    if (hf.reducedMotion) { m = [low, Math.round(n * .87)]; pinned = true; active = 1; render(); }
+    else {
+      const tips = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'trc-finger'; d.style.opacity = 0; chart.append(d); return d; });
+      const glide = (t, a, b) => { const f = clamp((t - a) / (b - a), 0, 1); return f * f * (3 - 2 * f); };
+      let at = 4600, before = 0, id = 0;
+      const play = (now) => {
+        at = (at + Math.min(50, now - before)) % 10400; before = now;
+        const one = at > 700 && at < 8600, two = at > 3900 && at < 8600;
+        const a = Math.round(lerp(n * .8, low, glide(at, 1000, 3200))), b = Math.round(lerp(n * .42, n * .9, glide(at, 4100, 6000)) + (n * -.16) * glide(at, 6700, 7600));
+        const next = [one ? a : null, two ? b : null];
+        tips[0].style.opacity = +one; tips[1].style.opacity = +two;
+        tips[0].style.transform = `translateX(${X(a)}px)`; tips[1].style.transform = `translate(${X(b)}px, 26px)`;
+        if (next[0] !== m[0] || next[1] !== m[1]) { const moved = next.map((v, k) => v !== null && v !== m[k]); m = next; render(); moved.forEach((v, k) => v && tick(k, m[k] === low)); }
+        id = requestAnimationFrame(play);
+      };
+      const start = () => { cancelAnimationFrame(id); before = performance.now(); id = requestAnimationFrame(play); };
+      hf.on('pause', () => cancelAnimationFrame(id));
+      hf.on('resume', () => show && start());
+      show = () => { cancelAnimationFrame(id); tips.forEach((t) => t.remove()); m = [null, null]; render(); };
+      if (!hf.paused) start();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

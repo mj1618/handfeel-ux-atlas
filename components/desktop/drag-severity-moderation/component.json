@@ -1,0 +1,145 @@
+{
+  "id": "drag-severity-moderation",
+  "name": "Drag-Distance Chat Moderation",
+  "origin": "sourced",
+  "summary": "Grab a chat message and drag: a little deletes it, further times the person out for longer, all the way bans them.",
+  "description": "Every message in a fast live chat has a small grip. Dragging it sideways slides the row off a coloured strip, while a scale above shows what lies ahead: delete, timeouts from seconds to 14 days, then ban. The row clings for a moment to common durations, widest at ten minutes, and past 14 days it drags its feet until the ban gives way. The chat holds still from the moment you reach for a grip, and pulling back before release cancels.",
+  "formFactors": [
+    "desktop"
+  ],
+  "category": "controls",
+  "domains": [
+    "social",
+    "video",
+    "games"
+  ],
+  "styles": [
+    "dense-pro",
+    "minimal"
+  ],
+  "interactions": [
+    "drag",
+    "hover",
+    "scroll",
+    "keyboard",
+    "tap"
+  ],
+  "aka": [
+    "mod slider",
+    "timeout slider",
+    "ban slider",
+    "swipe to moderate",
+    "chat moderation",
+    "slide to timeout",
+    "live chat moderator tools"
+  ],
+  "tags": [
+    "moderation",
+    "live-stream",
+    "severity-scale",
+    "time-pressure",
+    "single-gesture",
+    "power-user",
+    "non-linear-scale",
+    "undo",
+    "detents",
+    "pause-on-reach"
+  ],
+  "sources": [
+    {
+      "title": "ModSlider.vue (SevenTV Extension)",
+      "url": "https://github.com/SevenTV/Extension/blob/master/src/site/twitch.tv/modules/chat/components/mod/ModSlider.vue",
+      "product": "7TV browser extension for Twitch chat",
+      "publisher": "SevenTV on GitHub",
+      "howUsed": "Public source of the feature, read for behaviour only: moderators get a grip on each line with a drag hint. Dragging right moves the row and shows delete, then a growing timeout, then ban; dragging left offers unban. Letting go runs the shown action, and the row eases back in about 0.3s. Broadcasters and fellow moderators cannot be targeted.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Moderation Chat",
+      "url": "https://help.7tv.app/en/articles/11095247-moderation-chat",
+      "product": "7TV browser extension for Twitch chat",
+      "publisher": "7TV Help Center",
+      "howUsed": "Help page confirming the mod slider is an optional setting that appears only in channels you moderate and is meant for acting quickly on disruptive chat.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "chat_custom_timeouts module (BetterTTV)",
+      "url": "https://github.com/night/betterttv/blob/master/src/modules/chat_custom_timeouts/index.js",
+      "product": "BetterTTV browser extension for Twitch chat",
+      "publisher": "BetterTTV on GitHub",
+      "howUsed": "An older cousin, read for behaviour only: right-clicking a name opens a tall strip with ban at the top, delete and purge at the bottom and timeouts between, growing steeply with height. Moving off the strip cancels, and holding Shift asks for a reason.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Fictional stream and chat, written from scratch. Distances are near those of 7TV but the scale is ours: seven stops with detents, a log scale between them, and extra resistance before a ban. Adds the scale that shows the road ahead, a chat that holds while you reach or drag and then catches up, a card about the person, undo, optional reasons, and the same scale by click or keyboard.",
+  "whenToUse": [
+    "Trained moderators handle fast streams where a menu costs too much time",
+    "Actions sit on one natural scale of severity",
+    "Every action is reversible or logged"
+  ],
+  "whenNotToUse": [
+    "Occasional moderators who will not learn the distances",
+    "The action is legally serious or cannot be undone: ask for confirmation and evidence",
+    "Rows already swipe for something else, such as reply"
+  ],
+  "a11y": "Up and Down move through messages with real focus and hold the chat. M or Enter opens the scale as a slider with spoken values such as 'Time out lootdrop_77 for 10 minutes', Enter applies and Escape cancels. A plain click on a grip opens the same scale with stops, Apply and Cancel to click, so nobody has to drag. Severity is given in words, position and icon as well as colour. Applied and undone actions are announced; new messages are not. With reduced motion rows jump instead of sliding, and the catch-up is instant. Known gaps: grips are not in the tab order, so keyboard users need to know that Up and M exist (the list's label says so). Stops for 7 and 14 days are only 32 px apart. Exact in-between durations are only possible by dragging. On touch there is no pointer to hold the chat before contact, so a row can slip by between aiming and pressing: the scale names the person, but check it.",
+  "controls": [
+    {
+      "input": "Drag a message's grip right",
+      "does": "Delete, then longer timeouts, then ban. The row sticks lightly at 10s, 1m, 10m, 1h, 1d, 7d and 14d"
+    },
+    {
+      "input": "Drag left",
+      "does": "Lifts that person's timeout or ban"
+    },
+    {
+      "input": "Return to the start before release, or Escape",
+      "does": "Cancels"
+    },
+    {
+      "input": "Shift while dragging",
+      "does": "Only common durations"
+    },
+    {
+      "input": "Click a grip",
+      "does": "Opens the same scale to click on, with Apply and Cancel"
+    },
+    {
+      "input": "Point at the grips",
+      "does": "Holds the chat, and shows who the person is"
+    },
+    {
+      "input": "Up / Down",
+      "does": "Moves between messages and holds the chat. Escape lets it run again"
+    },
+    {
+      "input": "M or Enter, then Left / Right",
+      "does": "Opens the scale on that message and steps through it"
+    },
+    {
+      "input": "Enter / Escape",
+      "does": "Apply / cancel"
+    },
+    {
+      "input": "Z",
+      "does": "Undoes the last action. Every action in the log also has its own Undo"
+    }
+  ],
+  "simulates": "The live chat, its audience and the rule breakers are scripted locally.",
+  "portingNotes": "Web: pointer capture on the grip, transform only on the dragged row, freeze list insertion while dragging. iOS: UIPanGestureRecognizer in the cell; the stock swipeActions cannot map distance to a value. Compose: AnchoredDraggable for the stops plus a continuous range between. Log every action on the server with who, what and why.",
+  "tasks": [
+    "Delete one spam message without punishing its author",
+    "Time someone out for about ten minutes in a single drag",
+    "Begin to ban someone, realise they were joking, and cancel",
+    "Undo your last action while chat keeps moving"
+  ],
+  "related": [
+    "two-stage-swipe-triage",
+    "proximity-audio-floor",
+    "live-cursor-chat"
+  ],
+  "created": "2026-12-28"
+}

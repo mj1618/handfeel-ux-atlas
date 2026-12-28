@@ -1,0 +1,152 @@
+{
+  "id": "flame-graph-zoom-search",
+  "name": "Flame Graph with Zoom and Matched Share",
+  "origin": "sourced",
+  "summary": "See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share.",
+  "description": "Every rectangle is a function and its width is the share of samples it appeared in; callers sit below, callees above. Click a frame and its two edges slide out to the full width while names appear as they fit; the callers stay behind as faded bars that lead back. A lit top edge marks time a function spends in its own code. Search highlights every match and then pushes all the scattered pieces together into one block along the bottom, so the total is something you watch add up.",
+  "formFactors": [
+    "desktop"
+  ],
+  "category": "data-viz",
+  "domains": [
+    "developer",
+    "science"
+  ],
+  "styles": [
+    "dense-pro",
+    "minimal"
+  ],
+  "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "type",
+    "scroll"
+  ],
+  "aka": [
+    "flamegraph",
+    "icicle graph",
+    "stack trace visualisation",
+    "CPU profile",
+    "profiler view",
+    "call stack chart",
+    "partition chart"
+  ],
+  "tags": [
+    "zoomable",
+    "hierarchy",
+    "profiling",
+    "search-total",
+    "part-to-whole",
+    "performance",
+    "self-time"
+  ],
+  "sources": [
+    {
+      "title": "Flame Graphs",
+      "url": "https://www.brendangregg.com/flamegraphs.html",
+      "product": "FlameGraph",
+      "publisher": "Brendan Gregg",
+      "howUsed": "The inventor's reference page. The horizontal axis is the population of stacks sorted alphabetically rather than time, the vertical axis is stack depth, hovering gives details in a status bar, clicking zooms horizontally to reveal hidden names, and search totals the share of stacks that include a term.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Flame Graph Search",
+      "url": "https://www.brendangregg.com/blog/2015-08-11/flame-graph-search.html",
+      "product": "FlameGraph",
+      "publisher": "Brendan Gregg",
+      "howUsed": "Introduces search: matching frames are highlighted and the matching share of samples appears at the bottom right, excluding vertical overlap, so scattered calls no longer need adding by hand.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "CPU Flame Graphs",
+      "url": "https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html",
+      "product": "FlameGraph",
+      "publisher": "Brendan Gregg",
+      "howUsed": "Shows the graph applied to processor profiles from several systems and explains that the usual warm colours are picked at random and carry no meaning.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Colours follow the module instead of random warm hues. Ours are the animated zoom, the lit edge for a function's own time, the strip that gathers scattered matches into one block, stepping through matches, same-name marks on hover, module buttons, arrow-key movement and the animated flip to an icicle layout. The profile is one fixed, generated set of 252 frames; there is no file loading and no comparison between two profiles.",
+  "whenToUse": [
+    "Part-to-whole data in a deep hierarchy: profiles, disk usage, bundle size, cost breakdowns",
+    "Finding the few wide items among thousands",
+    "When the same item recurs in many branches and its total matters"
+  ],
+  "whenNotToUse": [
+    "Showing order or duration over time; use a trace timeline",
+    "Shallow data, where a sorted bar chart is easier to read",
+    "First-time audiences without a sentence on what width means"
+  ],
+  "controls": [
+    {
+      "input": "Hover or focus a frame",
+      "does": "Shows its name, samples, own time and share at the bottom, and marks other frames with the same name. Rest on a cut-off name to see it in full"
+    },
+    {
+      "input": "Click / Enter",
+      "does": "Zooms so the frame fills the width"
+    },
+    {
+      "input": "Click a faded caller",
+      "does": "Zooms out to that caller"
+    },
+    {
+      "input": "Escape",
+      "does": "Goes back one zoom, then clears the search"
+    },
+    {
+      "input": "0 or Whole profile",
+      "does": "Returns to the full view"
+    },
+    {
+      "input": "Arrow keys",
+      "does": "Up and down between caller and callee, left and right along the row. On a zoomed frame, left and right slide in its neighbour"
+    },
+    {
+      "input": "/",
+      "does": "Search by text or regular expression. Capitals make it case sensitive"
+    },
+    {
+      "input": "Enter in the search box, then N / Shift+N",
+      "does": "Steps through the matches"
+    },
+    {
+      "input": "S or Add up all",
+      "does": "Searches for the current function's name everywhere"
+    },
+    {
+      "input": "Module buttons",
+      "does": "Add up everything in one module"
+    },
+    {
+      "input": "Click a piece in the bottom strip",
+      "does": "Jumps to that match"
+    },
+    {
+      "input": "F or Flip",
+      "does": "Turns the graph upside down (icicle layout)"
+    },
+    {
+      "input": "Touch",
+      "does": "First tap reads a frame, second tap zooms"
+    }
+  ],
+  "portingNotes": "Build one merged tree from folded stacks, store start and width in samples, and draw to a canvas; hit testing is depth plus a binary search. Animate the zoom by holding one frame and moving its two screen edges linearly, which avoids the swerve you get from animating offset and scale. Total only outermost matches, or recursion counts twice. In SwiftUI use Canvas with one accessibility element moved over the current frame; in Compose use Canvas with semantics on a proxy.",
+  "tasks": [
+    "Find the function that burns the most time in its own code",
+    "Zoom into the image resizing branch and read a name that was hidden",
+    "Work out what share of all time is spent on memory allocation",
+    "Return to the full view in one action"
+  ],
+  "related": [
+    "process-tree-signal-menu",
+    "heatmap-outlier-explainer",
+    "log-histogram-time-hop"
+  ],
+  "created": "2026-12-28",
+  "a11y": "The graph is one tab stop with the tree role. Its single tree item sits over the current frame and carries the name, samples, share of the whole, share of the view, own time and whether it matched; each move is announced. Arrow keys follow the picture, so Up is always up, also when flipped. Search totals, errors in a pattern and zooms are announced. Text on every tint is checked in code against 4.5:1 for the active theme. With reduced motion, zoom, flip and gathering are instant. Known gaps: only the current frame is exposed to assistive tech, not the whole tree; frames can be one pixel wide, so a pointer needs zoom or Next match to reach them; module hues are not distinguishable in every theme, so names carry the meaning."
+}

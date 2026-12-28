@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planisphere Star Wheel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .psw {
+    --card: var(--surface); --edge: color-mix(in srgb, var(--text) 26%, transparent);
+    position: relative; width: 100%; height: 100%; min-width: 1024px; min-height: 768px; overflow: hidden; color: var(--text);
+    background: radial-gradient(120% 90% at 36% 40%, color-mix(in srgb, var(--bg) 92%, var(--accent)) 0, var(--bg) 60%, color-mix(in srgb, var(--bg) 90%, var(--text)) 100%);
+    user-select: none; -webkit-user-select: none;
+  }
+  .psw button { border: 0; padding: 0; background: none; cursor: pointer; font-weight: 600; touch-action: manipulation; }
+  .psw-wheel { position: absolute; left: 10px; top: 10px; width: 748px; height: 748px; border-radius: 50%; touch-action: none; cursor: grab; }
+  .psw-wheel.is-held { cursor: grabbing; }
+  .psw-wheel:focus { outline: 0; }
+  .psw-wheel:focus-visible { outline: 4px solid var(--accent); outline-offset: -1px; }
+  .psw-wheel canvas { position: absolute; inset: 0; width: 748px; height: 748px; pointer-events: none; }
+  /* The hour pointer: a sliver of enamelled brass across both scales. */
+  .psw-hand { position: absolute; left: 360px; top: 342px; width: 48px; height: 84px; cursor: grab; touch-action: none; border-radius: 24px; }
+  .psw-hand:focus { outline: 0; }
+  .psw-hand svg { position: absolute; left: 0; top: 0; width: 48px; height: 84px; overflow: visible; pointer-events: none; filter: drop-shadow(1px 3px 3px rgb(0 0 0 / .4)); }
+  .psw-hand:focus-visible .psw-ringed { stroke: var(--text) !important; stroke-width: 6; }
+  .psw-tip { transform-box: view-box; transform-origin: 24px 27px; }
+
+  /* The label side: a printed slip tucked beside the wheel. */
+  .psw-side { position: absolute; left: 776px; right: 18px; top: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .psw-slip { background: var(--card); border-radius: 4px; padding: 14px 16px; box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+  .psw-read { padding: 12px 16px 14px; border-top: 5px solid var(--accent-2); }
+  .psw-date { display: block; font: 600 38px/42px var(--font-display); font-variant-numeric: tabular-nums; }
+  .psw-hour { display: flex; align-items: center; justify-content: space-between; font: 600 25px/30px var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent-2); }
+  .psw-line { margin: 6px 0 0; min-height: 57px; font-size: 14px; line-height: 19px; color: var(--text); }
+  .psw-line i { font-style: normal; color: var(--text-muted); }
+  .psw-pair { display: grid; grid-template-columns: 5fr 7fr; gap: 8px; margin-top: 10px; }
+  .psw .psw-btn { height: 44px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--edge); font-size: 14px; }
+  .psw .psw-btn.is-main { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .psw-btn:active, .psw-face button:active { transform: translateY(1px); }
+
+  .psw-face { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: 4px; box-shadow: 0 0 0 1px var(--edge), var(--shadow); background: var(--card); overflow: hidden; }
+  .psw-face button { height: 48px; font: 600 19px/1 var(--font-display); border-left: 1px solid var(--edge); }
+  .psw-face button:first-child { border-left: 0; }
+  .psw-face button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .psw-face button:focus-visible, .psw-list button:focus-visible { outline-offset: -4px; }
+  .psw-cap { margin: 0 0 6px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--text-muted); }
+
+  .psw-star { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 6px; }
+  .psw-star h2 { margin: 0; font: 600 25px/29px var(--font-display); }
+  .psw-star p { margin: 2px 0 0; font-size: 14px; line-height: 19px; }
+  .psw-star p.is-soft { color: var(--text-muted); }
+  .psw-list { margin: auto -16px 0; padding: 0; list-style: none; border-top: 1px solid var(--edge); }
+  .psw-list button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 44px; padding: 0 16px; font-size: 14px; text-align: left; }
+  .psw-list li + li button { border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+  .psw-list span { font-weight: 400; color: var(--text-muted); }
+  .psw-list button[aria-pressed="true"] { background: var(--surface-2); }
+
+  .psw-dst { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; font-size: 14px; }
+  .psw-dst i { position: relative; width: 44px; height: 24px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+  .psw-dst i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: transform var(--dur-2) var(--ease-out); }
+  .psw-dst[aria-checked="true"] i { background: var(--accent); box-shadow: none; }
+  .psw-dst[aria-checked="true"] i::after { transform: translateX(20px); background: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) { .psw *, .psw *::after { transition: none !important; } }
+</style>
+
+<main class="psw">
+  <div class="psw-wheel" id="psw-wheel" role="slider" tabindex="0" aria-label="Star disc" aria-valuemin="1" aria-valuemax="366">
+    <canvas id="psw-sky" width="1496" height="1496" aria-hidden="true"></canvas>
+  </div>
+  <div class="psw-hand" id="psw-hand" role="slider" tabindex="0" aria-label="Hour to read the date against" aria-valuemin="0" aria-valuemax="23.75">
+    <svg viewBox="0 0 48 84" aria-hidden="true">
+      <g class="psw-tip" id="psw-tip"><path d="M24-26 29.500 12h-11z" style="fill:var(--accent-2)"/><path d="M24-26V12h-5.500z" fill="#fff" fill-opacity=".3"/></g>
+      <circle class="psw-ringed" cx="24" cy="27" r="17" fill="none" style="stroke:var(--accent-2)" stroke-width="4.500"/>
+      <path d="M13.500 14A17 17 0 0 1 24 10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/>
+      <path d="M20 45h8l2 12H18z" style="fill:var(--accent-2)"/><circle cx="24" cy="65" r="13" style="fill:var(--accent-2)"/>
+      <path d="M19 60v10M24 59v12M29 60v10" style="stroke:var(--on-accent-2)" stroke-width="1.800" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <aside class="psw-side">
+    <section class="psw-slip psw-read" aria-label="Reading">
+      <span class="psw-date" id="psw-date"></span>
+      <span class="psw-hour" id="psw-hour"></span>
+      <p class="psw-line" id="psw-line"></p>
+      <div class="psw-pair"><button type="button" class="psw-btn is-main" id="psw-tonight">Tonight</button><button type="button" class="psw-btn" id="psw-run" aria-pressed="false">Run the night</button></div>
+    </section>
+
+    <div>
+      <p class="psw-cap" id="psw-cap">You are facing south</p>
+      <div class="psw-face" id="psw-face" role="group" aria-label="Direction you face"></div>
+    </div>
+
+    <section class="psw-slip psw-star" aria-label="Star">
+      <div id="psw-info"></div>
+      <ul class="psw-list" id="psw-list" aria-label="Brightest stars up now"></ul>
+    </section>
+
+    <button type="button" class="psw-dst" id="psw-dst" role="switch" aria-checked="false">Summer time<i></i></button>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('psw-' + id);
+  const wheel = $('wheel'), hand = $('hand'), cv = $('sky'), context = cv.getContext('2d');
+  let g = context;
+  const RAD = Math.PI / 180, LAT = 40, DAY = 360 / 366; // one tooth of the date scale. 29 February has its own
+  const R = 366, DATE_IN = 326, HOUR_IN = 282, MAP = 1.99; // px from the rivet; px per degree of sky
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mod = (v, n) => ((v % n) + n) % n;
+  const sin = (d) => Math.sin(d * RAD), cos = (d) => Math.cos(d * RAD);
+
+  /* ---- the sky: right ascension, declination (J2000 degrees), magnitude ---- */
+  const FIG = {
+    Orion: { s: { Betelgeuse: [88.79, 7.41, .5], Rigel: [78.63, -8.2, .13], Bellatrix: [81.28, 6.35, 1.64], Mintaka: [83, -.3, 2.23], Alnilam: [84.05, -1.2, 1.69], Alnitak: [85.19, -1.94, 1.77], Saiph: [86.94, -9.67, 2.07], Meissa: [83.78, 9.93, 3.4] }, l: 'Meissa Betelgeuse Alnitak Saiph Rigel Mintaka Bellatrix Meissa,Mintaka Alnilam Alnitak,Betelgeuse Bellatrix' },
+    Taurus: { s: { Aldebaran: [68.98, 16.51, .85], Elnath: [81.57, 28.61, 1.65], Pleiades: [56.87, 24.11, 1.6], Tianguan: [84.41, 21.14, 3], 'Theta Tauri': [67.17, 15.87, 3.4], 'Gamma Tauri': [64.95, 15.63, 3.65], Ain: [67.15, 19.18, 3.53], 'Lambda Tauri': [60.17, 12.49, 3.4] }, l: 'Tianguan Aldebaran Theta_Tauri Gamma_Tauri Ain Elnath,Gamma_Tauri Lambda_Tauri' },
+    Gemini: { s: { Castor: [113.65, 31.89, 1.58], Pollux: [116.33, 28.03, 1.14], Alhena: [99.43, 16.4, 1.93], Mebsuta: [100.98, 25.13, 3.06], Tejat: [95.74, 22.51, 2.87], Wasat: [110.03, 21.98, 3.5], Mekbuda: [106.03, 20.57, 4] }, l: 'Castor Mebsuta Tejat,Pollux Wasat Mekbuda Alhena,Castor Pollux' },
+    'Canis Major': { s: { Sirius: [101.29, -16.72, -1.46], Mirzam: [95.67, -17.96, 1.98], Wezen: [107.1, -26.39, 1.83], Adhara: [104.66, -28.97, 1.5], Aludra: [111.02, -29.3, 2.45] }, l: 'Mirzam Sirius Wezen Adhara,Wezen Aludra' },
+    'Canis Minor': { s: { Procyon: [114.83, 5.22, .34], Gomeisa: [111.79, 8.29, 2.9] }, l: 'Procyon Gomeisa' },
+    Auriga: { s: { Capella: [79.17, 46, .08], Menkalinan: [89.88, 44.95, 1.9], Mahasim: [89.93, 37.21, 2.62], Hassaleh: [74.25, 33.17, 2.69] }, l: 'Capella Menkalinan Mahasim Elnath Hassaleh Capella' },
+    Leo: { s: { Regulus: [152.09, 11.97, 1.36], Algieba: [154.99, 19.84, 2], Zosma: [168.53, 20.52, 2.56], Chertan: [168.56, 15.43, 3.3], Denebola: [177.26, 14.57, 2.14], Adhafera: [154.17, 23.42, 3.4], 'Epsilon Leonis': [146.46, 23.77, 2.98], 'Eta Leonis': [151.83, 16.76, 3.5] }, l: 'Regulus Eta_Leonis Algieba Adhafera Epsilon_Leonis,Algieba Zosma Denebola Chertan Regulus,Zosma Chertan' },
+    'Ursa Major': { s: { Dubhe: [165.93, 61.75, 1.79], Merak: [165.46, 56.38, 2.37], Phecda: [178.46, 53.69, 2.44], Megrez: [183.86, 57.03, 3.3], Alioth: [193.51, 55.96, 1.77], Mizar: [200.98, 54.93, 2.04], Alkaid: [206.89, 49.31, 1.86] }, l: 'Alkaid Mizar Alioth Megrez Dubhe Merak Phecda Megrez' },
+    'Ursa Minor': { s: { Polaris: [37.95, 89.26, 1.98], Kochab: [222.68, 74.16, 2.08], Pherkad: [230.18, 71.83, 3.05], Yildun: [263.05, 86.59, 4.3], 'Epsilon Ursae Minoris': [251.49, 82.04, 4.2], 'Zeta Ursae Minoris': [236.01, 77.79, 4.3] }, l: 'Polaris Yildun Epsilon_Ursae_Minoris Zeta_Ursae_Minoris Kochab Pherkad' },
+    Cassiopeia: { s: { Caph: [2.29, 59.15, 2.27], Schedar: [10.13, 56.54, 2.23], 'Gamma Cassiopeiae': [14.18, 60.72, 2.47], Ruchbah: [21.45, 60.24, 2.68], Segin: [28.6, 63.67, 3.38] }, l: 'Caph Schedar Gamma_Cassiopeiae Ruchbah Segin' },
+    Perseus: { s: { Mirfak: [51.08, 49.86, 1.8], Algol: [47.04, 40.96, 2.1] }, l: 'Mirfak Algol' },
+    Andromeda: { s: { Mirach: [17.43, 35.62, 2.05], Almach: [30.97, 42.33, 2.1] }, l: 'Alpheratz Mirach Almach' },
+    Pegasus: { s: { Markab: [346.19, 15.21, 2.48], Scheat: [345.94, 28.08, 2.42], Algenib: [3.31, 15.18, 2.83], Alpheratz: [2.1, 29.09, 2.06], Enif: [326.05, 9.87, 2.4], Homam: [340.37, 10.83, 3.4], Biham: [332.55, 6.2, 3.5] }, l: 'Alpheratz Scheat Markab Algenib Alpheratz,Markab Homam Biham Enif' },
+    Cygnus: { s: { Deneb: [310.36, 45.28, 1.25], Sadr: [305.56, 40.26, 2.2], Aljanah: [311.55, 33.97, 2.48], Fawaris: [296.24, 45.13, 2.87], Albireo: [292.68, 27.96, 3.1] }, l: 'Deneb Sadr Albireo,Fawaris Sadr Aljanah' },
+    Lyra: { s: { Vega: [279.23, 38.78, .03], Sheliak: [282.52, 33.36, 3.5], Sulafat: [284.74, 32.69, 3.24], 'Delta Lyrae': [283.63, 36.9, 4.2] }, l: 'Vega Delta_Lyrae Sulafat Sheliak Vega' },
+    Aquila: { s: { Altair: [297.7, 8.87, .77], Tarazed: [296.56, 10.61, 2.72], Alshain: [298.83, 6.41, 3.7], 'Delta Aquilae': [291.37, 3.11, 3.36], Okab: [286.35, 13.86, 2.99], 'Theta Aquilae': [302.83, -.82, 3.2], 'Lambda Aquilae': [286.56, -4.88, 3.4] }, l: 'Tarazed Altair Alshain Theta_Aquilae,Altair Delta_Aquilae Lambda_Aquilae,Delta_Aquilae Okab Tarazed' },
+    Scorpius: { s: { Antares: [247.35, -26.43, 1], Acrab: [241.36, -19.81, 2.6], Dschubba: [240.08, -22.62, 2.3], Fang: [239.71, -26.11, 2.9], Paikauhale: [248.97, -28.22, 2.8], Larawag: [252.54, -34.29, 2.3], 'Mu Scorpii': [252.97, -38.05, 3], 'Zeta Scorpii': [253.65, -42.36, 3.6], 'Eta Scorpii': [258.04, -43.24, 3.3], Sargas: [264.33, -43, 1.87], Shaula: [263.4, -37.1, 1.62] }, l: 'Acrab Dschubba Fang,Dschubba Antares Paikauhale Larawag Mu_Scorpii Zeta_Scorpii Eta_Scorpii Sargas Shaula' },
+    'Boötes': { s: { Arcturus: [213.92, 19.18, -.05], Izar: [221.25, 27.07, 2.4], Seginus: [218.02, 38.31, 3], Nekkar: [225.49, 40.39, 3.5], 'Delta Boötis': [228.88, 33.31, 3.5], Muphrid: [208.67, 18.4, 2.7] }, l: 'Muphrid Arcturus Izar Delta_Boötis Nekkar Seginus Arcturus' },
+    Virgo: { s: { Spica: [201.3, -11.16, 1], Porrima: [190.42, -1.45, 2.7] }, l: 'Spica Porrima' },
+    '': { s: { Fomalhaut: [344.41, -29.62, 1.16, 'Piscis Austrinus'], Arneb: [83.18, -17.82, 2.6, 'Lepus'], Hamal: [31.79, 23.46, 2, 'Aries'], Diphda: [10.9, -17.99, 2, 'Cetus'], Alphard: [141.9, -8.66, 1.98, 'Hydra'], Alphecca: [233.67, 26.71, 2.2, 'Corona Borealis'], Rasalhague: [263.73, 12.56, 2.1, 'Ophiuchus'], Nunki: [283.82, -26.3, 2.05, 'Sagittarius'], 'Kaus Australis': [276.04, -34.38, 1.85, 'Sagittarius'], Menkar: [45.57, 4.09, 2.5, 'Cetus'], Eltanin: [269.15, 51.49, 2.2, 'Draco'], Alderamin: [319.64, 62.59, 2.5, 'Cepheus'], Zubeneschamali: [229.25, -9.38, 2.6, 'Libra'], Kornephoros: [247.55, 21.49, 2.8, 'Hercules'] }, l: '' }
+  };
+  const stars = [], by = {};
+  for (const [fig, f] of Object.entries(FIG)) for (const [name, [ra, dec, mag, con]] of Object.entries(f.s)) stars.push(by[name] = { name, ra, dec, mag, con: con || fig, fig });
+  const figures = Object.entries(FIG).filter(([n]) => n).map(([name, f]) => {
+    const own = Object.values(f.s);
+    // the middle, worked out on the sphere
+    let x = 0, y = 0, z = 0; own.forEach(([a, d]) => { x += cos(d) * cos(a); y += cos(d) * sin(a); z += sin(d); });
+    return { name, ra: Math.atan2(y, x) / RAD, dec: Math.atan2(z, Math.hypot(x, y)) / RAD, lines: f.l.split(',').map((c) => c.split(' ').map((n) => by[n.replaceAll('_', ' ')])) };
+  });
+  const CARD_NAMES = new Set(['Orion', 'Taurus', 'Gemini', 'Canis Major', 'Auriga', 'Leo', 'Ursa Major', 'Cassiopeia', 'Pegasus', 'Cygnus', 'Lyra', 'Aquila', 'Scorpius', 'Boötes', 'Perseus', 'Andromeda', 'Virgo']);
+  // The Milky Way, as a smooth band along the real galactic equator.
+  const milky = Array.from({ length: 72 }, (_, i) => {
+    const l = i * 5, d = Math.asin(cos(27.13) * sin(l - 32.93)) / RAD;
+    const ra = 192.86 + 90 + Math.atan2(sin(l - 32.93) * -sin(27.13) * -1, cos(l - 32.93)) / RAD;
+    return { ra, dec: d, w: 1 + 0.9 * Math.max(0, cos(l)) };
+  });
+
+  const altaz = (ra, dec) => { // height above the horizon, and bearing from north through east
+    const H = lst - ra, s = sin(LAT) * sin(dec) + cos(LAT) * cos(dec) * cos(H), alt = Math.asin(clamp(s, -1, 1)) / RAD;
+    return { alt, az: mod(Math.atan2(-cos(dec) * sin(H), sin(dec) * cos(LAT) - cos(dec) * cos(H) * sin(LAT)) / RAD, 360) };
+  };
+  const place = (H, r) => [r * sin(H), r * cos(H)]; // seen from below: south at the bottom, east on the left
+
+  /* ---- state ---- */
+  const TONIGHT = { day: 363, hour: 21 }; // 28 December
+  const lstOf = (day, hour) => 100 + DAY * (day - 1) + 15 * hour;
+  let hour = TONIGHT.hour;                 // standard time on the mask
+  let lst = lstOf(TONIGHT.day, hour);      // how far the disc is turned: unwrapped, so the year has no seam
+  let goal = lst, vel = 0, mode = 'rest';  // rest | hand | coast | glide | run
+  let handAt = -hour * 15;                  // where the pointer is drawn, in degrees
+  let face = 0, faceTo = 0, facing = 'S', dst = false, picked = by.Betelgeuse;
+  let flick = 0, blur = 0, ring = 0, grab = null, held = null, runDay = 1, dim = 0;
+  const NIGHT = (h) => h >= 17 || h <= 7;
+  const dayAt = (l = lst) => (l - 100 - 15 * hour) / DAY; // 0 is 1 January
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const LEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], FIRST = LEN.map((_, i) => LEN.slice(0, i).reduce((a, b) => a + b, 0));
+  function dateOf(n) { n = mod(Math.round(n), 366); const m = FIRST.findLastIndex((f) => f <= n); return { d: n - FIRST[m] + 1, m, n }; }
+  const clock = (h) => { const t = Math.round(mod(h + (dst ? 1 : 0), 24) * 60) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+  const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  const dir = (az) => DIRS[Math.round(az / 45) % 8];
+  const FISTS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  function sunAlt() { // the mean Sun is always opposite midnight on the date scale
+    const n = dayAt(), lon = n * DAY - 80; // days since the March equinox, near enough
+    return Math.asin(sin(LAT) * sin(23.44 * sin(lon)) + cos(LAT) * cos(23.44 * sin(lon)) * cos(15 * hour + 180)) / RAD;
+  }
+
+  /* ---- drawing: everything is drawn each frame, so words stay upright while the disc turns ---- */
+  let T = {}, grain;
+  function inks() {
+    const probe = document.createElement('i'); wheel.append(probe);
+    const c = (v) => { probe.style.color = v; return getComputedStyle(probe).color; };
+    T = { card: c('var(--surface)'), disc: c('color-mix(in srgb, var(--surface-2) 80%, var(--surface))'), text: c('var(--text)'), soft: c('var(--text-muted)'), red: c('var(--accent-2)'), line: c('color-mix(in srgb, var(--text) 30%, transparent)'), faint: c('color-mix(in srgb, var(--text) 9%, transparent)'), bg: c('var(--bg)') };
+    probe.remove();
+    T.font = getComputedStyle(document.querySelector('.psw-date')).fontFamily; T.ui = getComputedStyle(document.body).fontFamily;
+    T.dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
+    const n = document.createElement('canvas'); n.width = n.height = 128; const x = n.getContext('2d'); let seed = 7; // paper tooth
+    for (let i = 0; i < 900; i++) { seed = (seed * 16807) % 2147483647; const a = seed / 2147483647 * 128; seed = (seed * 16807) % 2147483647; x.fillStyle = i % 2 ? 'rgb(0 0 0 / .04)' : 'rgb(255 255 255 / .06)'; x.fillRect(a, seed / 2147483647 * 128, 1.4, 1.4); }
+    grain = g.createPattern(n, 'repeat');
+    press();
+  }
+  // The window is the horizon: every bearing at height zero, laid out on the same projection as the stars.
+  const rimAt = (az, alt = 0) => {
+    const dec = Math.asin(sin(LAT) * sin(alt) + cos(LAT) * cos(alt) * cos(az)) / RAD;
+    const H = Math.atan2(-sin(az) * cos(alt), sin(alt) * cos(LAT) - cos(alt) * cos(az) * sin(LAT)) / RAD;
+    return place(H, (90 - dec) * MAP);
+  };
+  const hole = new Path2D(); for (let a = 0; a < 360; a += 2) hole[a ? 'lineTo' : 'moveTo'](...rimAt(a)); hole.closePath();
+  const cover = new Path2D(); cover.arc(0, 0, DATE_IN, 0, 7); cover.addPath(hole);
+
+  function print(text, x, y, font, colour, a = 1, align = 'center') { // letterpress: a bright lower lip under the ink
+    g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.globalAlpha = a;
+    g.fillStyle = T.dark ? 'rgb(0 0 0 / .5)' : 'rgb(255 255 255 / .8)'; g.fillText(text, x, y + (T.dark ? -1 : 1));
+    g.fillStyle = colour; g.fillText(text, x, y); g.globalAlpha = 1;
+  }
+  // Text round the rim. It turns over where the scale is upside down, fading as it goes through the side.
+  function rimText(text, H, r, font, colour) {
+    const a = mod(180 - H + face, 360), up = cos(a) > 0; // screen angle, clockwise from the top
+    g.save(); g.rotate(a * RAD); g.translate(0, -r); if (!up) g.rotate(Math.PI);
+    print(text, 0, 0, font, colour, clamp(Math.abs(cos(a)) * 9, 0, 1)); g.restore();
+  }
+  function ticks(list, r0, r1, w, colour, a = 1) {
+    g.beginPath(); for (const H of list) { const b = H; g.moveTo(...place(b, r0)); g.lineTo(...place(b, r1)); }
+    g.lineWidth = w; g.strokeStyle = colour; g.globalAlpha = a; g.stroke(); g.globalAlpha = 1;
+  }
+  const dayH = (n) => lst - (DAY * n - 80); // hour angle of a date tick
+  const DAYS = { one: [], five: [], first: [], feb: 59 };
+  for (let n = 0; n < 366; n++) { const { d } = dateOf(n); (d === 1 ? DAYS.first : d % 5 === 0 && d < 30 ? DAYS.five : DAYS.one).push(n); }
+
+  /* ---- what does not change while the disc turns is printed once ---- */
+  let base, band, mask;
+  function sheet(size, half, paintIt) {
+    const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'), keep = g;
+    x.setTransform(size / half / 2, 0, 0, size / half / 2, size / 2, size / 2); g = x; paintIt(); g = keep; return c;
+  }
+  function press() {
+    base = sheet(1496, 374, () => {
+      g.save(); g.shadowColor = 'rgb(0 0 0 / .4)'; g.shadowBlur = 26; g.shadowOffsetY = 12; g.fillStyle = T.disc; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.restore();
+      g.fillStyle = grain; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+      g.strokeStyle = T.line; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, R - .5, 0, 7); g.stroke();
+    });
+    band = sheet(600, 300, () => {
+      for (const m of milky) {
+        if (m.dec < -52) continue;
+        const [x, y] = place(-m.ra, (90 - m.dec) * MAP), r = 34 + 8 * m.w, f = g.createRadialGradient(x, y, 0, x, y, r);
+        f.addColorStop(0, `rgb(178 190 255 / ${.075 * m.w})`); f.addColorStop(1, 'rgb(178 190 255 / 0)');
+        g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      }
+    });
+    mask = sheet(1496, 374, () => { // a card with an oval cut for one latitude, and its shadow on the sky
+      g.save(); g.clip(hole);
+      g.shadowColor = 'rgb(0 0 0 / .75)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.fillStyle = '#000'; g.fill(cover, 'evenodd'); g.restore();
+      g.save(); g.shadowColor = 'rgb(0 0 0 / .35)'; g.shadowBlur = 8; g.shadowOffsetY = 3; g.fillStyle = T.card; g.fill(cover, 'evenodd'); g.restore();
+      g.fillStyle = grain; g.fill(cover, 'evenodd');
+      g.strokeStyle = T.dark ? 'rgb(255 255 255 / .28)' : 'rgb(255 255 255 / .9)'; g.lineWidth = 2; g.stroke(hole); g.strokeStyle = T.line; g.lineWidth = 1; g.stroke(hole);
+      g.beginPath(); g.arc(0, 0, DATE_IN - .5, 0, 7); g.stroke();
+      // night hours in ink, day hours only as ticks
+      const T1 = [], T4 = [], TD = [];
+      for (let q = 0; q < 96; q++) { const h = q / 4, H = 15 * h + 180; (!NIGHT(h) ? (q % 4 ? null : TD) : q % 4 ? T4 : T1)?.push(H); }
+      ticks(T4, DATE_IN - 7, DATE_IN, 1, T.text, .7); ticks(T1, DATE_IN - 13, DATE_IN, 1.8, T.text); ticks(TD, DATE_IN - 6, DATE_IN, 1, T.text, .45);
+      g.strokeStyle = T.line; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, HOUR_IN + 4, (90 + 90 - 15 + 15) * RAD - 15 * RAD, 15 * RAD); g.stroke();
+      g.font = `600 23px ${T.font}`; const big = Math.min(23, 23 * 262 / g.measureText('Fernhollow Observatory').width); // clear of the pointer in every typeface
+      print('Fernhollow Observatory', 0, -208, `600 ${big}px ${T.font}`, T.text); print('Sky Wheel', 0, -181, `600 18px ${T.font}`, T.text);
+      print('for 40 degrees north', 0, -160, `500 13px ${T.font}`, T.soft);
+    });
+  }
+
+  function draw() {
+    g.setTransform(2, 0, 0, 2, 748, 748); g.clearRect(-374, -374, 748, 748);
+    g.save(); g.rotate(face * RAD);
+
+    /* the disc: date scale on its rim, stars on its face */
+    g.drawImage(base, -374, -374, 748, 748);
+    const mill = []; for (let i = 0; i < 183; i++) mill.push(dayH(i * 2)); ticks(mill, R - 5, R - 1, 2.2, T.line); // milled edge for the thumb
+    const soft = 1 - blur * 0.85;
+    ticks(DAYS.one.map(dayH), DATE_IN, DATE_IN + 7, 1, T.text, .75 * soft);
+    ticks(DAYS.five.map(dayH), DATE_IN, DATE_IN + 11, 1.3, T.text, .95 * (1 - blur * .5));
+    ticks(DAYS.first.map(dayH), DATE_IN, R - 6, 1.6, T.text);
+    if (blur > .02) { g.globalAlpha = blur * .3; g.strokeStyle = T.text; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, DATE_IN + 3.5, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    g.restore();
+    for (let m = 0; m < 12; m++) {
+      rimText(FULL[m].length > 6 ? MON[m] : FULL[m], dayH(FIRST[m] + 14), DATE_IN + 25, `600 15px ${T.font}`, T.text);
+      if (blur < .5) for (const d of [5, 25]) rimText(String(d), dayH(FIRST[m] + d - 1), DATE_IN + 20, `500 11px ${T.ui}`, T.soft);
+    }
+
+    /* the sky, seen through the window */
+    g.save(); g.rotate(face * RAD); g.save(); g.clip(hole);
+    const sky = g.createRadialGradient(0, 98, 20, 0, 98, 230); sky.addColorStop(0, '#0a1030'); sky.addColorStop(.7, '#121b45'); sky.addColorStop(1, '#27346a');
+    g.fillStyle = sky; g.fillRect(-300, -300, 600, 600);
+    if (dim > .01) { g.fillStyle = `rgb(122 160 205 / ${dim * .55})`; g.fillRect(-300, -300, 600, 600); }
+    const night = 1 - dim * .55;
+    g.save(); g.rotate(-lst * RAD); g.globalAlpha = night; g.drawImage(band, -300, -300, 600, 600); g.restore();
+    // meridian and the point overhead, printed very faintly
+    g.strokeStyle = 'rgb(190 205 255 / .22)'; g.lineWidth = 1; g.setLineDash([2, 6]); g.beginPath(); g.moveTo(0, -100); g.lineTo(0, 282); g.stroke(); g.setLineDash([]);
+    const zen = (90 - LAT) * MAP; g.beginPath(); g.moveTo(-5, zen); g.lineTo(5, zen); g.moveTo(0, zen - 5); g.lineTo(0, zen + 5); g.strokeStyle = 'rgb(190 205 255 / .6)'; g.stroke();
+
+    for (const s of stars) { s.p = place(lst - s.ra, (90 - s.dec) * MAP); s.alt = altaz(s.ra, s.dec).alt; s.a = clamp(s.alt / 8, 0, 1) * night; }
+    for (const f of figures) {
+      const on = picked && picked.fig === f.name;
+      g.lineWidth = on ? 1.8 : 1.1;
+      for (const chain of f.lines) for (let i = 1; i < chain.length; i++) { // short pieces, so a figure sinks into the horizon instead of popping
+        const [a, b] = [chain[i - 1], chain[i]];
+        if (a.a <= 0 && b.a <= 0) continue;
+        for (let k = 0; k < 4; k++) {
+          const al = a.a + (b.a - a.a) * (k + .5) / 4; if (al <= .01) continue;
+          g.strokeStyle = on ? `rgb(255 214 140 / ${al * .95})` : `rgb(150 175 255 / ${al * .6})`;
+          g.beginPath(); g.moveTo(a.p[0] + (b.p[0] - a.p[0]) * k / 4, a.p[1] + (b.p[1] - a.p[1]) * k / 4); g.lineTo(a.p[0] + (b.p[0] - a.p[0]) * (k + 1) / 4, a.p[1] + (b.p[1] - a.p[1]) * (k + 1) / 4); g.stroke();
+        }
+      }
+    }
+    for (const s of stars) {
+      if (s.a <= .01) continue;
+      const [x, y] = s.p, r = clamp(5 - s.mag * 1.02, 1.3, 6.2);
+      if (s.name === 'Pleiades') { g.fillStyle = `rgb(214 226 255 / ${s.a})`; for (const [i, j] of [[0, 0], [3, 2], [-3, 1], [1, -3], [-2, -3], [4, -1]]) { g.beginPath(); g.arc(x + i, y + j, 1.2, 0, 7); g.fill(); } continue; }
+      const warm = { Betelgeuse: 1, Antares: 1, Aldebaran: 1, Arcturus: 1, Pollux: 1 }[s.name], rgb = warm ? '255 205 160' : '236 242 255';
+      if (s.mag < 1.7) { const h = g.createRadialGradient(x, y, 0, x, y, r * 3.2); h.addColorStop(0, `rgb(${rgb} / ${.42 * s.a})`); h.addColorStop(1, `rgb(${rgb} / 0)`); g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 3.2, 0, 7); g.fill(); }
+      g.fillStyle = `rgb(${rgb} / ${s.a})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    g.restore();
+
+    /* the mask */
+    g.drawImage(mask, -374, -374, 748, 748); g.restore();
+
+    for (let h = 0; h < 24; h++) if (NIGHT(h)) rimText(String(mod(h + (dst ? 1 : 0), 24)).padStart(2, '0'), 15 * h + 180, DATE_IN - 25, `600 17px ${T.font}`, T.text);
+
+    /* upright words: compass, figures, the star in question */
+    const turn = ([x, y]) => [x * cos(face) - y * sin(face), x * sin(face) + y * cos(face)];
+    g.textBaseline = 'middle';
+    for (const [n, az, k] of [['N', 0, 17], ['E', 90, 17], ['S', 180, 16], ['W', 270, 17]]) {
+      const [x, y] = rimAt(az), [x2, y2] = rimAt(az, 5), d = Math.hypot(x - x2, y - y2), p = turn([x + (x - x2) / d * k, y + (y - y2) / d * k]);
+      print(n, p[0], p[1], `700 17px ${T.font}`, n === facing ? T.red : T.text);
+    }
+    g.save(); g.rotate(face * RAD); g.clip(hole); g.rotate(-face * RAD);
+    g.font = `italic 500 13px ${T.font}`; g.textAlign = 'center';
+    for (const f of figures) {
+      if (!CARD_NAMES.has(f.name)) continue;
+      const a = clamp((altaz(f.ra, f.dec).alt - 5) / 10, 0, 1) * night; if (a < .02) continue;
+      const polar = f.name === 'Ursa Major' || f.name === 'Cassiopeia'; // these circle the pole, so their names keep to one side of them, clear of the neighbours
+      const [x, y] = turn(place(lst - f.ra, (90 - f.dec) * MAP)), [ox, oy] = turn(polar ? place(lst - f.ra, f.name === 'Cassiopeia' ? -25 : 27 * clamp((altaz(f.ra, f.dec).alt - 14) / 8, -1, 1)) : OFF[f.name] || [0, 0]);
+      g.fillStyle = `rgb(${picked?.fig === f.name ? '255 224 165' : '196 208 246'} / ${a})`; g.fillText(f.name, x + ox, y + oy);
+    }
+    g.restore();
+    if (picked && picked.a > .01) {
+      const [x, y] = turn(picked.p), r = 11 + ring * 16;
+      g.globalAlpha = Math.max(.35, picked.a); g.strokeStyle = '#ffd68c'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+      g.font = `600 14px ${T.ui}`; const w = g.measureText(picked.name).width, seen = (u) => inWindow(u * cos(face) + y * sin(face), y * cos(face) - u * sin(face)), out = x < 0 ? x - 17 - w : x + 17;
+      const tx = seen(x < 0 ? out : out + w) ? out : x < 0 ? x + 17 : x - 17 - w; // outwards, off the crowded middle, unless the card is in the way
+      g.fillStyle = 'rgb(8 12 36 / .82)'; g.beginPath(); g.roundRect(tx - 5, y - 11, w + 10, 22, 4); g.fill();
+      g.fillStyle = '#ffe3ad'; g.textAlign = 'left'; g.fillText(picked.name, tx, y + .5); g.globalAlpha = 1;
+    }
+
+    /* the rivet */
+    const br = g.createRadialGradient(-3, -4, 1, 0, 0, 11); br.addColorStop(0, '#fff3cf'); br.addColorStop(.45, '#d3a951'); br.addColorStop(1, '#7c5a20');
+    g.save(); g.shadowColor = 'rgb(0 0 0 / .6)'; g.shadowBlur = 5; g.shadowOffsetY = 2; g.fillStyle = br; g.beginPath(); g.arc(0, 0, 8, 0, 7); g.fill(); g.restore();
+
+    // the pointer sits on the mask and reaches over the dates
+    const a = handAt + face, bend = flick * 7;
+    hand.style.transform = `rotate(${a}deg) translateY(-286px)`;
+    $('tip').style.transform = `rotate(${bend}deg)`;
+  }
+  const OFF = { Orion: [44, 24], Taurus: [4, 26], Gemini: [2, 26], 'Canis Major': [34, 30], Auriga: [-4, -30], Leo: [0, 26], Pegasus: [6, 6], Cygnus: [16, 16], Lyra: [0, 22], Aquila: [30, 8], Scorpius: [-26, -2], 'Boötes': [0, 4], Perseus: [22, -22], Andromeda: [22, 22], Virgo: [0, 14] };
+
+  /* ---- words ---- */
+  const height = (alt) => alt < 4 ? 'on the horizon' : alt > 78 ? 'almost overhead' : `${FISTS[Math.max(1, Math.round(alt / 10))]} ${Math.round(alt / 10) <= 1 ? 'fist' : 'fists'} up`;
+  const put = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
+  const low = (a) => a.length ? a.sort((p, q) => p[0] - q[0])[0][1] : 'nothing just now'; // nearest the horizon
+  let said = '', wrote = 0;
+  function words(now, force) {
+    const { d, m, n } = dateOf(dayAt());
+    $('date').textContent = `${d} ${MON[m]}`;
+    $('hour').textContent = clock(hour);
+    if (!force && now - wrote < 140) return;
+    wrote = now;
+    const sun = sunAlt(), rise = [], set = [];
+    for (const f of figures) { const p = altaz(f.ra, f.dec); if (p.alt > 0 && p.alt < 34 && f.name !== 'Ursa Minor') { const e = Math.sin((lst - f.ra) * RAD); if (Math.abs(e) > .55) (e < 0 ? rise : set).push([p.alt, f.name]); } }
+    const line = sun > -1 ? 'The Sun is probably up at this hour. These stars are there, but you will not see them.'
+      : `<i>Coming up</i> ${low(rise)}<br><i>Going down</i> ${low(set)}${sun > -10 ? '<br><i>Still twilight</i>' : ''}`;
+    put($('line'), line);
+    if (picked) {
+      const p = altaz(picked.ra, picked.dec), H0 = -sin(LAT) * sin(picked.dec) / (cos(LAT) * cos(picked.dec)), H = mod(lst - picked.ra + 180, 360) - 180;
+      let when;
+      if (H0 <= -1) when = 'Never sets here'; else if (H0 >= 1) when = 'Never rises here'; else {
+        const half = Math.acos(H0) / RAD, at = p.alt > 0 ? half - H : mod(-half - H, 360);
+        when = `${p.alt > 0 ? 'Sets' : 'Rises'} at ${clock(Math.round((hour + at / 15) * 12) / 12)}`;
+      }
+      put($('info'), `<h2>${picked.name}</h2><p class="is-soft">${picked.name === 'Pleiades' ? 'Star cluster in Taurus' : `in ${picked.con}`}</p><p>${p.alt > 0 ? `Look ${dir(p.az)}, ${height(p.alt)}` : 'Below the horizon now'}</p><p>${when}</p>`);
+    }
+    const up = stars.filter((s) => s.mag < 1.7 && s.name !== 'Pleiades').map((s) => ({ s, p: altaz(s.ra, s.dec) })).filter((o) => o.p.alt > 6).sort((a, b) => a.s.mag - b.s.mag).slice(0, 4);
+    const key = up.map((o) => o.s.name).join();
+    if (key !== said) { // keep the buttons while the names stay the same, so focus and presses survive
+      const had = document.activeElement?.closest?.('#psw-list') && document.activeElement.dataset.star;
+      said = key;
+      $('list').innerHTML = up.map((o) => `<li><button type="button" data-star="${o.s.name}">${o.s.name}<span></span></button></li>`).join('');
+      if (had) ($('list').querySelector(`[data-star="${had}"]`) || $('list').querySelector('button'))?.focus();
+    }
+    up.forEach((o, i) => { const b = $('list').children[i].firstChild; b.setAttribute('aria-pressed', o.s === picked); const t = dir(o.p.az); if (b.lastChild.textContent !== t) b.lastChild.textContent = t; });
+    wheel.setAttribute('aria-valuenow', n + 1); wheel.setAttribute('aria-valuetext', `${d} ${FULL[m]} at ${clock(hour)}`);
+    hand.setAttribute('aria-valuenow', hour); hand.setAttribute('aria-valuetext', `${clock(hour)}, meets ${d} ${FULL[m]}`);
+  }
+
+  /* ---- motion ---- */
+  let raf = 0, last = 0, fv = 0, lastTooth = Math.round(dayAt()), wasLst = lst;
+  const spring = (x, v, to, k, dt, z = 1) => { const c = 2 * z * Math.sqrt(k); for (let i = 0; i < 4; i++) { v += (k * (to - x) - c * v) * dt / 4; x += v * dt / 4; } return Math.abs(to - x) < .004 && Math.abs(v) < .05 ? [to, 0] : [x, v]; };
+  const tooth = (l) => lstOf(Math.round(dayAt(l)) + 1, hour); // the nearest whole day
+  function frame(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016), still = hf.reducedMotion; last = now;
+    let busy = false;
+    if (mode === 'coast') { // friction eats the turn, then the last of it falls onto a day
+      vel *= Math.exp(-dt / .42); lst += vel * dt; busy = true;
+      if (Math.abs(vel) < 9) { goal = tooth(lst + vel * .09); mode = 'glide'; }
+    } else if (mode === 'glide') {
+      if (still) { lst = goal; vel = 0; } else [lst, vel] = spring(lst, vel, goal, Math.abs(goal - lst) > 30 ? 26 : 150, dt);
+      if (lst === goal && !vel) mode = 'rest'; else busy = true;
+    } else if (mode === 'run') { // the date is pinned; the pointer rides round with its day
+      const v = dt * (hf.preview ? .5 : 1.1), h = hour + v;
+      if (mod(h, 24) > 7 && mod(h, 24) < 12) halt(); else {
+        if (h >= 24) { lst += DAY; flick = -1; } // midnight: the date clicks over
+        hour = mod(h, 24); lst += v * 15; handAt -= v * 15; busy = true;
+      }
+    } else if (mode === 'hand') busy = true;
+    const speed = (lst - wasLst) / dt / DAY; wasLst = lst; // days per second
+    // The pointer's tip rides over the day teeth: it leans with each one and springs back.
+    const fast = clamp((Math.abs(speed) - 35) / 90, 0, 1), saw = mod(dayAt() * Math.sign(-speed || 1), 1) ;
+    const lean = still || mode === 'run' || Math.abs(speed) < .4 ? 0 : -Math.sign(speed) * (Math.abs(speed) < 35 ? .15 + .85 * mod(saw + .5, 1) : .75);
+    flick += (lean - flick) * (1 - Math.exp(-dt * 45)); if (Math.abs(flick) < .01) flick = 0; else busy = true;
+    blur += (fast - blur) * (1 - Math.exp(-dt * 12)); if (blur < .01) blur = 0; else busy = true;
+    const tn = Math.round(dayAt()); if (tn !== lastTooth) { if (grab?.touch && navigator.userActivation?.hasBeenActive && Math.abs(speed) < 40) navigator.vibrate?.(4); lastTooth = tn; }
+    if (face !== faceTo) { if (still) face = faceTo; else [face, fv] = spring(face, fv, faceTo, 70, dt); if (face !== faceTo) busy = true; else face = faceTo = mod(faceTo, 360); }
+    if (!held && mode !== 'run') { // pointer rests on its hour
+      const to = handAt + mod(-hour * 15 - handAt + 180, 360) - 180;
+      if (still || Math.abs(to - handAt) < .05) handAt = to; else { handAt += (to - handAt) * (1 - Math.exp(-dt * 18)); busy = true; }
+    }
+    const want = clamp((sunAlt() + 8) / 8, 0, 1); dim += (want - dim) * (still ? 1 : 1 - Math.exp(-dt * 10)); if (Math.abs(want - dim) < .01) dim = want; else busy = true;
+    if (ring) { ring = still ? 0 : ring * Math.exp(-dt * 7); if (ring < .02) ring = 0; busy = true; }
+    draw(); words(now, !busy);
+    raf = busy || held ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  let sayTimer;
+  const say = () => { clearTimeout(sayTimer); sayTimer = setTimeout(() => { if (mode !== 'rest') return say(); if (!hf.preview && document.activeElement !== wheel && document.activeElement !== hand) hf.announce(`${$('date').textContent} at ${clock(hour)}`); }, 700); };
+  function glide(to) { goal = to; mode = 'glide'; wake(); say(); }
+  function step(days) { halt(); glide(lstOf(Math.round(dayAt(mode === 'glide' ? goal : lst)) + 1 + days, hour)); }
+  function setHour(h) { // the disc stays where it is: another hour meets another date
+    halt(); hour = mod(h, 24); mode = 'rest'; glide(tooth(lst));
+  }
+  function halt() { if (mode === 'run') { mode = 'rest'; hour = mod(Math.round(hour * 4) / 4, 24); glide(tooth(lst)); $('run').setAttribute('aria-pressed', 'false'); $('run').textContent = 'Run the night'; } }
+
+  /* ---- hands on the disc ---- */
+  const polar = (e) => { const b = wheel.getBoundingClientRect(), k = 748 / b.width, x = (e.clientX - b.left) * k - 374, y = (e.clientY - b.top) * k - 374; return { x, y, r: Math.hypot(x, y), a: Math.atan2(y, x) / RAD }; };
+  const near = (d) => mod(d + 180, 360) - 180;
+  wheel.addEventListener('pointerdown', (e) => {
+    if (e.button || grab || held) return;
+    const p = polar(e);
+    if (p.r > 372) return;
+    halt(); wheel.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, p, from: p, a: p.a, moved: false, v: 0, t: e.timeStamp, touch: e.pointerType !== 'mouse', dead: p.r < 24, caught: mode === 'coast' };
+    if (mode !== 'rest') { mode = 'hand'; vel = 0; }
+  });
+  wheel.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const p = polar(e);
+    if (!grab.moved) {
+      if (Math.hypot(p.x - grab.from.x, p.y - grab.from.y) < (grab.touch ? 7 : 3)) return;
+      grab.moved = true;
+      if (!grab.dead) { mode = 'hand'; vel = 0; wheel.classList.add('is-held'); }
+    }
+    if (grab.dead) return;
+    if (p.r < 24) { grab.lost = true; return; } // over the rivet an angle means nothing
+    if (grab.lost) { grab.lost = false; grab.a = p.a; return; }
+    const d = near(p.a - grab.a), dt = Math.max(1, e.timeStamp - grab.t) / 1000;
+    lst -= d; grab.a = p.a; // the printed star stays under the finger
+    grab.v += (-d / dt - grab.v) * Math.min(1, dt / .05); grab.t = e.timeStamp;
+    wake();
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const h = grab; grab = null; wheel.classList.remove('is-held');
+    if (!h.moved) { if (mode === 'hand') glide(tooth(lst)); if (e.type === 'pointerup' && !h.caught) tap(h.from); return; }
+    if (h.dead) return;
+    const v = e.type === 'pointerup' && e.timeStamp - h.t < 70 ? clamp(h.v, -520, 520) : 0;
+    if (Math.abs(v) > 14 && !hf.reducedMotion) { vel = v; mode = 'coast'; wake(); say(); } else glide(tooth(lst));
+  };
+  wheel.addEventListener('pointerup', drop); wheel.addEventListener('pointercancel', drop);
+  function tap(p) {
+    const x = p.x * cos(face) + p.y * sin(face), y = -p.x * sin(face) + p.y * cos(face);
+    const hit = stars.map((s) => ({ s, d: Math.hypot(s.p[0] - x, s.p[1] - y) + s.mag * 1.5 })).filter((o) => o.s.alt > 0).sort((a, b) => a.d - b.d)[0];
+    if (hit && hit.d < 28) pick(hit.s);
+    else if (inWindow(x, y)) { picked = null; put($('info'), '<h2>Dark sky</h2><p>No bright star here. Tap a dot, or choose one below.</p>'); wake(); }
+  }
+  const inWindow = (x, y) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const r = g.isPointInPath(hole, x, y); g.restore(); return r; };
+  function pick(s) {
+    picked = s; ring = 1; wake();
+    const p = altaz(s.ra, s.dec); hf.announce(`${s.name}, ${s.con}. ${p.alt > 0 ? `${dir(p.az)}, ${height(p.alt)}` : 'Below the horizon'}`);
+  }
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-star]'); if (b) pick(by[b.dataset.star]); });
+
+  /* ---- the hour pointer ---- */
+  hand.addEventListener('pointerdown', (e) => {
+    if (e.button || held || grab) return;
+    halt(); hand.setPointerCapture(e.pointerId);
+    const p = polar(e); held = { id: e.pointerId, off: near(p.a + 90 - face - handAt) }; wake();
+  });
+  hand.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== held?.id) return;
+    const p = polar(e); if (p.r < 60) return;
+    const a = p.a + 90 - face - held.off, q = Math.round(a / 3.75) * 3.75; // quarter hours, softly
+    handAt = a + near(q - a) * .55; const h = mod(-q / 15, 24);
+    if (h !== hour) hour = h;
+    wake();
+  });
+  for (const t of ['pointerup', 'pointercancel']) hand.addEventListener(t, (e) => { if (e.pointerId === held?.id) { held = null; setHour(hour); } });
+
+  /* ---- keys and wheel ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const onHand = document.activeElement === hand, side = { ArrowRight: 1, ArrowLeft: -1 }[e.key], up = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (side && !onHand) step(side * (e.shiftKey ? 15 : 1));
+    else if (up || side) setHour(Math.round((hour + (up || side) * (e.shiftKey ? .25 : 1)) * 4) / 4);
+    else if (e.key === 'PageUp' || e.key === 'PageDown') step(e.key === 'PageUp' ? 30 : -30);
+    else if (e.key === 'Home') tonight();
+    else return;
+    e.preventDefault();
+  });
+  let rolled = 0;
+  wheel.parentElement.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault();
+    rolled += clamp(e.deltaY / 50, -4, 4); const n = Math.trunc(rolled); if (n) { rolled -= n; step(n); }
+  }, { passive: false });
+
+  /* ---- buttons ---- */
+  // Turn the card until "up" really is up along that part of the horizon.
+  const upright = (az) => { const [x, y] = rimAt(az), [i, j] = rimAt(az, 5); return mod(90 - Math.atan2(y - j, x - i) / RAD, 360); };
+  for (const [n, name, a] of [['N', 'north', upright(0)], ['E', 'east', upright(90)], ['S', 'south', 0], ['W', 'west', upright(270)]]) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-label', `Face ${name}`); b.setAttribute('aria-pressed', n === 'S');
+    b.onclick = () => {
+      facing = n; faceTo = face + near(a - face); [...$('face').children].forEach((c) => c.setAttribute('aria-pressed', c === b));
+      $('cap').textContent = `You are facing ${name}`; wake();
+      const least = figures.map((f) => ({ f, p: altaz(f.ra, f.dec) })).filter((o) => o.p.alt > 3 && Math.abs(near(o.p.az - { N: 0, E: 90, S: 180, W: 270 }[n])) < 40).sort((x, y) => x.p.alt - y.p.alt)[0];
+      hf.announce(`Facing ${name}.${least ? ` Lowest there: ${least.f.name}` : ''}`);
+    };
+    $('face').append(b);
+  }
+  function tonight() {
+    halt(); hour = TONIGHT.hour;
+    const to = lstOf(TONIGHT.day, hour); glide(lst + near(to - lst));
+  }
+  $('tonight').onclick = tonight;
+  $('run').onclick = () => {
+    if (mode === 'run') return halt();
+    if (!NIGHT(hour) || (hour >= 6 && hour < 12)) { const day = Math.round(dayAt()) + 1; hour = 18; lst = wasLst = lstOf(day, 18) + 360 * Math.round((lst - lstOf(day, 18)) / 360); handAt = -270; }
+    if (hf.reducedMotion) { // no turning by itself: an hour per press
+      const day = Math.round(dayAt()) + 1; hour = mod(hour + 1, 24); goal = lst = lstOf(day + (hour ? 0 : 1), hour); wake(); return hf.announce(`${clock(hour)}`);
+    }
+    mode = 'run'; $('run').setAttribute('aria-pressed', 'true'); $('run').textContent = 'Stop'; wake();
+  };
+  $('dst').onclick = () => { dst = !dst; $('dst').setAttribute('aria-checked', dst); wake(); };
+
+  /* ---- start ---- */
+  inks(); hf.on('theme', () => { inks(); wake(); });
+  wasLst = lst; dim = clamp((sunAlt() + 8) / 8, 0, 1);
+  draw(); words(0, true);
+  if (hf.preview) { // one hour of sky every two seconds, dusk to dawn
+    const again = () => { if (hf.reducedMotion) return; if (mode !== 'run') { const day = TONIGHT.day; hour = 18; handAt = -270; lst = wasLst = lstOf(day, 18); mode = 'run'; wake(); } };
+    let timer; const watch = () => { timer = setInterval(() => { if (mode === 'rest') again(); }, 1500); };
+    if (!hf.reducedMotion) { mode = 'run'; if (!hf.paused) { wake(); watch(); } }
+    hf.on('pause', () => { clearInterval(timer); cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', () => { wake(); watch(); });
+  } else if (!hf.reducedMotion) { goal = lst; lst -= 24 * DAY; wasLst = lst; mode = 'glide'; setTimeout(wake, 150); } // it swings in to tonight, so it is plain that it turns
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,166 @@
+{
+  "id": "process-tree-signal-menu",
+  "name": "Process Tree with Signal Menu",
+  "origin": "sourced",
+  "summary": "Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them.",
+  "description": "A constantly refreshing table that still lets you aim. Sort it, turn it into a family tree, filter it, follow one process, and tag one or a whole branch. Kill opens a menu of signals beside the list: rows stand still while it is open, the menu names its target, and the polite signal is preselected. Afterwards each row shows which signal it has been sent and for how long it has not answered.",
+  "formFactors": [
+    "terminal",
+    "desktop"
+  ],
+  "category": "data-display",
+  "domains": [
+    "developer",
+    "security"
+  ],
+  "styles": [
+    "retro-terminal",
+    "dense-pro"
+  ],
+  "interactions": [
+    "keyboard",
+    "tap",
+    "double-tap",
+    "drag",
+    "scroll",
+    "type"
+  ],
+  "aka": [
+    "htop",
+    "top",
+    "task manager",
+    "process monitor",
+    "activity monitor",
+    "process viewer",
+    "kill menu",
+    "system monitor"
+  ],
+  "tags": [
+    "live-data",
+    "tree-table",
+    "meters",
+    "batch-action",
+    "follow-selection",
+    "sortable"
+  ],
+  "sources": [
+    {
+      "title": "htop(1) Linux manual page",
+      "url": "https://man7.org/linux/man-pages/man1/htop.1.html",
+      "product": "htop",
+      "publisher": "man7.org, htop developers",
+      "howUsed": "Documents a live process list with tree view, collapsing branches, sort field selection, incremental search and filter, tagging a process or it with its children, a follow mode that keeps the bar on a moving process, a pause key, and a kill command that sends a signal picked from a menu to every tagged process.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "htop: an interactive process viewer",
+      "url": "https://htop.dev/",
+      "product": "htop",
+      "publisher": "htop developers",
+      "howUsed": "The project site describes it as a cross-platform, text-mode interactive process viewer that runs on Linux, the BSDs, macOS and Solaris.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "A simulated machine whose processes react to signals, a reduced column set, letter keys and a clickable bar in place of function keys. Load averages move faster than on a real system. Our additions: rows are held while the menu is open, a row that changed under the bar less than a quarter of a second ago is not the one acted on, unanswered signals are shown in the row, and a filtered tree keeps the parents of each match.",
+  "whenToUse": [
+    "Live tables where users must act on a moving row",
+    "Operations with several strengths, where the gentle option should be the default",
+    "Hierarchies that matter sometimes and get in the way at other times"
+  ],
+  "whenNotToUse": [
+    "Consumer settings, where a plain 'Force quit' list is enough",
+    "Fleet-wide monitoring across many machines",
+    "Historical analysis; this only shows now"
+  ],
+  "a11y": "A treegrid with aria-activedescendant, levels, expanded state, sort state and tagged rows as selected. Signals, outcomes, restarts and refusals are announced; the ticking numbers never are, and the meters are one image with a short summary as its name. The signal menu takes focus, has named and checked items, and gives focus back when it closes. Tagged rows have an asterisk, followed processes a badge, and hot values are bold as well as coloured. Tab reaches the sort headers and every command. With reduced motion the meters and menu jump to their end state. Known gaps: rows are 20px high, letter keys work from anywhere outside the filter field and cannot be remapped, and a screen reader is not told when a different process slides under a bar that is not following.",
+  "controls": [
+    {
+      "input": "Up / Down, Page Up / Page Down, Home / End",
+      "does": "Move the bar. Moving it ends follow"
+    },
+    {
+      "input": "T",
+      "does": "Switch between list and tree, keeping the same process under the bar"
+    },
+    {
+      "input": "Left / Right",
+      "does": "In the tree: fold, or go to the parent / unfold, or go to the first child"
+    },
+    {
+      "input": "+ / - or Enter",
+      "does": "Unfold or fold a branch"
+    },
+    {
+      "input": "P / M / N",
+      "does": "Sort by processor, memory or PID. Again reverses it. Leaves the tree, as in the original"
+    },
+    {
+      "input": "I",
+      "does": "Invert the sort order"
+    },
+    {
+      "input": "Space",
+      "does": "Tag or untag, and move down"
+    },
+    {
+      "input": "C",
+      "does": "Tag the process and everything below it"
+    },
+    {
+      "input": "U or Escape",
+      "does": "Clear all tags"
+    },
+    {
+      "input": "/ or \\",
+      "does": "Filter by name or user. Enter keeps it, Escape clears it"
+    },
+    {
+      "input": "F",
+      "does": "Keep the bar on this process while rows move"
+    },
+    {
+      "input": "K",
+      "does": "Open the signal menu for the tagged processes, or the one under the bar"
+    },
+    {
+      "input": "In the menu: Up / Down or a number, Enter, Escape",
+      "does": "Choose, send, cancel"
+    },
+    {
+      "input": "Z",
+      "does": "Pause or resume updates"
+    },
+    {
+      "input": "R",
+      "does": "Start the renderer again once it is gone"
+    },
+    {
+      "input": "Click a header / row / command",
+      "does": "Sort / select / run it"
+    },
+    {
+      "input": "Click the left edge of a row, or the sign in the tree",
+      "does": "Tag it, or fold it"
+    },
+    {
+      "input": "Click a signal, then Send, or double-click it",
+      "does": "Send that signal"
+    }
+  ],
+  "simulates": "A small fictional server. TERM ends most processes within a second, one worker ignores it, KILL always works, a frozen process hears TERM only after CONT, daemons reload on HUP, and supervisors start again what died without them. Nothing outside the page is touched.",
+  "portingNotes": "Use Ratatui, Textual or Bubble Tea with a table widget. Track selection by process id, never by row index. On Linux read /proc and compute percentages from the difference between two samples. On the desktop, use an outline table (NSOutlineView, a WPF tree grid) and keep the refresh interval at one second or slower while the pointer is over a row.",
+  "tasks": [
+    "Find which parent process owns the runaway workers",
+    "Tag that whole branch and end it politely",
+    "Deal with the one process that ignores the polite signal",
+    "Follow a process while the list keeps re-sorting"
+  ],
+  "related": [
+    "fuzzy-finder-preview",
+    "flame-graph-zoom-search",
+    "log-histogram-time-hop"
+  ],
+  "created": "2026-12-28"
+}

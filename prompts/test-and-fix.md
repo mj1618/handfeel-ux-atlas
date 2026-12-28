@@ -15,6 +15,7 @@ Read first: `docs/component-spec.md` (sections 4 and 7) and `scripts/README.md` 
 1. **Use it before you read its code.** Read only `summary`, `controls` and `tasks` in `component.json`. Choose a persona that suits the device and the moment, such as "nurse at the end of a night shift, one hand free".
 2. **Do the tasks** with `node scripts/drive.mjs <id> <steps> --out {{SCRATCH}}/<id>`, and look at the screenshots after every run. Use `--touch` on touch devices. Use `burst` to see motion.
 3. **Then try to break it.** Interrupt a drag. Press twice, fast. Go past both ends. Undo. Use only the keyboard. Use the gallery's hardware buttons (`{"do":"input"}`) if it has hardware input. Try `--reduced-motion`, a dark and a light theme, and `--preview`.
+   For everyday pieces, visit every state: none, one, many, long names, loading, error. For layouts, change the width slowly from wide to narrow and back, and check that nothing becomes unreachable or forgets what was selected.
 4. **Measure:** `node scripts/measure.mjs <id>`. Look yourself at any text it could not judge (`overImageOrGradient`).
 5. **Write down every finding before you fix anything:**
    - `blocker`: a task cannot be done, or something is lost

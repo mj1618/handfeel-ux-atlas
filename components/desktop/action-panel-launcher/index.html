@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher with Action Panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .apl {
+    --glass: color-mix(in srgb, var(--surface) 90%, transparent);
+    --line: color-mix(in srgb, var(--text) 12%, transparent);
+    --pick: color-mix(in srgb, var(--accent) 15%, var(--surface));
+    position: relative; width: 100%; height: 100%; min-height: 600px; overflow: hidden;
+    background: var(--bg); color: var(--text); font-size: 14px; line-height: 20px; user-select: none; -webkit-user-select: none;
+  }
+  .apl [hidden] { display: none !important; }
+  .apl button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .apl :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .apl svg.apl-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  /* The desk behind the glass */
+  .apl-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .apl-bar {
+    position: absolute; inset: 0 0 auto; height: 28px; padding: 0 14px; display: flex; align-items: center; gap: 18px;
+    background: var(--glass); border-bottom: 1px solid var(--line); font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .apl-bar b { font-weight: 650; margin-right: auto; }
+  .apl-bar span { display: flex; align-items: center; gap: 6px; }
+  .apl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .apl-doc {
+    position: absolute; left: 50%; top: 116px; width: 620px; height: 400px; margin-left: -310px; border-radius: var(--radius); overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); animation: apl-up var(--dur-2) var(--ease-out);
+  }
+  .apl-doc header { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+  .apl-doc header button { margin-left: auto; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; }
+  .apl-doc header button:hover { background: var(--surface-2); }
+  .apl-doc svg.apl-art { display: block; width: 100%; height: 361px; }
+
+  /* Closed: a small pill where the search field was */
+  .apl .apl-pill {
+    position: absolute; left: 50%; top: 52px; transform: translateX(-50%); height: 44px; padding: 0 10px 0 16px; border-radius: 22px;
+    display: flex; align-items: center; gap: 10px; background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow); font-weight: 550;
+    animation: apl-pill var(--dur-1) var(--ease-out);
+  }
+
+  .apl-win {
+    position: absolute; left: 50%; top: 48px; width: 740px; height: 476px; margin-left: -370px; display: grid; grid-template-rows: 58px 1fr 46px;
+    border-radius: calc(var(--radius) + 2px); background: var(--glass); border: 1px solid var(--line); overflow: hidden;
+    -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
+    box-shadow: 0 0 0 .5px var(--line), 0 30px 70px rgb(0 0 0 / .28), var(--shadow); transform-origin: 50% 24px;
+  }
+  .apl-win.is-in { animation: apl-in 130ms var(--ease-out); }
+  .apl-find { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+  .apl-find svg.apl-i { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+  .apl input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; padding: 0; caret-color: var(--accent); user-select: text; -webkit-user-select: text; }
+  .apl input:focus-visible { outline: 0; } /* the caret says it; the hairline under the field confirms it */
+  .apl-find:has(input:focus-visible) { box-shadow: inset 0 -2px 0 -.5px var(--accent); }
+  .apl-pfind:has(input:focus-visible) { box-shadow: inset 0 1.5px 0 var(--accent); }
+  .apl input::placeholder { color: var(--text-muted); opacity: 1; }
+  .apl-find input { height: 56px; font-size: 20px; }
+
+  .apl-list { overflow-y: auto; padding: 0 8px 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior: contain; }
+  .apl-head { padding: 10px 12px 4px; font-size: 12px; line-height: 16px; color: var(--text-muted); font-weight: 550; }
+  .apl-row { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: calc(var(--radius) * .66); cursor: default; }
+  .apl-row.is-on { background: var(--pick); }
+  .apl-tile { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; flex: none; color: var(--k); background: color-mix(in srgb, var(--k) 17%, var(--surface)); }
+  .apl-row b { font-weight: 550; white-space: nowrap; }
+  .apl-row mark { background: none; color: var(--accent); font-weight: 750; }
+  .apl-row small { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .apl-row .apl-side { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* While the panel is open everything steps back except the thing being acted on. */
+  .apl-win.is-back .apl-list .apl-row:not(.is-on) { color: var(--text-muted); }
+  .apl-win.is-back .apl-list .apl-row:not(.is-on) .apl-tile { opacity: .55; }
+  .apl-win.is-back .apl-list .apl-row:not(.is-on) mark { color: inherit; }
+  .apl-win.is-back .apl-list .apl-row.is-on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .apl-none { padding: 26px 12px 14px; font-size: 14px; color: var(--text-muted); text-align: center; }
+  .apl-none b { color: var(--text); font-weight: 600; }
+
+  .apl-foot { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 8px 0 20px; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+  .apl-hints { position: absolute; left: 20px; display: flex; gap: 16px; font-size: 12px; color: var(--text); }
+  .apl-hints span { display: flex; align-items: center; gap: 6px; }
+  .apl .apl-go, .apl .apl-more { height: 34px; padding: 0 8px 0 12px; border-radius: 8px; display: flex; align-items: center; gap: 9px; font-size: 13px; white-space: nowrap; }
+  .apl .apl-go { font-weight: 650; }
+  .apl .apl-more { color: var(--text-muted); }
+  .apl .apl-go:hover, .apl .apl-more:hover, .apl .apl-more[aria-expanded=true] { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
+  .apl-verb { display: block; overflow: hidden; }
+  .apl-verb span { display: block; }
+  .apl-verb.is-down span { animation: apl-roll-d 110ms var(--ease-out); }
+  .apl-verb.is-up span { animation: apl-roll-u 110ms var(--ease-out); }
+  .apl-sep { width: 1px; height: 18px; background: var(--line); }
+
+  .apl-keys { display: inline-flex; gap: 3px; }
+  .apl-keys kbd {
+    min-width: 22px; height: 22px; padding: 0 5px; border-radius: 5px; display: grid; place-items: center; font: 550 12px/1 var(--font-ui); color: var(--text);
+    background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line), 0 1.5px 0 var(--line); transition: transform 60ms, background 60ms;
+  }
+  .apl-keys.is-hit kbd { transform: translateY(1.5px); background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .apl.is-alt .apl-keys.is-alt kbd { background: var(--accent); color: var(--on-accent); }
+
+  .apl-panel {
+    position: absolute; right: 8px; bottom: 52px; width: 326px; max-height: 398px; display: flex; flex-direction: column; border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface) 97%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); box-shadow: 0 16px 44px rgb(0 0 0 / .26), var(--shadow); overflow: hidden;
+  }
+  .apl-panel.is-in { animation: apl-up 110ms var(--ease-out); }
+  .apl-ptop { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px 0; font-size: 12px; color: var(--text-muted); font-weight: 550; }
+  .apl-ptop span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .apl .apl-ptop button { width: 28px; height: 28px; margin-left: -8px; border-radius: 7px; display: grid; place-items: center; flex: none; color: var(--text); }
+  .apl .apl-ptop button:hover { background: var(--surface-2); }
+  .apl-acts { overflow-y: auto; padding: 0 6px 6px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .apl-acts.is-fwd { animation: apl-fwd 140ms var(--ease-out); }
+  .apl-acts.is-rev { animation: apl-rev 140ms var(--ease-out); }
+  .apl-acts [role=group] + [role=group] { border-top: 1px solid var(--line); margin-top: 5px; padding-top: 5px; }
+  .apl-acts .apl-row { height: 34px; padding: 0 8px; gap: 10px; }
+  .apl-acts .apl-row b { font-weight: 500; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
+  .apl-acts .apl-row .apl-side svg.apl-i { width: 14px; height: 14px; }
+  .apl-acts .is-bad { color: var(--bad); }
+  .apl-acts .is-bad.is-on { background: color-mix(in srgb, var(--bad) 13%, var(--surface)); }
+  .apl-pfind { border-top: 1px solid var(--line); padding: 0 14px; }
+  .apl-pfind input { height: 40px; font-size: 14px; }
+
+  .apl-rec { padding: 14px 16px 14px; text-align: center; }
+  .apl-slot {
+    height: 84px; margin: 2px 0 10px; border-radius: calc(var(--radius) * .8); border: 1.5px dashed var(--text-muted); display: grid; place-items: center; font-size: 13px; color: var(--text-muted); cursor: default;
+  }
+  .apl .apl-slot:focus { outline: 0; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .apl-slot .apl-keys { gap: 6px; }
+  .apl-slot kbd { min-width: 40px; height: 40px; font-size: 18px; border-radius: 9px; padding: 0 10px; box-shadow: inset 0 0 0 1px var(--border), 0 3px 0 var(--border); animation: apl-key 90ms var(--ease-out); }
+  .apl-slot.is-set kbd { background: var(--accent); color: var(--on-accent); box-shadow: none; transform: translateY(2px); }
+  .apl-slot.is-bad kbd { background: var(--surface-2); color: var(--bad); box-shadow: inset 0 0 0 1.5px var(--bad); }
+  .apl-slot.is-bad { animation: apl-no 220ms; }
+  .apl-msg { min-height: 40px; font-size: 13px; color: var(--text-muted); }
+  .apl-msg.is-bad { color: var(--bad); }
+  .apl-rbtn { display: flex; gap: 8px; margin-top: 8px; }
+  .apl .apl-rbtn button { flex: 1; height: 34px; border-radius: 8px; background: var(--surface-2); font-size: 13px; font-weight: 600; }
+  .apl .apl-rbtn button.is-main { background: var(--accent); color: var(--on-accent); }
+  .apl .apl-rbtn button[aria-disabled=true] { background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); cursor: default; }
+
+  .apl-toast {
+    position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); height: 44px; max-width: 740px; padding: 0 8px 0 16px; border-radius: 22px; display: flex; align-items: center; gap: 12px;
+    background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 550; white-space: nowrap; box-shadow: var(--shadow); animation: apl-toast 160ms var(--ease-out);
+  }
+  .apl-toast > span:last-of-type { padding-right: 8px; }
+  .apl-toast .apl-keys kbd { background: color-mix(in srgb, var(--bg) 18%, var(--text)); color: var(--bg); box-shadow: none; }
+  .apl-toast em { font-style: normal; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; border-left: 1px solid color-mix(in srgb, var(--bg) 35%, var(--text)); font-weight: 450; }
+  .apl .apl-toast button { height: 32px; padding: 0 6px 0 14px; border-radius: 16px; background: color-mix(in srgb, var(--bg) 18%, var(--text)); display: flex; align-items: center; gap: 8px; font-weight: 650; }
+  .apl .apl-toast button:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
+
+  @keyframes apl-in { from { opacity: 0; transform: scale(.975); } }
+  @keyframes apl-pill { from { opacity: 0; transform: translateX(-50%) scaleX(1.5); } }
+  @keyframes apl-up { from { opacity: 0; transform: translateY(5px); } }
+  @keyframes apl-toast { from { opacity: 0; transform: translate(-50%, 8px); } }
+  @keyframes apl-roll-d { from { transform: translateY(70%); opacity: 0; } }
+  @keyframes apl-roll-u { from { transform: translateY(-70%); opacity: 0; } }
+  @keyframes apl-fwd { from { transform: translateX(36px); opacity: 0; } }
+  @keyframes apl-rev { from { transform: translateX(-36px); opacity: 0; } }
+  @keyframes apl-key { from { transform: translateY(-3px); opacity: .3; } }
+  @keyframes apl-no { 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .apl *, .apl-win.is-in { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="apl" id="apl">
+  <svg class="apl-wall" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="apl-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1)" stop-opacity=".55"/><stop offset="1" stop-color="var(--c5)" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="apl-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c4)" stop-opacity=".75"/><stop offset="1" stop-color="var(--c2)" stop-opacity=".35"/></linearGradient>
+    </defs>
+    <rect width="900" height="600" fill="url(#apl-g)"/>
+    <g fill="var(--bg)" fill-opacity=".34">
+      <path d="M-70 600V250a120 120 0 0 1 240 0v350z"/><path d="M210 600V250a120 120 0 0 1 240 0v350z"/><path d="M490 600V250a120 120 0 0 1 240 0v350z"/><path d="M770 600V250a120 120 0 0 1 240 0v350z"/>
+    </g>
+    <g fill="url(#apl-f)"><path d="M-30 600V270a80 80 0 0 1 160 0v330z"/><path d="M530 600V270a80 80 0 0 1 160 0v330z"/><path d="M250 600V270a80 80 0 0 1 160 0v330z" opacity=".55"/><path d="M810 600V270a80 80 0 0 1 160 0v330z" opacity=".55"/></g>
+    <rect y="560" width="900" height="40" fill="var(--bg)" fill-opacity=".5"/>
+  </svg>
+
+  <div class="apl-bar"><b>Pell Street Museum</b><span id="apl-timer" hidden><i class="apl-dot"></i><span id="apl-left"></span></span><span id="apl-quiet" hidden>Quiet hours</span><span>Mon 28 Dec</span><span>14:12</span></div>
+  <section class="apl-doc" id="apl-doc" hidden></section>
+
+  <button type="button" class="apl-pill" id="apl-pill" hidden></button>
+
+  <main class="apl-win" id="apl-win" aria-label="Dockhand launcher">
+    <div class="apl-find" id="apl-find">
+      <svg class="apl-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+      <input id="apl-q" type="text" role="combobox" aria-expanded="true" aria-controls="apl-list" aria-autocomplete="list" aria-label="Find apps, files, people and commands" placeholder="Find apps, files, people, commands" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="apl-list" id="apl-list" role="listbox" aria-label="Results"></div>
+    <footer class="apl-foot">
+      <div class="apl-hints" id="apl-hints" aria-hidden="true"></div>
+      <button type="button" class="apl-go" id="apl-go"></button>
+      <i class="apl-sep"></i>
+      <button type="button" class="apl-more" id="apl-more" aria-haspopup="dialog" aria-expanded="false"></button>
+    </footer>
+    <div class="apl-panel" id="apl-panel" role="dialog" aria-modal="true" hidden></div>
+  </main>
+
+  <div class="apl-toast" id="apl-toast" hidden></div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('apl-' + id);
+  const root = document.getElementById('apl'), win = $('win'), q = $('q'), list = $('list'), panel = $('panel');
+  const mac = /Mac|iP/.test(navigator.platform);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  /* ---- icons ---- */
+  const ICON = {
+    plan: '<path d="M2 3h12v10H2zM7 3v4M7 10v3M10 8h4M2 9h3"/>', ledger: '<path d="M3 2h10v12H3zM6 2v12M8.500 5.500h2.500M8.500 8.500h2.500"/>', post: '<path d="M2 4h12v8.500H2zM2 4.500l6 4.500 6-4.500"/>',
+    timer: '<circle cx="8" cy="9" r="5"/><path d="M8 9V6.500M6.500 1.500h3"/>', moon: '<path d="M13 9.500A5.500 5.500 0 1 1 6.500 3 4.500 4.500 0 0 0 13 9.500z"/>', swap: '<path d="M2.500 5.500h10l-2.500-3M13.500 10.500h-10l2.500 3"/>', print: '<path d="M4.500 6V2h7v4M4.500 12H2.500V6h11v6h-2M4.500 9.500h7V14h-7z"/>', lamp: '<path d="M5 8.500a4 4 0 1 1 6 0c-.7.800-1 1.500-1 2.500H6c0-1-.3-1.700-1-2.500zM6.500 13.500h3"/>',
+    doc: '<path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.500h4M6 11h4"/>', sheet: '<path d="M2.500 3h11v10h-11zM2.500 6.500h11M2.500 9.700h11M6.500 3v10"/>', person: '<circle cx="8" cy="5.500" r="2.800"/><path d="M2.800 14a5.200 5.200 0 0 1 10.400 0"/>', cal: '<path d="M2.500 3.500h11v10h-11zM2.500 6.500h11M5.500 2v3M10.500 2v3"/>',
+    open: '<path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9"/>', folder: '<path d="M2 4h4l1.500 1.500H14V12.500H2z"/>', send: '<path d="M14 2 2 7l4.500 2L9 14zM6.500 9 14 2"/>', star: '<path d="m8 2 1.800 3.800 4.200.5-3.100 2.900.8 4.100L8 11.300l-3.700 2 .8-4.100L2 6.300l4.200-.5z"/>', up: '<path d="M8 13V3.500M4 7l4-4 4 4"/>', down: '<path d="M8 3v9.500M4 9l4 4 4-4"/>',
+    copy: '<path d="M5.500 5.500H13V14H5.500zM10.500 5.500V2.500H3V11h2.500"/>', cog: '<circle cx="8" cy="8" r="2"/><path d="M8 1.800v2M8 12.200v2M1.800 8h2M12.200 8h2M3.600 3.600 5 5M11 11l1.400 1.400M12.400 3.600 11 5M5 11l-1.400 1.400"/>', key: '<path d="M2 4h12v8H2zM5 9.500h6M4.700 6.700h.1M8 6.700h.1M11.200 6.700h.1"/>', eye: '<path d="M1.500 8S4 3.800 8 3.800 14.500 8 14.500 8 12 12.200 8 12.200 1.500 8 1.500 8z"/><circle cx="8" cy="8" r="1.800"/>', bin: '<path d="M3 4.500h10M6 4.500V2.500h4v2M4.300 4.500l.6 9h6.200l.6-9"/>', bell: '<path d="M4 11V7a4 4 0 0 1 8 0v4l1 1H3zM7 14h2"/>', phone: '<path d="M4 2.500h2l1 3-1.500 1a7 7 0 0 0 4 4l1-1.500 3 1v2c0 .8-.7 1.500-1.500 1.500C6.500 13 3 9.500 2.500 4c0-.8.7-1.500 1.500-1.500z"/>',
+    right: '<path d="m6 3.500 4.500 4.500L6 12.500"/>', left: '<path d="M10 3.500 5.500 8l4.500 4.500"/>', x: '<path d="m4 4 8 8M12 4l-8 8"/>', find: '<circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3.500 3.500"/>', eq: '<path d="M3 6h10M3 10h10"/>',
+  };
+  const icon = (n) => `<svg class="apl-i" viewBox="0 0 16 16" aria-hidden="true">${ICON[n]}</svg>`;
+
+  /* ---- shortcuts: one string per combination, in this order: mod ctrl alt shift key ---- */
+  const MODS = ['mod', 'ctrl', 'alt', 'shift'];
+  const GLYPH = mac ? { mod: '\u2318', ctrl: '\u2303', alt: '\u2325', shift: '\u21e7' } : { mod: 'Ctrl', ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift' };
+  const WORD = mac ? { mod: 'Command', ctrl: 'Control', alt: 'Option', shift: 'Shift' } : { mod: 'Control', alt: 'Alt', shift: 'Shift' };
+  const NAMED = { enter: '\u21b5', esc: 'esc', up: '\u2191', down: '\u2193', left: '\u2190', right: '\u2192', space: 'Space' };
+  const SAY = { enter: 'Enter', esc: 'Escape', up: 'Up', down: 'Down' };
+  function keyName(e) {
+    const c = e.code || '';
+    if (/^Key[A-Z]$/.test(c)) return c[3].toLowerCase();       // by position, because Alt+letter types symbols on a Mac
+    if (/^Digit\d$/.test(c)) return c[5];
+    const k = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'enter', NumpadEnter: 'enter', Escape: 'esc', ' ': 'space' }[e.key];
+    return k || (/^F\d+$/.test(e.key) ? e.key.toLowerCase() : e.key.length === 1 ? e.key.toLowerCase() : '');
+  }
+  const mods = (e) => [(mac ? e.metaKey : e.ctrlKey) && 'mod', mac && e.ctrlKey && 'ctrl', e.altKey && 'alt', e.shiftKey && 'shift'].filter(Boolean);
+  const combo = (e) => { const k = keyName(e); return k ? [...mods(e), k].join('+') : ''; };
+  const caps = (s, cls = '') => s ? `<span class="apl-keys ${cls} ${/^alt\+\w+$/.test(s) ? 'is-alt' : ''}" aria-hidden="true">${s.split('+').map((k) => `<kbd>${GLYPH[k] || NAMED[k] || esc(k.toUpperCase())}</kbd>`).join('')}</span>` : '';
+  const say = (s) => s.split('+').map((k) => WORD[k] || SAY[k] || k.toUpperCase()).join(' ');
+
+  /* ---- the catalogue ---- */
+  const KIND = { app: ['App', '--c1'], command: ['Command', '--c5'], file: ['File', '--c6'], person: ['Person', '--c3'], event: ['Event', '--c2'], note: ['', '--c4'] };
+  const F = '~/Events/', items = [
+    { id: 'floorplan', type: 'app', name: 'Floorplan', icon: 'plan', sub: 'Rooms and routes', alias: 'map galleries', fav: 1, sug: 1 },
+    { id: 'rota', type: 'file', name: 'Volunteer rota week 14.sheet', icon: 'sheet', sub: '~/Volunteers', path: '~/Volunteers/Volunteer rota week 14.sheet', alias: 'schedule shifts', fav: 2 },
+    { id: 'dock', type: 'event', name: 'Loading dock walkthrough', icon: 'cal', sub: 'Room 0.2', when: 'in 18 min', alias: 'meeting 14:30', sug: 1 },
+    { id: 'lwfile', type: 'file', name: 'Lantern Walk risk assessment.pdf', icon: 'doc', sub: '~/Events', path: F + 'Lantern Walk risk assessment.pdf', alias: 'safety', sug: 1 },
+    { id: 'focus', type: 'command', name: 'Start Focus Timer', icon: 'timer', sub: '25 minutes', alias: 'pomodoro concentrate', sug: 1 },
+    { id: 'quiet', type: 'command', name: 'Toggle Quiet Hours', icon: 'moon', sub: 'Hold notifications', alias: 'do not disturb mute dnd', sug: 1 },
+    { id: 'postroom', type: 'app', name: 'Postroom', icon: 'post', sub: '3 unread', alias: 'mail email inbox', hotkey: 'alt+shift+m', sug: 1 },
+    { id: 'imogen', type: 'person', name: 'Imogen Vass', icon: 'person', sub: 'Collections', ext: '214', mail: 'imogen@pellstreet.example', sug: 1 },
+    { id: 'convert', type: 'command', name: 'Convert Units', icon: 'swap', sub: 'Try 12 ft or 40 kg', alias: 'metres feet calculator', sug: 1 },
+    { id: 'ledger', type: 'app', name: 'Ledger', icon: 'ledger', sub: 'Budgets and invoices', alias: 'money accounts' },
+    { id: 'signs', type: 'command', name: 'Print Door Signs', icon: 'print', sub: 'Today\u2019s rooms', alias: 'labels' },
+    { id: 'lights', type: 'command', name: 'Dim Gallery Lights', icon: 'lamp', sub: 'All rooms', alias: 'dark lamps' },
+    { id: 'loans', type: 'file', name: 'Loans register.sheet', icon: 'sheet', sub: '~/Collections', path: '~/Collections/Loans register.sheet', alias: 'borrowed objects' },
+    { id: 'labels', type: 'file', name: 'Wall labels, second floor.doc', icon: 'doc', sub: '~/Exhibitions', path: '~/Exhibitions/Wall labels, second floor.doc', alias: 'captions' },
+    { id: 'school', type: 'file', name: 'School visit checklist.doc', icon: 'doc', sub: '~/Events', path: F + 'School visit checklist.doc', alias: 'kids class' },
+    { id: 'cloak', type: 'file', name: 'Cloakroom tickets.pdf', icon: 'doc', sub: '~/Front desk', path: '~/Front desk/Cloakroom tickets.pdf', alias: 'coats' },
+    { id: 'lwevent', type: 'event', name: 'Lantern Walk briefing', icon: 'cal', sub: 'Courtyard', when: 'Thu 10:00', alias: 'meeting' },
+    { id: 'committee', type: 'event', name: 'Loans committee', icon: 'cal', sub: 'Reading room', when: 'Fri 09:15', alias: 'meeting' },
+    { id: 'teodor', type: 'person', name: 'Teodor Blish', icon: 'person', sub: 'Front desk', ext: '100', mail: 'teodor@pellstreet.example' },
+    { id: 'anouk', type: 'person', name: 'Anouk Perrin', icon: 'person', sub: 'Volunteers', ext: '231', mail: 'anouk@pellstreet.example' },
+    { id: 'rafe', type: 'person', name: 'Rafe Oduya', icon: 'person', sub: 'Security', ext: '109', mail: 'rafe@pellstreet.example' },
+  ];
+  const byId = (id) => items.find((i) => i.id === id);
+  let quiet = false, timerEnd = 0, clock = 3;           // clock: a counter that orders favourites and recent items
+  let recent = items.filter((i) => i.sug).map((i) => i.id);
+
+  /* ---- actions as data: the list, the footer, the shortcuts and the panel all read this ---- */
+  const quietWord = () => quiet ? 'Turn off' : 'Turn on';
+  function primary(it) {
+    if (it.type === 'app') return { title: 'Open ' + it.name, icon: 'open', run: () => launch(it) };
+    if (it.type === 'file') return { title: 'Open File', icon: 'open', run: () => launch(it) };
+    if (it.type === 'person') return { title: 'Write to ' + it.name.split(' ')[0], icon: 'post', run: () => launch(it) };
+    if (it.type === 'event') return { title: 'Join', icon: 'open', run: () => launch(it) };
+    if (it.id === 'focus') return timerEnd ? { title: 'Stop Timer', icon: 'timer', run: () => { setTimer(0); toast('Focus timer stopped'); } } : { title: 'Start 25:00', icon: 'timer', run: () => { setTimer(25); toast('25 minutes of focus, starting now'); } };
+    if (it.id === 'quiet') return { title: quietWord(), icon: 'moon', run: () => { quiet = !quiet; $('quiet').hidden = !quiet; toast(quiet ? 'Quiet hours are on' : 'Quiet hours are off'); } };
+    if (it.id === 'convert') return { title: 'Convert\u2026', icon: 'swap', keep: true, run: () => { show(); q.value = '12 ft'; refresh(); if (!hf.preview) { q.focus(); q.setSelectionRange(0, 2); } } };
+    if (it.id === 'signs') return { title: 'Print 6 Signs', icon: 'print', run: () => toast('6 door signs sent to the office printer') };
+    if (it.id === 'lights') return { title: it.dim ? 'Bring Up' : 'Dim to 40%', icon: 'lamp', run: () => { it.dim = !it.dim; toast(it.dim ? 'Gallery lights at 40%' : 'Gallery lights back to full'); } };
+    return { title: it.verb, icon: it.icon, run: it.run };
+  }
+  function actions(it) {
+    if (it.type === 'note') return [{ id: 'go', shortcut: 'enter', section: '', ...primary(it) }];
+    const out = [{ id: 'go', shortcut: 'enter', section: '', ...primary(it) }], add = (section, a) => out.push({ section, ...a });
+    const people = items.filter((p) => p.type === 'person');
+    if (it.type === 'file') {
+      add('', { id: 'folder', title: 'Show in Folder', icon: 'folder', shortcut: 'mod+enter', run: () => launch({ ...it, name: it.sub.slice(2), icon: 'folder', type: 'folder' }) });
+      add('', { id: 'send', title: 'Send To\u2026', icon: 'send', shortcut: 'alt+s', children: () => people.map((p) => ({ id: 'to-' + p.id, title: p.name, icon: 'person', note: p.sub, run: () => toast(`Sent to ${p.name.split(' ')[0]}`) })) });
+    }
+    if (it.type === 'person') add('', { id: 'call', title: `Call Extension ${it.ext}`, icon: 'phone', shortcut: 'mod+enter', run: () => toast(`Calling ${it.name.split(' ')[0]} on ${it.ext}`) });
+    if (it.type === 'event') add('', { id: 'remind', title: 'Remind Me\u2026', icon: 'bell', shortcut: 'alt+r', children: () => [5, 10, 60].map((n) => ({ id: 'r' + n, title: n === 60 ? '1 Hour Before' : `${n} Minutes Before`, icon: 'bell', run: () => toast(`Reminder set, ${n === 60 ? '1 hour' : n + ' minutes'} before`) })) });
+    add('Favourites', { id: 'fav', title: it.fav ? 'Remove from Favourites' : 'Add to Favourites', icon: 'star', shortcut: 'alt+p', run: () => { const was = it.fav; it.fav = was ? 0 : ++clock; toast(was ? 'Removed from favourites' : 'Added to the top of Favourites'); } });
+    const favs = favourites(), at = favs.indexOf(it);
+    const swap = (d) => () => { const o = favs[at + d]; [it.fav, o.fav] = [o.fav, it.fav]; toast(d < 0 ? 'Moved up' : 'Moved down'); };
+    if (at > 0) add('Favourites', { id: 'mup', title: 'Move Up', icon: 'up', shortcut: 'alt+shift+up', run: swap(-1) });
+    if (at >= 0 && at < favs.length - 1) add('Favourites', { id: 'mdn', title: 'Move Down', icon: 'down', shortcut: 'alt+shift+down', run: swap(1) });
+    const link = it.path ? ['Copy Path', it.path] : it.mail ? ['Copy Email Address', it.mail] : it.type === 'event' ? ['Copy Room Link', 'pellstreet.example/meet/' + it.id] : ['Copy Link', 'dockhand://' + it.id];
+    add('Copy', { id: 'copy', title: link[0], icon: 'copy', shortcut: 'alt+c', run: () => copy(link[1]) });
+    add('Copy', { id: 'copyname', title: 'Copy Name', icon: 'copy', shortcut: 'alt+shift+c', run: () => copy(it.name) });
+    add('Configure', { id: 'conf', title: 'Configure\u2026', icon: 'cog', children: () => [
+      { id: 'hot', title: it.hotkey ? 'Change Hotkey\u2026' : 'Set Hotkey\u2026', icon: 'key', shortcut: 'alt+h', record: true, words: 'shortcut keyboard' },
+      ...(it.hotkey ? [{ id: 'unhot', title: 'Clear Hotkey', icon: 'x', run: () => setHotkey(it, '') }] : []),
+      { id: 'hide', title: recent.includes(it.id) ? 'Hide from Suggested' : 'Show in Suggested', icon: 'eye', run: () => { const on = recent.includes(it.id); recent = on ? recent.filter((r) => r !== it.id) : [it.id, ...recent]; toast(on ? 'No longer suggested' : 'Added to Suggested'); } },
+    ] });
+    if (it.type === 'file') add('Manage', { id: 'trash', title: 'Move to Trash', icon: 'bin', shortcut: 'alt+x', bad: true, words: 'delete remove', run: () => remove(it, 'Moved to Trash') });
+    if (it.type === 'event') add('Manage', { id: 'trash', title: 'Decline Event', icon: 'bin', shortcut: 'alt+x', bad: true, words: 'delete cancel remove', run: () => remove(it, 'Event declined') });
+    return out;
+  }
+  const flat = (acts) => acts.flatMap((a) => a.children ? [a, ...a.children().map((c) => ({ ...c, under: a.title.replace('\u2026', '') }))] : [a]);
+
+  /* ---- search: best alignment of the typed letters. Word starts and unbroken runs win, scattered letters lose ---- */
+  function align(needle, text) {
+    const t = text.toLowerCase(), n = needle.length, m = t.length;
+    if (n > m) return null;
+    const S = [], P = [];
+    for (let i = 0; i < n; i++) {
+      S[i] = new Float32Array(m).fill(-1e6); P[i] = new Int16Array(m).fill(-1);
+      let best = -1e6, bestAt = -1;                      // best earlier cell, losing a little for every letter skipped
+      for (let j = i; j < m; j++) {
+        if (i && j) { best -= 0.15; if (S[i - 1][j - 1] - 0.6 > best) { best = S[i - 1][j - 1] - 0.6; bestAt = j - 1; } }
+        if (t[j] !== needle[i]) continue;
+        const start = !j || /[\s.,~/-]/.test(t[j - 1]), base = 1 + (start ? 7 : 0) + (j ? 0 : 2);
+        if (!i) { S[i][j] = base; continue; }
+        const run = j ? S[i - 1][j - 1] + 6 : -1e6;
+        if (run + 1 >= best + base) { S[i][j] = run + 1; P[i][j] = j - 1; } else { S[i][j] = best + base; P[i][j] = bestAt; }
+      }
+    }
+    let end = -1, top = 0;
+    for (let j = 0; j < m; j++) if (S[n - 1][j] > top) { top = S[n - 1][j]; end = j; }
+    if (end < 0 || top < [0, 8, 8][n] || (n > 2 && top < n * 4.3)) return null;   // letters strewn about are not a match
+    const at = [];
+    for (let i = n - 1, j = end; i >= 0; j = P[i][j], i--) at.push(j);
+    return { score: top, at };
+  }
+  function rank(query, title, extra = '') {
+    let score = -title.length * 0.03; const hits = new Set();
+    for (const w of query.toLowerCase().split(/\s+/).filter(Boolean)) {
+      const a = align(w, title), b = (' ' + extra.toLowerCase()).includes(' ' + w) ? { score: 4 + w.length * 6 } : null; // other words count only from their start
+      if (a && (!b || a.score >= b.score * 0.7)) { score += a.score; a.at.forEach((i) => hits.add(i)); } else if (b) score += b.score * 0.7; else return null;
+    }
+    return { score, hits };
+  }
+  const marked = (s, hits) => hits?.size ? [...s].map((c, i) => hits.has(i) ? `<mark>${esc(c)}</mark>` : esc(c)).join('').replaceAll('</mark><mark>', '') : esc(s);
+
+  const UNIT = { ft: ['m', 0.3048], m: ['ft', 3.28084], cm: ['in', 0.393701], in: ['cm', 2.54], kg: ['lb', 2.20462], lb: ['kg', 0.453592], km: ['mi', 0.621371], mi: ['km', 1.60934] };
+  function sums(text) {
+    const m = text.trim().match(/^(\d+(?:\.\d+)?)\s*(ft|m|cm|in|kg|lb|km|mi)$/i); if (!m) return null;
+    const [to, k] = UNIT[m[2].toLowerCase()], ans = `${+(m[1] * k).toFixed(2)} ${to}`;
+    return { id: 'sum', type: 'note', name: `${m[1]} ${m[2].toLowerCase()} = ${ans}`, icon: 'eq', sub: 'Conversion', verb: 'Copy Answer', run: () => copy(ans) };
+  }
+
+  /* ---- first layer ---- */
+  let open = true, sel = 0, shown = [], stack = [], recorder = null, panelItem = null;
+  const favourites = () => items.filter((i) => i.fav).sort((a, b) => b.fav - a.fav);
+  const current = () => shown[sel]?.it;
+
+  function groups() {
+    const text = q.value.trim();
+    if (!text) {
+      const fav = favourites(), sug = recent.map(byId).filter((i) => i && !i.fav);
+      return [['Favourites', fav.map((it) => ({ it }))], ['Suggested', sug.map((it) => ({ it }))]].filter((g) => g[1].length);
+    }
+    const s = sums(text), hit = items.map((it) => ({ it, r: rank(text, it.name, `${KIND[it.type][0]} ${it.sub} ${it.alias || ''}`) })).filter((x) => x.r)
+      .sort((a, b) => b.r.score - a.r.score).map((x) => ({ it: x.it, hits: x.r.hits }));
+    if (s) hit.unshift({ it: s });
+    if (hit.length) return [[`${hit.length} result${hit.length === 1 ? '' : 's'}`, hit]];
+    const cut = text.length > 34 ? text.slice(0, 33) + '\u2026' : text;
+    return [['Use what you typed', [
+      { it: { id: 'fb-find', type: 'note', name: `Search files for \u201c${cut}\u201d`, icon: 'find', sub: 'Looks inside documents', verb: 'Search Files', run: () => launch({ name: `Files containing \u201c${cut}\u201d`, icon: 'find', type: 'none' }) } },
+      { it: { id: 'fb-note', type: 'note', name: `New note \u201c${cut}\u201d`, icon: 'doc', sub: '~/Notes', verb: 'Create Note', run: () => {
+        const n = { id: 'n' + ++clock, type: 'file', name: cut + '.note', icon: 'doc', sub: '~/Notes', path: `~/Notes/${cut}.note` };
+        items.push(n); recent.unshift(n.id); launch(n, 'Created ');
+      } } },
+    ], true]];
+  }
+  const state = (it) => it.when || (it.id === 'quiet' ? (quiet ? 'On' : 'Off') : it.id === 'focus' && timerEnd ? 'Running' : KIND[it.type][0]);
+  function rowHtml(id, on, ic, tone, title, sub, side, spoken, cls = '') {
+    return `<div class="apl-row ${on ? 'is-on' : ''} ${cls}" role="option" id="${id}" aria-selected="${on}" aria-label="${esc(spoken)}">${tone ? `<span class="apl-tile" style="--k:var(${tone})">${icon(ic)}</span>` : icon(ic)}<b>${title}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<span class="apl-side">${side}</span></div>`;
+  }
+  // keep: an id to hold the selection on (after pinning, say). Otherwise a new query starts at the top.
+  function refresh(keep, dir) {
+    const gs = groups();
+    shown = gs.flatMap((g) => g[1]);
+    const k = keep ? shown.findIndex((s) => s.it.id === keep) : 0;
+    sel = k >= 0 ? k : Math.min(sel, shown.length - 1);
+    let n = 0;
+    list.innerHTML = (gs[0]?.[2] ? `<div class="apl-none">Nothing here is called <b>${esc(q.value.trim().slice(0, 40))}</b></div>` : '') + gs.map(([name, rows], gi) =>
+      `<div role="group" aria-labelledby="apl-g${gi}"><div class="apl-head" id="apl-g${gi}">${esc(name)}</div>${rows.map(({ it, hits }) => {
+        const i = n++, st = state(it);
+        return rowHtml('apl-o' + i, i === sel, it.icon, KIND[it.type][1], marked(it.name, hits), it.sub, caps(it.hotkey) + esc(st), `${it.name}, ${st || it.sub}${it.hotkey ? ', hotkey ' + say(it.hotkey) : ''}`);
+      }).join('')}</div>`).join('');
+    list.scrollTop = 0;
+    choose(sel, dir);
+  }
+  let lastVerb = '';
+  function choose(i, dir) {
+    const rows = list.querySelectorAll('.apl-row');
+    rows[sel]?.classList.remove('is-on'); rows[sel]?.setAttribute('aria-selected', 'false');
+    sel = i;
+    const r = rows[sel]; if (!r) return;
+    r.classList.add('is-on'); r.setAttribute('aria-selected', 'true');
+    q.setAttribute('aria-activedescendant', r.id);
+    reveal(list, r, sel === 0);
+    // What Enter will do, always in the same place.
+    const verb = primary(current()).title;
+    if (verb !== lastVerb) $('go').innerHTML = `<span class="apl-verb ${dir ? dir > 0 ? 'is-down' : 'is-up' : ''}"><span>${esc(verb)}</span></span>${caps('enter')}`;
+    $('go').setAttribute('aria-label', `${verb}: ${current().name}`);
+    lastVerb = verb;
+    hints();
+  }
+  function reveal(box, row, top) {
+    if (top) { box.scrollTop = 0; return; }
+    const b = box.getBoundingClientRect(), r = row.getBoundingClientRect();
+    if (r.top < b.top + 6) box.scrollTop -= b.top + 6 - r.top; else if (r.bottom > b.bottom - 8) box.scrollTop += r.bottom - b.bottom + 8;
+  }
+  // Holding an arrow stops at the end. A fresh press goes round.
+  const step = (i, d, n, held) => i + d < 0 ? (held ? 0 : n - 1) : i + d >= n ? (held ? n - 1 : 0) : i + d;
+
+  /* Hold Alt: the footer shows which letters work on this thing right now. */
+  let altTimer, alt = false;
+  function hints() {
+    $('hints').innerHTML = alt && !panelItem && current() ? flat(actions(current())).filter((a) => /^alt\+\w$/.test(a.shortcut || '')).filter((a, i, l) => a.id !== 'hot' || l.length < 5).slice(0, 4).map((a) => `<span>${caps(a.shortcut).replace(/<kbd>[^<]*<\/kbd>/, '')}${esc({ fav: 'Favourite', trash: a.title.replace('Move to ', '') }[a.id] || a.title.replace(/\u2026| Address/, ''))}</span>`).join('') : '';
+  }
+  function setAlt(on) { clearTimeout(altTimer); if (on) altTimer = setTimeout(() => { alt = true; root.classList.add('is-alt'); hints(); }, 160); else if (alt) { alt = false; root.classList.remove('is-alt'); hints(); } }
+
+  /* ---- doing things ---- */
+  let undo = null, toastTimer;
+  function toast(text, opts = {}) {
+    const t = $('toast'); clearTimeout(toastTimer);
+    undo = opts.undo || null;
+    t.hidden = true; void t.offsetWidth; t.hidden = false;
+    t.innerHTML = `<span>${esc(text)}</span>` + (undo ? `<button type="button">Undo ${caps('mod+z')}</button>` : '') + (hint ? `<em>Next time ${caps(hint)}</em>` : '');
+    if (undo) t.querySelector('button').onclick = takeBack;
+    hf.announce(text + (undo ? `. ${say('mod+z')} to undo` : '') + (hint ? `. Next time, ${say(hint)}` : ''));
+    const bye = () => { if (t.contains(document.activeElement)) { toastTimer = setTimeout(bye, 2000); return; } t.hidden = true; undo = null; };
+    toastTimer = setTimeout(bye, undo ? 10000 : 3600);
+  }
+  let hint = '';                                          // the shortcut that would have been quicker
+  function takeBack() { const u = undo; if (!u) return; undo = null; u(); hint = ''; toast('Put back'); if (open && !hf.preview) q.focus(); }
+  function copy(text) { if (!hf.preview) navigator.clipboard?.writeText(text).catch(() => {}); toast('Copied ' + text); }
+  function remove(it, text) {
+    const at = items.indexOf(it), was = sel; if (at < 0) return;
+    items.splice(at, 1);
+    if (panelItem === it) closePanel();
+    sel = was; refresh('-');                              // the next thing slides under the selection
+    toast(text, { undo: () => { items.splice(at, 0, it); refresh(it.id); } });
+  }
+  function setHotkey(it, keys) { it.hotkey = keys; toast(keys ? `Hotkey set for ${it.name}` : `Hotkey cleared for ${it.name}`); }
+
+  function run(a, it, viaPanel) {
+    if (a.children) return openPanel(it, a);
+    if (a.record) return openPanel(it, null, true);
+    hint = viaPanel && a.shortcut && a.shortcut !== 'enter' ? a.shortcut : '';
+    if (a.id === 'go' && byId(it.id)) recent = [it.id, ...recent.filter((r) => r !== it.id)];
+    const wasOpen = open, before = it.id;
+    if (panelItem) closePanel();
+    a.run(); hint = '';
+    if (open && wasOpen && !a.keep && byId(before)) refresh(before);
+    if (open && !hf.preview) q.focus({ preventScroll: true });
+  }
+  function hit(sel) { const k = document.querySelector(sel + ' .apl-keys'); if (!k) return; k.classList.add('is-hit'); setTimeout(() => k.classList.remove('is-hit'), 130); }
+
+  function launch(it, word = 'Opened ') {
+    const d = $('doc'), T = 'fill="var(--surface-2)"', L = (x, y, w, c = 'var(--border)') => `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.500" fill="${c}"/>`;
+    const grid = Array.from({ length: 8 }, (_, r) => `<rect x="24" y="${24 + r * 40}" width="572" height="34" rx="4" ${T}/>` + [44, 230, 340, 450].map((x, c) => L(x, 38 + r * 40, c ? 50 + (r * 37 + c * 23) % 40 : 110 + (r * 29) % 60, r ? 'var(--border)' : 'var(--accent)')).join('')).join('');
+    const page = L(80, 40, 250, 'var(--accent)') + Array.from({ length: 11 }, (_, r) => L(80, 76 + r * 24, 300 + (r * 83) % 160)).join('');
+    const plan = `<g fill="none" stroke="var(--text)" stroke-width="4"><path d="M60 40h500v280H60zM230 40v110M230 200v120M400 40v60M400 150v170M230 180h110"/></g><path d="M90 290q60-200 160-120t120-40 160 150" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="530" cy="280" r="9" fill="var(--accent)"/>`;
+    const call = `<rect x="24" y="24" width="372" height="312" rx="10" ${T}/><circle cx="210" cy="150" r="44" fill="var(--c2)"/><path d="M120 290a90 78 0 0 1 180 0z" fill="var(--c2)"/>` + [0, 1, 2].map((i) => `<rect x="412" y="${24 + i * 106}" width="184" height="98" rx="10" ${T}/><circle cx="504" cy="${62 + i * 106}" r="16" fill="var(--c${i + 3})"/><path d="M470 ${112 + i * 106}a34 28 0 0 1 68 0z" fill="var(--c${i + 3})"/>`).join('');
+    const mail = `<rect x="24" y="24" width="180" height="312" rx="8" ${T}/>` + [0, 1, 2, 3, 4].map((i) => L(40, 46 + i * 56, 120, i ? 'var(--border)' : 'var(--accent)') + L(40, 62 + i * 56, 90)).join('') + L(230, 46, 180, 'var(--accent)') + [0, 1, 2, 3, 4, 5].map((i) => L(230, 82 + i * 24, 240 + (i * 53) % 110)).join('');
+    const files = [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${70 + (i % 3) * 180} ${50 + (i / 3 | 0) * 150}h46l18 18v62h-64z" fill="${i ? 'var(--surface-2)' : 'color-mix(in srgb,var(--accent) 30%,var(--surface))'}" stroke="var(--border)"/>` + L(60 + (i % 3) * 180, 142 + (i / 3 | 0) * 150, 84)).join('');
+    const none = `<text x="310" y="170" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="600">No document mentions it</text><text x="310" y="196" text-anchor="middle" fill="var(--text-muted)" font-size="13">Searched 1,204 files</text>`;
+    const art = it.type === 'none' ? none : it.type === 'folder' ? files : it.type === 'event' ? call : it.id === 'floorplan' ? plan : it.type === 'person' || it.icon === 'post' ? mail : it.icon === 'sheet' || it.icon === 'ledger' ? grid : page;
+    const title = it.type === 'person' ? `New message to ${it.name}` : it.name;
+    d.hidden = true; void d.offsetWidth; d.hidden = false;
+    d.innerHTML = `<header>${icon(it.icon)}<span>${esc(title)}</span><button type="button" aria-label="Close window">${icon('x')}</button></header><svg class="apl-art" viewBox="0 0 620 361" aria-hidden="true">${art}</svg>`;
+    d.setAttribute('aria-label', title);
+    d.querySelector('button').onclick = () => { d.hidden = true; $('pill').focus(); };
+    hide();
+    toast(it.type === 'none' ? 'No files found' : it.type === 'event' ? `Joined ${it.name}` : it.type === 'person' ? title : word + it.name);
+  }
+
+  function hide() {
+    open = false; if (panelItem) closePanel();
+    win.hidden = true; $('pill').hidden = false; setAlt(false);
+    if (!hf.preview) $('pill').focus({ preventScroll: true });
+  }
+  function show(text = '') {
+    if (!open) { win.classList.remove('is-in'); win.hidden = false; void win.offsetWidth; win.classList.add('is-in'); }
+    open = true; $('pill').hidden = true; q.value = text; refresh();
+    if (!hf.preview) q.focus({ preventScroll: true });
+  }
+
+  let tick;
+  function setTimer(min) {
+    clearInterval(tick); timerEnd = min ? Date.now() + min * 60000 : 0; $('timer').hidden = !min;
+    const draw = () => { const s = Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000)); $('left').textContent = `Focus ${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (!s) { setTimer(0); toast('Focus time is up'); if (open) refresh(current()?.id); } };
+    if (min) { draw(); tick = setInterval(() => { if (!hf.paused) draw(); }, 500); }
+  }
+
+  /* ---- second layer. stack = views from the root of the panel to the current sub-menu ---- */
+  const view = () => stack.at(-1);
+  function openPanel(it, sub, record) {
+    if (!it) return;
+    const fresh = panelItem !== it;
+    if (fresh) {
+      panelItem = it; stack = [{ title: it.name, acts: () => actions(it), query: '', sel: 0 }]; recorder = null;
+      panel.hidden = false; panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in');
+      win.classList.add('is-back'); $('more').setAttribute('aria-expanded', 'true'); hints();
+    }
+    if (sub) stack.push({ title: sub.title.replace('\u2026', ''), acts: sub.children, query: '', sel: 0 });
+    if (record) { recorder = { keys: it.hotkey || '', held: [], bad: '' }; }
+    drawPanel(fresh ? '' : 'is-fwd');
+  }
+  function closePanel() {
+    panelItem = null; stack = []; recorder = null; panel.hidden = true; panel.innerHTML = '';
+    win.classList.remove('is-back'); $('more').setAttribute('aria-expanded', 'false'); hints();
+    if (!hf.preview && open) q.focus({ preventScroll: true });
+  }
+  function back() {                                       // exactly one level each time
+    if (recorder) { recorder = null; drawPanel('is-rev'); }
+    else if (view().query) { view().query = ''; view().sel = 0; $('pq').value = ''; drawActs(''); }
+    else if (stack.length > 1) { stack.pop(); drawPanel('is-rev'); }
+    else closePanel();
+  }
+  function drawPanel(cls) {
+    const v = view(), deep = stack.length > 1 || recorder, title = recorder ? `Hotkey for ${panelItem.name}` : v.title;
+    panel.setAttribute('aria-label', recorder ? title : stack.length > 1 ? `${title}, ${panelItem.name}` : `Actions for ${title}`);
+    panel.innerHTML = `<div class="apl-ptop">${deep ? `<button type="button" id="apl-back" aria-label="Back">${icon('left')}</button>` : ''}<span>${esc(title)}</span></div>` +
+      (recorder ? '<div class="apl-rec" id="apl-rec"></div>' : `<div class="apl-acts" id="apl-acts" role="listbox" aria-label="Actions"></div><div class="apl-pfind"><input id="apl-pq" type="text" role="combobox" aria-expanded="true" aria-controls="apl-acts" aria-autocomplete="list" aria-label="Search actions" placeholder="Search actions" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`);
+    if (deep) $('back').onclick = back;
+    if (recorder) return drawRec(cls);
+    const pq = $('pq'); pq.value = v.query;
+    pq.oninput = () => { v.query = pq.value; v.sel = 0; drawActs(''); count(v.list.length, 'action'); };
+    drawActs(cls);
+    if (!hf.preview) pq.focus({ preventScroll: true });
+  }
+  function drawActs(cls) {
+    const v = view(), box = $('acts'), text = v.query.trim(), all = v.acts();
+    const rows = text ? flat(all).map((a) => ({ a, r: rank(text, a.title, `${a.words || ''} ${a.section || ''} ${a.note || ''}`) })).filter((x) => x.r).sort((x, y) => y.r.score - x.r.score) : all.map((a) => ({ a }));
+    if (!rows.length) rows.push({ a: { id: 'clear', title: 'Clear and Show All Actions', icon: 'left', shortcut: 'esc', wipe: true, run() {} }, none: true });
+    v.list = rows.map((x) => x.a); v.sel = Math.min(v.sel, rows.length - 1);
+    box.className = 'apl-acts ' + cls;
+    let html = rows[0].none ? `<div class="apl-none">No action matches <b>${esc(text.slice(0, 24))}</b></div>` : '', sec = null;
+    rows.forEach(({ a, r }, i) => {
+      if (!text && a.section !== sec) { html += (sec === null ? '' : '</div>') + `<div role="group" aria-label="${esc(a.section || 'Main')}">`; sec = a.section; }
+      const side = (a.note ? esc(a.note) : '') + (a.under && text ? esc(a.under) : '') + caps(a.shortcut) + (a.children ? icon('right') : '');
+      html += rowHtml('apl-a' + i, i === v.sel, a.icon, '', marked(a.title, r?.hits), '', side, a.title + (a.shortcut ? ', ' + say(a.shortcut) : '') + (a.children ? ', opens a sub-menu' : ''), a.bad ? 'is-bad' : '');
+    });
+    box.innerHTML = html + (sec === null ? '' : '</div>');
+    pick(v.sel);
+  }
+  function pick(i) {
+    const v = view(), rows = $('acts').querySelectorAll('.apl-row');
+    rows[v.sel]?.classList.remove('is-on'); rows[v.sel]?.setAttribute('aria-selected', 'false');
+    v.sel = i; rows[i].classList.add('is-on'); rows[i].setAttribute('aria-selected', 'true');
+    $('pq').setAttribute('aria-activedescendant', rows[i].id); reveal($('acts'), rows[i], i === 0);
+  }
+  function runPicked() {
+    const v = view(), a = v.list[v.sel]; if (!a) return;
+    if (a.wipe) return back();
+    if (a.children) { stack.push({ title: a.title.replace('\u2026', ''), acts: a.children, query: '', sel: 0 }); return drawPanel('is-fwd'); }
+    if (a.record) return openPanel(panelItem, null, true);
+    run(a, panelItem, true);
+  }
+
+  /* ---- the recorder ---- */
+  const TAKEN = { 'mod+k': 'opens Actions', 'mod+z': 'is Undo', 'mod+a': 'selects text', 'mod+c': 'copies text', 'mod+v': 'pastes text', 'mod+x': 'cuts text' };
+  function conflict(keys, it) {
+    const parts = keys.split('+'), key = parts.at(-1), m = parts.slice(0, -1);
+    if (!m.some((x) => x !== 'shift') && !/^f\d+$/.test(key)) return `Add ${mac ? 'Command, Option or Control' : 'Ctrl or Alt'} so it cannot go off while you type.`;
+    const other = items.find((o) => o !== it && o.hotkey === keys); if (other) return `${other.name} already uses this. Try another.`;
+    if (TAKEN[keys]) return `This ${TAKEN[keys]}. Try another.`;
+    if (/^mod\+(shift\+)?[tnwqrlhmdfps]$/.test(keys)) return 'Your browser keeps this one for itself. Try another.';
+    const a = items.flatMap((o) => flat(actions(o))).find((x) => x.shortcut === keys); if (a) return `This already runs ${a.title.replace('\u2026', '')}. Try another.`;
+    return '';
+  }
+  function drawRec(cls) {
+    const r = recorder, box = $('rec'), it = panelItem, live = r.held.length ? r.held.join('+') : r.keys, set = !r.held.length && r.keys && !r.bad;
+    if (!$('slot')) {
+      box.className = 'apl-rec ' + (cls || '');
+      box.innerHTML = '<div class="apl-slot" id="apl-slot" tabindex="0" role="textbox" aria-readonly="true" aria-describedby="apl-msg"></div><div class="apl-msg" id="apl-msg"></div><div class="apl-rbtn"><button type="button" id="apl-clear">Clear</button><button type="button" class="is-main" id="apl-save">Save</button></div>';
+      $('clear').onclick = clearKeys; $('save').onclick = saveKeys;
+      if (!hf.preview) $('slot').focus({ preventScroll: true });
+    }
+    $('slot').className = 'apl-slot' + (set ? ' is-set' : '') + (r.bad ? ' is-bad' : '');
+    $('slot').setAttribute('aria-label', r.keys && !r.bad ? `Hotkey, ${say(r.keys)}` : 'Hotkey, none. Press keys to assign');
+    $('slot').innerHTML = live ? caps(live).replace('is-alt', '') : 'Press keys to assign';
+    $('msg').className = 'apl-msg' + (r.bad ? ' is-bad' : '');
+    $('msg').textContent = r.bad || (r.held.length ? 'Now a letter or number' : r.keys ? r.keys === it.hotkey ? 'Current hotkey. Press new keys to replace it.' : 'Free to use. Works anywhere, even when Dockhand is closed.' : 'Works anywhere, even when Dockhand is closed.');
+    $('clear').setAttribute('aria-disabled', !r.keys && !it.hotkey);
+    $('save').setAttribute('aria-disabled', !r.keys || !!r.bad || r.keys === it.hotkey);
+  }
+  function clearKeys() { if (!recorder.keys && !panelItem.hotkey) return; const it = panelItem; if (it.hotkey) return run({ run: () => setHotkey(it, '') }, it); recorder.keys = recorder.bad = ''; drawRec(); $('slot').focus(); }
+  function saveKeys() { const r = recorder, it = panelItem; if (r.bad || !r.keys) { if (!r.keys) hf.announce('Press keys first'); return; } run({ run: () => setHotkey(it, r.keys) }, it); }
+  function recordKey(e) {
+    const onSlot = document.activeElement === $('slot') || !panel.contains(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); return back(); }
+    if (e.key === 'Tab') return trap(e);
+    if (!onSlot) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    const m = mods(e), k = keyName(e);
+    if (!m.length && k === 'enter') return saveKeys();
+    if (!m.length && (e.key === 'Backspace' || e.key === 'Delete')) return clearKeys();
+    if (!k || /^(Control|Alt|Shift|Meta)$/.test(e.key)) { recorder.held = m; if (m.length) { recorder.keys = recorder.bad = ''; } return drawRec(); }
+    recorder.keys = [...m, k].join('+'); recorder.held = []; recorder.bad = conflict(recorder.keys, panelItem); drawRec();
+    hf.announce(recorder.bad ? `${say(recorder.keys)}. ${recorder.bad}` : `${say(recorder.keys)}. Enter to save`);
+  }
+  function trap(e) {
+    const f = [...panel.querySelectorAll('button, input, [tabindex="0"]')], i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+
+  /* ---- keys ---- */
+  let countTimer;
+  const count = (n, w) => { clearTimeout(countTimer); countTimer = setTimeout(() => hf.announce(`${n} ${w}${n === 1 ? '' : 's'}`), 500); };
+  addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;       // the Enter that ends an IME word is not ours
+    if (recorder) return recordKey(e);
+    if (e.key === 'Alt') { e.preventDefault(); if (!e.repeat) setAlt(true); return; }
+    const keys = combo(e), loose = keys.replace(/^ctrl/, 'mod');
+    const owner = keys && items.find((i) => i.hotkey === keys);
+    if (owner) { e.preventDefault(); if (!e.repeat) { setAlt(false); run(actions(owner)[0], owner); } return; }
+    if (loose === 'mod+z' && undo) { e.preventDefault(); return takeBack(); }
+    const el = document.activeElement, onButton = el?.tagName === 'BUTTON';
+
+    if (!open) {
+      if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); show(e.key); }
+      else if (loose === 'mod+k') { e.preventDefault(); show(); }
+      else if (e.key === 'Enter' && !onButton) show();
+      return;
+    }
+    if (loose === 'mod+k') { e.preventDefault(); if (e.repeat) return; hit('.apl-more'); return panelItem ? closePanel() : openPanel(current()); }
+    if (e.key === 'Escape') { e.preventDefault(); if (panelItem) return back(); if (q.value) { q.value = ''; refresh(); q.focus(); } else hide(); return; }
+
+    // Shortcuts work from both layers.
+    const it = panelItem || current(), act = it && MODS.some((m) => loose.startsWith(m + '+')) && flat(actions(it)).find((a) => a.shortcut === loose);
+    if (act) { e.preventDefault(); if (e.repeat && act.id !== 'mup' && act.id !== 'mdn') return; return run(act, it); }
+
+    if (panelItem) {
+      const v = view(), pq = $('pq');
+      if (e.key === 'Tab') return trap(e);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return pick(step(v.sel, e.key === 'ArrowDown' ? 1 : -1, v.list.length, e.repeat)); }
+      if (e.key === 'Enter' && !onButton) { e.preventDefault(); if (!e.repeat) runPicked(); return; }
+      if (e.key === 'ArrowRight' && pq.selectionStart === pq.value.length && v.list[v.sel]?.children) { e.preventDefault(); return runPicked(); }
+      if ((e.key === 'ArrowLeft' || e.key === 'Backspace') && !v.query && stack.length > 1) { e.preventDefault(); return back(); }
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && el !== pq && !(onButton && e.key === ' ')) pq.focus();
+      return;
+    }
+    const jump = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (jump) { e.preventDefault(); return choose(step(sel, jump, shown.length, e.repeat), jump); }
+    if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); return choose(Math.max(0, Math.min(shown.length - 1, sel + (e.key === 'PageDown' ? 7 : -7))), 1); }
+    if (e.key === 'Enter' && !onButton) { e.preventDefault(); if (!e.repeat) { hit('.apl-go'); run(actions(current())[0], current()); } return; }
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && el !== q && !(onButton && e.key === ' ')) q.focus();
+  });
+  addEventListener('keyup', (e) => {
+    if (e.key === 'Alt') { e.preventDefault(); setAlt(false); }
+    if (recorder && recorder.held.length) { recorder.held = mods(e); drawRec(); }
+  });
+  addEventListener('blur', () => setAlt(false));
+  q.addEventListener('input', () => { refresh(); count(shown.length, 'result'); });
+
+  /* ---- pointer. Rows only follow a pointer that really moved, not a list that scrolled under it ---- */
+  let px = -1, py = -1;
+  const rowAt = (e, box) => { const r = e.target.closest?.('.apl-row'); return r && box.contains(r) ? +r.id.replace(/\D/g, '') : -1; };
+  win.addEventListener('pointermove', (e) => {
+    if (e.screenX === px && e.screenY === py) return;
+    const first = px < 0; px = e.screenX; py = e.screenY;
+    if (first && e.pointerType === 'mouse' && !e.movementX && !e.movementY) return;
+    if (panelItem) { const i = $('acts') ? rowAt(e, $('acts')) : -1; if (i >= 0 && i !== view().sel) pick(i); return; }
+    const i = rowAt(e, list); if (i >= 0 && i !== sel) choose(i, i - sel);
+  });
+  win.addEventListener('mousedown', (e) => { if (!e.target.closest('input, .apl-slot, button')) e.preventDefault(); }); // typing keeps its focus
+  win.addEventListener('click', (e) => {
+    if (panelItem) {
+      if (panel.contains(e.target)) { const i = $('acts') ? rowAt(e, $('acts')) : -1; if (i >= 0) { pick(i); runPicked(); } return; }
+      e.preventDefault(); return closePanel();
+    }
+    const i = rowAt(e, list); if (i >= 0) { choose(i); return run(actions(current())[0], current()); }
+    if (e.target.closest('#apl-go')) run(actions(current())[0], current());
+    else if (e.target.closest('#apl-more')) openPanel(current());
+  });
+  win.addEventListener('contextmenu', (e) => { const i = rowAt(e, list); if (i < 0) return; e.preventDefault(); if (panelItem) closePanel(); choose(i); openPanel(current()); });
+  $('pill').innerHTML = `${icon('find')}<span>Dockhand</span>${caps('mod+k')}`;
+  $('pill').setAttribute('aria-label', 'Open Dockhand');
+  $('pill').onclick = () => show();
+  $('more').innerHTML = `<span>Actions</span>${caps('mod+k')}`;
+
+  refresh();
+  if (!hf.preview) q.focus({ preventScroll: true });
+
+  /* ---- gallery card ---- */
+  if (hf.preview) (async () => {
+    const wait = async (ms) => { for (let t = 0; t < ms; t += 50) { do await new Promise((r) => setTimeout(r, 50)); while (hf.paused); } };
+    const type = async (el, text) => { for (const c of text) { el.value += c; el.dispatchEvent(new Event('input')); await wait(150); } };
+    q.value = 'lan'; refresh(); choose(1); openPanel(current());
+    if (hf.reducedMotion) return;
+    await wait(2200);
+    for (;;) {
+      await type($('pq'), 'cop'); await wait(900);
+      runPicked(); await wait(2600);
+      q.value = ''; refresh(); await wait(900);
+      await type(q, 'lan'); await wait(500);
+      choose(1, 1); await wait(700);
+      hit('.apl-more'); openPanel(current()); await wait(1500);
+    }
+  })();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

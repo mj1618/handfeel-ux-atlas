@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIP-Limit Kanban with Split Columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wk {
+    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; height: 100%; min-width: 900px; padding: 16px 20px 20px;
+    font-size: 13px; line-height: 1.35; user-select: none; -webkit-user-select: none; overflow: hidden;
+  }
+  .wk button { border: 0; background: none; padding: 0; text-align: inherit; cursor: pointer; }
+  .wk h1, .wk h2, .wk h3, .wk p, .wk ul { margin: 0; padding: 0; list-style: none; }
+
+  .wk-top { display: flex; align-items: center; gap: 20px; min-height: 40px; }
+  .wk-top h1 { font: 600 21px/1.15 var(--font-display); }
+  .wk-top p { color: var(--text-muted); }
+  .wk-top .wk-say { flex: 1; text-align: right; color: var(--text); font-size: 14px; text-wrap: balance; }
+  .wk-say.is-over::before {
+    content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%;
+    border: 2px solid var(--bad); color: var(--bad); font-size: 12px; font-weight: 700; line-height: 1;
+  }
+  .wk .wk-undo { height: 32px; padding: 0 14px; border-radius: calc(var(--radius) * .6); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-weight: 550; }
+  .wk .wk-undo:hover { background: var(--surface-2); }
+  .wk .wk-undo[aria-disabled="true"] { background: none; color: var(--text-muted); cursor: default; }
+
+  .wk-board { display: grid; grid-template-columns: 1fr 2fr 2fr 2fr 1fr; gap: 14px; min-height: 0; }
+  .wk-stage { position: relative; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
+  .wk-stage:hover { z-index: 1; }
+  .wk-stage:focus-within { z-index: 2; }
+
+  /* ---- the plate that carries the count ---- */
+  .wk-head { position: relative; padding: 0 2px 10px; }
+  .wk-name { display: flex; align-items: center; height: 30px; }
+  .wk-name h2 { font-size: 15px; font-weight: 650; white-space: nowrap; }
+  .wk-info { width: 24px; height: 24px; margin: 0 auto 0 2px; border-radius: 50%; color: var(--text-muted); }
+  .wk-info svg { display: block; margin: auto; }
+  .wk-info:hover { color: var(--text); background: var(--surface-2); }
+  .wk .wk-count {
+    height: 28px; padding: 0 7px; margin-right: -3px; border-radius: 7px; font-size: 19px; font-weight: 650; line-height: 28px;
+    font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap;
+  }
+  .wk-count span { color: var(--text-muted); font-weight: 500; }
+  .wk-count:hover, .wk-count[aria-expanded="true"] { background: var(--surface-2); }
+  .wk-count:hover span { text-decoration: underline dotted; text-underline-offset: 4px; }
+  .is-full .wk-count, .is-full .wk-state { color: var(--warn); }
+  .is-over .wk-count, .is-over .wk-count span, .is-over .wk-state { color: var(--bad); }
+  .is-maybe .wk-count { font-style: italic; }
+
+  .wk-load { display: flex; align-items: center; height: 16px; gap: 4px; }
+  .wk-state { flex: none; margin-left: auto; padding-left: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--text-muted); }
+  .wk-nolimit .wk-state { font-weight: 400; margin-left: 0; padding: 0; }
+  .wk-frame { display: flex; gap: 2px; padding: 2px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--text-muted); min-width: 0; }
+  .wk-extra { display: flex; gap: 2px; min-width: 0; }
+  .wk-seg { position: relative; width: 26px; height: 8px; border-radius: 2px; overflow: hidden; flex: 0 1 auto; min-width: 3px; }
+  .wk-seg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease-out); background: var(--wk-tone, var(--text)); }
+  .wk-seg.is-doing::before, .wk-seg.is-done::before { transform: none; }
+  .wk-seg.is-done::before { background: repeating-linear-gradient(115deg, var(--wk-tone, var(--text)) 0 2px, transparent 2px 5px); }
+  .wk-seg.is-air { box-shadow: inset 0 0 0 2px var(--wk-tone, var(--text)); }
+  .is-full { --wk-tone: var(--warn); }
+  .is-over { --wk-tone: var(--bad); }
+  .wk-extra .wk-seg { height: 14px; animation: wk-pop var(--dur-2) var(--ease-out); }
+  @keyframes wk-pop { from { transform: translateX(-8px) scaleY(.5); } }
+
+  /* ---- small panels under the plate ---- */
+  .wk-tip, .wk-edit {
+    position: absolute; z-index: 20; top: 53px; left: 0; width: 236px; padding: 11px 13px; border-radius: calc(var(--radius) * .7);
+    background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); line-height: 1.45;
+  }
+  .wk-tip { visibility: hidden; opacity: 0; transition: opacity var(--dur-1), visibility 0s var(--dur-1); pointer-events: none; }
+  .wk-tip b { display: block; margin-bottom: 3px; }
+  .wk-tip.is-right, .wk-edit { left: auto; right: 0; }
+  .wk-info:hover + .wk-tip, .wk-info:focus-visible + .wk-tip, .wk-info[aria-expanded="true"] + .wk-tip,
+  .wk-count[aria-expanded="false"]:hover + .wk-tip, .wk-count[aria-expanded="false"]:focus-visible + .wk-tip {
+    visibility: visible; opacity: 1; transition: opacity var(--dur-1) .15s, visibility 0s .15s;
+  }
+  .is-dragging .wk-tip, .wk-head[data-hush] .wk-tip { display: none; }
+  .wk-stage:first-child .wk-tip, .wk-stage:first-child .wk-edit { left: 0; right: auto; }
+  .wk-stage:last-child .wk-tip { left: auto; right: 0; }
+  .wk-edit { width: 212px; }
+  .wk-edit[hidden] { display: none; }
+  .wk-step { display: grid; grid-template-columns: 32px 32px 32px 1fr; align-items: center; margin-top: 8px; }
+  .wk-step output { text-align: center; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .wk .wk-step button { height: 32px; border-radius: 7px; background: var(--surface-2); text-align: center; font-size: 13px; font-weight: 600; }
+  .wk .wk-step button:first-child, .wk .wk-step button:nth-child(3) { font-size: 18px; line-height: 1; }
+  .wk .wk-step button:last-child { margin-left: 12px; }
+  .wk .wk-step button:hover { box-shadow: inset 0 0 0 1px var(--text-muted); }
+  .wk .wk-step button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .wk .wk-step button:active { transform: scale(.95); }
+
+  /* ---- lanes ---- */
+  .wk-lanes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 0; border-radius: var(--radius); background: var(--surface-2); overflow: hidden; }
+  .wk-lane { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; position: relative; transition: background var(--dur-1); }
+  .wk-lane + .wk-lane { border-left: 1px dashed color-mix(in srgb, var(--text-muted) 55%, transparent); }
+  .wk-lane h3 { padding: 8px 10px 2px; font-size: 12px; font-weight: 550; color: var(--text); }
+  .wk-lane.is-target { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+  .wk-list { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px !important; min-height: 0; overflow: hidden auto; scrollbar-width: thin; }
+  .wk-list:empty::before { content: attr(data-empty); padding: 10px 5px; font-size: 12px; color: var(--text); opacity: .82; }
+
+  /* ---- cards ---- */
+  .wk-card { position: relative; flex: none; list-style: none; border-radius: calc(var(--radius) * .65); background: color-mix(in srgb, var(--warn) var(--wk-age, 0%), var(--surface)); box-shadow: 0 0 0 1px var(--border); }
+  .wk .wk-face { display: grid; grid-template: 1fr auto / minmax(0, 1fr); gap: 7px; width: 100%; min-height: 74px; padding: 9px 9px 8px; border-radius: inherit; cursor: grab; touch-action: pan-y; }
+  .wk-face:focus-visible { outline-offset: 0; }
+  .wk-title { font-size: 13.5px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  .wk-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+  .wk-who { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--wk-hue) 15%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--wk-hue) 60%, var(--surface)); color: var(--text); font-size: 11px; font-weight: 650; letter-spacing: -.02em; }
+  .wk-days { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .is-old .wk-meta { color: var(--text); } .is-old .wk-days { font-weight: 700; }
+  .wk .wk-next { position: absolute; right: 4px; bottom: 5px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; transform: translateX(-5px); transition: opacity var(--dur-1), transform var(--dur-1) var(--ease-out); }
+  .wk-next svg { display: block; margin: auto; }
+  .wk-board:not(.is-dragging) .wk-card:hover .wk-next { opacity: 1; transform: none; }
+  .wk .wk-next:active { transform: translateX(3px); }
+  @media (hover: hover) { .wk-board:not(.is-dragging) .wk-card:hover { box-shadow: 0 0 0 1px var(--text-muted); } }
+  @media (hover: none) { .wk .wk-next { opacity: 1; transform: none; width: 32px; height: 32px; } .wk-meta span:nth-child(2) { display: none; } .wk-card .wk-days { margin: 0; } }
+
+  .wk-card.is-slot { background: transparent; box-shadow: none; outline: 2px dashed var(--accent); outline-offset: -2px; }
+  .wk-card.is-slot > * { opacity: 0 !important; }
+  .wk-card.is-landing { outline-color: transparent; }
+  .wk-air { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+  .wk-air .wk-card { position: absolute; left: 0; top: 0; will-change: transform; }
+  .wk-air .wk-card.is-held { box-shadow: 0 0 0 1px var(--text-muted), 0 3px 6px rgb(0 0 0 / .18), 0 18px 34px rgb(0 0 0 / .26); }
+  .wk-air .wk-card.is-key { box-shadow: 0 0 0 3px var(--accent), 0 14px 28px rgb(0 0 0 / .26); }
+  .wk-air .wk-next { display: none; }
+  .is-dragging, .is-dragging * { cursor: grabbing !important; }
+  .wk-ghost { position: absolute; left: 0; top: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .wk *, .wk *::before { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="wk" id="wk">
+  <header class="wk-top">
+    <div><h1>The Winter Orchard</h1><p>Marlow Playhouse prop shop. Opens in 14 days</p></div>
+    <p class="wk-say" id="wk-say"></p>
+    <button type="button" class="wk-undo" id="wk-undo" aria-disabled="true">Undo</button>
+  </header>
+  <div class="wk-board" id="wk-board"></div>
+  <div class="wk-air" id="wk-air" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('wk-' + id);
+  const board = $('board'), air = $('air');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- the workshop ---- */
+  const STAGES = [
+    { id: 'queue', name: 'Queue', done: 'Drawing approved by the designer, materials on the shelf.', lanes: ['queue'] },
+    { id: 'build', name: 'Build', done: 'Holds together, safe to handle, sanded. No bare staples.', lanes: ['build', 'build-done'] },
+    { id: 'paint', name: 'Paint', done: 'Top coat dry, reads from row M, nothing rubs off on costumes.', lanes: ['paint', 'paint-done'] },
+    { id: 'rig', name: 'Rig and test', done: 'Worked ten times in a row, with the actor who uses it.', lanes: ['rig', 'rig-done'] },
+    { id: 'stage', name: 'On stage', done: 'Signed in on the prop table and marked on the running list.', lanes: ['stage'] },
+  ];
+  const LANES = STAGES.flatMap((s) => s.lanes.map((id, i) => ({ id, stage: s, name: s.lanes.length > 1 ? (i ? 'Done' : 'Doing') : '' })));
+  const laneOf = Object.fromEntries(LANES.map((l) => [l.id, l]));
+  const EMPTY = { queue: 'Queue is clear', stage: 'Nothing yet', done: 'Nothing waiting', doing: 'Free hands here' };
+  const MAKERS = { RM: ['Rosa Mirren', 1], JT: ['Jory Teale', 2], AO: ['Abi Oduya', 3], SK: ['Sten Kolb', 5], EL: ['Edie Lunt', 6] };
+  const CARDS = {
+    letter: ['Letter with wax seal', 'EL', 1, 2], chair3: ['Breakaway chair 3', 'JT', 2, 1], ladder: ['Collapsing ladder', 'SK', 2, 3],
+    snow: ['Paper snow, 6 bags', 'EL', 3, 4], phone: ['Ringing telephone', 'AO', 1, 1],
+    owl: ['Clockwork owl', 'RM', 2, 4], chair2: ['Breakaway chair 2', 'JT', 2, 2],
+    gate: ['Orchard gate', 'SK', 1, 7], lantern: ['Lantern set', 'AO', 3, 5],
+    drum: ['Snow drum', 'EL', 3, 6], chair1: ['Breakaway chair 1', 'AO', 2, 3],
+    moon: ['Moon on a wire', 'SK', 3, 2],
+    tea: ['Tea service', 'RM', 1, 3], heron: ['Stuffed heron', 'EL', 1, 1], mirror: ['Cracked mirror', 'JT', 2, 0],
+  };
+  let state = {
+    lanes: {
+      queue: ['letter', 'chair3', 'ladder', 'snow', 'phone'], build: ['owl', 'chair2'], 'build-done': ['gate', 'lantern'],
+      paint: ['drum', 'chair1'], 'paint-done': [], rig: ['moon'], 'rig-done': [], stage: ['tea', 'heron', 'mirror'],
+    },
+    limits: { queue: 0, build: 4, paint: 2, rig: 2, stage: 0 }, // 0 is no limit
+    days: Object.fromEntries(Object.entries(CARDS).map(([id, c]) => [id, c[3]])),
+  };
+  const copy = (s) => ({ lanes: Object.fromEntries(Object.entries(s.lanes).map(([k, v]) => [k, [...v]])), limits: { ...s.limits }, days: { ...s.days } });
+  const START = copy(state);
+  const past = [];
+
+  const where = (lanes, id) => { for (const l of LANES) { const i = lanes[l.id].indexOf(id); if (i >= 0) return { lane: l.id, i }; } };
+  const load = (lanes, s) => s.lanes.reduce((n, l) => n + lanes[l].length, 0);
+  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+  const cards = (n) => `${words[n] || n} finished card${n === 1 ? '' : 's'}`;
+
+  /* ---- build the DOM once; after that only move things ---- */
+  const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3 11.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  board.innerHTML = STAGES.map((s) => `
+    <section class="wk-stage" data-stage="${s.id}" aria-label="${s.name}">
+      <div class="wk-head">
+        <div class="wk-name">
+          <h2>${s.name}</h2>
+          <button type="button" class="wk-info" aria-expanded="false" aria-label="What done means in ${s.name}" aria-describedby="wk-dod-${s.id}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.3v3.7M8 4.8v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="wk-tip" role="tooltip" id="wk-dod-${s.id}"><b>Done means</b>${s.done}</div>
+          <button type="button" class="wk-count" aria-expanded="false" aria-describedby="wk-why-${s.id}"></button>
+          <div class="wk-tip is-right" role="tooltip" id="wk-why-${s.id}">${s.lanes.length > 1 ? '<b>Doing and Done both count</b>A finished card keeps its slot until the next stage pulls it.' : '<b>No split here</b>Every card in this stage counts.'} Click to change the limit.</div>
+        </div>
+        <div class="wk-load" aria-hidden="true"></div>
+        <div class="wk-edit" role="group" aria-label="Limit for ${s.name}" hidden>
+          Most cards at once in ${s.name}
+          <div class="wk-step"><button type="button" data-by="-1" aria-label="Lower limit">−</button><output></output><button type="button" data-by="1" aria-label="Raise limit">+</button><button type="button" data-by="none">No limit</button></div>
+        </div>
+      </div>
+      <div class="wk-lanes">${s.lanes.map((l) => `
+        <div class="wk-lane" data-lane="${l}">${s.lanes.length > 1 ? `<h3 aria-hidden="true">${laneOf[l].name}</h3>` : '<h3 aria-hidden="true">' + (s.id === 'queue' ? 'Ready to start' : 'Handed over') + '</h3>'}<ul class="wk-list" aria-label="${s.name}${laneOf[l].name && ', ' + laneOf[l].name}" data-empty="${EMPTY[l] || (l.endsWith('-done') ? EMPTY.done : EMPTY.doing)}"></ul></div>`).join('')}
+      </div>
+    </section>`).join('');
+
+  const lists = Object.fromEntries(LANES.map((l) => [l.id, board.querySelector(`[data-lane="${l.id}"] ul`)]));
+  const heads = Object.fromEntries(STAGES.map((s) => [s.id, board.querySelector(`[data-stage="${s.id}"] .wk-head`)]));
+  const els = Object.fromEntries(Object.entries(CARDS).map(([id, [title, who, act]]) => {
+    const li = document.createElement('li');
+    li.className = 'wk-card'; li.dataset.card = id;
+    li.style.setProperty('--wk-hue', `var(--c${MAKERS[who][1]})`);
+    li.innerHTML = `<button type="button" class="wk-face" tabindex="-1" aria-roledescription="card"><span class="wk-title">${title}</span><span class="wk-meta"><span class="wk-who">${who}</span><span>Act ${act}</span><span class="wk-days"></span></span></button><button type="button" class="wk-next" tabindex="-1">${arrow}</button>`;
+    return [id, li];
+  }));
+
+  /* ---- drawing ---- */
+  function drawHeads(lanes = state.lanes, airborne = held?.id) {
+    const home = airborne && where(held ? held.base.lanes : state.lanes, airborne);
+    for (const s of STAGES) {
+      const head = heads[s.id], limit = state.limits[s.id], n = load(lanes, s), over = limit ? Math.max(0, n - limit) : 0;
+      const incoming = airborne && s.lanes.some((l) => lanes[l].includes(airborne));
+      const maybe = !!airborne && (incoming !== s.lanes.includes(home.lane));
+      const box = head.parentElement;
+      box.classList.toggle('is-full', !!limit && n === limit);
+      box.classList.toggle('is-over', over > 0);
+      box.classList.toggle('is-maybe', maybe);
+      box.classList.toggle('wk-nolimit', !limit);
+      const count = head.querySelector('.wk-count');
+      count.innerHTML = limit ? `${n}<span>/${limit}</span>` : `${n}`;
+      const mood = over ? `over by ${over}` : limit && n === limit ? 'full' : '';
+      count.setAttribute('aria-label', `${s.name}: ${n} card${n === 1 ? '' : 's'}, ${limit ? `limit ${limit}${mood && ', ' + mood}` : 'no limit'}. Change limit`);
+      // One segment per slot: solid is being worked on, striped is finished and waiting, outlined is still in the air.
+      const kinds = s.lanes.flatMap((l, i) => lanes[l].filter((c) => c !== airborne).map(() => (i ? 'is-done' : 'is-doing')));
+      if (incoming) kinds.push(maybe ? 'is-air' : held && lanes[s.lanes[1]]?.includes(airborne) ? 'is-done' : 'is-doing');
+      const bar = head.querySelector('.wk-load');
+      const want = limit ? [limit, over] : [0, 0];
+      if (bar.dataset.shape !== want.join()) {
+        bar.dataset.shape = want.join();
+        bar.innerHTML = limit ? `<div class="wk-frame">${'<i class="wk-seg"></i>'.repeat(limit)}</div>${over ? `<div class="wk-extra">${'<i class="wk-seg"></i>'.repeat(over)}</div>` : ''}<span class="wk-state"></span>` : '<span class="wk-state"></span>';
+      }
+      bar.querySelectorAll('.wk-seg').forEach((seg, i) => { seg.className = `wk-seg ${kinds[i] || ''}`; });
+      bar.querySelector('.wk-state').textContent = limit ? mood : 'no limit';
+      const edit = head.querySelector('.wk-edit');
+      edit.querySelector('output').textContent = limit || '\u2013';
+      edit.querySelector('[data-by=none]').setAttribute('aria-pressed', !limit);
+    }
+    const target = held && where(lanes, held.id).lane;
+    for (const l of LANES) lists[l.id].parentElement.classList.toggle('is-target', l.id === target);
+  }
+
+  function drawCard(id) {
+    const d = state.days[id], [title, who, act] = CARDS[id], lane = where(state.lanes, id).lane;
+    for (const el of [els[id], held?.id === id && held.clone, flights.get(id)?.clone]) {
+      if (!el) continue;
+      el.style.setProperty('--wk-age', d >= 5 ? Math.min(20, 8 + (d - 5) * 4) + '%' : '0%');
+      el.classList.toggle('is-old', d >= 5);
+      el.querySelector('.wk-days').textContent = d ? `${d} day${d === 1 ? '' : 's'}` : 'today';
+    }
+    els[id].firstChild.setAttribute('aria-label', `${title}. ${MAKERS[who][0]}, act ${act}. ${d ? `${d} day${d === 1 ? '' : 's'} in this stage` : 'Arrived today'}`);
+    const next = LANES[LANES.indexOf(laneOf[lane]) + 1], btn = els[id].lastChild;
+    btn.hidden = !next;
+    if (next) { const t = `Move to ${next.stage.name}${next.name && ', ' + next.name}`; btn.setAttribute('aria-label', `${title}: ${t}`); btn.title = t; }
+  }
+
+  // Put every card element where `state.lanes` says. Neighbours slide, cards that change lane fly over the top.
+  let moving = false;
+  function place() {
+    const calm = hf.reducedMotion, focus = document.activeElement?.closest?.('.wk-card');
+    const before = {};
+    for (const id in els) if (els[id].isConnected) before[id] = { r: els[id].getBoundingClientRect(), list: els[id].parentElement };
+    for (const id in els) els[id].slide?.cancel();
+    moving = true;
+    for (const l of LANES) state.lanes[l.id].forEach((id, i) => { const ul = lists[l.id]; if (ul.children[i] !== els[id]) ul.insertBefore(els[id], ul.children[i] || null); });
+    if (focus && document.activeElement !== focus.firstChild && !hf.preview) focus.firstChild.focus({ preventScroll: true });
+    moving = false;
+    for (const id in els) {
+      const b = before[id];
+      if (!b || calm || held?.id === id || flights.has(id)) continue;
+      if (b.list !== els[id].parentElement) { fly(id, b.r); continue; }
+      const r = els[id].getBoundingClientRect(), dy = b.r.top - r.top;
+      if (Math.abs(dy) > .5) els[id].slide = els[id].animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    if (!els[rover].isConnected) rover = Object.keys(els)[0];
+  }
+
+  function say(text, over = false) { $('say').textContent = text; $('say').classList.toggle('is-over', over); }
+
+  /* ---- cards in the air: one loop for the held card and for those flying home ---- */
+  const flights = new Map(); // id -> { clone, x, y, vx, vy, tilt, vt, lift }
+  let held = null, raf = 0, before = 0;
+  const cloneOf = (id, r) => { const c = els[id].cloneNode(true); c.classList.remove('is-slot', 'is-landing'); c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; air.append(c); return c; };
+  const body = (clone, x, y) => ({ clone, x, y, vx: 0, vy: 0, tilt: 0, vt: 0, lift: 0, vl: 0 });
+  const paint = (b) => { b.clone.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.tilt}deg) scale(${1 + b.lift * .035})`; };
+
+  function fly(id, r, from) {
+    const b = from || body(cloneOf(id, r), r.left, r.top);
+    b.clone.classList.remove('is-held', 'is-key');
+    if (hf.reducedMotion) { b.clone.remove(); els[id].classList.remove('is-slot', 'is-landing'); return; }
+    els[id].classList.add('is-slot', 'is-landing');
+    flights.set(id, b);
+    paint(b); wake();
+  }
+  function land(id) { flights.get(id).clone.remove(); flights.delete(id); els[id].classList.remove('is-slot', 'is-landing'); }
+
+  const spring = (b, p, v, to, k, damp, dt) => { b[v] += (k * (to - b[p]) - damp * 2 * Math.sqrt(k) * b[v]) * dt; b[p] += b[v] * dt; };
+  function frame(now) {
+    const dt = Math.min(.032, (now - before) / 1000 || .016), h = dt / 4;
+    before = now;
+    if (held) {
+      const calm = hf.reducedMotion;
+      if (held.mode === 'key') {
+        const r = els[held.id].getBoundingClientRect();
+        if (calm) { held.x = r.left; held.y = r.top - 5; } else for (let i = 0; i < 4; i++) { spring(held, 'x', 'vx', r.left, 560, .82, h); spring(held, 'y', 'vy', r.top - 6, 560, .82, h); }
+        if (!calm) for (let i = 0; i < 4; i++) spring(held, 'tilt', 'vt', clamp(held.vx / 260, -3, 3), 300, .6, h);
+      } else {
+        held.speed *= Math.exp(-dt * 9); // a card held still hangs straight again
+        if (!calm) for (let i = 0; i < 4; i++) spring(held, 'tilt', 'vt', clamp(held.speed / 230, -3, 3), 260, .5, h);
+        autoscroll(dt);
+      }
+      if (!calm) for (let i = 0; i < 4; i++) spring(held, 'lift', 'vl', 1, 500, .6, h);
+      paint(held);
+    }
+    for (const [id, b] of flights) {
+      const r = els[id].getBoundingClientRect();
+      for (let i = 0; i < 4; i++) { spring(b, 'x', 'vx', r.left, 420, .84, h); spring(b, 'y', 'vy', r.top, 420, .84, h); spring(b, 'tilt', 'vt', 0, 420, .6, h); spring(b, 'lift', 'vl', 0, 420, .8, h); }
+      paint(b);
+      if (Math.hypot(b.x - r.left, b.y - r.top) < .6 && Math.hypot(b.vx, b.vy) < 14) land(id);
+    }
+    raf = held || flights.size ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  /* ---- lift, travel, drop ---- */
+  function lift(id, mode, px = 0, py = 0) {
+    if (held) drop(false);
+    closeEdit();
+    preview(null);
+    const r = els[id].getBoundingClientRect(), old = flights.get(id);
+    let b;
+    if (old) { flights.delete(id); b = old; } else b = body(cloneOf(id, r), r.left, r.top); // caught in flight: carry on from there
+    els[id].classList.remove('is-landing');
+    els[id].classList.add('is-slot');
+    b.clone.classList.add(mode === 'key' ? 'is-key' : 'is-held');
+    held = Object.assign(b, { id, mode, base: copy(state), w: r.width, h: r.height, gx: px - b.x, gy: py - b.y, px, py, speed: 0, at: performance.now() });
+    held.clone.style.transformOrigin = mode === 'key' ? '50% 50%' : `${held.gx}px ${held.gy}px`; // swings from the finger
+    if (mode !== 'key') board.classList.add('is-dragging');
+    drawHeads(); wake();
+  }
+
+  function put(lane, i) { // move the slot, not the card
+    const now = where(state.lanes, held.id);
+    if (now.lane === lane && now.i === i) return false;
+    state.lanes[now.lane].splice(now.i, 1);
+    state.lanes[lane].splice(i, 0, held.id);
+    place(); drawHeads();
+    return true;
+  }
+  const goHome = () => { const h = where(held.base.lanes, held.id); put(h.lane, h.i); };
+
+  function travel(px, py) {
+    const now = performance.now(), dt = Math.max(4, now - held.at);
+    held.speed += ((px - held.px) / dt * 1000 - held.speed) * Math.min(1, dt / 50);
+    held.at = now; held.px = px; held.py = py;
+    held.x = px - held.gx; held.y = py - held.gy;
+    aim(); paint(held);
+  }
+  // The lane is under the middle of the card. The gap is found by comparing the card with where its neighbours would
+  // rest without it, so moving the gap can never change the answer and make it flicker.
+  function aim() {
+    const area = board.getBoundingClientRect(), cx = held.x + held.w / 2, cy = held.y + held.h / 2;
+    if (cx < area.left || cx > area.right || cy < area.top - 10 || cy > area.bottom + 10) return goHome();
+    let lane, best = Infinity;
+    for (const l of LANES) { const r = lists[l.id].getBoundingClientRect(), d = Math.max(r.left - cx, cx - r.right, 0); if (d < best) { best = d; lane = l.id; } }
+    const ul = lists[lane];
+    let top = ul.getBoundingClientRect().top - ul.scrollTop + 6, i = 0;
+    for (const id of state.lanes[lane]) {
+      if (id === held.id) continue;
+      const h = els[id].offsetHeight;
+      if (top + h / 2 < held.y) i++;
+      top += h + 6;
+    }
+    put(lane, i);
+  }
+  function autoscroll(dt) {
+    const ul = lists[where(state.lanes, held.id).lane], r = ul.getBoundingClientRect(), edge = 44;
+    const pull = held.py < r.top + edge ? (held.py - r.top - edge) / edge : held.py > r.bottom - edge ? (held.py - r.bottom + edge) / edge : 0;
+    if (!pull || ul.scrollHeight <= ul.clientHeight) return;
+    const was = ul.scrollTop;
+    ul.scrollTop += clamp(pull, -1, 1) * 620 * dt;
+    if (ul.scrollTop !== was) aim();
+  }
+
+  function drop(keep) {
+    if (!held) return;
+    const b = held, { id, base } = b;
+    if (!keep) goHome();
+    held = null;
+    board.classList.remove('is-dragging');
+    fly(id, null, b);
+    if (keep) settle(base, id); else { state = base; place(); drawHeads(); }
+    if (b.mode !== 'key' && !hf.preview) { rove(id); els[id].firstChild.focus({ preventScroll: true }); }
+    return keep;
+  }
+
+  // Everything that follows a finished move, however it was made.
+  function settle(base, id) {
+    const a = where(base.lanes, id), b = where(state.lanes, id);
+    if (a.lane === b.lane && a.i === b.i) { drawHeads(); hf.announce(`${CARDS[id][0]} put back.`); return; }
+    past.push(base); if (past.length > 60) past.shift();
+    const from = laneOf[a.lane].stage, to = laneOf[b.lane].stage, title = CARDS[id][0];
+    if (from !== to) state.days[id] = 0;
+    drawCard(id); drawHeads(); drawUndo();
+    const limit = state.limits[to.id], n = load(state.lanes, to), over = limit ? n - limit : -1;
+    const next = STAGES[STAGES.indexOf(to) + 1], prev = STAGES[STAGES.indexOf(to) - 1];
+    const ready = to.lanes[1] ? state.lanes[to.lanes[1]].length : 0, waiting = prev?.lanes[1] ? state.lanes[prev.lanes[1]].length : 0;
+    const was = state.limits[from.id] && load(base.lanes, from) - state.limits[from.id], still = state.limits[from.id] && load(state.lanes, from) - state.limits[from.id];
+    let text = '';
+    if (from !== to && over > 0) {
+      nudge(to.id);
+      text = `${to.name} is over by ${over}. ` + (ready && next ? `${cards(ready)} there could move on to ${next.name}.` : waiting ? `${cards(waiting)} ${waiting === 1 ? 'is' : 'are'} waiting in ${prev.name}.` : 'Finish something there before pulling more.');
+    } else if (from !== to && was > 0 && still <= 0) text = `${from.name} is back within its limit.`;
+    else if (from === to && a.lane !== b.lane && next && laneOf[b.lane].name === 'Done') text = `${title} is ready for ${next.name}. It keeps its ${to.name} slot until ${next.name} pulls it.`;
+    else if (from !== to && to.id === 'stage') text = `${title} is on stage.`;
+    say(text, over > 0 && from !== to);
+    hf.announce(`${title} dropped in ${spot(id)}. ${text || tally(to)}`);
+  }
+  function nudge(stage) { // the plate dips under the weight, once
+    if (hf.reducedMotion) return;
+    heads[stage].animate([{ transform: 'none' }, { transform: 'translateY(6px)', offset: .28, easing: 'ease-out' }, { transform: 'translateY(-2px)', offset: .62 }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.3,.7,.3,1)' });
+  }
+  const spot = (id) => { const w = where(state.lanes, id), l = laneOf[w.lane]; return `${l.stage.name}${l.name && ', ' + l.name}, position ${w.i + 1} of ${state.lanes[w.lane].length}`; };
+  const tally = (s, would) => { const limit = state.limits[s.id], n = load(state.lanes, s); return `${s.name} ${would ? 'would be' : 'is'} ${limit ? `${n} of ${limit}${n > limit ? `, over by ${n - limit}` : ''}` : `${n}, no limit`}.`; };
+
+  // One click on the arrow: hand the card to the next lane. Resting on it shows what the counts would become.
+  const nextLane = (id) => LANES[LANES.indexOf(laneOf[where(state.lanes, id).lane]) + 1]?.id;
+  function preview(id) {
+    if (held) return;
+    if (!id) return drawHeads();
+    const lanes = copy(state).lanes, w = where(lanes, id), to = nextLane(id);
+    if (!to) return;
+    lanes[w.lane].splice(w.i, 1); lanes[to].push(id);
+    drawHeads(lanes, id);
+  }
+  function handOn(id) {
+    const base = copy(state), w = where(state.lanes, id), to = nextLane(id);
+    if (!to || held) return;
+    state.lanes[w.lane].splice(w.i, 1); state.lanes[to].push(id);
+    place(); settle(base, id);
+    lists[to].scrollTop = lists[to].scrollHeight;
+  }
+
+  function drawUndo() { $('undo').setAttribute('aria-disabled', !past.length); }
+  function undo() {
+    if (held) return drop(false);
+    if (!past.length) return;
+    state = past.pop();
+    place(); for (const id in els) drawCard(id);
+    drawHeads(); drawUndo(); say('');
+    hf.announce('Undone.');
+  }
+  $('undo').addEventListener('click', undo);
+
+  /* ---- pointer: 4 px to start with a mouse, a short hold with a finger so lanes still scroll ---- */
+  let press = null;
+  const letGo = () => { clearTimeout(press?.timer); press = null; };
+  board.addEventListener('pointerdown', (e) => {
+    const face = e.target.closest('.wk-face');
+    if (!face || e.button || press || held?.mode === 'mouse') return;
+    if (held) drop(false);
+    const id = face.parentElement.dataset.card;
+    press = { id, pid: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
+    if (press.touch) press.timer = setTimeout(() => { if (press) { grab(press.x, press.y); navigator.vibrate?.(8); } }, 180);
+  });
+  function grab(x, y) {
+    press.on = true;
+    try { board.setPointerCapture(press.pid); } catch { /* the pointer has already gone */ }
+    lift(press.id, 'mouse', press.x, press.y);
+    travel(x, y);
+  }
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== press?.pid) return;
+    if (press.on) return held ? travel(e.clientX, e.clientY) : undefined;
+    const far = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+    if (press.touch) { if (far > 9) letGo(); } else if (far >= 4) grab(e.clientX, e.clientY);
+  });
+  addEventListener('pointerup', (e) => { if (e.pointerId !== press?.pid) return; const on = press.on; letGo(); if (on && held) drop(true); });
+  addEventListener('pointercancel', (e) => { if (e.pointerId !== press?.pid) return; const on = press.on; letGo(); if (on && held) drop(false); });
+  addEventListener('blur', () => { if (held && !hf.preview) { letGo(); drop(false); } });
+  board.addEventListener('touchmove', (e) => { if (held) e.preventDefault(); }, { passive: false });
+  board.addEventListener('contextmenu', (e) => { if (press) e.preventDefault(); });
+  board.addEventListener('dragstart', (e) => e.preventDefault());
+
+  board.addEventListener('pointerover', (e) => { const n = e.target.closest('.wk-next'); if (n && e.pointerType === 'mouse' && !press) preview(n.parentElement.dataset.card); });
+  board.addEventListener('pointerout', (e) => { if (e.target.closest('.wk-next') && !held && !press) preview(null); });
+  board.addEventListener('click', (e) => { const n = e.target.closest('.wk-next'); if (n) handOn(n.parentElement.dataset.card); });
+
+  /* ---- keyboard ---- */
+  let rover = 'owl';
+  function rove(id) { els[rover].firstChild.tabIndex = -1; rover = id; els[id].firstChild.tabIndex = 0; }
+  board.addEventListener('focusin', (e) => { const c = e.target.closest('.wk-face'); if (c) rove(c.parentElement.dataset.card); });
+  board.addEventListener('focusout', () => { if (held?.mode === 'key' && !moving) drop(false); });
+  function step(id, key) { // walk the focus, skipping empty lanes
+    const w = where(state.lanes, id), row = state.lanes[w.lane];
+    if (key === 'ArrowUp') return row[w.i - 1];
+    if (key === 'ArrowDown') return row[w.i + 1];
+    if (key === 'Home') return row[0];
+    if (key === 'End') return row[row.length - 1];
+    const d = key === 'ArrowLeft' ? -1 : 1;
+    for (let k = LANES.indexOf(laneOf[w.lane]) + d; LANES[k]; k += d) { const r = state.lanes[LANES[k].id]; if (r.length) return r[Math.min(w.i, r.length - 1)]; }
+  }
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z') { e.preventDefault(); letGo(); undo(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const arrows = /^Arrow/.test(e.key), pick = e.key === ' ' || e.key === 'Enter';
+    if (held) {
+      if (e.key === 'Escape') { e.preventDefault(); const id = held.id; letGo(); drop(false); say(''); hf.announce(`Cancelled. ${CARDS[id][0]} is back in ${spot(id)}.`); return; }
+      if (held.mode !== 'key') return;
+      if (e.key === 'Tab') return; // focus leaves, and the card goes home
+      e.preventDefault();
+      if (pick) { if (!e.repeat) drop(true); return; }
+      if (!arrows) return;
+      const w = where(state.lanes, held.id), k = LANES.indexOf(laneOf[w.lane]);
+      let moved = false;
+      if (e.key === 'ArrowUp' && w.i) moved = put(w.lane, w.i - 1);
+      if (e.key === 'ArrowDown' && w.i < state.lanes[w.lane].length - 1) moved = put(w.lane, w.i + 1);
+      const to = e.key === 'ArrowLeft' ? LANES[k - 1] : e.key === 'ArrowRight' ? LANES[k + 1] : null;
+      if (to) moved = put(to.id, Math.min(w.i, state.lanes[to.id].length));
+      els[held.id].scrollIntoView({ block: 'nearest' });
+      if (moved) hf.announce(`${CARDS[held.id][0]}, ${spot(held.id)}. ${tally(laneOf[where(state.lanes, held.id).lane].stage, true)}`);
+      else if (!hf.reducedMotion) held[/Left|Right/.test(e.key) ? 'vx' : 'vy'] += /Left|Up/.test(e.key) ? -260 : 260; // a bump against the edge
+      return;
+    }
+    const face = document.activeElement?.closest?.('.wk-face');
+    if (!face) { // arrows from nowhere land on the board
+      if (arrows && document.activeElement === document.body && !hf.preview) { e.preventDefault(); els[rover].firstChild.focus(); }
+      return;
+    }
+    const id = face.parentElement.dataset.card;
+    if (pick) { e.preventDefault(); if (e.repeat) return; lift(id, 'key'); hf.announce(`${CARDS[id][0]} picked up from ${spot(id)}. Arrows move it, Space drops it, Escape cancels.`); return; }
+    if (arrows || e.key === 'Home' || e.key === 'End') { e.preventDefault(); const to = step(id, e.key); if (to) { els[to].firstChild.focus({ preventScroll: true }); els[to].scrollIntoView({ block: 'nearest' }); } }
+  });
+  board.addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.closest('.wk-face')) e.preventDefault(); });
+
+  /* ---- limit editor and definition of done ---- */
+  let editing = null;
+  function closeEdit(refocus) {
+    if (!editing) return;
+    const head = heads[editing]; editing = null;
+    head.querySelector('.wk-edit').hidden = true;
+    const b = head.querySelector('.wk-count'); b.setAttribute('aria-expanded', 'false');
+    head.dataset.hush = '';
+    if (refocus) b.focus({ preventScroll: true });
+  }
+  function setLimit(stage, v) {
+    if (v === state.limits[stage] || v < 0 || v > 9) return;
+    const s = STAGES.find((x) => x.id === stage);
+    past.push(copy(state));
+    state.limits[stage] = v;
+    drawHeads(); drawUndo();
+    const over = v ? load(state.lanes, s) - v : 0;
+    if (over > 0) nudge(stage);
+    say(over > 0 ? `${s.name} is now over by ${over}.` : '', over > 0);
+    hf.announce(`${s.name} limit ${v || 'removed'}. ${tally(s)}`);
+  }
+  const bump = (by) => setLimit(editing, by === 'none' ? (state.limits[editing] ? 0 : Math.max(1, load(state.lanes, STAGES.find((s) => s.id === editing)))) : state.limits[editing] ? clamp(state.limits[editing] + +by, 1, 9) : clamp(load(state.lanes, STAGES.find((s) => s.id === editing)), 1, 9));
+  for (const s of STAGES) {
+    const head = heads[s.id], info = head.querySelector('.wk-info'), count = head.querySelector('.wk-count'), edit = head.querySelector('.wk-edit');
+    info.addEventListener('click', () => info.setAttribute('aria-expanded', info.getAttribute('aria-expanded') !== 'true'));
+    info.addEventListener('blur', () => info.setAttribute('aria-expanded', 'false'));
+    info.addEventListener('pointerleave', () => info.setAttribute('aria-expanded', 'false'));
+    head.addEventListener('pointerleave', () => delete head.dataset.hush);
+    head.addEventListener('focusin', () => delete head.dataset.hush);
+    head.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing !== s.id) { info.setAttribute('aria-expanded', 'false'); head.dataset.hush = ''; } });
+    count.addEventListener('click', () => {
+      const open = editing === s.id;
+      closeEdit(open);
+      if (open) return;
+      editing = s.id; edit.hidden = false; count.setAttribute('aria-expanded', 'true');
+      edit.querySelector('[data-by="1"]').focus({ preventScroll: true });
+    });
+    edit.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { b.focus({ preventScroll: true }); bump(b.dataset.by); } }); // Safari does not focus a clicked button
+    edit.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); bump(e.key === 'ArrowUp' ? 1 : -1); }
+      else if (/^[1-9]$/.test(e.key)) setLimit(s.id, +e.key);
+      else if (e.key === 'Escape') { e.stopPropagation(); closeEdit(true); }
+    });
+    edit.addEventListener('focusout', (e) => { if (e.relatedTarget && !head.contains(e.relatedTarget)) closeEdit(); });
+  }
+  addEventListener('pointerdown', (e) => { if (editing && !heads[editing].contains(e.target)) closeEdit(); }, true);
+
+  /* ---- start ---- */
+  place(); for (const id in els) drawCard(id);
+  rove('owl'); drawHeads(); drawUndo();
+
+  /* Gallery card: somebody pulls one card too many into Paint, sees it, and hands a finished one on. */
+  if (hf.preview) {
+    const clean = () => { if (held) drop(false); for (const id of [...flights.keys()]) land(id); past.length = 0; };
+    if (hf.reducedMotion) {
+      state.lanes['build-done'].shift(); state.lanes.paint.push('gate'); place(); drawHeads(); say('Paint is over by 1. One finished card is waiting in Build.', true);
+    } else {
+      const hand = document.createElement('div');
+      hand.className = 'wk-ghost';
+      hand.innerHTML = '<svg width="24" height="26" viewBox="0 0 24 26"><path d="M3 2v18l5-4.5 3.5 8 3.5-1.5-3.5-7.8H18z" fill="var(--text)" stroke="var(--surface)" stroke-width="1.5"/></svg>';
+      air.append(hand);
+      let run = 0, x = 620, y = 560;
+      const point = () => { hand.style.transform = `translate(${x}px, ${y}px)`; air.append(hand); };
+      const wait = (ms, me) => new Promise((ok) => setTimeout(() => { if (me === run) ok(); }, ms));
+      const glide = (tx, ty, ms, me) => new Promise((ok) => {
+        const sx = x, sy = y, t0 = performance.now();
+        const tick = (now) => {
+          if (me !== run) return;
+          const t = clamp((now - t0) / ms, 0, 1), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+          x = sx + (tx - sx) * e; y = sy + (ty - sy) * e - Math.sin(Math.PI * t) * 22;
+          point(); if (held) travel(x, y);
+          t < 1 ? requestAnimationFrame(tick) : ok();
+        };
+        requestAnimationFrame(tick);
+      });
+      const at = (el, fx, fy) => { const r = el.getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
+      async function carry(id, lane, dy, ms, me) {
+        await glide(...at(els[id], .55, .5), 800, me); await wait(220, me);
+        lift(id, 'mouse', x, y);
+        const r = lists[lane].getBoundingClientRect();
+        await glide(r.left + r.width * .55, r.top + dy, ms, me); await wait(850, me);
+        drop(true);
+      }
+      async function play() {
+        const me = ++run;
+        clean(); state = copy(START); place(); for (const id in els) drawCard(id); drawHeads(); drawUndo(); say('');
+        // The first frame is already mid-move: a card in the air, and Paint about to be over.
+        [x, y] = at(els.gate, .55, .5); lift('gate', 'mouse', x, y);
+        const r = lists.paint.getBoundingClientRect();
+        x = r.left + r.width * .74; y = r.top + 196; travel(x, y); held.speed = 0; point();
+        await wait(1700, me); drop(true); await wait(1500, me);
+        for (let again = false; ; again = true) {
+          if (again) { await carry('gate', 'paint', 214, 1000, me); await wait(1500, me); }
+          await carry('drum', 'rig', 130, 1100, me); await wait(2200, me);
+          state = copy(START); past.length = 0; place(); for (const id in els) drawCard(id); drawHeads(); drawUndo(); say('');
+          await wait(1200, me);
+        }
+      }
+      hf.on('pause', () => { run++; });
+      hf.on('resume', play);
+      if (!hf.paused) play(); else point();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

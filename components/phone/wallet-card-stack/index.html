@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Card Stack</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wcs { position: relative; display: grid; grid-template-rows: 46px 50px minmax(0, 1fr); width: 100%; height: 100%; min-height: 620px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .wcs button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .wcs [hidden] { display: none !important; }
+  .wcs svg { display: block; }
+  .wcs-status { padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wcs-top { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 20px; }
+  .wcs-top h1 { margin: 0; font: 700 28px/36px var(--font-display); }
+  .wcs .wcs-done { height: 44px; padding: 0 12px; border-radius: 22px; font-size: 17px; font-weight: 600; color: var(--accent); }
+
+  .wcs-view { position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .wcs-view::-webkit-scrollbar { display: none; }
+  .wcs.is-open .wcs-view, .wcs.is-dragging .wcs-view { overflow: hidden; }
+  .wcs-deck { position: relative; margin: 0 16px; padding: 0; list-style: none; }
+  .wcs-label { position: absolute; left: 4px; right: 4px; top: 0; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text-muted); transition: opacity var(--dur-2); }
+  .wcs.is-open .wcs-label { opacity: 0; }
+
+  /* ---- a card. Its place is set every frame from a spring, never by a transition ---- */
+  .wcs-slot { position: absolute; left: 0; right: 0; top: 0; height: 212px; will-change: transform; }
+  .wcs .wcs-card {
+    --r: 15px;
+    display: block; position: relative; width: 100%; height: 100%; border-radius: var(--r); color: var(--ink); text-align: left; touch-action: pan-y; perspective: 1100px; -webkit-touch-callout: none;
+  }
+  .wcs-slot.is-open .wcs-card { touch-action: none; }
+  .wcs-card::before { content: ""; position: absolute; inset: 0; border-radius: var(--r); box-shadow: 0 -2px 9px rgb(0 0 0 / .22), 0 2px 5px rgb(0 0 0 / .16); }
+  .wcs-card::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); box-shadow: 0 22px 38px rgb(0 0 0 / .42); opacity: 0; transition: opacity var(--dur-2); pointer-events: none; z-index: -1; }
+  .wcs-slot.is-held .wcs-card::after, .wcs-slot.is-open .wcs-card::after { opacity: 1; }
+  .wcs-card:focus-visible { outline-offset: -6px; outline-color: var(--ink); }
+  .wcs-flip { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transition: transform 480ms cubic-bezier(.4, .1, .2, 1.1); }
+  .wcs-slot.is-flipped .wcs-flip { transform: rotateY(180deg); }
+  .wcs-face { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--r); background: var(--paint); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 0 0 1px rgb(0 0 0 / .1); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: visibility 0s 190ms; }
+  .wcs-slot.is-flipped .wcs-face:not(.is-rear), .wcs-slot:not(.is-flipped) .is-rear { visibility: hidden; } /* Safari can show the back through the front */
+  .wcs-face.is-rear { transform: rotateY(180deg); padding: 18px; font-size: 15px; line-height: 21px; }
+  .wcs-face.is-rear b { display: block; margin-bottom: 6px; font-size: 17px; }
+  .wcs-band { position: absolute; z-index: 1; left: 16px; right: 16px; top: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .wcs-band b { font-size: 18px; font-weight: 700; letter-spacing: -.005em; }
+  .wcs-art { position: absolute; left: 0; top: 52px; width: 100%; height: 160px; }
+  .wcs-foot { position: absolute; left: 16px; right: 16px; bottom: 15px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .wcs-foot strong { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .wcs-foot small { display: block; font-size: 13px; line-height: 17px; font-weight: 500; }
+  .wcs-slot.is-old .wcs-card { filter: saturate(.12); }
+  .wcs-slot.is-gone { visibility: hidden; }
+
+  .wcs-tag { position: absolute; right: 12px; top: 0; padding: 4px 11px; border-radius: 13px; background: var(--surface); color: var(--text); font-size: 13px; line-height: 18px; font-weight: 700; pointer-events: none; box-shadow: 0 1px 3px rgb(0 0 0 / .35); transition: opacity var(--dur-1); }
+
+  .wcs .wcs-empty { position: absolute; left: 0; right: 0; top: 0; height: 212px; border: 2px dashed var(--text-muted); border-radius: 15px; font-size: 17px; font-weight: 600; }
+  .wcs .wcs-pile { position: absolute; z-index: 60; left: 0; right: 0; bottom: 0; height: 92px; }
+  .wcs-pile:focus-visible { outline-offset: -5px; border-radius: 18px; }
+
+  /* ---- what the open card says ---- */
+  .wcs-more { position: absolute; z-index: 1; left: 20px; right: 20px; top: 330px; bottom: 92px; display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transition: opacity 90ms, visibility 0s 90ms; }
+  .wcs.is-open .wcs-more { opacity: 1; visibility: visible; transition: opacity var(--dur-2) 230ms, visibility 0s 230ms; }
+  .wcs .wcs-go, .wcs .wcs-soft { flex: none; height: 52px; border-radius: var(--radius); font-size: 17px; font-weight: 700; transition: transform var(--dur-1); }
+  .wcs-go { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .wcs-soft { box-shadow: inset 0 0 0 1.5px var(--text-muted); font-weight: 600 !important; }
+  .wcs-go:active, .wcs-soft:active { transform: scale(.98); }
+  .wcs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wcs-more p { margin: 0; font-size: 15px; line-height: 21px; color: var(--text-muted); }
+  .wcs-more p b { color: var(--text); }
+  .wcs-list { margin: 0; padding: 0; list-style: none; font-size: 16px; }
+  .wcs-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; line-height: 22px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .wcs-list small { margin-left: 8px; font-size: 13px; color: var(--text-muted); }
+  .wcs-list li.is-new { animation: wcs-new 1.6s ease-out; }
+  @keyframes wcs-new { from { background: color-mix(in srgb, var(--accent) 30%, transparent); } }
+  .wcs-manage { display: flex; align-items: center; margin: 0 -6px; font-size: 14px; color: var(--text-muted); }
+  .wcs .wcs-manage button { height: 44px; min-width: 44px; display: grid; place-items: center; border-radius: 22px; color: var(--text); font-size: 15px; font-weight: 600; }
+  .wcs-manage button[aria-disabled=true] { opacity: .35; cursor: default; }
+  .wcs-manage span { padding: 0 6px; font-variant-numeric: tabular-nums; }
+  .wcs .wcs-manage .wcs-bin { margin-left: auto; padding: 0 8px; color: var(--bad); }
+  .wcs-code { align-self: center; padding: 16px; background: #fff; color: #0b0d10; border-radius: 14px; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); }
+  .wcs-center { text-align: center; }
+
+  /* ---- paying ---- */
+  .wcs-reader { display: grid; justify-items: center; gap: 12px; padding-top: 8px; text-align: center; }
+  .wcs-reader svg { width: 108px; height: 108px; color: var(--accent); }
+  .wcs-reader h2 { margin: 0; font-size: 22px; line-height: 28px; outline: 0; }
+  .wcs-reader path { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .wcs-wave { animation: wcs-wave 1.05s ease-in-out infinite; } .wcs-wave:nth-child(2) { animation-delay: .14s; } .wcs-wave:nth-child(3) { animation-delay: .28s; }
+  @keyframes wcs-wave { 0%, 100% { opacity: .22; } 40% { opacity: 1; } }
+  .wcs-reader .is-yes { color: var(--good); }
+  .is-yes circle { fill: none; stroke: currentColor; stroke-width: 6; transform-origin: center; animation: wcs-pop 380ms var(--ease-spring); }
+  .is-yes path { stroke-dasharray: 1; animation: wcs-draw 260ms ease-out 130ms backwards; }
+  @keyframes wcs-pop { from { transform: scale(.5); } } @keyframes wcs-draw { from { stroke-dashoffset: 1; } }
+
+  .wcs-snack { position: absolute; z-index: 90; left: 12px; right: 12px; bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 4px 6px 4px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 15px; line-height: 20px; box-shadow: 0 8px 24px rgb(0 0 0 / .34); visibility: hidden; opacity: 0; transform: translateY(18px); transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-1), visibility 0s var(--dur-2); }
+  .wcs-snack.is-on { visibility: visible; opacity: 1; transform: none; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-1); }
+  .wcs.is-open .wcs-snack { bottom: 98px; }
+  .wcs .wcs-snack button { flex: none; height: 44px; padding: 0 14px; font-weight: 700; border-radius: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .wcs-snack button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  .wcs-dot { position: absolute; z-index: 95; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgb(255 255 255 / .42); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .35); pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wcs *, .wcs *::before, .wcs *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+    .wcs-go:active, .wcs-soft:active { transform: none; }
+  }
+</style>
+
+<main class="wcs" id="wcs">
+  <div class="wcs-status" aria-hidden="true"><span>9:41</span><svg width="54" height="16" viewBox="0 0 54 16" fill="currentColor"><rect x="0" y="10" width="4" height="5" rx="1"/><rect x="6" y="7" width="4" height="8" rx="1"/><rect x="12" y="4" width="4" height="11" rx="1"/><rect x="18" y="1" width="4" height="14" rx="1"/><rect x="28.8" y="2.8" width="20.4" height="11.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="31.4" y="5.4" width="12" height="6.2" rx="1.4"/><rect x="51" y="6" width="2" height="5" rx="1"/></svg></div>
+  <header class="wcs-top"><h1>Fold</h1><button type="button" class="wcs-done" id="wcs-done" hidden>Done</button></header>
+  <div class="wcs-view" id="wcs-view">
+    <h2 class="wcs-label" id="wcs-l-pay" style="margin-left:16px">Payment cards</h2>
+    <h2 class="wcs-label" id="wcs-l-pass" style="margin-left:16px">Passes</h2>
+    <h2 class="wcs-label" id="wcs-l-old" style="margin-left:16px">Expired passes</h2>
+    <ol class="wcs-deck" id="wcs-deck" aria-label="Cards and passes, back of the stack first"></ol>
+  </div>
+  <section class="wcs-more" id="wcs-more" aria-label="Card details"></section>
+  <button type="button" class="wcs-pile" id="wcs-pile" aria-label="Put the card back" hidden></button>
+  <div class="wcs-snack" id="wcs-snack"><span></span><button type="button">Undo</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('wcs-' + id);
+  const root = document.getElementById('wcs'), view = $('view'), deck = $('deck'), more = $('more');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const H = 212, HOLD = 350;
+
+  /* ---- the cards, all invented ---- */
+  const wave = (y, a) => `<path d="M-10 ${y}q22-${a} 45 0t45 0 45 0 45 0 45 0 45 0 45 0 45 0"/>`;
+  const chip = '<g transform="translate(16 14)" stroke="var(--ink)" fill="none" stroke-width="1.6"><rect width="38" height="28" rx="6"/><path d="M0 9h12v10H0M38 9H26v10h12M12 4v20M26 4v20"/></g>';
+  const CARDS = {
+    kestrel: { name: 'Kestrel', kind: 'Travel Credit', full: 'Kestrel Travel Credit', end: '9020', paint: 'var(--c1)', what: '04/29',
+      art: `<g fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".34">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${150 + i * 13} 170C${120 + i * 16} ${120 - i * 5} ${190 + i * 9} ${96 - i * 9} ${246 + i * 5} ${100 - i * 11}S${330 + i * 2} ${60 - i * 7} 372 ${74 - i * 15}"/>`).join('')}</g>${chip}` },
+    juniper: { name: 'Juniper', kind: 'Joint Account', full: 'Juniper Joint Account', end: '3358', paint: 'var(--c3)', what: '11/28',
+      art: `<g stroke="var(--ink)" stroke-width="1.4" opacity=".26">${Array.from({ length: 22 }, (_, i) => `<path d="M${130 + i * 14} 160l80-160"/>`).join('')}</g><g fill="var(--ink)" opacity=".5"><circle cx="286" cy="52" r="19"/><circle cx="314" cy="70" r="19"/></g>${chip}` },
+    harbour: { name: 'Harbour', kind: 'Debit', full: 'Harbour Debit', end: '4417', paint: 'var(--text)', ink: 'var(--bg)', what: '07/30',
+      art: `<g fill="none" stroke="var(--ink)" stroke-width="2" opacity=".3">${[74, 90, 106, 122, 138, 154].map((y, i) => wave(y, 15 + i * 2)).join('')}</g>${chip}` },
+    northline: { name: 'Northline', kind: 'Monthly train pass', full: 'Northline monthly train pass', paint: 'var(--c2)',
+      art: '<path d="M-6 92H92l36-46h110l40 58h90" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" opacity=".85"/><g fill="var(--paint)" stroke="var(--ink)" stroke-width="4"><circle cx="50" cy="92" r="8"/><circle cx="182" cy="46" r="8"/><circle cx="316" cy="104" r="8"/></g>', foot: ['Zones 1 to 4', 'to 31 Jan 2027'] },
+    orbit: { name: 'Orbit Cinema', kind: 'Fri 19:40', full: 'Orbit Cinema ticket, Friday 19:40, seat F12', paint: 'var(--c5)',
+      art: `<g fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".34">${[22, 42, 62, 82, 102, 122].map((r) => `<circle cx="290" cy="76" r="${r}"/>`).join('')}</g><circle cx="290" cy="76" r="9" fill="var(--ink)"/><text x="14" y="84" font-size="72" font-weight="800" fill="var(--ink)">F12</text>`, foot: ['The Salt Road', 'Screen 2'],
+      rear: '<b>The Salt Road</b>Friday, 19:40, screen 2, seat F12.<br>Doors open at 19:15. Late seats are let in at the first quiet scene.<br>Ticket 7714-F' },
+    bramble: { name: 'Bramble Coffee', kind: '7 of 10', full: 'Bramble Coffee loyalty card, 7 of 10 stamps', paint: 'var(--c4)',
+      art: `<g stroke="var(--ink)" stroke-width="2.2" fill="none">${Array.from({ length: 10 }, (_, i) => { const x = 40 + (i % 5) * 69.5, y = 32 + Math.floor(i / 5) * 54; return i < 7 ? `<circle cx="${x}" cy="${y}" r="20" fill="var(--ink)"/><path d="M${x - 8} ${y - 5}h13v8a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5zM${x + 5} ${y - 3}h3a3 3 0 0 1 0 6h-3" stroke="var(--paint)"/>` : `<circle cx="${x}" cy="${y}" r="20" stroke-dasharray="4 4"/>`; }).join('')}</g>`, foot: ['', ''] },
+    library: { name: 'City Library', kind: 'Reader card', full: 'City Library reader card', paint: 'var(--c6)',
+      art: `<g fill="var(--ink)" opacity=".3">${[[0, 66], [20, 92], [44, 78], [62, 110], [90, 84], [108, 100], [134, 70]].map(([x, h], i) => `<rect x="${186 + x}" y="${160 - h}" width="${i % 2 ? 24 : 16}" height="${h + 4}" rx="2"/>`).join('')}</g>`, foot: ['0341 7785', ''] }
+  };
+  const PAYMENTS = ['kestrel', 'juniper', 'harbour'];
+  let groups = { pay: [...PAYMENTS], pass: ['northline', 'orbit', 'bramble', 'library'], old: [] }; // back of the stack first
+  let bought = [['Ferry kiosk', '6.40', 'Today'], ['Pressed Flowers cafe', '11.80', 'Sat'], ['Northline top-up', '30.00', 'Fri']];
+  const ledger = Object.fromEntries(PAYMENTS.map((id, i) => [id, i === 2 ? bought : [bought[(i + 1) % 3], bought[(i + 2) % 3]].map((r) => [...r])]));
+  ledger.kestrel = [['Night ferry, 2 berths', '148.00', '12 Dec'], ['Quay Street hostel', '61.00', '10 Dec'], ['Northline top-up', '30.00', '2 Dec']];
+  ledger.juniper = [['Green grocer', '23.15', 'Sun'], ['Water bill', '44.90', 'Thu'], ['Hardware shop', '9.60', 'Wed']];
+
+  const cards = {}; // id -> live state: position, speed, target
+  for (const id in CARDS) {
+    const c = CARDS[id], li = document.createElement('li');
+    li.className = 'wcs-slot';
+    li.style.setProperty('--paint', c.paint);
+    const foot = c.end ? [`<strong>\u2022\u2022\u2022\u2022 ${c.end}</strong>`, c.what] : c.foot;
+    li.innerHTML = `<button type="button" class="wcs-card" data-id="${id}"><span class="wcs-flip"><span class="wcs-face"><span class="wcs-band"><b>${c.name}</b><span>${c.kind}</span></span><svg class="wcs-art" viewBox="0 0 358 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${c.art}</svg><span class="wcs-foot"><span>${foot[0]}</span><span>${foot[1]}</span></span></span>${c.rear ? `<span class="wcs-face is-rear" aria-hidden="true">${c.rear}</span>` : ''}</span></button>`;
+    deck.append(li);
+    cards[id] = { id, el: li, btn: li.firstChild, y: 0, v: 0, ty: 0, x: 0, vx: 0, tx: 0, s: 1, vs: 0, ts: 1, wait: 0, next: null, cover: 0, tuck: null };
+  }
+  const tag = document.createElement('li');
+  tag.className = 'wcs-tag'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = 'Default';
+  const empty = document.createElement('li');
+  empty.innerHTML = '<button type="button" class="wcs-empty">Add your first card</button>';
+  deck.append(tag, empty);
+  empty.hidden = true;
+
+  let open = null, drag = null, pressed = null, tagOn = 'harbour', tagOff = 0, tagV = 0;
+  const all = () => [...groups.pay, ...groups.pass, ...groups.old];
+  const groupOf = (id) => Object.keys(groups).find((g) => groups[g].includes(id));
+  const front = () => groups.pay[groups.pay.length - 1];
+
+  /* ---- where everything belongs ---- */
+  function slots() {
+    const out = { at: {} }, room = view.clientHeight;
+    const n = groups.pay.length + groups.pass.length;
+    const peek = clamp((room - 2 * H - 40 + 14) / Math.max(1, n - 2), 46, 56);
+    let y = 30;
+    out.pay = y; out.peek = peek;
+    groups.pay.forEach((id, i) => { out.at[id] = y + i * peek; });
+    y += (Math.max(1, groups.pay.length) - 1) * peek + H + 10;
+    out.passLabel = y; y += 28; out.pass = y;
+    groups.pass.forEach((id, i) => { out.at[id] = y + i * peek; });
+    if (groups.pass.length) y += (groups.pass.length - 1) * peek + H + 14; else y -= 28;
+    out.oldLabel = y; y += 28; out.old = y;
+    groups.old.forEach((id, i) => { out.at[id] = y + i * peek; });
+    out.height = groups.old.length ? y + (groups.old.length - 1) * peek + H + 24 : y - 28 + 10;
+    return out;
+  }
+  function layout({ stagger = 0, pull = 0 } = {}) {
+    const s = slots(), top = view.scrollTop, room = view.clientHeight;
+    deck.style.height = `${s.height}px`;
+    $('l-pay').style.transform = 'translateY(4px)';
+    $('l-pass').style.transform = `translateY(${s.passLabel + 2}px)`; $('l-pass').hidden = !groups.pass.length;
+    $('l-old').style.transform = `translateY(${s.oldLabel + 2}px)`; $('l-old').hidden = !groups.old.length;
+    const order = all(), others = order.filter((id) => id !== open);
+    order.forEach((id, z) => {
+      const c = cards[id];
+      let y = s.at[id], size = 1;
+      if (open === id) y = top + 10;
+      else if (open) { // the pile at the bottom edge. While the open card is pulled down it starts to come apart again
+        const deep = others.length - 1 - others.indexOf(id);
+        y = top + room - 38 - deep * 9;
+        size = 1 - Math.min(deep, 7) * .012;
+        y += (s.at[id] - y) * pull; size += (1 - size) * pull;
+      } else if (drag && drag.id !== id && groupOf(id) === drag.group) {
+        const mine = groups[drag.group].indexOf(id), slot = groups[drag.group].indexOf(drag.id);
+        y += mine > slot ? 16 : -5;
+      } else if (pressed === id) y -= 9; // a finger is resting on it: it starts to come out
+      if (!(drag && drag.id === id)) {
+        const delay = stagger ? (open ? others.length - 1 - others.indexOf(id) : others.indexOf(id)) * stagger : 0;
+        if (delay > 0 && id !== open) { c.next = { y, s: size }; c.wait = delay; } else { c.next = null; c.ty = y; c.ts = size; }
+      } else c.ts = 1.03;
+      c.tx = 0;
+      if (c.tuck === null) c.el.style.zIndex = z + 2;
+      c.el.classList.toggle('is-open', open === id);
+      c.el.classList.toggle('is-old', groups.old.includes(id));
+      c.btn.setAttribute('aria-label', nameOf(id));
+      c.btn.setAttribute('aria-expanded', open === id);
+      c.btn.tabIndex = open && open !== id ? -1 : 0;
+      c.el.inert = !!open && open !== id;
+      c.el.classList.remove('is-gone');
+    });
+    empty.hidden = !!groups.pay.length;
+    if (!empty.hidden) empty.firstChild.style.transform = `translateY(${s.pay}px)`;
+    root.classList.toggle('is-open', !!open);
+    $('done').hidden = !open;
+    $('pile').hidden = !open;
+    $('pile').setAttribute('aria-label', `Put ${open ? CARDS[open].name : 'the card'} back`);
+    const now = front();
+    if (now !== tagOn) { if (now && tagOn) tagOff += cards[tagOn].y - cards[now].y; tagOn = now; }
+    tag.style.opacity = !now || (open && open !== now) ? 0 : 1;
+    wake();
+  }
+  function nameOf(id) {
+    const g = groupOf(id), list = groups[g], c = CARDS[id];
+    return `${c.full}${c.end ? `, ending ${c.end}` : ''}${id === front() ? ', default' : ''}${g === 'old' ? ', expired' : ''}, ${list.indexOf(id) + 1} of ${list.length}`;
+  }
+
+  /* ---- motion: one spring per card, always from where it is now, so a change of mind just bends the path ---- */
+  let raf = 0, before = 0;
+  const spring = (p, v, t, k, z, dt) => { for (let i = 0; i < 4; i++) { v += (k * (t - p) - 2 * z * Math.sqrt(k) * v) * dt / 4; p += v * dt / 4; } return [p, v]; };
+  function frame(t) {
+    const dt = Math.min(.032, (t - before) / 1000 || .016);
+    before = t;
+    let busy = false;
+    for (const id in cards) {
+      const c = cards[id];
+      if (c.next) { c.wait -= dt * 1000; if (c.wait <= 0 || hf.reducedMotion) { c.ty = c.next.y; c.ts = c.next.s; c.next = null; } busy = true; }
+      if (hf.reducedMotion) { if (!(drag?.id === id) && !(pull?.id === id)) c.y = c.ty; c.x = c.tx; c.s = c.ts; c.v = c.vx = c.vs = 0; if (c.tuck !== null) c.cover = c.tuck; } else {
+        if (!(drag?.id === id && drag.free) && !(pull?.id === id)) [c.y, c.v] = spring(c.y, c.v, c.ty, open === id ? 230 : 290, open === id ? .74 : .84, dt);
+        [c.x, c.vx] = spring(c.x, c.vx, c.tx, 210, 1, dt);
+        [c.s, c.vs] = spring(c.s, c.vs, c.ts, 420, .72, dt);
+        if (c.tuck !== null) c.cover = c.tuck > c.cover ? Math.min(c.tuck, c.cover + dt / .2) : Math.max(c.tuck, c.cover - dt / .15);
+        if (Math.abs(c.ty - c.y) < .1 && Math.abs(c.v) < 2 && drag?.id !== id && pull?.id !== id) { c.y = c.ty; c.v = 0; }
+        if (Math.abs(c.tx - c.x) < .3 && Math.abs(c.vx) < 2) { c.x = c.tx; c.vx = 0; }
+        if (Math.abs(c.ts - c.s) < .0005 && Math.abs(c.vs) < .01) { c.s = c.ts; c.vs = 0; }
+        if (c.y !== c.ty && drag?.id !== id || c.x !== c.tx || c.s !== c.ts || c.tuck !== null && c.cover !== c.tuck) busy = true;
+      }
+    }
+    if (hf.reducedMotion) { tagOff = tagV = 0; } else [tagOff, tagV] = spring(tagOff, tagV, 0, 200, .8, dt);
+    if (Math.abs(tagOff) < .2 && Math.abs(tagV) < 2) tagOff = tagV = 0; else busy = true;
+    draw();
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  function draw() {
+    for (const id in cards) {
+      const c = cards[id];
+      c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) scale(${c.s})`;
+      if (c.tuck === null) continue;
+      /* A held card lies on top of the stack. Picked up or let go, it slides out from behind the card in front of it, or back in:
+         the part that will be hidden is wiped away first, and only then does the stacking order change. So nothing flashes. */
+      const list = groups[groupOf(id)] ?? [], nb = cards[list[list.indexOf(id) + 1]];
+      const hidden = nb ? Math.max(0, c.y + H - nb.y) : 0;
+      c.el.style.clipPath = c.cover > .001 && hidden ? `inset(-60px -40px ${c.cover * hidden}px -40px)` : '';
+      if (c.tuck === 1 && c.cover === 1 && drag?.id !== id) { c.tuck = null; c.cover = 0; c.el.style.clipPath = ''; c.el.style.zIndex = all().indexOf(id) + 2; }
+    }
+    if (tagOn) { tag.style.transform = `translateY(${cards[tagOn].y + 56 + tagOff}px)`; tag.style.zIndex = drag?.id === tagOn || (tagOff && !drag) ? 58 : all().indexOf(tagOn) + 2; }
+  }
+
+  /* ---- opening and closing ---- */
+  function fade() { if (hf.reducedMotion) deck.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 }); }
+  function lift(id) {
+    if (open === id) return;
+    if (open) cards[open].el.classList.remove('is-flipped');
+    stopPay();
+    settleTucks();
+    open = id; pressed = null;
+    details();
+    more.style.cssText = '';
+    layout({ stagger: 16 });
+    fade();
+    if (!hf.preview) cards[id].btn.focus({ preventScroll: true });
+    hf.announce(`${CARDS[id].full} is out of the stack`);
+  }
+  function putBack() {
+    if (!open) return;
+    const id = open;
+    cards[id].el.classList.remove('is-flipped');
+    stopPay();
+    open = null;
+    layout({ stagger: 14 });
+    fade();
+    if (!hf.preview && groupOf(id)) cards[id].btn.focus({ preventScroll: true });
+  }
+  function settleTucks() { for (const id in cards) { const c = cards[id]; if (c.tuck !== null) { c.tuck = null; c.cover = 0; c.el.style.clipPath = ''; } } }
+
+  /* ---- order, and undo ---- */
+  let snackTimer, restore = null;
+  const snapshot = () => { const g = structuredClone(groups); return () => { groups = g; }; };
+  function snack(text, undo) {
+    restore = undo;
+    $('snack').firstElementChild.textContent = text;
+    $('snack').classList.add('is-on');
+    hf.announce(`${text}. Undo is available.`);
+    hideLater();
+  }
+  function hideLater() { clearTimeout(snackTimer); snackTimer = setTimeout(() => { if ($('snack').contains(document.activeElement)) return hideLater(); hideSnack(); }, 6000); }
+  const hideSnack = () => { $('snack').classList.remove('is-on'); restore = null; };
+  $('snack').lastElementChild.addEventListener('click', () => {
+    const was = restore, had = $('snack').contains(document.activeElement);
+    if (!was) return;
+    hideSnack(); settleTucks(); was();
+    if (open && !groupOf(open)) open = null;
+    syncDom(); layout({ stagger: 10 });
+    if (open) details();
+    hf.announce(front() ? `Undone. ${CARDS[front()].full} is your default` : 'Undone');
+    if (had) (cards[open] ?? cards[front()])?.btn.focus({ preventScroll: true });
+  });
+  const place = (id) => { const list = groups[groupOf(id)]; return `${list.indexOf(id) + 1} of ${list.length}`; };
+  function moved(id, wasFront, undo) {
+    if (front() !== wasFront) snack(`${CARDS[front()].full} is now your default`, undo);
+    else snack(`${CARDS[id].name} is now ${place(id)}`, undo);
+  }
+  function move(id, step) { // without dragging
+    const list = groups[groupOf(id)], i = list.indexOf(id), to = clamp(i + step, 0, list.length - 1);
+    if (to === i) return hf.announce(step < 0 ? 'Already at the back' : 'Already at the front');
+    const undo = snapshot(), was = front();
+    list.splice(i, 1); list.splice(to, 0, id);
+    syncDom(); layout(); moved(id, was, undo);
+    if (open) details(true);
+  }
+  function syncDom() { // reading order follows the stack
+    const had = document.activeElement, want = all().map((id) => cards[id].el);
+    const now = [...deck.children].filter((el) => want.includes(el));
+    if (want.some((el, i) => el !== now[i])) { want.forEach((el) => deck.append(el)); deck.append(tag, empty); }
+    if (had && had !== document.activeElement && deck.contains(had)) had.focus({ preventScroll: true });
+  }
+  function drop(id, group) { // off the side, or to another group
+    const undo = snapshot(), was = front(), g = groupOf(id);
+    groups[g].splice(groups[g].indexOf(id), 1);
+    if (group) groups[group].push(id); else { cards[id].tx = -440; }
+    const c = cards[id];
+    putBack();
+    if (!group) { c.tx = -440; c.ty = c.y; c.next = null; c.el.inert = true; wake(); setTimeout(() => { if (!groupOf(id)) c.el.classList.add('is-gone'); }, hf.reducedMotion ? 0 : 700); }
+    else { syncDom(); layout(); }
+    const text = group === 'old' ? `${CARDS[id].name} moved to Expired passes` : group ? `${CARDS[id].name} is back with your passes` : `${CARDS[id].name} removed${was === id && front() ? `. ${CARDS[front()].full} is now your default` : ''}`;
+    snack(text, undo);
+    if (!hf.preview && !group) (cards[front()] ?? cards[all()[0]])?.btn.focus({ preventScroll: true });
+  }
+  empty.firstChild.addEventListener('click', () => {
+    groups.pay = [...PAYMENTS]; syncDom(); layout({ stagger: 40 });
+    hf.announce('Your three sample cards are back');
+    cards[front()].btn.focus({ preventScroll: true });
+  });
+
+  /* ---- what is under the open card ---- */
+  const seeded = (n) => () => (n = (n * 16807) % 2147483647) / 2147483647;
+  function block() { // a drawn code, not a real one
+    const rnd = seeded(7331), N = 23, m = (N - 1) / 2;
+    let d = '';
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const r = Math.max(Math.abs(x - m), Math.abs(y - m)); if (r <= 4 ? r % 2 === 0 : rnd() < .5) d += `M${x} ${y}h1.03v1.03h-1.03z`; }
+    return `<div class="wcs-code"><svg width="184" height="184" viewBox="0 0 ${N} ${N}" role="img" aria-label="Ticket code to hold at the gate"><path d="${d}" fill="currentColor"/></svg></div>`;
+  }
+  function bars(seed, label) {
+    const rnd = seeded(seed);
+    let x = 0, d = '';
+    while (x < 250) { const w = 2 + Math.floor(rnd() * 3) * 2; d += `M${x} 0h${w}v66h-${w}z`; x += w + 2 + Math.floor(rnd() * 3) * 2; }
+    return `<div class="wcs-code"><svg width="262" height="66" viewBox="0 0 262 66" role="img" aria-label="${label}"><path d="${d}" fill="currentColor"/></svg></div>`;
+  }
+  const arrow = (up) => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${up ? 'M10 16V4M5 9l5-5 5 5' : 'M10 4v12M5 11l5 5 5-5'}"/></svg>`;
+  function manage(id) {
+    const list = groups[groupOf(id)], i = list.indexOf(id);
+    return `<div class="wcs-manage"><button type="button" data-do="back" aria-label="Move towards the back" aria-disabled="${i === 0}">${arrow(1)}</button><span>Card ${place(id)}</span><button type="button" data-do="forth" aria-label="Move towards the front" aria-disabled="${i === list.length - 1}">${arrow(0)}</button><button type="button" class="wcs-bin" data-do="remove">Remove</button></div>`;
+  }
+  const rows = (id, fresh) => `<ul class="wcs-list" aria-label="Latest payments">${ledger[id].slice(0, 3).map(([a, b, c], i) => `<li class="${fresh && !i ? 'is-new' : ''}"><span>${a}<small>${c}</small></span><span>${b}</span></li>`).join('')}</ul>`;
+  function details(keep, fresh) {
+    const id = open, c = CARDS[id], g = groupOf(id), on = keep && document.activeElement?.dataset?.do;
+    let html;
+    if (g === 'pay') html = `<button type="button" class="wcs-go" data-do="pay">Pay with ${c.name}</button>${id === front() ? '<p class="wcs-center"><b>Your default.</b> It stays in front.</p>' : '<button type="button" class="wcs-soft" data-do="default">Make default</button>'}${rows(id, fresh)}`;
+    else if (g === 'old') html = '<p class="wcs-center">This ticket has been used.</p><button type="button" class="wcs-soft" data-do="unuse">Move back to passes</button>';
+    else if (id === 'northline') html = `${block()}<p class="wcs-center"><b>Valid to 31 January 2027.</b> Hold it over the gate.</p>`;
+    else if (id === 'orbit') html = `${bars(907, 'Ticket code')}<p class="wcs-center"><b>Friday, 19:40.</b> Screen 2, seat F12.</p><div class="wcs-pair"><button type="button" class="wcs-soft" data-do="flip">See the back</button><button type="button" class="wcs-soft" data-do="used">Mark as used</button></div>`;
+    else if (id === 'bramble') html = `${bars(414, 'Loyalty code')}<p class="wcs-center"><b>3 more stamps</b> and the next cup is on the house.</p>`;
+    else html = `${bars(7785, 'Reader code')}<p class="wcs-center"><b>Reader 0341 7785.</b> 2 books due on 9 January.</p>`;
+    more.innerHTML = html + (g === 'old' ? '' : manage(id));
+    if (on) more.querySelector(`[data-do=${on}]`)?.focus();
+  }
+  more.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), id = open;
+    if (!b || !id) return;
+    const act = b.dataset.do;
+    if (act === 'pay') pay();
+    else if (act === 'cancel' || act === 'over') { stopPay(); details(false, act === 'over'); layout(); more.querySelector('[data-do=pay]').focus({ preventScroll: true }); }
+    else if (act === 'default') { move(id, 9); more.querySelector('[data-do=pay]').focus({ preventScroll: true }); }
+    else if (act === 'back') move(id, -1);
+    else if (act === 'forth') move(id, 1);
+    else if (act === 'remove') drop(id);
+    else if (act === 'used') drop(id, 'old');
+    else if (act === 'unuse') drop(id, 'pass');
+    else if (act === 'flip') { const on = cards[id].el.classList.toggle('is-flipped'); b.textContent = on ? 'See the front' : 'See the back'; hf.announce(on ? CARDS[id].rear.replace(/<[^>]+>/g, ' ') : 'Front of the ticket'); }
+  });
+
+  let payTimer;
+  function stopPay() { clearTimeout(payTimer); }
+  function pay() {
+    const id = open, c = cards[id], once = id !== front() ? `<p>Just this once. Default stays ${CARDS[front()].full}.</p>` : '<p>&nbsp;</p>';
+    hideSnack();
+    more.innerHTML = `<div class="wcs-reader"><svg viewBox="0 0 108 108" aria-hidden="true"><path class="wcs-wave" d="M37 42a22 22 0 0 1 0 24"/><path class="wcs-wave" d="M52 32a40 40 0 0 1 0 44"/><path class="wcs-wave" d="M67 22a58 58 0 0 1 0 64"/></svg><h2 tabindex="-1">Hold near the reader</h2>${once}<button type="button" class="wcs-soft" data-do="cancel" style="padding:0 34px">Cancel</button></div>`;
+    more.querySelector('h2').focus({ preventScroll: true });
+    hf.announce('Hold near the reader');
+    c.ty = view.scrollTop + 1; wake(); // the card leans towards the reader
+    stopPay();
+    payTimer = setTimeout(() => {
+      ledger[id].unshift(['Ferry kiosk', '6.40', 'Just now']);
+      const stay = id !== front() ? `Default stays ${CARDS[front()].full}` : `With ${CARDS[id].full}`;
+      more.innerHTML = `<div class="wcs-reader"><svg class="is-yes" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="42"/><path pathLength="1" d="M35 55l13 13 26-28"/></svg><h2 tabindex="-1">Paid 6.40 at Ferry kiosk</h2><p>${stay}</p><button type="button" class="wcs-go" data-do="over" style="padding:0 34px">Done</button></div>`;
+      more.querySelector('h2').focus({ preventScroll: true });
+      hf.announce(`Paid 6.40 at Ferry kiosk. ${stay}`);
+      navigator.userActivation?.hasBeenActive && navigator.vibrate?.([12, 60, 24]);
+      c.ty = view.scrollTop + 10; c.v = 260; wake();
+    }, 1200);
+  }
+
+  /* ---- fingers ---- */
+  let press = null, pull = null, swallow = false;
+  deck.addEventListener('click', (e) => {
+    const b = e.target.closest('.wcs-card');
+    if (!b) return;
+    if (swallow) { swallow = false; return; }
+    if (open === b.dataset.id) putBack(); else lift(b.dataset.id);
+  });
+  $('pile').addEventListener('click', putBack);
+  $('done').addEventListener('click', putBack);
+
+  deck.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.wcs-card');
+    swallow = false;
+    if (!b || press || drag || pull || e.button || !e.isPrimary) return;
+    const id = b.dataset.id;
+    press = { id, pid: e.pointerId, y: e.clientY, x: e.clientX, mouse: e.pointerType === 'mouse', t: e.timeStamp, btn: b };
+    if (open) return;
+    press.hint = setTimeout(() => { pressed = id; layout(); }, 90);
+    if (groupOf(id) !== 'old') press.timer = setTimeout(() => pick(press.y), HOLD);
+  });
+  function calmDown() { if (!press) return; clearTimeout(press.timer); clearTimeout(press.hint); press = null; if (pressed) { pressed = null; layout(); } }
+
+  function pick(y) { // out of the stack and into the hand
+    const { id, pid, btn } = press, c = cards[id];
+    clearTimeout(press.hint); clearTimeout(press.timer);
+    press = null; pressed = null; swallow = true;
+    try { btn.setPointerCapture(pid); } catch {}
+    begin(id, y, pid);
+  }
+  function begin(id, y, pid) {
+    const c = cards[id], group = groupOf(id);
+    settleTucks();
+    hideSnack();
+    drag = { id, pid, group, grab: y - c.y, y, undo: snapshot(), was: front(), from: groups[group].indexOf(id), free: true };
+    c.tuck = 0; c.cover = 1; c.v = 0; c.next = null;
+    c.el.style.zIndex = 50;
+    c.el.classList.add('is-held');
+    root.classList.add('is-dragging');
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(14);
+    layout();
+    hf.announce(`Holding ${CARDS[id].name}, ${place(id)}`);
+  }
+  function carry(y) {
+    const c = cards[drag.id], list = groups[drag.group], s = slots(), base = s[drag.group], end = base + (list.length - 1) * s.peek;
+    const want = y - drag.grab, soft = (over) => 46 * (1 - Math.exp(-over / 110)); // its own group holds on to it
+    c.y = want < base ? base - soft(base - want) : want > end ? end + soft(want - end) : want;
+    c.ty = c.y;
+    const i = list.indexOf(drag.id), at = (c.y - base) / s.peek;
+    if (Math.abs(at - i) > .56) {
+      const to = clamp(Math.round(at), 0, list.length - 1);
+      if (to !== i) {
+        list.splice(i, 1); list.splice(to, 0, drag.id);
+        navigator.userActivation?.hasBeenActive && navigator.vibrate?.(6);
+        layout();
+      }
+    }
+    wake();
+  }
+  function release(keep) {
+    const { id, undo, was, from, group } = drag, c = cards[id];
+    if (!keep) undo();
+    drag = null;
+    c.el.classList.remove('is-held');
+    root.classList.remove('is-dragging');
+    c.tuck = 1; // the order is settled now, the card slides in behind it
+    layout();
+    const changed = groups[group].indexOf(id) !== from;
+    setTimeout(() => { swallow = false; if (drag) return; syncDom(); }, 40);
+    if (changed) { if (hf.preview) return; moved(id, was, undo); } else hf.announce(`${CARDS[id].name} stays ${place(id)}`);
+  }
+
+  addEventListener('pointermove', (e) => {
+    if (drag && e.pointerId === drag.pid) return carry(e.clientY);
+    if (pull && e.pointerId === pull.pid) return tug(e);
+    if (!press || e.pointerId !== press.pid) return;
+    const dy = e.clientY - press.y, far = Math.hypot(dy, e.clientX - press.x);
+    if (open) {
+      if (far < 6) return;
+      try { press.btn.setPointerCapture(press.pid); } catch {}
+      pull = { id: open, pid: press.pid, y: press.y, v: 0, last: e.clientY, t: e.timeStamp }; press = null; swallow = true;
+      stopPayIfWaiting();
+      return tug(e);
+    }
+    if (far < 8) return;
+    // A mouse has no scroll to protect, so it can start straight away. A finger that moves early is scrolling.
+    if (press.mouse && groupOf(press.id) !== 'old') pick(press.y); else calmDown();
+    if (drag) carry(e.clientY);
+  });
+  const stopPayIfWaiting = () => { if (more.querySelector('[data-do=cancel]')) { stopPay(); details(); } };
+  function tug(e) { // the open card, on its way back
+    const dy = e.clientY - pull.y, dt = e.timeStamp - pull.t;
+    if (dt > 0) { pull.v += ((e.clientY - pull.last) / dt - pull.v) * Math.min(1, dt / 40); pull.last = e.clientY; pull.t = e.timeStamp; }
+    const off = dy > 0 ? (dy < 90 ? dy * .9 : 81 + (dy - 90) * .72) : -26 * (1 - Math.exp(dy / 90));
+    pull.dy = dy;
+    const c = cards[pull.id];
+    const p = clamp(dy / 420, 0, .6);
+    layout({ pull: p });
+    c.y = c.ty = view.scrollTop + 10 + off; c.v = 0;
+    more.style.transition = 'none';
+    more.style.transform = `translateY(${off}px)`;
+    more.style.opacity = clamp(1 - dy / 110, 0, 1);
+  }
+  function endPull(ok) {
+    const { dy, v, id, t } = pull;
+    pull = null;
+    cards[id].v = clamp(v * 1000, -1800, 1800);
+    more.style.cssText = '';
+    setTimeout(() => { swallow = false; }, 40);
+    if (ok && dy > 0 && (dy > 90 || v > .55)) putBack(); else layout();
+  }
+  addEventListener('pointerup', (e) => {
+    if (drag && e.pointerId === drag.pid) release(true);
+    else if (pull && e.pointerId === pull.pid) endPull(true);
+    else if (press && e.pointerId === press.pid) { const was = pressed; calmDown(); if (was) pressed = null; }
+  });
+  addEventListener('pointercancel', (e) => {
+    if (drag && e.pointerId === drag.pid) release(false);
+    else if (pull && e.pointerId === pull.pid) endPull(false);
+    else if (press && e.pointerId === press.pid) calmDown();
+  });
+  deck.addEventListener('touchmove', (e) => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
+  root.addEventListener('contextmenu', (e) => { if (e.target.closest('.wcs-card')) e.preventDefault(); });
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape') { if (drag) release(false); else if (more.querySelector('[data-do=cancel]')) more.querySelector('[data-do=cancel]').click(); else putBack(); return; }
+    const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!step || drag) return;
+    const at = document.activeElement?.closest?.('.wcs-card')?.dataset.id;
+    if (open) { if (at && e.altKey) { e.preventDefault(); move(at, step); } return; }
+    if (document.activeElement?.closest?.('.wcs-snack')) return;
+    e.preventDefault();
+    if (e.altKey) { if (at && groupOf(at) !== 'old') move(at, step); return; }
+    const list = all(), to = at ? list[clamp(list.indexOf(at) + step, 0, list.length - 1)] : list[0];
+    cards[to]?.btn.focus({ preventScroll: true });
+  });
+  deck.addEventListener('focusin', (e) => { // bring its name into view, no more than that
+    const id = e.target.dataset?.id;
+    if (!id || open || drag || press) return;
+    const y = slots().at[id], room = view.clientHeight, last = groups[groupOf(id)].at(-1) === id;
+    const need = y - view.scrollTop < 0 ? y - 30 : y + (last ? H : 64) > view.scrollTop + room ? y + (last ? H : 64) + 10 - room : null;
+    if (need !== null) view.scrollTo({ top: need, behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ---- ink: black or white, whichever reads better on the card's colour in this theme ---- */
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  function ink() {
+    for (const id in CARDS) {
+      const el = cards[id].el;
+      if (CARDS[id].ink) { el.style.setProperty('--ink', CARDS[id].ink); continue; }
+      const name = CARDS[id].paint.slice(4, -1);
+      probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#555';
+      probe.fillRect(0, 0, 1, 1);
+      const [r, g, b] = [...probe.getImageData(0, 0, 1, 1).data].map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+      const L = .2126 * r + .7152 * g + .0722 * b;
+      el.style.setProperty('--ink', 1.05 / (L + .05) > (L + .05) / .05 ? '#fff' : '#000');
+    }
+  }
+  ink();
+  hf.on('theme', ink);
+
+  /* ---- start ---- */
+  layout();
+  for (const id in cards) { const c = cards[id]; c.y = c.ty; c.s = 1; }
+  draw();
+  addEventListener('resize', () => { if (!drag && !pull) layout(); });
+
+  /* Gallery card: a thumb puts the travel card in front, then takes out the train pass and puts it back. */
+  if (hf.preview && !hf.reducedMotion) {
+    const dot = document.createElement('div');
+    dot.className = 'wcs-dot'; root.append(dot);
+    let timer, run = 0, alive = true;
+    const point = (y) => { dot.style.transform = `translate(214px, ${y + 96}px)`; };
+    const wait = (ms) => new Promise((ok) => { timer = setTimeout(ok, ms); });
+    const glide = (from, to, ms) => new Promise((ok) => {
+      const t0 = performance.now(), me = run;
+      const tick = (t) => {
+        if (me !== run) return;
+        const k = clamp((t - t0) / ms, 0, 1), y = from + (to - from) * (k * k * (3 - 2 * k));
+        point(y); carry(y);
+        if (k < 1) requestAnimationFrame(tick); else ok();
+      };
+      requestAnimationFrame(tick);
+    });
+    async function tap(y) { point(y); dot.style.opacity = 1; await wait(260); dot.style.opacity = 0; }
+    async function show() {
+      const me = ++run, ok = () => me === run;
+      groups.pay = [...PAYMENTS]; layout();
+      const y = slots().at.kestrel + 28;
+      point(y); dot.style.opacity = 1;
+      await wait(350); if (!ok()) return;
+      begin('kestrel', y, -1);
+      await wait(200); if (!ok()) return;
+      await glide(y, y + 78, 900); if (!ok()) return;
+      await glide(y + 78, y + 114, 700); if (!ok()) return;
+      release(true); dot.style.opacity = 0;
+      await wait(2000); if (!ok()) return;
+      await tap(slots().at.northline + 28); if (!ok()) return;
+      lift('northline');
+      await wait(2300); if (!ok()) return;
+      await tap(view.clientHeight - 40); if (!ok()) return;
+      putBack();
+      await wait(1700); if (!ok()) return;
+      show();
+    }
+    hf.on('pause', () => { run++; clearTimeout(timer); dot.style.opacity = 0; if (drag) release(false); putBack(); });
+    hf.on('resume', show);
+    if (!hf.paused) show();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explained Dose Calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .idc {
+    --meal: var(--c1); --corr: var(--c4); --trend: var(--c5); --act: var(--c6); --mine: var(--c2);
+    position: relative; height: 100%; min-height: 700px; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
+  }
+  .idc button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; text-align: inherit; }
+  .idc [hidden] { display: none !important; }
+  .idc h1, .idc h2, .idc p, .idc ul, .idc ol, .idc dl, .idc dd { margin: 0; padding: 0; list-style: none; }
+  .idc h1:focus, .idc h2:focus { outline: 0; }
+  .idc-status { position: absolute; z-index: 9; inset: 0 0 auto; height: 46px; padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; pointer-events: none; }
+
+  .idc-page { position: absolute; inset: 0; padding: 48px 16px 18px; display: flex; flex-direction: column; background: var(--bg); transition: transform 340ms var(--ease-out), visibility 0s; }
+  .idc-page.is-ahead { transform: translateX(102%); visibility: hidden; transition: transform 340ms var(--ease-out), visibility 0s 340ms; }
+  .idc-page.is-behind { transform: translateX(-26%); visibility: hidden; transition: transform 340ms var(--ease-out), visibility 0s 340ms; }
+  .idc-page.is-below { transform: translateY(102%); visibility: hidden; transition: transform 340ms var(--ease-out), visibility 0s 340ms; }
+  .idc-nav { flex: none; display: grid; grid-template-columns: 88px 1fr 88px; align-items: center; height: 44px; margin: 0 -8px; }
+  .idc-nav h1 { font-size: 17px; line-height: 22px; font-weight: 650; text-align: center; }
+  .idc .idc-back { height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 4px; color: var(--accent); font-size: 17px; }
+
+  /* ---- home ---- */
+  .idc-title { display: flex; align-items: baseline; justify-content: space-between; padding: 6px 4px 12px; }
+  .idc-title h1 { font-size: 32px; line-height: 38px; font-weight: 750; letter-spacing: -.01em; }
+  .idc-title span { font-size: 14px; color: var(--text-muted); }
+  .idc-card { border-radius: calc(var(--radius) * 1.4); background: var(--surface); }
+  .idc-glu { padding: 14px 18px 12px; }
+  .idc-now { display: flex; align-items: center; gap: 12px; }
+  .idc-now b { font-size: 68px; line-height: 70px; font-weight: 700; letter-spacing: -.03em; }
+  .idc-now span { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .idc-now small { display: block; font-size: 14px; line-height: 18px; font-weight: 400; color: var(--text-muted); }
+  .idc-glu svg.idc-trace { display: block; width: 100%; height: 128px; margin-top: 8px; overflow: visible; }
+  .idc-trace text { font-size: 12px; fill: var(--text-muted); font-family: var(--font-ui); }
+  .idc-on { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; margin-top: 12px; padding: 14px 18px; font-size: 16px; line-height: 21px; }
+  .idc-on b { font-size: 22px; line-height: 28px; }
+  .idc-on small { font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .idc-log { margin-top: 12px !important; padding: 4px 18px !important; }
+  .idc-log li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 16px; line-height: 20px; }
+  .idc-log li + li { border-top: 1px solid var(--border); }
+  .idc-log small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .idc .idc-main { flex: none; width: 100%; height: 56px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; text-align: center; transition: transform var(--dur-1), background var(--dur-2); }
+  .idc .idc-main:active { transform: scale(.98); }
+  .idc .idc-main[aria-disabled="true"] { background: var(--surface-2); color: var(--text-muted); cursor: default; transform: none; }
+  .idc-foot { padding-top: 10px !important; font-size: 13px; line-height: 16px; text-align: center; color: var(--text-muted); }
+
+  /* ---- calculator ---- */
+  .idc-fields { flex: none; margin-top: 4px; }
+  .idc-field { position: relative; display: flex; align-items: center; height: 60px; }
+  .idc-field + .idc-field { border-top: 1px solid var(--border); }
+  .idc .idc-hit { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-radius: calc(var(--radius) * 1.4); font-size: 17px; }
+  .idc-val { display: flex; align-items: center; gap: 6px; font-size: 26px; line-height: 32px; font-weight: 650; }
+  .idc-val small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .idc-val i { width: 2.5px; height: 28px; margin-left: 1px; border-radius: 2px; background: var(--accent); opacity: 0; }
+  .is-on .idc-val i { opacity: 1; animation: idc-blink 1.1s steps(1) infinite; }
+  @keyframes idc-blink { 55% { opacity: 0; } }
+  .is-on > .idc-hit { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .idc-val.is-none > span { color: var(--text-muted); font-weight: 400; }
+  .idc .idc-sensor { position: absolute; left: 106px; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface-2); color: var(--accent); font-size: 15px; font-weight: 650; }
+  .idc .idc-sensor:active { background: var(--border); }
+
+  .idc-sum { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .idc-sum.is-old .idc-dose { color: var(--text-muted); text-decoration: line-through; }
+  .idc-sum h2 { margin-bottom: 7px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text-muted); }
+  .idc-dose { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; width: 100%; }
+  .idc .idc-step { width: 50px; height: 50px; border-radius: 25px; background: var(--surface-2); font-size: 26px; font-weight: 500; display: grid; place-items: center; }
+  .idc .idc-step:active { background: var(--border); }
+  .idc .idc-total { justify-self: center; min-width: 190px; height: 72px; padding: 0 14px; border-radius: 18px; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .idc .idc-total.is-on { box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .idc-total small { font-size: 22px; font-weight: 600; color: var(--text-muted); }
+  .idc-roll { display: inline-flex; font-size: 58px; line-height: 72px; font-weight: 700; }
+  .idc-roll > span { position: relative; width: .64em; height: 72px; overflow: hidden; transition: width 200ms var(--ease-out); }
+  .idc-roll > span::before { content: "0"; visibility: hidden; }
+  .idc-roll > span { overflow: clip; }
+  .idc-roll > span.is-gone { width: 0; }
+  .idc-roll > i { font-style: normal; width: .3em; text-align: center; }
+  .idc-roll span span { position: absolute; left: 0; width: 100%; text-align: center; white-space: pre; transition: transform 200ms var(--ease-out); }
+  .idc-dose.is-no { animation: idc-no 260ms; }
+  @keyframes idc-no { 25% { transform: translateX(-7px); } 60% { transform: translateX(5px); } }
+  .idc-say { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; font-size: 15px; line-height: 19px; text-align: center; }
+  .idc-say b { color: var(--mine); }
+  .idc .idc-link { min-height: 44px; padding: 0 10px; color: var(--accent); font-size: 15px; font-weight: 650; }
+
+  /* The dose bar: the same ruler everywhere. It is built here, explained in the sheet, and filled during delivery. */
+  .idc .idc-why { width: 100%; padding: 8px 4px 0; border-radius: 14px; display: block; }
+  .idc-bar { position: relative; display: flex; gap: 2px; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+  .idc-bar i { flex: none; height: 100%; transition: width 200ms var(--ease-out); }
+  .idc-why > span { display: flex; justify-content: center; align-items: center; min-height: 34px; gap: 4px; color: var(--accent); font-size: 15px; font-weight: 650; }
+  .idc-off { padding: 14px 18px; margin: 8px 0; font-size: 15px; line-height: 21px; border-radius: calc(var(--radius) * 1.4); background: var(--surface); box-shadow: inset 0 0 0 2px var(--warn); }
+  .idc-off b { display: block; font-size: 18px; line-height: 24px; color: var(--warn); }
+  .idc-age { height: 28px; padding-top: 6px !important; font-size: 13px; line-height: 18px; text-align: center; color: var(--text-muted); }
+  .idc-age.is-soon { color: var(--warn); font-weight: 600; }
+  .idc-pad { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+  .idc-pad button { height: 54px; border-radius: 12px; background: var(--surface); font-size: 25px; font-weight: 500; display: grid; place-items: center; }
+  .idc-pad button:active, .idc-pad button.is-down { background: var(--border); transform: scale(.97); }
+  .idc-pad.is-dead { opacity: .4; pointer-events: none; }
+
+  /* ---- the maths ---- */
+  .idc-scrim { position: absolute; z-index: 10; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 300ms; }
+  .is-explaining .idc-scrim { opacity: .5; pointer-events: auto; }
+  .idc-sheet { position: absolute; z-index: 11; inset: auto 0 0; max-height: calc(100% - 50px); overflow: hidden auto; padding: 14px 22px 26px; border-radius: 26px 26px 0 0; background: var(--surface); transform: translateY(102%); visibility: hidden; transition: transform 340ms var(--ease-out), visibility 0s 340ms; }
+  .is-explaining .idc-sheet { transform: none; visibility: visible; transition: transform 340ms var(--ease-out), visibility 0s; }
+  .idc-sheet header { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 4px 0; }
+  .idc-sheet h2 { font-size: 22px; line-height: 28px; font-weight: 700; }
+  .idc .idc-close { height: 44px; padding: 0 10px; color: var(--accent); font-size: 17px; font-weight: 650; }
+  .idc-rows li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 7px 0 8px; font-size: 16px; line-height: 20px; }
+  .idc-rows small { font-size: 14px; line-height: 18px; color: var(--text-muted); grid-column: 1; }
+  .idc-rows b { grid-row: 1; grid-column: 2; font-weight: 650; }
+  .idc-lane { grid-column: 1 / -1; position: relative; height: 10px; margin-top: 5px; }
+  .idc-lane::before { content: ""; position: absolute; inset: 4.5px 0 auto; height: 1px; background: var(--border); }
+  .idc-lane i { position: absolute; top: 0; height: 10px; min-width: 3px; border-radius: 3px; background: var(--k); transform-origin: var(--o) 50%; }
+  .idc-lane i.is-minus { background: repeating-linear-gradient(115deg, var(--k) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1.5px var(--k); }
+  .is-explaining .idc-lane i { animation: idc-grow 300ms var(--ease-out) backwards; animation-delay: calc(var(--n) * 55ms + 120ms); }
+  @keyframes idc-grow { from { transform: scaleX(0); } }
+  .idc-rows .idc-sumrow { margin-top: 6px; padding-top: 12px; border-top: 2px solid var(--text); font-size: 20px; line-height: 26px; font-weight: 700; }
+
+  /* ---- review ---- */
+  .idc-give { padding: 34px 0 26px; text-align: center; font-size: 17px; }
+  .idc-give strong { display: block; font-size: 76px; line-height: 88px; font-weight: 700; letter-spacing: -.02em; }
+  .idc-give strong small { font-size: 28px; letter-spacing: 0; color: var(--text-muted); }
+  .idc-facts { padding: 4px 18px !important; }
+  .idc-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 16px; line-height: 20px; }
+  .idc-facts div + div { border-top: 1px solid var(--border); }
+  .idc-facts dt { color: var(--text-muted); }
+  .idc-facts dd { font-weight: 600; text-align: right; }
+  .idc-once { padding: 16px 18px !important; font-size: 15px; line-height: 20px; color: var(--text-muted); text-align: center; }
+  .idc .idc-start { position: relative; overflow: hidden; background: var(--good); color: var(--bg); height: 64px; border-radius: 32px; font-size: 20px; }
+  .idc .idc-start::after { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: .55; transform-origin: 100% 0; transform: scaleX(0); }
+  .idc .idc-start.is-arming::after { transform: scaleX(1); animation: idc-arm 400ms linear forwards; }
+  @keyframes idc-arm { to { transform: scaleX(0); } }
+  .idc .idc-start.is-stale { background: var(--surface-2); color: var(--text); }
+
+  /* ---- delivery ---- */
+  .idc-run { z-index: 5; padding-top: 104px; }
+  .idc-patch { display: block; margin: 0 auto 6px; width: 150px; height: 128px; overflow: visible; }
+  .idc-patch .idc-wave { fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0; }
+  .idc-patch.is-tick .idc-wave { animation: idc-wave 620ms var(--ease-out); }
+  @keyframes idc-wave { from { opacity: .8; } to { opacity: 0; transform: scale(1.32); } }
+  .idc-patch * { transform-origin: 75px 64px; }
+  .idc-count { text-align: center; }
+  .idc-count h1 { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--text-muted); }
+  .idc-count strong { display: block; font-size: 88px; line-height: 98px; font-weight: 700; letter-spacing: -.03em; }
+  .idc-count p { font-size: 19px; line-height: 26px; color: var(--text-muted); }
+  .idc-tube { position: relative; height: 34px; margin: 26px 4px 0; border-radius: 17px; background: var(--surface-2); overflow: hidden; }
+  .idc-tube i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+  .idc-tube::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--unit) - 2px), var(--bg) calc(var(--unit) - 2px) var(--unit)); }
+  .idc-end { margin-top: 26px !important; font-size: 17px; line-height: 24px; text-align: center; }
+  .idc-end span { display: block; font-size: 15px; line-height: 21px; color: var(--text-muted); }
+  .idc-act { margin-top: auto; }
+  .idc-ask { padding: 0 0 14px !important; text-align: center; font-size: 20px; line-height: 26px; font-weight: 700; }
+  .idc-ask small { display: block; font-size: 15px; line-height: 20px; font-weight: 400; color: var(--text-muted); }
+  .idc .idc-stop { background: transparent; color: var(--bad); box-shadow: inset 0 0 0 2.5px var(--bad); }
+  .idc .idc-yes { margin-bottom: 12px; background: var(--bad); color: var(--bg); }
+  .idc .idc-keep { background: var(--surface-2); color: var(--text); }
+  .idc-act.is-asking { animation: idc-up 200ms var(--ease-out); }
+  @keyframes idc-up { from { transform: translateY(24px); opacity: 0; } }
+
+  .idc-ghost { position: absolute; z-index: 20; left: 0; top: 0; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--surface) 70%, transparent); pointer-events: none; opacity: 0; transition: opacity 200ms, transform 340ms var(--ease-out); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .idc *, .idc *::before, .idc *::after { animation: none !important; transition: none !important; }
+    .idc button:active { transform: none !important; }
+  }
+</style>
+
+<main class="idc" id="idc">
+  <div class="idc-status" aria-hidden="true"><span>12:24</span><svg width="52" height="16" viewBox="0 0 52 16" fill="currentColor"><path d="M0 11h3v4H0zM5 8h3v7H5zM10 5h3v10h-3zM15 1h3v14h-3z"/><rect x="26.8" y="2.8" width="20.4" height="11.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="29" y="5" width="13" height="7" rx="1.6"/><path d="M49 6.5h2v4h-2z"/></svg></div>
+
+  <section class="idc-page" data-page="home">
+    <div class="idc-title"><h1 tabindex="-1">Harbor</h1><span>Patch connected</span></div>
+    <div class="idc-card idc-glu">
+      <div class="idc-now"><b>186</b><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M7 24 25 11M14.500 9.500 25.500 10.700 22 21" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rising slowly<small>mg/dL, 1 min ago</small></span></div>
+      <svg class="idc-trace" viewBox="0 0 322 128" role="img" aria-label="Last three hours: 124, up to 171 after breakfast, down to 142, now 186 and rising. Target range 70 to 180.">
+        <rect x="0" y="30" width="290" height="68" rx="6" fill="var(--surface-2)"/>
+        <text x="296" y="38">180</text><text x="296" y="100">70</text>
+        <path d="M2 65C22 64 30 60 46 50S74 34 92 36s28 14 46 18 30 1 46 0 30-1 46-8 26-14 50-20" fill="none" stroke="var(--accent)" stroke-width="3.500" stroke-linecap="round"/>
+        <circle cx="281" cy="26" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/>
+        <text x="2" y="122">9:20</text><text x="96" y="122">10:20</text><text x="190" y="122">11:20</text><text x="268" y="122">Now</text>
+      </svg>
+    </div>
+    <div class="idc-card idc-on"><span>Insulin still active</span><b id="idc-iob"></b><small id="idc-iobnote"></small></div>
+    <ul class="idc-card idc-log" id="idc-log"></ul>
+    <button type="button" class="idc-main" id="idc-open" style="margin-top:auto">Dose</button>
+    <p class="idc-foot">Demo, not for treatment</p>
+  </section>
+
+  <section class="idc-page is-ahead" data-page="calc">
+    <div class="idc-nav"><button type="button" class="idc-back" data-go="home"><svg width="13" height="20" viewBox="0 0 13 20" aria-hidden="true"><path d="M10.500 2.500 3 10l7.500 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button><h1 tabindex="-1">New dose</h1></div>
+    <div class="idc-card idc-fields">
+      <div class="idc-field" id="idc-f-carbs"><button type="button" class="idc-hit" data-field="carbs"><span>Carbs</span><span class="idc-val"><span></span><i></i><small>g</small></span></button></div>
+      <div class="idc-field" id="idc-f-glu"><button type="button" class="idc-hit" data-field="glu"><span>Glucose</span><span class="idc-val"><span></span><i></i><small>mg/dL</small></span></button><button type="button" class="idc-sensor" id="idc-sensor">Use sensor</button></div>
+    </div>
+    <div class="idc-sum">
+      <div class="idc-off" id="idc-off" role="alert" hidden></div>
+      <h2 id="idc-label">Suggested dose</h2>
+      <div class="idc-dose" id="idc-dose">
+        <button type="button" class="idc-step" data-by="-5" aria-label="0.05 units less">&minus;</button>
+        <button type="button" class="idc-total" id="idc-total"><span class="idc-roll" id="idc-roll" aria-hidden="true"></span><small aria-hidden="true">U</small></button>
+        <button type="button" class="idc-step" data-by="5" aria-label="0.05 units more">+</button>
+      </div>
+      <div class="idc-say" id="idc-say"></div>
+      <button type="button" class="idc-why" id="idc-why" aria-haspopup="dialog"><div class="idc-bar" id="idc-bar" aria-hidden="true"></div><span>Calculations</span></button>
+    </div>
+    <button type="button" class="idc-main" id="idc-confirm"></button>
+    <p class="idc-age" id="idc-age1"></p>
+    <div class="idc-pad" id="idc-pad" role="group" aria-label="Number pad"></div>
+  </section>
+
+  <section class="idc-page is-ahead" data-page="review">
+    <div class="idc-nav"><button type="button" class="idc-back" data-go="calc"><svg width="13" height="20" viewBox="0 0 13 20" aria-hidden="true"><path d="M10.500 2.500 3 10l7.500 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Change</button><h1 tabindex="-1">Review</h1></div>
+    <div class="idc-give">Give now<strong id="idc-amount"></strong></div>
+    <dl class="idc-card idc-facts" id="idc-facts"></dl>
+    <p class="idc-once">Insulin cannot be taken back. Once it starts, you can only stop the rest.</p>
+    <p class="idc-age" id="idc-age2" style="margin-top:auto"></p>
+    <button type="button" class="idc-main idc-start" id="idc-start" style="margin-top:8px">Start</button>
+  </section>
+
+  <section class="idc-page idc-run is-below" data-page="run">
+    <svg class="idc-patch" id="idc-patch" viewBox="0 0 150 128" aria-hidden="true"><rect class="idc-wave" x="27" y="26" width="96" height="76" rx="30"/><rect x="27" y="26" width="96" height="76" rx="30" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><rect x="45" y="42" width="60" height="44" rx="17" fill="var(--surface-2)"/><circle cx="75" cy="64" r="6" id="idc-led" fill="var(--accent)"/></svg>
+    <div class="idc-count"><h1 tabindex="-1" id="idc-state">Giving insulin</h1><strong id="idc-given" aria-hidden="true">0.00</strong><p id="idc-of" aria-hidden="true"></p></div>
+    <div class="idc-tube" id="idc-tube" role="progressbar" aria-label="Insulin given" aria-valuemin="0"><i></i></div>
+    <p class="idc-end" id="idc-end"></p>
+    <div class="idc-act" id="idc-act"></div>
+  </section>
+
+  <div class="idc-scrim" id="idc-scrim"></div>
+  <section class="idc-sheet" id="idc-sheet" role="dialog" aria-modal="true" aria-labelledby="idc-sheet-h">
+    <header><h2 id="idc-sheet-h" tabindex="-1"></h2><button type="button" class="idc-close" id="idc-close">Close</button></header>
+    <ol class="idc-rows" id="idc-rows"></ol>
+  </section>
+  <div class="idc-ghost" id="idc-ghost" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('idc-' + id), root = document.getElementById('idc');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* A fictional interface demo. Insulin is counted in hundredths of a unit and never in floating point. */
+  const TARGET = 110, FACTOR = 50, RATIO = 10, LIMIT = 1000, STEP = 5, CARB_MAX = 225, LOW = 70, HIGH = 400;
+  const SENSOR = { value: 186, word: 'rising', trend: 30 };
+  const LIFE = 90000;       // entries last 5 minutes in the real product, 90 seconds here
+  const TICK = 85;          // one 0.05 U pulse, sped up so that 7 U takes 12 seconds
+  const active = { meal: 90, corr: 0 };
+  const log = [{ what: 'Breakfast', when: '10:14', u: '4.80 U' }, { what: 'Correction', when: '6:52', u: '0.60 U' }];
+
+  const entry = { carbs: null, glu: null, sensor: false, dose: null };
+  let field = 'carbs', typed = '', fresh = true, touched = 0, page = 'home', note = '', settledGlu = true;
+
+  const u = (n) => (Math.abs(n) / 100).toFixed(2);
+  const sign = (n) => (n < 0 ? '\u2212' : n > 0 ? '+' : '') + u(n);
+
+  /* ---- the maths: a list of rows that always adds up to the total ---- */
+  function work() {
+    const { carbs, glu, sensor, dose } = entry, rows = [], has = glu !== null && settledGlu; // half-typed numbers are not worked out
+    const add = (k, label, why, n) => { rows.push({ k, label, why, n }); return n; };
+    let sum = 0;
+    if (carbs) sum += add('meal', `For ${carbs} g of carbs`, `1 U for every ${RATIO} g`, carbs * 100 / RATIO);
+    let corr = 0;
+    if (has) {
+      corr = add('corr', glu === TARGET ? `${glu} is on target` : `To bring ${glu} ${glu > TARGET ? 'down' : 'up'} to ${TARGET}`, glu >= TARGET ? `1 U lowers it by ${FACTOR}` : 'A little less, because you are under target', (glu - TARGET) * 100 / FACTOR);
+      if (sensor) corr += add('trend', `Glucose is ${SENSOR.word}`, 'A fixed amount for this arrow', SENSOR.trend);
+      sum += corr;
+      if (active.meal) {
+        const use = Math.min(active.meal, Math.max(0, corr));
+        sum += add('act', 'Meal insulin still active', use === active.meal ? 'Comes off the correction, never off the meal' : `You have ${u(active.meal)} U. It only comes off the correction`, -use);
+      }
+      if (active.corr) {
+        const use = Math.min(active.corr, Math.max(0, sum));
+        sum += add('act', 'Correction insulin still active', use === active.corr ? 'Already on its way to lowering you' : `You have ${u(active.corr)} U, more than this dose`, -use);
+      }
+    } else if (carbs && active.meal + active.corr) add('act', `${u(active.meal + active.corr)} U still active`, 'Not counted. It needs a glucose reading', 0);
+    if (sum < 0) sum += add('round', 'A dose cannot be below zero', '', -sum);
+    const down = Math.floor(sum / STEP) * STEP;
+    if (down !== sum) sum += add('round', 'Rounded down', 'The patch gives steps of 0.05 U', down - sum);
+    const before = sum;
+    if (sum > LIMIT) sum += add('round', `Over your ${LIMIT / 100} U limit`, 'The most that one dose can be', LIMIT - sum);
+    const suggested = sum;
+    if (dose !== null && dose !== suggested) sum += add('mine', 'Your change', `Harbor suggested ${u(suggested)} U`, dose - suggested);
+    const off = !has ? '' : glu < LOW ? 'low' : glu > HIGH ? 'high' : '';
+    return { rows, suggested, total: sum, before, usedActive: rows.filter((r) => r.k === 'act').reduce((n, r) => n - r.n, 0), corr, off, empty: !carbs && !has };
+  }
+
+  /* ---- rolling total ---- */
+  const roll = $('roll');
+  roll.innerHTML = [0, 1, 2, 3].map((i) => `${i === 2 ? '<i>.</i>' : ''}<span>${Array.from({ length: 10 }, (_, d) => `<span style="top:${d * 100}%">${d}</span>`).join('')}</span>`).join('');
+  const cols = [...roll.children].filter((c) => c.tagName === 'SPAN');
+  function rollTo(n) {
+    const s = String(n).padStart(4, '0');
+    cols.forEach((c, i) => {
+      if (i === 0) c.classList.toggle('is-gone', s[0] === '0');
+      for (const d of c.children) d.style.transform = `translateY(${-s[i] * 72}px)`;
+    });
+  }
+
+  /* ---- calculator ---- */
+  const expired = () => touched && performance.now() - touched > LIFE;
+  let saidTotal = -1, sayTimer;
+  function paint() {
+    const w = work(), stale = expired(), changed = entry.dose !== null && entry.dose !== w.suggested;
+    for (const f of ['carbs', 'glu']) {
+      const box = $('f-' + f), val = box.querySelector('.idc-val'), v = entry[f];
+      box.classList.toggle('is-on', field === f && !stale);
+      val.classList.toggle('is-none', v === null);
+      val.firstElementChild.innerHTML = v === null ? (field === f ? '' : '\u2013') : v + (f === 'glu' && entry.sensor ? ' <svg width="20" height="20" viewBox="0 0 34 34" style="vertical-align:-2px" aria-hidden="true"><path d="M7 24 25 11M14.500 9.500 25.500 10.700 22 21" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '');
+      const hit = box.querySelector('.idc-hit');
+      hit.setAttribute('aria-pressed', field === f);
+      hit.setAttribute('aria-label', f === 'carbs' ? `Carbs, ${v === null ? 'empty' : v + ' grams'}` : `Glucose, ${v === null ? 'empty' : v + ' milligrams per decilitre' + (entry.sensor ? ', rising, from the sensor' : '')}`);
+    }
+    $('sensor').hidden = entry.sensor;
+
+    const off = $('off'), blocked = !!w.off;
+    if (blocked) {
+      const html = w.off === 'low' ? `<b>${entry.glu} is low</b>Treat the low first. The calculator stays off until you are at ${LOW} or above.` : `<b>${entry.glu} is off the scale</b>Above ${HIGH}, a calculated dose is a guess. Check with a finger prick, then follow your high glucose plan.`;
+      if (off.innerHTML !== html) off.innerHTML = html;
+    }
+    if (!blocked) off.textContent = '';
+    off.hidden = !blocked;
+    for (const id of ['label', 'dose', 'say', 'why']) $(id).hidden = blocked;
+
+    $('label').textContent = changed ? 'Your dose' : w.empty ? 'Suggested dose' : 'Suggested dose';
+    rollTo(w.total);
+    const editing = field === 'dose' && !stale;
+    $('total').classList.toggle('is-on', editing);
+    $('total').setAttribute('aria-label', `${changed ? 'Your dose' : 'Suggested dose'} ${u(w.total)} units. Change it`);
+    $('total').setAttribute('aria-pressed', editing);
+    for (const b of root.querySelectorAll('.idc-step')) b.style.visibility = editing ? '' : 'hidden';
+
+    const say = $('say');
+    let html = '';
+    if (note) html = note;
+    else if (changed) html = `<b>Changed by you</b><button type="button" class="idc-link" id="idc-revert">Use ${u(w.suggested)}</button>`;
+    else if (w.before > LIMIT) html = `Worked out at ${u(w.before)}. Your limit is ${LIMIT / 100} U a dose.`;
+    else if (w.empty) html = '<span style="color:var(--text-muted)">Type your carbs to begin</span>';
+    else if (entry.glu === null && entry.carbs) html = 'For carbs only. Add glucose to count active insulin.';
+    else if (w.usedActive) html = `Adjusted for ${u(w.usedActive)} U already active`;
+    if (say.dataset.html !== html) { say.dataset.html = html; say.innerHTML = html; }
+
+    const bar = $('bar'), kinds = ['meal', 'corr', 'mine'];
+    if (!bar.children.length) bar.innerHTML = kinds.map((k) => `<i style="background:var(--${k})"></i>`).join('');
+    const meal = Math.min(entry.carbs ? entry.carbs * 10 : 0, w.total), mine = changed ? Math.max(0, w.total - w.suggested) : 0, parts = [meal, Math.max(0, w.total - meal - mine), mine];
+    [...bar.children].forEach((el, i) => { el.style.width = parts[i] / 10 + '%'; el.style.marginRight = parts[i] ? '' : '-2px'; });
+    $('why').style.visibility = w.empty ? 'hidden' : '';
+
+    const go = $('confirm');
+    go.textContent = stale ? 'Values expired. Continue' : blocked ? 'Calculator is off' : w.total ? `Confirm ${u(w.total)} U` : 'Confirm';
+    go.setAttribute('aria-disabled', !stale && (blocked || !w.total));
+    $('pad').classList.toggle('is-dead', !!stale);
+    $('label').parentElement.classList.toggle('is-old', !!stale);
+    const dot = $('pad').querySelector('[data-k="."]');
+    dot.style.visibility = field === 'dose' ? '' : 'hidden';
+    age();
+
+    clearTimeout(sayTimer); // the total is spoken once typing rests, not on every digit
+    if (!hf.preview && page === 'calc') sayTimer = setTimeout(() => { if (w.total !== saidTotal && !blocked) { saidTotal = w.total; hf.announce(`${changed ? 'Your dose' : 'Suggested'} ${u(w.total)} units`); } }, 900);
+  }
+
+  function age() {
+    const left = touched ? LIFE - (performance.now() - touched) : LIFE, soon = touched && left < 30000;
+    const text = !touched ? '' : left <= 0 ? 'Glucose moves on. Old numbers are not safe to use.' : soon ? `These values run out in ${Math.ceil(left / 1000)} s` : 'Values from just now';
+    for (const id of ['age1', 'age2']) { const el = $(id); if (el.textContent !== text) el.textContent = text; el.classList.toggle('is-soon', !!soon); }
+    const s = $('start'), stale = left <= 0;
+    s.classList.toggle('is-stale', stale);
+    s.textContent = stale ? 'Values expired. Continue' : 'Start';
+  }
+  let wasStale = false;
+  if (!hf.preview) setInterval(() => {
+    if (page !== 'calc' && page !== 'review') return;
+    const now = !!expired();
+    if (now !== wasStale) { wasStale = now; if (now) { closeWhy(); hf.announce('Values expired'); } paint(); } else age();
+  }, 250);
+
+  function reset() {
+    Object.assign(entry, { carbs: null, glu: null, sensor: false, dose: null });
+    field = 'carbs'; typed = ''; fresh = true; touched = 0; note = ''; settledGlu = true; wasStale = false; saidTotal = -1;
+  }
+  let noteTimer;
+  function say(text, ms = 4200) { note = text; hf.announce(text); clearTimeout(noteTimer); noteTimer = setTimeout(() => { note = ''; paint(); }, ms); }
+  function shake() { const d = $('dose'); d.classList.remove('is-no'); d.offsetWidth; d.classList.add('is-no'); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(20); }
+
+  function pick(f) {
+    if (expired()) return;
+    settle();
+    field = f; fresh = true; typed = '';
+    if (f === 'dose') note = '';
+    paint();
+  }
+  // A glucose of 1, then 18, is only 186 on its way. Judge it when typing rests.
+  let gluTimer;
+  function settle() { clearTimeout(gluTimer); if (!settledGlu) { settledGlu = true; paint(); } }
+
+  function press(k) {
+    if (expired()) return;
+    note = '';
+    if (field === 'dose') return pressDose(k);
+    const cur = entry[field] === null || (fresh && k !== 'del') ? '' : String(entry[field]);
+    if (k === '.') return;
+    let next = k === 'del' ? cur.slice(0, -1) : (cur + k).replace(/^0+(?=\d)/, '');
+    fresh = false;
+    if (field === 'carbs' && +next > CARB_MAX) { say(`${CARB_MAX} g is the most for one meal`); shake(); return paint(); }
+    if (next.length > 3) return;
+    entry[field] = next === '' ? null : +next;
+    touched = performance.now();
+    if (field === 'glu') { entry.sensor = false; settledGlu = false; clearTimeout(gluTimer); gluTimer = setTimeout(settle, 1000); if (next.length === 3) settledGlu = true; }
+    dropChange(field === 'carbs' ? 'carbs' : 'glucose');
+    paint();
+  }
+  function dropChange(what) {
+    if (entry.dose === null) return;
+    entry.dose = null;
+    say(`The ${what} changed, so your change was cleared`);
+  }
+  function pressDose(k) {
+    if (k === 'del') typed = (fresh ? u(work().total) : typed).slice(0, -1);
+    else if (k === '.' && !fresh && typed.includes('.')) return;
+    else if (!fresh && /\.\d\d$/.test(typed)) return;
+    else typed = (fresh ? '' : typed) + k;
+    fresh = false;
+    setDose(Math.round((parseFloat(typed) || 0) * 100));
+  }
+  function setDose(n) {
+    const v = clamp(Math.floor(n / STEP) * STEP, 0, LIMIT);
+    if (n > LIMIT) { say(`${LIMIT / 100} U is the most this patch gives in one dose`); shake(); typed = '10'; fresh = true; } else if (v !== n && n > 0) say('The patch gives steps of 0.05 U');
+    entry.dose = v === work().suggested ? null : v;
+    touched = touched || performance.now();
+    paint();
+  }
+
+  $('pad').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map((k) => `<button type="button" data-k="${k}" ${k === 'del' ? 'aria-label="Delete last digit"' : k === '.' ? 'aria-label="Decimal point"' : ''}>${k === 'del' ? '<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h14a2.500 2.500 0 0 1 2.500 2.500v11A2.500 2.500 0 0 1 23 19H9l-6.500-8ZM13 8l6 6m0-6-6 6"/></svg>' : k}</button>`).join('');
+  // Digits land on the press, not the release, so the total never trails a fast thumb.
+  $('pad').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-k]'); if (b && !e.button) press(b.dataset.k); });
+  $('pad').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b && !e.detail) press(b.dataset.k); });
+  for (const b of root.querySelectorAll('[data-field]')) b.addEventListener('click', () => pick(b.dataset.field));
+  $('total').addEventListener('click', () => pick('dose'));
+  $('sensor').addEventListener('click', () => {
+    if (expired()) return;
+    entry.glu = SENSOR.value; entry.sensor = true; settledGlu = true; clearTimeout(gluTimer); touched = performance.now(); note = '';
+    dropChange('glucose');
+    if (field === 'glu') { field = entry.carbs === null ? 'carbs' : ''; fresh = true; }
+    paint();
+    if (!hf.preview) root.querySelector('[data-field=glu]').focus({ preventScroll: true });
+  });
+  $('say').addEventListener('click', (e) => { if (e.target.id === 'idc-revert') { entry.dose = null; if (field === 'dose') { fresh = true; typed = ''; } paint(); $('total').focus({ preventScroll: true }); } });
+  for (const b of root.querySelectorAll('.idc-step')) {
+    let timer;
+    const by = () => { note = ''; fresh = true; const now = work().total, to = now + +b.dataset.by; if (to < 0) return; setDose(to); };
+    const stop = () => clearTimeout(timer);
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; by(); const again = () => { by(); timer = setTimeout(again, 90); }; timer = setTimeout(again, 400); });
+    for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, stop);
+    b.addEventListener('click', (e) => { if (!e.detail) by(); });
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  /* ---- the breakdown ---- */
+  function openWhy() {
+    settle();
+    const w = work();
+    let run = 0, top = 1;
+    for (const r of w.rows) { r.from = run; run += r.n; r.to = run; top = Math.max(top, r.from, r.to); }
+    $('sheet-h').textContent = `Why ${u(w.total)} U`;
+    const lane = (a, b, k, i, minus) => { const l = Math.min(a, b) / top * 100, wd = Math.abs(a - b) / top * 100; return `<div class="idc-lane" aria-hidden="true">${wd ? `<i class="${minus ? 'is-minus' : ''}" style="left:min(${l}%, calc(100% - 3px));width:${wd}%;--k:var(--${k});--n:${i};--o:${b < a ? '100%' : '0'}"></i>` : ''}</div>`; };
+    $('rows').innerHTML = w.rows.map((r, i) => `<li><span>${r.label}</span><b>${r.n ? sign(r.n) : '0.00'}</b>${r.why ? `<small>${r.why}</small>` : ''}${lane(r.from, r.to, r.k === 'round' ? 'text-muted' : r.k, i, r.n < 0)}</li>`).join('') + `<li class="idc-sumrow"><span>${w.total === w.suggested ? 'Suggested dose' : 'Your dose'}</span><b>${u(w.total)} U</b></li>`;
+    root.classList.add('is-explaining');
+    pageEl('calc').inert = true;
+    if (!hf.preview) $('sheet-h').focus({ preventScroll: true });
+  }
+  function closeWhy() {
+    if (!root.classList.contains('is-explaining')) return;
+    root.classList.remove('is-explaining');
+    pageEl('calc').inert = page !== 'calc';
+    if (!hf.preview) $('why').focus({ preventScroll: true });
+  }
+  $('why').addEventListener('click', openWhy);
+  $('close').addEventListener('click', closeWhy);
+  $('scrim').addEventListener('click', closeWhy);
+
+  /* ---- moving between screens ---- */
+  const pageEl = (p) => root.querySelector(`[data-page=${p}]`), order = ['home', 'calc', 'review', 'run'];
+  function go(to) {
+    page = to;
+    for (const p of order) {
+      const el = pageEl(p), d = order.indexOf(p) - order.indexOf(to);
+      el.classList.toggle('is-behind', d < 0); el.classList.toggle('is-ahead', d > 0 && p !== 'run'); el.classList.toggle('is-below', d > 0 && p === 'run');
+      el.inert = d !== 0;
+    }
+    if (!hf.preview) pageEl(to).querySelector('h1').focus({ preventScroll: true });
+  }
+  for (const b of root.querySelectorAll('[data-go]')) b.addEventListener('click', () => back());
+  function back() {
+    if (page === 'review') { go('calc'); paint(); } else if (page === 'calc') { settle(); go('home'); $('open').focus({ preventScroll: true }); }
+  }
+  $('open').addEventListener('click', () => { if (expired()) reset(); field = entry.carbs === null ? 'carbs' : field; paint(); go('calc'); });
+  function startOver() { reset(); paint(); if (page !== 'calc') go('calc'); else root.querySelector('[data-field=carbs]').focus({ preventScroll: true }); }
+
+  let armedAt = 0;
+  $('confirm').addEventListener('click', () => {
+    if (expired()) return startOver();
+    settle();
+    const w = work();
+    if ($('confirm').getAttribute('aria-disabled') === 'true' || w.off) return;
+    $('amount').innerHTML = `${u(w.total)}<small> U</small>`;
+    const facts = [];
+    if (entry.carbs) facts.push(['Carbs', `${entry.carbs} g`]);
+    if (entry.glu !== null) facts.push(['Glucose', `${entry.glu}${entry.sensor ? ', rising' : ''}`]);
+    facts.push(['Harbor suggested', `${u(w.suggested)} U`]);
+    if (w.total !== w.suggested) facts.push(['Your change', `${sign(w.total - w.suggested)} U`]);
+    facts.push(['Active afterwards', `${u(active.meal + active.corr + w.total)} U`]);
+    $('facts').innerHTML = facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    age(); go('review');
+    // A second tap that was meant for Confirm must not start anything.
+    armedAt = performance.now() + 400;
+    const s = $('start'); s.classList.remove('is-arming'); s.offsetWidth; s.classList.add('is-arming');
+    setTimeout(() => s.classList.remove('is-arming'), 400);
+  });
+
+  /* ---- delivery: the count follows the clock, so a slow frame or a hidden tab cannot change the dose ---- */
+  let run = null;
+  $('start').addEventListener('click', () => {
+    if (expired()) return startOver();
+    if (performance.now() < armedAt || run) return;
+    const w = work(), ticks = w.total / STEP;
+    const corrShare = Math.max(0, w.corr - w.usedActive);
+    run = { total: w.total, given: 0, t0: performance.now(), tick: Math.max(TICK, 4000 / ticks), asking: false, corr: Math.min(corrShare, w.total), timer: 0 };
+    $('tube').style.setProperty('--unit', `${100 / (w.total / 100)}%`);
+    $('tube').setAttribute('aria-valuemax', w.total / 100);
+    $('state').textContent = 'Giving insulin'; $('end').textContent = ''; $('led').setAttribute('fill', 'var(--accent)');
+    actions('stop'); beat(); go('run');
+    run.timer = setInterval(beat, 40);
+    hf.announce(`Giving ${u(w.total)} units`);
+  });
+  let spoke = 0;
+  function beat() {
+    const r = run, was = r.given;
+    r.given = Math.min(r.total, Math.floor((performance.now() - r.t0) / r.tick) * STEP);
+    $('given').textContent = u(r.given);
+    $('of').textContent = `of ${u(r.total)} U`;
+    const tube = $('tube');
+    tube.firstElementChild.style.width = r.given / r.total * 100 + '%';
+    tube.setAttribute('aria-valuenow', r.given / 100);
+    tube.setAttribute('aria-valuetext', `${u(r.given)} of ${u(r.total)} units`);
+    if (Math.floor(r.given / 25) !== Math.floor(was / 25)) { const p = $('patch'); p.classList.remove('is-tick'); p.getBoundingClientRect(); p.classList.add('is-tick'); }
+    if (r.given === 0) spoke = 0; else if (r.given - spoke >= 200 && r.given < r.total) { spoke = r.given; hf.announce(`${u(r.given)} units given`); }
+    if (r.given >= r.total) finish(true);
+  }
+  function actions(kind) {
+    const a = $('act');
+    a.classList.toggle('is-asking', kind === 'ask');
+    a.innerHTML = kind === 'stop' ? '<button type="button" class="idc-main idc-stop" data-a="ask">Cancel</button>'
+      : kind === 'ask' ? '<div role="alertdialog" aria-labelledby="idc-q"><p class="idc-ask" id="idc-q">Stop the rest?<small>It keeps going until you say yes</small></p><button type="button" class="idc-main idc-yes" data-a="yes">Yes, stop</button><button type="button" class="idc-main idc-keep" data-a="keep">Keep going</button></div>'
+        : '<button type="button" class="idc-main" data-a="done">Done</button>';
+  }
+  const focusAct = (a) => $('act').querySelector(`[data-a=${a}]`)?.focus({ preventScroll: true });
+  function ask() { run.asking = true; actions('ask'); focusAct('yes'); }
+  function finish(full) {
+    const r = run;
+    clearInterval(r.timer);
+    run = null;
+    const corr = Math.round(r.corr * r.given / r.total);
+    active.corr += corr; active.meal += r.given - corr;
+    log.unshift({ what: entry.carbs ? 'Meal dose' : 'Correction', when: full ? 'Just now' : `Just now, stopped early, ${u(r.total)} asked`, u: `${u(r.given)} U` });
+    if (log.length > 3) log.length = 3;
+    $('state').textContent = full ? 'All given' : 'Stopped';
+    $('led').setAttribute('fill', full ? 'var(--good)' : 'var(--text-muted)');
+    $('end').innerHTML = full ? `${r.asking ? 'It finished before you answered.' : 'The whole dose was given.'}<span>${u(active.meal + active.corr)} U is now active.</span>` : `<b>${u(r.given)} U was given. ${u(r.total - r.given)} U was not.</b><span>${u(active.meal + active.corr)} U is now active.</span>`;
+    hf.announce(full ? `All ${u(r.total)} units given` : `Stopped. ${u(r.given)} units given, ${u(r.total - r.given)} not given`);
+    actions('done');
+    focusAct('done');
+    reset(); paint(); paintHome();
+  }
+  let doneAt = 0;
+  $('act').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'ask' && run) ask();
+    if (a === 'keep' && run) { run.asking = false; actions('stop'); focusAct('ask'); }
+    if (a === 'yes' && run) { beat(); if (run) finish(false); doneAt = performance.now() + 400; }
+    if (a === 'done' && performance.now() > doneAt) { go('home'); $('open').focus({ preventScroll: true }); }
+  });
+
+  function paintHome() {
+    const all = active.meal + active.corr;
+    $('iob').textContent = `${u(all)} U`;
+    $('iobnote').textContent = log.length > 2 ? 'Fades over the next 4 hours' : 'From breakfast. Gone in 1 h 50 min';
+    $('log').innerHTML = log.map((d) => `<li><span>${d.what}<small>${d.when}</small></span><b>${d.u}</b></li>`).join('');
+  }
+
+  /* ---- keyboard ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (root.classList.contains('is-explaining')) {
+      if (e.key === 'Escape') { e.preventDefault(); closeWhy(); }
+      if (e.key === 'Tab') { e.preventDefault(); $('close').focus(); }
+      return;
+    }
+    if (e.key === 'Escape') { e.preventDefault(); if (page !== 'run') back(); else if (run?.asking) { run.asking = false; actions('stop'); focusAct('ask'); } else if (run) ask(); return; }
+    if (page !== 'calc') return;
+    if (/^\d$/.test(e.key) || e.key === '.' || e.key === ',') { e.preventDefault(); press(e.key === ',' ? '.' : e.key); }
+    if (e.key === 'Backspace') { e.preventDefault(); press('del'); }
+    const dir = { ArrowUp: 5, ArrowDown: -5 }[e.key];
+    if (dir && field === 'dose' && !expired()) { e.preventDefault(); note = ''; fresh = true; const n = work().total + dir; if (n >= 0) setDose(n); }
+  });
+
+  paint(); paintHome();
+  for (const p of order) pageEl(p).inert = p !== 'home';
+
+  /* Gallery card: carbs go in, the sensor joins, and the breakdown opens to show how it adds up. */
+  if (hf.preview) {
+    root.querySelectorAll('.idc-page').forEach((el) => { el.style.transition = 'none'; });
+    entry.carbs = 62; entry.glu = SENSOR.value; entry.sensor = true; field = 'carbs';
+    paint(); go('calc');
+    if (!hf.reducedMotion) {
+      const ghost = $('ghost');
+      const at = (el) => { const r = el.getBoundingClientRect(); ghost.style.transform = `translate(${r.left + r.width / 2}px, ${r.top + r.height / 2}px)`; ghost.style.opacity = 1; };
+      const hit = (el, fn) => [() => at(el), 380, () => { el.classList.add('is-down'); fn(); setTimeout(() => el.classList.remove('is-down'), 140); }, 420];
+      const key = (k) => $('pad').querySelector(`[data-k="${k}"]`);
+      const script = [1300, ...hit($('why'), openWhy), () => { ghost.style.opacity = 0; }, 3600, closeWhy, 700,
+        () => { reset(); paint(); }, 700, ...hit(key('6'), () => press('6')), ...hit(key('2'), () => press('2')), 500, ...hit($('sensor'), () => $('sensor').click()), () => { ghost.style.opacity = 0; }, 900];
+      let i = 0, timer;
+      const play = () => { const s = script[i++ % script.length]; if (typeof s === 'number') timer = setTimeout(play, s); else { s(); play(); } };
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flick Kana Keyboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fkk {
+    --board: color-mix(in srgb, var(--text) 11%, var(--bg)); --util: color-mix(in srgb, var(--text) 7%, var(--board));
+    position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; height: 100%; min-height: 520px;
+    background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .fkk button { border: 0; padding: 0; margin: 0; cursor: pointer; font: inherit; color: inherit; background: none; }
+  .fkk [lang=ja] { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo, var(--font-ui); }
+
+  /* chat */
+  .fkk-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px 9px; border-bottom: 1px solid var(--border); }
+  .fkk-face { width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--accent-2) 24%, var(--surface)); overflow: hidden; flex: none; }
+  .fkk-top b { display: block; font-size: 16px; line-height: 20px; font-weight: 600; }
+  .fkk-top small { display: block; font-size: 12px; line-height: 15px; color: var(--text-muted); }
+  .fkk-log { overflow-y: auto; padding: 10px 14px 8px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
+  .fkk-log:focus-visible { outline-offset: -3px; }
+  .fkk-log > :first-child { margin-top: auto; }
+  .fkk-say { max-width: 82%; flex: none; padding: 7px 13px 8px; border-radius: 18px; background: var(--surface-2); align-self: flex-start; border-bottom-left-radius: 5px; font-size: 17px; line-height: 23px; overflow-wrap: anywhere; }
+  .fkk-say small { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .fkk-say.is-me { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-radius: 18px; border-bottom-right-radius: 5px; }
+  .fkk-say.is-new { animation: fkk-in .28s var(--ease-out); transform-origin: 0 100%; }
+  .fkk-say.is-me.is-new { transform-origin: 100% 100%; }
+  @keyframes fkk-in { from { transform: translateY(26px) scale(.86); opacity: 0; } }
+  .fkk-dots { display: flex; gap: 5px; padding: 13px 14px; }
+  .fkk-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); animation: fkk-dot 1s infinite; }
+  .fkk-dots i:nth-child(2) { animation-delay: .15s; } .fkk-dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes fkk-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+  /* what is being typed */
+  .fkk-box {
+    margin: 4px 12px 8px; min-height: 44px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface);
+    font-size: 20px; line-height: 28px; overflow-wrap: anywhere; max-height: 72px; overflow-y: auto; scrollbar-width: none;
+  }
+  .fkk-comp { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+  .fkk-comp.is-word { background: color-mix(in srgb, var(--accent) 18%, transparent); text-decoration-thickness: 3px; }
+  .fkk-ghost { color: var(--accent); }
+  .fkk-last { position: relative; display: inline-block; text-decoration: inherit; text-underline-offset: 5px; }
+  .fkk-last.is-pop { animation: fkk-pop .16s var(--ease-out); }
+  @keyframes fkk-pop { from { transform: scale(1.45) translateY(-3px); } }
+  .fkk-last.is-open::after { /* the time left in which another tap changes this kana */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; border-radius: 2px; background: var(--accent); transform-origin: 0 50%; animation: fkk-fuse 1s linear forwards;
+  }
+  @keyframes fkk-fuse { to { transform: scaleX(0); } }
+  .fkk-caret { display: inline-block; width: 2px; height: 22px; margin: 0 1px; vertical-align: -4px; background: var(--accent); animation: fkk-blink 1.1s steps(1) infinite; }
+  @keyframes fkk-blink { 50% { opacity: 0; } }
+  .fkk-hold { color: var(--text-muted); font-size: 16px; }
+
+  /* suggestions */
+  .fkk-strip { display: flex; height: 52px; padding: 4px 6px; background: var(--board); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+  .fkk-strip button { flex: none; min-width: 56px; height: 44px; padding: 0 13px; border-radius: calc(var(--radius) * .7); font-size: 18px; line-height: 21px; position: relative; }
+  .fkk-strip button small { display: block; font-size: 11px; line-height: 14px; color: var(--text-muted); white-space: nowrap; }
+  .fkk-strip button + button::before { content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 1px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+  .fkk-strip button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .fkk-strip button[aria-pressed=true] small { color: inherit; }
+  .fkk-strip button:active { background: var(--surface); color: var(--text); }
+  .fkk-strip button:focus-visible { outline-offset: -3px; }
+
+  /* keys */
+  .fkk-keys { display: grid; grid-template-columns: 56px 1fr 1fr 1fr 60px; grid-template-rows: repeat(4, 56px); gap: 6px; padding: 2px 6px 26px; background: var(--board); touch-action: none; }
+  .fkk .fkk-key, .fkk .fkk-util { position: relative; border-radius: calc(var(--radius) * .7); background: var(--surface); box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 32%, transparent); touch-action: none; }
+  .fkk .fkk-util { background: var(--util); font-size: 14px; line-height: 17px; }
+  .fkk-util svg { display: block; margin: auto; }
+  .fkk-util small { display: block; font-size: 11px; line-height: 13px; }
+  .fkk .fkk-key.is-down, .fkk .fkk-util.is-down { background: color-mix(in srgb, var(--text) 24%, var(--surface)); box-shadow: none; }
+  .fkk-key b { font-size: 25px; font-weight: 400; line-height: 28px; display: block; }
+  .fkk-key i { position: absolute; font: 11px/12px var(--font-ui); color: var(--text-muted); }
+  .fkk-key .l { left: 6px; top: 22px; } .fkk-key .r { right: 6px; top: 22px; }
+  .fkk-key .u { top: 2px; left: 0; right: 0; } .fkk-key .d { bottom: 2px; left: 0; right: 0; }
+  .fkk-key.is-down i { visibility: hidden; }
+  .fkk:not(.has-hints) .fkk-key i, .fkk:not(.has-hints) small.gloss { display: none; }
+  .fkk .fkk-enter { grid-column: 5; grid-row: 3 / span 2; font-weight: 600; }
+  .fkk .fkk-enter.is-send { background: var(--accent); color: var(--on-accent); }
+  .fkk-util[aria-disabled=true] { cursor: default; }
+  .fkk-util[aria-disabled=true] > * { opacity: .55; }
+  .fkk-mod span { font-size: 16px; }
+  .fkk-mod em { display: block; font-style: normal; font-size: 13px; line-height: 16px; color: var(--accent); }
+  .fkk-mod em:empty { display: none; }
+  .fkk .is-no { animation: fkk-no .28s; }
+  @keyframes fkk-no { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  .fkk-keys :focus-visible { outline-offset: -1px; z-index: 1; }
+
+  /* the lens slides from the key towards the flick, over the petals if they are open */
+  .fkk-petal, .fkk-lens {
+    position: absolute; left: 0; top: 0; width: 66px; height: 54px; margin: -27px 0 0 -33px; display: grid; place-items: center; pointer-events: none; z-index: 5;
+    border-radius: calc(var(--radius) * .8); background: var(--surface); color: var(--text); font-size: 26px; line-height: 1; box-shadow: var(--shadow), 0 0 0 1px var(--border);
+  }
+  .fkk-petal { opacity: 0; transition: opacity 90ms; }
+  .fkk-petals.is-open .fkk-petal { opacity: 1; }
+  .fkk-petal small { position: absolute; bottom: 3px; font: 11px/12px var(--font-ui); color: var(--text-muted); }
+  .fkk-petals.is-open .fkk-petal { padding-bottom: 8px; }
+  .fkk:not(.has-hints) .fkk-petal small { display: none; }
+  .fkk-lens { z-index: 6; font-size: 32px; opacity: 0; transition: opacity 110ms 40ms; will-change: transform; }
+  .fkk-lens.is-on { opacity: 1; transition: transform 75ms var(--ease-out), background 60ms, color 60ms; }
+  .fkk-lens.is-first { transition: none; }
+  .fkk-lens.is-flick { background: var(--accent); color: var(--on-accent); }
+  .fkk-touch { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; z-index: 7; pointer-events: none; opacity: 0; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg) 70%, transparent); transition: opacity .18s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fkk *, .fkk *::after { transition: none !important; animation: none !important; }
+    .fkk-last.is-open::after { transform: none; }
+    .fkk .is-no { outline: 3px solid var(--bad); outline-offset: -3px; }
+  }
+</style>
+
+<main class="fkk has-hints" id="fkk">
+  <header class="fkk-top">
+    <svg class="fkk-face" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 34c1-8 6-10 11-10s10 2 11 10z" fill="var(--accent-2)"/><circle cx="17" cy="16" r="7" fill="var(--surface)"/><path d="M8.500 19C7 8 12 6 17 6s10 2 8.500 13c-1.500-1-2-4-2.500-6-4 1-8 .5-10-1-.5 3-2 5-4.500 7z" fill="var(--text)"/></svg>
+    <div><b>Haruka</b><small id="fkk-status">Active now</small></div>
+  </header>
+  <div class="fkk-log" id="fkk-log" role="log" aria-label="Chat with Haruka" tabindex="0">
+    <div class="fkk-say is-me" lang="ja">仕事おわった！</div>
+    <div class="fkk-say"><span lang="ja">今夜、何食べる？</span><small class="gloss">What shall we eat tonight?</small></div>
+  </div>
+  <div class="fkk-box" id="fkk-box" role="textbox" aria-readonly="true" aria-label="Message" tabindex="0" lang="ja"></div>
+  <div class="fkk-strip" id="fkk-strip" role="group" aria-label="Suggestions"></div>
+  <div class="fkk-keys" id="fkk-keys" role="group" aria-label="Kana keyboard"></div>
+  <div class="fkk-petals" id="fkk-petals" aria-hidden="true" lang="ja"></div>
+  <div class="fkk-lens" id="fkk-lens" aria-hidden="true" lang="ja"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fkk-' + id);
+  const root = document.getElementById('fkk'), keysEl = $('keys'), lens = $('lens'), petals = $('petals'), strip = $('strip'), box = $('box'), log = $('log');
+
+  /* ---- the layout: centre, left, up, right, down ---- */
+  const DIRS = ['c', 'l', 'u', 'r', 'd'], VEC = { c: [0, 0], l: [-1, 0], u: [0, -1], r: [1, 0], d: [0, 1] };
+  const ROWS = {
+    a: { k: 'あいうえお', s: 'a i u e o', more: 'ぁぃぅぇぉ' }, ka: { k: 'かきくけこ', s: 'ka ki ku ke ko' }, sa: { k: 'さしすせそ', s: 'sa shi su se so' },
+    ta: { k: 'たちつてと', s: 'ta chi tsu te to', more: 'っ' }, na: { k: 'なにぬねの', s: 'na ni nu ne no' }, ha: { k: 'はひふへほ', s: 'ha hi fu he ho' },
+    ma: { k: 'まみむめも', s: 'ma mi mu me mo' }, ya: { k: 'や「ゆ」よ', s: 'ya 「 yu 」 yo', cycle: 'やゆよゃゅょ' }, ra: { k: 'らりるれろ', s: 'ra ri ru re ro' },
+    wa: { k: 'わをんー〜', s: 'wa wo n ー 〜', cycle: 'わをんゎー' }, pun: { k: '、。？！…', s: '、 。 ？ ！ …', cycle: '、。？！…' },
+  };
+  for (const r of Object.values(ROWS)) { r.k = [...r.k]; r.s = r.s.split(' '); r.cycle = [...(r.cycle || r.k.join('') + (r.more || ''))]; }
+  const FORMS = ['かが', 'きぎ', 'くぐ', 'けげ', 'こご', 'さざ', 'しじ', 'すず', 'せぜ', 'そぞ', 'ただ', 'ちぢ', 'つっづ', 'てで', 'とど', 'はばぱ', 'ひびぴ', 'ふぶぷ', 'へべぺ', 'ほぼぽ',
+    'あぁ', 'いぃ', 'うぅゔ', 'えぇ', 'おぉ', 'やゃ', 'ゆゅ', 'よょ', 'わゎ'];
+  const nextForm = (ch) => { const f = FORMS.find((x) => ch && x.includes(ch)); return f ? f[(f.indexOf(ch) + 1) % f.length] : ''; };
+
+  /* ---- a pocket dictionary: reading, word, gloss ---- */
+  const DICT = `すし 寿司 sushi|すきやき すき焼き beef hotpot|すき 好き like|らーめん ラーメン ramen|うどん うどん udon|うなぎ 鰻 eel|そば 蕎麦 soba|かれー カレー curry|やきにく 焼肉 grilled beef|やきとり 焼き鳥 chicken skewers|ぎょうざ 餃子 dumplings|てんぷら 天ぷら tempura|ぴざ ピザ pizza|ぱすた パスタ pasta|なべ 鍋 hotpot|さしみ 刺身 sashimi|さかな 魚 fish|おにぎり おにぎり rice ball|おこのみやき お好み焼き savoury pancake|かつどん カツ丼 cutlet bowl|にく 肉 meat|ごはん ご飯 rice, a meal|いいね いいね nice|ありがとう ありがとう thank you|こんや 今夜 tonight|きょう 今日 today|あした 明日 tomorrow|いま 今 now|たべる 食べる eat|たべたい 食べたい want to eat|たべよう 食べよう let's eat|いく 行く go|いこう 行こう let's go|うん うん yeah|ごめん ごめん sorry|わかった 分かった got it|わたし 私 I|えき 駅 station|あとで 後で later|またね またね see you|がいい がいい would be good|にしよう にしよう let's have|どう どう how about|はやい 早い early|とり 鶏 chicken|がすき が好き I like|おなかすいた お腹すいた I'm hungry|ねこ 猫 cat|なに 何 what`
+    .split('|').map((l) => { const [read, word, ...g] = l.split(' '); return { read, word, gloss: g.join(' ') }; });
+  const GLUE = [...'がをにはでもとのかへねよ、。？！…ー'];
+  const kata = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  function sentence(s, depth = 0) { // すしたべたい！ -> 寿司食べたい！
+    if (!s) return '';
+    if (depth > 12) return null;
+    for (const w of DICT.filter((d) => s.startsWith(d.read)).sort((a, b) => b.read.length - a.read.length)) {
+      const rest = sentence(s.slice(w.read.length), depth + 1);
+      if (rest !== null) return w.word + rest;
+    }
+    if (depth && GLUE.includes(s[0])) { const rest = sentence(s.slice(1), depth + 1); if (rest !== null) return s[0] + rest; }
+    return null;
+  }
+  function suggest() {
+    const out = [], add = (word, gloss, read) => { if (word && !out.some((o) => o.word === word)) out.push({ word, gloss, read }); };
+    if (!comp) {
+      const list = !done ? ['うん', 'いいね', 'お腹すいた', 'ごめん'] : /[うるいね！。？]$/.test(done) ? ['！', '？', '。', 'ね'] : ['がいい', '食べたい', 'にしよう', 'が好き', '！'];
+      list.forEach((w) => add(w, DICT.find((d) => d.word === w)?.gloss || { '！': 'mark', '？': 'mark', '。': 'stop', 'ね': 'right?' }[w]));
+      return out;
+    }
+    DICT.filter((d) => d.read === comp).forEach((d) => add(d.word, d.gloss));
+    if (comp.length > 2) add(sentence(comp), 'whole phrase');
+    DICT.filter((d) => d.read !== comp && d.read.startsWith(comp)).slice(0, 6).forEach((d) => add(d.word, d.gloss));
+    if (/[ぁ-ゖ]/.test(comp)) add(kata(comp), 'katakana');
+    add(comp, 'as typed');
+    return out;
+  }
+
+  /* ---- text ---- */
+  const TAP_AGAIN = 1000;
+  let done = '', comp = '', sel = -1, options = [];
+  let cyc = null, cycTimer;       // the kana that repeated taps are still changing: { id, i, until }
+  let rom = '', soft = false;     // letters from a hardware keyboard that are not a kana yet
+  let ghost = null;               // what lifting the finger now would type: { ch, swap }
+  let past = [], lastKey = 'sa', popNext = false;
+
+  const save = () => { past.push([done, comp]); if (past.length > 80) past.shift(); };
+  const open = () => cyc && performance.now() < cyc.until;
+  function endCycle() { clearTimeout(cycTimer); if (cyc) { cyc = null; } }
+  function startCycle(id, i) {
+    clearTimeout(cycTimer);
+    cyc = { id, i, until: performance.now() + TAP_AGAIN };
+    cycTimer = setTimeout(() => { if (!press || press.id !== id) { cyc = null; paintText(); paintKeys(); } }, TAP_AGAIN);
+  }
+  function take() { if (sel >= 0) { done += options[sel].word; comp = ''; sel = -1; return true; } }
+
+  function type(id, dir) {
+    const row = ROWS[id];
+    if (dir === 'c' && cyc?.id === id && press?.swap !== false) {
+      save();
+      const i = (cyc.i + 1) % row.cycle.length;
+      comp = comp.slice(0, -1) + row.cycle[i];
+      startCycle(id, i);
+    } else {
+      if ((done + comp).length >= 60) return refuse(keyEl[id], 'Message is full');
+      save(); take();
+      comp += row.k[DIRS.indexOf(dir)];
+      if (dir === 'c') startCycle(id, 0); else endCycle();
+    }
+    popNext = true;
+    hf.announce(comp.at(-1));
+    paint();
+  }
+  function modify() {
+    const to = sel < 0 && nextForm(comp.at(-1));
+    if (!to) return refuse(util.mod, comp ? 'No other form' : 'Type a kana first');
+    save(); endCycle();
+    comp = comp.slice(0, -1) + to; popNext = true;
+    hf.announce(to); paint();
+  }
+  function back() { // the vowel before: for one tap too many
+    const ch = comp.at(-1), id = sel < 0 && Object.keys(ROWS).find((k) => ROWS[k].cycle.includes(ch) || ROWS[k].k.includes(ch));
+    if (!id) return refuse(util.back, comp ? 'No kana before this one' : 'Type a kana first');
+    save();
+    const list = ROWS[id].cycle, i = (Math.max(0, list.indexOf(ch)) + list.length - 1) % list.length;
+    comp = comp.slice(0, -1) + list[i]; popNext = true;
+    startCycle(id, i);
+    hf.announce(list[i]); paint();
+  }
+  function next() { if (!open()) return refuse(util.next, 'The kana is already set'); endCycle(); hf.announce('Next kana'); paint(); }
+  function erase(held) { // holding the key down is one change to undo, not thirty
+    if (rom) { rom = ''; return paint(); }
+    if (sel >= 0) { sel = -1; return paint(); }
+    if (!comp && !done) return refuse(util.del, 'Nothing to delete');
+    if (!held) save();
+    endCycle();
+    const gone = (comp || done).at(-1);
+    if (comp) comp = comp.slice(0, -1); else done = done.slice(0, -1);
+    hf.announce(`Deleted ${gone}`); paint();
+  }
+  function undo() {
+    if (!past.length) return refuse(util.undo, 'Nothing to undo');
+    [done, comp] = past.pop(); sel = -1; rom = ''; endCycle();
+    hf.announce(done + comp ? `Undone. ${done + comp}` : 'Undone. Empty'); paint();
+  }
+  function space() {
+    flushRomaji(); endCycle();
+    if (comp) { sel = (sel + 1) % options.length; hf.announce(`${options[sel].word}, ${options[sel].gloss}`); return paint(); }
+    if (!done || done.endsWith('　')) return refuse(util.space, 'Nothing to convert');
+    save(); done += '　'; paint();
+  }
+  function pick(i) {
+    const o = options[i];
+    if (!o) return;
+    save(); endCycle(); rom = ''; sel = -1; comp = ''; done += o.word;
+    popNext = true;
+    hf.announce(`${o.word}, ${o.gloss}`); paint();
+  }
+  let settledAt = -1e9;
+  function enter() {
+    flushRomaji(); endCycle();
+    const now = performance.now();
+    if (comp) { save(); if (!take()) { done += comp; comp = ''; } settledAt = now; hf.announce(`${done}. Press again to send`); return paint(); }
+    if (now - settledAt < 350) return;           // a double tap confirms once, it does not send
+    if (!done.trim()) return refuse(util.enter, 'Nothing to send');
+    const text = done.trim();
+    done = ''; past = []; settledAt = now + 200;
+    bubble(true, text); paint(); answer(text);
+  }
+
+  /* ---- Haruka ---- */
+  let agreed = false, replyTimer = [];
+  function bubble(me, ja, en) {
+    const el = document.createElement('div');
+    el.className = 'fkk-say is-new' + (me ? ' is-me' : '');
+    const s = document.createElement('span'); s.lang = 'ja'; s.textContent = ja; el.append(s);
+    if (en) { const g = document.createElement('small'); g.className = 'gloss'; g.textContent = en; el.append(g); }
+    log.append(el); while (log.children.length > 24) log.firstChild.remove();
+    log.scrollTop = 1e6;
+  }
+  const ANSWERS = [
+    [/寿司|すし|スシ|刺身/, '寿司いいね！7時に駅で？', 'Sushi, nice! Station at seven?'],
+    [/ラーメン|らーめん/, 'ラーメン！替え玉するぞ', "Ramen! I'm getting extra noodles"],
+    [/うどん|そば|蕎麦|ソバ/, 'あったまるね。賛成！', "That'll warm us up. I'm in!"],
+    [/カレー|かれー/, 'カレー！辛いのにしよう', "Curry! Let's go spicy"],
+    [/焼肉|やきにく|肉|焼き鳥|鶏/, 'お肉！お腹すいてきた', "Meat! Now I'm hungry"],
+    [/鍋|なべ|すき焼き|餃子|天ぷら|鰻|ピザ|パスタ|お好み焼き|カツ丼|魚|おにぎり/, 'それいいね！7時に駅で？', 'Good idea! Station at seven?'],
+  ];
+  function answer(text) {
+    const hit = ANSWERS.find(([re]) => re.test(text));
+    const [ja, en] = hit ? hit.slice(1) : agreed ? ['じゃ、またあとで！', 'See you later, then!'] : ['うんうん。で、何食べる？', 'Mm-hm. So, what shall we eat?'];
+    if (hit) agreed = true;
+    replyTimer.forEach(clearTimeout); log.querySelector('.fkk-dots')?.remove();
+    replyTimer = [setTimeout(() => {
+      const d = document.createElement('div'); d.className = 'fkk-say fkk-dots'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>';
+      log.append(d); log.scrollTop = 1e6; $('status').textContent = 'Typing…';
+    }, 650), setTimeout(() => { log.querySelector('.fkk-dots')?.remove(); $('status').textContent = 'Active now'; bubble(false, ja, en); }, 1900)];
+  }
+
+  /* ---- drawing ---- */
+  const keyEl = {}, util = {};
+  const icon = (d) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const UTIL = {
+    next: ['Next kana: lets you type the same key twice', icon('<path d="M4 12h15M13 6l6 6-6 6"/>'), next],
+    back: ['Previous kana on this key', icon('<path d="M5 12a7 7 0 1 0 2.300-5.200"/><path d="M8.500 2.500 7 7l4.500 1.300"/>'), back],
+    undo: ['Undo', icon('<path d="M8 5 4 9l4 4"/><path d="M4.500 9H14a5 5 0 0 1 0 10h-4"/>'), undo],
+    hint: ['Romaji hints', '<span>abc</span><small>hints</small>', () => {
+      const on = root.classList.toggle('has-hints'); util.hint.setAttribute('aria-pressed', on); hf.announce(on ? 'Hints on' : 'Hints off'); paint();
+    }],
+    del: ['Delete', icon('<path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="m12 9.500 5 5m0-5-5 5"/>'), erase],
+    space: ['', '', space],
+    enter: ['', '', enter],
+    mod: ['', '<span lang="ja">゛゜小</span><em lang="ja"></em>', modify],
+  };
+  const GRID = [['next', 'a', 'ka', 'sa', 'del'], ['back', 'ta', 'na', 'ha', 'space'], ['undo', 'ma', 'ya', 'ra', 'enter'], ['hint', 'mod', 'wa', 'pun', 'enter']];
+  GRID.forEach((line, y) => line.forEach((id, x) => {
+    if (util[id]) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.k = id; b.tabIndex = -1;
+    b.style.gridArea = id === 'enter' ? '' : `${y + 1} / ${x + 1}`;
+    const row = ROWS[id];
+    if (row) {
+      b.className = 'fkk-key';
+      b.innerHTML = `<b lang="ja">${row.k[0]}</b>` + ['l', 'u', 'r', 'd'].map((d, i) => `<i class="${d}">${row.s[i + 1]}</i>`).join('');
+      b.setAttribute('aria-label', id === 'pun' ? 'Punctuation' : `${row.k[0]}, ${row.s.filter((s) => /[a-z]/.test(s)).join(' ')}`);
+      keyEl[id] = b;
+    } else {
+      b.className = `fkk-util fkk-${id}`; b.innerHTML = UTIL[id][1];
+      if (UTIL[id][0]) b.setAttribute('aria-label', UTIL[id][0]);
+      util[id] = b;
+    }
+    keysEl.append(b);
+  }));
+  util.hint.setAttribute('aria-pressed', 'true');
+  const all = { ...keyEl, ...util };
+  all.sa.tabIndex = 0;
+
+  function paintText() {
+    const put = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; box.append(s); return s; };
+    box.textContent = '';
+    if (done) put('', done);
+    const live = open() || (ghost?.swap);
+    const shown = sel >= 0 ? options[sel].word : ghost?.swap ? comp.slice(0, -1) : comp;
+    if (shown) {
+      const s = put('fkk-comp' + (sel >= 0 ? ' is-word' : ''), sel >= 0 ? shown : shown.slice(0, -1));
+      if (sel < 0) {
+        const l = document.createElement('span'); l.textContent = shown.at(-1);
+        l.className = 'fkk-last' + (popNext ? ' is-pop' : '') + (live && !ghost ? ' is-open' : '');
+        s.append(l);
+      }
+    }
+    popNext = false;
+    if (ghost) put('fkk-comp fkk-ghost', ghost.ch);
+    if (rom) put('fkk-ghost', rom);
+    put('fkk-caret', '');
+    if (!done && !comp && !ghost && !rom) { const h = put('fkk-hold', 'メッセージ'); h.setAttribute('aria-hidden', 'true'); }
+    box.scrollTop = 1e6;
+  }
+  function paintStrip() {
+    const had = strip.contains(document.activeElement), before = options.map((o) => o.word).join('|');
+    if (sel < 0 || !options.length) options = suggest();
+    if (before !== options.map((o) => o.word).join('|')) {
+      strip.textContent = ''; strip.scrollLeft = 0;
+      options.forEach((o, i) => {
+        const b = document.createElement('button'); b.type = 'button';
+        const w = document.createElement('span'); w.lang = 'ja'; w.textContent = o.word;
+        const g = document.createElement('small'); g.className = 'gloss'; g.textContent = o.gloss;
+        b.append(w, g); b.setAttribute('aria-label', `${o.word}, ${o.gloss}`);
+        b.addEventListener('click', () => { closeCross(); pick(i); });
+        strip.append(b);
+      });
+      if (had) all[lastKey].focus({ preventScroll: true });
+    }
+    [...strip.children].forEach((b, i) => {
+      b.setAttribute('aria-pressed', i === sel);
+      if (i === sel) strip.scrollLeft = b.offsetLeft - 60;
+    });
+  }
+  const setHtml = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+  function paintKeys() {
+    const g = root.classList.contains('has-hints'), two = (ja, en) => `<span lang="ja">${ja}</span>${g ? `<small>${en}</small>` : ''}`;
+    const send = !comp && !rom, can = send ? !!done : true;
+    setHtml(util.enter, comp || rom ? two('確定', 'confirm') : two('送信', 'send'));
+    util.enter.setAttribute('aria-label', send ? 'Send' : 'Confirm the text');
+    util.enter.classList.toggle('is-send', send && !!done);
+    util.enter.setAttribute('aria-disabled', !can);
+    setHtml(util.space, comp ? two('次候補', 'convert') : two('空白', 'space'));
+    util.space.setAttribute('aria-label', comp ? 'Convert: next suggestion' : 'Space');
+    const to = sel < 0 ? nextForm(comp.at(-1)) : '';
+    util.mod.lastChild.textContent = to ? `${comp.at(-1)}→${to}` : '';
+    util.mod.setAttribute('aria-label', to ? `Change ${comp.at(-1)} to ${to}` : 'Voiced or small form');
+    util.mod.setAttribute('aria-disabled', !to);
+    util.next.setAttribute('aria-disabled', !open());
+    util.back.setAttribute('aria-disabled', !comp || sel >= 0);
+    util.undo.setAttribute('aria-disabled', !past.length);
+    util.del.setAttribute('aria-disabled', !comp && !done);
+  }
+  function paint() { paintStrip(); paintText(); paintKeys(); }
+  function refuse(el, why) {
+    el.classList.remove('is-no'); void el.offsetWidth; el.classList.add('is-no');
+    setTimeout(() => el.classList.remove('is-no'), 320);
+    hf.announce(why);
+  }
+
+  /* ---- the lens and the cross ---- */
+  function spot(id, dir, cross) {
+    const k = keyEl[id].getBoundingClientRect(), r = root.getBoundingClientRect();
+    const cx = k.left - r.left + k.width / 2, cy = k.top - r.top + k.height / 2, [vx, vy] = VEC[dir];
+    const shift = cross ? Math.min(0, r.height - 4 - 27 - (cy + 57)) : 0;   // bottom row: the whole cross moves up a little
+    let x = cx + vx * 70, y = cy + vy * 57 + shift;
+    if (!cross) {
+      if (dir === 'c') y = cy - 62;
+      if (dir === 'u') y = cy - 68;
+      if (dir === 'd') y = Math.min(y, r.height - 30);
+    }
+    return `translate(${Math.min(r.width - 35, Math.max(35, x))}px, ${y}px)`;
+  }
+  function showLens(id, dir, ch, cross, first) {
+    lens.classList.toggle('is-first', !!first);
+    lens.style.transform = spot(id, dir, cross) + (first && !hf.reducedMotion ? ' scale(.9)' : '');
+    lens.textContent = ch;
+    lens.classList.add('is-on');
+    lens.classList.toggle('is-flick', dir !== 'c' || !!cross);
+    if (first) { void lens.offsetWidth; lens.classList.remove('is-first'); lens.style.transform = spot(id, dir, cross); }
+  }
+  const hideLens = () => lens.classList.remove('is-on');
+  function openPetals(id, base) {
+    petals.textContent = '';
+    DIRS.forEach((d, i) => {
+      const p = document.createElement('div'); p.className = 'fkk-petal'; p.style.transform = spot(id, d, true);
+      p.textContent = d === 'c' ? base : ROWS[id].k[i];
+      const s = document.createElement('small'); s.textContent = d === 'c' && base !== ROWS[id].k[0] ? '' : ROWS[id].s[i]; p.append(s);
+      petals.append(p);
+    });
+    void petals.offsetWidth; petals.classList.add('is-open');
+  }
+  const closePetals = () => petals.classList.remove('is-open');
+
+  /* ---- one press of a kana key. The finger, the preview and the tests all go through these three ---- */
+  const FLICK = 15, HOME = 10, HOLD = 300;
+  let press = null;
+  function down(id, x, y) {
+    closeCross(); flushRomaji();
+    const swap = !!open() && cyc.id === id && sel < 0;
+    if (!swap) endCycle();
+    const row = ROWS[id], base = swap ? row.cycle[(cyc.i + 1) % row.cycle.length] : row.k[0];
+    press = { id, x, y, dir: 'c', swap, base, cross: false };
+    clearTimeout(cycTimer);
+    roam(id, false);
+    keyEl[id].classList.add('is-down');
+    showLens(id, 'c', base, false, true);
+    press.timer = setTimeout(spread, HOLD);
+    aim();
+  }
+  function spread() { if (press) { press.cross = true; openPetals(press.id, press.base); showLens(press.id, press.dir, letter(), true); } }
+  const letter = () => press.dir === 'c' ? press.base : ROWS[press.id].k[DIRS.indexOf(press.dir)];
+  function aim() { ghost = { ch: letter(), swap: press.swap && press.dir === 'c' }; if (sel >= 0) ghost.swap = false; paintText(); }
+  function move(x, y) {
+    if (!press) return;
+    const dx = x - press.x, dy = y - press.y, ax = Math.abs(dx), ay = Math.abs(dy), far = Math.hypot(dx, dy);
+    let dir = press.dir;
+    if (far < (dir === 'c' ? FLICK : HOME)) dir = 'c';
+    else {
+      const wasX = dir === 'l' || dir === 'r', wasY = dir === 'u' || dir === 'd';
+      const horizontal = ax * (wasX ? 1.25 : 1) >= ay * (wasY ? 1.25 : 1);   // near a diagonal, keep the direction already chosen
+      dir = horizontal ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'u' : 'd');
+    }
+    if (dir === press.dir) return;
+    press.dir = dir;
+    if (!press.cross) { clearTimeout(press.timer); press.timer = setTimeout(spread, HOLD); }
+    showLens(press.id, dir, letter(), press.cross);
+    aim();
+  }
+  function up(keep = true) {
+    if (!press) return;
+    const p = press;
+    clearTimeout(p.timer); keyEl[p.id].classList.remove('is-down');
+    ghost = null; closePetals(); hideLens();
+    if (keep) { if (!p.swap) cyc = null; type(p.id, p.dir); } else { cyc = null; paint(); }
+    press = null;
+  }
+
+  /* ---- fingers and mouse ---- */
+  let finger = null;
+  keysEl.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('button');
+    if (e.button || !el) return;
+    if (press) { up(); finger = null; }          // the other thumb is already on its way: finish the first kana
+    const id = el.dataset.k;
+    if (keyEl[id]) { finger = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch {} down(id, e.clientX, e.clientY); return; }
+    closeCross(); roam(id, false);
+    el.classList.add('is-down');
+    if (id === 'enter' || id === 'hint' || id === 'undo') return;                  // these wait for the click
+    UTIL[id][2]();
+    clearTimeout(repeat);
+    if (id === 'del') { const again = () => { if (comp || done) { erase(true); repeat = setTimeout(again, 75); } }; repeat = setTimeout(again, 420); }
+  });
+  let repeat;
+  keysEl.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== finger) return;
+    move(e.clientX, e.clientY);
+  });
+  const lift = (e) => {
+    clearTimeout(repeat);
+    Object.values(util).forEach((u) => u.classList.remove('is-down'));
+    if (e.pointerId !== finger) return;
+    finger = null;
+    if (e.type === 'pointerup') { move(e.clientX, e.clientY); up(); } else up(false);
+  };
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  keysEl.addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    const id = el.dataset.k;
+    if (keyEl[id]) { if (!e.detail) { roam(id, false); down(id, 0, 0); up(); } return; }   // a screen reader's click is a tap
+    if (!e.detail || id === 'enter' || id === 'hint' || id === 'undo') UTIL[id][2]();
+  });
+  keysEl.addEventListener('contextmenu', (e) => e.preventDefault());
+  addEventListener('blur', () => { clearTimeout(repeat); if (finger !== null) { finger = null; up(false); } });
+
+  /* ---- keyboard: walk the keys, or simply type romaji ---- */
+  let cross = null;
+  function openCross(id) {
+    const swap = !!open() && cyc.id === id && sel < 0;
+    cross = { id }; press = { id, dir: 'c', swap, base: swap ? ROWS[id].cycle[(cyc.i + 1) % ROWS[id].cycle.length] : ROWS[id].k[0], cross: true };
+    if (!swap) endCycle(); else clearTimeout(cycTimer);
+    keyEl[id].classList.add('is-down');
+    openPetals(id, press.base); showLens(id, 'c', press.base, true, true); aim();
+    const r = ROWS[id];
+    hf.announce(`Enter ${press.base}, left ${r.k[1]}, up ${r.k[2]}, right ${r.k[3]}, down ${r.k[4]}`);
+  }
+  function closeCross() { if (cross) { cross = null; up(false); } }
+  function choose(dir) {
+    press.dir = dir; showLens(cross.id, dir, letter(), true);
+    cross = null; const p = press, lit = letter();
+    up();
+    flash(p.id, dir, lit);
+  }
+  let flashTimer;
+  function flash(id, dir, ch) { // after keys, show the flick that would have done the same
+    showLens(id, dir, ch, false, true); keyEl[id].classList.add('is-down');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => { if (press) return; hideLens(); Object.values(keyEl).forEach((k) => k.classList.remove('is-down')); }, 170);
+  }
+  function roam(id, focus = true) {
+    Object.values(all).forEach((b) => { b.tabIndex = -1; });
+    all[id].tabIndex = 0; lastKey = id;
+    if (focus) all[id].focus({ preventScroll: true });
+  }
+  const ARROW = { ArrowLeft: 'l', ArrowUp: 'u', ArrowRight: 'r', ArrowDown: 'd' };
+  function walk(dir) {
+    const [vx, vy] = VEC[dir], at = document.activeElement, inStrip = [...strip.children].indexOf(at);
+    if (inStrip >= 0) {
+      if (vy > 0) roam('ka'); else if (vx) strip.children[inStrip + vx]?.focus();
+      return;
+    }
+    if (!keysEl.contains(at)) return roam(lastKey);
+    let y = GRID.findIndex((l) => l.includes(at.dataset.k)), x = GRID[y].indexOf(at.dataset.k);
+    const from = at.dataset.k;
+    while (true) {
+      x += vx; y += vy;
+      if (y < 0) return strip.children[0]?.focus();
+      if (!GRID[y]?.[x]) return;
+      if (GRID[y][x] !== from) return roam(GRID[y][x]);
+    }
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); closeCross(); return undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const at = document.activeElement, onKana = keyEl[at?.dataset?.k] && at.dataset.k, dir = ARROW[e.key];
+    if (cross) {
+      if (e.repeat && !dir) return e.preventDefault();
+      if (dir) { e.preventDefault(); return choose(dir); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return choose('c'); }
+      closeCross();
+      if (e.key === 'Escape') { e.preventDefault(); return; }
+    }
+    if (dir) { e.preventDefault(); return walk(dir); }
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (rom || (at === box || at === document.body || at === log)) { e.preventDefault(); if (!e.repeat) (e.key === ' ' ? space : enter)(); return; }
+      if (onKana) { e.preventDefault(); if (!e.repeat) openCross(onKana); }
+      else if (e.repeat) e.preventDefault();
+      return;
+    }
+    if (e.key === 'Backspace') { e.preventDefault(); return erase(e.repeat); }
+    if (/^[a-z,.?!-]$/i.test(e.key)) { e.preventDefault(); romaji(e.key.toLowerCase()); }
+  });
+
+  const SOUND = {};
+  {
+    const five = { '': 'あいうえお', k: 'かきくけこ', s: 'さしすせそ', t: 'たちつてと', n: 'なにぬねの', h: 'はひふへほ', m: 'まみむめも', r: 'らりるれろ', g: 'がぎぐげご', z: 'ざじずぜぞ', d: 'だぢづでど', b: 'ばびぶべぼ', p: 'ぱぴぷぺぽ' };
+    for (const [c, k] of Object.entries(five)) [...'aiueo'].forEach((v, i) => { SOUND[c + v] = k[i]; });
+    const small = { a: 'ゃ', u: 'ゅ', o: 'ょ' };
+    for (const [c, k] of Object.entries({ ky: 'き', sh: 'し', sy: 'し', ch: 'ち', ty: 'ち', ny: 'に', hy: 'ひ', my: 'み', ry: 'り', gy: 'ぎ', j: 'じ', zy: 'じ', by: 'び', py: 'ぴ' })) for (const v in small) SOUND[c + v] = k + small[v];
+    Object.assign(SOUND, { shi: 'し', chi: 'ち', tsu: 'つ', fu: 'ふ', ji: 'じ', ya: 'や', yu: 'ゆ', yo: 'よ', wa: 'わ', wo: 'を', '-': 'ー', ',': '、', '.': '。', '?': '？', '!': '！' });
+  }
+  function emit(text) {
+    if ((done + comp).length >= 60) return refuse(util.del, 'Message is full');
+    save(); take(); comp += text; popNext = true;
+    let base = text.at(-1);
+    for (const f of FORMS) if (f.includes(base)) base = f[0];
+    const id = Object.keys(ROWS).find((k) => ROWS[k].k.includes(base));
+    if (id) flash(id, DIRS[ROWS[id].k.indexOf(base)], text.at(-1));
+    hf.announce(text);
+  }
+  function romaji(ch) {
+    endCycle();
+    if (rom === 'n' && soft && !/[aiueoy]/.test(ch)) rom = '';
+    soft = false; rom += ch;
+    if (rom === 'nn') { emit('ん'); rom = 'n'; soft = true; }
+    else if (rom[0] === 'n' && rom.length === 2 && !/[aiueoy]/.test(rom[1])) { emit('ん'); rom = rom[1]; }
+    else if (rom.length === 2 && rom[0] === rom[1] && /[a-z]/.test(ch) && !/[aiueo]/.test(ch)) { emit('っ'); rom = ch; }
+    if (SOUND[rom]) { emit(SOUND[rom]); rom = ''; }
+    else if (rom && !Object.keys(SOUND).some((k) => k.startsWith(rom))) rom = Object.keys(SOUND).some((k) => k.startsWith(ch)) ? ch : '';
+    paint();
+  }
+  function flushRomaji() { if (rom === 'n' && !soft) emit('ん'); if (rom) { rom = ''; soft = false; paintStrip(); } }
+
+  paint();
+
+  /* ---- gallery card: a slow thumb types sushi, picks the kanji and sends it ---- */
+  if (hf.preview) {
+    const dot = document.createElement('div'); dot.className = 'fkk-touch'; root.append(dot);
+    const still = hf.reducedMotion;
+    const at = (el) => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; };
+    const place = (x, y, on = 1) => { dot.style.transform = `translate(${x}px, ${y}px)`; dot.style.opacity = on; };
+    let run = 0;
+    const wait = (ms, id) => new Promise((ok, no) => setTimeout(() => id === run ? ok() : no(), ms));
+    async function flick(k, dir, id, hold = 420) {
+      const [x, y] = at(keyEl[k]); place(x, y); await wait(260, id);
+      down(k, x, y); await wait(240, id);
+      const [vx, vy] = VEC[dir];
+      for (let i = 1; i <= 8; i++) { place(x + vx * 5 * i, y + vy * 5 * i); move(x + vx * 5 * i, y + vy * 5 * i); await wait(16, id); }
+      await wait(hold, id); up(); dot.style.opacity = 0; await wait(520, id);
+    }
+    const first = log.innerHTML;
+    async function play(id) {
+      try {
+        // Start with the thumb already flicking left for shi.
+        comp = 'す'; paint(); const [x, y] = at(keyEl.sa); place(x - 40, y); down('sa', x, y); move(x - 40, y); clearTimeout(press.timer);
+        if (still) return;
+        await wait(1700, id); up(); dot.style.opacity = 0; await wait(700, id);
+        while (true) {
+          const b = strip.children[0]; const [bx, by] = at(b); place(bx, by); await wait(450, id); pick(0); await wait(250, id); dot.style.opacity = 0; await wait(700, id);
+          const [ex, ey] = at(util.enter); place(ex, ey); await wait(400, id); settledAt = -1e9; enter(); await wait(200, id); dot.style.opacity = 0; await wait(4300, id);
+          log.innerHTML = first; done = comp = ''; past = []; agreed = false; paint(); await wait(900, id);
+          await flick('sa', 'u', id); await flick('sa', 'l', id); await wait(300, id);
+        }
+      } catch { /* paused */ }
+    }
+    const reset = () => { run++; replyTimer.forEach(clearTimeout); if (press) up(false); log.innerHTML = first; done = comp = ''; past = []; sel = -1; paint(); };
+    hf.on('pause', () => { run++; });
+    hf.on('resume', () => { reset(); play(run); });
+    if (!hf.paused) play(run);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

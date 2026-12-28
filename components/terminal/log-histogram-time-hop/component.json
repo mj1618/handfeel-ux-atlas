@@ -1,0 +1,150 @@
+{
+  "id": "log-histogram-time-hop",
+  "name": "Log Histogram Time Hop",
+  "origin": "sourced",
+  "summary": "Flip between raw log lines and a histogram of the same moment, then hop straight from error to error.",
+  "description": "Two views of one log share a clock. In the line view, single keys leap to the next error, warning or search hit while the clock spins through the time skipped. One key swaps to a stacked histogram by level with the same moment at the same height on screen; zoom finer and each row visibly splits into its parts, pick the odd spike and swap back to land on its first error. Lines like the current one can be hidden after a preview, and both views always say how many are hidden.",
+  "formFactors": [
+    "terminal",
+    "desktop"
+  ],
+  "category": "navigation",
+  "domains": [
+    "developer",
+    "security"
+  ],
+  "styles": [
+    "retro-terminal",
+    "dense-pro"
+  ],
+  "interactions": [
+    "keyboard",
+    "scroll",
+    "tap",
+    "type",
+    "drag"
+  ],
+  "aka": [
+    "lnav",
+    "log viewer",
+    "log explorer",
+    "log tail",
+    "histogram view",
+    "jump to next error",
+    "log navigator"
+  ],
+  "tags": [
+    "time-sync",
+    "two-views",
+    "jump-keys",
+    "filter",
+    "zoom",
+    "scrollbar-markers",
+    "bookmarks",
+    "incremental-search"
+  ],
+  "sources": [
+    {
+      "title": "lnav documentation: User Interface",
+      "url": "https://docs.lnav.org/en/latest/ui.html",
+      "product": "lnav",
+      "publisher": "Tim Stack",
+      "howUsed": "Describes a histogram view that stacks message counts over time by level, zooms to finer or coarser time slices and can be toggled with the time kept in sync. The scroll bar marks errors, warnings, search hits and bookmarks, and a status line counts lines hidden by filters.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "lnav documentation: Hotkey Reference",
+      "url": "https://docs.lnav.org/en/latest/hotkeys.html",
+      "product": "lnav",
+      "publisher": "Tim Stack",
+      "howUsed": "Single keys jump to the next or previous error, warning, search hit or bookmark, move by minutes, hours or days, switch to the histogram with or without time sync, and zoom it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "lnav features",
+      "url": "https://lnav.org/features",
+      "product": "lnav",
+      "publisher": "lnav project",
+      "howUsed": "Presents the histogram as a way to spot when problems happened and then return to the log lines at that time with a key press; filters show or hide lines by regular expression.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "One generated log of about 5,300 lines instead of many merged files, time sync always on, and no SQL. The scroll bar is a true time scale shared by both views, not a share of the lines. Ours are holding the moment at the same height when swapping or zooming, the spinning clock with the size of each leap, hiding lines like the focused one with a struck-through preview, search that follows as you type, and full pointer and touch support. Key letters are simplified.",
+  "whenToUse": [
+    "Large, time-ordered records where problems cluster",
+    "When users alternate between overview and exact wording",
+    "Incident work, where the next problem should be one key away"
+  ],
+  "whenNotToUse": [
+    "A handful of events, where a plain list is enough",
+    "Audiences who need a conclusion, not evidence",
+    "Data without trustworthy timestamps"
+  ],
+  "controls": [
+    {
+      "input": "Up / Down, Page Up / Page Down, Home / End",
+      "does": "Move through lines or buckets"
+    },
+    {
+      "input": "Wheel, or drag with a finger",
+      "does": "Scrolls; the current line is carried along so the clock matches the view"
+    },
+    {
+      "input": "E / Shift+E",
+      "does": "Next / previous error. Stops at the last one and says so"
+    },
+    {
+      "input": "W / Shift+W",
+      "does": "Next / previous warning"
+    },
+    {
+      "input": "I",
+      "does": "Swaps between log and histogram at the same moment"
+    },
+    {
+      "input": "Z / Shift+Z",
+      "does": "Finer / coarser time buckets in the histogram"
+    },
+    {
+      "input": "Enter or click on a bucket",
+      "does": "Opens the log at its first error, or its first line"
+    },
+    {
+      "input": "/ then Enter, N / Shift+N",
+      "does": "Search as you type, keep it, next / previous hit. Escape puts you back"
+    },
+    {
+      "input": "O, then O or Enter",
+      "does": "Previews, then hides lines like the focused one. Escape keeps them"
+    },
+    {
+      "input": "Shift+O or X on the chip",
+      "does": "Shows hidden lines again"
+    },
+    {
+      "input": "M, then U / Shift+U",
+      "does": "Marks the line, goes to the next / previous mark and goes round"
+    },
+    {
+      "input": "Click or drag the time scale",
+      "does": "Jumps to that time; a click near a red or yellow mark lands on it"
+    }
+  ],
+  "portingNotes": "Keep one shared state, the focused message, and let each view derive its scroll position from it. Index lines by time once and answer jumps with a binary search. To hold the moment still, note the focused row's height on screen before a swap or zoom and set the new scroll offset so it comes out the same. In a terminal, Ratatui or Bubble Tea with a virtual list is enough, minus the slides. On the web, virtualise rows and draw the marks on a canvas.",
+  "tasks": [
+    "Reach the first error using a single key",
+    "Find the minute with the most errors and read its first line",
+    "Hide the health-check noise and check how many lines vanished",
+    "Bookmark the likely root cause, an early warning, and come back to it from the end of the log"
+  ],
+  "related": [
+    "process-tree-signal-menu",
+    "heatmap-outlier-explainer",
+    "line-staging-diff"
+  ],
+  "created": "2026-12-28",
+  "a11y": "The view is a listbox with one tab stop; each line or time bucket is an option with its position in the full set. Every leap is announced as level, time, component and message, and buckets as error, warning and line counts. Levels always carry a word or letter besides colour, and warnings are striped in the bars. All commands exist as labelled buttons as well as keys, notes such as no more errors are announced, and search errors are shown while the last good result stays. With reduced motion there is no slide, spin or flash. Known gaps: the time scale on the right is pointer only, though Home, End, Page keys and the histogram cover the same ground; single letter keys cannot be remapped and may clash with screen reader browse mode; only rows on screen exist in the page."
+}

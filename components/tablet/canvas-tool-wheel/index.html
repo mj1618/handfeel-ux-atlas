@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Canvas Tool Wheel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ctw {
+    --paper: #fbfaf5; position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--text); touch-action: none;
+    background: radial-gradient(circle, #c9cbc4 1.1px, transparent 1.6px) 0 0 / 24px 24px var(--paper);
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .ctw-sheet { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+  .ctw-title { position: absolute; right: 16px; top: 16px; margin: 0; padding: 9px 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); font-size: 15px; line-height: 20px; font-weight: 600; pointer-events: none; }
+  .ctw-title span { margin-left: 8px; color: var(--text-muted); font-weight: 400; }
+
+  .ctw-dial { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity var(--dur-2); touch-action: none; }
+  .ctw-dial.is-faint { opacity: .3; }
+  .ctw-disc { position: absolute; left: -146px; top: -146px; width: 292px; height: 292px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 2px 5px rgb(0 0 0 / .2), 0 14px 36px rgb(0 0 0 / .22); }
+  .ctw-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+  .ctw-svg [data-hit] { cursor: pointer; outline: 0; touch-action: none; }
+  .ctw-catch { fill: transparent; }
+  .ctw-ring { fill: none; stroke: transparent; stroke-width: 3; pointer-events: none; }
+  .ctw [data-hit]:focus-visible .ctw-ring { stroke: var(--accent); }
+
+  .ctw-wedge { fill: transparent; transition: fill var(--dur-1); }
+  .ctw-tool:hover .ctw-wedge, .ctw-set:hover .ctw-wedge { fill: color-mix(in srgb, var(--text) 6%, transparent); }
+  .ctw-tool[aria-checked="true"] .ctw-wedge { fill: var(--surface-2); }
+  .ctw-body { transition: transform var(--dur-3) var(--ease-spring); }
+  .ctw-tool[aria-checked="true"] .ctw-body { transform: translateY(-20px); }
+  .ctw-tool:active .ctw-body { transform: translateY(-8px); transition-duration: 60ms; }
+  .ctw-barrel { fill: var(--surface); stroke: var(--text); stroke-width: 1.7; stroke-linejoin: round; }
+  .ctw-tool[aria-checked="true"] .ctw-barrel { fill: var(--text); }
+  .ctw-tip { stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; }
+  .ctw-line { stroke: var(--border); stroke-width: 1; }
+
+  .ctw-set text { text-anchor: middle; fill: var(--text); pointer-events: none; }
+  .ctw-val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ctw-set .ctw-cap { font-size: 12px; fill: var(--text-muted); }
+  .ctw-set.is-on .ctw-wedge { fill: var(--accent); }
+  .ctw-set.is-on text, .ctw-set.is-on .ctw-cap { fill: var(--on-accent); }
+  .ctw-gauge { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+  .ctw-set.is-on .ctw-gauge { stroke: var(--on-accent); }
+  .ctw-dot { stroke: var(--surface); stroke-width: 4; transition: transform var(--dur-3) var(--ease-spring), fill var(--dur-1); }
+  .ctw-mid:active .ctw-dot { transform: scale(.9); }
+
+  /* Things that unroll outside the dial, always on the side that faces the drawing. */
+  .ctw-out { opacity: 0; visibility: hidden; transform: scale(.86) rotate(-14deg); transition: opacity 110ms, transform 110ms, visibility 0s 110ms; }
+  .is-right .ctw-out { transform: scale(.86) rotate(14deg); }
+  .ctw-out.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 90ms, transform var(--dur-3) var(--ease-spring), visibility 0s; }
+  .ctw-groove { fill: none; stroke: var(--surface); stroke-width: 40; stroke-linecap: round; }
+  .ctw-groove2 { fill: none; stroke: var(--surface-2); stroke-width: 10; stroke-linecap: round; pointer-events: none; }
+  .ctw-fill { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; pointer-events: none; }
+  .ctw-knob { fill: var(--surface); stroke: var(--accent); stroke-width: 6; pointer-events: none; }
+  .ctw-arc { filter: drop-shadow(0 3px 8px rgb(0 0 0 / .25)); }
+  .ctw-pre circle.ctw-pbg { fill: var(--surface); stroke: var(--border); }
+  .ctw-pre.is-near circle.ctw-pbg { stroke: var(--accent); stroke-width: 3; }
+  .ctw-pre text { font-size: 14px; font-weight: 700; text-anchor: middle; fill: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
+
+  .ctw-bubble { position: absolute; left: -60px; top: -74px; width: 120px; pointer-events: none; opacity: 0; transition: opacity 110ms; }
+  .ctw-bubble.is-on { opacity: 1; transition-duration: 60ms; }
+  .ctw-bubble canvas { display: block; width: 120px; height: 104px; border-radius: 24px; background: var(--paper); box-shadow: var(--shadow), 0 0 0 1px var(--border); }
+  .ctw-bubble b { display: block; width: max-content; min-width: 76px; margin: -16px auto 0; position: relative; padding: 4px 12px; border-radius: 18px; background: var(--accent); color: var(--on-accent); text-align: center; font-size: 19px; line-height: 24px; font-variant-numeric: tabular-nums; }
+
+  .ctw-wheel { transform-box: view-box; transform-origin: 0 0; }
+  .ctw-spin { cursor: grab; }
+  .ctw-chip { stroke: var(--surface); stroke-width: 2.5; }
+  .ctw-chip:active { filter: brightness(1.12); }
+  .ctw-chip[aria-checked="true"] { stroke: var(--text); stroke-width: 4; }
+  .ctw-chip:focus-visible { stroke: var(--accent); stroke-width: 5; }
+  .ctw-rim { fill: var(--surface); }
+
+  .ctw-sat circle { fill: var(--surface); stroke: var(--border); }
+  .ctw-sat path { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ctw-sat .ctw-face { transition: transform var(--dur-2) var(--ease-spring); }
+  .ctw-sat:active .ctw-face { transform: scale(.88); }
+  .ctw-sat[aria-disabled="true"] path:not(.ctw-ring) { opacity: .35; }
+  .ctw-sat circle.ctw-ring { fill: none; }
+  .ctw-grip { cursor: grab !important; }
+  .ctw-sats { transition: opacity var(--dur-1), visibility 0s; }
+  .ctw-sats.is-off { opacity: 0; visibility: hidden; }
+
+  .ctw-tag { position: absolute; left: 0; top: 0; padding: 5px 12px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
+  .ctw-tag.is-on { opacity: 1; transition-duration: 60ms; }
+  @media (prefers-reduced-motion: reduce) { .ctw *, .ctw .ctw-out { transition: none !important; } .ctw .ctw-out { transform: none; } }
+</style>
+
+<main class="ctw" id="ctw">
+  <canvas class="ctw-sheet" id="ctw-sheet" role="img" aria-label="Site plan of a garden in a former quarry: pond, winding path, stone wall and five trees"></canvas>
+  <h1 class="ctw-title">Quarry Garden <span>Sheet 3, 1:100</span></h1>
+  <div class="ctw-dial" id="ctw-dial" role="toolbar" aria-label="Drawing tools">
+    <svg class="ctw-svg" aria-hidden="false"><g class="ctw-out ctw-wheel" id="ctw-wheel"><circle class="ctw-rim" r="330"/><g class="ctw-spin" id="ctw-spin" role="radiogroup" aria-label="Colour"></g></g></svg>
+    <div class="ctw-disc"></div>
+    <svg class="ctw-svg">
+      <g id="ctw-tools" role="radiogroup" aria-label="Tool"></g>
+      <g id="ctw-sets"></g>
+      <g class="ctw-mid" id="ctw-mid" data-hit="mid" role="button" tabindex="0" aria-expanded="false"><circle class="ctw-dot" id="ctw-dot" r="40"/><circle class="ctw-ring" r="43"/></g>
+      <g class="ctw-sats" id="ctw-sats"></g>
+      <g class="ctw-out ctw-arc" id="ctw-arc"><path class="ctw-groove" id="ctw-groove" data-hit="arc"/><path class="ctw-groove2" id="ctw-groove2"/><path class="ctw-fill" id="ctw-fill"/><circle class="ctw-knob" id="ctw-knob" r="13"/><g id="ctw-pres"></g></g>
+    </svg>
+    <div class="ctw-bubble" id="ctw-bubble" aria-hidden="true"><canvas id="ctw-sample"></canvas><b id="ctw-read"></b></div>
+    <div class="ctw-tag" id="ctw-tag" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('ctw-' + id);
+  const root = document.getElementById('ctw'), dial = $('dial'), sheet = $('sheet');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RAD = Math.PI / 180;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+
+  /* ================= colours: 19 hue families and a grey, four tones each ================= */
+  const FAMILIES = ['Brick', 'Clay', 'Copper', 'Amber', 'Straw', 'Citron', 'Moss', 'Fern', 'Jade', 'Teal', 'Lagoon', 'Sky', 'Harbour', 'Indigo', 'Iris', 'Heather', 'Plum', 'Rose', 'Coral', 'Stone'];
+  const TONES = [[0.87, 0.075], [0.74, 0.125], [0.57, 0.13], [0.37, 0.085]];
+  function oklch(L, C, h) {
+    const a = C * Math.cos(h * RAD), b = C * Math.sin(h * RAD);
+    const l = (L + 0.3963 * a + 0.2158 * b) ** 3, m = (L - 0.1056 * a - 0.0639 * b) ** 3, s = (L - 0.0895 * a - 1.2915 * b) ** 3;
+    return '#' + [4.0767 * l - 3.3077 * m + 0.2310 * s, -1.2685 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s]
+      .map((v) => Math.round(255 * clamp(v <= 0.0031 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055, 0, 1)).toString(16).padStart(2, '0')).join('');
+  }
+  const colour = FAMILIES.map((_, f) => TONES.map(([L, C]) => oklch(L, f === 19 ? 0.008 : C, 22 + f * 19)));
+  const nameOf = ([f, t]) => `${FAMILIES[f]} ${t + 1}`;
+
+  /* ================= tools and their settings (0 to 1) ================= */
+  const pt = (s) => 0.5 * 128 ** s, unpt = (v) => Math.log(v / 0.5) / Math.log(128);
+  const SETS = [
+    { key: 'size', label: 'Size', at: -90, xy: [0, -65, -50], text: (s) => (pt(s) < 10 ? pt(s).toFixed(1) : Math.round(pt(s))) + ' pt', step: 0.03, say: (s) => `${pt(s).toFixed(pt(s) < 10 ? 1 : 0)} points` },
+    { key: 'opacity', label: 'Opacity', at: 30, xy: [53, 34, 50], text: (s) => Math.round(5 + s * 95) + '%', step: 1 / 19, say: (s) => `${Math.round(5 + s * 95)} percent` },
+    { key: 'smooth', label: 'Smooth', at: 150, xy: [-53, 34, 50], text: (s) => Math.round(s * 100) + '%', step: 0.05, say: (s) => `${Math.round(s * 100)} percent` },
+  ];
+  const op = (o) => (o - 5) / 95;
+  const tool = (key, name, size, opacity, smooth, c, barrel, tip) => ({ key, name, size: unpt(size), opacity: op(opacity), smooth: smooth / 100, colour: c, barrel, tip });
+  // Drawn pointing up, 0,0 is the middle of the slot.
+  const TOOLS = [
+    tool('pen', 'Pen', 4.2, 100, 35, [19, 3], 'M-7 18V2l3-7h8l3 7v16Z', 'M-4-5 0-17 4-5Z'),
+    tool('liner', 'Fine liner', 1.4, 100, 20, [12, 3], 'M-6 18V0l4-7h4l4 7v18Z', 'M-1.8-7v-10h3.600v10Z'),
+    tool('marker', 'Marker', 22, 55, 30, [6, 1], 'M-9 18V-1l3-4H6l3 4v19Z', 'M-6-5v-6L6-17V-5Z'),
+    tool('pencil', 'Pencil', 3, 80, 10, [19, 2], 'M-6.500 18V-1L-2.200-11h4.400L6.500-1v19Z', 'M-2.200-11 0-17 2.200-11Z'),
+    tool('spray', 'Airbrush', 44, 45, 30, [11, 1], 'M-6 18V0l3-5h6l3 5v18Z', 'M0-9a4.200 4.200 0 1 1 0-8.400A4.200 4.200 0 0 1 0-9Z'),
+    tool('fill', 'Area fill', 1.4, 60, 40, [9, 0], 'M-9 18V2H9v16Z', 'M-9 2v-9L-2-16 9-11V2Z'),
+    tool('rubber', 'Eraser', 26, 100, 0, [17, 0], 'M-8 18V-1H8v19Z', 'M-8-1v-9a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v9Z'),
+    tool('dash', 'Dashed line', 2.400, 100, 80, [0, 2], 'M-6 18V-3H6v21Z', 'M-6-6h12v-3.600H-6ZM-6-12.500h12v-3.600H-6Z'),
+  ];
+  const PRESETS = { size: [1.5, 5, 14, 36].map(unpt), opacity: [25, 50, 75, 100].map(op), smooth: [0, 0.35, 0.7, 1] };
+  for (const t of TOOLS) t.presets = Object.fromEntries(Object.entries(PRESETS).map(([k, v]) => [k, v.slice()]));
+  let active = 0;
+  const now = () => TOOLS[active];
+
+  /* ================= stroke engine ================= */
+  const K = Math.min(2, devicePixelRatio || 1), ctx = sheet.getContext('2d');
+  let W = 0, H = 0;
+  const layer = () => { const c = document.createElement('canvas'); c.width = 1; return c; };
+  const kept = layer(), seedLayer = layer(), scratch = layer();
+  const grain = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d'), d = g.createImageData(128, 128); let r = 7;
+    for (let i = 3; i < d.data.length; i += 4) { r = (r * 16807) % 2147483647; d.data[i] = r % 100 < 46 ? 60 + r % 150 : 0; }
+    g.putImageData(d, 0, 0); return c;
+  })();
+
+  // Fixed ends, everything between relaxes like a string pulled tight. At 100% the string is straight.
+  function relax(p, sigma, closed) {
+    if (closed) return relax([...p, ...p, ...p], sigma, false).slice(p.length, p.length * 2);
+    const n = p.length; if (n < 3) return p;
+    let h = 0; for (let i = 1; i < n; i++) h += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+    const L = (sigma / (h / (n - 1) || 1)) ** 2 / 2, result = p.map((q) => q.slice());
+    for (let pass = 0; pass < 2; pass++) for (let k = 0; k < 2; k++) {
+      const c = new Float64Array(n), d = new Float64Array(n); d[0] = result[0][k];
+      for (let i = 1; i < n - 1; i++) { const m = 1 + 2 * L + L * c[i - 1]; c[i] = -L / m; d[i] = (result[i][k] + L * d[i - 1]) / m; }
+      for (let i = n - 2; i > 0; i--) result[i][k] = d[i] - c[i] * result[i + 1][k];
+    }
+    return result;
+  }
+  function even(p, gap) { // same path, evenly spaced
+    const res = [p[0].slice()]; let carry = 0;
+    for (let i = 1; i < p.length; i++) {
+      const a = p[i - 1], b = p[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let s = gap - carry; s <= d; s += gap) { const t = s / d; res.push([0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * t)); }
+      carry = (carry + d) % gap;
+    }
+    res.push(p[p.length - 1].slice()); return res;
+  }
+  function smoothed(p, s, closed) {
+    if (p.length < 3 || s <= 0.005) return p;
+    if (s > 0.995 && !closed) { const a = p[0], b = p[p.length - 1], n = p.length - 1; return p.map((q, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n, q[2]]); }
+    const e = closed ? Math.min(s, 0.7) : s;
+    return relax(p, 17 * e / (1 - e) ** 1.6, closed);
+  }
+
+  function mark(target, s, p = s.pts) { // one stroke, drawn solid on its own layer and laid down once at its opacity
+    const g = scratch.getContext('2d'), w = s.width;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, scratch.width, scratch.height);
+    g.setTransform(K, 0, 0, K, 0, 0);
+    g.strokeStyle = g.fillStyle = s.colour; g.lineCap = g.lineJoin = 'round'; g.setLineDash([]); g.lineWidth = w;
+    const path = () => {
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]);
+      if (p.length === 1) return g.lineTo(p[0][0] + 0.01, p[0][1]);
+      for (let i = 1; i < p.length - 1; i++) g.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+      g.lineTo(p[p.length - 1][0], p[p.length - 1][1]);
+    };
+    if (s.tool === 'pen' || s.tool === 'pencil') {
+      const lean = s.tool === 'pen' ? [0.3, 1] : [0.65, 0.5];
+      for (let i = 0; i < p.length; i++) {
+        const a = p[Math.max(0, i - 1)], b = p[i]; g.lineWidth = Math.max(0.6, w * (lean[0] + lean[1] * (a[2] + b[2]) / 2));
+        g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] + (p.length < 2 ? 0.01 : 0), b[1]); g.stroke();
+      }
+      if (s.tool === 'pencil') { g.globalCompositeOperation = 'destination-out'; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(grain, 'repeat'); g.fillRect(0, 0, scratch.width, scratch.height); }
+    } else if (s.tool === 'spray') {
+      const r = Math.max(2, w * 0.75), q = even(p, Math.max(1.5, w * 0.12)), puff = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      puff.addColorStop(0, s.colour + '2e'); puff.addColorStop(0.5, s.colour + '14'); puff.addColorStop(1, s.colour + '00'); g.fillStyle = puff;
+      for (const [x, y] of q) { g.setTransform(K, 0, 0, K, x * K, y * K); g.fillRect(-r, -r, 2 * r, 2 * r); }
+    } else if (s.tool === 'fill') { path(); g.closePath(); g.fill(); g.lineWidth = Math.min(w, 20); g.stroke(); }
+    else { if (s.tool === 'marker') g.lineCap = 'butt'; if (s.tool === 'dash') { g.lineCap = 'butt'; g.setLineDash([Math.max(6, w * 3.2), Math.max(5, w * 2.4)]); } if (s.tool === 'marker' && p.length === 1) g.lineCap = 'round'; path(); g.stroke(); }
+    target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.globalAlpha = s.opacity;
+    target.globalCompositeOperation = s.tool === 'rubber' ? 'destination-out' : s.tool === 'marker' ? 'multiply' : 'source-over';
+    target.drawImage(scratch, 0, 0); target.restore();
+  }
+
+  const strokes = [], undone = [];
+  let live = null, settling = null;
+  function show() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, sheet.width, sheet.height); ctx.drawImage(kept, 0, 0);
+    const s = live || settling; if (s) mark(ctx, s, s.pts);
+  }
+  function rebuild() {
+    const g = kept.getContext('2d'); g.clearRect(0, 0, kept.width, kept.height); g.drawImage(seedLayer, 0, 0);
+    strokes.forEach((s) => mark(g, s)); show();
+  }
+  function begin(x, y, p) {
+    settle(1);
+    const t = now();
+    live = { tool: t.key, width: pt(t.size), opacity: 0.05 + 0.95 * t.opacity, smooth: t.smooth, colour: colour[t.colour[0]][t.colour[1]], pts: [[x, y, p]] };
+  }
+  function finish() { // let go: the line relaxes into place, so you see what smoothing did
+    const s = live; live = null; if (!s) return;
+    const p = even(s.pts, 3);
+    s.from = p; s.goal = smoothed(p, s.smooth, s.tool === 'fill'); s.t0 = performance.now(); s.pts = p;
+    strokes.push(s); undone.length = 0; settling = s; history();
+    if (hf.reducedMotion || s.goal === p) settle(1); else wake();
+  }
+  function settle(k) {
+    const s = settling; if (!s) return;
+    if (k < 1) { const e = 1 - (1 - k) ** 3; s.pts = s.from.map((q, i) => [q[0] + (s.goal[i][0] - q[0]) * e, q[1] + (s.goal[i][1] - q[1]) * e, q[2]]); }
+    else { s.pts = s.goal; delete s.from; delete s.goal; settling = null; mark(kept.getContext('2d'), s); }
+  }
+  function undo() { if (live) return; settle(1); if (strokes.length) { undone.push(strokes.pop()); rebuild(); history(); say('Stroke undone'); } }
+  function redo() { if (live) return; settle(1); if (undone.length) { strokes.push(undone.pop()); rebuild(); history(); say('Stroke back'); } }
+  function history() { $('undo').setAttribute('aria-disabled', !strokes.length); $('redo').setAttribute('aria-disabled', !undone.length); }
+
+  /* ================= the dial, drawn ================= */
+  const polar = (r, a) => [r * Math.cos(a * RAD), r * Math.sin(a * RAD)].map((v) => +v.toFixed(2));
+  const wedge = (r0, r1, a, half) => { const p = [polar(r1, a - half), polar(r1, a + half), polar(r0, a + half), polar(r0, a - half)], big = half > 90 ? 1 : 0; return `M${p[0]}A${r1} ${r1} 0 ${big} 1 ${p[1]}L${p[2]}A${r0} ${r0} 0 ${big} 0 ${p[3]}Z`; };
+  const curve = (r, a, b) => `M${polar(r, a)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${polar(r, b)}`;
+  const SLOT = (i) => -90 + i * 45;
+
+  $('tools').innerHTML = TOOLS.map((t, i) => `<g class="ctw-tool" data-hit="tool" data-i="${i}" role="radio" aria-label="${t.name}">
+    <path class="ctw-wedge" d="${wedge(97, 143, SLOT(i), 21.8)}"/><path class="ctw-ring" d="${wedge(99, 141, SLOT(i), 20.8)}"/>
+    <g transform="rotate(${SLOT(i) + 90}) translate(0 -119)" pointer-events="none"><g class="ctw-body"><path class="ctw-barrel" d="${t.barrel}"/><path class="ctw-tip" d="${t.tip}"/></g></g>
+    <path class="ctw-catch" d="${wedge(96, 152, SLOT(i), 22.5)}"/></g>`).join('');
+  $('sets').innerHTML = SETS.map((s, i) => { const [x, y, cy] = s.xy; return `<g class="ctw-set" data-hit="set" data-i="${i}" role="slider" tabindex="0" aria-orientation="vertical" aria-label="${s.label}" aria-valuemin="0" aria-valuemax="100">
+    <path class="ctw-wedge" d="${wedge(46, 94, s.at, 59)}"/><path class="ctw-ring" d="${wedge(48, 92, s.at, 57.5)}"/><path class="ctw-gauge"/>
+    <text class="ctw-val" x="${x}" y="${y}"></text><text class="ctw-cap" x="${x * 0.86}" y="${cy}">${s.label}</text></g>`; }).join('');
+  $('sats').innerHTML = [['undo', 'Undo', 'M-3-8-8-3l5 5M-7.500-3H3A5.500 5.500 0 0 1 3 8H0'], ['redo', 'Redo', 'M3-8 8-3 3 2M7.500-3H-3A5.500 5.500 0 0 0-3 8H0'], ['grip', 'Move the tool wheel', 'M0-9V9M-9 0H9M-3-6 0-9l3 3M-3 6 0 9l3-3M-6-3-9 0l3 3M6-3 9 0 6 3']]
+    .map(([id, label, d]) => `<g class="ctw-sat ${id === 'grip' ? 'ctw-grip' : ''}" id="ctw-${id}" data-hit="${id}" role="button" tabindex="0" aria-label="${label}"><g class="ctw-face"><circle r="22"/><path d="${d}"/></g><circle class="ctw-ring" r="23"/></g>`).join('');
+  $('spin').innerHTML = colour.map((row, f) => row.map((c, t) => `<path class="ctw-chip" data-hit="chip" data-f="${f}" data-t="${t}" role="radio" tabindex="-1" aria-label="${nameOf([f, t])}" fill="${c}" d="${wedge(148 + t * 44, 192 + t * 44, f * 18, 9)}"/>`).join('')).join('');
+  $('pres').innerHTML = [0, 1, 2, 3].map((i) => `<g class="ctw-pre" data-hit="pre" data-i="${i}" role="button" tabindex="0"><circle class="ctw-pbg" r="25"/><circle class="ctw-ring" r="25"/><text y="5"></text></g>`).join('');
+  const toolEls = [...$('tools').children], setEls = [...$('sets').children], preEls = [...$('pres').children], chips = [...$('spin').children];
+
+  let cx = 172, cy = 236, right = false;      // dial centre. right: the dial sits on the right half, so things unroll to the left
+  let open = -1, pinned = false, wheelOn = false, spin = 0;
+  const flip = (a) => right ? 180 - a : a;
+  const SPAN = 52, arcAt = (v) => flip(SPAN - v * SPAN * 2);   // bottom is little, top is much, on both sides
+
+  function place() {
+    dial.style.transform = `translate(${cx}px, ${cy}px)`;
+    const side = cx > W / 2;
+    if (side !== right || !place.done) {
+      right = side; place.done = true; dial.classList.toggle('is-right', right);
+      [['undo', right ? 74 : 91], ['redo', right ? 91 : 74], ['grip', 111]].forEach(([id, a]) => $(id).setAttribute('transform', `translate(${polar(174, flip(a))})`));
+      const d = curve(168, arcAt(0), arcAt(1)); $('groove').setAttribute('d', d); $('groove2').setAttribute('d', d);
+      preEls.forEach((g, i) => g.setAttribute('transform', `translate(${polar(222, flip(39 - i * 26))})`));
+      paint();
+    }
+  }
+  function paint() {
+    const t = now();
+    toolEls.forEach((g, i) => {
+      g.setAttribute('aria-checked', i === active); g.setAttribute('tabindex', i === active ? 0 : -1);
+      g.querySelector('.ctw-tip').setAttribute('fill', TOOLS[i].key === 'rubber' ? '#e9b1ad' : colour[TOOLS[i].colour[0]][TOOLS[i].colour[1]]);
+    });
+    setEls.forEach((g, i) => {
+      const s = SETS[i], v = t[s.key];
+      g.classList.toggle('is-on', i === open);
+      g.querySelector('.ctw-val').textContent = s.text(v);
+      g.querySelector('.ctw-gauge').setAttribute('d', v > 0.01 ? curve(89, s.at - 53, s.at - 53 + 106 * v) : '');
+      g.setAttribute('aria-valuenow', Math.round(v * 100)); g.setAttribute('aria-valuetext', s.say(v));
+    });
+    const c = colour[t.colour[0]][t.colour[1]];
+    $('dot').setAttribute('fill', t.key === 'rubber' ? 'var(--surface-2)' : c);
+    $('mid').setAttribute('aria-label', t.key === 'rubber' ? 'Colour: not used by the eraser' : `Colour: ${nameOf(t.colour)}`);
+    chips.forEach((el) => { const on = +el.dataset.f === t.colour[0] && +el.dataset.t === t.colour[1]; el.setAttribute('aria-checked', on); el.setAttribute('tabindex', on && wheelOn ? 0 : -1); });
+    if (open >= 0) {
+      const s = SETS[open], v = t[s.key];
+      $('fill').setAttribute('d', v > 0.002 ? curve(168, arcAt(0), arcAt(v)) : ''); const k = polar(168, arcAt(v)); $('knob').setAttribute('cx', k[0]); $('knob').setAttribute('cy', k[1]);
+      preEls.forEach((g, i) => { const p = t.presets[s.key][i]; g.lastElementChild.textContent = s.text(p).replace(' pt', ''); g.classList.toggle('is-near', Math.abs(p - v) < 0.012); g.setAttribute('aria-label', `${s.label} preset ${i + 1}: ${s.say(p)}`); });
+    }
+  }
+
+  /* The bubble shows a real stroke, made by the real engine, at true size. */
+  function bubble(on) {
+    const el = $('bubble'); el.classList.toggle('is-on', on); if (!on || open < 0) return;
+    const t = now(), s = SETS[open], a = arcAt(t[s.key]), [x, y] = polar(pinned ? 318 : 262, a);
+    el.style.transform = `translate(${x}px, ${clamp(y, 84 - cy, H - cy - 60)}px)`;
+    $('read').textContent = s.text(t[s.key]);
+    const c = $('sample'), g = c.getContext('2d'); if (c.width !== 120 * K) { c.width = 120 * K; c.height = 104 * K; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(K, 0, 0, K, 0, 0);
+    g.strokeStyle = '#b9bbb4'; g.lineWidth = 1.5; for (let i = -40; i < 140; i += 14) { g.beginPath(); g.moveTo(i, 104); g.lineTo(i + 50, 0); g.stroke(); }
+    const raw = Array.from({ length: 46 }, (_, i) => [18 + i * 1.87, 45 + Math.sin(i * 0.14) * 17 + Math.sin(i * 1.25) * 3.4, 0.6]);
+    const eraser = t.key === 'rubber';
+    if (eraser) { g.fillStyle = '#8f938c'; g.fillRect(0, 0, 120, 104); }
+    mark(g, { tool: t.key, width: pt(t.size), opacity: 0.05 + 0.95 * t.opacity, colour: colour[t.colour[0]][t.colour[1]] }, t.key === 'fill' ? smoothed([[20, 24, 1], [98, 16, 1], [84, 74, 1], [34, 70, 1]].flatMap((q, i, l) => even([q, l[(i + 1) % 4]], 4).slice(0, -1)), t.smooth, true) : smoothed(raw, t.smooth, false));
+  }
+  let tagTimer;
+  function tag(text, a, r = 172, ms = 1100) {
+    const el = $('tag'), [x, y] = polar(r, a), dx = Math.cos(a * RAD);
+    el.textContent = text; el.classList.add('is-on');
+    const w = el.offsetWidth, px = clamp(x + (dx - 1) * w / 2, 8 - cx, W - cx - w - 8);
+    el.style.transform = `translate(${px}px, ${clamp(y - 15, 8 - cy, H - cy - 40)}px)`;
+    clearTimeout(tagTimer); tagTimer = setTimeout(() => el.classList.remove('is-on'), ms);
+  }
+
+  /* ================= what the dial can do ================= */
+  function choose(i, quiet) {
+    if (i !== active) { active = i; paint(); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(5); if (pinned) bubble(false); }
+    if (!quiet) { tag(now().name, SLOT(i)); }
+  }
+  function openSet(i, pin) { if (wheelOn) setWheel(false); open = i; pinned = pin; $('arc').classList.add('is-on'); $('pres').style.display = pin ? '' : 'none'; paint(); }
+  function closeSet() { open = -1; pinned = false; $('arc').classList.remove('is-on'); bubble(false); paint(); }
+  function setValue(v) { const s = SETS[open], t = now(), old = t[s.key]; t[s.key] = clamp(v, 0, 1); if (old !== t[s.key] && (t[s.key] === 0 || t[s.key] === 1)) navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8); paint(); bubble(true); }
+
+  let spinGoal = 0, spinTau = 140;
+  const facing = (f) => flip(0) - f * 18;             // rotation that brings a family to the side facing the drawing
+  const nearest = (a) => a + Math.round((spin - a) / 360) * 360;
+  function turn(a) { spin = a; $('spin').setAttribute('transform', `rotate(${a.toFixed(2)})`); }
+  function setWheel(on) {
+    if (on && now().key === 'rubber') { tag('The eraser has no colour', flip(0), 160); return; }
+    if (on) closeSet();
+    wheelOn = on; $('wheel').classList.toggle('is-on', on); $('sats').classList.toggle('is-off', on); $('mid').setAttribute('aria-expanded', on);
+    if (on) { turn(facing(now().colour[0]) + (hf.reducedMotion ? 0 : right ? 34 : -34)); spinGoal = facing(now().colour[0]); spinGoal = nearest(spinGoal); spinTau = 110; wake(); }
+    paint();
+  }
+  function pick(f, t) {
+    now().colour = [f, t]; paint();
+    tag(nameOf([f, t]), flip(0), 338, 1500);
+    if (!hf.reducedMotion) $('dot').animate([{ transform: 'scale(.72)' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    say(nameOf([f, t]));
+  }
+
+  /* ---- one press on the dial ---- */
+  let hold = null, flight = null;
+  const angleAt = (e) => Math.atan2(e.clientY - cy, e.clientX - cx) / RAD;
+  const wrap = (a) => ((a + 540) % 360 + 360) % 360 - 180;
+  const alongArc = (e) => clamp((SPAN - wrap(right ? 180 - angleAt(e) : angleAt(e))) / (SPAN * 2), 0, 1);
+  dial.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('[data-hit]'); if (!el || e.button || hold) return;
+    e.preventDefault(); e.stopPropagation(); dial.setPointerCapture(e.pointerId);
+    const hit = el.dataset.hit, i = +el.dataset.i;
+    hold = { id: e.pointerId, hit, el, i, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, t: e.timeStamp };
+    if (hit === 'tool') choose(i);                                        // on the press, not on the release
+    else if (hit === 'set') { hold.again = pinned && open === i; hold.was = now()[SETS[i].key]; openSet(i, hold.again); bubble(true); }
+    else if (hit === 'arc') { setValue(alongArc(e)); }
+    else if (hit === 'pre') { hold.was = now()[SETS[open].key]; setValue(now().presets[SETS[open].key][i]); }
+    else if (hit === 'chip') { spinGoal = spin; hold.a = angleAt(e); hold.v = 0; }
+    else if (hit === 'grip') { hold.dx = cx - e.clientX; hold.dy = cy - e.clientY; hold.vx = hold.vy = 0; flight = null; if (open >= 0) closeSet(); }
+  });
+  dial.addEventListener('pointermove', (e) => {
+    if (!hold) { const el = e.pointerType === 'mouse' && e.target.closest?.('[data-hit="tool"]'); if (el && el !== dial.over) tag(TOOLS[el.dataset.i].name, SLOT(+el.dataset.i), 172, 900); dial.over = el; return; }
+    if (e.pointerId !== hold.id) return;
+    const far = Math.hypot(e.clientX - hold.x, e.clientY - hold.y), dt = Math.max(1, e.timeStamp - hold.t);
+    if (!hold.moved && far > 6) { hold.moved = true; if (hold.hit === 'set' && !hold.again) $('pres').style.display = 'none'; if (hold.hit !== 'chip') { hold.ly = e.clientY; } }
+    if (hold.hit === 'tool') { // slide round the ring to change your mind
+      const r = Math.hypot(e.clientX - cx, e.clientY - cy); if (hold.moved && r > 80 && r < 220) choose((Math.round((angleAt(e) + 90) / 45) + 8) % 8);
+    } else if ((hold.hit === 'set' || hold.hit === 'pre') && hold.moved) {
+      const aside = Math.max(0, Math.abs(e.clientX - hold.x) - 36);       // further sideways, finer steps
+      setValue(now()[SETS[open].key] - (e.clientY - hold.ly) / 230 / (1 + aside / 45));
+      if (hold.hit === 'pre') { now().presets[SETS[open].key][hold.i] = now()[SETS[open].key]; paint(); }
+    } else if (hold.hit === 'arc') setValue(alongArc(e));
+    else if (hold.hit === 'chip') {
+      const a = angleAt(e), d = wrap(a - hold.a); hold.a = a;
+      if (hold.moved) { turn(spin + d); spinGoal = spin; hold.v += (d / dt - hold.v) * Math.min(1, dt / 40); }
+    } else if (hold.hit === 'grip') {
+      hold.vx += ((e.clientX - hold.lx) / dt - hold.vx) * Math.min(1, dt / 40); hold.vy += ((e.clientY - hold.ly) / dt - hold.vy) * Math.min(1, dt / 40);
+      cx = e.clientX + hold.dx; cy = e.clientY + hold.dy; place();
+    }
+    hold.lx = e.clientX; hold.ly = e.clientY; hold.t = e.timeStamp;
+  });
+  function letGo(e) {
+    if (!hold || e.pointerId !== hold.id) return;
+    const h = hold, gone = e.type === 'pointercancel'; hold = null;
+    if (h.hit === 'set') {
+      if (gone) { now()[SETS[h.i].key] = h.was; closeSet(); }
+      else if (h.moved) { say(`${SETS[h.i].label} ${SETS[h.i].say(now()[SETS[h.i].key])}`); h.again ? bubble(false) : closeSet(); }
+      else if (h.again) closeSet(); else { openSet(h.i, true); bubble(false); }
+    } else if (h.hit === 'arc' || h.hit === 'pre') { bubble(false); if (!gone) say(`${SETS[open].label} ${SETS[open].say(now()[SETS[open].key])}`); }
+    else if (h.hit === 'mid' && !gone && !h.moved) setWheel(!wheelOn);
+    else if (h.hit === 'undo' && !gone && !h.moved) undo();
+    else if (h.hit === 'redo' && !gone && !h.moved) redo();
+    else if (h.hit === 'chip') {
+      if (!h.moved && !gone) pick(+h.el.dataset.f, +h.el.dataset.t);
+      else { const fresh = e.timeStamp - h.t < 60 ? clamp(h.v, -1.6, 1.6) : 0; spinTau = hf.reducedMotion ? 1 : 260; spinGoal = Math.round((spin + fresh * 260) / 18) * 18; wake(); }
+    } else if (h.hit === 'grip') { const fresh = !gone && e.timeStamp - h.t < 60 ? 190 : 0; fly(cx + h.vx * fresh, cy + h.vy * fresh, h.vx, h.vy); }
+  }
+  dial.addEventListener('pointerup', letGo); dial.addEventListener('pointercancel', letGo);
+  dial.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  const safe = (x, y) => [clamp(x, 158, Math.max(158, W - 158)), clamp(y, 158, Math.max(158, H - 206))];
+  function fly(x, y, vx = 0, vy = 0) { const [gx, gy] = safe(x, y); if (hf.reducedMotion) { cx = gx; cy = gy; return place(); } flight = { x: gx, y: gy, vx, vy }; wake(); }
+
+  /* ---- one clock ---- */
+  let raf = 0, before = 0;
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  function frame(t) {
+    const dt = clamp(t - before, 1, 40); before = t; raf = 0; let busy = false;
+    if (settling) { settle((t - settling.t0) / 200); busy = true; show(); } else if (live) { show(); }
+    if (flight) {
+      for (let i = 0; i < 4; i++) { const h = dt / 4000, k = 240, c = 25; for (const [p, v] of [['x', 'vx'], ['y', 'vy']]) { const at = p === 'x' ? cx : cy; flight[v] += (k * (flight[p] - at) / 1000 - c * flight[v]) * h; if (p === 'x') cx += flight[v] * h * 1000; else cy += flight[v] * h * 1000; } }
+      if (Math.hypot(flight.x - cx, flight.y - cy) < 0.3 && Math.hypot(flight.vx, flight.vy) < 0.01) { cx = flight.x; cy = flight.y; flight = null; } else busy = true;
+      place();
+    }
+    if (wheelOn && hold?.hit !== 'chip' && Math.abs(spinGoal - spin) > 0.02) { turn(spin + (spinGoal - spin) * (1 - Math.exp(-dt / spinTau))); busy = true; }
+    if (busy && !hf.paused) raf = requestAnimationFrame(frame);
+  }
+  hf.on('resume', wake);
+
+  /* ================= drawing on the sheet ================= */
+  let pen = null;
+  sheet.addEventListener('pointerdown', (e) => {
+    if (e.button || pen) return;
+    e.preventDefault(); sheet.setPointerCapture(e.pointerId);
+    pen = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp, p: 0.45, away: open >= 0 || wheelOn };
+    begin(e.clientX, e.clientY, pressure(e, 0));
+    if (!pen.away) { near(e); wake(); }
+  });
+  function pressure(e, v) { // a real pen reports it. Mouse and finger: slower is heavier
+    const goal = e.pointerType === 'pen' && e.pressure ? e.pressure : clamp(0.85 - v * 0.28, 0.18, 0.85);
+    return pen.p += (goal - pen.p) * 0.3;
+  }
+  const near = (e) => { if (Math.hypot(e.clientX - cx, e.clientY - cy) < 250) dial.classList.add('is-faint'); else dial.classList.remove('is-faint'); };
+  sheet.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pen?.id) return;
+    if (pen.away && Math.hypot(e.clientX - pen.x0, e.clientY - pen.y0) > 5) { pen.away = false; closeSet(); if (wheelOn) setWheel(false); } // draw on, and open things get out of the way
+    const list = e.getCoalescedEvents?.() || []; for (const q of list.length ? list : [e]) {
+      const d = Math.hypot(q.clientX - pen.x, q.clientY - pen.y); if (d < 0.7) continue;
+      const v = d / Math.max(1, q.timeStamp - pen.t);
+      live?.pts.push([q.clientX, q.clientY, pressure(q, v)]); pen.x = q.clientX; pen.y = q.clientY; pen.t = q.timeStamp;
+    }
+    if (!pen.away) { near(e); wake(); }
+  });
+  function lift(e) {
+    if (e.pointerId !== pen?.id) return;
+    const tapAway = pen.away; pen = null; dial.classList.remove('is-faint');
+    if (e.type === 'pointercancel' || tapAway) { live = null; show(); if (tapAway) { closeSet(); if (wheelOn) setWheel(false); } return; }
+    finish(); show();
+  }
+  sheet.addEventListener('pointerup', lift); sheet.addEventListener('pointercancel', lift);
+
+  /* ================= keyboard ================= */
+  let peek;
+  const glimpse = () => { clearTimeout(peek); peek = setTimeout(() => { if (!pinned && open >= 0 && !hold) closeSet(); else bubble(false); }, 1100); };
+  function nudge(i, d) { if (open !== i) openSet(i, false); setValue(now()[SETS[i].key] + d * SETS[i].step); glimpse(); }
+  const focus = (el) => el.focus({ preventScroll: true });
+  dial.addEventListener('keydown', (e) => {
+    const el = e.target.closest('[data-hit]'); if (!el || e.ctrlKey || e.metaKey || e.altKey) return;
+    const hit = el.dataset.hit, i = +el.dataset.i, go = e.key === 'Enter' || e.key === ' ', dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], up = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 4, PageDown: -4 }[e.key];
+    if (go && e.repeat) return e.preventDefault();
+    if (hit === 'tool' && dir) { choose((i + dir + 8) % 8); focus(toolEls[active]); }
+    else if (hit === 'tool' && go) choose(i);
+    else if (hit === 'set' && up) nudge(i, up * (e.shiftKey ? 0.2 : 1));
+    else if (hit === 'set' && (e.key === 'Home' || e.key === 'End')) nudge(i, e.key === 'End' ? 99 : -99);
+    else if (hit === 'set' && go) { clearTimeout(peek); if (pinned && open === i) closeSet(); else openSet(i, true); }
+    else if (hit === 'pre' && go) { setValue(now().presets[SETS[open].key][i]); say(SETS[open].say(now()[SETS[open].key])); glimpse(); }
+    else if (hit === 'pre' && up) { const k = SETS[open].key; setValue(now().presets[k][i] + up * SETS[open].step); now().presets[k][i] = now()[k]; paint(); glimpse(); }
+    else if (hit === 'mid' && go) { setWheel(!wheelOn); if (wheelOn) focus(chips[now().colour[0] * 4 + now().colour[1]]); }
+    else if (hit === 'undo' && go) undo(); else if (hit === 'redo' && go) redo();
+    else if (hit === 'grip' && go) { fly(right ? 172 : W - 172, cy); say(`Tool wheel on the ${right ? 'left' : 'right'}`); }
+    else if (hit === 'grip' && dir) { const n = 32; fly((flight?.x ?? cx) + (e.key === 'ArrowRight' ? n : e.key === 'ArrowLeft' ? -n : 0), (flight?.y ?? cy) + (e.key === 'ArrowDown' ? n : e.key === 'ArrowUp' ? -n : 0)); }
+    else if (hit === 'chip' && dir) {
+      let f = +el.dataset.f, t = +el.dataset.t; const h = right ? -1 : 1;
+      if (e.key === 'ArrowDown') f = (f + 1) % 20; else if (e.key === 'ArrowUp') f = (f + 19) % 20; else t = clamp(t + dir * h, 0, 3);
+      focus(chips[f * 4 + t]); spinTau = 90; spinGoal = nearest(facing(f)); wake(); tag(nameOf([f, t]), flip(0), 338, 1500);
+    } else if (hit === 'chip' && go) pick(+el.dataset.f, +el.dataset.t);
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  addEventListener('keydown', (e) => {
+    const cmd = e.ctrlKey || e.metaKey;
+    if (cmd && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (cmd || e.altKey) return;
+    else if (e.key >= '1' && e.key <= '8') { choose(e.key - 1); say(now().name); }
+    else if (e.key === '[' || e.key === ']') nudge(0, e.key === ']' ? 1 : -1);
+    else if (e.key === 'Escape') { if (wheelOn) { setWheel(false); focus($('mid')); } else if (open >= 0) { const s = setEls[open], inside = $('arc').contains(document.activeElement); closeSet(); if (inside) focus(s); } }
+  });
+
+  /* ================= the sheet somebody has already started ================= */
+  function plan() {
+    const g = seedLayer.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, seedLayer.width, seedLayer.height);
+    const ox = Math.max(0, (W - 1024) / 2), oy = Math.max(0, (H - 768) / 2); let n = 3;
+    const add = (tool, c, width, opacity, pts, s = 0.35, closed) => mark(g, { tool, colour: colour[c[0]][c[1]], width, opacity }, smoothed(even((closed ? [...pts, pts[0]] : pts).map(([x, y], i) => [x + ox + Math.sin(i * 7 + n), y + oy + Math.cos(i * 5 + n), 0.45 + 0.3 * Math.sin(++n * 0.7)]), 4), s, closed || tool === 'fill'));
+    const ring = (x, y, r, k = 40, sq = 1) => Array.from({ length: k + 3 }, (_, i) => { const a = i / k * 6.283 + n; return [x + Math.cos(a) * (r + Math.sin(i * 2.1) * r * 0.035), y + Math.sin(a) * r * sq]; });
+    add('fill', [10, 0], 1, 0.8, [[600, 330], [690, 290], [778, 318], [792, 386], [734, 440], [648, 446], [590, 400]], 0.5);
+    add('liner', [11, 3], 1.8, 0.95, [[600, 330], [690, 290], [778, 318], [792, 386], [734, 440], [648, 446], [590, 400]], 0.42, true);
+    for (const [y, a, b] of [[350, 640, 700], [376, 676, 752], [402, 640, 690]]) add('liner', [11, 2], 1.3, 0.7, [[a, y], [(a + b) / 2, y - 5], [b, y]], 0.3);
+    add('marker', [4, 0], 34, 0.7, [[486, 740], [520, 620], [560, 540], [680, 508], [826, 500], [880, 420], [884, 300], [850, 190]], 0.6);
+    add('pencil', [19, 2], 2, 0.8, [[470, 730], [502, 616], [546, 526], [676, 490], [816, 482], [860, 414], [866, 300], [834, 196]], 0.58);
+    add('pencil', [19, 2], 2, 0.8, [[504, 746], [540, 626], [576, 556], [690, 526], [838, 518], [900, 428], [904, 298], [868, 184]], 0.58);
+    for (const [x, y, r, f] of [[500, 250, 50, 6], [560, 176, 38, 7], [946, 590, 54, 6], [866, 640, 40, 7], [690, 640, 44, 6]]) {
+      add('spray', [f, 1], r * 1.5, 0.75, ring(x, y, r * 0.42)); add('pen', [f, 3], 1.7, 1, ring(x, y, r), 0.12); add('liner', [f, 3], 1.4, 0.8, [[x - 5, y], [x + 5, y]], 0); add('liner', [f, 3], 1.4, 0.8, [[x, y - 5], [x, y + 5]], 0);
+    }
+    add('pen', [19, 3], 3.4, 1, [[640, 130], [790, 118], [972, 134], [984, 260], [980, 420]], 0.05);
+    add('pen', [19, 3], 1.6, 1, [[646, 140], [790, 128], [962, 144], [974, 262], [970, 416]], 0.05);
+    g.setTransform(K, 0, 0, K, 0, 0); g.fillStyle = colour[19][3]; g.font = 'italic 19px "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive';
+    for (const [text, x, y, a] of [['keep the old wall', 690, 172, -0.03], ['reeds here', 800, 356, 0.05], ['step stones?', 566, 596, -0.12]]) { g.save(); g.translate(x + ox, y + oy); g.rotate(a); g.fillText(text, 0, 0); g.restore(); }
+  }
+  function layout() {
+    W = root.clientWidth; H = root.clientHeight;
+    for (const c of [sheet, kept, seedLayer, scratch]) { c.width = W * K; c.height = H * K; }
+    plan(); [cx, cy] = safe(cx, cy); place(); rebuild();
+  }
+  addEventListener('resize', layout);
+  place.done = false; layout(); history(); turn(0); paint();
+  $('pres').style.display = 'none';
+
+  /* Gallery card: a stroke, a wedge pushed up, the same stroke thicker, then both taken back. */
+  if (hf.preview) {
+    const wavy = (y) => Array.from({ length: 44 }, (_, i) => [420 + i * 11.500, y + Math.sin(i / 5.5) * 24 + Math.sin(i * 1.9) * 2.500]);
+    const base = TOOLS[2].size, thin = unpt(9), t = TOOLS[2]; active = 2; t.size = thin; t.colour = [9, 1]; t.opacity = op(75); paint();
+    const stroke = (y) => { pen = { p: 0.5 }; const p = wavy(y).map(([x, v]) => [x * W / 1024, v * H / 768, 0.5]); begin(...p[0]); live.pts = p; finish(); show(); };
+    if (hf.reducedMotion) { stroke(560); openSet(0, true); setValue(unpt(30)); stroke(660); }
+    else {
+      let clock = 0, last = 0, at = 0;
+      const line = (y) => (k) => { const p = wavy(y), n = Math.max(1, Math.round(p.length * k)); if (!live) begin(p[0][0], p[0][1], 0.5); live.pts = p.slice(0, n).map(([x, v]) => [x, v, 0.5]); wake(); if (k >= 1) { finish(); show(); } };
+      const steps = [[500], [1000, line(566)], [500], [150, (k) => { if (open < 0) openSet(0, false); }], [1100, (k) => setValue(thin + (unpt(34) - thin) * k * k * (3 - 2 * k))], [450], [10, () => closeSet()], [350], [1000, line(676)], [2200], [10, () => undo()], [260], [10, () => { undo(); undone.length = 0; history(); t.size = thin; paint(); }], [700]];
+      const run = (now) => {
+        if (hf.paused) { last = 0; return; }
+        clock += last ? Math.min(50, now - last) : 0; last = now;
+        const [ms, fn] = steps[at]; fn?.(Math.min(1, clock / ms));
+        if (clock >= ms) { clock = 0; at = (at + 1) % steps.length; }
+        requestAnimationFrame(run);
+      };
+      hf.on('resume', () => requestAnimationFrame(run)); if (!hf.paused) requestAnimationFrame(run);
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinch to Fold Summary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pfs {
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --paper: var(--surface); --desk: color-mix(in srgb, var(--bg) 82%, var(--text));
+    position: relative; height: 100%; min-height: 560px; overflow: hidden; background: var(--desk); color: var(--text);
+  }
+  .pfs [hidden] { display: none !important; }
+
+  /* ---- the article ---- */
+  .pfs-scroll { position: absolute; inset: 0; overflow: hidden auto; background: var(--paper); touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; }
+  .pfs-scroll::-webkit-scrollbar { display: none; }
+  .pfs-scroll:focus-visible { outline-offset: -4px; }
+  .pfs-page { padding: 0 24px 150px; background: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 28px; }
+  .pfs-mast { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 12px; border-bottom: 1px solid var(--text); font-size: 14px; line-height: 20px; }
+  .pfs-mast b { font-size: 17px; letter-spacing: .01em; }
+  .pfs-mast span { font-family: var(--font-ui); font-size: 13px; color: var(--text-muted); }
+  .pfs-page h1 { margin: 22px 0 10px; font-size: 33px; line-height: 37px; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+  .pfs-stand { margin: 0 0 12px; color: var(--text-muted); font-size: 18px; line-height: 26px; }
+  .pfs-by { margin: 0 0 18px; font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .pfs-art { display: block; width: calc(100% + 48px); margin: 0 -24px 20px; }
+  .pfs-page p { margin: 0 0 18px; scroll-margin: 120px; }
+  .pfs-page p.pfs-hit { animation: pfs-hit 3.4s ease-out; }
+  .pfs-page p:focus { outline: 0; }
+  @keyframes pfs-hit { 0%, 55% { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 16%, transparent); } }
+  .pfs-page blockquote { margin: 26px 0; padding: 0 0 0 18px; border-left: 4px solid var(--accent-2); font-size: 25px; line-height: 32px; font-style: italic; }
+  .pfs-fix { padding: 12px 0; border-block: 1px solid var(--border); font-size: 16px; line-height: 24px; font-style: italic; }
+  /* The sentences the summary is made of. The marker is drawn across them as the page folds. */
+  .pfs-page mark { color: inherit; background: linear-gradient(color-mix(in srgb, var(--accent-2) 30%, transparent) 0 0) 0 60% / calc(var(--ink, 0) * 100%) 72% no-repeat; }
+
+  /* ---- the folding copy ---- */
+  .pfs-fold { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 46%; pointer-events: none; }
+  .pfs-body { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .pfs-strip { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; transform-origin: 50% 0; background: var(--paper); backface-visibility: visible; will-change: transform; }
+  .pfs-strip::after { content: ""; position: absolute; inset: 0; opacity: var(--shade, 0); }
+  .pfs-strip:nth-child(odd)::after { background: linear-gradient(rgb(255 255 255 / .22), rgb(0 0 0 / .20)); }
+  .pfs-strip:nth-child(even)::after { background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .30)); }
+
+  /* ---- the packet: the pleats pressed flat, front panel up ---- */
+  .pfs-packet {
+    position: absolute; left: 35px; right: 35px; top: 41%; height: 104px; padding: 16px 20px; display: grid; align-content: center; gap: 8px;
+    background: var(--paper); font-family: var(--serif);
+    box-shadow: 0 3px 0 -1px var(--paper), 0 4px 0 -1px var(--border), 0 7px 0 -2px var(--paper), 0 8px 0 -2px var(--border), 0 11px 0 -3px var(--paper), 0 12px 0 -3px var(--border), 0 26px 40px rgb(0 0 0 / .32);
+  }
+  .pfs-packet b { font-size: 18px; line-height: 23px; }
+  .pfs-packet span { font-family: var(--font-ui); font-size: 14px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .pfs-packet.is-in { animation: pfs-lay 260ms var(--ease-out) both, pfs-float 1.1s 260ms ease-in-out infinite alternate; }
+  @keyframes pfs-lay { from { transform: perspective(700px) rotateX(-84deg); } }
+  @keyframes pfs-float { to { transform: translateY(-7px) rotate(-.5deg); } }
+
+  /* ---- the summary ---- */
+  .pfs-sum { position: absolute; inset: 0; overflow: hidden auto; padding: 24px 16px 120px; touch-action: pan-y; scrollbar-width: none; }
+  .pfs-card { filter: drop-shadow(0 12px 16px rgb(0 0 0 / .22)); font-family: var(--serif); perspective: 900px; }
+  .pfs-top { padding: 20px 20px 16px; background: var(--paper); }
+  .pfs-top h2 { margin: 0 0 8px; font-size: 26px; line-height: 31px; letter-spacing: -.01em; text-wrap: balance; }
+  .pfs-top h2:focus { outline: 0; }
+  .pfs-top p { margin: 0; font-family: var(--font-ui); font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  .pfs-card ol { list-style: none; margin: 0; padding: 0; }
+  .pfs-card li { transform-origin: 50% 0; }
+  .pfs-pt {
+    display: grid; grid-template-columns: 1fr 24px; gap: 12px; align-items: center; width: 100%; min-height: 72px; padding: 13px 16px 13px 20px; border: 0; text-align: left; cursor: pointer;
+    background: linear-gradient(color-mix(in srgb, var(--text) 9%, var(--paper)), var(--paper) 16px); font-size: 18px; line-height: 25px;
+  }
+  .pfs-pt svg { color: var(--accent); transition: transform var(--dur-1); }
+  .pfs-pt:hover svg { transform: translateY(3px); }
+  .pfs-pt:active { background: var(--surface-2); }
+  .pfs-pt:focus-visible { outline-offset: -4px; }
+  .pfs-pt.is-fix { font-size: 16px; line-height: 23px; font-style: italic; }
+  .pfs-pt.is-fix b { font-family: var(--font-ui); font-style: normal; font-size: 14px; color: var(--accent-2); }
+  /* The packet travels up and opens panel by panel. */
+  .pfs-sum.is-in .pfs-card { animation: pfs-rise 460ms var(--ease-out) both; }
+  @keyframes pfs-rise { from { transform: translateY(calc(41vh - 24px)) scale(.9); } }
+  .pfs-sum.is-in li { animation: pfs-flap 300ms var(--ease-out) both; animation-delay: calc(90ms + var(--i) * 95ms); }
+  @keyframes pfs-flap { from { transform: rotateX(-88deg); filter: brightness(.6); opacity: 0; } 20% { opacity: 1; } }
+
+  /* ---- the one control: a tab on the lower edge of the page. Press it, or push it up ---- */
+  .pfs-dock { position: absolute; left: 0; right: 0; bottom: 22px; display: grid; justify-items: center; gap: 12px; pointer-events: none; }
+  .pfs-tab {
+    pointer-events: auto; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 18px; border: 0; border-radius: 26px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: var(--text); color: var(--bg); font-size: 16px; font-weight: 600; box-shadow: 0 8px 22px rgb(0 0 0 / .28); transition: background var(--dur-1), color var(--dur-1);
+  }
+  .pfs-tab:active { cursor: grabbing; }
+  .pfs-tab.is-ready { background: var(--accent); color: var(--on-accent); }
+  .pfs-tab.is-ready svg { transform: scaleY(.62); }
+  .pfs-tab svg { transition: transform var(--dur-2) var(--ease-spring); }
+  .pfs-tab:focus-visible { outline-offset: 3px; }
+  .pfs-hint {
+    pointer-events: auto; display: flex; align-items: center; padding-left: 14px; border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 15px; box-shadow: 0 0 0 1px var(--border), 0 6px 18px rgb(0 0 0 / .16);
+    transition: opacity var(--dur-1);
+  }
+  .pfs-hint svg { margin-right: 8px; }
+  .pfs-hint .a { animation: pfs-in 2.4s ease-in-out 4; } .pfs-hint .b { animation: pfs-in 2.4s ease-in-out 4; --d: -1; }
+  @keyframes pfs-in { 0%, 25%, 100% { transform: none; } 60%, 75% { transform: translateY(calc(var(--d, 1) * 5px)); } }
+  .pfs-hint button { width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; color: var(--text-muted); }
+  .pfs-hint button svg { margin: auto; display: block; }
+  .pfs.is-folding .pfs-hint { opacity: 0; pointer-events: none; }
+
+  .pfs-dot { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 34%, transparent); border: 2px solid var(--accent); pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pfs *, .pfs *::after { animation: none !important; transition: none !important; }
+    .pfs-page p.pfs-hit { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  }
+</style>
+
+<main class="pfs" id="pfs">
+  <div class="pfs-scroll" id="pfs-scroll" tabindex="0" role="region" aria-label="Article">
+    <article class="pfs-page" id="pfs-page">
+      <div class="pfs-mast"><b>The Harbour Ledger</b><span id="pfs-mins"></span></div>
+      <h1>The Ferry That Runs on Yesterday’s Wind</h1>
+      <p class="pfs-stand">Every night the island of Sundrey makes more power than it can use. Now it ties the surplus to the pier.</p>
+      <p class="pfs-by">By Ansa Verrill</p>
+      <svg class="pfs-art" viewBox="0 0 390 226" aria-hidden="true">
+        <rect width="390" height="226" fill="var(--accent-2)" opacity=".16"/>
+        <circle cx="286" cy="118" r="42" fill="var(--accent-2)" opacity=".8"/>
+        <path d="M0 132q40-26 84-20t76 8 62 12H0z" fill="var(--text)" opacity=".3"/>
+        <g stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M52 116V58M52 58l-4-27M52 58l25 10M52 58l-21 17M106 114V74M106 74l15-17M106 74l7 22M106 74l-22-5"/></g>
+        <path d="M0 132h390v94H0z" fill="var(--accent)" opacity=".3"/>
+        <path d="M246 142h80M258 152h56M266 162h40M274 172h24" stroke="var(--accent-2)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M108 160h176l-16 28H128z" fill="var(--text)"/><path d="M134 160v-20h112v20zM196 140v-16h34v16z" fill="var(--surface)" stroke="var(--text)" stroke-width="2.4"/>
+        <path d="M144 150h10M162 150h10M180 150h10M198 150h10M216 150h10M204 132h18" stroke="var(--accent)" stroke-width="5"/>
+        <path d="M128 176h142" stroke="var(--accent-2)" stroke-width="3"/>
+        <path d="M0 196q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0v30H0z" fill="var(--accent)" opacity=".45"/>
+      </svg>
+      <p id="pfs-p1">At twenty past five in the morning the <i>Marit</i> is the only thing awake in Sundrey harbour. There is no engine note, only the tick of a cable as thick as a wrist, and a green lamp that means the battery is full. “I still listen for the diesel,” says her skipper, Tove Ranness. “Eleven years of it. You miss it like a bad neighbour.”</p>
+      <p id="pfs-p2">The electricity in that cable was made while the island slept. Sundrey has three turbines and 640 people, and between midnight and five the people want almost nothing. <mark>For years the turbines were simply braked at night, and about a third of what they could have made was thrown away.</mark></p>
+      <p id="pfs-p3">The idea of putting it in a boat came from the school. A class of twelve-year-olds was asked to find something on the island that slept at the same time as everybody else. They came back with a list: the bakery oven, the church organ, the ferry.</p>
+      <p id="pfs-p4">The oven turned out to be busy at night. The ferry did not. <mark>One night on the cable now carries the <i>Marit</i> through six return crossings, the whole weekday timetable,</mark> with enough left over to hold her against the pier in a cross wind.</p>
+      <blockquote>“We were paying to stop the wind. Then we were paying for fuel. Same night, two bills.”</blockquote>
+      <p id="pfs-p5">That is Edvin Hoel, who keeps the accounts for the island cooperative and keeps them in pencil. He opens the ledger at last winter and turns it round, so that the numbers face the visitor.</p>
+      <p id="pfs-p6"><mark>Fuel used to cost the ferry 212,000 crowns a year. Last year it cost 31,000.</mark> The battery was not cheap, and Hoel expects nine years to pass before it has paid for itself. He says this without lowering his voice, which on Sundrey counts as optimism.</p>
+      <p id="pfs-p7">Fares have not moved. The cooperative voted to spend the difference on a seventh crossing, on Fridays, so that people who work on the mainland can come home after dinner and not before it. It is the crossing with the most singing.</p>
+      <p id="pfs-p8">Calm weather is the obvious weakness. The battery holds two days, and still weeks do happen, mostly in February. When one arrives, Ranness drops to four crossings and pins a note to the waiting room door. Nobody has complained yet, she says, but they have started to look at the flag before they pack.</p>
+      <p id="pfs-p9">Others are watching. <mark>Two neighbouring islands have asked for the drawings, and Sundrey has said yes, free, on condition that they write down what goes wrong.</mark> The first letter came in May. It was four pages long, and most of it was about seagulls sitting on the charging arm.</p>
+      <p id="pfs-p10">At ten to six the lamp goes out and Ranness coils the cable by hand. The wind has dropped. It does not matter: she has last night’s aboard. The <i>Marit</i> backs away from the pier with a sound like somebody pouring water, and takes eleven passengers and a cello to the mainland.</p>
+      <p id="pfs-p11" class="pfs-fix"><b>Correction.</b> An earlier version of this article said that the <i>Marit</i> no longer burns any diesel. <mark>She carries a diesel generator, and it ran on 19 days last winter.</mark></p>
+    </article>
+  </div>
+
+  <div class="pfs-fold" id="pfs-fold" aria-hidden="true" hidden><div class="pfs-body" id="pfs-body"></div></div>
+  <div class="pfs-packet" id="pfs-packet" aria-hidden="true" hidden><b>The Ferry That Runs on Yesterday’s Wind</b><span id="pfs-status"></span></div>
+
+  <section class="pfs-sum" id="pfs-sum" aria-label="Summary" hidden>
+    <div class="pfs-card">
+      <div class="pfs-top"><h2 id="pfs-h2" tabindex="-1">Sundrey’s ferry sails on power the island used to waste</h2><p id="pfs-count"></p></div>
+      <ol id="pfs-list"></ol>
+    </div>
+  </section>
+
+  <div class="pfs-dock">
+    <div class="pfs-hint" id="pfs-hint">
+      <svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle class="a" cx="10" cy="5" r="3.6"/><circle class="b" cx="10" cy="23" r="3.6"/></g></svg>
+      Pinch the page to fold it
+      <button type="button" id="pfs-nohint" aria-label="Dismiss tip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <button type="button" class="pfs-tab" id="pfs-tab">
+      <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2l14 4.5L2 11l14 4.5L2 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span id="pfs-label">Fold to key points</span>
+    </button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pfs-' + id);
+  const root = document.getElementById('pfs'), scroll = $('scroll'), page = $('page'), fold = $('fold'), body = $('body'), packet = $('packet'), sum = $('sum'), tab = $('tab'), label = $('label');
+
+  /* Written by hand. In a product this comes from a model, and the correction must survive it. */
+  const POINTS = [
+    ['p2', 'Sundrey’s turbines were braked at night. About a third of their power was lost.'],
+    ['p4', 'One night of charging now covers a full weekday: six return crossings.'],
+    ['p6', 'Fuel fell from 212,000 to 31,000 crowns a year. The battery needs nine years to pay off.'],
+    ['p9', 'Two other islands get the plans free, if they report what goes wrong.'],
+    ['p11', 'Not diesel-free: a generator ran on 19 days last winter.', 'Corrected']
+  ];
+  $('list').innerHTML = POINTS.map(([to, text, tag], i) => `<li style="--i:${i}"><button type="button" class="pfs-pt${tag ? ' is-fix' : ''}" data-to="${to}"><span>${tag ? `<b>${tag}</b><br>` : ''}${text}</span><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Show in article"><path d="M5 5h14M5 9.5h9M12 13v7M8.5 17l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>`).join('');
+  const words = page.textContent.trim().split(/\s+/).length, short = sum.textContent.trim().split(/\s+/).length;
+  $('mins').textContent = `${Math.round(words / 200)} min read`;
+  $('count').textContent = `${words} words folded into ${short}`;
+
+  const N = 8, OPEN = 1, COMMIT = 0.8 /* page height at which letting go folds it */, TIGHT = 0.5;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const easeOut = (t) => 1 - (1 - t) ** 3, easeIn = (t) => t * t;
+
+  let state = 'open';          // open, working, summary
+  let s = 1;                   // height of the paper as a share of the screen. 1 is flat
+  let top = 0;                 // where its upper edge is
+  let ready = false, built = false, made = false, kick = 0, strips = [];
+
+  /* ---- the paper ----
+     An accordion of N strips. If each strip leans by a, the page is cos(a) as tall. So a = acos(s) keeps every
+     line of text exactly under the finger that holds it, and the first millimetre already makes a crease. */
+  function build() {
+    if (built) return;
+    built = true;
+    const H = root.clientHeight, h = H / N, from = scroll.scrollTop;
+    body.replaceChildren();
+    strips = Array.from({ length: N }, (_, i) => {
+      const strip = document.createElement('div'), copy = page.cloneNode(true);
+      strip.className = 'pfs-strip';
+      strip.style.height = h + 0.6 + 'px';
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      copy.querySelectorAll('.pfs-hit').forEach((el) => el.classList.remove('pfs-hit'));
+      copy.style.transform = `translateY(${-from - i * h}px)`;
+      strip.append(copy);
+      body.append(strip);
+      return strip;
+    });
+  }
+  function draw() {
+    if (!packet.hidden) return void (fold.hidden = true);
+    const H = root.clientHeight, h = H / N, flat = s > 0.9995;
+    root.classList.toggle('is-folding', !flat && state !== 'summary');
+    root.style.setProperty('--ink', clamp((1 - s) / (1 - COMMIT), 0, 1).toFixed(3));
+    if (flat && state === 'open') { fold.hidden = true; scroll.style.visibility = ''; scroll.style.transform = ''; scroll.style.opacity = ''; built = false; return; }
+    if (hf.reducedMotion) { // no pleats: the page shrinks a little and pales
+      fold.hidden = true;
+      scroll.style.visibility = state === 'open' ? '' : 'hidden';
+      scroll.style.transform = `scale(${1 - (1 - s) * 0.25})`;
+      scroll.style.opacity = 1 - (1 - s) * 0.8;
+      return;
+    }
+    build();
+    fold.hidden = false;
+    scroll.style.visibility = 'hidden';
+    const a = Math.acos(clamp(s - kick * 0.035, 0.03, 1)), c = Math.cos(a), z = Math.sin(a) * h, deg = a * 180 / Math.PI;
+    const wide = 1 - 0.16 * clamp((1 - s) / 0.7, 0, 1);
+    body.style.transform = `translateY(${top}px) scaleX(${wide})`;
+    strips.forEach((el, i) => {
+      const odd = i % 2;
+      el.style.transform = `translate3d(0, ${i * h * c}px, ${odd ? -z : 0}px) rotateX(${odd ? deg : -deg}deg)`;
+      el.style.setProperty('--shade', Math.sin(a).toFixed(3));
+    });
+  }
+
+  let run = 0;
+  function tween(ms, step) { // resolves false when something else took over
+    const mine = ++run, t0 = performance.now();
+    return new Promise((done) => {
+      const f = (now) => {
+        if (mine !== run) return done(false);
+        const t = clamp((now - t0) / ms, 0, 1);
+        step(t); draw();
+        t < 1 ? requestAnimationFrame(f) : done(true);
+      };
+      requestAnimationFrame(f);
+    });
+  }
+  const wait = (ms) => tween(ms, () => {});
+
+  /* ---- words on the tab ---- */
+  function say(verb) {
+    label.textContent = state === 'summary' ? (verb ? (ready ? 'Release to unfold' : 'Keep spreading') : 'Unfold article')
+      : state === 'working' ? 'Folding…'
+      : !verb ? (made ? 'Back to key points' : 'Fold to key points') : ready ? 'Release to summarise' : verb;
+    tab.classList.toggle('is-ready', ready);
+  }
+  function arm(on, verb) {
+    if (on !== ready) {
+      ready = on;
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(on ? 12 : 5);
+      if (on && !hf.reducedMotion) { // the pleats grip: our stand-in for a haptic tap
+        const t0 = performance.now(), f = (now) => { const t = (now - t0) / 170; kick = t < 1 ? Math.sin(t * Math.PI) : 0; draw(); if (t < 1) requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+      }
+    }
+    say(verb);
+  }
+
+  /* ---- fold, unfold ---- */
+  async function commit() {
+    if (state !== 'open') return;
+    const byKey = document.activeElement === tab || document.activeElement === scroll || scroll.contains(document.activeElement);
+    state = 'working'; ready = false; say();
+    $('hint').hidden = true;
+    const s0 = s, mid0 = top + s0 * root.clientHeight / 2, mid1 = root.clientHeight * 0.41 + 52;
+    if (hf.reducedMotion) { if (!await wait(150)) return; } else {
+      const ok = await tween(200 + 160 * s0, (t) => { const e = easeIn(t); s = lerp(s0, 0.05, e); top = lerp(mid0, mid1, e) - s * root.clientHeight / 2; });
+      if (!ok) return;
+    }
+    if (!made) {
+      fold.hidden = true; packet.hidden = false; packet.classList.add('is-in');
+      hf.announce(`Reading ${words} words`);
+      const ok = await tween(950, (t) => { $('status').textContent = `Reading ${Math.round(words * easeOut(Math.min(1, t * 1.15)))} words`; });
+      packet.hidden = true; packet.classList.remove('is-in');
+      if (!ok) return;
+    }
+    made = true; state = 'summary'; fold.hidden = true; s = 0.3;
+    scroll.style.visibility = 'hidden'; scroll.inert = true;
+    sum.hidden = false; sum.scrollTop = 0; sum.style.opacity = ''; sum.style.transform = '';
+    sum.classList.remove('is-in'); void sum.offsetWidth; sum.classList.add('is-in');
+    root.classList.remove('is-folding');
+    say();
+    if (!hf.preview) {
+      if (byKey) $('h2').focus({ preventScroll: true });
+      hf.announce('Summary, 4 points and a correction');
+    }
+  }
+
+  async function open(to) {
+    if (state === 'open') return settle();
+    const had = root.contains(document.activeElement);
+    if (state === 'working') { packet.hidden = true; packet.classList.remove('is-in'); s = Math.max(s, 0.1); }
+    if (to) {
+      const el = $(to);
+      scroll.scrollTop = Math.max(0, el.offsetTop - root.clientHeight * 0.24);
+      built = false;
+    }
+    const s0 = Math.max(0.1, s), top0 = root.clientHeight * (1 - s0) / 2;
+    state = 'open'; ready = false; say();
+    scroll.inert = false; sum.hidden = true; sum.classList.remove('is-in');
+    if (!hf.preview) {
+      hf.announce(to ? 'Article, at the paragraph behind this point' : 'Article unfolded');
+      if (to) { $(to).tabIndex = -1; }
+      else if (had) tab.focus({ preventScroll: true });
+    }
+    top = top0;
+    const done = await (hf.reducedMotion ? (s = 1, wait(1)) : flatten(s0, 520));
+    if (to) {
+      const el = $(to);
+      if (had && !hf.preview) el.focus({ preventScroll: true });
+      el.classList.remove('pfs-hit'); void el.offsetWidth; el.classList.add('pfs-hit');
+      setTimeout(() => el.classList.remove('pfs-hit'), 3400);
+    }
+    return done;
+  }
+  // Paper that is let go snaps flat, flutters once, and lies still.
+  function flatten(s0, ms) {
+    const top0 = top;
+    return tween(ms, (t) => {
+      const f = t < 1 ? Math.exp(-4.4 * t) * Math.abs(Math.cos(5 * t)) * (1 - t * t) : 0;
+      s = 1 - (1 - s0) * f; top = top0 * f;
+    });
+  }
+  function settle() { ready = false; say(); if (s < 1) return flatten(s, 460); draw(); }
+
+  /* ---- one gesture, four ways in: two fingers, trackpad, Safari trackpad, the tab ---- */
+  let g = null;
+  function begin(y) {
+    if (state === 'working') return g = null;
+    run++;
+    const L = s * root.clientHeight;
+    g = { s: state === 'open' ? s : 1, hold: state === 'open' ? (y - top) / L : 0.5, y, spread: state === 'summary' };
+  }
+  function move(ratio, y, verb) {
+    if (!g) return;
+    if (g.spread) { // on the summary: the article opens out from behind the card
+      const q = clamp((ratio - 1) / 0.6, 0, 1);
+      s = lerp(0.3, 0.98, easeOut(q));
+      top = root.clientHeight * (1 - s) / 2;
+      sum.style.opacity = hf.reducedMotion ? 1 - q * 0.7 : clamp(1 - q * 6, 0, 1);
+      sum.style.transform = `scale(${1 + q * 0.12})`;
+      if (q > 0.01 && !hf.reducedMotion) draw(); else fold.hidden = true;
+      arm(q > 0.4, 'spread');
+      return;
+    }
+    const raw = g.s * ratio;
+    s = clamp(raw < TIGHT ? TIGHT - (TIGHT - raw) * 0.35 : raw, 0.32, 1); // it gets stiff when the pleats touch
+    top = (y ?? g.y) - g.hold * s * root.clientHeight;
+    arm(s < COMMIT, s > 0.99 ? '' : verb);
+    draw();
+  }
+  function end(cancelled) {
+    if (!g) return;
+    const { spread } = g;
+    g = null;
+    if (spread) {
+      if (ready && !cancelled) return open();
+      ready = false; say(); s = 0.3; fold.hidden = true; sum.style.opacity = ''; sum.style.transform = ''; root.style.setProperty('--ink', 1);
+      return;
+    }
+    if (ready && !cancelled) commit(); else settle();
+  }
+
+  // Touch. Two fingers that travel together are scrolling. Only when the gap changes more than they travel is it a pinch.
+  let two = null;
+  const read = (e) => { const [a, b] = e.touches; return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), y: (a.clientY + b.clientY) / 2, x: (a.clientX + b.clientX) / 2 }; };
+  root.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 2 || drag) return;
+    if (e.cancelable) e.preventDefault();
+    const r = read(e);
+    two = { ...r, last: r.y, mode: '' };
+  }, { passive: false });
+  root.addEventListener('touchmove', (e) => {
+    if (!two || e.touches.length < 2) return;
+    if (e.cancelable) e.preventDefault();
+    const r = read(e), gap = Math.abs(r.d - two.d), travel = Math.hypot(r.x - two.x, r.y - two.y);
+    if (!two.mode) {
+      if (gap > 7 && gap > travel) { two.mode = 'pinch'; two.d = r.d; begin(r.y); }
+      else if (travel > 9) two.mode = 'scroll';
+    }
+    if (two.mode === 'pinch') move(r.d / two.d, r.y, 'Keep pinching');
+    else if (two.mode === 'scroll') { (state === 'summary' ? sum : scroll).scrollTop -= r.y - two.last; two.last = r.y; }
+  }, { passive: false });
+  const lift = (e) => { if (!two) return; const was = two.mode; two = null; if (was === 'pinch') end(e.type === 'touchcancel'); };
+  root.addEventListener('touchend', lift);
+  root.addEventListener('touchcancel', lift);
+
+  // Trackpad pinch arrives as ctrl+wheel and never says when it ends: a pause means let go.
+  let zoom = 1, wheelTimer;
+  root.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    if (state === 'working') return;
+    if (!g) { begin(e.clientY); zoom = 1; }
+    const px = e.deltaMode ? e.deltaY * 16 : e.deltaY;
+    zoom = clamp(zoom * Math.exp(-clamp(px, -40, 40) * 0.0085), 0.4, 1.8);
+    move(zoom, e.clientY, 'Keep pinching');
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => end(), 260);
+  }, { passive: false });
+  let safari = false;
+  root.addEventListener('gesturestart', (e) => { e.preventDefault(); if (two) return; safari = true; begin(e.clientY); });
+  root.addEventListener('gesturechange', (e) => { e.preventDefault(); if (safari) move(e.scale, e.clientY, 'Keep pinching'); });
+  root.addEventListener('gestureend', (e) => { e.preventDefault(); if (safari) end(); safari = false; });
+
+  // The tab: push the lower edge of the page up. The edge stays under the pointer.
+  let drag = null, dragged = false, pressedAt = -1e9;
+  tab.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || two || state !== 'open') return;
+    drag = { id: e.pointerId, y: e.clientY, on: false }; dragged = false;
+    tab.setPointerCapture(e.pointerId);
+  });
+  tab.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== drag?.id) return;
+    const dy = Math.min(0, e.clientY - drag.y);
+    if (!drag.on) { if (Math.abs(e.clientY - drag.y) < 6) return; drag.on = dragged = true; drag.y = e.clientY; begin(0); if (!g) { drag = null; return; } g.hold = 0; return; }
+    move(1 + dy / root.clientHeight, 0, 'Keep pushing');
+    top = 0; draw();
+    tab.style.transform = `translateY(${dy}px)`;
+  });
+  const drop = (e) => {
+    if (e.pointerId !== drag?.id) return;
+    const { on } = drag;
+    drag = null; tab.style.transform = '';
+    if (on) end(e.type === 'pointercancel');
+  };
+  tab.addEventListener('pointerup', drop);
+  tab.addEventListener('pointercancel', drop);
+  tab.addEventListener('click', (e) => {
+    if (dragged && e.detail) { dragged = false; return; }
+    if (e.timeStamp - pressedAt < 450) return; // the second half of a double-click must not undo the first
+    pressedAt = e.timeStamp;
+    if (state === 'open') commit(); else open();
+  });
+
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('.pfs-pt'); if (b) open(b.dataset.to); });
+  $('nohint').addEventListener('click', () => { $('hint').hidden = true; tab.focus(); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key === 's' || e.key === 'S') { if (state === 'open') commit(); }
+    else if (e.key === 'Escape') { if (g) { drag = null; tab.style.transform = ''; two = null; end(true); } else if (state !== 'open') open(); }
+    else return;
+    e.preventDefault();
+  });
+  addEventListener('resize', () => { built = false; draw(); });
+
+  /* ---- gallery card: two fingertips fold the page, think again, fold it for good, and open it ---- */
+  if (hf.preview) {
+    $('hint').hidden = true;
+    const dots = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'pfs-dot'; root.append(d); return d; });
+    const H = root.clientHeight, mid = H * 0.46, gap = 250;
+    const fingers = (r) => dots.forEach((d, i) => { d.hidden = !r; if (r) d.style.transform = `translate(${195 + (i ? -26 : 26)}px, ${mid + (i ? 1 : -1) * gap * r}px)`; });
+    const beat = (ms, step) => new Promise((done) => { // stands still while the card is off screen
+      let t = 0, was = performance.now();
+      const f = (now) => { if (!hf.paused) t += Math.min(50, now - was); was = now; step?.(clamp(t / ms, 0, 1)); t < ms ? requestAnimationFrame(f) : done(); };
+      requestAnimationFrame(f);
+    });
+    const ease = (t) => t * t * (3 - 2 * t);
+    const pinch = (a, b, ms) => beat(ms, (t) => { const r = lerp(a, b, ease(t)); move(r, mid, 'Keep pinching'); fingers(r); });
+    scroll.scrollTop = 0;
+    begin(mid); move(0.74, mid, 'Keep pinching'); fingers(0.74);
+    if (!hf.reducedMotion) (async () => {
+      await beat(1700);
+      for (;;) {
+        await pinch(0.74, 0.62, 500); fingers(0); end();
+        await beat(5600);
+        begin(mid); await beat(700, (t) => { const r = 0.55 + ease(t) * 0.45; move(1 + ease(t) * 0.6, mid); fingers(r); }); fingers(0); end();
+        await beat(1500);
+        begin(mid); await pinch(1, 0.86, 900); await beat(350); await pinch(0.86, 0.97, 500); fingers(0); end();
+        await beat(1300);
+        begin(mid); await pinch(1, 0.74, 1300);
+        await beat(500);
+      }
+    })();
+  } else say();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

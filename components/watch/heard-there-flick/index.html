@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heard-There Flick</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .htf {
+    position: relative; width: 208px; height: 248px; margin: 0 auto; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .htf-face { position: absolute; inset: 0 0 auto; width: 208px; height: 208px; display: block; cursor: crosshair; }
+  .htf-face:focus, .htf-face:focus-visible { outline: 0; }
+  .htf-face:focus-visible .htf-you { stroke: var(--accent); stroke-width: 3; paint-order: stroke; }
+
+  /* The ground: ripples around you. Each band has its own tint and its own line. */
+  .htf-band { transition: fill var(--dur-1); }
+  .htf-band[data-b="2"] { fill: color-mix(in srgb, var(--accent) 4%, var(--bg)); }
+  .htf-band[data-b="1"] { fill: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .htf-band[data-b="0"] { fill: color-mix(in srgb, var(--accent) 15%, var(--bg)); }
+  .htf-band.is-lit { fill: color-mix(in srgb, var(--accent) 32%, var(--bg)); }
+  .htf-ring { fill: none; stroke: var(--text-muted); stroke-width: 1.4; pointer-events: none; }
+  .htf-ring[data-b="1"] { stroke-dasharray: 9 4; }
+  .htf-ring[data-b="2"] { stroke-dasharray: .1 5.65; stroke-width: 2.4; stroke-linecap: round; }
+  .htf-ring.is-lit { stroke: var(--accent); }
+  .htf-scale { font-size: 11px; fill: var(--text-muted); stroke: var(--bg); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .htf-north { font-size: 12px; font-weight: 700; fill: var(--text); stroke: var(--bg); stroke-width: 6px; paint-order: stroke; text-anchor: middle; }
+  .htf-ahead { fill: var(--text); opacity: .09; transition: opacity var(--dur-2), fill var(--dur-2); }
+  .htf-ahead.is-on { fill: var(--accent); opacity: .38; }
+  .htf-you { fill: var(--text); }
+  .htf-left, .htf-spent { fill: none; stroke-width: 4; stroke-linecap: butt; }
+  .htf-spent { stroke: var(--border); }
+  .htf-left { stroke: var(--text-muted); }
+  .htf-link { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 3 4; }
+  .htf-splash { fill: none; stroke: var(--accent); }
+
+  .htf-dot {
+    position: absolute; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; padding: 0; border: 0; background: none;
+    display: grid; place-items: center; cursor: grab; border-radius: 50%; touch-action: none;
+  }
+  .htf-dot:focus-visible { outline-offset: -5px; }
+  .htf-dot i { grid-area: 1/1; width: 23px; height: 23px; background: var(--text); box-shadow: 0 0 0 1.5px var(--bg); }
+  .htf-dot[data-b="0"] i { border-radius: 50%; }
+  .htf-dot[data-b="1"] i { border-radius: 6px; }
+  .htf-dot[data-b="2"] i { border-radius: 5px; transform: rotate(45deg); }
+  .htf-dot b { grid-area: 1/1; position: relative; font-size: 11px; line-height: 1; font-weight: 700; color: var(--bg); }
+  .htf-dot u { position: absolute; left: 0; right: 0; bottom: -1px; text-align: center; font-size: 11px; line-height: 11px; font-weight: 700; text-decoration: none; color: var(--text); text-shadow: 0 0 2px var(--bg), 0 0 2px var(--bg), 0 0 2px var(--bg); }
+  .htf-dot svg { grid-area: 1/1; width: 38px; height: 38px; transform: rotate(-90deg); }
+  .htf-dot circle { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .htf-dot.is-hot { z-index: 3; }
+  .htf-dot.is-hot i { background: var(--accent); }
+  .htf-dot.is-hot b { color: var(--on-accent); }
+  .htf-dot.is-gone { pointer-events: none; }
+
+  .htf-dock { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 38px; display: flex; gap: 6px; align-items: center; }
+  .htf-dock > * { flex: none; }
+  .htf-dock [hidden] { display: none; }
+  .htf button.htf-b {
+    height: 38px; min-width: 38px; padding: 0; border: 0; border-radius: 19px; background: var(--surface-2); color: var(--text);
+    font-size: 14px; font-weight: 600; cursor: pointer; touch-action: none;
+  }
+  .htf button.htf-b:active { filter: brightness(.92); }
+  .htf button.htf-b[aria-disabled=true] { background: none; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); cursor: default; }
+  .htf button.htf-b.is-on { background: var(--accent); color: var(--on-accent); }
+  .htf-b svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .htf-say { flex: 1; min-width: 0; text-align: center; font-size: 15px; line-height: 17px; font-weight: 650; white-space: nowrap; }
+  .htf-say small { display: block; font-size: 12px; line-height: 15px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .htf-say.is-open { height: 38px; padding-top: 3px; border-radius: 19px; background: var(--surface-2); cursor: pointer; }
+  .htf-compass { width: 38px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+
+  .htf button.htf-roll { flex: 1; position: relative; overflow: hidden; text-align: left; background: var(--surface-2); }
+  .htf-row { position: absolute; left: 14px; right: 34px; top: 4px; height: 30px; display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: 15px; font-weight: 650; }
+  .htf-row svg { margin: 0; flex: none; color: var(--accent); }
+  .htf-tick { position: absolute; right: 11px; top: 11px; }
+  .htf-roll.is-tight .htf-row svg { display: none; }
+  .htf-ask { position: absolute; left: 50%; transform: translateX(-50%); padding: 3px 12px; border-radius: 13px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 20px; font-weight: 650; white-space: nowrap; pointer-events: none; z-index: 4; }
+  .htf-ask[hidden] { display: none; }
+</style>
+
+<main class="htf" id="htf">
+  <svg class="htf-face" id="htf-face" viewBox="0 0 208 208" role="group" tabindex="0" aria-label="Bird map with you in the middle. Left and Right aim, 1 to 3 set the distance, Enter drops a dot.">
+    <defs><linearGradient id="htf-g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+    <g id="htf-arc"></g>
+    <g id="htf-ground" aria-hidden="true"></g>
+    <path class="htf-ahead" id="htf-ahead" d="M104 104L92 17A88 88 0 0 1 116 17Z"/>
+    <g aria-hidden="true"><text class="htf-scale" x="134" y="125">25</text><text class="htf-scale" x="158" y="139">50 m</text></g>
+    <text class="htf-north" id="htf-north" aria-hidden="true">N</text>
+    <line class="htf-link" id="htf-link" visibility="hidden"/>
+    <path id="htf-comet" fill="url(#htf-g)"/>
+    <circle class="htf-splash" id="htf-splash" r="0" opacity="0"/>
+    <path class="htf-you" d="M104 91.5c2.2 1.5 3.3 2.7 4 4.3c1.1 1.6 1 3.5.3 5.2c5.4.9 9 3.6 9 7.3c0 3.2-2.6 4.7-5.3 4.3c-2.5-.5-4.7-1.6-8-1.6s-5.5 1.1-8 1.6c-2.7.4-5.3-1.1-5.3-4.3c0-3.7 3.6-6.4 9-7.3c-.7-1.7-.8-3.6.3-5.2c.7-1.6 1.8-2.8 4-4.3Z"/>
+  </svg>
+  <div id="htf-dots" role="group" aria-label="Birds logged"></div>
+  <div class="htf-ask" id="htf-ask" hidden></div>
+
+  <div class="htf-dock" id="htf-dock">
+    <button type="button" class="htf-b" id="htf-undo" aria-label="Undo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3L3 6.5 6.5 10M3.5 6.5H11a4 4 0 0 1 0 8H7"/></svg></button>
+    <div class="htf-say" id="htf-say"></div>
+    <div class="htf-compass" id="htf-compass"></div>
+    <button type="button" class="htf-b htf-roll" id="htf-roll" hidden></button>
+    <button type="button" class="htf-b" id="htf-remove" hidden aria-label="Remove this bird"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M5 5l.7 10h6.6L13 5"/></svg></button>
+    <button type="button" class="htf-b" id="htf-same" hidden style="flex:1">Same bird</button>
+    <button type="button" class="htf-b" id="htf-other" hidden style="flex:1">Another</button>
+    <button type="button" class="htf-b is-on" id="htf-next" hidden style="padding:0 12px">Next stop</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('htf-' + id);
+  const root = document.getElementById('htf'), face = $('face');
+  const NS = 'http://www.w3.org/2000/svg', C = 104, RINGS = [34, 62, 88], BANDS = ['under 25 m', '25 to 50 m', 'over 50 m'], MID = [27, 48, 75];
+  const START = 22, CANCEL = 14, FAST = 0.9, AHEAD_MS = 80, HOLD_MS = 3000, STOP_S = 300;
+  /* Each bird has a scribble of what its song looks like: dense trill, two notes, see-saw. */
+  const BIRDS = {
+    wren: ['Wren', 'WR', 'M2 12l1.5-8M6 12l1.5-8M10 11l1-5M13 11l1-5M16 11l1-5M19 11l1-5M22 11l1-5M25 13l2-9M30 13l2-9'],
+    blackcap: ['Blackcap', 'BC', 'M2 11c3-7 5 3 8-3s4 5 8-1 4-5 7-2 3 3 7-2'],
+    chiff: ['Chiffchaff', 'CC', 'M4 3v5M10 8v5M16 3v5M22 8v5M28 3v5'],
+    thrush: ['Song thrush', 'ST', 'M2 11l3-6M7 11l3-6M15 6h3M21 6h3M29 12V5M33 12V5'],
+    robin: ['Robin', 'RO', 'M2 3c5 0 4 6 7 6s3-5 6-3 3 7 7 7 5-3 10-3'],
+    cuckoo: ['Cuckoo', 'CK', 'M4 5h9M19 11h10'],
+    reed: ['Reed bunting', 'RB', 'M3 8h3M11 8h3M19 8h3M27 4v9M31 4v9'],
+    unsure: ['Unsure', '?', 'M4 9h.1M11 6h.1M18 10h.1M25 6h.1M31 9h.1'],
+  };
+  const LIKELY = ['wren', 'blackcap', 'chiff', 'thrush', 'robin', 'cuckoo', 'reed'];
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const turn = (a) => ((a + 180) % 360 + 360) % 360 - 180;           // -180..180
+  const at = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
+  const polar = (x, y) => ({ deg: Math.atan2(x - C, C - y) * 180 / Math.PI, r: Math.hypot(x - C, y - C) });
+  const bandOf = (r) => r < RINGS[0] ? 0 : r < RINGS[1] ? 1 : 2;
+  const clock = (deg) => ((Math.round(((deg % 360) + 360) % 360 / 30) + 11) % 12 + 1) + " o'clock";
+  const buzz = (ms) => { if (touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); };
+  const still = () => hf.reducedMotion;
+
+  /* ---- what is known ---- */
+  let mode = 'idle';                 // idle | aim (keys) | browse | pending | edit | ask | done
+  let heading = 40, face_ = 40, spin = 0; // where the body points, where the drawing is, its speed
+  let dots = [], nextId = 1, live = null; // live: the dot being named, edited or asked about
+  let past = [], left = 130, stop = 7, touch = false;
+  let aim = null, list = [], want = 0, pos = 0, rolling = 0, drain = 0, twin = null, pick = 'same', eye = -1;
+
+  /* ---- drawing the ground: slightly uneven rings, so that you see it turn ---- */
+  const ground = $('ground'), rings = [], bands = [];
+  const wobble = (r, k) => {
+    let d = '';
+    for (let a = 0; a <= 360; a += 6) {
+      const t = a * Math.PI / 180, q = r + (Math.sin(t * 3 + k) + 0.7 * Math.sin(t * 5 + k * 2.3)) * r * 0.012;
+      d += (a ? 'L' : 'M') + (C + q * Math.sin(t)).toFixed(1) + ' ' + (C - q * Math.cos(t)).toFixed(1);
+    }
+    return d + 'Z';
+  };
+  const svg = (tag, cls, into, attrs = {}) => { const el = document.createElementNS(NS, tag); if (cls) el.setAttribute('class', cls); for (const k in attrs) el.setAttribute(k, attrs[k]); into.append(el); return el; };
+  [2, 1, 0].forEach((b) => { bands[b] = svg('path', 'htf-band', ground, { 'data-b': b, d: wobble(RINGS[b], b * 2) }); rings[b] = svg('path', 'htf-ring', ground, { 'data-b': b, d: wobble(RINGS[b], b * 2) }); });
+  const arcLen = 2 * Math.PI * 97;
+  svg('circle', 'htf-spent', $('arc'), { cx: C, cy: C, r: 97 });
+  const arc = svg('circle', 'htf-left', $('arc'), { cx: C, cy: C, r: 97, transform: `rotate(-90 ${C} ${C})` });
+  for (let i = 0; i < 5; i++) { const [x1, y1] = at(i * 72, 93), [x2, y2] = at(i * 72, 101); svg('line', '', $('arc'), { x1, y1, x2, y2, stroke: 'var(--bg)', 'stroke-width': 3 }); }
+
+  let lit = -1;
+  function light(b, swell = true) {
+    if (b === lit) return;
+    lit = b;
+    bands.forEach((el, i) => el.classList.toggle('is-lit', i === b));
+    rings.forEach((el, i) => el.classList.toggle('is-lit', i === b));
+    if (b >= 0 && swell) { swellRing(b); buzz(8); }
+  }
+  function swellRing(b, delay = 0) { if (!still()) rings[b].animate({ strokeWidth: ['1.4px', '6px', '1.4px'] }, { duration: 180, delay, easing: 'ease-out' }); }
+  function splash(x, y) {
+    if (still()) return;
+    const s = $('splash'); s.setAttribute('cx', x); s.setAttribute('cy', y);
+    s.animate([{ r: '10px', opacity: 1, strokeWidth: '5px' }, { r: '30px', opacity: 0, strokeWidth: '1px' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+
+  /* ---- dots ---- */
+  const nameOf = (d) => BIRDS[d.sp][0];
+  const relative = (d) => turn(d.bearing - heading);
+  const where = (d) => `${clock(relative(d))}, ${BANDS[bandOf(d.r)]}`;
+  function make(sp, bearing, r, minute = 6 - Math.ceil(left / 60)) {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'htf-dot';
+    el.innerHTML = '<i></i><b></b><u></u><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.3" pathLength="1" stroke-dasharray="0 1"/></svg>';
+    const d = { id: nextId++, sp, bearing, r, songs: 1, minute, el, vx: 0, vy: 0, x: null, y: null, size: 1 };
+    el.addEventListener('click', (e) => { if (!e.detail) tapDot(d); }); // keyboard and assistive tech. Fingers are handled on the face
+    $('dots').append(el);
+    return d;
+  }
+  function paint(d) {
+    const [, code] = BIRDS[d.sp], q = d.el.children;
+    q[1].textContent = code;
+    q[2].textContent = d.songs > 1 ? '×' + d.songs : '';
+    d.el.dataset.b = bandOf(d.r);
+    d.el.classList.toggle('is-hot', d === live || (mode === 'browse' && dots[eye] === d));
+    d.el.setAttribute('aria-label', `${nameOf(d)}, ${where(d)}, minute ${d.minute}${d.songs > 1 ? `, heard ${d.songs} times` : ''}`);
+  }
+  const keep = () => { past.push({ dots: dots.map(({ id, sp, bearing, r, songs, minute }) => ({ id, sp, bearing, r, songs, minute })) }); if (past.length > 20) past.shift(); };
+  function undo() {
+    if (mode === 'pending') return dropPending(true);
+    const was = past.pop();
+    if (!was) return;
+    const gone = dots.filter((d) => !was.dots.some((w) => w.id === d.id));
+    settle();
+    gone.forEach(vanish);
+    dots = was.dots.map((w) => { const d = dots.find((o) => o.id === w.id) ?? make(w.sp, w.bearing, w.r, w.minute); Object.assign(d, w); return d; });
+    hf.announce(gone.length ? `Removed ${nameOf(gone[0]).toLowerCase()}.` : 'Undone.');
+    refresh();
+  }
+  function vanish(d) {
+    if (d.el.contains(document.activeElement)) face.focus();
+    d.el.classList.add('is-gone');
+    if (still()) return d.el.remove();
+    d.el.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: .3 }], { duration: 160, fill: 'forwards' }).onfinish = () => d.el.remove();
+  }
+
+  /* ---- drop, name, keep ---- */
+  function drop(deg, r, from, speed = [0, 0]) {
+    if (mode === 'done') return;
+    finish();
+    r = clamp(r, 24, 77);
+    const bearing = turn(deg + heading), b = bandOf(r);
+    const near = new Set(dots.filter((d) => Math.abs(turn(d.bearing - bearing)) <= 25 && Math.abs(bandOf(d.r) - b) <= 1).map((d) => d.sp));
+    const first = LIKELY.find((s) => !near.has(s)) ?? 'unsure';
+    list = [first, ...LIKELY.filter((s) => s !== first), ...(first === 'unsure' ? [] : ['unsure'])]; // Unsure is always one notch back
+    want = pos = 0; rolling = 0; drain = HOLD_MS;
+    live = make(first, bearing, r);
+    [live.x, live.y] = from; [live.vx, live.vy] = speed.map((v) => v * 1000);
+    live.splash = true;
+    setMode('pending');
+    buzz(16);
+    hf.announce(`${clock(deg)}, ${BANDS[b]}. ${nameOf(live)}?`);
+  }
+  function dropPending(say) { const d = live; live = null; vanish(d); setMode('idle'); if (say) hf.announce('Discarded.'); }
+  function confirm() { // the name is right
+    const d = live;
+    twin = d.sp === 'unsure' ? null : dots.find((o) => o.sp === d.sp && Math.abs(turn(o.bearing - d.bearing)) <= 25 && Math.abs(bandOf(o.r) - bandOf(d.r)) <= 1);
+    if (twin) { pick = 'same'; setMode('ask'); buzz([10, 60, 10]); return hf.announce(`Same ${nameOf(d).toLowerCase()}? Same bird or another.`); }
+    store();
+  }
+  function store() {
+    keep(); const d = live; live = null; twin = null; dots.push(d);
+    setMode('idle'); buzz(10);
+    if (d.x != null) splash(d.x, d.y);
+    hf.announce(`${nameOf(d)} logged, ${where(d)}.`);
+  }
+  function answer(which) {
+    if (which === 'other') return store();
+    keep();
+    const d = live, t = twin; live = twin = null; t.songs++;
+    d.goal = t; d.el.classList.add('is-gone'); flying.push(d);         // the new dot flies into the old one
+    setMode('idle'); hf.announce(`Same ${nameOf(t).toLowerCase()}, heard ${t.songs} times.`);
+  }
+  const flying = [];
+  // Whatever is open is closed the way that loses nothing.
+  function finish() { if (mode === 'pending' && live) { confirm(); } if (mode === 'ask') store(); settle(); }
+  function settle() { if (mode === 'edit') live = null; aim = null; eye = -1; if (mode !== 'pending' && mode !== 'ask' && mode !== 'done') setMode('idle'); }
+
+  function open(d) {
+    finish();
+    keep(); live = d;
+    list = [d.sp, ...[...LIKELY, 'unsure'].filter((s) => s !== d.sp)]; want = pos = rolling = 0;
+    setMode('edit');
+    hf.announce(`${nameOf(d)}, ${where(d)}. Turn to rename.`);
+  }
+  function closeEdit() { const p = past.at(-1)?.dots.find((o) => o.id === live.id); if (p && p.sp === live.sp && p.r === live.r && p.bearing === live.bearing) past.pop(); hf.announce(`${nameOf(live)}.`); live = null; setMode('idle'); }
+  function tapDot(d) {
+    if (mode === 'done') return;
+    if (d === live) return mode === 'pending' ? confirm() : mode === 'edit' ? closeEdit() : undefined;
+    if (mode === 'ask' && d === twin) return answer('same');
+    open(d);
+  }
+
+  /* ---- the strip under the face ---- */
+  const show = (...ids) => ['undo', 'say', 'compass', 'roll', 'remove', 'same', 'other', 'next'].forEach((id) => { $(id).hidden = !ids.includes(id); });
+  function setMode(m) {
+    mode = m;
+    const inDock = $('dock').contains(document.activeElement) ? document.activeElement : null;
+    if (m === 'pending') show('roll');
+    else if (m === 'edit') show('roll', 'remove');
+    else if (m === 'ask') show('same', 'other');
+    else if (m === 'done') show('say', 'next');
+    else if (m === 'browse') show('say');
+    else show('undo', 'say', 'compass');
+    if (inDock?.hidden) face.focus({ preventScroll: true });
+    $('roll').classList.toggle('is-tight', m === 'edit');
+    $('say').classList.toggle('is-open', m === 'browse');
+    $('ask').hidden = m !== 'ask';
+    if (m === 'ask') { $('ask').textContent = `Same ${nameOf(live).toLowerCase()}?`; $('ask').style.top = at(relative(live), live.r)[1] > C ? '14px' : '172px'; choose(pick); }
+    refresh();
+  }
+  function choose(p) { pick = p; $('same').classList.toggle('is-on', p === 'same'); $('other').classList.toggle('is-on', p === 'other'); }
+  const POINTS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  function say(title, small) { const el = $('say'), html = `${title}<small>${small}</small>`; if (el.dataset.t !== html) { el.dataset.t = html; el.innerHTML = html; } }
+  const mmss = () => `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  let ahead = null;
+  function words() {
+    $('undo').setAttribute('aria-disabled', !past.length);
+    $('compass').textContent = POINTS[Math.round(((heading % 360) + 360) % 360 / 45) % 8];
+    const facing = mode === 'done' ? null : [...dots].sort((a, b) => Math.abs(relative(a)) - Math.abs(relative(b))).find((d) => Math.abs(relative(d)) <= 8) ?? null;
+    if (facing !== ahead) { ahead = facing; $('ahead').classList.toggle('is-on', !!ahead); if (ahead && moved) { buzz(12); hf.announce(`${nameOf(ahead)} straight ahead.`); if (!still()) ahead.el.animate({ scale: [1, 1.350, 1] }, { duration: 300, easing: 'ease-out' }); } }
+    const n = dots.length;
+    if (aim) say(clock(aim.deg), BANDS[bandOf(aim.r)]);
+    else if (mode === 'done') { const k = new Set(dots.map((d) => d.sp).filter((s) => s !== 'unsure')).size; say(`${n} bird${n === 1 ? '' : 's'}`, `${k} species`); }
+    else if (mode === 'browse') say(nameOf(dots[eye]), where(dots[eye]).replace(', ', ' · '));
+    else if (ahead) say(`${nameOf(ahead)} ahead`, BANDS[bandOf(ahead.r)]);
+    else say(n ? `${n} bird${n === 1 ? '' : 's'}` : 'Listening', `${mmss()} left`);
+  }
+  let moved = false;
+  function refresh() { dots.forEach(paint); if (live) paint(live); words(); wake(); }
+
+  /* ---- species drum ---- */
+  const rows = [-1, 0, 1, 2].map(() => { const r = document.createElement('span'); r.className = 'htf-row'; r.innerHTML = '<svg width="36" height="16" viewBox="0 0 36 16" aria-hidden="true"><path/></svg><span></span>'; $('roll').append(r); return r; });
+  $('roll').insertAdjacentHTML('beforeend', '<svg class="htf-tick" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>');
+  const wrap = (i) => list[((i % list.length) + list.length) % list.length];
+  function drawRoll() {
+    if (!list.length) return;
+    const base = Math.floor(pos);
+    rows.forEach((el, i) => {
+      const n = base + i - 1, sp = wrap(n), off = n - pos;
+      if (el.dataset.s !== sp) { el.dataset.s = sp; el.querySelector('path').setAttribute('d', BIRDS[sp][2]); el.lastChild.textContent = BIRDS[sp][0]; }
+      el.style.transform = `translateY(${off * 30}px) scale(${1 - Math.min(1, Math.abs(off)) * 0.14})`;
+      el.style.opacity = clamp(1.15 - Math.abs(off) * 0.95, 0, 1);
+      el.setAttribute('aria-hidden', Math.abs(off) > 0.5);
+    });
+  }
+  let sayTimer;
+  function name(n) { // n: position in the list
+    const sp = wrap(Math.round(n));
+    if (sp === live.sp) return;
+    live.sp = sp; paint(live); buzz(6);
+    $('roll').setAttribute('aria-label', `${nameOf(live)}. ${mode === 'edit' ? 'Done' : 'Confirm'}`);
+    clearTimeout(sayTimer); sayTimer = setTimeout(() => { if (live) hf.announce(nameOf(live)); }, 350);
+  }
+
+  /* ---- crown ---- */
+  let restTimer, browseTimer, spare = 0;
+  function crown(n) {
+    if (mode === 'pending' || mode === 'edit') {
+      want += n; drain = HOLD_MS; name(want);
+      clearTimeout(restTimer); restTimer = setTimeout(() => { want = Math.round(want); wake(); }, 120);
+      return wake();
+    }
+    spare += n;
+    const whole = Math.trunc(spare); if (!whole) return;
+    spare -= whole;
+    if (mode === 'ask') return choose(whole > 0 ? 'other' : 'same');
+    if (aim?.keys) { aim.r = MID[clamp(bandOf(aim.r) + Math.sign(whole), 0, 2)]; light(bandOf(aim.r)); return refresh(); }
+    if (mode === 'done' || aim || !dots.length) return;
+    // Nothing to name: the crown reads the log back, bird by bird.
+    eye = mode === 'browse' ? ((eye + Math.sign(whole)) % dots.length + dots.length) % dots.length : whole > 0 ? 0 : dots.length - 1;
+    setMode('browse'); buzz(6);
+    hf.announce(`${nameOf(dots[eye])}, ${where(dots[eye])}`);
+    clearTimeout(browseTimer); browseTimer = setTimeout(() => { if (mode === 'browse') settle(); }, 5000);
+  }
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const click = Math.abs(e.wheelDeltaY || 0), px = Math.abs(e.deltaY);
+    crown(-Math.sign(e.deltaY) * (px % 100 === 0 ? px / 100 : click && click % 120 === 0 && click !== px * 3 ? click / 120 : px / 40));
+  }, { passive: false });
+
+  /* ---- keyboard ---- */
+  function startAim(deg) { if (mode === 'browse' || mode === 'edit') settle(); aim = { deg, r: aim?.r ?? MID[1], keys: true }; light(bandOf(aim.r), false); refresh(); }
+  function body(deg) { if (mode === 'browse') settle(); heading += deg; moved = true; refresh(); }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    touch = false;
+    const k = e.key, onButton = e.target.closest?.('button');
+    const side = { ArrowLeft: -15, ArrowRight: 15 }[k], up = { ArrowUp: 1, ArrowDown: -1 }[k];
+    if (up) crown(up);
+    else if (side) {
+      if (mode === 'ask') choose(side < 0 ? 'same' : 'other');
+      else if (mode === 'pending' || mode === 'edit') { live.bearing = turn(live.bearing + side); drain = HOLD_MS; refresh(); }
+      else if (mode !== 'done') startAim(aim ? turn(aim.deg + side) : side);
+    } else if (/^[123]$/.test(k)) {
+      const r = MID[k - 1];
+      if (mode === 'pending' || mode === 'edit') { live.r = r; drain = HOLD_MS; light(k - 1); setTimeout(() => light(-1), 250); refresh(); }
+      else if (mode !== 'done' && mode !== 'ask') { startAim(aim?.deg ?? 0); aim.r = r; light(k - 1); refresh(); }
+    } else if (k === '[' || k === ']') body(k === '[' ? -15 : 15);
+    else if (k === 'Backspace' || k === 'Delete') { if (mode === 'edit') remove(); else if (mode === 'ask') dropPending(true); else if (mode !== 'done') undo(); }
+    else if (k === 'Escape') {
+      if (aim) { stopAim(); refresh(); } else if (mode === 'pending') dropPending(true); else if (mode === 'ask') { twin = null; dropPending(true); } else if (mode === 'edit') closeEdit(); else if (mode === 'browse') settle(); else return;
+    } else if (k === 'Enter') {
+      if (e.repeat) return e.preventDefault();
+      if (onButton && $('dock').contains(onButton)) return;             // the button does its own job
+      if (mode === 'pending') confirm();
+      else if (mode === 'ask') answer(pick);
+      else if (mode === 'edit') closeEdit();
+      else if (mode === 'browse') open(dots[eye]);
+      else if (aim) { const a = aim; stopAim(); drop(a.deg, a.r, [C, C]); }
+      else if (onButton) return;
+      else if (mode !== 'done') startAim(0);
+    } else return;
+    e.preventDefault();
+  });
+  function stopAim() { aim = null; light(-1); }
+
+  /* ---- finger ---- */
+  let grab = null;
+  const local = (e) => { const b = root.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const hit = (x, y) => [...dots, ...(live && !dots.includes(live) ? [live] : [])].map((d) => ({ d, far: Math.hypot(d.x - x, d.y - y) })).filter((h) => h.far <= 19).sort((a, b) => a.far - b.far)[0]?.d;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || grab || e.target.closest('.htf-dock')) return;
+    touch = e.pointerType !== 'mouse';
+    const [x, y] = local(e), p = polar(x, y), dot = hit(x, y);
+    if (y > 206 && !dot) return;
+    root.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, x0: x, y0: y, x, y, deg: p.deg, dot, trail: [[e.timeStamp, x, y]], kind: p.r > 82 && !dot ? 'turn' : 'wait', centre: p.r <= START };
+    if (grab.centre && mode !== 'done') light(0, false);
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const [x, y] = local(e), p = polar(x, y), g = grab;
+    g.x = x; g.y = y;
+    g.trail.push([e.timeStamp, x, y]); while (g.trail.length > 2 && e.timeStamp - g.trail[0][0] > 60) g.trail.shift();
+    if (g.kind === 'wait' && Math.hypot(x - g.x0, y - g.y0) > 8 && mode !== 'done') {
+      if (g.dot && !g.centre) {                                          // pick a dot up to correct where it was
+        g.kind = 'move';
+        if (g.dot !== live) { finish(); keep(); }
+      } else { g.kind = 'aim'; finish(); aim = { deg: 0, r: 0, x: C, y: C, lagx: C, lagy: C }; }
+    }
+    if (g.kind === 'turn') { if (mode === 'browse') settle(); heading -= turn(p.deg - g.deg); face_ = heading; g.deg = p.deg; moved = true; refresh(); }
+    if (g.kind === 'aim') {
+      aim.deg = p.deg; aim.r = Math.min(p.r, 84); [aim.x, aim.y] = at(p.deg, aim.r);
+      light(p.r < CANCEL ? -1 : bandOf(aim.r)); words(); wake();
+    }
+    if (g.kind === 'move') {
+      const d = g.dot; d.r = clamp(p.r, 24, 77); d.bearing = turn(p.deg + heading); [d.x, d.y] = at(p.deg, d.r); d.vx = d.vy = 0; drain = HOLD_MS;
+      light(bandOf(d.r)); paint(d); say(clock(p.deg), BANDS[bandOf(d.r)]); wake();
+    }
+  });
+  function letGo(e) {
+    if (e.pointerId !== grab?.id) return;
+    const g = grab, ok = e.type === 'pointerup'; grab = null; light(-1);
+    if (g.kind === 'aim') {
+      const [t0, x0, y0] = g.trail[0], [t1, x1, y1] = g.trail.at(-1), dt = Math.max(1, t1 - t0);
+      let v = e.timeStamp - t1 < 60 ? [(x1 - x0) / dt, (y1 - y0) / dt] : [0, 0];
+      const speed = Math.hypot(...v); aim = null;
+      if (speed < 0.05) v = [0, 0];
+      const fling = speed > FAST, end = polar(g.x + (fling ? v[0] * AHEAD_MS : 0), g.y + (fling ? v[1] * AHEAD_MS : 0));
+      if (!ok || end.r < CANCEL) return refresh();
+      const cap = Math.min(1, 1.6 / (speed || 1));
+      drop(end.deg, end.r, at(polar(g.x, g.y).deg, Math.min(84, polar(g.x, g.y).r)), v.map((q) => q * cap));
+    } else if (g.kind === 'move') { refresh(); if (g.dot !== live) hf.announce(`${nameOf(g.dot)} moved to ${where(g.dot)}.`); buzz(10); }
+    else if (g.kind === 'wait' && ok && mode !== 'done') {
+      const p = polar(g.x, g.y);
+      if (g.dot) return tapDot(g.dot);
+      if (mode === 'edit') return closeEdit();
+      if (mode === 'browse') return settle();
+      if (g.centre) return [0, 1, 2].forEach((b) => swellRing(b, b * 70)); // a tap on yourself: the rings show where to go
+      if (mode !== 'ask') drop(p.deg, p.r, [g.x, g.y]);
+    }
+  }
+  root.addEventListener('pointerup', letGo);
+  root.addEventListener('pointercancel', letGo);
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* The name strip: roll it with a finger, or tap to accept. */
+  let roll = null, rolled = false;
+  $('roll').addEventListener('pointerdown', (e) => { if (e.button) return; touch = e.pointerType !== 'mouse'; roll = { id: e.pointerId, y: e.clientY, from: want }; rolled = false; $('roll').setPointerCapture(e.pointerId); });
+  $('roll').addEventListener('pointermove', (e) => { if (e.pointerId !== roll?.id || !live) return; const dy = roll.y - e.clientY; if (Math.abs(dy) > 5) rolled = true; if (rolled) { want = roll.from + dy / 26; drain = HOLD_MS; name(want); wake(); } });
+  const endRoll = (e) => { if (e.pointerId !== roll?.id) return; roll = null; want = Math.round(want); wake(); };
+  $('roll').addEventListener('pointerup', endRoll); $('roll').addEventListener('pointercancel', endRoll);
+  $('roll').addEventListener('click', () => { if (rolled) { rolled = false; return; } if (mode === 'pending') confirm(); else if (mode === 'edit') closeEdit(); });
+  function remove() { const d = live; live = null; dots = dots.filter((o) => o !== d); vanish(d); setMode('idle'); hf.announce(`${nameOf(d)} removed.`); }
+  $('remove').addEventListener('click', remove);
+  $('undo').addEventListener('click', undo);
+  $('same').addEventListener('click', () => mode === 'ask' && answer('same'));
+  $('other').addEventListener('click', () => mode === 'ask' && answer('other'));
+  $('say').addEventListener('click', () => { if (mode === 'browse') open(dots[eye]); });
+  $('next').addEventListener('click', () => { stop++; left = STOP_S; dots.forEach(vanish); dots = []; past = []; setMode('idle'); hf.announce(`Stop ${stop}. Five minutes.`); drawTime(); });
+
+  /* ---- motion ---- */
+  let raf = 0, before = 0;
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  function chase(d, tx, ty, dt, k = 820, z = 0.6) {
+    if (d.x == null || still()) { d.x = tx; d.y = ty; d.vx = d.vy = 0; return false; }
+    const c = 2 * z * Math.sqrt(k), n = 4, h = dt / n;
+    for (let i = 0; i < n; i++) { d.vx += (k * (tx - d.x) - c * d.vx) * h; d.vy += (k * (ty - d.y) - c * d.vy) * h; d.x += d.vx * h; d.y += d.vy * h; }
+    if (Math.hypot(tx - d.x, ty - d.y) < 0.1 && Math.hypot(d.vx, d.vy) < 3) { d.x = tx; d.y = ty; d.vx = d.vy = 0; return false; }
+    return true;
+  }
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, 0.001, 0.032); before = now;
+    let busy = false;
+    // turning: critically damped, about 180 ms
+    if (still() || grab?.kind === 'turn') { face_ = heading; spin = 0; } else {
+      const k = 700, c = 2 * Math.sqrt(k); for (let i = 0; i < 4; i++) { spin += (k * (heading - face_) - c * spin) * dt / 4; face_ += spin * dt / 4; }
+      if (Math.abs(heading - face_) < 0.05 && Math.abs(spin) < 0.5) { face_ = heading; spin = 0; } else busy = true;
+    }
+    ground.setAttribute('transform', `rotate(${-face_} ${C} ${C})`);
+    const [nx, ny] = at(-face_, 88); $('north').setAttribute('x', nx); $('north').setAttribute('y', ny + 4);
+
+    // dots sit on the ground. Crowded ones lean apart by a few pixels, their stored bearing stays true
+    const all = live && !dots.includes(live) ? [...dots, live] : dots;
+    const goal = all.map((d) => { const deg = d.bearing - face_, p = at(deg, clamp(d.r, 24, 77)); return { d, x: p[0], y: p[1], ox: 0, oy: 0 }; });
+    for (let i = 0; i < goal.length; i++) for (let j = i + 1; j < goal.length; j++) {
+      const a = goal[i], b = goal[j]; let dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy); if (l >= 26) continue;
+      if (l < 0.5) { dx = 1; dy = 0; l = 1; }
+      const push = Math.min(10, (26 - l) / 2); a.ox -= dx / l * push; a.oy -= dy / l * push; b.ox += dx / l * push; b.oy += dy / l * push;
+    }
+    const turning = spin || grab?.kind === 'turn';
+    goal.forEach((g) => {
+      const { d } = g, l = Math.max(1, Math.hypot(g.ox, g.oy) / 10), held = grab?.kind === 'move' && grab.dot === d;
+      if (held) return place(d);
+      const tx = g.x + g.ox / l, ty = g.y + g.oy / l;
+      if (turning && d !== live) { d.x = tx; d.y = ty; d.vx = d.vy = 0; } else if (chase(d, tx, ty, dt)) busy = true;
+      if (d.splash && Math.hypot(tx - d.x, ty - d.y) < 4) { d.splash = false; splash(tx, ty); }
+      place(d);
+    });
+    for (let i = flying.length; i--;) {
+      const f = flying[i];
+      if (chase(f, f.goal.x, f.goal.y, dt, 500, 1) && Math.hypot(f.goal.x - f.x, f.goal.y - f.y) > 3) { busy = true; place(f); } else { flying.splice(i, 1); f.el.remove(); splash(f.goal.x, f.goal.y); if (!still()) f.goal.el.animate({ scale: [1, 1.4, 1] }, { duration: 280, easing: 'ease-out' }); }
+    }
+
+    // comet: a whip of light from you to the finger
+    const comet = $('comet');
+    if (aim) {
+      const [tx, ty] = aim.keys ? at(aim.deg, aim.r) : [aim.x, aim.y];
+      if (aim.keys || still()) { aim.lagx = C + (tx - C) / 2; aim.lagy = C + (ty - C) / 2; } else {
+        const f = 1 - Math.exp(-dt * 22); aim.lagx += (C + (tx - C) / 2 - aim.lagx) * f; aim.lagy += (C + (ty - C) / 2 - aim.lagy) * f; busy = true;
+      }
+      const l = Math.hypot(tx - C, ty - C) || 1, px = -(ty - C) / l, py = (tx - C) / l, w = 9;
+      comet.setAttribute('d', l < CANCEL && !aim.keys ? '' : `M${C} ${C}Q${aim.lagx + px * w * .4} ${aim.lagy + py * w * .4} ${tx + px * w} ${ty + py * w}A${w} ${w} 0 0 0 ${tx - px * w} ${ty - py * w}Q${aim.lagx - px * w * .4} ${aim.lagy - py * w * .4} ${C} ${C}Z`);
+      const g = $('g'); g.setAttribute('x1', C); g.setAttribute('y1', C); g.setAttribute('x2', tx); g.setAttribute('y2', ty);
+    } else comet.setAttribute('d', '');
+
+    // name drum, and the ring that drains before the name is accepted
+    if (live && (mode === 'pending' || mode === 'edit')) {
+      const k = 520, c = 2 * 0.8 * Math.sqrt(k);
+      if (still()) { pos = Math.round(want); rolling = 0; } else for (let i = 0; i < 4; i++) { rolling += (k * (want - pos) - c * rolling) * dt / 4; pos += rolling * dt / 4; }
+      if (Math.abs(want - pos) < 0.003 && Math.abs(rolling) < 0.02) { pos = want; rolling = 0; } else busy = true;
+      drawRoll();
+    }
+    if (live) {
+      const ring = live.el.querySelector('circle');
+      if (mode === 'pending') { if (!grab && !roll && !hold_) drain -= dt * 1000; ring.setAttribute('stroke-dasharray', `${clamp(drain / HOLD_MS, 0, 1)} 1`); busy = true; if (drain <= 0) confirm(); } else ring.setAttribute('stroke-dasharray', '0 1');
+    }
+    dots.forEach((d) => { if (d !== live) d.el.querySelector('circle').setAttribute('stroke-dasharray', '0 1'); });
+    const link = $('link');
+    if (mode === 'ask' && twin) { link.setAttribute('visibility', 'visible'); link.setAttribute('x1', live.x); link.setAttribute('y1', live.y); link.setAttribute('x2', twin.x); link.setAttribute('y2', twin.y); } else link.setAttribute('visibility', 'hidden');
+    raf = busy && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  const place = (d) => { d.el.style.transform = `translate(${d.x.toFixed(2)}px, ${d.y.toFixed(2)}px)`; };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  let hold_ = false;
+
+  /* ---- the five minutes ---- */
+  function drawTime() { const f = left / STOP_S; arc.setAttribute('stroke-dasharray', `${f * arcLen} ${arcLen}`); arc.setAttribute('transform', `rotate(${-90 + 360 * (1 - f)} ${C} ${C})`); words(); }
+  if (!hf.preview) setInterval(() => {
+    if (left <= 0 || document.hidden) return;
+    left--;
+    if (!left) { stopAim(); finish(); setMode('done'); hf.announce(`Time. ${$('say').textContent}`); }
+    drawTime();
+  }, 1000);
+
+  /* ---- start: stop 7, three birds already down ---- */
+  const seed = (sp, deg, r, min) => dots.push(make(sp, turn(deg + heading), r, min));
+  seed('blackcap', 62, 27, 1); seed('thrush', 281, 75, 1); seed('chiff', 172, 48, 2);
+  setMode('idle'); drawTime(); drawRoll();
+
+  /* Gallery card: a flick, the crown finds the name, the body turns to face it, and round again. */
+  if (hf.preview) {
+    hold_ = true;
+    const home = heading;
+    let timer, i = 0;
+    const flick = () => { drop(-52, 74, at(-52, 40), [-0.9, -0.7]); list = ['robin', 'thrush', 'wren', 'chiff', 'unsure']; live.sp = 'robin'; pos = want = 0; refresh(); };
+    const steps = [
+      [500, () => { aim = { deg: -52, r: 20, x: C, y: C, lagx: C, lagy: C }; }],
+      ...Array.from({ length: 12 }, (_, n) => [18, () => { aim.r = 8 + n * 4; [aim.x, aim.y] = at(-52, aim.r); light(bandOf(aim.r)); words(); wake(); }]),
+      [16, () => { aim = null; light(-1); flick(); }],
+      [900, () => crown(1)], [420, () => crown(1)], [1100, () => confirm()],
+      ...Array.from({ length: 13 }, () => [70, () => body(-4)]),
+      [3600, () => { const d = dots.pop(); vanish(d); past = []; heading = home; refresh(); }], [900, () => {}],
+    ];
+    const run = () => { const [gap, fn] = steps[i % steps.length]; timer = setTimeout(() => { fn(); i++; run(); }, gap); };
+    if (still()) { drop(-52, 74, at(-52, 74)); } else {
+      flick(); live.sp = 'wren'; list = ['wren', 'robin', 'thrush']; refresh();
+      let late = 1300; i = 16;                     // start in the middle of naming, and hold that a little longer
+      const go = () => { timer = setTimeout(run, late); late = 0; };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', go); if (!hf.paused) go();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

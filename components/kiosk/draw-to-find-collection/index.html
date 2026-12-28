@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw to Find an Object</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dtf { position: relative; width: 100%; height: 100%; min-height: 600px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-size: 18px; line-height: 24px; }
+  .dtf-table { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+  .dtf-table:focus-visible { outline-offset: -6px; }
+  .dtf-table svg.dtf-stage, .dtf canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* Every object is drawn with four pens. The tint comes from --o. */
+  .dtf-art path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; stroke: var(--text); stroke-width: var(--w, 2.5); fill: none; }
+  .dtf-art .f { fill: color-mix(in oklab, var(--o) 30%, var(--surface)); }
+  .dtf-art .g { fill: color-mix(in oklab, var(--o) 72%, var(--surface)); }
+  .dtf-art .h { fill: var(--bg); }
+  .dtf-art .t { stroke: color-mix(in oklab, var(--o) 72%, var(--surface)); stroke-width: calc(var(--w, 2.5) * 3); }
+  .dtf-art .s { stroke-width: calc(var(--w, 2.5) * .55); opacity: .7; }
+  .dtf-line { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+  .dtf-stream { position: absolute; left: 0; top: 50%; height: 0; transition: opacity var(--dur-3); pointer-events: none; }
+  .dtf-mote { position: absolute; left: 0; top: 0; width: 128px; height: 128px; margin: -104px 0 0 -64px; --w: 1.8; }
+  .dtf-mote svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: var(--lit, .5); transition: opacity 160ms, transform 260ms var(--ease-out); transform: scale(calc(.86 + var(--near, 0) * .3)); }
+  .dtf-mote .dtf-line { stroke-width: 4; opacity: var(--near, 0); transition: opacity 160ms; }
+  .dtf.has-result .dtf-stream { opacity: 0; }
+
+  .dtf-prompt { position: absolute; left: 0; right: 0; top: 17%; margin: 0; text-align: center; font: 500 64px/72px var(--font-display); letter-spacing: -.01em; pointer-events: none; transition: opacity var(--dur-2); }
+  .dtf-hint { position: absolute; left: 0; right: 0; top: calc(17% + 82px); margin: 0; font-size: 20px; text-align: center; color: var(--text-muted); pointer-events: none; transition: opacity var(--dur-2); }
+  .dtf.is-drawing .dtf-prompt, .dtf.is-drawing .dtf-hint, .dtf.has-result .dtf-prompt, .dtf.has-result .dtf-hint { opacity: 0; }
+
+  .dtf-top { position: absolute; left: 28px; right: 24px; top: 16px; height: 60px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+  .dtf-top > p { margin: 0 auto 0 0; font-family: var(--font-display); }
+  .dtf button { font: inherit; font-weight: 600; min-height: 60px; min-width: 60px; padding: 0 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; pointer-events: auto; touch-action: manipulation; transition: transform var(--dur-1) var(--ease-out), background var(--dur-1), opacity var(--dur-2); }
+  .dtf button:active { transform: scale(.95); background: var(--surface-2); }
+  .dtf .dtf-go { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+  .dtf .dtf-go:active { background: var(--accent); }
+  .dtf .dtf-go.is-kept { background: var(--surface); color: var(--text); border-color: var(--accent); }
+  .dtf [hidden] { display: none !important; }
+  .dtf-setbtn b { display: inline-block; min-width: 26px; margin-left: 10px; font-variant-numeric: tabular-nums; border-radius: 13px; background: var(--accent); color: var(--on-accent); text-align: center; }
+  .dtf-setbtn.is-bump b { animation: dtf-bump 420ms var(--ease-spring); }
+  @keyframes dtf-bump { from { transform: scale(1.7); } }
+
+  .dtf-foot { position: absolute; left: 24px; right: 24px; bottom: 20px; height: 72px; display: flex; align-items: center; gap: 24px; pointer-events: none; }
+  .dtf-presets { display: flex; gap: 6px; flex: none; }
+  .dtf .dtf-presets button { width: 64px; height: 64px; padding: 0; background: transparent; }
+  .dtf .dtf-presets button:active, .dtf .dtf-presets button.is-on { background: var(--surface); }
+  .dtf-presets svg { display: block; margin: auto; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .dtf-presets .is-on { border-color: var(--accent) !important; color: var(--accent) !important; }
+  .dtf-cap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+  .dtf-cap div { flex: 1; min-width: 0; }
+  .dtf-cap h2 { margin: 0; font: 600 24px/28px var(--font-display); }
+  .dtf-cap p { margin: 2px 0 0; color: var(--text-muted); line-height: 22px; }
+
+  .dtf-ranks { position: absolute; right: 24px; top: 92px; display: grid; gap: 10px; pointer-events: none; }
+  .dtf .dtf-ranks button { position: relative; width: 116px; height: 116px; padding: 8px; --w: 1.5; opacity: 0; animation: dtf-in 320ms var(--ease-out) forwards; animation-delay: var(--d); }
+  @keyframes dtf-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .dtf-ranks svg { display: block; width: 100%; height: 100%; }
+  .dtf-ranks .dtf-line { stroke-width: 4; }
+  .dtf-ranks button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  .dtf-ranks span { position: absolute; left: 9px; top: 6px; font-size: 18px; line-height: 20px; color: var(--text-muted); }
+
+  .dtf-label { position: absolute; right: 24px; top: 92px; bottom: 112px; width: 372px; padding: 28px; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); animation: dtf-in 320ms var(--ease-out); overflow: auto; }
+  .dtf-label h2 { margin: 0 0 4px; font: 600 38px/42px var(--font-display); letter-spacing: -.01em; }
+  .dtf-label p { margin: 0 0 18px; color: var(--text-muted); }
+  .dtf-label .dtf-say { color: var(--text); font: 400 23px/32px var(--font-display); }
+  .dtf-label .dtf-row { margin-top: auto; display: flex; gap: 10px; }
+  .dtf-label .dtf-row button:first-child { flex: 1; }
+
+  .dtf-set { position: absolute; inset: 0; padding: 92px 28px 24px; background: var(--bg); overflow: auto; z-index: 3; animation: dtf-fade var(--dur-2); }
+  .dtf-set h2 { position: absolute; left: 28px; top: 22px; margin: 0; font: 600 38px/48px var(--font-display); }
+  .dtf-set > button { position: absolute; right: 24px; top: 16px; }
+  .dtf-set ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 14px; }
+  .dtf-set li { display: grid; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .dtf .dtf-set li button { border: 0; border-radius: 0; background: transparent; }
+  .dtf .dtf-set li button.dtf-pair { height: auto; padding: 16px 16px 6px; text-align: left; --w: 2; }
+  .dtf-pair svg { display: block; width: 100%; height: 168px; margin-bottom: 8px; overflow: visible; }
+  .dtf .dtf-set li button.dtf-drop { color: var(--text-muted); text-align: left; padding: 0 16px; font-weight: 400; border-top: 1px solid var(--border); }
+  .dtf-none { position: absolute; left: 0; right: 0; top: 40%; margin: 0; text-align: center; font: 400 34px/42px var(--font-display); }
+  .dtf-none small { display: block; margin-top: 10px; font: 400 18px/26px var(--font-ui); color: var(--text-muted); }
+  @keyframes dtf-fade { from { opacity: 0; } }
+
+  .dtf-note { position: absolute; left: 50%; top: 88px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 22px; min-height: 60px; border-radius: var(--radius); background: var(--text); color: var(--bg); z-index: 4; white-space: nowrap; }
+  .dtf-note:not(:has(button:not([hidden]))) { padding-right: 22px; }
+  .dtf-ghost { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px; pointer-events: none; z-index: 5; overflow: visible; }
+
+  @media (max-width: 1040px) { .dtf-label { width: 340px; } }
+  @media (prefers-reduced-motion: reduce) { .dtf *, .dtf button:active { transition: none; animation-duration: 1ms !important; animation-delay: 0ms !important; } .dtf button:active { transform: none; } .dtf-mote svg { transform: none; } }
+</style>
+
+<main class="dtf" id="dtf">
+  <div class="dtf-table" id="dtf-table" tabindex="0" role="group" aria-label="Drawing table. Draw a line, or press 1 to 6 for a ready-made one">
+    <div class="dtf-stream" id="dtf-stream" aria-hidden="true"></div>
+    <svg class="dtf-stage" aria-hidden="true"><g id="dtf-obj" class="dtf-art"></g></svg>
+    <canvas id="dtf-ink" aria-hidden="true"></canvas>
+    <h1 class="dtf-prompt">Draw a line</h1>
+    <p class="dtf-hint" id="dtf-hint">Something in the collection has the same one.</p>
+  </div>
+  <header class="dtf-top">
+    <p>The Alder Museum of Everyday Things</p>
+    <button type="button" id="dtf-clear" hidden>Clear</button>
+    <button type="button" id="dtf-setbtn" class="dtf-setbtn">Your set<b id="dtf-n">0</b></button>
+  </header>
+  <div class="dtf-ranks" id="dtf-ranks" role="group" aria-label="Closest matches"></div>
+  <section class="dtf-label" id="dtf-label" aria-label="Object label" hidden>
+    <h2 id="dtf-lname"></h2><p id="dtf-lmeta"></p><p class="dtf-say" id="dtf-lsay"></p><p id="dtf-lshare"></p>
+    <div class="dtf-row"><button type="button" class="dtf-go" id="dtf-lsave"></button><button type="button" id="dtf-lback">Back</button></div>
+  </section>
+  <footer class="dtf-foot">
+    <div class="dtf-presets" id="dtf-presets" role="group" aria-label="Ready-made lines"></div>
+    <div class="dtf-cap" id="dtf-cap" hidden>
+      <div><h2 id="dtf-name"></h2><p id="dtf-why"></p></div>
+      <button type="button" id="dtf-more">Look closer</button>
+      <button type="button" class="dtf-go" id="dtf-save"></button>
+    </div>
+  </footer>
+  <section class="dtf-set" id="dtf-set" role="dialog" aria-modal="true" aria-label="Your set" hidden>
+    <h2>Your set</h2><button type="button" id="dtf-setx">Back to the table</button>
+    <ul id="dtf-list"></ul>
+    <p class="dtf-none" id="dtf-none">Nothing kept yet.<small>Save an object and your line is kept with it.</small></p>
+  </section>
+  <div class="dtf-note" id="dtf-note" hidden><span id="dtf-notet"></span><button type="button" id="dtf-stay">I'm still here</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dtf-' + id), root = document.getElementById('dtf');
+  const TAU = Math.PI * 2, N = 128;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => 1 - (1 - clamp(t, 0, 1)) ** 3;
+
+  /* ---- path helpers for the drawings ---- */
+  const poly = (pts) => 'M' + pts.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L');
+  const plot = (n, fn) => poly(Array.from({ length: n + 1 }, (_, i) => fn(i / n)));
+  const spiral = (x, y, r0, r1, turns, a0) => plot(110, (t) => { const a = a0 + t * turns * TAU, r = mix(r0, r1, t); return [x + Math.cos(a) * r, y + Math.sin(a) * r]; });
+  const ring = (x, y, r, ry = r) => `M${x - r} ${y}a${r} ${ry} 0 1 1 ${r * 2} 0a${r} ${ry} 0 1 1 ${-r * 2} 0Z`;
+
+  const screwAt = (t) => [100 + Math.sin(t * TAU * 3.5) * 15 * (1 - t * .25), 76 + t * 104], screw = plot(80, screwAt);
+  const crimpAt = (t) => [18 + t * 164, 152 - Math.sin(t * TAU * 4 + .1) * 10], crimp = plot(110, crimpAt);
+  // People draw two humps or three, starting up or down. All of them are somewhere in a long wave.
+  const parts = (word, fn, spans) => spans.map(([a, b]) => [word, plot(90, (t) => fn(a + (b - a) * t))]);
+  const teeth = plot(16, (t) => [22 + t * 126, Math.round(t * 16) % 2 ? 142 : 124]);
+  const scroll = spiral(84, 62, 38, 7, 2.1, 0), coil = spiral(100, 100, 82, 12, 4, -.6);
+  const pleat = plot(16, (t) => { const a = -Math.PI * (.86 - t * .72), r = Math.round(t * 16) % 2 ? 128 : 116; return [100 + Math.cos(a) * r, 164 + Math.sin(a) * r]; });
+  const fanLine = plot(8, (t) => { const a = -Math.PI * (.86 - t * .72); return [100 + Math.cos(a) * 122, 164 + Math.sin(a) * 122]; });
+  const scribble = plot(120, (t) => { const a = t * TAU * 4.5; return [100 + Math.sin(a) * (16 + 32 * Math.sin(t * Math.PI)), 22 + t * 84 + Math.cos(a) * 12]; });
+
+  /* name, year, material, maker, label, tint, drawing [pen, path], searchable lines [what it is, path] */
+  const THINGS = [
+    ['Kettle', 1938, 'Enamel on steel', 'Orrin Vale', 'The neck is long so the hand stays cool.', 2,
+      [['f', 'M52 108C46 150 50 182 64 182H132C146 182 152 150 146 108C140 82 58 82 52 108Z'], ['f', 'M145 150C176 146 156 104 172 82C176 76 184 76 188 80L196 72C186 62 172 64 164 74C148 96 164 122 143 128Z'], ['t', 'M60 94C44 28 154 28 138 94'], ['', 'M60 94C44 28 154 28 138 94'], ['g', 'M76 87C80 70 120 70 124 87Z'], ['g', ring(100, 68, 6)], ['s', 'M64 160H132']],
+      [['a long S', 'M145 142C174 138 152 100 170 78C176 70 184 70 192 76'], ['a tall arch', 'M60 94C44 28 154 28 138 94']]],
+    ['Cantilever chair', 1929, 'Bent steel tube, cane', 'Ilse Marten', 'Two legs fewer than the committee asked for.', 1,
+      [['g', 'M52 26L64 24L72 76L60 78Z'], ['g', 'M68 96H146V106H68Z'], ['', 'M56 18L70 100Q71 106 78 106H142Q152 106 152 116V172Q152 182 142 182H56'], ['s', 'M62 182H142']],
+      [['a square S', 'M56 18L70 100Q71 106 78 106H142Q152 106 152 116V172Q152 182 142 182H56']]],
+    ['Rocking chair', 1884, 'Ash, rush seat', 'Tobiah Lunn', 'Worn on the left. Somebody had a favourite window.', 5,
+      [['', 'M54 22L74 112L62 174M142 108L148 166M74 112L142 108M59 46L70 44M64 68L78 66M69 90L83 88'], ['', 'M66 20L84 112'], ['', 'M54 22Q60 14 66 20'], ['g', 'M70 104H146V114H72Z'], ['', 'M80 78H134L138 106'], ['', 'M24 160Q100 200 182 154'], ['s', 'M66 142H144']],
+      [['a chair', 'M56 20L74 110L142 108L148 168'], ['a shallow curve', 'M24 160Q100 200 182 154']]],
+    ['Umbrella', 1951, 'Oiled silk, malacca cane', 'Pell & Daughter', 'Left on a tram four times and returned three.', 6,
+      [['', 'M116 8V140C116 192 62 192 62 146'], ['f', 'M116 18L94 104Q104 98 108 108Q116 100 124 108Q128 98 138 104Z'], ['s', 'M116 20L108 106M116 20L124 106'], ['g', 'M110 118H122V130H110Z'], ['t', 'M116 146C114 186 64 186 62 148'], ['', 'M116 146C114 186 64 186 62 148']],
+      [['a hook', 'M116 62V140C116 192 62 192 62 146'], ['a plumb line', 'M116 8V136']]],
+    ['Violin scroll', 1762, 'Maple', 'Workshop of A. Corvi', 'It adds nothing to the sound and nobody has ever left it off.', 2,
+      [['f', 'M120 60C128 96 116 120 122 188H88C84 140 82 124 66 98Z'], ['f', ring(84, 62, 38)], ['', scroll], ['g', ring(84, 62, 6)], ['', 'M116 122L144 116M118 146L146 140'], ['g', 'M144 108H152V124H144ZM146 132H154V148H146Z']],
+      [['a spiral', scroll], ['a spiral with a tail', 'M122 186C116 120 128 96 122 62' + scroll.slice(1).replace(/^[^L]*/, '')]]],
+    ['Folding ruler', 1926, 'Boxwood, brass', 'Hask & Co.', 'Two metres long, or twenty centimetres, depending on the pocket.', 4,
+      [['t', 'M20 150L60 50L100 150L140 50L180 150'], ['g', ''], ['s', 'M34 134L40 137M42 114L48 117M50 94L56 97M70 88L76 85M78 108L84 105M86 128L92 125M116 128L110 125M124 108L118 105M132 88L126 85M150 94L144 97M158 114L152 117M166 134L160 137'], ['h', ring(20, 150, 6) + ring(60, 50, 6) + ring(100, 150, 6) + ring(140, 50, 6) + ring(180, 150, 6)]],
+      [['a zigzag', 'M20 150L60 50L100 150L140 50L180 150'], ['a zigzag', 'M20 150L60 50L100 150L140 50'], ['a zigzag', 'M60 50L100 150L140 50L180 150'], ['a peak', 'M20 150L60 50L100 150'], ['a valley', 'M60 50L100 150L140 50']]],
+    ['Corkscrew', 1903, 'Steel, olive wood', 'Fennimore Tack', 'The spiral is doing all the work. The handle takes the credit.', 5,
+      [['g', 'M40 34Q40 24 52 26Q100 34 148 26Q160 24 160 34V46Q160 56 148 54Q100 46 52 54Q40 56 40 46Z'], ['', 'M100 50V76'], ['', screw], ['', 'M100 179L97 191']],
+      [['a wave going down', screw], ...parts('a wave going down', screwAt, [[0, .57], [.143, .72], [0, .29], [.143, .43]]), ['a rod', 'M42 40H158']]],
+    ['Tenon saw', 1911, 'Steel, beech', 'Garrow Bros', 'Please do not touch. It is still sharp.', 3,
+      [['f', 'M22 96H152V126L' + teeth.slice(1).split('L').reverse().join('L') + 'Z'], ['g', 'M18 88H154V98H18Z'], ['g', 'M146 84C170 80 192 92 190 112C190 122 180 124 182 136C184 148 172 152 160 146C148 140 144 130 146 84Z'], ['h', 'M160 102Q176 98 176 110Q170 122 172 132Q160 134 160 102Z']],
+      [['a row of teeth', teeth], ['a straight line', 'M18 88H154']]],
+    ['Teacup', 1957, 'Bone china', 'Wren Pottery', 'Holds exactly one reason to sit down.', 1,
+      [['f', 'M42 62C42 124 62 154 82 158H110C130 154 150 124 150 62Z'], ['g', 'M42 62C42 54 150 54 150 62C150 70 42 70 42 62Z'], ['', 'M148 82C190 70 188 128 138 130'], ['', 'M147 92C174 84 172 116 142 120'], ['f', 'M30 164Q96 190 162 164Q96 172 30 164Z'], ['s', 'M50 100Q96 116 142 100']],
+      [['a bowl', 'M42 62C42 124 62 158 96 158C130 158 150 124 150 62'], ['an ear', 'M148 82C190 70 188 128 138 130']]],
+    ['Tall vase', 1968, 'Stoneware, ash glaze', 'Hanne Oder', 'Made for one stem. Any more and it sulks.', 6,
+      [['f', 'M84 16C90 58 44 84 46 124C48 158 74 164 76 186H124C126 164 152 158 154 124C156 84 110 58 116 16Z'], ['g', 'M47 114C46 158 74 164 76 186H124C126 164 152 158 153 114Q100 132 47 114Z'], ['', 'M82 16Q100 22 118 16'], ['s', 'M62 82Q100 94 138 82']],
+      [['a slow curve out and in', 'M116 16C110 58 156 84 154 124C152 158 126 164 124 186'], ['a slow curve in and out', 'M84 16C90 58 44 84 46 124C48 158 74 164 76 186']]],
+    ['Desk lamp', 1934, 'Lacquered steel, springs', 'Carrow Works', 'It stays where you put it, which was new.', 4,
+      [['g', 'M44 172H122Q124 184 118 186H48Q42 184 44 172Z'], ['', 'M82 172L54 98L128 40'], ['', 'M90 172L62 102'], ['s', 'M70 148L84 158M62 128L78 142'], ['h', ring(56, 98, 7)], ['f', 'M118 36L136 26L178 62Q160 92 130 82Z'], ['g', 'M178 62Q160 92 130 82Q150 64 178 62Z']],
+      [['an elbow', 'M82 172L54 98L128 40'], ['a crane', 'M82 172L54 98L128 40L160 74']]],
+    ['Stair model', 1890, 'Pear wood', 'Apprentice piece, unsigned', 'Every step is one twentieth of a real one. The effort was not.', 3,
+      [['f', 'M20 176V152H50V126H80V100H110V74H140V48H176V176Z'], ['', 'M22 116L144 12H176'], ['', 'M35 152V106M65 126V80M95 100V54M125 74V28M158 48V12'], ['s', 'M20 176L176 176']],
+      [['steps', 'M20 176V152H50V126H80V100H110V74H140V48H176'], ['a slope', 'M22 116L144 12']]],
+    ['Spectacles', 1972, 'Cellulose acetate', 'Odile Fray', 'Found in a coat bought at auction. The coat was not kept.', 1,
+      [['f', ring(56, 106, 38, 34)], ['f', ring(144, 106, 38, 34)], ['', 'M92 98Q100 84 108 98'], ['', 'M18 98L8 86L26 58M182 98L192 86L174 58'], ['s', 'M40 118L64 88M130 118L154 88']],
+      [['a circle', ring(56, 106, 38, 34)], ['a figure of eight', 'M100 100C120 60 182 66 182 106C182 146 120 148 100 100C80 60 18 66 18 106C18 146 80 148 100 100Z'], ['two humps', 'M18 106C18 60 86 62 94 98Q100 88 106 98C114 62 182 60 182 106']]],
+    ['Coat hanger', 1948, 'Wire', 'Maker unknown', 'The only object here that everyone has also used as something else.', 2,
+      [['', 'M100 88L182 140Q192 150 176 152H24Q8 150 18 140L100 88V74C100 62 122 62 122 42C122 18 82 18 80 42'], ['g', 'M44 146H156V158H44Z']],
+      [['a triangle', 'M100 88L182 140Q192 150 176 152H24Q8 150 18 140L100 88Z'], ['a question mark', 'M80 42C82 18 122 18 122 42C122 62 100 62 100 74V90'], ['a roof', 'M18 142L100 88L182 142']]],
+    ['Whisk', 1963, 'Sprung steel', 'Bellamy Kitchen', 'If you drew a scribble, this is the honest answer.', 5,
+      [['', 'M94 122C30 90 40 14 100 14C160 14 170 90 106 122'], ['', 'M96 122C58 90 62 14 100 14C138 14 142 90 104 122'], ['', 'M100 122V14'], ['s', 'M46 74Q100 96 154 74'], ['g', 'M92 118H108L112 188Q100 196 88 188Z']],
+      [['a balloon', 'M100 124C30 92 40 14 100 14C160 14 170 92 100 124Z'], ['a scribble', scribble]]],
+    ['Paper fan', 1907, 'Mulberry paper, bamboo', 'Studio Aki-no', 'Advertises a noodle shop that closed in 1909.', 6,
+      [['f', pleat + 'L100 164Z'], ['s', Array.from({ length: 15 }, (_, i) => { const a = -Math.PI * (.86 - (i + 1) / 16 * .72), r = (i + 1) % 2 ? 128 : 116; return `M100 164L${(100 + Math.cos(a) * r).toFixed(1)} ${(164 + Math.sin(a) * r).toFixed(1)}`; }).join('')], ['g', 'M100 164L70 126Q100 108 130 126Z'], ['h', ring(100, 164, 6)]],
+      [['a slice', 'M100 164' + fanLine.replace('M', 'L') + 'Z'], ['a wide arch', fanLine], ['a crinkled arch', pleat]]],
+    ['Horseshoe', 1871, 'Iron', 'R. Dunnock, farrier', 'Hung this way up for luck. Opinions differ.', 4,
+      [['f', 'M46 178C4 92 36 18 100 18C164 18 196 92 154 178L128 170C158 104 142 48 100 48C58 48 42 104 72 170Z'], ['s', 'M40 88L46 89M44 66L50 69M56 46L61 51M160 88L154 89M156 66L150 69M144 46L139 51'], ['', 'M46 178L72 170M154 178L128 170']],
+      [['a horseshoe', 'M58 174C24 98 46 33 100 33C154 33 176 98 142 174']]],
+    ['Bentwood stool', 1902, 'Steamed beech', 'Lindqvist & Rohr', 'Six screws, no glue, and one hundred and twenty years of elbows.', 3,
+      [['', 'M48 184C58 96 56 62 100 62C144 62 142 96 152 184'], ['', 'M58 184C68 100 68 72 100 72C132 72 132 100 142 184'], ['', 'M64 132Q100 146 136 132'], ['g', 'M40 48C40 36 160 36 160 48V56C160 68 40 68 40 56Z'], ['f', 'M40 48C40 36 160 36 160 48C160 60 40 60 40 48Z']],
+      [['a narrow arch', 'M48 184C58 96 56 62 100 62C144 62 142 96 152 184']]],
+    ['Bottle opener', 1959, 'Cast brass', 'Fisk Novelties', 'A fish, because nobody could think of a reason not to.', 1,
+      [['f', 'M188 58C166 78 154 92 146 100C120 62 36 52 16 100C36 148 120 138 146 100C154 108 166 122 188 142C176 112 176 88 188 58Z'], ['h', ring(52, 98, 17)], ['s', 'M92 78Q104 100 92 122M110 84Q120 100 110 116'], ['', 'M36 98H52']],
+      [['a fish', 'M188 58C140 150 28 152 16 100C28 48 140 50 188 142'], ['a leaf', 'M146 100C120 62 36 52 16 100C36 148 120 138 146 100Z']]],
+    ['Roof tile', 1845, 'Fired clay', 'Marl Lane Brickyard', 'There is a paw print on the back.', 2,
+      [['f', 'M14 104C20 54 84 54 100 98C116 142 176 140 186 96L186 116C176 160 112 162 96 118C82 76 26 76 14 124Z'], ['f', 'M14 104L38 60C52 28 104 26 120 56C130 86 176 96 190 62L186 96C176 140 116 142 100 98C84 54 20 54 14 104Z'], ['s', 'M58 66L74 38M140 128L152 84']],
+      [['a lazy S', 'M14 104C20 54 84 54 100 98C116 142 176 140 186 96']]],
+    ['Trumpet', 1931, 'Brass', 'Calloway Sons', 'The dent was made in Leeds and explained in several ways.', 4,
+      [['', 'M12 88H130'], ['t', 'M52 88H124Q148 88 148 108Q148 128 124 128H62Q38 128 38 108Q38 88 62 88'], ['', 'M52 84H124Q152 84 152 108Q152 132 124 132H62Q34 132 34 108Q34 84 62 84M62 92H124Q144 92 144 108Q144 124 124 124H62Q42 124 42 108Q42 92 62 92'], ['f', 'M118 82C158 82 172 70 186 46V130C172 106 158 94 118 94Z'], ['g', 'M76 70H86V140H76ZM92 70H102V140H92ZM108 70H118V140H108Z'], ['', 'M81 70V60M97 70V60M113 70V60M76 60H86M92 60H102M108 60H118'], ['g', 'M8 80L18 84V92L8 96Z']],
+      [['a flare', 'M40 83H116C158 83 172 70 186 46'], ['a long loop', 'M62 86H124Q150 86 150 108Q150 130 124 130H62Q36 130 36 108Q36 86 62 86Z']]],
+    ['Watch spring', 1898, 'Blued steel', 'Etta Quill', 'Uncoiled it is taller than you are.', 6,
+      [['f', ring(100, 100, 90)], ['h', ring(100, 100, 84)], ['t', coil], ['', coil], ['g', ring(100, 100, 11)], ['', 'M100 94V106']],
+      [['a tight spiral', coil]]],
+    ['Shoehorn', 1940, 'Horn', 'J. Tallis', 'Bends exactly as much as you will not.', 5,
+      [['f', 'M52 16C64 10 74 16 76 28C82 74 100 104 134 130C160 152 158 184 136 188C112 190 100 168 92 144C80 104 54 72 48 32C46 24 48 18 52 16Z'], ['g', 'M100 118C120 134 144 152 144 170C142 184 120 184 110 164C104 150 104 134 100 118Z'], ['h', ring(61, 27, 5)]],
+      [['a lean', 'M76 28C82 74 100 104 134 130'], ['a long bend', 'M50 24C54 74 84 100 92 144C100 168 112 190 136 188']]],
+    ['Jelly mould', 1889, 'Tinned copper', 'Hestercombe Foundry', 'Used twice a year and polished every week.', 2,
+      [['f', 'M38 144C34 96 50 62 72 60Q74 40 100 40Q126 40 128 60C150 62 166 96 162 144Z'], ['s', 'M64 142C62 104 68 78 80 62M88 144C86 104 90 76 92 58M112 144C114 104 110 76 108 58M136 142C138 104 132 78 120 62'], ['g', 'M72 60Q100 72 128 60Q126 40 100 40Q74 40 72 60Z'], ['g', 'M18 144' + crimp.replace('M', 'L') + 'L182 144Z'], ['', crimp]],
+      [['a wave', crimp], ...parts('a wave', crimpAt, [[0, .25], [.125, .375], [0, .375], [.125, .5], [0, .5], [.125, .625], [0, .625], [.125, .75], [0, .75], [.125, .875], [0, .875], [.125, 1]]), ['a dome', 'M38 144C34 96 50 60 74 58Q76 40 100 40Q124 40 126 58C150 60 166 96 162 144']]],
+  ].map(([name, year, material, maker, say, tint, art, lines], i) => ({ i, name, year, material, maker, say, tint, lines, art: art.filter((a) => a[1]).map(([c, d]) => `<path class="${c}" d="${d}"/>`).join('') }));
+
+  const PRESETS = [
+    ['Arc', plot(40, (t) => [20 + t * 160, 140 - Math.sin(t * Math.PI) * 70])],
+    ['Wave', plot(90, (t) => [14 + t * 172, 100 - Math.sin(t * TAU * 3) * 22])],
+    ['Zigzag', 'M20 146L60 54L100 146L140 54L180 146'],
+    ['Spiral', spiral(100, 100, 78, 12, 2.4, 0)],
+    ['Straight', 'M20 104L180 100'],
+    ['Hook', 'M124 24V128C124 184 64 184 64 136'],
+  ];
+
+  /* ---- shapes as numbers ---- */
+  const probe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  function sample(d, n = N) {
+    probe.setAttribute('d', d);
+    const len = probe.getTotalLength();
+    return Array.from({ length: n }, (_, i) => { const p = probe.getPointAtLength(len * i / (n - 1)); return [p.x, p.y]; });
+  }
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const lengthOf = (p) => { let l = 0; for (let i = 1; i < p.length; i++) l += dist(p[i], p[i - 1]); return l; };
+  function resample(pts, n = N) {
+    const step = lengthOf(pts) / (n - 1), out = [pts[0]];
+    let left = step, from = pts[0];
+    for (let i = 1; i < pts.length && out.length < n;) {
+      const d = dist(from, pts[i]);
+      if (d >= left && d > 0) { const t = left / d; from = from.map((v, k) => mix(v, pts[i][k], t)); out.push(from); left = step; }
+      else { left -= d; from = pts[i++]; }
+    }
+    while (out.length < n) out.push(pts.at(-1));
+    return out;
+  }
+  // Centred, scaled by length (so a flat line stays flat), with how much it bends in all and on balance.
+  function shape(pts) {
+    const len = lengthOf(pts) || 1, cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    let signed = 0, total = 0;
+    for (let i = 8; i < pts.length; i += 4) { // coarse steps ignore the tremble of a hand
+      if (i + 4 >= pts.length) break;
+      const a = Math.atan2(pts[i][1] - pts[i - 4][1], pts[i][0] - pts[i - 4][0]), b = Math.atan2(pts[i + 4][1] - pts[i][1], pts[i + 4][0] - pts[i][0]);
+      let d = b - a; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+      signed += d; total += Math.abs(d);
+    }
+    return { pts, len, cx, cy, u: pts.map((p) => [(p[0] - cx) / len, (p[1] - cy) / len]), signed, total, closed: dist(pts[0], pts.at(-1)) < len * .1 };
+  }
+  const LINES = THINGS.flatMap((o) => o.lines.map(([word, d], k) => ({ o, k, word, d, ...shape(sample(d)) })));
+  const TILTS = [-15, -10, -5, 0, 5, 10, 15].map((deg) => ({ r: deg * Math.PI / 180, c: Math.cos(deg * Math.PI / 180), s: Math.sin(deg * Math.PI / 180), cost: Math.abs(deg) * .0009 }));
+
+  function compare(a, b) { // a is drawn, b is from the collection
+    let best = { score: Infinity };
+    const starts = a.closed && b.closed ? 16 : 1;
+    for (const dir of [1, -1]) for (let st = 0; st < starts; st++) for (const t of TILTS) {
+      let sum = 0;
+      for (let i = 0; i < N; i += 2) {
+        let j = dir > 0 ? i : N - 1 - i; if (st) j = (j + st * N / 16) % N;
+        const q = b.u[j], x = q[0] * t.c - q[1] * t.s, y = q[0] * t.s + q[1] * t.c;
+        sum += Math.hypot(a.u[i][0] - x, a.u[i][1] - y);
+      }
+      const score = sum / (N / 2) + t.cost;
+      if (score < best.score) best = { score, dir, st, t };
+    }
+    const b2 = best.dir > 0 ? b.signed : -b.signed;
+    best.score += Math.min(.08, Math.abs(a.signed - b2) * .006) + Math.min(.08, Math.abs(a.total - b.total) * .006) + (a.closed !== b.closed ? .012 : 0);
+    return best;
+  }
+  function search(pts) { // best line of every object, closest first
+    const a = shape(pts), by = new Map();
+    for (const line of LINES) { const m = compare(a, line); if (!by.has(line.o) || m.score < by.get(line.o).score) by.set(line.o, { ...m, line, o: line.o }); }
+    const list = [...by.values()].sort((x, y) => x.score - y.score);
+    if (a.total > 20 && list[0].score > LOOSE) { // a scribble is a whisk, unless it keeps turning the same way
+      const i = list.findIndex((m) => m.o.name === (Math.abs(a.signed) > a.total * .75 ? 'Watch spring' : 'Whisk'));
+      list.unshift(...list.splice(i, 1));
+    }
+    return list;
+  }
+
+  const LOOSE = .085;
+  /* ---- where the object has to sit so that its line lies on yours ---- */
+  let W = 1080, H = 720;
+  const area = () => ({ l: 28, t: 88, r: W - 164, b: H - 112 });
+  const place = (P, x, y) => { const c = Math.cos(P.r) * P.s, s = Math.sin(P.r) * P.s; return [P.x + (x - 100) * c - (y - 100) * s, P.y + (x - 100) * s + (y - 100) * c]; };
+  const unplace = (P, x, y) => { const c = Math.cos(P.r) / P.s, s = Math.sin(P.r) / P.s, dx = x - P.x, dy = y - P.y; return [100 + dx * c + dy * s, 100 - dx * s + dy * c]; };
+  function fit(m, stroke) {
+    const at = m.line.pts, order = stroke.map((_, i) => { let j = m.dir > 0 ? i : N - 1 - i; if (m.st) j = (j + m.st * N / 16) % N; return at[j]; });
+    const S = shape(stroke), C = m.line; let top = 0, under = 0;
+    order.forEach((p, i) => {
+      const x = p[0] - C.cx, y = p[1] - C.cy, rx = x * m.t.c - y * m.t.s, ry = x * m.t.s + y * m.t.c;
+      top += rx * (stroke[i][0] - S.cx) + ry * (stroke[i][1] - S.cy); under += x * x + y * y;
+    });
+    const P = { s: Math.max(top / under, S.len / C.len * .5), r: m.t.r, x: 0, y: 0 };
+    const o = place(P, C.cx, C.cy); P.x = S.cx - o[0]; P.y = S.cy - o[1];
+    return { P, order, own: stroke.map((p) => unplace(P, p[0], p[1])) };
+  }
+  const boxes = new Map();
+  function boxOf(o) { if (!boxes.has(o)) { const was = $('obj').innerHTML; $('obj').innerHTML = o.art; const b = $('obj').getBBox(); $('obj').innerHTML = was; boxes.set(o, b); } return boxes.get(o); }
+  function bounds(P, b) { const c = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map((p) => place(P, ...p)), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]); return { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) }; }
+  function settle(P, o, mid) { // keep the whole object on the table and big enough to see
+    const A = area(), b = boxOf(o); let q = bounds(P, b);
+    const w = q.r - q.l, h = q.b - q.t, k = Math.min(Math.max(1, 210 / Math.max(w, h)), (A.r - A.l) / w, (A.b - A.t) / h);
+    const n = { ...P, s: P.s * k, x: mid[0] + (P.x - mid[0]) * k, y: mid[1] + (P.y - mid[1]) * k };
+    q = bounds(n, b);
+    n.x += Math.max(0, A.l - q.l) - Math.max(0, q.r - A.r); n.y += Math.max(0, A.t - q.t) - Math.max(0, q.b - A.b);
+    return n;
+  }
+
+  /* ---- ink ---- */
+  const canvas = $('ink'), ctx = canvas.getContext('2d');
+  let ink = '', shine = '';
+  const readColours = () => { const s = getComputedStyle(root); ink = s.getPropertyValue('--accent').trim(); shine = s.getPropertyValue('--surface').trim(); };
+  function size() {
+    W = root.clientWidth; H = root.clientHeight;
+    const d = Math.min(3, devicePixelRatio || 1);
+    canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function brush(pts, colour, widthOf, a = 0, b = pts.length - 1) {
+    ctx.strokeStyle = colour; ctx.lineCap = ctx.lineJoin = 'round';
+    if (b - a < 1) return;
+    let from = pts[a];
+    for (let i = a + 1; i <= b; i++) {
+      const p = pts[i], q = i < b ? [(p[0] + pts[i + 1][0]) / 2, (p[1] + pts[i + 1][1]) / 2] : p;
+      ctx.lineWidth = widthOf(p, i); ctx.beginPath(); ctx.moveTo(from[0], from[1]); ctx.quadraticCurveTo(p[0], p[1], q[0], q[1]); ctx.stroke();
+      from = q;
+    }
+  }
+
+  /* ---- state ---- */
+  let drawing = null;   // { id, pts }
+  let res = null;       // { list, rank, stroke, widths, ... } the answer on the table
+  let ghosts = [];      // old ink fading out
+  let lastShown = null, detail = false, kept = [], raf = 0, playing = null;
+
+  function render(now) {
+    raf = 0;
+    ctx.clearRect(0, 0, W, H);
+    let busy = false;
+    ghosts = ghosts.filter((g) => now - g.t < 260);
+    for (const g of ghosts) { ctx.globalAlpha = 1 - (now - g.t) / 260; brush(g.pts, ink, (p) => p[2] || 7); ctx.globalAlpha = 1; busy = true; }
+    if (playing) { step(now); busy = true; }
+    if (drawing) brush(drawing.pts, ink, (p) => p[2]);
+    if (res) {
+      const a = now - res.t, still = hf.reducedMotion;
+      if (a < 0) { brush(res.stroke, ink, (p) => p[2]); busy = true; } else {
+        const m = still ? 1 : ease(a / 520), go = still ? 1 : ease((now - res.moveT) / 460);
+        const P = { s: mix(res.from.s, res.to.s, go), r: mix(res.from.r, res.to.r, go), x: mix(res.from.x, res.to.x, go), y: mix(res.from.y, res.to.y, go) };
+        res.P = P;
+        const g = $('obj'), swell = still ? 1 : mix(.93, 1, m);
+        g.setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.r * 180 / Math.PI}) scale(${P.s * swell}) translate(-100 -100)`);
+        g.style.opacity = still ? clamp(a / 160, 0, 1) : m;
+        const morph = still ? 1 : ease((a - 900) / 520) * (res.m.score > LOOSE ? .45 : .92); // the hand-drawn line relaxes on to the real edge
+        const pts = res.own.map((p, i) => [...place(P, mix(p[0], res.order[i][0], morph), mix(p[1], res.order[i][1], morph)), res.stroke[i][2]]);
+        res.pts = pts;
+        brush(pts, ink, (p) => p[2]);
+        const glint = still ? 2 : (a - 460) / 620;
+        if (glint > 0 && glint < 1) { const at = glint * (N + 24) - 12; brush(pts, shine, (p, i) => Math.max(.1, p[2] * .5 * (1 - Math.abs(i - at) / 12)), Math.max(0, Math.round(at - 11)), Math.min(N - 1, Math.round(at + 11))); }
+        if (a < 1500 || now - res.moveT < 480) busy = true;
+      }
+    }
+    if (drift(now)) busy = true;
+    if (busy) wake();
+  }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(render); };
+
+  /* ---- the stream: the whole collection drifting past, listening ---- */
+  const GAP = 148, motes = THINGS.map((_, i) => THINGS[(i * 7 + 3) % THINGS.length]).map((o) => {
+    const el = document.createElement('div');
+    el.className = 'dtf-mote'; el.style.setProperty('--o', `var(--c${o.tint})`);
+    el.innerHTML = `<svg viewBox="0 0 200 200"><g class="dtf-art">${o.art}</g><path class="dtf-line"/></svg>`;
+    $('stream').append(el);
+    return { el, o, line: el.querySelector('.dtf-line'), x: 0, y: 0, now: -1 };
+  });
+  let offset = 0, driftAt = 0;
+  function drift(now) {
+    const dt = Math.min(50, now - driftAt); driftAt = now;
+    if (res || hf.paused) return false;
+    const span = GAP * motes.length;
+    if (!hf.reducedMotion && !drawing) offset = (offset + dt * .016) % span;
+    motes.forEach((m, i) => {
+      m.x = ((i * GAP + offset) % span + span) % span - GAP; m.y = Math.sin(m.x / 190) * 34 + 40;
+      m.el.style.transform = `translate(${m.x}px, ${m.y}px)`;
+    });
+    return !hf.reducedMotion;
+  }
+  // While you draw, everything that shares your line so far comes forward.
+  let listenAt = 0;
+  function listen(pts) {
+    const now = performance.now();
+    if (now - listenAt < 90 || lengthOf(pts) < 70) return;
+    listenAt = now;
+    const found = new Map(search(resample(pts)).map((f) => [f.o, f]));
+    const best = Math.min(...motes.filter((m) => m.x > -40 && m.x < W + 40).map((m) => found.get(m.o).score)); // of those in sight
+    for (const m of motes) {
+      const f = found.get(m.o), near = clamp(1 - (f.score - best) / .04, 0, 1) * clamp((.24 - f.score) / .1, .4, 1);
+      if (near > 0 && m.now !== f.line.k) { m.now = f.line.k; m.line.setAttribute('d', f.line.d); }
+      m.el.style.setProperty('--near', near.toFixed(2)); m.el.style.setProperty('--lit', (.2 + near * .8).toFixed(2));
+    }
+  }
+  const hush = () => motes.forEach((m) => { m.el.style.removeProperty('--near'); m.el.style.removeProperty('--lit'); });
+
+  /* ---- finding ---- */
+  const ORD = ['Closest match', 'Second closest', 'Third closest', 'Fourth closest'];
+  function find(raw, first) {
+    const pts = raw.length > 1 ? resample(raw) : raw;
+    let list = search(pts);
+    if (first) list = [first, ...list.filter((m) => m.o !== first.o)];
+    else if (list[0].o === lastShown && list[1].score < list[0].score * 1.05 + .001) [list[0], list[1]] = [list[1], list[0]]; // a near tie: show something new
+    list = list.slice(0, 4);
+    root.classList.add('has-result');
+    const wide = raw.length ? raw.reduce((s, p) => s + p[2], 0) / raw.length : 7;
+    pts.forEach((p) => { if (p[2] == null) p[2] = wide; });
+    res = { list, stroke: pts, rank: -1 };
+    show(0, 150);
+    $('ranks').innerHTML = '';
+    list.forEach((m, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.style.setProperty('--d', 420 + i * 70 + 'ms');
+      b.setAttribute('aria-label', `${ORD[i]}: ${m.o.name}`);
+      b.innerHTML = `<svg viewBox="-6 -6 212 212" aria-hidden="true"><g class="dtf-art" style="--o:var(--c${m.o.tint})">${m.o.art}</g><path class="dtf-line" d="${m.line.d}"/></svg><span aria-hidden="true">${i + 1}</span>`;
+      b.addEventListener('click', () => show(i));
+      $('ranks').append(b);
+    });
+    mark();
+    hush();
+  }
+  const mark = () => [...$('ranks').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === res.rank)));
+
+  function show(rank, wait = 0) {
+    const m = res.list[rank], f = fit(m, res.stroke), now = performance.now(), mid = [res.stroke.reduce((s, p) => s + p[0], 0) / N, res.stroke.reduce((s, p) => s + p[1], 0) / N];
+    if (detail) closeDetail(true);
+    Object.assign(res, f, { rank, m, from: f.P, to: settle(f.P, m.o, mid), t: now + (hf.reducedMotion ? 0 : wait), moveT: now + wait + 60 });
+    $('obj').innerHTML = m.o.art; $('obj').style.setProperty('--o', `var(--c${m.o.tint})`); $('obj').style.opacity = 0;
+    lastShown = m.o;
+    const loose = m.score > LOOSE, word = m.line.word;
+    $('name').textContent = m.o.name;
+    $('why').textContent = `${loose ? 'A loose match' : ORD[rank]}: ${word}`;
+    $('cap').hidden = $('clear').hidden = false;
+    paintKept(); mark();
+    if (!hf.preview) hf.announce(`${loose ? 'A loose match' : ORD[rank]}: ${m.o.name}. You share ${word}.`);
+    wake();
+  }
+  function clear(quiet) {
+    if (res?.pts) ghosts.push({ pts: res.pts, t: performance.now() });
+    res = null; detail = false; playing = null;
+    root.classList.remove('has-result'); $('obj').innerHTML = ''; $('ranks').innerHTML = '';
+    const lost = document.activeElement?.closest?.('.dtf-cap, .dtf-label, .dtf-ranks, #dtf-clear');
+    $('cap').hidden = $('clear').hidden = $('label').hidden = true; $('ranks').hidden = false;
+    setOn(-1); hush();
+    if (lost && !hf.preview) $('table').focus({ preventScroll: true });
+    if (!quiet && !hf.preview) hf.announce('Table cleared. Draw a line.');
+    wake();
+  }
+
+  /* ---- drawing ---- */
+  const table = $('table');
+  const penWidth = (e) => e.pointerType === 'pen' && e.pressure ? 3 + e.pressure * 11 : 7;
+  let hintTimer;
+  table.addEventListener('pointerdown', (e) => {
+    if (e.button || drawing || playing) { if (playing && !e.button) stopPlay(); else return; }
+    table.setPointerCapture(e.pointerId);
+    drawing = { id: e.pointerId, pts: [[e.clientX, e.clientY, penWidth(e)]], far: 0, over: !!res };
+  });
+  table.addEventListener('pointermove', (e) => {
+    if (drawing?.id !== e.pointerId) return;
+    for (const c of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) {
+      const last = drawing.pts.at(-1), d = Math.hypot(c.clientX - last[0], c.clientY - last[1]);
+      if (d < 3) continue;
+      drawing.far += d;
+      drawing.pts.push([c.clientX, c.clientY, mix(last[2], penWidth(c), .3)]);
+    }
+    if (drawing.far > 14) {
+      root.classList.add('is-drawing');
+      if (res) clear(true); // drawing over an answer is simply the next question
+      listen(drawing.pts);
+    }
+    wake();
+  });
+  function lift(e) {
+    if (drawing?.id !== e.pointerId) return;
+    const d = drawing; drawing = null;
+    root.classList.remove('is-drawing');
+    if (e.type === 'pointercancel') { ghosts.push({ pts: d.pts, t: performance.now() }); hush(); return wake(); }
+    if (d.far >= 40 && d.pts.length >= 5) { setOn(-1); return find(d.pts); }
+    hush();
+    const [x, y] = d.pts[0];
+    if (d.far > 14) ghosts.push({ pts: d.pts, t: performance.now() });
+    if (res?.P) {
+      const q = bounds(res.P, boxOf(res.m.o));
+      if (detail) closeDetail(); else if (x > q.l - 12 && x < q.r + 12 && y > q.t - 12 && y < q.b + 12) openDetail();
+      return wake();
+    }
+    const near = motes.map((m) => ({ m, d: Math.hypot(m.x - x, H / 2 + m.y - 40 - y) })).sort((a, b) => a.d - b.d)[0];
+    if (!res && near.d < 70) return pick(near.m.o, x, y);
+    $('hint').textContent = 'A little longer. Any line will do.';
+    hf.announce('Too short. Draw a longer line.');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { $('hint').textContent = 'Something in the collection has the same one.'; }, 3500);
+    wake();
+  }
+  table.addEventListener('pointerup', lift);
+  table.addEventListener('pointercancel', lift);
+
+  // Touching something in the stream asks with its own line.
+  function pick(o, x, y) {
+    const line = LINES.find((l) => l.o === o), k = 1.9, A = area(), cx = clamp(x, A.l + 200, A.r - 200), cy = (A.t + A.b) / 2;
+    find(line.pts.map((p) => [cx + (p[0] - 100) * k, cy + (p[1] - 100) * k, 7]), { score: 0, dir: 1, st: 0, t: TILTS[3], line, o });
+  }
+
+  /* ---- ready-made lines draw themselves ---- */
+  PRESETS.forEach(([name, d], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', name); b.setAttribute('aria-keyshortcuts', i + 1);
+    b.innerHTML = `<svg viewBox="0 0 200 200" style="stroke-width:14" aria-hidden="true"><path d="${d}"/></svg>`;
+    b.addEventListener('click', () => play(i));
+    $('presets').append(b);
+  });
+  const setOn = (n) => [...$('presets').children].forEach((b, i) => b.classList.toggle('is-on', i === n));
+  function play(i, ms = 620) {
+    if (drawing) return;
+    clear(true); setOn(i);
+    const A = area(), k = Math.min(1.75, (A.b - A.t) / 210), cx = (A.l + A.r) / 2, cy = (A.t + A.b) / 2;
+    const pts = sample(PRESETS[i][1]).map((p) => [cx + (p[0] - 100) * k, cy + (p[1] - 100) * k, 7]);
+    if (hf.reducedMotion) return find(pts);
+    root.classList.add('is-drawing');
+    playing = { pts, t: performance.now(), ms, i };
+    wake();
+  }
+  function step(now) {
+    const t = clamp((now - playing.t) / playing.ms, 0, 1), n = Math.max(1, Math.round((t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2) * (N - 1)));
+    const p = playing;
+    brush(p.pts, ink, (q) => q[2], 0, n);
+    if (n > 20) listen(p.pts.slice(0, n));
+    if (t < 1) return;
+    stopPlay(); setOn(p.i); find(p.pts);
+  }
+  function stopPlay() { playing = null; root.classList.remove('is-drawing'); setOn(-1); hush(); }
+
+  /* ---- close-up ---- */
+  function openDetail() {
+    if (!res || detail) return;
+    detail = true;
+    const o = res.m.o, b = boxOf(o), A = area(), room = W - $('label').offsetWidth || W, w = Math.min(W - 460, 620), s = Math.min(w / b.width, (A.b - A.t - 20) / b.height) * .94;
+    Object.assign(res, { from: res.P || res.to, back: res.to, moveT: performance.now(), to: { s, r: 0, x: A.l + (W - 430 - A.l) / 2 + (100 - b.x - b.width / 2) * s, y: (A.t + A.b) / 2 + (100 - b.y - b.height / 2) * s } });
+    $('lname').textContent = o.name; $('lmeta').textContent = `${o.material}, ${o.year}. ${o.maker}.`; $('lsay').textContent = o.say; $('lshare').textContent = res.m.score > LOOSE ? `The nearest thing to your line in it is ${res.m.line.word}.` : `The line you share is ${res.m.line.word}.`;
+    $('label').hidden = false; $('ranks').hidden = true; $('cap').hidden = true;
+    if (!hf.preview) { $('lsave').focus({ preventScroll: true }); hf.announce(`${o.name}. ${o.material}, ${o.year}. ${o.say}`); }
+    wake();
+  }
+  function closeDetail(instant) {
+    detail = false;
+    $('label').hidden = true; $('ranks').hidden = false; $('cap').hidden = false;
+    if (instant) return;
+    Object.assign(res, { from: res.P, to: res.back, moveT: performance.now() });
+    if (!hf.preview) $('more').focus({ preventScroll: true });
+    wake();
+  }
+
+  /* ---- keeping ---- */
+  const isKept = () => kept.findIndex((k) => k.o === res?.m.o);
+  function paintKept() {
+    $('n').textContent = kept.length;
+    $('setbtn').setAttribute('aria-label', `Your set, ${kept.length} kept`);
+    if (!res) return;
+    const on = isKept() >= 0;
+    for (const id of ['save', 'lsave']) { $(id).textContent = on ? 'Saved' : 'Save'; $(id).classList.toggle('is-kept', on); $(id).setAttribute('aria-pressed', String(on)); }
+  }
+  function save() {
+    if (!res) return;
+    const i = isKept(), o = res.m.o;
+    if (i >= 0) { kept.splice(i, 1); paintKept(); return hf.announce(`${o.name} taken out of your set.`); }
+    kept.push({ o, m: res.m, stroke: res.stroke, own: res.own });
+    paintKept();
+    hf.announce(`${o.name} saved with your line. ${kept.length} in your set.`);
+    const bump = () => { $('setbtn').classList.remove('is-bump'); void $('setbtn').offsetWidth; $('setbtn').classList.add('is-bump'); };
+    if (hf.reducedMotion || !res.P) return bump();
+    const P = res.P, g = document.createElement('div'), to = $('setbtn').getBoundingClientRect();
+    g.className = 'dtf-ghost'; g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = pair(kept.at(-1)); root.append(g);
+    g.animate([{ transform: `translate(${P.x}px, ${P.y}px) scale(${P.s})`, opacity: .9 }, { transform: `translate(${mix(P.x, to.left + to.width / 2, .7)}px, ${Math.min(P.y, 180)}px) scale(${P.s * .5})`, opacity: .95, offset: .55 }, { transform: `translate(${to.left + to.width - 32}px, ${to.top + 30}px) scale(.12)`, opacity: .4 }], { duration: 520, easing: 'cubic-bezier(.5,0,.4,1)' }).onfinish = () => { g.remove(); bump(); };
+  }
+  const pair = (k, box = '-6 -6 212 212') => `<svg viewBox="${box}" style="overflow:visible;width:100%" aria-hidden="true"><g class="dtf-art" style="--o:var(--c${k.o.tint})">${k.o.art}</g><path class="dtf-line" d="${poly(k.own)}"/></svg>`;
+  const around = (k) => { // room for the drawn line, which may reach past the object
+    const xs = k.own.map((p) => p[0]), ys = k.own.map((p) => p[1]), x = Math.min(0, ...xs) - 6, y = Math.min(0, ...ys) - 6;
+    return [x, y, Math.max(200, ...xs) + 6 - x, Math.max(200, ...ys) + 6 - y].map(Math.round).join(' ');
+  };
+  function paintSet() {
+    $('list').innerHTML = ''; $('none').hidden = kept.length > 0;
+    kept.forEach((k, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" class="dtf-pair">${pair(k, around(k))}<span></span></button><button type="button" class="dtf-drop">Take out</button>`;
+      li.querySelector('span').textContent = k.o.name;
+      li.querySelector('.dtf-pair').setAttribute('aria-label', `${k.o.name}, with your line. Show on the table`);
+      li.querySelector('.dtf-drop').setAttribute('aria-label', `Take out ${k.o.name}`);
+      li.querySelector('.dtf-pair').addEventListener('click', () => { closeSet(); clear(true); find(k.stroke, k.m); });
+      li.querySelector('.dtf-drop').addEventListener('click', () => { kept.splice(i, 1); paintSet(); paintKept(); ($('list').querySelector('button') || $('setx')).focus(); hf.announce(`${k.o.name} taken out.`); });
+      $('list').append(li);
+    });
+  }
+  function openSet() { paintSet(); $('set').hidden = false; behind(true); if (!hf.preview) $('setx').focus(); }
+  function closeSet() { $('set').hidden = true; behind(false); if (!hf.preview) $('setbtn').focus(); }
+  const behind = (on) => ['table', 'ranks', 'label', 'cap', 'presets', 'clear', 'setbtn'].forEach((id) => { $(id).inert = on; });
+
+  $('setbtn').addEventListener('click', openSet); $('setx').addEventListener('click', closeSet);
+  $('save').addEventListener('click', save); $('lsave').addEventListener('click', save);
+  $('more').addEventListener('click', openDetail); $('lback').addEventListener('click', () => closeDetail());
+  $('clear').addEventListener('click', () => clear());
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || drawing) return;
+    const inSet = !$('set').hidden, onButton = e.target.closest?.('button');
+    if (e.key === 'Escape') { if (inSet) closeSet(); else if (detail) closeDetail(); else if (playing) { stopPlay(); wake(); } else if (res) clear(); return; }
+    if (inSet || e.repeat) return;
+    if (/^[1-6]$/.test(e.key)) play(e.key - 1);
+    else if (res && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const n = res.list.length, next = (res.rank + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : n - 1)) % n, focused = $('ranks').contains(document.activeElement);
+      e.preventDefault(); show(next); if (focused) $('ranks').children[next].focus();
+    } else if (res && e.key.toLowerCase() === 's') save();
+    else if (res && e.key === 'Enter' && !onButton && !detail) { e.preventDefault(); openDetail(); }
+  });
+
+  /* ---- a table nobody is using clears itself, after asking ---- */
+  let idle, ticking;
+  const note = (text) => { $('note').hidden = !text; if (text) $('notet').textContent = text; };
+  function awake() {
+    clearTimeout(idle); clearInterval(ticking); note('');
+    if (hf.preview) return;
+    idle = setTimeout(() => {
+      if (!res && !kept.length) return;
+      let left = 15; const say = () => note(`Clearing the table in ${left}`);
+      say(); hf.announce('The table will clear in 15 seconds. Touch it or press a key to stay.');
+      ticking = setInterval(() => { left--; if (left > 0) return say(); clearInterval(ticking); note(''); if (!$('set').hidden) closeSet(); kept = []; clear(); paintKept(); }, 1000);
+    }, 90000);
+  }
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, (e) => { if (!$('note').contains(e.target)) awake(); }, true);
+  $('stay').addEventListener('click', awake);
+
+  /* ---- start ---- */
+  size(); readColours(); paintKept(); awake(); wake();
+  hf.on('theme', () => { readColours(); wake(); });
+  hf.on('resume', wake);
+  addEventListener('resize', () => { size(); if (res) { const r = res.rank, d = detail; show(r); if (d) openDetail(); } wake(); });
+
+  /* Gallery card: three lines draw themselves and find their objects. */
+  if (hf.preview) {
+    const turns = [1, 5, 2]; let n = 0, timer;
+    const next = () => { play(turns[n++ % turns.length], 1000); timer = setTimeout(next, 5200); };
+    play(1, hf.reducedMotion ? 0 : 1);
+    if (!hf.reducedMotion) {
+      n = 1;
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 1500); });
+      if (!hf.paused) timer = setTimeout(next, 4000);
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-Fold Trackpad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hft {
+    --half: 440px; --bend: 0;
+    position: relative; width: 100%; height: 880px; overflow: hidden; perspective: 1300px; perspective-origin: 50% var(--half);
+    background: color-mix(in oklab, var(--text) 16%, var(--bg)); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .hft button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .hft svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .hft-upper { position: absolute; left: 0; right: 0; top: 0; height: 880px; overflow: hidden; background: var(--bg); transform-origin: 50% var(--half); }
+  .is-bent .hft-upper { height: var(--half); }
+  .hft-lower { position: absolute; left: 0; right: 0; top: var(--half); height: 440px; overflow: hidden; background: var(--bg); visibility: hidden; transition: visibility 0s 340ms; } /* stays until the panel has unfolded over it */
+  .is-split .hft-lower { visibility: visible; transition: none; }
+  .hft-lower .hft-app { position: absolute; top: calc(-1 * var(--half)); }
+  .hft-shade { position: absolute; inset: 0; pointer-events: none; opacity: var(--bend); }
+  .hft-upper > .hft-shade { background: linear-gradient(to top, rgb(0 0 0 / .42), transparent 26%, transparent 80%, rgb(0 0 0 / .1)); height: var(--half); }
+  .hft-lower > .hft-shade { background: linear-gradient(to bottom, rgb(0 0 0 / .3), transparent 20%); }
+
+  /* ---- the app ---- */
+  .hft-app { position: relative; display: flex; flex-direction: column; width: 100%; height: 880px; background: var(--bg); }
+  .is-flex .hft-upper .hft-app { height: var(--half); }
+  .hft-bar { flex: none; height: 56px; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 0 18px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; transition: height 320ms var(--ease-out), opacity 200ms; }
+  .hft-bar svg { width: 24px; color: var(--accent); }
+  .hft-bar small { margin-left: auto; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+  .is-flex .hft-bar { height: 0; opacity: 0; }
+  .hft-film { position: relative; flex: none; height: 248px; overflow: hidden; background: #06151c; color: #fff; }
+  .hft-film canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hft-ctl { position: absolute; inset: 0; opacity: 0; transition: opacity 260ms; background: linear-gradient(to top, rgb(0 0 0 / .62), transparent 34%); }
+  .show-ctl .hft-ctl, .hft-ctl:focus-within { opacity: 1; }
+  .hft-film .hft-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px; border-radius: 50%; background: rgb(4 16 22 / .62); display: grid; place-items: center; transition: transform 200ms var(--ease-spring); }
+  .hft-play svg { width: 30px; height: 30px; fill: currentColor; stroke-width: 1.5; }
+  .hft-film button:focus-visible, .hft-seek:focus-visible { outline-color: #fff; }
+  .hft-seek { position: absolute; left: 14px; right: 14px; bottom: 0; height: 44px; cursor: pointer; touch-action: none; }
+  .hft-seek::before, .hft-seek i { content: ""; position: absolute; left: 0; bottom: 12px; height: 4px; width: 100%; border-radius: 2px; background: rgb(255 255 255 / .38); }
+  .hft-seek i { width: 100%; background: #fff; transform-origin: 0 0; transform: scaleX(var(--p, 0)); border-radius: 0; }
+  .hft-seek b { position: absolute; bottom: 7px; left: calc(var(--p, 0) * 100%); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; }
+  .hft-time { position: absolute; left: 14px; bottom: 34px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .hft-cap { position: absolute; left: 24px; right: 24px; top: 12px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 200ms; }
+  .has-cap .hft-cap { opacity: 1; }
+  .hft-cap span { display: inline-block; padding: 4px 11px; border-radius: 7px; background: rgb(0 0 0 / .74); font-size: 16px; font-weight: 500; }
+  .hft-hud { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 13px; border-radius: 18px; background: rgb(0 0 0 / .72); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 260ms; pointer-events: none; }
+  .hft-hud svg { width: 19px; height: 19px; }
+  .hft-hud.is-on { opacity: 1; }
+  .hft-meta { flex: none; height: 66px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 18px; border-bottom: 1px solid var(--border); }
+  .hft-meta div { flex: 1; min-width: 0; }
+  .hft-meta h1 { margin: 0; font-size: 17px; line-height: 22px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hft-meta p { margin: 0; font-size: 13px; color: var(--text-muted); }
+  .hft-meta button { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--surface-2); transition: background var(--dur-2), color var(--dur-2); }
+  .hft-meta button svg { width: 24px; height: 24px; }
+  .hft-meta button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .hft-meta .hft-save[aria-pressed=true] svg { fill: currentColor; }
+  .hft-list { position: relative; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .hft-list::-webkit-scrollbar { display: none; }
+  .hft-list h2 { margin: 0; padding: 10px 18px 4px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .hft-inner { position: relative; padding-bottom: 14px; }
+  .hft-list .hft-card { position: relative; display: flex; align-items: center; gap: 14px; width: calc(100% - 16px); margin: 0 8px; padding: 8px 10px; border-radius: 16px; text-align: left; }
+  .hft-upper .hft-card:hover { background: color-mix(in oklab, var(--text) 6%, transparent); }
+  .hft-card canvas { flex: none; width: 108px; height: 62px; border-radius: 10px; background: #06151c; }
+  .hft-card b { display: block; font-size: 15.5px; font-weight: 600; line-height: 20px; }
+  .hft-card span span { display: block; font-size: 13px; color: var(--text-muted); }
+  .hft-night { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  .hft-almost { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; background: rgb(0 0 0 / .78); color: #fff; font-size: 17px; font-weight: 600; opacity: 0; visibility: hidden; transition: opacity 260ms, visibility 0s 260ms; }
+  .is-almost .hft-almost { opacity: 1; visibility: visible; transition: opacity 260ms; }
+  .hft-almost small { font-size: 14px; font-weight: 400; }
+  .hft-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .hft-shot { position: absolute; right: 14px; bottom: 14px; width: 132px; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 6px 20px rgb(0 0 0 / .4); pointer-events: none; }
+
+  .hft-cur { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 180ms; will-change: transform; background: color-mix(in oklab, var(--accent) 30%, transparent); border: 2px solid var(--accent); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .8), 0 2px 10px rgb(0 0 0 / .3); }
+  .hft-cur.is-on { opacity: 1; }
+  .hft-cur.is-snap { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .hft-cur.is-bar { background: #fff; border-color: #fff; }
+  .hft-ripple { position: absolute; z-index: 4; width: 64px; height: 64px; margin: -32px; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 0 1px rgb(255 255 255 / .7); pointer-events: none; }
+
+  /* ---- the lower half ---- */
+  .hft-panel {
+    --mat: color-mix(in oklab, var(--text) 5%, var(--surface-2));
+    position: absolute; left: 0; right: 0; top: var(--half); height: 440px; padding: 6px 12px 14px; display: grid; grid-template-rows: 48px 1fr 50px; gap: 10px;
+    background: var(--mat); visibility: hidden; opacity: 0; transform-origin: 50% 0; transform: rotateX(-86deg); transition: transform 240ms ease-in, opacity 60ms 190ms, visibility 0s 250ms;
+  }
+  .is-flex .hft-panel { visibility: visible; opacity: 1; transform: none; transition: transform 340ms var(--ease-out), opacity 40ms; }
+  .hft-panel::before { content: ""; position: absolute; inset: 0 0 auto; height: 40px; background: linear-gradient(rgb(0 0 0 / .26), transparent); pointer-events: none; }
+  .hft-panel > * { transition: opacity 600ms; }
+  .is-idle .hft-panel > * { opacity: .45; }
+  .is-awake .hft-panel > * { transition-duration: 120ms; }
+  .hft-tools { position: relative; display: flex; gap: 6px; }
+  .hft-tools button, .hft .hft-back { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; }
+  .hft-tools button:hover { background: color-mix(in oklab, var(--text) 9%, transparent); }
+  .hft-tools svg { width: 24px; height: 24px; }
+  .hft-work { position: relative; display: flex; gap: 8px; }
+  .is-lefty .hft-work { flex-direction: row-reverse; }
+  .hft-pad { position: relative; flex: 1; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; touch-action: none; cursor: crosshair; }
+  /* A fine grain of dots. The ones around the finger swell and light up */
+  .hft-pad::before, .hft-pad i { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, color-mix(in oklab, var(--text) 26%, var(--surface)) 1.1px, transparent 1.7px) 50% 50% / 19px 19px; pointer-events: none; }
+  .hft-pad i { background-image: radial-gradient(circle, var(--accent) 2.4px, transparent 3.1px); opacity: 0; transition: opacity 260ms; -webkit-mask: radial-gradient(circle 92px at var(--x, 50%) var(--y, 50%), #000 18%, transparent); mask: radial-gradient(circle 92px at var(--x, 50%) var(--y, 50%), #000 18%, transparent); }
+  .hft-pad.is-held i { opacity: 1; }
+  .hft-pad::after { content: ""; position: absolute; left: 50%; bottom: 12px; width: 44px; height: 4px; margin-left: -22px; border-radius: 2px; background: var(--border); }
+  .hft-strip { position: relative; width: 48px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; touch-action: none; cursor: ns-resize; }
+  .hft-strip i { position: absolute; left: 13px; right: 13px; top: -16px; bottom: -16px; background: repeating-linear-gradient(color-mix(in oklab, var(--text) 38%, var(--surface)) 0 3px, transparent 3px 14px); -webkit-mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); background-position-y: var(--s, 0px); }
+  .hft-strip.is-held { border-color: var(--accent); }
+  .hft-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hft-sl { position: relative; border-radius: 18px; overflow: hidden; background: color-mix(in oklab, var(--text) 13%, var(--mat)); touch-action: none; cursor: ew-resize; }
+  .hft-sl::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: 0 0; transform: translateX(calc((var(--v) - 1) * 100%)); }
+  .hft-sl svg { position: absolute; left: 15px; top: 13px; width: 24px; height: 24px; color: var(--text); }
+  .hft-sl.is-over svg { color: var(--on-accent); }
+
+  .hft-crease { position: absolute; left: 0; right: 0; top: calc(var(--half) - 1px); height: 2px; pointer-events: none; background: linear-gradient(to right, transparent, color-mix(in oklab, var(--text) 30%, transparent) 12%, color-mix(in oklab, var(--text) 30%, transparent) 88%, transparent); opacity: calc(.35 + var(--bend) * .65); }
+  .hft-hinge { position: absolute; right: 12px; top: calc(var(--half) + 6px); width: 64px; height: 48px; border-radius: 24px; background: var(--text); color: var(--bg); touch-action: none; cursor: ns-resize; box-shadow: 0 2px 10px rgb(0 0 0 / .28); display: grid; place-items: center; transition: scale 220ms var(--ease-spring); }
+  .hft-hinge.is-held { scale: 1.12; }
+  .hft-hinge svg { width: 44px; height: 34px; stroke-width: 4; overflow: visible; }
+  .hft-hinge line + line { stroke: color-mix(in oklab, currentColor 55%, var(--text)); }
+  .hft-deg { position: absolute; right: 84px; top: calc(var(--half) + 14px); height: 32px; padding: 0 12px; border-radius: 16px; display: flex; align-items: center; background: var(--text); color: var(--bg); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity 260ms; }
+  .hft-deg.is-on { opacity: 1; }
+  .hft .hft-back { position: absolute; right: 84px; top: calc(var(--half) + 6px); width: auto; padding: 0 18px; display: flex; align-items: center; gap: 8px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; visibility: hidden; opacity: 0; }
+  .is-away .hft-back { visibility: visible; opacity: 1; transition: opacity 200ms; }
+  .hft-back svg { width: 22px; height: 22px; }
+  .hft-finger { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--text) 24%, transparent); border: 2px solid color-mix(in oklab, var(--text) 45%, transparent); pointer-events: none; transition: opacity 200ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hft *, .hft *::before { transition-duration: 1ms !important; transition-delay: 0s !important; }
+    .hft .hft-panel { transform: none; transition: opacity 160ms !important; }
+  }
+</style>
+
+<main class="hft" id="hft">
+  <div class="hft-upper" id="hft-upper">
+    <div class="hft-app" id="hft-app">
+      <div class="hft-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c3-3 5-3 7 0s5 3 7 0 4-3 6-1M2 16c3-3 5-3 7 0s5 3 7 0 4-3 6-1"/></svg>Lowtide<small>Short films from the sea</small></div>
+      <div class="hft-film">
+        <canvas width="880" height="496" role="img" aria-label="Kelp swaying in dim green water"></canvas>
+        <div class="hft-cap"><span></span></div>
+        <div class="hft-ctl">
+          <button class="hft-play" type="button" data-t="button" aria-label="Pause"></button>
+          <div class="hft-time"></div>
+          <div class="hft-seek" role="slider" tabindex="0" data-t="seek" aria-label="Film position" aria-valuemin="0"><i></i><b></b></div>
+        </div>
+        <div class="hft-hud"></div>
+      </div>
+      <div class="hft-meta">
+        <div><h1></h1><p></p></div>
+        <button class="hft-cc" type="button" data-t="button" aria-label="Captions" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 10.500a2 2 0 1 0 0 3M16.500 10.500a2 2 0 1 0 0 3"/></svg></button>
+        <button class="hft-save" type="button" data-t="button" aria-label="Save film" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/></svg></button>
+      </div>
+      <div class="hft-list" tabindex="-1"><div class="hft-inner"><h2>After this</h2><div class="hft-cards"></div></div></div>
+    </div>
+    <div class="hft-shade"></div>
+    <div class="hft-night" id="hft-night"></div>
+    <div class="hft-almost" id="hft-almost">Almost closed<small>Paused where you were</small></div>
+    <div class="hft-cur" id="hft-cur"></div>
+    <div class="hft-flash" id="hft-flash"></div>
+  </div>
+  <div class="hft-lower" id="hft-lower" aria-hidden="true"><div class="hft-night"></div><div class="hft-shade"></div></div>
+
+  <section class="hft-panel" id="hft-panel" aria-label="Trackpad and controls" inert>
+    <div class="hft-tools">
+      <button type="button" id="hft-collapse" aria-label="Hide trackpad, use the full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
+      <button type="button" id="hft-snap" aria-label="Take a screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-3h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg></button>
+      <button type="button" id="hft-swap" aria-label="Scroll strip on the left" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h13M16 11l4 4-4 4M20 15H7"/></svg></button>
+    </div>
+    <div class="hft-work">
+      <div class="hft-pad" id="hft-pad" role="application" tabindex="0" aria-label="Trackpad. Arrow keys move the cursor, Enter clicks"><i></i></div>
+      <div class="hft-strip" id="hft-strip" role="scrollbar" tabindex="0" aria-orientation="vertical" aria-label="Scroll the list" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    </div>
+    <div class="hft-sliders">
+      <div class="hft-sl" id="hft-light" role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1 1M17.400 17.400l1 1M18.400 5.600l-1 1M6.600 17.400l-1 1"/></svg></div>
+      <div class="hft-sl" id="hft-loud" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </section>
+
+  <div class="hft-crease" aria-hidden="true"></div>
+  <button class="hft-back" id="hft-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18M12 14v5"/></svg>Trackpad</button>
+  <div class="hft-deg" id="hft-deg" aria-hidden="true"></div>
+  <div class="hft-hinge" id="hft-hinge" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Hinge" aria-valuemin="76" aria-valuemax="180"><svg viewBox="0 0 44 34" aria-hidden="true"><line x1="22" y1="24" x2="40" y2="24"/><line x1="22" y1="24" x2="4" y2="24"/></svg></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('hft-' + id);
+  const root = document.getElementById('hft'), upper = $('upper'), lower = $('lower'), app = $('app'), panel = $('panel'), hinge = $('hinge');
+  const q = (s) => app.querySelector('.hft-' + s);
+  const list = q('list'), inner = q('inner'), film = q('film'), seek = q('seek');
+  const HALF = 440, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const buzz = (ms) => { if (navigator.userActivation?.hasBeenActive && !hf.preview) navigator.vibrate?.(ms); };
+
+  /* ==== films: every frame is a function of the time code, so a paused or resumed film is always the same picture ==== */
+  const FILMS = [
+    { name: 'The Kelp Forest at Dusk', by: 'Ines Haldane', len: 372, t: 134, look: { a: '#2d6f6b', b: '#0a2b33', glow: '#e9b36a', kelp: 15, ray: 1, motes: 26, fish: 7 }, say: ['At dusk the canopy keeps the last of the light.', '[water moving slowly]', 'Each strand can grow half a metre in a day.', 'Something large goes by, and nobody minds.', '[a boat, very far off]'], alt: 'Kelp swaying in dim green water' },
+    { name: 'Moon Jellies, Slowly', by: 'Tove Arden', len: 245, look: { a: '#2c3f86', b: '#0d1230', glow: '#b9c7ff', jelly: 7, motes: 34 }, say: ['They have no plan, and it suits them.', '[low hum]'], alt: 'Pale jellyfish pulsing in blue water' },
+    { name: 'Low Water', by: 'Ines Haldane', len: 520, look: { a: '#7fb6ad', b: '#c9b182', glow: '#fff3cf', sand: 1, fish: 5, motes: 10 }, say: ['The tide leaves its notes in the sand.', '[small waves]'], alt: 'Shallow water over rippled sand' },
+    { name: 'A Ray Goes Home', by: 'Oskar Lindqvist', len: 198, look: { a: '#256a8a', b: '#08263a', glow: '#8fe0e6', ray: 2.1, motes: 22, sand: 1 }, say: ['She takes the same way every evening.', '[water moving]'], alt: 'A large ray gliding over the sea floor' },
+    { name: 'The Night Shift', by: 'Tove Arden', len: 350, look: { a: '#141c33', b: '#05070f', glow: '#7ef0c5', motes: 90, kelp: 8 }, say: ['After dark the small things turn their lights on.', '[silence]'], alt: 'Glowing specks among black kelp' },
+    { name: 'Herring, All at Once', by: 'Bea Marlow', len: 166, look: { a: '#3d87a6', b: '#0c3146', glow: '#e9fbff', fish: 70, motes: 8 }, say: ['One turns, and then all of them have turned.', '[a rushing sound]'], alt: 'A shoal of silver fish turning together' },
+    { name: 'What the Limpet Heard', by: 'Oskar Lindqvist', len: 281, look: { a: '#5b8f7a', b: '#1c332d', glow: '#ffe1a6', kelp: 22, sand: 1, motes: 12 }, say: ['It has lived on this rock for nineteen years.', '[waves on stone]'], alt: 'Short green weed on a rock' }
+  ];
+  const rnd = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+  const canvas = film.querySelector('canvas');
+  function scene(c, w, h, t, L) {
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, L.a); g.addColorStop(1, L.b);
+    c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const u = h / 248; c.save(); c.scale(u, u); w /= u; h = 248;
+    // light from above
+    const s = c.createRadialGradient(w * .66, -30, 10, w * .66, -30, 250); s.addColorStop(0, L.glow); s.addColorStop(1, 'transparent');
+    c.globalAlpha = .55; c.fillStyle = s; c.fillRect(0, 0, w, h);
+    c.fillStyle = L.glow;
+    for (let i = 0; i < 6; i++) { const x = w * (.3 + i * .13) + Math.sin(t * .21 + i * 2) * 16, k = 14 + rnd(i) * 26; c.globalAlpha = .05 + .05 * Math.sin(t * .4 + i * 1.7) ** 2; c.beginPath(); c.moveTo(x, -5); c.lineTo(x + k * .5, -5); c.lineTo(x - 70 + k * 1.6, h); c.lineTo(x - 90 - k, h); c.fill(); }
+    if (L.sand) { c.globalAlpha = .4; for (let r = 0; r < 7; r++) { const y = 184 + r * r * 1.9 + r * 3; c.strokeStyle = r % 2 ? L.b : L.glow; c.lineWidth = 1 + r * .6; c.beginPath(); for (let x = 0; x <= w; x += 12) c.lineTo(x, y + Math.sin(x * .03 + r * 1.3 + Math.sin(t * .5 + r) * .4) * (2 + r)); c.stroke(); } }
+    const weed = (n, near) => {
+      for (let i = 0; i < n; i++) {
+        const seed = i + near * 40, x0 = (i + rnd(seed)) / n * (w + 60) - 30, tall = (near ? 190 : 235) * (.62 + rnd(seed + 9) * .55), sw = near ? 1 : .6;
+        c.globalAlpha = near ? .96 : .42; c.strokeStyle = c.fillStyle = near ? '#04161a' : L.b; c.lineWidth = near ? 3.4 : 2.2;
+        const P = []; for (let k = 0; k <= 16; k++) { const f = k / 16; P.push([x0 + Math.sin(t * .62 + seed * 1.9 - f * 2.4) * f * f * 34 * sw + Math.sin(t * .27 + x0 * .01) * f * 18, h + 6 - f * tall]); }
+        c.beginPath(); P.forEach((p, k) => k ? c.lineTo(...p) : c.moveTo(...p)); c.stroke();
+        for (let k = 3; k < 17; k++) { const [x, y] = P[k], side = k % 2 ? 1 : -1, a = side * (.75 + Math.sin(t * .8 + k + seed) * .22), len = (near ? 25 : 16) * (1.15 - k / 24); c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.ellipse(0, -len / 2, len * .17, len / 2, 0, 0, 7); c.fill(); c.restore(); }
+      }
+    };
+    if (L.kelp) weed(Math.round(L.kelp * .7), 0);
+    if (L.ray) {
+      const loop = 46, f = ((t - 118) % loop + loop) % loop / 34, z = L.ray, x = w + 90 * z - f * (w + 180 * z), y = 112 + Math.sin(f * 5) * 22, flap = Math.sin(t * 2.1);
+      if (f < 1) { c.save(); c.translate(x, y); c.scale(z, z); c.rotate(Math.cos(f * 5) * -.16); c.globalAlpha = .9; c.fillStyle = '#071d24'; c.beginPath(); c.moveTo(-30, 0); c.quadraticCurveTo(-12, -8, 2, -34 - flap * 13); c.quadraticCurveTo(12, -12, 26, -2); c.quadraticCurveTo(52, 2, 78, flap * 5); c.quadraticCurveTo(50, 5, 26, 4); c.quadraticCurveTo(13, 12, 5, 27 + flap * 11); c.quadraticCurveTo(-12, 9, -30, 0); c.fill(); c.restore(); }
+    }
+    for (let i = 0; i < (L.fish || 0); i++) {
+      const big = L.fish > 20, a = t * (big ? .5 : .16) + rnd(i) * (big ? 2.4 : 6.3), R = big ? 48 + rnd(i + 3) * 60 : 0;
+      const x = big ? w / 2 + Math.cos(a) * R * 1.7 + Math.sin(t * .3) * 34 : ((w + 80) * (1 - ((t * .018 + rnd(i) * .16 + .2) % 1))) - 40, y = big ? 118 + Math.sin(a) * R * .72 : 74 + rnd(i + 5) * 46 + Math.sin(t + i) * 3;
+      const dir = big ? (Math.sin(a) > 0 ? -1 : 1) : -1, k = (big ? 6 : 7) * (.7 + rnd(i + 8) * .6), wag = Math.sin(t * 7 + i) * 1.2;
+      c.globalAlpha = .85; c.fillStyle = big ? L.glow : '#082128'; c.beginPath(); c.ellipse(x, y, k, k * .36, 0, 0, 7); c.moveTo(x - dir * k * .8, y); c.lineTo(x - dir * k * 1.6, y - k * .4 + wag); c.lineTo(x - dir * k * 1.6, y + k * .4 + wag); c.fill();
+    }
+    for (let i = 0; i < (L.jelly || 0); i++) {
+      const x = w * rnd(i + 2) + Math.sin(t * .2 + i) * 14, y = h + 40 - ((t * (3 + rnd(i) * 3) + rnd(i + 11) * 330) % 330), p = Math.sin(t * 1.5 + i * 2), r = 13 + rnd(i + 4) * 15, rx = r * (1 + p * .13), ry = r * (.72 - p * .1);
+      c.strokeStyle = c.fillStyle = L.glow; c.globalAlpha = .3; c.beginPath(); c.ellipse(x, y, rx, ry, 0, Math.PI, 0); c.quadraticCurveTo(x, y + 6, x - rx, y); c.fill(); c.globalAlpha = .7; c.lineWidth = 1.2; c.stroke();
+      c.globalAlpha = .4; for (let k = -2; k < 3; k++) { c.beginPath(); c.moveTo(x + k * r * .3, y); c.quadraticCurveTo(x + k * r * .3 + Math.sin(t + k) * 7, y + r, x + k * r * .26 + Math.sin(t * .9 + k + 1) * 9, y + r * 2.1); c.stroke(); }
+    }
+    c.fillStyle = L.glow; for (let i = 0; i < (L.motes || 0); i++) { const x = (rnd(i) * w + t * (2 + rnd(i + 1) * 3)) % w, y = (rnd(i + 2) * h + Math.sin(t * .4 + i) * 8 + h) % h; c.globalAlpha = (.2 + .6 * rnd(i + 3)) * (.55 + .45 * Math.sin(t * 1.3 + i * 2)); c.beginPath(); c.arc(x, y, L.motes > 60 ? 1.8 : 1.1, 0, 7); c.fill(); }
+    if (L.kelp) weed(Math.round(L.kelp * .5), 1);
+    c.restore(); c.globalAlpha = 1;
+  }
+
+  /* ==== app state ==== */
+  let now = 0, playing = !hf.reducedMotion, cc = false, saved = new Set(), light = .8, loud = .4, wokeBy = 0;
+  const F = () => FILMS[now], mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  FILMS.forEach((f) => { f.t ??= 0; });
+  const ICON = {
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>', play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    again: '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><path d="M5 12a7 7 0 1 0 2-5M7 3v4h4" stroke-width="2.200"/></svg>',
+    loud: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10zM16 9c1.500 2 1.500 4 0 6M19 7c2.500 3 2.500 7 0 10"/></svg>', mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10zM16 9.500l5 5M21 9.500l-5 5"/></svg>',
+    light: $('light').innerHTML
+  };
+  const cards = FILMS.map((f, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hft-card'; b.dataset.t = 'card';
+    b.innerHTML = `<canvas width="216" height="124"></canvas><span><b>${f.name}</b><span>${f.by} \u00b7 ${mmss(f.len)}</span></span>`;
+    scene(b.firstChild.getContext('2d'), 216, 124, 122 + i * 7, f.look);
+    b.addEventListener('click', () => watch(i)); return b;
+  });
+  function watch(i) {
+    now = i; playing = true; const mid = document.activeElement?.classList.contains('hft-card');
+    paintApp(); list.scrollTop = 0; poke(); hf.announce(`Playing ${F().name}`);
+    if (mid) q('play').focus({ preventScroll: true });
+  }
+  function paintApp() {
+    const f = F(), ended = f.t >= f.len;
+    q('play').innerHTML = playing ? ICON.pause : ended ? ICON.again : ICON.play; q('play').setAttribute('aria-label', playing ? 'Pause' : ended ? 'Play again' : 'Play');
+    q('meta').querySelector('h1').textContent = f.name; q('meta').querySelector('p').textContent = `${f.by} \u00b7 ${mmss(f.len)}`; canvas.setAttribute('aria-label', f.alt);
+    q('cc').setAttribute('aria-pressed', cc); film.classList.toggle('has-cap', cc);
+    q('save').setAttribute('aria-pressed', saved.has(now)); q('save').setAttribute('aria-label', saved.has(now) ? 'Remove from saved' : 'Save film');
+    const box = q('cards'), want = cards.filter((_, i) => i !== now);
+    if (box.children.length !== want.length || want.some((c, i) => box.children[i] !== c)) box.replaceChildren(...want);
+    seek.setAttribute('aria-valuemax', f.len); paintTime(true); if (split) copyDown();
+    film.classList.toggle('is-still', !playing);
+  }
+  let lastSecond = -1;
+  function paintTime(force) {
+    const f = F(); seek.style.setProperty('--p', f.t / f.len);
+    if (cc) { const line = f.say[Math.floor(f.t / 6) % f.say.length], s = q('cap').firstChild; if (s.textContent !== line) s.textContent = line; }
+    const sec = Math.floor(f.t); if (sec === lastSecond && !force) return; lastSecond = sec;
+    q('time').textContent = `${mmss(f.t)} / ${mmss(f.len)}`; seek.setAttribute('aria-valuenow', sec); seek.setAttribute('aria-valuetext', `${mmss(f.t)} of ${mmss(f.len)}`);
+  }
+  function toggle(on = !playing) { const f = F(); if (on && f.t >= f.len) f.t = 0; playing = on; paintApp(); poke(); }
+  q('play').addEventListener('click', () => toggle());
+  q('cc').addEventListener('click', () => { cc = !cc; paintApp(); });
+  q('save').addEventListener('click', () => { saved.has(now) ? saved.delete(now) : saved.add(now); paintApp(); if (!hf.reducedMotion) q('save').firstChild.animate([{ scale: .7 }, { scale: 1.25, offset: .4 }, { scale: 1 }], 320); });
+  let ctlTimer; function poke(ms = 3200) { film.classList.add('show-ctl'); clearTimeout(ctlTimer); ctlTimer = setTimeout(() => { if (playing) film.classList.remove('show-ctl'); else poke(1000); }, ms); }
+  film.addEventListener('pointermove', () => poke()); film.addEventListener('pointerdown', () => poke());
+  const seekTo = (t) => { F().t = clamp(t, 0, F().len); paintTime(true); poke(); if (F().t < F().len && !playing) paintApp(); };
+  let sk = null;
+  seek.addEventListener('pointerdown', (e) => { if (e.button) return; const b = seek.getBoundingClientRect(); sk = { id: e.pointerId, b, was: F().t }; seek.setPointerCapture(e.pointerId); seekTo((e.clientX - b.left) / b.width * F().len); });
+  seek.addEventListener('pointermove', (e) => { if (sk?.id === e.pointerId) seekTo((e.clientX - sk.b.left) / sk.b.width * F().len); });
+  seek.addEventListener('pointerup', () => { sk = null; }); seek.addEventListener('pointercancel', () => { if (sk) seekTo(sk.was); sk = null; });
+  let hudTimer; function hud(html) { const h = q('hud'); h.innerHTML = html; h.classList.add('is-on'); clearTimeout(hudTimer); hudTimer = setTimeout(() => h.classList.remove('is-on'), 1100); }
+
+  /* ==== scrolling the upper app: from the strip, two fingers, a wheel, or a direct drag ==== */
+  let over = 0, glide = 0, ridges = 0;
+  function scroll(dy, loose) {
+    const max = list.scrollHeight - list.clientHeight;
+    if (over && Math.sign(dy) !== Math.sign(over)) { const eat = Math.abs(dy) > Math.abs(over) ? -over : dy; over += eat; dy -= eat; }
+    const to = list.scrollTop + dy, end = clamp(to, 0, max), extra = to - end;
+    list.scrollTop = end; ridges -= dy;
+    if (extra) { over = clamp(over + extra * .32 * (1 - Math.abs(over) / 64), -60, 60); if (loose) glide *= .5; }
+    $('strip').setAttribute('aria-valuenow', max ? Math.round(end / max * 100) : 0);
+  }
+  list.addEventListener('scroll', () => { const l = lower.querySelector('.hft-list'); if (l) l.scrollTop = list.scrollTop; });
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); busy(); glide = 0; scroll(e.deltaY); }, { passive: false });
+
+  /* ==== hinge ==== */
+  let angle = 180, target = 180, vA = 0, held = null, flex = false, away = false, split = false, almost = false, resume = false, free = true;
+  function copyDown() {
+    lower.querySelector('.hft-app')?.remove();
+    const c = app.cloneNode(true); c.removeAttribute('id');
+    c.querySelectorAll('button,[tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+    const a = app.querySelectorAll('.hft-card canvas'); c.querySelectorAll('.hft-card canvas').forEach((k, i) => k.getContext('2d').drawImage(a[i], 0, 0));
+    lower.prepend(c); c.querySelector('.hft-list').scrollTop = list.scrollTop;
+  }
+  // Two thresholds, ten degrees apart: near the line the layout stays what it was.
+  function posture() {
+    const isFlex = angle < 140 ? true : angle > 150 ? false : flex;
+    if (angle > 150) away = false;
+    const show = isFlex && !away, wasSplit = split;
+    if (isFlex !== flex || show !== root.classList.contains('is-flex')) {
+      const crossed = isFlex !== flex; flex = isFlex;
+      root.classList.toggle('is-flex', show);
+      panel.inert = !show; if (!show) dropPad();
+      cur.on = false;
+      if (show) { poke(4500); busy(); cur.x = 220; cur.y = 190; } else if (panel.contains(document.activeElement)) hinge.focus({ preventScroll: true });
+      if (crossed) { buzz(16); if (!hf.preview) hf.announce(flex ? 'Half open. Trackpad on the lower half' : 'Flat. Full screen'); if (!hf.reducedMotion) hinge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); }
+    }
+    root.classList.toggle('is-away', flex && away);
+    split = !show && angle < 179.6;
+    if (split && !wasSplit) copyDown();
+    root.classList.toggle('is-split', split); root.classList.toggle('is-bent', split || show);
+    const near = almost ? angle < 90 : angle < 85;
+    if (near !== almost) { almost = near; root.classList.toggle('is-almost', near); if (near) { resume = playing; toggle(false); hf.announce('Almost closed. Paused'); } else if (resume) toggle(true); }
+  }
+  const upperLine = hinge.querySelector('line'), lowerLine = hinge.querySelectorAll('line')[1];
+  function paintHinge() {
+    const bend = clamp((180 - angle) / 100, 0, 1);
+    root.style.setProperty('--bend', bend);
+    upper.style.transform = bend && !hf.reducedMotion ? `rotateX(${bend * 13}deg)` : '';
+    const a = (180 - angle) * Math.PI / 180, drop = 24 - 0; // the glyph is the phone seen from the side
+    upperLine.setAttribute('x2', 22 + Math.cos(a) * 18); upperLine.setAttribute('y2', drop - Math.sin(a) * 18); lowerLine.setAttribute('x2', 4);
+    $('deg').textContent = Math.round(angle) + '\u00b0';
+    hinge.setAttribute('aria-valuenow', Math.round(angle)); hinge.setAttribute('aria-valuetext', `${Math.round(angle)} degrees, ${angle >= 172 ? 'flat' : almost ? 'almost closed' : flex ? 'half open' : 'slightly bent'}`);
+  }
+  let degTimer; function showDeg() { $('deg').classList.add('is-on'); clearTimeout(degTimer); if (!held) degTimer = setTimeout(() => $('deg').classList.remove('is-on'), 800); }
+  function bendTo(a) { target = clamp(a, 76, 180); showDeg(); }
+  hinge.addEventListener('pointerdown', (e) => {
+    if (e.button || held) return; touched(); hinge.setPointerCapture(e.pointerId); hinge.classList.add('is-held');
+    held = { id: e.pointerId, y: e.clientY, a: angle, far: 0 }; target = angle; vA = 0; showDeg();
+  });
+  hinge.addEventListener('pointermove', (e) => {
+    if (held?.id !== e.pointerId) return; const dy = e.clientY - held.y; held.far = Math.max(held.far, Math.abs(dy)); if (held.far < 4) return;
+    let a = held.a - dy * .56; if (a > 180) a = 180 + (a - 180) * 0; if (a < 76) a = 76 + (a - 76) * .15;
+    angle = target = Math.min(180, a); posture(); paintHinge(); showDeg();
+  });
+  const letGo = (e) => {
+    if (held?.id !== e.pointerId) return; const h = held; held = null; hinge.classList.remove('is-held');
+    if (e.type === 'pointercancel') target = h.a; else if (h.far < 4) target = angle > 150 ? 112 : 180; else if (angle > 171) target = 180; else if (angle < 76) target = 76;
+    showDeg();
+  };
+  hinge.addEventListener('pointerup', letGo); hinge.addEventListener('pointercancel', letGo);
+  $('collapse').addEventListener('click', () => { away = true; posture(); $('back').focus({ preventScroll: true }); hf.announce('Trackpad hidden'); });
+  $('back').addEventListener('click', () => { away = false; posture(); $('pad').focus({ preventScroll: true }); hf.announce('Trackpad shown'); });
+
+  // While the phone is bent but not half open, the lower part of the app is a picture of it. Pass touches on.
+  let ld = null;
+  lower.addEventListener('pointerdown', (e) => { if (e.button) return; touched(); ld = { id: e.pointerId, y: e.clientY, last: e.clientY, far: 0, v: 0, t: e.timeStamp }; lower.setPointerCapture(e.pointerId); glide = 0; });
+  lower.addEventListener('pointermove', (e) => { if (ld?.id !== e.pointerId) return; const d = ld.last - e.clientY; ld.far = Math.max(ld.far, Math.abs(e.clientY - ld.y)); if (ld.far > 6) scroll(d); ld.v = lerp(ld.v, d / Math.max(1, e.timeStamp - ld.t) * 1000, .5); ld.last = e.clientY; ld.t = e.timeStamp; });
+  lower.addEventListener('pointerup', (e) => {
+    if (ld?.id !== e.pointerId) return; const d = ld; ld = null; if (d.far > 6) { glide = d.v; return; }
+    const card = document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.('.hft-card')).find(Boolean);
+    if (card) q('cards').children[[...card.parentNode.children].indexOf(card)]?.click();
+  });
+  lower.addEventListener('pointercancel', () => { ld = null; });
+  lower.style.touchAction = 'none';
+
+  /* ==== cursor ==== */
+  const curEl = $('cur');
+  const cur = { x: 220, y: 190, on: false, aim: null, cx: 220, cy: 190, w: 22, h: 22, r: 11, vcx: 0, vcy: 0, vw: 0, vh: 0, vr: 0 };
+  let curTimer;
+  function rectOf(el) { // in the plane of the tilted half, so the bend never throws the aim off
+    let x = 0, y = 0, n = el;
+    while (n && n !== upper) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; if (n && n !== upper) { x -= n.scrollLeft; y -= n.scrollTop; } }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  }
+  function aim() {
+    let best = null, near = 14; const top = list.offsetTop;
+    for (const el of app.querySelectorAll('[data-t]')) {
+      const b = rectOf(el), kind = el.dataset.t; let y0 = b.y, y1 = b.y + b.h;
+      if (kind === 'card') { y0 = Math.max(y0, top); y1 = Math.min(y1, HALF); if (y1 - y0 < 24) continue; }
+      if (kind === 'seek') { y0 += 20; y1 -= 6; }
+      const d = Math.hypot(Math.max(b.x - cur.x, 0, cur.x - b.x - b.w), Math.max(y0 - cur.y, 0, cur.y - y1)), reach = kind === 'button' ? 14 : 2;
+      if (d <= reach && d < near) { near = d || -1; best = { el, kind, x: b.x, y: y0, w: b.w, h: y1 - y0 }; }
+    }
+    return best;
+  }
+  function showCur() { cur.on = true; clearTimeout(curTimer); curTimer = setTimeout(() => { if (!pad) cur.on = false; }, 3500); poke(3500); }
+  function moveCur(dx, dy) { cur.x = clamp(cur.x + dx, 4, 436); cur.y = clamp(cur.y + dy, 4, HALF - 6); showCur(); }
+  function click() {
+    showCur(); const a = aim(); ripple(a && a.kind !== 'card' && a.kind !== 'seek' ? a.x + a.w / 2 : cur.x, a && a.kind === 'button' ? a.y + a.h / 2 : cur.y); buzz(8);
+    if (almost) return;
+    if (!a) return poke(); if (a.kind === 'seek') seekTo((cur.x - a.x) / a.w * F().len); else a.el.click();
+  }
+  function ripple(x, y) { const r = document.createElement('div'); r.className = 'hft-ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'; upper.append(r); r.animate(hf.reducedMotion ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(1.250)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => r.remove(); if (!hf.reducedMotion) curPress = 1; }
+  let curPress = 0;
+
+  /* ==== trackpad ==== */
+  const padEl = $('pad'), fingers = new Map(); let pad = null;
+  function glow(x, y) { padEl.style.setProperty('--x', x + 'px'); padEl.style.setProperty('--y', y + 'px'); }
+  function padDown(x, y, t) { pad = { x, y, t, far: 0, two: false, v: 0 }; padEl.classList.add('is-held'); glow(x, y); glide = 0; showCur(); }
+  function padMove(x, y, t) {
+    const dx = x - pad.x, dy = y - pad.y, dt = Math.max(1, t - (pad.lt || pad.t)); pad.x = x; pad.y = y; pad.lt = t; pad.far += Math.hypot(dx, dy); glow(x, y);
+    pad.v = lerp(pad.v, Math.hypot(dx, dy) / dt, .4);
+    if (pad.far < 5) return; // a tap that trembles is still a tap
+    const gain = lerp(1.3, 2.4, clamp((pad.v - .15) / 1.1, 0, 1)); moveCur(dx * gain, dy * gain);
+  }
+  function padUp(t) {
+    const p = pad; pad = null; padEl.classList.remove('is-held'); if (!p) return;
+    if (!p.two && t - p.t < 220 && p.far < 8) click();
+    const a = aim(); if (a?.kind === 'button') { cur.x = a.x + a.w / 2; cur.y = a.y + a.h / 2; } // it rests on the button, so the next move starts from its middle
+    showCur();
+  }
+  function dropPad() { pad = null; fingers.clear(); padEl.classList.remove('is-held'); }
+  const at = (e) => { const b = padEl.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  padEl.addEventListener('pointerdown', (e) => {
+    if (e.button || fingers.size > 1) return; busy(); padEl.setPointerCapture(e.pointerId); fingers.set(e.pointerId, e.clientY);
+    if (fingers.size === 2 && pad) { pad.two = true; pad.sv = 0; } else padDown(...at(e), e.timeStamp);
+  });
+  padEl.addEventListener('pointermove', (e) => {
+    if (!fingers.has(e.pointerId) || !pad) return; busy();
+    if (pad.two) { const d = (fingers.get(e.pointerId) - e.clientY) / fingers.size * (fingers.size === 2 ? 1 : 0); fingers.set(e.pointerId, e.clientY); if (d) scroll(d * 1.6); return; }
+    padMove(...at(e), e.timeStamp);
+  });
+  const padEnd = (e) => { if (!fingers.delete(e.pointerId)) return; if (e.type === 'pointercancel') { if (!fingers.size) dropPad(); return; } if (!fingers.size && pad) padUp(e.timeStamp); };
+  padEl.addEventListener('pointerup', padEnd); padEl.addEventListener('pointercancel', padEnd);
+
+  const strip = $('strip'); let sd = null;
+  strip.addEventListener('pointerdown', (e) => { if (e.button || sd) return; busy(); strip.setPointerCapture(e.pointerId); strip.classList.add('is-held'); glide = 0; sd = { id: e.pointerId, y: e.clientY, t: e.timeStamp, v: 0 }; });
+  strip.addEventListener('pointermove', (e) => { if (sd?.id !== e.pointerId) return; busy(); const d = sd.y - e.clientY; scroll(d * 1.5); sd.v = lerp(sd.v, d * 1.5 / Math.max(1, e.timeStamp - sd.t) * 1000, .5); sd.y = e.clientY; sd.t = e.timeStamp; });
+  const stripEnd = (e) => { if (sd?.id !== e.pointerId) return; if (e.type === 'pointerup' && e.timeStamp - sd.t < 60) glide = clamp(sd.v, -2600, 2600); sd = null; strip.classList.remove('is-held'); };
+  strip.addEventListener('pointerup', stripEnd); strip.addEventListener('pointercancel', stripEnd);
+
+  /* ==== brightness and volume ==== */
+  function setLight(v) { light = clamp(v, 0, 1); root.querySelectorAll('.hft-night').forEach((n) => { n.style.opacity = Math.max(0, .8 - light) * .92; }); paintSl($('light'), light, ICON.light); }
+  function setLoud(v) { loud = clamp(v, 0, 1); paintSl($('loud'), loud, loud < .005 ? ICON.mute : ICON.loud); }
+  function paintSl(el, v, icon) { el.style.setProperty('--v', v); el.classList.toggle('is-over', v > .16); el.innerHTML = icon; el.setAttribute('aria-valuenow', Math.round(v * 100)); el.setAttribute('aria-valuetext', v < .005 && el.id.endsWith('loud') ? 'Muted' : Math.round(v * 100) + ' percent'); }
+  for (const [el, get, set, icon] of [[$('light'), () => light, setLight, () => ICON.light], [$('loud'), () => loud, setLoud, () => loud < .005 ? ICON.mute : ICON.loud]]) {
+    const say = () => hud(icon() + (el.id.endsWith('loud') && loud < .005 ? 'Muted' : Math.round(get() * 100) + '%'));
+    let d = null;
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; busy(); el.setPointerCapture(e.pointerId); d = { id: e.pointerId, x: e.clientX, v: get(), far: 0 }; say(); });
+    el.addEventListener('pointermove', (e) => { if (d?.id !== e.pointerId) return; busy(); const dx = e.clientX - d.x; d.far = Math.max(d.far, Math.abs(dx)); if (d.far > 3) { set(d.v + dx / el.offsetWidth); say(); } });
+    el.addEventListener('pointerup', (e) => { if (d?.id !== e.pointerId) return; const b = el.getBoundingClientRect(); if (d.far <= 3) { set((e.clientX - b.left) / b.width); say(); } d = null; });
+    el.addEventListener('pointercancel', () => { if (d) set(d.v); d = null; });
+    el.addEventListener('keydown', (e) => { const k = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05, PageUp: .2, PageDown: -.2, Home: -2, End: 2 }[e.key]; if (!k) return; e.preventDefault(); e.stopPropagation(); busy(); set(Math.round((get() + k) * 20) / 20); say(); });
+  }
+  $('swap').addEventListener('click', () => {
+    const els = [padEl, strip], was = els.map((x) => x.offsetLeft), on = root.classList.toggle('is-lefty'); $('swap').setAttribute('aria-pressed', on);
+    if (!hf.reducedMotion) els.forEach((x, i) => x.animate([{ transform: `translateX(${was[i] - x.offsetLeft}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+  });
+  $('snap').addEventListener('click', () => {
+    const im = document.createElement('canvas'); im.className = 'hft-shot'; im.width = 264; im.height = 149; im.getContext('2d').drawImage(canvas, 0, 0, 264, 149); upper.append(im);
+    $('flash').animate([{ opacity: hf.reducedMotion ? .3 : .85 }, { opacity: 0 }], 260);
+    im.animate(hf.reducedMotion ? [{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }] : [{ transform: 'translate(-20px,-150px) scale(2.600)', opacity: .9 }, { transform: 'none', opacity: 1, offset: .16, easing: 'linear' }, { transform: 'none', opacity: 1, offset: .88 }, { transform: 'translateX(60px)', opacity: 0 }], { duration: 2400, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => im.remove();
+    hf.announce(`Screenshot of ${F().name} at ${mmss(F().t)}`);
+  });
+
+  /* ==== idle ==== */
+  let idleTimer; function busy() { touched(); root.classList.remove('is-idle'); root.classList.add('is-awake'); clearTimeout(idleTimer); idleTimer = setTimeout(() => { root.classList.remove('is-awake'); if (!panel.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) root.classList.add('is-idle'); }, 4000); }
+  panel.addEventListener('focusin', busy); panel.addEventListener('pointermove', busy);
+  let hinting = false; function touched() { if (hinting) { hinting = false; target = 180; } }
+
+  /* ==== keyboard ==== */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const f = document.activeElement, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (e.key === '[' || e.key === ']') { touched(); e.preventDefault(); return bendTo(Math.round((target + (e.key === '[' ? -6 : 6)) / 2) * 2); }
+    if (f === hinge) { const k = { ArrowUp: 6, ArrowRight: 6, ArrowDown: -6, ArrowLeft: -6, PageUp: 20, PageDown: -20, Home: -200, End: 200 }[e.key]; if (k) { touched(); e.preventDefault(); return bendTo(target + k); } if (e.key === 'Enter' && !e.repeat) { touched(); return bendTo(target > 150 ? 112 : 180); } }
+    if (f === seek) { const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30, Home: -9e3, End: 9e3 }[e.key]; if (k) { e.preventDefault(); seekTo(F().t + k); } return; }
+    if (f === strip) { const k = { ArrowDown: 80, ArrowUp: -80, PageDown: 160, PageUp: -160, Home: -9e3, End: 9e3 }[e.key]; if (k) { e.preventDefault(); busy(); scroll(clamp(k, -list.scrollTop - 40, list.scrollHeight)); } return; }
+    const loose = f === document.body || f === padEl;
+    if (e.key === ' ' && loose) { e.preventDefault(); return toggle(); }
+    if (!root.classList.contains('is-flex') || (!loose && !panel.contains(f))) { if (dir?.[1] && f === document.body) { e.preventDefault(); scroll(dir[1] * 60); } return; }
+    if (dir) {
+      e.preventDefault(); busy(); const a = cur.on ? aim() : null, step = e.shiftKey ? 56 : 14;
+      if (!cur.on) return showCur();
+      if (a?.kind === 'button') { if (dir[0]) cur.x = dir[0] > 0 ? Math.max(cur.x + step, a.x + a.w + 1) : Math.min(cur.x - step, a.x - 1); if (dir[1]) cur.y = dir[1] > 0 ? Math.max(cur.y + step, a.y + a.h + 1) : Math.min(cur.y - step, a.y - 1); moveCur(0, 0); } else moveCur(dir[0] * step, dir[1] * step);
+      // At the bottom of the upper half the list comes up to meet the cursor
+      if (dir[1] > 0 && cur.y > HALF - 20) scroll(step * 2); if (dir[1] < 0 && cur.y > list.offsetTop && cur.y < list.offsetTop + 20 && list.scrollTop > 0) { scroll(-step * 2); cur.y = list.offsetTop + 20; }
+    } else if (e.key === 'Enter' && loose && !e.repeat) { e.preventDefault(); busy(); click(); }
+  });
+
+  /* ==== one clock for everything ==== */
+  function sp(o, k, to, stiff, ratio, dt) { if (hf.reducedMotion) { o[k] = to; o['v' + k] = 0; return; } let v = o['v' + k], x = o[k]; const c = 2 * ratio * Math.sqrt(stiff); for (let i = 0; i < 3; i++) { v += (stiff * (to - x) - c * v) * dt / 3; x += v * dt / 3; } o[k] = x; o['v' + k] = v; }
+  const ctx = canvas.getContext('2d'); let last = performance.now(), raf = 0, ghost = null;
+  function frame(t) {
+    const dt = clamp((t - last) / 1000, .001, .05); last = t;
+    if (!held && (angle !== target || vA)) {
+      if (hf.reducedMotion) { angle = target; vA = 0; } else { for (let i = 0; i < 3; i++) { vA += (150 * (target - angle) - 23 * vA) * dt / 3; angle += vA * dt / 3; } if (Math.abs(target - angle) < .1 && Math.abs(vA) < 1) { angle = target; vA = 0; } angle = Math.min(180, angle); }
+      posture(); paintHinge();
+    }
+    const f = F(); if (playing) { f.t += dt; if (f.t >= f.len) { f.t = f.len; playing = false; paintApp(); poke(); } }
+    scene(ctx, 880, 496, f.t, f.look); paintTime();
+    if (glide) { scroll(glide * dt, true); glide *= Math.exp(-dt * 3.4); if (Math.abs(glide) < 12) glide = 0; }
+    if (over && !sd && !(pad?.two) && !ld) { over *= hf.reducedMotion ? 0 : Math.exp(-dt * 13); if (Math.abs(over) < .3) over = 0; }
+    inner.style.transform = over ? `translateY(${-over}px)` : ''; strip.firstChild.style.setProperty('--s', (ridges % 14) + 'px');
+    ghost?.(dt);
+    const a = cur.on ? aim() : null, snap = a && a.kind !== 'seek';
+    let to = snap ? { cx: a.x + a.w / 2 + (cur.x - a.x - a.w / 2) * .07, cy: a.y + a.h / 2 + (cur.y - a.y - a.h / 2) * .07, w: a.w + (a.kind === 'card' ? -4 : 8), h: a.h + (a.kind === 'card' ? -4 : 8), r: a.el.classList.contains('hft-play') ? 38 : 18 } : a ? { cx: cur.x, cy: a.y + 10, w: 6, h: 30, r: 3 } : { cx: cur.x, cy: cur.y, w: 22, h: 22, r: 11 };
+    if (!cur.on && +getComputedStyle(curEl).opacity === 0) { cur.cx = cur.x; cur.cy = cur.y; }
+    for (const k in to) sp(cur, k, to[k], snap || k !== 'cx' && k !== 'cy' ? 700 : 2600, .86, dt);
+    curPress *= Math.exp(-dt * 12);
+    curEl.style.cssText = `width:${Math.max(4, cur.w)}px;height:${Math.max(4, cur.h)}px;border-radius:${Math.max(2, cur.r)}px;transform:translate(${cur.cx - cur.w / 2}px,${cur.cy - cur.h / 2}px) scale(${1 - curPress * .12})`;
+    curEl.className = `hft-cur${cur.on ? ' is-on' : ''}${snap ? ' is-snap' : ''}${a && !snap ? ' is-bar' : ''}`;
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame); };
+  hf.on('pause', () => cancelAnimationFrame(raf)); hf.on('resume', start);
+
+  setLight(.8); setLoud(.4); paintApp(); poke(4500);
+  if (hf.preview) {
+    angle = target = 112; posture(); paintHinge(); clearTimeout(idleTimer); root.classList.remove('is-idle');
+    cc = false; const fg = document.createElement('div'); fg.className = 'hft-finger'; padEl.append(fg);
+    if (!hf.reducedMotion) {
+      // A finger on the glass: glide to a button, tap, on to the next. Then the strip.
+      const to = (el) => { const b = rectOf(el); return [b.x + b.w / 2, b.y + b.h / 2]; };
+      const plan = [() => to(q('cc')), () => to(q('play')), () => to(q('play')), () => to(q('cc'))]; let i = 0, c = 0, from = [120, 300], fx = 90, fy = 170, tapped = false, goal = null;
+      cur.x = 120; cur.y = 300;
+      ghost = (dt) => {
+        c += dt; if (!goal) { goal = plan[i % plan.length](); from = [cur.x, cur.y]; tapped = false; }
+        const move = Math.hypot(goal[0] - from[0], goal[1] - from[1]) > 10 ? 1.15 : .2, e = clamp((c - .5) / move, 0, 1), k = e < .5 ? 4 * e * e * e : 1 - (-2 * e + 2) ** 3 / 2, x = lerp(from[0], goal[0], k), y = lerp(from[1], goal[1], k);
+        cur.x = x; cur.y = y; showCur(); clearTimeout(idleTimer);
+        const px = 60 + x * .52, py = 40 + (y - 100) * .55, tap = c > move + .8 && c < move + .95;
+        fg.style.transform = `translate(${px}px,${py}px) scale(${tap ? .82 : 1})`; glow(px, py); padEl.classList.toggle('is-held', c > .3 && c < move + .55 || tap); fg.style.opacity = c > .3 && c < move + .55 || tap ? 1 : .25;
+        if (tap && !tapped) { tapped = true; click(); }
+        if (c > move + 1.9) { c = 0; i++; goal = null; }
+      };
+    } else { cur.x = 220; cur.y = 120; cur.on = true; }
+  } else {
+    paintHinge(); posture();
+    if (!hf.reducedMotion) setTimeout(() => { if (angle === 180 && !held && target === 180) { hinting = true; target = 158; setTimeout(() => { if (hinting) { hinting = false; target = 180; } }, 620); } }, 700);
+  }
+  start();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Unlock Grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pug {
+    --side: 312px; --ink: var(--accent);
+    position: relative; display: grid; grid-template-rows: 156px var(--side) minmax(44px, 1fr) 48px 64px; justify-items: center; height: 100%; min-height: 620px; padding-bottom: 14px;
+    background: color-mix(in srgb, var(--accent) 13%, var(--bg)); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  @media (max-width: 340px) { .pug { --side: 276px; } }
+  .pug-house { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--surface); }
+  .pug-head, .pug-grid, .pug-pad, .pug-say, .pug-row { position: relative; }
+  .pug-head { grid-row: 1; } .pug-grid { grid-row: 2; } .pug-say { grid-row: 3; } .pug-row { grid-row: 4; } .pug .pug-foot { grid-row: 5; }
+  .pug button { border: 0; padding: 0; margin: 0; font: inherit; color: inherit; background: none; cursor: pointer; touch-action: manipulation; }
+
+  .pug-head { align-self: end; text-align: center; padding: 0 40px 6px; }
+  .pug-head h1 { margin: 0; font: 600 30px/34px var(--font-display); outline: none; }
+  .pug-head p { margin: 3px 0 0; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .pug .pug-corner { position: absolute; top: 14px; width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; }
+  .pug .pug-eye { right: 12px; } .pug .pug-x { left: 12px; }
+  .pug-corner:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .pug-slash { stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset var(--dur-2) var(--ease-out); }
+  .pug-eye[aria-pressed=true] .pug-slash { stroke-dashoffset: 0; }
+
+  /* the grid */
+  .pug-grid { width: var(--side); height: var(--side); touch-action: none; cursor: pointer; }
+  .pug-grid svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .pug-grid.is-good { --ink: var(--good); } .pug-grid.is-bad { --ink: var(--bad); } .pug-grid.is-demo { --ink: var(--text-muted); }
+  .pug-line { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .pug-live { opacity: .7; }
+  .pug-spot { fill: var(--text); transition: fill 90ms, opacity var(--dur-2); }
+  .pug-spot.is-in { fill: var(--ink); } .pug-spot.is-near { fill: var(--accent); } .pug-spot.is-far { opacity: .3; }
+  .pug-halo { fill: color-mix(in srgb, var(--accent) 22%, transparent); opacity: 0; transition: opacity var(--dur-2); } .pug-halo.is-near { opacity: 1; }
+  .pug-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+  .pug-num { fill: var(--on-accent); font: 700 13px/1 var(--font-ui); text-anchor: middle; }
+  .pug .pug-dot { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; touch-action: none; }
+  .pug-dot:focus-visible { outline-offset: -4px; }
+  .pug-grid.is-off { opacity: .4; cursor: default; }
+  .pug-grid.is-shake, .pug-pad.is-shake .pug-pips { animation: pug-shake .32s; }
+  @keyframes pug-shake { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 88% { transform: translateX(2px); } }
+
+  .pug-say { align-self: start; padding: 6px 28px 0; min-height: 40px; display: grid; place-items: center; text-align: center; text-wrap: balance; font-size: 15px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .pug-say.is-bad { color: var(--bad); } .pug-say.is-good { color: var(--good); }
+  .pug-row { display: flex; justify-content: center; gap: 8px; width: 100%; padding: 0 20px; }
+  .pug-foot { align-self: end; }
+  .pug .pug-btn { height: 48px; padding: 0 20px; border-radius: 24px; font-size: 15px; font-weight: 600; color: var(--accent); white-space: nowrap; transition: background var(--dur-1), transform var(--dur-1); }
+  .pug .pug-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .pug .pug-btn:active { transform: scale(.96); }
+  .pug .pug-btn.is-main { background: var(--accent); color: var(--on-accent); }
+  .pug .pug-btn[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .pug .pug-btn[aria-disabled=true]:active { transform: none; }
+  .pug [hidden] { display: none !important; }
+
+  /* PIN */
+  .pug-pad { grid-row: 2; width: var(--side); height: var(--side); display: grid; grid-template: 44px repeat(4, 1fr) / repeat(3, 1fr); gap: 8px; }
+  .pug-pips { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 16px; }
+  .pug-pips i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text-muted); transition: transform var(--dur-1); }
+  .pug-pips i.is-on { background: var(--accent); box-shadow: none; transform: scale(1.2); }
+  .pug-pad.is-bad i { background: var(--bad); box-shadow: none; }
+  .pug .pug-pad button { border-radius: 30px; background: var(--surface-2); font-size: 24px; font-weight: 500; display: grid; place-items: center; transition: background var(--dur-2); }
+  .pug .pug-pad button:active { background: color-mix(in srgb, var(--accent) 34%, var(--surface-2)); transition: none; }
+  .pug-pad.is-off button { opacity: .4; }
+
+  /* the nine dots open into nine photos */
+  .pug-photos { position: absolute; width: var(--side); height: var(--side); left: calc(50% - var(--side) / 2); top: 156px; visibility: hidden; transition: visibility 0s .42s; }
+  .pug-photos.is-open { visibility: visible; transition: none; }
+  .pug .pug-tile {
+    position: absolute; left: calc(var(--c) * 33.333% + 2px); top: calc(var(--r) * 33.333% + 2px); width: calc(33.333% - 4px); height: calc(33.333% - 4px); overflow: hidden; border-radius: calc(var(--radius) * .5);
+    clip-path: circle(0 at 50% 50%); transition: clip-path .34s var(--ease-out) var(--wait, 0ms), left .28s var(--ease-out), top .28s var(--ease-out), width .28s var(--ease-out), height .28s var(--ease-out), z-index 0s .28s;
+  }
+  .pug-photos.is-open .pug-tile { clip-path: circle(72% at 50% 50%); }
+  .pug .pug-tile.is-big { left: 0; top: 0; width: 100%; height: 100%; z-index: 3; transition: left .28s var(--ease-out), top .28s var(--ease-out), width .28s var(--ease-out), height .28s var(--ease-out); }
+  .pug-tile svg { display: block; width: 100%; height: 100%; }
+  .pug .pug-tile:focus-visible { clip-path: none; outline-offset: 1px; z-index: 2; }
+
+  .pug-touch { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; pointer-events: none; opacity: 0; background: color-mix(in srgb, var(--text) 24%, transparent); transition: opacity .2s; z-index: 5; }
+  @media (prefers-reduced-motion: reduce) { .pug *, .pug-grid.is-shake { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="pug" id="pug">
+  <svg class="pug-house" viewBox="0 0 390 740" preserveAspectRatio="none" aria-hidden="true"><path d="M0 134 195 22l195 112v606H0z"/></svg>
+  <header class="pug-head"><h1 id="pug-title" tabindex="-1">Attic</h1><p id="pug-sub"></p></header>
+  <button class="pug-corner pug-x" id="pug-x" type="button" aria-label="Cancel" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <button class="pug-corner pug-eye" id="pug-eye" type="button" aria-label="Hide the line while drawing" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/><path class="pug-slash" d="M4 3.500 20 20.500"/></svg></button>
+
+  <div class="pug-grid" id="pug-grid" role="group" aria-label="Pattern, three by three dots"></div>
+  <div class="pug-pad" id="pug-pad" role="group" aria-label="PIN" hidden></div>
+  <div class="pug-say" id="pug-say"></div>
+  <div class="pug-row" id="pug-acts"></div>
+  <div class="pug-row pug-foot" id="pug-foot"></div>
+  <div class="pug-photos" id="pug-photos" role="group" aria-label="Photos" inert></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pug-' + id), root = document.getElementById('pug');
+  const grid = $('grid'), pad = $('pad'), photos = $('photos'), say = $('say');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---- rules. Dots are 0 to 8, left to right, top to bottom ---- */
+  const CELL = 104, SPAN = 312, HIT = 34, MIN = 4, TRIES = 5, WAIT = 10;
+  const X = (n) => CELL * (n % 3 + .5), Y = (n) => CELL * (Math.floor(n / 3) + .5);
+  const NAMES = ['Top left', 'Top middle', 'Top right', 'Middle left', 'Centre', 'Middle right', 'Bottom left', 'Bottom middle', 'Bottom right'];
+  const between = (a, b) => { // the dot exactly halfway, if there is one
+    const c = a % 3 + b % 3, r = Math.floor(a / 3) + Math.floor(b / 3);
+    return a !== b && c % 2 === 0 && r % 2 === 0 ? r / 2 * 3 + c / 2 : -1;
+  };
+  const reachable = (n) => !path.includes(n) && (!path.length || between(path.at(-1), n) < 0 || path.includes(between(path.at(-1), n)));
+
+  let secret = [0, 3, 6, 7, 8], isDemoSecret = true, first = null;
+  let screen = 'lock', why = 'open';      // lock, pin, draw, again, open. why: what a correct pattern leads to
+  let path = [], past = [], state = '';   // state: '', good, bad, demo
+  let press = null, tapping = false, taught = false, hidden = false, clearTimer;
+  const guard = { lock: { fails: 0, until: 0 }, pin: { fails: 0, until: 0 } };
+  const setting = () => screen === 'draw' || screen === 'again';
+  const shut = () => guard[screen]?.until > Date.now();
+
+  /* ---- the picture: springs for the dots, plucked strings for the lines ---- */
+  const make = (tag, cls, at) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); at.append(e); return e; };
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${SPAN} ${SPAN}`); svg.setAttribute('aria-hidden', 'true'); grid.append(svg);
+  const halos = make('g', '', svg), line = make('path', 'pug-line', svg), live = make('path', 'pug-line pug-live', svg);
+  const dots = NAMES.map((name, n) => {
+    const halo = make('circle', 'pug-halo', halos), ring = make('circle', 'pug-ring', svg), spot = make('circle', 'pug-spot', svg), num = make('text', 'pug-num', svg);
+    for (const c of [halo, ring]) { c.setAttribute('cx', X(n)); c.setAttribute('cy', Y(n)); }
+    halo.setAttribute('r', 21);
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'pug-dot'; btn.tabIndex = n ? -1 : 0; btn.dataset.n = n;
+    btn.style.left = X(n) / SPAN * 100 + '%'; btn.style.top = Y(n) / SPAN * 100 + '%';
+    btn.setAttribute('aria-label', name);
+    grid.append(btn);
+    return { halo, ring, spot, num, btn, s: 1, v: 0, ox: 0, oy: 0, ringAt: 0 };
+  });
+  let plucks = [], finger = null, raf = 0, before = 0, demo = null;
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  function frame(now) {
+    const dt = Math.min(.032, (now - before) / 1000 || .016); before = now;
+    const calm = hf.reducedMotion;
+    if (demo) playHint(now);
+    let busy = !!demo;
+    const last = path.at(-1);
+    dots.forEach((d, n) => {
+      const on = path.includes(n) && !hidden, near = screen === 'draw' && path.length && !hidden && reachable(n);
+      // An unjoined dot leans a little towards a finger that comes close, so aiming feels magnetic.
+      let tx = 0, ty = 0;
+      if (finger && !path.includes(n) && !calm) {
+        const dx = finger.x - X(n), dy = finger.y - Y(n), far = Math.hypot(dx, dy);
+        if (far < 76) { const pull = (1 - far / 76) * 9 / (far || 1); tx = dx * pull; ty = dy * pull; }
+      }
+      const to = on ? 11 / 6 : near ? 1.35 : 1;
+      if (calm) { d.s = to; d.v = 0; } else for (let i = 0; i < 3; i++) { d.v += ((to - d.s) * 900 - d.v * 34) * dt / 3; d.s += d.v * dt / 3; }
+      const k = 1 - Math.exp(-dt * 28); d.ox += (tx - d.ox) * k; d.oy += (ty - d.oy) * k;
+      d.spot.setAttribute('cx', X(n) + d.ox); d.spot.setAttribute('cy', Y(n) + d.oy); d.spot.setAttribute('r', 6 * d.s);
+      const age = (now - d.ringAt) / 360;
+      if (d.ringAt && age >= 1) d.ringAt = 0;
+      d.ring.style.opacity = d.ringAt && age >= 0 ? (1 - age) * .75 : 0;
+      if (d.ringAt && age >= 0) d.ring.setAttribute('r', calm ? 24 : 10 + 30 * (1 - (1 - age) ** 2.4));
+      if (d.ringAt || Math.abs(to - d.s) > .004 || Math.abs(d.v) > .02 || Math.abs(tx - d.ox) + Math.abs(ty - d.oy) > .05) busy = true;
+    });
+    // Each joined segment rings like a string for a moment: our stand-in for the vibration.
+    let shape = path.length ? `M${X(path[0])} ${Y(path[0])}` : '';
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i], p = plucks[i], age = p ? (now - p.at) / 1000 : 9;
+      if (age < .4 && !calm) {
+        const len = Math.hypot(X(b) - X(a), Y(b) - Y(a)), sway = p.by * Math.cos(age * 62) * Math.exp(-age * 11);
+        shape += `Q${(X(a) + X(b)) / 2 - (Y(b) - Y(a)) / len * sway} ${(Y(a) + Y(b)) / 2 + (X(b) - X(a)) / len * sway} ${X(b)} ${Y(b)}`;
+        busy = true;
+      } else shape += `L${X(b)} ${Y(b)}`;
+    }
+    line.setAttribute('d', hidden || path.length < 2 ? '' : shape);
+    if (finger && path.length && path.length < 9 && !hidden && press?.mode !== 'tap') {
+      const far = Math.hypot(finger.x - X(last), finger.y - Y(last));
+      live.setAttribute('d', `M${X(last)} ${Y(last)}L${finger.x} ${finger.y}`);
+      live.style.opacity = Math.min(1, Math.max(0, (far - 12) / 26)) * .7;
+    } else live.setAttribute('d', '');
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+
+  function paintGrid() {
+    dots.forEach((d, n) => {
+      const at = path.indexOf(n), on = at >= 0 && !hidden, guide = screen === 'draw' && path.length && !hidden && at < 0;
+      const near = guide && reachable(n);
+      d.spot.setAttribute('class', 'pug-spot' + (on ? ' is-in' : near ? ' is-near' : guide ? ' is-far' : ''));
+      d.halo.setAttribute('class', 'pug-halo' + (near ? ' is-near' : ''));
+      d.num.textContent = on && screen === 'draw' ? at + 1 : '';
+      d.num.setAttribute('x', X(n)); d.num.setAttribute('y', Y(n) + 4.6);
+      d.btn.setAttribute('aria-label', NAMES[n] + (at >= 0 && !hidden ? `, number ${at + 1}` : near ? ', in reach' : ''));
+    });
+    grid.className = 'pug-grid' + (state ? ' is-' + state : '') + (shut() ? ' is-off' : '');
+    wake();
+  }
+
+  /* ---- building the path ---- */
+  const remember = () => { past.push(path.slice()); if (past.length > 40) past.shift(); };
+  function join(n, speed = 0) {
+    if (path.includes(n)) return false;
+    const mid = path.length ? between(path.at(-1), n) : -1;
+    const add = mid >= 0 && !path.includes(mid) ? [mid, n] : [n];
+    remember();
+    for (const k of add) {
+      path.push(k);
+      plucks[path.length - 1] = { at: performance.now(), by: (path.length % 2 ? 1 : -1) * Math.min(12, 6 + speed * 3) };
+      dots[k].ringAt = performance.now();
+    }
+    if (press?.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);
+    return add.length > 1 ? mid : true;
+  }
+  function unjoin() { if (!path.length) return; remember(); path.pop(); }
+  function wipe() { clearTimeout(clearTimer); state = ''; path = []; tapping = false; plucks = []; }
+  function told(extra = '') { // reading positions aloud gives the pattern away, so not while it is hidden
+    const n = path.length;
+    hf.announce(`${extra}${n && !hidden ? NAMES[path.at(-1)] + ', ' : ''}${n} ${n === 1 ? 'dot' : 'dots'}`);
+  }
+
+  function spot(x, y, r) { let best = -1, far = r; for (let n = 0; n < 9; n++) { const d = Math.hypot(x - X(n), y - Y(n)); if (d <= far) { best = n; far = d; } } return best; }
+
+  /* ---- drawing. The finger, the gallery preview and the hint use the same three functions ---- */
+  function begin(x, y, touch) {
+    const n = spot(x, y, 50);
+    if (n < 0 || shut() || state === 'good' || !['lock', 'draw', 'again'].includes(screen)) return false;
+    demo = null;
+    const keep = path.length && !state && (tapping || screen === 'draw');
+    press = { x, y, px: x, py: y, t: performance.now(), n, touch, mode: 'start', ax: x, ay: y };
+    if (keep) press.mode = n === path.at(-1) ? 'go' : 'tap';
+    else { wipe(); if (screen === 'draw') past = []; }
+    note('');
+    if (press.mode !== 'go') join(n);
+    if (screen === 'draw' && !taught) note('Glowing dots are in reach, even a knight\u2019s move away');
+    finger = { x, y };
+    refresh();
+    return true;
+  }
+  function draw(x, y) {
+    if (!press) return;
+    const now = performance.now(), moved = Math.hypot(x - press.x, y - press.y), speed = Math.hypot(x - press.px, y - press.py) / Math.max(1, now - press.t);
+    if (moved > 22) press.moved = true;
+    if (press.mode === 'tap' && press.moved) { remember(); path = [press.n]; plucks = []; tapping = false; press.mode = 'start'; refresh(); } // a stroke that starts elsewhere is a new pattern
+    finger = { x, y };
+    if (press.mode !== 'tap') {
+      // Test the whole way from the last sample, so that no swipe is too fast for a dot.
+      const sx = press.px, sy = press.py, dx = x - sx, dy = y - sy, len = dx * dx + dy * dy, hits = [];
+      for (let n = 0; n < 9; n++) {
+        if (path.includes(n)) continue;
+        const t = len ? Math.min(1, Math.max(0, ((X(n) - sx) * dx + (Y(n) - sy) * dy) / len)) : 0;
+        if (Math.hypot(sx + dx * t - X(n), sy + dy * t - Y(n)) <= HIT) hits.push([t, n]);
+      }
+      hits.sort((a, b) => a[0] - b[0]).forEach(([, n]) => join(n, speed));
+      if (hits.length) refresh();
+      if (setting()) lingering(x, y);
+    }
+    press.px = x; press.py = y; press.t = now;
+    wake();
+  }
+  // Set-up only: rest on the dot before to take the last one back. Just sliding across it, on the way to a far dot, does nothing.
+  const onPrevious = (x, y) => path.length > 1 && Math.hypot(x - X(path.at(-2)), y - Y(path.at(-2))) < 28;
+  function lingering(x, y) {
+    if (!onPrevious(x, y)) { clearTimeout(press.rest); press.rest = 0; return; }
+    if (press.rest && Math.hypot(x - press.ax, y - press.ay) < 9) return;
+    press.ax = x; press.ay = y; clearTimeout(press.rest);
+    press.rest = setTimeout(() => { if (!press) return; press.rest = 0; unjoin(); dots[path.at(-1)].ringAt = performance.now(); note('Took the last dot back'); refresh(); }, 220);
+  }
+  function end(x, y) {
+    if (!press) return;
+    if (x !== undefined) draw(x, y);
+    const p = press; clearTimeout(p.rest); if (screen === 'draw') taught = true; press = null; finger = null;
+    if (!p.moved) { tapping = true; refresh(); return nudge(); }
+    if (setting() && onPrevious(p.px, p.py)) unjoin();
+    if (screen === 'draw') { refresh(); return judge(); }
+    if (p.mode === 'go') return refresh();
+    submit();
+  }
+  function drop() { if (!press) return; clearTimeout(press.rest); press = null; finger = null; if (screen !== 'draw') wipe(); refresh(); }
+  const nudge = () => { if (screen === 'draw') judge(); else note(path.length < 9 ? 'Tap the next dot' : 'All nine are in'); told(); };
+
+  /* ---- judging ---- */
+  function submit() {
+    if (!path.length || state) return;
+    if (path.length < MIN) { note('Connect at least 4 dots'); state = 'bad'; hf.announce('Connect at least 4 dots'); clearTimer = setTimeout(() => { wipe(); refresh(); }, 380); return refresh(); }
+    if (screen === 'again') {
+      if (path.join() === first.join()) { secret = first; isDemoSecret = false; return success('New pattern saved'); }
+      fail('That was different. Try again'); return;
+    }
+    if (path.join() === secret.join()) return success();
+    const g = guard.lock; g.fails++;
+    if (g.fails >= TRIES) return lockOut(g, 'use your PIN');
+    const left = TRIES - g.fails;
+    fail(left <= 3 ? `Wrong pattern. ${left} ${left === 1 ? 'try' : 'tries'} left` : 'Wrong pattern');
+  }
+  function shake(el) { el.classList.remove('is-shake'); void el.offsetWidth; el.classList.add('is-shake'); }
+  function fail(text) {
+    state = 'bad'; refresh(); note(text, 'bad'); hf.announce(text); shake(grid);
+    clearTimer = setTimeout(() => { wipe(); refresh(); }, 1200); // a new press does not wait for this
+  }
+  function success(text) {
+    const at = path.at(-1); state = 'good'; tapping = false; guard.lock.fails = 0; refresh();
+    dots.forEach((d, n) => { d.ringAt = performance.now() + Math.hypot(X(n) - X(at), Y(n) - Y(at)) * .45; });
+    wake();
+    clearTimer = setTimeout(() => {
+      if (why === 'change' && screen === 'lock') { hf.announce('Correct. Draw a new pattern'); return go('draw'); }
+      go('open', at); note(text || '', 'good'); hf.announce(`${text ? text + '. ' : ''}Unlocked, nine photos`);
+    }, hf.reducedMotion ? 60 : 190);
+  }
+  let ticker;
+  function lockOut(g, other) {
+    wipe(); g.fails = 0; g.until = Date.now() + WAIT * 1000; pin = '';
+    hf.announce(`Too many tries. Wait ${WAIT} seconds, or ${other}`);
+    refresh(); tick();
+  }
+  function tick() { // the countdown belongs to the screen that is showing
+    clearTimeout(ticker);
+    const g = guard[screen]; if (!g?.until) return;
+    const left = Math.ceil((g.until - Date.now()) / 1000);
+    if (left > 0) { note(`Too many tries. Wait ${left} s, or use your ${screen === 'pin' ? 'pattern' : 'PIN'}`, 'bad'); ticker = setTimeout(tick, 200); }
+    else { g.until = 0; note('You can try again'); hf.announce('You can try again'); refresh(); }
+  }
+  const LETTERS = { L: ['03678', '0367'], Z: ['0124678', '01246', '02468'], S: ['2103456', '2105876', '210345876'], C: ['2103678', '210345678'], N: ['6304852', '630485'], U: ['0367852', '036785'], O: ['01258763', '0125876'], M: ['6304258'], V: ['0375', '03752'], T: ['01247'] };
+  function judge() {
+    const n = path.length;
+    if (!n) return note('Start on any dot');
+    if (n < MIN) return note(`Connect at least 4 dots. ${n} so far`);
+    const key = path.join(''), back = [...key].reverse().join('');
+    const letter = Object.keys(LETTERS).find((k) => LETTERS[k].some((s) => s === key || s === back));
+    const steps = path.slice(1).map((b, i) => [Math.abs(b % 3 - path[i] % 3), Math.abs(Math.floor(b / 3) - Math.floor(path[i] / 3))]);
+    note(letter ? `Looks like the letter ${letter}. Those get guessed early`
+      : steps.every(([a, b]) => a + b === 1) ? 'Only next-door dots. Easy to follow over a shoulder'
+      : path[0] === 0 ? 'Starts in the top-left corner, like most patterns'
+      : `${n} dots, no common shape`);
+  }
+
+  /* ---- hint: a grey hand draws it once ---- */
+  function startHint() {
+    if (shut()) return;
+    wipe(); press = null;
+    if (hf.reducedMotion) { path = secret.slice(); state = 'demo'; refresh(); clearTimer = setTimeout(() => { wipe(); refresh(); }, 2200); }
+    else { state = 'demo'; demo = { from: performance.now() + 120, seq: secret }; path = [secret[0]]; refresh(); }
+    note('Now you'); hf.announce(`The pattern is ${secret.map((n) => NAMES[n]).join(', ')}`);
+  }
+  function playHint(now) {
+    const t = Math.max(0, (now - demo.from) / 210), i = Math.floor(t), f = t - i, s = demo.seq;
+    while (path.length <= Math.min(i, s.length - 1)) { path.push(s[path.length]); plucks[path.length - 1] = { at: now, by: 7 }; dots[path.at(-1)].ringAt = now; paintGrid(); }
+    finger = i < s.length - 1 ? { x: X(s[i]) + (X(s[i + 1]) - X(s[i])) * f, y: Y(s[i]) + (Y(s[i + 1]) - Y(s[i])) * f } : null;
+    if (t > s.length + 2.500) { demo = null; finger = null; wipe(); refresh(); }
+  }
+
+  /* ---- PIN ---- */
+  let pin = '';
+  pad.innerHTML = '<div class="pug-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button type="button" data-d="${d}">${d}</button>`).join('') +
+    '<span></span><button type="button" data-d="0">0</button><button type="button" data-d="x" aria-label="Delete"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="m12 9.500 5 5m0-5-5 5"/></svg></button>';
+  function digit(d) {
+    if (shut() || pin.length === 4) return;
+    pad.classList.remove('is-bad');
+    pin = d === 'x' ? pin.slice(0, -1) : pin + d;
+    if (pin.length < 4) note('');
+    refresh(); hf.announce(`${pin.length} of 4`);
+    if (pin.length < 4) return;
+    setTimeout(() => {
+      if (screen !== 'pin') return;
+      if (pin === '2580') { pin = ''; guard.pin.fails = guard.lock.fails = 0; guard.lock.until = 0; if (why === 'change') { hf.announce('Correct. Draw a new pattern'); return go('draw'); } go('open', 4); hf.announce('Unlocked, nine photos'); return; }
+      const g = guard.pin; g.fails++; pin = '';
+      if (g.fails >= TRIES) return lockOut(g, 'use your pattern');
+      refresh(); pad.classList.add('is-bad'); shake(pad); note('Wrong PIN', 'bad'); hf.announce('Wrong PIN');
+      setTimeout(() => pad.classList.remove('is-bad'), 500);
+    }, 130);
+  }
+  pad.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) digit(b.dataset.d); });
+
+  /* ---- screens ---- */
+  function note(text, tone) { say.textContent = text; say.className = 'pug-say' + (tone ? ' is-' + tone : ''); }
+  const WORDS = {
+    lock: () => why === 'open' ? ['Attic', 'Draw your pattern'] : ['Change pattern', 'First, draw the one you have now'],
+    pin: () => [why === 'open' ? 'Attic' : 'Change pattern', 'Enter your PIN'],
+    draw: () => ['New pattern', 'Step 1 of 2. Draw a new pattern'],
+    again: () => ['New pattern', 'Step 2 of 2. Draw it again'],
+    open: () => ['Attic', '9 of 214 family photos'],
+  };
+  const ACTS = {
+    hint: () => [isDemoSecret ? 'Hint: an L for Attic' : 'Hint: the one you just set', startHint],
+    pinHint: () => ['Hint: straight down the middle', () => note('Two, five, eight, zero')],
+    usePin: () => ['Use PIN instead', () => go('pin')],
+    usePattern: () => ['Use pattern instead', () => go('lock')],
+    change: () => ['Change pattern', () => { why = 'change'; go(screen === 'open' ? 'draw' : 'lock'); }],
+    clear: () => ['Clear', () => { if (screen === 'draw' && path.length) { const was = path.slice(); wipe(); past.push(was); } else wipe(); note(''); refresh(); hf.announce('Cleared'); }],
+    done: () => ['Done', submit, 'main'],
+    undo: () => ['Undo', () => { if (!past.length) return; clearTimeout(clearTimer); path = past.pop(); plucks = []; state = ''; refresh(); judge(); told('Undone. '); }, past.length ? '' : 'off'],
+    next: () => ['Next', () => {
+      if (path.length < MIN) { note(`Connect at least 4 dots. ${path.length} so far`); return hf.announce(`Connect at least 4 dots. ${path.length} so far`); }
+      first = path.slice(); go('again'); hf.announce('Now draw it again');
+    }, path.length < MIN ? 'main off' : 'main'],
+    over: () => ['Start over', () => { first = null; go('draw'); hf.announce('Draw a new pattern'); }],
+    lockIt: () => ['Lock', () => { why = 'open'; go('lock'); hf.announce('Locked'); }, 'main'],
+  };
+  function row(el, list) {
+    const sign = list.join(), had = el.contains(document.activeElement);
+    if (el._s !== sign) {
+      el._s = sign; el.textContent = '';
+      list.forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => ACTS[k]()[1]()); el.append(b); });
+      if (had) focusTitle();
+    }
+    [...el.children].forEach((b) => { const [text, , how = ''] = ACTS[b.dataset.k](); if (b.textContent !== text) b.textContent = text; b.className = 'pug-btn' + (how.includes('main') ? ' is-main' : ''); b.setAttribute('aria-disabled', how.includes('off')); });
+  }
+  const focusTitle = () => { if (!hf.preview) $('title').focus({ preventScroll: true }); };
+  function refresh() {
+    const [h, p] = WORDS[screen]();
+    if ($('title').textContent !== h) $('title').textContent = h;
+    if ($('sub').textContent !== p) $('sub').textContent = p;
+    grid.hidden = screen === 'pin'; pad.hidden = screen !== 'pin'; grid.inert = screen === 'open';
+    grid.style.visibility = screen === 'open' ? 'hidden' : '';
+    $('eye').hidden = !['lock', 'draw', 'again'].includes(screen);
+    $('x').hidden = !(setting() || why === 'change');
+    row($('acts'), { lock: tapping && !state ? ['clear', 'done'] : ['hint'], pin: ['pinHint'], draw: ['undo', 'clear', 'next'], again: tapping && !state ? ['over', 'done'] : ['over'], open: ['lockIt'] }[screen]);
+    row($('foot'), { lock: why === 'open' ? ['usePin', 'change'] : ['usePin'], pin: ['usePattern'], draw: [], again: [], open: ['change'] }[screen]);
+    pad.querySelectorAll('i').forEach((i, n) => i.classList.toggle('is-on', n < pin.length));
+    pad.classList.toggle('is-off', screen === 'pin' && shut());
+    paintGrid();
+  }
+  function go(to, from = 4) {
+    const lost = document.activeElement !== document.body && !$('eye').contains(document.activeElement);
+    const was = screen;
+    press = null; finger = null; demo = null; wipe(); past = []; pin = ''; screen = to; note('');
+    if (to === 'open') why = 'open';
+    tiles.forEach((t, n) => t.style.setProperty('--wait', Math.round(Math.hypot(X(n) - X(from), Y(n) - Y(from)) * .5) + 'ms'));
+    big = -1; tiles.forEach((t) => t.classList.remove('is-big'));
+    photos.classList.toggle('is-open', to === 'open'); photos.inert = to !== 'open';
+    if (to === 'draw') note('Start on any dot');
+    refresh(); tick();
+    if (lost && was !== to) focusTitle();
+  }
+  $('x').addEventListener('click', () => { const back = first || screen === 'draw'; first = null; why = 'open'; go('lock'); hf.announce(back ? 'Cancelled. The old pattern stays' : 'Cancelled'); });
+  $('eye').addEventListener('click', () => {
+    hidden = !hidden; $('eye').setAttribute('aria-pressed', hidden); refresh();
+    note(hidden ? 'The line is hidden while you draw' : 'The line shows while you draw'); hf.announce(say.textContent);
+  });
+
+  /* ---- photos ---- */
+  const mix = (c, p = 100, w = 'var(--surface)') => `color-mix(in srgb, var(--${c}) ${p}%, ${w})`;
+  const bgd = (f) => `<path d="M0 0h100v100H0z" fill="${f}"/>`, P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const person = (x, y, c, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${C(0, 0, 6, mix('text', 55))}${P('M-8 26c0-12 3-18 8-18s8 6 8 18z', c)}</g>`;
+  const SHOTS = [
+    ['Rosa and the red kite, 2001', bgd(mix('c1', 30)) + P('M0 74q30-14 100-4v30H0z', mix('c3', 80)) + P('M70 12 84 26 70 44 58 26z', mix('c2')) + `<path d="M70 44q-4 14-34 20" fill="none" stroke="${mix('text', 60)}" stroke-width="1.200"/>` + person(32, 56, mix('c4'))],
+    ['Grandad at the lake, 1988', bgd(mix('c6', 26)) + P('M0 40 28 18l22 16 20-12 30 20v10H0z', mix('c5', 50)) + P('M0 50h100v50H0z', mix('c6', 70)) + P('M24 66h52l-9 12H33z', mix('c2', 80)) + person(50, 42, mix('text', 80), .9)],
+    ['Seven candles, 1996', bgd(mix('c5', 40)) + P('M14 60h72v28H14z', mix('c2', 45)) + P('M14 60h72v8q-6 8-12 0-6 8-12 0-6 8-12 0-6 8-12 0-6 8-12 0-6 8-12 0-6 8-12 0z', 'var(--surface)') + [20, 30, 40, 50, 60, 70, 80].map((x) => P(`M${x - 1.500} 44h3v16h-3z`, mix('c1')) + C(x, 39, 3, mix('c4'))).join('')],
+    ['Under the pear tree, 1992', bgd(mix('c4', 24)) + P('M0 78h100v22H0z', mix('c3', 60)) + P('M46 46h8v36h-8z', mix('text', 50)) + C(36, 34, 20, mix('c3')) + C(62, 32, 22, mix('c3', 88)) + C(50, 20, 17, mix('c3', 92)) + C(34, 40, 3, mix('c4')) + C(66, 38, 3, mix('c4')) + person(76, 60, mix('c2'), .9)],
+    ['The blue door, 1979', bgd(mix('c2', 30)) + P('M28 24q22-20 44 0v76H28z', mix('c1')) + P('M35 36h12v20H35zM53 36h12v20H53zM35 64h12v24H35zM53 64h12v24H53z', mix('c1', 66)) + C(66, 60, 2.500, mix('c4')) + P('M6 74h16l-3 26H9z', mix('c2')) + C(14, 66, 11, mix('c3'))],
+    ['Biscuit asleep, 2008', bgd(mix('c5', 26)) + P('M0 66h100v34H0z', mix('c5', 55)) + `<ellipse cx="50" cy="66" rx="34" ry="18" fill="${mix('c4')}"/>` + C(26, 60, 13, mix('c4', 84)) + P('M16 52l2-12 9 8zM36 50l1-12-10 9z', mix('c4', 84)) + `<path d="M20 61q3 3 6 0m4 0q3 3 6 0M82 70q12-10 4-22" fill="none" stroke="${mix('text', 70)}" stroke-width="2" stroke-linecap="round"/>`],
+    ['First snow, 1985', bgd(mix('c1', 48)) + P('M0 70q50-16 100 0v30H0z', mix('c1', 14)) + C(54, 70, 14, mix('surface-2', 60)) + C(54, 48, 9, mix('surface-2', 60)) + P('M62 48l12 2-12 3z', mix('c2')) + P('M45 40h18v-3h-4v-8h-10v8h-4z', mix('text', 80)) + [[12, 14], [30, 30], [78, 18], [90, 44], [16, 50], [56, 14]].map(([x, y]) => C(x, y, 2, 'var(--surface)')).join('')],
+    ['Whitby, a windy day, 1999', bgd(mix('c6', 18)) + P('M0 44h100v24H0z', mix('c6', 80)) + P('M0 66q50-8 100 0v34H0z', mix('c4', 44)) + P('M20 60a28 28 0 0 1 56 0z', mix('c2')) + P('M38 60a10 28 0 0 1 20 0z', 'var(--surface)') + P('M47 58h2v32h-2z', mix('text', 60)) + person(78, 66, mix('c1'), .8)],
+    ['The band, 1974', bgd(mix('c4', 44)) + P('M0 80h100v20H0z', mix('c2', 60)) + person(22, 46, mix('c1'), 1.300) + person(50, 40, mix('c5'), 1.400) + person(78, 46, mix('c3'), 1.300) + P('M36 66l26-10 2 4-26 10z', mix('text', 66)) + C(38, 68, 7, mix('c2'))],
+  ];
+  let big = -1;
+  const tiles = SHOTS.map(([name, art], n) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pug-tile'; b.setAttribute('aria-label', name);
+    b.style.setProperty('--c', n % 3); b.style.setProperty('--r', Math.floor(n / 3));
+    b.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art}</svg>`;
+    b.addEventListener('click', () => show(big === n ? -1 : n));
+    photos.append(b); return b;
+  });
+  function show(n) {
+    const was = big; big = n;
+    tiles.forEach((t, i) => { t.classList.toggle('is-big', i === n); t.setAttribute('aria-expanded', i === n); t.tabIndex = n >= 0 && i !== n ? -1 : 0; });
+    note(n >= 0 ? SHOTS[n][0] : '');
+    if (n < 0 && was >= 0 && document.activeElement !== document.body) tiles[was].focus();
+  }
+
+  /* ---- fingers and mouse ---- */
+  const local = (e) => { const r = grid.getBoundingClientRect(), k = SPAN / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  let id = null;
+  grid.addEventListener('mousedown', (e) => e.preventDefault()); // drawing should not move keyboard focus
+  grid.addEventListener('pointerdown', (e) => {
+    if (e.button || id !== null) return;
+    if (!begin(...local(e), e.pointerType !== 'mouse')) return;
+    id = e.pointerId; try { grid.setPointerCapture(id); } catch {}
+  });
+  grid.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== id) return;
+    const all = e.getCoalescedEvents?.() || [];
+    (all.length ? all : [e]).forEach((c) => draw(...local(c)));
+  });
+  grid.addEventListener('pointerup', (e) => { if (e.pointerId === id) { id = null; end(...local(e)); } });
+  grid.addEventListener('pointercancel', (e) => { if (e.pointerId === id) { id = null; drop(); } });
+  grid.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- keyboard and assistive tech ---- */
+  function add(n) {
+    if (shut() || state === 'good' || press) return;
+    if (state || demo) { demo = null; finger = null; wipe(); }
+    note('');
+    if (path.includes(n)) { note('Each dot can be used once'); return hf.announce('Already used'); }
+    const mid = join(n);
+    tapping = true; refresh();
+    if (screen === 'draw') judge(); else note('');
+    told(typeof mid === 'number' && !hidden ? `${NAMES[mid]} joined on the way. ` : '');
+  }
+  grid.addEventListener('click', (e) => { const b = e.target.closest('.pug-dot'); if (b && !e.detail) add(+b.dataset.n); });
+  function rove(n) { dots.forEach((d, i) => { d.btn.tabIndex = i === n ? 0 : -1; }); dots[n].btn.focus({ preventScroll: true }); }
+  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && screen === 'draw') { e.preventDefault(); return ACTS.undo()[1](); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const at = document.activeElement, onDot = at?.classList.contains('pug-dot'), loose = onDot || at === document.body || at === $('title'), k = e.key;
+    if (screen === 'open') {
+      if (k === 'Escape' && big >= 0) show(-1);
+      const n = tiles.indexOf(at), a = ARROWS[k];
+      if (n >= 0 && a && big < 0) { e.preventDefault(); const c = n % 3 + a[0], r = Math.floor(n / 3) + a[1]; if (c >= 0 && c < 3 && r >= 0 && r < 3) tiles[r * 3 + c].focus(); }
+      return;
+    }
+    if (screen === 'pin') {
+      if (/^\d$/.test(k)) digit(k); else if (k === 'Backspace') digit('x'); else if (k === 'Escape') go('lock');
+      const n = [...pad.querySelectorAll('button')].indexOf(at), a = ARROWS[k];
+      if (a) { e.preventDefault(); const list = pad.querySelectorAll('button'); if (n < 0) list[0].focus(); else { const cell = n < 9 ? n : n + 1, to = cell + a[0] + a[1] * 3; if (!(a[0] && Math.floor(to / 3) !== Math.floor(cell / 3))) list[to > 9 ? to - 1 : to === 9 ? 9 : to]?.focus(); } }
+      return;
+    }
+    if (/^[1-9]$/.test(k)) { if (!e.repeat) add(k - 1); return; }
+    if (ARROWS[k]) {
+      e.preventDefault();
+      const n = onDot ? +at.dataset.n : -1; if (n < 0) return rove(dots.findIndex((d) => !d.btn.tabIndex));
+      const c = n % 3 + ARROWS[k][0], r = Math.floor(n / 3) + ARROWS[k][1];
+      if (c >= 0 && c < 3 && r >= 0 && r < 3) rove(r * 3 + c);
+    } else if (k === 'Enter' && loose) {
+      e.preventDefault(); if (e.repeat) return;
+      if (!path.length) { if (onDot) add(+at.dataset.n); } else if (screen === 'draw') ACTS.next()[1](); else submit();
+    } else if (k === 'Backspace') {
+      e.preventDefault(); if (state || !path.length) return; unjoin(); tapping = path.length > 0; refresh(); if (screen === 'draw') judge(); told('Removed. ');
+    } else if (k === 'Escape') {
+      if (press) { id = null; drop(); } else if (path.length) ACTS.clear()[1](); else if (!$('x').hidden) $('x').click();
+    } else if (k === ' ' && at === document.body) e.preventDefault();
+  });
+
+  refresh();
+
+  /* ---- gallery card: set a pattern with the reachable dots glowing, then unlock with the L ---- */
+  if (hf.preview) {
+    const dot = document.createElement('div'); dot.className = 'pug-touch'; root.append(dot);
+    const put = (x, y) => { const g = grid.getBoundingClientRect(), k = g.width / SPAN; dot.style.transform = `translate(${g.left + x * k}px, ${g.top + y * k}px)`; dot.style.opacity = 1; };
+    let run = 0;
+    const wait = (ms, me) => new Promise((ok, no) => setTimeout(() => me === run ? ok() : no(), ms));
+    async function trace(seq, me, stop = 1, skip = 0) {
+      let x = X(seq[0]), y = Y(seq[0]); put(x, y); if (!skip) await wait(350, me); begin(x, y);
+      for (let i = 1; i < seq.length; i++) {
+        const last = i === seq.length - 1 ? stop : 1, tx = x + (X(seq[i]) - x) * last, ty = y + (Y(seq[i]) - y) * last, steps = Math.max(8, Math.round(Math.hypot(tx - x, ty - y) / 5));
+        for (let s = 1; s <= steps; s++) { const px = x + (tx - x) * s / steps, py = y + (ty - y) * s / steps; put(px, py); draw(px, py); if (i > skip) await wait(16, me); }
+        x = tx; y = ty; if (i > skip) await wait(110, me);
+      }
+      return () => { end(); dot.style.opacity = 0; };
+    }
+    async function play(me) {
+      try {
+        while (true) {
+          go('draw'); let up = await trace([0, 5, 6, 4], me, .62, 3);
+          if (hf.reducedMotion) return;
+          await wait(2200, me); draw(X(4), Y(4)); put(X(4), Y(4)); await wait(500, me); draw(X(7), Y(7)); put(X(7), Y(7)); await wait(500, me); up(); await wait(1800, me);
+          go('lock'); await wait(700, me); up = await trace([0, 3, 6, 7, 8], me); up(); await wait(3200, me);
+          go('lock'); await wait(900, me);
+        }
+      } catch { /* paused */ }
+    }
+    hf.on('pause', () => { run++; });
+    hf.on('resume', () => { why = 'open'; play(run); });
+    if (!hf.paused) play(run);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

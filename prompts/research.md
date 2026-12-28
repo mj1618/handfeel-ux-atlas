@@ -12,7 +12,8 @@ Read first: `{{REPO}}/docs/component-spec.md`, sections 1 to 3. Allowed keys are
 
 **What to look for**
 
-- Interactions with a clear idea in them, where the behaviour is what makes the pattern good. Skip plain buttons, cards and page layouts.
+- Everyday parts first, unless your territory is a specialist one: page layouts, navigation, menus, core controls, forms, tables, settings and calm business-app patterns. At least half of the library has to be these. Look for the products that do the ordinary thing unusually well, and say what exactly they get right.
+- Interactions with a clear idea in them, where the behaviour is what makes the pattern good.
 - Range: well-known patterns that people will search for, and lesser-known ones from specialist products, older devices, games and other countries.
 - Things that can be shown honestly in a browser, with the hardware mapped as in section 4.7.
 
@@ -33,12 +34,13 @@ Read first: `{{REPO}}/docs/component-spec.md`, sections 1 to 3. Allowed keys are
 Every candidate follows section 3 with `"origin": "sourced"`, `"created": "{{DATE}}"` and `"accessed": "{{DATE}}"`. In particular:
 
 - `id` describes the thing, not the brand.
+- `level` is element, component, pattern or layout.
 - `summary` is at most 140 characters and says what the user can do.
 - `aka` has 4 to 8 names that people would really search for.
 - `tasks` has 2 to 4 concrete things to accomplish, at least one of which is a mistake to recover from or an edge case.
 - `differsFromSource` says what a web demo has to simplify or change.
 - Leave out `a11y`: it describes the finished demo, and the builder writes it.
-- `buildNotes` is an extra field for the builder: the scenario with fictional names and data, the exact behaviour (thresholds, timing, limits), the edge cases, and what the card preview should show. Do not suggest copying a brand's look, logo or text.
+- `buildNotes` is an extra field for the builder: the scenario with fictional names and data, the exact behaviour (thresholds, timing, limits), the edge cases, and what the card preview should show. For everyday pieces add the states: none, one, many, long names, loading, error. For layouts add what changes at narrow, medium and wide. Do not suggest copying a brand's look, logo or text.
 
 **Rules**
 

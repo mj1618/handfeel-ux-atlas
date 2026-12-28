@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palm-Up Hand Menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .phm {
+    --wall: color-mix(in srgb, var(--bg) 93%, var(--text)); --steel: color-mix(in srgb, var(--bg) 66%, var(--text)); --dark: color-mix(in srgb, var(--bg) 48%, var(--text));
+    --paint: color-mix(in srgb, var(--info) 46%, var(--bg)); --glove: color-mix(in srgb, var(--c4) 62%, var(--surface)); --line: color-mix(in srgb, var(--text) 84%, var(--bg));
+    --panel: color-mix(in srgb, var(--surface) 93%, transparent);
+    position: relative; width: 100%; height: 100%; min-height: 760px; overflow: hidden; background: var(--wall); color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .phm.is-aim, .phm.is-aim * { cursor: none !important; }
+  .phm-stage { position: absolute; left: 50%; top: 50%; width: 1200px; height: 760px; margin: -380px 0 0 -600px; }
+  .phm-stage > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .phm button { border: 0; padding: 0; background: none; cursor: pointer; font-weight: 600; }
+  .phm :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- glasses display: thin lines, square corners ---- */
+  .phm-hud { position: absolute; background: var(--panel); border: 1px solid color-mix(in srgb, var(--accent-2) 55%, transparent); border-radius: calc(var(--radius) * .5); padding: 10px 14px; font-size: 15px; line-height: 21px; }
+  .phm-hud b { display: block; font-size: 17px; line-height: 23px; font-weight: 600; }
+  .phm-hud span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .phm-tag { left: 574px; top: 254px; }
+  .phm-tag strong { font: 600 26px/30px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .phm-tag em { font-style: normal; color: var(--bad); }
+  .phm-side { left: 972px; width: 204px; }
+  .phm-log { top: 24px; min-height: 126px; }
+  .phm-log ol { list-style: none; margin: 4px 0 0; padding: 0; }
+  .phm-log li { display: grid; grid-template-columns: 48px 1fr; line-height: 22px; }
+  .phm-tray { top: 538px; height: 124px; }
+  .phm-thumbs { position: relative; height: 72px; margin-top: 6px; }
+  .phm-thumbs svg { position: absolute; left: 0; top: 0; width: 108px; height: 72px; border-radius: 4px; background: var(--wall); outline: 2px solid var(--surface); box-shadow: 0 3px 8px rgb(0 0 0 / .3); transition: transform 300ms var(--ease-out); }
+  .phm .phm-undo { position: absolute; left: 972px; top: 672px; width: 204px; height: 60px; border-radius: calc(var(--radius) * .5); background: var(--surface); border: 1px solid var(--border); font-size: 16px; text-align: center; }
+  .phm-undo[hidden] { display: none; }
+
+  .phm-heat { opacity: 0; transition: opacity 260ms; }
+  .phm-heat circle { transform-box: fill-box; transform-origin: center; transform: scale(.2); transition: transform 520ms var(--ease-out); }
+  .is-leak .phm-heat { opacity: 1; }
+  .is-leak .phm-heat circle { transform: scale(1); }
+  .phm-drip { animation: phm-drip 1.5s infinite cubic-bezier(.5, 0, .9, .6); }
+  .phm-drip:nth-of-type(2) { animation-delay: -.8s; }
+  @keyframes phm-drip { from { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } to { transform: translateY(112px); opacity: 0; } }
+  .phm-needle { animation: phm-needle 2.3s infinite ease-in-out alternate; transform-origin: 760px 146px; }
+  @keyframes phm-needle { 0% { rotate: -2deg; } 40% { rotate: 3deg; } 70% { rotate: 0deg; } 100% { rotate: 5deg; } }
+
+  /* ---- the hand ---- */
+  .phm-hand { width: 1200px; height: 760px; pointer-events: none; }
+  .phm .phm-hand:focus, .phm .phm-hand:focus-visible { outline: 0; }
+  .phm-hand:focus-visible .phm-ring { opacity: 1 !important; }
+  .phm-hand:focus-visible .phm-track { stroke: var(--accent); stroke-dasharray: none; }
+  .phm-hand path { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .phm-grab, .phm-twist { pointer-events: visiblePainted; cursor: grab; }
+  .phm-twist { cursor: ew-resize; }
+  .phm-ring circle { fill: none; stroke-width: 5; }
+  .phm-track { stroke: color-mix(in srgb, var(--text) 28%, transparent); }
+  .phm-fill { stroke: var(--accent-2); }
+  .phm-gate { stroke: var(--accent); stroke-width: 8 !important; }
+  .phm-eye { color: var(--text-muted); transition: color 120ms; }
+  .phm-eye.is-lit { color: var(--accent); }
+  .phm-eye.is-asked { animation: phm-ask 900ms infinite ease-in-out alternate; }
+  @keyframes phm-ask { from { opacity: .35; } to { opacity: 1; } }
+  .phm-eye circle.bg { fill: var(--surface); stroke: currentColor; stroke-width: 2; }
+
+  /* ---- the menu ---- */
+  .phm-menu { position: absolute; left: 0; top: 0; width: 192px; perspective: 700px; z-index: 3; visibility: hidden; transition: visibility 0s 150ms; }
+  .phm-menu.is-on { visibility: visible; transition: none; }
+  .phm-card {
+    position: relative; padding: 6px; border-radius: calc(var(--radius) * .9); background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--accent-2) 60%, var(--border)); transform-origin: 0 45%;
+    opacity: 0; transform: translateX(-34px) scale(.5) rotateY(30deg);
+    transition: transform 150ms ease-in, opacity 130ms, border-color 120ms, box-shadow 160ms;
+    box-shadow: 0 8px 20px rgb(0 0 0 / .2);
+  }
+  .phm-menu.is-flipped .phm-card { transform-origin: 100% 45%; }
+  .phm-menu.is-on .phm-card { opacity: 1; transform: rotateY(-9deg); transition: transform 260ms cubic-bezier(.2, 1.25, .4, 1), opacity 120ms, border-color 120ms, box-shadow 160ms; }
+  .phm-menu.is-on.is-flipped .phm-card { transform: rotateY(9deg); }
+  .phm-menu.is-on.is-held .phm-card { transform: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 34%, transparent), 0 12px 30px rgb(0 0 0 / .3); }
+  .phm-menu.is-on.is-free .phm-card { transform: none; box-shadow: 0 22px 34px rgb(0 0 0 / .3); }
+  .phm-menu.is-pop .phm-card { animation: phm-pop 380ms var(--ease-out); }
+  @keyframes phm-pop { 0% { scale: 1; } 25% { scale: 1.09 .95; } 60% { scale: .98 1.02; } 100% { scale: 1; } }
+  .phm-menu::after { content: ""; position: absolute; left: 36px; right: 36px; bottom: -34px; height: 12px; border-radius: 50%; background: #000; opacity: 0; filter: blur(5px); transition: opacity 240ms; }
+  .phm-menu.is-free::after { opacity: .34; }
+
+  .phm .phm-btn {
+    position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 60px; padding: 0 14px; margin-bottom: 4px; border-radius: calc(var(--radius) * .6);
+    background: var(--surface-2); font-size: 17px; text-align: left; box-shadow: 0 5px 0 color-mix(in srgb, var(--surface-2) 70%, #000); transform: translateY(-2px);
+    transition: transform 160ms cubic-bezier(.3, 1.8, .5, 1), box-shadow 160ms;
+  }
+  /* The edge nearest the fingertip lights up before contact, since a floating button cannot be felt. */
+  .phm-btn::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2.5px; pointer-events: none; opacity: var(--near, 0);
+    background: radial-gradient(circle 74px at var(--fx, 50%) var(--fy, 50%), var(--accent), transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .phm .phm-btn.is-down { transform: translateY(3px) scale(.985); box-shadow: 0 0 0 color-mix(in srgb, var(--surface-2) 70%, #000); transition-duration: 50ms; }
+  .phm .phm-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 70%, #000); }
+  .phm-btn small { margin-left: auto; font-size: 14px; font-weight: 600; }
+  .phm-foot { display: flex; margin: 2px -6px -6px; }
+  .phm .phm-bar { flex: 1; height: 60px; display: grid; place-items: center; cursor: grab; touch-action: none; border-radius: var(--radius); font-size: 14px; line-height: 18px; font-weight: 500; color: var(--text-muted); }
+  .phm-bar i { display: block; width: 72px; height: 7px; border-radius: 4px; background: var(--text-muted); transition: background 120ms, width 180ms var(--ease-out); }
+  .phm-bar.is-near i, .phm-bar.is-down i { background: var(--accent); width: 92px; }
+  .phm-bar span { max-height: 0; opacity: 0; transition: opacity 400ms, max-height 300ms; }
+  .is-tired .phm-bar span { max-height: 20px; opacity: 1; }
+  .is-tired .phm-bar { align-content: center; gap: 7px; }
+  .phm .phm-close { width: 0; height: 60px; overflow: hidden; display: grid; place-items: center; opacity: 0; visibility: hidden; border-radius: var(--radius); transition: width 220ms var(--ease-out), opacity 160ms; }
+  .is-free .phm-close { width: 64px !important; opacity: 1; visibility: visible; }
+
+  .phm-over { width: 1200px; height: 760px; pointer-events: none; z-index: 5; }
+  .phm-ghost { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 8 7; opacity: 0; transition: opacity 160ms; }
+  .phm-flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
+  .phm-frame { position: absolute; left: 590px; top: 70px; width: 372px; height: 520px; opacity: 0; pointer-events: none; z-index: 4;
+    background: linear-gradient(var(--accent) 0 0) 0 0/40px 4px, linear-gradient(var(--accent) 0 0) 0 0/4px 40px, linear-gradient(var(--accent) 0 0) 100% 0/40px 4px, linear-gradient(var(--accent) 0 0) 100% 0/4px 40px, linear-gradient(var(--accent) 0 0) 0 100%/40px 4px, linear-gradient(var(--accent) 0 0) 0 100%/4px 40px, linear-gradient(var(--accent) 0 0) 100% 100%/40px 4px, linear-gradient(var(--accent) 0 0) 100% 100%/4px 40px; background-repeat: no-repeat; }
+  @media (prefers-reduced-motion: reduce) {
+    .phm *, .phm *::before, .phm *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+    .phm-card { transition: opacity 140ms !important; }
+  }
+</style>
+
+<main class="phm" id="phm">
+  <div class="phm-stage" id="phm-stage">
+    <svg id="phm-scene" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Pump P-07 with its motor, pipework and a pressure gauge"></svg>
+    <div class="phm-hud" style="left:24px;top:24px"><b>Marrow Creek</b><span>Pump hall 2, <span id="phm-clock"></span></span></div>
+    <div class="phm-hud phm-tag"><span>P-07 seal temp</span><br><strong>71 °C</strong> <em id="phm-over-limit" hidden>9 over limit</em></div>
+    <section class="phm-hud phm-side phm-log" aria-label="Shift log"><b>Shift log</b><ol id="phm-log"></ol></section>
+    <section class="phm-hud phm-side phm-tray" aria-label="Snapshots"><b id="phm-count"></b><div class="phm-thumbs" id="phm-thumbs"></div></section>
+
+    <svg class="phm-hand" id="phm-hand" viewBox="0 0 1200 760" role="slider" tabindex="0" aria-label="Left wrist" aria-valuemin="0" aria-valuemax="180"></svg>
+
+    <div class="phm-menu" id="phm-menu" role="group" aria-label="Hand menu" inert>
+      <div class="phm-card">
+        <button type="button" class="phm-btn" id="phm-snap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5l2-3h6l2 3h5v13H3z"/><circle cx="13" cy="14" r="4"/></svg>Snapshot</button>
+        <button type="button" class="phm-btn" id="phm-leak" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3c4 5 7 8.5 7 12.5a7 7 0 0 1-14 0C6 11.5 9 8 13 3z"/><path d="M10 16a3 3 0 0 0 3 3" stroke-linecap="round"/></svg>Leak view</button>
+        <button type="button" class="phm-btn" id="phm-note"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h16v20H5zM9 9h8M9 13.5h8M9 18h4"/></svg>Log note</button>
+        <div class="phm-foot">
+          <button type="button" class="phm-bar" id="phm-bar" aria-label="Pin menu in the air"><i></i><span>Pull off to rest</span></button>
+          <button type="button" class="phm-close" id="phm-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="phm-undo" id="phm-undo" hidden></button>
+    <div class="phm-frame" id="phm-frame"></div>
+    <svg class="phm-over" viewBox="0 0 1200 760" aria-hidden="true">
+      <rect class="phm-ghost" id="phm-ghost" width="192" height="258" rx="10"/>
+      <path id="phm-tether" fill="none" stroke="var(--accent)" stroke-linecap="round"/>
+      <mask id="phm-edge" maskUnits="userSpaceOnUse" x="-40" y="-20" width="170" height="240"><path d="M0 14L26 74 74 160" fill="none" stroke="#fff" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 14L26 74 74 160" fill="none" stroke="#000" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/></mask>
+      <g id="phm-finger" opacity="0"><path d="M0 14L26 74 74 160" fill="none" stroke="var(--glove)" stroke-opacity=".34" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M-40-20H130V220H-40z" fill="var(--line)" mask="url(#phm-edge)"/><circle cy="8" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/></g>
+      <g id="phm-gaze" opacity="0"><circle r="13" fill="none" stroke="var(--surface)" stroke-width="6"/><circle r="13" fill="none" stroke="var(--text)" stroke-width="2.5"/><circle r="2.5" fill="var(--text)"/></g>
+    </svg>
+  </div>
+  <div class="phm-flash" id="phm-flash"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('phm-' + id);
+  const root = document.getElementById('phm'), stage = $('stage'), handEl = $('hand'), menu = $('menu'), bar = $('bar');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k;
+  const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  /* ---- the room the glasses look into ---- */
+  const pipe = (d, w, c = 'var(--steel)') => `<path d="${d}" stroke="var(--line)" stroke-width="${w + 5}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/><path d="${d}" stroke="var(--text)" stroke-opacity=".13" stroke-width="${w * .3}"/>`;
+  const box = (x, y, w, h, c, r = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="var(--line)" stroke-width="2.5"/>`;
+  $('scene').innerHTML = `<g>
+    <g stroke="color-mix(in srgb,var(--text) 9%,var(--wall))" stroke-width="2" fill="none"><path d="M0 90h1200M0 190h1200M0 290h1200M0 390h1200M0 490h1200M100 0v90M300 0v90M500 0v90M700 0v90M900 0v90M1100 0v90M200 90v100M400 90v100M600 90v100M800 90v100M1000 90v100M100 190v100M300 190v100M500 190v100M700 190v100M900 190v100M1100 190v100M200 290v100M400 290v100M600 290v100M1000 290v100M100 390v100M300 390v100M500 390v100M1100 390v100"/></g>
+    <path d="M0 590h1200v170H0z" fill="color-mix(in srgb,var(--bg) 84%,var(--text))"/><path d="M0 590h1200" stroke="var(--dark)" stroke-width="2.5"/>
+    <g fill="none">${pipe('M-20 150H380V-20', 26, 'color-mix(in srgb,var(--good) 40%,var(--bg))')}${pipe('M890 340V-20', 46, 'var(--paint)')}${pipe('M890 146H760', 14)}${pipe('M940 424H1220', 56, 'var(--paint)')}</g>
+    ${box(856, 300, 68, 16, 'var(--steel)')}${box(856, 318, 68, 16, 'var(--steel)')}${box(1010, 384, 14, 80, 'var(--steel)')}${box(1026, 384, 14, 80, 'var(--steel)')}
+    ${box(590, 540, 420, 50, 'var(--dark)')}${box(640, 496, 34, 46, 'var(--steel)')}${box(742, 496, 34, 46, 'var(--steel)')}${box(866, 500, 48, 42, 'var(--steel)')}
+    ${box(618, 354, 176, 144, 'color-mix(in srgb,var(--c3) 48%,var(--bg))', 16)}
+    <path d="M640 376h132M640 396h132M640 416h132M640 436h132M640 456h132M640 476h132" stroke="var(--line)" stroke-opacity=".55" stroke-width="3"/>
+    ${box(600, 368, 20, 116, 'var(--dark)', 8)}${box(794, 406, 44, 40, 'var(--steel)')}${box(808, 390, 16, 72, 'var(--steel)')}
+    <circle cx="890" cy="424" r="84" fill="var(--paint)" stroke="var(--line)" stroke-width="2.5"/><circle cx="890" cy="424" r="54" fill="none" stroke="var(--line)" stroke-opacity=".5" stroke-width="2.5"/><circle cx="890" cy="424" r="20" fill="var(--steel)" stroke="var(--line)" stroke-width="2.5"/>
+    ${[0, 60, 120, 180, 240, 300].map((a) => `<circle cx="${890 + 69 * Math.cos(a / 57.3)}" cy="${424 + 69 * Math.sin(a / 57.3)}" r="5" fill="var(--dark)"/>`).join('')}
+    <circle cx="760" cy="146" r="56" fill="var(--surface)" stroke="var(--line)" stroke-width="5"/>
+    <path d="M725 181a50 50 0 1 1 70 0" fill="none" stroke="var(--good)" stroke-width="6"/><path d="M805 124a50 50 0 0 1-10 57" fill="none" stroke="var(--bad)" stroke-width="6"/>
+    <g class="phm-needle"><path d="M752 160L786 118" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/></g><circle cx="760" cy="146" r="6" fill="var(--text)"/>
+    <text x="760" y="186" text-anchor="middle" font-size="15" font-weight="600" fill="var(--text)">4.2 bar</text>
+    <g class="phm-heat"><circle cx="816" cy="426" r="74" fill="var(--bad)" opacity=".24"/><circle cx="816" cy="426" r="50" fill="var(--bad)" opacity=".4"/><circle cx="816" cy="426" r="27" fill="var(--c4)" opacity=".95"/>
+      <path class="phm-drip" d="M812 462q-7 11 0 15 7-4 0-15" fill="var(--info)"/><path class="phm-drip" d="M822 462q-6 9 0 13 6-4 0-13" fill="var(--info)"/></g>
+  </g><path d="M690 330v26L808 388" fill="none" stroke="var(--accent-2)" stroke-width="2"/><circle cx="808" cy="388" r="5" fill="var(--accent-2)"/>`;
+
+  /* ---- a left hand with bones, seen from its owner's side. y runs along the fingers, +z out of the palm ---- */
+  const S = 1.3, GATE = 130, GATE_OFF = 110;
+  const FINGERS = [ // knuckle x, y, splay, three bones, width
+    [-36, 84, -.09, [44, 27, 20], 23], [-12, 90, -.02, [48, 31, 21], 24], [12, 87, .05, [44, 28, 20], 23], [34, 74, .15, [32, 21, 17], 19]];
+  const PALM = [[-19, 0], [21, 0], [36, 40], [35, 70], [13, 82], [-12, 85], [-35, 80], [-33, 36]];
+  const el = (tag, attrs, parent) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent?.append(n); return n; };
+  const ringG = el('g', { class: 'phm-ring' }, handEl);
+  const R = 126, GAP = 13; // the last 13% of the ring is closed by the eyes
+  el('circle', { class: 'phm-track', r: R, pathLength: 100, 'stroke-dasharray': `${100 - GAP} ${GAP}`, 'stroke-dashoffset': -GAP / 2 }, ringG);
+  const fillC = el('circle', { class: 'phm-fill', r: R, pathLength: 100 }, ringG), gateC = el('circle', { class: 'phm-gate', r: R, pathLength: 100 }, ringG);
+  const eyeG = el('g', { class: 'phm-eye', transform: `translate(${R} 0)` }, ringG);
+  eyeG.innerHTML = '<circle class="bg" r="19"/><path d="M-11 0Q0-12 11 0 0 12-11 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle r="3.6" fill="currentColor"/>';
+  const armG = el('g', {}, handEl);
+  const parts = {};
+  function part(name, cls, w, fill) {
+    const g = el('g', { class: cls }, armG);
+    parts[name] = { g, line: el('path', { stroke: 'var(--line)', 'stroke-width': w + 5 }, g), body: el('path', { stroke: fill, 'stroke-width': w }, g), z: 0, w };
+    return parts[name];
+  }
+  part('sleeve', 'phm-twist', 66 * S, 'color-mix(in srgb,var(--c2) 45%,var(--bg))'); part('cuff', 'phm-twist', 60 * S, 'var(--dark)');
+  part('palm', 'phm-grab', 24 * S, 'var(--glove)'); parts.palm.body.style.fill = 'var(--glove)'; parts.palm.line.style.fill = 'var(--line)';
+  FINGERS.forEach((f, i) => { part('f' + i, 'phm-grab', f[4] * S, 'var(--glove)'); parts['f' + i].line.setAttribute('stroke-linecap', 'round'); parts['f' + i].mark = el('path', { stroke: 'var(--line)', 'stroke-width': 2.5 }, parts['f' + i].g); });
+  part('thumb', 'phm-grab', 27 * S, 'var(--glove)');
+  const pad = el('path', { stroke: 'none' }, parts.palm.g); pad.style.fill = 'color-mix(in srgb,var(--dark) 60%,var(--glove))';
+  const crease = el('path', { stroke: 'var(--line)', 'stroke-width': 2.5 }, parts.palm.g), knuck = el('path', { stroke: 'color-mix(in srgb,var(--dark) 60%,var(--glove))', 'stroke-width': 12 * S }, parts.palm.g);
+  const home = el('circle', { r: 7, stroke: 'var(--surface)', 'stroke-width': 2 }, parts.cuff.g); home.style.fill = 'var(--accent-2)'; // the system's own wrist button: ours stay away from it
+
+  const hand = { x: 262, y: 470, vx: 0, vy: 0, tx: 262, ty: 470, up: 470, a: 20, va: 0, ta: 20, flex: .5 };
+  let sway = [0, 0], roll = 6, order = '';
+  function drawHand() {
+    const th = (180 - hand.a) / 57.2958, c = Math.cos(th), s = Math.sin(th);
+    const P = ([x, y, z = 0]) => { const zz = -x * s + z * c, k = S * (1 + zz / 800); return [(x * c + z * s) * k, -(y - 50) * k, zz]; };
+    const D = (pts) => 'M' + pts.map((p) => { const q = P(p); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L');
+    const facing = c, set = (p, dLine, dBody) => { p.line.setAttribute('d', dLine); p.body.setAttribute('d', dBody || dLine); };
+    const fat = Math.abs(c) + .74 * Math.abs(s);
+    for (const [n, w] of [['sleeve', 66], ['cuff', 58]]) { parts[n].line.setAttribute('stroke-width', w * S * fat + 5); parts[n].body.setAttribute('stroke-width', w * S * fat); for (const q of ['line', 'body']) parts[n][q].style.strokeLinecap = 'butt'; }
+    set(parts.sleeve, D([[0, -52], [0, -330]])); parts.sleeve.z = -99;
+    set(parts.cuff, D([[0, -6], [0, -56]])); parts.cuff.line.setAttribute('d', D([[0, -4], [0, -58]])); parts.cuff.z = -98;
+    const h = P([0, -31, 26]); home.setAttribute('cx', h[0]); home.setAttribute('cy', h[1]); home.setAttribute('opacity', clamp(facing * 3, 0, 1));
+    const palm = D(PALM) + 'Z'; set(parts.palm, palm); parts.palm.z = 0;
+    const show = clamp(facing * 2.2, 0, 1), hide = clamp(-facing * 2.2, 0, 1);
+    pad.setAttribute('d', D([[-24, 10, 12], [0, 4, 12], [22, 12, 12], [28, 44, 12], [-4, 50, 12], [-26, 40, 12]]) + 'Z'); pad.setAttribute('opacity', show * .55);
+    crease.setAttribute('d', D([[-34, 62, 12], [-14, 58, 12], [8, 60, 12], [32, 54, 12]]) + D([[-10, 80, 12], [-8, 76, 12], [16, 74, 12], [34, 68, 12]])); crease.setAttribute('opacity', show * .6);
+    knuck.setAttribute('d', FINGERS.map(([x, y]) => D([[x, y - 5, -13], [x, y + 1, -13]])).join('')); knuck.setAttribute('opacity', hide);
+    FINGERS.forEach(([x, y, splay, bones, w], i) => {
+      const p = parts['f' + i], pts = [[x, y - 8, 0], [x, y, 0]]; let phi = 0, at = [x, y, 0];
+      bones.forEach((len, j) => { phi += hand.flex * [.55, 1.05, .7][j] * (1 + i * .14); at = [at[0] + Math.sin(splay) * Math.cos(phi) * len, at[1] + Math.cos(splay) * Math.cos(phi) * len, at[2] + Math.sin(phi) * len]; pts.push(at); });
+      const q = pts[1], r = pts[2], start = [0, 1, 2].map((k) => q[k] + (r[k] - q[k]) * .5);
+      set(p, D([start, ...pts.slice(2)]), D(pts)); // the outline begins outside the palm, so the finger grows out of it
+      p.z = P(pts[3])[2] + (facing > 0 ? .2 : -.2);
+      const m = pts[2], m2 = pts[3], tick = (t) => D([[t[0] - w * .28, t[1], t[2] + 1], [t[0] + w * .28, t[1], t[2] + 1]]);
+      p.mark.setAttribute('d', tick(m) + tick(m2)); p.mark.setAttribute('opacity', show * .5);
+    });
+    const open = 1 - hand.flex * .5, T = [[-22, 14, 4], [-50 * open - 6, 40, 12], [-70 * open - 4, 68, 20], [-80 * open, 92, 24]];
+    const st = T[0].map((v, k) => v + (T[1][k] - v) * .75);
+    set(parts.thumb, D([st, ...T.slice(1)]), D(T)); parts.thumb.z = P(T[2])[2];
+    const names = Object.keys(parts).sort((a, b) => parts[a].z - parts[b].z), key = names.join();
+    if (key !== order) { order = key; names.forEach((n) => armG.append(parts[n].g)); }
+    const hx = hand.x + sway[0], hy = hand.y + sway[1];
+    armG.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${roll.toFixed(2)})`);
+    ringG.setAttribute('transform', `translate(${hx.toFixed(1)} ${(hy - 34).toFixed(1)})${flip ? ' scale(-1 1)' : ''}`);
+  }
+
+  /* ---- state ---- */
+  const MW = 192, MH = 258;
+  // Eyes and right fingertip are the same pointer. keys: when the keyboard is in use the eyes go where it sends them.
+  const eye = { x: 700, y: 330, on: false, down: false, keys: null };
+  const m = { x: 400, y: 330, vx: 0, vy: 0, mode: 'hand' /* hand, pull, carry, pinned, fly */, shown: false, held: false };
+  let flip = false, upOK = false, lookT = 0, awayT = 0, raised = 0, recall = 0, ringSeen = 0, pull = null, snapBack = 0, last = 0, raf = 0, spoken = '';
+  const palmAt = () => [hand.x + sway[0], hand.y + sway[1] - 34];
+  const anchor = () => { const [px, py] = palmAt(); return [flip ? px - 118 - MW - 18 : px + 104, clamp(py - MH / 2 + 4, 12, 760 - MH - 12)]; };
+  const distMenu = () => Math.hypot(Math.max(m.x - eye.x, 0, eye.x - m.x - MW), Math.max(m.y - eye.y, 0, eye.y - m.y - MH));
+  const calm = () => hf.reducedMotion, soft = (k) => calm() ? 1 : 1 - Math.exp(-k);
+
+  function show(on) {
+    if (m.shown === on) return;
+    m.shown = on; menu.classList.toggle('is-on', on); menu.inert = !on;
+    if (on && m.mode === 'hand') { [m.x, m.y] = anchor(); m.vx = m.vy = 0; hf.announce('Hand menu open'); }
+    if (!on && menu.contains(document.activeElement)) handEl.focus({ preventScroll: true });
+  }
+  function setMode(mode) {
+    m.mode = mode;
+    const free = mode === 'pinned' || mode === 'carry';
+    menu.classList.toggle('is-free', free);
+    bar.setAttribute('aria-label', free ? 'Move menu. Arrow keys move it, Enter returns it to the hand' : 'Pin menu in the air');
+  }
+  function turn(to) { // raising the palm also lifts a hand that was lowered
+    hand.ta = clamp(to, 0, 180); ringSeen = 1.6;
+    if (hand.ta > 60) hand.ty = hand.up;
+  }
+  function relax() { hand.ta = 18; hand.ty = 590; raised = 0; }
+  function detach() {
+    setMode('carry'); snapBack = 1; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(12);
+    menu.classList.remove('is-pop'); void menu.offsetWidth; menu.classList.add('is-pop');
+  }
+  const FREE = [500, 40]; // empty air beside the gauge
+  function pin(x = FREE[0], y = FREE[1]) { if (!m.shown) return; if (m.mode !== 'carry') detach(); m.goal = [clamp(x, 8, 1192 - MW), clamp(y, 8, 752 - MH)]; setMode('pinned'); relax(); hf.announce('Menu pinned in the air. Hand lowered.'); }
+  function goHome() { setMode('fly'); recall = 0; turn(172); hf.announce('Menu back on the hand'); }
+  function closeMenu() { show(false); setMode('hand'); lookT = -350; hf.announce('Menu closed. Turn your palm up to bring it back.'); }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.034, (t - last) / 1000 || .016); last = t;
+    /* the arm */
+    const n = 3, h = dt / n;
+    for (let i = 0; i < n; i++) {
+      hand.vx += (210 * (hand.tx - hand.x) - 24 * hand.vx) * h; hand.vy += (210 * (hand.ty - hand.y) - 24 * hand.vy) * h; hand.va += (120 * (hand.ta - hand.a) - 17 * hand.va) * h;
+      hand.x += hand.vx * h; hand.y += hand.vy * h; hand.a += hand.va * h;
+    }
+    if (calm()) { hand.x = hand.tx; hand.y = hand.ty; hand.a = hand.ta; hand.vx = hand.vy = hand.va = 0; }
+    hand.a = clamp(hand.a, -6, 186);
+    const holding = hand.ta > 90 && m.mode !== 'pinned' && m.mode !== 'carry';
+    raised = clamp(raised + (holding ? dt : -dt * 4), 0, 24);
+    const tired = clamp((raised - 6) / 14, 0, 1), amp = calm() ? 0 : 3.5 + tired * 6; // a raised arm wanders more as it tires, and sinks
+    sway = [amp * (Math.sin(t / 830) + .5 * Math.sin(t / 370)), amp * (.8 * Math.sin(t / 690) + .4 * Math.cos(t / 290)) + (calm() ? 0 : tired * tired * 34)];
+    const flat = clamp((hand.a - 60) / 70, 0, 1);
+    hand.flex = mix(hand.flex, mix(.62, .07, flat) + (calm() ? 0 : .03 * Math.sin(t / 900)), soft(dt * 14));
+    roll = mix(roll, calm() ? 5 : 5 + clamp(hand.vx * .016, -14, 14), soft(dt * 10));
+
+    /* the two conditions: palm turned to the face, and looked at */
+    if (eye.keys === 'hand') [eye.x, eye.y] = palmAt(); else if (eye.keys === 'pump') { eye.x = 760; eye.y = 146; }
+    const seeing = eye.on || eye.keys, [px, py] = palmAt(), dPalm = Math.hypot(eye.x - px, eye.y - py), dMenu = distMenu();
+    upOK = upOK ? hand.a > GATE_OFF : hand.a >= GATE;
+    const looking = seeing && dPalm < 220;
+    if (m.mode === 'hand') {
+      if (!m.shown) {
+        lookT = upOK && looking && !grab ? lookT + dt * 1000 : Math.min(0, lookT) + Math.max(0, lookT - dt * 2500) * (lookT > 0);
+        if (lookT > 170) { awayT = 0; lookT = 0; show(true); }
+      } else {
+        awayT = looking || dMenu < 160 || menu.contains(document.activeElement) ? 0 : awayT + dt;
+        if (!upOK || awayT > 1.1) show(false);
+      }
+    }
+    if (!m.held) flip = hand.x + 104 + MW > (flip ? 1110 : 1188); // no room on the little finger side: use the other
+    /* freeze: the menu waits for the finger instead of drifting with the hand */
+    const [ax, ay] = anchor(), gap = Math.hypot(ax - m.x, ay - m.y);
+    m.held = m.mode === 'hand' && m.shown && !grab && ((!eye.keys && eye.on && dMenu < (m.held ? 110 : 70) && gap < 210) || (!!eye.keys && menu.contains(document.activeElement)));
+    menu.classList.toggle('is-held', m.held);
+    const spring = (gx, gy, k, c) => { if (calm()) { m.x = gx; m.y = gy; m.vx = m.vy = 0; return; } for (let i = 0; i < n; i++) { m.vx += (k * (gx - m.x) - c * m.vx) * h; m.vy += (k * (gy - m.y) - c * m.vy) * h; m.x += m.vx * h; m.y += m.vy * h; } };
+    if (m.mode === 'hand' && !m.held) { if (Math.hypot(m.vx, m.vy) > 30) spring(ax, ay, 260, 15); else { const k = soft(dt * 12); m.x += (ax - m.x) * k; m.y += (ay - m.y) * k; m.vx = m.vy = 0; } }
+    else if (m.mode === 'pull') { const [qx, qy] = pull.at, len = Math.hypot(pull.dx, pull.dy) || 1, give = 46 * (1 - Math.exp(-len / 95)); m.x = qx + pull.dx / len * give; m.y = qy + pull.dy / len * give; pull.len = len; }
+    else if (m.mode === 'carry') spring(m.goal[0], m.goal[1], 620, 34);
+    else if (m.mode === 'pinned') spring(m.goal[0], m.goal[1], 190, 17);
+    else if (m.mode === 'fly') { spring(ax, ay, 110, 19); if (Math.hypot(ax - m.x, ay - m.y) < 14) setMode('hand'); }
+
+    /* looking at an open palm calls a pinned menu home */
+    const calling = m.mode === 'pinned' && upOK && seeing && dPalm < 170 && dMenu > 30;
+    recall = calling ? recall + dt : Math.max(0, recall - dt * 3);
+    if (recall > 1.15) goHome();
+    const ghost = $('ghost'), pq = clamp((recall - .4) / .75, 0, 1);
+    ghost.style.opacity = pq > 0 ? .4 + pq * .6 : 0; ghost.setAttribute('transform', `translate(${ax} ${ay})`); ghost.style.strokeDasharray = pq > 0 ? `${mix(3, 16, pq)} ${mix(12, 1, pq)}` : '';
+
+    /* ring */
+    ringSeen = Math.max(0, ringSeen - dt);
+    const wantRing = !m.shown || m.mode === 'pinned' ? (ringSeen || (upOK && m.mode === 'hand') || recall ? 1 : seeing && dPalm < 220 ? .85 : 0) : 0;
+    ringG.style.opacity = mix(+ringG.style.opacity || 0, wantRing, soft(dt * 9));
+    const span = 100 - GAP, f = clamp(hand.a / GATE, 0, 1) * span, g = clamp(m.mode === 'hand' ? lookT / 170 : recall / 1.15, 0, 1) * GAP;
+    fillC.setAttribute('stroke-dasharray', `${f} 200`); fillC.setAttribute('stroke-dashoffset', -GAP / 2);
+    gateC.setAttribute('stroke-dasharray', `${g} 200`); gateC.setAttribute('stroke-dashoffset', GAP / 2); gateC.style.opacity = g ? 1 : 0; fillC.style.opacity = f > .5 ? 1 : 0;
+    eyeG.classList.toggle('is-lit', looking); eyeG.classList.toggle('is-asked', upOK && !looking);
+
+    root.classList.toggle('is-tired', raised > 12 && m.shown && m.mode === 'hand');
+    root.classList.toggle('is-aim', eye.on && !eye.touch && !hf.preview);
+    menu.style.transform = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
+    menu.classList.toggle('is-flipped', flip);
+    drawTether(ax, ay, dt); drawPointer(dMenu, dt); drawHand();
+    const say = `${upOK ? 'Palm facing you' : hand.a > 60 ? 'Palm half turned' : 'Palm turned away'}${m.shown ? m.mode === 'pinned' ? ', menu pinned in the air' : ', menu open' : ''}`;
+    if (say !== spoken) { spoken = say; handEl.setAttribute('aria-valuetext', say); }
+    if (Math.abs(hand.ta - handEl.ariaValueNow) >= 1) handEl.setAttribute('aria-valuenow', Math.round(hand.ta));
+  }
+
+  function drawTether(ax, ay, dt) {
+    const te = $('tether'), [px, py] = palmAt(), x0 = px + (flip ? -50 : 50), y0 = py + 50;
+    snapBack = Math.max(0, snapBack - dt * 6);
+    if (m.mode !== 'pull' && !snapBack) { te.setAttribute('d', ''); return; }
+    let x1 = m.x + (flip ? MW - 20 : 20), y1 = m.y + MH - 28;
+    const k = m.mode === 'pull' ? clamp(pull.len / PULL, 0, 1) : 1;
+    if (m.mode !== 'pull') { x1 = mix(x0, x1, snapBack ** 2); y1 = mix(y0, y1, snapBack ** 2); } // torn: the loose end whips back to the hand
+    te.setAttribute('d', `M${x0} ${y0}Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + (1 - k) * 40} ${x1} ${y1}`);
+    te.setAttribute('stroke-width', mix(9, 3, k)); te.setAttribute('opacity', m.mode === 'pull' ? .9 : snapBack);
+  }
+  let fingerK = 0, pressK = 0;
+  function drawPointer(dMenu, dt) {
+    const active = eye.on && !eye.touch, undoNear = document.elementFromPoint?.(...toClient(eye.x, eye.y))?.closest?.('.phm-undo');
+    const want = active && ((m.shown && dMenu < 90) || undoNear) && !grab ? 1 : 0;
+    fingerK = mix(fingerK, want, soft(dt * 16)); pressK = mix(pressK, eye.down ? 1 : 0, soft(dt * 30));
+    const lift = (1 - fingerK) * 34 + (1 - pressK) * 6;
+    $('finger').setAttribute('transform', `translate(${eye.x + lift * .5} ${eye.y + lift}) scale(${1.04 - pressK * .06})`); $('finger').setAttribute('opacity', fingerK.toFixed(2));
+    $('gaze').setAttribute('transform', `translate(${eye.x} ${eye.y})`); $('gaze').setAttribute('opacity', active && !grab ? (1 - fingerK).toFixed(2) : 0);
+    if (m.shown) for (const b of btns) { // light the edges near the finger
+      const top = m.y + b.offsetTop + 7, left = m.x + 7, d = Math.hypot(Math.max(left - eye.x, 0, eye.x - left - 178), Math.max(top - eye.y, 0, eye.y - top - 60));
+      b.style.setProperty('--near', active ? clamp(1 - d / 60, 0, 1) : 0); b.style.setProperty('--fx', eye.x - left + 'px'); b.style.setProperty('--fy', eye.y - top + 'px');
+    }
+    bar.classList.toggle('is-near', active && m.shown && eye.y > m.y + MH - 62 && dMenu < 12);
+  }
+
+  /* ---- what the buttons do ---- */
+  const btns = [...menu.querySelectorAll('.phm-btn')];
+  const log = [['09:40', 'Oil topped up'], ['11:05', 'Seal at 64 °C']];
+  let shots = 0, undoFn = null, undoTimer;
+  const paintLog = () => { $('log').innerHTML = log.slice(-4).map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join(''); };
+  const paintShots = () => {
+    $('count').textContent = shots ? `${shots} snapshot${shots > 1 ? 's' : ''}` : 'No snapshots';
+    const all = [...$('thumbs').children]; all.forEach((s, i) => { const back = all.length - 1 - i; s.style.transform = `translateX(${(Math.min(all.length, 3) - 1 - back) * 34}px)`; s.style.opacity = back > 2 ? 0 : 1; });
+  };
+  function offer(text, fn) {
+    clearTimeout(undoTimer); undoFn = fn; $('undo').textContent = text; $('undo').hidden = false;
+    undoTimer = setTimeout(hideUndo, 8000);
+  }
+  function hideUndo() { if (document.activeElement === $('undo')) { undoTimer = setTimeout(hideUndo, 4000); return; } $('undo').hidden = true; undoFn = null; }
+  $('undo').addEventListener('click', () => { undoFn?.(); undoFn = null; clearTimeout(undoTimer); const back = document.activeElement === $('undo'); $('undo').hidden = true; if (back) (m.shown ? $('snap') : handEl).focus(); hf.announce('Undone'); });
+
+  function snapshot() {
+    const view = $('scene').cloneNode(true); view.removeAttribute('id'); view.removeAttribute('role'); view.setAttribute('aria-hidden', 'true');
+    view.setAttribute('viewBox', '590 70 390 520'); view.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    view.querySelector('.phm-needle')?.removeAttribute('class');
+    const box = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); box.setAttribute('viewBox', '580 220 420 280'); box.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    box.append(view.firstElementChild); const heat = box.querySelector('.phm-heat'); if (leak) heat.removeAttribute('class'); else heat.remove(); box.querySelectorAll('.phm-drip').forEach((d) => d.classList.remove('phm-drip'));
+    $('thumbs').append(box); shots++; paintShots();
+    const still = calm();
+    $('flash').animate([{ opacity: still ? .25 : .6 }, { opacity: 0 }], { duration: still ? 200 : 320, easing: 'ease-out' });
+    $('frame').animate([{ opacity: 1, transform: still ? 'none' : 'scale(1.12)' }, { opacity: 1, transform: 'none', offset: .4 }, { opacity: 0, transform: 'none' }], { duration: 520, easing: 'ease-out' });
+    if (!still) box.animate([{ translate: '-240px -330px', scale: 3.2, opacity: .2 }, { translate: '0 0', scale: 1, opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    offer('Undo snapshot', () => { shots--; box.remove(); paintShots(); });
+    hf.announce(`Snapshot of P-07 taken. ${shots} in tray.`);
+  }
+  let leak = false;
+  function setLeak(on) { leak = on; root.classList.toggle('is-leak', on); $('leak').setAttribute('aria-pressed', on); $('over-limit').hidden = !on; hf.announce(on ? 'Leak view on. Hot spot at the shaft seal, 9 degrees over limit.' : 'Leak view off'); }
+  function note() { const e = [clock(), 'Seal at 71 °C']; log.push(e); paintLog(); $('log').lastElementChild.animate([{ color: 'var(--accent)', transform: calm() ? 'none' : 'translateX(-14px)' }, { transform: 'none' }], { duration: 700, easing: 'ease-out' }); offer('Undo note', () => { log.splice(log.indexOf(e), 1); paintLog(); }); hf.announce('Note logged: seal at 71 degrees'); }
+  $('snap').addEventListener('click', snapshot); $('leak').addEventListener('click', () => setLeak(!leak)); $('note').addEventListener('click', note); $('close').addEventListener('click', closeMenu);
+  btns.forEach((b) => b.addEventListener('pointerdown', (e) => { if (!e.button) b.classList.add('is-down'); }));
+  btns.forEach((b) => b.addEventListener('pointerleave', () => b.classList.remove('is-down')));
+
+  /* ---- pointer ---- */
+  const toStage = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const toClient = (x, y) => { const r = stage.getBoundingClientRect(); return [x + r.left, y + r.top]; };
+  let grab = null; // the left hand itself
+  const PULL = 64;
+  function see(e) { if (hf.preview) return; [eye.x, eye.y] = toStage(e); eye.on = true; eye.touch = e.pointerType === 'touch'; eye.keys = null; }
+  addEventListener('pointermove', see); addEventListener('pointerdown', (e) => { see(e); eye.down = true; });
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { eye.down = false; btns.forEach((b) => b.classList.remove('is-down')); });
+  document.documentElement.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && !hf.preview) eye.on = false; });
+
+  handEl.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.phm-grab, .phm-twist'); if (!g || e.button || grab) return;
+    const [x, y] = toStage(e);
+    grab = { id: e.pointerId, twist: g.classList.contains('phm-twist'), x, y, hx: hand.tx, hy: hand.ty, a: hand.ta, moved: false };
+    handEl.setPointerCapture(e.pointerId);
+  });
+  handEl.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const [x, y] = toStage(e), dx = x - grab.x, dy = y - grab.y;
+    if (!grab.moved && Math.hypot(dx, dy) < 7) return;
+    grab.moved = true;
+    if (grab.twist) { hand.ta = clamp(grab.a + dx * .85, 0, 180); ringSeen = 1.2; if (hand.ta > 60) hand.ty = hand.up; }
+    else { hand.tx = clamp(grab.hx + dx, 110, 1090); hand.ty = clamp(grab.hy + dy, 210, 620); hand.up = Math.min(hand.ty, 520); }
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const g = grab; grab = null;
+    if (e.type === 'pointercancel' && g.moved) { hand.tx = g.hx; hand.ty = g.hy; hand.ta = g.a; }
+    else if (!g.moved && e.type === 'pointerup') turn(hand.ta < GATE ? 172 : 18); // a plain press turns the wrist over
+  };
+  handEl.addEventListener('pointerup', drop); handEl.addEventListener('pointercancel', drop);
+
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.button || pull) return;
+    const [x, y] = toStage(e);
+    bar.setPointerCapture(e.pointerId); bar.classList.add('is-down');
+    pull = { id: e.pointerId, x, y, dx: 0, dy: 0, len: 0, at: [m.x, m.y], offX: x - m.x, offY: y - m.y, from: m.mode };
+    if (m.mode === 'pinned') { setMode('carry'); m.goal = [m.x, m.y]; } else setMode('pull');
+  });
+  bar.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pull?.id) return;
+    const [x, y] = toStage(e); pull.dx = x - pull.x; pull.dy = y - pull.y;
+    if (m.mode === 'pull' && Math.hypot(pull.dx, pull.dy) > PULL) detach();
+    if (m.mode === 'carry') m.goal = [clamp(x - pull.offX, 4, 1196 - MW), clamp(y - pull.offY, 4, 756 - MH)];
+  });
+  const release = (e) => {
+    if (e.pointerId !== pull?.id) return;
+    const p = pull, moved = Math.hypot(p.dx, p.dy); pull = null; bar.classList.remove('is-down');
+    if (m.mode === 'pull') { // not far enough: it springs home. A plain press shows that the bar gives
+      setMode('hand'); const k = moved < 6 ? 1 : 0; m.vx = k ? (flip ? -260 : 260) : (p.at[0] - m.x) * 9; m.vy = (p.at[1] - m.y) * 9; m.held = false; if (Math.hypot(m.vx, m.vy) < 40) m.vx = 90;
+    } else if (m.mode === 'carry') {
+      if (e.type === 'pointercancel') { if (p.from === 'pinned') { m.goal = p.at; setMode('pinned'); } else setMode('fly'); return; }
+      if (p.from === 'pinned') setMode('pinned'); else pin(...m.goal);
+    }
+  };
+  bar.addEventListener('pointerup', release); bar.addEventListener('pointercancel', release);
+  bar.addEventListener('click', (e) => { if (!e.detail) m.mode === 'pinned' ? goHome() : pin(); });
+
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn(hand.ta + clamp(e.deltaY, -160, 160) * .36); }, { passive: false });
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const at = document.activeElement, inMenu = menu.contains(at), key = e.key;
+    const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key];
+    if (arrow || ['Escape', 'Tab', 'p', 'P', 'Enter', ' '].includes(key)) { eye.keys = eye.keys || 'hand'; eye.on = false; }
+    if (key === 'Escape') {
+      if (m.mode === 'pinned') closeMenu(); else if (hand.ta > 90 || m.shown) { relax(); hf.announce('Hand lowered'); }
+      return e.preventDefault();
+    }
+    if (key === 'p' || key === 'P') { if (m.mode === 'pinned') goHome(); else if (m.shown) pin(); else hf.announce('Turn your palm up first'); return; }
+    if (at === handEl && (key === 'Enter' || key === ' ')) { e.preventDefault(); return turn(hand.ta < GATE ? 172 : 18); }
+    if (!arrow) return;
+    e.preventDefault();
+    if (e.shiftKey) { hand.tx = clamp(hand.tx + arrow[0] * 40, 110, 1090); hand.ty = clamp(hand.ty + arrow[1] * 40, 210, 620); hand.up = Math.min(hand.ty, 520); return; }
+    if (at === bar && m.mode === 'pinned') { m.goal = [clamp(m.goal[0] + arrow[0] * 30, 8, 1192 - MW), clamp(m.goal[1] + arrow[1] * 30, 8, 752 - MH)]; return; }
+    if (inMenu) {
+      const list = [...btns, bar], i = list.indexOf(at);
+      if (arrow[1]) return list[clamp(i + arrow[1], 0, 3)].focus({ focusVisible: true });
+      if (at === bar && arrow[0] > 0 && m.mode === 'pinned') return $('close').focus();
+      if (arrow[0] < 0) return at === $('close') ? bar.focus() : handEl.focus({ focusVisible: true });
+      return;
+    }
+    if (arrow[1]) { eye.keys = arrow[1] < 0 ? 'pump' : 'hand'; hf.announce(arrow[1] < 0 ? 'Looking at the gauge' : 'Looking at your hand'); return; }
+    if (arrow[0] > 0 && m.shown && (hand.ta >= 170 || m.mode === 'pinned')) return btns[0].focus({ focusVisible: true });
+    turn(hand.ta + arrow[0] * 32);
+  });
+
+  hf.on('voice', (said) => { // for when both hands hold a spanner
+    const s = String(said).toLowerCase();
+    if (/snap|photo|picture/.test(s)) snapshot(); else if (/leak/.test(s)) setLeak(!/off|hide/.test(s) && !leak); else if (/note|log/.test(s)) note();
+    else if (/undo/.test(s)) $('undo').click(); else if (/close|hide/.test(s)) { m.mode === 'pinned' ? closeMenu() : relax(); } else if (/pin/.test(s)) pin();
+    else if (/menu|palm/.test(s)) { eye.keys = 'hand'; eye.on = false; m.mode === 'pinned' ? goHome() : turn(172); } else hf.announce('Say snapshot, leak, note, menu or pin');
+  });
+
+  /* ---- start: the hand comes up and half turns, so the ring shows what it is waiting for ---- */
+  paintLog(); paintShots(); $('clock').textContent = clock(); setInterval(() => { if (!hf.paused) $('clock').textContent = clock(); }, 15000);
+  handEl.setAttribute('aria-valuenow', 20);
+  if (!hf.preview && !calm()) { hand.y = 700; ringSeen = 3.4; const tease = (from, to, ms) => setTimeout(() => { if (hand.ta === from) hand.ta = to; }, ms); tease(20, 104, 450); tease(104, 34, 1500); }
+  else ringSeen = 3;
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; });
+  hf.on('resume', () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } });
+  if (!hf.paused) raf = requestAnimationFrame(frame);
+
+  /* Gallery card: palm up, menu, snapshot, palm away. */
+  if (hf.preview) {
+    eye.on = true; eye.x = 620; eye.y = 250; hand.a = hand.ta = 172;
+    if (calm()) { eye.x = 330; eye.y = 420; return; }
+    let timer;
+    const wait = (ms, fn) => { timer = setTimeout(fn, ms); };
+    const go = (x, y, ms, then) => { const a = [eye.x, eye.y], t0 = performance.now(); const step = () => { const k = clamp((performance.now() - t0) / ms, 0, 1), q = k * k * (3 - 2 * k), b = typeof x === 'function' ? x() : [x, y]; eye.x = mix(a[0], b[0], q); eye.y = mix(a[1], b[1], q); timer = k < 1 ? setTimeout(step, 16) : setTimeout(then, 0); }; step(); };
+    const onSnap = () => [m.x + 120, m.y + 38];
+    const loop = () => { turn(172); go(330, 430, 700, () => wait(900, () => go(onSnap, 0, 600, () => wait(350, () => {
+      eye.down = true; $('snap').classList.add('is-down');
+      wait(140, () => { eye.down = false; $('snap').classList.remove('is-down'); snapshot(); hideUndo(); if (shots > 3) { $('thumbs').firstElementChild.remove(); shots = 3; paintShots(); }
+        wait(1100, () => { turn(18); go(640, 240, 700, () => wait(1700, loop)); }); });
+    })))); };
+    hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); wait(300, loop); });
+    if (!hf.paused) wait(150, loop);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

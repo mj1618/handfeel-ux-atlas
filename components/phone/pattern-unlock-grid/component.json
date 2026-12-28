@@ -1,0 +1,145 @@
+{
+  "id": "pattern-unlock-grid",
+  "name": "Pattern Unlock Grid",
+  "origin": "sourced",
+  "summary": "Draw one line through nine dots to open a photo vault, or set a new pattern while the dots you can reach light up.",
+  "description": "A password you draw. The finger joins dots in order, each dot counts once, and a line that passes over an unused dot picks it up. Dots lean towards an approaching finger and each new segment rings like a plucked string. After a wrong pattern the next stroke can start at once. In set-up the dots reachable in one move glow, an idea from published research that reveals moves most people never find. The right pattern opens the nine dots into nine photos.",
+  "formFactors": [
+    "phone"
+  ],
+  "category": "onboarding-auth",
+  "domains": [
+    "security"
+  ],
+  "styles": [
+    "material",
+    "minimal"
+  ],
+  "interactions": [
+    "drag",
+    "tap",
+    "keyboard"
+  ],
+  "aka": [
+    "pattern lock",
+    "Android unlock pattern",
+    "swipe lock",
+    "draw to unlock",
+    "graphical password",
+    "connect the dots lock",
+    "TinPal"
+  ],
+  "tags": [
+    "muscle-memory",
+    "one-handed",
+    "lock-screen",
+    "set-and-confirm",
+    "gesture-path",
+    "error-recovery"
+  ],
+  "viewport": {
+    "w": 390,
+    "h": 700
+  },
+  "sources": [
+    {
+      "title": "Force vs Nudge: Comparing Users Pattern Choices on SysPal and TinPal",
+      "url": "https://ar5iv.arxiv.org/html/1912.04231",
+      "product": "Android pattern lock and the TinPal research prototype",
+      "publisher": "TCS Research, via arXiv",
+      "howUsed": "States the four drawing rules (at least four dots, no repeats, straight lines, no jumping over unvisited dots), notes that the original interface never explains the last one, and studies TinPal, which highlights the dots reachable from the current one.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "LockPatternView.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/com/android/internal/widget/LockPatternView.java",
+      "product": "Android",
+      "publisher": "Android Open Source Project",
+      "howUsed": "The platform view itself: it fills in a skipped middle dot automatically, gives haptic feedback as dots are added, uses a hit radius around each dot, and has separate correct, animated and wrong display states.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Set screen lock on an Android device",
+      "url": "https://support.google.com/android/answer/9079129",
+      "product": "Android",
+      "publisher": "Google",
+      "howUsed": "Presents pattern as one of the standard screen lock choices next to PIN and password.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Unlocking and TinPal-style set-up share one screen. Our additions: joining dots by tapping or from the keyboard, undo in set-up and taking the last dot back by resting on the one before, numbers on the dots while setting, plain remarks about obvious shapes, a 10 second pause after five wrong tries instead of the platform's longer one, a hint that draws the pattern (only for the demo), and dots that open into the photos.",
+  "whenToUse": [
+    "Frequent, low-risk unlocks where speed and one-handed use matter",
+    "Children's or shared devices where typing is awkward",
+    "Teaching a gesture vocabulary with visible constraints"
+  ],
+  "whenNotToUse": [
+    "Protecting high-value accounts: patterns are guessable, visible to onlookers and leave smudges",
+    "As the only method, since drawing excludes some people: always offer a PIN",
+    "Places where the screen is routinely watched, such as counters"
+  ],
+  "a11y": "The nine dots are buttons named by place (Top left, Centre) in one tab stop. Arrow keys move, Space adds, 1 to 9 add directly, Enter submits, Backspace removes, Escape clears. Nobody has to drag: tapping dots one at a time works and brings up a Done button. A PIN is always offered. Added dots, automatic middle dots, wrong tries, the pause and unlocking are announced, and wrong and right are said in words as well as colour. With the eye button on, only the number of dots is spoken. With reduced motion there is no shake, string or photo reveal. Known gaps: with the line showing, dot names are read aloud and give the pattern away. The PIN hint and pattern hint exist only so that the demo can be used.",
+  "controls": [
+    {
+      "input": "Press a dot and drag",
+      "does": "Starts the pattern and joins dots. A dot halfway along a straight line is joined too, unless it is already used"
+    },
+    {
+      "input": "Release",
+      "does": "Submits the pattern. In step 1 of set-up it stays, so it can be continued from its last dot"
+    },
+    {
+      "input": "Tap dots one at a time, then Done",
+      "does": "The same without dragging"
+    },
+    {
+      "input": "Rest on the previous dot, or let go there (set-up)",
+      "does": "Takes the last dot back. Sliding across it changes nothing"
+    },
+    {
+      "input": "Arrow keys, Space or 1 to 9",
+      "does": "Moves between dots and adds one"
+    },
+    {
+      "input": "Enter / Backspace / Escape",
+      "does": "Submit / remove the last dot / clear"
+    },
+    {
+      "input": "Undo, Clear, Next (set-up)",
+      "does": "Undo brings back the last change, including a cleared pattern. Next needs four dots"
+    },
+    {
+      "input": "Eye button",
+      "does": "Hides the line, the numbers and the reachable dots. Each dot still pulses"
+    },
+    {
+      "input": "Hint",
+      "does": "Draws the current pattern once"
+    },
+    {
+      "input": "Use PIN instead",
+      "does": "Opens a keypad. The demo PIN is 2580"
+    },
+    {
+      "input": "Tap a photo",
+      "does": "Enlarges it. Tap again or press Escape to put it back"
+    }
+  ],
+  "simulates": "The vibration for each dot is drawn as a pulse ring and a line that rings like a string. Touch devices that support it also vibrate for 8 ms.",
+  "portingNotes": "Do not build your own device lock: call BiometricPrompt or KeyguardManager on Android, and LocalAuthentication on iOS, which has no system pattern lock. For in-app use, Compose Canvas with detectDragGestures, performHapticFeedback per dot, and a salted hash of the sequence stored in the Keystore.",
+  "tasks": [
+    "Unlock with the hinted L-shaped pattern",
+    "Draw a wrong pattern and recover",
+    "Set a new pattern of at least six dots, then confirm it",
+    "Join the top-left dot to the top-right one without including the dot between them"
+  ],
+  "related": [
+    "flick-kana-keyboard",
+    "single-line-card-field",
+    "hands-remember-warmup"
+  ],
+  "created": "2026-12-28"
+}

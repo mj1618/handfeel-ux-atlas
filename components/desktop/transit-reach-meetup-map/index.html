@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit Reach and Meet-up Map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .trm { --row: 25px; display: grid; grid-template-columns: 320px minmax(0, 1fr); width: 100%; height: 100vh; overflow: hidden; background: var(--bg); color: var(--text); }
+  .trm button { cursor: pointer; touch-action: manipulation; }
+  .trm [hidden] { display: none !important; }
+
+  .trm-panel { display: flex; flex-direction: column; min-height: 0; padding: 14px 18px 10px; background: var(--surface); border-right: 1px solid var(--border); }
+  .trm-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .trm-head h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .trm-head span { font-size: 12px; color: var(--text-muted); }
+
+  .trm-people { display: flex; gap: 6px; }
+  .trm-person {
+    flex: 1; min-width: 0; display: grid; grid-template-columns: 24px 1fr; column-gap: 8px; align-items: center; min-height: 44px; padding: 4px 8px; text-align: left;
+    border: 1px solid var(--border); border-radius: calc(var(--radius) * .5); background: transparent;
+  }
+  .trm-person[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .trm-person > span { min-width: 0; }
+  .trm-person b, .trm-person small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 16px; }
+  .trm-person b { font-size: 13px; }
+  .trm-person small { font-size: 11px; color: var(--text-muted); }
+  .trm-key { display: grid; place-items: center; width: 24px; height: 24px; font-size: 13px; font-weight: 700; background: var(--accent); color: var(--on-accent); border-radius: 50%; }
+  .trm-key.is-b { background: var(--accent-2); color: var(--on-accent-2); border-radius: 5px; }
+  .trm-add { flex: 1; min-height: 44px; border: 1px dashed var(--text-muted); border-radius: calc(var(--radius) * .5); background: transparent; font-size: 13px; font-weight: 600; }
+  .trm-drop { width: 28px; border: 0; border-radius: calc(var(--radius) * .5); background: transparent; color: var(--text-muted); font-size: 18px; line-height: 1; }
+  .trm-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--border); border-radius: calc(var(--radius) * .5); overflow: hidden; }
+  .trm-seg button { min-height: 32px; border: 0; background: transparent; font-size: 13px; font-weight: 600; }
+  .trm-seg button + button { border-left: 1px solid var(--border); }
+  .trm-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .trm-seg button:focus-visible { outline-offset: -4px; }
+  .trm-panel .trm-seg { margin-top: 8px; }
+
+  .trm-now { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  .trm-min { font-size: 68px; line-height: 62px; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .trm-min small { margin-left: 5px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+  .trm-count { font-size: 13px; line-height: 17px; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .trm-count b { color: var(--text); font-size: 15px; }
+
+  .trm-slide { position: relative; height: 44px; margin-top: 4px; }
+  .trm-ticks { position: absolute; left: 11px; right: 11px; top: 0; height: 13px; pointer-events: none; }
+  .trm-ticks i { position: absolute; bottom: 0; width: 2px; margin-left: -1px; height: 6px; background: var(--text-muted); transition: height var(--dur-2) var(--ease-spring), background var(--dur-1); }
+  .trm-ticks i.is-lit { height: 12px; background: var(--text); }
+  .trm-slide input { position: absolute; left: 0; bottom: 0; width: 100%; height: 32px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: ew-resize; touch-action: none; }
+  .trm-slide input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, var(--text) var(--at, 40%), var(--border) var(--at, 40%)); }
+  .trm-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 28px; margin-top: -12px; border: 0; border-radius: calc(var(--radius) * .4); background: var(--text); box-shadow: inset 0 0 0 9px var(--text), inset 0 0 0 11px var(--bg); }
+  .trm-slide input::-moz-range-track { height: 4px; background: linear-gradient(90deg, var(--text) var(--at, 40%), var(--border) var(--at, 40%)); }
+  .trm-slide input::-moz-range-thumb { width: 22px; height: 28px; border: 0; border-radius: calc(var(--radius) * .4); background: var(--text); }
+  .trm-slide input:focus-visible { outline-offset: 0; }
+
+  .trm-next { min-height: 36px; margin: 2px 0 6px; font-size: 12px; line-height: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-muted); }
+  .trm-next button { flex: none; min-height: 28px; padding: 0 10px; border: 0; border-radius: calc(var(--radius) * .5); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .trm-listhead { display: grid; grid-template-columns: 1fr 34px; gap: 4px; padding: 0 6px 3px; font-size: 11px; line-height: 16px; color: var(--text-muted); border-bottom: 2px solid var(--text); }
+  .is-two .trm-listhead, .is-two .trm-row { grid-template-columns: 20px 1fr 34px 34px; }
+  .is-two .trm-listhead { grid-template-columns: 1fr 34px 34px; }
+  .trm-listhead span + span { text-align: right; }
+  .trm-listhead .trm-key { justify-self: end; width: 17px; height: 17px; font-size: 11px; line-height: 17px; }
+  .trm-scroll { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; }
+  .trm-list { position: relative; margin: 0; padding: 0; list-style: none; height: calc(var(--row) * 14 + 16px); }
+  .trm-list li { position: absolute; left: 0; right: 0; top: 0; height: var(--row); transition: transform var(--dur-2) var(--ease-out); }
+  .trm-row {
+    display: grid; grid-template-columns: 20px 1fr 34px; gap: 4px; align-items: center; width: 100%; height: 100%; padding: 0 6px; border: 0; border-radius: 3px; background: transparent;
+    text-align: left; font-size: 13px; line-height: 16px; color: var(--text-muted);
+  }
+  .trm-row svg { display: block; opacity: .75; }
+  .trm-row span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .trm-row em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+  .trm-row em.is-in { color: var(--text); font-weight: 700; }
+  .is-lit > .trm-row { color: var(--text); font-weight: 600; }
+  .is-lit > .trm-row svg { opacity: 1; }
+  .trm-row:hover, .trm-row.is-on { background: var(--surface-2); color: var(--text); }
+  .trm-row[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--text); background: var(--surface-2); }
+  .trm-row:focus-visible { outline-offset: -3px; }
+  .trm-list .trm-cut { height: 16px; display: flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 11px; line-height: 14px; font-weight: 600; color: var(--text-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .trm-cut::after { content: ""; flex: 1; height: 1px; background: var(--text-muted); }
+
+  .trm-map { position: relative; overflow: hidden; background: var(--bg); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+  .trm-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .trm-place { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: transparent; color: var(--text-muted); }
+  .trm-place > i { position: absolute; inset: 3px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--text-muted); transition: background var(--dur-1), transform var(--dur-2) var(--ease-spring); }
+  .trm-place > span { position: absolute; top: 5px; left: 29px; white-space: nowrap; font-size: 12px; line-height: 18px; font-weight: 500; padding: 0 3px; border-radius: 3px; background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .trm-place.at-l > span { left: auto; right: 29px; }
+  .trm-place.at-b > span { left: 50%; top: 27px; transform: translateX(-50%); }
+  .trm-place.at-t > span { left: 50%; top: -17px; transform: translateX(-50%); }
+  .trm-place.is-lit { color: var(--text); }
+  .trm-place.is-lit > i { background: var(--text); color: var(--bg); transform: scale(1.1); }
+  .trm-place.is-lit > span { font-weight: 700; background: color-mix(in srgb, var(--surface) 82%, transparent); }
+  .trm-place.is-on > i { transform: scale(1.35); }
+
+  .trm-pin { position: absolute; left: 0; top: 0; width: 44px; height: 56px; margin: -50px 0 0 -22px; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; z-index: 3; border-radius: 8px; }
+  .trm-pin svg { position: absolute; left: 4px; top: 4px; overflow: visible; transition: transform var(--dur-2) var(--ease-spring); }
+  .trm-pin.is-up { cursor: grabbing; }
+  .trm-pin.is-up svg { transform: translateY(-8px) scale(1.06); transition-duration: var(--dur-1); transition-timing-function: var(--ease-out); }
+  .trm-pin.is-sel { z-index: 4; }
+  .trm-pin.by-hand:focus-visible { outline: 0; }
+  .trm-spot { position: absolute; left: 0; top: 0; width: 14px; height: 7px; margin: -4px 0 0 -7px; border-radius: 50%; background: var(--text); opacity: .35; pointer-events: none; transition: opacity var(--dur-1); z-index: 2; }
+  .trm-spot.is-up { opacity: .7; }
+
+  .trm-card { position: absolute; left: 0; top: 0; z-index: 6; width: max-content; max-width: 290px; padding: 8px 11px; background: var(--surface); color: var(--text); border: 1px solid var(--text); border-radius: calc(var(--radius) * .5); font-size: 13px; line-height: 18px; pointer-events: none; }
+  .trm-card b { font-size: 14px; }
+  .trm-card p { margin: 2px 0 0; display: flex; gap: 6px; }
+  .trm-card p span:last-child { min-width: 0; }
+  .trm-card .trm-key { flex: none; width: 17px; height: 17px; font-size: 11px; }
+  .trm-card u { text-decoration: none; font-weight: 700; border-bottom: 3px solid var(--l); }
+
+  .trm-legend { position: absolute; left: 14px; bottom: 12px; margin: 0; padding: 7px 10px; list-style: none; display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 12px; line-height: 18px; background: color-mix(in srgb, var(--surface) 90%, transparent); border-radius: calc(var(--radius) * .5); pointer-events: none; }
+  .trm-legend li { display: flex; align-items: center; gap: 7px; }
+  .trm-legend i { width: 18px; height: 5px; background: var(--l); }
+  .trm-walk { position: absolute; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; font-size: 12px; font-weight: 600; background: var(--surface); border-radius: calc(var(--radius) * .5); cursor: default; }
+  .trm-walk .trm-seg button { min-width: 38px; font-variant-numeric: tabular-nums; }
+  .trm-undo { position: absolute; right: 14px; top: 14px; min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: calc(var(--radius) * .5); background: var(--surface); font-size: 13px; font-weight: 600; z-index: 5; }
+
+  @media (pointer: coarse) {
+    .trm { --row: 44px; }
+    .trm-seg button, .trm-next button, .trm-undo { min-height: 44px; }
+    .trm-slide { height: 56px; } .trm-slide input { height: 44px; }
+    .trm-place { width: 44px; height: 44px; margin: -22px 0 0 -22px; } .trm-place > i { inset: 11px; }
+    .trm-place > span { left: 37px; top: 13px; } .trm-place.at-l > span { right: 37px; } .trm-place.at-b > span { top: 35px; } .trm-place.at-t > span { top: -9px; }
+    .trm-drop, .trm-walk .trm-seg button { min-width: 44px; }
+  }
+  @media (max-width: 720px) {
+    .trm { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .trm-map { order: -1; } .trm-panel { border: 0; border-top: 1px solid var(--border); overflow-y: auto; } .trm-legend { display: none; } .trm-scroll { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .trm *, .trm-list li { transition: none !important; } }
+</style>
+
+<main class="trm" id="trm">
+  <section class="trm-panel" aria-label="Reach">
+    <header class="trm-head"><h1>Port Valery</h1><span>Weekday, average waits</span></header>
+    <div class="trm-people" role="group" aria-label="Whose pin moves">
+      <button type="button" class="trm-person" id="trm-pa"><i class="trm-key" style="font-style:normal">R</i><span><b>Rowan</b><small id="trm-near0"></small></span></button>
+      <button type="button" class="trm-person" id="trm-pb" hidden><i class="trm-key is-b" style="font-style:normal">A</i><span><b>Amara</b><small id="trm-near1"></small></span></button>
+      <button type="button" class="trm-drop" id="trm-drop" aria-label="Remove Amara" hidden>&times;</button>
+      <button type="button" class="trm-add" id="trm-add">Add Amara</button>
+    </div>
+    <div class="trm-seg" id="trm-view" role="group" aria-label="Show" hidden>
+      <button type="button" data-v="each">Each reach</button><button type="button" data-v="both">Overlap</button>
+    </div>
+    <div class="trm-now">
+      <div class="trm-min"><span id="trm-m">35</span><small>min</small></div>
+      <div class="trm-count" id="trm-count"></div>
+    </div>
+    <div class="trm-slide">
+      <div class="trm-ticks" id="trm-ticks" aria-hidden="true"></div>
+      <input type="range" id="trm-range" min="5" max="60" step="1" value="35" aria-label="Travel time in minutes">
+    </div>
+    <div class="trm-next"><span id="trm-next"></span><button type="button" id="trm-set"></button></div>
+    <div class="trm-listhead"><span id="trm-sort"></span><span id="trm-h0">min</span><span id="trm-h1" class="trm-key is-b" hidden>A</span></div>
+    <div class="trm-scroll"><ul class="trm-list" id="trm-list"><li class="trm-cut" id="trm-cut" aria-hidden="true"></li></ul></div>
+  </section>
+
+  <section class="trm-map" id="trm-map" aria-label="Map of Port Valery">
+    <canvas id="trm-cv" aria-hidden="true"></canvas>
+    <ul class="trm-legend" id="trm-legend" aria-label="Lines"></ul>
+    <div class="trm-walk" id="trm-walk"><span id="trm-wl">Longest walk</span><div class="trm-seg" role="group" aria-labelledby="trm-wl">
+      <button type="button" data-w="5" aria-label="5 minutes">5</button><button type="button" data-w="10" aria-label="10 minutes">10</button><button type="button" data-w="15" aria-label="15 minutes">15</button><button type="button" data-w="20" aria-label="20 minutes">20</button></div></div>
+    <button type="button" class="trm-undo" id="trm-undo" hidden>Undo move</button>
+    <div class="trm-card" id="trm-card" hidden></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('trm-' + id);
+  const root = document.getElementById('trm'), map = $('map'), cv = $('cv'), ctx = cv.getContext('2d'), card = $('card');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ================= The city. One unit is 0.62 km, x east, y south ================= */
+  const UNIT = .62;
+  const VIEW = { w: 14, h: 12 };
+  const S = { // stations
+    fennel: ['Fennel Cross', 1.9, 0.8, 'r'], tallow: ['Tallow Hill', 2.6, 2.1, 'l'], chapel: ['Chapel Rise', 3.8, 2.9, 'b'], uni: ['University', 5.1, 3.5, 'l'],
+    weir: ['Weir Bridge', 7.5, 3.0, 't'], kiln: ['Kiln Lane', 8.8, 1.9, 'r'], high: ['Highmoor', 9.7, 0.8, 'l'],
+    almon: ['Almoners', 4.6, 4.6, 'l'], exch: ['Old Exchange', 5.1, 5.7, 'l'], rope: ['Ropewalk', 5.2, 6.8, 'l'], salt: ['Saltgate', 6.0, 7.8, 'b'],
+    cust: ['Customs House', 9.0, 7.7, 'r'], thea: ['Theatre Yard', 9.3, 6.5, 'l'], cent: ['Port Central', 9.1, 5.2, 'r'], arse: ['Arsenal', 8.8, 3.9, 'r'],
+    lime: ['Lime Kilns', 0.9, 8.6, 't'], orch: ['Orchard', 2.1, 7.9, 't'], canal: ['Canal Basin', 3.4, 7.7, 't'], strand: ['West Strand', 4.7, 8.5, 'b'],
+    quay: ['Quayside', 10.2, 8.3, 't'], dry: ['Dry Dock', 11.4, 8.0, 't'], mole: ['Pilot House', 12.6, 7.3, 'r'], east: ['Eastfield', 12.4, 5.9, 'r'], lark: ['Larkfield', 11.3, 4.9, 'r'],
+    long: ['Longacre', 0.7, 3.4, 'r'], west: ['West Park', 1.5, 5.3, 'l'], air: ['Airport', 12.7, 2.0, 'b'],
+  };
+  const LINES = [ // wait is half the headway
+    { name: 'Loop', c: '--c4', wait: 3, kmMin: 0.55, loop: true, stops: ['exch', 'almon', 'uni', 'weir', 'arse', 'cent', 'thea', 'cust', 'salt', 'rope'] },
+    { name: 'Harbour', c: '--c6', wait: 4, kmMin: 0.55, stops: ['lime', 'orch', 'canal', 'strand', 'salt', 'cust', 'quay', 'dry', 'mole', 'east', 'lark'] },
+    { name: 'Northway', c: '--c5', wait: 5, kmMin: 0.55, stops: ['fennel', 'tallow', 'chapel', 'uni', 'weir', 'kiln', 'high'] },
+    { name: 'Airport Express', c: '--c3', wait: 7, kmMin: 1.3, stops: ['long', 'west', 'exch', 'cent', 'air'] },
+  ];
+  const DWELL = 0.7, CHANGE = 3, PACE = 0.08 / 1.25 / UNIT; // 80 m a minute, and streets are a quarter longer than the crow flies
+  const PLACES = [
+    ['Airport', 'plane', 13.15, 1.75, 't'], ['Harbour steps', 'anchor', 8.95, 8.75, 'r'], ['Juniper Cafe', 'cup', 5.65, 5.35, 't'], ['Paper Boat Cafe', 'cup', 9.55, 4.75, 'r'],
+    ['Weighhouse Cafe', 'cup', 8.45, 7.2, 't'], ['Lock Keeper Cafe', 'cup', 8.05, 3.35, 'b'], ['University Library', 'book', 5.5, 3.05, 't'], ['Botanic Garden', 'leaf', 3.35, 5.55, 't'],
+    ['Eastfield Stadium', 'ball', 12.0, 5.45, 'l'], ['Night Market', 'bag', 5.75, 7.2, 'r'], ['Orchard Baths', 'wave', 2.55, 7.35, 'l'], ['Observatory', 'star', 10.15, 1.2, 'r'],
+    ['Climbing Hall', 'hill', 1.1, 5.95, 'b'], ['West Beach', 'sun', 4.0, 9.25, 'l'],
+  ];
+  const RIVER = [[5.2, -4, .4], [5.9, -.6, .42], [6.75, 1.2, .44], [6.45, 2.9, .44], [6.35, 4.3, .46], [7.0, 5.6, .5], [7.4, 6.9, .56], [7.45, 8.1, .7], [7.4, 9.3, 1]];
+  const COAST_W = [[-6, 11.6], [0, 11.1], [1.8, 10.6], [3.2, 10.1], [4.6, 9.75], [5.7, 9.3], [6.3, 9.2]];
+  const COAST_E = [[8.5, 9.15], [9.4, 9.2], [9.6, 9.65], [10.2, 9.65], [10.3, 9.1], [11.6, 8.9], [12.9, 8.3], [14.2, 7.9], [20, 7.2]];
+  const BRIDGES = [[[5.9, 3.75], [6.95, 3.6]], [[6.55, 6.35], [7.85, 6.15]]];
+
+  function spline(p, n = 8) { // Catmull-Rom through every point, any number of components
+    const out = [];
+    for (let i = 0; i < p.length - 1; i++) for (let k = 0; k < n; k++) {
+      const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)], t = k / n;
+      out.push(b.map((_, q) => .5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t ** 3)));
+    }
+    return out.concat([p[p.length - 1]]);
+  }
+  const mid = spline(RIVER), side = (s) => mid.map(([x, y, w], i) => {
+    const a = mid[Math.max(0, i - 1)], b = mid[Math.min(mid.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return [x + s * w / 2 * (b[1] - a[1]) / l, y - s * w / 2 * (b[0] - a[0]) / l];
+  });
+  const shape = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath(); return p; };
+  const waterPts = [...COAST_W, ...side(-1).reverse(), ...side(1), ...COAST_E, [20, 20], [-6, 20]];
+  const WATER = shape(waterPts);
+  const LAND = new Path2D(); LAND.rect(-10, -10, 40, 40); LAND.addPath(WATER);
+  const PARKS = [shape([[2.7, 5.0], [3.9, 5.1], [4.1, 5.8], [3.7, 6.4], [2.6, 6.2], [2.3, 5.6]]), shape([[10.3, 6.2], [11.4, 6.4], [11.5, 7.2], [10.4, 7.2]]), shape([[8.0, .1], [8.9, .3], [8.7, 1.1], [7.7, 1.2]]), shape([[.2, .9], [1, 1], [1.2, 2.1], [.3, 2.3]])];
+
+  /* ================= Walking: a real distance field, so the river needs a bridge ================= */
+  const H = .05, X0 = -1.5, Y0 = -1.5, NX = 340, NY = 300, N = NX * NY, FAR = 1e6;
+  const ground = new Uint8Array(N);
+  { const c = document.createElement('canvas'); c.width = NX; c.height = NY; const g = c.getContext('2d', { willReadFrequently: true });
+    g.setTransform(1 / H, 0, 0, 1 / H, -X0 / H, -Y0 / H); g.fill(LAND, 'evenodd'); g.lineWidth = .14;
+    for (const [a, b] of BRIDGES) { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+    const d = g.getImageData(0, 0, NX, NY).data; for (let i = 0; i < N; i++) ground[i] = d[i * 4 + 3] > 127 ? 1 : 0; }
+  const cell = (x, y) => [clamp(Math.floor((x - X0) / H), 0, NX - 1), clamp(Math.floor((y - Y0) / H), 0, NY - 1)];
+
+  // Fast marching from one point, out to `limit` minutes. Returns a square patch of walking minutes.
+  function spread(x, y, limit) {
+    const [ci, cj] = cell(x, y), R = Math.ceil(limit * PACE / H) + 2, n = 2 * R + 1, i0 = ci - R, j0 = cj - R;
+    const d = new Float32Array(n * n).fill(FAR), done = new Uint8Array(n * n), heap = [], keys = [];
+    const ok = (i, j) => { const a = i0 + i, b = j0 + j; return i >= 0 && j >= 0 && i < n && j < n && a >= 0 && b >= 0 && a < NX && b < NY && ground[b * NX + a]; };
+    const push = (k, v) => { let i = heap.length; heap.push(k); keys.push(v); while (i) { const p = (i - 1) >> 1; if (keys[p] <= v) break; heap[i] = heap[p]; keys[i] = keys[p]; i = p; } heap[i] = k; keys[i] = v; };
+    const pop = () => { const top = heap[0], k = heap.pop(), v = keys.pop(), m = heap.length; if (m) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= m) break; if (c + 1 < m && keys[c + 1] < keys[c]) c++; if (keys[c] >= v) break; heap[i] = heap[c]; keys[i] = keys[c]; i = c; } heap[i] = k; keys[i] = v; } return top; };
+    const open = (r) => { for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (!ok(R + a, R + b)) return false; return true; };
+    const r0 = open(3) ? 3 : 1; // exact near the source, or the circles come out as diamonds
+    for (let a = -r0; a <= r0; a++) for (let b = -r0; b <= r0; b++) if (ok(R + a, R + b)) { const k = (R + b) * n + R + a; d[k] = Math.hypot(X0 + (ci + a + .5) * H - x, Y0 + (cj + b + .5) * H - y); push(k, d[k]); }
+    const cap = limit * PACE;
+    while (heap.length) {
+      const k = pop(); if (done[k]) continue; done[k] = 1; if (d[k] > cap) continue;
+      const i = k % n, j = (k - i) / n;
+      for (const [a, b] of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) {
+        if (!ok(a, b)) continue; const q = b * n + a; if (done[q]) continue;
+        const h = Math.min(a ? d[q - 1] : FAR, a < n - 1 ? d[q + 1] : FAR), v = Math.min(b ? d[q - n] : FAR, b < n - 1 ? d[q + n] : FAR), lo = Math.min(h, v), hi = Math.max(h, v);
+        const t = hi - lo < H ? (lo + hi + Math.sqrt(2 * H * H - (hi - lo) ** 2)) / 2 : lo + H;
+        if (t < d[q]) { d[q] = t; push(q, t); }
+      }
+    }
+    for (let pass = 0; pass < 2; pass++) { // bleed two cells into the water so the edge follows the shore, not the grid
+      const add = [];
+      for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const k = j * n + i; if (d[k] < FAR || ok(i, j)) continue; const m = Math.min(d[k - 1], d[k + 1], d[k - n], d[k + n]); if (m < FAR) add.push(k, m + H); }
+      for (let q = 0; q < add.length; q += 2) d[add[q]] = add[q + 1];
+    }
+    for (let k = 0; k < d.length; k++) if (d[k] < FAR) d[k] /= PACE;
+    return { i0, j0, n, d };
+  }
+  const walkTo = (p, x, y) => { const [i, j] = cell(x, y), a = i - p.i0, b = j - p.j0; return a < 0 || b < 0 || a >= p.n || b >= p.n || !ground[j * NX + i] ? FAR : p.d[b * p.n + a]; };
+  function trail(p, x, y) { // downhill from a point to the source: the way you would really walk
+    const [ci, cj] = cell(x, y), out = [[x, y]]; let i = ci - p.i0, j = cj - p.j0;
+    if (i < 0 || j < 0 || i >= p.n || j >= p.n) return out;
+    for (let g = 0; g < 200; g++) {
+      let best = p.d[j * p.n + i], bi = i, bj = j;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= p.n || v >= p.n || !ground[(v + p.j0) * NX + u + p.i0]) continue; const q = p.d[v * p.n + u] + (a && b ? .02 : 0); if (q < best) { best = q; bi = u; bj = v; } }
+      if (bi === i && bj === j) break; i = bi; j = bj;
+      if (g % 3 === 2) out.push([X0 + (i + p.i0 + .5) * H, Y0 + (j + p.j0 + .5) * H]);
+    }
+    return out;
+  }
+  function toLand(x, y) {
+    x = clamp(x, .15, VIEW.w - .15); y = clamp(y, .15, VIEW.h - .3);
+    const [ci, cj] = cell(x, y); if (ground[cj * NX + ci]) return [x, y];
+    let best = FAR, out = [x, y];
+    for (let r = 1; r < 80 && best > (r - 1) * H; r++) for (let a = -r; a <= r; a++) for (const [i, j] of [[ci + a, cj - r], [ci + a, cj + r], [ci - r, cj + a], [ci + r, cj + a]]) {
+      if (i < 0 || j < 0 || i >= NX || j >= NY || !ground[j * NX + i]) continue;
+      const px = X0 + (i + .5) * H, py = Y0 + (j + .5) * H, q = Math.hypot(px - x, py - y); if (q < best) { best = q; out = [px, py]; }
+    }
+    return out;
+  }
+
+  /* ================= Riding: Dijkstra over boarding and arriving at each station ================= */
+  const ids = Object.keys(S), ST = ids.map((id) => ({ id, name: S[id][0], x: S[id][1], y: S[id][2], at: S[id][3], patch: spread(S[id][1], S[id][2], 22) }));
+  const nodes = [], nodeAt = {}, edges = [];
+  LINES.forEach((L, l) => L.stops.forEach((id) => { const s = ids.indexOf(id); for (const k of ['b', 'a']) { nodeAt[k + s + '_' + l] = nodes.length; nodes.push({ s, l, k }); edges.push([]); } }));
+  LINES.forEach((L, l) => {
+    const n = L.stops.length;
+    for (let i = 0; i < (L.loop ? n : n - 1); i++) {
+      const a = ids.indexOf(L.stops[i]), b = ids.indexOf(L.stops[(i + 1) % n]), t = Math.hypot(ST[a].x - ST[b].x, ST[a].y - ST[b].y) * UNIT / L.kmMin + DWELL;
+      for (const [u, v] of [[a, b], [b, a]]) for (const k of ['b', 'a']) edges[nodeAt[k + u + '_' + l]].push([nodeAt['a' + v + '_' + l], t]);
+    }
+  });
+  nodes.forEach((n, i) => { if (n.k === 'a') nodes.forEach((m, j) => { if (m.k === 'b' && m.s === n.s && m.l !== n.l) edges[i].push([j, CHANGE + LINES[m.l].wait]); }); });
+
+  let W = 15, M = 35, shownM = 35, view = 'each', two = false, sel = 0;
+  const people = [
+    { name: 'Rowan', x: 3.3, y: 2.05, field: new Float32Array(N) }, { name: 'Amara', x: 10.5, y: 8.55, field: new Float32Array(N) },
+  ];
+  function solve(p) { // once per pin move. The slider never needs this
+    p.patch = spread(p.x, p.y, W + 1.5);
+    const dist = new Float64Array(nodes.length).fill(FAR), prev = new Int16Array(nodes.length).fill(-1), done = new Uint8Array(nodes.length);
+    p.access = ST.map((s) => { const w = walkTo(p.patch, s.x, s.y); return w <= W ? w : FAR; });
+    nodes.forEach((n, i) => { if (n.k === 'b') dist[i] = p.access[n.s] + LINES[n.l].wait; });
+    for (;;) { let u = -1, best = FAR; for (let i = 0; i < dist.length; i++) if (!done[i] && dist[i] < best) { best = dist[i]; u = i; } if (u < 0) break; done[u] = 1; for (const [v, t] of edges[u]) if (best + t < dist[v]) { dist[v] = best + t; prev[v] = u; } }
+    p.arr = new Float32Array(ST.length).fill(FAR); p.by = new Int16Array(ST.length).fill(-1);
+    nodes.forEach((n, i) => { if (n.k === 'a' && dist[i] < p.arr[n.s]) { p.arr[n.s] = dist[i]; p.by[n.s] = i; } });
+    p.dist = dist; p.prev = prev;
+    p.times = PLACES.map((q) => timeTo(p, q[2], q[3]).t);
+  }
+  function timeTo(p, x, y) {
+    let w = walkTo(p.patch, x, y), t = w <= W ? w : FAR, via = -1;
+    ST.forEach((s, i) => { if (p.arr[i] >= t) return; const e = walkTo(s.patch, x, y); if (e <= W && p.arr[i] + e < t) { t = p.arr[i] + e; via = i; } });
+    return { t, via };
+  }
+  function journey(p, x, y) {
+    const { t, via } = timeTo(p, x, y); if (t >= FAR) return null;
+    if (via < 0) return { t, legs: [['Walk', Math.ceil(t)]], walks: [trail(p.patch, x, y)], rides: [] };
+    const chain = []; for (let i = p.by[via]; i >= 0; i = p.prev[i]) chain.unshift(i);
+    const first = nodes[chain[0]], raw = [['Walk', p.access[first.s]], ['wait', p.dist[chain[0]]]], rides = [{ l: first.l, pts: [first.s] }];
+    for (let i = 1; i < chain.length; i++) {
+      const n = nodes[chain[i]];
+      if (n.k === 'b') { raw.push(['change', p.dist[chain[i]]]); rides.push({ l: n.l, pts: [n.s] }); }
+      else { rides[rides.length - 1].pts.push(n.s); if (nodes[chain[i + 1]]?.k !== 'a') raw.push([LINES[n.l], p.dist[chain[i]]]); }
+    }
+    raw.push(['walk', t]); // running totals, rounded once, so that the parts always add up to the whole
+    let before = 0; const legs = raw.map(([k, at]) => { const m = Math.ceil(at - 1e-6) - before; before += m; return [k, m]; }).filter((l) => l[1]);
+    return { t, legs, walks: [trail(p.patch, ST[first.s].x, ST[first.s].y), trail(ST[via].patch, x, y)], rides };
+  }
+
+  // Slack in minutes at every cell: above zero is reachable. Clean contours come from this being continuous.
+  function fill(p, m) {
+    const f = p.field; f.fill(-3);
+    const stamp = (q, a) => {
+      for (let j = 0; j < q.n; j++) { const gj = q.j0 + j; if (gj < 0 || gj >= NY) continue;
+        for (let i = 0; i < q.n; i++) { const gi = q.i0 + i; if (gi < 0 || gi >= NX) continue; const w = q.d[j * q.n + i], v = Math.min(m - a, W) - w; if (v > f[gj * NX + gi]) f[gj * NX + gi] = v; } }
+    };
+    stamp(p.patch, 0); ST.forEach((s, i) => { if (p.arr[i] < m) stamp(s.patch, p.arr[i]); });
+  }
+  const link = new Int32Array(2 * N), CASES = [[], [3, 0], [0, 1], [3, 1], [1, 2], [3, 0, 1, 2], [0, 2], [3, 2], [2, 3], [2, 0], [0, 1, 2, 3], [2, 1], [1, 3], [1, 0], [0, 3], []];
+  function outline(f) { // marching squares, joined into loops so that a dash pattern can run along them
+    link.fill(-1); const starts = [], path = new Path2D();
+    for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
+      const k = j * NX + i, c = (f[k] > 0) | (f[k + 1] > 0) << 1 | (f[k + NX + 1] > 0) << 2 | (f[k + NX] > 0) << 3;
+      if (!c || c === 15) continue;
+      const e = [2 * k, 2 * (k + 1) + 1, 2 * (k + NX), 2 * k + 1], q = CASES[c];
+      for (let s = 0; s < q.length; s += 2) { link[e[q[s]]] = e[q[s + 1]]; starts.push(e[q[s]]); }
+    }
+    const at = (e) => { const k = e >> 1, i = k % NX, j = (k - i) / NX, o = e & 1 ? k + NX : k + 1, t = f[k] / (f[k] - f[o]); return [X0 + (i + .5 + (e & 1 ? 0 : t)) * H, Y0 + (j + .5 + (e & 1 ? t : 0)) * H]; };
+    for (const s of starts) { if (link[s] < 0) continue; let e = s, open = true; while (e >= 0 && link[e] >= 0) { const q = at(e); open ? path.moveTo(...q) : path.lineTo(...q); open = false; const nx = link[e]; link[e] = -1; e = nx; } if (e === s) path.closePath(); else path.lineTo(...at(e)); }
+    return path;
+  }
+
+  /* ================= Colour and the two prepared maps: lights off, lights on ================= */
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgb = (name) => { probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), css = (c, a = 1) => `rgb(${c.join(' ')} / ${a})`;
+  let C, k = 60, ox = 0, oy = 0, cw = 0, ch = 0, dpr = 1;
+  const layer = () => { const c = document.createElement('canvas'); return { c, g: c.getContext('2d') }; };
+  const off = layer(), on = layer(), tmp = layer(), low = layer(); low.c.width = NX; low.c.height = NY;
+  const pix = low.g.createImageData(NX, NY);
+  const streets = (() => { // two grids that disagree, as old and new towns do
+    const p = [new Path2D(), new Path2D()]; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (const [a, cx, cy, clip] of [[.22, 2, 6, (x, y) => x < riverX(y)], [-.13, 11, 5, (x, y) => x >= riverX(y)]]) for (const turn of [0, Math.PI / 2]) {
+      const c = Math.cos(a + turn), s = Math.sin(a + turn);
+      for (let o = -13; o < 13; o += .19 + rnd() * .1) { const big = rnd() < .16 ? 1 : 0; let pen = false; for (let t = -14; t < 14; t += .25) { const x = cx + c * t - s * o, y = cy + s * t + c * o; if (clip(x, y) && (big || Math.sin(o * 40 + Math.floor(t * .9) * 7) < .55)) { pen ? p[big].lineTo(x, y) : p[big].moveTo(x, y); pen = true; } else pen = false; } }
+    }
+    return p;
+  })();
+  function riverX(y) { for (let i = 1; i < mid.length; i++) if (mid[i][1] > y) return mid[i][0]; return 7.4; }
+
+  function palette() {
+    const t = Object.fromEntries(['bg', 'surface', 'surface-2', 'text', 'text-muted', 'accent', 'accent-2', 'info', 'good', 'c3', 'c4', 'c5', 'c6'].map((n) => [n, rgb('--' + n)]));
+    const dark = t.bg[0] * .3 + t.bg[1] * .59 + t.bg[2] * .11 < 120;
+    C = { ...t, dark, who: [t.accent, t['accent-2']], line: LINES.map((l) => t[l.c.slice(2)]),
+      off: dark ? t.bg : mix(t.bg, t.text, .17), on: dark ? mix(t['surface-2'], t.text, .13) : mix(t.surface, [255, 255, 255], .3), water: dark ? mix(t.bg, t.info, .17) : mix(t['surface-2'], t.info, .34) };
+  }
+  function prepare() {
+    for (const [L, lit] of [[off, false], [on, true]]) {
+      L.c.width = cv.width; L.c.height = cv.height; const g = L.g, land = lit ? C.on : C.off;
+      g.setTransform(k * dpr, 0, 0, k * dpr, ox * dpr, oy * dpr); const px = 1 / k;
+      g.fillStyle = css(land); g.fillRect(-20, -20, 60, 60);
+      g.strokeStyle = css(mix(land, C.text, lit ? .17 : .07)); g.lineWidth = px; g.stroke(streets[0]); g.lineWidth = 2.4 * px; g.stroke(streets[1]);
+      g.fillStyle = css(mix(land, C.good, lit ? .3 : .13)); PARKS.forEach((p) => g.fill(p));
+      g.save(); g.translate(13.2, 2.6); g.rotate(-.5); g.fillStyle = css(mix(land, C.text, lit ? .24 : .13)); g.fillRect(-.9, -.07, 1.9, .14); g.fillRect(-.6, .16, 1.5, .1); g.restore();
+      g.fillStyle = css(C.water); g.fill(WATER); g.strokeStyle = css(mix(C.water, C.text, .25)); g.lineWidth = 1.2 * px; g.stroke(WATER);
+      for (const [a, b] of BRIDGES) { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineWidth = 9 * px; g.strokeStyle = css(mix(land, C.text, .45)); g.stroke(); g.lineWidth = 6 * px; g.strokeStyle = css(lit ? C.on : mix(C.off, C.text, .1)); g.stroke(); }
+      g.lineJoin = g.lineCap = 'round';
+      LINES.forEach((ln, l) => rideSegments(ln).forEach(([a, b]) => { stroke(g, seg(l, a, b), 3.5 * px, css(mix(land, C.line[l], lit ? 1 : .3))); }));
+      for (const s of ST) { const hub = LINES.filter((l) => l.stops.includes(s.id)).length > 1; g.beginPath(); g.arc(s.x, s.y, (hub ? 5.5 : 3.6) * px, 0, 7); g.fillStyle = css(lit ? C.bg : C.off); g.fill(); g.lineWidth = 2 * px; g.strokeStyle = css(mix(land, C.text, lit ? 1 : .45)); g.stroke(); }
+    }
+  }
+  const rideSegments = (L) => L.stops.map((s, i) => [ids.indexOf(s), ids.indexOf(L.stops[(i + 1) % L.stops.length])]).slice(0, L.loop ? undefined : -1);
+  const shared = {}; LINES.forEach((L, l) => rideSegments(L).forEach(([a, b]) => { (shared[Math.min(a, b) + '_' + Math.max(a, b)] ||= []).push(l); }));
+  function seg(l, a, b) { // two lines on one stretch run side by side
+    const both = shared[Math.min(a, b) + '_' + Math.max(a, b)] || [l], [p, q] = [ST[Math.min(a, b)], ST[Math.max(a, b)]], o = both.length > 1 ? (both.indexOf(l) - .5) * 5 / k : 0, d = Math.hypot(q.x - p.x, q.y - p.y), nx = -(q.y - p.y) / d * o, ny = (q.x - p.x) / d * o;
+    return [[p.x + nx, p.y + ny], [q.x + nx, q.y + ny]];
+  }
+  function stroke(g, pts, w, color, dash = []) { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.lineWidth = w; g.strokeStyle = color; g.setLineDash(dash); g.stroke(); g.setLineDash([]); }
+
+  function light(f, g2, paint, alpha) { // one low-resolution pass, smoothed up to the size of the screen
+    const d = pix.data; for (let i = 0; i < N; i++) { const s = g2 ? Math.max(f[i], g2[i]) : f[i]; d[i * 4] = paint[0]; d[i * 4 + 1] = paint[1]; d[i * 4 + 2] = paint[2]; d[i * 4 + 3] = s <= -.3 ? 0 : alpha(s); }
+    low.g.putImageData(pix, 0, 0);
+  }
+  const spill = (g) => { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(low.c, (ox + X0 * k) * dpr, (oy + Y0 * k) * dpr, NX * H * k * dpr, NY * H * k * dpr); };
+  const world = () => ctx.setTransform(k * dpr, 0, 0, k * dpr, ox * dpr, oy * dpr);
+  const both = new Float32Array(N);
+  let pops = [], shownArr = [null, null], route = null;
+
+  function paint(now) {
+    const live = two ? people : people.slice(0, 1), px = 1 / k;
+    live.forEach((p) => fill(p, shownM));
+    const meet = two && view === 'both';
+    if (meet) for (let i = 0; i < N; i++) both[i] = Math.min(people[0].field[i], people[1].field[i]);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(off.c, 0, 0);
+    const edge = (s) => 255 * clamp((s + .25) / 1.5, 0, 1);
+    light(meet ? both : people[0].field, two && !meet ? people[1].field : null, [0, 0, 0], edge);
+    tmp.g.globalCompositeOperation = 'copy'; spill(tmp.g); tmp.g.globalCompositeOperation = 'source-in'; tmp.g.drawImage(on.c, 0, 0); ctx.drawImage(tmp.c, 0, 0);
+    // A warm centre round each place you arrive: it reads as a lamp and not as a painted disc
+    const glow = C.dark ? 74 : 58; world(); ctx.save(); ctx.clip(LAND, 'evenodd'); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (meet) { light(both, null, C.text, (s) => clamp(s / 2, 0, 1) * 16); spill(ctx); } else live.forEach((p, i) => { light(p.field, null, C.who[i], (s) => s <= 0 ? 0 : 14 + clamp(s / 14, 0, 1) * glow); spill(ctx); });
+    ctx.restore(); world(); ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.save(); ctx.clip(LAND, 'evenodd');
+    live.forEach((p, i) => { const o = outline(p.field); ctx.setLineDash(i ? [7 * px, 5 * px] : []); ctx.lineCap = 'butt'; ctx.lineWidth = (meet ? 1.4 : 2.4) * px; ctx.strokeStyle = css(C.who[i], meet ? .8 : 1); ctx.stroke(o); });
+    ctx.setLineDash([]);
+    if (meet) { ctx.lineWidth = 3 * px; ctx.strokeStyle = css(C.text); ctx.stroke(outline(both)); }
+    ctx.restore();
+
+    pops = pops.filter((q) => now - q.at < 900);
+    for (const q of pops) { const t = (now - q.at) / 900, e = 1 - (1 - t) ** 3; ctx.beginPath(); ctx.arc(ST[q.s].x, ST[q.s].y, (6 + e * 30) * px, 0, 7); ctx.lineWidth = (4 * (1 - t) + .5) * px; ctx.strokeStyle = css(C.who[q.p], 1 - t); ctx.stroke(); }
+
+    if (route) for (const r of route) {
+      r.walks.forEach((w) => { stroke(ctx, w, 7 * px, css(C.dark ? C.bg : C.surface)); stroke(ctx, w, 3.4 * px, css(C.who[r.who]), [.01, 7 * px]); });
+      for (const pass of [0, 1]) for (const d of r.rides) for (let i = 1; i < d.pts.length; i++) stroke(ctx, seg(d.l, d.pts[i - 1], d.pts[i]), (pass ? 6 : 11) * px, css(pass ? C.line[d.l] : C.text));
+      for (const d of r.rides) for (const [i, s] of d.pts.entries()) { const end = !i || i === d.pts.length - 1; ctx.beginPath(); ctx.arc(ST[s].x, ST[s].y, (end ? 6.5 : 2.5) * px, 0, 7); ctx.fillStyle = css(C.bg); ctx.fill(); if (end) { ctx.lineWidth = 2.6 * px; ctx.strokeStyle = css(C.text); ctx.stroke(); } }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = '500 11px ' + getComputedStyle(root).fontFamily; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    const named = new Set((route || []).flatMap((r) => r.rides.flatMap((d) => [d.pts[0], d.pts[d.pts.length - 1]])));
+    ST.forEach((s, i) => {
+      const lit = Math.max(...live.map((p) => Math.max(p.arr[i] < FAR ? shownM - p.arr[i] : 0, p.access[i] < FAR ? shownM - p.access[i] : 0)));
+      const a = named.has(i) ? 1 : clamp(lit / 1.5, 0, 1); if (!a) return;
+      let x = ox + s.x * k, y = oy + s.y * k; const o = 10;
+      ctx.textAlign = { l: 'right', r: 'left' }[s.at] || 'center'; x += s.at === 'r' ? o : s.at === 'l' ? -o : 0; y += s.at === 't' ? -o - 4 : s.at === 'b' ? o + 5 : 0;
+      ctx.globalAlpha = a; ctx.lineWidth = 3.5; ctx.strokeStyle = css(C.on, .85); ctx.strokeText(s.name, x, y); ctx.fillStyle = css(mix(C['text-muted'], C.text, named.has(i) ? 1 : .35)); ctx.fillText(s.name, x, y); ctx.globalAlpha = 1;
+    });
+  }
+
+  /* ================= Markers, pins, list ================= */
+  const ICON = {
+    cup: 'M3 5h8v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 6h1.5a1.6 1.6 0 0 1 0 3.4H11', plane: 'M8 2v12M2.5 9 8 6l5.5 3M6 14l2-1.2L10 14', anchor: 'M8 5v9M3 9.5C3.6 12.4 5.400 14 8 14s4.400-1.600 5-4.500M5.500 7.500h5M8 5a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3', book: 'M8 4.500C6.500 3.400 4.500 3 2.500 3.200v9c2-.2 4 .2 5.500 1.300 1.500-1.100 3.500-1.500 5.500-1.300v-9C11.500 3 9.500 3.400 8 4.500v9',
+    leaf: 'M3 13C3 6 7 3 13 3c0 6-3 9-8 9M3.500 13 9 7', ball: 'M8 2.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11M2.500 8h11M8 2.500c3 3.500 3 7.500 0 11', bag: 'M3.500 6h9l.7 7.500H2.800zM5.500 6a2.500 2.500 0 0 1 5 0', wave: 'M2 6c2-2 4 2 6 0s4 2 6 0M2 11c2-2 4 2 6 0s4 2 6 0', star: 'M8 2.500 9.500 6.400l4 .3-3.100 2.700 1 4L8 11.200l-3.400 2.200 1-4L2.500 6.700l4-.3z', hill: 'M1.500 13 6 5l3 5 2-3 3.500 6z', sun: 'M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 1.500v1.500M8 13v1.500M1.500 8H3M13 8h1.500M3.500 3.500l1 1M11.500 11.500l1 1M12.500 3.500l-1 1M4.500 11.500l-1 1',
+  };
+  const icon = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+  $('legend').innerHTML = LINES.map((l) => `<li style="--l:var(${l.c})"><i></i>${l.name}</li>`).join('');
+  const marks = PLACES.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.className = `trm-place at-${p[4]}`; b.innerHTML = `<i>${icon(p[1], 14)}</i><span>${p[0]}</span>`; map.insertBefore(b, $('legend')); return b; });
+  const rows = PLACES.map((p) => { const li = document.createElement('li'); li.innerHTML = `<button type="button" class="trm-row">${icon(p[1])}<span>${p[0]}</span><em></em><em></em></button>`; $('list').append(li); return li; });
+  const ticks = PLACES.map(() => $('ticks').appendChild(document.createElement('i')));
+  people.forEach((p, i) => {
+    Object.assign(p, { tx: p.x, ty: p.y, vx: p.x, vy: p.y });
+    p.spot = document.createElement('div'); p.spot.className = 'trm-spot'; p.pin = document.createElement('button'); p.pin.type = 'button'; p.pin.className = 'trm-pin'; p.pin.setAttribute('aria-roledescription', 'map pin');
+    const v = i ? ['--accent-2', '--on-accent-2', 'M5 0h26a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-7l-6 14-6-14H5a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z'] : ['--accent', '--on-accent', 'M18 0a17 17 0 0 1 17 17c0 10-11 18-17 29C12 35 1 27 1 17A17 17 0 0 1 18 0z'];
+    p.pin.innerHTML = `<svg width="36" height="46" viewBox="0 0 36 46" aria-hidden="true"><path d="${v[2]}" fill="var(${v[0]})" stroke="var(--bg)" stroke-width="2"/><text x="18" y="${i ? 22 : 23}" text-anchor="middle" font-size="17" font-weight="700" fill="var(${v[1]})">${p.name[0]}</text></svg>`;
+    p.pin.dataset.who = i; map.insertBefore(p.spot, card); map.insertBefore(p.pin, card);
+    solve(p);
+  });
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const mins = (t) => t >= FAR ? '\u2013' : String(Math.ceil(t));
+  const nearest = (p) => ST.reduce((a, s) => Math.hypot(s.x - p.x, s.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? s : a).name;
+
+  function panel() {
+    const meet = two && view === 'both', A = people[0].times, B = people[1].times, me = people[two ? sel : 0].times;
+    const key = PLACES.map((_, i) => meet ? Math.max(A[i], B[i]) : me[i]), lit = key.map((t) => t <= M), n = lit.filter(Boolean).length;
+    const order = PLACES.map((_, i) => i).sort((a, b) => lit[b] - lit[a] || (meet && lit[a] ? Math.abs(Math.ceil(A[a]) - Math.ceil(B[a])) - Math.abs(Math.ceil(A[b]) - Math.ceil(B[b])) : 0) || key[a] - key[b] || a - b);
+    root.classList.toggle('is-two', two);
+    const rh = rows[0].offsetHeight || 25;
+    order.forEach((i, at) => {
+      const li = rows[i], b = li.firstChild, e = b.querySelectorAll('em'); li.style.transform = `translateY(${at * rh + (at >= n ? 16 : 0)}px)`; li.classList.toggle('is-lit', lit[i]);
+      put(e[0], mins(A[i])); e[0].classList.toggle('is-in', A[i] <= M); e[1].hidden = !two; if (two) { put(e[1], mins(B[i])); e[1].classList.toggle('is-in', B[i] <= M); }
+      const say = (t) => t >= FAR ? 'out of reach' : Math.ceil(t) + ' minutes'; b.setAttribute('aria-label', two ? `${PLACES[i][0]}, Rowan ${say(A[i])}, Amara ${say(B[i])}` : `${PLACES[i][0]}, ${say(A[i])}${lit[i] ? '' : ', beyond the limit'}`);
+      li.dataset.at = at;
+      ticks[i].hidden = key[i] > 60; ticks[i].style.left = (key[i] - 5) / 55 * 100 + '%'; ticks[i].classList.toggle('is-lit', lit[i]); if (key[i] < 5) ticks[i].style.left = 0;
+      marks[i].setAttribute('aria-label', `${PLACES[i][0]}, ${key[i] >= FAR ? 'out of reach' : Math.ceil(key[i]) + ' minutes'}`);
+      marks[i].classList.toggle('is-lit', meet ? lit[i] : two ? A[i] <= M || B[i] <= M : lit[i]);
+    });
+    // Reading order follows what is seen, but never while someone is inside the list
+    if (!$('list').contains(document.activeElement)) { const now = [...$('list').children].slice(1), want = order.map((i) => rows[i]); if (want.some((r, i) => r !== now[i]) && !drag) $('list').append(...want); }
+    $('cut').style.transform = `translateY(${n * rh}px)`; put($('cut'), n === 14 ? 'All within reach' : `${M} min`);
+    put($('m'), String(M)); $('range').value = M; $('range').style.setProperty('--at', (M - 5) / 55 * 100 + '%'); $('range').setAttribute('aria-valuetext', `${M} minutes, ${n} of 14 places`);
+    const c = (t) => t.filter((v) => v <= M).length;
+    $('count').innerHTML = meet ? `<b>${n} of 14</b> places<br>both can reach` : two ? `Rowan <b>${c(A)}</b>, Amara <b>${c(B)}</b><br>of 14 places` : `<b>${n} of 14</b> places<br>within reach`;
+    put($('sort'), meet ? 'Fairest split first' : two ? `Nearest to ${people[sel].name}` : 'Nearest first'); $('h1').hidden = !two; put($('h0'), two ? 'R' : 'min'); $('h0').classList.toggle('trm-key', two);
+    // One line that always offers a next step
+    const rest = order.slice(n).filter((i) => key[i] <= 60), stuck = people[two ? sel : 0], noStop = !stuck.access.some((w) => w < FAR), first = rest.length ? Math.min(...rest.map((i) => key[i])) : FAR, who = rest.find((i) => key[i] === first);
+    let text, go = 0;
+    if (meet && !n) { if (first < FAR) { text = `No shared place at ${M} min. The first one appears at ${Math.ceil(first)}.`; go = first; } else text = `No shared place, even in an hour, with walks of ${W} min or less.`; }
+    else if (noStop && !meet) text = `No stop within a ${W} min walk of ${stuck.name}, so this is a walking circle only.`;
+    else if (meet) { const i = order[0]; text = `Fairest: ${PLACES[i][0]}, ${mins(A[i])} and ${mins(B[i])} min.`; if (first < FAR) go = first; }
+    else if (first < FAR) { text = `Next to light up: ${PLACES[who][0]}`; go = first; }
+    else text = n === 14 ? 'Every place on the map is in reach.' : `The rest needs a longer walk than ${W} min.`;
+    put($('next'), text); $('set').hidden = !go; if (go) { put($('set'), `${meet && n ? 'Next at' : 'Set'} ${Math.ceil(go)} min`); $('set').dataset.m = Math.ceil(go); }
+    people.forEach((p, i) => { put($('near' + i), nearest(p)); p.pin.hidden = p.spot.hidden = i > 0 && !two; p.pin.classList.toggle('is-sel', i === sel); p.pin.setAttribute('aria-label', `${p.name}'s pin, near ${nearest(p)}. Arrow keys move it`); });
+    $('pa').setAttribute('aria-pressed', sel === 0); $('pb').setAttribute('aria-pressed', sel === 1); $('pb').hidden = $('drop').hidden = $('view').hidden = !two; $('add').hidden = two;
+    $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === view)); $('walk').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.w === W));
+    $('undo').hidden = !past.length;
+  }
+  function summary() {
+    const c = (p) => p.times.filter((t) => t <= M).length;
+    if (two && view === 'both') { const n = PLACES.filter((_, i) => people[0].times[i] <= M && people[1].times[i] <= M).length; return n ? `${n} shared place${n > 1 ? 's' : ''} within ${M} minutes. ${$('next').textContent}` : $('next').textContent; }
+    return `${people[sel].name} near ${nearest(people[sel])}: ${c(people[sel])} of 14 places within ${M} minutes.`;
+  }
+  let sayT; const say = () => { clearTimeout(sayT); if (!hf.preview) sayT = setTimeout(() => hf.announce(summary()), 400); };
+
+  /* ================= The route behind a place or any point ================= */
+  let hot = null, held = -1; // hot: {x, y, name, i} under the pointer; held: a place that was picked
+  const legText = (j) => j.legs.map(([n, m]) => n.name ? `<u style="--l:var(${n.c})">${n.name}</u> ${m}` : `${n} ${m}`).join(', ');
+  function explain() {
+    const h = hot || (held >= 0 ? { x: PLACES[held][2], y: PLACES[held][3], name: PLACES[held][0], i: held } : null);
+    marks.forEach((m, i) => m.classList.toggle('is-on', h?.i === i)); rows.forEach((r, i) => { r.firstChild.classList.toggle('is-on', h?.i === i); r.firstChild.setAttribute('aria-pressed', held === i); });
+    route = null; card.hidden = !h || !!drag; if (card.hidden) return wake();
+    const who = two ? (view === 'both' || h.i !== undefined ? [0, 1] : [sel]) : [0], js = who.map((w) => ({ ...journey(people[w], h.x, h.y), who: w }));
+    route = js.filter((j) => j.t !== undefined && (j.t <= M || js.length === 1 || h.i !== undefined));
+    const over = (j) => j.t > M ? `, ${Math.ceil(j.t) - M} over` : '';
+    card.innerHTML = (h.name ? `<b>${h.name}</b>` : '') + js.map((j) => { const p = people[j.who], tag = two ? `<i class="trm-key ${j.who ? 'is-b' : ''}" style="font-style:normal">${p.name[0]}</i>` : ''; return `<p>${tag}<span>${j.t === undefined ? `No way here with walks of ${W} min or less` : `<b>${Math.ceil(j.t)} min${over(j)}</b><br>${legText(j)}`}</span></p>`; }).join('');
+    const w = card.offsetWidth, hh = card.offsetHeight, x = ox + h.x * k, y = oy + h.y * k;
+    card.style.transform = `translate(${Math.round(x + 22 + w > cw - 8 ? Math.max(8, x - w - 22) : x + 22)}px, ${Math.round(clamp(y + (y > ch - hh - 90 ? -hh - 22 : 22), 8, ch - hh - 8))}px)`;
+    wake();
+  }
+  const pick = (i) => { held = held === i ? -1 : i; hot = null; explain(); if (held >= 0) { const js = (two ? [0, 1] : [0]).map((w) => [people[w], journey(people[w], PLACES[i][2], PLACES[i][3])]); hf.announce(`${PLACES[i][0]}. ` + js.map(([p, j]) => `${p.name}: ` + (j ? `${Math.ceil(j.t)} minutes. ${j.legs.map(([n, m]) => `${n.name || n} ${m}`).join(', ')}` : 'out of reach')).join('. ')); } };
+  rows.forEach((r, i) => { const b = r.firstChild; b.addEventListener('click', () => pick(i)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hot = { x: PLACES[i][2], y: PLACES[i][3], name: PLACES[i][0], i }; explain(); } }); b.addEventListener('pointerleave', () => { hot = null; explain(); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { hot = { x: PLACES[i][2], y: PLACES[i][3], name: PLACES[i][0], i }; explain(); } }); b.addEventListener('blur', () => { hot = null; explain(); });
+    b.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); const at = +r.dataset.at + d; rows.find((q) => +q.dataset.at === at)?.firstChild.focus(); }); });
+  marks.forEach((m, i) => { m.addEventListener('click', () => pick(i)); m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !drag) { hot = { x: PLACES[i][2], y: PLACES[i][3], name: PLACES[i][0], i }; explain(); } }); });
+
+  /* ================= Moving a pin ================= */
+  let drag = null; const past = []; let pastAt = 0;
+  const remember = (merge) => { const now = performance.now(); if (!merge || now - pastAt > 1200) past.push([sel, people[sel].tx, people[sel].ty]); pastAt = now; if (past.length > 30) past.shift(); };
+  const at = (e) => { const r = map.getBoundingClientRect(); return [(e.clientX - r.left - ox) / k, (e.clientY - r.top - oy) / k]; };
+  map.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || e.target.closest('.trm-place, .trm-walk, .trm-undo')) return;
+    const pin = e.target.closest('.trm-pin'), [x, y] = at(e);
+    if (pin) sel = +pin.dataset.who; else e.preventDefault();
+    const p = people[sel]; remember(); hot = null; held = -1;
+    drag = { id: e.pointerId, dx: pin ? p.x - x : 0, dy: pin ? p.y - y : 0, direct: !!pin, from: [p.tx, p.ty], moved: false };
+    map.setPointerCapture(e.pointerId); p.pin.classList.add('is-up'); p.spot.classList.add('is-up'); p.pin.classList.add('by-hand'); p.pin.focus({ preventScroll: true });
+    if (!pin) steer(p, x, y); explain(); panel();
+  });
+  function steer(p, x, y) { [p.tx, p.ty] = toLand(x, y); drag.raw = [x, y]; if (drag.direct) { p.x = p.tx; p.y = p.ty; solve(p); } wake(); }
+  map.addEventListener('pointermove', (e) => {
+    if (drag) { if (e.pointerId !== drag.id) return; const [x, y] = at(e); drag.moved = true; steer(people[sel], x + drag.dx, y + drag.dy); return; }
+    if (e.pointerType !== 'mouse' || e.target.closest('.trm-place')) return;
+    const [x, y] = at(e), [i, j] = cell(x, y);
+    hot = e.target.closest('.trm-pin, .trm-walk, .trm-undo') || x < 0 || y < 0 || x > 14 || !ground[j * NX + i] ? null : { x, y }; explain();
+  });
+  map.addEventListener('pointerleave', () => { if (!drag) { hot = null; explain(); } });
+  function release(e, cancel) {
+    if (!drag || (e && e.pointerId !== drag.id)) return; const p = people[sel];
+    if (cancel) { [p.tx, p.ty] = drag.from; past.pop(); } else if (Math.hypot(p.tx - drag.from[0], p.ty - drag.from[1]) < .01) past.pop();
+    drag = null; p.pin.classList.remove('is-up'); p.spot.classList.remove('is-up'); wake(); panel(); say();
+  }
+  map.addEventListener('pointerup', (e) => release(e)); map.addEventListener('pointercancel', (e) => release(e, true));
+  function undo() { const q = past.pop(); if (!q) return; const refocus = document.activeElement === $('undo') && !past.length; sel = q[0]; people[sel].tx = q[1]; people[sel].ty = q[2]; panel(); wake(); say(); if (refocus) people[sel].pin.focus(); }
+  $('undo').addEventListener('click', undo);
+  people.forEach((p, i) => {
+    p.pin.addEventListener('focus', () => { if (sel !== i) { sel = i; panel(); } });
+    p.pin.addEventListener('blur', () => p.pin.classList.remove('by-hand'));
+    p.pin.addEventListener('keydown', (e) => { p.pin.classList.remove('by-hand'); const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || e.metaKey || e.ctrlKey) return; e.preventDefault(); sel = i; remember(true); const s = e.shiftKey ? .5 : .1;
+      let [x, y] = toLand(p.tx + d[0] * s, p.ty + d[1] * s);
+      for (let q = 2; q < 20 && ((x - p.tx) * d[0] + (y - p.ty) * d[1]) < .04; q++) [x, y] = toLand(p.tx + d[0] * s * q, p.ty + d[1] * s * q); // hop the river instead of sticking to its bank
+      p.tx = x; p.ty = y; panel(); wake(); say(); });
+  });
+
+  /* ================= Minutes, walking limit, people ================= */
+  function setM(m) { m = clamp(Math.round(m), 5, 60); if (m === M) return; M = m; panel(); if (hot || held >= 0) explain(); wake(); }
+  $('range').addEventListener('input', (e) => { setM(+e.target.value); });
+  $('set').addEventListener('click', (e) => { setM(+e.currentTarget.dataset.m); say(); });
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); return undo(); }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '[' || e.key === ']') { setM(M + (e.key === ']' ? 1 : -1)); if (document.activeElement !== $('range')) say(); }
+    if (e.key === 'Escape') { if (drag) release(null, true); else if (held >= 0 || hot) { held = -1; hot = null; explain(); } }
+  });
+  $('walk').addEventListener('click', (e) => { const w = +e.target.dataset.w; if (!w) return; W = w; people.forEach(solve); panel(); explain(); wake(); say(); });
+  $('pa').addEventListener('click', () => { sel = 0; panel(); }); $('pb').addEventListener('click', () => { sel = 1; panel(); });
+  $('add').addEventListener('click', () => { two = true; sel = 1; view = 'each'; shownArr[1] = null; panel(); explain(); wake(); $('pb').focus(); say(); if (!hf.reducedMotion) people[1].pin.firstChild.animate([{ transform: 'translateY(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.5,.5,1)' }); });
+  $('drop').addEventListener('click', () => { two = false; sel = 0; view = 'each'; past.splice(0, past.length, ...past.filter((q) => !q[0])); panel(); explain(); wake(); $('add').focus(); say(); });
+  $('view').addEventListener('click', (e) => { if (!e.target.dataset.v) return; view = e.target.dataset.v; panel(); explain(); wake(); say(); });
+
+  /* ================= The loop: only runs while something moves ================= */
+  let raf = 0, last = 0;
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || .016), still = hf.reducedMotion; last = now; let busy = false, moved = false;
+    const ease = (tau) => still ? 1 : 1 - Math.exp(-dt / tau);
+    if (Math.abs(M - shownM) > .02) { shownM += (M - shownM) * ease(.085); busy = true; } else shownM = M;
+    people.forEach((p, i) => {
+      if (Math.hypot(p.tx - p.x, p.ty - p.y) > .004) { const f = ease(drag ? .045 : .075), n = still ? [p.tx, p.ty] : toLand(p.x + (p.tx - p.x) * f, p.y + (p.ty - p.y) * f); // may skip over the river
+        if (Math.hypot(n[0] - p.x, n[1] - p.y) < .003) n.splice(0, 2, p.tx, p.ty); [p.x, p.y] = n; solve(p); busy = moved = true; }
+      else if (p.x !== p.tx || p.y !== p.ty) { p.x = p.tx; p.y = p.ty; solve(p); moved = true; }
+      const held = drag && i === sel && drag.raw, gx = held ? drag.raw[0] : p.x, gy = held ? drag.raw[1] : p.y, f = held && drag.direct ? 1 : ease(.04);
+      p.vx += (gx - p.vx) * f; p.vy += (gy - p.vy) * f; if (Math.hypot(gx - p.vx, gy - p.vy) > .003) busy = true; else { p.vx = gx; p.vy = gy; }
+      p.pin.style.transform = `translate(${ox + p.vx * k}px, ${oy + p.vy * k}px)`; p.spot.style.transform = `translate(${ox + p.x * k}px, ${oy + p.y * k}px)`;
+      // New islands: a ring at the stop where one has just opened
+      if (i && !two) return; const lit = Array.from(p.arr, (a) => a < shownM);
+      if (shownArr[i] && !still) lit.forEach((l, s) => { if (l && !shownArr[i][s] && p.access[s] > W && (!drag || Math.hypot(ST[s].x - p.x, ST[s].y - p.y) > 4) && !pops.some((q) => q.s === s && now - q.at < 400)) pops.push({ s, p: i, at: now }); });
+      shownArr[i] = lit;
+    });
+    if (moved || drag) panel();
+    if (moved && (held >= 0 || hot)) explain();
+    paint(now);
+    raf = busy || pops.length ? requestAnimationFrame(frame) : 0;
+  }
+
+  function size() {
+    const r = map.getBoundingClientRect(); cw = r.width; ch = r.height; dpr = Math.min(2, devicePixelRatio || 1); if (!cw || !ch) return;
+    cv.width = tmp.c.width = Math.round(cw * dpr); cv.height = tmp.c.height = Math.round(ch * dpr);
+    k = Math.min(cw / VIEW.w, ch / VIEW.h); ox = (cw - VIEW.w * k) / 2; oy = (ch - VIEW.h * k) / 2;
+    marks.forEach((m, i) => { m.style.transform = `translate(${ox + PLACES[i][2] * k}px, ${oy + PLACES[i][3] * k}px)`; });
+    prepare(); panel(); wake();
+  }
+  palette(); size(); new ResizeObserver(size).observe(map);
+  hf.on('theme', () => { palette(); prepare(); wake(); });
+
+  /* Gallery card: the minutes breathe between 10 and 40. */
+  if (hf.preview) {
+    let t = 0, was = 0, id = 0; people.forEach((p) => { p.pin.tabIndex = -1; });
+    const breathe = (now) => { t += Math.min(.05, (now - was) / 1000); was = now; setM(25 - 15 * Math.cos(t * .62 + 2.1)); id = requestAnimationFrame(breathe); };
+    const start = () => { if (!hf.reducedMotion) { was = performance.now(); cancelAnimationFrame(id); id = requestAnimationFrame(breathe); } };
+    if (hf.reducedMotion) setM(38); hf.on('pause', () => cancelAnimationFrame(id)); hf.on('resume', start); if (!hf.paused) start();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

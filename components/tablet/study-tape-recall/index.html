@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Tape</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .stp {
+    --stp-hand: Noteworthy, "Segoe Print", "Bradley Hand", "Comic Neue", ui-rounded, var(--font-ui);
+    --stp-pencil: color-mix(in oklab, var(--text) 72%, var(--surface));
+    display: grid; grid-template-rows: 64px minmax(0, 1fr); width: 100%; height: 100%; min-height: 768px; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .stp button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .stp [hidden] { display: none !important; }
+
+  /* ---- pencil case ---- */
+  .stp-bar { display: flex; align-items: center; gap: 6px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+  .stp-set { display: flex; gap: 2px; }
+  .stp-set + .stp-set { margin-left: 14px; }
+  .stp-bar button { height: 48px; min-width: 48px; border-radius: calc(var(--radius) * .8); display: grid; place-items: center; font-size: 15px; font-weight: 600; transition: transform var(--dur-1) var(--ease-out); }
+  .stp-bar button:active { transform: scale(.94); }
+  .stp-tool { grid-auto-flow: column; gap: 7px; padding: 0 14px 0 10px !important; }
+  .stp-tool[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .stp-pat svg { width: 40px; height: 26px; display: block; overflow: visible; transition: transform var(--dur-2) var(--ease-spring); }
+  .stp-pat[aria-pressed="true"] svg { transform: translateY(-3px) rotate(-6deg) scale(1.12); }
+  .stp-pat::after, .stp-w::after { content: ""; width: 5px; height: 5px; border-radius: 9px; background: currentColor; opacity: 0; position: absolute; bottom: 2px; left: 50%; margin-left: -2.5px; }
+  .stp-pat, .stp-w { position: relative; }
+  .stp-pat[aria-pressed="true"]::after, .stp-w[aria-pressed="true"]::after { opacity: 1; }
+  .stp-w i { display: block; width: 26px; border-radius: 2px; background: var(--text-muted); }
+  .stp-w[aria-pressed="true"] i { background: var(--text); }
+  .stp-gap { flex: 1; }
+  .stp-bar .stp-all { padding: 0 14px; box-shadow: inset 0 0 0 1.5px var(--border); }
+  .stp-bar button[aria-disabled="true"] { color: var(--text-muted); cursor: default; } .stp-bar button[aria-disabled="true"] svg { opacity: .5; }
+
+  /* ---- notebook page ---- */
+  .stp-page {
+    position: relative; overflow: hidden; touch-action: none; font: 21px/36px var(--stp-hand); cursor: crosshair;
+    background: repeating-linear-gradient(transparent 0 35px, color-mix(in oklab, var(--info) 26%, transparent) 35px 36px) 0 20px var(--surface);
+  }
+  .stp-page[data-tool="eraser"] { cursor: cell; }
+  .stp-page::before { content: ""; position: absolute; left: 594px; top: 0; bottom: 0; width: 1px; background: color-mix(in oklab, var(--bad) 55%, transparent); }
+  .stp-art, .stp-over { position: absolute; left: 0; top: 0; width: 1024px; height: 704px; pointer-events: none; overflow: visible; }
+  .stp-over { z-index: 2; }
+  .stp-page h1, .stp-page h2 { position: absolute; margin: 0; font: inherit; font-weight: 700; white-space: nowrap; }
+  .stp-page h1 { left: 34px; top: 19px; font-size: 28px; }
+  .stp-page h2 { left: 616px; font-size: 23px; }
+  .stp-line { position: absolute; left: 616px; margin: 0; white-space: nowrap; }
+  .stp-label { position: absolute; margin: 0; font-size: 24px; }
+  .stp-page .stp-term { padding: 4px 6px; margin: -4px -6px; min-width: 44px; font: inherit; line-height: inherit; border-radius: 4px; cursor: inherit; pointer-events: none; }
+  .stp-line b { font-weight: 700; }
+
+  .stp-score { position: absolute; right: 24px; top: 15px; display: flex; align-items: center; gap: 12px; font: 600 15px/44px var(--font-ui); z-index: 3; }
+  .stp-score button { height: 44px; padding: 0 16px; border-radius: 99px; background: var(--warn); color: var(--surface); font-weight: 650; }
+
+  .stp-hit { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 3; opacity: 1; border-radius: 6px !important; }
+  .stp-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .stp-a { --k: var(--accent); } .stp-b { --k: var(--accent-2); } .stp-c { --k: var(--good); } .stp-d { --k: var(--warn); }
+  .stp-base { fill: color-mix(in oklab, var(--k) 30%, var(--surface)); }
+  .stp-motif { fill: color-mix(in oklab, var(--k) 56%, var(--surface)); }
+  .stp-edge { fill: none; stroke: color-mix(in oklab, var(--k) 60%, var(--text)); stroke-opacity: .4; stroke-width: 1; }
+  .stp-shade { fill: #000; opacity: .16; }
+  .stp-under { fill: color-mix(in oklab, var(--k) 12%, var(--surface)); stroke: color-mix(in oklab, var(--k) 50%, var(--text)); stroke-opacity: .45; }
+  .stp-ghost { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .stp-ghost.is-knew { stroke: var(--good); stroke-dasharray: none; stroke-width: 2; }
+  .stp-ink { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .stp-flag { fill: var(--warn); stroke: var(--surface); stroke-width: 2; }
+  .stp-tick { fill: none; stroke: var(--good); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .stp-aim { stroke: var(--text); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+
+  .stp-chip {
+    position: absolute; left: 0; top: 0; z-index: 5; display: flex; align-items: center; border-radius: 14px; background: var(--text); color: var(--bg);
+    font: 600 15px/44px var(--font-ui); box-shadow: var(--shadow); cursor: default; white-space: nowrap;
+  }
+  .stp-chip button { height: 44px; padding: 0 16px; border-radius: 14px; }
+  .stp-chip button + button { border-left: 1px solid color-mix(in oklab, var(--bg) 30%, transparent); border-radius: 0 14px 14px 0; }
+  .stp-chip button:focus-visible { outline-offset: 1px; }
+  .stp-chip figure { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px 4px; padding: 0 12px; height: 36px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 13px; line-height: 36px; }
+  .stp-chip figure svg { height: 28px; max-width: 150px; }
+  .stp-chip .stp-ink { stroke-width: 3; }
+  @media (prefers-reduced-motion: reduce) { .stp * { transition: none !important; } }
+</style>
+
+<main class="stp">
+  <div class="stp-bar" role="toolbar" aria-label="Pencil case">
+    <div class="stp-set" role="group" aria-label="Tool" id="stp-tools">
+      <button type="button" class="stp-tool" data-tool="tape" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="9.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 17H20l-1.5 1.5L20 20H12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tape</button>
+      <button type="button" class="stp-tool" data-tool="pen" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="m3 19 1.2-5L15 3.2l3.8 3.8L8 17.8zM12.5 5.7l3.8 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Pen</button>
+      <button type="button" class="stp-tool" data-tool="eraser" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="m3 13 9-9 6.5 6.5L11 18H7.5zM7.5 8.5 14 15M10 18.5h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Eraser</button>
+    </div>
+    <div class="stp-set" role="group" aria-label="Tape pattern" id="stp-pats"></div>
+    <div class="stp-set" role="group" aria-label="Tape width" id="stp-widths"></div>
+    <div class="stp-gap"></div>
+    <button type="button" id="stp-undo" aria-label="Undo" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 3 8l4 4M3.5 8H13a5 5 0 0 1 0 10H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="stp-all" id="stp-reveal">Reveal all</button>
+    <button type="button" class="stp-all" id="stp-cover">Cover all</button>
+  </div>
+
+  <div class="stp-page" id="stp-page" data-tool="tape">
+    <svg class="stp-art" viewBox="0 0 1024 704" role="img" aria-label="Cut-through drawing of a flower with eight labelled parts">
+      <defs><path id="stp-petal" d="M291 512C196 490 128 372 158 226c4-14 12-16 22-8 62 48 106 160 116 290z"/><path id="stp-sepal" d="M288 520c-44 6-84-8-108-48 44-8 86 6 110 36z"/></defs>
+      <g stroke="var(--stp-pencil)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path d="M288 716c4-60 2-120-2-176h28c-4 56-6 116-2 176z" fill="color-mix(in oklab, var(--good) 26%, var(--surface))"/>
+        <g fill="color-mix(in oklab, var(--accent-2) 22%, var(--surface))"><use href="#stp-petal"/><use href="#stp-petal" transform="matrix(-1 0 0 1 600 0)"/></g>
+        <g stroke-width="1.2" opacity=".55"><path d="M184 262c26 60 62 140 96 228M170 300c12 60 50 130 96 182M416 262c-26 60-62 140-96 228M430 300c-12 60-50 130-96 182"/></g>
+        <g fill="color-mix(in oklab, var(--good) 38%, var(--surface))"><use href="#stp-sepal"/><use href="#stp-sepal" transform="matrix(-1 0 0 1 600 0)"/></g>
+        <g stroke-width="5"><path d="M284 508c-16-60-40-120-44-196M316 508c16-60 40-120 44-196" stroke="var(--stp-pencil)"/><path d="M284 508c-16-60-40-120-44-196M316 508c16-60 40-120 44-196" stroke="color-mix(in oklab, var(--good) 14%, var(--surface))" stroke-width="2.4"/></g>
+        <g fill="color-mix(in oklab, var(--warn) 48%, var(--surface))"><ellipse cx="238" cy="290" rx="12" ry="25" transform="rotate(-6 238 290)"/><ellipse cx="362" cy="290" rx="12" ry="25" transform="rotate(6 362 290)"/></g>
+        <path d="M238 268v44M362 268v44" stroke-width="1.4"/>
+        <path d="M294 392V244h12v148c30 12 38 44 34 72-3 26-16 44-28 52h-24c-12-8-25-26-28-52-4-28 4-60 34-72z" fill="color-mix(in oklab, var(--good) 20%, var(--surface))"/>
+        <path d="M300 412c20 8 26 30 23 52-2 18-10 32-23 40-13-8-21-22-23-40-3-22 3-44 23-52z" fill="var(--surface)" stroke-width="1.4"/>
+        <g fill="color-mix(in oklab, var(--accent-2) 44%, var(--surface))" stroke-width="1.6"><ellipse cx="291" cy="437" rx="7" ry="9"/><ellipse cx="309" cy="444" rx="7" ry="9"/><ellipse cx="290" cy="466" rx="7" ry="9"/><ellipse cx="309" cy="474" rx="7" ry="9"/></g>
+        <path d="M274 236c2-14 14-18 26-10 12-8 24-4 26 10-6 12-46 12-52 0z" fill="color-mix(in oklab, var(--warn) 30%, var(--surface))"/>
+        <path d="M268 530c4-16 60-16 64 0 0 10-10 16-18 16h-28c-8 0-18-6-18-16z" fill="color-mix(in oklab, var(--good) 32%, var(--surface))"/>
+      </g>
+      <g stroke="var(--text)" stroke-width="1.6" fill="none"><path d="M122 164 226 270M104 254l58 24M132 382l117-8M108 542l84-58M456 164 322 226M486 272 306 320M478 400l-140 42M484 490l-170-14"/></g>
+      <g fill="var(--text)"><circle cx="227" cy="271" r="3.4"/><circle cx="163" cy="278" r="3.4"/><circle cx="250" cy="374" r="3.4"/><circle cx="193" cy="483" r="3.4"/><circle cx="321" cy="226" r="3.4"/><circle cx="305" cy="320" r="3.4"/><circle cx="337" cy="442" r="3.4"/><circle cx="313" cy="476" r="3.4"/></g>
+    </svg>
+    <h1>Flower structure, week 6</h1>
+    <svg class="stp-over" id="stp-over" viewBox="0 0 1024 704" aria-hidden="true"><defs id="stp-defs"></defs><g id="stp-free"></g><g id="stp-strips"></g><g id="stp-live"></g></svg>
+    <div class="stp-score" id="stp-score"><span id="stp-sum"></span><button type="button" id="stp-retry" hidden></button></div>
+    <div class="stp-chip" id="stp-chip" role="group" aria-label="Did you know it?" hidden><figure hidden>You wrote <svg aria-hidden="true"></svg></figure><button type="button" id="stp-not">Not yet</button><button type="button" id="stp-knew">Knew it</button></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('stp-' + id);
+  const page = $('page'), over = $('over'), chip = $('chip');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = (tag, cls, parent) => { const el = document.createElementNS(NS, tag); if (cls) el.setAttribute('class', cls); parent?.append(el); return el; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const mixp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+
+  /* ================= the notes =================
+     [term, x, y, what a screen reader hears while it is covered] */
+  const LABELS = [
+    ['anther', 44, 128, 'label 1, pointing to the head of a stamen'],
+    ['petal', 34, 236, 'label 2, pointing to the large coloured leaf'],
+    ['filament', 28, 364, 'label 3, pointing to the stalk of a stamen'],
+    ['sepal', 34, 524, 'label 4, pointing to the small green leaf under the flower'],
+    ['stigma', 462, 128, 'label 5, pointing to the top of the pistil'],
+    ['style', 492, 254, 'label 6, pointing to the neck of the pistil'],
+    ['ovary', 484, 380, 'label 7, pointing to the swollen base of the pistil'],
+    ['ovule', 490, 470, 'label 8, pointing to a small body inside the pistil'],
+  ];
+  /* {term|hint} marks what is worth covering */
+  const LINES = [
+    [92, 'h', 'What each part does'],
+    [128, '', '*stigma* {catches pollen|what the stigma does}'],
+    [164, '', '*anther* {makes the pollen|what the anther does}'],
+    [200, '', '*ovary* ripens into the {fruit|what the ovary becomes}'],
+    [236, '', '*ovule* grows into a {seed|what the ovule becomes}'],
+    [272, '', '*sepal* {protected the bud|what the sepal did}'],
+    [344, 'h', 'How pollination works'],
+    [380, '', '1. A bee brushes an anther and'],
+    [416, '', 'flies off with {pollen|step 1, what the bee carries}.'],
+    [452, '', '2. At the next flower some of it'],
+    [488, '', 'sticks to the {stigma|step 2, where it lands}.'],
+    [524, '', '3. A tube grows down the {style|step 3, the way down}'],
+    [560, '', 'and reaches an {ovule|step 3, where it ends}.'],
+  ];
+  const terms = [], words = []; // words: everything on the page that tape can hide from a screen reader
+  const addTerm = (parent, text, hint) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'stp-term'; el.textContent = text; el.tabIndex = -1;
+    el.setAttribute('aria-description', 'Press T to cover with tape');
+    parent.append(el);
+    const t = { el, text, hint, term: true };
+    terms.push(t); words.push(t);
+    el.addEventListener('click', (e) => { if (!e.detail) coverTerm(t); });
+    return t;
+  };
+  LABELS.forEach(([text, x, y, hint]) => {
+    const p = document.createElement('p');
+    p.className = 'stp-label'; p.style.left = x + 'px'; p.style.top = y + 'px';
+    page.insertBefore(p, over);
+    addTerm(p, text, hint).label = true;
+  });
+  LINES.forEach(([y, kind, text]) => {
+    const p = document.createElement(kind ? 'h2' : 'p');
+    if (!kind) { p.className = 'stp-line'; if (!/^[*\d]/.test(text)) p.style.left = '640px'; }
+    p.style.top = y + 'px';
+    page.insertBefore(p, over);
+    text.split(/(\{[^}]+\}|\*[^*]+\*)/).filter(Boolean).forEach((part) => {
+      if (part[0] === '{') { const [t, h] = part.slice(1, -1).split('|'); addTerm(p, t, h); return; }
+      const bold = part[0] === '*';
+      part.replace(/\*/g, '').split(/(\s+)/).forEach((w) => {
+        if (!w.trim()) { p.append(w); return; }
+        const el = document.createElement(bold ? 'b' : 'span'); el.textContent = w; p.append(el); words.push({ el, text: w });
+      });
+    });
+  });
+  const measure = () => {
+    const o = page.getBoundingClientRect();
+    words.forEach((w) => { const r = w.el.getBoundingClientRect(); w.r = { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; });
+  };
+
+  /* ================= tape =================
+     A strip is a line with a width. Freeform strips have many points, straight ones have two. */
+  const KINDS = [['a', 'Stripes'], ['b', 'Dots'], ['c', 'Leaves'], ['d', 'Plain']];
+  const WIDTHS = [[24, 'Thin'], [36, 'Medium'], [48, 'Wide']];
+  let strips = [], free = [], seq = 0;
+  let tool = 'tape', kind = 'a', width = 36;
+
+  const lengthOf = (pts) => pts.reduce((t, p, i) => (i ? t + dist(p, pts[i - 1]) : 0), 0);
+  function cut(pts, from, to) { // the part of a line between two distances
+    const out = []; let at = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const d = dist(pts[i], pts[i - 1]) || 1e-6;
+      if (at + d >= from && !out.length) out.push(mixp(pts[i - 1], pts[i], clamp((from - at) / d, 0, 1)));
+      if (at + d >= to) { out.push(mixp(pts[i - 1], pts[i], clamp((to - at) / d, 0, 1))); return out; }
+      if (out.length) out.push(pts[i]);
+      at += d;
+    }
+    return out;
+  }
+  const TEETH = [0, 3.5, .8, 4, .4, 3.2, 1, 3.8, 0];
+  function ribbon(pts, w, torn = 3) { // outline of a strip; bit 1: torn start, bit 2: torn end
+    const n = pts.length; if (n < 2) return '';
+    const L = [], R = [], h = w / 2;
+    const dirAt = (i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], d = dist(a, b) || 1; return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+    for (let i = 0; i < n; i++) { const [dx, dy] = dirAt(i), [x, y] = pts[i]; L.push([x + dy * h, y - dx * h]); R.push([x - dy * h, y + dx * h]); }
+    const end = (i, sign, on, flip) => {
+      const [dx, dy] = dirAt(i), [x, y] = pts[i];
+      const t = TEETH.map((d, k) => { const s = h - (k / (TEETH.length - 1)) * w, o = on ? d * sign : 0; return [x + dy * s + dx * o, y - dx * s + dy * o]; });
+      return flip ? t.reverse() : t;
+    };
+    const all = [...L, ...end(n - 1, 1, torn & 2), ...R.reverse(), ...end(0, -1, torn & 1, true)];
+    return 'M' + all.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+  }
+  function motif(k, w) { // pattern tile [width, height, content]
+    if (k === 'a') return [14, 14, '<rect class="stp-motif" width="6" height="14"/>', 32];
+    if (k === 'b') { const t = w / 2.4, r = t * .2; return [t, t, `<circle class="stp-motif" cx="${t * .25}" cy="${t * .25}" r="${r}"/><circle class="stp-motif" cx="${t * .75}" cy="${t * .75}" r="${r}"/>`, 0]; }
+    if (k === 'c') { const s = w / 36; return [46 * s, w, `<g transform="scale(${s})"><path class="stp-motif" d="M4 18C10 6 20 6 26 18 20 30 10 30 4 18zM29 7c4-6 11-5 13 1-4 5-10 5-13-1zM29 29c4 6 11 5 13-1-4-5-10-5-13 1z"/></g>`, 0]; }
+    return [10, w, '', 0];
+  }
+  function paintPattern(el, k, w, pts) {
+    const a = pts[0], b = pts[pts.length - 1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    const [tw, th, body, skew] = motif(k, w);
+    if (el._k !== k + w) { el._k = k + w; el.setAttribute('patternUnits', 'userSpaceOnUse'); el.setAttribute('width', tw); el.setAttribute('height', th); el.innerHTML = `<rect class="stp-base" width="${tw + 1}" height="${th + 1}"/>${body}`; }
+    el.setAttribute('patternTransform', `translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) rotate(${(ang + skew).toFixed(1)}) translate(0 ${-w / 2})`);
+  }
+  const inkPath = (pts) => {
+    if (pts.length < 3) return `M${pts[0][0]} ${pts[0][1]}L${pts[pts.length - 1][0] + .1} ${pts[pts.length - 1][1]}`;
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) { const m = mixp(pts[i], pts[i + 1], .5); d += `Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; }
+    const e = pts[pts.length - 1]; return d + `L${e[0].toFixed(1)} ${e[1].toFixed(1)}`;
+  };
+
+  const views = new Map(); // strip id to its drawing
+  function view(s) {
+    let v = views.get(s.id);
+    if (v) return v;
+    const g = svg('g', 'stp-' + s.kind), pat = svg('pattern', '', $('defs'));
+    pat.id = 'stp-p' + s.id; pat.setAttribute('class', 'stp-' + s.kind);
+    v = { g, pat, ghost: svg('path', 'stp-ghost', g), shade: svg('path', 'stp-shade', g), body: svg('path', '', g), edge: svg('path', 'stp-edge', g), under: svg('path', 'stp-under', g), ink: svg('g', '', g), flag: svg('g', '', g), at: s.open ? 0 : 1 };
+    v.body.setAttribute('fill', `url(#${pat.id})`);
+    v.shade.setAttribute('transform', 'translate(1 2.5)');
+    const b = v.btn = document.createElement('button');
+    b.type = 'button'; b.className = 'stp-hit';
+    b.addEventListener('click', (e) => { if (!e.detail) toggle(find(s.id), null, true); });
+    b.addEventListener('keydown', (e) => { if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remember(); const next = b.nextElementSibling; drop(s.id); (next?.matches('.stp-hit') ? next : $('undo')).focus({ preventScroll: true }); hf.announce('Tape removed. Undo with Control Z.'); } });
+    page.insertBefore(b, chip);
+    $('strips').append(g); views.set(s.id, v);
+    return v;
+  }
+  const find = (id) => strips.find((s) => s.id === id);
+  function drawStrip(s) {
+    const v = view(s), L = lengthOf(s.pts), k = v.at, w = s.w * (v.puff || 1);
+    v.g.style.display = '';
+    paintPattern(v.pat, s.kind, s.w, s.pts);
+    const on = k > .01;
+    v.ghost.style.display = k < .99 ? '' : 'none';
+    if (k < .99) { v.ghost.setAttribute('d', ribbon(s.pts, s.w - 2, 0)); v.ghost.setAttribute('class', 'stp-ghost' + (s.mark === 'knew' ? ' is-knew' : '')); v.ghost.style.opacity = 1 - k; }
+    for (const el of [v.shade, v.body, v.edge]) el.style.display = on ? '' : 'none';
+    v.under.style.display = on && k < .99 ? '' : 'none';
+    if (on) {
+      // Peeling eats the strip from one end. The lifted bit folds back and shows its pale underside.
+      const part = k > .99 ? s.pts : s.peel === 'start' ? cut(s.pts, L * (1 - k), L) : cut(s.pts, 0, L * k);
+      const d = ribbon(part, w, k > .99 ? 3 : s.peel === 'start' ? 2 : 1);
+      for (const el of [v.shade, v.body, v.edge]) el.setAttribute('d', d);
+      if (k < .99) {
+        const c = Math.min(30, L * k * .8), lift = 1 + .1 * Math.sin(Math.PI * k);
+        v.under.setAttribute('d', ribbon(s.peel === 'start' ? cut(s.pts, L * (1 - k), L * (1 - k) + c) : cut(s.pts, L * k - c, L * k), w * lift, s.peel === 'start' ? 2 : 1));
+      }
+    }
+    const ik = s.ink.map((p) => inkPath(p)).join('');
+    if (v.ink._d !== ik) { v.ink._d = ik; v.ink.textContent = ''; if (ik) svg('path', 'stp-ink', v.ink).setAttribute('d', ik); }
+    v.ink.style.opacity = clamp(k * 2.4 - 1.4, 0, 1);
+    const fk = s.open ? s.mark : s.mark === 'not' ? 'not' : null;
+    if (v.flag._k !== fk) {
+      v.flag._k = fk; v.flag.textContent = '';
+      if (fk === 'not') svg('circle', 'stp-flag', v.flag).setAttribute('r', 7);
+      if (fk === 'knew') svg('path', 'stp-tick', v.flag).setAttribute('d', 'M-6 0l4 5 8-10');
+    }
+    if (fk) { const b = box(s); v.flag.setAttribute('transform', `translate(${b.x + b.w + (fk === 'knew' ? 10 : 0)} ${b.y + (fk === 'knew' ? b.h / 2 : 2)})`); }
+  }
+  function box(s) {
+    const x = s.pts.map((p) => p[0]), y = s.pts.map((p) => p[1]), a = Math.min(...x), b = Math.min(...y);
+    const flat = s.pts.length === 2 && Math.abs(s.pts[0][1] - s.pts[1][1]) < 8, h = s.w / 2, px = flat ? 0 : h;
+    return { x: a - px, y: b - h, w: Math.max(...x) - a + 2 * px, h: Math.max(...y) - b + s.w };
+  }
+  const covers = (s, x, y, extra = 0) => {
+    for (let i = 1; i < s.pts.length; i++) {
+      const [ax, ay] = s.pts[i - 1], [bx, by] = s.pts[i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
+      const t = ((x - ax) * dx + (y - ay) * dy) / l, c = clamp(t, 0, 1);
+      if (Math.hypot(x - ax - dx * c, y - ay - dy * c) <= s.w / 2 + extra && (extra || (t > -.02 && t < 1.02) || s.pts.length > 2)) return true;
+    }
+    return false;
+  };
+  const share = (w, list) => { let n = 0; for (let i = 0; i < 6; i++) for (const f of [.4, .62]) if (list.some((s) => covers(s, w.r.x + w.r.w * (i + .5) / 6, w.r.y + w.r.h * f))) n++; return n / 12; };
+
+  /* What the tape hides from the eye it also hides from a screen reader. */
+  function sync() {
+    const shut = strips.filter((s) => !s.open);
+    words.forEach((w) => { const hide = share(w, shut) > .45; if (w.hide !== hide) { w.hide = hide; w.el.inert = hide; if (hide) w.el.setAttribute('aria-hidden', 'true'); else w.el.removeAttribute('aria-hidden'); } });
+    strips.forEach((s) => {
+      const v = view(s), under = words.filter((w) => share(w, [s]) > .45), t = under.filter((w) => w.term);
+      const where = t.length === 1 ? t[0].hint : t.length ? `${t.length} notes` : under.length ? 'part of a line' : 'nothing written';
+      s.says = under.map((w) => w.text).join(' ');
+      const guess = s.ink.length ? ', with your guess on it' : '';
+      v.btn.setAttribute('aria-label', s.open ? `Revealed ${where}: ${s.says || 'blank paper'}${s.mark === 'knew' ? ', knew it' : s.mark ? ', not yet' : ''}. Cover again` : `Covered ${where}${guess}. Reveal`);
+      const a = s.pts[0], b = s.pts[s.pts.length - 1], st = v.btn.style;
+      if (s.pts.length === 2) {
+        const l = Math.max(44, dist(a, b)), h = Math.max(44, s.w);
+        st.width = l + 'px'; st.height = h + 'px';
+        st.transform = `translate(${(a[0] + b[0]) / 2 - l / 2}px, ${(a[1] + b[1]) / 2 - h / 2}px) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0])}rad)`;
+      } else { const r = box(s), w = Math.max(44, r.w), h = Math.max(44, r.h); st.width = w + 'px'; st.height = h + 'px'; st.transform = `translate(${r.x + r.w / 2 - w / 2}px, ${r.y + r.h / 2 - h / 2}px)`; }
+    });
+    const knew = strips.filter((s) => s.mark === 'knew').length, not = strips.filter((s) => s.mark === 'not').length;
+    $('sum').textContent = knew + not ? `${knew} of ${strips.length} recalled` : strips.length ? `${strips.length} ${strips.length > 1 ? 'strips' : 'strip'}` : 'No tape yet';
+    $('retry').hidden = !not; $('retry').textContent = `Retry ${not}`;
+    $('undo').setAttribute('aria-disabled', !past.length);
+    // One tab stop for all the bare terms, arrow keys between them.
+    const bare = terms.filter((t) => !t.hide);
+    if (!bare.some((t) => t.el.tabIndex === 0)) terms.forEach((t) => { t.el.tabIndex = t === bare[0] ? 0 : -1; });
+  }
+
+  /* ================= peeling and laying ================= */
+  let raf = 0, was = 0;
+  function tick(now) {
+    const dt = Math.min(40, now - was); was = now;
+    let busy = false;
+    strips.forEach((s) => {
+      const v = view(s), to = s.open ? 0 : 1;
+      if (v.wait > 0) { v.wait -= dt; busy = true; return; }
+      if (v.hold != null) { busy = true; return; }
+      let dirty = false;
+      if (v.at !== to) {
+        const step = dt / (to ? 200 : 240);
+        v.at = hf.reducedMotion ? to : clamp(v.at + (to ? step : -step), 0, 1); dirty = true;
+        if (v.at === 1 && !hf.reducedMotion) v.puff = 1.1;
+      }
+      if (v.puff && v.puff !== 1) { v.puff = v.puff > 1.004 ? 1 + (v.puff - 1) * Math.exp(-dt / 45) : 1; dirty = true; }
+      if (dirty) { drawStrip(s); busy = true; }
+    });
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  const wake = () => { if (!raf) { was = performance.now(); raf = requestAnimationFrame(tick); } };
+  function redraw() {
+    for (const [id, v] of views) if (!find(id)) { v.g.remove(); v.pat.remove(); v.btn.remove(); views.delete(id); }
+    strips.forEach((s) => { $('strips').append(view(s).g); drawStrip(s); });
+    const d = free.map(inkPath).join(''), f = $('free');
+    if (f._d !== d) { f._d = d; f.textContent = ''; if (d) svg('path', 'stp-ink', f).setAttribute('d', d); }
+    sync(); wake();
+  }
+  function lay(s, wait = 0, born = true) { // born: roll it on instead of showing it at once
+    const n = { id: ++seq, kind, w: width, open: false, mark: null, ink: [], peel: 'end', ...s };
+    strips.push(n);
+    const v = view(n); v.at = born ? 0 : 1; v.wait = wait; if (!born && !hf.reducedMotion) v.puff = 1.1;
+    v.ghost.style.opacity = 0;
+    if (born) { v.ghost.style.display = 'none'; }
+    return n;
+  }
+  const drop = (id) => { strips = strips.filter((s) => s.id !== id); hideChip(); redraw(); };
+
+  function toggle(s, p, keys) {
+    if (!s) return;
+    hideChip();
+    if (p) s.peel = dist(p, s.pts[0]) < dist(p, s.pts[s.pts.length - 1]) ? 'start' : 'end';
+    s.open = !s.open; // the drawing catches up, the truth changes now
+    view(s).wait = 0; view(s).hold = null;
+    drawStrip(s); sync(); wake();
+    if (s.open) { showChip(s, keys); if (!hf.preview) hf.announce(s.says || 'Nothing written here'); } else if (!hf.preview) hf.announce('Covered');
+  }
+
+  /* ---- "Knew it" / "Not yet": sits beside the answer, never on it ---- */
+  let chipFor = null, chipTimer;
+  function hideChip() { clearTimeout(chipTimer); if (!chip.hidden && chip.contains(document.activeElement) && chipFor && views.get(chipFor.id)) views.get(chipFor.id).btn.focus({ preventScroll: true }); chip.hidden = true; chipFor = null; }
+  function showChip(s, keys) {
+    chipFor = s; chip.hidden = false;
+    const fig = chip.querySelector('figure'), g = fig.querySelector('svg');
+    fig.hidden = !s.ink.length;
+    if (s.ink.length) { // the guess comes along, so it can be held against the real thing
+      const all = s.ink.flat(), x = all.map((p) => p[0]), y = all.map((p) => p[1]), a = Math.min(...x) - 3, b = Math.min(...y) - 3, w = Math.max(...x) - a + 3, h = Math.max(...y) - b + 3;
+      g.setAttribute('viewBox', `${a} ${b} ${w} ${h}`); g.setAttribute('width', clamp(w * 28 / h, 14, 150)); g.innerHTML = `<path class="stp-ink" d="${s.ink.map(inkPath).join('')}"/>`;
+    }
+    views.get(s.id).btn.after(chip);
+    const r = box(s), cw = chip.offsetWidth, x = clamp(r.x + r.w / 2 - cw / 2, 8, page.clientWidth - cw - 8);
+    const y = r.y + r.h + 58 < page.clientHeight ? r.y + r.h + 8 : r.y - 52;
+    chip.style.transform = `translate(${x}px, ${Math.max(8, y)}px)`;
+    if (!hf.reducedMotion) chip.animate([{ opacity: 0, translate: '0 -6px' }, { opacity: 1, translate: '0 0' }], { duration: 160, delay: 120, fill: 'backwards', easing: 'ease-out' });
+    const wait = () => { chipTimer = setTimeout(() => (chip.matches(':hover, :focus-within') || document.activeElement === views.get(s.id)?.btn ? wait() : hideChip()), 8000); };
+    clearTimeout(chipTimer); wait();
+  }
+  function mark(m) {
+    const s = chipFor; if (!s) return;
+    remember('full'); s.mark = m; hideChip(); drawStrip(s); sync();
+    const left = strips.filter((x) => !x.mark).length, n = strips.filter((x) => x.mark === 'knew').length;
+    if (!hf.preview) hf.announce(left ? `${m === 'knew' ? 'Knew it' : 'Not yet'}. ${left} left.` : `${n} of ${strips.length} recalled.`);
+  }
+  $('knew').addEventListener('click', () => mark('knew'));
+  $('not').addEventListener('click', () => mark('not'));
+  chip.addEventListener('pointerdown', (e) => e.stopPropagation());
+  $('score').addEventListener('pointerdown', (e) => e.stopPropagation());
+
+  const inOrder = () => strips.slice().sort((a, b) => { const p = box(a), q = box(b); return (p.x > 590) - (q.x > 590) || p.y - q.y || p.x - q.x; });
+  function setAll(open, list = inOrder(), from = 0) {
+    hideChip();
+    list.filter((s) => s.open !== open).forEach((s, i) => { s.open = open; s.peel = 'end'; view(s).wait = hf.reducedMotion ? 0 : (from + i) * 25; });
+    sync(); strips.forEach(drawStrip); wake();
+  }
+  $('reveal').addEventListener('click', () => { setAll(true); hf.announce('All revealed.'); });
+  $('cover').addEventListener('click', () => { // a fresh round: bare labels get tape too, old marks go
+    remember('full');
+    const bare = terms.filter((t) => t.label && share(t, strips) < .3);
+    strips.forEach((s) => { s.mark = null; });
+    setAll(false);
+    bare.forEach((t, i) => lay(over_(t, KINDS[(i + seq) % 4][0]), hf.reducedMotion ? 0 : 40 + i * 25));
+    redraw(); hf.announce(`All covered. ${strips.length} strips.`);
+  });
+  $('retry').addEventListener('click', () => {
+    remember('full');
+    const again = inOrder().filter((s) => s.mark === 'not');
+    again.forEach((s) => { s.mark = null; });
+    setAll(false, again); strips.forEach(drawStrip);
+    hf.announce(`${again.length} covered again.`);
+    if (again[0]) view(again[0]).btn.focus({ preventScroll: true, focusVisible: false });
+  });
+  const over_ = (t, k = kind) => { const pad = t.label ? 3 : -3, y = t.r.y + t.r.h / 2 + 1; return { kind: k, w: Math.max(36, width), pts: [[t.r.x - pad, y], [t.r.x + t.r.w + pad, y]] }; };
+  function coverTerm(t) { const old = strips.find((s) => s.open && share(t, [s]) > .45); if (old) { toggle(old); return view(old).btn.focus({ preventScroll: true }); } remember(); const s = lay(over_(t)); redraw(); view(s).btn.focus({ preventScroll: true }); hf.announce('Covered with tape'); }
+
+  /* ================= undo ================= */
+  let past = [];
+  const snap = () => JSON.stringify({ strips, free });
+  const remember = (how) => { past.push({ how, was: snap() }); if (past.length > 60) past.shift(); };
+  function undo() {
+    const p = past.pop();
+    if (!p) return;
+    hideChip();
+    const old = JSON.parse(p.was), now = new Map(strips.map((s) => [s.id, s.open]));
+    strips = old.strips; free = old.free;
+    if (p.how !== 'full') strips.forEach((s) => { if (now.has(s.id)) s.open = now.get(s.id); });
+    redraw(); hf.announce('Undone.');
+  }
+  $('undo').addEventListener('click', undo);
+
+  /* ================= hands ================= */
+  let act = null, sawPen = false;
+  const live = $('live');
+  const at = (e) => { const r = page.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const hit = (p, shutOnly) => { const l = strips.slice().reverse().filter((s) => !shutOnly || !s.open); return l.find((s) => covers(s, p[0], p[1])) || (shutOnly ? null : l.find((s) => covers(s, p[0], p[1], Math.max(4, 22 - s.w / 2)))); };
+  let lastInk = { t: -1e9, id: 0 };
+
+  page.addEventListener('pointerdown', (e) => {
+    if (e.button || act) return;
+    e.preventDefault(); document.activeElement?.blur?.();
+    if (e.pointerType === 'pen') sawPen = true;
+    const p = at(e);
+    try { page.setPointerCapture(e.pointerId); } catch { /* already lifted */ }
+    act = { id: e.pointerId, p0: p, p, t0: e.timeStamp, tool: sawPen && e.pointerType === 'touch' ? 'finger' : tool, moved: false, on: hit(p) };
+    if (act.tool === 'pen') {
+      const host = hit(p, true) || strips.slice().reverse().find((s) => !s.open && covers(s, p[0], p[1], 9)); // a guess may start a little outside
+      act.host = host; act.pts = [p];
+      act.path = svg('path', 'stp-ink', live); act.path.setAttribute('d', inkPath(act.pts));
+    }
+    if (act.tool === 'eraser') rub(p);
+  });
+  page.addEventListener('pointermove', (e) => {
+    if (act?.id !== e.pointerId) return;
+    for (const c of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) moveTo(at(c));
+  });
+  function moveTo(p) {
+    act.p = p;
+    if (!act.moved && dist(p, act.p0) > 8) { act.moved = true; if (act.tool === 'tape') startTape(); }
+    if (act.tool === 'pen') { if (dist(p, act.pts[act.pts.length - 1]) > 1.2) { act.pts.push(p); act.path.setAttribute('d', inkPath(act.pts)); } }
+    if (act.tool === 'eraser') rub(p);
+    if (act.s) feed(p);
+  }
+  const finish = (e) => {
+    if (act?.id !== e.pointerId) return;
+    const a = act, quick = e.timeStamp - a.t0 < 300, gone = e.type === 'pointercancel';
+    act = null; live.textContent = '';
+    if (a.tool === 'eraser') { if (a.did) redraw(); return; }
+    if (a.s) { cancelAnimationFrame(a.raf); strips = strips.filter((s) => s !== a.s); if (gone || lengthOf(a.s.pts) < 14) return redraw(); remember(); strips.push(a.s); const v = view(a.s); v.at = 1; v.puff = 1.12; redraw(); if (!hf.preview) hf.announce(a.s.pts.length === 2 ? 'Straight tape laid.' : 'Tape laid.'); return; }
+    if (gone) return;
+    const tap = !a.moved && quick;
+    if (a.tool === 'pen') {
+      const dot = a.host && lastInk.id === a.host.id && e.timeStamp - lastInk.t < 1500; // dotting an i is writing, not a tap
+      if (!tap || dot || !a.on) { remember(); (a.host ? a.host.ink : free).push(a.pts); lastInk = { t: e.timeStamp, id: a.host?.id }; hideChip(); return redraw(); }
+    }
+    if (tap) { if (a.on) toggle(a.on, a.p); else hideChip(); }
+  };
+  page.addEventListener('pointerup', finish);
+  page.addEventListener('pointercancel', finish);
+  page.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- laying tape: the roll turns as it unwinds. Rest at the end and the strip pulls itself straight. ---- */
+  const HOLD = 450;
+  function startTape() {
+    hideChip();
+    const s = act.s = { id: ++seq, kind, w: width, open: false, mark: null, ink: [], peel: 'end', pts: [act.p0, act.p] };
+    strips.push(s); view(s).at = 1;
+    act.rest = act.p; act.restAt = performance.now(); act.soft = act.p0;
+    act.aim = svg('line', 'stp-aim', live);
+    act.roll = svg('g', 'stp-' + kind, live);
+    const r = width * .42 + 8;
+    act.r = r;
+    act.roll.innerHTML = `<g><circle class="stp-shade" r="${r}" cx="1" cy="3"/><circle class="stp-base" r="${r}"/><circle fill="none" stroke="color-mix(in oklab, var(--k) 60%, var(--text))" stroke-opacity=".5" r="${r}"/><path class="stp-motif" d="${[0, 60, 120, 180, 240, 300].map((d) => { const a = d * Math.PI / 180, b = a + .5; return `M${Math.cos(a) * r * .95} ${Math.sin(a) * r * .95}A${r} ${r} 0 0 1 ${Math.cos(b) * r * .95} ${Math.sin(b) * r * .95}L${Math.cos(b) * r * .6} ${Math.sin(b) * r * .6}L${Math.cos(a) * r * .6} ${Math.sin(a) * r * .6}Z`; }).join('')}"/><circle r="${r * .5}" fill="var(--surface)" stroke="var(--k)" stroke-opacity=".6" stroke-width="2"/></g>`;
+    const loop = (now) => {
+      if (!act?.s) return;
+      const idle = now - act.restAt;
+      if (!act.straight && idle >= HOLD) straighten(now);
+      if (act.straight) {
+        const k = hf.reducedMotion ? 1 : clamp((now - act.straight) / 140, 0, 1), e = 1 - (1 - k) ** 3;
+        const goal = straightTo(act.p), a = act.s0[0], L = lengthOf(act.s0);
+        if (k < 1) act.s.pts = Array.from({ length: 25 }, (_, i) => mixp(cut(act.s0, 0, Math.max(.1, L * i / 24)).pop() || a, mixp(a, goal, i / 24), e));
+        else act.s.pts = [a, goal];
+        view(act.s).puff = 1 + .16 * Math.sin(Math.PI * clamp((now - act.straight) / 260, 0, 1));
+      }
+      paintLive(act.straight ? 0 : clamp((idle - 140) / (HOLD - 140), 0, 1));
+      act.raf = requestAnimationFrame(loop);
+    };
+    act.raf = requestAnimationFrame(loop);
+  }
+  function feed(p) {
+    if (dist(p, act.rest) > 5) { act.rest = p; act.restAt = performance.now(); }
+    if (act.straight) return;
+    act.soft = mixp(act.soft, p, .55); // light smoothing
+    const pts = act.s.pts;
+    if (pts.length === 2 && !act.fed) { act.fed = true; act.s.pts = [act.p0, act.soft, p]; return; }
+    pts.pop();
+    if (dist(act.soft, pts[pts.length - 1]) > 5) pts.push(act.soft);
+    pts.push(p);
+  }
+  function straightTo(p) { // soft stops at 0, 45 and 90 degrees
+    const a = act.s0[0], d = dist(a, p), ang = Math.atan2(p[1] - a[1], p[0] - a[0]), q = Math.PI / 4, near = Math.round(ang / q) * q;
+    const lock = Math.abs(ang - near) < 3.2 * Math.PI / 180;
+    if (lock && act.lock !== near) navigator.userActivation?.hasBeenActive && navigator.vibrate?.(5);
+    act.lock = lock ? near : null;
+    return lock ? [a[0] + Math.cos(near) * d, a[1] + Math.sin(near) * d] : p;
+  }
+  function straighten(now) { act.s0 = act.s.pts.slice(); act.straight = now; act.p = act.p || act.rest; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12); }
+  function paintLive(tension) {
+    const s = act.s, n = s.pts.length, e = s.pts[n - 1], b = s.pts[Math.max(0, n - 3)], d = dist(e, b) || 1, u = [(e[0] - b[0]) / d, (e[1] - b[1]) / d];
+    drawStrip(s);
+    const turn = lengthOf(s.pts) / act.r * 180 / Math.PI;
+    act.roll.setAttribute('transform', `translate(${e[0] + u[0] * act.r * .55} ${e[1] + u[1] * act.r * .55})`);
+    act.roll.firstChild.setAttribute('transform', `rotate(${turn}) scale(${1 + tension * .14})`);
+    const a = s.pts[0];
+    act.aim.setAttribute('x1', a[0]); act.aim.setAttribute('y1', a[1]); act.aim.setAttribute('x2', a[0] + (e[0] - a[0]) * tension); act.aim.setAttribute('y2', a[1] + (e[1] - a[1]) * tension);
+    act.aim.style.opacity = tension;
+  }
+
+  /* ---- eraser: what it touches first (ink or tape) is what it takes for the whole stroke ---- */
+  function rub(p) {
+    const near = (st) => st.some((q, i) => { const r = st[Math.max(0, i - 1)], m = mixp(q, r, .5); return dist(q, p) < 11 || dist(m, p) < 11; });
+    const go = (kindOf, fn) => { if (!act.did) { remember(); act.did = kindOf; hideChip(); } fn(); redraw(); };
+    if (act.did !== 'tape') {
+      const s = strips.find((x) => !x.open && x.ink.some(near));
+      if (s) return go('ink', () => { s.ink = s.ink.filter((st) => !near(st)); });
+      if (free.some(near)) return go('ink', () => { free = free.filter((st) => !near(st)); });
+    }
+    if (act.did !== 'ink') { const s = hit(p); if (s) go('tape', () => { strips = strips.filter((x) => x !== s); }); }
+  }
+
+  /* ================= toolbar and keys ================= */
+  const press = (box_, on) => [...box_.children].forEach((b) => b.setAttribute('aria-pressed', on(b)));
+  function setTool(t) { tool = t; page.dataset.tool = t; press($('tools'), (b) => b.dataset.tool === t); }
+  $('tools').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTool(b.dataset.tool); });
+  KINDS.forEach(([k, name]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'stp-pat'; b.dataset.k = k; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', k === kind);
+    b.innerHTML = `<svg viewBox="0 0 40 26" class="stp-${k}" aria-hidden="true"><defs><pattern id="stp-s${k}" class="stp-${k}"></pattern></defs><path fill="url(#stp-s${k})"/><path class="stp-edge"/></svg>`;
+    const line = [[4, 13], [36, 13]], d = ribbon(line, 22);
+    b.querySelectorAll('path[class="stp-edge"], svg > path').forEach((p) => p.setAttribute('d', d));
+    paintPattern(b.querySelector('pattern'), k, 22, line);
+    b.addEventListener('click', () => { kind = k; press($('pats'), (x) => x === b); setTool('tape'); });
+    $('pats').append(b);
+  });
+  WIDTHS.forEach(([w, name]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'stp-w'; b.setAttribute('aria-label', name + ' tape'); b.setAttribute('aria-pressed', w === width);
+    b.innerHTML = `<i style="height:${w / 2.6}px"></i>`;
+    b.addEventListener('click', () => { width = w; press($('widths'), (x) => x === b); setTool('tape'); });
+    $('widths').append(b);
+  });
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = terms.find((x) => x.el === document.activeElement);
+    if (e.key === 'Escape') return act?.s ? finish({ pointerId: act.id, type: 'pointercancel', timeStamp: 0 }) : hideChip();
+    if (!t) return;
+    if (e.key.toLowerCase() === 't') { e.preventDefault(); return coverTerm(t); }
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const bare = terms.filter((x) => !x.hide), n = bare[(bare.indexOf(t) + d + bare.length) % bare.length];
+    terms.forEach((x) => { x.el.tabIndex = x === n ? 0 : -1; }); n.el.focus({ preventScroll: true });
+  });
+
+  /* ================= start ================= */
+  measure();
+  const term = (t) => terms.find((x) => x.text === t);
+  const LETTERS = { s: ['4.2,-5.2 2.6,-6.1 1,-5 1.6,-3.5 3.8,-2.6 4.2,-1 2.6,0 .7,-.9', 5.4], t: ['2,-9 2,-2 2.8,0 4,-.6|.5,-6 3.8,-6', 4.6], y: ['1,-6 1.6,-2 3.4,-1.2 4.8,-3|4.8,-6 4.4,0 3,3.6 1,3.4', 6], l: ['1.2,-10 1.2,-5 1.2,-2 2,0', 3.2], e: ['1,-3 3,-3 4.6,-3.4 4.6,-5.2 3,-6.2 1.2,-5 .7,-2.6 1.8,-.2 3.6,0 5,-1.2', 5.6] };
+  const scribble = (text, x, y, k) => { const out = []; for (const c of text) { const [d, w] = LETTERS[c]; d.split('|').forEach((st) => out.push(st.split(' ').map((q) => { const [a, b] = q.split(',').map(Number); return [x + (a - b * .16) * k, y + b * k]; }))); x += w * k; } return out; };
+  const g1 = term('stigma'), first = lay(over_(g1, 'a'), 0, false);
+  first.ink = scribble('style', g1.r.x + 12, g1.r.y + g1.r.h / 2 + 8, 2.4);
+  const second = lay(over_(term('petal'), 'b'), 0, false);
+  lay(over_(term('fruit'), 'c'), 0, false);
+  views.forEach((v) => { v.puff = 1; });
+  redraw();
+  document.fonts?.ready.then(() => { measure(); sync(); });
+  addEventListener('resize', () => { measure(); sync(); });
+
+  if (hf.preview) {
+    /* Gallery card: lay a wobbly strip, rest, it straightens, tap, compare, cover, and again. */
+    strips = []; free = [];
+    for (const [t, k] of [['petal', 'b'], ['ovary', 'd'], ['fruit', 'c']]) lay(over_(term(t), k), 0, false);
+    const s = lay(over_(g1, 'a'), 0, false); s.ink = scribble('style', g1.r.x + 12, g1.r.y + g1.r.h / 2 + 8, 2.4);
+    s.open = true; view(s).at = 0; redraw(); showChip(s); clearTimeout(chipTimer);
+    if (!hf.reducedMotion) {
+      let gen = 0;
+      const nap = (ms, g) => new Promise((r, no) => setTimeout(() => (g === gen ? r() : no()), ms));
+      const show = async (g) => {
+        try {
+          for (;;) {
+            await nap(2200, g); toggle(s); await nap(1300, g);
+            const t = term('style'), y = t.r.y + t.r.h / 2 + 1, a = [t.r.x - 12, y - 3], b = [t.r.x + t.r.w + 12, y];
+            width = 36; kind = 'c'; act = { id: -1, p0: a, p: a, t0: 0, tool: 'tape', moved: false };
+            for (let i = 1; i <= 30; i++) { moveTo([a[0] + (b[0] - a[0]) * i / 30, y - 3 + Math.sin(i / 4.6) * 6]); await nap(18, g); }
+            await nap(950, g); const made = act.s; finish({ pointerId: -1, type: 'pointerup', timeStamp: 1e6 });
+            await nap(1100, g); toggle(made); await nap(1700, g); toggle(made); await nap(900, g);
+            toggle(s, s.pts[1]); await nap(300, g); strips = strips.filter((x) => x !== made); past = []; redraw();
+          }
+        } catch { if (act) { cancelAnimationFrame(act.raf); strips = strips.filter((x) => x !== act.s); act = null; live.textContent = ''; redraw(); } }
+      };
+      hf.on('pause', () => { gen++; }); hf.on('resume', () => { gen++; if (!s.open) toggle(s); show(gen); });
+      if (!hf.paused) show(gen);
+    }
+  } else if (!hf.reducedMotion) {
+    /* As the page opens, one corner of tape lifts and presses down again. */
+    const v = view(second); let t0 = 0, stop = false;
+    const lift = (now) => { if (stop || second.open || !find(second.id)) { v.hold = null; return; } t0 ||= now; const k = clamp((now - t0) / 1100, 0, 1); v.hold = 1; v.at = 1 - .42 * Math.sin(Math.PI * k) ** 2; if (k === 1) { v.hold = null; v.at = 1; } drawStrip(second); if (k < 1) requestAnimationFrame(lift); };
+    setTimeout(() => requestAnimationFrame(lift), 600);
+    addEventListener('pointerdown', () => { stop = true; if (v.hold) { v.hold = null; v.at = 1; drawStrip(second); } }, { once: true, capture: true });
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

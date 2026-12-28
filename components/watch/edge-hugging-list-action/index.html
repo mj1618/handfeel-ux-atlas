@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge-Hugging List Action</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ehl {
+    position: relative; width: 240px; height: 240px; overflow: hidden; clip-path: circle(120px at 120px 120px);
+    background: var(--bg); color: var(--text); touch-action: none; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
+  }
+  .ehl-clock { position: absolute; inset: 11px 0 auto; text-align: center; font-size: 13px; line-height: 18px; font-weight: 600; }
+  .ehl-list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; cursor: grab; }
+  .ehl.is-held .ehl-list { cursor: grabbing; }
+  .ehl-list > * { position: absolute; left: 50%; top: 50%; will-change: transform; }
+  .ehl-title { width: 180px; margin-left: -90px; height: 46px; margin-top: -23px; text-align: center; }
+  .ehl-title h1 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+  .ehl-title p { margin: 0; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+
+  .ehl-row {
+    display: flex; align-items: center; gap: 11px; height: 52px; margin-top: -26px; padding: 0 14px 0 9px;
+    border: 0; border-radius: 26px; background: none; text-align: left; cursor: inherit; touch-action: none; outline-offset: -3px;
+  }
+  .ehl-row::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in oklab, var(--accent) 9%, var(--surface-2)); opacity: var(--fill, 1); transition: background var(--dur-2); }
+  .ehl-row { isolation: isolate; }
+  .ehl-row:active .ehl-mark { transform: scale(.86); }
+  /* The mark changes shape as well as colour: a round tick when it counts, a square skip when it does not. */
+  .ehl-mark {
+    flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 17px; background: var(--accent); color: var(--on-accent);
+    transition: border-radius var(--dur-3) var(--ease-spring), transform var(--dur-3) var(--ease-spring), background var(--dur-2), color var(--dur-2);
+  }
+  .ehl-mark svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--dur-1), transform var(--dur-3) var(--ease-spring); }
+  .ehl-mark svg + svg { opacity: 0; transform: translateX(-10px); }
+  .ehl-row b, .ehl-row span span { display: block; white-space: nowrap; }
+  .ehl-row b { font-size: 16px; line-height: 20px; font-weight: 650; }
+  .ehl-row span span { font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .ehl-row[aria-checked=false]::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--border); }
+  .ehl-row[aria-checked=false] b { font-weight: 500; color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .ehl-row[aria-checked=false] .ehl-mark { border-radius: 9px; background: var(--surface-2); color: var(--text-muted); transform: scale(.88); }
+  .ehl-row[aria-checked=false] .ehl-mark svg { opacity: 0; transform: translateX(10px); }
+  .ehl-row[aria-checked=false] .ehl-mark svg + svg { opacity: 1; transform: none; }
+  .ehl-restore { justify-content: center; font-size: 15px; font-weight: 650; color: var(--accent); }
+
+  .ehl-arc { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-3); }
+  .ehl.is-moving .ehl-arc { opacity: 1; transition-duration: var(--dur-1); }
+  .ehl-arc path { fill: none; stroke-width: 5; stroke-linecap: round; }
+
+  /* The button is the space left over. Its outline is redrawn from that space, never on a timer. */
+  .ehl-edge { position: absolute; inset: 0; width: 240px; height: 240px; padding: 0; border: 0; background: none; pointer-events: none; color: var(--on-accent); outline: 0; }
+  .ehl-edge svg { position: absolute; inset: 0; width: 240px; height: 240px; overflow: visible; }
+  .ehl-edge path { pointer-events: auto; cursor: pointer; fill: var(--accent); stroke: var(--bg); stroke-width: 7; paint-order: stroke; transition: fill var(--dur-2); touch-action: none; }
+  .ehl-edge #ehl-ring { fill: none; stroke: currentColor; stroke-width: 3; pointer-events: none; opacity: 0; }
+  .ehl-edge:focus-visible #ehl-ring { opacity: 1; }
+  .ehl-edge:active:not([aria-disabled=true]) #ehl-shape { fill: color-mix(in oklab, var(--accent) 86%, var(--text)); }
+  .ehl-edge > span { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 18px; line-height: 24px; font-weight: 700; white-space: nowrap; pointer-events: none; transform-origin: 50% 50%; }
+  .ehl-edge[aria-disabled=true] { color: var(--text-muted); }
+  .ehl-edge[aria-disabled=true] path { cursor: default; fill: var(--surface-2); }
+  .ehl-edge[aria-disabled=true] > span { font-size: 15px; font-weight: 600; }
+  .ehl-edge.is-end { color: var(--text); }
+  .ehl-edge.is-end #ehl-shape { fill: var(--surface-2); }
+
+  .ehl-count { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--on-accent); pointer-events: none; }
+  .ehl-count b { display: block; font-size: 104px; line-height: 104px; font-weight: 700; }
+  .ehl-count span { font-size: 15px; font-weight: 600; }
+  .ehl-swim { position: absolute; inset: 0; text-align: center; background: var(--bg); }
+  .ehl-swim svg { position: absolute; inset: 0; }
+  .ehl-swim circle { fill: none; stroke-width: 7; }
+  .ehl-swim h2 { margin: 37px 0 0; font-size: 16px; line-height: 20px; font-weight: 650; }
+  .ehl-swim strong { display: block; font-size: 50px; line-height: 56px; font-weight: 650; letter-spacing: -1px; }
+  .ehl-swim p { margin: 0; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .ehl-swim p b { color: var(--text); }
+  .ehl [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .ehl * { transition-duration: 0s !important; } }
+  html:has(.ehl), body:has(> .ehl) { background: color-mix(in oklab, var(--bg) 82%, var(--text)); }
+</style>
+
+<main class="ehl" id="ehl">
+  <div class="ehl-clock" id="ehl-clock">17:58</div>
+  <div class="ehl-list" id="ehl-list" role="group" aria-label="Sets in this session"></div>
+  <svg class="ehl-arc" viewBox="0 0 240 240" aria-hidden="true"><path id="ehl-track" stroke="var(--border)"/><path id="ehl-thumb" stroke="var(--text)"/></svg>
+  <section class="ehl-swim" id="ehl-swim" aria-label="Swimming" hidden>
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="113" stroke="var(--surface-2)"/><circle id="ehl-lap" cx="120" cy="120" r="113" stroke="var(--accent)" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/></svg>
+    <h2 id="ehl-set"></h2><strong id="ehl-time" role="timer" aria-label="Elapsed time">0:00</strong><p id="ehl-dist"></p>
+  </section>
+  <button type="button" class="ehl-edge" id="ehl-edge">
+    <svg viewBox="0 0 240 240" aria-hidden="true"><path id="ehl-shape"/><path id="ehl-ring"/></svg>
+    <span id="ehl-label"></span>
+  </button>
+  <div class="ehl-count" id="ehl-count" aria-hidden="true" hidden><b id="ehl-digit">3</b><span>Tap to cancel</span></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('ehl-' + id), root = document.getElementById('ehl');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+  const smooth = (a, b, v) => { const f = clamp((v - a) / (b - a), 0, 1); return f * f * (3 - 2 * f); };
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  const metres = (m) => m.toLocaleString('en-GB') + ' m';
+
+  const SETS = [
+    ['Warm-up', '400 m easy', 400], ['Drill', '8 \u00d7 50 m, catch-up', 400], ['Kick', '4 \u00d7 50 m, board', 200],
+    ['Main', '6 \u00d7 100 m, 1:45', 600], ['Butterfly', '4 \u00d7 25 m, full rest', 100], ['Cool-down', '200 m easy', 200],
+  ].map(([name, note, m]) => ({ name, note, m, on: true }));
+
+  /* ---- the round lens ----
+     Rows sit on a flat strip. lens() turns a distance from the middle of the strip into a distance on the glass:
+     true to size around the centre, then squeezed towards the rim. Row sizes and gaps both come out of it. */
+  const R = 120, ROW = 52, GAP = 5, TITLE = 46, OPEN = 64, RIM = 4, FLAT = 62;
+  const scaleAt = (u) => 1 - 0.5 * smooth(FLAT, FLAT + 92, Math.abs(u));
+  const table = [0]; for (let u = 0; u < 700; u++) table.push(table[u] + scaleAt(u + 0.5));
+  const lens = (u) => { const a = Math.min(Math.abs(u), 699), i = Math.floor(a); return Math.sign(u) * lerp(table[i], table[i + 1], a - i); };
+
+  /* ---- build ---- */
+  const TICK = '<svg viewBox="0 0 20 20"><path d="m4.5 10.5 4 4 7.5-9"/></svg><svg viewBox="0 0 20 20"><path d="m5 5 6 5-6 5M14.500 5v10"/></svg>';
+  const title = document.createElement('div');
+  title.className = 'ehl-title'; title.innerHTML = '<h1>Tuesday Threshold</h1><p></p>';
+  $('list').append(title);
+  const items = SETS.map((s) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'ehl-row'; el.setAttribute('role', 'checkbox');
+    el.innerHTML = `<span class="ehl-mark" aria-hidden="true">${TICK}</span><span><b>${s.name}</b><span>${s.note}</span></span>`;
+    $('list').append(el);
+    return { el, set: s, h: ROW, show: 1 };
+  });
+  const restore = document.createElement('button');
+  restore.type = 'button'; restore.className = 'ehl-row ehl-restore'; restore.textContent = 'Restore all'; restore.hidden = true;
+  $('list').append(restore);
+  const extra = { el: restore, h: ROW, show: 0 };          // show grows from 0 to 1, and the list makes room
+  const rows = [...items, extra];
+
+  for (const r of rows) r.wide = r === extra ? 130 : 58 + r.el.lastChild.offsetWidth + 12;
+
+  /* ---- strip geometry: tops, stops, end ---- */
+  let stops = [], end = 0;
+  function measure() {
+    let y = -ROW / 2;                                       // the first row is centred at 0
+    for (const r of rows) { r.top = y; y += (r.h + GAP) * r.show; }
+    const bottom = y - GAP;
+    // The end is where the last row leaves exactly the open button free below it.
+    end = bottom - (R - RIM - OPEN - 6);
+    stops = rows.filter((r) => r.show === 1 || r === extra && restoreOn).map((r) => Math.min(r.top + r.h / 2, end));
+    stops[stops.length - 1] = end;
+    return bottom;
+  }
+  let restoreOn = false;
+  let pos = 0, vel = 0, target = 0, glide = false, bump = 0, bumpV = 0; // bump: pulled past an end, in px
+  let peek = 0, nudge = 0, shown = 1900, morph = 0;         // morph: 0 list, 1 the button fills the screen
+  let state = 'list';
+
+  /* A flat top, rounded corners, and a bottom that runs parallel to the rim. */
+  function edgePath(h, grow = 0, inset = 0) {
+    const rim = lerp(R - RIM, R + 2, grow), r = rim - inset, top = R + rim - h + inset, d = clamp(top - R, -r, r), half = Math.sqrt(r * r - d * d);
+    if (h < 0.5 + inset * 3) return '';
+    if (grow > 0.97) return `M${R - r} ${R}A${r} ${r} 0 1 1 ${R + r} ${R}A${r} ${r} 0 1 1 ${R - r} ${R}Z`;
+    const c = Math.min(20, h * 0.42, half * 0.6) * (1 - grow), a0 = Math.asin(clamp(d / r, -1, 1)), a1 = a0 + c / r;
+    const px = r * Math.cos(a1), py = R + r * Math.sin(a1);
+    return `M${R - half + c * 1.25} ${top}H${R + half - c * 1.25}Q${R + half} ${top} ${R + px} ${py}A${r} ${r} 0 ${a1 < 0 ? 1 : 0} 1 ${R - px} ${py}Q${R - half} ${top} ${R - half + c * 1.25} ${top}Z`;
+  }
+  const arcPath = (a, b) => { const p = (d) => `${(R + 112 * Math.cos(d * Math.PI / 180)).toFixed(2)} ${(R + 112 * Math.sin(d * Math.PI / 180)).toFixed(2)}`; return `M${p(a)}A112 112 0 0 1 ${p(b)}`; };
+
+  let room = 0;
+  function draw() {
+    const bottom = measure(), s = pos + bump;
+    const place = (el, top, h, wide, show) => {
+      const a = lens(top - s), b = lens(top + h - s), y = (a + b) / 2, far = Math.max(Math.abs(a), Math.abs(b));
+      let k = (b - a) / h * (0.6 + 0.4 * show);
+      if (wide) { // as wide as the circle is at the row's outer corners, minus the round ends
+        const chord = 2 * Math.sqrt(Math.max(0, 110 ** 2 - Math.min(103, Math.max(0, far - 14 * k)) ** 2));
+        k = Math.min(k, chord / wide);                      // wide: the least its words need, so nothing is cut
+        el.style.width = `${clamp(chord / k, wide, 210).toFixed(1)}px`;
+        el.style.left = '50%'; el.style.marginLeft = 0;
+        el.style.setProperty('--fill', lerp(0.35, 1, smooth(0.62, 0.92, k)).toFixed(3));
+      }
+      el.style.transform = `translate(-50%, ${y.toFixed(2)}px) scale(${k.toFixed(4)})`;
+      el.style.opacity = (show * (wide ? 1 - smooth(104, 126, Math.abs(y)) * 0.6 : 1 - smooth(76, 96, Math.abs(y)))).toFixed(3);
+      return k;
+    };
+    for (const r of rows) if (r.show > 0) r.k = place(r.el, r.top, r.h, r.wide, r.show);
+    place(title, -ROW / 2 - GAP - TITLE, TITLE, false, 1);
+    title.style.marginLeft = 0;
+    $('clock').style.transform = `translateY(${-Math.max(0, s) * 0.8}px)`;
+    $('clock').style.visibility = s > 50 ? 'hidden' : '';
+
+    const free = R - RIM - 6 - lens(bottom - s);            // what the last row leaves below it
+    room = clamp(free, 0, OPEN) + Math.max(0, free - OPEN) * 0.9;
+    const h = Math.max(room, peek * 17), full = lerp(h, 2 * R + 4, morph);
+    const shape = edgePath(full, morph);
+    $('shape').setAttribute('d', shape); $('ring').setAttribute('d', edgePath(full, morph, 4));
+    const top = R + lerp(R - RIM, R + 2, morph) - full, fit = smooth(32, 46, h);
+    $('label').style.opacity = (fit * (1 - Math.min(1, morph * 3))).toFixed(3);
+    $('label').style.transform = `translateY(${top + full * 0.44 - 12}px) scale(${((0.72 + 0.28 * clamp(h / OPEN, 0, 1.12)) * (1 + nudge * 0.09)).toFixed(3)})`;
+
+    const span = 46, len = span * clamp(230 / (bottom + 230), 0.2, 0.9), p = clamp(s / (end || 1), 0, 1);
+    const a = -span / 2 + (span - len) * p, over = clamp((s < 0 ? s : s > end ? s - end : 0) / 5, -6, 6);
+    $('track').setAttribute('d', arcPath(-span / 2, span / 2));
+    $('thumb').setAttribute('d', arcPath(a + Math.max(0, over), a + len + Math.min(0, over)));
+  }
+
+  /* ---- motion ---- */
+  let raf = 0, before = 0, stillTimer;
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, 0.001, 0.032);
+    before = now;
+    const total = SETS.reduce((n, s) => n + (s.on ? s.m : 0), 0), want = restoreOn ? 1 : 0;
+    if (hf.reducedMotion) {
+      if (!grab) { pos = target; vel = bump = bumpV = 0; }
+      peek = nudge = 0; shown = total; extra.show = want;
+    } else {
+      const k = glide ? 150 : 780, c = 2 * Math.sqrt(k) * (glide ? 0.95 : 1);
+      if (!grab) for (let i = 0; i < 4; i++) {
+        vel += (k * (target - pos) - c * vel) * dt / 4; pos += vel * dt / 4;
+        bumpV += (-520 * bump - 24 * bumpV) * dt / 4; bump += bumpV * dt / 4;   // springs back with a little wobble
+      }
+      if (Math.abs(target - pos) < 0.05 && Math.abs(vel) < 2 && !grab) { pos = target; vel = 0; glide = false; }
+      if (Math.abs(bump) < 0.05 && Math.abs(bumpV) < 2 && !grab) bump = bumpV = 0;
+      nudge *= Math.exp(-dt * 9); if (nudge < 0.01) nudge = 0;
+      shown = Math.abs(total - shown) < 1 ? total : lerp(shown, total, 1 - Math.exp(-dt * 13));
+      extra.show = Math.abs(want - extra.show) < 0.01 ? want : lerp(extra.show, want, 1 - Math.exp(-dt * 16));
+    }
+    restore.hidden = extra.show === 0;
+    paintLabel();
+    draw();
+    const busy = !grab && (pos !== target || bump) || nudge || shown !== total || extra.show !== want || peek;
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  function moving() {
+    root.classList.add('is-moving'); clearTimeout(stillTimer);
+    stillTimer = setTimeout(() => root.classList.remove('is-moving'), 1200);
+  }
+  let buzzed = 0;
+  function to(y, slow = false) {
+    const next = clamp(y, 0, end);
+    if (y !== next && !hf.reducedMotion) bumpV += clamp(y - next, -40, 40) * 13;
+    target = next; glide = slow; moving(); wake();
+    const at = nearest(target);
+    if (at !== buzzed) { buzzed = at; if (lastInput === 'touch' && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(at === stops.length - 1 ? 16 : 5); }
+  }
+  const nearest = (y) => stops.reduce((best, s, i) => Math.abs(s - y) < Math.abs(stops[best] - y) ? i : best, 0);
+  function stepBy(n) {
+    const from = nearest(target), next = from + n, last = stops.length - 1;
+    to(next < 0 ? -34 : next > last ? end + 34 : stops[next]);
+  }
+
+  /* ---- the session ---- */
+  const chosen = () => SETS.filter((s) => s.on);
+  function paintLabel() {
+    if (state !== 'list') return;
+    const none = !chosen().length;
+    put($('label'), none ? 'Nothing to swim' : `Start ${metres(Math.round(shown / 5) * 5)}`);
+  }
+  function paint() {
+    const n = chosen().length, total = chosen().reduce((a, s) => a + s.m, 0);
+    for (const { el, set } of items) el.setAttribute('aria-checked', set.on);
+    put(title.lastChild, n ? `${n} set${n === 1 ? '' : 's'}, ${metres(total)}` : 'All sets skipped');
+    $('edge').setAttribute('aria-disabled', !n);
+    $('edge').setAttribute('aria-label', n ? `Start ${metres(total)}` : 'Nothing to swim');
+    const was = restoreOn, atEnd = target >= end - 1; restoreOn = !n;
+    if (was !== restoreOn) {
+      restore.hidden = false; extra.show = hf.reducedMotion ? +restoreOn : clamp(extra.show, 0.02, 0.98);
+      // Look ahead to the length the list is about to have.
+      const now = extra.show; extra.show = +restoreOn; measure();
+      if (atEnd || target > end) to(end, true);
+      extra.show = now;
+    }
+    wake();
+  }
+  function toggle(item) {
+    item.set.on = !item.set.on;
+    nudge = 1;
+    if (lastInput === 'touch' && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(10);
+    paint();
+    const total = chosen().reduce((a, s) => a + s.m, 0);
+    hf.announce(total ? `${item.set.name} ${item.set.on ? 'back in' : 'skipped'}. ${metres(total)}` : 'All sets skipped. Nothing to swim');
+  }
+  items.forEach((item, i) => item.el.addEventListener('click', (e) => {
+    if (dragged || state !== 'list') return;
+    // A row squeezed against the rim is hard to read: bring it to the middle first.
+    if (e.detail && Math.abs(stops[i] - pos) > 34 && item.k < 0.9) return to(stops[i], true);
+    toggle(item);
+  }));
+  restore.addEventListener('click', () => {
+    if (dragged) return;
+    SETS.forEach((s) => { s.on = true; });
+    const held = document.activeElement === restore; nudge = 1;
+    paint();
+    if (held) items.at(-1).el.focus({ preventScroll: true });
+    hf.announce(`All sets restored. ${metres(1900)}`);
+  });
+  // Focus brings a row, or the button, into full view.
+  let pointerFocus = false;
+  [...items, extra].forEach((r, i) => r.el.addEventListener('focus', () => { if (!pointerFocus) to(stops[Math.min(i, stops.length - 1)], true); }));
+  $('edge').addEventListener('focus', () => { if (!pointerFocus && state === 'list') to(end, true); });
+
+  /* ---- start, swim, end: one shape all the way through ---- */
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let run = 0, swimTimer;
+  function tween(from, dest, ms, step) {
+    const mine = run;
+    if (hf.reducedMotion) { step(dest); return Promise.resolve(true); }
+    return new Promise((done) => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        if (mine !== run) return done(false);
+        const p = clamp((now - t0) / ms, 0, 1); step(lerp(from, dest, 1 - (1 - p) ** 3));
+        if (p < 1) requestAnimationFrame(tick); else done(true);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  const setMorph = (v) => { morph = v; draw(); };
+  const inertList = (on) => { $('list').inert = on; $('list').style.visibility = on ? 'hidden' : ''; };
+  async function start() {
+    const mine = ++run;
+    state = 'count'; root.classList.remove('is-moving');
+    pos = target = end; vel = bump = bumpV = 0;
+    $('edge').setAttribute('aria-label', 'Cancel start');
+    await tween(0, 1, 320, setMorph);
+    if (mine !== run) return;
+    inertList(true); $('count').hidden = false;
+    for (const n of [3, 2, 1]) {
+      put($('digit'), String(n)); hf.announce(String(n));
+      if (!hf.reducedMotion) $('digit').animate([{ transform: 'scale(1.5)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: 0.3, easing: 'linear' }, { transform: 'scale(.94)', opacity: 1 }], { duration: 820, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      await wait(820);
+      if (mine !== run) return;
+    }
+    $('count').hidden = true;
+    swim();
+  }
+  async function cancel() {
+    ++run; state = 'list'; $('count').hidden = true; inertList(false); paint(); paintLabel();
+    hf.announce('Cancelled');
+    await tween(morph, 0, 260, setMorph);
+  }
+  function swim() {
+    state = 'swim';
+    const plan = chosen(), began = performance.now(), first = plan[0];
+    $('swim').hidden = false; $('clock').hidden = true;
+    $('edge').classList.add('is-end'); $('edge').setAttribute('aria-label', 'End session'); put($('label'), 'End');
+    const tick = () => {
+      const sec = Math.floor((performance.now() - began) / 1000), done = Math.floor(sec / 26) * 25; // a length every 26 seconds
+      let left = done, set = first; for (const s of plan) { set = s; if (left < s.m) break; left -= s.m; }
+      put($('time'), `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`);
+      put($('set'), set.name);
+      if ($('dist').dataset.m !== String(done)) { $('dist').dataset.m = done; $('dist').innerHTML = `<b>${left}</b> of ${set.m} m`; }
+      $('lap').setAttribute('stroke-dasharray', `${((performance.now() - began) / 260 % 100).toFixed(1)} 100`);
+    };
+    delete $('dist').dataset.m;
+    clearInterval(swimTimer); tick(); swimTimer = setInterval(tick, 250);
+    hf.announce(`Go. ${first.name}, ${first.note}`);
+    tween(1, 0, 380, setMorph);
+  }
+  function finish() {
+    ++run; clearInterval(swimTimer); state = 'list';
+    $('swim').hidden = true; $('clock').hidden = false; $('edge').classList.remove('is-end');
+    inertList(false); morph = 0; nudge = 1; paint(); paintLabel(); draw();  // the list is where it was left
+    hf.announce('Session ended. Back to the list');
+  }
+  let pressed = -Infinity;
+  $('edge').addEventListener('click', (e) => {
+    if (dragged) return;
+    const now = performance.now(); if (now - pressed < 450) return; pressed = now;  // a double tap must not start and cancel
+    if (state === 'count') return cancel();
+    if (state === 'swim') return finish();
+    if (e.detail && room < 46) return to(end, true);        // only a sliver yet: open it, do not fire it
+    if (!chosen().length) { bumpV -= 160; wake(); return hf.announce('Nothing to swim. Restore a set first'); }
+    pos = target; start();
+  });
+
+  /* ---- crown (wheel) ---- */
+  let lastInput = '', rest = 0, restTimer;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (state !== 'list' || !e.deltaY || grab) return;
+    lastInput = 'crown';
+    const click = Math.abs(e.wheelDeltaY || 0), px = Math.abs(e.deltaY), dir = Math.sign(e.deltaY);
+    const turn = px % 100 === 0 ? px / 100 : click && click % 120 === 0 && click !== px * 3 ? click / 120 : px / 40;
+    clearTimeout(restTimer);
+    if (Number.isInteger(turn)) return stepBy(dir * turn);  // one detent, one row
+    rest = clamp(target + dir * turn * (ROW + GAP), -30, end + 30); // a trackpad: follow it, then settle
+    to(rest); restTimer = setTimeout(() => to(stops[nearest(target)]), 120);
+  }, { passive: false });
+
+  /* ---- finger ---- */
+  let grab = null, dragged = false;
+  root.addEventListener('pointerdown', (e) => {
+    pointerFocus = true; setTimeout(() => { pointerFocus = false; }, 0);
+    dragged = false;
+    if (e.button || grab || state !== 'list') return;
+    lastInput = e.pointerType === 'mouse' ? 'mouse' : 'touch';
+    clearTimeout(restTimer);
+    grab = { id: e.pointerId, y: e.clientY, last: e.clientY, from: pos + bump, v: 0, t: e.timeStamp, live: false, was: Math.abs(vel) > 60 };
+    vel = 0; bumpV = 0;
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    if (!grab.live) {
+      if (Math.abs(e.clientY - grab.y) < 8) return;
+      grab.live = dragged = true; grab.y += Math.sign(e.clientY - grab.y) * 8;
+      root.setPointerCapture(e.pointerId); root.classList.add('is-held');
+    }
+    const dt = (e.timeStamp - grab.t) / 1000;
+    if (dt > 0) { grab.v += ((grab.last - e.clientY) / dt - grab.v) * Math.min(1, dt / 0.04); grab.t = e.timeStamp; grab.last = e.clientY; }
+    const raw = grab.from + grab.y - e.clientY, y = clamp(raw, 0, end), past = raw - y;
+    pos = target = y; bump = Math.sign(past) * 46 * (1 - Math.exp(-Math.abs(past) / 90)); // stretches, ever harder
+    moving(); wake(); draw();
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const { v, live, t, was } = grab, speed = e.type === 'pointerup' && e.timeStamp - t < 60 ? clamp(v, -2600, 2600) : 0;
+    grab = null; root.classList.remove('is-held');
+    if (!live) { if (was) { dragged = true; to(stops[nearest(pos)], true); } else wake(); return; } // a touch that stops a moving list is not a tap
+    vel = bump ? 0 : speed;
+    to(stops[nearest(clamp(pos + speed * 0.2, 0, end))], true);
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  $('list').addEventListener('click', (e) => { // a near miss between or beside the small rows brings the closest one in
+    if (dragged || state !== 'list' || e.target !== $('list')) return;
+    const y = pos + e.clientY - root.getBoundingClientRect().top - R;
+    if (y > -ROW / 2 - GAP) to(stops[nearest(y)], true);
+  });
+  root.addEventListener('click', () => { setTimeout(() => { dragged = false; }, 0); });
+
+  /* ---- keyboard ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    lastInput = 'key'; dragged = false;
+    if (e.key === 'Escape') {
+      if (state === 'count') cancel(); else if (state === 'list') { if (document.activeElement === $('edge')) items[0].el.focus({ preventScroll: true }); to(0, true); } else return;
+      return e.preventDefault();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.repeat) return e.preventDefault();
+    if (state !== 'list') return;
+    const dir = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    const order = [...items.map((r) => r.el), ...(restoreOn ? [restore] : []), $('edge')], at = order.indexOf(document.activeElement);
+    if (dir && at < 0) stepBy(dir);
+    else if (dir) { const next = at + dir; if (order[next]) order[next].focus({ preventScroll: true }); else stepBy(dir); }
+    else if (e.key === 'Home') at < 0 ? to(0, true) : order[0].focus({ preventScroll: true });
+    else if (e.key === 'End') at < 0 ? to(end, true) : order.at(-1).focus({ preventScroll: true });
+    else return;
+    e.preventDefault();
+  });
+
+  /* ---- start ---- */
+  measure(); paint(); paintLabel(); draw();
+  if (hf.preview) {
+    if (hf.reducedMotion) { pos = target = end; draw(); }
+    else {
+      pos = target = stops[3]; draw();
+      const script = [[450, 4], [380, 5], [2600, 'past'], [1500, 3], [420, 2], [420, 1], [420, 0], [1700, 1], [420, 2], [420, 3]];
+      let i = 0, timer;
+      const play = () => {
+        const [gap, move] = script[i % script.length];
+        timer = setTimeout(() => { if (move === 'past') to(end + 26, true); else to(stops[move], true); i++; play(); }, gap);
+      };
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', () => { clearTimeout(timer); play(); });
+      if (!hf.paused) play();
+    }
+  } else if (!hf.reducedMotion) {
+    // Hello from below the list: the button shows its top edge once, then tucks itself away.
+    const t0 = performance.now();
+    const hello = (now) => {
+      const p = clamp((now - t0 - 250) / 1000, 0, 1);
+      peek = state === 'list' && p < 1 ? Math.sin(Math.PI * p ** 0.7) : 0; draw();
+      if (p < 1) requestAnimationFrame(hello);
+    };
+    requestAnimationFrame(hello);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

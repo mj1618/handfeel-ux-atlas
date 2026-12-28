@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Finger Hold Pen Eraser and Star Marks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tfe { position: relative; display: grid; grid-template-rows: 53px minmax(0, 1fr); width: 100%; height: 100%; min-height: 640px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .tfe button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .tfe [hidden] { display: none !important; }
+  .tfe :focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+
+  .tfe-bar { display: flex; align-items: center; padding: 0 8px 0 24px; border-bottom: 1px solid var(--text); font-size: 15px; }
+  .tfe-bar h1 { flex: 1; margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tfe-bar button { min-width: 46px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tfe-bar button:active, .tfe-bar .is-bump, .tfe-bar [aria-expanded="true"] { background: var(--text); color: var(--bg); }
+  .tfe-bar button[aria-disabled="true"] { color: var(--text-muted); } .tfe-bar button[aria-disabled="true"] svg { opacity: .45; } .tfe-bar button[aria-disabled="true"]:active { background: none; }
+  .tfe-bar output { min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  .tfe-page { position: relative; overflow: hidden; }
+  .tfe-page canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+  .tfe-live { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='2.6' stroke='white' stroke-width='1.4'/%3E%3C/svg%3E") 8 8, crosshair; outline: 0; }
+  .tfe.is-erasing .tfe-live { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none'%3E%3Ccircle cx='16' cy='16' r='12' stroke='white' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='12' stroke='black' stroke-width='2' stroke-dasharray='5 4.4'/%3E%3C/svg%3E") 16 16, cell; }
+  .tfe-page:has(.tfe-live:focus-visible)::after { content: ""; position: absolute; inset: 3px; border: 3px solid var(--text); pointer-events: none; }
+
+  /* ---- the corner for the other hand ---- */
+  .tfe .tfe-pad {
+    position: absolute; left: 12px; bottom: 12px; width: 100px; height: 100px; z-index: 2; display: grid; justify-items: center; align-content: end; gap: 6px; padding-bottom: 9px;
+    border: 1.5px solid var(--text); border-radius: 4px 40px 4px 4px; background: var(--bg); font-size: 13px; line-height: 16px; font-weight: 600; touch-action: none;
+  }
+  .tfe-pad svg { width: 62px; height: 46px; overflow: visible; }
+    .tfe-pad path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; } .tfe-pad .tfe-finger { stroke-width: 1.8; }
+  .tfe-pad.is-hint .tfe-finger { fill: currentColor; } .tfe-pad.is-hint path + path { stroke: var(--bg); }
+  .tfe.is-erasing .tfe-pad { background: var(--text); color: var(--bg); }
+  .tfe-pad .tfe-lock { display: none; } .tfe.is-latched .tfe-pad .tfe-lock { display: block; position: absolute; left: 9px; top: 9px; width: 13px; height: 15px; }
+
+  .tfe-tip { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid var(--text); border-radius: 50%; pointer-events: none; z-index: 3; }
+  .tfe-tip::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--text); opacity: .18; }
+  .tfe-sign { position: absolute; left: 0; top: 0; z-index: 3; padding: 0 12px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 30px; font-weight: 600; border-radius: 2px; pointer-events: none; }
+  .tfe-hint { position: absolute; left: 128px; right: 20px; bottom: 20px; z-index: 2; padding: 12px 16px; border: 1.5px solid var(--text); background: var(--bg); font-size: 15px; line-height: 20px; }
+  .tfe-nib { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin-top: -58px; margin-left: -2px; pointer-events: none; z-index: 3; }
+
+  /* ---- star index: panels arrive in one frame, as e-paper does ---- */
+  .tfe-sheet { position: absolute; left: 0; right: 0; top: 53px; max-height: calc(100% - 53px); overflow: auto; z-index: 5; background: var(--bg); border-bottom: 2px solid var(--text); }
+  .tfe-sheet ul { list-style: none; margin: 0; padding: 0; }
+  .tfe-sheet li { display: flex; align-items: stretch; border-top: 1px solid var(--border); } .tfe-sheet li:first-child { border-top: 0; }
+  .tfe-go { flex: 1; min-width: 0; display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 18px; padding: 8px 0 8px 24px !important; text-align: left; font-size: 15px; }
+  .tfe-go canvas { width: 300px; height: 76px; display: block; } .tfe-go b { display: block; font-weight: 600; } .tfe-go span span { color: var(--text-muted); }
+  .tfe-go:active, .tfe-cut:active { background: var(--surface-2); }
+  .tfe-cut { width: 60px; display: grid; place-items: center; }
+  .tfe-none { display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: center; padding: 26px 32px; font-size: 16px; line-height: 24px; } .tfe-none b { display: block; font-size: 18px; }
+  .tfe-none svg { width: 110px; height: 110px; } .tfe-none path { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .tfe-none .tfe-draw { stroke-dasharray: 100; animation: tfe-draw 3.2s linear infinite; } .tfe-none .tfe-faint { stroke: var(--border); stroke-width: 1.5; }
+  @keyframes tfe-draw { 0% { stroke-dashoffset: 100; } 62%, 100% { stroke-dashoffset: 0; } }
+  .tfe-ghost { opacity: .05; pointer-events: none; background: none; border-color: transparent; }
+  .tfe-scrim { position: absolute; inset: 53px 0 0; z-index: 4; }
+  @media (prefers-reduced-motion: reduce) { .tfe-none .tfe-draw { animation: none; stroke-dasharray: none; } }
+</style>
+
+<main class="tfe" id="tfe">
+  <header class="tfe-bar">
+    <h1 id="tfe-title"></h1>
+    <button type="button" id="tfe-undo" aria-label="Undo" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 3 3 6.5 6.5 10M3.5 6.5H12a5 5 0 0 1 0 10H7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button type="button" id="tfe-stars" aria-expanded="false" aria-controls="tfe-sheet"><svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9 2.2-3H8.6L3.500.8 5.3 7.3 0 3.5-5.3 7.3-3.500.8-8.6-3H-2.2Z" fill="currentColor"/></svg><span id="tfe-n"></span></button>
+    <button type="button" id="tfe-prev" aria-label="Previous page"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2 3 9l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <output id="tfe-no" aria-label="Page"></output>
+    <button type="button" id="tfe-next" aria-label="Next page"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="m2 2 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </header>
+  <div class="tfe-page" id="tfe-page">
+    <canvas id="tfe-base" aria-hidden="true"></canvas>
+    <canvas id="tfe-live" class="tfe-live" tabindex="0" role="img"></canvas>
+    <button type="button" class="tfe-pad" id="tfe-pad" aria-pressed="false" aria-label="Erase while held. Click to keep it on">
+      <svg viewBox="0 0 62 46" aria-hidden="true"><path class="tfe-finger" d="M11 46V21a9 9 0 0 1 18 0V46M34 46V14a9 9 0 0 1 18 0V46"/><path d="M15.5 25v-4a4.5 4.5 0 0 1 9 0v4zM38.5 18v-4a4.5 4.5 0 0 1 9 0v4z"/></svg>
+      <svg class="tfe-lock" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 7h11v7H1zM3.5 7V4.5a3 3 0 0 1 6 0V7" style="stroke-width:1.8"/></svg>
+      <span id="tfe-word">hold to erase</span>
+    </button>
+    <div class="tfe-tip" id="tfe-t1" hidden></div><div class="tfe-tip" id="tfe-t2" hidden></div>
+    <div class="tfe-sign" id="tfe-sign" hidden>erasing</div>
+    <div class="tfe-hint" id="tfe-hint" hidden>Draw the star without lifting the pen.</div>
+    <svg class="tfe-nib" id="tfe-nib" viewBox="0 0 60 60" aria-hidden="true" hidden><path d="M2 58 7 44 46 5l9 9-39 39z" fill="var(--bg)" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/><path d="m2 58 3-8 5 5z" fill="var(--text)"/></svg>
+  </div>
+  <div class="tfe-scrim" id="tfe-scrim" hidden></div>
+  <section class="tfe-sheet" id="tfe-sheet" aria-label="Starred places" hidden></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tfe-' + id);
+  const root = document.getElementById('tfe'), area = $('page'), base = $('base'), live = $('live'), sheet = $('sheet'), pad = $('pad');
+  const bx = base.getContext('2d'), lx = live.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const LINE = 48, TOP = 72; // ruled lines, in page pixels
+
+  /* ================= seeded handwriting =================
+     A single-line alphabet of our own: advance, then strokes on a grid with the baseline at 0. */
+  const ABC = {
+    a: [6.2, '4.8,-5.2 3,-6.2 1.2,-5 .6,-2.5 1.6,-.2 3.4,-.8 4.8,-3.6 4.9,-5.6 4.9,-1.6 5.8,-.1'], b: [6, '1.2,-10 1,-5 1,-.6 1.2,-3.6 2.8,-6 4.7,-4.8 4.8,-2.4 3.6,-.2 1.8,0 1,-1.2'],
+    c: [5.4, '4.7,-5 3,-6.1 1.2,-4.8 .7,-2.5 1.7,-.3 3.3,0 4.8,-1.2'], d: [6.4, '4.8,-5 3,-6 1.1,-4.5 .7,-2 2,0 4,-1 4.9,-4 5.2,-10 5,-2 5.9,0'],
+    e: [5.6, '1,-3 3,-3 4.5,-3.6 4.4,-5.4 3,-6.2 1.3,-5 .8,-2.5 1.9,-.2 3.6,0 5,-1.2'], f: [4.4, '4.6,-9.2 3.3,-10 2.3,-8.5 2,-4 1.9,.5', '.5,-5.7 3.9,-5.9'],
+    g: [6.2, '4.9,-5.2 3,-6.2 1.2,-4.8 .8,-2.3 2,-.4 3.9,-1 4.9,-4 5,-5.7 4.9,1 4.2,3.5 2.5,4.1 1,3'], h: [6, '1.3,-10 1.1,-5 1,0', '1.1,-3.3 2.7,-6 4.3,-5.3 4.6,-3 4.9,0'],
+    i: [2.8, '1.2,-6 1.1,-2 1.7,-.1', '1.4,-8.7 1.6,-8.3'], j: [3.4, '2.2,-6 2.2,1 1.5,3.5 .2,3.6', '2.3,-8.7 2.5,-8.3'], k: [5.4, '1.3,-10 1,0', '4.5,-6 1.4,-2.9 2.6,-2.7 4.9,0'],
+    l: [3, '1.4,-10 1.2,-5 1.2,-1.5 2,-.1'], m: [8.2, '1,-6 1,0', '1.1,-3.5 2.4,-6 3.5,-5.4 3.9,-3 3.9,0', '4,-3.5 5.2,-6 6.5,-5.4 6.9,-3 7,0'], n: [6, '1,-6 1,0', '1.1,-3.5 2.7,-6 4.2,-5.4 4.7,-3 4.9,0'],
+    o: [5.9, '3,-6.1 1.3,-5 .7,-2.8 1.7,-.3 3.5,-.2 4.9,-2.2 4.7,-4.8 2.9,-6.2'], p: [6, '1,-6 1.1,-1 .9,4', '1.1,-4 2.7,-6 4.6,-5 4.9,-2.8 3.9,-.5 2.2,0 1.1,-1'], q: [6.4, '4.8,-5 3,-6 1.1,-4.5 .8,-2 2,-.1 3.9,-1 4.8,-4 5,-5.9 5,4 6.2,3'],
+    r: [4.6, '1,-6 1,0', '1.1,-3.3 2.4,-5.8 4,-5.7'], s: [5, '4.2,-5.2 2.6,-6.1 1.1,-5 1.7,-3.5 3.7,-2.6 4,-1 2.5,0 .7,-.9'], t: [4.4, '2.1,-9 1.9,-2 2.7,0 4,-.6', '.4,-6 3.9,-6.2'],
+    u: [6.2, '1,-6 1,-2 2.2,-.1 3.8,-.8 4.7,-3 4.8,-6 4.8,-2 5.7,-.1'], v: [5.2, '.9,-6 1.9,-3 2.7,0 3.7,-3 4.7,-6'], w: [7.4, '1,-6 1.5,-2 2.4,0 3.8,-4.5 5,0 6.1,-2 6.7,-6'],
+    x: [5.4, '1,-6 4.7,0', '4.6,-6 .9,0'], y: [5.6, '1,-6 1.5,-2.5 2.8,-1 4.2,-2.5', '4.9,-6 4,0 2.8,3.6 .9,3.6'], z: [5.4, '1,-5.9 2.8,-6.1 4.5,-5.9 2.7,-3 .9,-.1 2.8,0 4.9,-.2'],
+    0: [6, '3,-9.4 1.3,-7.5 .8,-3.5 2,-.2 4,-.3 5.1,-3.5 4.8,-7.8 2.9,-9.5'], 1: [4, '1,-7.5 2.6,-9.4 2.6,-4 2.5,0'], 2: [6, '1,-7.4 2.4,-9.4 4.3,-8.6 4.3,-6 2.5,-2.7 .8,0 3,-.2 5,0'], 3: [5.8, '1,-8.6 3,-9.5 4.5,-7.6 2.7,-5.2 4.7,-3.4 4,-.6 2.2,0 .7,-1.2'],
+    4: [6, '3.6,-9.4 2,-6 .8,-3.2 3,-3.1 5.3,-3.2', '4.1,-5.4 3.9,0'], 5: [5.8, '1.5,-9.3 1.2,-5.5 3.3,-6 4.8,-3.8 4,-.6 2.2,0 .7,-1', '1.5,-9.3 4.7,-9.5'], 6: [5.8, '4.2,-9.2 2,-7 .9,-3.4 2,-.2 4,-.4 4.7,-2.8 3.4,-4.8 1.2,-3.3'], 9: [5.8, '4.7,-7 3,-9.4 1.2,-7.4 2.1,-5 4.4,-5.9 4.7,-7.2 4.5,-3 4.1,0'],
+    '.': [2.6, '1,-.3 1.3,0'], ',': [2.6, '1.4,-.4 .9,1.5'], '-': [5.4, '1,-3.2 4.4,-3.5'], "'": [2.4, '1.3,-10 1,-7.7'], '!': [2.8, '1.5,-9.7 1.3,-3', '1.2,-.3 1.4,0'], '?': [5, '1,-8 2.4,-9.6 4,-8.2 2.6,-5.5 2.3,-3', '2.2,-.3 2.4,0'], ':': [2.8, '1.3,-5.2 1.5,-4.9', '1.2,-.4 1.4,-.1'], '(': [3.4, '2.8,-10.5 1.2,-7 1.1,-3 2.5,1.5'], ')': [3.4, '.8,-10.5 2.3,-7 2.3,-3 .7,1.5'],
+  };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - .5;
+  const curve = (pts, w) => { // through the midpoints, so corners soften as a pen would
+    if (pts.length < 3) return pts.map((p) => [...p, w]);
+    const out = [[...pts[0], w]];
+    for (let i = 1; i < pts.length - 1; i++) { const a = i === 1 ? pts[0] : [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2], c = pts[i], b = i === pts.length - 2 ? pts[i + 1] : [(c[0] + pts[i + 1][0]) / 2, (c[1] + pts[i + 1][1]) / 2];
+      for (let t = .25; t <= 1; t += .25) out.push([(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1], w * (1 + rnd() * .16)]); }
+    return out;
+  };
+  let sid = 0;
+  const stroke = (p) => { const x = p.map((q) => q[0]), y = p.map((q) => q[1]); return { id: ++sid, p, x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y) }; };
+  function write(text, x, y, k = 2.15, w = 2.1) {
+    const out = [];
+    for (const c of text) {
+      const g = ABC[c]; if (!g) { x += 4.6 * k; continue; }
+      const dy = rnd() * k * .7, sl = .13 + rnd() * .05;
+      g.slice(1).forEach((d) => out.push(curve(d.split(' ').map((q) => { const [a, b] = q.split(',').map(Number); return [x + (a - b * sl + rnd() * .22) * k, y + dy + (b + rnd() * .22) * k]; }), w)));
+      x += (g[0] + rnd() * .5) * k;
+    }
+    return out;
+  }
+  const rule = (x1, y1, x2, y2, w = 2) => { const n = 7; return Array.from({ length: n + 1 }, (_, i) => [x1 + (x2 - x1) * i / n + rnd() * 1.4, y1 + (y2 - y1) * i / n + rnd() * 1.4, w]); };
+  const ring = (x, y, rx, ry = rx, w = 2) => Array.from({ length: 23 }, (_, i) => { const a = i / 21 * Math.PI * 2 - 1.8; return [x + Math.cos(a) * rx * (1 + rnd() * .05), y + Math.sin(a) * ry * (1 + rnd() * .05), w]; });
+  const y = (n) => TOP + LINE * n - 4;
+  const pages = [
+    { title: 'Cues, act two', ink: [...write('act two', 62, y(0), 3.1, 2.8), rule(60, y(0) + 13, 196, y(0) + 10, 2.4), ...write('lx 14   blue wash, count of four', 62, y(1)), ...write('sq 9    gulls, then fade', 62, y(2)), ...write("lx 15   lamp on ida's table", 62, y(3)), ...write('fly 3   orchard cloth in, slowly!', 62, y(4)), ...write("sq 10   storm. hold to 'salt'", 62, y(5)), ...write('lx 16   snap to black', 62, y(6))], stars: [] },
+    { title: 'Props and stage plan', ink: [...write('props', 62, y(0), 3.1, 2.8), rule(60, y(0) + 15, 166, y(0) + 12, 2.4), ...write('oil lamp - check battery', 100, y(1)), ...write('3 apples, 1 in wax', 100, y(2)), ...write('letter (two copies)', 100, y(3)),
+      rule(150, y(5), 552, y(5) - 3), rule(552, y(5) - 3, 500, y(11)), rule(500, y(11), 202, y(11) + 2), rule(202, y(11) + 2, 150, y(5)),
+      ring(330, y(7) + 10, 46, 25), ring(262, y(7) + 14, 12), ring(398, y(7) + 6, 12), ring(330, y(7) + 6, 7, 8, 1.7), ...write('table', 305, y(9) - 14, 1.7, 1.7), rule(440, y(5) + 18, 484, y(6) + 18), rule(484, y(6) + 18, 466, y(7) + 6), rule(466, y(7) + 6, 426, y(5) + 34), ...write('boat', 446, y(8) - 6, 1.7, 1.7),
+      ...write('tree', 196, y(6) + 34, 1.7, 1.7), ring(214, y(6) - 6, 19, 17), ...write('ida', 238, y(10) + 4, 1.7, 1.7), rule(272, y(10) - 4, 322, y(9) + 8), rule(322, y(9) + 8, 312, y(9) + 7), rule(322, y(9) + 8, 317, y(9) + 18)], stars: [{ id: ++sid, x: 76, y: y(1) - 7, r: 14 }] },
+    { title: 'Rehearsal notes', ink: [...write('tuesday, run 3', 62, y(0), 3.1, 2.8), rule(60, y(0) + 15, 340, y(0) + 11, 2.4), ...write('ida enters late in scene 2', 62, y(1)), ...write('gulls too loud, take off 4', 62, y(2)), ...write('ask sam: rope or chain?', 62, y(3)), ...write('jon off book by friday', 62, y(4)), ...write('tea urn trips the dimmers!', 62, y(6))], stars: [] },
+  ];
+  pages.forEach((p) => { p.ink = p.ink.map(stroke); });
+
+  /* ================= drawing ================= */
+  let page = 0, W = 0, H = 0, dpr = 1, col = {};
+  const P = () => pages[page];
+  function inkOn(c, s, color) {
+    const p = s.p; c.strokeStyle = c.fillStyle = color; c.lineCap = c.lineJoin = 'round';
+    if (p.length === 1) { c.beginPath(); c.arc(p[0][0], p[0][1], p[0][2] * .75, 0, 7); c.fill(); return; }
+    for (let i = 1; i < p.length; i++) { c.lineWidth = (p[i][2] + p[i - 1][2]) / 2; c.beginPath(); c.moveTo(p[i - 1][0], p[i - 1][1]); c.lineTo(p[i][0], p[i][1]); c.stroke(); }
+  }
+  function starOn(c, s, color, r = s.r) {
+    c.fillStyle = c.strokeStyle = color; c.lineJoin = 'round'; c.lineWidth = r * .12; c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .44 : r; c.lineTo(s.x + Math.cos(a) * q, s.y + Math.sin(a) * q); }
+    c.closePath(); c.fill(); c.stroke();
+  }
+  let fading = new Set(), chosen = null, spot = null;
+  function paper(c, pg, fade) {
+    pg.ink.forEach((s) => inkOn(c, s, fade?.has(s.id) ? col.faint : col.ink));
+    pg.stars.forEach((s) => starOn(c, s, fade?.has(s.id) ? col.faint : col.ink));
+  }
+  function draw() {
+    bx.setTransform(dpr, 0, 0, dpr, 0, 0); bx.clearRect(0, 0, W, H);
+    bx.strokeStyle = col.line; bx.lineWidth = 1;
+    for (let yy = TOP + 8.5; yy < H; yy += LINE) { bx.beginPath(); bx.moveTo(24, yy); bx.lineTo(W - 24, yy); bx.stroke(); }
+    paper(bx, P(), fading);
+    if (chosen) { bx.strokeStyle = col.ink; bx.lineWidth = 2; bx.setLineDash([5, 4]); bx.strokeRect(chosen.x0 - 7, chosen.y0 - 7, chosen.x1 - chosen.x0 + 14, chosen.y1 - chosen.y0 + 14); bx.setLineDash([]); }
+    if (spot) { bx.strokeStyle = col.ink; bx.lineWidth = 2.5; bx.beginPath(); bx.arc(spot.x, spot.y, spot.r + 13, 0, 7); bx.stroke(); }
+  }
+  function chrome() {
+    const n = pages.reduce((t, p) => t + p.stars.length, 0);
+    $('title').textContent = P().title; $('no').textContent = `${page + 1}/${pages.length}`; $('n').textContent = n;
+    $('stars').setAttribute('aria-label', `Star index, ${n} ${n === 1 ? 'star' : 'stars'}`);
+    $('prev').setAttribute('aria-disabled', page === 0); $('next').setAttribute('aria-disabled', page === pages.length - 1); $('undo').setAttribute('aria-disabled', !past.length);
+    live.setAttribute('aria-label', `Handwritten page ${page + 1} of ${pages.length}, ${P().title}. ${P().ink.length} pen strokes, ${P().stars.length} stars.`);
+  }
+  function refresh() { draw(); chrome(); }
+  function size() {
+    if (W === area.clientWidth && H === area.clientHeight && dpr === Math.min(3, devicePixelRatio || 1)) return; // resizing a canvas wipes it
+    W = area.clientWidth; H = area.clientHeight; dpr = Math.min(3, devicePixelRatio || 1);
+    for (const c of [base, live]) { c.width = W * dpr; c.height = H * dpr; }
+    lx.setTransform(dpr, 0, 0, dpr, 0, 0); theme();
+  }
+  function theme() {
+    const s = getComputedStyle(root), v = (n) => s.getPropertyValue(n).trim();
+    col = { ink: v('--text'), bg: v('--bg'), line: v('--border'), mid: v('--text-muted'), faint: `color-mix(in oklab, ${v('--text')} 26%, ${v('--bg')})` };
+    refresh(); if (!sheet.hidden && !sheet.inert) fillSheet();
+  }
+  /* The mark e-paper leaves: only the rectangle that changed blinks grey, once. */
+  function blink(x0, y0, x1, y1, ms = 80) {
+    lx.save(); lx.globalAlpha = .4; lx.fillStyle = col.mid; lx.fillRect(x0 - 5, y0 - 5, x1 - x0 + 10, y1 - y0 + 10); lx.restore();
+    setTimeout(() => { if (!cur) wipe(); }, ms);
+  }
+  const wipe = () => lx.clearRect(0, 0, W, H);
+
+  /* ================= history ================= */
+  let past = [];
+  const did = (back) => { past.push({ page, back }); if (past.length > 200) past.shift(); };
+  function undo() {
+    clearTimeout(tidyTimer);
+    const h = past.pop(); if (!h) return;
+    if (h.page !== page) turn(h.page, true);
+    chosen = null; const said = h.back(); refresh();
+    if (!sheet.hidden && !sheet.inert) fillSheet();
+    hf.announce(said || 'Undone.');
+  }
+  function remove(ids, why) {
+    const pg = P(), ink = pg.ink, stars = pg.stars;
+    const gone = [...ink, ...stars].filter((s) => ids.has(s.id));
+    if (!gone.length) return 0;
+    const b = gone.map((s) => (s.r ? { x0: s.x - s.r, x1: s.x + s.r, y0: s.y - s.r, y1: s.y + s.r } : s));
+    pg.ink = ink.filter((s) => !ids.has(s.id)); pg.stars = stars.filter((s) => !ids.has(s.id));
+    did(() => { pg.ink = ink; pg.stars = stars; return 'Ink is back.'; });
+    refresh(); wipe();
+    blink(Math.min(...b.map((s) => s.x0)), Math.min(...b.map((s) => s.y0)), Math.max(...b.map((s) => s.x1)), Math.max(...b.map((s) => s.y1)));
+    if (!hf.preview) hf.announce(why || 'Erased.');
+    return gone.length;
+  }
+
+  /* ================= which hand is doing what =================
+     Erasing is on for as long as any of these is true. Nothing has to be switched back. */
+  const by = { pad: false, latch: false, key: false, fingers: false };
+  const erasing = () => by.pad || by.latch || by.key || by.fingers;
+  function mode() {
+    const on = erasing(), was = root.classList.contains('is-erasing');
+    root.classList.toggle('is-erasing', on); root.classList.toggle('is-latched', by.latch);
+    pad.setAttribute('aria-pressed', on); $('word').textContent = by.latch ? 'tap to write' : on ? 'erasing' : 'hold to erase';
+    if (on !== was && !hf.preview) hf.announce(on ? 'Erasing.' : 'Writing.');
+  }
+  /* The pad: hold it, or click it once to latch. */
+  let padAt = 0, padId = null, wasLatched = false;
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button || padId !== null) return;
+    padId = e.pointerId; try { pad.setPointerCapture(padId); } catch { /* already lifted */ }
+    padAt = e.timeStamp; wasLatched = by.latch; by.pad = true; by.latch = false; mode();
+  });
+  const padUp = (e) => {
+    if (e.pointerId !== padId) return;
+    padId = null; by.pad = false; by.latch = e.type === 'pointerup' && !wasLatched && e.timeStamp - padAt < 280; mode();
+  };
+  pad.addEventListener('pointerup', padUp); pad.addEventListener('pointercancel', padUp);
+  pad.addEventListener('click', (e) => { if (!e.detail) { by.latch = !by.latch; mode(); } });
+  pad.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* Two fingers of the free hand, anywhere: down together, a hand's width apart, and still. */
+  const touches = new Map();
+  let hold = null, sawPen = false;
+  function tips(on) {
+    for (const [i, id] of [[0, 't1'], [1, 't2']]) { const el = $(id), f = hold?.f[i]; el.hidden = !on || !f; if (f) el.style.transform = `translate(${f.x0}px, ${f.y0}px)`; }
+    const s = $('sign'); s.hidden = !on; if (!on) return;
+    const [a, b] = hold.f, x = (a.x0 + b.x0) / 2, t = Math.min(a.y0, b.y0);
+    s.style.transform = `translate(${clamp(x - 34, 6, W - 80)}px, ${t > 74 ? t - 66 : Math.max(a.y0, b.y0) + 36}px)`;
+  }
+  const dropHold = () => { clearTimeout(hold?.timer); hold = null; by.fingers = false; tips(false); mode(); };
+
+  /* ================= pen ================= */
+  let cur = null, nearMisses = 0, tidyTimer = 0;
+  const spotOf = (e) => { const r = live.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function penDown(id, p, press_, t, touch) {
+    if (sheet.classList.contains('tfe-ghost') === false && !sheet.hidden) return;
+    chosen = spot = null; $('hint').hidden = true;
+    cur = { id, touch, loop: erasing() || press_ === 'eraser', pts: [p], raw: [], t, w: 2.2, len: 0 };
+    if (cur.loop) { wipe(); return; }
+    cur.w = typeof press_ === 'number' ? 1 + press_ * 3 : 2.3;
+    cur.raw.push([p[0], p[1], cur.w]); inkOn(lx, { p: cur.raw }, col.ink); // ink on the first contact
+  }
+  function penMove(p, press_, t) {
+    const last = cur.pts[cur.pts.length - 1], d = dist(p, last);
+    if (d < .8) return;
+    cur.pts.push(p); cur.len += d;
+    if (cur.loop) return loopMove();
+    const v = d / Math.max(1, t - cur.t); cur.t = t;
+    const want = typeof press_ === 'number' ? 1 + press_ * 3 : clamp(3 - v * .7, 1.4, 3);
+    cur.w += (want - cur.w) * .3;
+    const r = cur.raw; r.push([p[0], p[1], cur.w]);
+    inkOn(lx, { p: r.slice(-2) }, col.ink); // only the new bit, right in the event: ink must not lag
+  }
+  function penUp(cancel) {
+    const c = cur; cur = null;
+    if (c.loop) { wipe(); fading = new Set(); if (cancel) return draw(); return loopEnd(c); }
+    wipe();
+    if (cancel) return;
+    const pg = P(), s = stroke(c.raw);
+    pg.ink.push(s); inkOn(bx, s, col.ink);
+    did(() => { pg.ink = pg.ink.filter((x) => x.id !== s.id); return 'Stroke undone.'; }); chrome();
+    const star = isStar(c.pts);
+    if (star.ok) tidyTimer = setTimeout(() => toStar(pg, s, star), hf.reducedMotion ? 0 : 250);
+    else if (star.near && ++nearMisses === 2) { $('hint').hidden = false; hf.announce($('hint').textContent); setTimeout(() => { $('hint').hidden = true; }, 6000); }
+  }
+
+  /* ---- circling: care is not needed, most of a letter inside is enough ---- */
+  const inside = (x, y, q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const a = q[i], b = q[j]; if (a[1] > y !== b[1] > y && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  function caught(c) {
+    const q = c.pts.filter((_, i) => i % 2 === 0 || i === c.pts.length - 1), out = new Set();
+    let area2 = 0; q.forEach((a, i) => { const b = q[(i + 1) % q.length]; area2 += a[0] * b[1] - b[0] * a[1]; });
+    const scrub = Math.abs(area2) / 2 / c.len < 4; // rubbed or crossed out instead of circled: take what was touched
+    const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    for (const s of P().ink) {
+      if (s.x1 < box[0] - 4 || s.x0 > box[2] + 4 || s.y1 < box[1] - 16 || s.y0 > box[3] + 16) continue;
+      if (scrub) { const near = s.x1 - s.x0 < 7 && s.y1 - s.y0 < 7 ? 15 : 5; /* dots and commas go with their word */ if (s.p.some((a) => c.pts.some((b) => Math.abs(a[0] - b[0]) < 5 && Math.abs(a[1] - b[1]) < near))) out.add(s.id); }
+      else if (s.p.filter((a) => inside(a[0], a[1], q)).length >= s.p.length * .6) out.add(s.id);
+    }
+    for (const s of P().stars) if (scrub ? c.pts.some((b) => dist(b, [s.x, s.y]) < s.r * .7) : inside(s.x, s.y, q)) out.add(s.id);
+    return out;
+  }
+  function loopMove() {
+    const c = cur; wipe();
+    lx.strokeStyle = col.ink; lx.lineWidth = 2; lx.setLineDash([7, 6]); lx.beginPath(); c.pts.forEach((p) => lx.lineTo(p[0], p[1])); lx.stroke();
+    if (c.len > 50) { lx.strokeStyle = col.mid; lx.lineWidth = 1; lx.setLineDash([2, 6]); lx.beginPath(); lx.moveTo(...c.pts[0]); lx.lineTo(...c.pts[c.pts.length - 1]); lx.stroke(); }
+    lx.setLineDash([]);
+    if (c.len < 24) return;
+    const next = caught(c); // what will go turns pale while the loop is still open
+    if (next.size !== fading.size || [...next].some((i) => !fading.has(i))) { fading = next; draw(); }
+  }
+  function loopEnd(c) {
+    if (c.len < 14) { // a tap takes the one nearest stroke
+      const p = c.pts[0]; let best = null, d = 22;
+      P().ink.forEach((s) => s.p.forEach((a) => { const q = dist(a, p); if (q < d) { d = q; best = s; } }));
+      P().stars.forEach((s) => { if (dist([s.x, s.y], p) < s.r + 8) best = s; });
+      if (best) remove(new Set([best.id])); else draw();
+      return;
+    }
+    if (!remove(caught(c))) draw();
+  }
+
+  /* ---- a star drawn in one go ---- */
+  function isStar(pts) {
+    const no = { ok: false, near: false };
+    if (pts.length < 8) return no;
+    const x = pts.map((p) => p[0]), yy = pts.map((p) => p[1]), w = Math.max(...x) - Math.min(...x), h = Math.max(...yy) - Math.min(...yy), size_ = Math.max(w, h);
+    if (size_ < 22 || size_ > 190 || Math.min(w, h) < size_ * .5) return no;
+    const len = pts.reduce((t, p, i) => (i ? t + dist(p, pts[i - 1]) : 0), 0), N = 72, q = [pts[0]];
+    if (len < size_ * 2.6) return no;
+    let acc = 0;
+    for (let i = 1; i < pts.length; i++) { let a = pts[i - 1]; const b = pts[i]; let d = dist(a, b); while (acc + d >= len / N && d > 0) { const k = (len / N - acc) / d; a = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; q.push(a); d = dist(a, b); acc = 0; } acc += d; }
+    const n = q.length, bend = q.map((p, i) => { if (i < 3 || i > n - 4) return 0; const a = q[i - 3], b = q[i + 3], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]]; return Math.abs(Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1])) * 180 / Math.PI; });
+    const corners = [];
+    bend.forEach((b, i) => { if (b > 72 && b === Math.max(...bend.slice(Math.max(0, i - 4), i + 5)) && (!corners.length || i - corners[corners.length - 1] > 4)) corners.push(i); });
+    let cross = 0;
+    for (let i = 1; i < n; i++) for (let j = i + 2; j < n; j++) { const [a, b, c, d] = [q[i - 1], q[i], q[j - 1], q[j]], s = (m, o, r) => (o[0] - m[0]) * (r[1] - m[1]) - (o[1] - m[1]) * (r[0] - m[0]); if (s(a, b, c) * s(a, b, d) < 0 && s(c, d, a) * s(c, d, b) < 0) cross++; }
+    const gap = dist(q[0], q[n - 1]) / size_, tipsAt = corners.map((i) => q[i]);
+    if (tipsAt.length === 4) tipsAt.unshift([(q[0][0] + q[n - 1][0]) / 2, (q[0][1] + q[n - 1][1]) / 2]);
+    const near = cross >= 3 && corners.length >= 3 && corners.length <= 8;
+    if (tipsAt.length !== 5 || cross < 4 || cross > 8 || gap > .32) return { ok: false, near };
+    const cx = tipsAt.reduce((t, p) => t + p[0], 0) / 5, cy = tipsAt.reduce((t, p) => t + p[1], 0) / 5, r = tipsAt.map((p) => dist(p, [cx, cy]));
+    const steps = tipsAt.map((p, i) => { const o = tipsAt[(i + 1) % 5]; let d = Math.atan2(o[1] - cy, o[0] - cx) - Math.atan2(p[1] - cy, p[0] - cx); d = d * 180 / Math.PI; return ((d + 540) % 360) - 180; });
+    const sign = Math.sign(steps[0]);
+    const ok = steps.every((d) => Math.sign(d) === sign && Math.abs(Math.abs(d) - 144) < 36) && Math.max(...r) / Math.min(...r) < 2;
+    return { ok, near: !ok && near, x: cx, y: cy, r: clamp(r.reduce((a, b) => a + b) / 5, 11, 80) };
+  }
+  function toStar(pg, s, m) {
+    const i = pg.ink.findIndex((q) => q.id === s.id); if (i < 0) return;
+    pg.ink = pg.ink.filter((q) => q.id !== s.id);
+    addStar(pg, { id: ++sid, x: m.x, y: m.y, r: m.r }, () => { pg.ink = [...pg.ink, s]; return 'Back to plain ink.'; });
+    nearMisses = 0;
+  }
+  function addStar(pg, star, more) {
+    pg.stars = [...pg.stars, star];
+    const h = { page: pages.indexOf(pg), back: () => { pg.stars = pg.stars.filter((q) => q !== star); return more ? more() : 'Star removed.'; } };
+    past.push(h); refresh();
+    if (pg === P()) blink(star.x - star.r, star.y - star.r, star.x + star.r, star.y + star.r, 60);
+    $('stars').classList.add('is-bump'); setTimeout(() => $('stars').classList.remove('is-bump'), 420);
+    if (!hf.preview) hf.announce(`Star added. ${$('n').textContent} in the index.`);
+  }
+
+  /* ================= pointers on the page ================= */
+  const force = (e) => (e.pointerType === 'pen' ? (e.buttons & 32 ? 'eraser' : e.pressure || .4) : null);
+  live.addEventListener('pointerdown', (e) => {
+    if (e.button && e.button !== 5) return;
+    e.preventDefault(); live.focus({ preventScroll: true, focusVisible: false });
+    try { live.setPointerCapture(e.pointerId); } catch { /* already lifted */ }
+    const p = spotOf(e);
+    if (e.pointerType === 'pen') sawPen = true;
+    if (e.pointerType !== 'touch' || by.fingers) { if (!cur && !hold?.f.some((f) => f.id === e.pointerId)) { if (e.pointerType !== 'touch' && hold && !by.fingers) dropHold(); penDown(e.pointerId, p, force(e), e.timeStamp, e.pointerType === 'touch'); } return; }
+    // A touch. Is it the second finger of a pair, the palm, or a finger used as a pen?
+    const f = { id: e.pointerId, x0: p[0], y0: p[1], t: e.timeStamp, still: true };
+    const others = [...touches.values()];
+    touches.set(e.pointerId, f);
+    const penBusy = cur && !cur.touch;
+    if (others.length === 1 && !penBusy && !hold) {
+      const o = others[0], gap = Math.hypot(o.x0 - f.x0, o.y0 - f.y0);
+      if (f.t - o.t <= 220 && o.still && gap >= 55 && gap <= 270) {
+        if (cur) { cur = null; wipe(); draw(); } // the first finger had begun to write: take it back
+        hold = { f: [o, f] };
+        hold.timer = setTimeout(() => { by.fingers = true; tips(true); mode(); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8); }, 120);
+      }
+      return;
+    }
+    if (others.length) { if (hold && !by.fingers) dropHold(); return; } // three or more: a palm
+    if (!sawPen && !cur) penDown(e.pointerId, p, null, e.timeStamp, true);
+  });
+  live.addEventListener('pointermove', (e) => {
+    const f = touches.get(e.pointerId);
+    if (f && f.still) { const p = spotOf(e); if (Math.hypot(p[0] - f.x0, p[1] - f.y0) > 12) { f.still = false; if (hold && !by.fingers && hold.f.includes(f)) dropHold(); } }
+    if (cur?.id !== e.pointerId) return;
+    const list = e.getCoalescedEvents?.() || [];
+    for (const c of list.length ? list : [e]) penMove(spotOf(c), force(e), c.timeStamp || e.timeStamp);
+  });
+  const up = (e) => {
+    touches.delete(e.pointerId);
+    if (hold?.f.some((f) => f.id === e.pointerId)) { hold.up = (hold.up || 0) + 1; if (!by.fingers || hold.up === 2) dropHold(); } // one finger may lift; the mode ends with the second
+    if (cur?.id === e.pointerId) penUp(e.type === 'pointercancel');
+  };
+  live.addEventListener('pointerup', up); live.addEventListener('pointercancel', up);
+  live.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ================= pages and the star index ================= */
+  let turnTimer;
+  function turn(n, now) {
+    if (n < 0 || n >= pages.length) return;
+    if (cur) penUp(true);
+    page = n; chosen = spot = null; fading = new Set();
+    if (sheet.classList.contains('tfe-ghost')) { sheet.hidden = true; } // the turn clears the ghost
+    if (now) return refresh();
+    bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = .22; bx.fillStyle = col.ink; bx.fillRect(0, 0, base.width, base.height); bx.globalAlpha = 1; chrome();
+    clearTimeout(turnTimer); turnTimer = setTimeout(draw, 70);
+    hf.announce(`Page ${n + 1}, ${P().title}`);
+  }
+  $('prev').addEventListener('click', () => turn(page - 1)); $('next').addEventListener('click', () => turn(page + 1)); $('undo').addEventListener('click', undo);
+
+  function fillSheet() {
+    const all = pages.flatMap((p, i) => p.stars.slice().sort((a, b) => a.y - b.y).map((s) => ({ p, i, s })));
+    sheet.textContent = '';
+    if (!all.length) {
+      sheet.innerHTML = '<div class="tfe-none"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="tfe-faint" d="M50 8 76 88 8 38H92L24 88Z"/><path class="tfe-draw" pathLength="100" d="M50 8 76 88 8 38H92L24 88Z"/></svg><p><b>No stars yet</b>Draw a five-pointed star next to a line, without lifting the pen. It will be listed here.</p></div>';
+      return;
+    }
+    const ul = document.createElement('ul');
+    all.forEach(({ p, i, s }) => {
+      const li = document.createElement('li'), go = document.createElement('button'), x = document.createElement('button'), c = document.createElement('canvas');
+      go.type = x.type = 'button'; go.className = 'tfe-go'; x.className = 'tfe-cut';
+      c.width = 300 * dpr; c.height = 76 * dpr; c.setAttribute('aria-hidden', 'true');
+      const g = c.getContext('2d'), k = .84, left = clamp(s.x - 60, 0, Math.max(0, W - 300 / k));
+      g.scale(dpr * k, dpr * k); g.translate(-left, 38 / k - s.y); paper(g, p);
+      go.append(c); go.insertAdjacentHTML('beforeend', `<span><b></b><span>Page ${i + 1}</span></span>`); go.querySelector('b').textContent = p.title;
+      go.setAttribute('aria-label', `Go to the star on page ${i + 1}, ${p.title}`);
+      go.addEventListener('click', () => { close(); if (i !== page) turn(i); spot = s; setTimeout(() => { if (spot === s) draw(); }, i === page ? 0 : 75); setTimeout(() => { if (spot === s) { spot = null; draw(); } }, 1300); live.focus({ preventScroll: true, focusVisible: false }); });
+      x.setAttribute('aria-label', `Remove the star on page ${i + 1}`);
+      x.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m1 1 12 12M13 1 1 13" stroke="currentColor" stroke-width="1.8"/></svg>';
+      x.addEventListener('click', () => { const old = p.stars; p.stars = old.filter((q) => q !== s); past.push({ page, back: () => { p.stars = old; return 'Star is back.'; } }); refresh(); fillSheet(); (sheet.querySelector('button') || $('stars')).focus({ preventScroll: true }); hf.announce('Star removed. Undo is in the top bar.'); });
+      li.append(go, x); ul.append(li);
+    });
+    sheet.append(ul);
+  }
+  function open() {
+    if (cur) penUp(true);
+    sheet.classList.remove('tfe-ghost'); sheet.inert = false; sheet.hidden = false; sheet.scrollTop = 0; $('scrim').hidden = false; $('stars').setAttribute('aria-expanded', 'true'); fillSheet();
+    sheet.querySelector('button')?.focus({ preventScroll: true, focusVisible: document.activeElement?.matches(':focus-visible') });
+  }
+  function close() { // a faint ghost of the panel stays until the next page turn
+    const had = sheet.contains(document.activeElement);
+    sheet.classList.add('tfe-ghost'); sheet.inert = true; $('scrim').hidden = true; $('stars').setAttribute('aria-expanded', 'false'); if (had) $('stars').focus({ preventScroll: true });
+  }
+  const isOpen = () => !sheet.hidden && !sheet.inert;
+  $('stars').addEventListener('click', () => (isOpen() ? close() : open()));
+  $('scrim').addEventListener('pointerdown', (e) => { e.preventDefault(); close(); });
+
+  /* ================= keys ================= */
+  const lineOf = (s) => Math.round(((s.y0 + s.y1) / 2 - TOP + 12) / LINE);
+  function choose(step, wholeLine) {
+    const list = P().ink.slice().sort((a, b) => lineOf(a) - lineOf(b) || a.x0 - b.x0);
+    if (!list.length) return hf.announce('This page is empty.');
+    let i = chosen ? list.findIndex((s) => s.id === chosen.id) : step > 0 ? -1 : list.length;
+    if (wholeLine && chosen) { const l = lineOf(chosen); const nx = step > 0 ? list.findIndex((s) => lineOf(s) > l) : list.findIndex((s) => lineOf(s) === Math.max(...list.map(lineOf).filter((q) => q < l))); if (nx < 0) return; i = nx; } else i = clamp(i + step, 0, list.length - 1);
+    chosen = list[i]; draw(); hf.announce(`Line ${lineOf(chosen) + 1}, stroke ${i + 1} of ${list.length}`);
+  }
+  addEventListener('keydown', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); return undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === 'e') { if (!e.repeat && !by.key) { by.key = true; mode(); } return; }
+    if (k === 's') return isOpen() ? close() : open();
+    if (k === 'Escape') { if (isOpen()) return close(); if (by.latch) { by.latch = false; return mode(); } if (cur) return penUp(true); chosen = null; return draw(); }
+    if (isOpen()) { if (k === 'ArrowDown' || k === 'ArrowUp') { const b = [...sheet.querySelectorAll('.tfe-go')], i = b.indexOf(document.activeElement); e.preventDefault(); b[clamp(i + (k === 'ArrowDown' ? 1 : -1), 0, b.length - 1)]?.focus(); } return; }
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); return turn(page + (k === 'ArrowRight' ? 1 : -1)); }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); return choose(k === 'ArrowDown' ? 1 : -1, true); }
+    if (k === ']' || k === '[') return choose(k === ']' ? 1 : -1);
+    if ((k === 'Delete' || k === 'Backspace') && chosen) { e.preventDefault(); const s = chosen; choose(1); if (chosen === s) choose(-1); if (chosen === s) chosen = null; return remove(new Set([s.id])); }
+    if (k === '*' || (k === 'Enter' && (e.target === live || e.target === document.body))) {
+      if (!chosen) return;
+      e.preventDefault(); const l = lineOf(chosen), row = P().ink.filter((s) => lineOf(s) === l), x = Math.min(...row.map((s) => s.x0)) - 24, yy = TOP + l * LINE - 11;
+      if (P().stars.some((s) => Math.abs(s.y - yy) < 24)) return hf.announce('This line has a star already.');
+      addStar(P(), { id: ++sid, x: Math.max(20, x), y: yy, r: 14 });
+    }
+  });
+  addEventListener('keyup', (e) => { if (e.key.toLowerCase() === 'e' && by.key) { by.key = false; mode(); } });
+  addEventListener('blur', () => { if (by.key) { by.key = false; mode(); } });
+
+  /* ================= start ================= */
+  size(); mode();
+  new ResizeObserver(size).observe(area);
+  hf.on('theme', theme);
+
+  if (hf.preview) {
+    /* Gallery card: write, rest two fingers, circle it away, lift, star the line. */
+    const nib = $('nib'), at = (p) => { nib.style.transform = `translate(${p[0]}px, ${p[1]}px)`; };
+    const word = write('cut?', 330, y(8) + 2, 2.9, 2.5), clean = P().ink;
+    const loop = Array.from({ length: 46 }, (_, i) => { const a = -2.2 + i / 45 * 6.1; return [366 + Math.cos(a) * 60, y(8) - 8 + Math.sin(a) * 38]; });
+    const c = [36, y(4) - 8], star = [-90, 54, 198, -18, 126, 270].map((d) => [c[0] + Math.cos(d * Math.PI / 180) * 17, c[1] + Math.sin(d * Math.PI / 180) * 17]);
+    const starPath = star.slice(1).flatMap((b, i) => Array.from({ length: 9 }, (_, j) => [star[i][0] + (b[0] - star[i][0]) * j / 8, star[i][1] + (b[1] - star[i][1]) * j / 8]));
+    const fingers = (on) => { hold = { f: [{ x0: 170, y0: 560 }, { x0: 246, y0: 520 }] }; by.fingers = on; tips(on); if (!on) hold = null; mode(); };
+    const fresh = () => { if (cur) penUp(true); P().ink = clean; P().stars = []; past = []; fading = new Set(); fingers(false); wipe(); refresh(); };
+    word.forEach((s) => P().ink.push(stroke(s)));
+    fingers(true); cur = { loop: true, pts: loop.slice(0, 34), len: 300 }; loopMove(); nib.removeAttribute('hidden'); at(loop[33]);
+    if (!hf.reducedMotion) {
+      let gen = 0, first = true;
+      const nap = (ms, g) => new Promise((r, no) => setTimeout(() => (g === gen ? r() : no()), ms));
+      const trace = async (pts, ms, g) => { let t = 0; at(pts[0]); penDown(-1, pts[0], null, 0); for (const p of pts.slice(1)) { await nap(ms, g); penMove(p, null, t += 16); at(p); } penUp(); };
+      const show = async (g) => {
+        try {
+          for (;;) {
+            if (first) { first = false; await nap(2200, g); for (const p of loop.slice(34)) { await nap(22, g); penMove(p, null, 0); at(p); } penUp(); }
+            else {
+              fresh(); await nap(900, g);
+              for (const s of word) { await trace(s, 20, g); await nap(90, g); }
+              await nap(500, g); fingers(true); await nap(600, g); await trace(loop, 22, g);
+            }
+            await nap(700, g); fingers(false); await nap(600, g); await trace(starPath, 20, g); await nap(2800, g);
+          }
+        } catch { /* stopped */ }
+      };
+      hf.on('pause', () => { gen++; }); hf.on('resume', () => { gen++; first = false; show(gen); });
+      if (!hf.paused) show(gen);
+    }
+  } else if (!hf.reducedMotion) {
+    /* The fingertips on the pad fill twice, two frames each, and then keep quiet. */
+    [600, 900, 1200, 1500].forEach((t, i) => setTimeout(() => pad.classList.toggle('is-hint', i % 2 === 0), t));
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

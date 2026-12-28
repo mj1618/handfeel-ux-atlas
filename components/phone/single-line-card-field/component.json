@@ -1,0 +1,77 @@
+{
+  "id": "single-line-card-field",
+  "name": "Single-Line Card Field",
+  "origin": "sourced",
+  "summary": "Enter card number, expiry, security code and postcode in one field that slides on as each part checks out.",
+  "description": "One input box does the work of four. When the card number passes its check it slides left until only the last four digits show, and the expiry, security code and postcode move into the freed space. The card picture changes to match the network, then turns over to show where the security code is printed. A wrong number stops with a shake: tap the wrong digit, type over it, and the field carries on by itself.",
+  "formFactors": ["phone"],
+  "category": "commerce",
+  "domains": ["finance", "retail"],
+  "styles": ["minimal"],
+  "interactions": ["type", "tap", "keyboard"],
+  "aka": ["single-field credit card input", "combined card input", "Square card entry", "card element", "card input widget", "progressive input mask"],
+  "tags": ["checkout", "payment", "input-mask", "auto-advance", "validation", "numeric-keypad", "luhn", "error-recovery"],
+  "viewport": { "w": 390, "h": 680 },
+  "sources": [
+    {
+      "title": "Collecting Payment Information Within a Single Input",
+      "url": "https://www.lukew.com/ff/1667/collecting-payment-information-within-a-single-input",
+      "product": "Square mobile app",
+      "publisher": "LukeW Ideation + Design",
+      "howUsed": "Walks through Square's field: an invalid number blocks progress, a valid one updates the card icon and slides left to its last four digits, then expiry, CVV and ZIP appear, with the icon changing to show where the CVV is.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Single-Field Credit Card Input Pattern",
+      "url": "https://bradfrost.com/blog/post/single-field-credit-card-input-pattern/",
+      "product": "Greater Pittsburgh Community Food Bank donation form",
+      "publisher": "Brad Frost",
+      "howUsed": "Adapts the pattern to a web donation form with bigger targets, a traditional labelled form as fallback, and a changing instruction line, because the shifting field might confuse some people.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "CardInputWidget",
+      "url": "https://stripe.dev/stripe-android/payments-core/com.stripe.android.view/-card-input-widget/index.html",
+      "product": "Stripe Android SDK",
+      "publisher": "Stripe",
+      "howUsed": "Ships a single-line card input as a ready-made Android view, holding number, expiry, CVC and postal code, always ordered left to right for the card parts.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Uses fictional card networks and a built-in keypad that works with a mouse. The helper line and the switch to separate fields follow Brad Frost's adaptation, not Square's original. Typing over a single wrong digit, the Next key and the code dots on the card picture are our additions. Nothing is sent anywhere.",
+  "whenToUse": [
+    "Phone checkout where the numeric keypad can stay up from first digit to last",
+    "Compact payment sheets and point-of-sale screens",
+    "Short sequences of numeric values with strict, checkable formats"
+  ],
+  "whenNotToUse": [
+    "When wallet payment or saved cards can remove typing altogether",
+    "Audiences who may be unsettled by moving fields: show separate labelled fields",
+    "Values people must compare side by side while editing"
+  ],
+  "a11y": "Four real inputs, each with its own label and autocomplete token (cc-number, cc-exp, cc-csc, postal-code), in one visual frame. The helper line describes the current part and is tied to every input. Problems are announced, set aria-invalid and are worded, not only coloured. Tab, Shift+Tab, Left and Right at the ends, and Backspace in an empty part all move between parts, and Tab is never blocked. The drawn keypad is one tab stop with arrow keys inside, for people with only a few keys or a switch. A link swaps the field for four labelled boxes with the values kept. With reduced motion the parts swap at once. Known gaps: focus moves by itself when a part is complete, which can surprise screen reader users. The fields suppress the phone's own keyboard because a keypad is drawn, so letters in a postcode need a physical keyboard. Browser undo does not work after the text has been reformatted.",
+  "controls": [
+    { "input": "Type digits or tap the keypad", "does": "Fill the current part and move on when it is valid" },
+    { "input": "Backspace in an empty part", "does": "Return to the previous part and delete its last digit" },
+    { "input": "Tap the last four digits or the card picture", "does": "Slide the full number back. Typing starts a new number, tapping a digit selects it, holding delete clears it" },
+    { "input": "Tap a digit of a full number", "does": "Select that digit, so the next one typed replaces it" },
+    { "input": "Next key", "does": "Move on, or say what is missing. Lights up when the part is valid" },
+    { "input": "Tab / Shift+Tab, or Left / Right at the ends", "does": "Move between parts" },
+    { "input": "Paste a card number", "does": "Format it and move on. Spaces and dashes are fine" },
+    { "input": "Enter, or Pay", "does": "Pay when every part is complete, otherwise go to the first gap" },
+    { "input": "Use separate fields", "does": "Show the same four inputs as a plain labelled form" }
+  ],
+  "simulates": "The phone's numeric keypad is drawn on screen. A physical keyboard works too.",
+  "portingNotes": "Do not collect raw card data yourself in production: use a payment provider's component, such as Stripe CardInputWidget on Android. For the motion in SwiftUI use an HStack in a clipped container with FocusState. In Compose use FocusRequester and animateDpAsState.",
+  "tasks": [
+    "Pay with the test card 4242 4242 4242 4242, expiry 08/29, code 123, postcode 3056",
+    "Enter a number with one wrong digit and correct it",
+    "After reaching the security code, go back and change the card number",
+    "Try an expiry date in the past"
+  ],
+  "related": ["wallet-card-stack", "half-and-half-pizza-builder", "conductor-punch-ticket"],
+  "created": "2026-12-28"
+}

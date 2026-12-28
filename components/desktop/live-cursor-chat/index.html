@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Cursor Chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lcc { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .lcc button { border: 0; padding: 0; background: none; cursor: pointer; }
+  .lcc-board { position: absolute; inset: 0; touch-action: none; background-image: radial-gradient(circle, var(--border) 1.2px, transparent 1.6px); }
+  .lcc-board.is-pan, .lcc-board.is-pan * { cursor: grabbing !important; }
+  .lcc-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .lcc-plan { position: absolute; left: 0; top: 0; width: 1200px; height: 760px; overflow: visible; pointer-events: none; color: var(--text-muted); }
+  .lcc-plan text { fill: var(--text-muted); font-size: 13px; }
+
+  .lcc .lcc-note { position: absolute; left: 0; top: 0; width: 138px; height: 92px; padding: 11px 13px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; background: color-mix(in srgb, var(--k) 17%, var(--surface)); color: var(--text); border-radius: calc(var(--radius) * .35) calc(var(--radius) * .35) calc(var(--radius) * 1.3) calc(var(--radius) * .35); box-shadow: 0 1px 2px rgb(0 0 0 / .18); font-size: 16px; line-height: 19px; font-weight: 600; cursor: inherit; touch-action: none; will-change: transform; }
+  .lcc-note svg { width: 24px; height: 24px; color: var(--text); opacity: .8; }
+  .lcc-note i { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transition: box-shadow 140ms; }
+  .lcc-note.is-hot i { box-shadow: 0 0 0 2px var(--who, var(--accent)); }
+  .lcc-note.is-up { box-shadow: 0 14px 26px rgb(0 0 0 / .28); z-index: 5; }
+  .lcc-note:focus-visible { outline-offset: 4px; }
+
+  /* ---- people ---- */
+  .lcc-air { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .lcc-cur { position: absolute; left: 0; top: 0; will-change: transform; }
+  .lcc-cur > svg { position: absolute; left: -2px; top: -2px; width: 22px; height: 24px; color: var(--who); filter: drop-shadow(0 1px 1.500px rgb(0 0 0 / .35)); }
+  .lcc-cur.is-grab > svg { transform: scale(.86); }
+  .lcc-tag { position: absolute; left: 14px; top: 18px; width: max-content; max-width: 260px; padding: 3px 9px; border-radius: 4px 13px 13px 13px; background: var(--who); color: var(--ink); font-size: 13px; line-height: 18px; font-weight: 600; transform-origin: 0 0; }
+  .lcc-tag b { font-weight: 600; }
+  .lcc-tag.is-talk { padding: 6px 13px 8px; border-radius: 4px 20px 20px 20px; box-shadow: 0 6px 18px rgb(0 0 0 / .2); }
+  .lcc-tag.is-talk b { display: block; font-size: 11px; line-height: 14px; }
+  .lcc-tag p { margin: 0; font-size: 16px; line-height: 21px; font-weight: 500; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .lcc-tag.fx { left: auto; right: -2px; border-radius: 13px 4px 13px 13px; transform-origin: 100% 0; } .lcc-tag.is-talk.fx { border-radius: 20px 4px 20px 20px; }
+  .lcc-tag.fy { top: auto; bottom: 2px; } .lcc-tag.is-talk.fy { border-radius: 20px 20px 20px 4px; } .lcc-tag.is-talk.fy.fx { border-radius: 20px 20px 4px 20px; }
+  .lcc-tag p span { display: inline-block; white-space: pre; animation: lcc-pop 150ms var(--ease-out); }
+  @keyframes lcc-pop { from { transform: translateY(6px) scale(.5); } }
+
+  /* ---- your own bubble: hung straight on the pointer ---- */
+  .lcc-me { position: absolute; left: 0; top: 0; z-index: 99999; --who: var(--accent); }
+  .lcc-me > svg { position: absolute; left: -2px; top: -2px; width: 22px; height: 24px; color: var(--accent); filter: drop-shadow(0 1px 1.500px rgb(0 0 0 / .35)); }
+  .lcc-bub { position: absolute; left: 14px; top: 18px; display: flex; align-items: flex-end; gap: 8px; width: max-content; max-width: 292px; padding: 9px 12px 9px 15px; border-radius: 4px 22px 22px 22px; background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 22px rgb(0 0 0 / .24); transform-origin: 0 0; pointer-events: auto; cursor: inherit; }
+  .lcc-bub.fx { left: auto; right: -2px; border-radius: 22px 4px 22px 22px; transform-origin: 100% 0; }
+  .lcc-bub.fy { top: auto; bottom: 2px; border-radius: 22px 22px 22px 4px; transform-origin: 0 100%; } .lcc-bub.fy.fx { border-radius: 22px 22px 4px 22px; transform-origin: 100% 100%; }
+  .lcc-grow { display: grid; min-width: 24px; font-size: 17px; line-height: 23px; font-weight: 500; }
+  .lcc-grow::after { content: attr(data-v) " "; visibility: hidden; white-space: pre-wrap; overflow-wrap: anywhere; grid-area: 1 / 1; max-width: 224px; }
+  .lcc-grow textarea { grid-area: 1 / 1; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden; background: none; color: inherit; font: inherit; overflow-wrap: anywhere; caret-color: currentColor; user-select: text; -webkit-user-select: text; cursor: inherit; }
+  .lcc-grow textarea::placeholder { color: color-mix(in srgb, var(--on-accent) 86%, var(--accent)); opacity: 1; font-style: italic; }
+  .lcc-life { flex: none; display: flex; align-items: center; gap: 5px; height: 23px; font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .lcc-life svg { width: 14px; height: 14px; transform: rotate(-90deg); }
+  .lcc-life circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
+  .lcc-ghost { position: absolute; left: 0; top: 0; }
+  .lcc-ghost p { width: max-content; max-width: 260px; margin: 0; padding: 6px 13px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--text); box-shadow: inset 0 0 0 1.500px var(--accent); font-size: 15px; line-height: 20px; font-weight: 500; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .lcc-ghost span { display: inline-block; white-space: pre; }
+
+  /* ---- comments: the part that stays ---- */
+  .lcc-pin { position: absolute; left: 0; top: 0; pointer-events: auto; }
+  .lcc-pin > button { position: absolute; left: 0; bottom: 0; width: 32px; height: 32px; border-radius: 16px 16px 16px 3px; background: var(--who); color: var(--ink); font-size: 14px; font-weight: 700; box-shadow: 0 0 0 2px var(--surface), 0 3px 8px rgb(0 0 0 / .3); transform-origin: 0 100%; }
+  .lcc-card { position: absolute; left: 40px; bottom: 0; width: 216px; padding: 11px 13px 6px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border), var(--shadow); font-size: 14px; line-height: 19px; visibility: hidden; opacity: 0; transition: opacity 120ms, visibility 0s 120ms; }
+  .lcc-card::before { content: ""; position: absolute; inset: 0 -10px 0 -10px; z-index: -1; } /* lets the pointer cross from pin to card */
+  .lcc-card.fx { left: auto; right: 8px; }
+  .lcc-pin.is-open { z-index: 4; } .lcc-pin.is-open .lcc-card { visibility: visible; opacity: 1; transition-delay: 0s; }
+  .lcc-card p { margin: 0; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+  .lcc-card div { display: flex; align-items: center; justify-content: space-between; min-height: 30px; font-size: 12px; color: var(--text-muted); }
+  .lcc-card button { height: 28px; padding: 0 6px !important; margin-right: -6px; color: var(--bad); font-weight: 600; }
+
+  /* ---- chrome ---- */
+  .lcc-top { position: absolute; left: 20px; top: 16px; display: flex; align-items: baseline; gap: 9px; font-size: 15px; pointer-events: none; }
+  .lcc-top b { font-weight: 700; } .lcc-top span { color: var(--text-muted); background: var(--bg); }
+  .lcc-crew { position: absolute; right: 18px; top: 13px; display: flex; gap: 6px; }
+  .lcc-crew button, .lcc-crew span { width: 34px; height: 34px; border-radius: 50%; background: var(--who); color: var(--ink); font-size: 13px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); transition: transform var(--dur-1); }
+  .lcc-crew button:hover { transform: translateY(-2px); }
+  .lcc-tools { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; height: 48px; padding: 5px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border), var(--shadow); font-size: 14px; white-space: nowrap; }
+  .lcc-tools button { height: 38px; padding: 0 12px; border-radius: 19px; font-weight: 550; }
+  .lcc-tools button:hover { background: var(--surface-2); }
+  .lcc .lcc-go { display: flex; align-items: center; gap: 9px; padding: 0 10px 0 15px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .lcc .lcc-go:hover { background: var(--accent); filter: brightness(1.06); }
+  .lcc kbd { font: 600 12px/20px var(--font-ui); min-width: 20px; padding: 0 5px; text-align: center; border-radius: 6px; box-shadow: inset 0 0 0 1.500px currentColor; display: inline-block; }
+  .lcc-keys { display: flex; align-items: center; gap: 7px; padding: 0 12px 0 14px; color: var(--text-muted); }
+  .lcc-keys kbd { color: var(--text); } .lcc-keys kbd:not(:first-child) { margin-left: 9px; }
+  .lcc-sep { width: 1px; height: 22px; margin: 0 5px; background: var(--border); }
+  .lcc-zoom { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
+  .lcc [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .lcc *, .lcc *::before { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="lcc" id="lcc">
+  <div class="lcc-board" id="lcc-board">
+    <div class="lcc-world" id="lcc-world">
+      <svg class="lcc-plan" viewBox="0 0 1200 760" fill="none" stroke="currentColor" aria-hidden="true">
+        <g stroke-width="7" stroke-linejoin="miter"><path d="M250 660H110V96H300M440 96H640M780 96H1090V660H340"/></g>
+        <path d="M870 96V250M870 330V400H1090" stroke-width="4"/>
+        <path d="M250 660V570A90 90 0 0 1 340 660" stroke-width="1.500"/><path d="M870 250H790A80 80 0 0 0 870 330" stroke-width="1.500"/>
+        <g stroke-width="1.500"><path d="M300 92.500H440V99.500H300zM300 96H440M640 92.500H780V99.500H640zM640 96H780"/>
+        <rect x="1016" y="520" width="70" height="96" rx="4"/><rect x="1028" y="534" width="46" height="68" rx="12"/><circle cx="1051" cy="568" r="3"/><path d="M114 250h10v26h-10zM114 292h10v26h-10zM560 646h26v10h-26zM602 646h26v10h-26z"/></g>
+        <g stroke="none"><text x="262" y="688">Front door</text><text x="342" y="84">Window</text><text x="682" y="84">Window</text><text x="890" y="124">Store room</text><text x="1016" y="508">Sink</text><text x="132" y="289">Sockets</text><text x="642" y="640">Sockets</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="lcc-air" id="lcc-air">
+    <div class="lcc-me" id="lcc-me"><svg viewBox="0 0 22 24" aria-hidden="true"><path d="M2 2l6.200 18.500 3.300-7.700 7.800-2.900z" fill="currentColor" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>
+      <div class="lcc-tag" id="lcc-you">You</div>
+      <div class="lcc-bub" id="lcc-bub" hidden><div class="lcc-grow" id="lcc-grow"><textarea id="lcc-in" rows="1" cols="1" aria-label="Cursor chat. Everyone sees each letter as you type" autocomplete="off" spellcheck="false" maxlength="400"></textarea></div>
+        <div class="lcc-life" aria-hidden="true"><span id="lcc-left"></span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.500" opacity=".35"/><circle id="lcc-ring" cx="7" cy="7" r="5.500" pathLength="1" stroke-dasharray="1 2"/></svg></div></div>
+    </div>
+  </div>
+  <header class="lcc-top"><b>Trestle</b><span>Repair cafe layout</span></header>
+  <div class="lcc-crew" id="lcc-crew" role="group" aria-label="On this board"></div>
+  <div class="lcc-tools" id="lcc-tools" role="toolbar" aria-label="Board">
+    <button class="lcc-go" id="lcc-go" type="button" aria-keyshortcuts="/">Cursor chat <kbd>/</kbd></button>
+    <div class="lcc-keys" id="lcc-keys" hidden><kbd>Enter</kbd>next<kbd id="lcc-mod">Ctrl Enter</kbd>keep as comment<kbd>Esc</kbd>leave</div>
+    <span class="lcc-sep"></span>
+    <button type="button" id="lcc-fade"></button>
+    <span class="lcc-sep"></span>
+    <button type="button" id="lcc-out" aria-label="Zoom out">&minus;</button><button type="button" class="lcc-zoom" id="lcc-fit">100%</button><button type="button" id="lcc-inn" aria-label="Zoom in">+</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lcc-' + id);
+  const root = document.getElementById('lcc'), board = $('board'), world = $('world'), air = $('air'), me = $('me'), bub = $('bub'), input = $('in');
+  const CAP = 52, WARN = 12, EASE = 90, TICK = 50, NW = 138, NH = 92; // letters; when to count down; ms of smoothing; 20 updates a second
+  const LIVES = [5, 10, 20]; let life = 0; const LIFE = () => LIVES[life] * 1000;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), now = () => performance.now(), calm = () => hf.reducedMotion, pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const view = { x: 0, y: 0, z: 1 }, toWorld = (x, y) => ({ x: (x - view.x) / view.z, y: (y - view.y) / view.z }), toScreen = (x, y) => ({ x: x * view.z + view.x, y: y * view.z + view.y });
+
+  /* ================= notes ================= */
+  const G = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const notes = [
+    ['bike', 'Bike stand', 440, 470, 1, '<circle cx="5.500" cy="16" r="4"/><circle cx="18.500" cy="16" r="4"/><path d="M5.500 16l4-8h6l3 8M9.500 8l3.500 8 2.500-8M8 6h3M15.500 8l-1-3h2.500"/>'],
+    ['solder', 'Soldering bench', 600, 292, 2, '<path d="M3 21l9-9M10 9l5 5 5-9-1-1zM5 4c2 1 0 3 2 4"/>'],
+    ['kettle', 'Kettle', 762, 330, 3, '<path d="M6 9h11l1.500 11h-14zM9 9c0-5 5-5 5 0M17.500 11l3.500-2M9 5.500h5"/>'],
+    ['sew', 'Sewing corner', 214, 442, 4, '<path d="M4 20L19 5M16.500 4a2 2 0 0 1 3.500 3.500M4 20c6 1 4-6 9-5s3 5 7 5"/>'],
+    ['tools', 'Tool wall', 146, 330, 5, '<path d="M4 20l8-8M14.500 3.500a5 5 0 0 0-3 7l2 2a5 5 0 0 0 7-3l-3.500 1-2.500-2.500z"/>'],
+    ['desk', 'Welcome desk', 330, 300, 6, '<path d="M3 11h18M5 11v9M19 11v9M9 11V6h6v5M5 15h14"/>']
+  ].map(([id, name, x, y, k, icon], i) => {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'lcc-note'; el.style.setProperty('--k', `var(--c${k})`);
+    el.innerHTML = `<span>${name}</span>${G(icon)}<i></i>`; el.setAttribute('aria-label', `${name}, note`); el.setAttribute('aria-describedby', 'lcc-how'); world.append(el);
+    return { id, name, x, y, sx: x, sy: y, el, by: null, tilt: 0, rest: [-1.2, .8, -.6, 1.3, -.9, .5][i], z: i };
+  });
+  root.insertAdjacentHTML('beforeend', '<span id="lcc-how" hidden>Space picks it up, arrow keys move it, Space puts it down</span>');
+  const note = (id) => notes.find((n) => n.id === id), mid = (n) => ({ x: n.x + NW / 2, y: n.y + NH / 2 });
+  const at = (p) => notes.filter((n) => p.x >= n.x && p.x <= n.x + NW && p.y >= n.y && p.y <= n.y + NH).sort((a, b) => b.z - a.z)[0];
+  let topZ = 10; const raise = (n) => { n.z = topZ++; };
+  const inside = (n, x, y) => { n.x = clamp(x, -400, 1500); n.y = clamp(y, -300, 1000); };
+
+  /* ================= people ================= */
+  const ARROW = me.querySelector('svg').outerHTML;
+  const crew = [['Ines', 700, 470], ['Bao', 300, 250], ['Rutger', 900, 560]].map(([name, x, y]) => {
+    const el = document.createElement('div'); el.className = 'lcc-cur'; el.innerHTML = `${ARROW}<div class="lcc-tag"><b>${name}</b><p hidden></p></div>`; air.append(el);
+    return { name, el, tag: el.querySelector('.lcc-tag'), p: el.querySelector('p'), x, y, nx: x, ny: y, dx: x, dy: y, path: null, text: '', until: 0, typing: false, job: 0, busy: 0, hold: null, z: 0 };
+  });
+  const [ines, bao, rutger] = crew;
+
+  /* Simulated time stops when the page is hidden, so nobody types into the void. */
+  let clock = 0; const waits = [], STOP = Symbol();
+  const nap = (a, ms) => { const job = a.job; return new Promise((go) => waits.push({ t: clock + ms, go })).then(() => { if (a.job !== job) throw STOP; }); };
+  function start(a, fn, rank = 1) { // a person drops what they were doing for something more important
+    if (a.busy > rank) return false;
+    a.job++; a.busy = rank; if (a.typing) { a.typing = false; a.until = clock + 500; } letGo(a); const job = a.job;
+    fn().catch((e) => { if (e !== STOP) console.error(e); }).finally(() => { if (a.job === job) { a.busy = 0; letGo(a); } });
+    return true;
+  }
+  const letGo = (a) => { if (a.hold) { if (a.hold.n.by === a) a.hold.n.by = null; a.hold = null; } };
+  async function go(a, x, y, quick = 1) {
+    a.goal = { x, y }; // a hand, not a tween: arcs a little, overshoots, corrects
+    const from = { x: a.x, y: a.y }, d = Math.hypot(x - from.x, y - from.y); if (d < 3) return;
+    const ms = calm() ? 60 : (280 + d * 1.05) / quick, over = calm() ? 0 : clamp(d * .035, 0, 14), ux = (x - from.x) / d, uy = (y - from.y) / d;
+    a.path = { from, x: x + ux * over, y: y + uy * over, t: clock, ms, bow: calm() ? 0 : (Math.random() - .5) * d * .16 }; await nap(a, ms + 50);
+    if (over > 2) { a.path = { from: { x: a.x, y: a.y }, x, y, t: clock, ms: 190, bow: 0 }; await nap(a, 230); }
+  }
+  async function talk(a, str) { // every letter arrives as it is typed, slips included
+    a.typing = true; a.text = ''; paintTalk(a, true); a.z = ++topZ;
+    for (const ch of str) {
+      if (!calm() && /[a-z]/.test(ch) && Math.random() < .035) { a.text += pick([...'aeionrstl']); paintTalk(a); await nap(a, 210); a.text = a.text.slice(0, -1); paintTalk(a); await nap(a, 130); }
+      a.text += ch; paintTalk(a); await nap(a, 55 + Math.random() * 95 + (ch === ' ' ? 40 : /[,.?!]/.test(ch) ? 160 : 0));
+    }
+    a.typing = false; a.until = clock + LIFE(); say(`${a.name}: ${str}`); await nap(a, 350);
+  }
+  function paintTalk(a, fresh) {
+    if (fresh) a.p.textContent = '';
+    const n = a.p.children.length;
+    if (a.text.length > n) for (const ch of a.text.slice(n)) { const s = document.createElement('span'); s.textContent = ch; a.p.append(s); } else while (a.p.children.length > a.text.length) a.p.lastChild.remove();
+    a.p.hidden = !a.text; a.tag.classList.toggle('is-talk', !!a.text); a.w = 0;
+  }
+  function hush(a) { if (!a.text) return; const said = a.text; a.until = Infinity; drift(a.p, () => { if (!a.typing && a.until === Infinity && a.text === said) { a.text = ''; paintTalk(a, true); } }); }
+  function drift(p, done) { // words leave the way breath does
+    if (calm()) return done(); const all = [...p.children]; let end = 0;
+    all.forEach((s, i) => { const d = i * 14 + Math.random() * 160; end = Math.max(end, d); s.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(Math.random() - .3) * 16}px, ${-14 - Math.random() * 14}px) rotate(${(Math.random() - .5) * 40}deg)`, opacity: 0 }], { duration: 420, delay: d, easing: 'ease-in', fill: 'forwards' }); });
+    setTimeout(done, end + 430);
+  }
+  async function grab(a, n) { // take the note where a person would, near its lower edge
+    await go(a, n.x + NW * (.16 + Math.random() * .2), n.y + NH * .74); if (n.by) throw STOP;
+    n.by = a; raise(n); a.hold = { n, ox: n.x - a.x, oy: n.y - a.y }; await nap(a, 160);
+  }
+  async function carry(a, n, x, y) { await grab(a, n); await go(a, x - a.hold.ox, y - a.hold.oy, .8); await nap(a, 120); letGo(a); }
+
+  /* ================= you ================= */
+  const you = { x: 600, y: 410, vx: 0, sway: 0, vs: 0, kb: true, fx: false, fy: false };
+  const chat = { on: false, last: '', at: 0, handled: new Set(), t: 0 };
+  let pointed = { n: null, at: 0 }, mine = null, rest = 0;
+  function place() { // no smoothing here: any delay on your own cursor feels broken
+    me.style.transform = `translate(${you.x}px, ${you.y}px)`;
+    if (chat.on) { const w = bub.offsetWidth, h = bub.offsetHeight, W = root.clientWidth, H = root.clientHeight;
+      you.fx = you.fx ? you.x + 14 + w + 24 > W - 12 : you.x + 14 + w > W - 12; you.fy = you.fy ? you.y + 18 + h + 24 > H - 74 : you.y + 18 + h > H - 74; // 24px of hysteresis, so it never flickers
+      bub.classList.toggle('fx', you.fx); bub.classList.toggle('fy', you.fy); }
+    const n = at(toWorld(you.x, you.y)); if (n) pointed = { n, at: now() };
+  }
+  function moved(x, y) { const dx = x - you.x; if (Math.hypot(dx, y - you.y) > 1.5) rest = now(); you.x = x; you.y = y; you.vx += (dx - you.vx) * .5; place(); wake(); }
+  function kb(on) { you.kb = on; me.firstElementChild.style.display = on ? '' : 'none'; $('you').hidden = !on || chat.on; }
+
+  function openChat() {
+    if (chat.on) return input.focus({ preventScroll: true });
+    chat.on = met = true; chat.last = ''; clear(); bub.hidden = false; $('go').hidden = true; $('keys').hidden = false; kb(you.kb); place();
+    input.placeholder = 'Say something'; grow();
+    if (!calm()) bub.animate([{ transform: 'scale(.3)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: getComputedStyle(root).getPropertyValue('--ease-spring') });
+    if (!hf.preview) input.focus({ preventScroll: true }); wake();
+  }
+  function closeChat(back = true) {
+    if (!chat.on) return; const v = value(); if (v) { leave(v, 1800); heard(v, true); }
+    chat.on = false; const inside = root.contains(document.activeElement) && document.activeElement === input; bub.hidden = true; $('go').hidden = false; $('keys').hidden = true; kb(you.kb);
+    if (inside) { input.blur(); if (back && you.kb) $('go').focus({ preventScroll: true }); }
+  }
+  const value = () => input.value.replace(/\s+/g, ' ').trim();
+  function clear() { input.value = ''; chat.at = now(); chat.handled = new Set(); chat.t = now(); grow(); }
+  function grow() { $('grow').dataset.v = input.value || input.placeholder; const left = CAP - input.value.length; $('left').textContent = input.value && left <= WARN ? left : ''; if (chat.on) place(); }
+  function refuse() { if (!calm()) bub.animate([{ translate: 0 }, { translate: '3px' }, { translate: '-3px' }, { translate: 0 }], { duration: 160 }); if (!chat.full) { chat.full = true; say('That is the limit, 52 characters'); } }
+  input.addEventListener('beforeinput', (e) => { if (e.isComposing || !e.data || !e.inputType.startsWith('insert')) return; if (input.value.length - (input.selectionEnd - input.selectionStart) + e.data.length > CAP && e.data.length === 1) { e.preventDefault(); refuse(); touch(); } });
+  const touch = () => { chat.at = now(); wake(); };
+  input.addEventListener('input', (e) => { if (!e.isComposing && input.value.length > CAP) { input.value = input.value.slice(0, CAP); refuse(); } if (input.value.length < CAP) chat.full = false; if (/\n/.test(input.value)) input.value = input.value.replace(/\n+/g, ' '); chat.t = now(); touch(); grow(); });
+  input.addEventListener('compositionend', () => { if (input.value.length > CAP) { input.value = input.value.slice(0, CAP); grow(); } touch(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; (e.ctrlKey || e.metaKey) ? keep() : next(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeChat(); }
+  });
+  function next() { const v = value(); if (!v) return; leave(v, 2600); heard(v, true); chat.last = v; clear(); input.placeholder = v; grow(); }
+
+  /* What you said stays where you said it for a moment, then drifts off. */
+  const ghosts = [];
+  function leave(str, ms) {
+    const el = document.createElement('div'); el.className = 'lcc-ghost'; const p = document.createElement('p'); for (const ch of str) { const s = document.createElement('span'); s.textContent = ch; p.append(s); }
+    el.append(p); air.insertBefore(el, me); const r = bub.getBoundingClientRect(), o = root.getBoundingClientRect(), w = toWorld(r.left - o.left, r.top - o.top), h = p.offsetHeight + 7;
+    const up = !you.fy; for (const g of ghosts) if (Math.hypot(g.x - w.x, g.y - w.y) < 60) g.to -= h; // earlier ones shuffle up to make room
+    ghosts.push({ el, p, x: w.x, y: w.y, off: 0, to: up ? -h - 26 : -h, end: now() + ms }); wake();
+  }
+
+  /* ================= comments ================= */
+  const pins = [];
+  function pin(who, str, when, x, y, on, show) {
+    const el = document.createElement('div'); el.className = 'lcc-pin'; el.style.setProperty('--who', who ? who.colour : 'var(--accent)'); el.style.setProperty('--ink', who ? who.ink : 'var(--on-accent)');
+    const name = who ? who.name : 'You'; el.innerHTML = `<button type="button" aria-expanded="false"></button><div class="lcc-card"><p></p><div><span>${name}, ${when}</span><button type="button">Delete</button></div></div>`;
+    const b = el.firstChild; b.textContent = name[0]; b.setAttribute('aria-label', `Comment by ${name}: ${str}`); el.querySelector('p').textContent = str; air.append(el);
+    const it = { el, who, x, y, on, stuck: false, card: el.lastChild }; if (on) { it.x -= on.x; it.y -= on.y; }
+    const open = (v) => { el.classList.toggle('is-open', v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => { it.stuck = !it.stuck; open(it.stuck); }); el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(true); }); el.addEventListener('pointerleave', () => { if (!it.stuck) open(false); });
+    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) { it.stuck = false; open(false); } }); el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('is-open')) { e.stopPropagation(); it.stuck = false; open(false); b.focus(); } });
+    it.card.querySelector('button').addEventListener('click', () => { pins.splice(pins.indexOf(it), 1); el.remove(); say('Comment deleted'); if (!hf.preview) $('go').focus({ preventScroll: true }); });
+    for (const t of ['pointerdown', 'mousedown']) el.addEventListener(t, (e) => { if (chat.on) e.preventDefault(); });
+    pins.push(it); if (show) { open(true); setTimeout(() => { if (!it.stuck && !el.matches(':hover')) open(false); }, 2600); if (!calm()) b.animate([{ transform: 'translateY(-34px) scale(.2)' }, { transform: 'translateY(0) scale(1.15)', offset: .55 }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,.8,.3,1)' }); }
+    return it;
+  }
+  function keep() { const v = value() || chat.last; if (!v) return; const w = toWorld(you.x, you.y); pin(null, v, 'just now', w.x, w.y, at(w), true); heard(v, true); clear(); chat.last = ''; input.placeholder = 'Say something'; grow(); say('Kept as a comment'); place(); }
+
+  /* ================= they read along ================= */
+  let lastMove = null, turns = 0, met = false;
+  const free = (p, n = 1) => crew.filter((a) => a.busy < 2).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)).slice(0, n);
+  const beside = (p, self) => { // a spot near you that nobody is standing on, and not under your bubble
+    const spots = [[-190, -60], [110, -110], [-170, 50], [-40, -130], [-60, 130]].map(([x, y]) => ({ x: p.x + x, y: p.y + y })), room = (q) => Math.min(...crew.filter((c) => c !== self).map((c) => Math.hypot(((c.goal || c).x - q.x) * .6, (c.goal || c).y - q.y)), 130) + (toScreen(q.x, q.y).x < 20 || toScreen(q.x, q.y).y < 60 || toScreen(q.x, q.y).y > root.clientHeight - 130 ? -200 : 0);
+    const best = spots.reduce((a, b) => room(b) > room(a) + 1 ? b : a); if (self) self.goal = best; return best; };
+  const once = (k) => { if (chat.handled.has(k)) return false; chat.handled.add(k); return true; };
+  function heard(v, done) { // called on every finished word: nobody waits for you to press anything
+    const s = v.toLowerCase(), has = (re) => re.test(s), here = toWorld(you.x, you.y);
+    const target = mine?.n || (now() - pointed.at < 2500 ? pointed.n : null);
+    if (has(/\b(hi|hey|hello|hiya|morning|hola)\b/) && once('hi')) {
+      met = true; free(here, 2).forEach((a, i) => start(a, async () => { await nap(a, 260 + i * 900); const p = beside(here, a); await go(a, p.x, p.y); if (!calm()) for (const d of [12, -12, 9]) { a.path = { from: { x: a.x, y: a.y }, x: a.x + d, y: a.y - Math.abs(d) * .4, t: clock, ms: 110, bow: 0 }; await nap(a, 120); } await talk(a, i ? pick(['oh hey!', 'morning!']) : pick(['hey you', 'hello!'])); }, 2)); chat.handled.add('any'); return;
+    }
+    if (has(/\b(no|nope|undo|put it back|move it back|not there)\b/) && lastMove && clock - lastMove.t < 25000 && once('no')) {
+      const m = lastMove, a = m.a.busy < 3 ? m.a : free(here)[0]; lastMove = null; chat.handled.add('any'); chat.handled.add('move'); start(a, async () => { await nap(a, 250); await carry(a, m.n, m.x, m.y); await talk(a, 'ok, back it goes'); }, 3); return;
+    }
+    if (has(/\b(move|shift|put|drag|swap|push)\b/) && target && !target.by && once('move')) {
+      const n = target, a = free(mid(n))[0]; if (!a) return; chat.handled.add('any'); chat.handled.add('look');
+      start(a, async () => { const was = { x: n.x, y: n.y }; await nap(a, 200); await grab(a, n);
+        for (let i = 0; i < 18; i++) { const w = value2(); if (/\b(left|right|up|down)\b/.test(w)) break; if (now() - rest > 700 && !at2(n)) break; await nap(a, 150); } // holds it, watching where you point next
+        const w = value2(), p = toWorld(you.x, you.y), way = /\bleft\b/.test(w) ? [-170, 0] : /\bright\b/.test(w) ? [170, 0] : /\bup\b/.test(w) ? [0, -130] : /\bdown\b/.test(w) ? [0, 130] : null;
+        const to = way ? { x: n.x + way[0], y: n.y + way[1] } : !at2(n) ? { x: p.x - NW / 2, y: p.y - NH / 2 } : { x: n.x + (n.x < 560 ? 120 : -120), y: n.y + 24 };
+        await go(a, to.x - a.hold.ox, to.y - a.hold.oy, .85); await nap(a, 140); letGo(a); lastMove = { a, n, x: was.x, y: was.y, t: clock }; say(`${a.name} moved ${n.name}`);
+        await talk(a, pick(['like this?', 'here ok?'])); }, 3); return;
+    }
+    if (has(/\b(yes|yep|yeah|perfect|great|nice|good|lovely|thanks|thank you|ta)\b/) && once('yes')) { chat.handled.add('any'); const a = lastMove && clock - lastMove.t < 25000 ? lastMove.a : free(here)[0]; if (a) start(a, async () => { await nap(a, 500); await talk(a, lastMove ? pick(['great, leaving it', 'sorted']) : pick([':)', 'glad you like it'])); }, 2); return; }
+    if (has(/\b(this|here|that)\b/) && target && !has(/\b(move|shift|put|drag|swap|push)\b/) && done !== 'word' && once('look')) { chat.handled.add('any'); const n = target, a = free(mid(n))[0]; if (a) start(a, async () => { await go(a, n.x + NW * .4, n.y - 66); await talk(a, pick([`the ${n.name.toLowerCase()}?`, 'this one, yes'])); }, 2); return; }
+    if (done === true && s.length > 2 && !chat.handled.has('any') && turns++ % 2 === 0) { const a = free(here)[0]; if (a) start(a, async () => { await nap(a, 500); const p = beside(here, a); await go(a, p.x, p.y); await talk(a, s.includes('?') ? pick(['not sure, will ask', 'hm, good question']) : pick(['agreed', 'good point', 'fair'])); }, 2); }
+  }
+  let trail = ''; const value2 = () => { const v = value().toLowerCase(); if (v) trail = v; return trail; }; // still knows what you said if you hit Enter meanwhile
+  const at2 = (n) => { const p = toWorld(you.x, you.y); return p.x > n.x - 20 && p.x < n.x + NW + 20 && p.y > n.y - 20 && p.y < n.y + NH + 20; };
+
+  /* What they get up to when you are quiet. The two moved notes go back again, so it can run for ever. */
+  const swap = (n, a, b) => Math.abs(n.x - a[0]) < Math.abs(n.x - b[0]) ? b : a;
+  const beats = [
+    [ines, async () => { const n = note('kettle'); if (n.by) return; const to = swap(n, [762, 330], [866, 520]); await go(ines, n.x + 100, n.y + 74); await talk(ines, to[0] > 800 ? 'kettle can\u2019t live by the solder' : 'or back here, near the plug'); await carry(ines, n, ...to); }, 900],
+    [bao, async () => { await go(bao, note('kettle').x - 34, note('kettle').y + 50); await talk(bao, pick(['much safer', 'yes, tea first'])); }, 2600],
+    [rutger, async () => { const n = note('bike'); await go(rutger, n.x + 60, n.y + 108); await talk(rutger, 'bikes near the door, mud stays put'); }, 1800],
+    [ines, async () => { await go(ines, note('desk').x + 150, note('desk').y - 26); await talk(ines, 'who greets people?'); }, 2200],
+    [bao, async () => { const n = note('sew'); if (n.by) return; const to = swap(n, [214, 442], [330, 146]); await talk(bao, to[1] < 300 ? 'sewing wants daylight' : 'hm, bit cramped up here'); await carry(bao, n, ...to); }, 2400],
+    [rutger, async () => { await go(rutger, note('tools').x + 120, note('tools').y + 104); await talk(rutger, 'is this wall brick?'); }, 3600]
+  ];
+  let beat = 0, nextBeat = 300;
+  function ambient() {
+    if (clock < nextBeat || chat.on || mine) { if (chat.on || mine) nextBeat = Math.max(nextBeat, clock + 2500); return; }
+    const [a, fn, gap] = beats[beat % beats.length];
+    if (a.busy || a.hold) { nextBeat = clock + 400; return; }
+    start(a, fn, 1); beat++; nextBeat = clock + gap + (hf.preview ? 1400 : beat > 6 ? 5200 : 2200);
+    if (!hf.preview && beat === 2 && !met) { met = true; nextBeat = clock + 6500; start(rutger, async () => { await nap(rutger, 900); const p = beside(toWorld(you.x, you.y), rutger); await go(rutger, p.x, p.y); await talk(rutger, 'hey, press / and just type'); }, 2); }
+  }
+
+  /* ================= one frame loop ================= */
+  let raf = 0, before = 0, tick = 0;
+  const wake = () => { if (!raf && !hf.paused) { before = now(); raf = requestAnimationFrame(frame); } };
+  function frame() {
+    const t = now(), ms = Math.min(50, t - before), dt = ms / 1000; before = t; clock += ms;
+    for (let i = waits.length - 1; i >= 0; i--) if (waits[i].t <= clock) waits.splice(i, 1)[0].go();
+    ambient(); steer(dt);
+    const send = clock - tick >= TICK; if (send) tick = clock;
+    for (const a of crew) {
+      if (a.path) { const p = a.path, u = clamp((clock - p.t) / p.ms, 0, 1), e = u * u * u * (10 - 15 * u + 6 * u * u), b = Math.sin(Math.PI * u) * p.bow, d = Math.hypot(p.x - p.from.x, p.y - p.from.y) || 1; a.x = p.from.x + (p.x - p.from.x) * e - (p.y - p.from.y) / d * b; a.y = p.from.y + (p.y - p.from.y) * e + (p.x - p.from.x) / d * b; if (u >= 1) a.path = null; }
+      if (send) { a.nx = a.x; a.ny = a.y; }                                    // what the network would deliver
+      const k = calm() ? 1 : 1 - Math.exp(-ms / (EASE / 2)); a.dx += (a.nx - a.dx) * k; a.dy += (a.ny - a.dy) * k; // what you see
+      if (a.hold) { const n = a.hold.n; if (n.by !== a) { a.hold = null; a.job++; a.busy = 0; } else { const ox = n.x; inside(n, a.dx + a.hold.ox, a.dy + a.hold.oy); n.v = n.x - ox; } }
+      const s = toScreen(a.dx, a.dy); a.el.style.transform = `translate(${s.x}px, ${s.y}px)`; a.el.style.zIndex = a.z; a.el.classList.toggle('is-grab', !!a.hold);
+      if (a.text) {
+        a.w ||= a.tag.offsetWidth; a.h = a.tag.offsetHeight; const W = root.clientWidth, H = root.clientHeight;
+        const mb = chat.on && { l: you.x + (you.fx ? 2 - bub.offsetWidth : 14), t: you.y + (you.fy ? -2 - bub.offsetHeight : 18), w: bub.offsetWidth, h: bub.offsetHeight };
+        const hides = mb && s.x + 14 < mb.l + mb.w && s.x + 14 + a.w > mb.l && s.y + 18 < mb.t + mb.h && s.y + 18 + a.h > mb.t; // never talk over your bubble
+        a.fx = hides || (a.fx ? s.x + 38 + a.w > W - 10 : s.x + 14 + a.w > W - 10); a.fy = a.fy ? s.y + 42 + a.h > H - 74 : s.y + 18 + a.h > H - 74;
+        const bx = s.x + (a.fx ? -a.w : 14), by = s.y + (a.fy ? -a.h : 18), over = you.x > bx - 6 && you.x < bx + a.w + 6 && you.y > by - 6 && you.y < by + a.h + 6;
+        if (over && !a.typing && a.until !== Infinity) a.until = Math.max(a.until, clock + 1200);  // your pointer on their words holds them there
+        if (!a.typing && clock > a.until) hush(a);
+      } else a.fx = a.fy = false;
+      a.tag.classList.toggle('fx', !!a.fx); a.tag.classList.toggle('fy', !!a.fy);
+    }
+
+    if (chat.on) {
+      const v = value(), quiet = t - chat.at, L = LIFE() + (v ? 0 : 3000), left = clamp(1 - quiet / L, 0, 1);
+      $('ring').setAttribute('stroke-dashoffset', 1 - left); bub.style.opacity = quiet > L - 1000 ? clamp((L - quiet) / 1000, 0, 1) * .8 + .2 : 1;
+      if (v && (/[\s,.?!]$/.test(input.value) || t - chat.t > 450)) heard(v, t - chat.t > 450 ? 'pause' : 'word');
+      if (v) trail = v.toLowerCase();
+      if (quiet > L) { if (hf.preview) clear(); else if (v) { leave(v, 0); heard(v, true); input.value = ''; closeChat(); chat.gone = now(); } else closeChat(); }
+      if (calm()) bub.style.rotate = ''; else { you.vs += ((clamp(-you.vx * .55, -7, 7) * (you.fy ? -1 : 1) - you.sway) * 260 - you.vs * 17) * dt; you.sway += you.vs * dt; bub.style.rotate = you.sway.toFixed(2) + 'deg'; }
+    }
+    you.vx *= Math.exp(-dt * 14);
+
+    for (const n of notes) {
+      const who = n.by === 'me' ? null : n.by, up = !!n.by; n.tilt += ((up && !calm() ? clamp((n.v || 0) * .9, -6, 6) : 0) - n.tilt) * Math.min(1, dt * 12); n.v = (n.v || 0) * .8; n.lift = (n.lift || 0) + ((up ? 1 : 0) - (n.lift || 0)) * (calm() ? 1 : Math.min(1, dt * 18));
+      n.el.style.transform = `translate(${n.x}px, ${n.y}px) rotate(${n.rest * (1 - n.lift) + n.tilt}deg) scale(${1 + n.lift * .045})`; n.el.style.zIndex = n.z; n.el.classList.toggle('is-up', up);
+      n.el.style.setProperty('--who', who ? who.colour : 'var(--accent)'); n.el.classList.toggle('is-hot', up || (!hf.preview && !mine && at(toWorld(you.x, you.y)) === n && (you.kb || over)));
+    }
+    for (const p of pins) { const s = toScreen(p.x + (p.on?.x || 0), p.y + (p.on?.y || 0)); p.el.style.transform = `translate(${s.x}px, ${s.y}px)`; p.card.classList.toggle('fx', s.x > root.clientWidth - 280); }
+    for (let i = ghosts.length - 1; i >= 0; i--) { const g = ghosts[i], s = toScreen(g.x, g.y); g.off += (g.to - g.off) * (calm() ? 1 : Math.min(1, dt * 14)); g.el.style.transform = `translate(${s.x}px, ${s.y + g.off}px)`; if (t > g.end && !g.gone) { g.gone = true; if (!calm()) g.p.animate([{ backgroundColor: 'transparent', boxShadow: 'none', offset: 1 }], { duration: 300, fill: 'forwards' }); drift(g.p, () => { g.el.remove(); ghosts.splice(ghosts.indexOf(g), 1); }); } }
+    raf = hf.paused ? 0 : requestAnimationFrame(frame);
+  }
+  function paintView() { world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.z})`; const g = 28 * view.z; board.style.backgroundSize = `${g}px ${g}px`; board.style.backgroundPosition = `${view.x}px ${view.y}px`; $('fit').textContent = Math.round(view.z * 100) + '%'; $('fit').setAttribute('aria-label', `Zoom ${Math.round(view.z * 100)} percent. Reset view`); }
+  function pan(dx, dy) { view.x = clamp(view.x + dx, -1000 * view.z, 900); view.y = clamp(view.y + dy, -700 * view.z, 600); paintView(); place(); }
+  function zoom(f, x = root.clientWidth / 2, y = root.clientHeight / 2) { const z = clamp(view.z * f, .5, 2), w = toWorld(x, y); view.z = z; view.x = x - w.x * z; view.y = y - w.y * z; paintView(); place(); }
+  let slide = 0; function glide(x, y, z = view.z) { cancelAnimationFrame(slide); const a = { ...view }, t0 = now(), ms = calm() ? 1 : 380; const step = () => { const u = clamp((now() - t0) / ms, 0, 1), e = 1 - (1 - u) ** 3; view.x = a.x + (x - a.x) * e; view.y = a.y + (y - a.y) * e; view.z = a.z + (z - a.z) * e; paintView(); place(); if (u < 1) slide = requestAnimationFrame(step); }; step(); }
+  function fit() { const z = clamp(Math.min(root.clientWidth / 1200, root.clientHeight / 760), .5, 1.6); return [(root.clientWidth - 1200 * z) / 2, (root.clientHeight - 760 * z) / 2, z]; }
+
+  /* ================= pointer ================= */
+  let over = false, drag = null; const local = (e) => { const r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function take(n) { if (n.by && n.by !== 'me') { /* your hand wins */ } n.by = 'me'; raise(n); const w = toWorld(you.x, you.y); mine = { n, ox: n.x - w.x, oy: n.y - w.y, fx: n.x, fy: n.y }; }
+  function follow() { if (!mine) return; const w = toWorld(you.x, you.y), ox = mine.n.x; inside(mine.n, w.x + mine.ox, w.y + mine.oy); mine.n.v = mine.n.x - ox; }
+  function drop(back) { if (!mine) return; const { n, fx, fy } = mine; if (back) { n.x = fx; n.y = fy; } if (n.by === 'me') n.by = null; mine = null; }
+  root.addEventListener('pointermove', (e) => {
+    const [x, y] = local(e); if (e.pointerType === 'touch' && !drag) return;
+    if (!drag && !e.target.closest('.lcc-board, .lcc-bub, .lcc-pin')) { over = false; return; } over = true;
+    if (e.pointerType !== 'touch' && you.kb) kb(false);
+    if (drag && e.pointerId === drag.id) { const dx = x - drag.x, dy = y - drag.y; if (!drag.on && Math.hypot(x - drag.x0, y - drag.y0) > 4) { drag.on = true; if (drag.n) { [you.x, you.y] = [drag.x0, drag.y0]; take(drag.n); } else board.classList.add('is-pan'); } if (drag.on && !drag.n) pan(dx, dy); drag.x = x; drag.y = y; }
+    moved(x, y); follow();
+  });
+  root.addEventListener('pointerleave', () => { over = false; });
+  board.addEventListener('pointerdown', (e) => {
+    if (e.button || drag) return; const [x, y] = local(e), n = notes.find((q) => q.el === e.target.closest('.lcc-note')); if (mine) drop();
+    if (e.pointerType === 'touch') { kb(true); moved(x, y); } drag = { id: e.pointerId, x, y, x0: x, y0: y, n, on: false, touch: e.pointerType === 'touch' }; board.setPointerCapture(e.pointerId);
+  });
+  const end = (e) => { if (e.pointerId !== drag?.id) return; const d = drag; drag = null; board.classList.remove('is-pan'); if (d.n) drop(); else if (!d.on && e.type === 'pointerup' && chat.on && !d.touch) closeChat(false); };
+  board.addEventListener('pointerup', end); board.addEventListener('pointercancel', end);
+  board.addEventListener('mousedown', (e) => { if (chat.on) e.preventDefault(); else if (document.activeElement !== document.body) document.activeElement?.blur(); e.preventDefault(); }); // the bubble keeps the keyboard while you pan and drag
+  $('tools').addEventListener('mousedown', (e) => { if (chat.on) e.preventDefault(); });
+  addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey || e.metaKey) zoom(Math.exp(-clamp(e.deltaY, -60, 60) * .008), you.x, you.y); else e.shiftKey && !e.deltaX ? pan(-e.deltaY, 0) : pan(-e.deltaX, -e.deltaY); follow(); }, { passive: false });
+
+  /* ================= keyboard: the same cursor, driven by arrows ================= */
+  const DIR = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, down = new Map();
+  function step(dx, dy) { if (!you.kb) kb(true); const W = root.clientWidth, H = root.clientHeight, x = you.x + dx, y = you.y + dy, cx = clamp(x, 40, W - 60), cy = clamp(y, 60, H - 90); if (x !== cx || y !== cy) pan(cx - x, cy - y); moved(cx, cy); follow(); }
+  function steer(dt) { let x = 0, y = 0, held = 0; for (const [k, t0] of down) { const h = now() - t0; if (h < 170) continue; held = Math.max(held, h); x += DIR[k][0]; y += DIR[k][1]; } if (x || y) { const v = Math.min(880, 260 + held * .5) * dt; step(x * v, y * v); } }
+  addEventListener('keydown', (e) => {
+    const typing = e.target.matches?.('input, textarea'), onNote = e.target.classList?.contains('lcc-note'), loose = e.target === document.body || onNote || e.target === root;
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); openChat(); }
+    else if (e.key.length === 1 && now() - (chat.gone || -1e9) < 2500) openChat(); // it faded while you were thinking: the letter lands in a new bubble
+    else if (DIR[e.key]) { e.preventDefault(); if (!down.has(e.key)) { down.set(e.key, now()); const m = e.shiftKey ? 40 : 8; step(DIR[e.key][0] * m, DIR[e.key][1] * m); } }
+    else if ((e.key === ' ' || e.key === 'Enter') && loose) { e.preventDefault(); if (e.repeat) return; if (mine) { say(`${mine.n.name} put down`); drop(); } else { const n = at(toWorld(you.x, you.y)); if (n) { if (!you.kb) kb(true); take(n); say(`${n.name} picked up. Arrow keys move it`); } } }
+    else if (e.key === 'Escape' && mine) { say(`${mine.n.name} back where it was`); drop(true); }
+    else if (e.key === '+' || e.key === '=') zoom(1.2, you.x, you.y); else if (e.key === '-') zoom(1 / 1.2, you.x, you.y); else if (e.key === '0') glide(...fit());
+  });
+  addEventListener('keyup', (e) => down.delete(e.key)); addEventListener('blur', () => { down.clear(); board.classList.remove('is-pan'); });
+  for (const n of notes) n.el.addEventListener('focus', () => { if (!n.el.matches(':focus-visible') || mine) return; const s = toScreen(n.x + NW * .6, n.y + NH * .7); kb(true); if (s.x < 40 || s.x > root.clientWidth - 60 || s.y < 60 || s.y > root.clientHeight - 90) { glide(...fit()); return; } moved(s.x, s.y); });
+
+  /* ================= chrome ================= */
+  $('go').addEventListener('click', openChat);
+  const fadeText = () => { $('fade').textContent = `Fades after ${LIVES[life]} s`; $('fade').setAttribute('aria-label', `Messages fade after ${LIVES[life]} seconds. Change`); };
+  $('fade').addEventListener('click', () => { life = (life + 1) % LIVES.length; fadeText(); say(`Messages fade after ${LIVES[life]} seconds`); chat.at = now(); });
+  $('out').addEventListener('click', () => zoom(1 / 1.2)); $('inn').addEventListener('click', () => zoom(1.2)); $('fit').addEventListener('click', () => glide(...fit()));
+  if (/Mac|iP/.test(navigator.platform)) $('mod').textContent = '\u2318 Enter';
+
+  const hex = (n) => { const h = getComputedStyle(document.documentElement).getPropertyValue(n).trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt((h.length === 3 ? [...h].map((c) => c + c).join('') : h).slice(i, i + 2), 16)); };
+  const lum = (c) => c.map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  function colours() { // four people who are easy to tell apart, whatever the theme
+    const seen = [hex('--accent'), hex('--bg')], left = [2, 3, 4, 5, 6, 1].map((i) => ({ v: `var(--c${i})`, c: hex(`--c${i}`) })), far = (q) => Math.min(...seen.map((s) => Math.hypot(...s.map((v, i) => v - q.c[i]))));
+    for (const a of crew) { left.sort((p, q) => far(q) - far(p)); const q = left.shift(); seen.push(q.c); a.colour = q.v; const l = lum(q.c); a.ink = 1.05 / (l + .05) > (l + .05) / .05 ? '#ffffff' : '#000000'; for (const el of [a.el, a.badge, ...pins.filter((p) => p.who === a).map((p) => p.el)]) { el.style.setProperty('--who', a.colour); el.style.setProperty('--ink', a.ink); } }
+    const c = hex('--accent').map((v) => v.toString(16).padStart(2, '0')).join(''); board.style.cursor = bub.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='24'><path d='M2 2l6.2 18.500 3.300-7.700 7.800-2.900z' fill='#${c}' stroke='#fff' stroke-width='1.6' stroke-linejoin='round'/></svg>`)}") 2 2, default`;
+  }
+  for (const a of crew) { const b = document.createElement('button'); b.type = 'button'; b.textContent = a.name[0]; b.title = a.name; b.setAttribute('aria-label', `Go to ${a.name}`); b.addEventListener('click', () => glide(root.clientWidth / 2 - a.dx * view.z, root.clientHeight / 2 - a.dy * view.z)); a.badge = b; $('crew').append(b); }
+  $('crew').insertAdjacentHTML('beforeend', '<span style="--who: var(--accent); --ink: var(--on-accent)" title="You">Me</span>'); $('you').style.setProperty('--ink', 'var(--on-accent)');
+  colours(); hf.on('theme', colours); fadeText();
+  { const n = note('tools'); pin(bao, 'Paint outlines on it, so we see what is missing', 'yesterday', n.x + 122, n.y + 12, n); }
+  { const [x, y, z] = fit(); Object.assign(view, { x, y, z }); Object.assign(you, toScreen(560, 560)); }
+  addEventListener('resize', () => { const [x, y, z] = fit(); Object.assign(view, { x, y, z }); paintView(); you.x = clamp(you.x, 0, root.clientWidth - 40); you.y = clamp(you.y, 0, root.clientHeight - 40); place(); });
+  paintView(); kb(true); place();
+
+  /* Gallery card: they carry on without you. Start in the middle of a sentence. */
+  if (hf.preview) me.hidden = true;
+  rutger.text = 'sockets are here'; paintTalk(rutger); rutger.until = 4200; Object.assign(rutger, { x: 610, y: 600, nx: 610, ny: 600, dx: 610, dy: 600 });
+  if (hf.preview) { bao.text = 'desk by the door?'; paintTalk(bao); bao.until = 3000; nextBeat = 0; }
+  hf.on('resume', wake); wake();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

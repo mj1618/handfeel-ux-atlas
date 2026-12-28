@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node EQ Curve with Peak Grab</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .neq {
+    --glass: color-mix(in srgb, var(--surface) 74%, transparent);
+    position: relative; width: 100%; height: 100%; min-height: 480px; overflow: hidden; color: var(--text);
+    font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none;
+    background: radial-gradient(90% 80% at 22% 100%, color-mix(in srgb, var(--accent) 10%, var(--bg)), var(--bg) 70%);
+  }
+  .neq [hidden] { display: none !important; }
+  .neq-stage { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+  .neq-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .neq-stage[data-over="curve"] { cursor: ns-resize; }
+  .neq-stage[data-over="drag"], .neq-stage[data-over="drag"] * { cursor: grabbing; }
+
+  /* Glass: the spectrum keeps moving underneath the panels */
+  .neq-top, .neq-strip, .neq-chip, .neq-peak, .neq-pill {
+    background: var(--glass); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  }
+  .neq-top { position: absolute; inset: 0 0 auto; height: 52px; border-width: 0 0 1px; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 16px; }
+  .neq-name { font: 600 17px/20px var(--font-display); }
+  .neq-chan { margin: 2px auto 0 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .neq button { height: 36px; border: 0; border-radius: 9px; background: transparent; padding: 0 10px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; transition: background var(--dur-1), transform var(--dur-1) var(--ease-out); }
+  .neq button svg { display: block; flex: none; }
+  .neq button:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
+  .neq button:active { transform: scale(.95); }
+  .neq button[aria-pressed="true"], .neq button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+  .neq button[aria-disabled="true"] { color: var(--text-muted); cursor: default; }
+  .neq button[aria-disabled="true"] svg { opacity: .5; }
+  .neq :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Dots */
+  .neq-dot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; cursor: grab; touch-action: none; transition: opacity var(--dur-2); }
+  .neq-dot i {
+    position: absolute; inset: 13px; border-radius: 50%; border: 3px solid var(--c); background: var(--c);
+    box-shadow: 0 0 0 2px var(--bg), 0 2px 8px rgb(0 0 0 / .3); transition: inset var(--dur-2) var(--ease-spring), background var(--dur-1);
+  }
+  .neq-dot:hover i { inset: 11px; }
+  .neq-dot.is-sel i { inset: 11px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c), 0 2px 8px rgb(0 0 0 / .3); }
+  .neq-dot.is-held i { inset: 8px; }
+  .neq-dot.is-off i { background: var(--bg); }
+  .neq-dot:focus-visible { outline-offset: -5px; }
+  .is-frozen .neq-dot { opacity: .35; }
+  .is-frozen .neq-dot:focus-visible, .is-frozen .neq-dot.is-held { opacity: 1; }
+
+  .neq-chip { position: absolute; left: 0; top: 0; border-radius: 10px; padding: 5px 10px 6px; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
+  .neq-chip b { display: block; font-size: 15px; line-height: 19px; font-weight: 600; }
+  .neq-chip b span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+  .neq-chip small { font-size: 12px; color: var(--text); }
+  .neq-chip.is-edit { pointer-events: auto; padding: 5px; }
+  .neq input { display: block; width: 148px; height: 34px; border: 0; border-radius: 7px; padding: 0 10px; background: var(--bg); color: var(--text); font-size: 15px; font-variant-numeric: tabular-nums; user-select: text; -webkit-user-select: text; }
+  .neq-shake { animation: neq-shake .32s; }
+  @keyframes neq-shake { 20% { translate: -7px } 45% { translate: 6px } 70% { translate: -4px } 88% { translate: 2px } }
+
+  /* Peaks you can grab */
+  .neq button.neq-peak {
+    position: absolute; left: 0; top: 0; width: 64px; height: 44px; margin: -50px 0 0 -32px; padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    cursor: ns-resize; touch-action: none; animation: neq-in var(--dur-2) var(--ease-out) backwards;
+  }
+  .neq-peak b { display: block; padding: 5px 9px; border-radius: 14px; background: var(--text); color: var(--bg); font-weight: 600; transition: background var(--dur-1), color var(--dur-1); }
+  .neq-peak::after { content: ""; position: absolute; left: 50%; top: 35px; width: 2px; height: 15px; margin-left: -1px; background: var(--text); }
+  .neq-peak:hover b, .neq-peak.is-held b { background: var(--accent); color: var(--on-accent); }
+  @keyframes neq-in { from { opacity: 0; scale: .7 } }
+
+  .neq-dwell { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; pointer-events: none; }
+  .neq-dwell circle { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+  .neq-pill { position: absolute; left: 50%; top: 64px; translate: -50% 0; border-radius: 17px; padding: 8px 14px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+
+  /* Strip */
+  .neq-strip { position: absolute; inset: auto 12px 12px; height: 68px; border-radius: 16px; display: flex; align-items: center; gap: 12px; padding: 0 12px; box-shadow: var(--shadow); }
+  .neq-slots, .neq-shapes { display: flex; gap: 2px; }
+  .neq-strip button { height: 44px; padding: 0; }
+  .neq-slots button { width: 32px; position: relative; font-weight: 600; }
+  .neq-slots button::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 6px; height: 3px; border-radius: 2px; background: var(--c); }
+  .neq-slots button.is-off::after { background: none; box-shadow: inset 0 0 0 1px var(--c); }
+  .neq-slots button[aria-pressed="true"] { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
+  .neq-slots .neq-add { width: 40px; }
+  .neq-slots .neq-add::after { content: none; }
+  .neq-shapes button { width: 40px; }
+  .neq-rule { width: 1px; height: 36px; background: color-mix(in srgb, var(--text) 16%, transparent); }
+  .neq-fields { display: flex; gap: 4px; margin-right: auto; }
+  .neq-field { width: 108px; height: 50px; border-radius: 9px; padding: 7px 10px; cursor: ew-resize; touch-action: none; position: relative; overflow: hidden; background: color-mix(in srgb, var(--text) 7%, transparent); }
+  .neq-field:hover { background: color-mix(in srgb, var(--text) 12%, transparent); }
+  .neq-field span { display: block; font-size: 12px; color: var(--text-muted); }
+  .neq-field b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .neq-field u { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; transform-origin: left; background: var(--c); }
+  .neq-field[aria-disabled="true"] { cursor: default; } .neq-field[aria-disabled="true"] u { display: none; }
+  .neq-field[aria-disabled="true"] b { color: var(--text-muted); }
+  .neq-none { color: var(--text-muted); }
+  .neq-tools { display: flex; gap: 2px; margin-left: auto; } .neq-tools button { width: 44px; }
+  .neq-hand { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 2px solid var(--text); background: color-mix(in srgb, var(--text) 25%, transparent); pointer-events: none; }
+  @media (max-width: 1060px) { .neq-field { width: 88px; } .neq-shapes button { width: 34px; } .neq-strip { gap: 8px; } .neq-slots button { width: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .neq *, .neq *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="neq" id="neq">
+  <div class="neq-stage" id="neq-stage">
+    <canvas id="neq-cv" role="img" aria-label="Equaliser curve over the live spectrum"></canvas>
+    <svg class="neq-dwell" id="neq-dwell" viewBox="0 0 34 34" aria-hidden="true" hidden><circle cx="17" cy="17" r="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 17 17)"/></svg>
+    <div id="neq-dots" role="group" aria-label="Bands"></div>
+    <div id="neq-peaks" role="group" aria-label="Peaks in the frozen spectrum"></div>
+    <div class="neq-chip" id="neq-chip" hidden><div id="neq-read" aria-hidden="true"></div><input id="neq-in" type="text" autocomplete="off" spellcheck="false" aria-label="Exact value: frequency, note, gain or Q" hidden></div>
+    <div class="neq-pill" id="neq-pill" hidden></div>
+  </div>
+  <header class="neq-top">
+    <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 12c5 0 5-9 9-9s4 13 8 13 2-7 5-7"/></svg>
+    <span class="neq-name">Contour</span><span class="neq-chan">Rehearsal room, snare and bass</span>
+    <button type="button" id="neq-undo" aria-label="Undo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M3 6.500h7.500a4.200 4.200 0 0 1 0 8.500H7"/></svg></button>
+    <button type="button" id="neq-redo" aria-label="Redo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3.500 3.500L12 10M15 6.500H7.500a4.200 4.200 0 0 0 0 8.500H11"/></svg></button>
+    <button type="button" id="neq-freeze" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><path d="M9 1.500v15M2.500 5.250l13 7.500M15.500 5.250l-13 7.500M7 3l2 1.700L11 3M7 15l2-1.700 2 1.700"/></svg>Freeze</button>
+    <button type="button" id="neq-listen" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 7v4h3L9.500 14.500v-11L5.500 7zM12.500 6.500a3.500 3.500 0 0 1 0 5M14.600 4.300a6.600 6.600 0 0 1 0 9.400"/></svg>Listen</button>
+  </header>
+  <div class="neq-strip" id="neq-strip">
+    <div class="neq-slots" id="neq-slots" role="group" aria-label="Choose a band"></div>
+    <div class="neq-rule"></div>
+    <div class="neq-none" id="neq-none">No band selected</div>
+    <div class="neq-shapes" id="neq-shapes" role="radiogroup" aria-label="Shape"></div>
+    <div class="neq-fields" id="neq-fields" role="group"></div>
+    <div class="neq-tools" id="neq-tools">
+      <button type="button" id="neq-power" aria-label="Band on" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 2v6M5.200 4.500a6 6 0 1 0 7.600 0"/></svg></button>
+      <button type="button" id="neq-bin" aria-label="Delete band"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500h13M7 4.500v-2h4v2M4.200 4.500l.8 11h8l.8-11M7.500 8v4.500M10.500 8v4.500"/></svg></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('neq-' + id);
+  const root = document.getElementById('neq'), stage = $('stage'), cv = $('cv'), g2 = cv.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const SR = 48000, MAX_BANDS = 8, F0 = 20, F1 = 20000, GMAX = 30, SPEC_DB = 72;
+  const TYPES = {
+    lowcut: { name: 'Low cut', d: 'M2 15C6 15 6 5 11 5h9' }, lowshelf: { name: 'Low shelf', d: 'M2 14h4c5 0 4-8 9-8h5' },
+    bell: { name: 'Bell', d: 'M2 14c6 0 5-10 9-10s3 10 9 10' }, notch: { name: 'Notch', d: 'M2 5h5c3 0 3 11 4 11s1-11 4-11h5' },
+    highshelf: { name: 'High shelf', d: 'M2 6h5c5 0 4 8 9 8h4' }, highcut: { name: 'High cut', d: 'M2 5h9c5 0 5 10 9 10' },
+  };
+  const isCut = (b) => b.type === 'lowcut' || b.type === 'highcut';
+  const SLOPES = [12, 24, 48];
+
+  /* ================= Filters: the drawn curve and the sound use the same coefficients ================= */
+  // Each stage is [b0 b1 b2 a1 a2]. Cut filters are Butterworth cascades. Their "gain" is the level at the corner.
+  function stages(b) {
+    const w = 2 * Math.PI * Math.min(b.f, SR * 0.46) / SR, c = Math.cos(w), s = Math.sin(w), out = [];
+    const push = (b0, b1, b2, a0, a1, a2) => out.push([b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0]);
+    if (isCut(b)) {
+      const n = SLOPES[b.slope] / 12, k = (10 ** (b.g / 20) / Math.SQRT1_2) ** (1 / n), lo = b.type === 'lowcut';
+      for (let i = 0; i < n; i++) {
+        const al = s / 2 * (2 * Math.cos(Math.PI * (2 * i + 1) / (4 * n))) / k, m = lo ? 1 + c : 1 - c;
+        push(m / 2, lo ? -m : m, m / 2, 1 + al, -2 * c, 1 - al);
+      }
+      return out;
+    }
+    const A = 10 ** (b.g / 40), al = s / (2 * b.q), r = 2 * Math.sqrt(A) * al;
+    if (b.type === 'bell') push(1 + al * A, -2 * c, 1 - al * A, 1 + al / A, -2 * c, 1 - al / A);
+    else if (b.type === 'notch') push(1, -2 * c, 1, 1 + al, -2 * c, 1 - al);
+    else {
+      const t = b.type === 'lowshelf' ? 1 : -1, p = A + 1, m = A - 1;
+      push(A * (p - t * m * c + r), t * 2 * A * (m - t * p * c), A * (p - t * m * c - r), p + t * m * c + r, -t * 2 * (m + t * p * c), p + t * m * c - r);
+    }
+    return out;
+  }
+  function response(st, f) { // dB at one frequency
+    const w = 2 * Math.PI * f / SR, c1 = Math.cos(w), c2 = Math.cos(2 * w);
+    let p = 1;
+    for (const [b0, b1, b2, a1, a2] of st) p *= (b0 * b0 + b1 * b1 + b2 * b2 + 2 * (b0 * b1 + b1 * b2) * c1 + 2 * b0 * b2 * c2) / (1 + a1 * a1 + a2 * a2 + 2 * (a1 + a1 * a2) * c1 + 2 * a2 * c2);
+    return 10 * Math.log10(Math.max(p, 1e-9));
+  }
+
+  /* ================= The loop: two bars, rendered once. The picture is an FFT of the same samples ================= */
+  const BEAT = 60 / 104, LEN = Math.round(BEAT * 8 * SR), loop = new Float32Array(LEN);
+  (() => {
+    let seed = 7; const noise = () => ((seed = (seed * 16807) % 2147483647) / 1073741823.5) - 1;
+    const add = (beat, secs, fn) => { const at = Math.round(beat * BEAT * SR), n = Math.round(secs * SR); for (let i = 0; i < n; i++) loop[(at + i) % LEN] += fn(i / SR, i) * Math.min(1, (n - i) / 500); };
+    const tau = Math.PI * 2;
+    for (const b of [0, 2.5, 4, 6.5]) { let ph = 0; add(b, 0.4, (t) => { ph += tau * (46 + 70 * Math.exp(-t * 32)) / SR; return 0.55 * Math.sin(ph) * Math.exp(-t * 11); }); }
+    for (const b of [1, 3, 5, 7]) {
+      let lp = 0, hp = 0;
+      add(b, 0.4, (t) => { const n = noise(); lp += (n - lp) * 0.5; hp += (lp - hp) * 0.09; return (0.34 * (lp - hp) * Math.exp(-t * 17)) + 0.2 * Math.sin(tau * 196 * t) * Math.exp(-t * 20); });
+      add(b, 1.5, (t) => 0.13 * Math.min(1, t * 200) * (Math.sin(tau * 1180 * t) + 0.4 * Math.sin(tau * 1186 * t)) * Math.exp(-t * 2.6)); // the drum that rings
+      add(b, 0.7, (t) => 0.018 * Math.sin(tau * 3420 * t) * Math.exp(-t * 6));
+    }
+    [[0, 55], [0.75, 55], [1.5, 65.4], [2, 73.4], [3, 82.4], [4, 55], [4.75, 55], [5.5, 98], [6, 82.4], [7, 73.4]].forEach(([b, f]) =>
+      add(b, 0.5, (t) => { let v = 0; for (let k = 1; k < 12; k += 1) v += Math.sin(tau * f * k * t) / (k * (k % 2 ? 1.1 : 2.6)) * Math.exp(-t * k * 0.7); return 0.24 * v * Math.min(1, t * 120) * Math.exp(-t * 3.4); }));
+    for (let b = 0; b < 8; b += 0.5) { let l = 0; add(b, 0.12, (t) => { const n = noise(), h = n - l; l = n; return (b % 1 ? 0.05 : 0.028) * h * Math.exp(-t * 48); }); }
+    let pink = 0; for (let i = 0; i < LEN; i++) { const n = noise(); pink += (n - pink) * 0.03; loop[i] += pink * 0.012 + n * 0.0011; }
+  })();
+
+  const N = 8192, win = new Float32Array(N), re = new Float32Array(N), im = new Float32Array(N), rev = new Uint16Array(N), cosT = new Float32Array(N / 2), sinT = new Float32Array(N / 2);
+  for (let i = 0; i < N; i++) { win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N); let r = 0; for (let b = 0; b < 13; b++) r |= ((i >> b) & 1) << (12 - b); rev[i] = r; }
+  for (let i = 0; i < N / 2; i++) { cosT[i] = Math.cos(2 * Math.PI * i / N); sinT[i] = Math.sin(2 * Math.PI * i / N); }
+  const power = new Float32Array(N / 2);
+  function fft(end) {
+    for (let i = 0; i < N; i++) { const j = rev[i]; re[j] = loop[(end - N + i + LEN * 2) % LEN] * win[i]; im[j] = 0; }
+    for (let size = 2; size <= N; size *= 2) {
+      const h = size / 2, step = N / size;
+      for (let i = 0; i < N; i += size) for (let k = 0; k < h; k++) {
+        const c = cosT[k * step], s = sinT[k * step], a = i + k, b = a + h, x = re[b] * c + im[b] * s, y = im[b] * c - re[b] * s;
+        re[b] = re[a] - x; im[b] = im[a] - y; re[a] += x; im[a] += y;
+      }
+    }
+    for (let i = 0; i < N / 2; i++) power[i] = re[i] * re[i] + im[i] * im[i];
+  }
+
+  /* ================= Geometry ================= */
+  let W = 1, H = 1, PL, PR, PT, PB, R = 12, cols = 0;
+  const STEP = 2;                                     // one curve sample every two pixels
+  const xOf = (f) => PL + Math.log10(f / F0) / 3 * (PR - PL);
+  const fOf = (x) => F0 * 10 ** (3 * (x - PL) / (PR - PL));
+  const yOf = (db) => (PT + PB) / 2 - db / R * (PB - PT) / 2;
+  const dbOf = (y) => ((PT + PB) / 2 - y) / ((PB - PT) / 2) * R;
+  const specPx = () => (PB - PT) / SPEC_DB;           // spectrum pixels per dB
+  const specY = (db) => clamp(PB - (db + SPEC_DB - 6) * specPx(), PT - 40, PB + 60);
+  let freqs, live, held, frozenPre, total, ref = 0;
+
+  function columns(out) { // FFT bins to screen columns, tilted 4.5 dB per octave like most analysers
+    for (let i = 0; i < cols; i++) {
+      const a = freqs[i] * 0.985 * N / SR, b = freqs[i] * 1.015 * N / SR; let p = 0;
+      if (b - a < 1.5) { const m = freqs[i] * N / SR, k = Math.floor(m), t = m - k; p = power[k] * (1 - t) + power[k + 1] * t; }
+      else for (let k = Math.floor(a); k <= b && k < N / 2; k++) p = Math.max(p, power[k]);
+      out[i] = 10 * Math.log10(p + 1e-9) + 4.5 * Math.log2(freqs[i] / 1000) - ref;
+    }
+  }
+  function layout() {
+    const r = stage.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    PL = 26; PR = W - 46; PT = 70; PB = H - 116;
+    cols = Math.floor((PR - PL) / STEP) + 1;
+    freqs = Float32Array.from({ length: cols }, (_, i) => fOf(PL + i * STEP));
+    live = new Float32Array(cols).fill(-90); held = new Float32Array(cols).fill(-90); total = new Float32Array(cols);
+    const tmp = new Float32Array(cols); ref = 0;
+    for (let k = 0; k < 24; k++) { fft(Math.round(LEN * k / 24)); columns(tmp); for (let i = 0; i < cols; i++) held[i] = Math.max(held[i], tmp[i]); }
+    ref = Math.max(...held) + 6; for (let i = 0; i < cols; i++) { held[i] -= ref; live[i] = held[i] - 6; }
+    if (frozen) { frozenPre = held.slice(); findPeaks(); }
+    dirty = true;
+  }
+
+  /* ================= State ================= */
+  let nextId = 1, bands = [], sel = new Set(), active = null, dirty = true;
+  const past = [], future = [];
+  const make = (type, f, g = 0, q = type === 'bell' ? 1 : type === 'notch' ? 6 : 0.71, slope = 1) => {
+    const used = bands.map((b) => b.n); let n = 1; while (used.includes(n)) n++;
+    return { id: nextId++, n, type, f, g, q, slope, on: true };
+  };
+  const colour = (b) => `var(--c${b.n % 6 + 1})`;
+  const byId = (id) => bands.find((b) => b.id === id);
+  const snap = () => JSON.stringify(bands);
+  let undoTag = '', undoAt = 0;
+  function remember(tag = '') { // one undo step per gesture. Wheel notches and key presses in a row count as one
+    const now = performance.now();
+    if (!tag || tag !== undoTag || now - undoAt > 900) { past.push(snap()); if (past.length > 100) past.shift(); future.length = 0; }
+    undoTag = tag; undoAt = now;
+  }
+  function travel(from, to, word) {
+    if (!from.length) return;
+    to.push(snap()); bands = JSON.parse(from.pop()); undoTag = '';
+    sel = new Set([...sel].filter(byId)); if (!byId(active)) active = sel.size ? [...sel][0] : null;
+    closeEdit(false); changed(); hf.announce(word);
+  }
+  function select(id, add = false) {
+    if (!add) sel = new Set(id ? [id] : []);
+    else if (sel.has(id)) sel.delete(id); else sel.add(id);
+    active = id && sel.has(id) ? id : [...sel].at(-1) ?? null;
+    changed();
+  }
+  let pillTimer;
+  function say(text, ms = 2600) { $('pill').textContent = text; $('pill').hidden = false; clearTimeout(pillTimer); pillTimer = setTimeout(status, ms); hf.announce(text); }
+  function status() { $('pill').hidden = !frozen; if (frozen) $('pill').textContent = 'Frozen'; }
+
+  function add(type, f, g, q) {
+    if (bands.length >= MAX_BANDS) { say('All eight bands are in use'); return null; }
+    remember(); const b = make(type, f, g, q); bands.push(b); select(b.id); return b;
+  }
+  function remove() {
+    if (!sel.size) return;
+    const inside = $('dots').contains(document.activeElement) || $('strip').contains(document.activeElement), at = bands.findIndex((b) => sel.has(b.id));
+    remember(); const n = sel.size; bands = bands.filter((b) => !sel.has(b.id));
+    const next = bands[Math.min(at, bands.length - 1)];
+    select(inside && next ? next.id : null);
+    if (inside) (next ? dots.get(next.id) : $('slots').lastElementChild).focus();
+    hf.announce(n > 1 ? `${n} bands deleted` : 'Band deleted');
+  }
+
+  /* ================= Words and numbers ================= */
+  const NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+  const fmtF = (f) => f >= 1000 ? `${(f / 1000).toFixed(f >= 10000 ? 1 : 2)} kHz` : `${f.toFixed(f < 100 ? 1 : 0)} Hz`;
+  const fmtG = (g) => `${g > 0.04 ? '+' : g < -0.04 ? '\u2212' : ''}${Math.abs(g).toFixed(1)} dB`;
+  const note = (f) => { const m = 69 + 12 * Math.log2(f / 440), k = Math.round(m), c = Math.round((m - k) * 100); return NOTES[((k % 12) + 12) % 12] + (Math.floor(k / 12) - 1) + (Math.abs(c) > 4 ? ` ${c > 0 ? '+' : '\u2212'}${Math.abs(c)}` : ''); };
+  const wide = (b) => isCut(b) ? `${SLOPES[b.slope]} dB/oct` : `Q ${b.q.toFixed(b.q < 10 ? 2 : 1)}`;
+  const spoken = (b) => `${fmtF(b.f)}, ${b.type === 'notch' ? '' : fmtG(b.g).replace('\u2212', 'minus ') + ', '}${wide(b)}${b.on ? '' : ', bypassed'}`;
+  function parse(text, field) { // "2k", "A4", "1180 -6", "q 3", "-4.5 dB"
+    const out = {}; let rest = text.trim().toLowerCase().replace(/\u2212/g, '-').replace(/,(?=\d)/g, '.');
+    const take = (re, fn) => { rest = rest.replace(re, (...m) => { fn(m); return ' '; }); };
+    take(/(?:^|\s)q\s*(\d*\.?\d+)/, (m) => out.q = +m[1]);
+    take(/(?:^|\s)([+-]?\d*\.?\d+)\s*db\b/, (m) => out.g = +m[1]);
+    take(/(?:^|\s)([a-g])([#♯b♭]?)\s?(-?\d)(?=\s|$)/, (m) => { const k = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[m[1]] + (/[#♯]/.test(m[2]) ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1); out.f = 440 * 2 ** ((k - 69) / 12); });
+    take(/(?:^|\s)(\d*\.?\d+)\s*(k(?:hz)?|hz)(?=\s|$)/, (m) => out.f = m[1] * (m[2][0] === 'k' ? 1000 : 1));
+    if (field !== 'g') take(/(?:^|\s)([+-]\d*\.?\d+)(?=\s|$)/, (m) => out.g = +m[1]);
+    take(/(?:^|\s)([+-]?\d*\.?\d+)(?=\s|$)/, (m) => { if (!(field in out)) out[field] = +m[1]; else out.bad = 1; });
+    const ok = !rest.trim() && Object.keys(out).length && !out.bad && !(out.f < F0 || out.f > F1) && !(Math.abs(out.g) > GMAX) && !(out.q < 0.1 || out.q > 18);
+    return ok ? out : null;
+  }
+
+  /* ================= Changing bands ================= */
+  function reshape(b, notches) { // positive is narrower. About 8 percent per notch
+    if (!isCut(b)) { b.q = clamp(b.q * 1.08 ** notches, 0.1, 18); return; }
+    b.acc = (b.acc || 0) + notches; if (Math.abs(b.acc) >= 1) { b.slope = clamp(b.slope + Math.sign(b.acc), 0, 2); b.acc = 0; }
+  }
+  const setG = (b, g) => { b.g = isCut(b) ? clamp(g, -12, 18) : clamp(g, -GMAX, GMAX); };
+  const nudge = (df, dg, dq, tag) => { const list = bands.filter((b) => sel.has(b.id)); if (!list.length) return; remember(tag); for (const b of list) { b.f = clamp(b.f * 2 ** df, F0, F1); if (dg && b.type !== 'notch') setG(b, Math.round((b.g + dg) * 100) / 100); if (dq) reshape(b, dq); } changed(); };
+  function retype(type) {
+    const b = byId(active); if (!b || b.type === type) return;
+    remember(); const was = isCut(b), will = type.endsWith('cut');
+    b.type = type; if (was !== will) { b.g = will ? -3 : 0; if (!will) b.q = 0.71; }
+    if (type === 'notch') b.q = Math.max(b.q, 4);
+    changed(); hf.announce(TYPES[type].name);
+  }
+  function toggle(id) { const b = byId(id); if (!b) return; remember(); b.on = !b.on; changed(); hf.announce(`Band ${b.n} ${b.on ? 'on' : 'bypassed'}`); }
+  const zone = (f) => f < 35 ? 'lowcut' : f > 14000 ? 'highcut' : f < 100 ? 'lowshelf' : f > 6500 ? 'highshelf' : 'bell';
+
+  /* ================= DOM: dots, strip ================= */
+  const dots = new Map(), slotEls = new Map(); let shapeEls = {}, fieldEls = {};
+  for (const [key, t] of Object.entries(TYPES)) {
+    const el = document.createElement('button'); el.type = 'button'; el.setAttribute('role', 'radio'); el.setAttribute('aria-label', t.name); el.title = t.name;
+    el.innerHTML = `<svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${t.d}"/></svg>`;
+    el.onclick = () => retype(key); $('shapes').append(el); shapeEls[key] = el;
+  }
+  $('shapes').addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); e.stopPropagation(); const k = Object.keys(TYPES), b = byId(active); retype(k[(k.indexOf(b.type) + d + k.length) % k.length]); shapeEls[b.type].focus();
+  });
+  for (const key of ['f', 'g', 'q']) {
+    const el = document.createElement('div'); el.className = 'neq-field'; el.tabIndex = 0; el.setAttribute('role', 'slider'); el.innerHTML = '<span></span><b></b><u></u>';
+    $('fields').append(el); fieldEls[key] = el; let drag = null;
+    el.addEventListener('pointerdown', (e) => { if (e.button || !byId(active) || el.ariaDisabled === 'true') return; el.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, moved: false }; });
+    el.addEventListener('pointermove', (e) => {
+      if (!drag) return; const d = ((e.clientX - drag.x) - (e.clientY - drag.y)) * (e.shiftKey ? 0.2 : 1);
+      if (!drag.moved && Math.abs(d) < 3) return; if (!drag.moved) remember(); drag.moved = true; drag.x = e.clientX; drag.y = e.clientY;
+      const b = byId(active); if (key === 'f') b.f = clamp(b.f * 2 ** (d / 60), F0, F1); else if (key === 'g') setG(b, b.g + d * 0.1); else reshape(b, d / (isCut(b) ? 24 : 5)); changed();
+    });
+    for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => { drag = null; });
+    el.addEventListener('dblclick', () => openEdit(key, el));
+    el.addEventListener('keydown', (e) => {
+      const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 6, PageDown: -6 }[e.key];
+      if (e.key === 'Enter') { e.preventDefault(); openEdit(key, el); }
+      if (!d || e.ctrlKey || e.metaKey) return; e.preventDefault(); e.stopPropagation(); if (el.ariaDisabled === 'true') return;
+      const k = d * (e.shiftKey ? 0.2 : 1); nudge(key === 'f' ? k / 12 : 0, key === 'g' ? k * 0.5 : 0, key === 'q' ? k : 0, 'field' + key);
+    });
+  }
+  const addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'neq-add'; addBtn.setAttribute('aria-label', 'Add a band');
+  addBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>';
+  addBtn.onclick = () => { // the widest gap between existing dots
+    const xs = [40, ...bands.map((b) => b.f).sort((a, b) => a - b), 12000]; let best = 0, f = 700;
+    for (let i = 1; i < xs.length; i++) { const r = xs[i] / xs[i - 1]; if (r > best) { best = r; f = Math.sqrt(xs[i] * xs[i - 1]); } }
+    const b = add('bell', f, 0); if (b) { hf.announce(`Band ${b.n} added at ${fmtF(b.f)}`); if (!usedPointer) dots.get(b.id).focus(); }
+  };
+  $('slots').append(addBtn);
+
+  let lastSpoken = '', usedPointer = false;
+  function changed() {
+    dirty = true;
+    for (const [id, el] of dots) if (!byId(id)) { el.remove(); dots.delete(id); slotEls.get(id).remove(); slotEls.delete(id); }
+    for (const b of bands) {
+      let el = dots.get(b.id), slot = slotEls.get(b.id);
+      if (!el) {
+        el = document.createElement('div'); el.className = 'neq-dot'; el.tabIndex = 0; el.dataset.id = b.id; el.innerHTML = '<i></i>';
+        el.setAttribute('role', 'slider'); el.setAttribute('aria-roledescription', 'band handle'); el.setAttribute('aria-valuemin', F0); el.setAttribute('aria-valuemax', F1);
+        const id = b.id; el.addEventListener('focus', () => { if (!sel.has(id)) select(id); });
+        dots.set(id, el);
+        slot = document.createElement('button'); slot.type = 'button'; slot.textContent = b.n; slot.onclick = (e) => select(id, e.shiftKey); slotEls.set(id, slot);
+      }
+      el.style.setProperty('--c', colour(b)); slot.style.setProperty('--c', colour(b));
+      el.className = `neq-dot${sel.has(b.id) ? ' is-sel' : ''}${b.on ? '' : ' is-off'}${drag?.band === b.id ? ' is-held' : ''}`;
+      el.style.zIndex = b.id === active ? 2 : 1;
+      el.setAttribute('aria-label', `Band ${b.n}, ${TYPES[b.type].name}`); el.setAttribute('aria-valuenow', Math.round(b.f)); el.setAttribute('aria-valuetext', spoken(b));
+      slot.setAttribute('aria-label', `Band ${b.n}, ${TYPES[b.type].name}, ${spoken(b)}`); slot.setAttribute('aria-pressed', sel.has(b.id)); slot.classList.toggle('is-off', !b.on);
+    }
+    const order = [...bands].sort((a, b) => a.n - b.n);
+    order.forEach((b, i) => { const d = dots.get(b.id), s = slotEls.get(b.id); if ($('dots').children[i] !== d) $('dots').insertBefore(d, $('dots').children[i] || null); if ($('slots').children[i] !== s) $('slots').insertBefore(s, $('slots').children[i]); });
+    addBtn.setAttribute('aria-disabled', bands.length >= MAX_BANDS);
+    $('undo').setAttribute('aria-disabled', !past.length); $('redo').setAttribute('aria-disabled', !future.length);
+    const b = byId(active);
+    $('none').hidden = !!b; for (const id of ['shapes', 'fields', 'tools']) $(id).hidden = !b;
+    $('none').textContent = bands.length ? 'No band selected' : 'Flat. Pull the line anywhere';
+    if (b) {
+      for (const k in shapeEls) { shapeEls[k].setAttribute('aria-checked', k === b.type); shapeEls[k].tabIndex = k === b.type ? 0 : -1; }
+      const cut = isCut(b), set = (k, label, text, now, min, max, off) => {
+        const el = fieldEls[k], [s, v, u] = el.children; s.textContent = label; v.textContent = text; u.style.transform = `scaleX(${clamp((now - min) / (max - min), 0, 1)})`; u.style.setProperty('--c', colour(b));
+        el.setAttribute('aria-label', label); el.setAttribute('aria-valuemin', min); el.setAttribute('aria-valuemax', max); el.setAttribute('aria-valuenow', Math.round(now * 100) / 100); el.setAttribute('aria-valuetext', text.replace('\u2212', 'minus ')); el.setAttribute('aria-disabled', !!off);
+      };
+      set('f', 'Frequency', fmtF(b.f), Math.log10(b.f / 20) / 3 * 100, 0, 100); fieldEls.f.setAttribute('aria-valuetext', `${fmtF(b.f)}, ${note(b.f)}`);
+      set('g', cut ? 'Corner' : 'Gain', b.type === 'notch' ? 'Silent' : fmtG(b.g), b.g, cut ? -12 : -30, cut ? 18 : 30, b.type === 'notch');
+      if (cut) set('q', 'Slope', wide(b), b.slope, 0, 2); else set('q', 'Width', wide(b), Math.log(b.q / 0.1), 0, Math.log(180));
+      $('fields').setAttribute('aria-label', `Band ${b.n}, ${TYPES[b.type].name}`);
+      $('power').setAttribute('aria-pressed', b.on);
+    }
+    sendFilters();
+  }
+
+  /* ================= Typing exact values ================= */
+  let edit = null;
+  function openEdit(field, from) {
+    const b = byId(active); if (!b) return; thaw(true);
+    if (field === 'g' && b.type === 'notch' || field === 'q' && isCut(b)) return;
+    edit = { field, from, id: b.id }; $('read').hidden = true; $('in').hidden = false; $('chip').classList.add('is-edit');
+    $('in').value = field === 'f' ? (b.f >= 1000 ? `${+(b.f / 1000).toFixed(3)}k` : String(+b.f.toFixed(1))) : field === 'g' ? String(+b.g.toFixed(1)) : String(+b.q.toFixed(2));
+    dirty = true; draw(); $('in').focus(); $('in').select();
+  }
+  function closeEdit(back = true) {
+    if (!edit) return; const { from } = edit; edit = null; $('in').hidden = true; $('read').hidden = false; $('chip').classList.remove('is-edit'); dirty = true; if (back && from?.isConnected) from.focus();
+  }
+  $('in').addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key === 'Escape') { e.preventDefault(); closeEdit(); }
+    if (e.key !== 'Enter' || !edit) return;
+    e.preventDefault(); const b = byId(edit.id), v = parse($('in').value, edit.field);
+    if (!v || (isCut(b) && v.q)) {
+      $('chip').classList.remove('neq-shake'); void $('chip').offsetWidth; $('chip').classList.add('neq-shake');
+      const { field, from } = edit; hf.announce('Not a value this band can take'); setTimeout(() => { if (edit) openEdit(field, from); }, hf.reducedMotion ? 0 : 330); return;
+    }
+    remember(); if (v.f) b.f = v.f; if (v.g != null) setG(b, v.g); if (v.q) b.q = v.q;
+    closeEdit(); changed(); hf.announce(`Band ${b.n}, ${spoken(b)}, ${note(b.f)}`);
+  });
+  $('in').addEventListener('blur', () => closeEdit(false));
+
+  /* ================= Freeze and peaks ================= */
+  let frozen = false, pinned = false, peaks = [], freezeAt = 0;
+  function findPeaks() {
+    const s = frozenPre.map((v, i) => { let t = 0, n = 0; for (let k = -2; k <= 2; k++) if (frozenPre[i + k] !== undefined) { t += frozenPre[i + k]; n++; } return t / n; }), found = [];
+    for (let i = 4; i < cols - 4; i++) {
+      if (freqs[i] < 90 || s[i] < s[i - 1] || s[i] <= s[i + 1] || s[i] < -SPEC_DB + 14) continue;
+      let l = i, r = i, lo = s[i], ro = s[i]; // prominence: how far down before the ground rises higher than this peak
+      while (l > 0 && s[l] <= s[i]) lo = Math.min(lo, s[l--]); while (r < cols - 1 && s[r] <= s[i]) ro = Math.min(ro, s[r++]);
+      const prom = s[i] - Math.max(lo, ro); if (prom < 6) continue;
+      let a = i, b = i; while (a > 0 && s[a] > s[i] - 6) a--; while (b < cols - 1 && s[b] > s[i] - 6) b++;
+      let top = i; for (let k = i - 3; k <= i + 3; k++) if (frozenPre[k] > frozenPre[top]) top = k;
+      let sum = 0, wt = 0; for (let k = Math.max(0, top - 9); k <= Math.min(cols - 1, top + 9); k++) { const w = 10 ** ((frozenPre[k] - frozenPre[top]) / 5); sum += w * k; wt += w; } // centre of the peak, finer than a column
+      const f = fOf(PL + sum / wt * STEP); found.push({ i: top, f, prom, q: clamp(f / (freqs[b] - freqs[a]) * 0.6, 1.2, 9) });
+    }
+    found.sort((a, b) => b.prom - a.prom);
+    const pick = []; for (const p of found) if (pick.length < 4 && pick.every((o) => Math.abs(o.i - p.i) * STEP > 70)) pick.push(p);
+    peaks = pick.sort((a, b) => a.i - b.i);
+    $('peaks').replaceChildren(...peaks.map((p, k) => {
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'neq-peak'; el.innerHTML = `<b>${p.f >= 1000 ? (p.f / 1000).toFixed(2) + 'k' : Math.round(p.f)}</b>`; el.style.animationDelay = `${k * 45}ms`;
+      el.setAttribute('role', 'slider'); el.setAttribute('aria-label', `Peak at ${fmtF(p.f)}`); el.setAttribute('aria-valuemin', -30); el.setAttribute('aria-valuemax', 30); el.setAttribute('aria-valuenow', 0); el.setAttribute('aria-valuetext', 'untouched');
+      el.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: -1, ArrowUp: 1, PageDown: -6, PageUp: 6 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation();
+        pullPeak(p, (byId(p.band)?.g || 0) + d, 'peak' + k);
+      });
+      p.el = el; return el;
+    }));
+  }
+  function pullPeak(p, g, tag) {
+    let b = byId(p.band);
+    if (!b) { b = add('bell', p.f, 0, p.q); if (!b) return null; p.band = b.id; undoTag = tag || ''; undoAt = performance.now(); } else if (tag) remember(tag);
+    setG(b, g); sel = new Set([b.id]); active = b.id; changed(); p.el.setAttribute('aria-valuenow', Math.round(b.g)); p.el.setAttribute('aria-valuetext', fmtG(b.g).replace('\u2212', 'minus ')); return b;
+  }
+  function freeze(pin) {
+    stopDwell(); pinned = pinned || pin; $('freeze').setAttribute('aria-pressed', pinned);
+    if (frozen) return; frozen = true; freezeAt = performance.now(); frozenPre = held.slice(); root.classList.add('is-frozen'); findPeaks(); status(); dirty = true;
+    if (pin) hf.announce(`Spectrum frozen. ${peaks.length} peaks: ${peaks.map((p) => fmtF(p.f)).join(', ')}`);
+  }
+  function thaw(all) {
+    if (!frozen || (pinned && !all)) return; const inside = $('peaks').contains(document.activeElement);
+    frozen = pinned = false; $('freeze').setAttribute('aria-pressed', 'false'); root.classList.remove('is-frozen'); $('peaks').replaceChildren(); peaks = []; status(); dirty = true; if (inside) (dots.get(active) || $('freeze')).focus();
+  }
+  /* Dwell: rest the mouse on the spectrum. A small ring fills first, so the freeze never comes as a surprise. */
+  let dwell = null;
+  const stopDwell = () => { dwell = null; $('dwell').hidden = true; };
+  function specTop(x) { const i = clamp(Math.round((x - PL) / STEP), 0, cols - 1); return specY((frozen ? frozenPre : held)[i] + total[i]); }
+
+  /* ================= Pointer ================= */
+  let drag = null, hover = null; const down = new Map();
+  const at = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const totalAt = (x) => { const i = clamp((x - PL) / STEP, 0, cols - 1), k = Math.floor(i); return total[k] + ((total[k + 1] ?? total[k]) - total[k]) * (i - k); };
+  const nearCurve = (p, pad) => p.x > PL - 10 && p.x < PR + 10 && Math.abs(p.y - clamp(yOf(totalAt(p.x)), PT - 6, PB + 6)) < pad;
+
+  function grab(b, e, p, extra = {}) {
+    drag = { kind: 'dot', band: b.id, id: e.pointerId, x: p.x, y: p.y, px: xOf(b.f), py: yOf(b.g), lock: 0, moved: false, ...extra };
+    drag.mates = bands.filter((o) => sel.has(o.id) && o !== b).map((o) => ({ o, f: o.f / b.f, g: o.g - b.g }));
+    stage.dataset.over = 'drag'; changed();
+  }
+  stage.addEventListener('pointerdown', (e) => {
+    usedPointer = true; if (e.button || e.target === $('in')) return;
+    const p = at(e); down.set(e.pointerId, p); stopDwell(); hover = null;
+    if (down.size === 2 && active && (drag?.kind === 'bg' || drag?.kind === 'pull')) { clearTimeout(drag.timer); drag = { kind: 'dot', band: active, id: drag.id, x: drag.x, y: drag.y, px: xOf(byId(active).f), py: yOf(byId(active).g), mates: [], moved: false, tap: {} }; changed(); }
+    if (drag?.kind === 'dot' && down.size === 2) { const [a, b] = [...down.values()]; drag.pinch = Math.hypot(a.x - b.x, a.y - b.y); return; } // a second finger sets the width
+    if (drag || p.y < 52) return;
+    const dot = e.target.closest('.neq-dot'), label = e.target.closest('.neq-peak');
+    if (edit) $('in').blur();
+    stage.setPointerCapture(e.pointerId);
+    if (dot) {
+      const b = byId(+dot.dataset.id); const was = sel.has(b.id);
+      if (!was && !e.shiftKey) select(b.id); else if (was) { active = b.id; }
+      e.preventDefault(); dot.focus({ preventScroll: true }); if (!sel.has(b.id) && e.shiftKey) { sel.add(b.id); active = b.id; }
+      grab(b, e, p, { was, tap: { alt: e.altKey, shift: e.shiftKey } });
+    } else if (label) {
+      const k = [...$('peaks').children].indexOf(label); drag = { kind: 'peak', peak: peaks[k], id: e.pointerId, y: p.y, x: p.x, g: byId(peaks[k].band)?.g || 0, moved: false }; label.classList.add('is-held'); stage.dataset.over = 'drag';
+    } else if (nearCurve(p, e.pointerType === 'mouse' ? 13 : 24)) { drag = { kind: 'pull', id: e.pointerId, x: p.x, y: p.y, f: clamp(fOf(p.x), F0, F1) }; stage.dataset.over = 'drag'; }
+    else { drag = { kind: 'bg', id: e.pointerId, x: p.x, y: p.y, was: pinned }; drag.timer = setTimeout(() => { if (drag?.kind === 'bg' && !drag.box) { drag.pinned = true; freeze(true); } }, 480); }
+    dirty = true;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    const p = at(e); if (down.has(e.pointerId)) down.set(e.pointerId, p);
+    if (drag?.pinch && down.size === 2) {
+      const [a, b] = [...down.values()], d = Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), band = byId(drag.band);
+      if (!drag.moved) remember(); drag.moved = true; reshape(band, Math.log(drag.pinch / d) / Math.log(1.08) * (isCut(band) ? 0.15 : 1)); drag.pinch = d; changed(); return;
+    }
+    if (!drag) return over(e, p);
+    if (e.pointerId !== drag.id) return;
+    if (drag.kind === 'peak') {
+      if (!drag.moved && Math.abs(p.y - drag.y) < 3) return;
+      drag.g -= (p.y - drag.y) * (e.shiftKey ? 0.2 : 1) / specPx(); drag.y = p.y; // the peak stays under the finger
+      const fresh = !byId(drag.peak.band); if (!drag.moved && !fresh) remember(); drag.moved = true;
+      if (!pullPeak(drag.peak, drag.g)) { dropDrag(); } return;
+    }
+    if (drag.kind === 'bg') {
+      if (drag.pinned || Math.hypot(p.x - drag.x, p.y - drag.y) < 5 && !drag.box) return;
+      clearTimeout(drag.timer); drag.box = [Math.min(p.x, drag.x), Math.min(p.y, drag.y), Math.abs(p.x - drag.x), Math.abs(p.y - drag.y)];
+      const [x, y, w, h] = drag.box, hit = bands.filter((b) => { const X = xOf(b.f), Y = yOf(dotDb(b)); return X > x && X < x + w && Y > y && Y < y + h; }).map((b) => b.id);
+      if (String(hit) !== String([...sel])) { sel = new Set(hit); active = hit.at(-1) ?? null; changed(); } dirty = true; return;
+    }
+    if (drag.kind === 'pull') {
+      if (Math.hypot(p.x - drag.x, p.y - drag.y) < 4) return;
+      const type = zone(drag.f), f = type === 'lowshelf' ? drag.f * 2 : type === 'highshelf' ? drag.f / 2 : drag.f, b = add(type, f, type.endsWith('cut') ? -3 : 0);
+      if (!b) { dropDrag(); return; }
+      const { x, y } = drag; thaw(true); grab(b, e, { x, y }, { fresh: true, moved: true }); dots.get(b.id).focus({ preventScroll: true });
+    }
+    // Movement is added up step by step, so pressing Shift halfway never makes the dot jump.
+    const b = byId(drag.band), k = e.shiftKey ? 0.2 : 1; let dx = (p.x - drag.x) * k, dy = (p.y - drag.y) * k;
+    if (!drag.moved) { if (Math.hypot(dx, dy) < (e.shiftKey ? 0.6 : 3)) return; remember(); drag.moved = true; }
+    if (!e.altKey) drag.lock = 0; else if (!drag.lock) drag.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (drag.lock === 'x') dy = 0; if (drag.lock === 'y') dx = 0;
+    drag.x = p.x; drag.y = p.y; drag.px += dx; drag.py += dy; steer(b);
+  });
+  function steer(b) {
+    b.f = clamp(fOf(clamp(drag.px, PL, PR)), F0, F1);
+    if (b.type === 'notch') drag.give = clamp((drag.py - yOf(0)) * 0.12, -10, 10); else setG(b, dbOf(clamp(drag.py, PT, PB)));
+    for (const m of drag.mates) { m.o.f = clamp(b.f * m.f, F0, F1); if (m.o.type !== 'notch') setG(m.o, b.g + m.g); }
+    changed();
+  }
+  function dropDrag() { if (!drag) return; clearTimeout(drag.timer); drag.peak?.el.classList.remove('is-held'); drag = null; stage.dataset.over = ''; changed(); }
+  function lift(e) {
+    down.delete(e.pointerId); if (!drag || e.pointerId !== drag.id) { if (drag) { drag.pinch = 0; if (drag.kind === 'dot') { drag.x = down.get(drag.id)?.x ?? drag.x; drag.y = down.get(drag.id)?.y ?? drag.y; } } return; }
+    const d = drag, cancel = e.type === 'pointercancel'; dropDrag();
+    if (cancel) { if (d.moved) { bands = JSON.parse(past.pop() ?? snap()); sel = new Set([...sel].filter(byId)); if (!byId(active)) active = null; changed(); } return; }
+    if (d.kind === 'peak' && d.moved && !pinned) thaw();
+    if (d.kind === 'dot' && !d.moved) { if (d.tap.alt) toggle(d.band); else if (d.tap.shift) { if (d.was) select(d.band, true); } else select(d.band); }
+    if (d.moved) { const b = byId(active); if (b) hf.announce(`Band ${b.n}, ${spoken(b)}`); }
+    if (d.kind === 'bg' && !d.box && !d.pinned) { if (frozen) thaw(true); else select(null); }
+    dirty = true;
+  }
+  stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
+  function over(e, p) { // mouse only: the preview of a new band, and resting to freeze
+    if (e.pointerType === 'touch') return;
+    const onDot = e.target.closest?.('.neq-dot'), onPeak = e.target.closest?.('.neq-peak');
+    const curve = !onDot && !onPeak && nearCurve(p, 13); stage.dataset.over = curve ? 'curve' : '';
+    hover = { ...p, curve, dot: onDot ? +onDot.dataset.id : 0 }; dirty = true;
+    if (frozen && !pinned && (onDot || p.y < specTop(p.x) - 110)) thaw();
+    const rest = !frozen && !edit && !onDot && !curve && p.y < PB && p.y > specTop(p.x) - 30 && bands.every((b) => Math.hypot(xOf(b.f) - p.x, yOf(dotDb(b)) - p.y) > 24);
+    if (!rest) return stopDwell();
+    if (!dwell || Math.hypot(p.x - dwell.x, p.y - dwell.y) > 4) { dwell = { ...p, t: performance.now() }; $('dwell').hidden = true; }
+  }
+  stage.addEventListener('pointerleave', () => { if (drag) return; hover = null; stopDwell(); thaw(); dirty = true; });
+  stage.addEventListener('dblclick', (e) => {
+    const p = at(e), dot = e.target.closest('.neq-dot'); if (e.altKey || e.shiftKey || e.target.closest('.neq-peak') || e.target === $('in')) return;
+    if (dot) { select(+dot.dataset.id); openEdit('f', dot); return; }
+    if (p.y < PT - 14 || p.y > PB + 14) return;
+    const f = clamp(fOf(p.x), F0, F1), type = f < 35 ? 'lowcut' : f > 14000 ? 'highcut' : p.y > PB - (PB - PT) / 4 ? 'notch' : 'bell';
+    thaw(true); const b = add(type, f, type === 'bell' ? clamp(dbOf(p.y), -GMAX, GMAX) : type === 'notch' ? 0 : -3); if (b) dots.get(b.id).focus({ preventScroll: true });
+  });
+  document.addEventListener('wheel', (e) => {
+    const t = e.target.closest?.('.neq-dot'); e.preventDefault();
+    const b = byId(drag?.kind === 'dot' ? drag.band : t ? +t.dataset.id : active); if (!b) return;
+    if (!sel.has(b.id)) select(b.id);
+    const px = e.deltaY * (e.deltaMode ? 33 : 1) || e.deltaX, n = -(Math.abs(px) >= 40 ? Math.sign(px) * Math.min(3, Math.max(1, Math.abs(px) / 100)) : px / (e.ctrlKey ? 6 : 24));
+    if (drag?.moved || drag?.kind === 'dot') { if (!drag.moved) { remember(); drag.moved = true; } } else remember('wheel' + b.id);
+    if (sel.has(b.id)) for (const o of bands) if (sel.has(o.id)) reshape(o, n); changed(); clearTimeout(wheelSay); wheelSay = setTimeout(() => hf.announce(wide(b)), 500);
+  }, { passive: false });
+  let wheelSay;
+
+  /* ================= Keyboard ================= */
+  addEventListener('keydown', (e) => {
+    usedPointer = false; const k = e.key, mod = e.ctrlKey || e.metaKey, onButton = e.target.closest?.('button');
+    if (mod && k.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? travel(future, past, 'Redone') : travel(past, future, 'Undone'); return; }
+    if (mod && k.toLowerCase() === 'y') { e.preventDefault(); travel(future, past, 'Redone'); return; }
+    if (mod && k.toLowerCase() === 'a' && !edit) { e.preventDefault(); sel = new Set(bands.map((b) => b.id)); active = bands.at(-1)?.id ?? null; changed(); return; }
+    if (mod) return;
+    if (k === ' ' && !(onButton && onButton.getAttribute('role') !== 'slider')) { e.preventDefault(); if (!e.repeat) listen(); return; }
+    if (k === 'Escape') { if (drag) { const d = drag; dropDrag(); if (d.moved) { travel(past, [], 'Cancelled'); } } else if (frozen) thaw(true); else select(null); return; }
+    if (k === 'f' || k === 'F') { if (frozen && pinned) thaw(true); else { freeze(true); peaks.reduce((a, b) => b.prom > a.prom ? b : a, peaks[0])?.el.focus(); } return; }
+    if (k === 'n' || k === 'N') return addBtn.click();
+    if ((k === 'b' || k === 'B') && active) return toggle(active);
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[k];
+    if (d && sel.size) { e.preventDefault(); const s = e.shiftKey ? 0.2 : 1; nudge(d[0] / 12 * s, d[1] * 0.5 * s, 0, 'key' + d); }
+    else if (k === '[' || k === ']') nudge(0, 0, k === '[' ? 1 : -1, 'keyq');
+    else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); remove(); }
+    else if (k === 'Enter' && e.target.closest?.('.neq-dot')) { e.preventDefault(); openEdit('f', e.target); }
+  });
+  $('undo').onclick = () => travel(past, future, 'Undone'); $('redo').onclick = () => travel(future, past, 'Redone');
+  $('freeze').onclick = () => { if (pinned) thaw(true); else { freeze(true); if (!usedPointer) peaks[0]?.el.focus(); } };
+  $('power').onclick = () => toggle(active); $('bin').onclick = remove; $('listen').onclick = () => listen();
+
+  /* ================= Sound ================= */
+  const WORKLET = `registerProcessor('neq', class extends AudioWorkletProcessor {
+    constructor() { super(); this.c = new Float32Array(160); this.t = null; this.z = new Float32Array(64); for (let i = 0; i < 160; i += 5) this.c[i] = 1;
+      this.port.onmessage = (e) => { if (!this.t) this.c.set(e.data); this.t = e.data; }; }
+    process(inp, out) { const x = inp[0][0], y = out[0][0], { c, t, z } = this; if (!x || !t) return true;
+      for (let n = 0; n < x.length; n++) {
+        if (n % 16 === 0) for (let i = 0; i < 160; i++) c[i] += (t[i] - c[i]) * 0.07;
+        let v = x[n];
+        for (let s = 0, i = 0, k = 0; s < 32; s++, i += 5, k += 2) { if (c[i] === 1 && t[i] === 1 && t[i + 1] === 0 && c[i + 1] === 0) continue;
+          const o = c[i] * v + z[k]; z[k] = c[i + 1] * v - c[i + 3] * o + z[k + 1]; z[k + 1] = c[i + 2] * v - c[i + 4] * o; v = o; }
+        y[n] = v; }
+      return true; } });`; // the same biquads as the picture, gliding between settings so drags never click
+  let ctx = null, eqNode = null, out = null, startedAt = 0, sounding = false, busy = false;
+  function sendFilters() {
+    if (!eqNode) return; const d = new Float32Array(160); for (let i = 0; i < 160; i += 5) d[i] = 1;
+    for (const b of bands) if (b.on) stages(b).forEach((s, k) => d.set(s, ((b.n - 1) * 4 + k) * 5)); eqNode.port.postMessage(d);
+  }
+  async function listen() {
+    if (busy) return; busy = true;
+    try {
+      if (!ctx) {
+        ctx = new AudioContext({ sampleRate: SR }); const url = URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(url);
+        const buf = ctx.createBuffer(1, LEN, SR), src = ctx.createBufferSource(), lim = ctx.createDynamicsCompressor(); buf.copyToChannel(loop, 0); src.buffer = buf; src.loop = true;
+        eqNode = new AudioWorkletNode(ctx, 'neq', { outputChannelCount: [1] }); lim.threshold.value = -9; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
+        out = ctx.createGain(); out.gain.value = 0; src.connect(eqNode).connect(lim).connect(out).connect(ctx.destination); const pos = clock(); src.start(0, pos); startedAt = ctx.currentTime - pos; sendFilters();
+      }
+      sounding = !sounding; if (sounding) await ctx.resume(); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(sounding ? 0.45 : 0, ctx.currentTime, sounding ? 0.12 : 0.03);
+      $('listen').setAttribute('aria-pressed', sounding);
+    } catch { ctx = eqNode = null; sounding = false; say('Sound is not available here. The curve still works'); }
+    busy = false;
+  }
+  const t0 = performance.now(); // the picture follows the sound when there is sound, and runs silently when there is not
+  function clock() { const secs = LEN / SR; return sounding && ctx?.state === 'running' ? (ctx.currentTime - startedAt - (ctx.outputLatency || 0) + secs) % secs : (performance.now() - t0) / 1000 % secs; }
+  hf.on('pause', () => ctx?.suspend()); hf.on('resume', () => { if (sounding) ctx.resume(); wake(); });
+
+  /* ================= Drawing ================= */
+  let pal = {};
+  const readPal = () => { const s = getComputedStyle(document.documentElement); pal = Object.fromEntries(['bg', 'text', 'text-muted', 'border', 'accent', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'font-ui'].map((k) => [k, s.getPropertyValue('--' + k).trim()])); dirty = true; };
+  const dotDb = (b) => b.type === 'notch' ? 0 : b.g;
+  const trace = (fn) => { g2.beginPath(); for (let i = 0; i < cols; i++) g2[i ? 'lineTo' : 'moveTo'](PL + i * STEP, fn(i)); };
+  const outline = (a) => { let pen = false; g2.beginPath(); for (let i = 0; i < cols; i++) { if (Math.abs(a[i]) < 0.05) { pen = false; continue; } g2[pen ? 'lineTo' : 'moveTo'](PL + i * STEP, clamp(yOf(a[i]), PT - 18, H + 20)); pen = true; } g2.stroke(); };
+  let before = 0, chipX = null, chipY = null, chipFor = 0, cold = 0;
+  function draw() {
+    const now = performance.now(), calm = hf.reducedMotion;
+    g2.clearRect(0, 0, W, H); const font = pal['font-ui'];
+    // Curve data
+    total.fill(0); const each = bands.map((b) => { const st = stages(b), a = new Float32Array(cols); for (let i = 0; i < cols; i++) { a[i] = response(st, freqs[i]); if (b.on) total[i] += a[i]; } return { b, a }; });
+    const dim = cold;
+    // Grid
+    g2.lineWidth = 1; g2.font = `11px ${font}`; g2.textBaseline = 'middle';
+    for (let d = 1; d <= 1000; d *= 10) for (let m = 1; m < 10; m++) { const f = 10 * d * m; if (f < 20 || f > 20000) continue; const x = Math.round(xOf(f)) + 0.5; g2.strokeStyle = pal.border; g2.globalAlpha = m === 1 ? 0.9 : 0.4; g2.beginPath(); g2.moveTo(x, PT - 18); g2.lineTo(x, PB + 10); g2.stroke(); }
+    const dbStep = R > 20 ? 10 : R > 14 ? 6 : 3; g2.textAlign = 'left';
+    for (let d = -30; d <= 30; d += dbStep) { if (Math.abs(d) > R + 0.01) continue; const y = Math.round(yOf(d)) + 0.5; g2.globalAlpha = d ? 0.45 : 1; g2.strokeStyle = d ? pal.border : pal['text-muted']; g2.beginPath(); g2.moveTo(PL, y); g2.lineTo(PR, y); g2.stroke(); g2.globalAlpha = 1; g2.fillStyle = pal['text-muted']; g2.fillText((d > 0 ? '+' : d < 0 ? '\u2212' : '') + Math.abs(d), PR + 10, y); }
+    // Spectrum
+    const y = (i) => specY((frozen ? held[i] + (frozenPre[i] - held[i]) * dim : live[i]) + total[i]);
+    trace(y); g2.strokeStyle = frozen ? pal.text : pal['text-muted']; g2.lineWidth = 1 + dim; g2.globalAlpha = 0.65 + dim * 0.35; g2.lineJoin = 'round'; g2.stroke();
+    g2.lineTo(PL + (cols - 1) * STEP, H); g2.lineTo(PL, H); g2.closePath(); g2.fillStyle = pal['text-muted']; g2.globalAlpha = 0.18 + dim * 0.12; g2.fill();
+    // Bands
+    for (const { b, a } of each) {
+      const c = pal['c' + (b.n % 6 + 1)], on = sel.has(b.id); trace((i) => clamp(yOf(a[i]), PT - 18, H + 20));
+      g2.strokeStyle = g2.fillStyle = c; g2.lineWidth = 1.25; g2.globalAlpha = (b.on ? on ? 0.95 : 0.55 : 0.3) * (1 - dim * 0.65); if (!b.on) g2.setLineDash([3, 4]); outline(a); g2.setLineDash([]);
+      if (b.on) { g2.lineTo(PL + (cols - 1) * STEP, yOf(0)); g2.lineTo(PL, yOf(0)); g2.closePath(); g2.globalAlpha = (on ? 0.3 : 0.15) * (1 - dim * 0.65); g2.fill(); }
+    }
+    // What a pull would make here
+    if (hover?.curve && !drag && !edit && !frozen && bands.length < MAX_BANDS) {
+      const f = clamp(fOf(hover.x), F0, F1), type = zone(f), cut = type.endsWith('cut'), cx = hover.x, cy = clamp(yOf(totalAt(cx)), PT, PB); g2.setLineDash([4, 5]); g2.strokeStyle = pal.text; g2.lineWidth = 1.5; g2.globalAlpha = 0.6;
+      for (const g of cut ? [-3] : [R * 0.28, -R * 0.28]) { const st = stages({ ...make(type, type === 'lowshelf' ? f * 2 : type === 'highshelf' ? f / 2 : f, g) }); trace((i) => clamp(yOf(total[i] + response(st, freqs[i])), PT - 18, H + 20)); g2.stroke(); }
+      g2.setLineDash([]); g2.globalAlpha = 1; g2.fillStyle = pal.bg; g2.lineWidth = 2; g2.beginPath(); g2.arc(cx, cy, 6, 0, 7); g2.fill(); g2.stroke();
+      g2.font = `500 12px ${font}`; const right = cx > W - 180; g2.textAlign = right ? 'right' : 'left'; g2.fillStyle = pal.text; g2.lineWidth = 4; g2.strokeStyle = pal.bg; const words = `${TYPES[type].name}  ${fmtF(f)}`, tx = cx + (right ? -14 : 14); g2.strokeText(words, tx, cy - 18); g2.fillText(words, tx, cy - 18);
+    }
+    // The curve
+    trace((i) => clamp(yOf(total[i]), PT - 18, H + 20)); g2.lineWidth = 7; g2.strokeStyle = pal.bg; g2.globalAlpha = 0.5 * (1 - dim * 0.6); g2.stroke(); g2.lineWidth = 3; g2.strokeStyle = pal.accent; g2.globalAlpha = 1 - dim * 0.6; g2.stroke(); g2.globalAlpha = 1;
+    // Axis, and a plumb line from the dot in hand
+    g2.font = `11px ${font}`; g2.textAlign = 'center'; const hb = drag?.kind === 'dot' && byId(drag.band), hx = hb ? xOf(hb.f) : -99;
+    for (const f of [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]) { const x = xOf(f); if (Math.abs(x - hx) < 44) continue; const t = f >= 1000 ? f / 1000 + 'k' : String(f); g2.lineWidth = 4; g2.strokeStyle = pal.bg; g2.strokeText(t, x, PB + 22); g2.fillStyle = pal['text-muted']; g2.fillText(t, x, PB + 22); }
+    if (hb) { g2.strokeStyle = pal['c' + (hb.n % 6 + 1)]; g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(hx, yOf(dotDb(hb))); g2.lineTo(hx, PB + 12); g2.stroke(); g2.font = `600 12px ${font}`; g2.fillStyle = pal.text; g2.fillText(fmtF(hb.f), hx, PB + 22); }
+    if (drag?.box) { g2.strokeStyle = pal.accent; g2.lineWidth = 1; g2.strokeRect(...drag.box); g2.globalAlpha = 0.1; g2.fillStyle = pal.accent; g2.fillRect(...drag.box); g2.globalAlpha = 1; }
+    // Handles
+    for (const b of bands) { const dy = drag?.band === b.id ? drag.give || 0 : 0; dots.get(b.id).style.transform = `translate(${xOf(b.f)}px, ${clamp(yOf(dotDb(b)), PT, PB) + dy}px)`; }
+    for (const p of peaks) p.el.style.transform = `translate(${PL + p.i * STEP}px, ${clamp(specY(frozenPre[p.i] + total[p.i]), PT + 44, PB)}px)`;
+    chip(calm);
+  }
+  function chip(calm) {
+    const b = byId(drag?.band ?? edit?.id ?? (frozen ? drag?.peak?.band : hover?.dot || active)), el = $('chip'); el.hidden = !b || (frozen && !drag); if (el.hidden) { chipFor = 0; return; }
+    if (!edit) { const t = `<b>${fmtF(b.f)}<span>${note(b.f)}</span></b><small>${b.type === 'notch' ? '' : fmtG(b.g) + ' &nbsp; '}${wide(b)}</small>`; if (el.dataset.t !== t) $('read').innerHTML = el.dataset.t = t; }
+    const x = xOf(b.f), y = drag?.kind === 'peak' ? specY(frozenPre[drag.peak.i] + total[drag.peak.i]) - 40 : clamp(yOf(dotDb(b)), PT, PB), w = el.offsetWidth, h = el.offsetHeight, others = bands.filter((o) => o !== b);
+    // Above the dot if there is room, otherwise wherever it hides the fewest dots and stays clear of the pointer.
+    let best = null; [[-w / 2, -h - 26], [28, -h / 2], [-w - 28, -h / 2], [-w / 2, 26], [22, -h - 18], [-w - 22, -h - 18]].forEach(([ox, oy], i) => {
+      const X = clamp(x + ox, 8, W - w - 8), Y = clamp(y + oy, 58, PB - h + 8); let cost = i * 2 + Math.abs(X - x - ox) / 6 + Math.abs(Y - y - oy) / 3;
+      for (const o of others) { const a = xOf(o.f), c = yOf(dotDb(o)); if (a > X - 16 && a < X + w + 16 && c > Y - 16 && c < Y + h + 16) cost += 30; }
+      if (hover && !hover.dot && hover.x > X - 14 && hover.x < X + w + 14 && hover.y > Y - 14 && hover.y < Y + h + 14) cost += 40;
+      if (i === chipSide && chipFor === b.id) cost -= 9; if (!best || cost < best.cost) best = { X, Y, cost, i };
+    });
+    const k = chipFor !== b.id || calm ? 1 : 0.35; chipSide = best.i; chipX = chipFor === b.id ? chipX + (best.X - chipX) * k : best.X; chipY = chipFor === b.id ? chipY + (best.Y - chipY) * k : best.Y; chipFor = b.id;
+    if (Math.abs(best.X - chipX) + Math.abs(best.Y - chipY) > 0.5) dirty = true; el.style.transform = `translate(${chipX.toFixed(1)}px, ${chipY.toFixed(1)}px)`;
+  }
+  let chipSide = 0, raf = 0, odd = 0; const col = () => tmpCol?.length === cols ? tmpCol : (tmpCol = new Float32Array(cols)); let tmpCol;
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.05, (now - before) / 1000 || 0.016); before = now;
+    // Pushing a dot past the edge stretches the scale. It eases back once the dot is released.
+    const push = drag?.kind === 'dot' && drag.moved && !isCut(byId(drag.band)) && byId(drag.band).type !== 'notch' && (drag.py < PT - 1 || drag.py > PB + 1);
+    if (push && R < GMAX) { R = Math.min(GMAX, R + (hf.reducedMotion ? 18 : 22 * dt)); steer(byId(drag.band)); }
+    else if (!drag || drag.kind === 'peak') { const want = bands.some((b) => Math.abs(dotDb(b)) > (isCut(b) ? 19 : 12.05)) || R < 12 ? GMAX : 12; if (Math.abs(R - want) > 0.02) { R = hf.reducedMotion ? want : R + (want - R) * (1 - Math.exp(-dt * 11)); if (Math.abs(R - want) < 0.05) R = want; dirty = true; } }
+    if (!hf.reducedMotion || !odd) {
+      odd ^= 1; if (odd) { // spectrum at half the frame rate: quick to rise, slow to fall
+        fft(Math.round(clock() * SR)); const c = col(); columns(c); for (let i = 0; i < cols; i++) { live[i] += (c[i] - live[i]) * (c[i] > live[i] ? 0.55 : 0.1); held[i] = Math.max(held[i] - 0.09, live[i]); } dirty = dirty || !frozen;
+      }
+    }
+    if (hf.reducedMotion && !frozen) live.set(held);
+    const goal = frozen ? 1 : 0; if (cold !== goal) { cold = hf.reducedMotion ? goal : clamp(cold + Math.sign(goal - cold) * dt / 0.25, 0, 1); dirty = true; }
+    if (dwell) { const t = now - dwell.t; $('dwell').hidden = t < 350; if (t >= 350) { $('dwell').style.transform = `translate(${dwell.x}px, ${dwell.y}px)`; $('dwell').firstElementChild.setAttribute('stroke-dasharray', `${clamp((t - 350) / 8.5, 0, 100)} 100`); } if (t > 1200) freeze(false); }
+    hf.preview && act?.(now);
+    if (dirty) { dirty = false; draw(); }
+    wake();
+  }
+  const wake = () => { if (!raf && !hf.paused) raf = requestAnimationFrame(frame); };
+
+  /* ================= Start ================= */
+  bands.push(make('lowcut', 45, -3)); bands.push(make('bell', 320, -2, 1.1)); bands.push(make('highshelf', 8000, 3));
+  let act = null; hf.on('theme', readPal); readPal(); layout(); addEventListener('resize', layout);
+  if (hf.preview) { // a gallery card: freeze, take the ringing peak down, thaw, put it back
+    const hand = document.createElement('div'); hand.className = 'neq-hand'; hand.hidden = true; stage.append(hand); let p = null, start = performance.now() - 1500; const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+    act = (now) => {
+      const t = (now - start) / 1000; if (hf.reducedMotion && t > 3) return;
+      if (t > 0.9 && t < 5.2 && !frozen) { freeze(true); p = peaks.reduce((a, b) => b.prom > a.prom ? b : a, peaks[0]); }
+      if (frozen && p) { const g = -13 * ease((t - 1.9) / 1.7); if (g < -0.05 && t < 4.4) pullPeak(p, g); hand.hidden = t > 4.2; p.el.classList.toggle('is-held', t < 4.2); hand.style.transform = `translate(${PL + p.i * STEP + 24}px, ${specY(frozenPre[p.i] + total[p.i]) - 18}px)`; }
+      if (t > 5.2 && frozen) { thaw(true); hand.hidden = true; }
+      if (t > 8) { const b = byId(p?.band); if (b) { b.g = Math.min(0, b.g * 0.93 + 0.02); changed(); if (b.g > -0.1) { bands = bands.filter((o) => o !== b); past.length = 0; select(null); } } }
+      if (t > 10.5) { start = now; p = null; }
+    };
+  } else select(2);
+  changed(); wake();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

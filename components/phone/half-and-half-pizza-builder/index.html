@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-and-Half Pizza Builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hhp {
+    --full: 322px; --mini: 172px; /* height of the pizza area before and after the list has scrolled */
+    position: relative; display: grid; grid-template-rows: 46px 52px minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 560px; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .hhp button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+  .hhp [hidden] { display: none !important; }
+  .hhp svg { display: block; }
+  .hhp-status { padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .hhp-top { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; }
+  .hhp-top h1 { margin: 0; font: 600 23px/28px var(--font-display); }
+  .hhp .hhp-undo { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 12px; border-radius: 22px; font-size: 15px; font-weight: 600; }
+  .hhp-undo[aria-disabled=true] { color: var(--text-muted); cursor: default; }
+  .hhp-undo[aria-disabled=true] svg { opacity: .5; }
+
+  .hhp-scroll { position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; scroll-padding-top: calc(var(--mini) + 8px); }
+  .hhp-scroll::-webkit-scrollbar { display: none; }
+  .hhp.is-dragging .hhp-scroll { overflow: hidden; }
+
+  /* ---- the table ---- */
+  .hhp-stage { position: sticky; z-index: 3; top: calc(var(--mini) - var(--full)); height: var(--full); touch-action: pan-y; }
+  .hhp-cloth {
+    --ck: color-mix(in srgb, var(--accent-2) 15%, transparent);
+    position: absolute; inset: 0; border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, var(--ck) 50%, transparent 0) 50% 0 / 36px 36px, linear-gradient(var(--ck) 50%, transparent 0) 50% 0 / 36px 36px, var(--surface);
+  }
+  .hhp-pizza { position: absolute; left: 50%; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; will-change: transform; }
+  .hhp-pizza.is-easing { transition: transform 260ms var(--ease-out); }
+  .hhp-size { width: 100%; height: 100%; transition: transform 420ms var(--ease-spring); }
+  .hhp-size svg { width: 100%; height: 100%; overflow: visible; }
+  .hhp-disc.is-no { animation: hhp-no 320ms linear; }
+  @keyframes hhp-no { 20% { transform: translateX(-5px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+  .hhp-piece { transform-box: fill-box; transform-origin: center; }
+  .hhp-ghost { opacity: .5; }
+  .hhp-split { stroke: #fff8e6; stroke-width: 1.3; stroke-dasharray: 3.5 4; opacity: 0; transition: opacity var(--dur-2); }
+  .hhp-split.is-on { opacity: .95; }
+  .hhp-zone { fill: rgb(255 250 230 / .2); stroke: #fffdf2; stroke-width: 2.6; opacity: 0; transition: opacity 90ms; }
+  .hhp-zone.is-on { opacity: 1; }
+  @media (hover: hover) { .hhp-stage.is-over { cursor: grab; } }
+  .hhp.is-dragging, .hhp.is-dragging * { cursor: grabbing !important; }
+
+  .hhp-names { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 6px 8px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--dur-2), visibility 0s var(--dur-2); }
+  .hhp-names.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur-2); }
+  .hhp-names label { position: relative; display: block; width: 98px; pointer-events: auto; }
+  .hhp-names input {
+    width: 100%; height: 44px; padding: 0 9px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+    font-size: 16px; font-weight: 600; text-overflow: ellipsis; user-select: text; -webkit-user-select: text; cursor: text;
+  }
+  .hhp-names label:last-child input { text-align: right; }
+
+  .hhp-say { position: absolute; left: 12px; right: 12px; bottom: 10px; display: grid; justify-items: center; pointer-events: none; }
+  .hhp-say span { max-width: 100%; padding: 8px 14px; border-radius: 18px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 19px; font-weight: 500; text-align: center; text-wrap: balance; opacity: 0; transform: translateY(6px); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-out); }
+  .hhp-say.is-on span { opacity: 1; transform: none; }
+
+  /* ---- the box ---- */
+  .hhp-lid { position: absolute; left: 50%; width: 296px; height: 296px; margin-left: -148px; perspective: 1000px; pointer-events: none; visibility: hidden; transition: visibility 0s 300ms; }
+  .hhp-lid div {
+    position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 22px; text-align: center; color: #33200f;
+    background: linear-gradient(135deg, #d9b383, #cba06b); border-radius: 6px; box-shadow: inset 0 0 0 2px rgb(96 58 20 / .28), inset 0 0 0 12px rgb(255 240 214 / .16), 0 14px 26px rgb(40 20 0 / .34);
+    transform-origin: 50% 0; transform: rotateX(96deg); opacity: 0; transition: transform 300ms cubic-bezier(.5, 0, .9, .5), opacity 60ms 240ms;
+  }
+  .hhp.is-boxed .hhp-lid { visibility: visible; transition: none; }
+  .hhp.is-boxed .hhp-lid div { transform: none; opacity: 1; transition: transform 460ms cubic-bezier(.55, 0, .3, 1.25), opacity 60ms; }
+  .hhp-lid b { font: 700 27px/30px var(--font-display); }
+  .hhp-lid p { margin: 0; padding: 9px 13px; background: #fffaf0; color: #33200f; font-size: 14px; line-height: 19px; transform: rotate(-1.6deg); box-shadow: 0 1px 2px rgb(40 20 0 / .3); }
+  .hhp-list { transition: opacity var(--dur-2); }
+  .hhp.is-boxed .hhp-list { opacity: .4; }
+
+  /* ---- sizes ---- */
+  .hhp-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; }
+  .hhp .hhp-sizes button { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 9px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 15px; line-height: 18px; font-weight: 600; }
+  .hhp-sizes button span span { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hhp-sizes i { flex: none; width: 32px; display: grid; place-items: center; }
+  .hhp-sizes i::before { content: ""; width: var(--d); height: var(--d); border-radius: 50%; border: 2px solid var(--text-muted); }
+  .hhp .hhp-sizes button[aria-checked=true] { box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .hhp-sizes button[aria-checked=true] i::before { background: var(--accent); border-color: var(--accent); }
+
+  /* ---- toppings ---- */
+  .hhp-list h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 12px 20px 4px; font-size: 16px; line-height: 22px; font-weight: 600; }
+  .hhp-list h2 span { font-size: 13px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hhp-list ul { list-style: none; margin: 0; padding: 0 0 20px; }
+  .hhp-row { position: relative; padding: 0 12px 0 16px; }
+  .hhp-row::after { content: ""; position: absolute; left: 80px; right: 0; bottom: 0; height: 1px; background: var(--border); }
+  .hhp-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; height: 66px; }
+  .hhp .hhp-pick { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; align-items: center; height: 60px; border-radius: 10px; touch-action: pan-y; cursor: grab; }
+  .hhp-pick:focus-visible { outline-offset: -1px; }
+  .hhp-pick svg { width: 54px; height: 54px; transition: transform var(--dur-2) var(--ease-spring), opacity var(--dur-1); }
+  .hhp-pick:active svg { transform: scale(1.1); }
+  .hhp-row.is-held .hhp-pick svg { opacity: .25; }
+  .hhp-pick b { display: block; font-size: 16px; line-height: 20px; font-weight: 500; }
+  .hhp-row.is-in .hhp-pick b { font-weight: 700; }
+  .hhp-pick small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .hhp-row::before { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: 0; pointer-events: none; }
+  .hhp-row.is-flash::before { animation: hhp-flash 900ms ease-out; }
+  @keyframes hhp-flash { 15% { opacity: .2; } }
+
+  .hhp-where { display: flex; border-radius: 24px; }
+  .hhp .hhp-where button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); transition: background var(--dur-1), color var(--dur-1), transform var(--dur-2) var(--ease-spring); }
+  .hhp-where button:active { transform: scale(.88); }
+  .hhp-where svg { width: 28px; height: 28px; }
+  .hhp-where circle { fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .hhp-where path, .hhp-where .f { fill: currentColor; stroke: none; opacity: .38; }
+  .hhp .hhp-where button[aria-checked=true] { background: var(--accent); color: var(--on-accent); }
+  .hhp-where button[aria-checked=true] :is(path, .f) { opacity: 1; }
+  @media (hover: hover) { .hhp .hhp-where button:not([aria-checked=true]):hover { background: var(--surface-2); color: var(--text); } }
+
+  .hhp-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-2) var(--ease-out), visibility 0s var(--dur-2); }
+  .hhp-row.is-open .hhp-more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--dur-2) var(--ease-out); }
+  .hhp-more > div { min-height: 0; overflow: hidden; display: flex; justify-content: space-between; align-items: center; padding-left: 60px; }
+  .hhp-amt { display: flex; margin: 2px 0 12px; padding: 0; border-radius: 22px; background: var(--surface-2); }
+  .hhp .hhp-amt button { height: 44px; padding: 0 12px; border-radius: 22px; font-size: 14px; font-weight: 600; }
+  .hhp .hhp-amt button[aria-checked=true] { background: var(--text); color: var(--bg); }
+  .hhp .hhp-off { height: 44px; margin-bottom: 10px; padding: 0 8px; font-size: 14px; font-weight: 600; color: var(--bad); border-radius: 10px; }
+  .hhp-more button:focus-visible { outline-offset: -3px; }
+
+  /* ---- the bill ---- */
+  .hhp-bar { position: relative; z-index: 4; padding: 10px 16px 26px 20px; background: var(--surface); border-top: 1px solid var(--border); }
+  .hhp-sum { height: 38px; margin: 0 0 8px; font-size: 14px; line-height: 19px; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .hhp-sum b { color: var(--text); font-weight: 600; }
+  .hhp-pay { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+  .hhp-total { position: relative; font: 600 29px/34px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hhp-delta { display: inline-block; margin-left: 8px; font: 700 15px/20px var(--font-ui); vertical-align: 4px; opacity: 0; }
+  .hhp-delta.is-up { color: var(--accent); } .hhp-delta.is-down { color: var(--good); }
+  .hhp .hhp-add { min-width: 176px; height: 54px; padding: 0 22px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; text-align: center; transition: transform var(--dur-1) var(--ease-out); }
+  .hhp-add:active { transform: scale(.97); }
+
+  /* ---- what the finger carries ---- */
+  .hhp-hand { position: absolute; z-index: 9; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .hhp-hand svg { position: absolute; width: 104px; height: 104px; left: -52px; top: -52px; overflow: visible; filter: drop-shadow(0 9px 7px rgb(30 10 0 / .35)); animation: hhp-lift 200ms var(--ease-spring); }
+  .hhp-hand span { position: absolute; left: 0; top: -84px; transform: translateX(-50%); padding: 6px 12px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+  @keyframes hhp-lift { from { transform: scale(.5); } }
+  .hhp-dot { position: absolute; z-index: 9; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg) 70%, transparent); pointer-events: none; transition: transform 480ms var(--ease-out); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hhp *, .hhp *::before { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+    .hhp button:active, .hhp-pick:active svg { transform: none !important; }
+  }
+</style>
+
+<main class="hhp" id="hhp">
+  <div class="hhp-status" aria-hidden="true"><span>9:41</span><svg width="54" height="16" viewBox="0 0 54 16" fill="currentColor"><rect x="0" y="10" width="4" height="5" rx="1"/><rect x="6" y="7" width="4" height="8" rx="1"/><rect x="12" y="4" width="4" height="11" rx="1"/><rect x="18" y="1" width="4" height="14" rx="1"/><rect x="28.8" y="2.8" width="20.4" height="11.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="31.4" y="5.4" width="12" height="6.2" rx="1.4"/><rect x="51" y="6" width="2" height="5" rx="1"/></svg></div>
+  <header class="hhp-top">
+    <h1>Your own pizza</h1>
+    <button type="button" class="hhp-undo" id="hhp-undo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3.4 8H12a4.4 4.4 0 0 1 0 8.8H8"/></svg>Undo</button>
+  </header>
+
+  <div class="hhp-scroll" id="hhp-scroll">
+    <section class="hhp-stage" id="hhp-stage" aria-label="Your pizza">
+      <div class="hhp-cloth"></div>
+      <div class="hhp-pizza" id="hhp-pizza"><div class="hhp-size" id="hhp-size"></div></div>
+      <div class="hhp-lid" id="hhp-lid" aria-hidden="true"><div><svg width="62" height="58" viewBox="0 0 62 58"><path d="M31 15c-8-6-26-3-26 16 0 16 13 25 26 25s26-9 26-25c0-19-18-22-26-16z" fill="#b5321f"/><path d="M31 17c-3-4-10-6-16-3 4 1 5 5 5 8 5-1 8-2 11-5 3 3 6 4 11 5 0-3 1-7 5-8-6-3-13-1-16 3zM31 16c-1-6 1-11 5-14" fill="#44682d" stroke="#44682d" stroke-width="2.4" stroke-linecap="round"/></svg><b>Tomato Parade</b><p id="hhp-ticket"></p></div></div>
+      <div class="hhp-names" id="hhp-names">
+        <label><input id="hhp-name-left" aria-label="Name of the left half" maxlength="10" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+        <label><input id="hhp-name-right" aria-label="Name of the right half" maxlength="10" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+      </div>
+      <div class="hhp-say" id="hhp-say" aria-hidden="true"><span></span></div>
+    </section>
+    <div class="hhp-list" id="hhp-list">
+      <div class="hhp-sizes" id="hhp-sizes" role="radiogroup" aria-label="Size"></div>
+      <h2>Toppings <span>1.80 whole, 0.90 for one half</span></h2>
+      <ul id="hhp-rows"></ul>
+    </div>
+  </div>
+
+  <footer class="hhp-bar">
+    <p class="hhp-sum" id="hhp-sum"></p>
+    <div class="hhp-pay">
+      <div class="hhp-total"><span id="hhp-total"></span><span class="hhp-delta" id="hhp-delta" aria-hidden="true"></span></div>
+      <button type="button" class="hhp-add" id="hhp-add">Add to order</button>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('hhp-' + id);
+  const root = document.getElementById('hhp'), stage = $('stage'), scroll = $('scroll'), pizza = $('pizza');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent?.append(n); return n; };
+  const random = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+  /* ---- toppings, bottom of the pizza first. Each has two drawings, about 20 units across on a pizza of radius 100 ---- */
+  const TOPS = [
+    { id: 'onion', name: 'Red onion', n: 14, z: 0, art: [
+      '<path d="M-9 4Q0-9 9 4" fill="none" stroke="#7f2f68" stroke-width="2.8" stroke-linecap="round"/><path d="M-6 6Q0-4 6 6" fill="none" stroke="#e7b9d6" stroke-width="2.2" stroke-linecap="round"/>',
+      '<path d="M-8-3Q1 9 9-5" fill="none" stroke="#8e3f78" stroke-width="2.8" stroke-linecap="round"/><path d="M-5-5Q1 4 6-6" fill="none" stroke="#f0cbe2" stroke-width="2" stroke-linecap="round"/>'] },
+    { id: 'peppers', name: 'Roast peppers', n: 13, z: 1, art: [
+      '<path d="M-10 3Q-3-8 10-2" fill="none" stroke="#b3240f" stroke-width="6.4" stroke-linecap="round"/><path d="M-9 1.6Q-3-7.4 8-3" fill="none" stroke="#ee6a3f" stroke-width="2" stroke-linecap="round"/><path d="M3-4.4l4 .8" stroke="#4b1409" stroke-width="2.4" stroke-linecap="round"/>',
+      '<path d="M-9-4Q0 8 10 1" fill="none" stroke="#c22c12" stroke-width="6" stroke-linecap="round"/><path d="M-8-4.6Q0 5 8 .2" fill="none" stroke="#f38152" stroke-width="1.8" stroke-linecap="round"/>'] },
+    { id: 'salami', name: 'Spicy salami', n: 11, z: 2, art: [
+      '<circle r="12" fill="#7c1c10"/><circle r="10.4" fill="#b2371f"/><circle cx="-1" cy="-1" r="8.6" fill="#bf4529"/><circle cx="-4" cy="-3" r="1.7" fill="#eaa98c"/><circle cx="3.6" cy="-4.6" r="1.2" fill="#eaa98c"/><circle cx="2" cy="3" r="1.9" fill="#e39a7d"/><circle cx="-3.4" cy="4.8" r="1.2" fill="#eaa98c"/><path d="M-8.4-5.8A10.2 10.2 0 0 1 1-10.2" fill="none" stroke="#e77f57" stroke-width="1.3" stroke-linecap="round"/>',
+      '<ellipse rx="12" ry="11" fill="#7c1c10"/><ellipse rx="10.3" ry="9.4" fill="#ad331d"/><circle cx="1" cy="0" r="7.6" fill="#bb4026"/><circle cx="4" cy="-3" r="1.8" fill="#eaa98c"/><circle cx="-3.6" cy="-2.4" r="1.3" fill="#e39a7d"/><circle cx="0" cy="4.4" r="1.6" fill="#eaa98c"/><path d="M8.6 5.6A10.4 10 0 0 1 1 9.8" fill="none" stroke="#5c130a" stroke-width="1.6" stroke-linecap="round"/>'] },
+    { id: 'mushrooms', name: 'Mushrooms', n: 12, z: 3, art: [
+      '<path d="M-3 1.6-3.4 9Q0 11.4 3.4 9L3 1.6Q11 3 11-2 9-11 0-11T-11-2Q-11 3-3 1.6Z" fill="#f0e2c8" stroke="#8d6a45" stroke-width="1.5" stroke-linejoin="round"/><path d="M-7.6-1Q0-4 7.6-1M0-2V7" fill="none" stroke="#a98560" stroke-width="1.5" stroke-linecap="round"/>',
+      '<path d="M-2.6 2-4 8.4Q-.6 11 2.8 8.8L3 2Q10.6 4 10.6-1 8-10-1-10T-10.6-1Q-10 4-2.6 2Z" fill="#e7d5b6" stroke="#84613d" stroke-width="1.5" stroke-linejoin="round"/><path d="M-7-.4Q0-3 7-.4" fill="none" stroke="#9b7650" stroke-width="2" stroke-linecap="round"/>'] },
+    { id: 'artichoke', name: 'Artichoke', n: 10, z: 4, art: [
+      '<path d="M0 10Q-12 2-8-9-2-7 0-11 2-7 8-9 12 2 0 10Z" fill="#7f8b41"/><path d="M0 9Q-7 1-4-6L0-9 4-6Q7 1 0 9Z" fill="#b9c070"/><path d="M0 8Q-3 1 0-5 3 1 0 8Z" fill="#ecebb4"/>',
+      '<path d="M-1 9Q-11 4-9-6-4-6-1-10 4-6 9-5 9 5-1 9Z" fill="#8a9549"/><path d="M-1 8Q-6 2-4-4L-1-7 4-3Q5 3-1 8Z" fill="#c6cb7f"/>'] },
+    { id: 'pineapple', name: 'Pineapple', n: 13, z: 5, art: [
+      '<path d="M-9 6-4-7Q0-9 4-7L9 6Q0 10-9 6Z" fill="#f2bf2c" stroke="#c98c12" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3-5-4.6 6M0-6V7M3-5 4.6 6" stroke="#d69c1b" stroke-width="1.1" stroke-linecap="round"/><path d="M-6 4-3-5" stroke="#fde28a" stroke-width="1.6" stroke-linecap="round"/>',
+      '<path d="M-8 5-5-6Q1-9 5-5L8 6Q-1 9-8 5Z" fill="#f6ca42" stroke="#c98c12" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2-5-3 6M2-5 3.4 6" stroke="#d69c1b" stroke-width="1.1" stroke-linecap="round"/>'] },
+    { id: 'olives', name: 'Black olives', n: 16, z: 6, art: [
+      '<circle r="5.4" fill="none" stroke="#262029" stroke-width="4.6"/><path d="M-4.6-3.6A6 6 0 0 1 1-6.2" fill="none" stroke="#85799a" stroke-width="1.4" stroke-linecap="round"/>',
+      '<ellipse rx="5.8" ry="4.8" fill="none" stroke="#2e2733" stroke-width="4.4"/><path d="M-5-2.8A6 6 0 0 1 0-5.4" fill="none" stroke="#85799a" stroke-width="1.3" stroke-linecap="round"/>'] },
+    { id: 'goat', name: 'Goat cheese', n: 12, z: 7, art: [
+      '<path d="M-9 2Q-10-6-3-7 2-11 6-6 11-3 8 3 5 9-1 7-7 9-9 2Z" fill="#dccfae"/><path d="M-8 0Q-8-6-3-7 2-10 5-6 9-3 7 1 4 6-1 4-6 6-8 0Z" fill="#fffbef"/>',
+      '<path d="M-7 4Q-10-2-5-6 0-8 4-6 9-3 7 3 2 8-7 4Z" fill="#dccfae"/><path d="M-6 2Q-8-3-4-6 0-7 3-5 7-3 5 1 1 5-6 2Z" fill="#fffbef"/>'] },
+    { id: 'basil', name: 'Basil', n: 9, z: 8, art: [
+      '<path d="M-12 1Q-6-9 3-7 10-5 13 0 8 8 0 7-8 7-12 1Z" fill="#2f6b2a"/><path d="M-12 1Q-6-9 3-7 10-5 13 0 0-1-12 1Z" fill="#4c9140"/><path d="M-11 1Q0-1 11 0" fill="none" stroke="#a9d08c" stroke-width="1" stroke-linecap="round"/>',
+      '<path d="M-10 3Q-7-7 1-8 8-7 11-2 7 6 0 7-6 7-10 3Z" fill="#377832"/><path d="M-10 3Q0 3 11-2 7 6 0 7-6 7-10 3Z" fill="#265a23"/><path d="M-9 3Q0 2 9-1.4" fill="none" stroke="#a9d08c" stroke-width="1" stroke-linecap="round"/>'] },
+    { id: 'honey', name: 'Chilli honey', n: 13, z: 9, art: [
+      '<path d="M-13-3Q-7-9-3-1T5 1 13-3" fill="none" stroke="#b5660a" stroke-width="3.6" stroke-linecap="round"/><path d="M-12.6-3.6Q-7-9.4-3-1.6T5 .4 12.6-3.6" fill="none" stroke="#f3ad2c" stroke-width="2" stroke-linecap="round"/><path d="M-1 6l3 1M7 7l1-2" stroke="#c11f12" stroke-width="2.2" stroke-linecap="round"/>',
+      '<path d="M-12 4Q-6-4-1 2T12-2" fill="none" stroke="#b5660a" stroke-width="3.6" stroke-linecap="round"/><path d="M-11.6 3.4Q-6-4.6-1 1.4T11.6-2.6" fill="none" stroke="#f3ad2c" stroke-width="2" stroke-linecap="round"/><path d="M-6-7l2.4 1M4-6l2 .4" stroke="#c11f12" stroke-width="2.2" stroke-linecap="round"/>'] }
+  ];
+  const MENU = ['mushrooms', 'salami', 'olives', 'goat', 'basil', 'peppers', 'onion', 'artichoke', 'pineapple', 'honey'];
+  const TOP = Object.fromEntries(TOPS.map((t) => [t.id, t]));
+  const SIZES = [{ inch: 10, base: 1200, k: .86, d: 18 }, { inch: 12, base: 1450, k: .93, d: 23 }, { inch: 14, base: 1700, k: 1, d: 28 }];
+  const AMOUNTS = [{ name: 'Light', parts: .5, n: .55, cost: 1 }, { name: 'Regular', parts: 1, n: 1, cost: 1 }, { name: 'Extra', parts: 2, n: 1.75, cost: 2 }];
+  const ROOM = 7, HALF = 90; // portions a half can take, price of one portion on one half (cents)
+  const SIDES = ['left', 'both', 'right'];
+
+  /* Where every piece would go is decided once, best places first. Choosing a side or an amount only shows more or fewer of them,
+     so nothing already on the pizza ever moves. Even numbers are on the left, odd on the right. */
+  const placed = [];
+  for (const t of TOPS) {
+    const rnd = random(t.id.length * 977 + t.z * 131 + 7), own = [];
+    t.spots = Array.from({ length: Math.ceil(t.n * AMOUNTS[2].n / 2) * 2 }, (_, i) => {
+      let best, bestScore = -1;
+      for (let k = 0; k < 70; k++) {
+        const a = (rnd() - .5) * Math.PI, r = 72 * Math.sqrt(rnd());
+        const x = (i % 2 ? 1 : -1) * Math.max(3, r * Math.cos(a)), y = r * Math.sin(a);
+        let score = 60;
+        for (const p of own) score = Math.min(score, Math.hypot(p.x - x, p.y - y));
+        for (const p of placed) score = Math.min(score, Math.hypot(p.x - x, p.y - y) * 1.75);
+        if (score > bestScore) { bestScore = score; best = { x, y }; }
+      }
+      const spot = { ...best, i, turn: rnd() * 360, k: .88 + rnd() * .24, art: rnd() < .5 ? 0 : 1 };
+      own.push(spot);
+      return spot;
+    });
+    placed.push(...own.slice(0, t.n));
+  }
+  const spotsFor = (id, { side, amt }) => TOP[id].spots.filter((s) => s.i < Math.round(TOP[id].n * AMOUNTS[amt].n) && (side === 'both' || (s.i % 2 ? 'right' : 'left') === side));
+
+  /* ---- the bare pizza ---- */
+  const blob = (r, wobble, seed, n = 40) => {
+    const rnd = random(seed), waves = [2, 3, 5, 8, 11].map((f) => [f, rnd() * 6.3, rnd()]);
+    const at = (i) => { const a = i / n * Math.PI * 2, d = r + wobble * waves.reduce((s, [f, ph, m]) => s + Math.sin(a * f + ph) * m, 0) / 1.6; return [Math.cos(a) * d, Math.sin(a) * d]; };
+    let d = '';
+    for (let i = 0; i < n; i++) { const [x, y] = at(i), [u, v] = at(i + 1); d += (i ? 'Q' : `M${((at(n - 1)[0] + x) / 2).toFixed(1)} ${((at(n - 1)[1] + y) / 2).toFixed(1)}Q`) + `${x.toFixed(1)} ${y.toFixed(1)} ${((x + u) / 2).toFixed(1)} ${((y + v) / 2).toFixed(1)}`; }
+    return d + 'Z';
+  };
+  const spots = (n, seed, lo, hi, rx, fill) => { const rnd = random(seed); return Array.from({ length: n }, () => { const a = rnd() * 360, r = lo + (hi - lo) * rnd(), k = .5 + rnd(); return `<ellipse cx="${r.toFixed(1)}" rx="${(rx * k * .6).toFixed(1)}" ry="${(rx * k).toFixed(1)}" transform="rotate(${a.toFixed(0)})" fill="${fill}"/>`; }).join(''); };
+  const svg = el('svg', { viewBox: '-112 -112 224 224', role: 'img', id: 'hhp-svg' });
+  svg.innerHTML = `<defs>
+      <radialGradient id="hhp-crust" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="101"><stop offset=".84" stop-color="#b56c2a"/><stop offset=".9" stop-color="#eebf79"/><stop offset=".95" stop-color="#dc9c4e"/><stop offset="1" stop-color="#ab6424"/></radialGradient>
+      <radialGradient id="hhp-cheese" gradientUnits="userSpaceOnUse" cx="-20" cy="-26" r="120"><stop offset="0" stop-color="#fbe6a4"/><stop offset=".7" stop-color="#f1c765"/><stop offset="1" stop-color="#dd9c3c"/></radialGradient>
+      ${TOPS.map((t) => t.art.map((a, i) => `<g id="hhp-${t.id}-${i}">${a}</g>`).join('')).join('')}
+    </defs>
+    <ellipse cx="3" cy="8" rx="107" ry="105" fill="rgb(40 18 0 / .3)"/>
+    <circle r="107" fill="#b98550"/><circle r="105" fill="#cf9d66"/><path d="M-98-32Q0-46 98-32M-104 2Q0-10 104 2M-98 36Q0 26 98 36M-76-70Q0-84 76-70M-76 72Q0 62 76 72" fill="none" stroke="#b98550" stroke-width="1.4"/>
+    <g class="hhp-disc" id="hhp-disc">
+      <ellipse cx="2" cy="4" rx="99" ry="98" fill="rgb(50 22 0 / .4)"/>
+      <path d="${blob(98, 1.1, 5)}" fill="url(#hhp-crust)"/>${spots(20, 11, 89, 96, 5, 'rgb(105 48 10 / .34)')}${spots(12, 12, 90, 94, 3, 'rgb(255 226 165 / .5)')}
+      <path d="${blob(85.5, .9, 8)}" fill="#ab3118"/><path d="${blob(82, 1.7, 9)}" fill="url(#hhp-cheese)"/>
+      ${spots(11, 21, 14, 68, 13, 'rgb(255 246 214 / .62)')}${spots(26, 31, 8, 76, 4, 'rgb(190 98 24 / .3)')}${spots(9, 41, 20, 74, 5, 'rgb(171 49 24 / .34)')}
+      <g id="hhp-tops"></g><g id="hhp-ghost" class="hhp-ghost"></g>
+      <path class="hhp-split" id="hhp-split" d="M0-96V96"/>
+      <path class="hhp-zone" data-side="left" d="M-1.5-84A84 84 0 0 0-1.5 84Z"/><circle class="hhp-zone" data-side="both" r="84"/><path class="hhp-zone" data-side="right" d="M1.5-84A84 84 0 0 1 1.5 84Z"/>
+    </g>`;
+  $('size').append(svg);
+  const layers = Object.fromEntries(TOPS.map((t) => [t.id, el('g', {}, $('tops'))]));
+
+  /* One piece: a shadow that stays on the cheese, and the piece itself, which is free to fly. */
+  function piece(id, s, parent) {
+    const g = el('g', { transform: `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})` }, parent);
+    const shade = el('ellipse', { cx: 1.4, cy: 2.2, rx: 8.4 * s.k, ry: 7.6 * s.k, fill: 'rgb(90 34 4 / .3)' }, g);
+    const fly = el('g', { class: 'hhp-piece' }, g);
+    el('use', { href: `#hhp-${id}-${s.art}`, transform: `rotate(${s.turn.toFixed(0)}) scale(${s.k.toFixed(2)})` }, fly);
+    return { g, shade, fly, s };
+  }
+  const calm = () => hf.reducedMotion;
+  const lands = 'cubic-bezier(.45, .05, .7, .6)';
+  function dropIn(p, order, from) { // from: the hand, in pizza units, or nothing for a sprinkle from above
+    if (calm()) return;
+    const delay = order * (from ? 12 : 18), dx = from ? from.x - p.s.x : 0, dy = from ? from.y - p.s.y : -30;
+    const time = from ? 200 + Math.hypot(dx, dy) * .9 : 210;
+    p.fly.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(${from ? 1.3 : 1.15}) rotate(${(order % 2 ? 1 : -1) * 50}deg)`, opacity: from ? 1 : 0, easing: lands },
+      { opacity: 1, offset: .35, easing: lands },
+      { transform: 'translate(0, 0) scale(1.02, .9)', offset: .8, easing: 'ease-out' },
+      { transform: 'none' }
+    ], { duration: time * 1.3, delay, fill: 'backwards' });
+    p.shade.animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1, offset: .8 }, { opacity: 1 }], { duration: time * 1.3, delay, fill: 'backwards' });
+  }
+  function hopFrom(p, old, order) { // the same piece, now on the other half
+    if (calm()) return;
+    const dx = old.x - p.s.x, dy = old.y - p.s.y, o = { duration: 380, delay: order * 16, fill: 'backwards' };
+    p.fly.animate([
+      { transform: `translate(${dx}px, ${dy}px)`, easing: 'cubic-bezier(.3, 0, .6, 1)' },
+      { transform: `translate(${dx * .48}px, ${dy * .48 - 24}px) scale(1.24)`, offset: .46, easing: 'cubic-bezier(.4, 0, .8, .7)' },
+      { transform: 'translate(0, 0) scale(1.03, .88)', offset: .84, easing: 'ease-out' }, { transform: 'none' }], o);
+    p.shade.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], o);
+  }
+  function liftOff(p, order, quick) {
+    if (calm() || quick) return p.g.remove();
+    p.shade.remove();
+    p.fly.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-20px) scale(1.12)', opacity: 0 }], { duration: 150, delay: order * 6, easing: 'ease-in', fill: 'both' }).onfinish = () => p.g.remove();
+  }
+
+  /* ---- state ---- */
+  const fresh = () => ({ size: 1, names: { left: 'Left', right: 'Right' }, on: {}, boxed: false });
+  let state = { ...fresh(), on: { mushrooms: { side: 'left', amt: 1 }, salami: { side: 'right', amt: 1 }, olives: { side: 'both', amt: 1 } } };
+  let past = [], open = 'mushrooms', held = null;
+  const live = {}; // id -> Map(spot number -> piece on the pizza)
+  const money = (c) => (c / 100).toFixed(2);
+  const cost = (o) => HALF * (o.side === 'both' ? 2 : 1) * AMOUNTS[o.amt].cost;
+  const total = (s = state) => SIZES[s.size].base + Object.values(s.on).reduce((sum, o) => sum + cost(o), 0);
+  const load = (s, half) => Object.values(s.on).reduce((n, o) => n + (o.side === 'both' || o.side === half ? AMOUNTS[o.amt].parts : 0), 0);
+  const halfName = (side) => { const n = state.names[side]; return n === 'Left' ? 'Left half' : n === 'Right' ? 'Right half' : `${n}'${/s$/i.test(n) ? '' : 's'} half`; };
+  const sideName = (side) => side === 'both' ? 'Whole pizza' : halfName(side);
+  const listOf = (side) => MENU.filter((id) => state.on[id]?.side === side).map((id) => (state.on[id].amt === 1 ? '' : AMOUNTS[state.on[id].amt].name.toLowerCase() + ' ') + TOP[id].name.toLowerCase());
+  const parts = () => [[state.names.left, listOf('left')], [state.names.right, listOf('right')], [listOf('left').length || listOf('right').length ? 'Both' : 'All over', listOf('both')]].filter(([, l]) => l.length);
+
+  function change(what, edit, { from, quiet } = {}) {
+    const next = structuredClone(state);
+    edit(next);
+    if (JSON.stringify(next) === JSON.stringify(state)) return true;
+    const full = ['left', 'right'].filter((h) => load(next, h) > ROOM && load(next, h) > load(state, h));
+    if (full.length) {
+      refuse(full.length === 2 ? 'This pizza is full. More will not bake evenly.' : `${halfName(full[0])} is full. More will not bake evenly.`);
+      return false;
+    }
+    past.push({ state, what });
+    const before = total();
+    state = next;
+    paint(from);
+    bill(before);
+    if (!quiet) hf.announce(`${what}. Total ${money(total())}.`);
+    return true;
+  }
+  function undo() {
+    const last = past.pop();
+    if (!last) return;
+    const before = total(), wasBoxed = state.boxed;
+    state = last.state;
+    if (open && !state.on[open]) open = null;
+    paint(); bill(before);
+    if (!wasBoxed) say(`Undone: ${last.what}`); else hf.announce('Taken back out of your order.');
+  }
+  const put = (id, side, opts) => change(`${TOP[id].name}, ${sideName(side).toLowerCase()}`, (s) => { s.on[id] = { side, amt: s.on[id]?.amt ?? 1 }; }, opts);
+  const takeOff = (id) => { if (open === id) open = null; return change(`${TOP[id].name} taken off`, (s) => { delete s.on[id]; }); };
+
+  /* ---- messages ---- */
+  let sayTimer;
+  function say(text, ms = 2600) {
+    $('say').firstElementChild.textContent = text;
+    $('say').classList.add('is-on');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => $('say').classList.remove('is-on'), ms);
+    hf.announce(text);
+  }
+  function refuse(text) {
+    say(text, 3400);
+    $('disc').classList.remove('is-no'); void $('disc').getBoundingClientRect(); $('disc').classList.add('is-no');
+  }
+
+  /* ---- drawing ---- */
+  const pie = { left: '<path d="M14 3.4a10.6 10.6 0 0 0 0 21.2z"/>', both: '<circle class="f" cx="14" cy="14" r="10.6"/>', right: '<path d="M14 3.4a10.6 10.6 0 0 1 0 21.2z"/>' };
+  $('sizes').innerHTML = SIZES.map((s, i) => `<button type="button" role="radio" data-size="${i}" style="--d:${s.d}px"><i></i><span>${s.inch} inch<span>${money(s.base)}</span></span></button>`).join('');
+  const heap = (id, spread = [[-9, 3, 0], [8, -5, 1], [5, 10, 0]]) => spread.map(([x, y, a], i) => `<use href="#hhp-${id}-${a}" transform="translate(${x} ${y}) rotate(${i * 73 + 10})"/>`).join('');
+  $('rows').innerHTML = MENU.map((id) => `<li class="hhp-row" data-id="${id}">
+    <div class="hhp-line"><button type="button" class="hhp-pick"><svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="24" fill="#f1ca70"/>${heap(id)}</svg><span><b>${TOP[id].name}</b><small></small></span></button>
+    <div class="hhp-where" role="radiogroup" aria-label="Where to put ${TOP[id].name.toLowerCase()}">${SIDES.map((s) => `<button type="button" role="radio" data-side="${s}"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.6"/>${pie[s]}</svg></button>`).join('')}</div></div>
+    <div class="hhp-more"><div><div class="hhp-amt" role="radiogroup" aria-label="How much ${TOP[id].name.toLowerCase()}">${AMOUNTS.map((a, i) => `<button type="button" role="radio" data-amt="${i}">${a.name}</button>`).join('')}</div><button type="button" class="hhp-off" aria-label="Remove ${TOP[id].name.toLowerCase()}">Remove</button></div></div></li>`).join('');
+  const rows = Object.fromEntries([...$('rows').children].map((r) => [r.dataset.id, r]));
+  const radios = (box, picked, fallback = 0) => [...box].forEach((b, i) => { b.setAttribute('aria-checked', i === picked); b.tabIndex = i === (picked < 0 ? fallback : picked) ? 0 : -1; });
+
+  function paintPieces(from) {
+    let order = 0;
+    for (const { id } of TOPS) {
+      const have = live[id] ??= new Map(), want = state.on[id] && held?.id !== id ? spotsFor(id, state.on[id]) : [];
+      const keep = new Set(want.map((s) => s.i)), gone = [...have.values()].filter((p) => !keep.has(p.s.i));
+      const add = want.filter((s) => !have.has(s.i));
+      const swap = gone.length && add.length;
+      gone.forEach((p, i) => { have.delete(p.s.i); liftOff(p, i, swap || held?.id === id); });
+      add.forEach((s, i) => {
+        const p = piece(id, s, layers[id]);
+        have.set(s.i, p);
+        if (swap) hopFrom(p, gone[i % gone.length].s, i); else dropIn(p, order++, from);
+      });
+    }
+  }
+  function paint(from) {
+    paintPieces(from);
+    const halves = Object.values(state.on).some((o) => o.side !== 'both');
+    $('split').classList.toggle('is-on', halves);
+    $('names').classList.toggle('is-on', halves && !state.boxed);
+    for (const h of ['left', 'right']) if (document.activeElement !== $('name-' + h)) $('name-' + h).value = state.names[h];
+    $('size').style.transform = `scale(${SIZES[state.size].k})`;
+    radios($('sizes').children, state.size);
+    for (const id of MENU) {
+      const o = state.on[id], row = rows[id];
+      row.classList.toggle('is-in', !!o);
+      row.classList.toggle('is-open', !!o && open === id);
+      const pick = row.querySelector('.hhp-pick');
+      if (o) pick.setAttribute('aria-expanded', open === id); else pick.removeAttribute('aria-expanded');
+      row.querySelector('small').textContent = o ? `${o.amt === 1 ? '' : AMOUNTS[o.amt].name + ', '}${money(cost(o))}` : '';
+      row.querySelector('small').hidden = !o;
+      const where = row.querySelectorAll('.hhp-where button');
+      radios(where, o ? SIDES.indexOf(o.side) : -1, 1);
+      where.forEach((b) => b.setAttribute('aria-label', sideName(b.dataset.side)));
+      radios(row.querySelectorAll('.hhp-amt button'), o ? o.amt : 1);
+    }
+    const said = parts();
+    const words = said.map(([who, l]) => `${who}: ${l.join(', ')}.`).join(' ');
+    svg.setAttribute('aria-label', `${SIZES[state.size].inch} inch pizza with tomato and cheese. ${words}`);
+    $('sum').textContent = '';
+    if (state.boxed) $('sum').append(Object.assign(document.createElement('b'), { textContent: 'In your order.' }), ' Undo opens the box again.');
+    else if (!said.length) $('sum').textContent = 'Just tomato and cheese. Plain is fine too.';
+    else said.forEach(([who, l]) => $('sum').append(Object.assign(document.createElement('b'), { textContent: who + ': ' }), l.join(', ') + '. '));
+    $('ticket').textContent = `${SIZES[state.size].inch} inch. ${words || 'Tomato and cheese.'}`;
+    root.classList.toggle('is-boxed', state.boxed);
+    $('list').inert = state.boxed;
+    $('add').textContent = state.boxed ? 'Start another' : 'Add to order';
+    const u = $('undo'), last = past[past.length - 1];
+    u.setAttribute('aria-disabled', !last);
+    u.setAttribute('aria-label', last ? `Undo ${last.what}` : 'Undo, nothing to undo');
+  }
+
+  let billRaf, shownTotal = total(), deltaAnim;
+  function bill(before) {
+    const end = total(), start = shownTotal, diff = end - before;
+    cancelAnimationFrame(billRaf);
+    if (calm() || start === end) { shownTotal = end; $('total').textContent = money(end); } else {
+      const t0 = performance.now();
+      const tick = (now) => { const t = clamp((now - t0) / 280, 0, 1); shownTotal = Math.round((start + (end - start) * (1 - (1 - t) ** 3)) / 5) * 5; if (t === 1) shownTotal = end; $('total').textContent = money(shownTotal); if (t < 1) billRaf = requestAnimationFrame(tick); };
+      billRaf = requestAnimationFrame(tick);
+    }
+    if (!diff) return;
+    const d = $('delta');
+    d.textContent = (diff > 0 ? '+' : '\u2212') + money(Math.abs(diff));
+    d.className = 'hhp-delta ' + (diff > 0 ? 'is-up' : 'is-down');
+    deltaAnim?.cancel();
+    deltaAnim = d.animate(calm() ? [{ opacity: 1 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateY(${diff > 0 ? 10 : -10}px)` }, { opacity: 1, transform: 'none', offset: .08 }, { opacity: 1, transform: 'none', offset: .85 }, { opacity: 0 }], { duration: 2400, easing: 'ease-out' });
+  }
+
+  /* The pizza shrinks as the list comes up, but always stays whole and in view. While something is carried it comes back to full size. */
+  const FULL = 322, MINI = 172;
+  function fit() {
+    const seen = clamp(FULL - scroll.scrollTop, MINI, FULL), t = (seen - MINI) / (FULL - MINI), top = FULL - seen;
+    const big = held || state.boxed;
+    const h = big ? FULL : seen, k = big ? 1 : .53 + .47 * t;
+    pizza.style.transform = `translateY(${top + h / 2 + (1 - t) * (big ? 6 : 0)}px) scale(${k})`;
+    $('names').style.transform = `translateY(${top}px)`;
+    $('lid').style.top = `${top + 13}px`;
+    root.classList.toggle('is-small', t < .5);
+  }
+  scroll.addEventListener('scroll', fit, { passive: true });
+  let easeTimer;
+  function refit() { pizza.classList.add('is-easing'); fit(); clearTimeout(easeTimer); easeTimer = setTimeout(() => pizza.classList.remove('is-easing'), 300); }
+
+  /* ---- taps ---- */
+  let swallow = false; // a drag that ends on a button must not press it
+  root.addEventListener('click', (e) => { if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  $('rows').addEventListener('click', (e) => {
+    const row = e.target.closest('.hhp-row'), id = row?.dataset.id, btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.classList.contains('hhp-pick')) {
+      if (!state.on[id]) { const was = open; open = id; if (!put(id, 'both')) open = was; } else { open = open === id ? null : id; paint(); }
+      reveal(row);
+    } else if (btn.dataset.side) { choose(id, btn.dataset.side); reveal(row); }
+    else if (btn.dataset.amt) setAmount(id, +btn.dataset.amt);
+    else if (btn.classList.contains('hhp-off')) { takeOff(id); row.querySelector('.hhp-pick').focus({ preventScroll: true }); }
+  });
+  function choose(id, side) {
+    const was = open, isNew = !state.on[id];
+    if (isNew) open = id;
+    if (!put(id, side)) open = was;
+  }
+  const setAmount = (id, amt) => change(`${AMOUNTS[amt].name} ${TOP[id].name.toLowerCase()}`, (s) => { s.on[id].amt = amt; });
+  function reveal(row) { // a row that opened under the bill comes up by just enough
+    if (hf.preview) return;
+    setTimeout(() => {
+      const over = row.getBoundingClientRect().bottom - scroll.getBoundingClientRect().bottom;
+      if (over > 0) scroll.scrollBy({ top: over, behavior: calm() ? 'auto' : 'smooth' });
+    }, calm() ? 0 : 230);
+  }
+  $('sizes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setSize(+b.dataset.size); });
+  const setSize = (i) => change(`${SIZES[i].inch} inch`, (s) => { s.size = i; });
+  $('undo').addEventListener('click', undo);
+  $('add').addEventListener('click', () => {
+    if (state.boxed) {
+      const again = fresh();
+      state = again; past = []; open = null; paint(); bill(total()); refit();
+      hf.announce('New pizza. Tomato and cheese, nothing else yet.');
+      return;
+    }
+    scroll.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+    $('say').classList.remove('is-on');
+    change('Added to your order', (s) => { s.boxed = true; });
+    refit();
+    if (!calm()) pizza.parentNode.animate([{ transform: 'none' }, { transform: 'translateY(4px)' }, { transform: 'none' }], { duration: 170, delay: 400 });
+  });
+
+  for (const h of ['left', 'right']) {
+    const input = $('name-' + h), base = h === 'left' ? 'Left' : 'Right';
+    input.addEventListener('focus', () => { input.select(); setTimeout(() => { if (document.activeElement === input && input.value === state.names[h]) input.select(); }, 0); });
+    let entering = false; // Safari drops a selection made on focus when the finger lifts
+    input.addEventListener('pointerdown', () => { entering = document.activeElement !== input; });
+    input.addEventListener('mouseup', (e) => { if (entering) { e.preventDefault(); input.select(); entering = false; } });
+    input.addEventListener('blur', () => { const v = input.value.trim() || base; change(`${v} on the ${h}`, (s) => { s.names[h] = v; }); input.value = state.names[h]; });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); if (e.key === 'Escape') { input.value = state.names[h]; input.blur(); } });
+  }
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && held) { e.preventDefault(); return finish(false); }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && e.target.tagName !== 'INPUT') { e.preventDefault(); return undo(); }
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], radio = step && e.target.closest?.('[role=radio]');
+    if (!radio || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    const all = [...radio.parentNode.children], to = all[clamp(all.indexOf(radio) + step, 0, all.length - 1)];
+    if (to === radio) return;
+    to.focus({ preventScroll: false });
+    to.click();
+    const now = all.find((b) => b.tabIndex === 0); // refused: stay on what is still chosen
+    if (now !== to) now.focus();
+  });
+
+  /* ---- picking things up. A row by a sideways pull or a short hold, so an upward swipe still scrolls. A piece straight off the pizza too ---- */
+  let press = null, hand = null;
+  const box = () => svg.getBoundingClientRect();
+  const toPizza = (x, y) => { const b = box(), k = 224 / b.width; return { x: (x - b.left - b.width / 2) * k, y: (y - b.top - b.height / 2) * k }; };
+  function pieceAt(x, y) {
+    const p = toPizza(x, y);
+    let best = null, near = 15;
+    for (const t of TOPS) for (const { s } of live[t.id]?.values() ?? []) { const d = Math.hypot(s.x - p.x, s.y - p.y) - t.z * .15; if (d < near) { near = d; best = t.id; } }
+    return best;
+  }
+  root.addEventListener('pointerdown', (e) => {
+    swallow = false;
+    if (press || held || e.button || !e.isPrimary || state.boxed || e.target.tagName === 'INPUT') return;
+    const pick = e.target.closest('.hhp-pick'), onStage = !pick && e.target.closest('.hhp-stage');
+    if (!pick && !onStage) return;
+    const at = toPizza(e.clientX, e.clientY);
+    if (onStage && Math.hypot(at.x, at.y) > 100) return;
+    const id = pick ? pick.closest('.hhp-row').dataset.id : pieceAt(e.clientX, e.clientY);
+    press = { id, el: pick || stage, pid: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse', onStage, at };
+    if (press.touch && id) press.timer = setTimeout(() => lift(press.x, press.y), 230);
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (held && e.pointerId === held.pid) return carry(e.clientX, e.clientY);
+    if (!press || e.pointerId !== press.pid) {
+      if (e.pointerType === 'mouse' && e.target.closest('.hhp-stage')) stage.classList.toggle('is-over', !state.boxed && !!pieceAt(e.clientX, e.clientY));
+      return;
+    }
+    const dx = Math.abs(e.clientX - press.x), dy = Math.abs(e.clientY - press.y);
+    if (press.touch ? dx > 9 && dx > dy : Math.hypot(dx, dy) > 5) { if (press.id) { lift(e.clientX, e.clientY); } else press = null; }
+    else if (press.touch && dy > 9) letGo();
+  });
+  root.addEventListener('touchmove', (e) => { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
+  root.addEventListener('contextmenu', (e) => { if (e.target.closest('.hhp-pick, .hhp-stage')) e.preventDefault(); });
+  function letGo() { clearTimeout(press?.timer); press = null; }
+
+  function lift(x, y) {
+    const { id, el: src, pid, touch, onStage } = press;
+    letGo();
+    try { src.setPointerCapture(pid); } catch {}
+    held = { id, pid, src, touch, fromPizza: !!onStage, side: null };
+    swallow = true;
+    root.classList.add('is-dragging');
+    rows[id].classList.add('is-held');
+    $('say').classList.remove('is-on');
+    paintPieces();
+    hand = document.createElement('div');
+    hand.className = 'hhp-hand';
+    hand.innerHTML = `<svg viewBox="-39 -39 78 78">${heap(id, [[-13, 7, 0], [13, 9, 1], [1, 17, 0], [8, -8, 0], [-8, -6, 1]])}</svg><span></span>`;
+    root.append(hand);
+    refit();
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8);
+    carry(x, y);
+  }
+  function carry(x, y) {
+    const r = root.getBoundingClientRect(), up = held.touch ? 34 : 0; // a finger hides what is under it, so the topping rides above
+    held.x = x; held.y = y - up;
+    hand.style.transform = `translate(${x - r.left}px, ${y - up - r.top}px)`;
+    const p = toPizza(x, y - up), inside = Math.hypot(p.x, p.y) < 108;
+    const side = !inside ? null : Math.abs(p.x) < 28 ? 'both' : p.x < 0 ? 'left' : 'right';
+    if (side === held.side && hand.dataset.told) return;
+    held.side = side; hand.dataset.told = 1;
+    const was = state.on[held.id];
+    hand.lastElementChild.textContent = side ? sideName(side) : held.fromPizza ? 'Take it off' : TOP[held.id].name;
+    svg.querySelectorAll('.hhp-zone').forEach((z) => z.classList.toggle('is-on', z.dataset.side === side));
+    $('ghost').textContent = '';
+    if (side) spotsFor(held.id, { side, amt: was?.amt ?? 1 }).forEach((s) => piece(held.id, s, $('ghost')).shade.remove());
+  }
+  function finish(drop) {
+    const { id, side, x, y, fromPizza, src, pid } = held, was = state.on[id], from = toPizza(x, y);
+    held = null;
+    try { src.releasePointerCapture(pid); } catch {}
+    setTimeout(() => { swallow = false; }, 60);
+    root.classList.remove('is-dragging');
+    rows[id].classList.remove('is-held');
+    svg.querySelectorAll('.hhp-zone').forEach((z) => z.classList.remove('is-on'));
+    $('ghost').textContent = '';
+    let done = true;
+    if (drop && side) {
+      const before = open;
+      open = id;
+      const same = was?.side === side;
+      done = put(id, side, { from });
+      if (!done) open = before;
+      if (!done || same) paint(from);
+    } else if (drop && fromPizza) { takeOff(id); } else { done = false; paint(was && from); }
+    // Not dropped on anything: the handful goes back where it came from.
+    const h = hand; hand = null;
+    if (done || calm()) h.remove(); else {
+      h.lastElementChild.remove();
+      const a = rows[id].querySelector('svg').getBoundingClientRect(), r = root.getBoundingClientRect();
+      h.animate([{}, { transform: `translate(${a.left + 27 - r.left}px, ${a.top + 27 - r.top}px) scale(.45)`, opacity: .4 }], { duration: 220, easing: 'cubic-bezier(.4, 0, .3, 1)', fill: 'forwards' }).onfinish = () => h.remove();
+    }
+    refit();
+  }
+  root.addEventListener('pointerup', (e) => {
+    if (held && e.pointerId === held.pid) return finish(true);
+    if (!press || e.pointerId !== press.pid) return;
+    const { onStage, at } = press;
+    letGo();
+    if (onStage) showHalf(at.x < 0 ? 'left' : 'right');
+  });
+  root.addEventListener('pointercancel', (e) => { if (held && e.pointerId === held.pid) finish(false); else if (press?.pid === e.pointerId) letGo(); });
+
+  /* Tap a half: what is on it jumps, its rows light up, and it is read out. */
+  function showHalf(side) {
+    const ids = MENU.filter((id) => state.on[id] && [side, 'both'].includes(state.on[id].side));
+    say(ids.length ? `${halfName(side)}: ${ids.map((id) => TOP[id].name.toLowerCase()).join(', ')}` : `${halfName(side)}: just tomato and cheese`);
+    for (const id of ids) {
+      rows[id].classList.remove('is-flash'); void rows[id].offsetWidth; rows[id].classList.add('is-flash');
+      if (!calm()) for (const p of live[id].values()) if ((p.s.i % 2 ? 'right' : 'left') === side) p.fly.animate([{ transform: 'none' }, { transform: 'translateY(-9px) scale(1.12)', easing: 'ease-in' }, { transform: 'none' }], { duration: 300, delay: (p.s.y + 80) * 1.1, easing: 'ease-out' });
+    }
+  }
+
+  /* ---- start ---- */
+  paint(); $('total').textContent = money(total()); fit();
+  addEventListener('resize', fit);
+  svg.querySelectorAll('.hhp-piece').forEach((p) => p.getAnimations().forEach((a) => a.finish()));
+  layers.basil.parentNode.querySelectorAll('ellipse').forEach((p) => p.getAnimations().forEach((a) => a.finish()));
+
+  /* Gallery card: a finger moves the salami from the right to the whole pizza to the left. */
+  if (hf.preview) {
+    open = 'salami'; paint();
+    if (!hf.reducedMotion) {
+      const dot = document.createElement('div');
+      dot.className = 'hhp-dot'; root.append(dot);
+      const over = (side) => { const b = rows.salami.querySelector(`[data-side=${side}]`).getBoundingClientRect(); dot.style.transform = `translate(${b.left + 22}px, ${b.top + 30}px)`; };
+      setTimeout(() => over('right'), 0);
+      const loop = ['both', 'left', 'both', 'right'];
+      let i = 0, timer;
+      const play = () => {
+        timer = setTimeout(() => {
+          const side = loop[i++ % loop.length];
+          over(side);
+          timer = setTimeout(() => { put('salami', side, { quiet: true }); past = []; play(); }, 430);
+        }, 1500);
+      };
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

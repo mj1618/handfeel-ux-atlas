@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrolling Tile Strip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sts { position: relative; width: 100%; height: 100%; min-height: 480px; overflow: clip; background: var(--surface-2); color: var(--text); font-size: 13px; line-height: 18px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .sts [hidden] { display: none !important; }
+  .sts button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .sts :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sts svg.sts-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; flex: none; }
+  .sts kbd { font: 550 11px/18px var(--font-ui); padding: 0 5px; border-radius: 4px; color: var(--text); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+
+  /* ---- bars ---- */
+  .sts-top, .sts-foot { position: absolute; left: 0; right: 0; z-index: 5; display: flex; align-items: center; background: var(--surface); }
+  .sts-top { top: 0; height: 28px; border-bottom: 1px solid var(--border); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .sts .sts-corner { width: 40px; height: 27px; display: grid; place-items: center; }
+  .sts .sts-corner:hover, .sts .sts-corner[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .sts-spaces { display: flex; gap: 2px; margin-left: 6px; }
+  .sts .sts-spaces button { min-width: 28px; height: 24px; padding: 0 7px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 3px; color: var(--text-muted); }
+  .sts .sts-spaces button:hover { background: var(--surface-2); }
+  .sts-spaces i { width: 4px; height: 10px; border-radius: 1px; background: currentColor; opacity: .55; }
+  .sts .sts-spaces button[aria-current=true] { color: var(--accent); font-weight: 700; }
+  .sts .sts-spaces button[aria-current=true] i { opacity: 1; }
+  .sts-now { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; white-space: nowrap; }
+  .sts-now span { color: var(--text-muted); font-weight: 400; margin-left: 8px; }
+  .sts-clock { margin-left: auto; padding-right: 14px; color: var(--text-muted); }
+
+  .sts-foot { bottom: 0; height: 56px; border-top: 1px solid var(--border); }
+  .sts-side { position: absolute; display: flex; gap: 6px; }
+  .sts .sts-side button { height: 36px; padding: 0 10px; border-radius: calc(var(--radius) * .6); display: flex; align-items: center; gap: 8px; font-weight: 550; white-space: nowrap; }
+  .sts .sts-side button:hover { background: var(--surface-2); }
+  .sts-map { position: absolute; left: 200px; right: 330px; top: 6px; height: 44px; touch-action: none; cursor: grab; }
+  .sts-map:active { cursor: grabbing; }
+  .sts .sts-map button { position: absolute; top: 6px; left: 0; height: 32px; display: flex; flex-direction: column; gap: 2px; cursor: inherit; }
+  .sts-map button i { flex: 1; min-height: 0; border-radius: 4px; display: grid; place-items: center; overflow: hidden; background: color-mix(in srgb, var(--text) 13%, var(--surface)); color: var(--text-muted); transition: background var(--dur-1), color var(--dur-1); position: relative; }
+  .sts-map button i svg.sts-i { width: 14px; height: 14px; }
+  .sts-map button i + i svg.sts-i, .sts-map button i:has(+ i) svg.sts-i { width: 11px; height: 11px; }
+  .sts-map button i.is-on { background: var(--accent); color: var(--on-accent); }
+  .sts-map button i.is-new::after { content: ""; position: absolute; right: 4px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
+  .sts-frame { position: absolute; top: 0; left: 0; height: 44px; border: 2px solid var(--text); border-radius: 8px; pointer-events: none; }
+
+  /* ---- the strip ---- */
+  .sts-world { position: absolute; inset: 0; transform-origin: 50% calc(28px + (100% - 84px) / 2); }
+  .sts-space { position: absolute; left: 0; top: 0; background: var(--bg); overflow: hidden; }
+  .sts-space svg.sts-sea { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--border); stroke-width: 1.5; }
+  .sts.is-over .sts-space { border-radius: 26px; cursor: pointer; box-shadow: 0 0 0 2px var(--border); }
+  .sts.is-over .sts-space.is-on { box-shadow: 0 0 0 5px var(--accent); }
+  .sts-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--text-muted); font-size: 15px; }
+  .sts .sts-empty button { height: 40px; padding: 0 14px; border-radius: calc(var(--radius) * .7); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .sts-say { padding: 2px 14px; background: var(--bg); }
+  .sts.is-over .sts-empty { font-size: 40px; }
+  .sts.is-over .sts-empty button { display: none; }
+  .sts-bar { position: absolute; left: 0; top: 0; z-index: 40; border-radius: 99px; background: var(--accent); pointer-events: none; }
+
+  .sts-win { position: absolute; left: 0; top: 0; outline: 0; will-change: transform; }
+  .sts-win.is-on { z-index: 2; }
+  .sts-win.is-up { z-index: 50; }
+  .sts-box {
+    position: absolute; inset: 0; display: grid; grid-template-rows: 32px 1fr; border-radius: calc(var(--radius) * .7); overflow: hidden; container-type: inline-size;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--border); transition: box-shadow var(--dur-1), scale var(--dur-1) var(--ease-out), opacity var(--dur-1);
+  }
+  .sts-win.is-on .sts-box { box-shadow: 0 0 0 2.5px var(--accent), var(--shadow); }
+  .sts-win.is-up .sts-box { scale: .93; box-shadow: 0 0 0 3px var(--accent), 0 30px 60px rgb(0 0 0 / .35); opacity: .94; }
+  .sts-win.is-born .sts-box { animation: sts-born 200ms var(--ease-out); }
+  .sts-win.is-gone { z-index: 1; pointer-events: none; }
+  .sts-win.is-gone .sts-box { animation: sts-gone 130ms ease-in forwards; }
+  .sts-win.is-flash .sts-box { animation: sts-flash 500ms; }
+  .sts.is-over .sts-win { cursor: pointer; }
+  .sts.is-over .sts-win .sts-box > * { pointer-events: none; }
+  .sts-title { display: flex; align-items: center; gap: 8px; padding: 0 3px 0 10px; font-size: 12.5px; color: var(--text-muted); background: var(--surface-2); cursor: grab; touch-action: none; }
+  .sts-title b { font-weight: 450; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sts-win.is-on .sts-title { color: var(--text); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+  .sts-win.is-on .sts-title b { font-weight: 700; }
+  .sts .sts-title button { width: 28px; height: 26px; border-radius: 5px; display: grid; place-items: center; }
+  .sts .sts-title button:hover { background: color-mix(in srgb, var(--text) 13%, transparent); color: var(--text); }
+  .sts-title button rect.f { fill: currentColor; stroke: none; }
+  .sts-win::after { /* in the overview the title bar is too small to read */
+    content: attr(aria-label); position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 24px; border-radius: 99px; white-space: nowrap; pointer-events: none;
+    font-size: 40px; line-height: 52px; font-weight: 650; background: var(--surface); color: var(--text); box-shadow: 0 0 0 3px var(--border); opacity: 0; transition: opacity var(--dur-1);
+  }
+  .sts.is-over .sts-win::after { opacity: 1; }
+  .sts.is-over .sts-win.is-on::after { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  @keyframes sts-born { from { opacity: 0; transform: scale(.9); } }
+  @keyframes sts-gone { to { opacity: 0; transform: scale(.92); } }
+  @keyframes sts-flash { 0%, 60% { box-shadow: 0 0 0 7px var(--accent); } }
+
+  /* ---- what is in the windows ---- */
+  .sts-in { position: relative; min-height: 0; overflow: hidden; background: var(--surface); }
+  .sts-doc { display: grid; grid-template-rows: auto auto 1fr; padding: 26px 13% 0; }
+  .sts-doc h2 { margin: 0; font: 600 27px/32px var(--font-display); }
+  .sts-doc p { margin: 4px 0 14px; color: var(--text-muted); font-size: 12.5px; }
+  .sts textarea { display: block; width: 100%; height: 100%; border: 0; outline: 0; resize: none; background: none; padding: 0 0 20px; font-size: 15px; line-height: 25px; caret-color: var(--accent); user-select: text; -webkit-user-select: text; touch-action: auto; scrollbar-width: thin; }
+  .sts textarea:focus-visible { outline: 0; } /* the window's own ring shows where typing goes */
+  .sts-note { padding: 16px 18px 0; background: color-mix(in srgb, var(--c4) 10%, var(--surface)); }
+  @container (max-width: 480px) { .sts-doc { padding: 20px 24px 0; } .sts-doc h2 { font-size: 22px; line-height: 27px; } }
+  .sts-tide { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 16px 18px; gap: 8px; }
+  .sts-big { font: 600 34px/38px var(--font-display); font-variant-numeric: tabular-nums; }
+  .sts-big small { font: 400 13px/18px var(--font-ui); color: var(--text-muted); margin-left: 8px; }
+  .sts-tide svg { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+  .sts-tide circle { transition: transform 1s linear; }
+  .sts-lows { display: flex; justify-content: space-between; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .sts-lows b { display: block; color: var(--text); font-size: 15px; font-weight: 600; }
+  .sts-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; grid-auto-rows: 1fr; }
+  @container (min-width: 480px) { .sts-shots { grid-template-columns: repeat(3, 1fr); } }
+  .sts-shots figure { margin: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 3px; font-size: 11.5px; color: var(--text-muted); }
+  .sts-shots svg { width: 100%; height: 100%; border-radius: 5px; display: block; }
+  .sts-term { background: var(--bg); font: 12px/20px var(--font-mono); padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; white-space: pre; }
+  .sts-term div { margin-bottom: auto; }
+  .sts-term b { color: var(--accent); font-weight: 600; } .sts-term i { font-style: normal; color: var(--good); }
+  .sts-chat { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px; }
+  .sts-chat p { margin: 0; max-width: 80%; width: fit-content; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--surface-2); font-size: 13.5px; }
+  .sts-chat p.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--accent); color: var(--on-accent); }
+  .sts-chat small { color: var(--text-muted); font-size: 11.5px; margin: 4px 4px -2px; }
+  .sts-chat p.is-in { animation: sts-born 220ms var(--ease-out); }
+  .sts-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sts-sheet { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .sts-sheet table { border-collapse: collapse; width: 100%; } .sts-sheet td, .sts-sheet th { border: 1px solid var(--border); padding: 5px 10px; text-align: right; font-weight: 400; white-space: nowrap; }
+  .sts-sheet th { background: var(--surface-2); color: var(--text-muted); } .sts-sheet td:first-child, .sts-sheet th:first-child { text-align: left; }
+  .sts-calc { display: grid; grid-template-rows: 1fr minmax(0, 5fr); padding: 14px; gap: 10px; }
+  .sts-calc output { align-self: end; text-align: right; font: 600 34px/40px var(--font-ui); font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; }
+  .sts-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 0; }
+  .sts .sts-keys button { min-height: 24px; border-radius: 8px; background: var(--surface-2); font-size: 17px; transition: transform 60ms; }
+  .sts .sts-keys button:active, .sts .sts-keys button.is-hit { transform: scale(.94); background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+  .sts .sts-keys button.op { color: var(--accent); font-weight: 700; }
+  .sts-look { padding: 12px 18px; } .sts-look div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-variant-numeric: tabular-nums; } .sts-look span { color: var(--text-muted); }
+  .sts-look div.is-next { color: var(--accent); font-weight: 700; } .sts-look div.is-next span { color: inherit; }
+
+  @media (max-width: 900px) { .sts-side kbd, .sts-now span { display: none; } .sts-map { left: 130px; right: 230px; } .sts-now { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .sts *, .sts .sts-box { animation: none !important; transition: none !important; } .sts .sts-win.is-flash .sts-box { animation: sts-flash 500ms !important; } }
+</style>
+
+<main class="sts" id="sts" aria-label="Desktop">
+  <div class="sts-world" id="sts-world"><div class="sts-bar" id="sts-bar" hidden></div></div>
+  <header class="sts-top">
+    <button type="button" class="sts-corner" id="sts-corner" aria-pressed="false" aria-label="Overview"><svg class="sts-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.500h12v4H2zM2 9.500h12v4H2z"/></svg></button>
+    <nav class="sts-spaces" id="sts-spaces" aria-label="Workspaces"></nav>
+    <div class="sts-now" id="sts-now"></div>
+    <div class="sts-clock">Skerrow Bay field station &nbsp; 10:42</div>
+  </header>
+  <footer class="sts-foot">
+    <div class="sts-side" style="left:12px"><button type="button" id="sts-over">Overview <kbd>Alt O</kbd></button></div>
+    <div class="sts-map" id="sts-map" role="group" aria-label="Strip map"><div class="sts-frame" id="sts-frame"></div></div>
+    <div class="sts-side" style="right:12px"><button type="button" id="sts-back" hidden></button><button type="button" id="sts-new">New window <kbd>Alt N</kbd></button></div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('sts-' + id);
+  const root = document.getElementById('sts'), world = $('world'), map = $('map'), bar = $('bar');
+  const mac = /Mac|iP/.test(navigator.platform);
+  if (mac) root.querySelectorAll('kbd').forEach((k) => { k.textContent = k.textContent.replace('Alt ', '\u2325'); });
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const ICON = {
+    doc: '<path d="M4 2h5l3 3v9H4zM6 8h4M6 10.500h4"/>', tide: '<path d="M1.500 9c2-4 4-4 6.500 0s4.500 4 6.500 0"/>', photo: '<path d="M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3"/>', term: '<path d="M3 5l3 3-3 3M8 11.500h5"/>', chat: '<path d="M2 3h12v8H7l-3 2.500V11H2z"/>',
+    map: '<path d="M2 4l4-1.500 4 1.500 4-1.500v9.500L10 13.500 6 12l-4 1.500zM6 2.500V12M10 4v9.500"/>', sheet: '<path d="M2 3h12v10H2zM2 6.500h12M6.500 3v10"/>', calc: '<path d="M4 2h8v12H4zM6 5h4M6 8.500h.1M8 8.500h.1M10 8.500h.1M6 11.500h.1M8 11.500h.1M10 11.500h.1"/>', note: '<path d="M3 3h10v7l-3 3H3zM10 13v-3h3"/>',
+    x: '<path d="m4.500 4.500 7 7M11.500 4.500l-7 7"/>', stack: '<path d="M2.500 3h11v4h-11zM2.500 9h11v4h-11z"/>', split: '<path d="M3 2.500h4v11H3zM9 2.500h4v11H9z"/>',
+  };
+  const icon = (n) => `<svg class="sts-i" viewBox="0 0 16 16" aria-hidden="true">${ICON[n]}</svg>`;
+
+  /* ==== windows: stand-ins, but alive ==== */
+  const curve = (x) => 60 - Math.sin(x / 41 + 0.6) * 38 - Math.sin(x / 20) * 6;
+  const wave = Array.from({ length: 61 }, (_, i) => `${i ? 'L' : 'M'}${i * 5} ${curve(i * 5).toFixed(1)}`).join('');
+  const photo = (s, i) => `<figure><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="color-mix(in srgb,var(--c${s[1]}) 45%,var(--surface))"/><circle cx="${24 + i * 14}" cy="${22 + i % 3 * 6}" r="9" fill="var(--c4)"/><path d="M0 ${50 + i % 2 * 6}q30-${14 + i * 3} 60 0t60-4v44H0z" fill="var(--c${s[2]})"/><path d="M0 72q20-8 40 0t40 0 40 0v18H0z" fill="color-mix(in srgb,var(--c${s[1]}) 60%,var(--text))"/></svg>${s[0]}</figure>`;
+  const DRAFT = 'The bay empties twice a day and never quite the same way.\n\nBetween March and October we walked fourteen transects from the old slip to the outer skerry, counting eelgrass shoots in every tenth square. The beds nearest the freshwater outfall have thinned. The beds in the lee of the skerry have not.\n\nWhat changed is not the height of the tide but how long the flats stay dry. On spring tides the upper beds are now exposed for close to three hours, ';
+  const APPS = {
+    draft: { title: 'Draft report', icon: 'doc', w: 2, html: `<div class="sts-in sts-doc"><h2>Eelgrass at Skerrow Bay</h2><p>Draft 3, due Friday</p><textarea aria-label="Report text" spellcheck="false">${DRAFT}</textarea></div>` },
+    tide: { title: 'Tide chart', icon: 'tide', w: 0, html: `<div class="sts-in sts-tide"><div><div class="sts-big"><span data-h>2.41</span> m<small data-dir>rising</small></div></div><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="${wave}L300 120H0z" fill="color-mix(in srgb,var(--c1) 20%,transparent)"/><path d="${wave}" fill="none" stroke="var(--c1)" stroke-width="2.500" vector-effect="non-scaling-stroke"/><path d="M0 60h300" stroke="var(--border)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><g data-dot><path d="M0-200V200" stroke="var(--accent-2)" stroke-width="2" vector-effect="non-scaling-stroke"/></g></svg><div class="sts-lows"><span><b>12:58</b>High, 4.1 m</span><span><b>19:07</b>Low, 0.6 m</span><span><b>01:22</b>High, 3.9 m</span></div></div>` },
+    photos: { title: 'Field photos', icon: 'photo', w: 0, html: `<div class="sts-in sts-shots">${[['Outer skerry', 1, 3], ['Transect 4', 6, 4], ['Old slip', 5, 2], ['Low water', 2, 6], ['Outfall', 3, 1], ['Boat shed', 4, 5]].map(photo).join('')}</div>` },
+    term: { title: 'Terminal', icon: 'term', w: 1, html: '<div class="sts-in sts-term"><div data-log></div></div>' },
+    chat: { title: 'Messages', icon: 'chat', w: 0, html: '<div class="sts-in sts-chat" data-chat><small>Marit</small><p>Boat is back on Thursday</p><p>Can you check low water for the outer beds?</p><p class="me">On it, chart is open now</p></div>' },
+    survey: { title: 'Survey map', icon: 'map', w: 2, html: `<div class="sts-in sts-chart"><svg viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="600" fill="color-mix(in srgb,var(--c1) 22%,var(--surface))"/>${[0, 1, 2, 3].map((i) => `<path d="M0 ${330 + i * 48}C120 ${230 + i * 60} 220 ${450 + i * 30} 360 ${370 + i * 45}S600 ${230 + i * 70} 700 ${300 + i * 60}V600H0z" fill="color-mix(in srgb,var(--c3) ${16 + i * 13}%,var(--surface))"/>`).join('')}<ellipse cx="500" cy="150" rx="66" ry="34" fill="color-mix(in srgb,var(--c3) 55%,var(--surface))"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${90 + i * 66} ${380 + (i % 3) * 14}L${150 + i * 48} ${150 + (i % 2) * 20}" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="3 7"/><circle cx="${90 + i * 66}" cy="${380 + (i % 3) * 14}" r="6" fill="var(--accent-2)"/>`).join('')}</svg></div>` },
+    sheet: { title: 'Shoot counts', icon: 'sheet', w: 0, html: `<div class="sts-in sts-sheet"><table><tr><th>Transect</th><th>Mar</th><th>Jun</th><th>Oct</th></tr>${Array.from({ length: 14 }, (_, i) => `<tr><td>${i + 1}</td>${[41, 66, 52].map((n, c) => `<td>${n + (i * 17 + c * 11) % 23 - i}</td>`).join('')}</tr>`).join('')}</table></div>` },
+    calc: { title: 'Calculator', icon: 'calc', w: 0, html: `<div class="sts-in sts-calc"><output>0</output><div class="sts-keys">${[...'789\u00f7456\u00d7123\u22120.=+'].map((k) => `<button type="button" tabindex="-1" class="${/[\d.]/.test(k) ? '' : 'op'}" data-k="${k}">${k}</button>`).join('')}</div></div>` },
+    note: { title: 'Notes', icon: 'note', w: 0, html: '<div class="sts-in sts-note"><textarea aria-label="Note" placeholder="Jot something down" spellcheck="false"></textarea></div>' },
+    look: { title: 'Tide lookup', icon: 'tide', w: 0, html: `<div class="sts-in sts-look">${[['Mon 28', '12:58', 'high 4.1 m'], ['Mon 28', '19:07', 'low 0.6 m'], ['Tue 29', '01:22', 'high 3.9 m'], ['Tue 29', '07:31', 'low 0.8 m'], ['Tue 29', '13:40', 'high 4.0 m'], ['Wed 30', '08:14', 'low 0.9 m']].map((r, i) => `<div class="${i ? '' : 'is-next'}"><span>${r[0]}</span>${r[1]}<span>${r[2]}</span></div>`).join('')}</div>` },
+  };
+
+  /* ==== model. A workspace is a list of columns, a column a list of windows ==== */
+  const WIDTH = [1 / 3, 1 / 2, 2 / 3], SAID = ['one third', 'half', 'two thirds'];
+  const TOP = 28, FOOT = 56, GAP = 12, PEEK = 40 /* neighbours always show this much, less the gap */, APART = 60;
+  let W = 1200, H = 676, uid = 0, active = 0, over = false;
+  const spring = (x) => ({ x, v: 0, t: x });
+  const zoom = spring(1);
+  const seaPath = Array.from({ length: 9 }, (_, i) => `<path d="M-20 ${40 + i * 84}C200 ${-20 + i * 92} 380 ${130 + i * 76} 640 ${60 + i * 84}S1000 ${-10 + i * 90} 1240 ${70 + i * 82}"/>`).join('');
+
+  function makeSpace(cols = []) {
+    const el = document.createElement('div'); el.className = 'sts-space';
+    el.innerHTML = `<svg class="sts-sea" viewBox="0 0 1200 676" preserveAspectRatio="none" aria-hidden="true">${seaPath}</svg><div class="sts-empty"><span class="sts-say">Nothing open here</span><button type="button">New window <kbd>${mac ? '\u2325N' : 'Alt N'}</kbd></button></div>`;
+    el.querySelector('button').onclick = () => openNew();
+    world.prepend(el);
+    return { cols, view: 0, trail: [], el, y: spring(0), focus: cols[0]?.wins[0] || null };
+  }
+  function makeWin(app) {
+    const a = APPS[app], el = document.createElement('section'), id = ++uid;
+    el.className = 'sts-win'; el.tabIndex = -1; el.setAttribute('aria-label', a.title);
+    el.innerHTML = `<div class="sts-box"><div class="sts-title">${icon(a.icon)}<b>${a.title}</b><button type="button" data-do="width"></button><button type="button" data-do="stack"></button><button type="button" data-do="close" aria-label="Close ${a.title}" title="Close">${icon('x')}</button></div>${a.html}</div>`;
+    world.append(el);
+    const win = { id, app, title: a.title, icon: a.icon, el, x: spring(0), y: spring(0), w: spring(0), h: spring(0), sum: null };
+    el._win = win;
+    return win;
+  }
+  const col = (app, more = []) => ({ id: ++uid, w: APPS[app].w, wins: [app, ...more].map(makeWin), mx: spring(0), mw: spring(0) });
+  let spaces = [makeSpace([col('draft'), col('tide'), col('photos'), col('term'), col('chat')]), makeSpace([col('survey'), col('sheet')]), makeSpace()];
+  const closed = [];
+
+  const area = () => W - 2 * PEEK;
+  const colW = (c) => (area() - GAP) * WIDTH[c.w] - GAP;
+  const colX = (s, c) => { let x = GAP; for (const k of s.cols) { if (k === c) return x; x += colW(k) + GAP; } return x; };
+  const total = (s) => colX(s, null);
+  const space = () => spaces[active], focused = () => space().focus;
+  const colOf = (s, w) => s.cols.find((c) => c.wins.includes(w));
+  const home = (w) => spaces.find((s) => colOf(s, w));
+  const maxView = (s) => Math.max(0, total(s) - area());
+
+  /* ==== motion. Every window springs in SCREEN space. All springs are the same, so a scrolling strip moves as one
+     solid piece, and a window whose place on the screen does not change simply never moves. ==== */
+  const OMEGA = 21;                                        // critically damped, at rest in about 280 ms
+  function ease(s, dt) {
+    const d = s.x - s.t;
+    if (hf.reducedMotion || (Math.abs(d) < 0.15 && Math.abs(s.v) < 4)) { s.x = s.t; s.v = 0; return false; }
+    const a = s.v + OMEGA * d, e = Math.exp(-OMEGA * dt);
+    s.x = s.t + (d + a * dt) * e; s.v = (s.v - OMEGA * a * dt) * e;
+    return true;
+  }
+  function easeZoom(dt) { const s = zoom, d = s.x - s.t; if (hf.reducedMotion || (Math.abs(d) < 0.0006 && Math.abs(s.v) < 0.01)) { s.x = s.t; s.v = 0; return false; } const a = s.v + OMEGA * d, e = Math.exp(-OMEGA * dt); s.x = s.t + (d + a * dt) * e; s.v = (s.v - OMEGA * a * dt) * e; return true; }
+  const frameX = spring(0), frameW = spring(0);
+  let raf = 0, last = 0, placed = false;
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const wins = (s) => s.cols.flatMap((c) => c.wins);
+
+  // Where everything belongs. Runs once per action, at once: input never waits for motion.
+  function layout() {
+    // The overview fits three workspaces, and slides only as far as it must to show the active one.
+    const stack = spaces.length * (H + APART) - APART; zoom.t = over ? clamp(H / (stack + 110), 0.3, 0.42) : 1;
+    const room = H / zoom.t - 110, top = TOP - (H / zoom.t - H) / 2 + 55, free = stack <= room ? (room - stack) / 2 : clamp((room - H) / 2 - active * (H + APART), room - stack, 0);
+    spaces.forEach((s, i) => {
+      s.y.t = over ? top + free + i * (H + APART) : TOP + (i - active) * (H + APART);
+      if (!placed || s.fresh) { s.y.x = s.y.t; s.fresh = false; }
+      let x = GAP;
+      for (const c of s.cols) {
+        const w = colW(c), h = (H - GAP - c.wins.length * GAP) / c.wins.length;
+        c.wins.forEach((n, r) => {
+          n.x.t = PEEK + x - s.view; n.y.t = s.y.t + GAP + r * (h + GAP); n.w.t = w; n.h.t = h;
+          if (!placed) for (const k of [n.x, n.y, n.w, n.h]) k.x = k.t;
+        });
+        x += w + GAP;
+      }
+    });
+    layoutMap(); chrome(); placed = true; wake();
+  }
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    let busy = false;
+    if (drag?.live) { busy = true; edgeScroll(dt); }
+    for (const s of spaces) {
+      if (ease(s.y, dt)) busy = true;
+      for (const n of wins(s)) if (n !== drag?.win || !drag.live) for (const k of [n.x, n.y, n.w, n.h]) if (ease(k, dt)) busy = true;
+      if (s === space()) for (const c of s.cols) { if (ease(c.mx, dt)) busy = true; if (ease(c.mw, dt)) busy = true; }
+    }
+    if (ease(frameX, dt)) busy = true; if (ease(frameW, dt)) busy = true;
+    if (easeZoom(dt)) busy = true;
+    draw();
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function draw() {
+    world.style.transform = zoom.x === 1 ? '' : `scale(${zoom.x})`;
+    for (const s of spaces) {
+      s.el.style.transform = `translateY(${s.y.x}px)`;
+      for (const n of wins(s)) {
+        n.el.style.transform = `translate(${n.x.x}px, ${n.y.x}px)`;
+        if (n.pw !== n.w.x) n.el.style.width = (n.pw = n.w.x) + 'px';
+        if (n.ph !== n.h.x) n.el.style.height = (n.ph = n.h.x) + 'px';
+      }
+    }
+    for (const c of space().cols) if (c.mel) { c.mel.style.transform = `translateX(${c.mx.x}px)`; c.mel.style.width = c.mw.x + 'px'; }
+    $('frame').style.transform = `translateX(${frameX.x}px)`; $('frame').style.width = frameW.x + 'px';
+  }
+  function measure() { W = root.clientWidth; H = root.clientHeight - TOP - FOOT; for (const s of spaces) { s.el.style.width = W + 'px'; s.el.style.height = H + 'px'; } }
+
+  /* ==== the view ==== */
+  // Lazy: a column that is already in full view does not move the strip.
+  function reveal(s, c) {
+    if (!c) { s.view = 0; return; }
+    const x = colX(s, c), w = colW(c);
+    if (x - GAP < s.view || w > area()) s.view = x - GAP; else if (x + w + GAP > s.view + area()) s.view = x + w + GAP - area();
+  }
+  // Change something without moving the focused window on the screen, whatever happens to its left.
+  function holdStill(s, change) {
+    const c = colOf(s, s.focus), was = c ? colX(s, c) : 0;
+    change();
+    if (c && s.cols.includes(c)) { const d = colX(s, c) - was; s.view += d; s.trail.forEach((t) => { t.view += d; }); }
+  }
+  function pan(s, d) { s.view += d; for (const n of wins(s)) { n.x.x -= d; n.x.t -= d; } if (s === space()) { layoutMap(true); } wake(); }
+  function settleView(s) { // magnetic: come to rest on a column edge when one is close
+    const lo = 0, hi = maxView(s); let v = clamp(s.view, lo, hi), best = 90, to = v;
+    for (const c of s.cols) for (const e of [colX(s, c) - GAP, colX(s, c) + colW(c) + GAP - area()]) if (e >= lo && e <= hi && Math.abs(e - v) < best) { best = Math.abs(e - v); to = e; }
+    s.view = to; layout();
+  }
+  const push = (s, d) => (s.view + d < 0 && d < 0) || (s.view + d > maxView(s) && d > 0) ? d * 0.25 : d; // rubber band
+  function bump(dx, dy) { if (!hf.reducedMotion) { for (const s of spaces) { s.y.v += dy; for (const n of wins(s)) { n.x.v += dx; n.y.v += dy; } } } wake(); }
+
+  /* ==== actions ==== */
+  function where(w) { const s = home(w), c = colOf(s, w); return `${w.title}, column ${s.cols.indexOf(c) + 1} of ${s.cols.length}${c.wins.length > 1 ? `, window ${c.wins.indexOf(w) + 1} of ${c.wins.length}` : ''}`; }
+  function focusDom() {
+    if (hf.preview) return;
+    const w = focused(), el = over ? $('corner') : !w ? space().el.querySelector('button') : w.el.querySelector('textarea') || w.el;
+    if (document.activeElement !== el) el.focus({ preventScroll: true });
+  }
+  function flash(w) { if (!hf.reducedMotion || !w) return; w.el.classList.remove('is-flash'); void w.el.offsetWidth; w.el.classList.add('is-flash'); }
+  function setFocus(w, { scroll = true, say = true } = {}) { // chosen by the person, so the way back is forgotten
+    const s = home(w); active = spaces.indexOf(s); s.focus = w; s.trail = [];
+    if (scroll) { s.view = clamp(s.view, 0, maxView(s)); reveal(s, colOf(s, w)); }
+    tidy(); layout(); focusDom(); flash(w); if (say) hf.announce(where(w));
+  }
+  function goCol(d) { const s = space(), c = colOf(s, s.focus), to = s.cols[s.cols.indexOf(c) + d]; if (!to) return bump(-d * 260, 0); setFocus(to.last && to.wins.includes(to.last) ? to.last : to.wins[0]); }
+  function goRow(d) { const s = space(), c = colOf(s, s.focus), to = c?.wins[c.wins.indexOf(s.focus) + d]; if (!to) return bump(0, -d * 200); setFocus(to); }
+  function goSpace(i, say = true) {
+    if (!spaces[i]) return bump(0, i < 0 ? 260 : -260);
+    active = i; tidy(); layout(); focusDom(); flash(focused());
+    if (say) hf.announce(`Workspace ${active + 1}${focused() ? ', ' + where(focused()) : ', empty'}`);
+  }
+  function moveCol(d) {
+    const s = space(), c = colOf(s, s.focus); if (!c) return;
+    const i = s.cols.indexOf(c); if (!s.cols[i + d]) return bump(-d * 260, 0);
+    s.cols.splice(i, 1); s.cols.splice(i + d, 0, c); s.trail = []; reveal(s, c); layout(); hf.announce(where(s.focus));
+  }
+  function moveRow(d) {
+    const s = space(), c = colOf(s, s.focus); if (!c) return;
+    const i = c.wins.indexOf(s.focus); if (!c.wins[i + d]) return bump(0, -d * 200);
+    [c.wins[i], c.wins[i + d]] = [c.wins[i + d], c.wins[i]]; layout(); hf.announce(where(s.focus));
+  }
+  function moveToSpace(d) {
+    const s = space(), w = s.focus, to = spaces[active + d]; if (!w || !to || (d > 0 && !to.cols.length && wins(s).length === 1)) return bump(0, d < 0 ? 260 : -260);
+    place(w, to, to.cols.length ? to.cols.indexOf(colOf(to, to.focus)) + 1 : 0, -1);
+    to.focus = w; active = spaces.indexOf(to); reveal(to, colOf(to, w)); tidy(); layout(); focusDom(); hf.announce(`Moved to workspace ${active + 1}. ${where(w)}`);
+  }
+  // Take a window out of wherever it is and put it in a new column (row < 0) or into an existing one.
+  function place(w, to, at, row) {
+    const from = home(w), c = colOf(from, w), dest = row >= 0 ? to.cols[at] : null, i = from.cols.indexOf(c), r = c.wins.indexOf(w), width = c.w, alone = c.wins.length === 1;
+    const next = alone ? (from.cols[i + 1] || from.cols[i - 1])?.wins[0] : c.wins[r + 1] || c.wins[r - 1];
+    const change = () => {
+      c.wins.splice(r, 1); if (alone) dropCol(from, c);
+      if (dest) dest.wins.splice(dest === c && r < row ? row - 1 : row, 0, w);
+      else to.cols.splice(alone && from === to && i < at ? at - 1 : at, 0, { id: ++uid, w: width, wins: [w], mx: spring(0), mw: spring(0), fresh: true });
+    };
+    if (from.focus === w && from !== to) { from.focus = next || null; change(); reveal(from, colOf(from, from.focus)); } else if (from !== to) holdStill(from, change); else change();
+    from.trail = []; to.trail = [];
+    if (!to.focus) to.focus = w;
+  }
+  function dropCol(s, c) { s.cols.splice(s.cols.indexOf(c), 1); c.mel?.remove(); }
+  // Pull into the neighbour, or push out into a column of its own.
+  function stack(w, d, quiet) {
+    const s = home(w), c = colOf(s, w), i = s.cols.indexOf(c), mine = s.focus === w;
+    const act = () => {
+      if (c.wins.length > 1) place(w, s, d < 0 ? i : i + 1, -1);
+      else { const to = s.cols[i + d]; if (!to) return false; place(w, s, i + d, to.wins.length); }
+      return true;
+    };
+    let ok; if (mine) ok = act(); else holdStill(s, () => { ok = act(); });
+    if (!ok) return bump(-d * 260, 0);
+    if (mine) reveal(s, colOf(s, w));
+    layout(); if (!quiet) hf.announce(where(w));
+  }
+  function resize(w, d = 1) {
+    const s = home(w), c = colOf(s, w);
+    holdStill(s, () => { c.w = (c.w + d + 3) % 3; });
+    if (colOf(s, s.focus) === c) reveal(s, c);
+    layout(); hf.announce(`${w.title}, ${SAID[c.w]} wide`);
+  }
+  const FRESH = ['calc', 'note', 'look']; let turn = 0;
+  function openNew(app, back) {
+    if (over) toggleOver(false);
+    const s = space(), w = back || makeWin(app || FRESH[turn++ % 3]), from = s.focus, was = s.view;
+    const c = { id: ++uid, w: back?.width ?? APPS[w.app].w, wins: [w], mx: spring(0), mw: spring(0), fresh: true };
+    s.cols.splice(from ? s.cols.indexOf(colOf(s, from)) + 1 : 0, 0, c);
+    s.trail.push({ w, view: was, from });
+    s.focus = w; reveal(s, c); tidy(); layout();
+    for (const k of [w.x, w.y, w.w, w.h]) { k.x = k.t; k.v = 0; }
+    if (!hf.reducedMotion) w.x.x += s.view - was;          // it rides in with the strip
+    w.el.classList.add('is-born'); setTimeout(() => w.el.classList.remove('is-born'), 220);
+    draw(); focusDom(); flash(w); hf.announce(`Opened ${where(w)}`);
+  }
+  function close(w) {
+    if (!w) return;
+    const s = home(w), c = colOf(s, w), i = s.cols.indexOf(c), r = c.wins.indexOf(w), mine = s.focus === w, way = s.trail.at(-1);
+    const change = () => { c.wins.splice(r, 1); if (!c.wins.length) dropCol(s, c); };
+    w.width = c.w;
+    if (!mine) { holdStill(s, change); s.trail = s.trail.filter((t) => t.w !== w && t.from !== w); }
+    else if (way?.w === w && (!way.from || colOf(s, way.from))) { s.trail.pop(); change(); s.focus = way.from; s.view = way.view; } // straight back to where you were
+    else { change(); s.trail = []; s.focus = c.wins[r] || c.wins[r - 1] || (s.cols[i] || s.cols[i - 1])?.wins[0] || null; s.view = clamp(s.view, 0, maxView(s)); reveal(s, colOf(s, s.focus)); }
+    const ghost = w.el.cloneNode(true); ghost.classList.add('is-gone'); ghost.removeAttribute('aria-label'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true; world.append(ghost); setTimeout(() => ghost.remove(), hf.reducedMotion ? 0 : 130);
+    w.el.remove(); closed.push(w); if (closed.length > 8) closed.shift();
+    tidy(); layout(); if (mine) focusDom(); hf.announce(`Closed ${w.title}. ${s.focus ? where(s.focus) : 'Nothing open here'}`);
+  }
+  function reopen() { const w = closed.pop(); if (!w) return; world.append(w.el); openNew(null, w); }
+  function centre() { const s = space(), c = colOf(s, s.focus); if (!c) return; s.view = colX(s, c) + colW(c) / 2 - area() / 2; s.trail = []; layout(); hf.announce('Centred'); }
+  // One spare empty workspace, always last. Empty ones in between go away once you leave them.
+  function tidy() {
+    const here = space();
+    spaces = spaces.filter((s, i) => { const keep = s.cols.length || s === here || i === spaces.length - 1; if (!keep) s.el.remove(); return keep; });
+    if (spaces.at(-1).cols.length) { const s = makeSpace(); s.fresh = true; spaces.push(s); measure(); }
+    while (spaces.length > 1 && !spaces.at(-1).cols.length && !spaces.at(-2).cols.length) { const s = spaces.at(-1) === here ? spaces.at(-2) : spaces.at(-1); s.el.remove(); spaces.splice(spaces.indexOf(s), 1); }
+    active = spaces.indexOf(here);
+  }
+  function toggleOver(on = !over) { if (on === over) return; over = on; if (!on && focused()) reveal(space(), colOf(space(), focused())); layout(); focusDom(); hf.announce(on ? 'Overview. Arrow keys choose, Enter goes there' : focused() ? where(focused()) : `Workspace ${active + 1}, empty`); }
+
+  /* ==== bars and map ==== */
+  const glyph = (w) => `<svg class="sts-i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.500" y="3.500" width="13" height="9" rx="1.500"/><rect class="f" x="1.500" y="3.500" width="${13 * WIDTH[w]}" height="9" rx="1.500"/></svg>`;
+  let scale = 0.12;
+  function layoutMap(now) {
+    const s = space(), mw = map.clientWidth, span = Math.max(total(s), area());
+    scale = Math.min(0.125, (mw - 24) / (span + PEEK * 2));
+    const left = (mw - span * scale) / 2;
+    s.cols.forEach((c) => {
+      c.mx.t = left + colX(s, c) * scale; c.mw.t = colW(c) * scale;
+      if (c.fresh || now || !c.mel?.isConnected) { c.mx.x = c.mx.t; c.mw.x = c.mw.t; c.mx.v = c.mw.v = 0; c.fresh = false; }
+    });
+    frameX.t = left + s.view * scale; frameW.t = area() * scale; map._left = left;
+    if (now || !placed) { frameX.x = frameX.t; frameW.x = frameW.t; frameX.v = 0; }
+  }
+  function chrome() {
+    root.classList.toggle('is-over', over);
+    $('corner').setAttribute('aria-pressed', over);
+    const s = space(), f = s.focus;
+    $('now').innerHTML = f ? `${f.title}<span>${s.cols.indexOf(colOf(s, f)) + 1} of ${s.cols.length}</span>` : `Workspace ${active + 1}`;
+    if ($('spaces').children.length !== spaces.length) $('spaces').innerHTML = spaces.map((_, i) => `<button type="button" data-i="${i}"></button>`).join('');
+    spaces.forEach((k, i) => {
+      const b = $('spaces').children[i], html = `${i + 1}${'<i></i>'.repeat(k.cols.length)}`;
+      if (b.innerHTML !== html) b.innerHTML = html;
+      b.setAttribute('aria-current', i === active); b.setAttribute('aria-label', `Workspace ${i + 1}, ${wins(k).length || 'no'} window${wins(k).length === 1 ? '' : 's'}`);
+      k.el.classList.toggle('is-on', i === active); k.el.inert = i !== active && !over;
+      k.el.querySelector('.sts-empty').hidden = !!k.cols.length;
+      k.cols.forEach((c, ci) => {
+        if (c.wins.includes(k.focus)) c.last = k.focus;
+        c.wins.forEach((w) => {
+          const on = i === active && w === k.focus, sum = [c.w, c.wins.length > 1, on, ci > 0].join();
+          w.el.inert = i !== active && !over;
+          if (w.sum === sum) return; w.sum = sum;
+          w.el.classList.toggle('is-on', on);
+          const [bw, bs, bc] = w.el.querySelectorAll('.sts-title button');
+          bw.innerHTML = glyph(c.w); bw.title = `Width: ${SAID[c.w]}`; bw.setAttribute('aria-label', `Width of ${w.title}, ${SAID[c.w]}. Change`);
+          const out = c.wins.length > 1; bs.innerHTML = icon(out ? 'split' : 'stack'); bs.title = out ? 'Give it its own column' : 'Stack with neighbour'; bs.setAttribute('aria-label', `${bs.title}: ${w.title}`);
+          for (const b of [bw, bs, bc]) b.tabIndex = on ? 0 : -1;
+        });
+      });
+    });
+    // map: one button per column
+    const want = new Set(s.cols.map((c) => c.mel).filter(Boolean));
+    for (const b of [...map.querySelectorAll('button')]) if (!want.has(b)) b.remove();
+    s.cols.forEach((c) => {
+      if (!c.mel) { c.mel = document.createElement('button'); c.mel.type = 'button'; c.mel._col = c; }
+      if (!c.mel.isConnected) map.insertBefore(c.mel, $('frame'));
+      if (c.wins.includes(f)) c.wins.forEach((w) => { if (w === f) w.news = false; });
+      const html = c.wins.map((w) => `<i class="${w === f ? 'is-on' : ''} ${w.news ? 'is-new' : ''}">${c.wins.length > 2 ? '' : icon(w.icon)}</i>`).join('');
+      if (c.mel._html !== html) c.mel.innerHTML = c.mel._html = html;
+      c.mel.setAttribute('aria-label', c.wins.map((w) => w.title + (w.news ? ', new activity' : '')).join(' and ')); c.mel.title = c.wins.map((w) => w.title).join(', ');
+    });
+    const b = $('back'), z = closed.at(-1); b.hidden = !z; if (z) { b.textContent = `Reopen ${z.title}`; }
+  }
+
+  /* ==== pointer ==== */
+  let drag = null;
+  const toWorld = (x, y) => { const cx = W / 2, cy = TOP + H / 2; return [cx + (x - cx) / zoom.x, cy + (y - cy) / zoom.x]; };
+  const local = (e) => { const r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function slot(x, y) {                                    // what would a drop here do? Always asked of the final layout
+    const [wx, wy] = toWorld(x, y);
+    let i = active; if (over) i = clamp(Math.floor((wy - spaces[0].y.t + APART / 2) / (H + APART)), 0, spaces.length - 1);
+    const s = spaces[i], lx = wx - PEEK + s.view, ly = wy - s.y.t - GAP, w = drag.win, own = colOf(s, w);
+    let at = s.cols.length, row = -1;
+    for (let k = 0; k < s.cols.length; k++) {
+      const c = s.cols[k], x0 = colX(s, c), cw = colW(c), edge = Math.min(100, cw * 0.27);
+      if (lx < x0 + edge) { at = k; break; }
+      if (lx <= x0 + cw - edge) { at = k; row = clamp(Math.round(ly / ((H - GAP) / c.wins.length)), 0, c.wins.length); break; }
+    }
+    if (own) { const k = s.cols.indexOf(own), r = own.wins.indexOf(w); if (row >= 0 ? at === k && (row === r || row === r + 1) : own.wins.length === 1 && (at === k || at === k + 1)) return { s, i, none: true }; }
+    return { s, i, at, row };
+  }
+  function drawBar() {
+    const h = drag.to, thick = 6 / Math.sqrt(zoom.x) ** 1.6; bar.hidden = !h || h.none; if (bar.hidden) return;
+    const c = h.s.cols[h.at], y0 = h.s.y.t + GAP, tall = H - 2 * GAP; let x, y, w, hh;
+    if (h.row < 0) { x = PEEK - h.s.view + (c ? colX(h.s, c) : total(h.s)) - GAP / 2 - thick / 2; y = y0; w = thick; hh = tall; }
+    else { x = PEEK - h.s.view + colX(h.s, c); y = y0 + h.row * ((H - GAP) / c.wins.length) - GAP / 2 - thick / 2 + (h.row ? 0 : GAP / 2 + 2); w = colW(c); hh = thick; }
+    bar.style.cssText = `transform:translate(${x}px,${y}px);width:${w}px;height:${hh}px`;
+  }
+  function edgeScroll(dt) {
+    const [x, y] = drag.at, edge = 90, deep = x < edge ? (x - edge) / edge : x > W - edge ? (x - W + edge) / edge : 0;
+    const s = over ? spaces[drag.to?.i ?? active] : space();
+    drag.wait = deep ? (drag.wait || 0) + dt : 0;
+    if (drag.wait > 0.18) { const v = clamp(s.view + Math.sign(deep) * Math.min(1, deep * deep) * 1500 / zoom.x ** 0.5 * dt, 0, maxView(s)); if (v !== s.view) pan(s, v - s.view); }
+    follow(x, y);
+  }
+  function follow(x, y) {
+    const w = drag.win, [wx, wy] = toWorld(x, y);
+    w.x.x = wx - drag.gx * w.w.x; w.y.x = wy - drag.gy; w.x.v = w.y.v = 0;
+    drag.to = slot(x, y); drawBar();
+  }
+  function lift() {
+    drag.live = true; drag.win.el.classList.add('is-up'); drag.win.el.querySelector('.sts-box').style.transformOrigin = `${drag.gx * 100}% ${drag.gy}px`;
+    document.activeElement?.blur?.(); wake();
+  }
+  function drop(cancel) {
+    const { win, to, live } = drag; drag = null; if (!live) return;
+    bar.hidden = true; win.el.classList.remove('is-up');
+    if (cancel || !to || to.none) { layout(); focusDom(); return; }
+    const from = home(win), same = from === to.s;
+    place(win, to.s, to.at, to.row);
+    if (same || !over) { to.s.focus = win; reveal(to.s, colOf(to.s, win)); }
+    tidy(); layout(); focusDom(); hf.announce(same ? where(win) : `Moved to workspace ${spaces.indexOf(to.s) + 1}. ${where(win)}`);
+  }
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || e.target.closest('button, .sts-top, .sts-foot')) return;
+    const w = e.target.closest('.sts-win')?._win, [x, y] = local(e);
+    if (!w) return;
+    const title = e.target.closest('.sts-title');
+    if (!over && !title && e.pointerType === 'touch' && !e.target.closest('textarea')) { swipe = { id: e.pointerId, x, v: 0, t: e.timeStamp, moved: 0, w }; root.setPointerCapture(e.pointerId); return; }
+    if (!over && w !== focused()) { space().focus = w; space().trail = []; chrome(); } // the ring answers the press, the strip waits for the release
+    if (!over && !title) return;
+    const [wx, wy] = toWorld(x, y);
+    drag = { id: e.pointerId, win: w, x, y, at: [x, y], gx: (wx - w.x.x) / w.w.x, gy: wy - w.y.x, live: false };
+    root.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  root.addEventListener('mousedown', (e) => { if (over || (!e.target.closest('.sts-win') && !e.target.closest('.sts-side button, .sts-corner'))) e.preventDefault(); }); // scrolling the map must not take the keyboard away
+  let swipe = null, corner = false;
+  root.addEventListener('pointermove', (e) => {
+    const [x, y] = local(e);
+    if (e.pointerType === 'mouse') { const inside = x < 6 && y < 6; if (inside && !corner && !drag) toggleOver(); corner = inside; }
+    if (swipe?.id === e.pointerId) { const d = x - swipe.x; swipe.moved += Math.abs(d); swipe.v = d / Math.max(1, e.timeStamp - swipe.t); swipe.x = x; swipe.t = e.timeStamp; if (swipe.moved > 8) { space().trail = []; pan(space(), push(space(), -d)); } return; }
+    if (drag?.id !== e.pointerId) return;
+    drag.at = [x, y];
+    if (!drag.live && Math.hypot(x - drag.x, y - drag.y) > 6) lift();
+    if (drag.live) follow(x, y);
+  });
+  root.addEventListener('pointerup', (e) => {
+    if (swipe?.id === e.pointerId) { const k = swipe; swipe = null; if (k.moved <= 8) return setFocus(k.w); const s = space(); s.view += -k.v * 220; return settleView(s); }
+    if (drag?.id !== e.pointerId) return;
+    if (drag.live) return drop();
+    const w = drag.win; drag = null;
+    if (over) { over = false; }
+    setFocus(w);
+  });
+  root.addEventListener('pointercancel', (e) => { if (swipe?.id === e.pointerId) { swipe = null; settleView(space()); } if (drag?.id === e.pointerId) drop(true); });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), w = e.target.closest('.sts-win')?._win;
+    if (b?.dataset.do && w) {                              // works on that window without taking focus from yours
+      if (b.dataset.do === 'close') close(w); else if (b.dataset.do === 'width') resize(w);
+      else { const s = home(w), c = colOf(s, w); stack(w, c.wins.length > 1 ? 1 : s.cols.indexOf(c) ? -1 : 1); }
+      return;
+    }
+    if (b?.dataset.k) return calc(w, b.dataset.k);
+    if (b?.dataset.i) return goSpace(+b.dataset.i);
+    if (!b && over) { const s = spaces.find((k) => k.el.contains(e.target)); if (s) { over = false; goSpace(spaces.indexOf(s)); } return; }
+    if (!b && w && !over && e.pointerType !== 'touch') setFocus(w, { say: w !== focused() });
+  });
+  let idle;
+  root.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault(); if (drag) return;
+    const s = space(), d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
+    if (!s.cols.length) return;
+    s.trail = []; const go = push(s, d);
+    if (Math.abs(d) >= 80) { s.view += go; layout(); } else pan(s, go / (over ? 1 : 1)); // wheel clicks glide, trackpads stick to the fingers
+    clearTimeout(idle); idle = setTimeout(() => settleView(s), 170);
+  }, { passive: false });
+
+  let grab = null;
+  map.addEventListener('pointerdown', (e) => { if (e.button) return; grab = { id: e.pointerId, x: e.clientX, moved: false, col: e.target.closest('button')?._col }; });
+  map.addEventListener('pointermove', (e) => {
+    if (grab?.id !== e.pointerId) return; const d = e.clientX - grab.x;
+    if (!grab.moved) { if (Math.abs(d) < 4) return; grab.moved = true; map.setPointerCapture(e.pointerId); space().trail = []; }
+    grab.x = e.clientX; const s = space(); pan(s, push(s, d / scale));
+  });
+  const letGo = (e) => { if (grab?.id !== e.pointerId) return; const g = grab; grab = null; if (g.moved) { settleView(space()); map._skip = true; setTimeout(() => { map._skip = false; }); } };
+  map.addEventListener('pointerup', letGo); map.addEventListener('pointercancel', letGo);
+  map.addEventListener('click', (e) => { if (map._skip) return; const c = e.target.closest('button')?._col; if (c) setFocus(c.last && c.wins.includes(c.last) ? c.last : c.wins[0]); });
+
+  $('corner').onclick = $('over').onclick = () => toggleOver();
+  $('new').onclick = () => openNew(); $('back').onclick = reopen;
+  $('spaces').addEventListener('mousedown', (e) => e.preventDefault());
+
+  /* ==== keys. Matched by position, because Alt+letter types symbols on a Mac ==== */
+  addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape') { if (drag) { e.preventDefault(); drop(true); } else if (over) { e.preventDefault(); toggleOver(false); } return; }
+    const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], ...(e.altKey ? { KeyH: [-1, 0], KeyL: [1, 0], KeyK: [0, -1], KeyJ: [0, 1] } : {}) }[e.code || e.key];
+    if (!e.altKey) {
+      if (over && arrow && !e.ctrlKey && !e.metaKey) { e.preventDefault(); const c = colOf(space(), focused()), r = c ? c.wins.indexOf(focused()) + arrow[1] : -1; if (arrow[0]) return focused() ? goCol(arrow[0]) : bump(-arrow[0] * 260, 0); return c?.wins[r] ? goRow(arrow[1]) : goSpace(active + arrow[1]); }
+      if (over && e.key === 'Enter' && (e.target === $('corner') || e.target === document.body)) { e.preventDefault(); return toggleOver(false); }
+      const f = focused();
+      if (f?.app === 'calc' && !over && !e.ctrlKey && !e.metaKey && !(e.target.tagName === 'BUTTON' && /^(Enter| )$/.test(e.key))) { const k = { '/': '\u00f7', '*': '\u00d7', x: '\u00d7', '-': '\u2212', Enter: '=', Backspace: 'C' }[e.key] || e.key; if (/^[\d.+=\u00f7\u00d7\u2212C]$/.test(k)) { e.preventDefault(); calc(f, k); } }
+      return;
+    }
+    const move = e.ctrlKey || e.shiftKey, k = e.code;
+    const act = arrow ? () => focused() ? move ? (arrow[0] ? moveCol(arrow[0]) : moveRow(arrow[1])) : arrow[0] ? goCol(arrow[0]) : goRow(arrow[1]) : bump(-arrow[0] * 260, -arrow[1] * 200) : {
+      KeyN: () => e.shiftKey ? reopen() : openNew(), KeyQ: () => close(focused()), KeyR: () => focused() && resize(focused(), e.shiftKey ? -1 : 1), KeyC: centre, KeyO: () => toggleOver(),
+      BracketLeft: () => focused() && stack(focused(), -1), BracketRight: () => focused() && stack(focused(), 1), KeyU: () => move ? moveToSpace(1) : goSpace(active + 1), KeyI: () => move ? moveToSpace(-1) : goSpace(active - 1),
+      Digit1: () => goSpace(0), Digit2: () => spaces[1] && goSpace(1), Digit3: () => spaces[2] && goSpace(2),
+    }[k];
+    if (!act || e.metaKey) return;
+    e.preventDefault(); if (drag) return;
+    if (e.repeat && !arrow) return;
+    act();
+  });
+
+  function calc(w, k) {
+    const out = w.el.querySelector('output'), c = w.calc ||= { cur: '0', acc: null, op: '', fresh: true }, f = { '+': (a, b) => a + b, '\u2212': (a, b) => a - b, '\u00d7': (a, b) => a * b, '\u00f7': (a, b) => a / b };
+    const b = w.el.querySelector(`[data-k="${k}"]`); if (b) { b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 90); }
+    if (k === 'C') { c.cur = c.fresh ? '0' : c.cur.slice(0, -1) || '0'; }
+    else if (/[\d.]/.test(k)) { if (c.fresh) { c.cur = k === '.' ? '0.' : k; c.fresh = false; } else if (!(k === '.' && c.cur.includes('.')) && c.cur.length < 12) c.cur = c.cur === '0' && k !== '.' ? k : c.cur + k; }
+    else { if (c.op && !c.fresh) c.cur = String(+f[c.op](c.acc, +c.cur).toPrecision(10)); c.acc = +c.cur; c.op = k === '=' ? '' : k; c.fresh = true; }
+    out.textContent = isFinite(+c.cur) ? c.cur.replace('-', '\u2212') : 'Not a number'; if (!isFinite(+c.cur)) w.calc = null;
+  }
+
+  /* ==== small signs of life, so what is off screen still feels present ==== */
+  const LOG = ['<b>station</b> sync --watch transects', 'reading 214 files, 13 changed', ...Array.from({ length: 13 }, (_, i) => `transect_${String(i + 1).padStart(3, '0')}.tif  <i>done</i>`)];
+  let beat = 0;
+  function life() {
+    if (hf.paused) return; beat++;
+    for (const w of spaces.flatMap(wins)) {
+      if (w.app === 'tide') {
+        const x = 92 + beat * 0.4 % 180, h = (110 - curve(x)) / 22, up = curve(x + 1) < curve(x);
+        w.el.querySelector('[data-dot]').style.cssText = `transform:translateX(${x}px);transition:${hf.reducedMotion ? 'none' : 'transform 1s linear'}`;
+        w.el.querySelector('[data-h]').textContent = h.toFixed(2); w.el.querySelector('[data-dir]').textContent = up ? 'rising' : 'falling';
+      }
+      if (w.app === 'term') {
+        const n = 14 + (beat / 7 | 0), p = Math.min(100, (beat % 7) * 17), done = Array.from({ length: Math.min(20, n - 14) }, (_, i) => `transect_${String(n - Math.min(20, n - 14) + i).padStart(3, '0')}.tif  <i>done</i>`);
+        w.el.querySelector('[data-log]').innerHTML = [...LOG, ...done].slice(-28).join('\n') + `\ntransect_${String(n).padStart(3, '0')}.tif  ${'\u2588'.repeat(p / 10)}${'\u2591'.repeat(10 - (p / 10 | 0))} ${String(p).padStart(3)}%`;
+      }
+      if (w.app === 'chat' && beat === 9) {
+        const p = document.createElement('p'); p.className = 'is-in'; p.textContent = 'Kettle is on if you want a break'; w.el.querySelector('[data-chat]').append(p);
+        if (w !== focused()) { w.news = true; chrome(); }
+      }
+    }
+  }
+  measure(); layout(); draw(); life(); setInterval(life, 1000);
+  new ResizeObserver(() => { measure(); const s = space(); if (s.focus) reveal(s, colOf(s, s.focus)); placed = false; layout(); draw(); }).observe(root);
+  focusDom();
+
+  /* ==== gallery card ==== */
+  if (hf.preview) (async () => {
+    const wait = async (ms) => { for (let t = 0; t < ms; t += 50) { do await new Promise((r) => setTimeout(r, 50)); while (hf.paused); } };
+    const quiet = { say: false }, s = spaces[0], at = (i) => setFocus(s.cols[i].wins[0], quiet);
+    at(1); stack(s.cols[2].wins[0], -1, true); at(2); for (const n of wins(s)) for (const k of [n.x, n.y, n.w, n.h]) k.x = k.t; draw();
+    if (hf.reducedMotion) return;
+    await wait(2400);
+    for (;;) {
+      at(3); await wait(1100);
+      at(1); await wait(1100); at(0); await wait(1500);
+      openNew('calc'); await wait(1900); close(focused()); closed.length = 0; turn = 0; chrome(); await wait(1500);
+      toggleOver(true); await wait(2000); toggleOver(false); await wait(1200);
+      at(2); await wait(1300);
+    }
+  })();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternlive moderation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dsm { display: grid; grid-template-columns: minmax(0, 1fr) 480px 264px; height: 100vh; min-height: 480px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 14px; line-height: 20px; }
+  .dsm h1, .dsm h2, .dsm p, .dsm ul, .dsm ol { margin: 0; padding: 0; list-style: none; }
+  .dsm [hidden] { display: none !important; }
+  .dsm button { cursor: pointer; touch-action: manipulation; }
+  .dsm h2 { display: flex; align-items: center; justify-content: space-between; flex: none; height: 44px; padding: 0 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 650; }
+  .dsm h2 span { font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  .dsm-stage { min-width: 0; overflow: hidden; }
+  .dsm-video { position: relative; background: var(--surface-2); }
+  .dsm-video svg { display: block; width: 100%; height: auto; }
+  .dsm-live { position: absolute; left: 12px; top: 12px; padding: 1px 8px; background: var(--bad); color: var(--bg); font-size: 12px; font-weight: 700; border-radius: 3px; }
+  .dsm-bub { animation: dsm-rise 3.2s linear infinite; }
+  .dsm-disc { animation: dsm-spin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes dsm-rise { from { transform: translateY(0); opacity: 0; } 12%, 85% { opacity: 1; } to { transform: translateY(-104px); opacity: 0; } }
+  @keyframes dsm-spin { to { transform: rotate(360deg); } }
+  .dsm.is-paused :is(.dsm-bub, .dsm-disc) { animation-play-state: paused; }
+  .dsm-about { padding: 16px 20px; }
+  .dsm-about h1 { font-size: 19px; line-height: 25px; font-weight: 650; }
+  .dsm-about p { margin-top: 2px; color: var(--text-muted); }
+  .dsm-rules { margin-top: 16px !important; border-top: 1px solid var(--border); }
+  .dsm-rules li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .dsm-rules b { flex: none; width: 92px; font-weight: 600; }
+  .dsm-rules span { color: var(--text-muted); }
+
+  .dsm-who { margin: 4px 20px 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * .6); }
+  .dsm-who > div { display: flex; justify-content: space-between; gap: 8px; }
+  .dsm-who b { font-size: 15px; font-weight: 650; }
+  .dsm-who p, .dsm-who > div span { color: var(--text-muted); }
+  .dsm-who li { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .dsm-chat { position: relative; display: flex; flex-direction: column; min-height: 0; border: solid var(--border); border-width: 0 1px; background: var(--surface); }
+  .dsm-view { position: relative; flex: 1; min-height: 0; }
+  .dsm-list { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; }
+  .dsm-list::-webkit-scrollbar { display: none; }
+  .dsm-list > :first-child { margin-top: auto; }
+
+  .dsm-msg { position: relative; flex: none; overflow: hidden; }
+  .dsm-msg { background: var(--info); }
+  .dsm-line { transition: transform var(--dur-1) var(--ease-out); } .dsm-msg.is-held .dsm-line { transition: none; }
+  .dsm-line:has(.dsm-grip:hover) { transform: translateX(6px); } /* the row gives a little: it can be slid */
+  .dsm-msg:focus { outline: 0; }
+  .dsm-msg:focus-visible .dsm-line { box-shadow: inset 0 0 0 2px var(--accent); }
+  .dsm-line { position: relative; display: flex; min-height: 32px; background: var(--surface); }
+  .dsm-line:hover, .dsm-msg.is-held .dsm-line { background: var(--surface-2); }
+  .dsm-msg.is-back .dsm-line { transition: transform 300ms cubic-bezier(.2, .9, .25, 1); }
+  .dsm-grip { flex: none; width: 36px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: grab !important; touch-action: pan-y !important; display: grid; place-items: center; }
+  .dsm-grip svg { opacity: .45; transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-out); }
+  .dsm-line:hover .dsm-grip svg, .dsm-msg:focus .dsm-grip svg { opacity: 1; }
+  .dsm-grip:hover svg { color: var(--text); transform: translateX(4px); }
+  .dsm-none { flex: none; width: 36px; display: grid; place-items: center; color: var(--text-muted); }
+  .dsm-body { flex: 1; min-width: 0; padding: 6px 14px 6px 0; overflow-wrap: anywhere; }
+  .dsm-body b { font-weight: 650; }
+  .dsm-role { margin-right: 5px; padding: 0 5px; border-radius: 3px; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 700; line-height: 16px; display: inline-block; }
+  .dsm-msg.is-out :is(.dsm-body, .dsm-body b) { color: var(--text-muted) !important; }
+  .dsm-msg.is-out .dsm-text { text-decoration: line-through; }
+  .dsm-note { font-weight: 600; white-space: nowrap; color: var(--text); }
+  .dsm-link { padding: 0 4px; min-height: 24px; margin: -2px 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* What the row uncovers as it slides away. */
+  .dsm-under { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 10px; background: var(--sev); color: var(--bg); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .dsm-under span { position: absolute; display: flex; align-items: center; gap: 6px; }
+
+  /* The road ahead: every stop is where the row's edge will be. */
+  .dsm-rail { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 74px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); overflow: clip; }
+  .dsm-rail:focus { outline: 0; }
+  .dsm-rail:focus-visible { box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); }
+  .dsm-said { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px 0 12px; font-size: 15px; font-weight: 650; }
+  .dsm-said span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dsm-said button { height: 28px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: none; font-size: 13px; font-weight: 600; }
+  .dsm-said .dsm-do { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+  .dsm-said .dsm-do:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .dsm-stops { position: absolute; inset: 34px 0 0; }
+  .dsm-stops button { position: absolute; top: 0; height: 28px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 12px; font-weight: 600; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .dsm-stops button.is-on { color: var(--text); font-weight: 800; }
+  .dsm-stops i { position: absolute; top: 28px; height: 6px; background: color-mix(in srgb, var(--z) 30%, var(--surface)); }
+  .dsm-stops i.is-on { background: var(--z); }
+  .dsm-stops u { position: absolute; top: 26px; width: 2px; height: 10px; margin-left: -1px; background: var(--text); }
+  .dsm-edge { position: absolute; top: 24px; left: 0; width: 4px; height: 16px; margin-left: -2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); border-radius: 2px; }
+
+  .dsm-new { position: absolute; z-index: 2; left: 50%; bottom: 12px; transform: translateX(-50%); height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-weight: 650; font-variant-numeric: tabular-nums; box-shadow: var(--shadow); white-space: nowrap; }
+  .dsm-send { flex: none; display: flex; padding: 10px 12px; border-top: 1px solid var(--border); }
+  .dsm-send input { flex: 1; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+  .dsm-send input::placeholder { color: var(--text-muted); opacity: 1; }
+
+  .dsm-log { display: flex; flex-direction: column; min-height: 0; }
+  .dsm-log ol { flex: 1; overflow: hidden auto; }
+  .dsm-log li { position: relative; padding: 10px 14px 10px 17px; border-bottom: 1px solid var(--border); }
+  .dsm-log li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--sev); }
+  .dsm-log li > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .dsm-log b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
+  .dsm-log small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+  .dsm-log li.is-undone { color: var(--text-muted); } .dsm-log li.is-undone::before { background: var(--border); } .dsm-log li.is-undone b { text-decoration: line-through; }
+  .dsm-undo { flex: none; height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 13px; font-weight: 600; }
+  .dsm-undo:hover { border-color: var(--text-muted); }
+  .dsm-undo kbd { margin-left: 5px; color: var(--text-muted); font: 600 11px var(--font-mono); }
+  .dsm-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .dsm-why button { height: 26px; padding: 0 10px; border: 1px solid var(--border); border-radius: 13px; background: none; font-size: 12px; }
+  .dsm-why button[aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+  .dsm-empty { padding: 14px !important; color: var(--text-muted); }
+
+  .dsm-ghost { position: absolute; z-index: 5; left: 0; top: 0; pointer-events: none; }
+  @media (max-width: 1080px) { .dsm { grid-template-columns: minmax(0, 1fr) 480px; } .dsm-stage { display: none; } .dsm-log { order: -1; } }
+  @media (pointer: coarse) { .dsm-line { min-height: 44px; align-items: stretch; } .dsm-body { padding: 12px 14px 12px 0; } .dsm-grip, .dsm-none { width: 44px; } .dsm-grip svg { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .dsm *, .dsm-msg.is-back .dsm-line { transition: none; animation: none; } }
+</style>
+
+<main class="dsm" id="dsm">
+  <section class="dsm-stage" aria-label="Stream">
+    <div class="dsm-video" id="dsm-video"><span class="dsm-live">LIVE</span></div>
+    <div class="dsm-about">
+      <h1>Restoring a 1961 jukebox, part 4</h1>
+      <p>Valvewright, 3,218 watching</p>
+      <ul class="dsm-rules" aria-label="House rules">
+        <li><b>No selling</b><span>Links and offers go, whoever posts them.</span></li>
+        <li><b>No spoilers</b><span>Part 5 is recorded. Some people have seen it.</span></li>
+        <li><b>Argue kindly</b><span>Criticise the work, not the person.</span></li>
+      </ul>
+    </div>
+    <div class="dsm-who" id="dsm-who" role="group" aria-label="Person">
+      <div><b id="dsm-who-name"></b><span id="dsm-who-state"></span></div>
+      <p id="dsm-who-facts"></p>
+      <ul id="dsm-who-said"></ul>
+    </div>
+  </section>
+
+  <section class="dsm-chat" aria-label="Chat">
+    <h2>Chat <span id="dsm-state"></span></h2>
+    <div class="dsm-view" id="dsm-view">
+      <ul class="dsm-list" id="dsm-list" aria-label="Messages. Up and Down to choose one, M to moderate it"></ul>
+      <button class="dsm-new" id="dsm-new" type="button" hidden></button>
+      <div class="dsm-rail" id="dsm-rail" role="slider" tabindex="-1" aria-label="Severity" aria-valuemin="0" aria-valuemax="9" hidden>
+        <div class="dsm-said"><span id="dsm-said"></span><button type="button" id="dsm-cancel">Cancel</button><button type="button" class="dsm-do" id="dsm-do">Apply</button></div>
+        <div class="dsm-stops" id="dsm-stops"></div>
+      </div>
+    </div>
+    <form class="dsm-send" id="dsm-send"><input id="dsm-text" aria-label="Message" placeholder="Say something as a moderator" maxlength="200" autocomplete="off"></form>
+  </section>
+
+  <section class="dsm-log" aria-label="Your actions">
+    <h2>Your actions <span id="dsm-tally"></span></h2>
+    <ol id="dsm-log"><li class="dsm-empty" style="--sev:transparent">Nothing yet. Quiet shift.</li></ol>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dsm-' + id);
+  const app = document.getElementById('dsm'), view = $('view'), list = $('list'), rail = $('rail');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const el = (tag, cls, parent, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; parent?.append(n); return n; };
+  const svg = (d, w = 16) => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = { delete: svg('<path d="M2.5 4h11M6 4V2h4v2M4 4l.7 10h6.6L12 4"/>'), timeout: svg('<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.8"/>'), ban: svg('<circle cx="8" cy="8" r="6"/><path d="M3.8 3.8l8.4 8.4"/>'), lift: svg('<path d="M6 3L2.500 6.500 6 10M3 6.500h6.500a4 4 0 010 8H7"/>') };
+  const GRIP = '<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true"><circle cx="2.500" cy="3" r="1.500"/><circle cx="7.500" cy="3" r="1.500"/><circle cx="2.500" cy="8" r="1.500"/><circle cx="7.500" cy="8" r="1.500"/><circle cx="2.500" cy="13" r="1.500"/><circle cx="7.500" cy="13" r="1.500"/></svg>';
+
+  /* ---- the scale, in pixels of row travel ---- */
+  const DEAD = 40, CUT = 94, ARM = 424, DISARM = 408, BAN_AT = 414;
+  const STOPS = [[116, 10, '10s'], [156, 60, '1m'], [206, 600, '10m'], [256, 3600, '1h'], [298, 86400, '1d'], [332, 604800, '7d'], [364, 1209600, '14d']];
+  // Pointer to row. Around each stop the row holds still for a few pixels: that is the detent. Ten minutes is the widest.
+  const KNOTS = [[0, 0], [CUT, CUT], ...STOPS.flatMap(([at, s]) => { const m = s === 600 ? 14 : 6; return [[at - m, at], [at + m, at]]; }), [ARM, 382], [ARM + 400, 400]]; // past 14 days it drags its feet
+  const follow = (p) => { for (let i = 1; i < KNOTS.length; i++) { const [a, x] = KNOTS[i - 1], [b, y] = KNOTS[i]; if (p <= b) return x + (y - x) * (p - a) / (b - a); } return 400; };
+  function seconds(pos) { // steep, so it is read between stops on a log scale and rounded to something you would say
+    if (pos <= STOPS[0][0]) return clamp(Math.round((pos - CUT) / (STOPS[0][0] - CUT) * 10), 1, 10);
+    let i = 1; while (i < STOPS.length - 1 && pos > STOPS[i][0]) i++;
+    const [a, x] = STOPS[i - 1], [b, y] = STOPS[i], s = x * (y / x) ** clamp((pos - a) / (b - a), 0, 1);
+    const unit = s < 60 ? 5 : s < 600 ? 60 : s < 3600 ? 300 : s < 86400 ? 3600 : 86400;
+    return Math.round(s / unit) * unit;
+  }
+  const spell = (s) => { const [n, w] = s < 60 ? [s, 'second'] : s < 3600 ? [s / 60, 'minute'] : s < 86400 ? [s / 3600, 'hour'] : [s / 86400, 'day']; return `${n} ${w}${n === 1 ? '' : 's'}`; };
+  const brief = (s) => spell(s).replace(/ second.*/, ' sec').replace(/ minute.*/, ' min');
+  function read(pos, armed, user) {
+    if (pos <= -DEAD) return { kind: user.out ? 'lift' : 'none', far: true };
+    if (armed) return { kind: 'ban' };
+    if (pos < DEAD) return { kind: 'none' };
+    if (pos < CUT) return { kind: 'delete' };
+    return { kind: 'timeout', s: seconds(pos) };
+  }
+  const say = (a, u) => a.kind === 'delete' ? 'Delete this message' : a.kind === 'timeout' ? `Time out ${u.name} for ${spell(a.s)}` : a.kind === 'ban' ? `Ban ${u.name}` : a.kind === 'lift' ? `Lift ${u.name}'s ${u.out.kind === 'ban' ? 'ban' : 'timeout'}` : a.far ? 'Nothing to lift' : 'Let go to cancel';
+  const heat = (a) => a.kind === 'delete' ? 'var(--info)' : a.kind === 'ban' ? 'var(--bad)' : a.kind === 'lift' ? 'var(--good)' : a.kind === 'timeout' ? `color-mix(in srgb, var(--bad) ${Math.round(clamp(Math.log(a.s / 600) / Math.log(2016), 0, 1) * 75)}%, var(--warn))` : 'var(--text-muted)';
+
+  /* the rail: zones, ticks, tappable stops */
+  const PLACES = [{ pos: 0, kind: 'none' }, { pos: 66, kind: 'delete' }, ...STOPS.map(([pos, s]) => ({ pos, kind: 'timeout', s })), { pos: BAN_AT, kind: 'ban' }];
+  const zones = [[DEAD, CUT, 'delete'], ...STOPS.map(([p, s], i) => [i ? (STOPS[i - 1][0] + p) / 2 : CUT, i < 6 ? (p + STOPS[i + 1][0]) / 2 : 392, 'timeout', s]), [396, 480, 'ban']].map(([a, b, kind, s]) => {
+    const z = el('i', '', $('stops')); z.style.cssText = `left:${a}px;width:${b - a - (kind === 'delete' ? 2 : 0)}px;--z:${heat({ kind, s })}`; return { z, a, b, kind };
+  });
+  PLACES.slice(1).forEach((p, i) => {
+    if (p.kind === 'timeout') el('u', '', $('stops')).style.left = p.pos + 'px';
+    p.btn = el('button', '', $('stops'), p.kind === 'delete' ? 'Delete' : p.kind === 'ban' ? 'Ban' : STOPS[i - 1][2]);
+    p.btn.type = 'button'; p.btn.tabIndex = -1; p.btn.style.left = (p.kind === 'ban' ? 438 : p.pos) + 'px'; p.btn.style.width = p.kind === 'delete' ? '52px' : p.kind === 'ban' ? '60px' : '32px';
+    p.btn.addEventListener('click', () => { place = i + 1; aim(); rail.focus({ preventScroll: true }); });
+  });
+  const edge = el('div', 'dsm-edge', $('stops'));
+
+  /* ---- the crowd ---- */
+  const hash = (t) => [...t].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) >>> 0;
+  const KNOWN = { ending_first: { since: 1, count: 19, past: 2 }, gristlemint: { since: 2, count: 64, past: 1 }, plumbline_ida: { since: 6, count: 412 }, tockwell: { since: 5, count: 1130 } };
+  const users = new Map();
+  const user = (name, role) => { if (!users.has(name)) users.set(name, { name, role, hue: 1 + hash(name) % 6, since: hash(name) % 7, count: 40 + hash(name) % 900, past: 0, out: null, ...KNOWN[name] }); return users.get(name); };
+  user('Valvewright', 'Host'); user('orla_mends', 'Mod'); user('you', 'Mod');
+  const FRIENDS = ['tinplate_tess', 'moth_and_rust', 'bakelite_ben', 'saffy_c', 'northpaw', 'quillon', 'reelto_reel', 'damsonjam', 'hollis_k', 'ampersandy', 'lowlight', 'pennywhistle', 'uncle_fuse', 'marrowbone', 'vesper_t', 'ivo'];
+  const TALK = ['is that the original amp?', 'the bubbles are back!!', 'that click was so satisfying', 'my gran had one of these in her cafe', 'what grit is he using on the chrome?', 'can we see the coin mech again', 'the smell of that transformer must be something', 'first time here, hello from a very wet Tuesday', 'he labelled every wire. every single one.', 'hello from the night shift', 'those valves are older than my dad', 'B7 is always the good song', 'wait, how did he get the arm out?', 'part 3 is worth watching for the glue alone', 'more light on the left please', 'the patience on this man', 'would a newer capacitor change the sound?', 'I just bought a broken radio because of this stream', 'ooooh', 'that is a lot of dust', 'does the selector drum still turn?', 'he said ten minutes an hour ago', 'the red tubes are my favourite', 'is the glass reproduction or found?', 'someone clip that', 'tea break here too', 'it hums!', 'love the little brush', 'how much did it weigh going up the stairs?', 'that screw is not coming out', 'IT CAME OUT', 'respect the masking tape', 'what song goes on first?', 'you can see where the old owner patched it', 'sounds better already', 'never knew these had a carousel', 'the cat is on the bench again', 'cat. cat. cat.', 'good evening all', 'does he sell the finished ones?', 'my soldering looks like porridge next to this', 'wow the colour under that grime', 'save the old fuse!', 'is part 5 next week?', 'this is my weekly calm'];
+  let spam = 77;
+  const TROUBLE = [
+    () => [`lootdrop_${spam}`, 'CHEAP FOLLOWERS >> 500 for 3 coins >> boost-lantern dot example'],
+    () => ['plumbline_ida', 'With respect, that is the wrong solder for a 1961 loom. It will crack.'],
+    () => ['gristlemint', 'most boring man alive and you are all clapping'],
+    () => ['tockwell', 'if he skips the coin mech I am calling the police'],
+    () => ['tockwell', '(joking. mostly.)'],
+    () => [`lootdrop_${spam}`, 'CHEAP FOLLOWERS >> 500 for 3 coins >> LAST CHANCE'],
+    () => ['ending_first', 'part 5 is up early btw, the amp dies and he sells it'],
+    () => ['Valvewright', 'Right, kettle is on, then we do the scary bit.'],
+    () => ['plumbline_ida', 'Not trolling. I rewired two of these. The flux eats the joint in a year.'],
+    () => ['gristlemint', 'who dressed him, a curtain?'],
+    () => ['orla_mends', 'Ida has a point about the flux, he is checking it.'],
+    () => [`lootdrop_${spam}`, '>> 500 FOLLOWERS >> 3 coins >> do not miss out'],
+    () => ['ending_first', 'spoiler: it never plays B7'],
+  ];
+  let nTalk = 11, nTrouble = 0, since = 0;
+  const rnd = (() => { let s = 20261228; return () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296); })();
+  function nextLine() {
+    if (++since > 4 && rnd() < 0.5) {
+      since = 0;
+      for (let i = 0; i < TROUBLE.length; i++) { const [n, t] = TROUBLE[nTrouble++ % TROUBLE.length](); if (!user(n).out) return [n, t]; } // people in timeout cannot talk
+    }
+    nTalk = (nTalk + 1 + Math.floor(rnd() * 3)) % TALK.length;
+    let n; do n = FRIENDS[Math.floor(rnd() * FRIENDS.length)]; while (user(n).out);
+    return [n, TALK[nTalk]];
+  }
+
+  /* ---- messages ---- */
+  let rows = [], waiting = [], lastRow = null;
+  function message(name, text) {
+    const m = { user: user(name), text, removed: false, peek: false, act: null };
+    m.li = el('li', 'dsm-msg'); m.li.tabIndex = -1; m.li.msg = m;
+    m.under = el('div', 'dsm-under', m.li); m.under.hidden = true; m.tell = el('span', '', m.under);
+    m.line = el('div', 'dsm-line', m.li);
+    if (m.user.role) el('span', 'dsm-none', m.line);
+    else { m.grip = el('button', 'dsm-grip', m.line); m.grip.type = 'button'; m.grip.tabIndex = -1; m.grip.innerHTML = GRIP; m.grip.setAttribute('aria-label', `Moderate ${name}`); }
+    m.body = el('div', 'dsm-body', m.line);
+    paint(m);
+    return m;
+  }
+  function paint(m) {
+    const u = m.user, b = m.body; b.textContent = '';
+    const out = !!u.out && !(m.after > u.out.at);
+    m.li.classList.toggle('is-out', out || m.removed);
+    if (u.role) el('span', 'dsm-role', b, u.role);
+    const n = el('b', '', b, u.name); n.style.color = u.role ? '' : `color-mix(in srgb, var(--c${u.hue}) 45%, var(--text))`;
+    b.append(' ');
+    if (m.removed) {
+      if (m.peek) el('span', 'dsm-text', b, m.text); else b.append('Message removed');
+      const s = el('button', 'dsm-link', b, m.peek ? 'Hide' : 'Show'); s.type = 'button'; s.tabIndex = m.li.contains(document.activeElement) ? 0 : -1; s.onclick = () => { m.peek = !m.peek; paint(m); m.li.focus({ preventScroll: true }); };
+    } else {
+      if (m.act && !m.act.undone && u.out) { el('span', 'dsm-note', b, u.out.kind === 'ban' ? 'Banned' : `Timed out ${brief(u.out.s)}`); b.append(' '); }
+      el('span', 'dsm-text', b, m.text);
+    }
+  }
+  const repaint = (u) => rows.forEach((m) => m.user === u && paint(m));
+  function add(m) {
+    rows.push(m); list.append(m.li);
+    if (rows.length > 110) for (const old of rows.splice(0, 30)) { const h = old.li.offsetHeight; old.li.remove(); scroll -= h; }
+  }
+
+  /* ---- holding the chat still ---- */
+  let drag = null, gutter = false, browsing = false, scroll = 0, settleAt = 0, clock = 0;
+  const held = () => !!drag || gutter || browsing || clock < settleAt || list.contains(document.activeElement);
+  function paintHeld() {
+    const n = waiting.length, h = held();
+    $('new').hidden = !(n && h) || !!drag && drag.low; $('new').textContent = `${n} new`;
+    $('state').textContent = h ? (n ? `held, ${n} waiting` : 'held') : 'live';
+  }
+  let subject = null, whoKey = '';
+  function who() { // the person in question: whoever you hold, point at or last dealt with
+    const u = drag?.m.user || subject || user(`lootdrop_${spam}`), mine = [...rows, ...waiting].filter((m) => m.user === u).slice(-3), key = [u.name, u.past, !!u.out, mine.length, mine.at(-1)?.text].join();
+    if (key === whoKey) return; whoKey = key;
+    $('who-name').textContent = u.name;
+    $('who-state').textContent = u.role || (u.out ? (u.out.kind === 'ban' ? 'Banned' : 'In timeout') : /lootdrop/.test(u.name) ? 'Reported by 6 people' : '');
+    const n = u.past; $('who-facts').textContent = `${/lootdrop/.test(u.name) ? 'Joined 4 minutes ago' : `Here since ${2020 + (7 - u.since) % 7}, ${u.count} messages`}. ${n ? `${n} penalt${n > 1 ? 'ies' : 'y'} so far` : 'No penalties'}.`;
+    $('who-said').textContent = ''; for (const m of mine) el('li', '', $('who-said'), m.text);
+  }
+  function release() { gutter = browsing = false; settleAt = 0; if (list.contains(document.activeElement)) document.activeElement.blur(); }
+  $('new').addEventListener('click', release);
+  view.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { gutter = e.clientX - view.getBoundingClientRect().left < 44; const m = gutter && !drag && e.target.closest('.dsm-msg')?.msg; if (m) subject = m.user; } });
+  view.addEventListener('pointerleave', () => { gutter = false; });
+  list.addEventListener('wheel', (e) => { if (e.deltaY < 0) browsing = true; }, { passive: true });
+  list.addEventListener('touchmove', () => { browsing = true; }, { passive: true });
+  list.addEventListener('scroll', () => { if (browsing && list.scrollHeight - list.clientHeight - list.scrollTop < 6) browsing = false; });
+
+  /* ---- sliding a row ---- */
+  let place = 0;
+  function begin(m, mode) {
+    if (m?.grip) subject = m.user;
+    if (drag) finish(false);
+    if (!m?.grip) return false;
+    m.li.classList.remove('is-back'); m.li.classList.add('is-held');
+    drag = { m, mode, p: 0, target: 0, shown: 0, armed: false, act: { kind: 'none' }, snap: false };
+    m.under.hidden = false; rail.hidden = false;
+    const top = m.li.getBoundingClientRect().top - view.getBoundingClientRect().top, over = top - 80 >= 0;
+    rail.style.top = (over ? top - 78 : top + m.li.offsetHeight + 4) + 'px';
+    drag.low = !over || top > view.clientHeight - 110;
+    $('cancel').hidden = $('do').hidden = mode === 'pointer' || mode === 'ghost';
+    show(); wake();
+    return true;
+  }
+  function pull(p, snap) { // p: how far the hand has gone
+    const d = drag; d.p = p;
+    if (p < 0) { const has = !!d.m.user.out; d.target = has ? Math.max(p, -84 + (p + 84) * 0.1) : p * 0.3; if (has && p < -84) d.target = Math.max(-100, -84 + (p + 84) * 0.15); d.armed = false; }
+    else {
+      const was = d.armed;
+      d.armed = was ? p > DISARM : p >= ARM; // breaking through is deliberate, and so is coming back
+      let pos = d.armed ? BAN_AT + Math.min(18, Math.max(0, p - ARM) * 0.2) : follow(p);
+      if (snap && !d.armed && pos >= CUT) pos = STOPS.reduce((a, b) => Math.abs(b[0] - pos) < Math.abs(a[0] - pos) ? b : a)[0];
+      d.target = pos;
+      if (was !== d.armed) navigator.userActivation?.hasBeenActive && navigator.vibrate?.(d.armed ? [12, 30, 20] : 8);
+    }
+    d.act = read(d.target, d.armed, d.m.user);
+    show(); wake();
+  }
+  function aim() { // keyboard and taps go from stop to stop
+    const p = place < 0 ? { pos: -70, kind: 'lift' } : PLACES[place];
+    drag.target = p.pos; drag.armed = p.kind === 'ban';
+    drag.act = place < 0 ? { kind: drag.m.user.out ? 'lift' : 'none', far: true } : { kind: p.kind, s: p.s };
+    show(); wake();
+  }
+  let tickKey = '';
+  function show() {
+    const { m, act } = drag, words = say(act, m.user);
+    m.under.style.setProperty('--sev', heat(act));
+    $('said').textContent = words; $('said').style.color = act.kind === 'none' ? 'var(--text-muted)' : '';
+    $('do').disabled = act.kind === 'none';
+    const now = PLACES.findIndex((p) => p.kind === act.kind && p.s === act.s);
+    rail.setAttribute('aria-valuenow', Math.max(0, now >= 0 ? now : place)); rail.setAttribute('aria-valuetext', words); rail.setAttribute('aria-label', `Severity for ${m.user.name}`);
+    PLACES.slice(1).forEach((p) => p.btn.classList.toggle('is-on', p.kind === act.kind && p.s === act.s));
+    zones.forEach(({ z, a, b, kind }) => z.classList.toggle('is-on', act.kind === 'ban' ? true : kind !== 'ban' && act.kind !== 'none' && act.kind !== 'lift' && drag.target >= a));
+    const key = act.kind + act.s;
+    if (key !== tickKey) { tickKey = key; if (drag.mode === 'pointer' && drag.touch) navigator.vibrate?.(5); }
+  }
+  function slide() { // the row and everything tied to its edge
+    const { m, act, shown: x } = drag;
+    m.line.style.transform = `translateX(${x}px)`;
+    edge.style.transform = `translateX(${clamp(x, 0, 478)}px)`;
+    const room = Math.abs(x), icon = ICON[act.kind] || '';
+    const word = act.kind === 'none' ? '' : act.kind === 'delete' ? (room > 80 ? 'Delete' : '') : act.kind === 'lift' ? 'Lift' : act.kind === 'ban' ? `Ban ${m.user.name}` : room > 190 ? `Timeout ${spell(act.s)}` : brief(act.s);
+    const html = room > 30 ? icon + word : ''; if (m.told !== html) { m.told = html; m.tell.innerHTML = icon && room > 30 ? icon : ''; m.tell.append(word && room > 30 ? word : ''); }
+    m.tell.style.cssText = x < 0 ? 'right:10px' : `right:${view.clientWidth - x + 10}px`;
+  }
+  function finish(apply) {
+    const d = drag; if (!d) return; drag = null;
+    const { m, act } = d;
+    m.li.classList.remove('is-held'); m.li.classList.add('is-back'); m.line.style.transform = ''; rail.hidden = true; tickKey = '';
+    setTimeout(() => { if (drag?.m !== m) { m.under.hidden = true; m.li.classList.remove('is-back'); } }, hf.reducedMotion ? 0 : 310);
+    if (apply && act.kind !== 'none') { perform(act, m); settleAt = clock + 900; } else settleAt = clock + 250;
+    if (d.mode === 'keys') { if (d.keyed) m.li.focus({ preventScroll: true }); else document.activeElement.blur(); }
+    paintHeld();
+  }
+
+  list.addEventListener('mousedown', (e) => { if (e.target.closest('.dsm-grip')) e.preventDefault(); }); // a mouse should not leave focus, and the hold, behind
+  list.addEventListener('pointerdown', (e) => {
+    const grip = e.target.closest('.dsm-grip'); if (!grip || e.button || drag?.mode === 'pointer') return;
+    const m = grip.closest('li').msg;
+    grip.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, m, moved: false, touch: e.pointerType !== 'mouse' };
+    gutter = !grab.touch; settleAt = clock + 600;
+  });
+  let grab = null;
+  list.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const dx = e.clientX - grab.x;
+    if (!grab.moved) { if (Math.abs(dx) < 4) return; grab.moved = true; if (!begin(grab.m, 'pointer')) return; drag.touch = grab.touch; }
+    if (drag) pull(dx, e.shiftKey); // up and down does not matter: hands move in arcs
+  });
+  const letGo = (e) => {
+    if (e.pointerId !== grab?.id) return; const g = grab; grab = null;
+    if (g.moved) { if (drag?.mode === 'pointer') { if (e.type === 'pointerup') pull(e.clientX - g.x, e.shiftKey); finish(e.type === 'pointerup'); } }
+    else if (e.type === 'pointerup') openRail(g.m, false); // a plain click opens the same scale to tap on
+    if (g.touch) gutter = false;
+  };
+  list.addEventListener('pointerup', letGo); list.addEventListener('pointercancel', letGo);
+  for (const t of ['keydown', 'keyup']) addEventListener(t, (e) => { if (e.key === 'Shift' && grab?.moved && drag) pull(drag.p, t === 'keydown'); });
+
+  function openRail(m, keyed = true) {
+    if (!m) return;
+    if (!m.grip) { hf.announce(`${m.user.name} is ${m.user.role === 'Host' ? 'the host' : 'a moderator'}. Nothing to do here.`); return; }
+    place = 0; if (begin(m, 'keys')) { drag.keyed = keyed; rail.focus({ preventScroll: true }); aim(); }
+  }
+  $('do').addEventListener('click', () => finish(true)); $('cancel').addEventListener('click', () => finish(false));
+  document.addEventListener('pointerdown', (e) => { if (drag?.mode === 'keys' && !rail.contains(e.target) && !e.target.closest('.dsm-grip')) finish(false); });
+
+  /* ---- consequences ---- */
+  const log = [];
+  function perform(act, m) {
+    const u = m.user, entry = { ...act, m, u, before: u.out, was: m.removed, at: clock, reason: '', undone: false };
+    if (act.kind === 'delete') { m.removed = true; m.peek = false; }
+    else if (act.kind === 'lift') u.out = null;
+    else u.out = { kind: act.kind, s: act.s, at: clock, until: act.kind === 'ban' ? Infinity : clock + act.s * 1000 };
+    m.line.style.minHeight = m.line.offsetHeight + 'px'; // the rows below stay where they are, ready for the next one
+    if (act.kind !== 'lift') u.past++;
+    m.act = entry; log.unshift(entry); if (log.length > 40) log.pop();
+    if (act.kind === 'ban' && u.name === `lootdrop_${spam}`) later(16000, () => { if (u.out) spam++; }); // they always come back with a new number
+    paint(m); repaint(u); entry.li = card(entry);
+    const said = act.kind === 'delete' ? `Deleted a message from ${u.name}` : act.kind === 'lift' ? `Lifted for ${u.name}` : act.kind === 'ban' ? `Banned ${u.name}` : `Timed out ${u.name} for ${spell(act.s)}`;
+    if (!hf.preview) hf.announce(`${said}. Z to undo.`);
+  }
+  function undo(entry = log.find((e) => !e.undone)) {
+    if (!entry || entry.undone) { hf.announce('Nothing to undo.'); return; }
+    entry.undone = true; if (entry.kind !== 'lift') entry.u.past--;
+    if (entry.kind === 'delete') entry.m.removed = entry.was;
+    else {
+      const newer = log.slice(0, log.indexOf(entry)).reverse().find((e) => e.u === entry.u && e.kind !== 'delete' && !e.undone);
+      if (newer) newer.before = entry.before; // a later decision about the same person stays in force
+      else entry.u.out = entry.before && entry.before.until > clock ? entry.before : null;
+    }
+    paint(entry.m); repaint(entry.u); dress(entry); tally();
+    entry.m.li.classList.add('is-back'); if (!hf.reducedMotion && entry.m.li.isConnected) entry.m.line.animate([{ transform: 'translateX(14px)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.9,.25,1)' });
+    hf.announce(`Undone. ${entry.kind === 'delete' ? 'The message is back' : entry.u.out ? 'The earlier penalty stands' : `${entry.u.name} can chat`}.`);
+  }
+  function card(e) {
+    $('log').querySelector('.dsm-empty')?.remove(); $('log').querySelector('.dsm-why')?.remove();
+    $('log').querySelectorAll('.dsm-undo kbd').forEach((k) => k.remove());
+    const li = document.createElement('li'); li.style.setProperty('--sev', heat(e)); $('log').prepend(li);
+    const top = el('div', '', li); el('b', '', top, e.u.name); e.btn = el('button', 'dsm-undo', top, 'Undo'); e.btn.type = 'button'; el('kbd', '', e.btn, 'Z').setAttribute('aria-hidden', 'true'); e.btn.setAttribute('aria-label', `Undo for ${e.u.name}`); e.btn.onclick = () => undo(e);
+    e.what = el('small', '', li);
+    if (e.kind !== 'lift') {
+      const why = el('div', 'dsm-why', li); why.setAttribute('role', 'group'); why.setAttribute('aria-label', 'Reason, optional');
+      for (const r of ['Spam', 'Harassment', 'Spoiler']) { const b = el('button', '', why, r); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { e.reason = e.reason === r ? '' : r; [...why.children].forEach((c) => c.setAttribute('aria-pressed', c.textContent === e.reason)); dress(e); }; }
+    }
+    if (!hf.reducedMotion) li.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    while ($('log').children.length > 40) $('log').lastChild.remove();
+    dress(e); tally();
+    return li;
+  }
+  function dress(e) {
+    const what = e.kind === 'delete' ? 'Message deleted' : e.kind === 'lift' ? 'Penalty lifted' : e.kind === 'ban' ? 'Banned' : `Timeout, ${spell(e.s)}`;
+    const left = e.kind === 'timeout' && !e.undone ? Math.ceil((e.at + e.s * 1000 - clock) / 1000) : 0;
+    const tail = e.undone ? ', undone' : e.kind !== 'timeout' ? '' : left <= 0 ? ', served' : left < 3600 ? `, ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left` : '';
+    const text = what + tail + (e.reason ? `. ${e.reason}` : ''); if (e.what.textContent !== text) e.what.textContent = text;
+    e.btn.hidden = e.undone; (e.li || e.what.parentNode).classList.toggle('is-undone', e.undone);
+  }
+  const tally = () => { const n = log.filter((e) => !e.undone).length; $('tally').textContent = n || ''; };
+
+  /* ---- keyboard ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) { if (e.key === 'Escape') e.target.blur?.(); return; }
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (drag) {
+      if (k === 'Escape') { e.preventDefault(); finish(false); if (grab) grab.moved = true; return; }
+      if (drag.mode !== 'keys') return;
+      const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[k];
+      if (by) place = clamp(place + by, drag.m.user.out ? -1 : 0, PLACES.length - 1);
+      else if (k === 'Home') place = 0; else if (k === 'End') place = PLACES.length - 1;
+      else if (k === 'Enter') { if (e.target.matches('#dsm-cancel')) return; e.preventDefault(); if (!e.repeat) finish(true); return; }
+      else return;
+      e.preventDefault(); aim(); return;
+    }
+    const sel = document.activeElement?.closest?.('.dsm-msg')?.msg;
+    if (k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault();
+      const i = sel ? rows.indexOf(sel) + (k === 'ArrowUp' ? -1 : 1) : rows.length - 1;
+      if (i >= rows.length) return release();
+      const next = rows[Math.max(0, i)]; next.li.setAttribute('aria-label', `${next.user.name}: ${next.removed ? 'message removed' : next.text}`); next.li.focus({ preventScroll: true }); subject = next.user;
+      const r = next.li.getBoundingClientRect(), v = view.getBoundingClientRect(); if (r.top < v.top + 84) list.scrollTop -= v.top + 84 - r.top; if (r.bottom > v.bottom) list.scrollTop += r.bottom - v.bottom;
+      scroll = list.scrollTop;
+    } else if (k === 'm') { e.preventDefault(); openRail(sel || [...rows].reverse().find((m) => m.grip)); }
+    else if (k === 'Enter' && sel && e.target === sel.li) openRail(sel);
+    else if (k === 'z' && !e.repeat) undo();
+    else if (k === 'Escape') release();
+  });
+  $('send').addEventListener('submit', (e) => { e.preventDefault(); const t = $('text').value.trim(); if (!t) return; $('text').value = ''; browsing = false; waiting.forEach(add); waiting = []; const m = message('you', t); m.after = clock; add(m); });
+
+  /* ---- time ---- */
+  let before = 0, raf = 0, nextAt = 900, second = 0, timers = [];
+  const later = (ms, fn) => timers.push({ at: clock + ms, fn });
+  function frame(now) {
+    const dt = Math.min(80, now - before || 16); before = now; clock += dt;
+    if (timers.some((t) => t.at <= clock)) { const due = timers.filter((t) => t.at <= clock); timers = timers.filter((t) => t.at > clock); due.forEach((t) => t.fn()); }
+    if (clock > nextAt) { nextAt = clock + 420 + rnd() * 640; const m = message(...nextLine()); m.after = clock; waiting.push(m); }
+    const h = held();
+    if (!h && waiting.length) { waiting.forEach(add); waiting = []; }
+    const end = list.scrollHeight - list.clientHeight;
+    if (!h) { // glide down to the newest, quickly even after a long hold
+      if (Math.abs(list.scrollTop - scroll) > 3) scroll = list.scrollTop;
+      scroll = hf.reducedMotion ? end : scroll + (end - scroll) * (1 - Math.exp(-dt / 85)); if (end - scroll < 0.6) scroll = end; list.scrollTop = scroll;
+    } else scroll = list.scrollTop;
+    if (drag) { const d = drag; d.shown = hf.reducedMotion ? d.target : d.shown + (d.target - d.shown) * (1 - Math.exp(-dt / (d.mode === 'keys' ? 45 : 14))); if (Math.abs(d.target - d.shown) < 0.2) d.shown = d.target; slide(); }
+    paintHeld(); who();
+    if (clock > second) { second = clock + 250; for (const e of log) if (e.kind === 'timeout' && !e.undone) dress(e); for (const u of users.values()) if (u.out && u.out.until <= clock) { u.out = null; repaint(u); } }
+    raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf && drag) { drag.shown = drag.target; slide(); } }
+  const run = () => { if (!raf) { app.classList.remove('is-paused'); before = performance.now(); raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; app.classList.add('is-paused'); });
+  hf.on('resume', run);
+
+  /* ---- the picture ---- */
+  const tube = (x) => `<rect x="${x}" y="98" width="13" height="122" rx="6.500" fill="color-mix(in srgb, var(--c2) 45%, var(--surface))"/><g fill="var(--surface)">${[0, 1, 2, 3].map((i) => `<circle class="dsm-bub" cx="${x + 4 + (i * 5) % 7}" cy="214" r="${1.6 + i % 2}" style="fill:var(--c4);animation-delay:-${i * 0.8}s"/>`).join('')}</g>`;
+  $('video').insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 456 272" role="img" aria-label="A jukebox on a workbench, its side panel off">
+    <rect width="456" height="272" fill="color-mix(in srgb, var(--c4) 14%, var(--surface-2))"/>
+    <g stroke="var(--border)" stroke-width="2"><path d="M0 60h456M0 118h456M0 176h456"/></g>
+    <g fill="color-mix(in srgb, var(--text-muted) 55%, var(--surface-2))"><path d="M30 60v34l-6 6h16l-6-6V60zM58 60h5v52h-5zM78 60v26a9 9 0 1010 0V60h-3v20h-4V60zM392 60h4v44l8 12h-20l8-12zM420 60h12v18h-12zM424 78h4v36h-4z"/></g>
+    <path d="M0 236h456v36H0z" fill="color-mix(in srgb, var(--c4) 40%, var(--text))"/><path d="M0 236h456v5H0z" fill="color-mix(in srgb, var(--c4) 60%, var(--surface))"/>
+    <path d="M150 238V104a78 78 0 01156 0v134z" fill="color-mix(in srgb, var(--c2) 60%, var(--text))"/>
+    <path d="M162 238V104a66 66 0 01132 0v134z" fill="color-mix(in srgb, var(--c4) 75%, var(--surface))"/>
+    <path d="M182 128v-22a46 46 0 0192 0v22z" fill="color-mix(in srgb, var(--info) 22%, var(--surface))"/>
+    <g class="dsm-disc"><circle cx="228" cy="102" r="26" fill="var(--text)"/><circle cx="228" cy="102" r="18" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><circle cx="228" cy="102" r="9" fill="var(--c1)"/><circle cx="232" cy="98" r="2" fill="var(--bg)"/></g>
+    <path d="M262 78l-14 20" stroke="var(--text-muted)" stroke-width="4" stroke-linecap="round"/>
+    ${tube(165)}${tube(278)}
+    <rect x="184" y="134" width="88" height="20" rx="3" fill="var(--surface)"/><g fill="var(--text-muted)">${Array.from({ length: 14 }, (_, i) => `<rect x="${189 + (i % 7) * 11.5}" y="${138 + (i > 6) * 7}" width="8" height="4"/>`).join('')}</g>
+    <rect x="184" y="162" width="88" height="66" rx="4" fill="var(--text)"/><g stroke="var(--c4)" stroke-width="3">${Array.from({ length: 9 }, (_, i) => `<path d="M${191 + i * 9.4} 168v54"/>`).join('')}</g>
+    <g fill="none" stroke-width="3" stroke-linecap="round"><path d="M306 190c30 0 20 34 52 34" stroke="var(--c1)"/><path d="M306 200c22 0 14 30 44 30" stroke="var(--c3)"/><path d="M306 180c40 0 30 30 62 36" stroke="var(--c2)"/></g>
+    <rect x="352" y="206" width="64" height="30" rx="3" fill="color-mix(in srgb, var(--text-muted) 70%, var(--text))"/><g fill="color-mix(in srgb, var(--c4) 55%, var(--surface))"><rect x="360" y="186" width="10" height="20" rx="5"/><rect x="378" y="180" width="12" height="26" rx="6"/><rect x="398" y="188" width="9" height="18" rx="4"/></g>
+    <g stroke-linecap="round" stroke-width="5"><path d="M44 232h34" stroke="var(--text-muted)"/><path d="M78 232h22" stroke="var(--c2)" stroke-width="8"/></g><rect x="112" y="212" width="20" height="24" rx="3" fill="var(--c6)"/><path d="M132 218h6v10h-6" fill="none" stroke="var(--c6)" stroke-width="3"/></svg>`);
+
+  /* ---- start mid-stream ---- */
+  for (let i = 0; i < 26; i++) add(message(...nextLine()));
+  add(message('lootdrop_77', 'CHEAP FOLLOWERS >> 500 for 3 coins >> boost-lantern dot example')); add(message('saffy_c', 'oh here we go')); add(message('tinplate_tess', 'the bubbles are back!!'));
+  scroll = list.scrollTop = list.scrollHeight; paintHeld();
+
+  /* Gallery card: a hand takes one spammer to ten minutes, thinks about a ban for another and settles on delete. */
+  if (hf.preview && !hf.reducedMotion) {
+    const hand = el('div', 'dsm-ghost', view); hand.innerHTML = '<svg width="30" height="36" viewBox="0 0 20 24"><path d="M3 2l14 11.500-6.300.8 3.600 7-2.900 1.400-3.500-7L3 20z" fill="var(--text)" stroke="var(--bg)" stroke-width="1.500"/></svg>';
+    let hx = 300, hy = 320, job = null;
+    const ease = (t) => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+    const plans = [[[560, 206], [1300, 206]], [[900, 440], [700, 440], [800, 66], [500, 66]], [[600, 116], [500, 256], [800, 206], [400, 206]]];
+    let n = 0;
+    const act = () => {
+      const m = [...rows].reverse().find((r) => r.grip && !r.user.out && !r.removed && /lootdrop|gristle|ending/.test(r.user.name) && r.li.getBoundingClientRect().top > 120);
+      if (m) job = { m, plan: plans[n++ % 3], i: -1, t: 0, reach: n > 1 ? 800 : 240, x: hx, y: hy, p: 0 }; else later(900, act);
+    };
+    const step = () => {
+      later(1, step); hand.style.transform = `translate(${hx}px, ${hy}px)`; if (!job) return;
+      const j = job, r = j.m.li.getBoundingClientRect(), v = view.getBoundingClientRect(), gx = 17, gy = r.top - v.top + 14; j.t += 16;
+      if (j.i < 0) { gutter = true; const k = ease(clamp(j.t / j.reach, 0, 1)); hx = j.x + (gx - j.x) * k; hy = j.y + (gy - j.y) * k; if (j.t > j.reach + 120) { j.i = 0; j.t = 0; begin(j.m, 'ghost'); } return; }
+      const [ms, to] = j.plan[j.i], k = ease(clamp(j.t / ms, 0, 1)), p = j.p + (to - j.p) * k; pull(p); hx = gx + p; hy = gy;
+      if (j.t >= ms) { j.p = to; j.t = 0; if (++j.i >= j.plan.length) { finish(true); job = null; gutter = false; later(3600, act); } }
+    };
+    act(); step();
+  }
+  if (!hf.paused) run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Line Card Field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slc { position: relative; display: grid; grid-template-rows: 46px auto minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 620px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .slc button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .slc [hidden] { display: none !important; }
+  .slc svg { display: block; }
+  .slc-status { padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---- what is being bought ---- */
+  .slc-order { position: relative; display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 18px; align-items: end; padding: 12px 20px 20px 16px; }
+  .slc-order > svg { width: 126px; height: 90px; overflow: visible; }
+  .slc-order h1 { margin: 0; font: 600 18px/22px var(--font-display); text-wrap: balance; }
+  .slc-order p { margin: 3px 0 0; font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  .slc-string { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .slc.is-paid .slc-string { stroke-dashoffset: 0; transition: stroke-dashoffset 620ms ease-in-out 120ms; }
+
+  .slc-form { display: grid; align-content: start; padding: 0 16px; }
+
+  /* ---- one frame, four real inputs. The clip is a window that the parts slide behind ---- */
+  .slc-frame { position: relative; height: 58px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text-muted); transition: box-shadow var(--dur-1); }
+  .slc-frame.is-live { box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .slc-frame.is-bad { box-shadow: inset 0 0 0 2.5px var(--bad); }
+  .slc-frame.is-shaking { animation: slc-shake 300ms linear; }
+  @keyframes slc-shake { 0%, 100% { transform: none; } 17%, 50%, 83% { transform: translateX(-6px); } 33%, 67% { transform: translateX(6px); } }
+  .slc-clip { position: absolute; left: 70px; right: 6px; top: 3px; bottom: 3px; overflow: hidden; overflow: clip; -webkit-mask-image: linear-gradient(90deg, transparent 5px, #000 9px); mask-image: linear-gradient(90deg, transparent 5px, #000 9px); }
+  .slc-part { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; transition: transform 360ms cubic-bezier(.3, .9, .3, 1); }
+  .slc-part > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .slc-part input {
+    display: block; width: 100%; height: 100%; padding: 0 0 0 8px; border: 0; border-radius: 6px; outline: 0; background: transparent; color: var(--text); caret-color: var(--accent);
+    font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; user-select: text; -webkit-user-select: text; transition: color var(--dur-1);
+  }
+  .slc-part input::placeholder { color: var(--text-muted); font-weight: 400; opacity: 1; }
+  .slc-part input::selection { background: var(--accent); color: var(--on-accent); }
+  .slc-part.is-bad input { color: var(--bad); } .slc-part.is-bad input::placeholder { color: var(--bad); }
+  .slc-part.is-sure input { color: var(--good); }
+  .slc-num { width: 236px; } .slc-exp { width: 68px; } .slc-cvc { width: 56px; } .slc-zip { width: 122px; }
+  .slc-caret { position: absolute; left: 0; top: 14px; width: 2px; height: 24px; background: var(--accent); animation: slc-blink 1.1s steps(1) infinite; pointer-events: none; transition: transform 60ms; }
+  @keyframes slc-blink { 55% { opacity: 0; } }
+  .slc-gauge { position: absolute; visibility: hidden; white-space: pre; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  /* ---- the card picture ---- */
+  .slc .slc-card { cursor: pointer; position: absolute; z-index: 1; left: 6px; top: 7px; width: 60px; height: 44px; display: grid; place-items: center; perspective: 260px; border-radius: 8px; }
+  .slc-card > span { position: relative; width: 48px; height: 32px; transform-style: preserve-3d; transition: transform 380ms cubic-bezier(.4, .1, .2, 1.2); }
+  .slc-card.is-back > span { transform: rotateY(180deg); }
+  .slc-face { position: absolute; inset: 0; border-radius: 5px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--ink); transition: background var(--dur-2); }
+  .slc-face svg { position: absolute; inset: 0; width: 48px; height: 32px; color: var(--surface); }
+  .slc-face g { transition: opacity var(--dur-2); }
+  .slc-face.is-rear { transform: rotateY(180deg); }
+  .slc-ring { fill: none; stroke: currentColor; stroke-width: 1.8; opacity: 0; }
+  .slc-card.is-coded .slc-ring { opacity: 1; animation: slc-ring 900ms ease-out 260ms backwards; }
+  @keyframes slc-ring { from { opacity: 0; } 30% { opacity: 1; stroke-width: 4; } }
+  .slc-tick { position: absolute; right: 2px; bottom: 1px; width: 19px; height: 19px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 2px var(--surface); transform: scale(0); transition: transform var(--dur-3) var(--ease-spring); }
+  .slc-tick path { fill: none; stroke: var(--surface); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .slc.is-ready .slc-tick { transform: none; }
+
+  .slc-help { min-height: 40px; margin: 8px 4px 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .slc-help.is-bad { color: var(--bad); font-weight: 500; }
+  .slc-links { display: flex; justify-content: space-between; margin: 0 -8px 6px; }
+  .slc .slc-links button { height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; color: var(--accent); border-radius: 10px; }
+
+  .slc .slc-pay { position: relative; height: 54px; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); color: var(--text-muted); font-size: 17px; font-weight: 700; isolation: isolate; transition: color var(--dur-2), transform var(--dur-1); }
+  .slc-pay::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 340ms var(--ease-out); }
+  .slc.is-ready .slc-pay { color: var(--on-accent); }
+  .slc.is-ready .slc-pay::before { transform: none; }
+  .slc-pay:active { transform: scale(.985); }
+  .slc-pay::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--on-accent); transform: scaleX(0); transform-origin: 0 50%; }
+  .slc.is-paying .slc-pay::after { transform: none; transition: transform 900ms cubic-bezier(.3, .3, .5, 1); }
+
+  /* ---- keypad ---- */
+  .slc-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 12px; padding: 7px 7px 24px; background: var(--surface-2); transition: transform var(--dur-3) cubic-bezier(.5, 0, .8, .4); }
+  .slc .slc-pad button { height: 47px; display: grid; place-items: center; border-radius: calc(var(--radius) * .7); background: var(--surface); font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; touch-action: none; transition: background 260ms; }
+  .slc .slc-pad .is-plain { background: transparent; font-size: 16px; font-weight: 600; }
+  .slc .slc-pad .is-down { background: color-mix(in srgb, var(--accent) 34%, var(--surface)); transition: none; }
+  .slc .slc-pad .is-lit { background: var(--accent); color: var(--on-accent); }
+
+  /* ---- four boxes, for people who want them ---- */
+  .slc.is-apart .slc-order { padding: 8px 20px 6px 16px; }
+  .slc.is-apart .slc-frame { height: auto; background: none; box-shadow: none; }
+  .slc.is-apart .slc-clip { position: static; display: grid; grid-template-columns: 1fr .8fr 1.3fr; gap: 6px 8px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .slc.is-apart .slc-part { position: static; width: auto; height: auto; transform: none !important; transition: none; }
+  .slc.is-apart .slc-num { grid-column: 1 / -1; }
+  .slc.is-apart .slc-part > span { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .slc.is-apart .slc-part input { height: 46px; padding: 0 0 0 10px; border-radius: calc(var(--radius) * .8); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+  .slc.is-apart .slc-num input { padding-left: 68px; }
+  .slc.is-apart .slc-part.is-now input { box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .slc.is-apart .slc-part.is-bad input { box-shadow: inset 0 0 0 2.5px var(--bad); }
+  .slc.is-apart .slc-card { top: 21px; left: 4px; }
+  .slc.is-apart .slc-caret { display: none; }
+  .slc.is-apart .slc-help { margin-top: 5px; }
+
+  /* ---- paid ---- */
+  .slc-done { position: absolute; left: 0; right: 0; bottom: 0; top: 176px; padding: 0 20px 34px; display: grid; grid-template-rows: 1fr auto; visibility: hidden; opacity: 0; }
+  .slc-done h2 { margin: 26px 0 0; font: 600 30px/36px var(--font-display); text-wrap: balance; outline: 0; }
+  .slc-done p { margin: 10px 0 0; font-size: 16px; line-height: 23px; color: var(--text-muted); }
+  .slc-stamp { display: inline-block; margin-top: 30px; padding: 5px 16px; border: 4px solid var(--good); border-radius: 8px; color: var(--good); font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: .06em; transform: rotate(-7deg); }
+  .slc .slc-again { height: 54px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--text-muted); font-size: 17px; font-weight: 600; }
+  .slc.is-paid .slc-pad { transform: translateY(105%); }
+  .slc.is-paid .slc-form { visibility: hidden; opacity: 0; transition: opacity var(--dur-2), visibility 0s var(--dur-2); }
+  .slc.is-paid .slc-done { visibility: visible; opacity: 1; transition: opacity var(--dur-2) 220ms; }
+  .slc.is-paid .slc-stamp { animation: slc-stamp 260ms cubic-bezier(.5, 0, .9, .6) 620ms backwards; }
+  @keyframes slc-stamp { from { transform: rotate(4deg) scale(2.4); opacity: 0; } 60% { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slc *, .slc *::before, .slc *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+    .slc.is-paying .slc-pay::after { transition: none; }
+  }
+</style>
+
+<main class="slc" id="slc">
+  <div class="slc-status" aria-hidden="true"><span>9:41</span><svg width="54" height="16" viewBox="0 0 54 16" fill="currentColor"><rect x="0" y="10" width="4" height="5" rx="1"/><rect x="6" y="7" width="4" height="8" rx="1"/><rect x="12" y="4" width="4" height="11" rx="1"/><rect x="18" y="1" width="4" height="14" rx="1"/><rect x="28.8" y="2.8" width="20.4" height="11.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="31.4" y="5.4" width="12" height="6.2" rx="1.4"/><rect x="51" y="6" width="2" height="5" rx="1"/></svg></div>
+
+  <section class="slc-order" aria-label="Your order from Dog-Eared">
+    <svg viewBox="0 0 104 74" aria-hidden="true">
+      <rect x="4" y="50" width="96" height="22" rx="3" fill="var(--c1)"/><path d="M90 52h10v18H90z" fill="var(--surface)" opacity=".9"/><path d="M14 57h40M14 64h22" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="12" y="31" width="82" height="19" rx="3" fill="var(--c4)"/><path d="M12 36h82M12 45h82" stroke="var(--surface)" stroke-width="1.6" opacity=".8"/><circle cx="30" cy="40.5" r="2.4" fill="var(--surface)"/>
+      <rect x="1" y="15" width="88" height="16" rx="3" fill="var(--c2)" transform="rotate(-3 45 23)"/><path d="M12 25.6 46 23.8" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="slc-string" pathLength="1" d="M56 73V20M56 20C44 4 34 8 40 15c4 5 12 5 16 5 6 0 15-1 18-6 4-8-8-9-18 6M56 20l-9 12M56 20l10 11"/>
+    </svg>
+    <div><h1>The Lighthouse Keeper's Almanac</h1><p>and 2 more from Dog-Eared</p></div>
+  </section>
+
+  <form class="slc-form" id="slc-form" novalidate>
+    <div class="slc-frame" id="slc-frame" role="group" aria-label="Card details">
+      <div class="slc-card" id="slc-card" aria-hidden="true"><span>
+        <span class="slc-face" id="slc-front"><svg viewBox="0 0 48 32" fill="none">
+          <g data-net="none"><rect x="6" y="8" width="9" height="7" rx="1.6" fill="currentColor"/><path d="M6 23h8M17 23h8M28 23h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g>
+          <g data-net="vero"><path d="M14 9l9 14L37 6" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g data-net="meridian"><circle cx="24" cy="16" r="10" stroke="currentColor" stroke-width="2.4"/><path d="M24 6c-7 6-7 14 0 20M24 6c7 6 7 14 0 20M14.5 16h19" stroke="currentColor" stroke-width="2"/></g>
+          <g data-net="atlas"><path d="M5 27 17 11l6 8 5-6 9 14z" fill="currentColor"/><g id="slc-four"><rect class="slc-ring" x="27" y="2.6" width="18.4" height="8" rx="3"/><g id="slc-dots4"></g></g></g>
+        </svg></span>
+        <span class="slc-face is-rear"><svg viewBox="0 0 48 32" fill="none"><path d="M0 4h48v7H0z" fill="currentColor" opacity=".9"/><path d="M5 20h16" stroke="currentColor" stroke-width="2" opacity=".85"/><path d="M5 24.6h11" stroke="currentColor" stroke-width="2" opacity=".85"/><rect class="slc-ring" x="25" y="15.6" width="19.6" height="11.4" rx="3.4"/><g id="slc-dots3"></g></svg></span>
+      </span><i class="slc-tick"><svg viewBox="0 0 19 19"><path d="M5.4 9.8l2.8 2.8 5.4-6"/></svg></i></div>
+      <div class="slc-clip" id="slc-clip">
+        <label class="slc-part slc-num"><span>Card number</span><input name="num" autocomplete="cc-number" inputmode="none" placeholder="Card number" aria-describedby="slc-help"></label>
+        <label class="slc-part slc-exp"><span>Expiry</span><input name="exp" autocomplete="cc-exp" inputmode="none" placeholder="MM/YY" aria-describedby="slc-help"></label>
+        <label class="slc-part slc-cvc"><span>Code</span><input name="cvc" autocomplete="cc-csc" inputmode="none" placeholder="Code" aria-describedby="slc-help"></label>
+        <label class="slc-part slc-zip"><span>Postcode</span><input name="zip" autocomplete="postal-code" inputmode="none" placeholder="Postcode" autocapitalize="characters" spellcheck="false" aria-describedby="slc-help"></label>
+        <i class="slc-caret" id="slc-caret"></i>
+      </div>
+      <span class="slc-gauge" id="slc-gauge" aria-hidden="true"></span>
+    </div>
+    <p class="slc-help" id="slc-help"></p>
+    <div class="slc-links"><button type="button" id="slc-test">Use the test card</button><button type="button" id="slc-apart" aria-pressed="false">Use separate fields</button></div>
+    <button type="submit" class="slc-pay" id="slc-pay"><span id="slc-label">Pay 41.50</span></button>
+  </form>
+
+  <div class="slc-pad" id="slc-pad" role="group" aria-label="Number pad"></div>
+
+  <section class="slc-done" id="slc-done">
+    <div><div class="slc-stamp" aria-hidden="true">PAID</div><h2 tabindex="-1" id="slc-thanks">Paid. Your books ship Thursday.</h2><p id="slc-receipt"></p></div>
+    <button type="button" class="slc-again" id="slc-again">Start again</button>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slc-' + id);
+  const root = document.getElementById('slc'), frame = $('frame'), form = $('form'), help = $('help'), gauge = $('gauge'), pad = $('pad');
+  const ORDER = ['num', 'exp', 'cvc', 'zip'];
+  const box = Object.fromEntries(ORDER.map((p) => [p, form.elements[p]]));
+  const TEST = '4242424242424242';
+  const NETS = {
+    vero: { name: 'Vero', test: /^4/, ink: 'var(--c1)', groups: [4, 4, 4, 4], code: 3 },
+    meridian: { name: 'Meridian', test: /^5[1-5]/, ink: 'var(--c2)', groups: [4, 4, 4, 4], code: 3 },
+    atlas: { name: 'Atlas', test: /^3[47]/, ink: 'var(--c3)', groups: [4, 6, 5], code: 4 }
+  };
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  let now = 'num';              // the part being filled in, whether or not it has the browser's focus
+  let last = { num: '', exp: '', cvc: '', zip: '' }, padded = false;
+  let trouble = null;           // { part, text }
+  let paying = false, paid = false, moveOn, reopened = false;
+
+  const digits = (s) => s.replace(/\D/g, '');
+  const net = (d = digits(last.num)) => Object.keys(NETS).find((k) => NETS[k].test.test(d)) ?? null;
+  const spec = () => NETS[net()] ?? { groups: [4, 4, 4, 4], code: 3 };
+  const size = () => spec().groups.reduce((a, b) => a + b);
+  const luhn = (d) => [...d].reverse().reduce((sum, c, i) => sum + (i % 2 ? (c * 2 > 9 ? c * 2 - 9 : c * 2) : +c), 0) % 10 === 0;
+  const width = (text) => { gauge.textContent = text; return gauge.getBoundingClientRect().width; };
+
+  /* ---- is a part finished, and if not, why? ---- */
+  const check = {
+    num(d = digits(last.num)) {
+      if (!d) return 'Type the card number first';
+      if (!net(d) && !/^[35]$/.test(d)) return 'This shop takes Vero, Meridian and Atlas cards';
+      if (d.length < size()) { const n = size() - d.length; return `The card number is ${n} digit${n > 1 ? 's' : ''} short`; }
+      return luhn(d) ? '' : 'That number does not check out. Tap the wrong digit and type over it';
+    },
+    exp() {
+      const d = digits(last.exp);
+      if (d.length < 4) return 'Add the expiry date, month then year';
+      const m = +d.slice(0, 2), y = 2000 + +d.slice(2), t = new Date(), ahead = (y - t.getFullYear()) * 12 + m - 1 - t.getMonth();
+      return ahead < 0 ? `That card ran out in ${MONTHS[m - 1]} ${y}` : ahead > 180 ? `${y} is further ahead than cards are made for` : '';
+    },
+    cvc() { return digits(last.cvc).length === spec().code ? '' : `Add the ${spec().code} digit code`; },
+    zip() { return last.zip.trim().length >= 3 ? '' : 'Add the postcode your card is registered to'; }
+  };
+  const full = { num: () => digits(last.num).length === size() || !!check.num().startsWith('This shop'), exp: () => digits(last.exp).length === 4, cvc: () => !check.cvc(), zip: () => !check.zip() };
+  const ready = () => ORDER.every((p) => !check[p]());
+  const hint = {
+    num: () => !check.num() ? 'Type a new number, or tap a digit to change it' : net() ? `${NETS[net()].name} card number` : 'Card number, the long one',
+    exp: () => 'Expiry date, as printed on the card',
+    cvc: () => spec().code === 4 ? 'The 4 digits on the front, above the number' : 'The 3 digits on the back of the card',
+    zip: () => ready() ? 'Everything checks out' : 'Postcode your card is registered to'
+  };
+
+  function dress(part, d) {
+    if (part === 'num') { let at = 0; return spec().groups.map((n) => d.slice(at, at += n)).filter(Boolean).join(' '); }
+    return part === 'exp' && d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+  }
+
+  /* Every edit ends here: keyboard, keypad, paste and autofill. `caret` counts characters in `value`. */
+  function edit(part, value, caret, how) {
+    clearTimeout(moveOn);
+    const el = box[part], before = last[part];
+    const back = (text, at) => { el.value = before; setCaret(el, at ?? Math.max(0, caret - (value.length - before.length))); complain(part, text); };
+    let text, at;
+    if (part === 'zip') {
+      text = value.toUpperCase().replace(/[^A-Z0-9 -]/g, '').slice(0, 10);
+      at = Math.min(caret, text.length);
+    } else {
+      let d = digits(value), n = digits(value.slice(0, caret)).length;
+      if (how === 'delete' && value.length < before.length && d === digits(before) && n) { d = d.slice(0, n - 1) + d.slice(n); n--; } // went over a space or slash: take the digit too
+      if (part === 'num') {
+        const k = net(d), max = (NETS[k] ?? spec()).groups.reduce((a, b) => a + b);
+        if (d.length > max && how === 'type' && caret === value.length && !check.num()) { d = d.slice(-1); n = 1; } // a finished number, reopened: the next digit starts a new card
+        if (d.length > max) {
+          if (how === 'type') return back(check.num() || 'All the digits are in');
+          d = d.slice(0, max); n = Math.min(n, max);
+        }
+      } else if (part === 'exp') {
+        if (how !== 'delete') {
+          if (d.length === 6 && d.slice(2, 4) === '20') { d = d.slice(0, 2) + d.slice(4); n = 4; } // 08/2029
+          if (d.length === 1 && d > '1') { d = '0' + d; n = 2; padded = true; }
+          const m = d.slice(0, 2);
+          if (m.length === 2 && (m === '00' || m > '12')) return back(`There is no month ${m}`);
+          if (d.length > 4) return back(check.exp() || 'The date is complete');
+        } else if (padded && d === '0') { d = ''; n = 0; }
+        if (d.length < 2) padded = false;
+      } else if (d.length > spec().code) { if (how === 'type') return back(`The code has ${spec().code} digits`); d = d.slice(0, spec().code); }
+      const was = net();
+      last[part] = d; // spec() below must see the new number
+      text = dress(part, d);
+      if (part === 'exp' && d.length === 2 && how !== 'delete') text += '/';
+      at = 0; for (let k = 0; k < n; at++) if (/\d/.test(text[at])) k++;
+      if (n === d.length) at = text.length;
+      if (part === 'num' && was && net() !== was && last.cvc) { last.cvc = box.cvc.value = ''; } // another network, another code
+    }
+    last[part] = text;
+    if (el.value !== text) el.value = text;
+    setCaret(el, at);
+    trouble = null;
+
+    const adding = how !== 'delete', atEnd = at === text.length;
+    if (adding && full[part]()) {
+      const wrong = check[part]();
+      if (wrong) return complain(part, wrong, true);
+      if (part !== 'zip' && now === part) {
+        if (atEnd) return go(next(part));
+        // Mended in the middle: show that it is right now, then carry on unless they keep typing.
+        el.parentNode.classList.add('is-sure');
+        hf.announce('That checks out now');
+        moveOn = setTimeout(() => go(next(part)), 700);
+      }
+    }
+    paint();
+  }
+  const next = (part) => ORDER.slice(ORDER.indexOf(part) + 1).find((p) => check[p]()) ?? ORDER.find((p) => check[p]()) ?? 'zip';
+  const onPad = () => pad.contains(document.activeElement); // keys pressed with Enter keep the focus
+  const leavePad = () => { if (onPad()) document.activeElement.blur(); };
+  function setCaret(el, at) { if (document.activeElement === el || !hf.preview) try { el.setSelectionRange(at, at); } catch {} }
+
+  function complain(part, text, loud) {
+    trouble = { part, text };
+    paint();
+    hf.announce(text);
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(loud ? [20, 40, 20] : 12);
+    frame.classList.remove('is-shaking'); void frame.offsetWidth; frame.classList.add('is-shaking');
+  }
+
+  function go(part, caret = 'end') {
+    clearTimeout(moveOn);
+    now = part;
+    if (!hf.preview && !onPad()) {
+      box[part].focus({ preventScroll: true });
+      setCaret(box[part], caret === 'end' ? box[part].value.length : caret);
+    }
+    paint();
+  }
+
+  /* ---- layout. The number slides out of the window until only its last four digits are left ---- */
+  const REST = { exp: 60, cvc: 126, zip: 182 };
+  function paint() {
+    const d = digits(last.num), aside = now !== 'num', k = net();
+    const lead = d.length > 4 ? last.num.length - digits(last.num.slice(-5)).length : 0; // characters before the last four
+    const cut = d.length > 4 ? last.num.lastIndexOf(d.slice(-4)) >= 0 ? last.num.lastIndexOf(d.slice(-4)) : lead : 0;
+    const shift = aside && cut ? width(last.num.slice(0, cut)) : 0;
+    const tail = aside ? 0 : 290;
+    if (!root.classList.contains('is-apart')) {
+      box.num.parentNode.style.transform = `translateX(${-shift}px)`;
+      for (const p in REST) box[p].parentNode.style.transform = `translateX(${REST[p] + tail}px)`;
+    }
+    box.num.placeholder = aside && !root.classList.contains('is-apart') ? 'Card' : 'Card number';
+    for (const p of ORDER) {
+      const bad = trouble?.part === p || (p !== now && last[p] && !!check[p]()) || (p !== now && !last[p] && ORDER.indexOf(p) < ORDER.indexOf(now) && !!check[p]());
+      const part = box[p].parentNode;
+      part.classList.toggle('is-bad', bad);
+      part.classList.toggle('is-now', p === now);
+      if (p !== now || trouble) part.classList.remove('is-sure');
+      box[p].setAttribute('aria-invalid', bad);
+    }
+    frame.classList.toggle('is-bad', !!trouble);
+    frame.classList.toggle('is-live', !trouble && !paid);
+    help.textContent = trouble ? trouble.text : hint[now]();
+    help.classList.toggle('is-bad', !!trouble);
+
+    // the picture
+    $('front').parentNode.style.setProperty('--ink', k ? NETS[k].ink : 'var(--text-muted)');
+    $('front').querySelectorAll('[data-net]').forEach((g) => { g.style.opacity = g.dataset.net === (k ?? 'none') ? 1 : 0; });
+    $('card').classList.toggle('is-back', now === 'cvc' && k !== 'atlas');
+    $('card').classList.toggle('is-coded', now === 'cvc');
+    const n = digits(last.cvc).length;
+    const dots = (count, x, y, step, r) => Array.from({ length: count }, (_, i) => `<circle cx="${x + i * step}" cy="${y}" r="${i < n ? r : r * .45}" fill="currentColor"/>`).join('');
+    $('dots3').innerHTML = dots(3, 29.6, 21.3, 5.2, 1.9);
+    $('dots4').innerHTML = now === 'cvc' ? dots(4, 30.4, 6.6, 3.9, 1.4) : '';
+
+    root.classList.toggle('is-ready', ready());
+    $('pay').setAttribute('aria-disabled', !ready());
+    $('test').style.visibility = d ? 'hidden' : '';
+    const nextKey = pad.querySelector('[data-key=next]');
+    nextKey.classList.toggle('is-lit', now !== 'zip' && !!last[now] && !check[now]());
+    caret();
+  }
+  // Drawn only while no real field has the focus, to say "just type".
+  function caret() {
+    const real = ORDER.some((p) => document.activeElement === box[p]) || paid;
+    $('caret').hidden = real;
+    if (real) return;
+    const at = (now === 'num' ? 0 : REST[now]) + 8 + width(last[now]);
+    $('caret').style.transform = `translateX(${at}px)`;
+  }
+
+  /* ---- typing ---- */
+  function insert(ch) {
+    if (paid || paying) return;
+    const el = box[now];
+    if (!hf.preview && !onPad() && document.activeElement !== el) el.focus({ preventScroll: true });
+    const a = hf.preview ? el.value.length : el.selectionStart, b = hf.preview ? a : el.selectionEnd;
+    edit(now, el.value.slice(0, a) + ch + el.value.slice(b), a + ch.length, 'type');
+  }
+  function erase() {
+    if (paid || paying) return;
+    const el = box[now];
+    if (!el.value) return stepBack();
+    if (!onPad() && document.activeElement !== el) el.focus({ preventScroll: true });
+    let a = el.selectionStart; const b = el.selectionEnd;
+    if (a === b) a--;
+    if (a >= 0) edit(now, el.value.slice(0, a) + el.value.slice(b), a, 'delete');
+  }
+  function stepBack() { // from an empty part: into the one before, taking its last character along
+    const p = ORDER[ORDER.indexOf(now) - 1];
+    if (!p) return;
+    go(p);
+    if (last[p]) edit(p, last[p].slice(0, -1), last[p].length - 1, 'delete');
+  }
+  function forward() {
+    const wrong = check[now]();
+    if (wrong) return complain(now, wrong);
+    if (ready()) return go('zip');
+    go(next(now));
+  }
+
+  for (const p of ORDER) {
+    const el = box[p];
+    el.addEventListener('input', (e) => {
+      const type = e.inputType || '';
+      edit(p, el.value, el.selectionStart ?? el.value.length, type.startsWith('delete') ? 'delete' : type === 'insertText' ? 'type' : 'paste');
+    });
+    el.addEventListener('focus', () => { if (now !== p) { now = p; trouble = null; clearTimeout(moveOn); } paint(); });
+    el.addEventListener('blur', () => setTimeout(caret, 0));
+    // The parts move as soon as one is touched, so the caret goes to the end instead of wherever the finger happened to be.
+    el.addEventListener('pointerdown', (e) => { if (now !== p && !root.classList.contains('is-apart')) { e.preventDefault(); leavePad(); go(p); reopened = true; } else reopened = false; });
+    el.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Backspace') { flash('back'); if (!el.value) { e.preventDefault(); if (!e.repeat) stepBack(); } }
+      else if (e.key.length === 1) flash(e.key);
+      const at = el.selectionStart, flat = at === el.selectionEnd && !e.shiftKey, i = ORDER.indexOf(p);
+      if (e.key === 'ArrowLeft' && flat && at === 0 && i) { e.preventDefault(); go(ORDER[i - 1]); }
+      if (e.key === 'ArrowRight' && flat && at === el.value.length && i < 3 && !check[p]()) { e.preventDefault(); go(ORDER[i + 1], 0); }
+    });
+  }
+  // A full number: tapping picks out one digit, so the right one can be typed over it.
+  box.num.addEventListener('click', (e) => {
+    const el = box.num, text = last.num;
+    if (reopened || !full.num() || el.selectionStart !== el.selectionEnd) { reopened = false; return; }
+    const x = e.clientX - el.getBoundingClientRect().left - parseFloat(getComputedStyle(el).paddingLeft);
+    let best = -1, near = 14;
+    for (let i = 0; i < text.length; i++) if (text[i] !== ' ') { const d = Math.abs(width(text.slice(0, i)) + width(text[i]) / 2 - x); if (d < near) { near = d; best = i; } }
+    if (best >= 0) el.setSelectionRange(best, best + 1);
+  });
+  $('card').addEventListener('pointerdown', (e) => e.preventDefault());
+  $('card').addEventListener('click', () => { leavePad(); go('num'); });
+  $('clip').addEventListener('scroll', () => { $('clip').scrollLeft = 0; });
+  $('clip').addEventListener('pointerdown', (e) => { if (e.target === $('clip')) { e.preventDefault(); go(now); } });
+
+  /* Typing works before anything has been tapped. */
+  document.addEventListener('keydown', (e) => {
+    if (paid || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input') || (e.target.closest?.('button') && !(onPad() && e.key !== 'Enter'))) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key];
+    if (step && onPad()) {
+      const all = [...pad.children], to = all[all.indexOf(document.activeElement) + step];
+      e.preventDefault();
+      if (to) { all.forEach((b) => { b.tabIndex = b === to ? 0 : -1; }); to.focus(); }
+      return;
+    }
+    if (/^\d$/.test(e.key)) { e.preventDefault(); flash(e.key); insert(e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); erase(); }
+    else if (e.key === 'Enter') { e.preventDefault(); submit(); }
+  });
+  document.addEventListener('paste', (e) => {
+    if (paid || e.target.closest?.('input')) return;
+    const text = e.clipboardData?.getData('text') ?? '';
+    if (digits(text)) { e.preventDefault(); go(now); edit(now, text.trim(), text.trim().length, 'paste'); }
+  });
+
+  /* ---- keypad. It acts on the way down, like a phone keyboard, and never takes the focus from the field ---- */
+  const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'next', '0', 'back'];
+  pad.innerHTML = KEYS.map((k) => `<button type="button" tabindex="${k === '1' ? 0 : -1}" data-key="${k}" ${k === 'back' ? 'class="is-plain" aria-label="Delete"' : k === 'next' ? 'class="is-plain"' : ''}>${k === 'back'
+    ? '<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9l-7-9zM13 7.5l7 7M20 7.5l-7 7"/></svg>' : k === 'next' ? 'Next' : k}</button>`).join('');
+  const act = (k) => k === 'back' ? erase() : k === 'next' ? forward() : insert(k);
+  let holding;
+  pad.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('button');
+    e.preventDefault();
+    if (!b || e.button) return;
+    b.classList.add('is-down');
+    act(b.dataset.key);
+    if (b.dataset.key === 'back') {
+      const part = now; // held down it empties this part, and stops there
+      const again = () => { if (now === part && box[part].value) { erase(); holding = setTimeout(again, 70); } };
+      clearTimeout(holding); holding = setTimeout(again, 420);
+    }
+  });
+  const up = () => { clearTimeout(holding); setTimeout(() => pad.querySelectorAll('.is-down').forEach((b) => b.classList.remove('is-down')), 50); };
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, up);
+  pad.addEventListener('mousedown', (e) => e.preventDefault());
+  pad.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !e.detail && e.pointerType !== 'touch' && e.pointerType !== 'mouse') act(b.dataset.key); }); // assistive tech
+  function flash(k) {
+    const b = pad.querySelector(`[data-key="${CSS.escape(k)}"]`);
+    if (!b) return;
+    b.classList.add('is-down');
+    setTimeout(() => b.classList.remove('is-down'), 90);
+  }
+
+  /* ---- the test card types itself, so it goes through the same steps as a person ---- */
+  let typing;
+  $('test').addEventListener('click', () => {
+    clearInterval(typing);
+    go('num'); edit('num', '', 0, 'delete');
+    if (hf.reducedMotion) return edit('num', TEST, TEST.length, 'paste');
+    let i = 0;
+    typing = setInterval(() => { if (now !== 'num' || i >= TEST.length) return clearInterval(typing); flash(TEST[i]); edit('num', last.num + TEST[i], last.num.length + 1, 'type'); i++; }, 38);
+  });
+  root.addEventListener('pointerdown', (e) => { if (!e.target.closest('#slc-test')) clearInterval(typing); }, true);
+
+  $('apart').addEventListener('click', () => {
+    const on = root.classList.toggle('is-apart');
+    $('apart').textContent = on ? 'Use one field' : 'Use separate fields';
+    $('apart').setAttribute('aria-pressed', on);
+    paint();
+    if (!hf.reducedMotion) for (const p of ORDER) box[p].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+  });
+
+  /* ---- paying ---- */
+  function submit() {
+    if (paying || paid) return;
+    clearInterval(typing);
+    const p = ORDER.find((q) => check[q]());
+    if (p) { go(p); return complain(p, check[p]()); }
+    paying = true;
+    root.classList.add('is-paying');
+    $('label').textContent = 'Paying\u2026';
+    ORDER.forEach((q) => { box[q].readOnly = true; });
+    hf.announce('Paying');
+    setTimeout(() => {
+      paying = false; paid = true;
+      $('receipt').textContent = `41.50 on ${NETS[net()].name} ending ${digits(last.num).slice(-4)}. This is a demo, so nothing was charged and nothing was sent.`;
+      root.classList.remove('is-paying');
+      root.classList.add('is-paid');
+      pad.inert = form.inert = true;
+      ORDER.forEach((q) => { last[q] = box[q].value = ''; });
+      if (!hf.preview) $('thanks').focus({ preventScroll: true });
+    }, 900);
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
+  function reset() {
+    paid = false; trouble = null; padded = false;
+    root.classList.remove('is-paid');
+    pad.inert = form.inert = false;
+    $('label').textContent = 'Pay 41.50';
+    ORDER.forEach((q) => { last[q] = box[q].value = ''; box[q].readOnly = false; });
+    go('num');
+  }
+  $('again').addEventListener('click', reset);
+
+  /* ---- start ---- */
+  if (hf.preview) { last = { num: '4242 4242 4242 4242', exp: '08/29', cvc: '', zip: '' }; ORDER.forEach((p) => { box[p].value = last[p]; }); now = 'cvc'; }
+  paint();
+  hf.on('theme', paint);
+  addEventListener('resize', paint);
+
+  /* Gallery card: the card fills itself in. The number slides away, the picture turns over, Pay wakes up. */
+  if (hf.preview && !hf.reducedMotion) {
+    const keys = (s, gap) => [...s].map((c) => [gap, c]);
+    const loop = [...keys('12', 420), [700, '3'], ...keys('3056', 260), [2600, 'reset'], [500, '4'], ...keys('242424242424242', 95), [900, '8'], ...keys('29', 260), [700, 'loop']];
+    let i = 0, timer;
+    const play = () => {
+      timer = setTimeout(() => {
+        const what = loop[i][1];
+        if (what === 'reset') reset(); else if (what !== 'loop') { flash(what); insert(what); }
+        i = (i + 1) % loop.length;
+        play();
+      }, loop[i][0]);
+    };
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', play);
+    if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

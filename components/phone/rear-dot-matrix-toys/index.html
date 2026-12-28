@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rear Dot-Matrix Toys</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* The back of a phone lying face down. The only lit thing on it is the matrix. */
+  .rdm {
+    position: relative; height: 100%; min-height: 600px; overflow: hidden; perspective: 900px;
+    background: var(--surface-2); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .rdm-back { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+  .rdm-lines { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text); pointer-events: none; }
+
+  .rdm-disc {
+    position: absolute; left: 50%; top: 92px; width: 292px; height: 292px; margin-left: -146px; border-radius: 50%;
+    background: #0b0c0d; cursor: grab; touch-action: none;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent), 0 0 0 7px var(--surface-2), 0 0 0 8px color-mix(in srgb, var(--text) 22%, transparent), inset 0 2px 10px #000;
+  }
+  .rdm-disc:active { cursor: grabbing; }
+  .rdm-disc canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+
+  .rdm-label { position: absolute; left: 0; right: 0; top: 398px; display: grid; justify-items: center; }
+  .rdm-name { font: 600 13px/18px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+  .rdm-act {
+    min-height: 44px; min-width: 200px; margin-top: -4px; padding: 0 16px; border: 0; border-radius: 22px; background: none;
+    color: var(--text-muted); font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; cursor: pointer;
+  }
+  .rdm-act:active { color: var(--text); }
+  .rdm-act:focus-visible { outline-offset: -4px; }
+
+  /* One recessed button. It sinks at the touch, before anything else happens. */
+  .rdm-key {
+    position: absolute; left: 50%; top: 464px; width: 88px; height: 88px; margin-left: -44px; padding: 0; border: 0; border-radius: 50%;
+    background: color-mix(in srgb, var(--text) 16%, var(--surface-2)); cursor: pointer; touch-action: none; -webkit-touch-callout: none;
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / .35);
+  }
+  .rdm-key i {
+    position: absolute; inset: 8px; border-radius: 50%; background: var(--surface);
+    box-shadow: 0 3px 5px rgb(0 0 0 / .3), inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent), inset 0 -8px 14px color-mix(in srgb, var(--text) 9%, transparent);
+    transition: transform 160ms var(--ease-spring), box-shadow 90ms;
+  }
+  .rdm-key i::after { content: ""; position: absolute; inset: 31px; border-radius: 50%; background: var(--accent); }
+  .rdm-key.is-down i { transform: translateY(2px) scale(.955); transition-duration: 30ms; box-shadow: 0 0 1px rgb(0 0 0 / .5), inset 0 3px 7px color-mix(in srgb, var(--text) 28%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .rdm-key i { transition: none; } }
+</style>
+
+<main class="rdm">
+  <div class="rdm-back" id="rdm-back">
+    <svg class="rdm-lines" viewBox="0 0 390 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-opacity=".2">
+        <path d="M0 78h112l14-14V0M390 78H292l-14-14V0M0 572h142l12 12h82l12-12h142"/>
+        <path d="M24 78v494M366 78v494" stroke-opacity=".1"/>
+      </g>
+      <g><circle cx="66" cy="34" r="26" fill="#101214"/><circle cx="66" cy="34" r="26" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><circle cx="66" cy="34" r="13" fill="#1d242b"/><circle cx="61" cy="28" r="3.5" fill="#7f93a8"/></g>
+      <g><circle cx="324" cy="34" r="26" fill="#101214"/><circle cx="324" cy="34" r="26" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><circle cx="324" cy="34" r="9" fill="#1d242b"/><circle cx="320" cy="30" r="2.5" fill="#7f93a8"/></g>
+      <rect x="184" y="29" width="22" height="10" rx="5" fill="currentColor" fill-opacity=".22"/>
+      <g stroke="currentColor" stroke-opacity=".45" fill="none"><circle cx="24" cy="98" r="6"/><path d="M20.500 98h7"/><circle cx="366" cy="98" r="6"/><path d="M366 94.500v7"/><circle cx="24" cy="552" r="6"/><path d="M21.500 549.500l5 5"/><circle cx="366" cy="552" r="6"/><path d="M362.500 552h7"/></g>
+    </svg>
+    <div class="rdm-disc" id="rdm-disc" role="img" aria-label=""><canvas id="rdm-led" aria-hidden="true"></canvas></div>
+    <div class="rdm-label">
+      <div class="rdm-name" id="rdm-name"></div>
+      <button class="rdm-act" id="rdm-act" type="button"></button>
+    </div>
+    <button class="rdm-key" id="rdm-key" type="button"><i></i></button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('rdm-' + id);
+  const disc = $('disc'), led = $('led'), key = $('key'), act = $('act'), back = $('back'), ctx = led.getContext('2d');
+  const N = 25, C = 12, TAU = Math.PI * 2, HOLD = 500, LONG = 1200;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+  const rnd = (n) => Math.floor(Math.random() * n);
+
+  /* ---- the lamps: 25 x 25 cut to a circle leaves 489 ---- */
+  const lamps = [], inside = new Uint8Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x - C) ** 2 + (y - C) ** 2 <= 156.25) { lamps.push(y * N + x); inside[y * N + x] = 1; }
+  const angleOf = (i) => (Math.atan2(i % N - C, C - Math.floor(i / N)) + TAU) % TAU; // clockwise from the top
+  const rim = lamps.filter((i) => (i % N - C) ** 2 + (Math.floor(i / N) - C) ** 2 > 132).sort((a, b) => angleOf(a) - angleOf(b));
+  let fb = new Float32Array(N * N);            // what the toy asks for, 0 to 1
+  const lit = new Float32Array(N * N);         // what the lamp is doing: quick to rise, slow to fade
+  const put = (x, y, b) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < N && y < N) { const i = y * N + x; if (b > fb[i]) fb[i] = b; } };
+  const rimAt = (a, spread, b) => rim.forEach((i) => { let d = Math.abs(angleOf(i) - ((a % TAU) + TAU) % TAU); d = Math.min(d, TAU - d); if (d < spread) fb[i] = Math.max(fb[i], b * (1 - (d / spread) ** 2 * .6)); });
+  const rimFill = (f, b) => rim.forEach((i) => { if (angleOf(i) < f * TAU) fb[i] = Math.max(fb[i], b); });
+
+  const FONT = {
+    A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101',
+    I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111', N: '110101101101101', O: '010101101101010', P: '110101110100100', R: '110101110101101',
+    S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '10001100011010110101' + '01010', M: '10001110111010110001' + '10001', X: '101101010101101', Y: '101101010010010',
+    0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001011001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001111',
+    '?': '110001010000010', '.': '0000000000000' + '10', ' ': '000000000000000'
+  };
+  const wide = (c) => FONT[c].length / 5;
+  function word(text, cy, scale, b, dx = 0, gate) {
+    const w = [...text].reduce((n, c) => n + (wide(c) + 1) * scale, -scale);
+    let x = Math.round(C - w / 2 + .5) + dx; const y = Math.round(cy - 2.5 * scale + .5);
+    for (const c of text) {
+      const cw = wide(c);
+      for (let i = 0; i < FONT[c].length; i++) if (FONT[c][i] === '1') for (let sy = 0; sy < scale; sy++) for (let sx = 0; sx < scale; sx++) {
+        const px = x + (i % cw) * scale + sx, py = y + Math.floor(i / cw) * scale + sy;
+        put(px, py, gate ? b * gate(px, py) : b);
+      }
+      x += (cw + 1) * scale;
+    }
+  }
+  /* tall digits, 5 x 9, drawn from seven strokes */
+  const SEG = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+  function tall(d, x, y, b) {
+    for (const s of SEG[d]) for (let i = 0; i < 5; i++) {
+      if (s === 'a') put(x + i, y, b); else if (s === 'g') put(x + i, y + 4, b); else if (s === 'd') put(x + i, y + 8, b);
+      else put(x + (s === 'b' || s === 'c' ? 4 : 0), y + i + (s === 'c' || s === 'e' ? 4 : 0), b);
+    }
+  }
+  const HANDS = {
+    rock: ['...##.##......', '.##+##+##.##..', '.##+##+##+##..', '.##+##+##+###.', '.##+##+##+####', '.+++++++++####', '##########++##', '###########+##', '.#########+###', '..###########.', '...#########..', '....#######...'],
+    paper: ['.....##.......', '..##.##.##....', '..##.##.##.##.', '..##.##.##.##.', '..##.##.##.##.', '..##.##.##.##.', '..##.##.##.##.', '..###########.', '#.###########.', '##.##########.', '###.#########.', '.############.', '..##########..', '...########...', '....######....'],
+    scissors: ['##.......##', '##.......##', '###.....###', '.##.....##.', '.###...###.', '..##...##..', '..###.###..', '...##.##...', '...........', '.##.##.####', '.##.##.####', '.######.###', '..########.', '...######..', '...######..']
+  };
+  function sprite(name, cy, b) {
+    const art = HANDS[name], x0 = Math.round(C - art[0].length / 2 + .5), y0 = Math.round(cy - art.length / 2 + .5);
+    art.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') put(x0 + x, y0 + y, c === '#' ? b : b * .3); }));
+  }
+
+  /* ---- the six toys. draw() asks for light, hold() is what the button does when held ---- */
+  let now = performance.now();
+  const oclock = (a) => (Math.round(((a % TAU) + TAU) % TAU / TAU * 12) || 12) + " o'clock";
+
+  const clock = {
+    name: 'Clock', until: 0,
+    hint: () => now < clock.until ? new Date().toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Hold for the date',
+    label: () => 'show the date',
+    text: () => { const d = new Date(); return now < clock.until ? clock.hint() : `Clock, ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; },
+    hold() { clock.until = now + 4000; say(new Date().toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })); },
+    draw() {
+      const d = new Date();
+      if (now < clock.until) {
+        word(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][d.getDay()], 5.5, 1, .7);
+        word(String(d.getDate()), 14, 2, 1);
+        return;
+      }
+      const h = d.getHours(), m = d.getMinutes();
+      tall(Math.floor(h / 10), 6, 3, 1); tall(h % 10, 14, 3, 1);
+      tall(Math.floor(m / 10), 6, 13, .5); tall(m % 10, 14, 13, .5);
+      rimAt((hf.reducedMotion ? d.getSeconds() : d.getSeconds() + d.getMilliseconds() / 1000) / 60 * TAU, .16, 1);
+    }
+  };
+
+  const bottle = {
+    name: 'Bottle', angle: .62, speed: 0, mode: 'rest', // rest, motor, coast, done
+    hint: () => bottle.mode === 'motor' ? 'Let go' : bottle.mode === 'coast' ? 'Round it goes' : bottle.mode === 'done' ? 'Points to ' + oclock(bottle.angle) : 'Hold to spin',
+    label: () => 'spin the bottle',
+    text: () => bottle.mode === 'done' ? 'Bottle points to ' + oclock(bottle.angle) : bottle.mode === 'rest' ? 'A bottle lying still' : 'The bottle is spinning',
+    hold() { bottle.speed = Math.max(bottle.speed, 9); bottle.mode = 'motor'; bottle.idx = 0; },
+    let() { // choose the winner first, then find the friction that ends exactly there: every direction is equally likely
+      if (bottle.mode !== 'motor') return;
+      const STOP = .22, w = bottle.speed, end = Math.random() * TAU;
+      let far = (w - STOP) / 1.05 - Math.PI;
+      far += (((end - bottle.angle - far) % TAU) + TAU) % TAU;
+      Object.assign(bottle, { mode: 'coast', from: bottle.angle, t0: now, w0: w, k: (w - STOP) / far, far, end: bottle.angle + far });
+      bottle.stop = Math.log(w / STOP) / bottle.k;
+    },
+    leave() { if (bottle.mode !== 'done') bottle.mode = 'rest'; bottle.speed = 0; },
+    draw(dt) {
+      if (bottle.mode === 'motor') { bottle.speed += (25 - bottle.speed) * (1 - Math.exp(-dt * 1.7)); bottle.angle += bottle.speed * dt; }
+      if (bottle.mode === 'coast') {
+        const t = (now - bottle.t0) / 1000;
+        if (hf.reducedMotion) bottle.angle = t < 1.6 ? bottle.end - (4 - Math.floor(t / .4)) * 1.9 : bottle.end;
+        else bottle.angle = bottle.from + (bottle.w0 / bottle.k) * (1 - Math.exp(-bottle.k * Math.min(t, bottle.stop)));
+        if (t >= (hf.reducedMotion ? 1.6 : bottle.stop)) { bottle.angle = bottle.end; bottle.mode = 'done'; bottle.doneAt = now; tick(12); say('Bottle points to ' + oclock(bottle.angle)); }
+      }
+      let a = bottle.angle; const since = (now - bottle.doneAt) / 1000;
+      if (bottle.mode === 'done' && !hf.reducedMotion) a -= .1 * Math.sin(since * 9) * Math.exp(-since * 3.6); // rocks once as it comes to rest
+      const c = Math.cos(a), s = Math.sin(a);
+      for (const i of lamps) {
+        const dx = i % N - C, dy = Math.floor(i / N) - C, u = dx * c + dy * s, v = -dx * s + dy * c; // v runs from neck to base
+        const half = v < -4 ? 1.15 : v < -.5 ? 1.15 + 2.6 * smooth(-4, -.5, v) : 3.75;
+        const d = Math.max(Math.abs(u) - half, Math.abs(v + .2) - 9.9), edge = clamp(1 - Math.abs(d + .55)), body = clamp(.5 - d);
+        const label = v > 2.2 && v < 6.4;
+        fb[i] = Math.max(edge, body * (v < -7.6 ? 1 : label ? .62 : .2));
+      }
+      if (bottle.mode === 'done') rimAt(a, .3, since * 1.5 % 1 < .6 || hf.reducedMotion ? 1 : .15);
+    }
+  };
+
+  const hand = {
+    name: 'Hand game', t0: 0, mode: 'rest', throw: 'rock',
+    hint: () => hand.mode === 'play' ? 'Get your hand ready' : hand.mode === 'shown' ? { rock: 'Rock', paper: 'Paper', scissors: 'Scissors' }[hand.throw] + '. Hold for another' : 'Hold to play',
+    label: () => 'play a round',
+    text: () => hand.mode === 'shown' ? 'The phone throws ' + hand.throw : hand.mode === 'play' ? 'Counting down from three' : 'A closed fist, waiting',
+    hold() { Object.assign(hand, { mode: 'play', t0: now, beat: -1, next: ['rock', 'paper', 'scissors'][rnd(3)] }); say('Ready. Three, two, one'); },
+    leave() { hand.mode = 'rest'; },
+    draw() {
+      const t = (now - hand.t0) / 1000;
+      if (hand.mode === 'play') {
+        if (t < .8) return word('READY', 12, 1, 1);
+        const b = (t - .8) / .62, n = Math.floor(b), f = b - n;
+        if (n >= 3) { hand.mode = 'shown'; hand.throw = hand.next; hand.t0 = now; flash = .5; tick(18); say('The phone throws ' + hand.throw); } else {
+          if (n !== hand.beat) { hand.beat = n; tick(5); }
+          rimFill((n + 1) / 3, .8);
+          sprite('rock', hf.reducedMotion ? 12 : 13 - 5 * Math.sin(Math.PI * clamp(f * 1.15)), 1); // up on the beat, down hard
+          return;
+        }
+      }
+      if (hand.mode === 'shown') { sprite(hand.throw, 12, 1); if (t > 6) hand.mode = 'rest'; return; }
+      sprite('rock', 12, hf.reducedMotion ? .7 : .62 + .2 * Math.sin(now / 700));
+    }
+  };
+
+  const LINES = [['YEP'], ['NAH'], ['ASK', 'SOUP'], ['NOT', 'YET'], ['BOLD', 'MOVE'], ['NAP', 'FIRST'], ['TWO', 'SOCKS'], ['OH', 'DEAR'], ['ONLY', 'TODAY'], ['WITH', 'CAKE']];
+  const order = lamps.reduce((m, i) => (m[i] = Math.random(), m), {});
+  const fortune = {
+    name: 'Fortune', energy: 0, stirred: false, at: 0, line: null, last: -1,
+    hint: () => fortune.energy > .25 ? 'Keep going, then stop' : fortune.line ? fortune.line.join(' ').toLowerCase().replace(/^./, (c) => c.toUpperCase()) : 'Shake the lights, or hold',
+    label: () => 'shake the ball',
+    text: () => fortune.line ? 'The ball says ' + fortune.line.join(' ').toLowerCase() : fortune.stirred ? 'The ball is churning' : 'A fortune ball, waiting for a shake',
+    hold() { fortune.stir(.9); fortune.motor = true; },
+    let() { fortune.motor = false; },
+    leave() { fortune.motor = false; fortune.stirred = false; fortune.energy = 0; },
+    stir(e) { fortune.energy = Math.min(1.25, fortune.energy + e); if (fortune.energy > .45) { fortune.stirred = true; fortune.line = null; } },
+    draw(dt) {
+      if (fortune.motor) fortune.energy = 1.1;
+      fortune.energy *= Math.exp(-dt * 1.9);
+      if (fortune.stirred && fortune.energy < .22) {
+        let n; do n = rnd(LINES.length); while (n === fortune.last);
+        fortune.last = n; fortune.line = LINES[n]; fortune.stirred = false; fortune.at = now; tick(14);
+        say('The ball says ' + fortune.line.join(' ').toLowerCase());
+      }
+      const e = clamp(fortune.energy), step = Math.floor(now / 70);
+      const settle = fortune.line ? (now - fortune.at) / 900 : 0;
+      if (e > .05 || (fortune.line && settle < 1)) for (const i of lamps) { // boiling lamps, which go out one by one as the answer surfaces
+        const x = i % N, y = Math.floor(i / N), h = Math.sin(x * 12.9 + y * 78.2 + (hf.reducedMotion ? 0 : step) * 37.7) * 43758.5, n = h - Math.floor(h);
+        const amount = fortune.line ? (order[i] > settle ? .55 : 0) : e;
+        if (n > .62) fb[i] = Math.max(fb[i], (n - .3) * amount);
+      }
+      if (fortune.line) {
+        const gate = (x, y) => settle > .25 + (order[y * N + x] ?? 0) * .75 ? 1 : 0;
+        if (fortune.line.length === 1) word(fortune.line[0], 12, 2, 1, 0, gate); else { word(fortune.line[0], 8, 1, 1, 0, gate); word(fortune.line[1], 16, 1, 1, 0, gate); }
+      } else if (e < .6) {
+        const wob = hf.reducedMotion ? 0 : Math.sin(now / 520) * 1.3;
+        word('?', 12, 2, (1 - e) * .9, Math.round(wob));
+      }
+      if (!fortune.line) for (const i of lamps) { const r = Math.hypot(i % N - C, Math.floor(i / N) - C); fb[i] = Math.max(fb[i], .3 * clamp(1 - Math.abs(r - 9.5))); }
+    }
+  };
+
+  const level = {
+    name: 'Level', tx: 5.6, ty: -3.8, zx: 0, zy: 0, x: 0, y: 0, vx: 0, vy: 0, since: 0, flat: false,
+    off: () => Math.hypot(level.tx - level.zx, level.ty - level.zy),
+    hint: () => level.flat ? 'Flat' : `${level.off().toFixed(1)}\u00b0 off. Drag to tilt`,
+    label: () => 'call this angle flat',
+    text: () => { const dx = level.tx - level.zx, dy = level.ty - level.zy; return level.flat ? 'Level. The ring is full' : `Bubble is ${level.off().toFixed(1)} degrees off, ${[Math.abs(dy) > .6 && (dy < 0 ? 'up' : 'down'), Math.abs(dx) > .6 && (dx < 0 ? 'left' : 'right')].filter(Boolean).join(' and ') || 'nearly centred'}`; },
+    hold() { level.zx = level.tx; level.zy = level.ty; say('This angle is now flat'); },
+    set(x, y) { const r = Math.hypot(x, y), k = r > 9 ? 9 / r : 1; level.tx = x * k; level.ty = y * k; },
+    draw(dt) {
+      const gx = level.tx - level.zx, gy = level.ty - level.zy;
+      if (hf.reducedMotion) { level.x = gx; level.y = gy; } else for (let i = 0; i < 3; i++) { // a lazy bubble in thick liquid: it swings past, then settles
+        const h = dt / 3; level.vx += (70 * (gx - level.x) - 6.5 * level.vx) * h; level.vy += (70 * (gy - level.y) - 6.5 * level.vy) * h; level.x += level.vx * h; level.y += level.vy * h;
+      }
+      const r = Math.hypot(level.x, level.y);
+      level.since = r < 1 ? level.since + dt : 0;
+      const flat = level.since > .4;
+      if (flat && !level.flat) { flash = .35; tick(16); say('Flat'); level.t0 = now; }
+      if (!flat && level.flat && r < 1.4 && level.since === 0) level.since = 0;
+      level.flat = flat;
+      const glow = flat ? smooth(0, .35, (now - level.t0) / 1000) * (hf.reducedMotion ? .55 : .5 + .16 * Math.sin((now - level.t0) / 480)) : 0;
+      const k = Math.min(1, 9.3 / (r || 1)), bx = C + level.x * k, by = C + level.y * k;
+      for (const i of lamps) {
+        const x = i % N, y = Math.floor(i / N), d = Math.hypot(x - C, y - C);
+        fb[i] = Math.max(clamp(1 - Math.abs(d - 3.6)) * (flat ? 1 : .5), d < 3.6 ? glow : 0, (x === C || y === C) && d > 5 && d < 11 && Math.round(d) % 2 ? .2 : 0);
+        const b = Math.hypot(x - bx, y - by); fb[i] = Math.max(fb[i], clamp(2.2 - b));
+      }
+    }
+  };
+
+  const watch = {
+    name: 'Stopwatch', on: false, t0: 0, sum: 0, held: null,
+    ms: () => watch.sum + (watch.on ? now - watch.t0 : 0),
+    say: (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}.${Math.floor(ms / 100) % 10}`,
+    hint: () => watch.on ? 'Hold to stop' : watch.sum ? `${watch.say(watch.sum)}. Hold longer to clear` : 'Hold to start',
+    label: () => watch.on ? 'stop' : watch.sum ? 'go on, keep holding to clear' : 'start',
+    text: () => `Stopwatch ${watch.on ? 'running' : 'stopped'}, ${Math.floor(watch.ms() / 60000)} minutes ${Math.floor(watch.ms() / 1000) % 60} seconds`,
+    /* Time counts from the moment the finger lands. A press that turns out to be a tap is taken back. */
+    down(at) { watch.held = { on: watch.on, t0: watch.t0, sum: watch.sum }; if (watch.on) { watch.sum += at - watch.t0; watch.on = false; } else { watch.t0 = at; watch.on = true; } },
+    tap() { Object.assign(watch, watch.held); },
+    hold() { say(watch.on ? 'Started' : 'Stopped at ' + watch.say(watch.sum)); },
+    longer() { if (!watch.held?.sum || watch.held.on) return false; watch.on = false; watch.sum = 0; say('Cleared'); return true; },
+    draw() {
+      const ms = watch.ms(), s = Math.floor(ms / 1000), b = watch.on || !watch.sum || now % 900 < 620 || hf.reducedMotion ? 1 : .35;
+      tall(Math.floor(s % 60 / 10), 6, 9, b); tall(s % 10, 14, 9, b);
+      word(String(Math.floor(s / 60) % 100), 4.5, 1, .55);
+      word('.' + Math.floor(ms / 100) % 10, 20.500, 1, .55, -1);
+      rimFill(ms / 60000 % 1, .55); if (watch.on || ms) rimAt(ms / 60000 * TAU, .14, 1);
+    }
+  };
+
+  const toys = [clock, bottle, hand, fortune, level, watch];
+  let cur = 0, shove = null, dotsUntil = 0, flash = 0;
+
+  /* ---- one button ---- */
+  let press = null, passed = 0, hintAt = 0, hinted = 0;
+  const tick = (ms) => { if (!hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); };
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+
+  function step(dir) {
+    const old = toys[cur];
+    old.leave?.();
+    shove = hf.reducedMotion ? null : { from: Float32Array.from(shown), t0: performance.now(), dir };
+    cur = (cur + dir + toys.length) % toys.length;
+    dotsUntil = performance.now() + 1300;
+    passed++;
+    hintAt = passed >= 3 && hinted < 2 ? performance.now() + 1100 : 0;
+    caption();
+    say(`${toys[cur].name}. Hold to ${toys[cur].label()}`);
+  }
+  function down(at = performance.now()) {
+    if (press) return;
+    now = performance.now(); hintAt = 0;
+    press = { at, toy: toys[cur], fired: false, longer: false };
+    key.classList.add('is-down');
+    press.toy.down?.(at);
+  }
+  function up(cancel) {
+    if (!press) return;
+    const p = press; press = null; now = performance.now();
+    key.classList.remove('is-down');
+    if (p.fired) p.toy.let?.(); else { p.toy.tap?.(); if (!cancel) step(1); }
+  }
+  function charge() { // the ring closes at half a second and the toy goes at once, without waiting for release
+    if (!press) return;
+    const held = now - press.at;
+    if (!press.fired && held >= HOLD) { press.fired = true; flash = .3; passed = 0; hinted = 2; tick(20); press.toy.hold(); caption(); }
+    if (press.fired && !press.longer && held >= LONG) { press.longer = true; if (press.toy.longer?.()) { flash = .3; tick([10, 40, 10]); caption(); } }
+  }
+  key.addEventListener('pointerdown', (e) => { if (e.button || press) return; key.setPointerCapture(e.pointerId); down(); });
+  key.addEventListener('pointerup', () => up());
+  key.addEventListener('pointercancel', () => up(true));
+  key.addEventListener('contextmenu', (e) => e.preventDefault());
+  key.addEventListener('click', (e) => { if (!e.detail && !press) step(1); }); // assistive tech has no press and hold here: see the caption button
+  let byHand = 0;
+  act.addEventListener('click', () => { // the caption does the same as a hold, for anyone who cannot hold
+    if (press) return;
+    down(); press.at -= HOLD; charge(); clearTimeout(byHand); byHand = setTimeout(() => up(true), 450);
+  });
+  addEventListener('blur', () => up(true));
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (arrow && toys[cur] === level && (e.shiftKey || arrow[1])) { level.set(level.tx + arrow[0] * .5, level.ty + arrow[1] * .5); e.preventDefault(); return; }
+    if (arrow?.[0]) { e.preventDefault(); if (!press) step(arrow[0]); return; }
+    if (e.key === 's' || e.key === 'S') { if (toys[cur] === fortune) { fortune.stir(.5); jolt(Math.random() < .5 ? -1 : 1); } return; }
+    if ((e.key === ' ' || e.key === 'Enter') && e.target !== act) { e.preventDefault(); if (!e.repeat) down(); }
+  });
+  addEventListener('keyup', (e) => { if ((e.key === ' ' || e.key === 'Enter') && e.target !== act) { e.preventDefault(); up(); } });
+
+  /* ---- the phone in your hand: dragging the matrix tilts and shakes it ---- */
+  const body = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+  let grab = null;
+  const jolt = (d) => { body.vx += d * 90; body.vy -= 40; };
+  disc.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    disc.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, bx: level.tx, by: level.ty, t: e.timeStamp };
+  });
+  disc.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const dx = e.clientX - grab.x, dy = e.clientY - grab.y, mx = e.clientX - grab.lx, my = e.clientY - grab.ly;
+    if (toys[cur] === level) level.set(grab.bx + dx / 12, grab.by + dy / 12); // one lamp is one degree and one lamp of finger travel
+    else { body.tx = clamp(dx / 9, -9, 9); body.ty = clamp(dy / 9, -9, 9); }
+    if (toys[cur] === fortune) {
+      const turn = mx * (grab.mx || 0) + my * (grab.my || 0) < 0; // changing direction is what makes it a shake
+      fortune.stir(Math.hypot(mx, my) / 900 + (turn && Math.hypot(mx, my) > 3 ? .22 : 0));
+    }
+    if (Math.hypot(mx, my) > 1) { grab.mx = mx; grab.my = my; }
+    grab.lx = e.clientX; grab.ly = e.clientY;
+  });
+  const letGo = (e) => { if (e.pointerId !== grab?.id) return; grab = null; body.tx = body.ty = 0; };
+  disc.addEventListener('pointerup', letGo); disc.addEventListener('pointercancel', letGo);
+  addEventListener('deviceorientation', (e) => { // a real phone lying nearly flat drives the level itself
+    if (e.gamma == null || grab || Math.abs(e.gamma) > 25 || Math.abs(e.beta) > 25) return;
+    level.set(-e.gamma, -e.beta);
+  });
+
+  /* ---- light ---- */
+  const shown = new Float32Array(N * N); // composed frame before lamp physics
+  let size = 0, onColor = '#fff';
+  function tint() {
+    const probe = document.createElement('i');
+    probe.style.color = 'color-mix(in srgb, var(--accent) 26%, #fff)'; disc.append(probe);
+    onColor = getComputedStyle(probe).color; probe.remove();
+  }
+  function fit() { const r = disc.clientWidth, d = Math.min(3, devicePixelRatio || 1); size = r; led.width = led.height = Math.round(r * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+
+  let said = '', sub = '', title = '';
+  function caption() {
+    const t = toys[cur], h = t.hint(), a = t.text();
+    if (title !== t.name) $('name').textContent = title = t.name;
+    if (h !== sub) act.textContent = sub = h;
+    if (a !== said) disc.setAttribute('aria-label', said = a);
+    const k = `Next toy. Hold to ${t.label()}`;
+    if (key.getAttribute('aria-label') !== k) key.setAttribute('aria-label', k);
+  }
+
+  function frame(dt) {
+    fb.fill(0);
+    charge();
+    toys[cur].draw(dt);
+    if (watch.on && toys[cur] !== watch && now % 1000 < 500) rimAt(Math.PI, .1, 1); // still counting in the background
+    if (shove) { // the new toy pushes the old one off the glass
+      const p = 1 - (1 - clamp((now - shove.t0) / 210)) ** 3, s = Math.round(p * N), next = Float32Array.from(fb);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const from = shove.dir > 0 ? x + s : x - s, i = y * N + x;
+        fb[i] = from >= 0 && from < N ? shove.from[y * N + from] : next[y * N + (shove.dir > 0 ? from - N : from + N)] || 0;
+      }
+      if (p === 1) shove = null;
+    }
+    shown.set(fb);
+    if (now < dotsUntil && !press) { for (let x = 6; x < 19; x++) for (let y = 21; y < 24; y++) fb[y * N + x] = 0; toys.forEach((_, i) => put(7 + i * 2, 22, i === cur ? 1 : .3)); }
+    let ring = 0;
+    if (press) ring = press.fired ? 0 : clamp((now - press.at) / HOLD);
+    if (press?.fired && press.toy === watch && press.toy.held?.sum && !press.toy.held.on && !press.longer) ring = clamp((now - press.at - HOLD) / (LONG - HOLD));
+    let teach = 0;
+    if (hintAt && now > hintAt) { teach = (now - hintAt) / 1000; if (teach > 1.3) { hintAt = 0; hinted++; teach = 0; } }
+    key.classList.toggle('is-down', !!press || (teach > 0 && teach < .8));
+    if (teach) ring = teach < .8 ? teach / .8 * .5 : .5 * (1 - (teach - .8) / .5);
+    if (ring) rim.forEach((i) => { const a = angleOf(i) / TAU; fb[i] = a <= ring ? 1 : fb[i] * .25; });
+
+    const rise = 1 - Math.exp(-dt / .012), fall = 1 - Math.exp(-dt / .055);
+    ctx.clearRect(0, 0, size, size);
+    const pitch = (size - 16) / N, r = pitch * .36;
+    ctx.fillStyle = onColor;
+    for (const i of lamps) {
+      const goal = Math.max(fb[i], flash);
+      lit[i] += (goal - lit[i]) * (goal > lit[i] ? rise : fall);
+      const b = lit[i], x = 8 + (i % N + .5) * pitch, y = 8 + (Math.floor(i / N) + .5) * pitch;
+      if (b > .3) { ctx.globalAlpha = (b - .3) * .26; ctx.beginPath(); ctx.arc(x, y, r * 1.9, 0, TAU); ctx.fill(); }
+      ctx.globalAlpha = .085 + b * .915; ctx.beginPath(); ctx.arc(x, y, r * (.86 + b * .2), 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (flash) flash = flash < .02 ? 0 : flash * Math.exp(-dt * 16);
+
+    if (hf.reducedMotion) back.style.transform = ''; else {
+      const gx = toys[cur] === level ? level.tx * .9 : body.tx, gy = toys[cur] === level ? level.ty * .9 : body.ty;
+      for (let i = 0; i < 2; i++) { const h = dt / 2; body.vx += (260 * (gx - body.x) - 17 * body.vx) * h; body.vy += (260 * (gy - body.y) - 17 * body.vy) * h; body.x += body.vx * h; body.y += body.vy * h; }
+      const rattle = toys[cur] === fortune && fortune.motor ? Math.sin(now / 17) * 1.6 : 0;
+      back.style.transform = Math.abs(body.x) + Math.abs(body.y) + Math.abs(rattle) < .02 ? '' : `translate(${body.x * .7 + rattle}px, ${body.y * .7}px) rotateY(${body.x * .8}deg) rotateX(${-body.y * .8}deg)`;
+    }
+  }
+
+  let raf = 0, before = 0, capAt = 0;
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    now = performance.now();
+    const dt = clamp((t - before) / 1000, .001, .04); before = t;
+    frame(dt);
+    if (now - capAt > 90) { capAt = now; caption(); }
+  }
+  const run = () => { if (!raf && !hf.paused) { before = performance.now(); raf = requestAnimationFrame(loop); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; up(true); });
+  hf.on('resume', run);
+  hf.on('theme', tint);
+  addEventListener('resize', fit);
+  tint(); fit(); caption(); run();
+
+  /* Gallery card: the button is pressed for you. Spin, settle, next toy, throw, back again. */
+  if (hf.preview) {
+    cur = 1; passed = -99; bottle.mode = 'done'; bottle.doneAt = now; caption();
+    const tap = () => { down(); setTimeout(up, 110); };
+    const script = [[700, () => down()], [1300, () => up()], [6200, tap], [900, () => down()], [650, () => up()], [5600, tap], [900, () => down()], [1100, () => up()], [4300, () => { step(-1); }], [420, () => step(-1)]];
+    let i = 0, timer;
+    const play = () => { const [gap, go] = script[i % script.length]; timer = setTimeout(() => { go(); i++; play(); }, i ? gap : 2600); }; // opens on a result
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', () => { i = 0; cur = 1; if (!hf.reducedMotion) play(); });
+    if (!hf.paused && !hf.reducedMotion) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

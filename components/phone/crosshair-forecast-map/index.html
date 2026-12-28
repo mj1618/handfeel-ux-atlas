@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosshair Forecast Map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .chf { position: relative; width: 100%; height: 100vh; min-height: 480px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .chf [hidden] { display: none !important; }
+  .chf button { min-width: 44px; min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .chf-map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .chf-map:active { cursor: grabbing; }
+  .chf-map:focus-visible { outline: 0; }
+  .chf-map:focus-visible ~ .chf-aim .chf-ring { stroke-width: 5; }
+  .chf-glass { background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); box-shadow: var(--shadow); }
+
+  .chf-read { position: absolute; left: 10px; right: 10px; top: 12px; padding: 10px 14px 9px; border-radius: calc(var(--radius) * 1.4); pointer-events: none; }
+  .chf-main { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 14px; }
+  .chf-kn { font-size: 50px; line-height: 48px; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .chf-kn span { display: inline-block; min-width: 1.18em; text-align: right; }
+  .chf-kn small { margin-left: 4px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+  .chf-more { font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .chf-more b { font-weight: 650; }
+  .chf-more span { color: var(--text-muted); }
+  .chf-dial { width: 48px; height: 48px; display: grid; place-items: center; }
+  .chf-where { margin-top: 5px; font-size: 14px; line-height: 19px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .chf-where b { color: var(--text); font-weight: 650; }
+  .chf-vs { display: flex; align-items: center; gap: 8px; margin: 7px -8px -6px 0; border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); font-size: 14px; line-height: 18px; pointer-events: auto; font-variant-numeric: tabular-nums; }
+  .chf-vs > span { flex: 1; } .chf-vs b { font-weight: 700; }
+  .chf-vs svg { flex: none; }
+
+  .chf-aim { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .chf-aim svg { position: absolute; left: -60px; top: -60px; overflow: visible; }
+  .chf-full { transition: transform 420ms var(--ease-out), opacity 300ms; }
+  .is-idle .chf-full { transform: scale(.36); opacity: 0; }
+  .chf-dot { opacity: 0; transition: opacity 300ms, transform 420ms var(--ease-out); transform: scale(2.4); }
+  .is-idle .chf-dot { opacity: 1; transform: none; }
+  .chf-lead { position: absolute; left: -1px; bottom: 50px; width: 2px; opacity: .7; background: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent); transform-origin: bottom; transition: transform 260ms var(--ease-out), opacity 300ms; }
+  .is-idle .chf-lead { transform: scaleY(0); opacity: 0; }
+
+  .chf-pin { position: absolute; left: 0; top: 0; z-index: 1; }
+  .chf button.chf-flag { position: absolute; left: -10px; top: -46px; width: 44px; height: 50px; }
+  .chf-flag svg { display: block; overflow: visible; }
+  .chf-flag.is-new svg { animation: chf-plant 380ms cubic-bezier(.3, 1.5, .5, 1); transform-origin: 10px 46px; }
+  @keyframes chf-plant { from { transform: translateY(-46px) rotate(-12deg); opacity: 0; } }
+  .chf button.chf-edge { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; width: 92px; height: 44px; left: -46px; top: -22px; padding: 0 8px; border-radius: 22px; background: var(--accent-2); color: var(--on-accent-2); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .chf-tools { position: absolute; right: 10px; display: grid; gap: 8px; justify-items: end; }
+  .chf-zoom { display: grid; border-radius: calc(var(--radius) * 1.4); overflow: hidden; }
+  .chf-zoom button + button { border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+  .chf-zoom svg, .chf-play svg { display: block; margin: auto; }
+  .chf button.chf-drop { height: 48px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 650; box-shadow: var(--shadow); }
+  .chf button:active { filter: brightness(.9); }
+  .chf-snap { position: absolute; left: 10px; }
+  .chf-snap button { padding: 0 14px; border-radius: 22px; font-size: 14px; font-weight: 600; }
+
+  .chf-panel { position: absolute; left: 0; right: 0; bottom: 0; border-radius: calc(var(--radius) * 1.8) calc(var(--radius) * 1.8) 0 0; border-width: 1px 0 0; padding: 4px 0 14px; }
+  .chf-bar { display: grid; grid-template-columns: 48px 1fr auto 48px; align-items: center; padding: 0 8px 0 10px; }
+  .chf-when { font-size: 20px; line-height: 24px; font-weight: 650; font-variant-numeric: tabular-nums; padding-left: 6px; white-space: nowrap; }
+  .chf-when small { display: block; font-size: 12px; line-height: 15px; font-weight: 500; color: var(--text-muted); }
+  .chf button.chf-now { padding: 0 12px; font-size: 14px; font-weight: 650; color: var(--accent); }
+  .chf-strip { position: relative; height: 154px; margin-top: 2px; overflow: hidden; touch-action: none; cursor: ew-resize; transition: height 260ms var(--ease-out); }
+  .is-low .chf-strip { height: 74px; }
+  .chf-strip canvas { position: absolute; left: 0; top: 0; width: 100%; height: 154px; }
+  .chf-strip:focus-visible { outline-offset: -3px; }
+  .chf-fold svg { display: block; margin: auto; transition: transform var(--dur-2); }
+  .is-low .chf-fold svg { transform: rotate(180deg); }
+  @media (min-width: 700px) { .chf-read { right: auto; width: 370px; } }
+  @media (prefers-reduced-motion: reduce) { .chf *, .chf-flag.is-new svg { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="chf" id="chf">
+  <canvas class="chf-map" id="chf-map" tabindex="0" role="application" aria-roledescription="map" aria-label="Kestrel Sound wind map. Arrow keys move the map under the crosshair, plus and minus zoom, N goes to the next place, P pins"></canvas>
+
+  <div class="chf-aim" id="chf-aim" aria-hidden="true">
+    <div class="chf-lead" id="chf-lead"></div>
+    <svg width="120" height="120" viewBox="-60 -60 120 120" fill="none">
+      <g class="chf-full"><g id="chf-halo" stroke="var(--bg)" stroke-opacity=".75" stroke-width="7"><circle r="34"/><path d="M0-50V-26M0 50V26M-50 0H-26M50 0H26"/></g>
+        <circle class="chf-ring" r="34" stroke="var(--text)" stroke-width="2.500"/><path d="M0-50V-26M0 50V26M-50 0H-26M50 0H26" stroke="var(--text)" stroke-width="2.500"/>
+        <circle r="3.500" fill="var(--text)" stroke="var(--bg)" stroke-width="1.500"/>
+        <g id="chf-vane"><path d="M0-47-8-30H8z" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" transform="rotate(180)"/></g></g>
+      <g class="chf-dot"><circle r="8" stroke="var(--bg)" stroke-opacity=".8" stroke-width="6"/><circle r="8" stroke="var(--text)" stroke-width="2.500"/><circle r="2" fill="var(--text)"/></g>
+    </svg>
+  </div>
+
+  <div class="chf-pin" id="chf-pin" hidden>
+    <button type="button" class="chf-flag" id="chf-flag"><svg width="44" height="50" viewBox="0 0 44 50" aria-hidden="true"><ellipse cx="10" cy="46" rx="6" ry="2.500" fill="var(--text)" opacity=".4"/><path d="M10 46V6" stroke="var(--bg)" stroke-width="6" stroke-linecap="round"/><path d="M10 6h27l-6 8.500 6 8.500H10z" fill="var(--accent-2)" stroke="var(--bg)" stroke-width="2"/><path d="M10 46V6" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <button type="button" class="chf-edge" id="chf-edge" hidden><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path id="chf-tip" d="M6 0-4-5.500V5.500z" fill="currentColor"/></svg><span></span></button>
+  </div>
+
+  <section class="chf-read chf-glass" id="chf-read" aria-label="Wind at the crosshair">
+    <div class="chf-main">
+      <div class="chf-kn"><span id="chf-kn"></span><small>kn</small></div>
+      <div class="chf-more"><div><span>Gusts</span> <b id="chf-gu"></b></div><div><span>From</span> <b id="chf-di"></b></div></div>
+      <div class="chf-dial" aria-hidden="true"><svg width="48" height="48" viewBox="-24 -24 48 48" fill="none"><circle r="21" stroke="var(--border)" stroke-width="2"/><g id="chf-arrow"><path d="M0 15V-13M-7-6 0-14 7-6" stroke="var(--accent)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+    </div>
+    <div class="chf-where" id="chf-where"></div>
+    <div class="chf-vs" id="chf-vs" hidden><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 17V1h12l-3 4 3 4H2" fill="var(--accent-2)" stroke="var(--accent-2)" stroke-width="2" stroke-linejoin="round"/></svg><span id="chf-vstext"></span><button type="button" id="chf-unpin" aria-label="Remove the pin"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  </section>
+
+  <div class="chf-tools" id="chf-tools">
+    <div class="chf-zoom chf-glass"><button type="button" id="chf-in" aria-label="Zoom in"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><button type="button" id="chf-out" aria-label="Zoom out"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div>
+    <button type="button" class="chf-drop" id="chf-drop"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 17V1h12l-3 4 3 4H2" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></svg><span id="chf-droptext">Pin</span></button>
+  </div>
+  <div class="chf-snap" id="chf-snap"><button type="button" class="chf-glass" id="chf-chip" hidden></button></div>
+
+  <section class="chf-panel chf-glass" id="chf-panel" aria-label="Forecast">
+    <div class="chf-bar">
+      <button type="button" class="chf-play" id="chf-play" aria-label="Play forecast"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path id="chf-playicon" d="M6 3.500v15L18.500 11z" fill="currentColor"/></svg></button>
+      <div class="chf-when"><span id="chf-when"></span><small id="chf-in-h"></small></div>
+      <button type="button" class="chf-now" id="chf-nowb">Now</button>
+      <button type="button" class="chf-fold" id="chf-fold" aria-expanded="true" aria-controls="chf-strip" aria-label="Forecast detail"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 6.500 9 12l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="chf-strip" id="chf-strip" role="slider" tabindex="0" aria-label="Forecast hour" aria-valuemin="0" aria-valuemax="48"><canvas id="chf-sc" aria-hidden="true"></canvas></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('chf-' + id), root = document.getElementById('chf'), cv = $('map'), g = cv.getContext('2d'), sc = $('sc'), sg = sc.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+  /* ================= Kestrel Sound. Nautical miles, x east, y south ================= */
+  const BOX = { x0: 1, y0: 2, x1: 21, y1: 26 }, HOURS = 48, START = 14 /* o'clock, a Friday */;
+  const blob = (pts) => { const p = new Path2D(), n = pts.length, at = (i) => pts[(i + n) % n]; pts.forEach((q, i) => { const a = at(i - 1), b = at(i + 1), c = at(i + 2); if (!i) p.moveTo(...q); p.bezierCurveTo(q[0] + (b[0] - a[0]) / 6, q[1] + (b[1] - a[1]) / 6, b[0] - (c[0] - q[0]) / 6, b[1] - (c[1] - q[1]) / 6, ...b); }); p.closePath(); return p; };
+  const LAND = [
+    [[8.6, 6.6], [9.7, 5.9], [10.9, 6.3], [11.2, 7.3], [10.9, 8.1], [11.3, 8.8], [12.2, 9.2], [12.6, 10.4], [11.9, 11.7], [10.6, 12.3], [9.3, 11.6], [8.3, 10.2], [8.0, 8.4]],   // Great Kestrel, with Gull Bay in its north-east side
+    [[11.7, 17.4], [12.9, 16.9], [14.1, 17.5], [14.4, 18.7], [13.7, 19.2], [13.3, 20.0], [12.2, 19.9], [11.4, 18.8]],     // Little Kestrel, with Cod Hole to the south-east
+    [[5.9, 17.4], [6.8, 16.6], [7.8, 17.0], [8.0, 18.2], [7.3, 19.3], [6.2, 19.0]],                                       // Holm
+    [[4.6, 11.1], [4.95, 10.8], [5.3, 11.0], [5.25, 11.4], [4.8, 11.45]],                                                 // the skerry
+    [[40, -10], [17.6, -10], [17.1, 1], [16.7, 4], [17.4, 6.2], [16.8, 8.4], [17.2, 10.6], [18.2, 12.2], [18.7, 13.2], [18.9, 14.1], [18.5, 14.9], [17.7, 15.7], [17.5, 17.6], [18.3, 20], [17.8, 23], [18.6, 27], [18.2, 40], [40, 40]], // mainland
+  ];
+  const land = new Path2D(); LAND.forEach((p) => land.addPath(blob(p)));
+  const PLACES = [['Port Ansel', 17.75, 14.2], ['Gull Bay', 11.75, 8.05], ['Long Reach', 14.9, 11.4], ['Cod Hole', 14.25, 19.85], ['Holm Pool', 8.15, 19.2], ['Skerry Light', 4.35, 11.75]].map(([name, x, y]) => ({ name, x, y }));
+  const HILLS = [[9.9, 7.2, 1.2], [10.3, 9.4, 1.9], [10.9, 11, 1.2], [12.9, 18.2, 1.35], [6.9, 17.9, 1.15], [5, 11.1, .3]]; // what gives shelter
+
+  // Distance to the shore for "on land" and "nearest water"
+  const Q = .1, QX = 260, QY = 320, isLand = new Uint8Array(QX * QY);
+  { const c = document.createElement('canvas'); c.width = QX; c.height = QY; const q = c.getContext('2d', { willReadFrequently: true }); q.setTransform(10, 0, 0, 10, 20, 20); q.fill(land); const d = q.getImageData(0, 0, QX, QY).data; for (let i = 0; i < isLand.length; i++) isLand[i] = d[i * 4 + 3] > 127; }
+  const ashore = (x, y) => { const i = Math.floor((x + 2) / Q), j = Math.floor((y + 2) / Q); return i < 0 || j < 0 || i >= QX || j >= QY ? x > 18 : !!isLand[j * QX + i]; };
+  const toWater = (x, y) => { for (let r = .05; r < 6; r += .05) for (let a = 0; a < 6.28; a += .2) if (!ashore(x + r * Math.cos(a), y + r * Math.sin(a))) return r; return 6; };
+
+  /* ================= The weather: any place, any hour, instantly ================= */
+  const curve = (pts, t) => { for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], smooth(pts[i - 1][0], pts[i][0], t)); return pts[pts.length - 1][1]; };
+  const AHEAD = [[-9, 10], [0, 11], [6, 8], [11, 2], [15, 5], [19, 10], [24, 13], [60, 14]], BEHIND = [[0, 28], [27, 28], [34, 23], [42, 15], [60, 9]];
+  let memo = { t: NaN };
+  function hour(t) { if (memo.t !== t) memo = { t, a: curve(AHEAD, t), b: curve(BEHIND, t), lx: -3 + t * .42, ly: 1.5 + Math.sin(t / 9) * 2 }; return memo; }
+  const frontAt = (x, y, t) => x + .32 * (y - 11.5) - 4.35 - 4 * (t - 23); // miles ahead of the cold front; below zero it has passed
+  const W = { s: 0, d: 0, g: 0 }; // reused: called tens of thousands of times a second
+  function wind(x, y, t) {
+    const h = hour(t), f = frontAt(x, y, t), past = 1 - smooth(-.9, .9, f), rx = x - h.lx, ry = y - h.ly, low = Math.exp(-(rx * rx + ry * ry) / 60);
+    let d = lerp(222 + 14 * Math.sin(x * .22 + t * .1) - 10 * low, 312 + 9 * Math.sin(y * .25 - t * .08), past);       // where it blows from
+    let s = lerp(h.a * (1 + .16 * Math.sin(x * .31 - y * .23 + t * .19)) + 5 * low, h.b * (1 + .1 * Math.sin(y * .4 + x * .2 - t * .15)), past);
+    const squall = Math.exp(-(f * f) / 1.6) * 5; s += squall;
+    const a = d * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a); let calm = 0; // downwind
+    for (const [cx, cy, r] of HILLS) { const px = x - cx, py = y - cy, along = px * ux + py * uy, off = Math.abs(px * uy - py * ux) / (r * 1.25); if (along > -r && off < 1) { const c = smooth(-r, r * .6, along) * Math.exp(-Math.max(0, along - r) / (r * 3.2)) * (1 - off * off); if (c > calm) calm = c; } }
+    const coast = smooth(15.6, 18.4, x) * .22; // the shore drags a little
+    W.s = s * (1 - .58 * calm) * (1 - coast); W.d = (d + 360) % 360; W.g = W.s * (1.28 + .22 * calm) + 1 + squall * .6; return W;
+  }
+  const NAMES = 'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' '), LONG = { N: 'north', E: 'east', S: 'south', W: 'west' };
+  const compass = (d) => NAMES[Math.round(d / 22.5) % 16], spoken = (d) => [...compass(d)].map((c) => LONG[c]).join(' ');
+  const clock = (t) => { const h = START + Math.round(t); return ['Today', 'Tomorrow', 'Sunday'][Math.floor(h / 24)] + ' ' + String(h % 24).padStart(2, '0') + ':00'; };
+
+  /* ================= State ================= */
+  const cam = { x: 15.6, y: 13.1, z: 30 }, vel = { x: 0, y: 0 };
+  let zTo = 30, glide = null, time = 0, tVel = 0, tTo = null, drag = null, scrub = null, playing = false, pin = null, oldPin = null, undoT = 0;
+  let w = 390, h = 844, dpr = 2, ax = 195, ay = 400 /* the aim point */, topEdge = 140, lowEdge = 620, touched = performance.now(), idle = false, turn = 0, raf = 0, last = 0, C;
+  const bars = Array.from({ length: HOURS + 1 }, () => ({ s: 0, g: 0, d: 0 })), pinBars = new Float32Array(HOURS + 1); let fresh = true;
+  const sx = (x) => ax + (x - cam.x) * cam.z, sy = (y) => ay + (y - cam.y) * cam.z;
+
+  /* ================= Colour ================= */
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgb = (n) => { probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), css = (c, a = 1) => `rgb(${c.map(Math.round).join(' ')} / ${a})`;
+  const hued = (a, b, t) => { const v = getComputedStyle(document.documentElement), c = `color-mix(in oklch, ${v.getPropertyValue(b).trim()} ${t * 100}%, ${v.getPropertyValue(a).trim()})`; probe.fillStyle = '#010203'; probe.fillStyle = c; if (probe.fillStyle === '#010203') return mix(rgb(a), rgb(b), t); probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const RAMP = new Uint8Array(41 * 3); // one colour a knot, light always moving the same way so that it reads without hue
+  function palette() {
+    const t = Object.fromEntries(['bg', 'surface', 'surface-2', 'text', 'text-muted', 'accent', 'accent-2', 'info', 'border'].map((n) => [n, rgb('--' + n)])), dark = t.bg[0] * .3 + t.bg[1] * .59 + t.bg[2] * .11 < 120;
+    const stops = [[0, mix(t.bg, t.info, .08)], [8, mix(t.bg, t.info, .36)], [16, mix(t.bg, hued('--info', '--accent', .55), .66)], [26, mix(t.bg, t.accent, .94)], [40, mix(t.accent, t.text, .6)]];
+    for (let k = 0; k <= 40; k++) { let i = 1; while (stops[i][0] < k) i++; const c = mix(stops[i - 1][1], stops[i][1], (k - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0])); RAMP.set(c.map(Math.round), k * 3); }
+    C = { ...t, dark, land: dark ? mix(t['surface-2'], t.text, .07) : mix(t['surface-2'], t.text, .06) };
+  }
+  const ramp = (s) => { const k = clamp(Math.round(s), 0, 40) * 3; return [RAMP[k], RAMP[k + 1], RAMP[k + 2]]; };
+  const bright = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11;
+
+  /* ================= Drawing the map ================= */
+  const low = document.createElement('canvas'), lg = low.getContext('2d'); let px;
+  const CELL = 6, flies = Array.from({ length: 300 }, () => ({ n: 0, life: 0, p: new Float32Array(24) }));
+  function field() {
+    const d = px.data, W0 = low.width, H0 = low.height;
+    for (let j = 0, i = 0; j < H0; j++) for (let k = 0; k < W0; k++, i += 4) { const s = wind(cam.x + (k * CELL - ax) / cam.z, cam.y + (j * CELL - ay) / cam.z, time).s, f = clamp(s, 0, 39.99), n = f | 0, r = f - n, q = n * 3; d[i] = lerp(RAMP[q], RAMP[q + 3], r); d[i + 1] = lerp(RAMP[q + 1], RAMP[q + 4], r); d[i + 2] = lerp(RAMP[q + 2], RAMP[q + 5], r); d[i + 3] = 255; }
+    lg.putImageData(px, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(low, -CELL / 2, -CELL / 2, W0 * CELL, H0 * CELL);
+  }
+  function streaks(dt) { // advected in map space, so a pan carries them along instead of smearing them
+    const sets = [[], [], [], []];
+    for (const f of flies) {
+      if (f.life <= 0 || !f.n) { f.n = 1; f.life = .6 + Math.random() * 1.6; f.p[0] = cam.x + (Math.random() * w - ax) / cam.z; f.p[1] = cam.y + (Math.random() * (h + 40) - ay) / cam.z; if (ashore(f.p[0], f.p[1])) f.n = 0; continue; }
+      const x = f.p[0], y = f.p[1], v = wind(x, y, time), a = v.d * Math.PI / 180, step = (6 + v.s * 4.2) * dt / cam.z, nx = x - Math.sin(a) * step, ny = y + Math.cos(a) * step;
+      f.p.copyWithin(2, 0, 22); f.p[0] = nx; f.p[1] = ny; f.n = Math.min(12, f.n + 1); f.life -= dt; if (ashore(nx, ny)) f.life = 0;
+      const tone = bright(ramp(v.s)) > 128 === C.dark ? 2 : 0; sets[tone].push(f); if (f.life > .3) sets[tone + 1].push(f);
+    }
+    g.lineCap = 'round'; const ink = [C.text, C.text, C.bg, C.bg];
+    sets.forEach((s, i) => { if (!s.length) return; g.beginPath(); for (const f of s) { const n = i % 2 ? Math.min(5, f.n) : f.n; if (n < 2) continue; g.moveTo(sx(f.p[0]), sy(f.p[1])); for (let k = 1; k < n; k++) g.lineTo(sx(f.p[k * 2]), sy(f.p[k * 2 + 1])); } g.lineWidth = i % 2 ? 1.7 : 1.1; g.strokeStyle = css(ink[i], i % 2 ? .6 : .32); g.stroke(); });
+  }
+  function arrows() { // reduced motion: a still grid that stays put on the map
+    const st = 44 / cam.z, x0 = Math.floor((cam.x - ax / cam.z) / st) * st, y0 = Math.floor((cam.y - ay / cam.z) / st) * st; g.lineCap = 'round'; g.lineWidth = 1.7;
+    for (let x = x0; sx(x) < w + 44; x += st) for (let y = y0; sy(y) < h; y += st) { if (ashore(x, y)) continue; const v = wind(x, y, time); if (v.s < 1) continue; const tone = bright(ramp(v.s)) > 128 === C.dark; g.save(); g.translate(sx(x), sy(y)); g.rotate((v.d + 180) * Math.PI / 180); const l = 5 + v.s * .3; g.beginPath(); g.moveTo(0, l); g.lineTo(0, -l); g.moveTo(-3.5, -l + 4); g.lineTo(0, -l); g.lineTo(3.5, -l + 4); g.strokeStyle = css(tone ? C.bg : C.text, .65); g.stroke(); g.restore(); }
+  }
+  function drawMap(dt) {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); field(); hf.reducedMotion ? arrows() : streaks(dt);
+    g.save(); g.translate(ax - cam.x * cam.z, ay - cam.y * cam.z); g.scale(cam.z, cam.z);
+    // the front, drawn as on any weather chart
+    const line = (y) => 4.35 + 4 * (time - 23) - .32 * (y - 11.5); g.beginPath(); g.moveTo(line(-6), -6); g.lineTo(line(34), 34); g.lineWidth = 2.6 / cam.z; g.strokeStyle = css(C.text, .8); g.stroke(); g.fillStyle = css(C.text, .85);
+    const y0 = Math.floor(cam.y - ay / cam.z) - 1, gap = cam.z < 24 ? 2 : 1, t = 7 / cam.z; for (let y = Math.ceil(y0 / gap) * gap; sy(y) < h + 20; y += gap) { g.beginPath(); g.moveTo(line(y - t), y - t); g.lineTo(line(y) + t * 1.5, y + t * .5); g.lineTo(line(y + t), y + t); g.fill(); }
+    g.fillStyle = css(C.land); g.fill(land); g.lineWidth = 1.6 / cam.z; g.strokeStyle = css(mix(C.land, C.text, .65)); g.stroke(land);
+    g.restore();
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    for (const p of PLACES) {
+      const x = sx(p.x), y = sy(p.y); if (x < -90 || x > w + 90 || y < 0 || y > h) continue; const flagged = pin && Math.hypot(pin.x - p.x, pin.y - p.y) < .3;
+      if (p.name === 'Skerry Light') { g.save(); g.translate(sx(4.95), sy(11.1)); g.fillStyle = css(C.text); g.fillRect(-2.5, -10, 5, 12); g.beginPath(); g.arc(0, -12, 3.2, 0, 7); g.fill(); g.globalAlpha = .3 + .25 * Math.sin(performance.now() / 900); g.beginPath(); g.moveTo(0, -12); g.lineTo(26, -22); g.lineTo(26, -4); g.fill(); g.restore(); }
+      g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fillStyle = css(C.text); g.fill(); g.lineWidth = 2; g.strokeStyle = css(C.bg, .9); g.stroke();
+      const tx = x + 10, ty = y + (flagged ? 12 : 0); g.font = '650 13px ' + getComputedStyle(root).fontFamily; g.lineWidth = 4; g.strokeStyle = css(C.bg, .82); g.strokeText(p.name, tx, ty); g.fillStyle = css(C.text); g.fillText(p.name, tx, ty);
+    }
+    // legend: what the colours mean, in knots
+    const lx = 14, ly = lowEdge - 26; g.font = '600 11px ' + getComputedStyle(root).fontFamily; g.fillStyle = css(C.surface, .86); g.beginPath(); g.roundRect(lx - 4, ly - 15, 168, 33, 6); g.fill();
+    for (let k = 0; k < 40; k++) { g.fillStyle = css(ramp(k)); g.fillRect(lx + 2 + k * 3.8, ly + 6, 4.2, 7); } g.fillStyle = css(C.text); for (const k of [0, 10, 20, 30]) { g.textAlign = k ? 'center' : 'left'; g.fillText(k === 30 ? '30 kn' : String(k), lx + 2 + k * 3.8, ly - 4); }
+  }
+
+  /* ================= The strip: still marker, moving hours ================= */
+  const COL = 30;
+  function drawStrip() {
+    const H = 154, m = w / 2, X = (t) => m + (t - time) * COL, small = root.classList.contains('is-low'), base = small ? 52 : 98, tall = small ? 28 : 66; sg.setTransform(dpr, 0, 0, dpr, 0, 0); sg.clearRect(0, 0, w, H);
+    const f = getComputedStyle(root).fontFamily; sg.textAlign = 'center'; sg.textBaseline = 'middle';
+    const cur = Math.round(time);
+    for (let t = 0; t <= HOURS; t++) {
+      const x = X(t); if (x < -COL || x > w + COL) continue; const b = bars[t], on = t === cur, hh = (START + t) % 24, bh = Math.max(3, b.s / 34 * tall), gh = b.g / 34 * tall;
+      if (hh === 0) { sg.fillStyle = css(C.text, .4); sg.fillRect(x - COL / 2, 0, 1, H); sg.textAlign = 'left'; sg.font = '650 11px ' + f; sg.fillStyle = css(C.text); sg.fillText(t < 24 ? 'Saturday' : 'Sunday', x - COL / 2 + 5, 7); sg.textAlign = 'center'; }
+      sg.fillStyle = css(ramp(b.s)); sg.fillRect(x - 12, base - bh, 24, bh); sg.lineWidth = 1; sg.strokeStyle = css(C.text, on ? 1 : .35); sg.strokeRect(x - 11.5, base - bh + .5, 23, bh - .5);
+      sg.fillStyle = css(C.text, .8); sg.fillRect(x - 7, base - gh - 1, 14, 2);
+      sg.font = `${on ? 750 : 600} 12px ${f}`; sg.fillStyle = css(on ? C.text : C['text-muted']);
+      if (!small) { sg.fillText(String(Math.round(b.s)), x, base + 11); if (b.s >= 1) { sg.save(); sg.translate(x, base + 28); sg.rotate((b.d + 180) * Math.PI / 180); sg.beginPath(); sg.moveTo(0, 6); sg.lineTo(0, -6); sg.moveTo(-4, -1.5); sg.lineTo(0, -6); sg.lineTo(4, -1.5); sg.lineWidth = 1.9; sg.lineCap = sg.lineJoin = 'round'; sg.strokeStyle = sg.fillStyle; sg.stroke(); sg.restore(); } }
+      if (hh % 3 === 0 || on) sg.fillText(String(hh).padStart(2, '0'), x, small ? base + 12 : base + 46);
+      const turnBy = t ? Math.abs((bars[t].d - bars[t - 1].d + 540) % 360 - 180) : 0; if (turnBy > 32 && t < HOURS && b.s > 12) { sg.font = '700 11px ' + f; sg.fillStyle = css(C.text); sg.textAlign = 'right'; sg.fillText('Front', x - COL / 2 - 4, small ? 16 : 22); sg.textAlign = 'center'; sg.fillRect(x - COL / 2 - 1, small ? 9 : 15, 2, base - (small ? 9 : 15)); }
+    }
+    if (pin) { sg.beginPath(); for (let t = 0; t <= HOURS; t++) { const y = base - Math.max(1, pinBars[t] / 34 * tall); t ? sg.lineTo(X(t), y) : sg.moveTo(X(t), y); } sg.lineJoin = 'round'; sg.lineWidth = 6; sg.strokeStyle = css(C.surface, .85); sg.stroke(); sg.lineWidth = 3; sg.strokeStyle = css(C['accent-2']); sg.stroke(); }
+    sg.font = '600 12px ' + f; sg.fillStyle = css(C['text-muted']); sg.textAlign = 'left'; sg.fillText('Forecast ends', X(HOURS) + COL / 2 + 10, base - 12); sg.textAlign = 'right'; sg.fillText('Now', X(0) - COL / 2 - 10, base - 12);
+    sg.fillStyle = css(C.accent); sg.fillRect(m - 1.5, 0, 3, base - 0); sg.beginPath(); sg.moveTo(m - 7, 0); sg.lineTo(m + 7, 0); sg.lineTo(m, 9); sg.fill();
+  }
+  function sampleBars(dt) { let moving = false; const f = fresh || hf.reducedMotion ? 1 : 1 - Math.exp(-dt / .055);
+    for (let t = 0; t <= HOURS; t++) { const v = wind(cam.x, cam.y, t), b = bars[t]; b.s += (v.s - b.s) * f; b.g += (v.g - b.g) * f; b.d += ((v.d - b.d + 540) % 360 - 180) * f; if (Math.abs(v.s - b.s) > .05) moving = true; if (pin) pinBars[t] = wind(pin.x, pin.y, t).s; } fresh = false; return moving; }
+
+  /* ================= The read-out ================= */
+  const nearest = () => PLACES.map((p) => ({ p, d: Math.hypot(p.x - cam.x, p.y - cam.y) })).sort((a, b) => a.d - b.d)[0];
+  const bearing = (dx, dy) => compass((Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360);
+  let here = { s: 0, g: 0, d: 0 };
+  function read(dt) {
+    here = { ...wind(cam.x, cam.y, time) }; const calm = here.s < 1, n = nearest(), dry = ashore(cam.x, cam.y);
+    put($('kn'), calm ? '<1' : String(Math.round(here.s))); put($('gu'), String(Math.round(here.g)) + ' kn'); put($('di'), calm ? 'variable' : `${compass(here.d)} ${String(Math.round(here.d)).padStart(3, '0')}\u00b0`);
+    const to = here.d + 180; let gap = (to - turn + 540) % 360 - 180; turn += gap * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt / .07)); // always the short way round
+    $('arrow').style.transform = $('vane').style.transform = `rotate(${turn}deg)`; $('vane').firstChild.style.transform = 'none'; $('arrow').style.opacity = $('vane').style.opacity = calm ? 0 : 1;
+    const place = n.d < .12 ? `<b>${n.p.name}</b>` : `<b>${n.d.toFixed(1)} nm</b> ${bearing(cam.x - n.p.x, cam.y - n.p.y)} of ${n.p.name}`, text = dry ? `<b>On land</b>, nearest water ${toWater(cam.x, cam.y).toFixed(1)} nm` : place;
+    if ($('where').dataset.t !== text) { $('where').dataset.t = text; $('where').innerHTML = text; }
+    if (pin) { const v = Math.round(wind(pin.x, pin.y, time).s), diff = Math.round(here.s) - v, same = Math.hypot(pin.x - cam.x, pin.y - cam.y) < .06, name = pin.name;
+      const t = same ? `<b>${name === 'the pin' ? 'This spot' : name}</b> pinned. Move on to compare` : `${diff ? `<b>${Math.abs(diff)} kn ${diff < 0 ? 'calmer' : 'windier'}</b> than` : '<b>Same</b> as'} ${name} (${v})`; if ($('vstext').dataset.t !== t) { $('vstext').dataset.t = t; $('vstext').innerHTML = t; } }
+    put($('when'), clock(clamp(time, 0, HOURS))); const r = clamp(Math.round(time), 0, HOURS); put($('in-h'), time > HOURS + .2 ? 'The forecast ends here' : r ? `in ${r} hour${r > 1 ? 's' : ''}` : 'now'); $('nowb').style.visibility = r ? 'visible' : 'hidden';
+    $('strip').setAttribute('aria-valuenow', r); $('strip').setAttribute('aria-valuetext', `${clock(r)}, ${calm ? 'calm' : Math.round(here.s) + ' knots from ' + spoken(here.d)}`);
+    return Math.abs(gap) > .3;
+  }
+  function place() { // the flag, or the way back to it
+    $('pin').hidden = !pin; if (!pin) return; const x = sx(pin.x), y = sy(pin.y); if ($('drop').dataset.undo && Math.hypot(x - ax, y - ay) > 60) { clearTimeout(undoT); delete $('drop').dataset.undo; oldPin = null; label(); } // moved on: the button is for the next spot
+    const inside = x > 4 && x < w - 24 && y > topEdge + 34 && y < lowEdge - 4;
+    $('flag').hidden = !inside; $('edge').hidden = inside; let ox = x, oy = y;
+    if (!inside) { ox = clamp(x, 54, w - 54); oy = clamp(y, topEdge + 30, lowEdge - 70); if (ox > w - 120 && oy > lowEdge - 215) { if (y > lowEdge - 215 && x < w) ox = w - 170; else oy = lowEdge - 225; } const a = Math.atan2(y - oy, x - ox); $('tip').setAttribute('transform', `rotate(${a * 180 / Math.PI})`); const d = Math.hypot(pin.x - cam.x, pin.y - cam.y).toFixed(1); put($('edge').lastChild, d + ' nm'); $('edge').setAttribute('aria-label', `Go back to the pin, ${d} nautical miles`); }
+    $('pin').style.transform = `translate(${ox}px, ${oy}px)`;
+  }
+  function chip() { const n = nearest(), px2 = n.d * cam.z, show = idle && !drag && !glide && px2 > 3 && px2 < 30 && !playing; if (show) put($('chip'), `Centre on ${n.p.name}`); if ($('chip').hidden === show) $('chip').hidden = !show; chip.p = n.p; }
+
+  /* ================= Motion ================= */
+  const busyNow = () => { touched = performance.now(); if (idle) { idle = false; root.classList.remove('is-idle'); } wake(); };
+  let sayT; const say = () => { clearTimeout(sayT); if (hf.preview) return; sayT = setTimeout(() => { if (document.activeElement === $('strip') || playing) return; hf.announce(here.s < 1 ? `Calm. ${$('where').textContent}` : `${Math.round(here.s)} knots, gusts ${Math.round(here.g)}, from ${spoken(here.d)}. ${$('where').textContent}${pin ? '. ' + $('vstext').textContent : ''}`); }, 500); };
+  const wake = () => { if (!raf && !hf.paused) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function flyTo(x, y, z) { x = clamp(x, BOX.x0, BOX.x1); y = clamp(y, BOX.y0, BOX.y1); vel.x = vel.y = 0; if (hf.reducedMotion) { cam.x = x; cam.y = y; } else { const d = Math.hypot(x - cam.x, y - cam.y) * cam.z; glide = { x0: cam.x, y0: cam.y, x, y, t: 0, len: clamp(.26 + d / 1300, .28, .75) }; } if (z) zTo = z; busyNow(); say(); }
+  function frame(now) {
+    raf = 0; const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now; let busy = false;
+    if (glide) { glide.t += dt / glide.len; const e = 1 - (1 - Math.min(1, glide.t)) ** 3; cam.x = lerp(glide.x0, glide.x, e); cam.y = lerp(glide.y0, glide.y, e); if (glide.t >= 1) glide = null; busy = true; touched = now; }
+    else if (!drag) {
+      if (Math.hypot(vel.x, vel.y) * cam.z > 3) { cam.x += vel.x * dt; cam.y += vel.y * dt; const k = Math.exp(-dt / .325); vel.x *= k; vel.y *= k; busy = true; touched = now; } else vel.x = vel.y = 0;
+      const bx = clamp(cam.x, BOX.x0, BOX.x1), by = clamp(cam.y, BOX.y0, BOX.y1), k = hf.reducedMotion ? 1 : 1 - Math.exp(-dt / .09); // soft at the edge of the chart
+      if (bx !== cam.x || by !== cam.y) { cam.x += (bx - cam.x) * k; cam.y += (by - cam.y) * k; vel.x *= .8; vel.y *= .8; if (Math.hypot(bx - cam.x, by - cam.y) < .004) { cam.x = bx; cam.y = by; } busy = true; }
+    }
+    if (Math.abs(zTo - cam.z) > .05) { cam.z += (zTo - cam.z) * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt / .07)); busy = true; } else cam.z = zTo;
+    if (playing) { time += dt * 3.2; if (time >= HOURS) { time = HOURS; play(false); } busy = true; }
+    else if (!scrub) {
+      if (tTo !== null) { time += (tTo - time) * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt / .07)); if (Math.abs(tTo - time) < .01) { time = tTo; tTo = null; } busy = true; }
+      else if (Math.abs(tVel) > 1.2 && time > 0 && time < HOURS) { time += tVel * dt; tVel *= Math.exp(-dt / .325); busy = true; }
+      else if (time !== Math.round(clamp(time, 0, HOURS))) { tVel = 0; tTo = Math.round(clamp(time, 0, HOURS)); busy = true; } // rests on a whole hour
+    }
+    if (busy) touched = Math.max(touched, now - 400);
+    const swinging = read(dt), settling = sampleBars(dt);
+    if (!idle && !drag && !scrub && now - touched > 1500) { idle = true; root.classList.add('is-idle'); }
+    drawMap(dt); drawStrip(); place(); chip();
+    const alive = !hf.reducedMotion || busy || drag || scrub || swinging || settling || !idle; // the wind keeps blowing unless motion is unwelcome
+    if (alive && !hf.paused) raf = requestAnimationFrame(frame);
+  }
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', wake);
+
+  /* ================= One thumb on the map ================= */
+  const fingers = new Map(); let span = 0;
+  const soft = (v, a, b) => v < a ? a - (a - v) * .35 : v > b ? b + (v - b) * .35 : v;
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.button) return; cv.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); const caught = Math.hypot(vel.x, vel.y) * cam.z > 40 || glide; glide = null; vel.x = vel.y = 0;
+    if (fingers.size === 1) drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, sx: e.clientX, sy: e.clientY, t: e.timeStamp, t0: e.timeStamp, far: caught ? 99 : 0, vx: 0, vy: 0 }; else { span = gap(); drag.far = 99; } busyNow();
+  });
+  const gap = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  cv.addEventListener('pointermove', (e) => {
+    if (!fingers.has(e.pointerId) || !drag) return; const was = fingers.get(e.pointerId), n = fingers.size, dx = (e.clientX - was[0]) / n, dy = (e.clientY - was[1]) / n; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (n === 2) { const s = gap(); if (span > 10) zTo = cam.z = clamp(cam.z * s / span, 14, 90); span = s; }
+    drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy)); drag.cx -= dx / cam.z; drag.cy -= dy / cam.z; cam.x = soft(drag.cx, BOX.x0, BOX.x1); cam.y = soft(drag.cy, BOX.y0, BOX.y1);
+    const dt = (e.timeStamp - drag.t) / 1000; if (dt > 0) { const f = Math.min(1, dt / .04); drag.vx += (-dx / cam.z / dt - drag.vx) * f; drag.vy += (-dy / cam.z / dt - drag.vy) * f; drag.t = e.timeStamp; } busyNow();
+  });
+  const lift = (e) => {
+    if (!fingers.delete(e.pointerId) || !drag) return; if (fingers.size) { drag.vx = drag.vy = 0; return; } const d = drag; drag = null;
+    if (e.type === 'pointerup' && d.far < 7 && e.timeStamp - d.t0 < 500) { const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top, hit = PLACES.map((p) => [Math.hypot(sx(p.x) + 30 - X, sy(p.y) - Y), p]).filter((q) => Math.abs(sy(q[1].y) - Y) < 22 && X > sx(q[1].x) - 22 && X < sx(q[1].x) + 96).sort((a, b) => a[0] - b[0])[0]; hit ? flyTo(hit[1].x, hit[1].y) : flyTo(cam.x + (X - ax) / cam.z, cam.y + (Y - ay) / cam.z); }
+    else if (e.type === 'pointerup' && e.timeStamp - d.t < 70 && !hf.reducedMotion) { const v = Math.hypot(d.vx, d.vy) * cam.z, k = v > 2600 ? 2600 / v : 1; vel.x = d.vx * k; vel.y = d.vy * k; }
+    busyNow(); say();
+  };
+  cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+  const zoom = (f) => { zTo = clamp(zTo * f, 14, 90); $('in').setAttribute('aria-disabled', zTo >= 90); $('out').setAttribute('aria-disabled', zTo <= 14); busyNow(); };
+  root.addEventListener('wheel', (e) => { e.preventDefault(); if (e.target.closest?.('.chf-panel')) { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; play(false); tTo = null; tVel = 0; time = clamp(time + d / COL * .6, 0, HOURS); busyNow(); return; } zoom(Math.exp(-clamp(e.deltaY, -120, 120) * (e.ctrlKey ? .01 : .0025))); }, { passive: false });
+  $('in').addEventListener('click', () => zoom(1.5)); $('out').addEventListener('click', () => zoom(1 / 1.5));
+
+  /* ================= Keys ================= */
+  let hop = -1;
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; const onMap = document.activeElement === cv, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d && onMap) { e.preventDefault(); const s = (e.shiftKey ? 130 : 26) / cam.z, fx = glide ? glide.x : cam.x, fy = glide ? glide.y : cam.y; return flyTo(fx + d[0] * s, fy + d[1] * s); }
+    if (d && (d[0] || document.activeElement === $('strip'))) { e.preventDefault(); return step((d[0] || -d[1]) * (e.shiftKey ? 6 : 1)); }
+    if (document.activeElement === $('strip')) { const j = { PageUp: 6, PageDown: -6, Home: -99, End: 99 }[e.key]; if (j) { e.preventDefault(); return step(j); } }
+    if (e.key === '+' || e.key === '=') zoom(1.3); else if (e.key === '-' || e.key === '_') zoom(1 / 1.3); else if (e.key === 'p' || e.key === 'P') drop();
+    else if (e.key === 'n' || e.key === 'N') { hop = (hop + (e.shiftKey ? PLACES.length - 1 : 1)) % PLACES.length; flyTo(PLACES[hop].x, PLACES[hop].y); } else if (e.key === 'Escape' && playing) play(false);
+  });
+  function step(n) { play(false); tVel = 0; tTo = clamp((tTo ?? Math.round(time)) + n, 0, HOURS); if (hf.reducedMotion) { time = tTo; tTo = null; } busyNow(); say(); }
+
+  /* ================= Hours ================= */
+  const strip = $('strip');
+  strip.addEventListener('pointerdown', (e) => { if (e.button || scrub) return; play(false); strip.setPointerCapture(e.pointerId); tTo = null; tVel = 0; scrub = { id: e.pointerId, x: e.clientX, from: time, v: 0, lx: e.clientX, t: e.timeStamp, t0: e.timeStamp, far: 0 }; busyNow(); });
+  strip.addEventListener('pointermove', (e) => { if (e.pointerId !== scrub?.id) return; time = soft(scrub.from - (e.clientX - scrub.x) / COL, 0, HOURS); scrub.far = Math.max(scrub.far, Math.abs(e.clientX - scrub.x)); const dt = (e.timeStamp - scrub.t) / 1000; if (dt > 0) { scrub.v += (-(e.clientX - scrub.lx) / COL / dt - scrub.v) * Math.min(1, dt / .04); scrub.lx = e.clientX; scrub.t = e.timeStamp; } busyNow(); });
+  const letGo = (e) => { if (e.pointerId !== scrub?.id) return; const s = scrub; scrub = null; if (e.type === 'pointerup' && s.far < 6) { tTo = clamp(Math.round(time + (e.clientX - strip.getBoundingClientRect().left - w / 2) / COL), 0, HOURS); } else if (e.type === 'pointerup' && e.timeStamp - s.t < 70 && !hf.reducedMotion) tVel = clamp(s.v, -70, 70); busyNow(); say(); };
+  strip.addEventListener('pointerup', letGo); strip.addEventListener('pointercancel', letGo);
+  function play(on) { if (on === playing) return; playing = on; tTo = null; tVel = 0; if (on && time >= HOURS - .5) time = 0; $('playicon').setAttribute('d', on ? 'M5 4h4v14H5zM13 4h4v14h-4z' : 'M6 3.500v15L18.500 11z'); $('play').setAttribute('aria-label', on ? 'Pause forecast' : 'Play forecast'); busyNow(); }
+  $('play').addEventListener('click', () => { play(!playing); if (!playing) say(); }); $('nowb').addEventListener('click', () => { play(false); tVel = 0; tTo = 0; busyNow(); say(); });
+  $('fold').addEventListener('click', () => { const low2 = root.classList.toggle('is-low'); $('fold').setAttribute('aria-expanded', !low2); busyNow(); });
+
+  /* ================= The pin ================= */
+  function drop() {
+    if (oldPin && $('drop').dataset.undo) { pin = oldPin.p; oldPin = null; delete $('drop').dataset.undo; clearTimeout(undoT); hf.announce(pin ? `Pin back at ${pin.name}` : 'Pin removed'); label(); return busyNow(); }
+    const n = nearest(); oldPin = { p: pin }; pin = { x: cam.x, y: cam.y, name: n.d < .75 ? n.p.name : 'the pin' }; $('flag').classList.remove('is-new'); void $('flag').offsetWidth; $('flag').classList.add('is-new');
+    clearTimeout(undoT); $('drop').dataset.undo = 1; undoT = setTimeout(() => { delete $('drop').dataset.undo; oldPin = null; label(); }, 5000); hf.announce(`Pinned ${pin.name === 'the pin' ? 'this spot' : pin.name}, ${Math.round(here.s)} knots. Move the map to compare.`); clearTimeout(sayT); label(); busyNow();
+  }
+  function label() { put($('droptext'), $('drop').dataset.undo ? 'Undo pin' : pin ? 'Pin here' : 'Pin'); $('vs').hidden = !pin; $('flag').setAttribute('aria-label', pin ? `Pin at ${pin.name}. Go there` : 'Pin'); measure(); }
+  $('drop').addEventListener('click', drop); $('unpin').addEventListener('click', () => { pin = null; oldPin = null; clearTimeout(undoT); delete $('drop').dataset.undo; label(); $('drop').focus({ preventScroll: true }); hf.announce('Pin removed'); busyNow(); });
+  for (const id of ['flag', 'edge']) $(id).addEventListener('click', () => { if (pin) { flyTo(pin.x, pin.y); cv.focus({ preventScroll: true }); } }); $('chip').addEventListener('click', () => { flyTo(chip.p.x, chip.p.y); cv.focus({ preventScroll: true }); });
+
+  /* ================= Layout: the aim point is the middle of the map you can see ================= */
+  function measure() {
+    const r = root.getBoundingClientRect(), rd = $('read').getBoundingClientRect(), pn = $('panel').getBoundingClientRect(); topEdge = rd.bottom - r.top; lowEdge = pn.top - r.top; const wide = r.width >= 700;
+    const nw = r.width, nh = r.height, nd = Math.min(2, devicePixelRatio || 1); if (nw !== w || nh !== h || nd !== dpr || !px) { w = nw; h = nh; dpr = nd; cv.width = w * dpr; cv.height = h * dpr; sc.width = w * dpr; sc.height = 154 * dpr; low.width = Math.ceil(w / CELL) + 2; low.height = Math.ceil(h / CELL) + 2; px = lg.createImageData(low.width, low.height); }
+    ax = w / 2; ay = Math.round(((wide ? 0 : topEdge) + lowEdge) / 2); // the camera is stored as the place under the aim, so it stays there
+    $('aim').style.transform = `translate(${ax}px, ${ay}px)`; $('lead').style.height = Math.max(0, ay - topEdge - 50) + 'px'; $('lead').hidden = wide; $('tools').style.top = `${lowEdge - 154}px`; $('snap').style.top = `${lowEdge - 98}px`; wake();
+  }
+  palette(); hf.on('theme', () => { palette(); wake(); }); new ResizeObserver(measure).observe(root); new ResizeObserver(measure).observe($('panel')); new ResizeObserver(measure).observe($('read')); addEventListener('resize', measure);
+  const old = matchMedia('(prefers-reduced-motion: reduce)'); old.addEventListener?.('change', wake);
+  measure(); label(); read(1); wake();
+
+  /* Gallery card: from the harbour into the lee of Great Kestrel while the numbers fall, and back. */
+  if (hf.preview) {
+    [cv, strip].forEach((e) => { e.tabIndex = -1; }); time = 20; pin = { x: 17.75, y: 14.2, name: 'Port Ansel' }; cam.x = 17.2; cam.y = 13.8; label();
+    if (hf.reducedMotion) { cam.x = 12.6; cam.y = 7.9; } else { let t0 = 0; const id = setInterval(() => { if (hf.paused || glide) return; t0 += 1; const k = (1 - Math.cos(t0 * .012)) / 2; cam.x = lerp(17.2, 12.5, k); cam.y = lerp(13.8, 7.8, k); touched = performance.now(); }, 33); addEventListener('pagehide', () => clearInterval(id)); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

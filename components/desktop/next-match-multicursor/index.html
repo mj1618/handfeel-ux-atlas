@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next-Match Multi-Cursor Editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .nmc { --lh: 22px; --gut: 56px; position: relative; width: 100%; height: 100%; min-height: 400px; display: grid; grid-template-rows: 36px minmax(0, 1fr) 32px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 13px; }
+  .nmc [hidden] { display: none !important; }
+  .nmc button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+  .nmc :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .nmc kbd { font: 550 11px/18px var(--font-ui); padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, currentColor 13%, transparent); }
+
+  .nmc-tabs { display: flex; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .nmc-tab { display: flex; align-items: center; gap: 9px; padding: 0 18px; background: var(--bg); border-right: 1px solid var(--border); box-shadow: inset 0 2px 0 var(--accent); font-weight: 550; margin-bottom: -1px; }
+  .nmc-tab i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
+
+  .nmc-view { position: relative; overflow: auto; scrollbar-width: none; cursor: text; outline: 0; touch-action: pan-x pan-y; }
+  .nmc-view::-webkit-scrollbar { display: none; }
+  .nmc-page { position: relative; min-height: 100%; padding: 8px 0 60px; font: 14px/var(--lh) var(--font-mono); font-variant-ligatures: none; tab-size: 2; user-select: none; -webkit-user-select: none; }
+  .nmc-line { position: relative; height: var(--lh); padding-left: var(--gut); white-space: pre; }
+  .nmc-line::before { content: attr(data-n); position: absolute; left: 0; width: 38px; text-align: right; font-size: 12px; color: var(--text-muted); cursor: default; }
+  .nmc-line.is-at::before { color: var(--text); font-weight: 700; }
+  .nmc-line u { text-decoration: none; }
+  .nmc-line .k { color: var(--info); } .nmc-line .n { color: var(--warn); } .nmc-line .s { color: var(--good); } .nmc-line .c { color: var(--text-muted); }
+  .nmc-layer { position: absolute; left: var(--gut); top: 8px; pointer-events: none; }
+  .nmc-layer i { position: absolute; height: var(--lh); }
+
+  /* Chosen: solid. Still to come: outline. Passed over: dotted line. */
+  .nmc-layer .sel { background: color-mix(in srgb, var(--accent) 27%, transparent); border-radius: 3px; }
+  .nmc-layer .sel.is-new { box-shadow: 0 0 0 1.5px var(--accent); }
+  .nmc-layer .sel.is-new.is-in { animation: nmc-ring 240ms var(--ease-out); }
+  .nmc-layer .rest { margin: 2px 0 0 -2px; height: 18px; padding-right: 4px; box-sizing: content-box; border-radius: 4px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .nmc-layer .skip { height: 20px; border-bottom: 2px dotted var(--text); }
+  .nmc-layer .ink { background: color-mix(in srgb, var(--accent) 34%, transparent); border-radius: 2px; animation: nmc-ink 420ms ease-out forwards; }
+  .nmc-layer .car { width: 2px; margin-left: -1px; background: var(--accent); animation: nmc-blink 1.06s steps(1) infinite; }
+  .nmc.is-away .nmc-layer .car { animation: none; opacity: .45; }
+  @keyframes nmc-ring { from { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent); transform: scale(1.12, 1.25); } }
+  @keyframes nmc-ink { to { opacity: 0; } }
+  @keyframes nmc-blink { 50% { opacity: 0; } }
+
+  .nmc-in { position: absolute; z-index: 1; width: 24px; height: 24px; pointer-events: none; padding: 0; margin: 0; border: 0; outline: 0; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: transparent; font: 14px/var(--lh) var(--font-mono); white-space: pre; }
+  .nmc .nmc-in:focus-visible { outline: 0; }
+  .nmc-in.is-ime { width: 240px; background: var(--surface); color: var(--text); caret-color: var(--accent); box-shadow: 0 1.5px 0 var(--accent); }
+
+  /* The right edge: the whole file at a glance */
+  .nmc-rule { position: absolute; right: 0; top: 36px; bottom: 32px; width: 16px; border-left: 1px solid var(--border); }
+  .nmc-rule i { position: absolute; right: 2px; width: 11px; height: 4px; margin-top: -2px; border-radius: 1px; }
+  .nmc-rule .sel { background: var(--accent); } .nmc-rule .rest { box-shadow: inset 0 0 0 1px var(--accent); } .nmc-rule .skip { height: 2px; margin-top: -1px; background: var(--text-muted); }
+  .nmc-rule b { position: absolute; right: 0; left: 0; background: color-mix(in srgb, var(--text) 9%, transparent); }
+
+  /* The bar rides beside the newest pick, clear of the text, and points at it */
+  .nmc-bar { position: absolute; left: 436px; top: 0; height: 40px; padding: 0 4px 0 14px; display: flex; align-items: center; gap: 2px; border-radius: calc(var(--radius) * .75); background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); transition: transform 170ms var(--ease-out); z-index: 3; }
+  .nmc-bar::before { content: ""; position: absolute; right: 100%; top: 50%; width: var(--lead, 20px); border-top: 1.5px solid var(--accent); }
+  .nmc-bar.is-still { transition: none; }
+  .nmc-bar strong { font-weight: 650; margin-right: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nmc-bar strong small { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .nmc .nmc-bar button { height: 32px; min-width: 36px; padding: 0 9px; border-radius: calc(var(--radius) * .5); display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 550; transition: background 80ms; }
+  .nmc .nmc-bar button:hover { background: var(--surface-2); }
+  .nmc .nmc-bar button.is-main { background: var(--accent); color: var(--on-accent); }
+  .nmc .nmc-bar button.is-hit { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+  .nmc .nmc-bar button.is-main.is-hit { background: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+  .nmc .nmc-bar button[aria-disabled=true] { background: none; color: var(--text-muted); cursor: default; }
+  .nmc .nmc-far { position: absolute; right: 28px; z-index: 2; height: 28px; padding: 0 12px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 12px; }
+  .nmc .nmc-far:focus-visible { outline-offset: 2px; }
+
+  .nmc-foot { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 14px 0 8px; background: var(--surface-2); border-top: 1px solid var(--border); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .nmc .nmc-foot button { height: 26px; padding: 0 10px; border-radius: 6px; }
+  .nmc .nmc-foot button:hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
+  .nmc-foot span { padding: 0 8px; }
+  .nmc-msg { margin-left: auto; font-weight: 600; }
+  .nmc-msg.is-wait { color: var(--on-accent); background: var(--accent); border-radius: 5px; line-height: 22px; }
+  @media (prefers-reduced-motion: reduce) { .nmc *, .nmc-layer .sel.is-new.is-in, .nmc .nmc-bar { transition: none !important; } .nmc-layer .sel.is-new.is-in { animation: none; } .nmc-layer .ink { display: none; } }
+</style>
+
+<main class="nmc" id="nmc">
+  <div class="nmc-tabs"><div class="nmc-tab"><span>tansy-row.pack</span><i id="nmc-dirty" hidden role="img" aria-label="Changed"></i></div></div>
+  <div class="nmc-view" id="nmc-view" tabindex="-1">
+    <div class="nmc-page" id="nmc-page"><div class="nmc-layer" id="nmc-under"></div><div id="nmc-lines" aria-hidden="true"></div><div class="nmc-layer" id="nmc-over"></div></div>
+    <textarea class="nmc-in" id="nmc-in" aria-label="tansy-row.pack, text editor" aria-multiline="true" aria-describedby="nmc-pos" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  </div>
+  <div class="nmc-rule" id="nmc-rule" aria-hidden="true"></div>
+  <div class="nmc-bar" id="nmc-bar" role="toolbar" aria-label="Matches" hidden></div>
+  <button type="button" class="nmc-far" id="nmc-above" style="top:46px" hidden></button>
+  <button type="button" class="nmc-far" id="nmc-below" style="bottom:42px" hidden></button>
+  <footer class="nmc-foot"><span id="nmc-pos"></span><button type="button" id="nmc-mode" hidden></button><span class="nmc-msg" id="nmc-msg"></span></footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('nmc-' + id);
+  const root = document.getElementById('nmc'), view = $('view'), input = $('in'), bar = $('bar');
+  const mac = /Mac|iP/.test(navigator.platform), M = mac ? '\u2318' : 'Ctrl ', SH = mac ? '\u21e7' : 'Shift ';
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const FILE = `# Tansy Row farm boxes, week 31
+# Return every crate by Friday
+
+farm "Tansy Row"
+season summer
+
+crate small holds 6
+crate family holds 14
+crate bulk holds 30
+crate_deposit = 4.50
+crates_on_van = 48
+
+label crate small with red twine
+label crate family with green twine
+stack bulk at the back
+
+# New this week, still to be tidied
+rainbow chard
+pink fir apple
+green garlic
+salad turnips
+broad beans
+red gem lettuce
+
+route north leaves 06:30
+route river leaves 07:15
+route hill leaves 08:00
+
+swap beetroot for radish
+swap kale for chard
+swap leeks for spring onions
+
+wash crate after 3 trips
+note "Gate code has changed"
+note "Beans need picking by hand"
+`;
+
+  /* ==== model ====
+     sels: sorted, never overlapping. a = anchor, h = head, n = order of picking.
+     hunt: the search under way. picks can be stepped back; text is never touched by it. */
+  let text = FILE, count = 0, hunt = null, trail = [], offer = true;
+  const at0 = FILE.indexOf('crate small') + 2;
+  let sels = [{ a: at0, h: at0, n: ++count }];
+  const lo = (s) => Math.min(s.a, s.h), hi = (s) => Math.max(s.a, s.h), bare = (s) => s.a === s.h;
+  const newest = () => sels.reduce((m, s) => s.n > m.n ? s : m), oldest = () => sels.reduce((m, s) => s.n < m.n ? s : m);
+  const copyOf = () => sels.map((s) => ({ ...s }));
+
+  let lines = [], starts = [];
+  function split() { lines = text.split('\n'); starts = []; let p = 0; for (const l of lines) { starts.push(p); p += l.length + 1; } }
+  function rc(p) { let a = 0, b = starts.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (starts[m] <= p) a = m; else b = m - 1; } return [a, p - starts[a]]; }
+  const pos = (r, c) => starts[clamp(r, 0, lines.length - 1)] + clamp(c, 0, lines[clamp(r, 0, lines.length - 1)].length);
+
+  function merge() {
+    sels.sort((x, y) => lo(x) - lo(y) || hi(x) - hi(y));
+    const out = [];
+    for (const s of sels) {
+      const p = out.at(-1);
+      if (p && (lo(s) < hi(p) || (lo(s) === hi(p) && (bare(s) || bare(p))))) {
+        const back = p.h < p.a, a = Math.min(lo(p), lo(s)), b = Math.max(hi(p), hi(s)); p.a = back ? b : a; p.h = back ? a : b; p.n = Math.min(p.n, s.n);
+      } else out.push(s);
+    }
+    sels = out;
+  }
+
+  /* ==== finding ==== */
+  const word = (c) => !!c && /[\w\u00c0-\u024f]/.test(c);
+  function wordAt(p) { let a = p, b = p; while (word(text[a - 1])) a--; while (word(text[b])) b++; return a < b ? [a, b] : null; }
+  function matches(h) {
+    const out = []; if (!h?.needle) return out;
+    for (let i = text.indexOf(h.needle); i >= 0; i = text.indexOf(h.needle, i + h.needle.length)) if (!h.whole || (!word(text[i - 1]) && !word(text[i + h.needle.length]))) out.push(i);
+    return out;
+  }
+  const picked = (i) => sels.some((s) => lo(s) === i && hi(s) === i + hunt.needle.length);
+  const left = () => matches(hunt).filter((i) => !picked(i) && !hunt.skipped.includes(i));
+  const tally = () => { const all = matches(hunt), got = all.filter(picked).length, sk = all.filter((i) => hunt.skipped.includes(i)).length; return { all: all.length, got, sk }; };
+  const mark = () => trail.push({ sels: copyOf(), hunt: hunt && { ...hunt, skipped: [...hunt.skipped] }, offer });
+
+  function begin() {                                       // true when there is something to look for
+    if (hunt) return true;
+    const s = newest();
+    if (!bare(s)) { hunt = { needle: text.slice(lo(s), hi(s)), whole: false, skipped: [] }; if (hunt.needle.includes('\n')) { hunt = null; return false; } return true; }
+    return false;
+  }
+  function addNext() {
+    press('add'); offer = false;
+    if (sels.some(bare)) {                                 // first press: the word under each cursor, nothing else
+      const found = sels.map((s) => bare(s) ? wordAt(s.h) : [lo(s), hi(s)]);
+      if (!found.some(Boolean)) return say('Put the cursor on a word first');
+      mark(); sels = sels.map((s, i) => found[i] ? { a: found[i][0], h: found[i][1], n: s.n } : s); merge();
+      const s = newest(); hunt = { needle: text.slice(lo(s), hi(s)), whole: true, skipped: [] };
+      draw({ ring: true }); reveal(newest()); return tell();
+    }
+    if (!begin()) return say('Select part of one line first');
+    const rest = left(); if (!rest.length) return full();
+    mark(); take(rest.find((i) => i >= hi(newest())) ?? rest[0]);
+  }
+  function take(i) { sels.push({ a: i, h: i + hunt.needle.length, n: ++count }); merge(); draw({ ring: true }); reveal(newest()); tell(); }
+  function full() { const t = tally(); say(t.sk ? `${t.got} selected, ${t.sk} skipped, none left` : t.got === 1 ? 'Only one here' : `All ${t.got} selected`); }
+  function skip() {
+    press('skip'); offer = false;
+    if (sels.some(bare) || !begin()) return addNext();
+    const s = newest(), rest = left(), from = hi(s);
+    if (!rest.length && sels.length === 1) return full();
+    mark(); hunt.skipped.push(lo(s)); sels = sels.filter((k) => k !== s);
+    const gone = rc(lo(s))[0] + 1;
+    if (!rest.length) { draw(); reveal(newest()); const t = tally(); return say(`Skipped line ${gone}. ${t.got} selected, none left`); }
+    take(rest.find((i) => i >= from) ?? rest[0]); say(`Skipped line ${gone}`, true); tell(`Skipped line ${gone}. `);
+  }
+  function stepBack() {
+    press('back'); const t = trail.pop(); if (!t) return say('Nothing to step back to');
+    hush();
+    sels = t.sels; hunt = t.hunt; offer = t.offer; draw(); reveal(newest()); if (hunt) tell('Stepped back. '); else hf.announce('Stepped back to the cursor');
+  }
+  function addAll() {
+    press('all'); if (sels.some(bare)) { addNext(); if (!hunt) return; } if (!begin()) return;
+    const rest = left(); if (!rest.length) return full();
+    mark(); const first = newest(); for (const i of rest) sels.push({ a: i, h: i + hunt.needle.length, n: ++count }); first.n = ++count; // keep the view where the eye is
+    merge(); draw({ ring: true, every: true }); full();
+  }
+  function splitLines() {
+    const out = [];
+    for (const s of sels) { const [r0] = rc(lo(s)), [r1] = rc(hi(s)); for (let r = r0; r <= r1; r++) { const a = Math.max(lo(s), starts[r]), b = Math.min(hi(s), starts[r] + lines[r].length); if (a < b || r0 === r1) out.push({ a, h: b, n: ++count }); } }
+    if (out.length === sels.length) return addAll();
+    mark(); sels = out; hunt = null; merge(); draw({ ring: true, every: true }); say(`${sels.length} lines, one cursor each`);
+  }
+  function lineCursor(d) { // another cursor above or below
+    const edge = sels.reduce((m, s) => (d < 0 ? s.h < m.h : s.h > m.h) ? s : m), [r, c] = rc(edge.h), g = edge.g ?? c; if (!lines[r + d] && lines[r + d] !== '') return;
+    mark(); hunt = null; const p = pos(r + d, g); sels.push({ a: p, h: p, g, n: ++count }); merge(); draw(); reveal(newest()); say(`${sels.length} cursors`);
+  }
+  const plain = () => { hunt = null; trail = []; offer = false; };
+
+  /* ==== editing. One keystroke at every cursor is one change ==== */
+  let past = [], future = [], lastKind = '', lastTime = 0;
+  function edit(kind, fn) {                                // fn(sel, index) gives [from, to, insert, anchor?, head?] relative to from
+    const now = performance.now(), before = { text, sels: copyOf(), hunt, trail: [...trail] };
+    const plan = sels.map((s, i) => fn(s, i)); if (plan.every((p) => p[0] === p[1] && !p[2])) return;
+    if (!(kind && kind === lastKind && now - lastTime < 900)) past.push(before);
+    lastKind = kind; lastTime = now; future = [];
+    let out = '', p = 0; const ink = [];
+    sels = plan.map(([f, t, ins, a = ins.length, h = a], i) => { f = Math.max(f, p); out += text.slice(p, f); const o = out.length; out += ins; p = Math.max(t, f); if (ins) ink.push([o, o + ins.length]); return { a: o + a, h: o + h, n: sels[i].n }; });
+    text = out + text.slice(p); plain(); hush(); split(); merge(); draw({ text: true, ink }); reveal(newest(), true);
+    if (sels.length > 1) { clearTimeout(spoken); spoken = setTimeout(() => hf.announce(`Changed in ${sels.length} places`), 700); }
+  }
+  let spoken;
+  const PAIR = { '"': '"', "'": "'", '(': ')', '[': ']', '{': '}' };
+  function insert(str) {
+    if (PAIR[str] && sels.every((s) => !bare(s))) return edit('', (s) => { const mid = text.slice(lo(s), hi(s)); return [lo(s), hi(s), str + mid + PAIR[str], 1, 1 + mid.length]; });
+    edit(str === '\n' ? '' : 'type', (s) => [lo(s), hi(s), str === '\n' ? '\n' + lines[rc(lo(s))[0]].match(/^\s*/)[0] : str]);
+  }
+  function erase(d, far) { edit('erase', (s) => { if (!bare(s)) return [lo(s), hi(s), '']; const t = far ? jump(s.h, d) : near(s.h, d); return [Math.min(s.h, t), Math.max(s.h, t), '']; }); }
+  function paste(str) { str = str.replace(/\r\n?/g, '\n'); const parts = str.replace(/\n$/, '').split('\n'), each = sels.length > 1 && parts.length === sels.length; edit('', (s, i) => [lo(s), hi(s), each ? parts[i] : str]); }
+  function travel(from, to, name) {
+    const s = from.pop(); if (!s) return say(`Nothing to ${name}`);
+    to.push({ text, sels: copyOf(), hunt, trail: [...trail] }); ({ text, sels, hunt } = s); trail = s.trail; offer = false; lastKind = '';
+    split(); draw({ text: true }); reveal(newest()); say(name === 'undo' ? `Undone${sels.length > 1 ? ` in ${sels.length} places` : ''}` : 'Done again');
+  }
+
+  /* ==== moving ==== */
+  const near = (p, d) => { let q = clamp(p + d, 0, text.length); if (/[\udc00-\udfff]/.test(text[q] || '')) q = clamp(q + d, 0, text.length); return q; };
+  function jump(p, d) { const c = (i) => text[d > 0 ? i : i - 1]; let i = p; while (c(i) && !word(c(i))) i += d; if (i === p || word(c(i))) while (word(c(i))) i += d; return i; }
+  function move(keep, fn) { sels = sels.map((s) => { const [h, g] = [].concat(fn(s)); return { a: keep ? s.a : h, h, g, n: s.n }; }); plain(); lastKind = ''; merge(); draw(); reveal(newest(), true); if (sels.length === 1 && !keep) readLine(); }
+  let readTimer, readRow = -1;
+  function readLine() { const r = rc(sels[0].h)[0]; if (r === readRow) return; readRow = r; clearTimeout(readTimer); readTimer = setTimeout(() => hf.announce(lines[r] || 'blank'), 250); }
+  const vert = (d, keep) => move(keep, (s) => { const [r, c] = rc(s.h), g = s.g ?? c; return r + d < 0 ? [0, g] : r + d >= lines.length ? [text.length, g] : [pos(r + d, g), g]; });
+  const smartHome = (s) => { const [r, c] = rc(s.h), i = lines[r].search(/\S|$/); return starts[r] + (c === i ? 0 : i); };
+  const lineEnd = (s) => { const [r] = rc(s.h); return starts[r] + lines[r].length; };
+
+  /* ==== drawing. Text is a grid of equal letters; anything unusual is measured ==== */
+  const pen = document.createElement('canvas').getContext('2d'); let CW = 8.4, LH = 22;
+  function measure() { const p = document.createElement('span'); p.textContent = 'x'.repeat(100); p.style.cssText = 'position:absolute;visibility:hidden'; $('page').append(p); CW = p.getBoundingClientRect().width / 100; pen.font = getComputedStyle(p).font; p.remove(); }
+  const odd = (s) => /[^\x20-\x7e]/.test(s);
+  const xOf = (r, c) => { const s = lines[r].slice(0, c); return odd(s) ? pen.measureText(s).width : c * CW; };
+  function colAt(r, x) { const l = lines[r] || ''; if (!odd(l)) return clamp(Math.round(x / CW), 0, l.length); let c = 0; while (c < l.length && xOf(r, c + 1) - (xOf(r, c + 1) - xOf(r, c)) / 2 < x) c++; return c; }
+  const paint = (l) => /^\s*#/.test(l) ? `<u class="c">${esc(l)}</u>` : esc(l).replace(/("[^"]*"?)|(^\w+)|(\b\d[\d.:]*\b)/g, (m, s, k, n) => `<u class="${s ? 's' : k ? 'k' : 'n'}">${m}</u>`);
+  const box = (a, b, cls) => { let out = ''; const [r0, c0] = rc(a), [r1, c1] = rc(b); for (let r = r0; r <= r1; r++) { const x = r === r0 ? xOf(r, c0) : 0, end = r === r1 ? xOf(r, c1) : xOf(r, lines[r].length) + CW / 2; if (end > x) out += `<i class="${cls}" style="left:${x}px;top:${r * LH}px;width:${end - x}px"></i>`; } return out; };
+  const old = [];
+  function draw(o = {}) {
+    if (o.text || !old.length) {                           // only lines that changed are touched
+      const host = $('lines'); while (host.children.length > lines.length) { host.lastChild.remove(); old.pop(); }
+      lines.forEach((l, i) => { if (old[i] === l) return; let el = host.children[i]; if (!el) { el = document.createElement('div'); el.className = 'nmc-line'; el.dataset.n = i + 1; host.append(el); } el.innerHTML = paint(l); old[i] = l; });
+      $('dirty').hidden = text === FILE;
+    }
+    const last = newest(), all = matches(hunt), rows = new Set(sels.map((s) => rc(s.h)[0]));
+    const loose = hunt ? all.filter((i) => !picked(i)) : [], len = hunt?.needle.length;
+    $('under').innerHTML = loose.map((i) => box(i, i + len, hunt.skipped.includes(i) ? 'skip' : 'rest')).join('') + sels.filter((s) => !bare(s)).map((s) => box(lo(s), hi(s), `sel${hunt && s === last ? ' is-new' : ''}${o.ring && (o.every || s === last) ? ' is-new is-in' : ''}`)).join('') + (sels.length > 1 && o.ink ? o.ink.map(([a, b]) => box(a, b, 'ink')).join('') : '');
+    $('over').innerHTML = sels.map((s) => { const [r, c] = rc(s.h); return `<i class="car" style="left:${xOf(r, c)}px;top:${r * LH}px"></i>`; }).join('');
+    [...$('lines').children].forEach((el, i) => el.classList.toggle('is-at', rows.has(i)));
+    const [r, c] = rc(last.h); input.style.left = 56 + xOf(r, c) + 'px'; input.style.top = 8 + r * LH + 'px';
+    const y = (p) => `top:${((rc(p)[0] + 0.5) / lines.length) * 100}%`;
+    $('rule').innerHTML = '<b id="nmc-thumb"></b>' + loose.map((i) => `<i class="${hunt.skipped.includes(i) ? 'skip' : 'rest'}" style="${y(i)}"></i>`).join('') + (hunt || sels.length > 1 ? sels.map((s) => `<i class="sel" style="${y(s.h)}"></i>`).join('') : '');
+    const m = $('mode'); m.hidden = !hunt; if (hunt) { m.textContent = hunt.whole ? 'Whole word' : 'Any text'; m.title = hunt.whole ? 'Only where it stands alone. Press to match inside words too' : 'Also inside longer words. Press for whole words only'; }
+    $('pos').textContent = sels.length > 1 ? `${sels.length} ${sels.every(bare) ? 'cursors' : 'selections'}` : `Line ${r + 1}, column ${c + 1}`;
+    drawBar(); scrolled();
+  }
+
+  /* ==== the bar ==== */
+  let kind = '';
+  const btn = (id, label, keys, cls = '') => `<button type="button" data-b="${id}" class="${cls}" title="${label}${keys ? ' (' + keys + ')' : ''}">${label}${keys && id !== 'skip' ? ` <kbd aria-hidden="true">${keys}</kbd>` : ''}</button>`;
+  function drawBar() {
+    const s = newest(), many = sels.length > 1, w = !many && bare(s) && offer ? wordAt(s.h) : null;
+    const rows = !many && !bare(s) ? rc(hi(s))[0] - rc(lo(s))[0] + (rc(hi(s))[1] ? 1 : 0) : 0;
+    const k0 = hunt ? 'hunt' : rows > 1 ? 'lines' : many ? 'many' : w && matches({ needle: text.slice(...w), whole: true }).length > 1 ? 'word' : !bare(s) && !many && rows <= 1 && matches({ needle: text.slice(lo(s), hi(s)) }).length > 1 ? 'word' : '';
+    const k = k0 === 'many' ? 'many' + !!trail.length + !!past.length : k0, fresh = bar.hidden && k; bar.hidden = !k; if (!k) { kind = ''; return; }
+    if (k !== kind) bar.innerHTML = '<strong></strong>' + (k === 'hunt' ? btn('add', 'Add', M + 'D', 'is-main') + btn('skip', 'Skip', `${M}K ${M}D`) + btn('back', 'Back', M + 'U') + btn('all', 'All', '') : k === 'word' ? btn('add', w ? 'Select' : 'Add next', M + 'D', 'is-main') : k === 'lines' ? btn('split', 'One cursor per line', SH + M + 'L', 'is-main') : btn('one', 'One cursor', 'Esc') + (trail.length ? btn('back', 'Back', M + 'U') : past.length ? btn('undo', 'Undo', M + 'Z') : ''));
+    kind = k;
+    const n = bar.querySelector('strong');
+    if (k === 'hunt') { const t = tally(); n.innerHTML = `${t.got} of ${t.all}${t.sk ? ` <small>${t.sk} skipped</small>` : ''}`; const none = t.got + t.sk >= t.all; for (const b of ['add', 'all']) bar.querySelector(`[data-b=${b}]`).setAttribute('aria-disabled', none); bar.querySelector('[data-b=back]').setAttribute('aria-disabled', !trail.length); }
+    else if (k === 'word') { const needle = w ? text.slice(...w) : text.slice(lo(s), hi(s)); n.innerHTML = `${esc(needle.slice(0, 14))} <small>${matches({ needle, whole: !!w }).length} times</small>`; if (bar.querySelector('[data-b=add]').firstChild.data.trim() !== (w ? 'Select' : 'Add next')) { kind = ''; return drawBar(); } }
+    else if (k === 'lines') n.textContent = `${rows} lines`; else n.textContent = `${sels.length} ${sels.every(bare) ? 'cursors' : 'selected'}`;
+    placeBar(fresh);
+  }
+  function placeBar(still) {
+    if (bar.hidden) return;
+    const [r] = rc(newest().h), raw = 36 + 8 + r * LH - view.scrollTop + LH / 2 - 20, y = clamp(raw, 42, root.clientHeight - 32 - 46);
+    const end = 56 + Math.max(xOf(r, lines[r].length), 0) + 8 - view.scrollLeft, left = Math.max(12, Math.min(Math.max(436, 0), root.clientWidth - 24 - bar.offsetWidth));
+    bar.classList.toggle('is-still', !!still); bar.style.left = left + 'px'; bar.style.transform = `translateY(${y}px)`; bar.style.setProperty('--lead', (Math.abs(raw - y) < 8 ? clamp(left - end, 0, 400) : 0) + 'px');
+  }
+  function press(id) { const b = bar.querySelector(`[data-b=${id}]`); if (!b) return; b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 140); }
+  const DO = { add: addNext, skip, back: stepBack, all: addAll, split: splitLines, one: single, undo: () => travel(past, future, 'undo') };
+  bar.addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (!b) return; endChord(); const had = document.activeElement === b; DO[b.dataset.b](); if (had && !b.isConnected) (bar.querySelector('button') || input).focus(); });
+  $('mode').onclick = () => { // narrowing lets go of picks inside longer words. Back brings them back
+    if (!hunt) return; mark(); hunt.whole = !hunt.whole; const ok = matches(hunt), fit = sels.filter((s) => ok.includes(lo(s)));
+    if (fit.length) sels = fit; else if (hunt.whole) { trail.pop(); hunt.whole = false; return say('None of these stands alone'); }
+    draw(); const t = tally(); say(`${hunt.whole ? 'Whole word' : 'Any text'}: ${t.all} matches`); };
+
+  /* ==== scrolling ==== */
+  function reveal(s, tight) { // only when it is out of sight, then with room around it
+    const [r, c] = rc(s.h), y = 8 + r * LH, h = view.clientHeight, m = tight ? LH : LH * 4, x = 56 + xOf(r, c);
+    if (y < view.scrollTop + 2) glide(y - m); else if (y + LH > view.scrollTop + h - 4) glide(y + LH - h + m);
+    if (x > view.scrollLeft + view.clientWidth - 30) view.scrollLeft = x - view.clientWidth + 80; else if (x < view.scrollLeft + 60) view.scrollLeft = x - 80;
+  }
+  function glide(y) { view.scrollTop = y; scrolled(); }
+  function scrolled() {
+    const t = view.scrollTop, h = view.clientHeight, full = view.scrollHeight, up = [], down = [];
+    if (sels.length > 1) for (const s of sels) { const y = 8 + rc(s.h)[0] * LH; if (y + LH / 2 < t) up.push(s); else if (y + LH / 2 > t + h) down.push(s); }
+    const set = (el, list, w) => { el.hidden = !list.length; if (list.length) el.textContent = `${list.length} more ${w}`; };
+    set($('above'), up, 'above'); set($('below'), down, 'below');
+    const th = $('thumb'); if (th) { th.style.top = (t / full) * 100 + '%'; th.style.height = (h / full) * 100 + '%'; th.hidden = h >= full; }
+    placeBar(true);
+  }
+  view.addEventListener('scroll', scrolled, { passive: true });
+  $('above').onclick = () => { const s = sels.filter((k) => 8 + rc(k.h)[0] * LH < view.scrollTop).at(-1); if (s) glide(rc(s.h)[0] * LH - LH * 3); };
+  $('below').onclick = () => { const s = sels.find((k) => 8 + rc(k.h)[0] * LH + LH / 2 > view.scrollTop + view.clientHeight); if (s) glide((rc(s.h)[0] + 5) * LH - view.clientHeight); };
+
+  /* ==== telling ==== */
+  let msgTimer;
+  function hush() { clearTimeout(msgTimer); $('msg').textContent = ''; $('msg').className = 'nmc-msg'; }
+  function say(t, quiet) { const m = $('msg'); m.className = 'nmc-msg'; m.textContent = t; clearTimeout(msgTimer); msgTimer = setTimeout(() => { m.textContent = ''; }, 3500); if (!quiet) hf.announce(t); }
+  function tell(lead = '') { const t = tally(), r = rc(newest().h)[0]; hf.announce(`${lead}${t.got} of ${t.all}, line ${r + 1}: ${lines[r]}`); }
+
+  /* ==== keys ==== */
+  let chord = 0, leaving = false;
+  function endChord() { if (!chord) return; clearTimeout(chord); chord = 0; const m = $('msg'); m.className = 'nmc-msg'; m.textContent = ''; }
+  function single() { const s = oldest(); sels = [s]; hunt = null; trail = []; offer = false; draw(); reveal(s); say('One cursor'); }
+  addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    const el = document.activeElement, here = el === input || el === document.body || el === view, mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase(), keep = e.shiftKey;
+    if (/^(control|shift|alt|meta)$/.test(k)) return;
+    const stop = () => { e.preventDefault(); if (!here) return; if (el !== input && !hf.preview) input.focus({ preventScroll: true }); };
+    if (chord) { const go = k === 'd'; endChord(); if (go) { stop(); return skip(); } if (mod && k === 'k') { stop(); return wait(); } }
+    if (mod && !e.altKey) {
+      const cmd = k === 'd' ? addNext : k === 'k' ? wait : k === 'u' ? stepBack : k === 'l' && keep ? splitLines : k === 'z' ? () => keep ? travel(future, past, 'redo') : travel(past, future, 'undo') : k === 'y' ? () => travel(future, past, 'redo') : k === 'a' && here ? () => { sels = [{ a: 0, h: text.length, n: ++count }]; plain(); draw(); } : null;
+      if (cmd) { stop(); return cmd(); }
+    }
+    if (!here) { if (e.key === 'Escape') { e.preventDefault(); input.focus({ preventScroll: true }); } return; }
+    if (mod && e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { stop(); return lineCursor(e.key === 'ArrowUp' ? -1 : 1); }
+    if (e.key === 'Escape') {
+      stop(); if (sels.length > 1) return single();
+      const s = sels[0]; if (!bare(s)) { sels = [{ a: s.h, h: s.h, n: s.n }]; plain(); draw(); }
+      leaving = true; return say('Tab now leaves the editor');
+    }
+    if (e.key === 'Tab') { if (leaving || keep) { leaving = false; return; } stop(); return edit('', (s) => [lo(s), hi(s), '  ']); }
+    leaving = false;
+    const edge = mac ? e.metaKey : false, far = mac ? e.altKey : e.ctrlKey;
+    const act = {
+      ArrowLeft: () => move(keep, (s) => edge ? smartHome(s) : far ? jump(s.h, -1) : !keep && !bare(s) ? lo(s) : near(s.h, -1)),
+      ArrowRight: () => move(keep, (s) => edge ? lineEnd(s) : far ? jump(s.h, 1) : !keep && !bare(s) ? hi(s) : near(s.h, 1)),
+      ArrowUp: () => edge ? move(keep, () => 0) : vert(-1, keep), ArrowDown: () => edge ? move(keep, () => text.length) : vert(1, keep),
+      PageUp: () => vert(-20, keep), PageDown: () => vert(20, keep),
+      Home: () => move(keep, (s) => mod ? 0 : smartHome(s)), End: () => move(keep, (s) => mod ? text.length : lineEnd(s)),
+      Backspace: () => erase(-1, far), Delete: () => erase(1, far), Enter: () => insert('\n'),
+    }[e.key];
+    if (act) { stop(); return act(); }
+    if (el !== input && e.key.length === 1 && !mod && !hf.preview) input.focus({ preventScroll: true });
+  });
+  function wait() { const m = $('msg'); m.className = 'nmc-msg is-wait'; m.textContent = `${M}K then D skips this one`; clearTimeout(msgTimer); hf.announce('Waiting for D to skip'); bar.querySelector('[data-b=skip]')?.classList.add('is-hit'); chord = setTimeout(() => { endChord(); bar.querySelector('[data-b=skip]')?.classList.remove('is-hit'); }, 1500); }
+
+  /* ==== text coming in and going out ==== */
+  const flush = () => { const v = input.value; input.value = ''; if (v) insert(v); };
+  input.addEventListener('input', (e) => { if (!e.isComposing) flush(); });
+  input.addEventListener('compositionstart', () => input.classList.add('is-ime'));
+  input.addEventListener('compositionend', () => { input.classList.remove('is-ime'); setTimeout(flush); });
+  const grab = (e, cut) => { const parts = sels.filter((s) => !bare(s)).map((s) => text.slice(lo(s), hi(s))); if (!parts.length) return; e.preventDefault(); e.clipboardData.setData('text/plain', parts.join('\n')); say(`${cut ? 'Cut' : 'Copied'} ${parts.length === 1 ? '1 piece' : parts.length + ' pieces'}`); if (cut) edit('', (s) => [lo(s), hi(s), '']); };
+  input.addEventListener('copy', (e) => grab(e)); input.addEventListener('cut', (e) => grab(e, true));
+  input.addEventListener('paste', (e) => { e.preventDefault(); const t = e.clipboardData.getData('text/plain'); if (t) paste(t); });
+  const away = () => root.classList.toggle('is-away', !hf.preview && document.activeElement !== input);
+  input.addEventListener('focus', away); input.addEventListener('blur', () => { endChord(); setTimeout(away); });
+
+  /* ==== pointer ==== */
+  let pull = null, taps = { t: 0, n: 0, p: -1 };
+  function spot(e) { const b = $('page').getBoundingClientRect(), y = Math.floor((e.clientY - b.top - 8) / LH), r = clamp(y, 0, lines.length - 1), x = e.clientX - b.left - 56; return { r, c: y >= lines.length ? lines[r].length : colAt(r, x), x, gutter: e.clientX - b.left < 48, v: Math.max(0, Math.round(x / CW)) }; }
+  function down(e) {
+    const q = spot(e), p = pos(q.r, q.c), now = e.timeStamp; endChord(); leaving = false; lastKind = '';
+    taps = { n: now - taps.t < 350 && Math.abs(p - taps.p) < 2 ? taps.n + 1 : 1, t: now, p };
+    if (!hf.preview) input.focus({ preventScroll: true });
+    if (q.gutter || taps.n === 3) { sels = [{ a: starts[q.r], h: Math.min(text.length, starts[q.r] + lines[q.r].length + 1), n: ++count }]; plain(); pull = { kind: 'line', r: q.r }; }
+    else if (taps.n === 2) { const w = wordAt(p) || [p, p]; sels = [{ a: w[0], h: w[1], n: ++count }]; plain(); pull = { kind: 'word', w }; }
+    else if (e.altKey) {
+      const hit = sels.find((s) => p >= lo(s) && p <= hi(s));
+      mark(); hunt = null; offer = false;
+      if (hit && sels.length > 1) sels = sels.filter((s) => s !== hit); else if (!hit) sels.push({ a: p, h: p, n: ++count });
+      merge(); pull = { kind: 'block', q, base: copyOf() }; say(`${sels.length} cursor${sels.length > 1 ? 's' : ''}`);
+    }
+    else if (e.shiftKey) { const s = newest(); sels = [{ ...s, h: p }]; plain(); pull = { kind: 'free' }; }
+    else { sels = [{ a: p, h: p, n: ++count }]; plain(); offer = true; pull = { kind: 'free' }; }
+    draw();
+  }
+  view.addEventListener('pointerdown', (e) => { if (e.button || e.pointerType === 'touch') return; e.preventDefault(); view.setPointerCapture(e.pointerId); down(e); if (pull) pull.id = e.pointerId; });
+  view.addEventListener('mousedown', (e) => e.preventDefault());
+  view.addEventListener('pointermove', (e) => {
+    view.style.cursor = spot(e).gutter ? 'default' : '';
+    if (!pull || pull.id !== e.pointerId) return; const q = spot(e), p = pos(q.r, q.c);
+    if (pull.kind === 'free') { if (p === sels[0].h) return; sels[0].h = p; offer = false; }
+    else if (pull.kind === 'word') { const w = wordAt(p) || [p, p]; const f = p < pull.w[0]; sels = [{ a: f ? pull.w[1] : pull.w[0], h: f ? w[0] : Math.max(w[1], pull.w[1]), n: sels[0].n }]; }
+    else if (pull.kind === 'line') { const a = Math.min(q.r, pull.r), b = Math.max(q.r, pull.r); sels = [{ a: starts[a], h: Math.min(text.length, starts[b] + lines[b].length + 1), n: sels[0].n }]; }
+    else { if (q.r === pull.q.r && q.v === pull.q.v && !pull.on) return; pull.on = true; sels = []; const [a, b] = [Math.min(q.r, pull.q.r), Math.max(q.r, pull.q.r)]; for (let r = a; r <= b; r++) { const n = lines[r].length, x = Math.min(pull.q.v, q.v); if (n < x) continue; sels.push({ a: starts[r] + Math.min(n, pull.q.v), h: starts[r] + Math.min(n, q.v), n: ++count }); } if (!sels.length) sels = pull.base; merge(); say(`${sels.length} cursors`, true); }
+    draw(); const s = newest(), [r] = rc(s.h), y = 8 + r * LH; if (y < view.scrollTop) view.scrollTop = y - 4; else if (y + LH > view.scrollTop + view.clientHeight) view.scrollTop = y + LH - view.clientHeight + 4;
+  });
+  for (const t of ['pointerup', 'pointercancel']) view.addEventListener(t, () => { pull = null; });
+  view.addEventListener('click', (e) => { if (e.pointerType === 'touch') { down(e); pull = null; } });
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('button') || !view.contains(e.target)) e.preventDefault(); }); // buttons never take the keyboard from the text
+
+  split(); measure(); draw(); if (!hf.preview) input.focus({ preventScroll: true }); away();
+  new ResizeObserver(() => { measure(); draw(); }).observe(root);
+
+  /* ==== gallery card ==== */
+  if (hf.preview) (async () => {
+    const rest = async (ms) => { for (let t = 0; t < ms; t += 50) { do await new Promise((r) => setTimeout(r, 50)); while (hf.paused); } };
+    addNext(); addNext(); addNext(); addNext(); skip();
+    if (hf.reducedMotion) return;
+    await rest(2600);
+    for (;;) {
+      addNext(); await rest(900);
+      for (const c of 'basket') { insert(c); await rest(130); }
+      await rest(2200);
+      travel(past, future, 'undo'); await rest(1100); while (past.length) travel(past, future, 'undo');
+      future = []; sels = [{ a: at0, h: at0, n: ++count }]; hunt = null; trail = []; offer = true; draw(); view.scrollTop = 0; await rest(1200);
+      addNext(); await rest(800); addNext(); await rest(600); addNext(); await rest(600); addNext(); await rest(900); skip(); await rest(1300);
+    }
+  })();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

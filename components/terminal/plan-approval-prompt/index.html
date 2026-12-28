@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Approval Prompt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .pap {
+    display: grid; grid-template-rows: 1fr auto; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/22px var(--font-mono); font-variant-ligatures: none; overflow-wrap: anywhere;
+  }
+  .pap-scroll { overflow-y: auto; padding: 10px 14px 12px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .pap p { margin: 0; }
+  .pap-ask b, .pap-spin { color: var(--accent); }
+  .pap-dim { color: var(--text-muted); }
+
+  /* The plan. Its title sits in the border, the way a TUI draws a panel. */
+  .pap-plan { position: relative; margin: 18px 0 12px; padding: 11px 0 7px; border: 1px solid var(--text-muted); }
+  .pap-title { position: absolute; top: -11px; left: 1.4ch; right: 1.4ch; display: flex; justify-content: space-between; gap: 2ch; pointer-events: none; }
+  .pap-title span { padding: 0 1ch; background: var(--bg); }
+  .pap-title b { font-weight: 600; }
+  .pap-goal { padding: 0 1.8ch 4px 6.4ch; color: var(--text-muted); }
+
+  .pap button {
+    display: grid; width: 100%; min-height: 25px; margin: 0; padding: 1px 1.8ch 1px 0; border: 0; border-radius: 0; background: none;
+    font: inherit; color: inherit; text-align: left; cursor: pointer; align-items: baseline;
+  }
+  .pap-step { grid-template-columns: 2.4ch 2ch 2ch 1fr auto; }
+  .pap-opt { grid-template-columns: 2.4ch 2ch 2ch 1fr; }
+  .pap-step > :last-child { padding-left: 3ch; color: var(--text-muted); white-space: nowrap; }
+  .pap-opt em, .pap-mark { font-style: normal; color: var(--text-muted); }
+  .pap button:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+  .pap .is-cur, .pap .is-cur:hover { background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
+  .pap :focus-visible { outline: 0; }
+  .pap .pap-mode:focus-visible, .pap .pap-key:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .pap-caret { color: transparent; padding-left: .6ch; }
+  .is-cur .pap-caret { color: var(--accent); }
+  .pap-dock.is-new .is-cur { box-shadow: inset 3px 0 var(--text-muted); } /* just arrived: not listening to Enter yet */
+  .pap-dock.is-new .is-cur .pap-caret { color: var(--text-muted); }
+  .pap-path { color: var(--info); }
+  .is-cur .pap-path { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--text-muted); }
+  .pap-mark.is-add, .pap-mark.is-ok { color: var(--good); }
+  .pap-mark.is-chg, .pap-mark.is-now { color: var(--accent); }
+  .pap-mark.is-off { color: var(--bad); }
+  .is-cur .pap-mark { color: var(--text); }
+  .is-out { text-decoration: line-through; color: var(--text-muted); }
+
+  /* Notes hang under their line. */
+  .pap-note { display: grid; grid-template-columns: 8ch 1fr; margin-left: 6.4ch; padding: 0 1.8ch 0 1.2ch; border-left: 2px solid var(--accent-2); }
+  .pap-note > :first-child { color: var(--accent-2); }
+  .pap-note.is-reply { border-color: var(--border); }
+  .pap-note.is-reply > :first-child { color: var(--text-muted); }
+  .pap button.pap-note { grid-template-columns: 8ch 1fr; width: calc(100% - 6.4ch); min-height: 22px; margin-left: 6.4ch; padding: 0 1.8ch 0 1.2ch; border-left: 2px solid var(--accent-2); }
+  .pap textarea {
+    display: block; width: 100%; margin: 0; padding: 0; border: 0; resize: none; overflow: hidden; background: none; border-radius: 0;
+    font: inherit; line-height: 22px; color: var(--text); caret-color: var(--accent); caret-shape: block;
+  }
+  .pap textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .pap-edit textarea { min-height: 150px; padding: 1px 1.8ch 1px 6.4ch; line-height: 25px; background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
+  .pap-row { display: flex; flex-wrap: wrap; gap: 0 3ch; padding: 3px 0 0 6.4ch; }
+  .pap .pap-key { display: inline-block; width: auto; padding: 1px 1ch; background: var(--surface-2); }
+
+  .pap-dock { min-height: 96px; }
+  .pap-q { padding-left: 2.4ch; font-weight: 600; }
+  .pap-say { padding-left: 2.4ch; color: var(--text-muted); }
+  .pap-diff { margin: 3px 0 7px 2.4ch; line-height: 21px; }
+  .pap-diff div { display: grid; grid-template-columns: 2.4ch 1fr; padding-left: 1ch; white-space: pre-wrap; }
+  .pap-diff .is-plus { background: color-mix(in srgb, var(--good) 17%, var(--bg)); }
+  .pap-diff .is-minus { background: color-mix(in srgb, var(--bad) 15%, var(--bg)); }
+
+  .pap-status { display: flex; justify-content: space-between; align-items: center; gap: 2ch; min-height: 30px; padding: 0 14px 0 0; background: var(--surface); border-top: 1px solid var(--border); }
+  .pap .pap-mode { display: block; width: auto; flex: none; min-height: 29px; padding: 0 1.4ch 0 14px; font-weight: 600; }
+  .pap-mode span { font-weight: 400; color: var(--text-muted); }
+  .pap-mode.is-plan b { color: var(--info); } .pap-mode.is-ask b { color: var(--warn); } .pap-mode.is-auto b { color: var(--good); }
+  .pap-hint { color: var(--text-muted); text-align: right; white-space: pre-wrap; }
+  @media (max-width: 640px) {
+    .pap-step { grid-template-columns: 2.4ch 2ch 2ch 1fr; } .pap-step > :last-child { grid-column: 4; padding: 0; }
+    .pap-status { flex-wrap: wrap; gap: 0 2ch; padding-bottom: 6px; } .pap-hint { padding-left: 14px; text-align: left; }
+  }
+</style>
+
+<main class="pap" id="pap">
+  <div class="pap-scroll" id="pap-scroll">
+    <p class="pap-ask"><b aria-hidden="true">&gt; </b>Show tide times in the visitor's own time zone</p>
+    <div id="pap-research" class="pap-dim"></div>
+    <section id="pap-plan" aria-label="Plan" hidden></section>
+    <div id="pap-dock" class="pap-dock"></div>
+  </div>
+  <footer class="pap-status">
+    <button type="button" class="pap-mode" id="pap-mode"></button>
+    <span class="pap-hint" id="pap-hint"></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('pap-' + id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PATH = /[\w-]+(?:\/[\w.-]+)+\.\w+/g;
+  const paths = (s) => esc(s).replace(PATH, '<span class="pap-path">$&</span>');
+  const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+
+  /* ---- the scripted agent ----
+     diff lines start with '+', '-' or a space. `alt` is what it tries after "no, because ...". */
+  const PLAN = [
+    { key: 'zone', text: "Read the browser's zone in src/lib/zone.ts",
+      why: 'The browser already knows its zone, so nobody has to pick one.',
+      hear: /fall ?back|fail|missing|unknown|default|blocked/i, rev: "Read the browser's zone in src/lib/zone.ts, or use the harbour's if there is none", said: "If the browser gives no zone, the harbour's is used.",
+      diff: ['+export function visitorZone(): string {', '+  const { timeZone } = Intl.DateTimeFormat().resolvedOptions();', '+  return timeZone ?? HARBOUR_ZONE;', '+}'],
+      alt: ['+/** The visitor\'s zone, or undefined so the caller can decide. */', '+export function visitorZone(): string | undefined {', '+  return Intl.DateTimeFormat().resolvedOptions().timeZone;', '+}'] },
+    { key: 'format', text: 'Add a zone argument to formatTide() in src/tides/format.ts',
+      why: 'Every page prints times through this function, so one change covers them all.',
+      hear: /default|old|caller|break|compat|optional/i, rev: 'Add an optional zone to formatTide() in src/tides/format.ts, harbour time without it', said: 'The argument is optional now, so old callers print what they always did.',
+      diff: [' const CLOCK = { hour: \'2-digit\', minute: \'2-digit\' } as const;', '-export function formatTide(at: Date) {', '-  return at.toLocaleTimeString(\'en-GB\', CLOCK);', '+export function formatTide(at: Date, timeZone = HARBOUR_ZONE) {', '+  return at.toLocaleTimeString(\'en-GB\', { ...CLOCK, timeZone });', ' }'],
+      alt: [' export function formatTide(at: Date) {', '   return at.toLocaleTimeString(\'en-GB\', CLOCK);', ' }', '+/** Same clock, any zone. formatTide() is left alone. */', '+export function formatTideIn(timeZone: string, at: Date) {', '+  return at.toLocaleTimeString(\'en-GB\', { ...CLOCK, timeZone });', '+}'] },
+    { key: 'db', text: 'Rewrite stored times in db/tides.sqlite to UTC', meta: '8,760 rows',
+      rev: 'Leave db/tides.sqlite as it is and convert on display in src/tides/convert.ts', said: 'Stored times stay untouched. The conversion moves to display time, in a new file.',
+      diff: ['+BEGIN;', '+UPDATE tides', '+  SET at = datetime(at, \'-\' || offset_min || \' minutes\');', '+UPDATE harbours SET stored_zone = \'UTC\';', '+COMMIT;'],
+      alt: ['+-- A copy first, so this can be taken back', '+CREATE TABLE tides_before_utc AS SELECT * FROM tides;', '+BEGIN;', '+UPDATE tides', '+  SET at = datetime(at, \'-\' || offset_min || \' minutes\');', '+COMMIT;'],
+      safe: ['+/** Rows hold harbour wall-clock time. Read only: nothing is written back. */', '+export function toInstant(row: TideRow): Date {', '+  return fromWallClock(row.at, row.harbourZone);', '+}'],
+      safeAlt: ['+export const toInstant = ({ at, harbourZone }: TideRow) =>', '+  fromWallClock(at, harbourZone);'] },
+    { key: 'page', text: 'Use the new formatter in src/pages/harbour.tsx',
+      why: 'This is the only page that prints tide times today.',
+      hear: /flag|toggle|switch|gradual|option/i, rev: "Use the new formatter in src/pages/harbour.tsx, behind the 'localTimes' setting", said: "It sits behind a 'localTimes' setting, off until you turn it on.",
+      diff: [' const rows = useTides(harbour.id);', '+const zone = visitorZone();', ' return rows.map((row) => (', '-  <TideRow key={row.id} time={formatTide(row.at)} />', '+  <TideRow key={row.id} time={formatTide(row.at, zone)} zone={zone} />', ' ));'],
+      alt: [' const rows = useTides(harbour.id);', '+const zone = settings.localTimes ? visitorZone() : HARBOUR_ZONE;', ' return rows.map((row) => (', '-  <TideRow key={row.id} time={formatTide(row.at)} />', '+  <TideRow key={row.id} time={formatTide(row.at, zone)} zone={zone} />', ' ));'] },
+    { key: 'row', text: 'Label every time with its zone in src/ui/TideRow.tsx',
+      why: 'A bare 14:05 is ambiguous once two visitors can see different times.',
+      hear: /once|header|clutter|noise|repeat|every/i, rev: 'Name the zone once, above the table, in src/ui/TideTable.tsx', said: 'One label above the table instead of one per row.',
+      diff: [' <tr>', '-  <td>{time}</td>', '+  <td>', '+    {time} <abbr title={zone}>{shortName(zone)}</abbr>', '+  </td>', ' </tr>'],
+      alt: ['+<caption>Times in {longName(zone)}</caption>', ' <tr>', '   <td>{time}</td>', ' </tr>'] },
+    { key: 'test', text: 'Test the two clock-change weekends in test/format.test.ts',
+      why: 'Those are the two weekends a year when an hour repeats or goes missing.',
+      hear: /half|india|nepal|more|edge|quarter/i, rev: 'Test both clock-change weekends and a half-hour zone in test/format.test.ts', said: 'Added a zone that is off by half an hour.',
+      diff: ['+test.each(CLOCK_CHANGE_WEEKENDS)(\'%s keeps its gaps\', (day) => {', '+  const [high, low] = tidesOn(day).map((t) => t.at.getTime());', '+  expect(low - high).toBeGreaterThan(5.5 * HOUR);', '+});'],
+      alt: ['+test(\'an hour is not lost in March\', () => {', '+  expect(formatTide(MARCH_HIGH, \'Europe/Oslo\')).toBe(\'03:12\');', '+});'] },
+  ];
+  const fresh = () => PLAN.map((p) => ({ ...p, mark: '', comment: '', you: '', reply: '', rounds: 0, status: '', tries: 0 }));
+  const RESEARCH = ['Read src/tides/format.ts', 'Searched for toLocaleTimeString, 7 matches', 'Read db/schema.sql and 2 more files'];
+
+  const MODES = {
+    plan: { sym: '\u25c7', name: 'plan: read only' },
+    ask: { sym: '?', name: 'ask: each edit' },
+    auto: { sym: '\u00bb', name: 'auto: edits allowed' },
+  };
+
+  /* ---- state ---- */
+  let steps, phase, zone, opt, line, mode, runMode, revision, changed, draft, feedback, why, at, stopSoon, hint, openedAt, spinText;
+  let engaged = false;      // no focus is taken until the person has touched something
+  let timers = [];
+  const after = (ms, fn) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+  const quiet = () => { timers.forEach(clearTimeout); timers = []; };
+
+  const notes = () => steps.filter((s) => s.comment);
+  const todo = () => steps.filter((s) => s.status !== 'out' && diffOf(s));
+  const made = () => steps.filter((s) => s.status === 'ok' && diffOf(s));
+  const safeDb = (s) => s.key === 'db' && !/rewrite|to utc/i.test(s.text);
+  function diffOf(s) {
+    if (s.key === 'own') return null;
+    if (safeDb(s)) return /convert/i.test(s.text) ? (s.tries ? s.safeAlt : s.safe) : null;
+    const d = s.tries ? s.alt : s.diff, format = steps.find((x) => x.key === 'format');
+    // Later edits follow from what was decided about earlier ones.
+    if (s.key !== 'page' || !format || (format.status !== 'skip' && format.status !== 'out' && !format.tries)) return d;
+    const call = format.status === 'skip' || format.status === 'out' ? 'inZone(row.at, zone)' : 'formatTideIn(zone, row.at)';
+    return d.map((l) => l.replace('formatTide(row.at, zone)', call));
+  }
+  const fileOf = (s) => s.key === 'db' ? (safeDb(s) ? 'src/tides/convert.ts' : 'db/to-utc.sql') : (s.text.match(PATH) || PLAN.find((p) => p.key === s.key).text.match(PATH))[0];
+  function metaOf(s) {
+    if (s.status === 'out') return 'dropped';
+    if (s.status === 'skip') return 'skipped';
+    const d = diffOf(s);
+    if (!d) return s.status === 'ok' ? 'nothing to edit' : '';
+    if (s.key === 'db' && !safeDb(s)) return s.meta;
+    const n = (c) => d.filter((l) => l[0] === c).length;
+    return `+${n('+')}${n('-') ? ` \u2212${n('-')}` : ''}`;
+  }
+
+  function options() {
+    if (phase === 'prompt') {
+      const n = notes().length;
+      return [
+        n ? { id: 'send', label: `Send ${many(n, 'comment')} and revise` } : { id: 'auto', label: 'Yes, apply edits automatically', mode: 'auto' },
+        { id: 'ask', label: 'Yes, ask me about each edit', mode: 'ask', aside: n ? `${n === 1 ? 'comment goes' : 'comments go'} along` : '' },
+        { id: 'more', label: 'No, keep planning', field: 'feedback', holder: 'and change...' },
+      ];
+    }
+    if (phase === 'ask') return [
+      { id: 'yes', key: 'y', label: 'Apply it' },
+      { id: 'no', key: 'n', label: 'No', field: 'why', holder: 'because... (Enter alone skips it)', lazy: true },
+      { id: 'rest', key: 'a', label: 'Apply it, and the rest without asking' },
+    ];
+    const n = made().length;
+    if (phase === 'paused') return [
+      { id: 'on', label: 'Carry on', aside: MODES[runMode].name },
+      { id: 'keep', label: n ? `Stop here and keep ${many(n, 'edit')}` : 'Stop here' },
+      ...(n ? [{ id: 'back', label: `Stop and put ${many(n, 'file')} back` }] : []),
+    ];
+    if (phase === 'done') return [
+      { id: 'keep', label: 'Keep the changes' },
+      ...(n ? [{ id: 'back', label: `Put ${many(n, 'file')} back` }] : []),
+    ];
+    if (phase === 'final') return [{ id: 'again', label: 'Ask for this again' }];
+    return [];
+  }
+
+  /* ---- drawing ---- */
+  const MARKS = { ok: ['\u2713', 'is-ok', 'done'], now: ['\u25b8', 'is-now', 'working on it'], skip: ['\u00d7', 'is-off', 'skipped'], out: ['\u2212', 'is-off', 'dropped'] };
+  const REV = { '+': ['+', 'is-add', 'new'], '~': ['~', 'is-chg', 'changed'], '-': ['\u2212', 'is-off', 'dropped'] };
+
+  function stepHTML(s, i) {
+    const cur = phase === 'prompt' && line === i && (zone === 'plan' || zone === 'comment');
+    const [m, cls, word] = MARKS[s.status] || REV[s.mark] || ['', '', ''];
+    const talk = phase === 'prompt' || phase === 'revising';
+    let out = `<button type="button" class="pap-step ${cur ? 'is-cur' : ''}" data-line="${i}" tabindex="${i === line ? 0 : -1}">
+      <span class="pap-caret" aria-hidden="true">\u276f</span><span class="pap-mark ${cls}" ${word ? `role="img" aria-label="${word}"` : ''}>${m}</span><span class="pap-dim">${i + 1}</span>
+      <span class="${s.status === 'out' ? 'is-out' : ''}">${paths(s.text)}</span><span>${metaOf(s)}</span></button>`;
+    if (cur && zone === 'comment') out += `<div class="pap-note"><span>you</span><textarea rows="1" data-field="draft" aria-label="Comment on step ${i + 1}" placeholder="What should change here?">${esc(draft)}</textarea></div>`;
+    else if (s.comment) out += `<button type="button" class="pap-note" data-line="${i}" tabindex="-1" aria-label="Edit your comment: ${esc(s.comment)}"><span>you</span><span>${esc(s.comment)}</span></button>`;
+    else if (s.reply && talk) out += (s.you ? `<div class="pap-note"><span>you</span><span>${esc(s.you)}</span></div>` : '') + `<div class="pap-note is-reply"><span>burrow</span><span>${esc(s.reply)}</span></div>`;
+    return out;
+  }
+
+  function planHTML() {
+    const n = steps.filter((s) => s.mark).length;
+    const state = { revising: 'revising', run: `${made().length} of ${todo().length}`, ask: `${made().length} of ${todo().length}`, paused: 'paused', done: 'done' }[phase]
+      || (revision > 1 ? (n ? `${many(n, 'line')} changed` : 'no lines changed') : 'nothing changed yet');
+    const title = `<div class="pap-title"><span><b>Plan</b>${revision > 1 ? `, version ${revision}` : ''}</span><span class="pap-dim">${state}</span></div>`;
+    const goal = '<p class="pap-goal">Visitors read tides on their own clock. Harbour time stays the default elsewhere.</p>';
+    if (zone === 'edit') return title + goal + `<div class="pap-edit"><textarea data-field="draft" rows="6" spellcheck="false" aria-label="Plan steps, one per line">${esc(draft)}</textarea></div>
+      <div class="pap-row"><button type="button" class="pap-key" data-act="save">Save the plan</button><button type="button" class="pap-key" data-act="discard">Discard</button></div>`;
+    return title + goal + steps.map(stepHTML).join('');
+  }
+
+  function optionHTML(o, i) {
+    const cur = i === opt && (phase !== 'prompt' || zone === 'options');
+    const key = o.key || i + 1;
+    if (o.field && cur && (!o.lazy || zone === 'why')) {
+      return `<div class="pap-opt is-cur" style="display:grid;padding:2px 1.8ch 1px 0"><span class="pap-caret" aria-hidden="true">\u276f</span><span class="pap-dim">${key}</span><span></span>
+        <span style="display:grid;grid-template-columns:auto 1fr;gap:1ch"><span>${o.label},</span><textarea rows="1" data-field="${o.field}" aria-label="${o.label}. ${o.field === 'why' ? 'Say why' : 'Say what should change'}" placeholder="${o.holder}">${esc(o.field === 'why' ? why : feedback)}</textarea></span></div>`;
+    }
+    return `<button type="button" class="pap-opt ${cur ? 'is-cur' : ''}" data-opt="${i}" tabindex="${i === opt ? 0 : -1}"><span class="pap-caret" aria-hidden="true">\u276f</span><span class="pap-dim">${key}</span><span></span><span>${esc(o.label)}${o.aside ? ` <em>(${o.aside})</em>` : ''}</span></button>`;
+  }
+
+  const diffHTML = (s) => `<div class="pap-diff" role="group" aria-label="Changes to ${fileOf(s)}">${diffOf(s).map((l) =>
+    `<div class="${l[0] === '+' ? 'is-plus' : l[0] === '-' ? 'is-minus' : ''}"><span>${l[0] === '-' ? '\u2212' : l[0]}</span><span>${esc(l.slice(1))}</span></div>`).join('')}</div>`;
+  const spin = (text) => `<p class="pap-say"><span class="pap-spin" data-spin aria-hidden="true">\u280b</span> ${text}</p>`;
+
+  function dockHTML() {
+    const s = todo()[at], list = options().map(optionHTML).join('');
+    const names = (l) => l.map((x) => `<span class="pap-path">${fileOf(x)}</span>`).join(', ');
+    if (phase === 'research') return spin('Looking around, read only');
+    if (phase === 'revising') return spin('Working your notes into the plan');
+    if (phase === 'prompt') return zone === 'edit' ? '' : `<p class="pap-q">${revision > 1 ? 'Ready to start now?' : 'Ready to start?'}</p><div role="group" aria-label="Ready to start?">${list}</div>`;
+    if (phase === 'run') return !s ? spin('Running the tests') : spin(`${spinText || (stopSoon ? 'Stopping after' : 'Editing')} <span class="pap-path">${fileOf(s)}</span>`) + (mode === 'ask' ? '' : diffHTML(s));
+    if (phase === 'ask') return `<p class="pap-q">${s.tries ? 'Another way. ' : ''}Edit <span class="pap-path">${fileOf(s)}</span>?</p>${diffHTML(s)}<div role="group" aria-label="Apply this edit?">${list}</div>`;
+    const left = todo().filter((x) => !x.status || x.status === 'now');
+    if (phase === 'paused') return `<p class="pap-q">Paused between edits.</p><p class="pap-say">Done: ${names(made()) || 'nothing yet'}</p><p class="pap-say" style="margin-bottom:5px">Not started: ${names(left)}</p>${list}`;
+    const skipped = steps.filter((x) => x.status === 'skip').length;
+    if (phase === 'done') return `<p class="pap-q">Done. ${many(made().length, 'edit')}${skipped ? `, ${skipped} skipped` : ''}.</p><p class="pap-say" style="margin-bottom:5px">${steps.some((x) => x.key === 'test' && x.status === 'ok') ? '18 tests pass, 2 of them new.' : '16 tests pass. None of them cover the new code.'}</p>${list}`;
+    return `<p class="pap-q" style="margin-bottom:5px">${spinText}</p>${list}`;
+  }
+
+  const HINTS = {
+    options: () => notes().length ? 'Enter send   \u2191 back to the lines   e edit' : '\u2191 comment on a line   e edit the plan   Shift+Tab mode',
+    plan: () => steps[line].comment ? 'Enter change comment   \u2193\u2191 move   \u2190 done' : 'type to comment   \u2193\u2191 move   \u2190 back',
+    comment: () => 'Enter attach   Esc cancel   empty it to delete',
+    edit: () => 'Ctrl+G save   Esc discard',
+  };
+  function hintText() {
+    if (hint) return hint;
+    if (phase === 'prompt') return HINTS[zone]();
+    if (phase === 'run') return stopSoon ? 'stopping at the next safe point' : 'Esc pause   Shift+Tab mode';
+    if (phase === 'ask') return zone === 'why' ? 'Enter send   Esc cancel' : 'y / n / a   Esc pause   Shift+Tab mode';
+    return options().length ? '\u2193\u2191 choose   Enter confirm' : '';
+  }
+  function status() {
+    const o = phase === 'prompt' && zone === 'options' ? options()[opt] : null;
+    const then = o && o.mode ? ` <span>then ${MODES[o.mode].sym} ${MODES[o.mode].name}</span>` : '';
+    $('mode').className = 'pap-mode is-' + mode;
+    $('mode').innerHTML = `<b>${MODES[mode].sym} ${MODES[mode].name}</b>${then}`;
+    $('mode').setAttribute('aria-label', `Permission mode, ${MODES[mode].name}. Press to change`);
+    $('hint').textContent = hintText();
+  }
+
+  const grow = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  function render(keepHint) {
+    if (!keepHint) hint = '';
+    const scroll = $('scroll'), top = scroll.scrollTop;
+    $('plan').hidden = phase === 'research';
+    $('plan').className = 'pap-plan';
+    $('plan').innerHTML = phase === 'research' ? '' : planHTML();
+    $('dock').innerHTML = dockHTML();
+    status();
+    document.querySelectorAll('.pap textarea').forEach(grow);
+    const cur = document.querySelector('.pap textarea') || document.querySelector('.pap .is-cur');
+    if (engaged && !hf.preview && cur) {
+      cur.focus({ preventScroll: true });
+      if (cur.matches('textarea') && zone !== 'edit') cur.setSelectionRange(cur.value.length, cur.value.length);
+    }
+    // What is being read stays where it is. Scroll only as far as the cursor needs.
+    scroll.scrollTop = top;
+    if (zone === 'plan' || zone === 'comment' || zone === 'edit') cur?.scrollIntoView({ block: 'nearest' });
+    else scroll.scrollTop = scroll.scrollHeight;
+  }
+
+  /* A key meant for something else must not answer a question that has only just appeared. */
+  const GUARD = 300;
+  function open(next) {
+    phase = next; zone = 'options'; opt = 0; openedAt = performance.now();
+    $('dock').classList.add('is-new');
+    render();
+    after(GUARD, () => $('dock').classList.remove('is-new'));
+  }
+  const tooSoon = () => performance.now() - openedAt < GUARD;
+
+  /* ---- planning ---- */
+  function reset() {
+    quiet();
+    steps = fresh(); phase = 'research'; zone = 'options'; opt = 0; line = 0; mode = 'plan'; runMode = 'ask'; revision = 1; changed = 0;
+    draft = feedback = why = hint = spinText = ''; at = 0; stopSoon = false;
+    $('research').innerHTML = '';
+    render();
+    RESEARCH.forEach((t, i) => after(150 + i * 330, () => { $('research').insertAdjacentHTML('beforeend', `<p>  ${esc(t)}</p>`); }));
+    after(1350, present);
+  }
+  function present() {
+    $('research').innerHTML = '<p>  Read 4 files, searched once, changed nothing</p>';
+    open('prompt');
+    if (!hf.preview) hf.announce('burrow has a plan with 6 steps and is waiting for your answer. Nothing has been changed.');
+  }
+
+  const short = (s, n = 60) => s.length > n ? s.slice(0, n - 1).trimEnd() + '\u2026' : s;
+  function handle(s, text) {
+    s.you = text; s.comment = '';
+    const no = /\b(remove|drop|skip|delete|don'?t|do not|no need|leave (it|this) out|not needed)\b/i.test(text);
+    if (s.key === 'db' && !safeDb(s)) { s.text = s.rev; s.mark = '~'; s.reply = s.said; }
+    else if (/\?\s*$/.test(text) && s.why) { s.mark = ''; s.reply = `${s.why} Step left as it is.`; }
+    else if (no) { s.status = 'out'; s.mark = '-'; s.reply = 'Dropped. The other steps do not depend on it.'; }
+    else if (s.hear?.test(text) && !s.rounds) { s.text = s.rev; s.mark = '~'; s.reply = s.said; }
+    else { s.mark = '~'; s.reply = `Noted. This step now has to respect: ${short(text, 90)}`; }
+    s.rounds++;
+  }
+  function revise() {
+    const loose = feedback.trim();
+    steps.forEach((s) => { s.mark = ''; if (!s.comment) s.you = s.reply = ''; });
+    notes().forEach((s) => handle(s, s.comment));
+    if (loose) {
+      const n = Number(loose.match(/\bstep (\d)\b/i)?.[1]) - 1;
+      const s = steps[n] || (/\b(db|database|data|stored?|storage|sqlite|utc|rewrite|rows)\b/i.test(loose) && steps.find((x) => x.key === 'db'));
+      if (s) handle(s, loose);
+      else steps.push({ key: 'own', text: loose, mark: '+', comment: '', you: '', reply: 'Added as a step of its own.', rounds: 1, status: '', tries: 0 });
+    }
+    feedback = '';
+    revision++;
+  }
+  function sendBack() {
+    phase = 'revising'; zone = 'options'; mode = 'plan';
+    render();
+    hf.announce('Sent. burrow is revising the plan.');
+    after(1500, () => {
+      revise(); open('prompt');
+      hf.announce(`Plan, version ${revision}. ` + steps.map((s, i) => s.reply ? `Step ${i + 1}: ${s.reply}` : '').filter(Boolean).join(' '));
+    });
+  }
+  function comment(i, extra = '') {
+    if (phase !== 'prompt') return;
+    line = i; zone = 'comment'; draft = steps[i].comment + extra;
+    render();
+  }
+  function attach() { // also runs when the person clicks away: a half-written note is still a note
+    const had = steps[line].comment;
+    steps[line].comment = draft.trim().replace(/\s+/g, ' ');
+    if (had && !steps[line].comment) hint = 'comment deleted';
+    zone = 'plan'; opt = 0;
+  }
+
+  function startEdit() {
+    zone = 'edit'; draft = steps.filter((s) => s.status !== 'out').map((s) => s.text).join('\n'); warned = false;
+    render();
+  }
+  let warned = false;
+  function saveEdit() {
+    const pool = steps.slice(), take = (fn) => { const i = pool.findIndex(fn); return i < 0 ? null : pool.splice(i, 1)[0]; };
+    const lines = draft.split('\n').map((l) => l.replace(/^\s*\d+[.)]?\s+/, '').trim()).filter(Boolean);
+    if (!lines.length) { hint = 'a plan needs at least one step'; return render(true); }
+    const next = lines.map((t) => take((s) => s.text === t) || t);
+    const out = next.map((x) => {
+      if (typeof x !== 'string') return { ...x, mark: '', you: '', reply: '' };
+      const file = x.match(PATH)?.[0];
+      const s = file && take((o) => o.key !== 'own' && o.text.includes(file));
+      return s ? { ...s, text: x, mark: '~', you: '', reply: '' } : { key: 'own', text: x, mark: '+', comment: '', you: '', reply: '', rounds: 1, status: '', tries: 0 };
+    });
+    const same = out.length === steps.length && out.every((s) => !s.mark);
+    if (!same) { steps = out; revision++; }
+    line = Math.min(line, steps.length - 1);
+    zone = 'options'; opt = 0;
+    hint = same ? 'no changes' : `saved, ${pool.length ? many(pool.length, 'step') + ' removed' : 'your wording stands'}`;
+    openedAt = performance.now();
+    render(true);
+    hf.announce(hint);
+  }
+  function dropEdit() {
+    const was = steps.filter((s) => s.status !== 'out').map((s) => s.text).join('\n');
+    if (draft !== was && !warned) { warned = true; hint = 'unsaved: Esc again discards, Ctrl+G saves'; return status(); }
+    zone = 'options'; render();
+  }
+
+  /* ---- carrying it out ---- */
+  function start(m) {
+    if (notes().length) revise();
+    mode = runMode = m; at = 0; stopSoon = false; spinText = '';
+    steps.forEach((s) => { if (s.key === 'own') s.status = 'ok'; });
+    hf.announce(m === 'auto' ? 'Started. Edits are applied without asking.' : 'Started. You will see each edit first.');
+    work();
+  }
+  function work() {
+    if (stopSoon || mode === 'plan') return pause();
+    const s = todo()[at];
+    phase = 'run'; zone = 'options';
+    if (!s) { render(); return after(900, finish); }
+    s.status = 'now';
+    render();
+    const beat = mode === 'ask' ? 380 : 950;
+    after(beat, () => {
+      spinText = '';
+      if (mode === 'plan' || (stopSoon && mode === 'ask')) return pause();
+      if (mode === 'ask') { why = ''; open('ask'); return hf.announce(`Edit ${fileOf(s)}? Yes, no, or all.`); }
+      apply(s);
+    });
+  }
+  function apply(s) { s.status = 'ok'; at++; work(); }
+  function refuse(s) {
+    const because = why.trim();
+    why = ''; zone = 'options';
+    if (because && !s.tries) {
+      s.tries = 1; spinText = `\u201c${esc(short(because, 48))}\u201d Trying another way in`;
+      phase = 'run'; render();
+      return after(1000, () => { spinText = ''; if (stopSoon) return pause(); open('ask'); hf.announce(`Another way to edit ${fileOf(s)}.`); });
+    }
+    s.status = 'skip'; at++;
+    hf.announce(`Skipped ${fileOf(s)}.`);
+    work();
+  }
+  function pause() {
+    quiet();
+    const s = todo()[at];
+    if (s) s.status = '';
+    if (mode !== 'plan') runMode = mode;
+    mode = 'plan'; stopSoon = false; spinText = '';
+    open('paused');
+    hf.announce(`Paused. ${many(made().length, 'edit')} made.`);
+  }
+  function finish() { mode = 'plan'; open('done'); hf.announce(`Done. ${many(made().length, 'edit')} made.`); }
+
+  /* ---- answers ---- */
+  function choose(i) {
+    if (tooSoon()) return;
+    opt = i;
+    const o = options()[i], s = todo()[at];
+    if (!o) return;
+    switch (o.id) {
+      case 'auto': case 'ask': return start(o.id);
+      case 'send': return sendBack();
+      case 'more':
+        if (feedback.trim() || (notes().length && document.activeElement?.dataset.field === 'feedback')) return sendBack();
+        render(); hint = 'say what should change, or \u2191 to comment on a line'; return status();
+      case 'yes': return apply(s);
+      case 'rest': mode = runMode = 'auto'; return apply(s);
+      case 'no': if (zone === 'why') return refuse(s); zone = 'why'; return render();
+      case 'on': mode = runMode; return work();
+      case 'keep': spinText = made().length ? `${many(made().length, 'edit')} kept. Nothing is committed yet.` : 'Stopped. Nothing was changed.'; return open('final');
+      case 'back': steps.forEach((x) => { x.status = x.status === 'out' ? 'out' : ''; }); spinText = 'Every file is back as it was.'; hf.announce(spinText); return open('final');
+      case 'again': return reset();
+    }
+  }
+  function cycle() {
+    if (phase === 'prompt') { // moves the choice, never makes it
+      if (zone === 'edit') return;
+      if (zone === 'comment') attach();
+      opt = zone === 'options' ? (opt + 1) % 3 : 0; zone = 'options';
+      return render();
+    }
+    if (phase !== 'run' && phase !== 'ask') return;
+    const order = ['ask', 'auto', 'plan'];
+    mode = order[(order.indexOf(mode) + 1) % 3];
+    if (mode !== 'plan') runMode = mode;
+    hint = { ask: 'from the next edit: you are asked first', auto: 'from the next edit: no more questions', plan: 'will pause before the next edit' }[mode];
+    status(); hf.announce(`${MODES[mode].name}, ${hint}`);
+  }
+
+  function move(d) {
+    if (phase === 'prompt' && zone === 'plan') {
+      if (line + d >= steps.length) { zone = 'options'; opt = 0; } else line = Math.max(0, line + d);
+      return render();
+    }
+    const n = options().length;
+    if (!n) return;
+    if (zone === 'why') zone = 'options';
+    if (opt + d < 0 && phase === 'prompt') { zone = 'plan'; line = steps.length - 1; } // the plan is right above the first answer
+    else opt = Math.min(n - 1, Math.max(0, opt + d));
+    render();
+  }
+
+  addEventListener('keydown', (e) => {
+    if (hf.preview || e.isComposing) return;
+    const k = e.key, field = e.target.matches?.('.pap textarea') ? e.target : null, text = field?.value || '';
+    const mod = e.ctrlKey || e.metaKey || e.altKey;
+    if (['Shift', 'Control', 'Meta', 'Alt'].includes(k)) return;
+    engaged = true;
+    const done = () => e.preventDefault();
+    if (k === 'Tab') { if (e.shiftKey && !mod) { done(); if (!e.repeat) cycle(); } return; }
+    if (e.ctrlKey && k.toLowerCase() === 'g') {
+      done();
+      if (phase !== 'prompt') return;
+      if (zone === 'edit') return saveEdit();
+      if (zone === 'comment') attach();
+      return startEdit();
+    }
+    if (zone === 'edit') {
+      if (k === 'Escape') { done(); dropEdit(); }
+      else if (k === 'Enter' && (e.ctrlKey || e.metaKey)) { done(); saveEdit(); }
+      return;
+    }
+    if (mod) return;
+    if (e.target.closest?.('#pap-mode') && (k === 'Enter' || k === ' ')) return; // the mode button presses itself
+    if (k === 'Enter' || (k === ' ' && !field)) {
+      done();
+      if (e.repeat) return;
+      if (zone === 'comment') { attach(); return render(true); }
+      if (zone === 'plan' && phase === 'prompt') return comment(line);
+      return choose(opt);
+    }
+    if (k === 'Escape') {
+      done();
+      if (zone === 'comment') { zone = 'plan'; return render(); }
+      if (zone === 'plan' || zone === 'why') { zone = 'options'; return render(); }
+      if (phase === 'run' && todo()[at]) { stopSoon = true; return render(); }
+      if (phase === 'ask') return pause();
+      if (phase === 'prompt') { hint = 'nothing has been changed, take your time'; status(); }
+      return;
+    }
+    if (field) { // leave a one-line field upwards or downwards, keep what was typed
+      const up = k === 'ArrowUp' && !text.slice(0, field.selectionStart).includes('\n'), down = k === 'ArrowDown';
+      if (!up && !down) return;
+      done();
+      if (zone === 'comment') { attach(); }
+      return move(up ? -1 : 1);
+    }
+    if (k === 'ArrowUp' || k === 'ArrowDown') { done(); return move(k === 'ArrowUp' ? -1 : 1); }
+    if (phase === 'prompt') {
+      if (k === 'ArrowRight' && zone === 'options') { done(); zone = 'plan'; return render(); }
+      if (k === 'ArrowLeft' && zone === 'plan') { done(); zone = 'options'; return render(); }
+      if (zone === 'plan') { if (k.length === 1) { done(); comment(line, (steps[line].comment ? ' ' : '') + k); } else if (k === 'Backspace') { done(); comment(line); } return; }
+      if (k === 'e') { done(); return startEdit(); }
+    }
+    if (phase === 'ask' && !e.repeat) {
+      const i = options().findIndex((o) => o.key === k.toLowerCase());
+      if (i >= 0) { done(); return choose(i); }
+    }
+    const n = Number(k) - 1;
+    if (options()[n] && phase !== 'ask') { done(); opt = n; render(); }
+  });
+
+  $('scroll').addEventListener('input', (e) => {
+    const f = e.target.dataset.field;
+    if (f === 'draft') { draft = e.target.value; warned = false; } else if (f === 'why') why = e.target.value; else if (f === 'feedback') feedback = e.target.value;
+    grow(e.target);
+    if (hint) { hint = ''; status(); }
+  });
+  $('scroll').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    engaged = true;
+    if (b.dataset.act) return b.dataset.act === 'save' ? saveEdit() : (warned = true, dropEdit());
+    if (zone === 'comment') { attach(); }
+    if (b.dataset.line) return comment(Number(b.dataset.line));
+    // Answer the option that was pressed: attaching a note may have changed what the first one says.
+    const before = b.textContent;
+    const i = Number(b.dataset.opt);
+    if (phase === 'prompt' && i === 0 && notes().length && /automatically/.test(before)) { zone = 'options'; opt = 0; return render(); }
+    zone = zone === 'why' ? zone : 'options';
+    if (options()[i]?.id !== 'no') zone = 'options';
+    choose(i);
+  });
+  $('mode').addEventListener('click', () => { engaged = true; cycle(); });
+
+  /* The only thing that ever moves by itself. */
+  const FRAMES = '\u280b\u2819\u2839\u2838\u283c\u2834\u2826\u2827\u2807\u280f';
+  let f = 0;
+  setInterval(() => {
+    const el = document.querySelector('[data-spin]');
+    if (el && !hf.paused) el.textContent = hf.reducedMotion ? '*' : FRAMES[f = (f + 1) % FRAMES.length];
+  }, 90);
+
+  /* Gallery card: spot the risky line, object to it, get an answer. */
+  function loop(lead = 1000) {
+    quiet();
+    steps = fresh(); mode = 'plan'; revision = 1; line = 1; at = 0; draft = feedback = why = '';
+    $('research').innerHTML = '<p>  Read 4 files, searched once, changed nothing</p>';
+    open('prompt'); zone = 'plan'; render();
+    const words = 'Leave the stored data alone';
+    after(lead * .6, () => { line = 2; render(); });
+    after(lead, () => comment(2));
+    [...words].forEach((_, i) => after(lead + 150 + i * 50, () => { draft = words.slice(0, i + 1); const t = document.querySelector('.pap textarea'); if (t) { t.value = draft; grow(t); } }));
+    after(lead + 2300, () => { attach(); zone = 'options'; render(); });
+    after(lead + 3400, sendBack);
+    after(lead + 10200, loop);
+  }
+  if (hf.preview) {
+    hf.on('pause', quiet); hf.on('resume', () => loop());
+    loop(0);
+    if (hf.paused) quiet();
+  } else reset();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

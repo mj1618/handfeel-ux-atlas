@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three-Stop Map Sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dps {
+    --sea: color-mix(in srgb, var(--info) 27%, var(--bg));
+    --shoal: color-mix(in srgb, var(--info) 9%, var(--bg));
+    --land: color-mix(in srgb, var(--c4) 13%, var(--surface));
+    --glass: color-mix(in srgb, var(--surface) 86%, transparent);
+    position: relative; width: 100%; height: 100%; min-height: 480px; overflow: clip;
+    background: var(--sea); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .dps button { border: 0; padding: 0; background: none; text-align: inherit; cursor: pointer; }
+  .dps [hidden] { display: none !important; }
+
+  /* ---- the map ---- */
+  .dps-map { position: absolute; inset: 0; overflow: clip; touch-action: none; cursor: grab; }
+  .dps-map.is-panning { cursor: grabbing; }
+  .dps-map:focus-visible { outline: 0; }
+  .dps-map:focus-visible::after { content: ""; position: absolute; inset: 3px; border: 3px solid var(--accent); border-radius: 20px; pointer-events: none; }
+  .dps-world { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+  .dps-world svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .dps-place { font: italic 500 15px var(--font-display); fill: var(--text); letter-spacing: .04em; }
+  .dps-water { font: italic 500 17px var(--font-display); fill: var(--text); letter-spacing: .12em; }
+
+  .dps-pin { position: absolute; width: 60px; height: 44px; margin: -47px 0 0 -30px; display: grid; place-items: center; touch-action: none; }
+  .dps-pin b {
+    position: relative; display: block; min-width: 50px; padding: 0 9px; border-radius: 15px; text-align: center;
+    font-size: 14px; line-height: 30px; font-weight: 650; font-variant-numeric: tabular-nums;
+    background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border), 0 2px 6px rgb(0 0 0 / .22);
+    transform-origin: 50% 38px; transition: transform var(--dur-3) var(--ease-spring), background var(--dur-1), color var(--dur-1), opacity var(--dur-2);
+  }
+  .dps-pin b::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 11px; height: 11px; margin-left: -5.5px; background: inherit; border-radius: 0 0 3px 0; transform: rotate(45deg); box-shadow: 1px 1px 0 var(--border); }
+  .dps-pin.is-on { z-index: 3; }
+  .dps-pin.is-on b { background: var(--accent); color: var(--on-accent); transform: scale(1.28); box-shadow: 0 4px 14px rgb(0 0 0 / .32); }
+  .dps-pin.is-on b::after { box-shadow: none; }
+  .dps-pin.is-out { pointer-events: none; }
+  .dps-pin.is-out b { color: transparent; transform: scale(.25); opacity: .55; }
+  .dps-pin:active b { transform: scale(1.12); }
+  .dps-pin.is-on:active b { transform: scale(1.2); }
+  .dps-pin:focus-visible { outline: 0; }
+  .dps-pin:focus-visible b { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .dps-tools { position: absolute; right: 12px; top: -108px; display: grid; gap: 8px; will-change: transform; }
+  .dps-tools button {
+    width: 46px; height: 46px; display: grid; place-items: center; border-radius: 23px; background: var(--glass); color: var(--text);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent), 0 3px 12px rgb(0 0 0 / .18); transition: scale var(--dur-1) var(--ease-out);
+  }
+  .dps-tools button:active { scale: .92; }
+  .dps-tools button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+  .dps-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+  .dps-status { position: absolute; inset: 0 0 auto; height: 50px; display: flex; justify-content: space-between; align-items: center; padding: 8px 30px 0; font-size: 16px; font-weight: 650; pointer-events: none; }
+  .dps-status svg { display: block; }
+
+  /* ---- the sheet ---- */
+  .dps-sheet {
+    position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: calc(100% - 54px); will-change: transform; touch-action: none;
+    border-radius: 26px 26px 0 0; background: var(--glass);
+    -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent), 0 -8px 30px rgb(0 0 0 / .16);
+    display: grid; grid-template-rows: auto auto auto 1fr;
+  }
+  .dps-solid { position: absolute; inset: 0; border-radius: inherit; background: var(--surface); opacity: 0; pointer-events: none; } /* glass while the map matters, solid once the list does */
+  .dps-solid ~ * { position: relative; }
+  .dps-sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 400px; background: var(--glass); } /* behind the rubber band */
+  .dps-sheet .dps-grab { position: absolute; z-index: 1; left: 50%; top: -14px; width: 120px; height: 44px; margin-left: -60px; touch-action: none; border-radius: 12px; }
+  .dps-grab i { position: absolute; left: 50%; top: 21px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--text-muted); opacity: .75; transition: width var(--dur-2) var(--ease-out), margin var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .dps-sheet.is-held .dps-grab i { width: 56px; margin-left: -28px; opacity: 1; }
+  .dps-grab:focus-visible { outline-offset: -6px; }
+
+  .dps-search { position: relative; margin: 26px 16px 0; }
+  .dps-search > svg { position: absolute; left: 12px; top: 12px; color: var(--text-muted); pointer-events: none; }
+  .dps-search input {
+    width: 100%; height: 44px; padding: 0 44px 0 40px; border: 0; border-radius: 13px; touch-action: none;
+    background: color-mix(in srgb, var(--text) 9%, transparent); font-size: 17px; user-select: text; -webkit-user-select: text;
+  }
+  .dps-search input::placeholder { color: var(--text-muted); opacity: 1; }
+  .dps-search button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; color: var(--text-muted); }
+
+  .dps-sum { height: 46px; padding: 0 20px !important; display: flex; align-items: center; gap: 8px; width: 100%; font-size: 15px; white-space: nowrap; overflow: hidden; }
+  .dps-sum span { color: var(--text-muted); }
+  .dps-sum b { font-weight: 650; }
+  .dps-sum em { margin-left: auto; font: 600 20px var(--font-ui); font-variant-numeric: tabular-nums; }
+
+  .dps-sum { border-radius: 14px; }
+  .dps-sum:focus-visible { outline-offset: -5px; }
+  .dps-chips { display: flex; gap: 8px; padding: 0 16px 10px; }
+  .dps-chips button { flex: auto; height: 44px; position: relative; font-size: 14px; font-weight: 600; text-align: center; border-radius: 22px; }
+  .dps-chips button i { position: absolute; inset: 4px 0; border-radius: 18px; background: color-mix(in srgb, var(--text) 9%, transparent); transition: background var(--dur-1), scale var(--dur-1); }
+  .dps-chips button:active i { scale: .95; }
+  .dps-chips button span { position: relative; }
+  .dps-chips button[aria-pressed="true"] { color: var(--on-accent); }
+  .dps-chips button[aria-pressed="true"] i { background: var(--accent); }
+
+  .dps-list { position: relative; overflow-y: auto; scrollbar-width: none; overscroll-behavior: none; touch-action: none; border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent); }
+  .dps-list::-webkit-scrollbar { display: none; }
+  .dps-list ul { list-style: none; margin: 0; padding: 6px 8px 0; }
+  .dps-row { display: grid; grid-template-columns: 66px 1fr 74px; align-items: center; width: 100%; min-height: 70px; padding: 9px 12px !important; border-radius: 16px; transition: background var(--dur-2); }
+  .dps-row:active { background: color-mix(in srgb, var(--text) 7%, transparent); }
+  .dps-row.is-on { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .dps-row:focus-visible { outline-offset: -3px; }
+  .dps-t { font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .dps-row strong { display: block; font-size: 17px; font-weight: 600; }
+  .dps-row small { display: block; font-size: 14px; color: var(--text-muted); }
+  .dps-row small.is-warn { color: var(--warn); font-weight: 600; }
+  .dps-tide { color: var(--info); }
+  .dps-tide text { font-size: 11px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .dps-more { grid-column: 2 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-3) var(--ease-out); }
+  .dps-more > span { overflow: hidden; font-size: 15px; line-height: 1.4; }
+  .dps-more > span::before { content: ""; display: block; height: 6px; }
+  .dps-row.is-on .dps-more { grid-template-rows: 1fr; }
+
+  .dps-none { padding: 28px 32px; text-align: center; }
+  .dps-none strong { display: block; font-size: 18px; }
+  .dps-none p { margin: 6px 0 18px; color: var(--text-muted); font-size: 15px; }
+  .dps-none button { height: 46px; padding: 0 22px; border-radius: 23px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+  .dps-finger { position: absolute; z-index: 9; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; background: rgb(128 128 128 / .45); border: 2px solid rgb(255 255 255 / .55); box-shadow: 0 2px 8px rgb(0 0 0 / .3); opacity: 0; transition: opacity 160ms; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) { .dps *, .dps *::after { transition: none !important; } }
+</style>
+
+<main class="dps" id="dps">
+  <section class="dps-sheet" id="dps-sheet" aria-label="Swimming spots">
+    <div class="dps-solid" id="dps-solid"></div>
+    <button class="dps-grab" id="dps-grab" type="button"><i></i></button>
+    <div class="dps-search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+      <input id="dps-q" type="text" role="searchbox" inputmode="search" enterkeyhint="search" placeholder="Search swimming spots" aria-label="Search swimming spots" autocomplete="off" spellcheck="false">
+      <button id="dps-x" type="button" aria-label="Clear search" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m7 7 6 6m0-6-6 6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <button class="dps-sum" id="dps-sum" type="button"></button>
+    <div>
+      <div class="dps-chips" id="dps-chips" role="group" aria-label="Filters"></div>
+    </div>
+    <div class="dps-list" id="dps-list" tabindex="-1">
+      <ul id="dps-rows"></ul>
+      <div class="dps-none" id="dps-none" hidden><strong id="dps-none-t"></strong><p id="dps-none-p"></p><button type="button" id="dps-clear">Clear filters</button></div>
+    </div>
+  </section>
+
+  <div id="dps-back">
+    <div class="dps-map" id="dps-map" tabindex="0" role="group" aria-label="Map of Gannet Head. Arrow keys move the map.">
+      <div class="dps-world" id="dps-world"></div>
+    </div>
+    <div class="dps-tools" id="dps-tools">
+      <button type="button" id="dps-waves" aria-pressed="false" aria-label="Show wave height on the map"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8c2.2 0 2.2-2 4.5-2S9.8 8 12 8s2.2-2 4.5-2S18.8 8 21 8M3 13c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.2-2 4.5-2 2.3 2 4.5 2M3 18c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.2-2 4.5-2 2.3 2 4.5 2"/></svg></button>
+      <button type="button" id="dps-me" aria-label="Centre on me"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 4 11l7 2 2 7z"/></svg></button>
+    </div>
+  </div>
+  <div class="dps-status" aria-hidden="true"><span>9:41</span><svg width="50" height="14" viewBox="0 0 50 14" fill="currentColor"><rect y="9" width="3.5" height="5" rx="1"/><rect x="5" y="6" width="3.5" height="8" rx="1"/><rect x="10" y="3" width="3.5" height="11" rx="1"/><rect x="15" width="3.5" height="14" rx="1"/><rect x="25" y="1" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="27.5" y="3.5" width="13" height="7" rx="1.5"/><rect x="47.5" y="5" width="2" height="4" rx="1"/></svg></div>
+  <div class="dps-dim" id="dps-dim"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dps-' + id);
+  const root = document.getElementById('dps'), sheet = $('sheet'), grab = $('grab'), list = $('list'), map = $('map'), world = $('world'), q = $('q');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const SPOTS = [
+    { id: 'slip', name: 'Harbour Slip', x: 352, y: 628, t: 15.1, w: 0.1, km: 0.4, entry: 'slipway', high: 15.2, is: ['Calm', 'Step-free'], note: 'Handrail to the waterline and a beach wheelchair at the harbour office. Boats have right of way until 11:00.' },
+    { id: 'lido', name: 'Old Lido', x: 252, y: 548, t: 17.8, w: 0.1, km: 1.1, entry: 'ladder', high: 15.1, is: ['Calm', 'Warm', 'Lifeguard'], note: 'The pool refills over the wall at high tide and warms up all afternoon. Fourteen steps down from the path.' },
+    { id: 'kelp', name: 'Kelp Ladder', x: 288, y: 752, t: 13.9, w: 0.4, km: 1.3, entry: 'ladder', high: 15.2, is: [], note: 'Clear water over kelp, best two hours either side of high tide. The bottom rung is missing.' },
+    { id: 'gannet', name: 'Gannet Steps', x: 322, y: 424, t: 14.2, w: 0.2, km: 1.9, entry: 'rock steps', high: 15.0, is: ['Calm'], note: 'Sheltered from the south-west. The last six steps are slippery below the tide mark.' },
+    { id: 'strand', name: 'Long Strand', x: 402, y: 872, t: 14.8, w: 0.5, km: 2.2, entry: 'sand', high: 15.3, is: ['Lifeguard', 'Step-free'], note: 'Boardwalk down to the firm sand. Lifeguards from 10:00 to 18:00, swim between the flags.' },
+    { id: 'tern', name: 'Tern Cove', x: 590, y: 246, t: 16.4, w: 0.1, km: 2.8, entry: 'shingle', high: 14.9, is: ['Calm', 'Warm'], alert: 'Jellyfish seen', note: 'Two compass jellyfish by the north rocks this morning. Shallow, so it warms up fast in the sun.' },
+    { id: 'penny', name: 'Penny Beach', x: 478, y: 1008, t: 14.6, w: 0.6, km: 3.5, entry: 'sand', high: 15.4, is: ['Lifeguard'], note: 'Gently shelving, with a rip by the southern rocks after half tide.' },
+    { id: 'ledge', name: 'North Ledge', x: 500, y: 122, t: 13.4, w: 0.9, km: 4.1, entry: 'jump', high: 14.8, is: [], note: 'Deep water straight off the ledge and no easy way out in a swell. Not a day for a first visit.' }
+  ];
+  const FILTERS = ['Calm', 'Warm', 'Lifeguard', 'Step-free'];
+  const ME = { x: 432, y: 652 };
+  const deg = (s) => s.t.toFixed(1) + '°';
+  const clock = (h) => `${Math.floor(h)}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}`;
+  const swell = (s) => s.w <= 0.2 ? 'Calm' : s.w <= 0.5 ? 'Light swell' : 'Choppy';
+
+  /* ---- the map is drawn once and only ever moved ---- */
+  (() => {
+    const coast = [[700, -900], [640, -300], [600, -60], [560, 40], [498, 112], [520, 190], [600, 236], [566, 322], [470, 336], [392, 372], [316, 432], [262, 480], [240, 552], [268, 602], [352, 618], [366, 664], [310, 700], [278, 756], [300, 832], [400, 866], [476, 890], [510, 944], [474, 1006], [500, 1090], [580, 1180], [620, 1500], [760, 2100]];
+    const smooth = (p) => p.slice(1, -2).reduce((d, b, i) => {
+      const a = p[i], c = p[i + 2], e = p[i + 3];
+      return d + `C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6} ${c[1] - (e[1] - b[1]) / 6} ${c[0]} ${c[1]}`;
+    }, `M${p[1]}`);
+    const land = smooth(coast) + 'L2400 1500V-300Z';
+    const band = (w, mix) => `<path d="${land}" fill="none" stroke="color-mix(in srgb, var(--shoal) ${mix}%, var(--sea))" stroke-width="${w}" stroke-linejoin="round"/>`;
+    const hill = (x, y, rs) => rs.map((r, i) => `<ellipse cx="${x + i * 5}" cy="${y - i * 7}" rx="${r}" ry="${r * .74}" transform="rotate(-24 ${x} ${y})"/>`).join('');
+    const tree = [[640, 420], [668, 436], [652, 452], [690, 414], [706, 446], [560, 780], [584, 796], [570, 814], [604, 776], [650, 1010], [674, 1024]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('');
+    const house = [[398, 640], [414, 628], [404, 664], [424, 676], [446, 630], [462, 648], [458, 674], [480, 662], [440, 694], [474, 690]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="11" height="9" rx="2" transform="rotate(${i * 23 % 50 - 20} ${x} ${y})"/>`).join('');
+    world.innerHTML = `<svg width="1" height="1" aria-hidden="true">
+      ${band(330, 25)}${band(210, 50)}${band(110, 76)}${band(40, 100)}
+      <path d="${land}" fill="var(--land)" stroke="color-mix(in srgb, var(--c4) 45%, var(--surface))" stroke-width="2.5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--c4) 26%, var(--land))" stroke-width="1.5">${hill(520, 530, [120, 88, 56, 26])}${hill(720, 660, [130, 92, 50])}${hill(640, 900, [96, 62, 30])}</g>
+      <g fill="color-mix(in srgb, var(--c3) 34%, var(--land))">${tree}</g>
+      <g fill="none" stroke="var(--surface)" stroke-linecap="round" stroke-width="7"><path d="M352 640C420 660 470 690 560 700S760 760 1400 700"/><path d="M560 700C540 600 600 480 640 380S620 280 606 250" stroke-width="5"/><path d="M470 690C500 780 470 830 430 868M560 700C600 840 560 940 496 1000" stroke-width="5"/><path d="M440 664C380 560 340 500 332 446" stroke-width="4" stroke-dasharray="1 9"/></g>
+      <g fill="color-mix(in srgb, var(--text) 30%, var(--land))">${house}</g>
+      <g transform="translate(296 494)"><path d="M-5 12-3-10h6L5 12z" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.5"/><circle cy="-13" r="4" fill="var(--accent-2)"/></g>
+      <text class="dps-place" x="432" y="506">Gannet Head</text><text class="dps-place" x="496" y="728">Skerrow</text>
+      <text class="dps-water" x="60" y="300" transform="rotate(-14 60 300)">Outer Sound</text><text class="dps-water" x="120" y="980" transform="rotate(10 120 980)">Strand Bay</text>
+      <circle cx="${ME.x}" cy="${ME.y}" r="17" fill="var(--info)" opacity=".25"/><circle cx="${ME.x}" cy="${ME.y}" r="8" fill="var(--info)" stroke="var(--surface)" stroke-width="3"/>
+    </svg>` + SPOTS.map((s) => `<button type="button" class="dps-pin" data-id="${s.id}" style="left:${s.x}px;top:${s.y}px"><b></b></button>`).join('');
+  })();
+  const pins = new Map([...world.querySelectorAll('.dps-pin')].map((el) => [el.dataset.id, el]));
+
+  /* ---- content ---- */
+  let chosen = null, waves = false;
+  const active = new Set();
+  const spot = (id) => SPOTS.find((s) => s.id === id);
+  const matches = () => { const text = q.value.trim().toLowerCase(); return SPOTS.filter((s) => [...active].every((f) => s.is.includes(f)) && `${s.name} ${s.entry} ${s.alert || ''}`.toLowerCase().includes(text)); };
+
+  function tide(s) { // height through today, a dot for now, and the time of high water
+    const h = (t) => 13 - 9 * Math.cos((t - s.high) / 12.4 * 2 * Math.PI);
+    const pts = Array.from({ length: 25 }, (_, i) => `${(i * 70 / 24).toFixed(1)} ${h(6 + i * .75).toFixed(1)}`).join('L');
+    return `<svg class="dps-tide" width="74" height="42" viewBox="0 0 74 42" role="img" aria-label="High water ${clock(s.high)}"><path d="M${pts}" fill="none" stroke="currentColor" stroke-width="1.8" transform="translate(2)"/><circle cx="${2 + (9.7 - 6) / .75 * 70 / 24}" cy="${h(9.7)}" r="3.8" fill="currentColor"/><text x="72" y="39" text-anchor="end">high ${clock(s.high)}</text></svg>`;
+  }
+  $('chips').innerHTML = FILTERS.map((f) => `<button type="button" aria-pressed="false" data-f="${f}"><i></i><span>${f}</span></button>`).join('');
+  $('rows').innerHTML = SPOTS.map((s) => `<li data-id="${s.id}"><button type="button" class="dps-row" aria-pressed="false"><span class="dps-t">${deg(s)}</span><span><strong>${s.name}</strong>${s.alert ? `<small class="is-warn">${s.alert}</small>` : `<small>${swell(s)}, ${s.entry}</small>`}<small>${s.km} km</small></span>${tide(s)}<span class="dps-more"><span>${s.note}</span></span></button></li>`).join('');
+  const rows = new Map([...$('rows').children].map((li) => [li.dataset.id, li]));
+
+  function paint() {
+    const hits = matches(), on = new Set(hits.map((s) => s.id));
+    for (const s of SPOTS) {
+      rows.get(s.id).hidden = !on.has(s.id);
+      const row = rows.get(s.id).firstChild, pin = pins.get(s.id), sel = s.id === chosen;
+      row.classList.toggle('is-on', sel); row.setAttribute('aria-pressed', sel);
+      row.querySelector('.dps-more').setAttribute('aria-hidden', !sel);
+      pin.classList.toggle('is-on', sel && on.has(s.id)); pin.classList.toggle('is-out', !on.has(s.id)); pin.tabIndex = on.has(s.id) ? 0 : -1;
+      pin.firstChild.textContent = waves ? s.w.toFixed(1) + ' m' : deg(s);
+      pin.setAttribute('aria-label', `${s.name}, ${waves ? s.w.toFixed(1) + ' metre waves' : s.t.toFixed(1) + ' degrees'}`);
+      pin.setAttribute('aria-pressed', sel);
+    }
+    for (const b of $('chips').children) b.setAttribute('aria-pressed', active.has(b.dataset.f));
+    $('x').hidden = !q.value;
+    $('none').hidden = !!hits.length;
+    if (!hits.length) {
+      const text = q.value.trim(), names = [...active].map((f) => f.toLowerCase());
+      $('none-t').textContent = names.length ? `Nowhere is ${names.join(' and ')}${text ? ` and called “${text}”` : ' right now'}` : `No spot matches “${text}”`;
+      const one = names.length > 1 ? SPOTS.filter((s) => s.is.includes([...active].at(-1))).map((s) => s.name) : [];
+      $('none-p').textContent = one.length ? `${one.join(' and ')} ${one.length > 1 ? 'are' : 'is'} ${names.at(-1)}, but not ${names.slice(0, -1).join(' or ')}.` : 'Try fewer words.';
+      $('clear').textContent = names.length ? 'Clear filters' : 'Clear search';
+    }
+    // At the lowest stop this line is all the list there is: the chosen place, or the best answer.
+    const sel = on.has(chosen) && spot(chosen), best = sel || hits.reduce((a, b) => !a || b.t > a.t ? b : a, null);
+    $('sum').innerHTML = best ? `<span>${sel ? swell(sel) : hits.length < SPOTS.length ? hits.length > 1 ? `Warmest of ${hits.length}` : 'Only match' : 'Warmest now'}</span><b>${best.name}</b><em>${deg(best)}</em>` : '<span>No spots match</span>';
+    $('sum').dataset.id = best?.id ?? '';
+    $('sum').disabled = !best;
+  }
+
+  /* ---- geometry: the sheet is one number, y, the distance of its top edge from the top of the screen ---- */
+  let H, W, STOPS; // [full, half, peek]
+  const NAMES = ['full height', 'half height', 'lowest height'];
+  const FULL = 54, PEEK = 144;
+  let stop = 1, y = 0, raw = 0, vy = 0, moving = false;
+  const cam = { x: 390, y: 560, vx: 0, vy: 0, tx: 390, ty: 560, mode: '' }; // the world point shown in the middle of whatever map is left
+  let roll = 0, over = 0; // list momentum in px/ms, and its stretch past the end
+
+  const stretch = (d) => Math.sign(d) * (1 - 1 / (Math.abs(d) * 0.4 / 260 + 1)) * 260; // rubber band: easy at first, then stiff
+  const banded = (v) => v < STOPS[0] ? STOPS[0] + stretch(v - STOPS[0]) : v > STOPS[2] ? STOPS[2] + stretch(v - STOPS[2]) : v;
+  const middle = () => (FULL + Math.max(y, STOPS[1])) / 2;
+
+  function draw() {
+    sheet.style.transform = `translate3d(0, ${y}px, 0)`;
+    const near = clamp((STOPS[1] - y) / (STOPS[1] - STOPS[0]), 0, 1); // 0 at half height, 1 at full
+    $('dim').style.opacity = near * .38;
+    $('solid').style.opacity = near;
+    $('tools').style.transform = `translate3d(0, ${y - 8}px, 0)`;
+    $('tools').style.opacity = clamp(1 - near * 2.6, 0, 1);
+    $('tools').style.visibility = near > .4 ? 'hidden' : '';
+    world.style.transform = `translate3d(${W / 2 - cam.x}px, ${middle() - cam.y}px, 0)`;
+    // Below half height the chips and the list come up out of nothing instead of being cut by the screen edge.
+    const up = clamp((STOPS[2] - y) / 110, 0, 1);
+    $('chips').style.opacity = list.style.opacity = up;
+    $('rows').style.transform = over ? `translateY(${-stretch(over)}px)` : '';
+  }
+
+  function settled() {
+    $('back').inert = stop === 0;
+    $('dim').style.pointerEvents = stop === 0 ? 'auto' : 'none';
+    list.inert = $('chips').inert = stop === 2;
+    grab.setAttribute('aria-label', `Resize list, now at ${NAMES[stop]}`);
+  }
+  // The list box runs on below the screen when the sheet is low. Pad it so the last row can still be reached.
+  const pad = () => { $('rows').style.paddingBottom = STOPS[stop === 0 ? 0 : 1] - STOPS[0] + 34 + 'px'; };
+
+  function settle(i, v = 0, say = false) {
+    stop = clamp(i, 0, 2);
+    vy = v; moving = true;
+    settled(); pad();
+    if (say) hf.announce(`List at ${NAMES[stop]}`);
+    wake();
+  }
+
+  /* ---- one loop for everything that coasts ---- */
+  let raf = 0, before = 0, glideTo = null, follow = null; // follow: the row to bring to the top while others open and close
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, .001, .032);
+    before = now;
+    const still = hf.reducedMotion;
+    if (moving) {
+      const to = STOPS[stop];
+      if (still) { y = to; vy = 0; } else for (let i = 0; i < 4; i++) { vy += (430 * (to - y) - 37.5 * vy) * dt / 4; y += vy * dt / 4; }
+      if (Math.abs(to - y) < .3 && Math.abs(vy) < 8) { y = to; vy = 0; moving = false; }
+      raw = y;
+    }
+    if (cam.mode === 'fly') {
+      if (still) { cam.x = cam.tx; cam.y = cam.ty; cam.mode = ''; } else for (let i = 0; i < 4; i++) {
+        cam.vx += (150 * (cam.tx - cam.x) - 24 * cam.vx) * dt / 4; cam.vy += (150 * (cam.ty - cam.y) - 24 * cam.vy) * dt / 4;
+        cam.x += cam.vx * dt / 4; cam.y += cam.vy * dt / 4;
+      }
+      if (Math.hypot(cam.tx - cam.x, cam.ty - cam.y) < .3 && Math.hypot(cam.vx, cam.vy) < 6) { cam.x = cam.tx; cam.y = cam.ty; cam.mode = ''; }
+    } else if (cam.mode === 'coast') {
+      cam.x += cam.vx * dt; cam.y += cam.vy * dt;
+      cam.vx *= Math.exp(-dt * 4.2); cam.vy *= Math.exp(-dt * 4.2);
+      const e = edge(cam.x, cam.y);
+      if (Math.hypot(e.x - cam.x, e.y - cam.y) > 1) fly(e.x, e.y); else if (Math.hypot(cam.vx, cam.vy) < 12) cam.mode = '';
+    }
+    if (roll) {
+      const was = list.scrollTop;
+      list.scrollTop = was + roll * dt * 1000;
+      roll *= Math.pow(.9975, dt * 1000);
+      const end = list.scrollHeight - list.clientHeight;
+      if (list.scrollTop >= end - 1 && roll > 0) { over += roll * dt * 1000 * .5; roll *= .6; }
+      if (Math.abs(roll) < .03 || (list.scrollTop <= 0 && roll < 0)) roll = 0;
+    } else if (over && !drag) { over *= Math.exp(-dt * 14); if (over < .4 || still) over = 0; }
+    if (follow) { glideTo = Math.max(0, follow.li.offsetTop - 6); if (now > follow.until) follow = null; }
+    if (glideTo !== null) {
+      const d = glideTo - list.scrollTop, end = list.scrollHeight - list.clientHeight;
+      if (still || Math.abs(d) < 1.5 || (d > 0 && list.scrollTop >= end - 1)) { list.scrollTop = glideTo; if (!follow) glideTo = null; } else list.scrollTop += d > 0 ? Math.ceil(d * (1 - Math.exp(-dt * 11))) : Math.floor(d * (1 - Math.exp(-dt * 11)));
+    }
+    draw();
+    raf = moving || cam.mode || roll || (over && !drag) || follow || glideTo !== null ? requestAnimationFrame(frame) : 0;
+  }
+  function wake() { if (!raf) { before = performance.now() - 8; raf = requestAnimationFrame(frame); } }
+
+  const edge = (x, yy) => ({ x: clamp(x, 170, 700), y: clamp(yy, 40, 1080) });
+  function fly(x, yy) { cam.tx = x; cam.ty = yy; cam.mode = 'fly'; wake(); }
+
+  /* ---- choosing a place ---- */
+  function choose(id, from) {
+    const s = spot(id);
+    chosen = id;
+    paint();
+    if (stop === 0 || (stop === 2 && from === 'pin')) settle(1);
+    fly(s.x, s.y - 16);
+    pad();
+    if (from !== 'sum') { follow = { li: rows.get(id), until: performance.now() + 460 }; roll = 0; }
+    hf.announce(`${s.name} is in the middle of the map. ${s.alert ? s.alert + '. ' : ''}${s.note}`);
+    wake();
+  }
+
+  /* ---- dragging: sheet and list share one gesture, decided again at every move ---- */
+  let drag = null, eatClick = false;
+  const speed = (g, t) => { // px/ms over the last 80 ms
+    const s = g.trail.filter((p) => t - p.t < 80), a = s[0], b = s.at(-1);
+    return a && b.t > a.t && t - b.t < 60 ? { x: (b.x - a.x) / (b.t - a.t), y: (b.y - a.y) / (b.t - a.t) } : { x: 0, y: 0 };
+  };
+  const note = (g, e) => { g.trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (g.trail.length > 12) g.trail.shift(); };
+
+  function moveSheet(d) { raw += d; y = banded(raw); drag && (drag.last = 'sheet'); }
+  function moveList(d) { // positive scrolls down the list
+    const end = list.scrollHeight - list.clientHeight;
+    if (over) { const o = Math.max(0, over + d); d += over - o - Math.max(0, d); over = o; }
+    const to = list.scrollTop + d;
+    if (d > 0 && to > end) over += to - end;
+    list.scrollTop = clamp(to, 0, end);
+    if (drag) drag.last = 'list';
+  }
+  function pull(d, inList) {
+    if (!inList) moveSheet(d);
+    else if (d < 0) { // finger goes up: raise the sheet first, then scroll
+      const take = Math.max(d, Math.min(0, STOPS[0] - raw));
+      if (take) moveSheet(take);
+      if (d - take) moveList(take - d);
+    } else { // finger goes down: unscroll first, then the same finger takes the sheet along
+      const take = Math.min(d, list.scrollTop + over);
+      if (take) moveList(-take);
+      if (d - take) moveSheet(d - take);
+    }
+    draw();
+  }
+  function letGo(v) { // v in px/ms, positive is down
+    const dir = Math.sign(v);
+    let to;
+    if (Math.abs(v) > 3.2) to = dir < 0 ? 0 : 2;                       // thrown
+    else if (Math.abs(v) > .45) to = dir < 0 ? STOPS.findLastIndex((s) => s < y - 1) : STOPS.findIndex((s) => s > y + 1); // flicked: one stop on
+    else { const at = y + v * 180; to = STOPS.reduce((a, s, i) => Math.abs(s - at) < Math.abs(STOPS[a] - at) ? i : a, 0); }
+    settle(to < 0 ? (dir < 0 ? 0 : 2) : to, clamp(v * 1000, -4200, 4200), true);
+  }
+
+  sheet.addEventListener('pointerdown', (e) => {
+    if (e.button || drag) return;
+    const caught = moving || Math.abs(roll) > .1;
+    moving = false; roll = 0; glideTo = follow = null; vy = 0; raw = y;
+    eatClick = caught && Math.abs(y - STOPS[stop]) > 6; // a touch that catches a moving sheet is not a tap
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.clientY, list: list.contains(e.target), on: false, trail: [] };
+    note(drag, e);
+    sheet.classList.add('is-held');
+  });
+  sheet.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== drag?.id) return;
+    note(drag, e);
+    if (!drag.on) {
+      if (Math.abs(e.clientY - drag.y) < 6) return;
+      drag.on = true; drag.at = e.clientY; eatClick = true; // start from here, so the slop is not jumped over
+      sheet.setPointerCapture(e.pointerId);
+      if (document.activeElement === q) q.blur();
+      getSelection()?.removeAllRanges();
+      return;
+    }
+    pull(e.clientY - drag.at, drag.list);
+    drag.at = e.clientY;
+  });
+  const end = (e) => {
+    if (e.pointerId !== drag?.id) return;
+    setTimeout(() => { eatClick = false; }, 60); // a touch that moved never sends its click, so do not wait for it
+    const g = drag;
+    drag = null;
+    sheet.classList.remove('is-held');
+    const v = e.type === 'pointerup' && g.on ? speed(g, e.timeStamp).y : 0;
+    const parked = Math.abs(y - STOPS[stop]) < 1;
+    if (g.on && (g.last === 'sheet' || !parked)) letGo(v);
+    else if (!parked) { eatClick = true; letGo(0); }
+    else if (g.on) { roll = -clamp(v, -4, 4); wake(); }
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  root.addEventListener('click', (e) => { if (eatClick && e.detail) { eatClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  root.addEventListener('pointerdown', (e) => { if (!sheet.contains(e.target)) eatClick = false; }, true);
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+  root.addEventListener('dragstart', (e) => e.preventDefault());
+
+  /* ---- the map ---- */
+  let pan = null;
+  map.addEventListener('pointerdown', (e) => {
+    if (e.button || pan) return;
+    pan = { id: e.pointerId, x: e.clientX, y: e.clientY, ax: e.clientX, ay: e.clientY, on: false, trail: [] };
+    if (cam.mode) { cam.mode = ''; cam.vx = cam.vy = 0; }
+    note(pan, e);
+  });
+  map.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pan?.id) return;
+    note(pan, e);
+    if (!pan.on) {
+      if (Math.hypot(e.clientX - pan.x, e.clientY - pan.y) < 6) return;
+      pan.on = true; pan.ax = e.clientX; pan.ay = e.clientY; eatClick = true;
+      map.setPointerCapture(e.pointerId); map.classList.add('is-panning');
+      return;
+    }
+    const at = edge(cam.x, cam.y), slack = (a, b) => 1 / (1 + Math.abs(a - b) / 60); // the edge of the chart gives, then holds
+    cam.x -= (e.clientX - pan.ax) * slack(at.x, cam.x); cam.y -= (e.clientY - pan.ay) * slack(at.y, cam.y);
+    pan.ax = e.clientX; pan.ay = e.clientY;
+    draw();
+  });
+  const endPan = (e) => {
+    if (e.pointerId !== pan?.id) return;
+    setTimeout(() => { eatClick = false; }, 60);
+    const g = pan, v = g.on && e.type === 'pointerup' ? speed(g, e.timeStamp) : { x: 0, y: 0 };
+    pan = null; map.classList.remove('is-panning');
+    if (!g.on) return;
+    cam.vx = -v.x * 1000; cam.vy = -v.y * 1000; cam.mode = 'coast'; wake();
+  };
+  addEventListener('pointerup', endPan);
+  addEventListener('pointercancel', endPan);
+
+  world.addEventListener('click', (e) => { const pin = e.target.closest('.dps-pin'); if (pin) choose(pin.dataset.id, 'pin'); });
+  world.addEventListener('focusin', (e) => { // tabbing to a pin that is off screen or under the sheet brings it into view
+    const s = e.target.matches(':focus-visible') && spot(e.target.dataset.id);
+    if (s) fly(s.x, s.y - 16);
+  });
+  $('me').addEventListener('click', () => { fly(ME.x, ME.y); hf.announce('Map centred on you'); });
+  $('waves').addEventListener('click', () => { waves = !waves; $('waves').setAttribute('aria-pressed', waves); paint(); hf.announce(waves ? 'Pins show wave height' : 'Pins show water temperature'); });
+  $('dim').addEventListener('click', () => settle(1, 0, true));
+
+  /* ---- the sheet's own controls ---- */
+  $('rows').addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li.dataset.id, 'row'); });
+  $('sum').addEventListener('click', () => { if ($('sum').dataset.id) choose($('sum').dataset.id, 'sum'); });
+  const filtered = () => { list.scrollTop = 0; over = 0; paint(); const n = matches().length; hf.announce(n ? `${n} ${n > 1 ? 'spots' : 'spot'}` : 'No spots match'); };
+  $('chips').addEventListener('click', (e) => {
+    const f = e.target.closest('button')?.dataset.f;
+    if (!f) return;
+    if (!active.delete(f)) active.add(f);
+    filtered();
+  });
+  $('clear').addEventListener('click', () => { active.clear(); q.value = ''; filtered(); rows.get(SPOTS[0].id).firstChild.focus({ preventScroll: true }); });
+  grab.addEventListener('click', () => settle([2, 0, 1][stop], 0, true)); // lowest, half, full, lowest again
+
+  /* Searching needs the room, so the field takes the whole height and gives it back on Escape. */
+  let returnTo = 1;
+  q.addEventListener('mousedown', (e) => { if (document.activeElement !== q) e.preventDefault(); }); // wait for the click: this may be a drag
+  const makeRoom = () => { if (stop !== 0) { returnTo = stop; settle(0); } };
+  q.addEventListener('click', () => { if (document.activeElement !== q) q.focus({ preventScroll: true }); makeRoom(); });
+  q.addEventListener('input', () => { makeRoom(); filtered(); }); // not on focus: tabbing past the field must not shut off the map
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const hit = matches()[0]; if (hit && q.value.trim()) { q.blur(); choose(hit.id, 'row'); grab.focus({ preventScroll: true }); } }
+    if (e.key === 'Escape') { e.stopPropagation(); q.value = ''; filtered(); grab.focus({ preventScroll: true }); settle(returnTo, 0, true); }
+  });
+  $('x').addEventListener('click', () => { q.value = ''; filtered(); q.focus({ preventScroll: true }); });
+
+  sheet.addEventListener('focusin', (e) => { // keyboard focus must never land below the edge of the screen
+    if (!e.target.matches(':focus-visible') || drag) return;
+    const li = e.target.closest('li');
+    if (li && stop !== 2) { pad(); glideTo = clamp(list.scrollTop, li.offsetTop + li.offsetHeight + 8 - (H - STOPS[stop] - list.offsetTop - 20), li.offsetTop - 6); glideTo = Math.max(0, glideTo); wake(); }
+  });
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const dir = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key], at = document.activeElement;
+    if (e.key === 'Escape') {
+      if (stop < 2) { if (list.contains(at) || $('chips').contains(at)) { if (stop === 1) grab.focus({ preventScroll: true }); } settle(stop + 1, 0, true); } else if (chosen) { chosen = null; paint(); }
+    } else if (dir && map.contains(at)) {
+      e.preventDefault();
+      const from = cam.mode === 'fly' ? { x: cam.tx, y: cam.ty } : cam, to = edge(from.x + dir[0] * 90, from.y + dir[1] * 90);
+      fly(to.x, to.y);
+    } else if (dir?.[1] && list.contains(at)) {
+      e.preventDefault();
+      const all = [...rows.values()].filter((li) => !li.hidden).map((li) => li.firstChild);
+      all[clamp(all.indexOf(at) + dir[1], 0, all.length - 1)]?.focus({ preventScroll: true });
+    } else if (dir?.[1] && (at === grab || at === document.body)) {
+      e.preventDefault();
+      settle(stop + dir[1], 0, true);
+    }
+  });
+
+  /* A wheel or trackpad follows the same rule as the finger. */
+  let restTimer;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const px = e.deltaMode ? e.deltaY * 20 : e.deltaY;
+    if (map.contains(e.target)) { const to = edge(cam.x + e.deltaX, cam.y + px); cam.mode = ''; cam.x = to.x; cam.y = to.y; draw(); return; }
+    if (moving && Math.abs(y - STOPS[stop]) > 2 && !restTimer) return; // the tail of a trackpad swipe must not push on
+    moving = false; roll = 0; glideTo = follow = null; raw = clamp(y, STOPS[0], STOPS[2]);
+    pull(-px, true);
+    raw = clamp(raw, STOPS[0], STOPS[2]); y = raw; over = 0; draw();
+    clearTimeout(restTimer);
+    const push = Math.sign(-px);
+    restTimer = setTimeout(() => { restTimer = 0; if (STOPS.every((s) => Math.abs(s - y) > 1)) letGo(push * (Math.abs(y - STOPS[stop]) > 40 ? .5 : 0)); else { stop = STOPS.findIndex((s) => Math.abs(s - y) <= 1); settled(); pad(); } }, 110);
+  }, { passive: false });
+
+  /* ---- start ---- */
+  function measure() {
+    H = root.clientHeight; W = root.clientWidth;
+    STOPS = [FULL, Math.round(H / 2), H - PEEK];
+    if (!drag) { y = raw = STOPS[stop]; vy = 0; moving = false; }
+    pad(); draw();
+  }
+  addEventListener('resize', measure);
+  if (hf.preview) chosen = 'lido';
+  measure(); paint(); settled();
+  if (chosen) { cam.x = spot(chosen).x; cam.y = spot(chosen).y - 16; list.scrollTop = rows.get(chosen).offsetTop - 6; draw(); }
+
+  /* Gallery card: a thumb lowers the sheet, raises it again, and picks another place. */
+  if (hf.preview && !hf.reducedMotion) {
+    const finger = document.createElement('div');
+    finger.className = 'dps-finger'; root.append(finger);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const ready = () => hf.paused ? new Promise((r) => { const off = hf.on('resume', () => { off(); r(); }); }) : null;
+    const at = (x, yy) => { finger.style.transform = `translate(${x}px, ${yy}px)`; };
+    async function swipe(to, ms) {
+      const from = y, x = W * .56;
+      at(x, from + 40); finger.style.opacity = 1; await wait(260);
+      moving = false; raw = y; sheet.classList.add('is-held');
+      const t0 = performance.now();
+      await new Promise((r) => { const step = (t) => { const k = clamp((t - t0) / ms, 0, 1), s = k * k * (3 - 2 * k); y = raw = from + (to - from) * s; at(x, y + 40); draw(); k < 1 ? requestAnimationFrame(step) : r(); }; requestAnimationFrame(step); });
+      sheet.classList.remove('is-held'); finger.style.opacity = 0;
+      letGo(Math.sign(to - from) * .5);
+    }
+    async function pick(id) {
+      const li = rows.get(id), r = li.getBoundingClientRect(), o = root.getBoundingClientRect();
+      at(r.left - o.left + 190, r.top - o.top + 34); finger.style.opacity = 1; await wait(320);
+      finger.style.opacity = 0; choose(id, 'row');
+    }
+    (async () => {
+      await wait(1800);
+      for (const id of ['kelp', 'gannet', 'lido']) {
+        await ready(); await swipe(STOPS[1] + 190, 620); await wait(1500);
+        await ready(); await swipe(STOPS[1] + 70, 560); await wait(900);
+        await ready(); glideTo = Math.max(0, rows.get(id).offsetTop - 80); wake(); await wait(700);
+        await ready(); await pick(id); await wait(2600);
+      }
+    })().catch(() => {}).then(() => 0);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

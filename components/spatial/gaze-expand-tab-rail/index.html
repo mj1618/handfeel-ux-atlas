@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaze-Expand Tab Rail</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .grt {
+    --glass: color-mix(in srgb, var(--surface) 90%, transparent);
+    --rim: color-mix(in srgb, var(--text) 22%, transparent);
+    position: relative; width: 100%; height: 100%; min-height: 760px; overflow: hidden;
+    background: color-mix(in srgb, var(--bg) 90%, var(--text)); color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .grt.has-spot, .grt.has-spot * { cursor: none; }
+  .grt button { border: 0; padding: 0; background: none; text-align: left; cursor: pointer; }
+  .grt :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .grt-room { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); filter: blur(3px); }
+  .grt-stage { position: absolute; left: 50%; top: 50%; width: 956px; height: 620px; margin: -318px 0 0 -478px; }
+
+  /* Whatever is looked at lights up where the eye rests, in its own text colour. */
+  .grt [data-look] { position: relative; }
+  .grt [data-look]::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 160ms;
+    background: radial-gradient(circle 110px at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, currentColor 24%, transparent), color-mix(in srgb, currentColor 7%, transparent));
+  }
+  .grt [data-look].is-look::after { opacity: 1; transition-duration: 60ms; }
+  .grt [data-look] { transition: transform 180ms var(--ease-out); }
+  .grt [data-look].is-press { transform: scale(.96); transition-duration: 70ms; }
+
+  /* ---- the rail ---- */
+  .grt-rail {
+    position: absolute; z-index: 4; left: 0; top: 122px; width: 76px; height: 316px; padding: 8px; border-radius: 38px; overflow: hidden;
+    background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent), 0 10px 24px rgb(0 0 0 / .16);
+    transition: width 230ms cubic-bezier(.4, 0, .2, 1), box-shadow 260ms;
+  }
+  .grt.is-open .grt-rail {
+    width: 214px; transition: width 270ms cubic-bezier(.16, 1, .3, 1), box-shadow 260ms;
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px color-mix(in srgb, var(--text) 20%, transparent), 0 26px 60px rgb(0 0 0 / .38);
+  }
+  .grt-tabs { position: relative; }
+  .grt-plate {
+    position: absolute; inset: 0 0 auto; height: 60px; border-radius: 30px; background: var(--accent);
+    transform: translateY(calc(var(--at, 0) * 60px)); transition: transform 320ms cubic-bezier(.3, 1.2, .4, 1);
+  }
+  .grt .grt-tab {
+    display: block; width: 100%; height: 60px; border-radius: 30px; color: var(--text); font-size: 18px; font-weight: 550; white-space: nowrap;
+    transform-origin: 30px 50%;
+  }
+  .grt-tab[aria-selected="true"] { color: var(--on-accent); }
+  .grt-tab:focus-visible { outline-offset: -5px !important; }
+  .grt-tab[aria-selected="true"]:focus-visible { outline-color: var(--on-accent) !important; }
+  .grt-tab svg { position: absolute; left: 17px; top: 17px; }
+  .grt-tab span { position: absolute; left: 62px; top: 0; line-height: 60px; opacity: 0; transition: opacity 90ms; }
+  .grt.is-open .grt-tab span { opacity: 1; transition: opacity 180ms calc(50ms + var(--far, 0) * 26ms); } /* the label being looked at arrives first */
+
+  /* ---- the window ---- */
+  .grt-win {
+    position: absolute; left: 96px; top: 0; width: 860px; height: 560px; border-radius: calc(var(--radius) + 28px); overflow: hidden;
+    background: var(--glass); -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3);
+    box-shadow: inset 0 1.5px 0 var(--rim), inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent), 0 30px 80px rgb(0 0 0 / .28);
+  }
+  .grt-dim { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; transition: opacity 260ms; }
+  .grt.is-open.dims .grt-dim { opacity: .09; }
+  .grt-pane { position: absolute; inset: 0; padding: 26px 36px 60px 40px; opacity: 0; visibility: hidden; transform: scale(.985); transition: opacity 160ms, visibility 0s 160ms, transform 0s 160ms; }
+  .grt-pane.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 220ms 60ms, transform 320ms 40ms var(--ease-out); }
+  .grt-pane:focus-visible { outline-offset: -6px; }
+  .grt h2 { margin: 0; font: 600 30px/40px var(--font-display); }
+  .grt-sub { margin: 0 0 14px; font-size: 16px; line-height: 22px; color: var(--text-muted); }
+
+  .grt-row { display: flex; align-items: center; gap: 8px; height: 75px; }
+  .grt-row + .grt-row { box-shadow: 0 -1px 0 color-mix(in srgb, var(--text) 10%, transparent); }
+  .grt .grt-rec { flex: 1; display: grid; grid-template-columns: 44px 1fr 150px 56px; align-items: center; gap: 12px; height: 62px; padding: 0 14px 0 10px; border-radius: 20px; }
+  .grt-rec b { display: block; font-size: 18px; font-weight: 600; line-height: 24px; }
+  .grt-rec small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .grt-rec time { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .grt-rec .grt-wave { color: color-mix(in srgb, var(--text) 40%, transparent); }
+  .grt-rec.is-now b, .grt-rec.is-now .grt-ic, .grt-rec.is-now .grt-wave { color: var(--accent); }
+  .grt-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 22px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+  .grt .grt-round { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 30px; }
+  .grt-round[aria-pressed="true"] { color: var(--accent); }
+  .grt-round[aria-pressed="true"] path { fill: currentColor; }
+
+  .grt-map { padding: 0; }
+  .grt-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .grt-map header { position: absolute; right: 36px; top: 26px; text-align: right; }
+  .grt-map .grt-pin { position: absolute; width: 60px; height: 60px; margin: -30px; border-radius: 30px; display: grid; place-items: center; }
+  .grt-pin i { width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 6px solid var(--accent-2); transition: transform 240ms cubic-bezier(.3, 1.6, .5, 1), background 120ms; }
+  .grt-pin.is-look i { transform: scale(1.25); }
+  .grt-pin[aria-pressed="true"] i { background: var(--accent-2); transform: scale(1.5); }
+  .grt-card { position: absolute; right: 36px; bottom: 74px; width: 336px; padding: 6px; border-radius: 28px; background: var(--surface); box-shadow: 0 14px 34px rgb(0 0 0 / .24); }
+  .grt .grt-card .grt-rec { width: 100%; height: 66px; grid-template-columns: 44px 1fr 48px; }
+
+  .grt-grid { display: grid; gap: 14px; }
+  .grt-lib { grid-template-columns: repeat(3, 1fr); }
+  .grt-item { position: relative; height: 180px; border-radius: 24px; background: color-mix(in srgb, var(--text) 6%, transparent); transition: opacity 200ms; }
+  .grt-item.is-out { opacity: .85; }
+  .grt-item.is-out .grt-art { opacity: .25; }
+  .grt .grt-open { position: absolute; inset: 0; width: 100%; padding: 108px 16px 0; border-radius: inherit; }
+  .grt-open b { display: block; font-size: 17px; line-height: 23px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grt-open small { font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .grt-art { position: absolute; left: 16px; top: 20px; color: var(--accent); }
+  .grt .grt-item .grt-round { position: absolute; right: 6px; top: 6px; }
+  .grt-none { padding: 90px 0; text-align: center; font-size: 18px; color: var(--text-muted); }
+
+  .grt-spec { grid-template-columns: repeat(4, 1fr); }
+  .grt .grt-bird { height: 180px; padding: 10px; border-radius: 24px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+  .grt-bird canvas { display: block; width: 100%; height: 96px; border-radius: 16px; }
+  .grt-bird b { display: block; margin: 10px 6px 0; font-size: 17px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+  .grt-bird small { margin: 0 6px; font-size: 15px; color: var(--text-muted); }
+  .grt-bird[data-heard] small { color: var(--good); }
+
+  .grt-set { display: flex; align-items: center; justify-content: space-between; min-height: 78px; font-size: 18px; }
+  .grt-set + .grt-set { box-shadow: 0 -1px 0 color-mix(in srgb, var(--text) 10%, transparent); }
+  .grt-set small { display: block; font-size: 15px; color: var(--text-muted); }
+  .grt-seg { display: flex; padding: 0; border-radius: 30px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+  .grt .grt-seg button { height: 60px; min-width: 96px; padding: 0 18px; border-radius: 30px; text-align: center; font-size: 17px; font-weight: 550; }
+  .grt .grt-seg [aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+  .grt .grt-sw { width: 96px; height: 60px; border-radius: 30px; display: grid; place-items: center; }
+  .grt-sw i { position: relative; width: 60px; height: 36px; border-radius: 18px; background: color-mix(in srgb, var(--text) 26%, var(--surface)); transition: background 160ms; }
+  .grt-sw i::before { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 14px; background: var(--surface); transition: transform 240ms cubic-bezier(.3, 1.4, .5, 1); }
+  .grt-sw[aria-checked="true"] i { background: var(--accent); }
+  .grt-sw[aria-checked="true"] i::before { transform: translateX(24px); background: var(--on-accent); }
+
+  /* ---- transport ---- */
+  .grt-bar {
+    position: absolute; z-index: 2; left: 216px; top: 520px; width: 620px; height: 80px; padding: 0 26px 0 10px; border-radius: 40px; display: flex; align-items: center; gap: 12px;
+    background: color-mix(in srgb, var(--surface) 95%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 18px 44px rgb(0 0 0 / .3);
+  }
+  .grt .grt-play { background: var(--accent); color: var(--on-accent); }
+  .grt-now { width: 206px; overflow: hidden; }
+  .grt-now b { display: block; font-size: 17px; line-height: 23px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .grt-now small { font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .grt-scrub { flex: 1; height: 60px; border-radius: 16px; display: flex; align-items: center; cursor: pointer; }
+  .grt-scrub i { flex: 1; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--text) 20%, transparent); transition: height 160ms; }
+  .grt-scrub i::before { content: ""; display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); }
+  .grt-scrub.is-look i, .grt-scrub:focus-visible i { height: 16px; border-radius: 8px; }
+  .grt .grt-scrub::after { display: none; }
+  .grt .grt-scrub.is-press { transform: none; }
+  .grt-time { width: 48px; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; color: var(--text-muted); }
+
+  .grt-spot {
+    position: absolute; z-index: 9; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 70%, transparent) 0 12%, color-mix(in srgb, var(--accent) 30%, transparent) 42%, transparent 70%);
+    transition: opacity 180ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grt *, .grt *::before, .grt.is-open .grt-rail { transition-duration: 0s !important; transition-delay: 0s !important; }
+    .grt-tab span, .grt-pane.is-on, .grt.is-open .grt-tab span { transition: opacity 160ms !important; }
+    .grt [data-look].is-press { transform: none; filter: brightness(.88); }
+  }
+</style>
+
+<main class="grt dims" id="grt">
+  <svg class="grt-room" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="grt-glow"><stop offset="0" stop-color="var(--warn)" stop-opacity=".5"/><stop offset="1" stop-color="var(--warn)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="grt-beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--info)" stop-opacity=".22"/><stop offset="1" stop-color="var(--info)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 590h1200v170H0z" style="fill:color-mix(in srgb,var(--bg) 76%,var(--text))"/>
+    <path d="M740 40h400v330H740z" style="fill:color-mix(in srgb,var(--info) 26%,var(--bg))"/>
+    <path d="M740 236q100-16 200-4t200-6v144H740z" style="fill:color-mix(in srgb,var(--info) 46%,var(--bg))"/>
+    <circle cx="1040" cy="150" r="30" style="fill:color-mix(in srgb,var(--warn) 40%,var(--bg))"/>
+    <path d="M740 40h400v330H740zM940 40v330M740 200h400" fill="none" stroke-width="12" style="stroke:color-mix(in srgb,var(--bg) 70%,var(--text))"/>
+    <path d="M740 370L300 760h560l280-390z" fill="url(#grt-beam)"/>
+    <path d="M0 610q0-90 60-90h250q60 0 60 90v90H0z" style="fill:color-mix(in srgb,var(--accent-2) 24%,var(--bg))"/>
+    <path d="M-20 650h420v110H-20z" style="fill:color-mix(in srgb,var(--accent-2) 32%,var(--bg))"/>
+    <circle cx="112" cy="190" r="250" fill="url(#grt-glow)"/>
+    <path d="M72 210l22-84h44l22 84z" style="fill:color-mix(in srgb,var(--warn) 55%,var(--surface))"/>
+    <path d="M112 210v330" stroke-width="7" style="stroke:color-mix(in srgb,var(--bg) 45%,var(--text))"/>
+    <path d="M1120 700l14-90h58l14 90z" style="fill:color-mix(in srgb,var(--accent) 32%,var(--bg))"/>
+    <path d="M1160 612q-60-80-46-168 40 60 46 168 10-130 70-170-10 110-70 170" style="fill:color-mix(in srgb,var(--good) 45%,var(--bg))"/>
+  </svg>
+
+  <div class="grt-stage">
+    <nav class="grt-rail" id="grt-rail" aria-label="Tidewrack">
+      <div class="grt-tabs" id="grt-tabs" role="tablist" aria-orientation="vertical" aria-label="Sections"><div class="grt-plate" aria-hidden="true"></div></div>
+    </nav>
+    <section class="grt-win" id="grt-win" aria-label="Tidewrack window">
+      <div class="grt-pane" data-pane="listen"></div>
+      <div class="grt-pane grt-map" data-pane="map"></div>
+      <div class="grt-pane" data-pane="library"></div>
+      <div class="grt-pane" data-pane="species"></div>
+      <div class="grt-pane" data-pane="settings"></div>
+      <div class="grt-dim"></div>
+    </section>
+    <section class="grt-bar" aria-label="Player">
+      <button class="grt-round grt-play" id="grt-play" data-look type="button"></button>
+      <div class="grt-now"><b id="grt-title"></b><small id="grt-place"></small></div>
+      <div class="grt-scrub" id="grt-scrub" data-look role="slider" tabindex="0" aria-label="Position in recording"><i></i></div>
+      <span class="grt-time" id="grt-time"></span>
+    </section>
+  </div>
+  <div class="grt-spot" id="grt-spot" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('grt-' + id);
+  const root = document.getElementById('grt'), rail = $('rail'), tabsEl = $('tabs'), win = $('win'), spot = $('spot'), scrub = $('scrub');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const icon = (d, size = 26) => `<svg width="${size}" height="${size}" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const PLAY = icon('<path d="M8 5.5v15l12-7.5z" fill="currentColor"/>', 24), PAUSE = icon('<path d="M9 6v14M17 6v14" stroke-width="4"/>', 24);
+  const MARK = icon('<path d="M7.5 4h11v18L13 17.5 7.5 22z"/>', 24);
+
+  const TABS = [
+    ['listen', 'Listen', '<path d="M4 16v-2a9 9 0 0 1 18 0v2"/><rect x="3.5" y="15" width="5" height="7" rx="2.5"/><rect x="17.5" y="15" width="5" height="7" rx="2.5"/>'],
+    ['map', 'Map', '<path d="M13 23s-7.5-6.6-7.5-12.5a7.5 7.5 0 0 1 15 0C20.5 16.4 13 23 13 23z"/><circle cx="13" cy="10.5" r="2.6"/>'],
+    ['library', 'Library', '<path d="M5 4.5v17M10.5 4.5v17M15.5 6l5 15.5M3 21.5h8"/>'],
+    ['species', 'Species', '<path d="M3 17c5 .5 6-8 11-9 1.5-3 6-3 7 .5l2.5 1.5-3 1c0 6-4.5 9.5-10 9.5C7 20.5 4.5 19 3 17zM12 20.5V24M8.5 14c2 1.5 4.5 1.5 6-.5"/>'],
+    ['settings', 'Settings', '<path d="M3 8h10M19 8h4M3 18h4M13 18h10"/><circle cx="16" cy="8" r="3"/><circle cx="10" cy="18" r="3"/>'],
+  ];
+  // f, q: colour of the surf. per: seconds between swells. deep: how far it falls silent in between.
+  const RECS = [
+    { t: 'Shingle at Low Water', p: 'Carrow Strand', d: 252, f: 1500, q: .5, per: 6, deep: .85, x: 236, y: 330, saved: true },
+    { t: 'Harbour Ropes, Slack', p: 'Penhallow Quay', d: 187, f: 300, q: 2.4, per: 3.4, deep: .7, x: 372, y: 262 },
+    { t: 'Blowhole, North Side', p: 'Gannet Stack', d: 341, f: 420, q: 1.1, per: 8, deep: .96, x: 500, y: 128, saved: true },
+    { t: 'Marram Grass in Wind', p: 'Long Dunes', d: 418, f: 3400, q: .8, per: 4.6, deep: .55, x: 560, y: 262, saved: true },
+    { t: 'Rain on a Tidal Pool', p: 'Carrow Strand', d: 129, f: 5200, q: .4, per: 9, deep: .3, x: 300, y: 416, saved: true },
+  ];
+  const BIRDS = [ // the same curve is drawn and sung: pitch in kHz over the length of the call
+    ['Oystercatcher', .5, (t) => t * 4 % 1 < .6 ? 3 + 1.1 * Math.sin((t * 4 % 1) * 5) : 0], ['Curlew', 1.1, (t) => t < .35 ? 1.3 : 1.3 + 2.1 * Math.sin((t - .35) * 2.4)],
+    ['Sandpiper', .9, (t) => t * 7 % 1 < .5 ? 5.6 - t * 2.2 : 0], ['Herring Gull', 1.2, (t) => t * 3 % 1 < .8 ? 1.5 + 1.2 * Math.sin((t * 3 % 1) * 3.9) : 0],
+    ['Turnstone', .7, (t) => t * 9 % 1 < .55 ? 3.2 + (t * 9 % 1) * 1.6 : 0], ['Little Tern', .6, (t) => t * 2 % 1 < .75 ? 6 - (t * 2 % 1) * 2.6 : 0],
+    ['Ringed Plover', .7, (t) => t < .4 ? 2 + t * 1.5 : t < .5 ? 0 : 3.3 - t * .6], ['Redshank', .9, (t) => t * 3 % 1 < .7 ? 4.6 - t * 1.9 - (t * 3 % 1) : 0],
+  ];
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const pref = { delay: 150, spot: true, drift: true, dim: true };
+  let tab = 0, now = 0, at = 71, playing = false, pin = 0, tapTimer;
+
+  /* ---- panes ---- */
+  const wave = (seed, w = 150, h = 30) => {
+    let d = '';
+    for (let x = 2; x < w; x += 5) { const a = 2 + (h / 2 - 3) * Math.abs(Math.sin(x * .05 + seed * 2) * Math.sin(x * .31 + seed) * .8 + .2 * Math.sin(x * 1.7 + seed)); d += `M${x} ${(h / 2 - a).toFixed(1)}v${(a * 2).toFixed(1)}`; }
+    return `<svg class="grt-wave" width="${w}" height="${h}" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  };
+  const recBtn = (i, compact) => { const r = RECS[i]; return `<button type="button" class="grt-rec${i === now ? ' is-now' : ''}" data-look data-rec="${i}"><span class="grt-ic">${i === now && playing ? PAUSE : PLAY}</span><span><b>${r.t}</b><small>${r.p}</small></span>${compact ? '' : wave(i)}<time>${mmss(r.d)}</time></button>`; };
+  const saveBtn = (i) => `<button type="button" class="grt-round" data-look data-save="${i}" aria-pressed="${!!RECS[i].saved}" aria-label="Save ${RECS[i].t}">${MARK}</button>`;
+  const head = (t, s) => `<h2>${t}</h2><p class="grt-sub">${s}</p>`;
+  let shelf = []; // what Library showed when it was opened: a removed item stays put until you leave
+  const paint = {
+    listen: () => head('New this week', 'Five recordings from the north shore') + RECS.map((_, i) => `<div class="grt-row">${recBtn(i)}${saveBtn(i)}</div>`).join(''),
+    map: () => `<svg viewBox="0 0 860 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 0h860v560H0z" style="fill:color-mix(in srgb,var(--info) 16%,var(--surface))"/>
+        ${[26, 14, 0].map((w, k) => `<path d="M0 420C90 400 150 380 200 352S300 300 340 276 400 190 440 160 520 96 560 116 560 210 600 250 720 300 760 380 800 500 860 520V560H0z" stroke-width="${w * 2.4}" stroke-linejoin="round" style="fill:color-mix(in srgb,var(--c3) ${k === 2 ? 30 : 8}%,var(--surface));stroke:color-mix(in srgb,var(--info) ${k ? 38 : 26}%,var(--surface))"/>`).join('')}
+        <path d="M330 560C360 470 460 440 480 380S560 330 640 340M470 420C540 440 600 470 620 560" fill="none" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" style="stroke:color-mix(in srgb,var(--text) 45%,transparent)"/>
+        <path d="M560 470q30-34 60 0M600 480q26-28 52 0M430 500q22-26 44 0" fill="none" stroke-width="3" style="stroke:color-mix(in srgb,var(--c3) 60%,var(--surface))"/></svg>
+      <header><h2>North shore</h2><p class="grt-sub">${RECS.length} listening spots</p></header>
+      ${RECS.map((r, i) => `<button type="button" class="grt-pin" data-look data-pin="${i}" aria-pressed="${i === pin}" aria-label="${r.p}: ${r.t}" style="left:${r.x}px;top:${r.y}px"><i></i></button>`).join('')}
+      <div class="grt-card">${recBtn(pin, true)}</div>`,
+    library: () => head('Saved', shelf.length ? 'Kept on this headset' : 'Nothing kept yet') + (shelf.length
+      ? `<div class="grt-grid grt-lib">${shelf.map((i) => `<div class="grt-item${RECS[i].saved ? '' : ' is-out'}"><button type="button" class="grt-open" data-look data-rec="${i}"><span class="grt-art">${wave(i, 130, 64)}</span><b>${RECS[i].t}</b><small>${RECS[i].saved ? `${RECS[i].p}, ${mmss(RECS[i].d)}` : 'Removed when you leave'}</small></button>${saveBtn(i)}</div>`).join('')}</div>`
+      : '<p class="grt-none">Bookmark a recording in Listen and it waits for you here.</p>'),
+    species: () => head('Species', 'Pinch a card to hear the call') + `<div class="grt-grid grt-spec">${BIRDS.map(([n], i) => `<button type="button" class="grt-bird" data-look data-bird="${i}"><canvas width="340" height="192"></canvas><b>${n}</b><small>Not heard yet</small></button>`).join('')}</div>`,
+    settings: () => head('Settings', 'How this window answers your eyes') +
+      `<div class="grt-set"><span id="grt-dl">Labels open after<small>How long you rest on the rail</small></span><div class="grt-seg" role="radiogroup" aria-labelledby="grt-dl">${[[90, 'Quick'], [150, 'Normal'], [380, 'Relaxed']].map(([v, n]) => `<button type="button" role="radio" data-look data-delay="${v}" aria-checked="${pref.delay === v}">${n}</button>`).join('')}</div></div>` +
+      [['spot', 'Show where I look', 'A soft light at the point of gaze'], ['drift', 'Natural eye drift', 'The light wanders a little, as eyes do'], ['dim', 'Dim the window behind labels', 'Brings the open rail forward']]
+        .map(([k, n, s]) => `<div class="grt-set"><span>${n}<small>${s}</small></span><button type="button" class="grt-sw" role="switch" data-look data-pref="${k}" aria-checked="${pref[k]}" aria-label="${n}"><i></i></button></div>`).join(''),
+  };
+  const pane = (i) => win.querySelector(`[data-pane="${TABS[i][0]}"]`);
+  const SAME = ['data-rec', 'data-save', 'data-pin', 'data-pref', 'data-delay', 'data-bird'];
+  function render(i = tab) {
+    const el = pane(i), held = el.contains(document.activeElement) ? document.activeElement : null;
+    const key = held && SAME.find((a) => held.hasAttribute(a)), val = key && held.getAttribute(key), visible = held?.matches(':focus-visible');
+    el.innerHTML = paint[TABS[i][0]]();
+    if (key) el.querySelector(`[${key}="${val}"]`)?.focus({ preventScroll: true, focusVisible: visible });
+    if (TABS[i][0] === 'species') el.querySelectorAll('canvas').forEach((c, n) => sonogram(c, n));
+    seen = null;
+  }
+
+  TABS.forEach(([key, name, d], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'grt-tab'; b.id = `grt-t-${key}`; b.dataset.look = ''; b.dataset.tab = i;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', `grt-p-${key}`);
+    b.innerHTML = `${icon(d)}<span>${name}</span>`;
+    tabsEl.append(b);
+    const p = pane(i); p.id = `grt-p-${key}`; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+  });
+  const tabs = [...tabsEl.querySelectorAll('[role=tab]')];
+
+  function choose(i, speak) {
+    const changed = i !== tab;
+    tab = i;
+    if (TABS[i][0] === 'library') { shelf = RECS.map((_, n) => n).filter((n) => RECS[n].saved); }
+    tabs.forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+    tabsEl.style.setProperty('--at', i);
+    render(i);
+    TABS.forEach((_, n) => { pane(n).classList.toggle('is-on', n === i); pane(n).inert = n !== i; });
+    if (changed && speak) hf.announce(`${TABS[i][1]} opened`);
+  }
+
+  /* ---- the rail: opens when the eyes rest on it, never because they pass over it ---- */
+  let gazeOpen = false, keyOpen = false, muted = false, dwell = 0, away = 0, grace = 0;
+  const isOpen = () => gazeOpen || keyOpen;
+  function sync() { root.classList.toggle('is-open', isOpen()); }
+  function near(i) { tabs.forEach((b, n) => b.style.setProperty('--far', Math.abs(n - i))); }
+
+  const eye = { x: 600, y: 300, on: false, touch: false, speed: 0, sx: 600, sy: 300, down: false };
+  let seen = null, pressed = null, last = 0, raf = 0;
+  function mark(el) {
+    if (el === seen) return;
+    seen?.classList.remove('is-look');
+    seen = el;
+    el?.classList.add('is-look');
+    if (el?.dataset.tab && !isOpen()) near(+el.dataset.tab);
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(50, t - last || 16); last = t;
+    eye.speed *= Math.exp(-dt / 50);
+    const r = rail.getBoundingClientRect();
+    const off = eye.on ? Math.hypot(Math.max(r.left - eye.x, 0, eye.x - r.right), Math.max(r.top - eye.y, 0, eye.y - r.bottom)) : 999;
+    if (off < 3) {
+      away = 0; grace = 0;
+      if (!gazeOpen && !muted) {
+        dwell += dt * (eye.speed > .7 ? .3 : 1); // px per ms. A moving eye counts for less than a resting one
+        if (dwell >= pref.delay) { gazeOpen = true; sync(); }
+      }
+    } else {
+      dwell = 0; muted = false;
+      if (gazeOpen && !pressed) {
+        away += dt;
+        if (away > (grace || (off < 44 ? 420 : 250))) { gazeOpen = false; grace = 0; sync(); } // a small slip is forgiven for longer
+      }
+    }
+    // What is lit up comes from the true position. Only the spot of light lags and wanders.
+    if (eye.on) {
+      const el = pressed?.el && !pressed.touch ? pressed.el : document.elementFromPoint(eye.x, eye.y)?.closest('[data-look]') || null;
+      mark(el);
+      if (el) { const b = el.getBoundingClientRect(); el.style.setProperty('--gx', eye.x - b.left + 'px'); el.style.setProperty('--gy', eye.y - b.top + 'px'); }
+    } else mark(null);
+    const still = hf.reducedMotion, k = still ? 1 : 1 - Math.exp(-dt / 48), wob = pref.drift && !still ? 1.8 : 0;
+    eye.sx += (eye.x - eye.sx) * k; eye.sy += (eye.y - eye.sy) * k;
+    const show = pref.spot && eye.on && !eye.touch;
+    spot.style.opacity = show ? seen ? .35 : 1 : 0;
+    spot.style.transform = `translate(${eye.sx + wob * (Math.sin(t / 310) + Math.sin(t / 127) * .5)}px, ${eye.sy + wob * (Math.cos(t / 270) + Math.sin(t / 151) * .5)}px) scale(${eye.down ? .55 : seen ? .7 : 1})`;
+    root.classList.toggle('has-spot', show && !hf.preview);
+    play(dt);
+  }
+  function look(x, y, dt) {
+    if (dt > 0) eye.speed = Math.max(eye.speed, Math.hypot(x - eye.x, y - eye.y) / dt);
+    if (!eye.on) { eye.sx = x; eye.sy = y; }
+    eye.x = x; eye.y = y; eye.on = true;
+  }
+
+  let movedAt = 0;
+  addEventListener('pointermove', (e) => {
+    if (hf.preview) return;
+    if (keyOpen && (e.movementX || e.movementY)) { gazeOpen = true; keyOpen = false; }
+    eye.touch = e.pointerType === 'touch';
+    look(e.clientX, e.clientY, e.timeStamp - movedAt); movedAt = e.timeStamp;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { if (!hf.preview) eye.on = false; });
+
+  /* ---- pinch ---- */
+  const tabAt = (x, y) => document.elementFromPoint(x, y)?.closest('.grt-tab') || null;
+  const press = (el, on) => el?.classList.toggle('is-press', on);
+  rail.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.grt-tab');
+    if (!el || e.button || pressed) return;
+    const touch = e.pointerType === 'touch';
+    pressed = { id: e.pointerId, el, touch }; eye.down = true;
+    eye.touch = touch; look(e.clientX, e.clientY, 0);
+    if (touch) { near(+el.dataset.tab); gazeOpen = true; muted = false; sync(); } // a finger cannot hover, so contact is the look
+    rail.setPointerCapture(e.pointerId);
+    press(el, true);
+  });
+  rail.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pressed?.id) return;
+    const over = tabAt(e.clientX, e.clientY);
+    if (pressed.touch) { if (over !== pressed.el) { press(pressed.el, false); pressed.el = over; press(over, true); } } // lifting pinches, so sliding is still looking
+    else press(pressed.el, over === pressed.el);
+  });
+  const lift = (e) => {
+    if (e.pointerId !== pressed?.id) return;
+    const { el, touch } = pressed, over = tabAt(e.clientX, e.clientY);
+    press(el, false); pressed = null; eye.down = false;
+    if (touch) { eye.on = false; away = 0; grace = 900; }
+    if (e.type === 'pointerup' && over && over === el) choose(+el.dataset.tab, true);
+  };
+  rail.addEventListener('pointerup', lift);
+  rail.addEventListener('pointercancel', lift);
+  rail.addEventListener('contextmenu', (e) => e.preventDefault());
+  tabsEl.addEventListener('click', (e) => { const el = e.target.closest('.grt-tab'); if (el && !e.detail) choose(+el.dataset.tab, true); }); // Enter, Space, assistive tech
+
+  root.addEventListener('pointerdown', (e) => { if (e.button) return; const el = e.target.closest('[data-look]'); eye.down = true; if (el && !rail.contains(el)) press(el, true); });
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => {
+    eye.down = false;
+    root.querySelectorAll('.is-press').forEach((el) => press(el, false));
+    if (e.pointerType === 'touch') eye.on = false;
+  });
+
+  /* ---- things in the window ---- */
+  win.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-look]'); if (!el) return;
+    const d = el.dataset;
+    if (d.rec) cue(+d.rec);
+    else if (d.save) { const r = RECS[d.save]; r.saved = !r.saved; render(); hf.announce(r.saved ? `${r.t} saved` : `${r.t} removed`); }
+    else if (d.pin) { pin = +d.pin; render(); hf.announce(`${RECS[pin].p}, ${RECS[pin].t}`); }
+    else if (d.bird) sing(+d.bird, el);
+    else if (d.delay) { pref.delay = +d.delay; render(); }
+    else if (d.pref) { pref[d.pref] = !pref[d.pref]; el.setAttribute('aria-checked', pref[d.pref]); root.classList.toggle('dims', pref.dim); }
+  });
+
+  /* ---- player. Sound is made here: filtered noise that swells like surf ---- */
+  let audio = null, surf = null, swell = 0;
+  function sound() {
+    if (!audio) { try { audio = new AudioContext(); } catch { return null; } }
+    if (!surf) {
+      const len = audio.sampleRate * 3, buf = audio.createBuffer(1, len, audio.sampleRate), data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = audio.createBufferSource(), band = audio.createBiquadFilter(), gain = audio.createGain();
+      src.buffer = buf; src.loop = true; band.type = 'bandpass'; gain.gain.value = 0;
+      src.connect(band).connect(gain).connect(audio.destination); src.start();
+      surf = { band, gain };
+    }
+    audio.resume?.();
+    return audio;
+  }
+  function setPlaying(on) {
+    playing = on;
+    if (on && !hf.preview) sound(); else surf?.gain.gain.setTargetAtTime(0, audio.currentTime, .08);
+    paintBar(); if (tab < 3) refresh();
+  }
+  // Swap play and pause in place, so nothing under the eyes is rebuilt.
+  function refresh() { pane(tab).querySelectorAll('.grt-rec').forEach((b) => { const me = +b.dataset.rec === now; b.classList.toggle('is-now', me); b.querySelector('.grt-ic').innerHTML = me && playing ? PAUSE : PLAY; }); }
+  function cue(i) {
+    if (i === now) return setPlaying(!playing);
+    now = i; at = 0; setPlaying(true);
+    hf.announce(`Playing ${RECS[i].t}`);
+  }
+  function paintBar() {
+    const r = RECS[now];
+    $('play').innerHTML = playing ? PAUSE : PLAY; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    $('title').textContent = r.t; $('place').textContent = r.p; paintTime();
+  }
+  function paintTime() {
+    const r = RECS[now], s = mmss(at);
+    scrub.style.setProperty('--p', at / r.d);
+    if ($('time').textContent === s) return;
+    $('time').textContent = s;
+    scrub.setAttribute('aria-valuemin', 0); scrub.setAttribute('aria-valuemax', r.d); scrub.setAttribute('aria-valuenow', Math.floor(at)); scrub.setAttribute('aria-valuetext', `${s} of ${mmss(r.d)}`);
+  }
+  function play(dt) {
+    if (!playing) return;
+    const r = RECS[now];
+    if (!scrubbing) at += dt / 1000;
+    if (at >= r.d) { at = 0; return setPlaying(false); }
+    swell += dt / 1000 / r.per;
+    if (surf) { const s = (1 + Math.sin(swell * 6.283)) / 2; surf.gain.gain.setTargetAtTime(.16 * (1 - r.deep * (1 - s * s)), audio.currentTime, .1); surf.band.frequency.setTargetAtTime(r.f * (.75 + s * .5), audio.currentTime, .1); surf.band.Q.value = r.q; }
+    paintTime();
+  }
+  $('play').addEventListener('click', () => setPlaying(!playing));
+  let scrubbing = null;
+  const seek = (s) => { at = clamp(s, 0, RECS[now].d - 1); paintTime(); };
+  const seekTo = (e) => { const b = scrub.getBoundingClientRect(); seek((e.clientX - b.left) / b.width * RECS[now].d); };
+  scrub.addEventListener('pointerdown', (e) => { if (e.button) return; scrubbing = { id: e.pointerId, from: at }; scrub.setPointerCapture(e.pointerId); seekTo(e); });
+  scrub.addEventListener('pointermove', (e) => { if (e.pointerId === scrubbing?.id) seekTo(e); });
+  scrub.addEventListener('pointerup', () => { scrubbing = null; });
+  scrub.addEventListener('pointercancel', () => { if (scrubbing) seek(scrubbing.from); scrubbing = null; });
+
+  function sonogram(c, n, head = -1) {
+    const g = c.getContext('2d'), css = getComputedStyle(root), f = BIRDS[n][2];
+    g.clearRect(0, 0, 340, 192);
+    g.fillStyle = css.getPropertyValue('--surface-2'); g.fillRect(0, 0, 340, 192);
+    for (let x = 6; x < 334; x += 5) {
+      const k = f((x - 6) / 328); if (!k) continue;
+      for (const [m, a] of [[1, 1], [1.7, .35], [.62, .22]]) {
+        const y = 184 - k * m * 25;
+        g.globalAlpha = a * (head < 0 || x / 340 <= head ? 1 : .35); g.fillStyle = css.getPropertyValue(m === 1 ? '--accent' : '--text-muted');
+        g.fillRect(x, y, 5, m === 1 ? 13 : 9);
+      }
+    }
+    g.globalAlpha = 1;
+  }
+  let singing = 0;
+  function sing(n, el) {
+    const [name, len, f] = BIRDS[n], c = el.querySelector('canvas'), ctx = sound(), me = ++singing, t0 = performance.now(), ms = len * 1000;
+    if (ctx) {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), N = 90, hz = new Float32Array(N), vol = new Float32Array(N);
+      for (let i = 0; i < N; i++) { const k = f(i / N); hz[i] = (k || f(Math.max(0, i - 2) / N) || 2) * 1000; vol[i] = k && i < N - 2 ? .07 : 0; }
+      osc.frequency.setValueCurveAtTime(hz, ctx.currentTime, len); gain.gain.setValueCurveAtTime(vol, ctx.currentTime, len);
+      osc.connect(gain).connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + len);
+    }
+    el.dataset.heard = ''; el.querySelector('small').textContent = 'Heard';
+    const run = () => { const k = (performance.now() - t0) / ms; if (!c.isConnected) return; if (k >= 1 || me !== singing) return sonogram(c, n); sonogram(c, n, k); requestAnimationFrame(run); };
+    run(); hf.announce(`${name} call`);
+  }
+
+  /* ---- keyboard: arrows move the eyes, Enter pinches ---- */
+  const focusTab = (i) => { near(i); keyOpen = true; tabs[i].focus({ focusVisible: true }); sync(); };
+  rail.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !pressed) { near(tabs.indexOf(e.target)); keyOpen = true; sync(); } });
+  rail.addEventListener('focusout', (e) => { if (!rail.contains(e.relatedTarget)) { keyOpen = false; sync(); } });
+  const DIR = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  function beam(from, [dx, dy]) { // nearest thing in that direction
+    const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    let best = null, score = 1e9;
+    for (const el of [...pane(tab).querySelectorAll('[data-look]'), $('play'), scrub]) {
+      if (el === from) continue;
+      const b = el.getBoundingClientRect(), x = b.left + b.width / 2 - ax, y = b.top + b.height / 2 - ay, go = x * dx + y * dy, side = Math.abs(x * dy) + Math.abs(y * dx);
+      if (go > 8 && (dx ? side < 90 : true) && go + side * 2 < score) { best = el; score = go + side * 2; }
+    }
+    return best;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = document.activeElement, i = tabs.indexOf(el), dir = DIR[e.key];
+    eye.on = false;
+    if (e.key === 'Escape') { if (isOpen()) { gazeOpen = keyOpen = false; muted = true; sync(); e.preventDefault(); } return; }
+    if (e.key === ' ' && (!el || el === document.body)) { e.preventDefault(); return setPlaying(!playing); }
+    if (el === scrub && (dir?.[0] || e.key === 'Home' || e.key === 'End')) { e.preventDefault(); return seek(e.key === 'Home' ? 0 : e.key === 'End' ? 1e9 : at + dir[0] * 5); }
+    if (i >= 0 && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); return focusTab(e.key === 'Home' ? 0 : 4); }
+    if (!dir) return;
+    e.preventDefault();
+    if (i >= 0) {
+      if (dir[1]) return focusTab(clamp(i + dir[1], 0, 4));
+      if (dir[0] > 0) pane(tab).querySelector('[data-look]')?.focus({ focusVisible: true });
+      return;
+    }
+    if (!root.contains(el) || el === root) return focusTab(tab);
+    const next = beam(el, dir);
+    if (next) next.focus({ focusVisible: true }); else if (dir[0] < 0) focusTab(tab);
+  });
+
+  hf.on('voice', (said) => { // say what you see
+    const s = String(said).toLowerCase(), i = TABS.findIndex(([, n]) => s.includes(n.toLowerCase()));
+    if (i >= 0) return choose(i, true);
+    if (/pause|stop/.test(s)) return setPlaying(false);
+    if (/next/.test(s)) return cue((now + 1) % RECS.length);
+    if (/play/.test(s)) return setPlaying(true);
+    hf.announce('Say a section name, play, pause or next');
+  });
+
+  /* ---- start ---- */
+  choose(0); paintBar();
+  hf.on('theme', () => { if (TABS[tab][0] === 'species') requestAnimationFrame(() => render()); });
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; surf?.gain.gain.setTargetAtTime(0, audio.currentTime, .05); });
+  hf.on('resume', () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } });
+  if (!hf.paused) raf = requestAnimationFrame(frame);
+
+  /* Gallery card: eyes wander to the rail, it opens, a pinch, and away again. */
+  if (hf.preview) {
+    playing = !hf.reducedMotion; paintBar(); refresh();
+    const middle = (el, dx = 0) => { const b = el.getBoundingClientRect(); return [Math.min(b.left + b.width / 2, b.left + 90) + dx, b.top + b.height / 2]; };
+    const over = (x, y) => () => { const b = win.getBoundingClientRect(); return [b.left + x, b.top + y]; };
+    let i = 0, order = [1, 3, 2, 0], from = over(600, 220)(), timer;
+    look(...from, 0);
+    const glide = (to, ms, then) => {
+      const a = [eye.x, eye.y], t0 = performance.now(), b = to();
+      const step = () => {
+        const k = clamp((performance.now() - t0) / ms, 0, 1), q = k * k * (3 - 2 * k);
+        look(a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, 16);
+        timer = k < 1 ? setTimeout(step, 16) : setTimeout(then, 0);
+      };
+      step();
+    };
+    const wait = (ms, then) => { timer = setTimeout(then, ms); };
+    const loop = () => {
+      const t = tabs[order[i++ % order.length]], start = tabs[tab];
+      glide(() => middle(start), 700, () => wait(500, () => glide(() => middle(t), 420, () => wait(700, () => {
+        press(t, true); eye.down = true;
+        wait(130, () => { press(t, false); eye.down = false; choose(+t.dataset.tab); wait(800, () => glide(over(520, 250), 700, () => wait(2200, loop))); });
+      }))));
+    };
+    if (!hf.reducedMotion) {
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', () => { clearTimeout(timer); wait(400, loop); });
+      if (!hf.paused) wait(500, loop);
+    } else { gazeOpen = true; look(...middle(tabs[0]), 0); sync(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

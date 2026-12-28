@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trick-Play Filmstrip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tpf {
+    position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: #000; color: var(--text);
+    font-size: 26px; line-height: 32px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .tpf canvas { display: block; }
+  .tpf-back, .tpf-film { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tpf-film { transform-origin: 0 0; }
+  .tpf.is-landing .tpf-film { z-index: 3; }
+
+  .tpf-dim { position: absolute; inset: 0; background: rgb(0 0 0 / .38); opacity: 0; transition: opacity var(--dur-2); }
+  .tpf.is-seeking .tpf-dim { opacity: 1; }
+
+  /* Everything readable sits on the page colour, never straight on the film. */
+  .tpf-hud { position: absolute; inset: 0; z-index: 4; opacity: 0; transition: opacity 300ms; pointer-events: none; }
+  .tpf.is-awake .tpf-hud, .tpf.is-seeking .tpf-hud { opacity: 1; transition-duration: 140ms; }
+  .tpf-foot { position: absolute; inset: auto 0 0; height: 200px; transition: height var(--dur-2) var(--ease-out);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 88%, transparent) 46%, var(--bg)); }
+  .tpf.is-seeking .tpf-foot { height: 330px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 92%, transparent) 44%, var(--bg) 70%); }
+  .tpf-head { position: absolute; left: 64px; top: 36px; display: flex; align-items: center; gap: 18px; padding: 10px 22px;
+    background: var(--bg); border-radius: var(--radius); }
+  .tpf-head b { font-family: var(--font-display); font-size: 32px; line-height: 38px; font-weight: 600; }
+  .tpf-head span { color: var(--text-muted); font-size: 24px; }
+  .tpf-paused { position: absolute; right: 64px; top: 36px; z-index: 4; width: 58px; height: 58px; display: grid; place-items: center; border-radius: var(--radius); background: var(--bg); opacity: 0; }
+  .tpf.is-paused .tpf-paused { opacity: 1; }
+
+  /* The strip slides, the window it slides through does not. */
+  .tpf-strip { position: absolute; left: 0; top: 318px; width: 100%; height: 240px; z-index: 2; opacity: 0; transform: translateY(28px); transition: opacity 160ms, transform 200ms var(--ease-out); }
+  .tpf.is-seeking .tpf-strip { opacity: 1; transform: none; }
+  .tpf-strip canvas { width: 100%; height: 100%; }
+  .tpf-lens { position: absolute; left: 50%; top: 50%; width: 398px; height: 230px; margin: -115px 0 0 -199px; border: 5px solid var(--accent); border-radius: calc(var(--radius) * .6 + 4px);
+    box-shadow: inset 0 0 0 3px var(--bg), 0 0 0 3px var(--bg); }
+
+  .tpf-read { position: absolute; left: 64px; right: 64px; top: 560px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 26px; align-items: baseline; opacity: 0; }
+  .tpf.is-seeking .tpf-read { opacity: 1; }
+  .tpf-time { font-size: 46px; line-height: 52px; font-weight: 650; }
+  .tpf-delta { text-align: right; color: var(--accent); font-weight: 600; }
+  .tpf-pace { position: absolute; left: 50%; top: 256px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; height: 46px; padding: 0 20px; white-space: nowrap;
+    border-radius: 23px; background: var(--accent); color: var(--on-accent); font-weight: 650; opacity: 0; transition: opacity 120ms; }
+  .tpf.is-seeking .tpf-pace.is-on { opacity: 1; }
+  .tpf-pace svg { height: 22px; }
+
+  .tpf-line { position: absolute; left: 64px; right: 64px; top: 616px; height: 36px; cursor: pointer; pointer-events: auto; touch-action: none; border-radius: 6px; }
+  .tpf-line:focus-visible { outline-offset: 0; }
+  .tpf-seg { position: absolute; top: 14px; height: 8px; background: color-mix(in srgb, var(--text) 34%, var(--bg)); }
+  .tpf-seg i { position: absolute; inset: 0; background: var(--text); transform-origin: 0 0; }
+  .tpf-ad { position: absolute; top: 16px; height: 4px; width: 14px; background: radial-gradient(circle, var(--text) 1.7px, transparent 2.2px) 0 0 / 7px 4px; }
+  .tpf-span { position: absolute; top: 14px; height: 8px; left: 0; width: 100%; background: var(--accent); transform-origin: 0 0; opacity: 0; }
+  .tpf-origin, .tpf-knob { position: absolute; left: 0; top: 7px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; }
+  .tpf-origin { background: var(--bg); border: 4px solid var(--text); opacity: 0; }
+  .tpf-knob { background: var(--text); box-shadow: 0 0 0 3px var(--bg); }
+  .tpf.has-origin .tpf-origin, .tpf.has-origin .tpf-span { opacity: 1; }
+  .tpf.is-seeking .tpf-knob { background: var(--accent); }
+
+  .tpf-label { position: absolute; top: 652px; left: 64px; font-size: 24px; line-height: 32px; white-space: nowrap; color: var(--text-muted); }
+  .tpf-label.is-end { left: auto; right: 64px; }
+  .tpf-label.is-now { left: 0; color: var(--text); font-weight: 600; }
+  .tpf-home { display: flex; align-items: center; gap: 8px; left: 0; border: 0; background: none; padding: 0 10px; color: var(--text); font-weight: 600; cursor: pointer; pointer-events: auto; border-radius: 8px; }
+  .tpf-home svg { width: 24px; height: 24px; }
+  .tpf [hidden] { display: none; }
+
+  .tpf-caption { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 5; max-width: 900px; padding: 8px 22px; text-align: center; font-size: 32px; line-height: 42px;
+    background: var(--bg); border-radius: var(--radius); transition: bottom var(--dur-2) var(--ease-out); }
+  .tpf.is-awake .tpf-caption { bottom: 128px; }
+
+  @media (prefers-reduced-motion: reduce) { .tpf, .tpf * { transition: none !important; } .tpf-strip { transform: none; } }
+</style>
+
+<main class="tpf" id="tpf">
+  <canvas class="tpf-back" id="tpf-back" aria-hidden="true"></canvas>
+  <canvas class="tpf-film" id="tpf-film" role="img" aria-label="The Salt Keeper, film picture"></canvas>
+  <div class="tpf-dim"></div>
+  <div class="tpf-hud">
+    <div class="tpf-foot"></div>
+    <div class="tpf-head"><b>The Salt Keeper</b><span id="tpf-chap"></span></div>
+    <div class="tpf-strip" aria-hidden="true"><canvas id="tpf-strip"></canvas><div class="tpf-lens" id="tpf-lens"></div></div>
+    <div class="tpf-pace" id="tpf-pace" aria-hidden="true"></div>
+    <div class="tpf-read" aria-hidden="true"><span class="tpf-delta" id="tpf-delta"></span><span class="tpf-time" id="tpf-time"></span><span id="tpf-where"></span></div>
+    <div class="tpf-line" id="tpf-line" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="2880">
+      <div id="tpf-segs"></div><div class="tpf-span" id="tpf-span"></div><div class="tpf-origin" id="tpf-origin"></div><div class="tpf-knob" id="tpf-knob"></div>
+    </div>
+    <span class="tpf-label" id="tpf-start" aria-hidden="true">0:00</span>
+    <span class="tpf-label is-end" id="tpf-end" aria-hidden="true">48:00</span>
+    <span class="tpf-label is-now" id="tpf-now" aria-hidden="true"></span>
+    <button class="tpf-label tpf-home" id="tpf-home" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg><span></span></button>
+  </div>
+  <div class="tpf-paused" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" fill="currentColor"><path d="M2 1h7v28H2zM17 1h7v28h-7z"/></svg></div>
+  <div class="tpf-caption" id="tpf-caption" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id ? 'tpf-' + id : 'tpf');
+  const root = $(), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k;
+
+  /* ================= the film ================= */
+  const END = 2880, LAST = END - 10, LAMP_ON = 1910, AD = 1360;
+  const CHAPTERS = [[0, 'Low Tide'], [450, 'The Letter'], [900, 'Fog'], [1360, 'The Climb'], [1810, 'The Lamp'], [2370, 'Morning']]
+    .map(([at, name], i, all) => ({ at, name, i, to: all[i + 1]?.[0] ?? END }));
+  const chapterAt = (t) => CHAPTERS.findLast((c) => t >= c.at) ?? CHAPTERS[0];
+  const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+
+  const fade = (g, x0, y0, x1, y1, ...stops) => { const f = g.createLinearGradient(x0, y0, x1, y1); stops.forEach((c, i) => f.addColorStop(i / (stops.length - 1), c)); return f; };
+  const glow = (g, x, y, r, a, b = a.replace(/[\d.]+\)$/, '0)')) => { const f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, a); f.addColorStop(1, b); g.fillStyle = f; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const box = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const dot = (g, c, x, y, r, ry = r) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, r, ry, 0, 0, 7); g.fill(); };
+  const poly = (g, c, ...p) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); };
+  const stroke = (g, c, w, ...p) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
+
+  function tower(g, x, y, s, wall, band, top) {
+    poly(g, wall, x - 38 * s, y, x - 25 * s, y - 260 * s, x + 25 * s, y - 260 * s, x + 38 * s, y);
+    if (band) { poly(g, band, x - 34 * s, y - 80 * s, x - 31 * s, y - 140 * s, x + 31 * s, y - 140 * s, x + 34 * s, y - 80 * s); poly(g, band, x - 28 * s, y - 200 * s, x - 25 * s, y - 260 * s, x + 25 * s, y - 260 * s, x + 28 * s, y - 200 * s); }
+    box(g, top, x - 34 * s, y - 270 * s, 68 * s, 12 * s); box(g, top, x - 20 * s, y - 312 * s, 40 * s, 44 * s); poly(g, top, x - 28 * s, y - 310 * s, x, y - 346 * s, x + 28 * s, y - 310 * s);
+  }
+  function person(g, x, y, s, c, step = 0, lean = 0) { // y is the ground
+    const leg = Math.sin(step) * 22 * s;
+    stroke(g, c, 15 * s, x - leg, y, x, y - 70 * s, x + leg, y);
+    stroke(g, c, 40 * s, x, y - 74 * s, x + lean * s, y - 135 * s);
+    dot(g, c, x + lean * 1.25 * s, y - 186 * s, 22 * s);
+    const hx = x + lean * 1.25 * s; g.beginPath(); g.arc(hx, y - 192 * s, 24 * s, Math.PI, 0); g.fill(); stroke(g, c, 7 * s, hx - 23 * s, y - 192 * s, hx + 38 * s, y - 189 * s); // a flat cap
+  }
+
+  const SCENES = [
+    { eye: [820, 520], draw(g, t, p) { // dusk, the tide far out
+      box(g, fade(g, 0, 0, 0, 480, '#2a2453', '#8d3f6c', '#f08a5a', '#ffc27a'), 0, 0, 1600, 480);
+      const sy = 330 + p * 170; glow(g, 1060, sy, 420, 'rgba(255,214,140,.75)'); dot(g, '#fff0c0', 1060, sy, 64);
+      box(g, fade(g, 0, 470, 0, 650, '#b9596a', '#43315f'), 0, 470, 1600, 190);
+      for (let i = 0; i < 16; i++) { const y = 480 + i * 11, w = 40 + i * 13 + Math.sin(t * 1.3 + i * 2) * 26; box(g, 'rgba(255,214,150,.6)', 1060 - w / 2 + Math.sin(t + i) * 10, y, w, 4); }
+      poly(g, '#1d1735', 0, 500, 0, 380, 180, 368, 330, 400, 470, 476, 520, 500); tower(g, 210, 378, .8, '#1d1735', 0, '#1d1735');
+      g.fillStyle = fade(g, 0, 620, 0, 900, '#a7636a', '#3a2137', '#1d1222'); g.beginPath(); g.moveTo(0, 660);
+      for (let x = 0; x <= 1600; x += 80) g.lineTo(x, 648 + Math.sin(x * .006 + t * .35) * 16); g.lineTo(1600, 900); g.lineTo(0, 900); g.fill();
+      for (let i = 0; i < 9; i++) box(g, 'rgba(255,190,140,.22)', hash(i) * 1400, 690 + i * 22, 160 + hash(i + 9) * 260, 5);
+      const x = 480 + p * 620; person(g, x, 800, 1.25, '#140d1d', t * 3, 8); stroke(g, '#140d1d', 8, x + 14, 655, x + 48, 725); poly(g, '#140d1d', x + 26, 725, x + 74, 725, x + 66, 775, x + 34, 775);
+    } },
+    { eye: [820, 560], draw(g, t, p) { // a kitchen, one lamp, a red letter
+      box(g, fade(g, 0, 0, 1600, 900, '#23413f', '#17292c'), 0, 0, 1600, 900);
+      box(g, '#0f1b22', 150, 130, 330, 340); box(g, fade(g, 0, 140, 0, 460, '#3d5f8d', '#8aa6bd'), 164, 144, 302, 312);
+      for (let i = 0; i < 14; i++) { const y = 150 + ((t * 190 + i * 97) % 280); stroke(g, 'rgba(230,240,255,.5)', 3, 180 + i * 20, y, 176 + i * 20, y + 24); }
+      box(g, '#0f1b22', 309, 144, 12, 312); box(g, '#0f1b22', 164, 294, 302, 12);
+      const sw = Math.sin(t * .8) * 16, lx = 860 + sw;
+      stroke(g, '#0c1517', 7, 860, 0, lx, 170); poly(g, 'rgba(255,205,120,.26)', lx - 70, 230, lx + 70, 230, 1330, 900, 390, 900); glow(g, lx, 250, 420, 'rgba(255,214,140,.6)');
+      poly(g, '#e2a33c', lx - 34, 170, lx + 34, 170, lx + 92, 236, lx - 92, 236); dot(g, '#fff3cf', lx, 240, 30, 14);
+      const px = 1190 - p * 40; dot(g, '#0d1518', px, 330, 66); poly(g, '#0d1518', px - 130, 700, px - 96, 440, px - 30, 392, px + 60, 398, px + 130, 470, px + 160, 700);
+      poly(g, '#8a5a34', 250, 640, 1420, 640, 1600, 900, 80, 900); poly(g, '#a9713f', 250, 640, 1420, 640, 1428, 658, 240, 658);
+      stroke(g, '#0d1518', 40, px - 80, 500, px - 190, 660, px - 270, 690);
+      g.save(); g.translate(810, 740); g.rotate(-.12 + p * .1); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 20; box(g, '#df2f26', -170, -74, 340, 150); g.shadowBlur = 0;
+      const open = clamp(p * 1.6, 0, 1); if (open > .5) { box(g, '#fbf0dc', -140, -110 - 60 * open, 280, 110 + 50 * open); for (let i = 0; i < 4; i++) box(g, '#7c6a58', -112, -140 + i * 24, 220 - i * 26, 6); box(g, '#df2f26', -170, 0, 340, 76); }
+      stroke(g, '#96160f', 6, -168, open > .5 ? 2 : -72, 0, open > .5 ? 50 : 20, 168, open > .5 ? 2 : -72); if (open <= .5) dot(g, '#ffd08a', 0, 20, 20); g.restore();
+      dot(g, '#33565a', 430, 690, 62, 52); stroke(g, '#33565a', 14, 380, 660, 400, 600, 460, 600, 480, 660); for (let i = 0; i < 3; i++) dot(g, 'rgba(255,255,255,.14)', 500 + Math.sin(t + i) * 14, 620 - ((t * 40 + i * 50) % 150), 16 + i * 6);
+    } },
+    { eye: [800, 520], draw(g, t, p) { // grey on grey, one small light
+      box(g, fade(g, 0, 0, 0, 900, '#93a1a8', '#d6dddc', '#a5b2b5', '#5d6f78'), 0, 0, 1600, 900);
+      g.globalAlpha = .25 + p * .3; poly(g, '#5b6a72', 1180, 560, 1290, 470, 1420, 440, 1600, 480, 1600, 560); tower(g, 1390, 450, .95, '#5b6a72', 0, '#5b6a72'); g.globalAlpha = 1;
+      for (let i = 0; i < 12; i++) box(g, 'rgba(240,248,248,.35)', (hash(i) * 1700 + t * 8 * (i % 3 + 1)) % 1800 - 200, 590 + i * 25, 120 + i * 24, 4 + i * .4);
+      const b = 300 + p * 760, y = 640 + Math.sin(t * 1.1) * 9; g.save(); g.translate(b, y); g.rotate(Math.sin(t * .9) * .035);
+      glow(g, 118, -92, 230, 'rgba(255,196,90,.95)');
+      poly(g, '#1c2a33', -190, -30, 190, -30, 140, 44, -140, 44); box(g, '#33464f', -196, -38, 392, 13);
+      dot(g, '#1c2a33', -20, -158, 25); poly(g, '#1c2a33', -58, -30, -46, -118, -16, -134, 24, -112, 34, -30); const o = Math.sin(t * 1.6) * 46; stroke(g, '#1c2a33', 10, 6, -88, 60 + o * .4, -60, 200 + o, 40);
+      stroke(g, '#1c2a33', 7, 118, -30, 118, -120); dot(g, '#fff2c4', 118, -92, 17); g.restore();
+      g.globalAlpha = .3; for (let i = 0; i < 6; i++) dot(g, i % 2 ? '#eef3f2' : '#c9d3d4', (hash(i + 3) * 2000 + t * (6 + i * 3)) % 2200 - 300, 360 + i * 90, 420, 44); g.globalAlpha = 1;
+    } },
+    { eye: [800, 450], draw(g, t, p) { // looking up the stairwell
+      box(g, '#0e1a1a', 0, 0, 1600, 900);
+      const turn = p * 5 + t * .012, n = 46;
+      for (let i = 0; i < n; i++) {
+        const k = i / n, r = 1050 * .925 ** i, a = i * .42 + turn, l = .12 + k * .75;
+        g.fillStyle = `rgb(${Math.round(lerp(26, 246, l * l))},${Math.round(lerp(48, 206, l * l))},${Math.round(lerp(50, 126, l * l))})`;
+        g.beginPath(); g.moveTo(800, 450); g.arc(800, 450, r, a, a + .8); g.fill();
+        g.fillStyle = `rgba(4,12,14,${.62 - k * .4})`; g.beginPath(); g.moveTo(800, 450); g.arc(800, 450, r, a, a + .1); g.fill();
+      }
+      glow(g, 800, 450, 190, 'rgba(255,244,196,.95)'); g.strokeStyle = '#d2873d'; g.lineWidth = 12; g.beginPath();
+      for (let i = 0; i < 120; i++) { const r = 640 * .967 ** i, a = i * .17 + turn; g.lineTo(800 + Math.cos(a) * r, 450 + Math.sin(a) * r); } g.stroke();
+      const a = 2.5 + Math.sin(p * 9) * .5, r = 420 - p * 180, s = 1.35 - p * .5, x = 800 + Math.cos(a) * r, y = 450 + Math.sin(a) * r + 90;
+      glow(g, x + 60 * s, y - 120 * s, 230 * s, 'rgba(255,170,70,.75)'); person(g, x, y, s, '#070d0f', t * 2.6, 16); stroke(g, '#070d0f', 13 * s, x + 16 * s, y - 128 * s, x + 60 * s, y - 118 * s); dot(g, '#ffe3a0', x + 62 * s, y - 126 * s, 13 * s);
+    } },
+    { eye: [800, 430], draw(g, t) { // dark glass, until it is not
+      const on = clamp((t - LAMP_ON + .8) / .8, 0, 1), m = (a, b) => (on > .5 ? b : a);
+      box(g, m(fade(g, 0, 0, 0, 900, '#070d24', '#16264d', '#20345c'), fade(g, 0, 0, 0, 900, '#a24c12', '#f7ac2e', '#ffd968')), 0, 0, 1600, 900);
+      if (on < .5) for (let i = 0; i < 40; i++) dot(g, `rgba(220,232,255,${.3 + hash(i) * .6})`, hash(i + 1) * 1600, hash(i + 50) * 560, 2 + hash(i + 7) * 3);
+      else {
+        glow(g, 800, 420, 900, 'rgba(255,250,214,1)', 'rgba(255,220,120,0)');
+        for (const off of [0, Math.PI]) { const c = Math.cos(t * .55 + off), far = Math.sign(c) * 1100, h = 240 + (1 - Math.abs(c)) * 260; poly(g, `rgba(255,255,238,${.15 + Math.abs(c) * .6})`, 800, 390, 800 + far, 420 - h, 800 + far, 420 + h, 800, 450); }
+      }
+      const frame = m('#02050f', '#5b2508');
+      for (const x of [-20, 230, 1330, 1580]) box(g, frame, x, 0, 34, 900); box(g, frame, 0, 0, 1600, 54); box(g, frame, 0, 640, 1600, 26);
+      g.fillStyle = m('#0a1230', '#7a3a0e'); g.fillRect(0, 700, 1600, 200); box(g, frame, 660, 640, 280, 260);
+      for (let i = -5; i <= 5; i++) { const w = 210 * Math.cos(i * .24), y = 420 + i * 40; g.globalAlpha = on ? .95 : .75; dot(g, m(i % 2 ? '#2c4675' : '#3d5c91', i % 2 ? '#fff6cf' : '#ffe48f'), 800, y, w, 25); g.globalAlpha = 1; g.strokeStyle = m('#7590c2', '#d18a1d'); g.lineWidth = 5; g.beginPath(); g.ellipse(800, y, w, 25, 0, 0, 7); g.stroke(); }
+      dot(g, m('#8aa3cf', '#ffffff'), 800, 420, 66 + on * 26, 88 + on * 30);
+      const near = clamp((t - 1830) / 70, 0, 1), x = lerp(120, 470, near) - on * 90; person(g, x, 860, 2.1, m('#01030a', '#3a1604'), near < 1 ? t * 3 : .5, 14); if (near >= 1) stroke(g, m('#01030a', '#3a1604'), 26, x + 20, 600, x + 110, on ? 470 : 560, x + 170, on ? 420 : 600);
+    } },
+    { eye: [820, 500], draw(g, t, p) { // pink, wide, finished
+      box(g, fade(g, 0, 0, 0, 560, '#7fa6d6', '#f3a9bf', '#ffcfae', '#ffe9c2'), 0, 0, 1600, 560);
+      const sy = 560 - p * 330; glow(g, 560, sy, 460, 'rgba(255,250,220,.95)'); dot(g, '#fffbe8', 560, sy, 58);
+      for (let i = 0; i < 4; i++) { g.globalAlpha = .6; dot(g, '#ffe3e2', (hash(i) * 1500 + t * 2) % 1800 - 100, 120 + i * 62, 210 - i * 20, 15); g.globalAlpha = 1; }
+      box(g, fade(g, 0, 540, 0, 900, '#f7b7b4', '#7fa9c4', '#3f7192'), 0, 540, 1600, 360);
+      for (let i = 0; i < 18; i++) box(g, 'rgba(255,248,230,.6)', 560 - 30 - i * 7 + Math.sin(t * 1.1 + i * 1.7) * 22, 556 + i * 18, 60 + i * 14, 4);
+      poly(g, '#3d6b58', 940, 720, 1020, 560, 1130, 500, 1600, 470, 1600, 900, 980, 900); poly(g, '#2a4c45', 940, 720, 1020, 640, 1180, 640, 1250, 900, 960, 900); tower(g, 1300, 500, 1.18, '#fff7ee', '#d8443b', '#33414f');
+      const x = 80 + p * 720, y = 700 + Math.sin(t) * 7; poly(g, '#7a2f35', x - 100, y, x + 100, y, x + 72, y + 40, x - 72, y + 40); poly(g, '#fffaf0', x - 4, y - 8, x - 4, y - 200, x + 90, y - 20); poly(g, '#ffe0d2', x - 14, y - 8, x - 14, y - 170, x - 74, y - 20);
+      for (let i = 0; i < 5; i++) { const gx = (hash(i + 5) * 1600 + t * 28) % 1700 - 50, gy = 180 + hash(i) * 190, f = Math.sin(t * 5 + i * 2) * 12; stroke(g, '#4b4a63', 6, gx - 30, gy - f, gx, gy, gx + 30, gy - f); }
+    } }
+  ];
+
+  // One function draws every picture, large or small, so a preview can never lie about what will play.
+  function drawFrame(g, t, w, h) {
+    const c = chapterAt(t), { eye, draw } = SCENES[c.i], since = t - c.at;
+    const shot = Math.floor(since / 23), z = [1, 1.16, 1.32, 1.06][Math.floor(hash(shot + c.i * 31) * 4)] + (since % 23) / 23 * .035;
+    const dx = (hash(shot * 3 + c.i) - .5) * 260 * (z - 1), dy = (hash(shot * 5 + c.i) - .5) * 140 * (z - 1);
+    g.save(); g.scale(w / 1600, h / 900); g.translate(eye[0] + dx, eye[1] + dy); g.scale(z, z); g.translate(-eye[0], -eye[1]);
+    draw(g, t, clamp(since / (c.to - c.at), 0, 1));
+    g.restore();
+  }
+
+  const LINES = [
+    ['The sea goes out further every year.', 'Leave the bucket. We are done for today.', 'He used to count the steps to the water.'],
+    ['It was under the salt tin.', 'You have read it four times.', 'Then read it to me.'],
+    ['Do you hear a bell?', 'There is no bell on this coast.', 'Then row towards it.', 'Keep the lantern low.'],
+    ['A hundred and ninety-one.', 'You are counting out loud again.', 'Somebody has to.'],
+    ['Thirty years since it was lit.', 'Stand back from the glass.', 'There. Oh, there.'],
+    ['Is that your boat?', 'It was his.', 'Put the kettle on, then.']
+  ];
+  const lineAt = (t) => { const c = chapterAt(t), l = LINES[c.i]; return l[Math.floor(t / 5) % l.length]; };
+
+  /* ================= state ================= */
+  const STEP = 10, PX = 1.5;
+  let now = 1300;             // where the film is. 21:40
+  let playing = true;         // also remembers, while the strip is open, whether to resume on Back
+  let mode = 'watch';         // watch | seek | leaving (Back was pressed, gliding home)
+  let origin = null;          // the marked starting place
+  let target = now;           // where the remote has asked to be. Changes at once
+  let pos = now, vel = 0;     // where the strip is. Follows
+  let mark = now;             // where the timeline knob is
+  let scan = 0;               // -3 .. 3
+  let layers = [{ grid: now, gap: STEP, a: 1 }]; // the frames on the strip: every `gap` seconds, counted from `grid`
+  let bump = 0, awakeUntil = 0, returnUntil = 0, captionTo = -1, captionFrom = 0;
+  const SCAN = [null, { gap: 10, rate: 12 }, { gap: 20, rate: 40 }, { gap: 60, rate: 150 }]; // rate: film seconds per second
+  const clock = (t) => { t = Math.max(0, Math.round(t)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  const spoken = (t) => { t = Math.round(t); const m = Math.floor(t / 60), s = t % 60; return [m && `${m} minute${m > 1 ? 's' : ''}`, (s || !m) && `${s} second${s === 1 ? '' : 's'}`].filter(Boolean).join(' '); };
+
+  /* ================= strip ================= */
+  const film = $('film'), back = $('back'), strip = $('strip');
+  let W = 1280, dpr = 1, accent = '#fff';
+  const thumbs = new Map(), TW = 384, TH = 216;
+  function thumb(t) { // the coarse picture is there at once, the sharp one a moment later
+    let th = thumbs.get(t);
+    if (!th) {
+      const c = document.createElement('canvas'); c.width = 40; c.height = 23; drawFrame(c.getContext('2d'), t, 40, 23);
+      th = { low: c, sharp: null, born: performance.now(), clear: 0 };
+      thumbs.set(t, th);
+      if (thumbs.size > 90) thumbs.delete(thumbs.keys().next().value);
+    }
+    return th;
+  }
+  function sharpen(t, th) {
+    const c = document.createElement('canvas'), k = Math.min(dpr, 1.5); c.width = TW * k; c.height = TH * k;
+    drawFrame(c.getContext('2d'), t, c.width, c.height); th.sharp = c; th.clear = performance.now();
+  }
+  const place = (d) => Math.sign(d) * (Math.min(1, Math.abs(d)) * 330 + Math.max(0, Math.abs(d) - 1) * 252); // frames apart -> px from the middle
+  const unplace = (x) => Math.sign(x) * (Math.abs(x) < 330 ? Math.abs(x) / 330 : 1 + (Math.abs(x) - 330) / 252);
+  function drawStrip(at) {
+    const g = strip.getContext('2d'), h = 240;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, h);
+    let budget = 2, busy = false;
+    for (const L of layers) {
+      const mid = Math.round((pos - L.grid) / L.gap);
+      for (const o of [0, 1, -1, 2, -2, 3, -3]) {
+        const t = Math.round(L.grid + (mid + o) * L.gap); if (t < 0 || t > LAST) continue;
+        const d = (t - pos) / L.gap, k = clamp(1 - Math.abs(d), 0, 1), e = k * k * (3 - 2 * k), w = lerp(236, TW, e), hh = w * 9 / 16, x = W / 2 + place(d) + bump * 26 - w / 2, y = h / 2 - hh / 2;
+        if (x > W || x + w < 0) continue;
+        const th = thumb(t); if (!th.sharp && budget && at - th.born > 90) { sharpen(t, th); budget--; }
+        const c = th.sharp ? clamp((at - th.clear) / 110, 0, 1) : 0; if (c < 1) busy = true;
+        g.save(); g.beginPath(); g.roundRect(x, y, w, hh, 6); g.clip(); g.imageSmoothingQuality = 'medium';
+        g.globalAlpha = L.a; if (c < 1) g.drawImage(th.low, x - 4, y - 3, w + 8, hh + 6);
+        if (c) { g.globalAlpha = L.a * c; g.drawImage(th.sharp, x, y, w, hh); }
+        if (e < 1) { g.globalAlpha = L.a * (1 - e) * .34; g.fillStyle = '#000'; g.fillRect(x, y, w, hh); }
+        g.restore();
+      }
+    }
+    return busy;
+  }
+  function relayer(grid, gap) {
+    const top = layers.at(-1); if (top.gap === gap && Math.abs((grid - top.grid) % gap) < .01) return;
+    layers = [{ ...top }, { grid, gap, a: 0 }];
+  }
+  // The frame inside the window. What it shows is what plays.
+  const framed = () => { const L = layers.at(-1); return clamp(Math.round(L.grid + Math.round((pos - L.grid) / L.gap) * L.gap), 0, LAST); };
+
+  /* ================= painting the rest ================= */
+  const segs = $('segs'), GAP = 14, seg = [];
+  CHAPTERS.forEach((c) => { const el = document.createElement('div'), i = document.createElement('i'); el.className = 'tpf-seg'; el.append(i); segs.append(el); seg.push({ el, i, c }); });
+  const adEl = Object.assign(document.createElement('div'), { className: 'tpf-ad' }); segs.append(adEl);
+  let LW = 1152;
+  const xOf = (t) => t / END * (LW - GAP) + (t >= AD ? GAP : 0);
+  const tOf = (x) => clamp((x > xOf(AD) - GAP / 2 ? x - GAP : x) / (LW - GAP) * END, 0, LAST);
+  const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  function size() {
+    W = root.clientWidth; LW = W - 128; dpr = Math.min(2, devicePixelRatio || 1);
+    for (const c of [film, back]) { c.width = W * Math.min(dpr, PX); c.height = root.clientHeight * Math.min(dpr, PX); }
+    strip.width = W * dpr; strip.height = 240 * dpr;
+    seg.forEach(({ el, c }) => { const a = xOf(c.at) + (c.i && c.at !== AD ? 2 : 0), b = xOf(c.to - .01) - (c.to === AD || c.to === END ? 0 : 2); el.style.left = a + 'px'; el.style.width = b - a + 'px'; });
+    adEl.style.left = xOf(AD) - GAP + 'px';
+    filmAt = -1;
+  }
+  let filmAt = -1;
+  function paintFilm() { if (Math.abs(now - filmAt) < .03) return; filmAt = now; drawFrame(film.getContext('2d'), now, film.width, film.height); }
+
+  const ARROW = (n, dir) => `<svg viewBox="0 0 ${n * 18} 22" fill="currentColor" style="transform:scaleX(${dir})">${Array.from({ length: n }, (_, i) => `<path d="M${i * 18 + 1} 1l16 10-16 10z"/>`).join('')}</svg>`;
+  let paceKey = '';
+  function pace() {
+    const step = hold?.size > STEP ? hold.size : 0, key = `${scan}|${step}`;
+    if (key === paceKey) return; paceKey = key;
+    $('pace').classList.toggle('is-on', !!(scan || step));
+    if (scan) $('pace').innerHTML = `${ARROW(Math.abs(scan), Math.sign(scan))}<span>${Math.abs(scan)}\u00d7</span>`;
+    else if (step) $('pace').innerHTML = `${ARROW(1, hold.dir)}<span>${step === 60 ? '1 minute' : step + ' seconds'} a step</span>`;
+  }
+
+  function paint(at) {
+    const seeking = mode !== 'watch', show = seeking ? (scan ? framed() : target) : now, ch = chapterAt(show), home = origin !== null;
+    const cls = root.classList; cls.toggle('is-seeking', seeking); cls.toggle('is-awake', at < awakeUntil || home); cls.toggle('is-paused', !seeking && !playing); cls.toggle('has-origin', home);
+    put($('chap'), seeking ? '' : ch.name); $('chap').hidden = seeking;
+    if (seeking) {
+      const d = Math.round(show - origin);
+      put($('time'), clock(show)); put($('where'), ch.name); put($('delta'), d ? `${d > 0 ? '+' : '\u2212'}${clock(Math.abs(d))}` : '');
+    }
+    const mx = xOf(mark); $('knob').style.transform = `translateX(${mx + (seeking ? bump * 14 : 0)}px)`;
+    seg.forEach(({ i, c }) => { i.style.transform = `scaleX(${clamp(((seeking ? Math.min(mark, origin) : mark) - c.at) / (c.to - c.at), 0, 1)})`; });
+    let nx = mx, near = false;
+    if (home) {
+      const ox = xOf(origin), a = Math.min(ox, mx); $('origin').style.transform = `translateX(${ox}px)`; $('span').style.transform = `translateX(${a}px) scaleX(${Math.abs(ox - mx) / LW})`;
+      const btn = $('home'), bw = btn.offsetWidth || 120; btn.hidden = false; put(btn.lastElementChild, clock(origin)); btn.setAttribute('aria-label', `Return to ${spoken(origin)}`);
+      const bx = clamp(64 + ox - bw / 2, 54, W - 54 - bw); btn.style.transform = `translateX(${bx}px)`;
+      $('start').style.opacity = bx < 130 ? 0 : 1; $('end').style.opacity = bx + bw > W - 150 ? 0 : 1; near = seeking || Math.abs(ox - mx) < 120;
+    } else { $('home').hidden = true; $('start').style.opacity = mx < 100 ? 0 : 1; $('end').style.opacity = mx > LW - 130 ? 0 : 1; }
+    $('now').hidden = near; if (!near) { put($('now'), clock(now)); $('now').style.transform = `translateX(${clamp(64 + nx - 32, 64, W - 134)}px)`; }
+    pace();
+    const cap = mode === 'watch' && playing && now < captionTo && now >= captionFrom; $('caption').hidden = !cap; if (cap) put($('caption'), lineAt(now));
+  }
+
+  let sayTimer, valueAt = 0;
+  function value(force) { // screen readers get the resting place, not every frame on the way
+    const at = performance.now(); if (!force && at - valueAt < 400) { clearTimeout(sayTimer); sayTimer = setTimeout(() => value(true), 420); return; }
+    valueAt = at; const t = mode === 'watch' ? now : scan ? framed() : target, line = $('line'), d = mode === 'seek' ? Math.round(t - origin) : 0;
+    const text = `${spoken(t)}, ${chapterAt(t).name}${d ? `, ${spoken(Math.abs(d))} ${d > 0 ? 'ahead' : 'back'}` : ''}`;
+    line.setAttribute('aria-valuenow', Math.round(t)); line.setAttribute('aria-valuetext', text);
+    if (force && mode === 'seek' && !scan && document.activeElement !== line && !hf.preview) hf.announce(text);
+  }
+
+  /* ================= clockwork ================= */
+  let raf = 0, before = 0;
+  function frame(at) {
+    raf = 0; const dt = Math.min(.05, (at - before) / 1000 || .016); before = at;
+    const still = hf.reducedMotion;
+    if (mode === 'watch') {
+      if (playing) { now += dt; if (now >= END) { now = END - .1; playing = false; wake(6000); } }
+      mark = target = pos = now;
+      if (origin !== null && at > returnUntil) { origin = null; $('home').blur(); }
+    } else {
+      if (scan) {
+        const { rate } = SCAN[Math.abs(scan)]; target += Math.sign(scan) * rate * dt;
+        if (target <= 0 || target >= LAST) { target = clamp(target, 0, LAST); hit(Math.sign(scan)); setScan(0); go(target, STEP); }
+        else if (still) { const L = layers.at(-1); pos = L.grid + Math.round((target - L.grid) / L.gap) * L.gap; } else { pos = target; }
+        vel = 0; mark = target; value();
+      } else if (!drag?.live) {
+        const w = mode === 'leaving' ? 22 : 34, gap = layers.at(-1).gap;
+        if (still) { pos = target; vel = 0; } else for (let i = 0; i < 4; i++) { vel += (w * w * (target - pos) - 2 * w * vel) * dt / 4; pos += vel * dt / 4; }
+        if (Math.abs(target - pos) < gap * .002 && Math.abs(vel) < gap * .05) { pos = target; vel = 0; }
+      }
+      if (!scan) mark = still ? target : mark + (target - mark) * (1 - Math.exp(-dt * (mode === 'leaving' ? 14 : 26)));
+      const top = layers.at(-1); if (top.a < 1) { top.a = still ? 1 : Math.min(1, top.a + dt * 6); if (top.a === 1) layers = [top]; }
+    }
+    bump = still ? 0 : bump * Math.exp(-dt * 14);
+    if (mode !== 'watch' || root.classList.contains('is-seeking')) drawStrip(at);
+    paintFilm(); paint(at);
+    if (!hf.paused) raf = requestAnimationFrame(frame);
+  }
+  const run = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  function wake(ms = 3000) { awakeUntil = Math.max(awakeUntil, performance.now() + ms); }
+
+  /* ================= moves ================= */
+  function open() {
+    if (mode === 'seek') return; clearTimeout(leaveTimer);
+    if (mode === 'watch') { // correcting a landing a moment later still counts as the same trip
+      const from = Math.round(now); origin ??= from; target = pos = mark = from; layers = [{ grid: from, gap: STEP, a: 1 }]; vel = 0; captionTo = -1;
+    }
+    mode = 'seek';
+  }
+  const hit = (dir) => { bump = -dir * 1; };
+  function go(t, gap = STEP) {
+    t = Math.round(t); const end = clamp(t, 0, LAST); if (end !== t && end === target) hit(Math.sign(t - end));
+    relayer(end, gap);
+    if (Math.abs(end - pos) > gap * 4) { layers = [{ grid: end, gap, a: 1 }]; pos = end - Math.sign(end - pos) * gap * 2.4; vel = 0; } // far away: arrive from the right side, skip the middle
+    target = end; value();
+  }
+  function setScan(n) { if (n && !scan) target = pos = clamp(target, 0, LAST); scan = n; if (n) relayer(Math.round(target), SCAN[Math.abs(n)].gap); }
+  // People press a moment after they see it. At full speed that moment is half a frame gap, so give it back.
+  function stopScan() {
+    const s = scan; if (!s) return target; const L = layers.at(-1), late = Math.abs(s) === 3 ? L.gap / 2 : 0;
+    const t = clamp(Math.round(L.grid + Math.round((pos - Math.sign(s) * late - L.grid) / L.gap) * L.gap), 0, LAST);
+    scan = 0; return t;
+  }
+  let hold = null, holdTimer;
+  function step(dir, size = STEP) { open(); if (scan) { go(stopScan()); } go(target + dir * size, size); }
+  function press(dir) {
+    release(); step(dir); hold = { dir, size: STEP, n: 0 };
+    const again = () => { hold.n++; hold.size = hold.n > 18 ? 60 : hold.n > 11 ? 30 : hold.n > 5 ? 20 : STEP; go(target + dir * hold.size, hold.size); holdTimer = setTimeout(again, 140); };
+    holdTimer = setTimeout(again, 350);
+  }
+  function release() { clearTimeout(holdTimer); if (!hold) return; hold = null; if (mode === 'seek' && !scan) { relayer(target, STEP); value(true); } }
+
+  function chapter(dir) {
+    const from = scan ? stopScan() : target, c = chapterAt(from); scan = 0;
+    if (dir > 0) go(CHAPTERS[c.i + 1]?.at ?? LAST + 1); else go(from - c.at > 15 || !c.i ? c.at : CHAPTERS[c.i - 1].at);
+  }
+  function fast(dir) { open(); release(); setScan(Math.sign(scan) === dir ? dir * (Math.abs(scan) % 3 + 1) : dir); hf.announce(`${dir > 0 ? 'Forward' : 'Rewind'} ${Math.abs(scan)} times`); }
+
+  function land() { // the frame in the window becomes the picture
+    const t = scan ? stopScan() : target; release();
+    back.getContext('2d').drawImage(film, 0, 0);
+    const lens = $('lens').getBoundingClientRect(), r = root.getBoundingClientRect(), moved = Math.abs(t - origin) > 1;
+    now = t; playing = true; mode = 'watch'; paintFilm();
+    if (moved) { returnUntil = performance.now() + 8000; wake(8000); } else { origin = null; wake(1800); }
+    if (!hf.reducedMotion) {
+      root.classList.add('is-landing');
+      film.animate([{ transform: `translate(${lens.left - r.left + 7}px,${lens.top - r.top + 7}px) scale(${(lens.width - 14) / r.width},${(lens.height - 14) / r.height})` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,.75,.2,1)' })
+        .onfinish = () => root.classList.remove('is-landing');
+    }
+    hf.announce(`Playing from ${spoken(t)}, ${chapterAt(t).name}.${moved ? ` Back returns to ${spoken(origin)}.` : ''}`); value(true);
+  }
+  let leaveTimer;
+  function cancel() { // run the strip home, then close it
+    release(); scan = 0; const from = origin; mode = 'leaving'; go(from);
+    clearTimeout(leaveTimer); leaveTimer = setTimeout(leave, hf.reducedMotion ? 0 : 270);
+    hf.announce(`Back at ${spoken(from)}${playing ? '' : ', paused'}.`);
+  }
+  function leave() { now = origin; mode = 'watch'; origin = null; mark = pos = target = now; if (playing) awakeUntil = performance.now() + 1100; else wake(6000); value(true); }
+  function goBack() {
+    if (mode === 'seek') return cancel(); if (mode === 'leaving') { clearTimeout(leaveTimer); return leave(); }
+    if (origin !== null) { const t = origin; back.getContext('2d').drawImage(film, 0, 0); now = t; origin = null; filmAt = -1; paintFilm(); if (!hf.reducedMotion) film.animate([{ opacity: 0 }, { opacity: 1 }], 260); awakeUntil = 0; wake(2500); hf.announce(`Back at ${spoken(t)}.`); return; }
+    awakeUntil = 0;
+  }
+  function ok() {
+    if (mode === 'leaving') { clearTimeout(leaveTimer); leave(); return; } if (mode === 'seek') return land();
+    if (!playing && now > END - 1) now = 0;
+    playing = !playing; origin = null; awakeUntil = 0; wake(playing ? 1200 : 1e9); if (playing) awakeUntil = performance.now() + 1200;
+    hf.announce(playing ? 'Playing' : `Paused at ${spoken(now)}`);
+  }
+  function replay() {
+    if (mode !== 'watch') return step(-1);
+    captionTo = Math.max(captionTo, now); now = Math.max(0, now - 10); captionFrom = now; playing = true; origin = null; awakeUntil = 0; wake(2200);
+    back.getContext('2d').drawImage(film, 0, 0); if (!hf.reducedMotion) film.animate([{ transform: 'translateX(-46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    hf.announce('Back 10 seconds, with captions');
+  }
+
+  /* ================= remote ================= */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || hf.preview) return;
+    const onButton = e.target.closest?.('button'), k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if ((k === 'Enter' || k === ' ') && onButton) return;
+    const act = { ArrowLeft: () => press(-1), ArrowRight: () => press(1), ArrowUp: () => (mode === 'seek' ? chapter(-1) : wake()), ArrowDown: () => (mode === 'seek' ? chapter(1) : wake()),
+      Enter: ok, ' ': ok, Escape: goBack, Backspace: goBack, q: () => fast(-1), e: () => fast(1), r: replay }[k];
+    if (!act) return; e.preventDefault(); if (!e.repeat) act();
+  });
+  addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') release(); });
+  addEventListener('blur', release);
+  $('home').addEventListener('click', () => { goBack(); $('line').focus({ preventScroll: true }); });
+
+  /* ================= finger and mouse ================= */
+  let drag = null;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || hf.preview || e.target.closest('button')) return;
+    const line = $('line').contains(e.target);
+    root.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, line, live: false, v: 0, lx: e.clientX, lt: e.timeStamp };
+    if (line) { open(); scan = 0; drag.live = true; dragTo(e); }
+  });
+  function dragTo(e) {
+    if (drag.line) { const t = Math.round(tOf(e.clientX - root.getBoundingClientRect().left - 64) / 10) * 10; relayer(0, 30); layers.forEach((L) => { if (L.gap === 30) L.grid = 0; }); target = clamp(t, 0, LAST); mark = target; pos = target; } // whole tens, strip in half minutes
+    else { const gap = layers.at(-1).gap, raw = drag.from - (e.clientX - drag.x) / 330 * gap; pos = clamp(raw, 0, LAST); bump = clamp((pos - raw) / gap, -1, 1) * .8; target = clamp(framed(), 0, LAST); mark = pos; }
+    value();
+  }
+  root.addEventListener('pointermove', (e) => {
+    if (!drag) { if (e.pointerType === 'mouse' && mode === 'watch' && !hf.preview && (e.movementX || e.movementY)) wake(); return; }
+    if (e.pointerId !== drag.id) return;
+    if (!drag.live) { if (Math.abs(e.clientX - drag.x) < 8) return; open(); if (scan) go(stopScan()); drag.live = true; drag.from = pos; drag.x = e.clientX; relayer(Math.round(target), STEP); }
+    const dt = e.timeStamp - drag.lt; if (dt > 0) { drag.v += ((e.clientX - drag.lx) / dt - drag.v) * Math.min(1, dt / 40); drag.lx = e.clientX; drag.lt = e.timeStamp; }
+    dragTo(e);
+  });
+  const drop = (e) => {
+    if (e.pointerId !== drag?.id) return; const d = drag; drag = null;
+    if (d.live) {
+      if (d.line) { const t = target; relayer(t, STEP); target = t; value(true); return; }
+      const L = layers.at(-1), v = e.type === 'pointerup' && e.timeStamp - d.lt < 60 ? d.v : 0;
+      vel = -v * 1000 / 330 * L.gap; target = clamp(Math.round(L.grid + Math.round((pos - v * 260 / 330 * L.gap - L.grid) / L.gap) * L.gap), 0, LAST); value(true); return;
+    }
+    if (e.type !== 'pointerup') return;
+    if (mode === 'watch') return ok();
+    const r = root.getBoundingClientRect(), y = e.clientY - r.top, off = Math.round(unplace(e.clientX - r.left - W / 2));
+    if (y < 318 || y > 558) { if (y < 318) cancel(); return; } // the dimmed picture is "where I was": tapping it goes there
+    if (scan) { go(stopScan()); return; }
+    if (off) go(target + off * layers.at(-1).gap); else land();
+  };
+  root.addEventListener('pointerup', drop); root.addEventListener('pointercancel', drop);
+
+  /* ================= start ================= */
+  hf.on('pause', () => { release(); cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', run);
+  addEventListener('resize', size); size(); value(true); wake(5000); paintFilm();
+
+  /* Gallery card: look ahead, hold, find the lamp, change your mind. */
+  if (hf.preview) {
+    open(); target = pos = mark = 1680; layers = [{ grid: 1680, gap: STEP, a: 1 }];
+    const script = [[1500, () => step(1)], [500, () => step(1)], [420, () => step(1)], [1100, () => press(1)], [2700, release], [900, () => go(LAMP_ON)], [1900, cancel], [2300, () => step(1)], [420, () => step(1)], [420, () => { }]];
+    let i = 0, timer; const next = () => { const [ms, fn] = script[i % script.length]; timer = setTimeout(() => { fn(); i++; next(); }, ms); };
+    if (!hf.reducedMotion) { hf.on('pause', () => clearTimeout(timer)); hf.on('resume', next); if (!hf.paused) next(); }
+  }
+  before = performance.now(); if (hf.paused) { drawStrip(before + 500); paint(before); } else run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

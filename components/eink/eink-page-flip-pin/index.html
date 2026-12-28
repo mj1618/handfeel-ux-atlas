@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-ink Page Flip With Pinned Place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .epf {
+    /* Sixteen greys at most, no colour, nothing that glides. */
+    --page: color-mix(in srgb, var(--bg) 93%, var(--text)); --ink: var(--text);
+    --grey: color-mix(in srgb, var(--text) 86%, var(--bg)); --pale: color-mix(in srgb, var(--bg) 80%, var(--text));
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    position: relative; width: 600px; height: 800px; margin: 0 auto; overflow: hidden; background: var(--page); color: var(--ink);
+    user-select: none; -webkit-user-select: none; touch-action: none; font-size: 16px;
+  }
+  .epf, .epf * { transition: none; }
+  .epf [hidden] { display: none !important; }
+  .epf button { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 4px; touch-action: none; }
+  .epf button:active, .epf button.is-hit { background: var(--ink); color: var(--page); }
+  .epf :focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
+
+  /* ---- a page, always set at 600 x 800 and shrunk for thumbnails ---- */
+  .epf-pg { position: absolute; left: 0; top: 0; width: 600px; height: 800px; overflow: hidden; background: var(--page); transform-origin: 0 0; font-family: var(--serif); pointer-events: none; text-align: left; font-weight: 400; }
+  .epf-ln { position: absolute; left: 64px; white-space: pre; }
+  .epf-ln.is-i { font-style: italic; } .epf-ln.is-date { font-variant-caps: all-small-caps; letter-spacing: .07em; font-weight: 600; }
+  .epf-ln.is-hl { background: color-mix(in srgb, var(--ink) 17%, var(--page)); box-shadow: -3px 0 0 color-mix(in srgb, var(--ink) 17%, var(--page)), 3px 0 0 color-mix(in srgb, var(--ink) 17%, var(--page)); }
+  .epf-ln.is-num { left: 0; width: 600px; text-align: center; font-size: 17px; letter-spacing: .12em; }
+  .epf-ln.is-title { left: 0; width: 600px; text-align: center; font-size: 34px; font-weight: 600; }
+  .epf-cap { position: absolute; left: 64px; font-weight: 600; }
+  .epf-pg svg, .epf-pg table { position: absolute; }
+  .epf-pg table { left: 64px; width: 472px; border-collapse: collapse; font-size: 18px; line-height: 27px; font-variant-numeric: tabular-nums; }
+  .epf-pg caption { font-style: italic; font-size: 19px; padding-bottom: 10px; }
+  .epf-pg th { border-block: 2px solid; font-weight: 600; } .epf-pg td, .epf-pg th { padding: 3px 10px; text-align: right; } .epf-pg td:first-child, .epf-pg th:first-child { text-align: left; }
+  .epf-pg tr:nth-child(even) td { background: var(--pale); } .epf-pg tr:last-child td { border-bottom: 2px solid; }
+  .epf-fig { stroke: var(--ink); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .epf-fig text { fill: var(--ink); stroke: none; font-size: 17px; font-style: italic; } .epf-fig .g { fill: var(--pale); } .epf-fig .k { fill: var(--ink); }
+  /* The panel's quick first pass: thin and washed out. */
+  .epf-pg.is-fast { color: color-mix(in srgb, var(--ink) 58%, var(--page)); } .epf-pg.is-fast .epf-fig { opacity: .6; }
+  /* While the bar is dragged: only the shape of the page. */
+  .epf-pg.is-rough .epf-ln, .epf-pg.is-rough td, .epf-pg.is-rough th, .epf-pg.is-rough caption, .epf-pg.is-rough text { color: transparent; fill: transparent; }
+  .epf-pg.is-rough .epf-ln { background: linear-gradient(transparent 28%, color-mix(in srgb, var(--ink) 34%, var(--page)) 28% 78%, transparent 78%); }
+  .epf-pg.is-rough .epf-ln.is-num { display: none; } .epf-pg.is-rough .epf-ln.is-title { left: 150px; width: 300px; background-color: var(--ink); }
+
+  .epf-ghost { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .epf-ghost .epf-pg { background: none; opacity: .05; }
+  .epf.is-flash { filter: invert(1); }
+
+  /* ---- reading ---- */
+  .epf-read { position: absolute; inset: 0; cursor: pointer; }
+  .epf-foot { position: absolute; left: 64px; right: 64px; bottom: 30px; display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: var(--grey); pointer-events: none; }
+  .epf .epf-pull { position: absolute; left: 50%; bottom: 0; width: 132px; height: 44px; margin-left: -66px; z-index: 2; }
+  .epf-pull i { position: absolute; left: 38px; right: 38px; bottom: 8px; height: 5px; border-radius: 3px; background: currentColor; }
+  .epf .epf-tab { position: absolute; z-index: 2; bottom: 96px; width: 52px; height: 84px; border: 2px solid var(--ink); background: var(--page); display: grid; align-content: center; justify-items: center; gap: 4px; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .epf-tab.is-left { left: -2px; border-radius: 0 8px 8px 0; } .epf-tab.is-right { right: -2px; border-radius: 8px 0 0 8px; }
+
+  /* ---- flipping ---- */
+  .epf-flip { position: absolute; inset: 0; background: var(--pale); }
+  .epf-head { position: absolute; left: 0; right: 0; top: 0; height: 56px; display: flex; align-items: center; padding: 0 8px; border-bottom: 2px solid var(--ink); background: var(--page); }
+  .epf-head b { flex: 1; text-align: center; font-family: var(--serif); font-size: 18px; }
+  .epf-head button { min-width: 48px; height: 44px; font-size: 20px; font-family: var(--serif); display: grid; place-items: center; }
+  .epf-head button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+  .epf .epf-one { position: absolute; left: 100px; top: 68px; width: 400px; height: 533px; border: 2px solid var(--ink); border-radius: 0; background: var(--page); overflow: hidden; }
+  .epf .epf-one:active, .epf .epf-one.is-hit { background: var(--page); color: var(--ink); } .epf-one:active .epf-go, .epf-one.is-hit .epf-go { background: var(--page); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .epf-go { position: absolute; z-index: 2; left: -2px; right: -2px; bottom: -2px; height: 44px; display: grid; place-items: center; background: var(--ink); color: var(--page); font-size: 17px; font-weight: 600; }
+  .epf-ear { position: absolute; z-index: 2; right: 0; top: 0; width: 44px; height: 44px; background: linear-gradient(45deg, var(--ink) 50%, var(--pale) 50%); }
+  .epf .epf-side { position: absolute; top: 236px; width: 72px; height: 132px; display: grid; place-items: center; z-index: 2; }
+  .epf .epf-side.is-prev { left: 14px; } .epf .epf-side.is-next { right: 14px; }
+  .epf .epf-pin { position: absolute; z-index: 3; top: 444px; width: 84px; height: 156px; font-size: 15px; font-weight: 650; line-height: 19px; }
+  .epf-pin.is-left { left: 8px; } .epf-pin.is-right { right: 8px; }
+  .epf-pin > span { position: absolute; left: 0; right: 0; bottom: 0; height: 42px; display: grid; place-items: center; align-content: center; background: var(--ink); color: var(--page); }
+  .epf .epf-pin:active > span, .epf .epf-pin.is-hit > span { background: var(--page); color: var(--ink); }
+  .epf-mini { position: absolute; left: 0; top: 0; width: 84px; height: 112px; overflow: hidden; border: 2px solid var(--ink); background: var(--page); }
+  .epf-pin svg { position: absolute; z-index: 1; left: 50%; top: -9px; margin-left: -10px; }
+
+  .epf-grid { position: absolute; left: 100px; top: 64px; width: 400px; display: grid; grid-template-columns: repeat(3, 118px); justify-content: space-between; row-gap: 4px; }
+  .epf .epf-cell { position: relative; width: 118px; height: 177px; border-radius: 0; font-size: 14px; font-weight: 600; }
+  .epf-cell .epf-mini { width: 114px; height: 152px; left: 2px; border-width: 1px; }
+  .epf-cell > span { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; line-height: 22px; font-variant-numeric: tabular-nums; }
+  .epf-cell.is-here .epf-mini { outline: 4px solid var(--ink); } .epf-cell.is-home > span { background: var(--ink); color: var(--page); left: 24px; right: 24px; }
+  .epf .epf-cell:focus-visible { outline: 0; } .epf-cell:focus-visible .epf-mini { outline: 6px double var(--ink); }
+
+  .epf-pane { position: absolute; left: 0; right: 0; bottom: 0; height: 186px; border-top: 2px solid var(--ink); background: var(--page); }
+  .epf-chap { display: flex; align-items: center; padding: 6px 8px 0; }
+  .epf-chap button { width: 64px; height: 52px; display: grid; place-items: center; }
+  .epf-chap div { flex: 1; text-align: center; font-size: 15px; line-height: 21px; color: var(--grey); } .epf-chap div b { display: block; font-family: var(--serif); font-size: 20px; line-height: 25px; color: var(--ink); }
+  .epf button[aria-disabled="true"] { visibility: hidden; }
+  .epf-bar { position: absolute; left: 24px; right: 24px; top: 66px; height: 60px; cursor: pointer; }
+  .epf-bar:focus-visible { outline-offset: -2px; }
+  .epf-rail { position: absolute; left: 20px; right: 20px; top: 29px; height: 3px; background: var(--ink); }
+  .epf-rail i { position: absolute; top: -8px; width: 2px; height: 19px; background: var(--ink); }
+  .epf-span { position: absolute; top: -3px; height: 9px; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, var(--page) 4px 8px); }
+  .epf-home, .epf-here { position: absolute; top: 1.5px; border-radius: 50%; translate: -50% -50%; }
+  .epf-home { width: 18px; height: 18px; background: var(--ink); box-shadow: 0 0 0 3px var(--page); }
+  .epf-here { width: 34px; height: 34px; border: 5px solid var(--ink); }
+  .epf-here { background: color-mix(in srgb, var(--page) 60%, transparent); }
+  .epf-loc { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; justify-content: space-between; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
+  .epf-loc b { font-weight: 650; } .epf-loc span { color: var(--grey); }
+</style>
+
+<main class="epf" id="epf">
+  <section class="epf-read" id="epf-read" aria-label="Book page">
+    <div id="epf-sheet"></div><div class="epf-ghost" aria-hidden="true" id="epf-g1"></div>
+    <div class="epf-foot"><span id="epf-fl"></span><span id="epf-fr"></span></div>
+    <button type="button" class="epf-pull" id="epf-pull" aria-label="Flip through the book"><i></i></button>
+    <button type="button" class="epf-tab" id="epf-tab" hidden></button>
+  </section>
+
+  <section class="epf-flip" id="epf-flip" aria-label="Page flip" hidden>
+    <div class="epf-head">
+      <button type="button" id="epf-x" aria-label="Close and return to your page"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="3"/></svg></button>
+      <b>The Lamplighter of Skerry Nine</b>
+      <button type="button" id="epf-aa">Aa</button>
+      <button type="button" id="epf-g" aria-label="Page grid"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5v5H3zM10 3h5v5h-5zM17 3h5v5h-5zM3 10h5v5H3zM10 10h5v5h-5zM17 10h5v5h-5zM3 17h5v5H3zM10 17h5v5h-5zM17 17h5v5h-5z" fill="currentColor"/></svg></button>
+    </div>
+    <button type="button" class="epf-one" id="epf-one"><div id="epf-prev"></div><div class="epf-ghost" aria-hidden="true" id="epf-g2"></div><i class="epf-ear" id="epf-ear"></i><span class="epf-go" id="epf-go"></span></button>
+    <div class="epf-grid" id="epf-grid" hidden></div>
+    <button type="button" class="epf-side is-prev" id="epf-l"><svg width="30" height="56" viewBox="0 0 30 56" aria-hidden="true"><path d="M26 4L6 28l20 24" fill="none" stroke="currentColor" stroke-width="6"/></svg></button>
+    <button type="button" class="epf-side is-next" id="epf-r"><svg width="30" height="56" viewBox="0 0 30 56" aria-hidden="true"><path d="M4 4l20 24L4 52" fill="none" stroke="currentColor" stroke-width="6"/></svg></button>
+    <button type="button" class="epf-pin" id="epf-pin"><svg width="20" height="30" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 14v14" stroke="var(--ink)" stroke-width="3"/><circle cx="10" cy="9" r="8" fill="var(--ink)" stroke="var(--page)" stroke-width="2"/></svg><div class="epf-mini"></div><span></span></button>
+    <div class="epf-pane">
+      <div class="epf-chap">
+        <button type="button" id="epf-cl" aria-label="Previous chapter"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 3v20M22 3L10 13l12 10z" fill="currentColor" stroke="currentColor" stroke-width="3"/></svg></button>
+        <div id="epf-ct"></div>
+        <button type="button" id="epf-cr" aria-label="Next chapter"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M21 3v20M4 3l12 10L4 23z" fill="currentColor" stroke="currentColor" stroke-width="3"/></svg></button>
+      </div>
+      <div class="epf-bar" id="epf-bar" role="slider" tabindex="0" aria-label="Location in the book"><div class="epf-rail" id="epf-rail"><div class="epf-span" id="epf-span"></div><div class="epf-home" id="epf-home"></div><div class="epf-here" id="epf-here"></div></div></div>
+      <div class="epf-loc"><b id="epf-pn"></b><span id="epf-away"></span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('epf-' + id);
+  const root = document.getElementById('epf');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ================= The book =================
+     An original field journal. Set pieces are written out, the days between are put together from a stock of sentences,
+     and everything is broken into lines and pages here, so changing the text size really moves the page numbers. */
+  const CHAPTERS = [
+    ['The Boat Leaves', 6, 'Nobody tells you that the hardest part of being put ashore on a rock is the sound of the boat going away. I had expected wind. I got an engine, getting smaller, for eleven minutes.'],
+    ['A Map of Nine Stones', 7, 'There are eight skerries on the chart. The ninth is the one you stand on to draw the others, and for forty years nobody noticed that it was missing. I began my own map the next morning.'],
+    ['Learning the Lamp', 9, 'The lamp is older than anybody who has looked after it. It has moods. Orrin, who kept it before me, left a note on the lens cover: she does not like to be hurried, and she does not like damp cloths.'],
+    ['Low Water', 9, 'In the last week of October the sea went out further than it had any right to. I walked to the third stone and back with dry boots, and I did not tell the shore about it until Sunday.'],
+    ['The Winter Letters', 6, 'The mail came all at once, nine weeks of it in one sack, and I laid it out on the floor by date so that I could read the winter in the right order.'],
+    ['Something in the Fog', 5, 'It is not true that fog is silent. Fog is full of small sounds which have come loose from the things that made them. On the fourth of February one of them knocked at the door.'],
+    ['The Last Match', 6, 'They wrote in March to say that the light would be run from the mainland. A box would come, they said, about the size of a loaf of bread. I read the letter twice and then I went up and lit the lamp.']
+  ];
+  const STOCK = `The wind went round to the {w} before breakfast and stayed there all day.|I trimmed the wick twice, once because it needed it and once for company.|{n} gulls sat on the store roof and discussed me.|The kettle takes {n} minutes when the stove is sulking.|I wrote the readings in the book: {b} on the glass, sea {s}, cloud low.|A trawler passed to the {w} and gave one short note on her horn.|I gave her two flashes back, which is not allowed.|The third step has begun to creak, and I have begun to miss it when it does not.|There was salt on the inside of the window again.|I counted the matches. There are {n} boxes and a half.|The seals came up on the flat stone and looked at the light as if they had paid for it.|Supper was barley, an onion and the end of the bacon.|I mended the glove with fishing line, and it is now the strongest thing I own.|By noon the horizon had gone, and I worked by the sound of the bell buoy.|Orrin says in his notes that a {s} sea is a talkative one, and he is right.|It rained for {n} hours, straight down, as if it had been told to.|I polished the brass from the bottom up, so that the last thing I touched was the light.|At {n} o’clock the beam caught something white, and it was only a wave.|The barometer fell to {b} and I took the washing in.|I have started to say good evening to the stairs.|The tide left {n} glass floats in the gully, all of them green.|I read until the lamp wanted me.|Nothing came over the radio but somebody else’s football.|The stones to the {w} were showing their backs by four.|I slept badly and in the wrong direction.|You can smell the land when the wind is in the {w}: wet sheep, coal, bread.|I lay on the floor of the gallery and let the beam go over me.|The oil is down to the {n}th mark, which is one better than I feared.|A petrel came in through the hatch, sat on the log book and would not be read around.|I walked round the island, which takes {n} minutes if you do not stop, and I stopped.|The moon came up behind the fourth stone and for a while there were two lights here.|I found Orrin’s initials under the paint of the store door.|My hands smell of paraffin and it no longer bothers me.|The swell was long and {s} and came from a storm that somebody else was having.|I let the stove go out so that I could hear better.|There is a kind of quiet that only happens between two gusts.|I baked, and the loaf could have been used to moor a boat.|I counted {n} flashes from the mainland light and felt less clever about ours.|The rope on the landing had frayed again, on the {w} side, where nobody looks.|I put the good cup away until spring.|If I stand on the coal box I can see the smoke from Harrow Point.|The log asks for remarks, and I had none, so I wrote: none.|I greased the gears by touch, since the lantern had its own ideas.|All afternoon the light was the colour of weak tea.|A crate came ashore with {n} oranges in it, and I ate one standing up.`.split('|');
+  const PICK = { w: ['north-west', 'south', 'east', 'north', 'south-west', 'west'], n: ['six', 'eleven', 'four', 'nineteen', 'seven', 'nine', 'thirteen', 'five'], s: ['short', 'grey', 'steep', 'slight', 'oily', 'heavy'], b: ['984', '1002', '991', '1016', '978', '1009'] };
+  const MONTHS = ['September', 'October', 'November', 'December', 'January', 'February', 'March', 'April'], DAYS = [30, 31, 30, 31, 31, 28, 31, 30];
+  const STARTS = [3, 13, 27, 44, 92, 157, 183]; // counted from 1 September
+  const dated = (d) => { let m = 0; while (d > DAYS[m]) d -= DAYS[m++]; return `${d} ${MONTHS[m]}`; };
+  // Written for the pages a reader meets first.
+  const HERE = [
+    ['date', '27 October. Wind north, dropping. Sea slight.'],
+    ['hl', 'The sea had not gone out. It had only stepped back, the way you do from a painting, to see what it had done.'],
+    ['p', 'I took the lantern, a stick and the short rope, and went down the landing steps to where the landing steps do not usually go. There are four more under the weed. Somebody cut a date into the last one, and then thought better of it and cut it out again.'],
+    ['p', 'From there it is sand, which I had not expected. It is ribbed and hard, and it holds a footprint for as long as it takes to look back at it. I made for the third stone, because on my map the third stone has a question mark beside it.'],
+    ['p', 'It is hollow on the far side. I would like to write that I went in at once. I stood outside for some time and told myself about the tide, and the tide, which had other things to do, let me talk.'],
+    ['p', 'Inside there was a shelf at the height of my elbow. On it stood a lamp exactly like ours, but the size of a hand, with a wick that had been trimmed that week.'],
+    ['p', 'I did not touch it. I checked the hour against the table, turned round, and walked home at the pace of a man who is not running. Then I climbed all sixty-one steps and looked out to the north. The stones were dark. The stones have always been dark, and I have always written that down.'],
+    ['date', '28 October. Wind north. Remarks: none.'],
+    ['p', 'I had written it before I noticed the word. None. It sat there in my own hand, as calm as a coaster, and I left it, since the log is read on the mainland by people who like it short.'],
+    ['p', 'This is the other book. In this one I can say that somebody is keeping a light the size of a hand, facing the wrong way, out to sea, where there is nobody to see it but me and only for the four hours a year that the water allows.'],
+    ['p', 'I have moved the coal box to the north window. I have cleaned the pane, both sides, hanging out of it by the belt. I am going to need more biscuits.']
+  ];
+  const LETTER = ['Dear keeper,', 'You asked in your last whether anybody still looks out for the light. I can only answer for this house. My mother set the clock by it, and I set the children by it: when it has gone round ten times, they must be asleep, or at least be quiet about it.', 'On the night of the second there were eleven turns, and then a gap as long as a breath, and then it went on. The little one sat up and said, he has dropped something. We talked about it at breakfast. We hope it was not the good cup.', 'You will say that it is only a lamp. I have lived across from it for fifty years and I have never once thought that it was only a lamp.', 'With regards from the yellow house,', 'Ida Fenn'];
+
+  const SIZES = [{ px: 17, lh: 25 }, { px: 19, lh: 29 }, { px: 23, lh: 34 }];
+  const TOP = 56, BOTTOM = 726, WIDTH = 472;
+  const pen = document.createElement('canvas').getContext('2d'), face = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif', cache = new Map();
+  function wide(word, px, italic) {
+    const key = px + (italic ? 'i' : 'r') + word;
+    let w = cache.get(key);
+    if (w === undefined) { pen.font = `${italic ? 'italic ' : ''}${px}px ${face}`; cache.set(key, w = pen.measureText(word).width); }
+    return w;
+  }
+  /* Blocks: p, date, i (letter), hl (highlight), open (first paragraph with a drop cap), map, table, lens, bird.
+     Pictures float to the top of the next page, as they do in print. */
+  function setChapter(ch, size) {
+    const { px, lh } = SIZES[size], pages = [];
+    let pg, y, wait = [];
+    const page = () => {
+      pg = { ch, lines: [], art: [], from: null }; pages.push(pg); y = TOP;
+      while (wait.length) {
+        const a = wait[0];
+        if (a === 'map') { if (pg.art.length) break; pg.art.push(['map', TOP]); wait.shift(); pg.from ??= [ch.map, 0]; return page(); }
+        const h = { table: 372, lens: 250, bird: 230 }[a];
+        pg.art.push([a, y]); y += h + 18; wait.shift();
+      }
+    };
+    page();
+    ch.blocks.forEach(([kind, text], b) => {
+      if (kind === 'map') { ch.map = b; wait.push('map'); return; }
+      if (kind === 'table' || kind === 'lens' || kind === 'bird') { wait.push(kind); return; }
+      const it = kind === 'i', words = text.split(' ');
+      let w = 0, line = 0, capW = 0;
+      if (kind === 'open') {
+        pg.lines.push({ y: TOP + 40, text: `CHAPTER ${ch.n + 1}`, cls: 'is-num' }, { y: TOP + 66, text: ch.title, cls: 'is-title', lh: 44 });
+        y = TOP + 160; pen.font = `600 ${lh * 3 * 1.06}px ${face}`; capW = pen.measureText(text[0]).width + 8;
+        pg.cap = { y, ch: text[0], px: lh * 3 * 1.06, lh: lh * 3 }; words[0] = words[0].slice(1);
+      }
+      if (kind === 'date') { y += y > TOP ? lh * 0.6 : 0; if (y + lh * 2 > BOTTOM) page(); }
+      while (w < words.length) {
+        if (y + lh > BOTTOM) page();
+        const dent = capW && line < 3 ? capW : it ? 26 : kind === 'p' && !line ? 24 : 0, room = WIDTH - dent - (it ? 26 : 0), sp = wide(' ', px, it), k = kind === 'date' ? 1.3 : 1; // small capitals run wider
+        let n = w, used = 0;
+        while (n < words.length) { const add = (wide(words[n], px, it) + (n > w ? sp : 0)) * k; if (used + add > room && n > w) break; used += add; n++; }
+        pg.from ??= [b, w];
+        const last = n === words.length;
+        pg.lines.push({ y, dent, text: words.slice(w, n).join(' '), gap: last || kind === 'date' ? 0 : (room - used) / Math.max(1, n - w - 1), cls: it ? 'is-i' : kind === 'date' ? 'is-date' : kind === 'hl' ? 'is-hl' : '' });
+        y += lh; w = n; line++;
+      }
+      if (it) y += lh * 0.4;
+    });
+    while (wait.length) { const before = pages.length; page(); if (pages.length === before) break; if (!pg.lines.length && !pg.art.length) pages.pop(); }
+    if (!pages.at(-1).lines.length && !pages.at(-1).art.length) pages.pop();
+    return pages;
+  }
+  // Fill every chapter to its length at the middle size.
+  let seed = 11; const rnd = (n) => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0, seed >>> 16) % n;
+  let bag = [];
+  const sentence = () => { if (bag.length < 12) bag = bag.concat(STOCK.map((s) => [rnd(9999), s]).sort((a, b) => a[0] - b[0]).map((s) => s[1])); return bag.shift().replace(/\{(\w)\}/g, (_, k) => PICK[k][rnd(PICK[k].length)]); };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  let first = 1;
+  const book = CHAPTERS.map(([title, count, opening], n) => {
+    const ch = { n, title, blocks: [['open', opening]] };
+    const at = first; first += count;
+    const special = { 9: [['map']], 21: [['table']], 18: [['lens']], 35: [['bird']], 26: HERE, 30: LETTER.map((t) => ['i', t]) };
+    let day = STARTS[n], paras = 0, done = new Set();
+    const pagesNow = () => setChapter(ch, 1).length;
+    const fits = (blocks) => { ch.blocks.push(...blocks); const ok = pagesNow() <= count; if (!ok) ch.blocks.length -= blocks.length; return ok; };
+    for (let guard = 0; guard < 90; guard++) {
+      const now = at + pagesNow() - 1;
+      for (const [pg, blocks] of Object.entries(special)) { // pictures are called one page early, words go in on their page
+        const early = blocks.length === 1 ? 1 : 0;
+        if (!done.has(pg) && +pg >= at && +pg < at + count && now >= +pg - early) { done.add(pg); ch.blocks.push(...blocks); if (blocks === HERE) day = 58; }
+      }
+      const block = paras++ % 3 === 1 ? ['date', `${dated(day += 1)}. Wind ${PICK.w[rnd(6)]}, ${PICK.s[rnd(6)]} sea.`] : ['p', Array.from({ length: 2 + rnd(4) }, sentence).map(cap).join(' ')];
+      if (!fits([block]) && block[0] === 'p') break;
+    }
+    return ch;
+  });
+
+  const SETS = [];
+  function pagesAt(size) { return SETS[size] ??= book.flatMap((ch) => { const p = setChapter(ch, size); p.forEach((x, i) => { x.k = i; x.len = p.length; }); return p; }); }
+  let size = 1, pages = pagesAt(1);
+  // A place is a spot in the text, not a page number.
+  const spot = (i) => { const p = pages[i]; return [p.ch.n, p.from[0], p.from[1], p.art[0]?.[0] === 'map']; };
+  function find([c, b, w, map]) {
+    if (map) return pages.findIndex((p) => p.art[0]?.[0] === 'map');
+    let hit = 0;
+    pages.forEach((p, i) => { if (p.art[0]?.[0] === 'map') return; const n = p.ch.n; if (n < c || (n === c && (p.from[0] < b || (p.from[0] === b && p.from[1] <= w)))) hit = i; });
+    return hit;
+  }
+
+  const ART = {
+    map: (y) => `<svg class="epf-fig" style="left:64px;top:${y}px" width="472" height="660" viewBox="0 0 472 660"><rect x="2" y="2" width="468" height="656"/><rect x="9" y="9" width="454" height="642" stroke-width="1"/>
+      <path class="g" d="M150 330c-16-40 18-74 58-84 44-12 92 6 104 46 10 36-2 74-42 92-46 20-104-6-120-54z"/><path d="M172 326c-8-28 14-50 44-58 32-8 66 6 74 32 6 26-4 52-32 64-34 14-76-4-86-38z" stroke-width="1"/><path d="M196 318c-2-16 12-28 28-32 20-4 40 4 44 20 2 16-6 30-22 36-22 8-46-4-50-24z" stroke-width="1"/>
+      <path class="k" d="M226 318l5-38h8l5 38z"/><path d="M224 278h22M235 270v-10M252 268l26-14M252 278l30 2M218 268l-26-14M218 278l-30 2"/>
+      <path class="g" d="M70 178c8-14 34-12 38 2s-10 24-24 20-20-10-14-22zM180 132c10-10 30-4 30 8s-16 18-28 12-10-12-2-20zM330 168c14-12 40-4 38 14s-26 24-38 12-8-18 0-26zM380 290c8-10 24-6 26 6s-12 20-24 14-8-12-2-20zM352 432c12-12 36-6 36 10s-22 24-36 14-8-16 0-24zM240 476c10-8 26-4 26 8s-16 16-26 10-6-12 0-18zM118 452c12-12 38-6 38 10s-24 26-38 14-8-16 0-24zM58 336c8-10 26-6 26 6s-14 18-24 12-8-10-2-18z"/>
+      <g stroke-width="1.200"><path d="M40 560q12-8 24 0t24 0 24 0 24 0M250 566q12-8 24 0t24 0 24 0M330 96q12-8 24 0t24 0 24 0M44 96q12-8 24 0t24 0"/><path d="M212 390l-8 40M230 394l-2 38" stroke-dasharray="3 6"/></g>
+      <path d="M404 520v84M374 562h60M404 512l-8 18h16z"/><path class="k" d="M404 512l-8 18h16z"/>
+      <text x="398" y="502">N</text><text x="74" y="222">1</text><text x="186" y="172">2</text><text x="352" y="214">3 ?</text><text x="412" y="310">4</text><text x="366" y="478">5</text><text x="246" y="512">6</text><text x="130" y="498">7</text><text x="62" y="376">8</text><text x="254" y="344" style="font-weight:700">9</text><text x="196" y="450">landing</text>
+      <text x="236" y="56" text-anchor="middle" style="font-size:27px">Skerry Nine and her stones</text><text x="38" y="626">Paced, not measured. T. Aldous</text></svg>`,
+    table: (y) => `<table style="top:${y}px"><caption>Tides at the landing, last week of October</caption><tr><th>Day</th><th>High</th><th>m</th><th>Low</th><th>m</th></tr>${[['Mon 22', '05:12', '3.1', '11:20', '0.9'], ['Tue 23', '05:58', '3.3', '12:05', '0.7'], ['Wed 24', '06:41', '3.6', '12:49', '0.5'], ['Thu 25', '07:22', '3.8', '13:31', '0.3'], ['Fri 26', '08:04', '4.0', '14:13', '0.1'], ['Sat 27', '08:47', '4.1', '14:56', '−0.4'], ['Sun 28', '09:31', '3.9', '15:40', '0.1'], ['Mon 29', '10:18', '3.6', '16:27', '0.4']].map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`,
+    lens: (y) => `<svg class="epf-fig" style="left:150px;top:${y}px" width="300" height="250" viewBox="0 0 300 250"><path class="g" d="M110 30h80q34 80 0 160h-80q-34-80 0-160z"/><path d="M104 46h92M97 66h106M94 88h112M94 132h112M97 154h106M104 174h92M150 30v58M150 132v58"/><circle class="k" cx="150" cy="110" r="13"/><path d="M96 200h108v14H96zM122 214v14h56v-14M172 110h90M172 104l84-24M172 116l84 24M128 110H38M128 104L44 80M128 116l-84 24" stroke-width="1.500"/><text x="150" y="247" text-anchor="middle">The lens, from the gallery side</text></svg>`,
+    bird: (y) => `<svg class="epf-fig" style="left:140px;top:${y}px" width="320" height="230" viewBox="0 0 320 230"><path class="k" d="M20 74q60-34 112 14 14-14 32-10 20-2 26 12 56-46 110-10-58-2-96 40-22 26-56 24-24 0-38-24Q76 78 20 74z"/><path class="g" d="M120 128q18 22 46 16l-34 22z"/><path d="M190 88l14 6-14 2M96 196q14-8 28 0t28 0 28 0 28 0"/><text x="160" y="224" text-anchor="middle">Petrel. Did not leave a name</text></svg>`
+  };
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function sheet(i, scale = 1, cls = '') {
+    const p = pages[i], { px, lh } = SIZES[size];
+    return `<div class="epf-pg ${cls}" style="font-size:${px}px;line-height:${lh}px;transform:scale(${scale})">` + p.art.map(([a, y]) => ART[a](y)).join('')
+      + (p.cap ? `<span class="epf-cap" style="top:${p.cap.y}px;font-size:${p.cap.px}px;line-height:${p.cap.lh}px">${p.cap.ch}</span>` : '')
+      + p.lines.map((l) => `<span class="epf-ln ${l.cls || ''}" style="top:${l.y}px;${l.dent ? `left:${64 + l.dent}px;` : ''}${l.gap ? `word-spacing:${l.gap.toFixed(2)}px;` : ''}${l.lh ? `line-height:${l.lh}px` : ''}">${esc(l.text)}</span>`).join('') + '</div>';
+  }
+  const gist = (i) => {
+    const p = pages[i], a = p.art[0]?.[0];
+    return a === 'map' ? 'map of Skerry Nine' : a === 'table' ? 'tide table' : a === 'lens' ? 'drawing of the lens' : a === 'bird' ? 'drawing of a petrel' : p.cap ? `start of ${p.ch.title}` : p.lines.some((l) => l.cls === 'is-i') ? 'a letter' : p.lines.some((l) => l.cls === 'is-hl') ? 'highlighted passage' : '';
+  };
+
+  /* ================= State ================= */
+  let view = 'read';       // read, flip, grid
+  let at = 26;             // page on show, from 0
+  let home = 26;           // page held by the thumb
+  let old = null;          // place left behind by a jump: { spot, left }
+  const N = () => pages.length, last = () => N() - 1;
+
+  /* ---- the panel ----
+     Every change is a quick washed-out pass and then the settled one. Each leaves a trace of the page before.
+     After six, or when a place is chosen, the whole panel flashes and is clean again. */
+  const PASS = 120, FULL = 6;
+  let dirt = 0, timer = 0, flashTimer = 0;
+  function clean() { dirt = 0; $('g1').innerHTML = $('g2').innerHTML = ''; }
+  function flash() {
+    clean();
+    if (hf.reducedMotion) return;
+    clearTimeout(flashTimer); root.classList.add('is-flash');
+    flashTimer = setTimeout(() => root.classList.remove('is-flash'), 90);
+  }
+  function show(box, ghost, i, scale, how) { // how: '' two passes, 'now' settled at once, 'rough' shape only
+    clearTimeout(timer);
+    if (box.dataset.is === `${i}/${size}` && how !== 'rough' && !box.firstElementChild?.matches('.is-fast, .is-rough')) return;
+    const gone = box.firstElementChild;
+    if (gone && how !== 'now' && !gone.matches('.is-rough')) { gone.classList.remove('is-fast'); ghost.append(gone); while (ghost.children.length > 3) ghost.firstElementChild.remove(); }
+    box.dataset.is = `${i}/${size}`;
+    if (how === 'now') { box.innerHTML = sheet(i, scale); return; }
+    box.innerHTML = sheet(i, scale, how === 'rough' ? 'is-rough' : 'is-fast');
+    if (how === 'rough') return;
+    timer = setTimeout(() => { box.firstElementChild.classList.remove('is-fast'); if (++dirt >= FULL) flash(); }, PASS);
+  }
+
+  const put = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
+  function paint(how = '') {
+    const p = pages[at], reading = view === 'read', cell = 1 / 600;
+    $('read').hidden = !reading; $('flip').hidden = reading;
+    if (reading) {
+      show($('sheet'), $('g1'), at, 1, how);
+      const left = p.len - p.k - 1;
+      $('fl').textContent = `Page ${at + 1} of ${N()}`;
+      $('fr').textContent = left ? `${Math.max(1, Math.round(left * 1.1))} min left in chapter` : 'Last page of chapter';
+      const t = $('tab'); t.hidden = !old;
+      if (old) { const o = find(old.spot); t.className = `epf-tab ${o <= at ? 'is-left' : 'is-right'}`; t.setAttribute('aria-label', `Back to page ${o + 1}`); put(t, `<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="${o <= at ? 'M9 1L2 8l7 7M2 8h19' : 'M13 1l7 7-7 7M20 8H1'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>${o + 1}`); }
+      return;
+    }
+    const grid = view === 'grid', here = at === home;
+    $('one').hidden = grid; $('grid').hidden = !grid; $('g').setAttribute('aria-pressed', grid);
+    if (grid) drawGrid(); else {
+      show($('prev'), $('g2'), at, 400 / 600, how);
+      $('ear').hidden = !here;
+      $('go').textContent = here ? 'Keep reading' : 'Read from here';
+      $('one').setAttribute('aria-label', `${here ? 'Keep reading' : 'Read from'} page ${at + 1}${gist(at) ? ', ' + gist(at) : ''}`);
+    }
+    const block = Math.floor(at / 9);
+    $('l').setAttribute('aria-disabled', grid ? !block : !at); $('r').setAttribute('aria-disabled', grid ? block === Math.floor(last() / 9) : at === last());
+    $('l').setAttribute('aria-label', grid ? 'Nine pages back' : 'Previous page'); $('r').setAttribute('aria-label', grid ? 'Nine pages on' : 'Next page');
+    // The pin. On the left once you are past it, on the right when you have gone back, like a thumb in a real book.
+    const pin = $('pin'), away = grid ? !(Math.floor(home / 9) === block) || !here : !here;
+    pin.hidden = !away;
+    pin.className = `epf-pin ${home < at ? 'is-left' : 'is-right'}`;
+    pin.setAttribute('aria-label', `Back to page ${home + 1}, your place`);
+    const mini = pin.querySelector('.epf-mini');
+    if (mini.dataset.is !== `${home}/${size}`) { mini.dataset.is = `${home}/${size}`; mini.innerHTML = sheet(home, 80 * cell); }
+    put(pin.lastElementChild, `Back<br>to ${home + 1}`);
+    put($('ct'), `Chapter ${p.ch.n + 1}<b>${p.ch.title}</b>`);
+    $('cl').setAttribute('aria-disabled', !at); $('cr').setAttribute('aria-disabled', p.ch.n === book.length - 1);
+    $('pn').textContent = `Page ${at + 1} of ${N()}`;
+    const d = Math.abs(at - home);
+    $('away').textContent = here ? 'You are at your place' : `${d} page${d > 1 ? 's' : ''} ${at > home ? 'past' : 'before'} your place`;
+    const x = (i) => i / last() * 100 + '%';
+    $('here').style.left = x(at); $('home').style.left = x(home);
+    $('span').style.left = x(Math.min(at, home)); $('span').style.width = d / last() * 100 + '%';
+    const bar = $('bar');
+    bar.setAttribute('aria-valuemin', 1); bar.setAttribute('aria-valuemax', N()); bar.setAttribute('aria-valuenow', at + 1); bar.setAttribute('aria-valuetext', spoken());
+  }
+  const notches = () => { $('rail').querySelectorAll('i').forEach((i) => i.remove()); pages.forEach((p, i) => { if (!p.k && i) { const n = document.createElement('i'); n.style.left = i / last() * 100 + '%'; $('rail').prepend(n); } }); };
+  function drawGrid() {
+    const from = Math.floor(at / 9) * 9, g = $('grid'), key = `${from}/${size}`;
+    if (g.dataset.is !== key) {
+      g.dataset.is = key;
+      g.innerHTML = Array.from({ length: Math.min(9, N() - from) }, (_, i) => `<button type="button" class="epf-cell" tabindex="-1" data-i="${from + i}"><div class="epf-mini">${sheet(from + i, 112 / 600, 'is-fast')}</div><span></span></button>`).join('');
+      clearTimeout(timer);
+      timer = setTimeout(() => { g.querySelectorAll('.is-fast').forEach((el) => el.classList.remove('is-fast')); if (++dirt >= FULL) flash(); }, PASS);
+    }
+    [...g.children].forEach((c) => {
+      const i = +c.dataset.i;
+      c.classList.toggle('is-here', i === at); c.classList.toggle('is-home', i === home); c.tabIndex = i === at ? 0 : -1;
+      put(c.lastElementChild, i === home ? `● ${i + 1}` : String(i + 1));
+      c.setAttribute('aria-label', `Page ${i + 1}${gist(i) ? ', ' + gist(i) : ''}${i === home ? ', your place' : ''}`);
+    });
+  }
+  const spoken = () => `Page ${at + 1} of ${N()}, chapter ${pages[at].ch.n + 1}${gist(at) ? ', ' + gist(at) : ''}. ${at === home ? 'This is your place' : `Your place is kept at page ${home + 1}`}`;
+  let sayTimer;
+  const say = (text) => { if (hf.preview) return; clearTimeout(sayTimer); sayTimer = setTimeout(() => hf.announce(typeof text === 'function' ? text() : text), 260); };
+
+  /* ================= What a reader does ================= */
+  function go(i, how) {
+    const next = clamp(i, 0, last());
+    if (next === at) return false;
+    const block = Math.floor(at / 9); at = next;
+    if (view === 'read') { home = at; if (old && --old.left <= 0) old = null; }
+    paint(how);
+    if (view === 'grid' && document.activeElement?.classList.contains('epf-cell') || (view === 'grid' && Math.floor(at / 9) !== block && document.activeElement === document.body)) focus($('grid').querySelector('.is-here'));
+    say(view === 'read' ? `Page ${at + 1}${gist(at) ? ', ' + gist(at) : ''}` : spoken);
+    return true;
+  }
+  const focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
+  function enter() { if (view !== 'read') return; home = at; view = 'flip'; changed = performance.now(); clean(); $('prev').dataset.is = ''; paint('now'); focus($('one')); say(() => 'Page flip. ' + spoken()); }
+  function leave(i, jumped) { // back to reading at page i
+    const from = home;
+    if (jumped && i !== from) { const here = at; at = from; old = { spot: spot(from), left: 9 }; at = here; }
+    at = home = i; view = 'read'; changed = performance.now(); $('sheet').dataset.is = ''; paint('now'); flash();
+    if (!hf.preview) document.activeElement?.blur();
+    say(jumped && old ? `Reading from page ${at + 1}. Page ${from + 1} is kept` : `Back at page ${at + 1}`);
+  }
+  const back = () => leave(home, false), commit = () => leave(at, at !== home);
+  function swap() { const o = find(old.spot); old = { spot: spot(at), left: 9 }; at = home = o; $('sheet').dataset.is = ''; paint('now'); flash(); say(`Back at page ${at + 1}`); }
+  function chapter(dir) {
+    const p = pages[at];
+    if (dir < 0) return go(p.k ? at - p.k : at - 1 - pages[Math.max(0, at - 1)].k);
+    return p.ch.n < book.length - 1 && go(at + p.len - p.k);
+  }
+  const turn = (dir) => view === 'grid' ? go((Math.floor(at / 9) + dir) * 9) : go(at + dir);
+  function toGrid(on = view !== 'grid') { view = on ? 'grid' : 'flip'; clean(); $('grid').dataset.is = $('prev').dataset.is = ''; paint('now'); focus(on ? $('grid').querySelector('.is-here') : $('one')); say(() => (on ? 'Page grid. ' : '') + spoken()); }
+  let kept = {}; // the exact spots, so that going through the sizes and back does not creep towards the start
+  function resize() {
+    const a = kept.at === at ? kept.a : spot(at), h = kept.home === home ? kept.h : spot(home);
+    size = (size + 1) % SIZES.length; pages = pagesAt(size);
+    home = find(h); at = find(a); kept = { at, home, a, h };
+    notches(); label(); paint('now'); flash();
+    say(() => `${['Small', 'Medium', 'Large'][size]} text. ` + spoken());
+  }
+  const label = () => { $('aa').setAttribute('aria-label', `Text size: ${['small', 'medium', 'large'][size]}`); $('aa').style.fontSize = [16, 20, 25][size] + 'px'; };
+
+  /* ---- fingers ---- */
+  const invert = (el) => { el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 110); }; // the panel answers a touch by inverting it
+  const tap = (id, fn) => $(id).addEventListener('click', () => { if (swiped || tooSoon()) return; invert($(id)); fn(); });
+  let swiped = false, touch = null, changed = -1e9; // when the screen last turned into another one
+  const tooSoon = () => performance.now() - changed < 400; // a double tap must not land on what just appeared
+  root.addEventListener('pointerdown', (e) => {
+    swiped = false;
+    if (e.button || touch || e.target.closest('.epf-bar')) return;
+    touch = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.target };
+  });
+  const box = () => root.getBoundingClientRect();
+  addEventListener('pointerup', (e) => {
+    if (e.pointerId !== touch?.id) return;
+    const { x, y, on } = touch, dx = e.clientX - x, dy = e.clientY - y; touch = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 30) {
+      swiped = true; setTimeout(() => { swiped = false; }, 60);
+      if (Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+      else if (view === 'read' && dy < 0) enter();
+      else if (view !== 'read' && dy > 0 && !on.closest('.epf-pane')) back();
+      return;
+    }
+    if (view !== 'read' || on.closest('button') || tooSoon()) return;
+    const px = x - box().left, py = y - box().top;
+    if (py < 56 || py > 730) enter(); else turn(px < 200 ? -1 : 1);
+  });
+  addEventListener('pointercancel', () => { touch = null; });
+
+  // Hold an arrowhead and the pages riffle past, thin and fast. Let go and the last one settles.
+  let riffle = 0, held = false;
+  for (const [id, dir] of [['l', -1], ['r', 1]]) {
+    const b = $(id), stop = () => clearInterval(riffle);
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; held = false; stop(); riffle = setTimeout(() => { held = true; riffle = setInterval(() => { if (!turn(dir)) stop(); }, 150); }, 420); });
+    for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, stop);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('click', () => { if (held || swiped) { held = false; return; } turn(dir); if (b.getAttribute('aria-disabled') === 'true' && document.activeElement === b) focus(view === 'grid' ? $('grid').querySelector('.is-here') : $('one')); });
+  }
+  tap('pull', enter); tap('x', back); tap('pin', back); tap('one', commit); tap('tab', swap); tap('aa', resize); tap('g', () => toGrid());
+  tap('cl', () => chapter(-1)); tap('cr', () => chapter(1));
+  $('grid').addEventListener('click', (e) => { const c = e.target.closest('.epf-cell'); if (!c || swiped || tooSoon()) return; at = +c.dataset.i; toGrid(false); changed = performance.now(); });
+
+  // The bar: seven rough pages a second while the finger moves, the real page when it rests.
+  let slide = null, beat = 0, rest = 0, want = 0;
+  const bar = $('bar');
+  function skim(x) {
+    const r = $('rail').getBoundingClientRect();
+    want = Math.round(clamp((x - r.left) / r.width, 0, 1) * last());
+    const now = performance.now(), step = () => { beat = performance.now(); if (want !== at) { at = want; paint('rough'); } };
+    clearTimeout(rest); clearTimeout(slide?.late);
+    if (now - beat > 140) step(); else if (slide) slide.late = setTimeout(step, 140 - (now - beat));
+    rest = setTimeout(() => { step(); $('prev').dataset.is = ''; paint(); say(spoken); }, 210);
+  }
+  bar.addEventListener('pointerdown', (e) => { if (e.button || slide) return; bar.setPointerCapture(e.pointerId); slide = { id: e.pointerId, from: at }; beat = 0; skim(e.clientX); });
+  bar.addEventListener('pointermove', (e) => { if (e.pointerId === slide?.id) skim(e.clientX); });
+  bar.addEventListener('pointerup', (e) => { if (e.pointerId === slide?.id) slide = null; });
+  bar.addEventListener('pointercancel', (e) => { if (e.pointerId !== slide?.id) return; clearTimeout(rest); clearTimeout(slide.late); at = slide.from; slide = null; $('prev').dataset.is = ''; paint('now'); });
+
+  /* ---- keys, and the page keys on the side of the reader ---- */
+  let stroke = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = document.activeElement, idle = !el || el === document.body, k = e.key;
+    const side = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[k];
+    if (side) { // auto-repeat is faster than the panel
+      e.preventDefault();
+      const now = performance.now(); if (e.repeat && now - stroke < 140) return; stroke = now;
+      if (e.shiftKey) { if (view !== 'read') chapter(side); } else if (view === 'grid' && k.startsWith('Page')) turn(side); else go(at + side);
+    } else if (k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault();
+      const d = k === 'ArrowUp' ? -1 : 1;
+      if (view === 'read') { if (d < 0) enter(); } else if (view === 'grid') { if (at + d * 3 >= 0 && at + d * 3 <= last()) go(at + d * 3); } else if (d < 0) toGrid(true); else back();
+    } else if (k === 'Escape') { if (view !== 'read') back(); else if (old) swap(); }
+    else if (k === 'Enter' && idle && !e.repeat) { if (view === 'flip') commit(); else if (view === 'grid') toGrid(false); else enter(); }
+    else if (k === ' ' && idle) { e.preventDefault(); if (view === 'read') turn(e.shiftKey ? -1 : 1); }
+    else if (k === 'Home' && view !== 'read') { e.preventDefault(); go(0); } else if (k === 'End' && view !== 'read') { e.preventDefault(); go(last()); }
+    else if (/^p$/i.test(k)) view === 'read' ? enter() : back();
+    else if (/^g$/i.test(k)) { if (view === 'read') enter(); toGrid(); }
+    else if (/^a$/i.test(k) && view !== 'read') resize();
+  });
+
+  /* ---- start ---- */
+  notches(); label();
+  if (!hf.preview) paint('now'); else {
+    view = 'flip'; at = 8; home = 26; paint('now');
+    /* Gallery card: at the map with a thumb at 27, back in one tap, off again. */
+    const steps = [[2600, () => { invert($('pin')); back(); }], [2600, enter], [1300, () => go(25)], [700, () => go(24)], [700, () => go(23)], [900, () => { invert($('cl')); chapter(-1); }], [900, () => chapter(-1)], [800, () => go(9)], [700, () => go(8)], [2600, () => toGrid(true)], [2200, () => { at = 20; paint(); }], [2200, () => toGrid(false)], [1800, () => { at = 8; paint(); }]];
+    let i = 0, t;
+    const next = () => { const [ms, fn] = steps[i]; t = setTimeout(() => { fn(); i = (i + 1) % steps.length; next(); }, ms); };
+    hf.on('pause', () => clearTimeout(t)); hf.on('resume', next);
+    if (!hf.paused && !hf.reducedMotion) next();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

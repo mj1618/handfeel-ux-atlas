@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover Overspending Sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cos { position: relative; height: 100%; min-height: 640px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .cos button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; text-align: inherit; }
+  .cos [hidden] { display: none !important; }
+  .cos h1, .cos h2, .cos p, .cos ul { margin: 0; padding: 0; list-style: none; }
+  .cos-status { position: absolute; z-index: 1; inset: 0 0 auto; height: 46px; padding: 6px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; }
+
+  /* ---- the plan ---- */
+  .cos-plan { position: absolute; inset: 0; padding: 50px 16px 16px; display: flex; flex-direction: column; overflow: hidden auto; transform-origin: 50% 0; transition: transform var(--dur-3) var(--ease-out); }
+  .cos.is-open .cos-plan { transform: scale(.95) translateY(8px); }
+  .cos-top { display: flex; align-items: center; justify-content: space-between; padding: 0 0 8px 4px; }
+  .cos-top h1 { font: 700 30px/36px var(--font-display); }
+  .cos-top p { font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .cos .cos-round { flex: none; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: var(--surface-2); }
+
+  .cos-wrap { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-3) var(--ease-out), opacity var(--dur-2); }
+  .cos-wrap.is-gone { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows var(--dur-3) var(--ease-out), opacity var(--dur-2), visibility 0s var(--dur-3); }
+  .cos-wrap > div { min-height: 0; overflow: hidden; }
+  .cos .cos-banner { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: calc(var(--radius) * 1.3); background: var(--text); color: var(--bg); transition: transform var(--dur-1); }
+  .cos .cos-banner:active { transform: scale(.98); }
+  .cos-banner span { flex: 1; font-size: 14px; line-height: 19px; }
+  .cos-banner b { display: block; font-size: 17px; line-height: 22px; }
+
+  .cos-plan h2 { padding: 13px 4px 5px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-muted); }
+  .cos-group { border-radius: calc(var(--radius) * 1.3); background: var(--surface); }
+  .cos-row, .cos .cos-row { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 12px; padding: 4px 12px 4px 12px; border-radius: calc(var(--radius) * 1.3); }
+  .cos-group li + li { border-top: 1px solid var(--border); }
+  .cos-row > span { flex: 1; min-width: 0; font-size: 16px; line-height: 20px; }
+  .cos-row small { display: block; font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .cos button.cos-row:active { background: var(--surface-2); }
+  .cos-pill { position: relative; padding: 4px 11px; border-radius: 15px; background: var(--surface-2); font-size: 15px; line-height: 22px; font-weight: 650; color: var(--good); }
+  .cos-pill.is-zero { color: var(--text-muted); }
+  .cos-pill.is-bad { color: var(--bad); background: var(--surface); box-shadow: inset 0 0 0 2px var(--bad); }
+  .cos-pill.is-hit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--good); animation: cos-ring 520ms var(--ease-out) forwards; }
+  @keyframes cos-ring { to { inset: -10px; opacity: 0; } }
+
+  .cos-snack { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 16px; min-height: 56px; padding: 4px 6px 4px 18px; display: flex; align-items: center; gap: 10px; border-radius: calc(var(--radius) * 1.3); background: var(--text); color: var(--bg); font-size: 15px; line-height: 20px; box-shadow: var(--shadow); transition: transform var(--dur-3) var(--ease-out), visibility 0s; }
+  .cos-snack.is-off { transform: translateY(90px); visibility: hidden; transition: transform var(--dur-2), visibility 0s var(--dur-2); }
+  .cos-snack span { flex: 1; }
+  .cos-snack button { min-height: 44px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .cos-snack button:focus-visible, .cos-banner:focus-visible { outline-color: var(--accent); }
+
+  /* ---- the sheet ---- */
+  .cos-scrim { position: absolute; z-index: 3; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity var(--dur-3); }
+  .cos.is-open .cos-scrim { opacity: .5; pointer-events: auto; }
+  .cos-sheet { position: absolute; z-index: 4; inset: auto 0 0; max-height: calc(100% - 54px); display: flex; flex-direction: column; border-radius: 26px 26px 0 0; background: var(--surface); transform: translateY(102%); visibility: hidden; transition: transform 340ms var(--ease-out), visibility 0s 340ms; outline: 0; }
+  .cos-sheet::after { content: ""; position: absolute; inset: 100% 0 auto; height: 60px; background: inherit; }
+  .cos-sheet.is-tall { height: 690px; }
+  .cos.is-open .cos-sheet { transform: none; visibility: visible; transition: transform 340ms var(--ease-out), visibility 0s; }
+  .cos-sheet.is-held { transition: none !important; }
+  .cos-grip { position: relative; flex: none; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 14px 10px 0; touch-action: none; cursor: grab; }
+  .cos-grip::before { content: ""; position: absolute; left: 50%; top: 7px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--border); }
+  .cos-grip h2 { grid-column: 2; font-size: 17px; line-height: 24px; font-weight: 650; text-align: center; outline: 0; }
+  .cos-grip button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; }
+  .cos-grip button:active, .cos .cos-x:active { background: var(--surface-2); }
+
+  .cos-hole { flex: none; display: grid; grid-template-columns: 116px 1fr; gap: 20px; align-items: center; padding: 6px 24px 12px; }
+  .cos-pocket { display: block; width: 116px; height: 118px; overflow: visible; }
+  .cos-hem { fill: none; stroke: var(--text-muted); stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; }
+  .cos-sewn { fill: none; stroke: var(--surface); stroke-width: 3.5; stroke-dasharray: 5 5; stroke-linecap: round; }
+  .cos-hem { transition: opacity 160ms; }
+  .is-covered .cos-hem { opacity: .25; }
+  .cos-thread { fill: none; stroke: #fff; stroke-width: 12; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 160ms linear; }
+  .is-covered .cos-thread { stroke-dashoffset: 0; transition: stroke-dashoffset 420ms cubic-bezier(.4, 0, .2, 1); }
+  .cos-pocket g.cos-body { transform-origin: 60px 60px; }
+  .is-covered .cos-body { animation: cos-pop 260ms var(--ease-spring); }
+  @keyframes cos-pop { from { transform: scale(.94, 1.04); } }
+  .cos-big { font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -.02em; color: var(--bad); white-space: nowrap; transform-origin: 0 60%; }
+  .is-covered .cos-big { color: var(--good); animation: cos-land 260ms var(--ease-spring); }
+  @keyframes cos-land { from { transform: scale(1.1); } }
+  .cos-need { display: flex; align-items: center; gap: 6px; min-height: 24px; font-size: 16px; line-height: 22px; }
+  .is-covered .cos-need { color: var(--good); font-weight: 700; }
+  .cos-need svg { flex: none; }
+  .cos-need path { stroke-dasharray: 20; animation: cos-tick 260ms 120ms var(--ease-out) backwards; }
+  @keyframes cos-tick { from { stroke-dashoffset: 20; } }
+  .cos-hole small { font-size: 14px; line-height: 18px; color: var(--text-muted); }
+
+  /* One source leaves room, so the pocket gets it and the slider comes down to the thumb. */
+  .is-roomy .cos-hole { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding-top: 2px; text-align: center; }
+  .is-roomy .cos-pocket { width: 196px; height: 200px; }
+  .is-roomy .cos-big { font-size: 48px; line-height: 54px; transform-origin: 50% 60%; }
+  .is-roomy .cos-need { justify-content: center; }
+  @media (max-height: 780px) { .is-roomy .cos-pocket { width: 116px; height: 118px; } }
+
+  .cos-pane { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 0 16px 8px; border-top: 1px solid var(--border); }
+  .cos-ask { padding: 12px 8px 4px !important; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .cos-pick { padding: 4px 8px !important; }
+  .cos-pick[aria-disabled="true"] { cursor: default !important; color: var(--text-muted) !important; }
+  .cos-pick[aria-disabled="true"] svg { opacity: .4; }
+  .cos-pick em { font-style: normal; font-size: 16px; font-weight: 600; }
+
+  .cos-src { position: relative; padding: 8px 0 4px 8px; }
+  .cos-src + .cos-src { border-top: 1px solid var(--border); }
+  .cos-line { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 4px; font-size: 16px; line-height: 20px; }
+  .cos-line small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .cos .cos-amt { min-width: 92px; height: 44px; padding: 0 12px; border-radius: 12px; background: var(--surface-2); font-size: 19px; font-weight: 700; text-align: center; }
+  .cos .cos-amt:active { filter: brightness(.94); }
+  .cos .cos-x { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: var(--text-muted); }
+  .cos-slide { position: relative; height: 46px; margin: 0 24px 0 14px; touch-action: none; cursor: grab; outline: 0; }
+  .cos-slide:active { cursor: grabbing; }
+  .cos-slide::before { content: ""; position: absolute; left: -14px; right: -14px; top: 19px; height: 8px; border-radius: 4px; background: repeating-linear-gradient(115deg, var(--border) 0 3px, transparent 3px 7px); }
+  .cos-can, .cos-has { position: absolute; left: -14px; top: 19px; height: 8px; border-radius: 4px; }
+  .cos-can { background: color-mix(in srgb, var(--hue) 30%, var(--surface)); }
+  .cos-has { background: var(--hue); }
+  .cos-stop { position: absolute; top: 11px; width: 3px; height: 24px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+  .cos-knob { position: absolute; left: -14px; top: 9px; width: 28px; height: 28px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 6px var(--hue), 0 0 0 2px var(--surface), 0 2px 6px rgb(0 0 0 / .35); }
+  .cos-knob::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: box-shadow var(--dur-1); }
+  .cos-slide:active .cos-knob::after { box-shadow: 0 0 0 10px color-mix(in srgb, var(--hue) 22%, transparent); }
+  .cos-slide:focus-visible .cos-knob { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cos-knob.is-caught { animation: cos-catch 220ms var(--ease-spring); }
+  @keyframes cos-catch { from { transform: scale(1.35, .8); } }
+  .cos-hint { height: 18px; margin-top: -4px !important; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .cos .cos-add { width: 100%; min-height: 50px; margin-top: 8px; border-radius: var(--radius); border: 2px dashed var(--border); font-size: 16px; font-weight: 600; text-align: center; }
+  .cos .cos-add.is-calling { animation: cos-call 620ms var(--ease-out); }
+  @keyframes cos-call { 30% { border-color: var(--accent); transform: scale(1.02); } }
+
+  .cos-foot { flex: none; padding: 10px 16px 24px; }
+  .cos .cos-go { width: 100%; min-height: 54px; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; text-align: center; transition: transform var(--dur-1); }
+  .cos .cos-go:active { transform: scale(.98); }
+  .cos .cos-go[aria-disabled="true"] { background: var(--surface-2); color: var(--text-muted); }
+
+  .cos-pad { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 8px 16px 0; border-top: 1px solid var(--border); }
+  .cos-entry { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 58px; padding: 0 8px; }
+  .cos-entry p { font-size: 15px; line-height: 20px; }
+  .cos-entry output { font-size: 32px; line-height: 40px; font-weight: 700; border-right: 3px solid var(--accent); padding-right: 5px; }
+  .cos-entry.is-no output { animation: cos-no 260ms; }
+  @keyframes cos-no { 25% { transform: translateX(-7px); } 60% { transform: translateX(5px); } }
+  .cos .cos-most { min-height: 44px; padding: 0 8px; font-size: 15px; color: var(--accent); font-weight: 600; }
+  .cos .cos-most.is-no { color: var(--warn); }
+  .cos-keys { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; min-height: 212px; }
+  .cos-keys button { min-height: 48px; border-radius: 12px; background: var(--surface-2); font-size: 24px; font-weight: 500; display: grid; place-items: center; }
+  .cos-keys button:active { background: var(--border); }
+
+  .cos-moves { padding: 4px 24px 28px !important; overflow: hidden auto; }
+  .cos-moves li { display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 8px 0; }
+  .cos-moves li + li { border-top: 1px solid var(--border); }
+  .cos-moves span { flex: 1; font-size: 16px; line-height: 20px; }
+  .cos-moves small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .cos .cos-undo { min-width: 64px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--surface-2); font-size: 15px; font-weight: 600; text-align: center; }
+
+  .cos-ghost { position: absolute; z-index: 9; left: 0; top: 0; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: color-mix(in srgb, var(--text) 26%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--surface) 70%, transparent); pointer-events: none; opacity: 0; transition: opacity 240ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cos *, .cos *::before, .cos *::after { animation: none !important; transition: none !important; }
+    .cos.is-open .cos-plan, .cos button:active { transform: none !important; }
+  }
+</style>
+
+<main class="cos" id="cos">
+  <div class="cos-plan" id="cos-plan">
+    <div class="cos-status" aria-hidden="true"><span>9:41</span><svg width="52" height="16" viewBox="0 0 52 16" fill="currentColor"><path d="M0 11h3v4H0zM5 8h3v7H5zM10 5h3v10h-3zM15 1h3v14h-3z"/><rect x="26.8" y="2.8" width="20.4" height="11.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="29" y="5" width="13" height="7" rx="1.6"/><path d="M49 6.5h2v4h-2z"/></svg></div>
+    <header class="cos-top">
+      <div><h1>Pockets</h1><p>November, 6 days to go</p></div>
+      <button type="button" class="cos-round" id="cos-history" aria-label="Recent moves"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11a7.5 7.5 0 1 0 2.4-5.5L3.5 7.7M3.5 3.5v4.2h4.2M11 7v4.2l2.8 1.8"/></svg></button>
+    </header>
+    <div class="cos-wrap" id="cos-wrap"><div><button type="button" class="cos-banner" id="cos-banner"></button></div></div>
+    <div id="cos-list"></div>
+  </div>
+
+  <div class="cos-snack is-off" id="cos-snack"><span></span><button type="button">Undo</button></div>
+  <div class="cos-scrim" id="cos-scrim"></div>
+  <section class="cos-sheet" id="cos-sheet" role="dialog" aria-modal="true" aria-labelledby="cos-title" tabindex="-1">
+    <div class="cos-grip" id="cos-grip">
+      <button type="button" id="cos-back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13.5 4.5 7 11l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="cos-title"></h2>
+      <button type="button" id="cos-close" aria-label="Close" style="grid-column:3"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="m5.5 5.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="cos-hole" id="cos-hole">
+      <svg class="cos-pocket" viewBox="0 0 120 122" aria-hidden="true">
+        <defs>
+          <clipPath id="cos-clip"><path d="M4 4H116V80Q116 101 95 108L66 117.5Q60 119.500 54 117.500L25 108Q4 101 4 80Z"/></clipPath>
+          <mask id="cos-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="145"><path class="cos-thread" pathLength="1" d="M11 11V79Q11 96 28 101.500L56 110.700Q60 112 64 110.700L92 101.500Q109 96 109 79V11Z"/></mask>
+        </defs>
+        <g class="cos-body">
+          <g clip-path="url(#cos-clip)"><rect width="120" height="122" fill="var(--surface-2)"/><g id="cos-fill"></g></g>
+          <path class="cos-hem" id="cos-hem" d="M11 11H109V79Q109 96 92 101.500L64 110.700Q60 112 56 110.700L28 101.500Q11 96 11 79Z"/>
+          <path class="cos-sewn" mask="url(#cos-mask)" d="M11 11H109V79Q109 96 92 101.500L64 110.700Q60 112 56 110.700L28 101.500Q11 96 11 79Z"/>
+        </g>
+      </svg>
+      <div><div class="cos-big" id="cos-big"></div><div class="cos-need" id="cos-need"></div><small id="cos-sofar"></small></div>
+    </div>
+    <div class="cos-pane" id="cos-pane"></div>
+    <div class="cos-pad" id="cos-pad" hidden>
+      <div class="cos-entry" id="cos-entry"><p id="cos-from"></p><output id="cos-typed" aria-live="off"></output></div>
+      <button type="button" class="cos-most" id="cos-most"></button>
+      <div class="cos-keys" id="cos-keys" role="group" aria-label="Number pad"></div>
+    </div>
+    <ul class="cos-moves" id="cos-moves" hidden></ul>
+    <div class="cos-foot" id="cos-foot"><button type="button" class="cos-go" id="cos-go"></button></div>
+  </section>
+  <div class="cos-ghost" id="cos-ghost" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cos-' + id);
+  const root = document.getElementById('cos'), sheet = $('sheet');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* Money is always whole cents. */
+  const pots = [
+    { id: 'food', name: 'Groceries', group: 'Everyday', bal: -3840, c: 3 },
+    { id: 'out', name: 'Eating Out', group: 'Everyday', bal: 4610, c: 2 },
+    { id: 'pet', name: 'Pet Care', group: 'Everyday', bal: 2275, c: 6 },
+    { id: 'rent', name: 'Rent', group: 'Home', bal: 0, mix: 'color-mix(in srgb, var(--c3) 50%, var(--c1))', note: 'Paid on the 1st' },
+    { id: 'car', name: 'Car Repairs', group: 'Home', bal: -21200, c: 4 },
+    { id: 'gift', name: 'Holiday Gifts', group: 'Later on', bal: 18000, c: 5 },
+    { id: 'wear', name: 'Clothes', group: 'Later on', bal: 6425, c: 1 },
+    { id: 'trip', name: 'Weekend Trip', group: 'Later on', bal: 32000, mix: 'color-mix(in srgb, var(--c2) 50%, var(--c5))' },
+  ];
+  const pot = (id) => pots.find((p) => p.id === id);
+  const hue = (p) => p.mix || `var(--c${p.c})`;
+  const usd = (c) => (c < 0 ? '\u2212$' : '$') + (Math.abs(c) / 100).toFixed(2);
+  const say = (c) => `${Math.floor(Math.abs(c) / 100)} dollars${c % 100 ? ' ' + Math.abs(c) % 100 : ''}`;
+  const over = () => pots.filter((p) => p.bal < 0);
+  const icon = (p) => `<svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 2h24v17q0 5-5 6.700l-5 1.700q-2 .7-4 0l-5-1.700Q2 24 2 19Z" fill="${p.bal < 0 ? 'var(--surface-2)' : hue(p)}"/><path d="M6 7h16M6 7v11.500q0 2.700 2.700 3.600l4 1.300q1.300.4 2.600 0l4-1.300q2.700-.9 2.700-3.600V7" fill="none" stroke="${p.bal < 0 ? 'var(--text-muted)' : 'var(--surface)'}" stroke-width="1.600" stroke-dasharray="2.500 2.500" stroke-linecap="round"/></svg>`;
+
+  let to = null;             // the pocket being covered
+  let view = '';             // which | pick | cover | pad | moves
+  const drafts = {};         // half-made choices, kept per pocket: [{ id, amt }]
+  const moves = [{ to: 'out', parts: [{ id: 'wear', amt: 1500 }], when: '19 November' }];
+
+  const parts = () => drafts[to.id] || (drafts[to.id] = []);
+  const sum = (list) => list.reduce((n, s) => n + s.amt, 0);
+  const gap = () => -to.bal - sum(parts());
+  const most = (s) => Math.min(pot(s.id).bal, gap() + s.amt); // never more than the source has, never more than is missing
+
+  /* ---- the plan ---- */
+  const pillClass = (c) => 'cos-pill' + (c < 0 ? ' is-bad' : c ? '' : ' is-zero');
+  const seen = {}; // the balance each pill is showing
+  function paintPlan() {
+    let html = '', group = '';
+    for (const p of pots) {
+      if (p.group !== group) { html += `${group ? '</ul>' : ''}<h2>${p.group}</h2><ul class="cos-group">`; group = p.group; }
+      const v = seen[p.id] ?? (seen[p.id] = p.bal), bad = p.bal < 0;
+      const note = bad ? (drafts[p.id]?.length ? 'Ran over, your choices are kept' : 'Ran over, tap to cover') : p.note;
+      const inner = `${icon(p)}<span>${p.name}${note ? `<small>${note}</small>` : ''}</span><b class="${pillClass(v)}" data-pill="${p.id}">${usd(v)}</b>`;
+      html += `<li>${bad ? `<button type="button" class="cos-row" data-cover="${p.id}">${inner}</button>` : `<div class="cos-row">${inner}</div>`}</li>`;
+    }
+    $('list').innerHTML = html + '</ul>';
+    paintBanner();
+  }
+  let bannerTimer, hadOver = true;
+  function paintBanner() {
+    const n = over().length, wrap = $('wrap'), b = $('banner');
+    clearTimeout(bannerTimer);
+    if (n) {
+      wrap.classList.remove('is-gone');
+      b.disabled = false;
+      b.innerHTML = `<span><b>${n} pocket${n > 1 ? 's' : ''} ran over</b>Plans change. Cover ${usd(-over().reduce((s, p) => s + p.bal, 0))}</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    } else if (hadOver) {
+      b.disabled = true;
+      b.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="m5 14 5.500 5.500L21 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>All covered</b>Every pocket is at zero or above</span>';
+      bannerTimer = setTimeout(() => wrap.classList.add('is-gone'), 3200);
+    }
+    hadOver = !!n;
+  }
+  // Pills count to the new balance, and ring if they came back from below zero.
+  function countPills() {
+    for (const p of pots) {
+      const from = seen[p.id], el = document.querySelector(`[data-pill=${p.id}]`);
+      if (from === p.bal) continue;
+      seen[p.id] = p.bal;
+      tween(from, p.bal, 300, (v, end) => {
+        if (!el.isConnected) return;
+        el.textContent = usd(v); el.className = pillClass(v);
+        if (end && from < 0 && v === 0) el.classList.add('is-hit');
+      });
+    }
+  }
+  function tween(a, b, ms, fn) {
+    if (hf.reducedMotion) return fn(b, true);
+    const t0 = performance.now();
+    fn(a, false);
+    (function step(now) {
+      const t = clamp((now - t0) / ms, 0, 1);
+      fn(Math.round(a + (b - a) * (1 - (1 - t) ** 3)), t === 1);
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  /* ---- sheet: open, close, drag away ---- */
+  let opener = null;
+  function openSheet(next, from) {
+    opener = from;
+    root.classList.add('is-open');
+    $('plan').inert = true; $('snack').inert = true;
+    show(next);
+    if (!hf.preview) focusIn();
+  }
+  function closeSheet() {
+    root.classList.remove('is-open');
+    sheet.classList.remove('is-held'); sheet.style.transform = '';
+    $('plan').inert = false; $('snack').inert = false;
+    if (view === 'pad') endPad(false);
+    if (to && !sum(parts())) delete drafts[to.id];
+    const key = opener?.dataset.cover;
+    view = ''; to = null;
+    paintPlan();
+    const back = key ? document.querySelector(`[data-cover=${key}]`) : opener;
+    if (!hf.preview) (back?.isConnected && !back.disabled ? back : $('history')).focus({ preventScroll: true });
+  }
+  const focusIn = () => ([...sheet.querySelectorAll('[data-first]')].find((x) => x.offsetParent) || $('title')).focus({ preventScroll: true });
+
+  let pull = null;
+  $('grip').addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('button')) return;
+    $('grip').setPointerCapture(e.pointerId);
+    pull = { id: e.pointerId, y: e.clientY, last: e.clientY, t: e.timeStamp, v: 0 };
+    sheet.classList.add('is-held');
+  });
+  $('grip').addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pull?.id) return;
+    const dy = e.clientY - pull.y, dt = e.timeStamp - pull.t;
+    if (dt > 0) { pull.v += ((e.clientY - pull.last) / dt - pull.v) * .5; pull.last = e.clientY; pull.t = e.timeStamp; }
+    sheet.style.transform = `translateY(${dy > 0 ? dy : -8 * (1 - Math.exp(dy / 60))}px)`;
+  });
+  const letGo = (e) => {
+    if (e.pointerId !== pull?.id) return;
+    const away = e.type === 'pointerup' && (e.clientY - pull.y > sheet.offsetHeight * .3 || (pull.v > .5 && e.clientY - pull.y > 24));
+    pull = null;
+    sheet.classList.remove('is-held'); sheet.offsetWidth; sheet.style.transform = '';
+    if (away) closeSheet();
+  };
+  $('grip').addEventListener('pointerup', letGo);
+  $('grip').addEventListener('pointercancel', letGo);
+  $('scrim').addEventListener('click', closeSheet);
+  $('close').addEventListener('click', closeSheet);
+
+  function goBack() {
+    if (view === 'pad') { endPad(false); show('cover'); sheet.querySelector(`[data-amt=${padFor.id}]`)?.focus(); }
+    else if (view === 'pick' && parts().length) { show('cover'); focusIn(); }
+    else if ((view === 'pick' || view === 'cover') && opener === $('banner') && over().length > 1) { show('which'); focusIn(); }
+    else closeSheet();
+  }
+  $('back').addEventListener('click', goBack);
+
+  /* ---- what the sheet shows ---- */
+  function show(next) {
+    view = next;
+    const hole = next === 'pick' || next === 'cover' || next === 'pad';
+    sheet.classList.toggle('is-tall', hole);
+    $('hole').hidden = !hole;
+    $('pad').hidden = next !== 'pad';
+    $('pane').hidden = next === 'pad' || next === 'moves';
+    $('moves').hidden = next !== 'moves';
+    $('foot').hidden = next !== 'cover' && next !== 'pad';
+    $('back').hidden = next === 'which' || next === 'moves' || (next === 'pick' && !parts().length && !(opener === $('banner') && over().length > 1));
+    $('title').textContent = next === 'which' ? 'Which one first?' : next === 'moves' ? 'Recent moves' : `Cover ${to.name}`;
+    $('title').tabIndex = -1;
+    const pane = $('pane');
+    pane.scrollTop = 0;
+    if (next === 'which') {
+      pane.innerHTML = `<ul style="padding-bottom:24px">${over().map((p, i) => `<li><button type="button" class="cos-row cos-pick" data-to="${p.id}" ${i ? '' : 'data-first'}>${icon(p)}<span>${p.name}<small>${drafts[p.id]?.length ? usd(sum(drafts[p.id])) + ' chosen so far' : 'Needs ' + usd(-p.bal)}</small></span><b class="${pillClass(p.bal)}">${usd(p.bal)}</b></button></li>`).join('')}</ul>`;
+    }
+    if (next === 'pick') paintPick();
+    if (next === 'cover') paintSources();
+    sheet.classList.toggle('is-roomy', next === 'cover' && parts().length < 2);
+    if (next === 'moves') paintMoves();
+    if (hole) paintHole();
+  }
+
+  function paintPick() {
+    const used = parts().map((s) => s.id), g = gap(), more = used.length > 0;
+    const open = pots.filter((p) => p !== to && !used.includes(p.id)).sort((a, b) => (b.bal > 0) - (a.bal > 0) || b.bal - a.bal);
+    let first = true;
+    $('pane').innerHTML = `<p class="cos-ask">${more ? 'And the rest from?' : 'Where should it come from?'}</p><ul>` + open.map((p) => {
+      const off = p.bal <= 0;
+      const why = p.bal < 0 ? 'Ran over too' : !p.bal ? 'Nothing left' : p.bal >= g ? `Covers it, leaves ${usd(p.bal - g)}` : `All of it, ${usd(g - p.bal)} still to find`;
+      const mark = !off && first ? 'data-first' : ''; if (!off) first = false;
+      return `<li><button type="button" class="cos-row cos-pick" data-from="${p.id}" ${mark} ${off ? 'aria-disabled="true"' : ''}>${icon(p)}<span>${p.name}<small>${why}</small></span><em>${usd(p.bal)}</em></button></li>`;
+    }).join('') + '</ul>';
+  }
+
+  function paintSources() {
+    $('pane').innerHTML = parts().map((s, i) => {
+      const p = pot(s.id);
+      return `<div class="cos-src" data-src="${s.id}" style="--hue:${hue(p)}">
+        <div class="cos-line"><div>${p.name}<small></small></div><button type="button" class="cos-amt" data-amt="${s.id}"></button>
+        <button type="button" class="cos-x" data-drop="${s.id}" aria-label="Take nothing from ${p.name}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4.500 4.500 9 9m0-9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="cos-slide" role="slider" tabindex="0" aria-label="Amount from ${p.name}" aria-valuemin="0" ${i === parts().length - 1 ? 'data-first' : ''}><div class="cos-can"></div><div class="cos-has"></div><div class="cos-stop"></div><div class="cos-knob"></div></div>
+        <p class="cos-hint"></p></div>`;
+    }).join('') + '<button type="button" class="cos-add" id="cos-add">Add another pocket</button>';
+    sheet.querySelectorAll('.cos-slide').forEach(wireSlide);
+    paintAmounts();
+  }
+
+  // Everything that follows an amount, without rebuilding: this runs on every drag frame.
+  function paintAmounts(bend = {}) {
+    const g = gap();
+    for (const row of sheet.querySelectorAll('.cos-src')) {
+      const s = parts().find((x) => x.id === row.dataset.src), p = pot(s.id), max = most(s), pc = (c) => (c / p.bal) * 100;
+      const [can, has, stop, knob] = row.querySelector('.cos-slide').children, shift = bend[s.id] || 0;
+      row.querySelector('small').textContent = `${usd(p.bal)} becomes ${usd(p.bal - s.amt)}`;
+      row.querySelector('.cos-amt').textContent = usd(s.amt);
+      row.querySelector('.cos-amt').setAttribute('aria-label', `${usd(s.amt)} from ${p.name}. Type an amount`);
+      can.style.width = `calc(${pc(max)}% + 14px)`; can.style.paddingRight = max === p.bal ? '14px' : 0;
+      has.style.width = `calc(${pc(s.amt)}% + 14px)`;
+      stop.style.left = pc(max) + '%'; stop.hidden = max >= p.bal;
+      knob.style.transform = `translateX(${shift}px)`; knob.style.marginLeft = `calc(${pc(s.amt) / 100} * ${row.querySelector('.cos-slide').clientWidth}px)`;
+      row.querySelector('.cos-hint').textContent = s.amt && s.amt === p.bal ? `That is everything in ${p.name}` : !g && s.amt ? `Right where ${to.name} needs it` : '';
+      const sl = row.querySelector('.cos-slide');
+      sl.setAttribute('aria-valuemax', max / 100); sl.setAttribute('aria-valuenow', s.amt / 100);
+      sl.setAttribute('aria-valuetext', `${say(s.amt)} of ${say(p.bal)}${g ? '' : `, ${to.name} covered`}`);
+    }
+    const add = $('add');
+    if (add) add.style.visibility = g && pots.some((p) => p.bal > 0 && !parts().some((s) => s.id === p.id)) ? '' : 'hidden';
+    paintHole();
+  }
+
+  /* ---- the hole being filled ---- */
+  let shownGap = null, tilt = 0, tiltV = 0, tiltRaf = 0;
+  function drawFill() {
+    const need = -to.bal;
+    let y = 122, html = '';
+    for (const s of parts()) {
+      const h = (s.amt / need) * 118, top = y - h, k = tilt * Math.min(1, h / 14);
+      if (h > 0) html += `<path d="M0 ${y + 40}V${top - k}L120 ${top + k}V${y + 40}Z" fill="${hue(pot(s.id))}"/>`;
+      y = top;
+    }
+    // later sources sit on top, so they are drawn first
+    const g = $('fill'); g.innerHTML = html.split('/>').filter(Boolean).reverse().map((x) => x + '/>').join('');
+  }
+  function slosh(push) {
+    if (hf.reducedMotion) return;
+    tiltV += push;
+    if (tiltRaf) return;
+    let before = performance.now();
+    tiltRaf = requestAnimationFrame(function step(now) {
+      const dt = Math.min(.03, (now - before) / 1000); before = now;
+      tiltV += (-260 * tilt - 11 * tiltV) * dt; tilt = clamp(tilt + tiltV * dt, -11, 11);
+      const rest = Math.abs(tilt) < .1 && Math.abs(tiltV) < 1;
+      if (rest) tilt = tiltV = 0;
+      if (to) drawFill();
+      tiltRaf = rest || !to ? 0 : requestAnimationFrame(step);
+    });
+  }
+  function paintHole() {
+    const g = gap(), hole = $('hole'), was = hole.classList.contains('is-covered');
+    $('big').textContent = usd(-g);
+    $('need').innerHTML = g ? `needs ${usd(g)}${sum(parts()) ? ' more' : ''}` : '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m3.500 10.500 4.500 4.500 8.500-9.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Covered';
+    $('sofar').textContent = sum(parts()) ? `${usd(sum(parts()))} found` : to.name;
+    hole.classList.toggle('is-covered', !g);
+    drawFill();
+    if (!g && !was && shownGap !== null) { buzz(18); hf.announce(`${to.name} covered.`); }
+    shownGap = g;
+    if (view === 'cover') {
+      const t = sum(parts());
+      $('go').textContent = !g ? 'Done' : t ? `Cover ${usd(t)}, leave ${usd(g)}` : 'Choose an amount';
+      $('go').setAttribute('aria-disabled', !t);
+    }
+  }
+  const buzz = (ms) => { if (touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); };
+  let touch = false;
+  addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; }, true);
+
+  function setAmount(s, v, bend) {
+    const next = clamp(v, 0, most(s)), diff = next - s.amt;
+    s.amt = next;
+    paintAmounts(bend ? { [s.id]: bend } : {});
+    return diff;
+  }
+
+  /* ---- slider ---- */
+  function wireSlide(el) {
+    const s = parts().find((x) => x.id === el.closest('.cos-src').dataset.src), p = pot(s.id), knob = el.querySelector('.cos-knob');
+    let drag = null;
+    const caught = () => { knob.classList.remove('is-caught'); knob.offsetWidth; knob.classList.add('is-caught'); buzz(10); };
+    const move = (x) => {
+      const w = el.clientWidth, top = most(s), topX = (top / p.bal) * w, raw = x - drag.off;
+      // The exact amount is what people want, cents included, so the last few pixels pull the thumb in.
+      const reach = s.amt === top ? 13 : 10, was = s.amt;
+      let v = Math.abs(raw - topX) < Math.min(reach, Math.max(4, topX * .4)) || raw > topX ? top : Math.round((raw / w) * p.bal / 100) * 100;
+      if (raw <= 3) v = 0;
+      const past = raw - topX, bend = hf.reducedMotion ? 0 : past > 0 ? 9 * (1 - Math.exp(-past / 40)) : raw < 0 ? -6 * (1 - Math.exp(raw / 40)) : 0;
+      const d = setAmount(s, v, bend);
+      if (d) slosh(clamp(d / -to.bal * 900, -120, 120));
+      if (s.amt === top && was !== top) caught();
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || drag) return;
+      el.setPointerCapture(e.pointerId);
+      const x = e.clientX - el.getBoundingClientRect().left, at = (s.amt / p.bal) * el.clientWidth;
+      drag = { id: e.pointerId, off: Math.abs(x - at) < 24 ? x - at : 0, from: s.amt }; // grabbing the thumb off-centre must not nudge it
+      if (!drag.off && Math.abs(x - at) >= 24) move(x);
+    });
+    el.addEventListener('pointermove', (e) => { if (e.pointerId === drag?.id) move(e.clientX - el.getBoundingClientRect().left); });
+    const end = (e) => {
+      if (e.pointerId !== drag?.id) return;
+      if (e.type === 'pointercancel') s.amt = drag.from;
+      const less = s.amt < drag.from;
+      drag = null;
+      paintAmounts();
+      if (!gap()) return;
+      if (less) callAdd();
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('keydown', (e) => {
+      const step = (n) => n > 0 ? Math.floor(s.amt / 100) * 100 + n : Math.ceil(s.amt / 100) * 100 + n;
+      const big = e.shiftKey ? 1000 : 100, was = s.amt, top = most(s);
+      const v = { ArrowRight: () => step(big), ArrowUp: () => step(big), ArrowLeft: () => step(-big), ArrowDown: () => step(-big), PageUp: () => step(1000), PageDown: () => step(-1000), Home: () => 0, End: () => top }[e.key];
+      if (!v || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      const d = setAmount(s, v());
+      slosh(clamp(d / -to.bal * 900, -120, 120));
+      if (s.amt === top && was !== top) caught();
+      if (d < 0 && was === top) callAdd();
+    });
+  }
+  function callAdd() { const a = $('add'); if (!a) return; a.classList.remove('is-calling'); a.offsetWidth; a.classList.add('is-calling'); }
+
+  /* ---- keypad: cents first, so 3 8 4 0 is $38.40 ---- */
+  let padFor = null, padWas = 0, fresh = true;
+  $('keys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', 'del'].map((k) => `<button type="button" data-k="${k}" ${k === 'del' ? 'aria-label="Delete last digit"' : ''}>${k === 'del' ? '<svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h14a2.500 2.500 0 0 1 2.500 2.500v11A2.500 2.500 0 0 1 23 19H9l-6.500-8ZM13 8l6 6m0-6-6 6"/></svg>' : k}</button>`).join('');
+  function openPad(id) {
+    padFor = parts().find((s) => s.id === id); padWas = padFor.amt; fresh = true;
+    show('pad'); paintPad();
+    $('go').focus({ preventScroll: true });
+  }
+  function paintPad(no) {
+    const p = pot(padFor.id), max = most(padFor), short = max === p.bal ? `${p.name} only has ${usd(max)}` : `${to.name} only needs ${usd(max)}`;
+    $('from').textContent = `From ${p.name}`;
+    $('typed').textContent = usd(padFor.amt);
+    $('most').textContent = no ? short : `Up to ${usd(max)}`;
+    $('most').classList.toggle('is-no', !!no);
+    $('go').textContent = `Take ${usd(padFor.amt)}`; $('go').setAttribute('aria-disabled', false);
+    const entry = $('entry'); entry.classList.remove('is-no');
+    if (no) { entry.offsetWidth; entry.classList.add('is-no'); hf.announce(short); buzz(20); }
+    paintHole();
+  }
+  function press(k) {
+    let v = k === 'del' ? Math.floor(padFor.amt / 10) : fresh ? +k : +(String(padFor.amt) + k);
+    fresh = false;
+    const max = most(padFor), no = v > max, was = padFor.amt;
+    padFor.amt = Math.min(v, max);
+    slosh(clamp((padFor.amt - was) / -to.bal * 500, -90, 90));
+    paintPad(no);
+  }
+  function endPad(keep) { if (!keep && padFor) padFor.amt = padWas; }
+  $('keys').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k) press(k); });
+  $('most').addEventListener('click', () => { padFor.amt = most(padFor); fresh = true; paintPad(); });
+
+  /* ---- picking, dropping, finishing ---- */
+  $('pane').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.to) { startCover(pot(d.to)); focusIn(); }
+    if (d.amt) openPad(d.amt);
+    if (b.id === 'cos-add') { show('pick'); focusIn(); }
+    if (d.drop) {
+      parts().splice(parts().findIndex((s) => s.id === d.drop), 1);
+      show(parts().length ? 'cover' : 'pick'); slosh(-60); focusIn();
+    }
+    if (d.from && b.getAttribute('aria-disabled') !== 'true') {
+      const s = { id: d.from, amt: 0 }, full = Math.min(pot(d.from).bal, gap());
+      parts().push(s);
+      show('cover');
+      // The offer pours in: thumb, pocket and figure arrive together.
+      tween(0, full, 260, (v, end) => { if (!to || view !== 'cover' || !parts().includes(s) || s.amt > full) return; s.amt = v; paintAmounts(); if (end) slosh(50); });
+      hf.announce(`${usd(full)} from ${pot(d.from).name}. ${full === -to.bal || !gap() ? '' : 'Still to find: ' + usd(-to.bal - sum(parts()) + s.amt - full)}`);
+      focusIn();
+    }
+  });
+  function startCover(p) {
+    to = p; shownGap = null;
+    $('hole').classList.remove('is-covered');
+    let left = -p.bal; // balances may have moved since the draft was made
+    drafts[p.id] = parts().map((s) => { const amt = clamp(s.amt, 0, Math.min(left, Math.max(0, pot(s.id).bal))); left -= amt; return { id: s.id, amt }; }).filter((s) => s.amt);
+    show(parts().length ? 'cover' : 'pick');
+  }
+  $('go').addEventListener('click', () => {
+    if (view === 'pad') { const id = padFor.id; endPad(true); show('cover'); sheet.querySelector(`[data-amt=${id}]`)?.focus(); return; }
+    if ($('go').getAttribute('aria-disabled') === 'true') return;
+    const m = { to: to.id, parts: parts().filter((s) => s.amt).map((s) => ({ ...s })), when: 'Just now' };
+    delete drafts[to.id];
+    apply(m, 1);
+    moves.unshift(m);
+    const name = to.name, left = -to.bal;
+    to = null;
+    closeSheet();
+    setTimeout(countPills, hf.reducedMotion ? 0 : 200);
+    snack(`${usd(sum(m.parts))} moved to ${name}${left > 0 ? `, ${usd(left)} to go` : ''}`, m);
+  });
+  function apply(m, dir) { for (const s of m.parts) { pot(s.id).bal -= s.amt * dir; pot(m.to).bal += s.amt * dir; } }
+  function undo(m) {
+    apply(m, -1); m.undone = true;
+    hf.announce(`Put back. ${pot(m.to).name} is at ${usd(pot(m.to).bal)}.`);
+  }
+
+  let snackTimer, snackMove = null;
+  function snack(text, m) {
+    snackMove = m;
+    $('snack').firstElementChild.textContent = text;
+    $('snack').classList.remove('is-off');
+    hf.announce(text);
+    armSnack();
+  }
+  const armSnack = () => { clearTimeout(snackTimer); snackTimer = setTimeout(() => { if ($('snack').contains(document.activeElement)) return; hideSnack(); }, 8000); };
+  const hideSnack = () => { clearTimeout(snackTimer); $('snack').classList.add('is-off'); };
+  $('snack').lastElementChild.addEventListener('blur', armSnack);
+  $('snack').lastElementChild.addEventListener('click', () => {
+    if (!snackMove || snackMove.undone) return;
+    undo(snackMove); hideSnack(); paintPlan(); countPills();
+    document.querySelector(`[data-cover=${snackMove.to}]`)?.focus({ preventScroll: true });
+  });
+
+  function paintMoves() {
+    $('moves').innerHTML = moves.map((m, i) => `<li><span>${usd(sum(m.parts))} to ${pot(m.to).name}<small>${m.when}, from ${m.parts.map((s) => pot(s.id).name).join(' and ')}</small></span>${m.undone ? '<small>Put back</small>' : `<button type="button" class="cos-undo" data-undo="${i}" aria-label="Undo ${usd(sum(m.parts))} to ${pot(m.to).name}">Undo</button>`}</li>`).join('');
+  }
+  $('moves').addEventListener('click', (e) => {
+    const i = e.target.closest('[data-undo]')?.dataset.undo; if (!i) return;
+    undo(moves[i]); if (moves[i] === snackMove) hideSnack();
+    paintMoves(); paintPlan(); countPills(); $('title').focus();
+  });
+
+  $('banner').addEventListener('click', (e) => {
+    if (over().length === 1) { openCover(over()[0], e.currentTarget); } else openSheet('which', e.currentTarget);
+  });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-cover]'); if (b) openCover(pot(b.dataset.cover), b); });
+  $('history').addEventListener('click', (e) => openSheet('moves', e.currentTarget));
+  function openCover(p, from) {
+    to = p; opener = from; shownGap = null; $('hole').classList.remove('is-covered');
+    openSheet(parts().length ? 'cover' : 'pick', from);
+    startCover(p); if (!hf.preview) focusIn();
+  }
+
+  /* ---- keyboard ---- */
+  addEventListener('keydown', (e) => {
+    if (!view || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); return goBack(); }
+    if (view === 'pad') {
+      if (/^\d$/.test(e.key)) { e.preventDefault(); return press(e.key); }
+      if (e.key === 'Backspace') { e.preventDefault(); return press('del'); }
+    }
+    if (e.key === 'Tab') { // stay inside the sheet
+      const stops = [...sheet.querySelectorAll('button, [role=slider]')].filter((x) => x.offsetParent && getComputedStyle(x).visibility !== 'hidden');
+      const at = stops.indexOf(document.activeElement), end = e.shiftKey ? 0 : stops.length - 1;
+      if (at === end || at < 0) { e.preventDefault(); stops[e.shiftKey ? stops.length - 1 : 0].focus(); }
+    }
+  });
+  addEventListener('resize', () => { if (view === 'cover') paintAmounts(); });
+
+  paintPlan();
+
+  /* Gallery card: a thumb slides Eating Out up to the amount that fits, the hole is sewn shut, and it slides back. */
+  if (hf.preview) {
+    root.querySelectorAll('.cos-sheet, .cos-plan').forEach((el) => { el.style.transition = 'none'; });
+    drafts.food = [{ id: 'out', amt: 1400 }];
+    openCover(pot('food'), null);
+    if (!hf.reducedMotion) {
+      const s = parts()[0], ghost = $('ghost'), bal = pot('out').bal;
+      let raf = 0, t0 = 0, held = 0, last = 1400;
+      const ease = (t) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      const at = (ms) => { // cents under the thumb
+        if (ms < 700) return 1400; if (ms < 2300) return 1400 + ease((ms - 700) / 1600) * 2440;
+        if (ms < 5000) return 3840; if (ms < 6200) return 3840 - ease((ms - 5000) / 1200) * 2440; return 1400;
+      };
+      const step = (now) => {
+        const ms = (now - t0) % 7200, raw = at(ms), v = raw > 3600 ? 3840 : Math.round(raw / 100) * 100;
+        if (v !== last) { const d = v - last; last = v; s.amt = v; paintAmounts(); slosh(d / 3840 * 700); if (v === 3840) { const k = sheet.querySelector('.cos-knob'); k.classList.remove('is-caught'); k.offsetWidth; k.classList.add('is-caught'); } }
+        const r = sheet.querySelector('.cos-slide').getBoundingClientRect();
+        ghost.style.transform = `translate(${r.left + v / bal * r.width}px, ${r.top + 23}px)`;
+        ghost.style.opacity = (ms > 350 && ms < 2600) || (ms > 4700 && ms < 6400) ? 1 : 0;
+        raf = requestAnimationFrame(step);
+      };
+      const play = () => { t0 = performance.now() - held; raf = requestAnimationFrame(step); };
+      hf.on('pause', () => { held = performance.now() - t0; cancelAnimationFrame(raf); });
+      hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

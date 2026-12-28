@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Docking HUD</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .mdh {
+    /* Space is dark in every theme, so lines drawn straight onto it use lightened roles. Words sit on themed plates. */
+    --mdh-sky: #05070d; --mdh-good: color-mix(in oklab, var(--good) 52%, #fff); --mdh-info: color-mix(in oklab, var(--info) 52%, #fff); --mdh-line: #cfd9e6;
+    position: relative; width: 100%; height: 100%; min-height: 740px; overflow: hidden; background: var(--mdh-sky); color: var(--text);
+    font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none;
+  }
+  .mdh canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* One axis: green is how far, blue is how fast. Arrows point the way, and match the pads. */
+  .mdh-axis { position: absolute; width: 148px; padding: 8px 12px 9px; background: var(--surface); border-radius: calc(var(--radius) * .7); }
+  .mdh-axis h3 { display: flex; justify-content: space-between; margin: 0; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+  .mdh-axis h3 i { font-style: normal; opacity: 0; transition: opacity var(--dur-2); }
+  .mdh-err, .mdh-rate { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .mdh-err { font-size: 27px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; color: var(--good); transition: color var(--dur-3); }
+  .mdh-rate { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--info); transition: color var(--dur-3); }
+  .mdh-err small, .mdh-rate small { font-size: 13px; font-weight: 500; letter-spacing: 0; }
+  .mdh-err svg { width: 17px; height: 17px; } .mdh-rate svg { width: 13px; height: 13px; margin: 0 2px; }
+  .mdh-axis svg { flex: none; fill: currentColor; }
+  .mdh-rate.is-kick { animation: mdh-kick .22s var(--ease-out); }
+  @keyframes mdh-kick { 0% { transform: translateX(var(--kick, 5px)) scale(1.12); } }
+  .mdh-axis.is-ok .mdh-err { color: var(--text-muted); font-weight: 500; } .mdh-axis.is-ok .mdh-rate { color: var(--text-muted); font-weight: 500; }
+  .mdh-axis.is-ok h3 i { opacity: 1; }
+  .mdh-roll { left: 50%; top: 12px; margin-left: -74px; } .mdh-yaw { left: 50%; top: 456px; margin-left: -74px; }
+  .mdh-pitch { left: calc(50% + 180px); top: 240px; } .mdh-x { left: calc(50% - 328px); top: 192px; } .mdh-y { left: calc(50% - 328px); top: 292px; }
+
+  .mdh button { border: 0; border-radius: calc(var(--radius) * .7); background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer; padding: 0; touch-action: manipulation; }
+  .mdh button:hover { box-shadow: inset 0 0 0 1px var(--border); }
+  .mdh button:focus-visible { outline-offset: 1px; z-index: 1; }
+
+  .mdh-pad { position: absolute; bottom: 20px; display: grid; gap: 5px; padding: 10px; background: var(--surface); border-radius: calc(var(--radius) * 1.6); touch-action: none; }
+  .mdh-move { left: 20px; grid-template: repeat(3, 70px) / repeat(3, 70px) 84px; }
+  .mdh-turn { right: 20px; grid-template: repeat(3, 70px) / repeat(3, 70px); }
+  .mdh-pad h2 { align-self: end; margin: 0; padding: 0 0 8px 8px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--text-muted); }
+  .mdh .mdh-fire { position: relative; display: grid; place-items: center; touch-action: none; transition: background var(--dur-2), color var(--dur-2), transform var(--dur-1) var(--ease-out); }
+  .mdh-fire svg { width: 24px; height: 24px; fill: var(--text); transition: fill var(--dur-3); }
+  .mdh-fire.is-wanted svg { fill: var(--good); }
+  .mdh-fire kbd { position: absolute; right: 7px; top: 4px; font: 500 12px/16px var(--font-ui); color: var(--text-muted); }
+  .mdh-fire span { font-size: 13px; line-height: 16px; }
+  .mdh .mdh-fire.is-lit { background: var(--accent); color: var(--on-accent); transform: scale(.94); transition-duration: 0s; }
+  .mdh-fire.is-lit svg { fill: var(--on-accent); transition-duration: 0s; } .mdh-fire.is-lit kbd { color: var(--on-accent); }
+  .mdh-long { grid-column: 4; align-content: center; gap: 4px; }
+  .mdh-long:nth-of-type(1) { grid-row: 1 / 3; }
+  .mdh .mdh-size { border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 5px; font-size: 12px; line-height: 14px; background: transparent; box-shadow: inset 0 0 0 2px var(--border); }
+  .mdh-size i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; transition: transform var(--dur-2) var(--ease-spring); }
+  .mdh .mdh-size[data-size="large"] { background: var(--text); color: var(--bg); box-shadow: none; } .mdh-size[data-size="large"] i { transform: scale(2.1); }
+  .mdh-size[data-size="large"] { gap: 10px; }
+
+  .mdh-range { position: absolute; left: 354px; right: 270px; bottom: 20px; padding: 12px 16px; background: var(--surface); border-radius: calc(var(--radius) * 1.6); }
+  .mdh-nums { display: flex; align-items: baseline; gap: 20px; }
+  .mdh-nums div { white-space: nowrap; } .mdh-nums em { font-style: normal; font-size: 13px; color: var(--text-muted); margin-right: 6px; }
+  .mdh-nums b { font-weight: 600; } #mdh-range { font-size: 30px; line-height: 34px; color: var(--good); } #mdh-close { font-size: 20px; color: var(--info); }
+  .mdh-nums .is-fast { color: var(--bad) !important; } #mdh-eta { margin-left: auto; color: var(--text-muted); font-size: 13px; }
+  .mdh-track { position: relative; height: 38px; margin: 6px 6px 8px; font-size: 12px; color: var(--text-muted); }
+  .mdh-track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 2px; background: var(--border); }
+  .mdh-track .mdh-slow { position: absolute; right: 0; top: 10px; height: 4px; border-radius: 0 2px 2px 0; background: var(--warn); }
+  .mdh-track span { position: absolute; top: 20px; transform: translateX(-50%); } .mdh-track span:last-of-type { transform: translateX(-100%); left: 100%; white-space: nowrap; }
+  .mdh-me, .mdh-soon { position: absolute; left: 0; top: 3px; width: 18px; height: 18px; margin-left: -9px; }
+  .mdh-me { fill: var(--good); } .mdh-soon { fill: none; stroke: var(--info); stroke-width: 2; }
+  .mdh-tools { display: grid; grid-template-columns: 1.3fr repeat(3, 52px) 1fr; gap: 6px; }
+  .mdh-tools button { height: 44px; font-size: 14px; white-space: nowrap; }
+  .mdh-tools kbd { font: 500 12px/16px var(--font-ui); color: var(--text-muted); margin-left: 6px; }
+  .mdh-tools button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+  .mdh-note { position: absolute; left: 24px; top: 20px; width: 286px; padding: 10px 14px; background: var(--surface); border-radius: calc(var(--radius) * .7); }
+  .mdh-note b { display: block; } .mdh-note span { color: var(--text-muted); font-size: 14px; }
+  .mdh-toast { position: absolute; right: 24px; top: 20px; padding: 10px 14px; background: var(--text); color: var(--bg); font-weight: 600; border-radius: calc(var(--radius) * .7); opacity: 0; transform: translateY(-6px); transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out); pointer-events: none; }
+  .mdh-toast.is-on { opacity: 1; transform: none; }
+
+  .mdh-end { position: absolute; left: 50%; top: 150px; width: 344px; margin-left: -172px; padding: 22px 24px 20px; background: var(--surface); border-radius: calc(var(--radius) * 1.6); box-shadow: var(--shadow); animation: mdh-in var(--dur-3) var(--ease-out); }
+  .mdh-end[hidden] { display: none; }
+  @keyframes mdh-in { from { opacity: 0; transform: translateY(14px); } }
+  .mdh-end h2 { margin: 0 0 4px; font-size: 26px; line-height: 32px; } .mdh-end.is-good h2 { color: var(--good); } .mdh-end.is-bad h2 { color: var(--bad); }
+  .mdh-end p { margin: 0 0 16px; } .mdh-end ul { margin: 0 0 16px; padding: 0; list-style: none; } .mdh-end li { display: flex; justify-content: space-between; padding: 3px 0; } .mdh-end li span { color: var(--text-muted); }
+  .mdh-end div { display: flex; gap: 8px; } .mdh-end button { flex: 1; min-height: 48px; } .mdh-end .mdh-again { background: var(--accent); color: var(--on-accent); }
+  .mdh [hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .mdh *, .mdh .mdh-fire { transition: none; animation: none !important; } .mdh .mdh-fire.is-lit { transform: none; } }
+</style>
+
+<main class="mdh" id="mdh">
+  <canvas id="mdh-cv" role="img" aria-label="Camera view of the docking port on Halden Station"></canvas>
+
+  <div class="mdh-note"><b>Lantern 3 to Halden Station</b><span>Contact limits: 0.2° and 0.2 m on each axis, closing at 0.20 m/s or less</span></div>
+  <div class="mdh-toast" id="mdh-toast" aria-hidden="true"></div>
+  <div id="mdh-axes"></div>
+
+  <section class="mdh-pad mdh-move" id="mdh-move" aria-label="Move"></section>
+
+  <section class="mdh-range" aria-label="Approach">
+    <div class="mdh-nums">
+      <div><em>Range</em><b id="mdh-range"></b></div>
+      <div><em id="mdh-way">Closing</em><b id="mdh-close"></b></div>
+      <div id="mdh-eta"></div>
+    </div>
+    <div class="mdh-track" aria-hidden="true">
+      <div class="mdh-slow" id="mdh-slow"></div><span style="left:0">40 m</span><span id="mdh-t10">10</span><span id="mdh-t5">5</span><span>slow zone</span>
+      <svg class="mdh-soon" id="mdh-soon" viewBox="0 0 18 18"><path d="M4 3l9 6-9 6z"/></svg><svg class="mdh-me" id="mdh-me" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z"/></svg>
+    </div>
+    <div class="mdh-tools">
+      <button type="button" id="mdh-null" aria-label="Stop turning">Stop turning <kbd>N</kbd></button>
+      <button type="button" data-speed="1" aria-label="Time, normal speed">1×</button><button type="button" data-speed="2" aria-label="Time, double speed">2×</button><button type="button" data-speed="4" aria-label="Time, four times speed">4×</button>
+      <button type="button" id="mdh-sound" aria-pressed="false">Sound</button>
+    </div>
+  </section>
+
+  <section class="mdh-pad mdh-turn" id="mdh-turn" aria-label="Turn"></section>
+  <section class="mdh-end" id="mdh-end" role="dialog" aria-labelledby="mdh-title" aria-describedby="mdh-why" hidden></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('mdh-' + id);
+  const root = document.getElementById('mdh'), cv = $('cv'), g = cv.getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RAD = Math.PI / 180, TAU = Math.PI * 2;
+
+  /* ---- flight ----
+     Position is the capsule's, seen from the port: x right, y up, r the distance left to fly. Angles are the capsule's:
+     yaw right, pitch up and roll clockwise are positive. Nothing damps anything: a pulse stays until it is cancelled. */
+  const PULSE = { move: { small: .02, large: .1 }, turn: { small: .1, large: .5 } };
+  const START = { x: 3.2, y: -2.1, r: 40, roll: 12, pitch: -8, yaw: 6, vx: 0, vy: 0, vr: 0, wroll: 0, wpitch: 0, wyaw: 0 };
+  const CARD = { x: .9, y: -.7, r: 12, roll: 5, pitch: -3, yaw: 3.4, vx: 0, vy: 0, vr: -.2, wroll: 0, wpitch: 0, wyaw: 0 };
+  const LIMIT = .2;
+  let s = { ...START }, size, speed, phase, clock, pulses, checkpoint, warnedNear, nulling = 0;
+
+  function axes(a = s) { // the capsule's own right, up and forward
+    const cy = Math.cos(a.yaw * RAD), sy = Math.sin(a.yaw * RAD), cp = Math.cos(a.pitch * RAD), sp = Math.sin(a.pitch * RAD), cr = Math.cos(a.roll * RAD), sr = Math.sin(a.roll * RAD);
+    const r = [cy, 0, -sy], u = [-sy * sp, cp, -cy * sp];
+    return { R: r.map((v, i) => v * cr - u[i] * sr), U: u.map((v, i) => v * cr + r[i] * sr), F: [sy * cp, sp, cy * cp] };
+  }
+  const PATHS = { left: 'M15 3v18L3 12z', right: 'M9 3v18l12-9z', up: 'M3 15h18L12 3z', down: 'M3 9h18l-9 12z', ccw: 'M6.5 14A5.5 5.5 0 0 1 17.500 14H21A9 9 0 0 0 3 14H0L4.750 21 9.500 14z', cw: 'M17.500 14A5.500 5.500 0 0 0 6.500 14H3A9 9 0 0 1 21 14H24L19.250 21 14.500 14z', fwd: 'M12 3l8 9h-5v9H9v-9H4z', back: 'M12 21l-8-9h5V3h6v9h5z' };
+  const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
+  // name: [pad, axis, sign, key, label, icon, which reading it corrects]
+  const FIRE = {
+    up: ['move', 'U', 1, 'w', 'Move up', 'up', 'y'], down: ['move', 'U', -1, 's', 'Move down', 'down', 'y'],
+    left: ['move', 'R', -1, 'a', 'Move left', 'left', 'x'], right: ['move', 'R', 1, 'd', 'Move right', 'right', 'x'],
+    fwd: ['move', 'F', 1, 'r', 'Forward', 'fwd', 'r'], back: ['move', 'F', -1, 'f', 'Back', 'back', 'r'],
+    pup: ['turn', 'wpitch', 1, 'ArrowUp', 'Nose up', 'up', 'pitch'], pdown: ['turn', 'wpitch', -1, 'ArrowDown', 'Nose down', 'down', 'pitch'],
+    yleft: ['turn', 'wyaw', -1, 'ArrowLeft', 'Nose left', 'left', 'yaw'], yright: ['turn', 'wyaw', 1, 'ArrowRight', 'Nose right', 'right', 'yaw'],
+    rleft: ['turn', 'wroll', -1, 'q', 'Roll left', 'ccw', 'roll'], rright: ['turn', 'wroll', 1, 'e', 'Roll right', 'cw', 'roll'],
+  };
+  const AXES = { // reading: [label, unit, arrows for minus and plus, spoken for minus and plus, rate]
+    roll: ['Roll', '°', ['ccw', 'cw'], ['left', 'right'], 'wroll'], pitch: ['Pitch', '°', ['down', 'up'], ['down', 'up'], 'wpitch'], yaw: ['Yaw', '°', ['left', 'right'], ['left', 'right'], 'wyaw'],
+    x: ['Sideways', 'm', ['left', 'right'], ['left', 'right'], 'vx'], y: ['Height', 'm', ['down', 'up'], ['down', 'up'], 'vy'],
+  };
+
+  /* ---- build the pads and plates ---- */
+  const btn = {};
+  function pad(where, title, order) {
+    const el = $(where);
+    for (const n of order) {
+      if (n === null) { el.append(document.createElement('div')); continue; }
+      if (n === 'title') { const h = document.createElement('h2'); h.textContent = title; el.append(h); continue; }
+      const b = document.createElement('button'); b.type = 'button';
+      if (n === 'size') { b.className = 'mdh-size'; b.id = 'mdh-size-' + where; b.innerHTML = '<i></i><span></span>'; b.onclick = () => setSize(where, size[where] === 'large' ? 'small' : 'large'); }
+      else {
+        const f = FIRE[n], long = n === 'fwd' || n === 'back';
+        b.className = 'mdh-fire' + (long ? ' mdh-long' : ''); b.setAttribute('aria-label', f[4]);
+        if (long) b.style.gridRow = n === 'fwd' ? '1 / 3' : '3';
+        b.innerHTML = icon(f[5]) + (long ? `<span>${f[4]}</span>` : '') + (f[3].length === 1 ? `<kbd aria-hidden="true">${f[3].toUpperCase()}</kbd>` : '');
+        btn[n] = b; press(b, n);
+      }
+      el.append(b);
+    }
+  }
+  const plate = {};
+  for (const [k, [label, unit]] of Object.entries(AXES)) {
+    const el = document.createElement('div'); el.className = `mdh-axis mdh-${k}`; el.setAttribute('role', 'img');
+    el.innerHTML = `<h3>${label}<i>good ✓</i></h3><div class="mdh-err"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></div><div class="mdh-rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span><small>${unit === 'm' ? 'm/s' : '°/s'}</small></div>`;
+    $('axes').append(el);
+    const [e, r] = [el.children[1], el.children[2]];
+    plate[k] = { el, e: e.children[1], ea: e.querySelector('path'), r: r.children[1], ra: r.querySelector('path'), rate: r };
+  }
+
+  /* ---- firing ---- */
+  let lastFire = {}, plumes = [], jolt = { x: 0, y: 0, vx: 0, vy: 0 };
+  function fire(n, how, by = 'hand') {
+    if (phase !== 'fly') return;
+    const [where, axis, sign, , label, , reading] = FIRE[n], how2 = how || size[where], amount = PULSE[where][how2] * sign;
+    if (where === 'move') { const d = axes()[axis]; s.vx += d[0] * amount; s.vy += d[1] * amount; s.vr -= d[2] * amount; }
+    else { s[axis] = Math.round((s[axis] + amount) * 10) / 10; }
+    for (const k of ['vx', 'vy', 'vr']) if (Math.abs(s[k]) < 1e-4) s[k] = 0;
+    if (by === 'hand') { nulling = 0; pulses++; }
+    const big = how2 === 'large';
+    plumes.push({ n, at: performance.now(), big });
+    if (!hf.reducedMotion) {
+      const k = big ? 95 : 30, dir = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0], pup: [0, 1], pdown: [0, -1], yleft: [1, 0], yright: [-1, 0], fwd: [0, .6], back: [0, -.6], rleft: [.5, .5], rright: [-.5, .5] }[n];
+      jolt.vx += dir[0] * k; jolt.vy += dir[1] * k;
+    }
+    const b = btn[n]; b.classList.add('is-lit'); clearTimeout(b.lit); b.lit = setTimeout(() => b.classList.remove('is-lit'), 130);
+    const p = plate[reading];
+    if (p) { p.rate.classList.remove('is-kick'); void p.rate.offsetWidth; p.rate.style.setProperty('--kick', `${sign * (big ? 7 : 3)}px`); p.rate.classList.add('is-kick'); }
+    puff(big); read(true);
+    if (by === 'hand' && !hf.preview) { clearTimeout(fire.t); fire.t = setTimeout(() => hf.announce(reading === 'r' ? rangeWords() : `${AXES[reading][0]} ${rateWords(reading)}`), 450); }
+  }
+  // Fires on the press, not the release. Holding repeats four times a second at most.
+  function press(b, n) {
+    let timer, downAt = -1e9;
+    const stop = () => clearTimeout(timer);
+    b.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      stop(); downAt = performance.now(); fire(n);
+      const again = () => { fire(n); timer = setTimeout(again, 250); };
+      timer = setTimeout(again, 480);
+    });
+    for (const t of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) b.addEventListener(t, stop);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('click', () => { if (performance.now() - downAt < 3000 && downAt > 0) { downAt = -1e9; return; } slow(n); }); // keyboard and assistive tech
+  }
+  function slow(n) { const now = performance.now(); if (now - (lastFire[n] || 0) < 240) return; lastFire[n] = now; fire(n); }
+
+  function setSize(where, to, quiet) {
+    size[where] = to; const b = $('size-' + where); b.dataset.size = to; b.lastChild.textContent = to === 'large' ? 'Large' : 'Small';
+    b.setAttribute('aria-label', `${where === 'move' ? 'Move' : 'Turn'} pulses: ${to}. Switch to ${to === 'large' ? 'small' : 'large'}`);
+    if (!quiet && !hf.preview) hf.announce(`${to} ${where} pulses`);
+  }
+  function setSpeed(n) { speed = n; for (const b of root.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', +b.dataset.speed === n); }
+  for (const b of root.querySelectorAll('[data-speed]')) b.onclick = () => {
+    const n = +b.dataset.speed;
+    if (n > 1 && s.r < 5 && phase === 'fly') { setSpeed(1); return toast('Normal time inside 5 m'); }
+    setSpeed(n);
+  };
+  function stopTurning() { if (phase !== 'fly') return; nulling = 1; if (!s.wroll && !s.wpitch && !s.wyaw) { nulling = 0; toast('Not turning'); } }
+  $('null').onclick = stopTurning;
+
+  let toastTimer;
+  function toast(t) { $('toast').textContent = t; $('toast').classList.add('is-on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('is-on'), 2600); if (!hf.preview) hf.announce(t); }
+
+  /* ---- words and numbers ---- */
+  const val = (k) => s[k], rate = (k) => s[AXES[k][4]];
+  const rateWords = (k) => { const v = rate(k), [, u, , w] = AXES[k], d = u === 'm' ? 2 : 1, a = Math.abs(v).toFixed(d); return +a ? `drifting ${w[+(v > 0)]} at ${a} ${u === 'm' ? 'metres' : 'degrees'} per second` : 'steady'; };
+  const errWords = (k) => { const v = val(k), [n, u, , w] = AXES[k], a = tenth(v); return `${n}: ${+a ? `correct ${a} ${u === 'm' ? 'metres' : 'degrees'} ${w[+(v < 0)]}` : 'aligned'}, ${rateWords(k)}`; };
+  const rangeWords = () => `Range ${s.r.toFixed(1)} metres, ${Math.abs(s.vr) < .005 ? 'holding' : `${s.vr < 0 ? 'closing' : 'opening'} at ${Math.abs(s.vr).toFixed(2)} metres per second`}`;
+  const everything = () => [rangeWords(), ...Object.keys(AXES).map(errWords)].join('. ');
+  const tenth = (v) => (Math.floor(Math.abs(v) * 10 + 1e-6) / 10).toFixed(1); // rounded down, so 0.2 always means still over the limit
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const along = (r) => (1 - Math.sqrt(clamp(r, 0, 40) / 40)) * 100; // more room for the last metres
+
+  function read(now) {
+    for (const k in AXES) {
+      const p = plate[k], v = val(k), w = rate(k), [, u, arrows] = AXES[k], a = tenth(v), b = Math.abs(w).toFixed(u === 'm' ? 2 : 1);
+      put(p.e, u === '°' ? a + '°' : a + ' m'); put(p.r, b);
+      const set = (el, d) => { if (el.getAttribute('d') !== d) el.setAttribute('d', d); };
+      set(p.ea, +a ? PATHS[arrows[+(v < 0)]] : 'M4 10h16v4H4z'); set(p.ra, +b ? PATHS[arrows[+(w > 0)]] : 'M4 10h16v4H4z');
+      p.el.classList.toggle('is-ok', Math.abs(v) < LIMIT && !+b);
+    }
+    for (const n in FIRE) { const [, , sign, , , , r] = FIRE[n]; if (r !== 'r') btn[n].classList.toggle('is-wanted', Math.abs(s[r]) >= LIMIT && s[r] * sign < 0); }
+    const c = -s.vr, fast = s.r < 5 && c > LIMIT + .001;
+    put($('range'), `${Math.max(0, s.r).toFixed(1)} m`); put($('way'), c < -.005 ? 'Opening' : 'Closing');
+    put($('close'), `${Math.abs(c).toFixed(2)} m/s${fast ? '  SLOW' : ''}`); $('close').classList.toggle('is-fast', fast);
+    const eta = s.r / c; put($('eta'), c > .005 ? `Contact in ${eta < 100 ? Math.round(eta) + ' s' : Math.round(eta / 60) + ' min'}` : c < -.005 ? 'Backing away' : phase === 'docked' ? 'Latched' : 'Holding');
+    $('me').style.left = along(s.r) + '%'; $('soon').style.left = along(s.r - c * 5) + '%';
+  }
+  $('slow').style.left = along(5) + '%'; $('t10').style.left = along(10) + '%'; $('t5').style.left = along(5) + '%';
+
+  /* ---- sound: a puff of gas, only if asked for ---- */
+  let audio = null, noise = null;
+  $('sound').onclick = () => {
+    const on = $('sound').getAttribute('aria-pressed') !== 'true'; $('sound').setAttribute('aria-pressed', on);
+    if (on && !audio) { audio = new AudioContext(); noise = audio.createBuffer(1, audio.sampleRate * .4, audio.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    if (on) { audio.resume(); puff(false); } else audio?.suspend();
+  };
+  function puff(big) {
+    if (!audio || audio.state === 'suspended' && $('sound').getAttribute('aria-pressed') !== 'true') return;
+    const src = audio.createBufferSource(), f = audio.createBiquadFilter(), a = audio.createGain(), t = audio.currentTime, len = big ? .26 : .12;
+    src.buffer = noise; f.type = 'bandpass'; f.frequency.value = big ? 420 : 900; f.Q.value = .7;
+    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(big ? .3 : .14, t + .01); a.gain.exponentialRampToValueAtTime(.001, t + len);
+    src.connect(f).connect(a).connect(audio.destination); src.start(t, 0, len + .02);
+  }
+
+  /* ---- the end of a run ---- */
+  function faults() {
+    const out = [];
+    for (const k of ['roll', 'pitch', 'yaw']) if (Math.abs(s[k]) >= LIMIT) out.push(`${AXES[k][0]} off by ${tenth(s[k])}°`);
+    const off = Math.hypot(s.x, s.y); if (Math.abs(s.x) >= LIMIT || Math.abs(s.y) >= LIMIT) out.push(`Off centre by ${off.toFixed(1)} m`);
+    if (-s.vr > LIMIT + .001) out.push(`Closing at ${(-s.vr).toFixed(2)} m/s`);
+    return out;
+  }
+  let endAt = 0;
+  function end(ok, title, why, rows = []) {
+    phase = ok ? 'docked' : 'failed'; endAt = performance.now(); nulling = 0;
+    const el = $('end'); el.className = `mdh-end ${ok ? 'is-good' : 'is-bad'}`;
+    el.innerHTML = `<h2 id="mdh-title"></h2><p id="mdh-why"></p>${rows.length ? `<ul>${rows.map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join('')}</ul>` : ''}<div>${checkpoint && !ok ? '<button type="button" id="mdh-near">Back to 10 m</button>' : ''}<button type="button" class="mdh-again" id="mdh-again">${ok ? 'Fly again' : 'Start over'}</button></div>`;
+    $('title').textContent = title; $('why').textContent = why;
+    $('again').onclick = () => reset(); if ($('near')) $('near').onclick = () => reset(checkpoint);
+    setTimeout(() => { if (phase === 'fly') return; el.hidden = false; if (!hf.preview) { ($('near') || $('again')).focus({ preventScroll: true }); hf.announce(`${title}. ${why}`); } }, ok ? 1500 : 350);
+  }
+  function contact() {
+    s.r = 0; const bad = faults(), v = -s.vr;
+    if (!bad.length) { s.vx = s.vy = s.vr = s.wroll = s.wpitch = s.wyaw = 0; end(true, 'Docked', 'Soft capture. Latches closing.', [['Touched at', `${v.toFixed(2)} m/s`], ['Off centre', `${Math.round(Math.hypot(s.x, s.y) * 100)} cm`], ['Flight time', `${Math.floor(clock / 60)} min ${Math.round(clock % 60)} s`], ['Pulses', pulses]]); }
+    else { s.vr = Math.max(.12, v * .5); s.wpitch += .5; jolt.vy += hf.reducedMotion ? 0 : 260; end(false, Math.hypot(s.x, s.y) > 3 ? 'Missed the port' : 'No capture', `${bad.join('. ')}.`); }
+    read(true);
+  }
+  function reset(from) {
+    const held = document.activeElement?.closest?.('.mdh-end');
+    s = from ? { ...from, vx: 0, vy: 0, vr: 0, wroll: 0, wpitch: 0, wyaw: 0 } : { ...(hf.preview ? CARD : START) };
+    phase = 'fly'; nulling = 0; plumes = []; if (!from) { clock = 0; pulses = 0; checkpoint = null; warnedNear = false; }
+    size = size || {}; const z = from || hf.preview ? 'small' : 'large'; setSize('move', z, true); setSize('turn', z, true); setSpeed(1);
+    $('end').hidden = true; if (held) btn.fwd.focus({ preventScroll: true });
+    if (!hf.preview && document.readyState === 'complete') hf.announce(rangeWords());
+    read(true);
+  }
+
+  /* ---- keyboard ---- */
+  const byKey = Object.fromEntries(Object.entries(FIRE).map(([n, f]) => [f[3].toLowerCase(), n]));
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase(), n = byKey[k];
+    if (n) { e.preventDefault(); if (e.repeat) slow(n); else { lastFire[n] = performance.now() + 230; fire(n); } return; }
+    if (e.repeat) return;
+    if (k === 'x') { const to = size.move === 'large' || size.turn === 'large' ? 'small' : 'large'; setSize('move', to, true); setSize('turn', to, true); hf.announce(`${to} pulses`); }
+    else if (k === 'n') stopTurning(); else if (k === 'p') hf.announce(everything());
+    else if (k === 'enter' && phase !== 'fly' && !$('end').hidden && !e.target.closest?.('button')) { e.preventDefault(); reset(); }
+  });
+
+  /* ---- the view ---- */
+  let W = 1200, H = 760, MX = 600, MY = 286, ink = {};
+  const RING = 160, FOCAL = 700, EYE = 3.5; // the camera sits 3.5 m behind the nose, so at contact the port's ring fills the reticle exactly
+  function dye() {
+    const probe = document.createElement('i'); root.append(probe); const get = (c) => { probe.style.color = c; return getComputedStyle(probe).color; };
+    ink = { good: get('var(--mdh-good)'), info: get('var(--mdh-info)'), line: get('var(--mdh-line)'), sky: '#05070d', accent: get('color-mix(in oklab, var(--accent) 60%, #fff)'), warm: get('color-mix(in oklab, var(--accent) 45%, #56606e)'), sea: get('color-mix(in oklab, var(--info) 30%, #0b1830)'), rim: get('color-mix(in oklab, var(--info) 55%, #dff0ff)'), panel: get('color-mix(in oklab, var(--accent) 32%, #16213c)') };
+    probe.remove();
+  }
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 500 }, () => { const z = rnd() * 2 - 1, a = rnd() * TAU, q = Math.sqrt(1 - z * z); return [Math.cos(a) * q, z, Math.sin(a) * q, rnd()]; });
+  const clouds = []; // weather systems: a few near-parallel streaks each
+  for (let i = 0; i < 44; i++) { const deg = 8 + Math.sqrt(rnd()) * 52, a = rnd() * TAU, wide = .1 + rnd() * .5; for (let j = 0; j < 6; j++) clouds.push([Math.min(61.5, deg + (rnd() - .5) * 5), a + (rnd() - .5) * wide, wide * (.3 + rnd() * .8), rnd()]); }
+  let cam;
+  const look = (d) => [d[0] * cam.R[0] + d[1] * cam.R[1] + d[2] * cam.R[2], d[0] * cam.U[0] + d[1] * cam.U[1] + d[2] * cam.U[2], d[0] * cam.F[0] + d[1] * cam.F[1] + d[2] * cam.F[2]];
+  const see = (p) => look([p[0] - cam.p[0], p[1] - cam.p[1], p[2] - cam.p[2]]);
+  const flat = (v) => [MX + jolt.x + v[0] / v[2] * FOCAL, MY + jolt.y - v[1] / v[2] * FOCAL];
+  function poly(points, fill, line, width = 1, eye = see) { // clipped at the near plane
+    const v = points.map(eye), out = [], N = .15;
+    for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length]; if (a[2] > N) out.push(flat(a)); if (a[2] > N !== b[2] > N) { const t = (N - a[2]) / (b[2] - a[2]); out.push(flat(a.map((q, j) => q + (b[j] - q) * t))); } }
+    if (out.length < 3) return;
+    g.beginPath(); out.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p)); g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = width; g.stroke(); }
+  }
+  const circle = (r, z, n = 64, a0 = 0) => Array.from({ length: n }, (_, i) => [Math.cos(a0 + i / n * TAU) * r, Math.sin(a0 + i / n * TAU) * r, z]);
+  const rect = (x0, y0, x1, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+  const DOWN = (() => { const v = [.18, -1, .42], l = Math.hypot(...v); return v.map((q) => q / l); })(), SIDE = [DOWN[1], -DOWN[0], 0].map((q) => q / Math.hypot(DOWN[0], DOWN[1]));
+  const THIRD = [DOWN[1] * SIDE[2] - DOWN[2] * SIDE[1], DOWN[2] * SIDE[0] - DOWN[0] * SIDE[2], DOWN[0] * SIDE[1] - DOWN[1] * SIDE[0]];
+  const ground = (deg, a) => { const c = Math.cos(deg * RAD), q = Math.sin(deg * RAD); return DOWN.map((v, i) => v * c + (SIDE[i] * Math.cos(a) + THIRD[i] * Math.sin(a)) * q); };
+
+  function draw(now) {
+    cam = { ...axes(), p: [s.x, s.y, -s.r - EYE] };
+    g.fillStyle = ink.sky; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#fff';
+    for (const d of stars) { const v = look(d); if (v[2] < .1) continue; const [x, y] = flat(v), q = .8 + d[3] * d[3] * 1.8; g.globalAlpha = .3 + d[3] * .6; g.fillRect(x, y, q, q); }
+    g.globalAlpha = 1;
+    // the planet below, turning slowly
+    const disc = (deg) => Array.from({ length: 90 }, (_, i) => ground(deg, i / 90 * TAU));
+    g.globalAlpha = .18; poly(disc(64.5), ink.rim, 0, 1, look); g.globalAlpha = .3; poly(disc(63.2), ink.rim, 0, 1, look); g.globalAlpha = 1;
+    poly(disc(62), ink.sea, ink.rim, 2, look);
+    g.strokeStyle = ink.rim; g.lineCap = 'round';
+    for (const [deg, a, len, m] of clouds) {
+      g.beginPath(); let on = false;
+      for (let i = 0; i <= 8; i++) { const v = look(ground(deg + Math.sin(i * .5 + m * 9) * .5, a + turn + len * i / 8)); if (v[2] < .12) { on = false; continue; } const p = flat(v); g[on ? 'lineTo' : 'moveTo'](...p); on = true; }
+      g.globalAlpha = .06 + m * .1; g.lineWidth = (3 + m * 15) * Math.cos(deg * RAD) ** 1.5 + 1; g.stroke();
+    }
+    g.globalAlpha = 1; g.lineCap = 'butt';
+    station(now);
+
+    const c = [MX, MY], port = see([0, 0, 0]);
+    // reticle, fixed to the capsule
+    const caught = phase === 'docked' ? clamp((now - endAt) / 500, 0, 1) : 0;
+    g.strokeStyle = ink.line; g.lineWidth = 1.5; g.globalAlpha = .75;
+    g.beginPath(); g.arc(...c, RING, 0, TAU); g.stroke();
+    for (let i = -6; i <= 6; i++) { const a = -Math.PI / 2 + i * 5 * RAD * 1.5, l = i % 3 ? 7 : 13; g.beginPath(); g.moveTo(c[0] + Math.cos(a) * RING, c[1] + Math.sin(a) * RING); g.lineTo(c[0] + Math.cos(a) * (RING - l), c[1] + Math.sin(a) * (RING - l)); g.stroke(); }
+    g.globalAlpha = 1; g.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(c[0] + a * 7, c[1] + b * 7); g.lineTo(c[0] + a * 24, c[1] + b * 24); } g.stroke();
+    if (caught) { g.strokeStyle = ink.good; g.lineWidth = 3 + 4 * (1 - caught); g.beginPath(); g.arc(...c, RING + (hf.reducedMotion ? 0 : (1 - caught) * 26), 0, TAU); g.stroke(); }
+
+    // where the station's up is, against the scale at the top. 1.5 degrees of arc per degree of roll
+    const mark = (deg, fill) => { const a = -Math.PI / 2 - clamp(deg, -40, 40) * RAD * 1.5, x = c[0] + Math.cos(a) * (RING - 2), y = c[1] + Math.sin(a) * (RING - 2); g.save(); g.translate(x, y); g.rotate(a - Math.PI / 2); g.beginPath(); g.moveTo(0, 0); g.lineTo(-7, 14); g.lineTo(7, 14); g.closePath(); if (fill) { g.fillStyle = ink.good; g.fill(); } else { g.strokeStyle = ink.info; g.lineWidth = 1.5; g.stroke(); } g.restore(); };
+    if (phase === 'fly') { if (s.wroll) mark(s.roll + s.wroll * 5); mark(s.roll, true); }
+
+    // the target, and a hollow ghost where it will be in five seconds if nothing else is done
+    if (phase === 'fly' && port[2] > .3) {
+      const p = flat(port), f = { ...s, x: s.x + s.vx * 5, y: s.y + s.vy * 5, r: Math.max(0, s.r + s.vr * 5), roll: s.roll + s.wroll * 5, pitch: s.pitch + s.wpitch * 5, yaw: s.yaw + s.wyaw * 5 };
+      const keep = cam; cam = { ...axes(f), p: [f.x, f.y, -f.r - EYE] }; const q = see([0, 0, 0]); cam = keep;
+      if (q[2] > .3) { const e = flat(q), far = Math.hypot(e[0] - p[0], e[1] - p[1]); if (far > 3) { g.strokeStyle = ink.info; g.lineWidth = 1.5; g.setLineDash([3, 5]); g.beginPath(); g.moveTo(...p); g.lineTo(...e); g.stroke(); g.setLineDash([]); diamond(e, 9); g.stroke(); } }
+      g.strokeStyle = ink.good; g.lineWidth = 2.5; diamond(p, 12); g.stroke();
+      const off = Math.hypot(p[0] - c[0], p[1] - c[1]);
+      if (off > RING + 40) { const a = Math.atan2(p[1] - c[1], p[0] - c[0]); g.save(); g.translate(c[0] + Math.cos(a) * (RING - 18), c[1] + Math.sin(a) * (RING - 18)); g.rotate(a); g.fillStyle = ink.good; g.beginPath(); g.moveTo(12, 0); g.lineTo(-5, -8); g.lineTo(-5, 8); g.fill(); g.restore(); }
+    }
+    plume(now);
+  }
+  function diamond(p, r) { g.beginPath(); g.moveTo(p[0], p[1] - r); g.lineTo(p[0] + r, p[1]); g.lineTo(p[0], p[1] + r); g.lineTo(p[0] - r, p[1]); g.closePath(); }
+
+  function station(now) { // always seen from in front, so a fixed back to front order is enough
+    const L = '#8d99ab';
+    for (const e of [-1, 1]) for (const row of [-1, 1]) for (let i = 0; i < 4; i++) { const x = e * (8 + i * 2.5); poly(rect(x, row * .5, x + e * 2.3, row * 4.6, 7), ink.panel, '#5e6b85', 1); poly(rect(x, row * 2.5, x + e * 2.3, row * 2.6, 6.99), '#5e6b85'); }
+    poly(rect(-19, -.3, 19, .3, 6.9), '#4b5566', L); for (let x = -18; x < 18; x += 1.5) poly(rect(x, -.3, x + .08, .3, 6.88), L);
+    poly(rect(-1.5, 2, 1.5, 9, 7.2), '#c3cad4', '#7d8898'); for (let y = 3; y < 9; y++) poly(rect(-1.5, y, 1.5, y + .05, 7.15), '#7d8898');
+    const n = 20; // hull
+    for (let i = 0; i < n; i++) {
+      const a = i / n * TAU, b = (i + 1) / n * TAU, m = (a + b) / 2, nx = Math.cos(m), ny = Math.sin(m);
+      if (nx * (cam.p[0] - nx * 2.2) + ny * (cam.p[1] - ny * 2.2) < 0) continue;
+      const v = Math.round(78 + 70 * Math.max(0, nx * .5 + ny * .8)); poly([[Math.cos(a) * 2.2, Math.sin(a) * 2.2, 1], [Math.cos(b) * 2.2, Math.sin(b) * 2.2, 1], [Math.cos(b) * 2.2, Math.sin(b) * 2.2, 9], [Math.cos(a) * 2.2, Math.sin(a) * 2.2, 9]], `rgb(${v},${v + 6},${v + 16})`, '#667184');
+    }
+    poly(circle(2.2, 1), '#a9b2bf', '#dbe2ea', 1.5); poly(circle(2, .99), '#8b95a5');
+    for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * TAU; poly(circle(.06, .98, 8).map(([x, y, z]) => [x + Math.cos(a) * 1.75, y + Math.sin(a) * 1.75, z]), '#525d6e'); }
+    poly([[-.5, 1.28, .97], [.5, 1.28, .97], [.4, 1.5, .97], [-.4, 1.5, .97]], ink.warm); // the top of the port, so roll is visible
+    for (const q of [-1.42, 1.42]) poly(circle(.17, .97, 16).map(([x, y, z]) => [x + q, y, z]), '#ffe9a8', '#525d6e');
+    for (let i = 0; i < 24; i++) { const a = i / 24 * TAU, b = (i + 1) / 24 * TAU, v = 120 + Math.round(60 * Math.sin((a + b) / 2)); poly([[Math.cos(a) * 1.05, Math.sin(a) * 1.05, .97], [Math.cos(b) * 1.05, Math.sin(b) * 1.05, .97], [Math.cos(b) * .8, Math.sin(b) * .8, 0], [Math.cos(a) * .8, Math.sin(a) * .8, 0]], `rgb(${v},${v + 6},${v + 14})`); }
+    poly(circle(.8, 0), '#dfe5ec', '#fff', 1.5); poly(circle(.66, 0), '#2a3240'); poly(circle(.5, .35), '#394456', '#5b6779');
+    for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * TAU / 3; poly([[Math.cos(a - .26) * .66, Math.sin(a - .26) * .66, 0], [Math.cos(a + .26) * .66, Math.sin(a + .26) * .66, 0], [Math.cos(a) * .4, Math.sin(a) * .4, -.12]], '#b9c2cf', '#fff'); }
+    poly([[0, .22, .1], [.22, 0, .1], [0, -.22, .1], [-.22, 0, .1]], ink.good); poly([[0, .1, .1], [.1, 0, .1], [0, -.1, .1], [-.1, 0, .1]], '#2a3240');
+    if (hf.reducedMotion || now % 1600 < 160) for (const q of [-19, 19]) { const v = see([q, 0, 6.8]); if (v[2] > 1) { g.fillStyle = '#ff6b5e'; g.beginPath(); g.arc(...flat(v), 3.5, 0, TAU); g.fill(); } }
+  }
+
+  // Gas leaves on the side that fired: to go left, the right thruster lights up.
+  function plume(now) {
+    const AT = { left: [[W, MY, -1, 0]], right: [[0, MY, 1, 0]], up: [[MX, H, 0, -1]], down: [[MX, 0, 0, 1]], yleft: [[W, 110, -1, 0]], yright: [[0, 110, 1, 0]], pup: [[MX - 250, H, 0, -1], [MX + 250, H, 0, -1]], pdown: [[MX - 250, 0, 0, 1], [MX + 250, 0, 0, 1]], rleft: [[W, 60, -1, 0], [0, 460, 1, 0]], rright: [[0, 60, 1, 0], [W, 460, -1, 0]], fwd: [[0, 0, .7, .7], [W, 0, -.7, .7]], back: [[0, 470, .7, -.7], [W, 470, -.7, -.7]] };
+    plumes = plumes.filter((p) => now - p.at < (p.big ? 260 : 170));
+    for (const p of plumes) {
+      const t = Math.max(0, (now - p.at) / (p.big ? 260 : 170)), len = (p.big ? 230 : 110) * (hf.reducedMotion ? .8 : .45 + .55 * Math.sqrt(t));
+      for (const [x, y, dx, dy] of AT[p.n]) {
+        const f = g.createRadialGradient(x, y, 0, x, y, len); f.addColorStop(0, 'rgba(255,255,255,.95)'); f.addColorStop(.35, 'rgba(205,225,255,.45)'); f.addColorStop(1, 'rgba(190,215,255,0)');
+        g.globalAlpha = 1 - t * t; g.fillStyle = f; g.beginPath(); g.moveTo(x - dy * 10, y + dx * 10); g.lineTo(x + dx * len - dy * len * .42, y + dy * len + dx * len * .42); g.lineTo(x + dx * len + dy * len * .42, y + dy * len - dx * len * .42); g.lineTo(x + dy * 10, y - dx * 10); g.fill();
+      }
+    }
+    g.globalAlpha = 1;
+  }
+
+  /* ---- time ---- */
+  let raf = 0, before = 0, readAt = 0, spokenAt = 0, turn = 0, nullAt = 0;
+  function fly(dt) {
+    s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; s.roll += s.wroll * dt; s.pitch += s.wpitch * dt; s.yaw += s.wyaw * dt;
+    if (phase !== 'fly') return;
+    clock += dt;
+    if (s.r < 10 && !warnedNear && !hf.preview) {
+      warnedNear = true; checkpoint = { ...s, r: 10 }; for (const [k, m] of [['x', 2], ['y', 2], ['roll', 5], ['pitch', 5], ['yaw', 5]]) checkpoint[k] = clamp(s[k], -m, m); // a second try has to be winnable
+      if (size.move === 'large' || size.turn === 'large') { setSize('move', 'small', true); setSize('turn', 'small', true); toast('Inside 10 m. Small pulses on.'); }
+    }
+    if (s.r < 5 && speed > 1 && !hf.preview) { setSpeed(1); toast('Inside 5 m. Normal time.'); }
+    if (s.r <= 0) contact();
+    else if (s.r > 80 || Math.abs(s.x) > 25 || Math.abs(s.y) > 25) end(false, 'Lost the corridor', 'Drifted too far from the station.');
+  }
+  function frame(now) {
+    const real = clamp((now - before) / 1000, 0, .1); before = now;
+    let left = real * (phase === 'fly' ? speed : 1); while (left > 0) { fly(Math.min(left, 1 / 120)); left -= 1 / 120; }
+    if (phase === 'docked') for (const k of ['x', 'y', 'roll', 'pitch', 'yaw']) s[k] = Math.abs(s[k]) < .003 ? 0 : s[k] * Math.exp(-real / .22); // the latches pull her in square
+    if (phase === 'failed' && now - endAt > 6000) s.vr = s.vx = s.vy = s.wroll = s.wpitch = s.wyaw = 0;
+    turn += real * .004;
+    for (const [p, v] of [['x', 'vx'], ['y', 'vy']]) { jolt[v] += (-420 * jolt[p] - 26 * jolt[v]) * Math.min(real, .03); jolt[p] += jolt[v] * Math.min(real, .03); }
+    if (nulling && now - nullAt > 130) { // counter pulses one after another, never a sudden stop
+      nullAt = now; let any = false;
+      for (const [k, minus, plus] of [['wroll', 'rleft', 'rright'], ['wpitch', 'pdown', 'pup'], ['wyaw', 'yleft', 'yright']]) if (Math.abs(s[k]) > .04) { any = true; fire(s[k] > 0 ? minus : plus, Math.abs(s[k]) >= .5 ? 'large' : 'small', 'assist'); }
+      if (!any) { nulling = 0; toast('Turning stopped'); }
+    }
+    if (hf.preview) pilot(now);
+    draw(now);
+    if (now - readAt > 100) { readAt = now; read(); }
+    if (now - spokenAt > 1000) { spokenAt = now; for (const k in AXES) plate[k].el.setAttribute('aria-label', errWords(k)); }
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* Gallery card: a patient pilot walks every number to zero from 12 m, touches softly, and starts again. */
+  let pilotAt = 0, step = 0;
+  function pilot(now) {
+    if (phase !== 'fly') { if (now - endAt > 4200) reset(); return; }
+    if (now - pilotAt < 210) return; pilotAt = now; speed = 2;
+    const jobs = [['roll', 'wroll', 'rleft', 'rright', .3, 1.2], ['yaw', 'wyaw', 'yleft', 'yright', .3, .9], ['x', 'vx', 'left', 'right', .2, .16], ['pitch', 'wpitch', 'pdown', 'pup', .3, .9], ['y', 'vy', 'down', 'up', .2, .14]];
+    for (let i = 0; i < 6; i++) {
+      const j = step++ % 6;
+      if (j === 5) { const want = s.r > 4 ? .5 : .16; if (-s.vr < want - .025) return fire('fwd', want + s.vr > .09 ? 'large' : 'small', 'pilot'); if (-s.vr > want + .025) return fire('back', -s.vr - want > .09 ? 'large' : 'small', 'pilot'); continue; }
+      const [e, r, minus, plus, k, top] = jobs[j], unit = PULSE[e === 'x' || e === 'y' ? 'move' : 'turn'].small, want = Math.abs(s[e]) < .06 ? 0 : clamp(-s[e] * k, -top, top), gap = want - s[r];
+      if (Math.abs(gap) > unit * .75) return fire(gap > 0 ? plus : minus, Math.abs(gap) > unit * 4 ? 'large' : 'small', 'pilot');
+    }
+  }
+
+  function fit() { const b = root.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; MX = W / 2; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(performance.now()); }
+  const run = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  pad('move', 'Move', ['title', 'up', null, 'fwd', 'left', 'size', 'right', null, 'down', null, 'back']);
+  pad('turn', 'Turn', ['rleft', 'pup', 'rright', 'yleft', 'size', 'yright', 'title', 'pdown', null]);
+  reset(); dye(); fit();
+  hf.on('theme', () => { dye(); draw(performance.now()); }); addEventListener('resize', fit);
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', run);
+  if (!hf.paused) run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

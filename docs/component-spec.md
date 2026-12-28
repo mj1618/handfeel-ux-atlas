@@ -43,7 +43,21 @@ llms.txt           GENERATED entry point for agents
 | terminal | TUIs, CLIs | 960x600 |
 | panel | industrial, medical, aviation, marine instruments | 1200x760 |
 
-**categories** (exactly one): navigation, input, selection, data-display, data-viz, feedback-status, overlay,
+**levels** (`level`, exactly one): how big a piece it is.
+
+| key | what |
+|---|---|
+| element | One control or mark that is used inside other things: a button, a field, a switch, a badge |
+| component | Several elements doing one job together: a menu, a date picker, a table, a dialog |
+| pattern | A way through a task, over several components or steps: checkout, sign-in, bulk edit, undo |
+| layout | A whole page or screen, and how it rearranges when the width changes |
+
+`level` is optional in the schema for now, because components were being built when it was added. Set it on everything new.
+It becomes required once every existing component has one. Until then, tools must accept entries without it.
+
+If two levels fit, ask what somebody would copy: the control, the group, the whole route, or the page.
+
+**categories** (exactly one): layout (page and screen structures), navigation, input, selection, data-display, data-viz, feedback-status, overlay,
 media, communication, commerce, maps-location, time-scheduling, creation-editing, ai-agent, onboarding-auth,
 controls, collaboration, gesture.
 
@@ -66,6 +80,7 @@ dpad, gamepad, voice, gaze, stylus, tilt, glance (no input at all).
   "origin": "sourced",                 // sourced = documented real-world pattern | original = ours
   "summary": "One line, max 140 chars, says what the user can do with it.",
   "description": "2-4 sentences. How it behaves, what makes it work.",
+  "level": "component",                // element | component | pattern | layout
   "formFactors": ["watch"], "category": "input", "domains": [], "styles": ["native-ios"],
   "interactions": ["crown", "tap"],
   "aka": ["rotary picker", "digital crown input"],  // synonyms people/agents would search
@@ -96,6 +111,8 @@ dpad, gamepad, voice, gaze, stylus, tilt, glance (no input at all).
    `<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>`
 3. Render only what is **on the screen**. The gallery draws the device bezel. Fill the viewport; no page scroll unless scrolling is the point;
    no title banners such as "Demo of X", no instructions panel. Put how-to in `controls`. A real product screen with believable content.
+   One exception: a `layout` has a small, visible way to change its width (a drag handle at the edge, or a narrow / medium / wide switch),
+   because how it rearranges is the point. Keep it outside the component markers and hide it when `hf.preview` is true.
 4. Wrap the liftable part in `<!-- handfeel:component:start -->` / `<!-- handfeel:component:end -->` and prefix its classes with a short unique prefix.
 5. **Theme with tokens.** Colours come from the custom properties in section 5 so the whole gallery can be recoloured.
    `color-mix()` for tints. Hard-coded colours only where meaning demands it (an artificial horizon's sky, a skin swatch) or a genre look
@@ -110,6 +127,8 @@ dpad, gamepad, voice, gaze, stylus, tilt, glance (no input at all).
 8. Card preview: `hf.preview` is true inside a gallery card. Then start in an interesting mid-use state and, if it helps,
    loop a calm self-running demo of the interaction. Never steal focus, never play sound, stop timers when `document.hidden`.
 9. No sound without a user gesture. Real behaviour beats fake: state changes, undo, edge cases, empty and error states where they matter.
+   Everyday pieces have every state they can meet in real use: none, one, many, long names, loading, error. Each must be reachable in the demo
+   by using it, and `controls` says how. They also follow [PRINCIPLES.md](PRINCIPLES.md).
 10. Original artwork, icons and copy. Do not copy brand logos, brand assets, source code or marketing text. Use fictional product names in demos.
 
 ## 5. Tokens (kit/tokens.css defines them, kit/themes.css sets them per `html[data-theme]`)
@@ -145,6 +164,11 @@ Say what was observed. Never claim a human tested it, never invent a measurement
     "scores": { "learnability": 4, "efficiency": 4, "comfort": 3, "feedback": 5, "forgiveness": 3, "delight": 4 }, // 1-5, 3 = ordinary, 5 is rare
     "tasks": [{ "task": "", "completed": true, "steps": 2, "note": "" }],
     "measured": { "minTargetPx": 44, "keyboardOnly": true, "consoleErrors": 0, "minContrast": 4.8 }, // null when not measured
+    "blind": {                         // optional: first use from screenshots alone, prompts/blind-test.md. Expected for everyday pieces
+      "goals": [{ "goal": "", "reached": true, "presses": 2, "wrongTurns": 0, "firstPressRight": true,
+                  "ease": 6, "stoppedBy": null }],   // ease 1-7. stoppedBy: the words or thing that slowed them, or null
+      "firstPressRate": 0.8,           // share of goals whose first press was right, 0 to 1
+      "meanEase": 6.2 },               // mean of ease, one decimal
     "openIssues": ["..."],
     "verdict": "ship|ship-with-caveats|needs-work"
   }

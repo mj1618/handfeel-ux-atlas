@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month Duration Dial</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .mdd {
+    /* One light, above and to the left. Everything raised or pressed is built from these four. */
+    --hi: light-dark(rgb(255 255 255 / .9), rgb(255 255 255 / .07));
+    --lo: light-dark(color-mix(in srgb, var(--text) 24%, transparent), rgb(0 0 0 / .55));
+    --plate: color-mix(in srgb, var(--bg) 82%, var(--surface));
+    --groove: color-mix(in srgb, var(--surface-2) 86%, var(--text) 5%);
+    --dome: light-dark(var(--surface), color-mix(in srgb, var(--surface-2) 90%, white));
+    --raised: -5px -5px 12px var(--hi), 6px 7px 16px var(--lo);
+    --pressed: inset 3px 4px 8px var(--lo), inset -3px -3px 6px var(--hi);
+    position: relative; width: 100%; height: 100%; min-height: 700px; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .mdd-page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 14px 20px 18px; }
+  .mdd [hidden] { display: none !important; }
+  .mdd button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; font-weight: 600; }
+
+  .mdd-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 228px; padding: 4px; border-radius: 28px; background: var(--groove); box-shadow: var(--pressed); }
+  .mdd-tabs button { height: 44px; border-radius: 24px; font-size: 15px; color: var(--text); }
+  .mdd-tabs button[aria-selected="true"] { background: var(--plate); box-shadow: 2px 3px 7px var(--lo), inset 0 0 0 1px var(--border); }
+
+  .mdd h1 { margin: 16px 0 12px; font: 600 25px/30px var(--font-display); text-align: center; text-wrap: balance; }
+
+  .mdd-starts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+  .mdd-starts button {
+    height: 50px; border-radius: calc(var(--radius) + 2px); background: var(--plate); box-shadow: -3px -3px 7px var(--hi), 3px 4px 9px var(--lo), inset 0 0 0 1px var(--border);
+    font-size: 14px; line-height: 17px; transition: box-shadow var(--dur-2), background var(--dur-2);
+  }
+  .mdd-starts small { display: block; font-size: 12px; line-height: 15px; font-weight: 500; color: var(--text-muted); }
+  .mdd-starts button[aria-checked="true"] { background: var(--groove); box-shadow: inset 0 0 0 2px var(--accent), var(--pressed); }
+  .mdd-starts button[aria-checked="true"] small { color: var(--text); }
+
+  /* ---- the dial ---- */
+  .mdd-stage { position: relative; width: 350px; height: 324px; margin-top: 14px; }
+  .mdd-ring {
+    position: absolute; left: 15px; top: 0; width: 320px; height: 320px; border-radius: 50%;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--plate) 90%, white 10%), var(--plate) 60%);
+    box-shadow: var(--raised), inset 0 0 0 1px var(--border); touch-action: none; cursor: pointer;
+  }
+  .mdd-ring:focus { outline: 0; }
+  .mdd-ring.is-held { cursor: grabbing; }
+  .mdd-groove, .mdd-island { position: absolute; border-radius: 50%; pointer-events: none; }
+  .mdd-groove { inset: 10px; background: var(--groove); box-shadow: inset 5px 7px 14px var(--lo), inset -4px -4px 9px var(--hi), inset 0 0 0 1.5px color-mix(in srgb, var(--text-muted) 85%, transparent); }
+  .mdd-ring svg { position: absolute; inset: 0; width: 320px; height: 320px; overflow: visible; pointer-events: none; }
+  .mdd-island {
+    inset: 70px; background: linear-gradient(145deg, var(--plate), color-mix(in srgb, var(--plate) 92%, var(--text)));
+    box-shadow: -2px -3px 7px var(--hi), 5px 7px 13px var(--lo), inset 0 0 0 1.5px color-mix(in srgb, var(--text-muted) 85%, transparent);
+  }
+  .mdd-dish {
+    position: absolute; left: 97px; top: 82px; width: 156px; height: 156px; border-radius: 50%; background: var(--plate); box-shadow: var(--pressed); cursor: default;
+    display: grid; align-content: center; justify-items: center; overflow: hidden;
+  }
+  .mdd-roll {
+    position: relative; width: 130px; height: 84px; overflow: hidden; margin-top: -4px;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  }
+  .mdd-roll span { position: absolute; inset: 0; text-align: center; font: 700 78px/84px var(--font-ui); letter-spacing: -.04em; font-variant-numeric: tabular-nums; will-change: transform; }
+  .mdd-word { font-size: 17px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .mdd-word i { font-style: normal; display: inline-block; max-width: 1em; overflow: hidden; vertical-align: bottom; transition: max-width var(--dur-2), opacity var(--dur-2); }
+  .mdd-word.is-one i { max-width: 0; opacity: 0; }
+
+  .mdd-fill-base { fill: url(#mdd-tube); }
+  .mdd-fill-light { fill: url(#mdd-light); }
+  .mdd-glow { fill: none; stroke: var(--accent); stroke-width: 58; opacity: 0; filter: blur(14px); }
+  .mdd-knob-body { fill: url(#mdd-dome); }
+  .mdd-focus { fill: none; stroke: none; }
+  .mdd-ring:focus-visible .mdd-focus { stroke: var(--text); stroke-width: 3.5; }
+  .mdd-ring:focus-visible .mdd-focus.is-gap { stroke: var(--bg); stroke-width: 8; }
+
+  .mdd-step {
+    position: absolute; bottom: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--plate) !important;
+    box-shadow: -4px -4px 9px var(--hi), 4px 5px 11px var(--lo), inset 0 0 0 1px var(--border); transition: box-shadow var(--dur-1);
+  }
+  .mdd-step:active { box-shadow: var(--pressed), inset 0 0 0 1px var(--border); }
+  .mdd-step[aria-disabled="true"] { box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); cursor: default; }
+  .mdd-step[aria-disabled="true"] svg { opacity: .45; }
+  .mdd-step svg { display: block; margin: auto; }
+
+  /* ---- what it means ---- */
+  .mdd-sum { margin-top: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+  .mdd-sum p { margin: 0; }
+  .mdd-when { font-size: 19px; line-height: 25px; font-weight: 650; }
+  .mdd-price { font-size: 15px; line-height: 21px; }
+  .mdd-fee { font-size: 13px; line-height: 19px; color: var(--good); font-weight: 550; transition: opacity var(--dur-2); }
+  .mdd-fee.is-off { opacity: 0; }
+
+  .mdd-foot { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: auto; }
+  .mdd-foot button { height: 50px; padding: 0 16px; border-radius: 26px; font-size: 16px; }
+  .mdd-foot .mdd-skip { margin-left: -12px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .mdd .mdd-next { min-width: 148px; background: var(--accent); color: var(--on-accent); box-shadow: 3px 5px 12px var(--lo), inset 0 1px 0 rgb(255 255 255 / .25); transition: transform var(--dur-1); }
+  .mdd-next:active { transform: translateY(1px) scale(.98); }
+
+  .mdd-dates { flex: 1; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 0 16px 40px; text-align: center; }
+  .mdd-dates p { margin: 0; color: var(--text-muted); max-width: 30ch; }
+  .mdd-dates b { font-size: 19px; }
+  .mdd-cal { display: grid; grid-template-columns: repeat(7, 18px); gap: 7px; padding: 18px; border-radius: 20px; background: var(--groove); box-shadow: var(--pressed); }
+  .mdd-cal i { width: 18px; height: 18px; border-radius: 50%; background: var(--plate); box-shadow: 1px 2px 4px var(--lo); }
+  .mdd-cal i.on { background: var(--accent); }
+  .mdd-soft { height: 48px; padding: 0 20px !important; border-radius: 24px; background: var(--plate) !important; box-shadow: var(--raised), inset 0 0 0 1px var(--border); }
+
+  /* ---- after Next ---- */
+  .mdd-found { align-items: stretch; background: var(--bg); gap: 14px; }
+  .mdd-found h1 { margin: 6px 0 0; text-align: left; }
+  .mdd-trip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 8px 12px 18px; border-radius: 20px; background: var(--groove); box-shadow: var(--pressed); }
+  .mdd-trip b, .mdd-trip span { display: block; }
+  .mdd-trip span { font-size: 14px; }
+  .mdd-trip button { min-width: 82px; height: 44px; border-radius: 22px; background: var(--plate); box-shadow: 2px 3px 8px var(--lo), inset 0 0 0 1px var(--border); font-size: 15px; }
+  .mdd-home { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; padding: 10px; border-radius: 20px; background: var(--plate); box-shadow: var(--raised), inset 0 0 0 1px var(--border); }
+  .mdd-home svg { display: block; width: 116px; height: 104px; border-radius: 12px; }
+  .mdd-home b { display: block; font-size: 16px; line-height: 20px; }
+  .mdd-home span { display: block; font-size: 13px; line-height: 19px; color: var(--text-muted); }
+  .mdd-home em { display: block; margin-top: 6px; font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .mdd * { transition: none !important; } }
+</style>
+
+<main class="mdd">
+  <section class="mdd-page" id="mdd-pick" aria-label="When">
+    <div class="mdd-tabs" role="tablist" aria-label="Kind of stay">
+      <button type="button" role="tab" id="mdd-tab-dates" aria-selected="false" aria-controls="mdd-dates" tabindex="-1">Dates</button>
+      <button type="button" role="tab" id="mdd-tab-months" aria-selected="true" aria-controls="mdd-months">Months</button>
+    </div>
+
+    <div id="mdd-months" role="tabpanel" aria-labelledby="mdd-tab-months" style="display:contents">
+      <h1>How long in Lisbon?</h1>
+      <div class="mdd-starts" id="mdd-starts" role="radiogroup" aria-label="Move in"></div>
+      <div class="mdd-stage">
+        <div class="mdd-ring" id="mdd-ring" role="slider" tabindex="0" aria-label="Length of stay" aria-valuemin="1" aria-valuemax="12">
+          <div class="mdd-groove"></div>
+          <svg viewBox="-160 -160 320 320" aria-hidden="true">
+            <defs>
+              <radialGradient id="mdd-tube" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="148">
+                <stop offset=".62" style="stop-color:color-mix(in srgb, var(--accent) 84%, black)"/>
+                <stop offset=".70" style="stop-color:var(--accent)"/>
+                <stop offset=".84" style="stop-color:color-mix(in srgb, var(--accent) 86%, white)"/>
+                <stop offset=".93" style="stop-color:var(--accent)"/>
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--accent) 84%, black)"/>
+              </radialGradient>
+              <linearGradient id="mdd-light" gradientUnits="userSpaceOnUse" x1="-100" y1="-120" x2="100" y2="130">
+                <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
+              </linearGradient>
+              <radialGradient id="mdd-dome" cx=".36" cy=".28" r=".85">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--dome) 86%, white)"/>
+                <stop offset=".55" style="stop-color:var(--dome)"/>
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--dome) 86%, black)"/>
+              </radialGradient>
+            </defs>
+            <circle class="mdd-glow" id="mdd-glow" r="120"/>
+            <path class="mdd-fill-base" id="mdd-fill"/><path class="mdd-fill-light" id="mdd-fill2"/>
+            <g id="mdd-dots"></g>
+            <g id="mdd-knob">
+              <circle class="mdd-focus is-gap" r="31"/><circle class="mdd-focus" r="32"/>
+              <ellipse id="mdd-shade" cx="3" cy="5" rx="24" ry="24" fill="#000" opacity=".35" style="filter:blur(4px)"/>
+              <g id="mdd-cap">
+                <circle class="mdd-knob-body" r="24"/>
+                <circle r="23.4" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="52 96" transform="rotate(178)"/>
+                <!-- grip: a shallow dish, lit from above like everything else -->
+                <circle r="11" cy=".5" style="fill:color-mix(in srgb, var(--dome) 91%, var(--text))"/>
+                <path d="M-4 -4.5v9M0 -5.5v11M4 -4.5v9" fill="none" style="stroke:var(--text-muted)" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+          <div class="mdd-island"></div>
+        </div>
+        <div class="mdd-dish" id="mdd-dish" aria-hidden="true">
+          <div class="mdd-roll" id="mdd-roll"></div>
+          <div class="mdd-word" id="mdd-word">month<i>s</i></div>
+        </div>
+        <button type="button" class="mdd-step" id="mdd-less" style="left:0" aria-label="One month shorter"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <button type="button" class="mdd-step" id="mdd-more" style="right:0" aria-label="One month longer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="mdd-sum">
+        <p class="mdd-when" id="mdd-when"></p>
+        <p class="mdd-price" id="mdd-price"></p>
+        <p class="mdd-fee" id="mdd-fee">Lower service fee after month 3</p>
+      </div>
+    </div>
+
+    <div class="mdd-dates" id="mdd-dates" role="tabpanel" aria-labelledby="mdd-tab-dates" hidden>
+      <div class="mdd-cal" id="mdd-cal" aria-hidden="true"></div>
+      <b>Dates is for stays under a month</b>
+      <p>Pick exact nights, up to 28 of them. <span id="mdd-kept"></span></p>
+      <button type="button" class="mdd-soft" id="mdd-back">Back to months</button>
+    </div>
+
+    <div class="mdd-foot"><button type="button" class="mdd-skip" id="mdd-skip">Skip</button><button type="button" class="mdd-next" id="mdd-next">Next</button></div>
+  </section>
+
+  <section class="mdd-page mdd-found" id="mdd-found" aria-label="Homes" hidden>
+    <h1 tabindex="-1" id="mdd-found-h" style="outline:0">Three homes in Lisbon</h1>
+    <div class="mdd-trip"><div><b id="mdd-trip-a"></b><span id="mdd-trip-b"></span></div><button type="button" id="mdd-edit" aria-label="Change when">Change</button></div>
+    <div id="mdd-homes" style="display:grid;gap:14px"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('mdd-' + id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const ring = $('ring'), knob = $('knob'), stage = ring.parentElement;
+  const MIN = 1, MAX = 12, MID = 120, OUT = 148, IN = 92, R = (OUT - IN) / 2;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- dates and prices ---- */
+  const DAY = 864e5, TODAY = Date.UTC(2026, 11, 28); // the evening this family is planning on
+  const STARTS = [['Today', TODAY], ['Next week', TODAY + 7 * DAY], ['1 Feb', Date.UTC(2027, 1, 1)], ['1 Mar', Date.UTC(2027, 2, 1)]];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const RATE = [0, 2480, 2390, 2310, 2180, 2140, 2110, 2080, 2050, 2020, 1990, 1960, 1890];
+  const usd = (n) => '$' + n.toLocaleString('en-US');
+  function plus(ms, n) { // 31 Jan + 1 month is 28 Feb, not 3 Mar
+    const d = new Date(ms), y = d.getUTCFullYear(), m = d.getUTCMonth() + n;
+    return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate()));
+  }
+  const day = (ms, year) => { const d = new Date(ms); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${year ? ' ' + d.getUTCFullYear() : ''}`; };
+  let start = 2;
+  function span(n) {
+    const a = STARTS[start][1], b = plus(a, n);
+    return `${day(a, new Date(a).getUTCFullYear() !== new Date(b).getUTCFullYear())} to ${day(b, true)}`;
+  }
+  const count = (n) => `${n} month${n === 1 ? '' : 's'}`;
+
+  /* ---- state. Everything on the ring is counted in months; one month is 30 degrees ---- */
+  let value = 5;               // the choice
+  let pos = value, vel = 0;    // where the knob is drawn
+  let roll = value, rollV = 0; // where the number tape is
+  let seen = value;            // whole month the knob is nearest to
+  let hand = null;             // the finger on the ring
+  let lift = 0, glow = 0, sweep = -1, raf = 0, before = 0, soft = false;
+  const pulse = new Array(13).fill(0);
+
+  /* ---- drawing ---- */
+  const pt = (r, a) => { const t = a * Math.PI / 180; return `${(r * Math.sin(t)).toFixed(2)} ${(-r * Math.cos(t)).toFixed(2)}`; };
+  function arc(r, a, b) { // in thirds, so a closed ring is not a zero-length arc
+    let s = '';
+    for (let i = 1; i <= 3; i++) s += `A${r} ${r} 0 0 ${b > a ? 1 : 0} ${pt(r, a + (b - a) * i / 3)}`;
+    return s;
+  }
+  function tube(end) { // soft square at twelve o'clock, half circle cupping the knob
+    const open = clamp((342 - end) / 16, 0, 1), s = 4.5 * open, c = 13 * open, o = s + c / OUT * 57.3, n = s + c / IN * 57.3; // both vanish as the ring closes
+    return `M${pt(OUT, o)}${arc(OUT, o, end)}A${R} ${R} 0 0 1 ${pt(IN, end)}${arc(IN, end, n)}Q${pt(IN, s)} ${pt(IN + c, s)}L${pt(OUT - c, s)}Q${pt(OUT, s)} ${pt(OUT, o)}Z`;
+  }
+  const dots = Array.from({ length: 13 }, (_, i) => {
+    if (!i) return null;
+    const c = document.createElementNS(NS, 'circle'), [x, y] = pt(MID, i * 30).split(' ');
+    c.setAttribute('cx', x); c.setAttribute('cy', y);
+    $('dots').append(c);
+    return c;
+  });
+  const tape = Array.from({ length: 12 }, (_, i) => { const s = document.createElement('span'); s.textContent = i + 1; $('roll').append(s); return s; });
+
+  function draw() {
+    const a = pos * 30, d = tube(Math.max(a, 14));
+    $('fill').setAttribute('d', d); $('fill2').setAttribute('d', d);
+    const t = a * Math.PI / 180;
+    knob.setAttribute('transform', `translate(${MID * Math.sin(t)} ${-MID * Math.cos(t)})`);
+    $('cap').setAttribute('transform', `translate(${-lift * 1.2} ${-lift * 2.2}) scale(${1 + lift * 0.05})`);
+    $('shade').setAttribute('transform', `translate(${lift * 2} ${lift * 4})`);
+    $('glow').style.opacity = glow * 0.75;
+    for (let i = 1; i <= 12; i++) {
+      const on = i <= pos + 0.45, p = pulse[i];
+      dots[i].setAttribute('r', (i % 3 ? 2.6 : 4) * (1 + p * 1.5));
+      dots[i].style.fill = on ? 'var(--on-accent)' : 'var(--text-muted)';
+    }
+    tape.forEach((el, i) => {
+      const y = (roll - 1 - i) * 100; // more months come down from above, like turning a tape up
+      el.style.visibility = Math.abs(y) < 100 ? '' : 'hidden';
+      el.style.transform = `translateY(${y}%)`;
+    });
+  }
+
+  function tell(n) { // the words that follow the knob
+    $('when').textContent = span(n);
+    $('price').textContent = n === 1 ? `about ${usd(RATE[1])} for the month` : `about ${usd(RATE[n])} a month, ${usd(RATE[n] * n)} total`;
+    $('fee').classList.toggle('is-off', n <= 3);
+    $('word').classList.toggle('is-one', n === 1);
+  }
+  function commit() { // the words that belong to the choice
+    ring.setAttribute('aria-valuenow', value);
+    ring.setAttribute('aria-valuetext', `${count(value)}, ${span(value)}`);
+    $('less').setAttribute('aria-disabled', value === MIN);
+    $('more').setAttribute('aria-disabled', value === MAX);
+  }
+  function passed(n) {
+    seen = n;
+    pulse[n] = 1;
+    if (hand && hand.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(n === MAX ? 18 : 6);
+    if (n === MAX) { sweep = 0; glow = 1; } // the ring closes
+    tell(n);
+  }
+
+  /* ---- feel ---- */
+  // Under the finger the knob leans a few pixels towards each month, so the months can be felt going by.
+  // Past either end it gives a little and no more.
+  function leaning(raw) {
+    if (raw > MAX) return MAX + 0.42 * (1 - 1 / (1 + (raw - MAX) * 1.1));
+    if (raw < MIN) return MIN - 0.42 * (1 - 1 / (1 + (MIN - raw) * 1.1));
+    return raw - 0.42 * Math.sin(raw * Math.PI * 2) / (Math.PI * 2);
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.032, (now - before) / 1000 || 0.016), still = hf.reducedMotion;
+    before = now;
+    const goal = hand ? leaning(hand.raw) : value;
+    if (still || (hand && !hand.glide)) { vel = still ? 0 : clamp((goal - pos) / dt, -30, 30); pos = goal; } else {
+      const k = hand ? 620 : soft ? 60 : 330, c = 2 * Math.sqrt(k) * (hand || soft ? 1 : 0.68); // resting: a hint of overshoot
+      for (let i = 0; i < 4; i++) { vel += (k * (goal - pos) - c * vel) * dt / 4; pos += vel * dt / 4; }
+      if (hand && Math.abs(goal - pos) < 0.05) hand.glide = false; // caught up: from here on it is under the finger
+      if (!hand && Math.abs(goal - pos) < 0.002 && Math.abs(vel) < 0.02) { pos = goal; vel = 0; }
+    }
+    const n = clamp(Math.round(pos), MIN, MAX);
+    if (n !== seen) passed(n);
+
+    if (still) { roll = seen; rollV = 0; lift = hand ? 1 : 0; glow = 0; sweep = -1; pulse.fill(0); } else {
+      for (let i = 0; i < 4; i++) { rollV += (900 * (seen - roll) - 54 * rollV) * dt / 4; roll += rollV * dt / 4; }
+      if (Math.abs(seen - roll) < 0.002 && Math.abs(rollV) < 0.05) { roll = seen; rollV = 0; }
+      lift += ((hand ? 1 : 0) - lift) * (1 - Math.exp(-dt * 22));
+      if (Math.abs((hand ? 1 : 0) - lift) < 0.01) lift = hand ? 1 : 0;
+      if (sweep >= 0) { // light runs round all twelve
+        const was = sweep; sweep += dt * 26;
+        for (let i = Math.ceil(was); i < sweep; i++) if (i >= 1 && i <= 12) pulse[i] = 1;
+        if (sweep > 13) sweep = -1;
+      }
+      glow = sweep >= 0 ? 1 : glow * Math.exp(-dt * 3.5); if (glow < 0.01) glow = 0;
+      for (let i = 1; i <= 12; i++) { pulse[i] *= Math.exp(-dt * 9); if (pulse[i] < 0.01) pulse[i] = 0; }
+    }
+    draw();
+    const busy = pos !== goal || vel || roll !== seen || glow || sweep >= 0 || lift !== (hand ? 1 : 0) || pulse.some(Boolean);
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  let sayTimer;
+  function set(n, quiet) {
+    const next = clamp(n, MIN, MAX);
+    if (next === value && n !== next && !hf.reducedMotion) { vel += n > next ? 5 : -5; } // already at the end: a nudge that says so
+    value = next;
+    commit(); wake();
+    clearTimeout(sayTimer);
+    if (!quiet && !hf.preview && document.activeElement !== ring) sayTimer = setTimeout(() => hf.announce(ring.getAttribute('aria-valuetext')), 450);
+  }
+
+  /* ---- finger on the ring ---- */
+  function where(e) {
+    const b = ring.getBoundingClientRect(), s = 320 / b.width;
+    const x = (e.clientX - b.left - b.width / 2) * s, y = (e.clientY - b.top - b.height / 2) * s;
+    return { r: Math.hypot(x, y), at: ((Math.atan2(x, -y) * 6 / Math.PI) + 12) % 12 }; // 0..12, clockwise from the top
+  }
+  const face = (at) => at < 0.5 ? at + 12 : at; // what that spot on the ring stands for
+  ring.addEventListener('pointerdown', (e) => {
+    if (e.button || hand) return;
+    const p = where(e);
+    if (p.r < 78 || p.r > 166) return;
+    ring.setPointerCapture(e.pointerId);
+    clearTimeout(sayTimer);
+    soft = false;
+    let off = p.at - pos % 12; off -= Math.round(off / 12) * 12;
+    const onKnob = Math.abs(off) * 30 * Math.PI / 180 * MID < 32;
+    hand = { id: e.pointerId, last: p.at, touch: e.pointerType !== 'mouse', raw: onKnob ? pos : face(p.at), glide: !onKnob, lost: false };
+    ring.classList.add('is-held');
+    wake();
+  });
+  ring.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== hand?.id) return;
+    const p = where(e);
+    if (p.r < 40) { hand.lost = true; return; } // near the middle the angle means nothing
+    if (hand.lost) { hand.lost = false; hand.raw = face(p.at); hand.glide = true; } else {
+      let d = p.at - hand.last; d -= Math.round(d / 12) * 12;
+      hand.raw += d; // turns add up, so going past the top holds at 12 instead of falling to 1
+      if (hand.raw >= MAX + 12) hand.raw -= 12;
+      if (hand.raw <= MIN - 12) hand.raw += 12;
+    }
+    hand.last = p.at;
+    const n = clamp(Math.round(hand.raw), MIN, MAX);
+    if (n !== value) { value = n; commit(); }
+    wake();
+  });
+  const drop = (e) => {
+    if (e.pointerId !== hand?.id) return;
+    const n = clamp(Math.round(hand.raw), MIN, MAX);
+    hand = null;
+    vel = clamp(vel, -4, 4);
+    ring.classList.remove('is-held');
+    set(n);
+  };
+  ring.addEventListener('pointerup', drop);
+  ring.addEventListener('pointercancel', drop);
+
+  /* ---- keys, wheel, buttons ---- */
+  addEventListener('keydown', (e) => { // the tabs and start dates keep their own arrows
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || $('found').hidden === false || $('dates').hidden === false) return;
+    const n = { ArrowUp: value + 1, ArrowRight: value + 1, ArrowDown: value - 1, ArrowLeft: value - 1, PageUp: value + 3, PageDown: value - 3, Home: MIN, End: MAX }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); soft = false; set(n);
+  });
+  let turned = 0;
+  stage.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    turned += clamp(-e.deltaY / 60, -1, 1);
+    if (Math.abs(turned) >= 1) { soft = false; set(value + Math.sign(turned)); turned = 0; }
+  }, { passive: false });
+  $('less').onclick = () => { soft = false; set(value - 1); };
+  $('more').onclick = () => { soft = false; set(value + 1); };
+
+  STARTS.forEach(([name, ms], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'radio');
+    b.innerHTML = `${name}<small>${i < 2 ? day(ms) : `in ${Math.round((ms - TODAY) / DAY / 7)} weeks`}</small>`;
+    b.onclick = () => pickStart(i);
+    $('starts').append(b);
+  });
+  function pickStart(i, focus) {
+    start = i;
+    [...$('starts').children].forEach((b, j) => { b.setAttribute('aria-checked', i === j); b.tabIndex = i === j ? 0 : -1; if (focus && i === j) b.focus(); });
+    tell(seen); commit();
+    if (!hf.preview && started) hf.announce(`${count(value)}, ${span(value)}`);
+  }
+  let started = false;
+  $('starts').addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); pickStart((start + d + 4) % 4, true); }
+  });
+
+  function tab(months, focus) {
+    $('tab-months').setAttribute('aria-selected', months); $('tab-dates').setAttribute('aria-selected', !months);
+    $('tab-months').tabIndex = months ? 0 : -1; $('tab-dates').tabIndex = months ? -1 : 0;
+    $('months').style.display = months ? 'contents' : 'none';
+    $('dates').hidden = months;
+    $('next').style.visibility = months ? '' : 'hidden';
+    $('kept').textContent = `Your ${count(value)} from ${day(STARTS[start][1])} ${value === 1 ? 'is' : 'are'} kept.`;
+    if (focus) $(months ? 'tab-months' : 'tab-dates').focus();
+  }
+  $('tab-months').onclick = () => tab(true);
+  $('tab-dates').onclick = () => tab(false);
+  $('back').onclick = () => tab(true, true);
+  document.querySelector('.mdd-tabs').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); tab(e.key === 'ArrowRight', true); }
+  });
+  $('cal').innerHTML = Array.from({ length: 28 }, (_, i) => `<i${i > 8 && i < 14 ? ' class="on"' : ''}></i>`).join('');
+
+  /* ---- where it leads ---- */
+  const HOMES = [['Long shutters, Graça', 'One bedroom, shared terrace', 0.94, 'c1', 3], ['Over the bakery', 'Studio in Campo de Ourique', 0.83, 'c4', 2], ['Tile house, Alcântara', 'Two bedrooms, river view', 1.21, 'c6', 4]];
+  function leave(any) {
+    $('trip-a').textContent = any ? 'Any time, any length' : count(value);
+    $('trip-b').textContent = any ? 'Typical monthly prices' : span(value);
+    $('homes').innerHTML = HOMES.map(([name, what, k, c, w]) => {
+      const rate = Math.round(RATE[any ? 1 : value] * k / 10) * 10;
+      const wins = Array.from({ length: w * 2 }, (_, i) => `<rect x="${58 - w * 11 + (i % w) * 22 + 4}" y="${34 + (i / w | 0) * 27}" width="13" height="19" rx="6.5" fill="${i % 3 ? 'var(--surface)' : 'var(--accent-2)'}"/>`).join('');
+      return `<div class="mdd-home"><svg viewBox="0 0 116 104" aria-hidden="true"><rect width="116" height="104" style="fill:color-mix(in srgb, var(--${c}) 26%, var(--surface-2))"/><path d="M${58 - w * 11 - 7} 26h${w * 22 + 14}v78h-${w * 22 + 14}z" style="fill:color-mix(in srgb, var(--${c}) 72%, var(--surface))"/><path d="M${58 - w * 11 - 12} 26l${w * 11 + 12}-15 ${w * 11 + 12} 15z" style="fill:color-mix(in srgb, var(--c2) 70%, var(--text) 20%)"/>${wins}<rect x="51" y="87" width="14" height="17" rx="2" style="fill:var(--text)"/></svg><div><b>${name}</b><span>${what}</span><em><strong>${usd(rate)}</strong> a month${any || value === 1 ? '' : `<br>${usd(rate * value)} total`}</em></div></div>`;
+    }).join('');
+    $('pick').hidden = true; $('found').hidden = false; $('found-h').focus();
+  }
+  $('next').onclick = () => leave(false);
+  $('skip').onclick = () => leave(true);
+  $('edit').onclick = () => { $('found').hidden = true; $('pick').hidden = false; tab(true); ring.focus({ focusVisible: false }); };
+
+  /* ---- start ---- */
+  pickStart(2); started = true; tell(value); commit(); draw();
+
+  if (hf.preview && hf.reducedMotion) return; // the card stays still
+  if (hf.preview) { // a slow hand, resting on every month between three and nine
+    const path = [6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 4, 5];
+    let i = 0, timer;
+    soft = true;
+    const step = () => { timer = setTimeout(() => { soft = true; set(path[i++ % path.length], true); step(); }, 1500); };
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', () => { clearTimeout(timer); step(); });
+    if (!hf.paused) step();
+  } else if (!hf.reducedMotion) { // the knob arrives, so it is plain that it moves
+    pos = 3.6; roll = seen = 4; tell(4); setTimeout(wake, 120);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

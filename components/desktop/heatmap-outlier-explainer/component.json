@@ -1,0 +1,142 @@
+{
+  "id": "heatmap-outlier-explainer",
+  "name": "Heatmap Outlier Explainer",
+  "origin": "sourced",
+  "summary": "Draw a box around a strange patch on a latency heatmap and see which fields make those requests different.",
+  "description": "A query builder that starts from 'that looks odd'. Drag a box over any part of the heatmap: cells outside turn grey, and every field is compared inside against outside while you draw, as paired bars that each add up to 100 percent of their own group. Let go and the most different fields slide to the front. Rest on a value to light up only its requests in the heatmap, then keep it, exclude it or group by it; each choice shows its outcome before you commit, and all of it can be undone.",
+  "formFactors": [
+    "desktop"
+  ],
+  "category": "data-viz",
+  "domains": [
+    "developer",
+    "science"
+  ],
+  "styles": [
+    "dense-pro",
+    "minimal"
+  ],
+  "interactions": [
+    "drag",
+    "tap",
+    "hover",
+    "keyboard",
+    "type"
+  ],
+  "aka": [
+    "BubbleUp",
+    "outlier analysis",
+    "brush to explain",
+    "selection vs baseline",
+    "visual query builder",
+    "anomaly explorer",
+    "observability heatmap",
+    "root cause explorer"
+  ],
+  "tags": [
+    "brushing",
+    "linked-views",
+    "small-multiples",
+    "query-builder",
+    "comparison",
+    "observability",
+    "preview-before-commit",
+    "undo"
+  ],
+  "sources": [
+    {
+      "title": "Identify Outliers",
+      "url": "https://docs.honeycomb.io/investigate/analyze/identify-outliers/",
+      "product": "Honeycomb BubbleUp",
+      "publisher": "Honeycomb",
+      "howUsed": "Users draw a box on a heatmap to define a selection; everything else becomes the baseline. Each field gets a chart with the two groups side by side, and clicking a value offers to group by the field or to filter to, or away from, that value and run the query again. A box can filter the charts by field name.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "The Core Analysis Loop",
+      "url": "https://docs.honeycomb.io/get-started/honeycomb/core-analysis-loop",
+      "product": "Honeycomb BubbleUp",
+      "publisher": "Honeycomb",
+      "howUsed": "Places the tool in an investigation loop: see an anomaly on a heatmap, select it, and compare all dimensions inside and outside the box, with results sorted by how much they differ.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Six thousand generated requests with ten fields instead of live data. Cards show the few most different values with their names rather than every value as an unlabelled bar. Ours are the live update while drawing with card order held until release, the movable and resizable box, the keyboard way to draw it, lighting up a value's requests on hover, the preview of keep and exclude, undo, and the correction that stops tiny samples from looking important. One generated sentence names the most different field and avoids causal words.",
+  "whenToUse": [
+    "Rich event data where the cause may be any of dozens of fields",
+    "When people can see that something is odd but cannot phrase the question",
+    "Quality, fraud, support or sensor data, not just software"
+  ],
+  "whenNotToUse": [
+    "Data with only two or three fields; show them directly",
+    "Audiences likely to read correlation as proof",
+    "Smooth data with no visible cluster, where any box gives a weak answer"
+  ],
+  "controls": [
+    {
+      "input": "Drag on the heatmap",
+      "does": "Draws a box; the comparison updates as you draw and re-sorts when you let go"
+    },
+    {
+      "input": "Drag the box, its edges or corners",
+      "does": "Moves or resizes it"
+    },
+    {
+      "input": "Click beside the box / Escape",
+      "does": "Clears it"
+    },
+    {
+      "input": "Arrow keys on the heatmap",
+      "does": "Move the cell cursor, or carry the box if there is one"
+    },
+    {
+      "input": "Shift + Arrow keys",
+      "does": "Draw or resize a box from the cursor"
+    },
+    {
+      "input": "Enter on the heatmap",
+      "does": "Goes to the first bar; arrow keys walk the bars"
+    },
+    {
+      "input": "Hover or focus a bar",
+      "does": "Lights up only those requests and shows both shares"
+    },
+    {
+      "input": "Click / Enter on a bar",
+      "does": "Offers keep only, exclude and group by, with the result shown on the heatmap"
+    },
+    {
+      "input": "Click a field name",
+      "does": "Shows all its values"
+    },
+    {
+      "input": "Type in Find a field",
+      "does": "Narrows the cards by name and opens them up"
+    },
+    {
+      "input": "Click a row in the group table",
+      "does": "Compares that group with the rest"
+    },
+    {
+      "input": "X on a clause, Undo or Ctrl/Cmd + Z",
+      "does": "Takes a filter, grouping or box back"
+    }
+  ],
+  "portingNotes": "Encode every field as small integers once, then one pass over the events counts inside and outside the box; 6,000 events and ten fields fit easily in a frame, a few hundred thousand belong in a worker. Rank by total variation distance minus the distance expected by chance for that sample size, and push nearly unique fields last. On a server, use one grouped query per field with a conditional count. In SwiftUI, Chart with chartOverlay handles the drag; matchedGeometryEffect or animated grid order handles the re-sort.",
+  "tasks": [
+    "Box the slow cluster and name the field that best explains it",
+    "Filter to that value and check that the slow cluster remains",
+    "Exclude it instead and confirm the heatmap looks healthy",
+    "Draw a box over ordinary traffic and notice how the answer changes"
+  ],
+  "related": [
+    "flame-graph-zoom-search",
+    "log-histogram-time-hop",
+    "opinion-group-map",
+    "expected-recovery-silence"
+  ],
+  "created": "2026-12-28",
+  "a11y": "The heatmap is one tab stop: arrow keys move a cell cursor whose time, duration and count are announced, Shift with arrows draws a box, and arrows then carry the box. When it rests, the event count and the most different field are announced. All bars share one tab stop with arrow keys between them, and each is a button named with both percentages; the value menu takes arrow keys and Escape. The two groups differ by solid fill against hatching as well as colour. Resize handles are 44 px for touch. With reduced motion, cards and cells change at once. Known gaps: the heatmap picture itself has no text alternative beyond cell by cell reading, small counts differ only by shade, and duration on the axis is logarithmic without a spoken hint."
+}

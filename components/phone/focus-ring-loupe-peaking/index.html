@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Ring with Loupe and Peaking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .frl {
+    position: relative; display: grid; grid-template-rows: 58px 520px 58px 78px minmax(96px, 1fr); width: 100%; height: 100%; min-height: 810px; max-width: 480px; margin: 0 auto; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .frl button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .frl svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .frl canvas { display: block; }
+
+  .frl-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding: 0 26px 6px; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .frl-left { padding-bottom: 12px; color: var(--text-muted); }
+  .frl-hist { display: grid; justify-items: center; padding-bottom: 8px; }
+  .frl-hist canvas { width: 84px; height: 28px; }
+  .frl .frl-ev { justify-self: end; display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 76px; height: 44px; font-weight: 600; font-size: 15px; }
+  .frl-ev svg { opacity: 0; } .frl-ev.is-set svg { opacity: 1; }
+  .frl-ev.is-clip { color: var(--warn); }
+
+  .frl-pic { position: relative; overflow: hidden; background: #111; cursor: ns-resize; touch-action: none; }
+  .frl-pic:focus-visible { outline-offset: -4px; }
+  .frl-pic > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .frl-blink { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  .frl-blink.is-on { animation: frl-blink 170ms linear; }
+  @keyframes frl-blink { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+  .frl-spot { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; pointer-events: none; color: #fff; filter: drop-shadow(0 0 1.5px #000b); transition: opacity var(--dur-2); }
+  .frl-spot svg { width: 100%; height: 100%; stroke-width: 1.6; }
+  .frl-loupe { position: absolute; left: -78px; top: -78px; width: 156px; height: 156px; border: 3px solid var(--surface); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px #0007, 0 6px 22px #0008; pointer-events: none; opacity: 0; scale: .88; transition: opacity 120ms linear, scale 180ms var(--ease-out); }
+  .frl-loupe.is-on { opacity: 1; scale: 1; }
+  .frl-loupe canvas { position: absolute; inset: 0; width: 150px; height: 150px; }
+  .frl-scale { position: absolute; right: 12px; top: 50%; width: 46px; height: 236px; margin-top: -118px; border-radius: 23px; background: var(--surface); color: var(--text); opacity: 0; pointer-events: none; transition: opacity var(--dur-2); }
+  .frl-scale.is-on { opacity: 1; }
+  .frl-scale i { position: absolute; left: 12px; width: 8px; height: 1.5px; background: var(--text-muted); } .frl-scale i.is-full { width: 14px; }
+  .frl-scale b { position: absolute; left: 7px; right: 7px; top: 116px; height: 4px; border-radius: 2px; background: var(--accent); }
+  .frl-say { position: absolute; left: 50%; bottom: 14px; max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 17px; background: var(--surface); color: var(--text); font-size: 14px; line-height: 20px; font-weight: 550; white-space: nowrap; pointer-events: none; transform: translate(-50%, 6px); opacity: 0; transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out); }
+  .frl-say.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  .frl-read { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 6px 20px 0; text-align: center; }
+  .frl-read .frl-aid { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); transition: opacity var(--dur-2), background var(--dur-1), color var(--dur-1); }
+  .frl-aid[aria-pressed=true], .frl-aid[data-mode=auto], .frl-aid[data-mode=always] { color: var(--accent); }
+  .frl-aid[data-mode=always], #frl-peak[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  .is-af .frl-aid { opacity: 0; visibility: hidden; }
+  .frl-dist { font-size: 24px; line-height: 27px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .frl-what { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .frl-what.is-sharp { color: var(--good); font-weight: 600; }
+
+  .frl-dial { position: relative; margin-top: 4px; cursor: ew-resize; touch-action: none; }
+  .frl-dial:focus-visible { outline-offset: -3px; border-radius: 10px; }
+  .frl-dial canvas { width: 100%; height: 74px; }
+
+  .frl-foot { display: grid; grid-template-columns: 1fr 76px 1fr; align-items: center; padding: 0 28px 20px; }
+  .frl-shot { position: relative; width: 54px; height: 54px; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+  .frl-shot canvas { position: absolute; left: 0; top: -9px; width: 54px; height: 72px; }
+  .frl .frl-fire { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--text); padding: 4px; }
+  .frl-fire::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--text); transition: transform var(--dur-1) var(--ease-out); }
+  .frl-fire:active::before, .frl-fire.is-down::before { transform: scale(.88); }
+  .frl .frl-mode { justify-self: end; position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 92px; height: 46px; border-radius: 23px; background: var(--surface-2); font-size: 15px; font-weight: 650; align-items: center; }
+  .frl-mode i { position: absolute; left: 3px; top: 3px; width: 43px; height: 40px; border-radius: 20px; background: var(--accent); transition: transform var(--dur-2) var(--ease-out); }
+  .frl:not(.is-af) .frl-mode i { transform: translateX(43px); }
+  .frl-mode span { position: relative; z-index: 1; transition: color var(--dur-1); }
+  .is-af .frl-mode i + span, .frl:not(.is-af) .frl-mode span:last-child { color: var(--on-accent); }
+  .frl-fly { position: absolute; left: 0; top: 58px; width: 390px; height: 520px; transform-origin: 0 0; pointer-events: none; z-index: 4; border-radius: 40px; }
+
+  @media (prefers-reduced-motion: reduce) { .frl * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="frl is-af" id="frl">
+  <header class="frl-top">
+    <span class="frl-left"><span id="frl-left">214</span> left</span>
+    <div class="frl-hist"><canvas id="frl-hist" width="168" height="56" role="img" aria-label="Histogram"></canvas></div>
+    <button type="button" class="frl-ev" id="frl-ev"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3v4h4M3.4 7A5.2 5.2 0 1 1 4 11.3"/></svg><span id="frl-evt"></span></button>
+  </header>
+
+  <div class="frl-pic" id="frl-pic" role="slider" tabindex="0" aria-label="Exposure" aria-orientation="vertical" aria-valuemin="-3" aria-valuemax="3">
+    <canvas id="frl-img"></canvas><canvas id="frl-over"></canvas>
+    <div class="frl-spot" id="frl-spot"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M2 16V2h14M52 2h14v14M66 52v14H52M16 66H2V52"/></svg></div>
+    <div class="frl-loupe" id="frl-loupe" aria-hidden="true"><canvas id="frl-limg"></canvas><canvas id="frl-lover"></canvas></div>
+    <div class="frl-scale" id="frl-scale" aria-hidden="true"><b></b></div>
+    <div class="frl-say" id="frl-say"></div>
+    <div class="frl-blink" id="frl-blink"></div>
+  </div>
+
+  <div class="frl-read">
+    <button type="button" class="frl-aid" id="frl-lens"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="11.5" r="7.5"/><path d="m17 17 5.5 5.500M11.5 8.500v6M8.5 11.500h6"/></svg></button>
+    <div><div class="frl-dist" id="frl-dist"></div><div class="frl-what" id="frl-what"></div></div>
+    <button type="button" class="frl-aid" id="frl-peak" aria-pressed="true" aria-label="Focus peaking"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="m3 20 6.5-11 4 6.5 2.5-4L23 20Z"/><path d="M9.5 4.500v-2M5 6 3.8 4.500M14 6l1.2-1.5" /></svg></button>
+  </div>
+
+  <div class="frl-dial" id="frl-dial" role="slider" tabindex="0" aria-label="Focus distance" aria-valuemin="0" aria-valuemax="100"><canvas id="frl-ring"></canvas></div>
+
+  <div class="frl-foot">
+    <div class="frl-shot" id="frl-shot" role="img" aria-label="No photos yet"></div>
+    <button type="button" class="frl-fire" id="frl-fire" aria-label="Take photo"></button>
+    <button type="button" class="frl-mode" id="frl-mode" aria-label="Autofocus"><i></i><span aria-hidden="true">AF</span><span aria-hidden="true">MF</span></button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('frl-' + id), root = document.getElementById('frl');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2;
+  const smooth = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+  const W = 390, H = 520, K = clamp(devicePixelRatio || 1, 1, 1.5), KL = clamp(devicePixelRatio || 1, 1, 2);
+  const make = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+
+  /* ================================================================== the coast path ====
+     Five sheets of scenery, far to near, each at its own distance. Focus is kept in dioptres (1 / metres), as a lens
+     does: how soft something looks depends on the difference in dioptres, so near things get most of the travel. */
+  const PLANES = [
+    { name: 'Lighthouse', d: 0, draw: far, top: -99 }, { name: 'Gull', d: 1 / 8, draw: bench, top: 222 }, { name: 'Raincoat', d: 1 / 2.5, draw: friend, top: 156 }, // top: nothing is drawn above this
+    { name: 'Fence', d: 1 / 1.1, draw: fence, top: 258 }, { name: 'Thistle', d: 1 / 0.4, draw: thistle, top: 286 },
+  ];
+  const NEAR = 2.8, SOFT = 14; // closest focus in dioptres, and blur radius in px per dioptre of error
+
+  function rng(n) { return () => (n = n * 16807 % 2147483647) / 2147483647; }
+  const P = (c, d, f) => { c.fillStyle = f; c.fill(new Path2D(d)); };
+  const L = (c, d, s, w) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(new Path2D(d)); };
+  const grad = (c, x0, y0, x1, y1, ...s) => { const g = c.createLinearGradient(x0, y0, x1, y1); s.forEach((k, i) => g.addColorStop(i / (s.length - 1), k)); return g; };
+  const dot = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  const grass = (c, r, n, x0, x1, y, len, cols, w) => { for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), l = len * (.5 + r() * .7), b = (r() * .9 - .1) * l * .5, Y = typeof y === 'function' ? y(x) : y; L(c, `M${x} ${Y + 4}Q${x + b * .3} ${Y - l * .6} ${x + b} ${Y - l}`, cols[r() * cols.length | 0], w); } };
+
+  function far(c) {
+    const r = rng(11);
+    c.fillStyle = grad(c, 0, -10, 0, 218, '#6fa3c4', '#9fc4d4', '#d9e6de', '#f0ead4'); c.fillRect(-20, -20, 430, 240);
+    const glow = c.createRadialGradient(330, 150, 0, 330, 150, 170); glow.addColorStop(0, '#fffdf2'); glow.addColorStop(.35, '#fff8e2cc'); glow.addColorStop(1, '#fff8e200'); c.fillStyle = glow; c.fillRect(-20, -20, 430, 260);
+    for (const [x, y, w] of [[60, 60, 80], [130, 78, 60], [250, 38, 90], [20, 120, 60], [190, 132, 46], [330, 92, 70]]) for (let i = 0; i < 9; i++) { c.globalAlpha = .28; c.fillStyle = '#fbfaf4'; c.beginPath(); c.ellipse(x + (r() - .5) * w * 1.5, y + (r() - .5) * 13, w * (.25 + r() * .3), 5 + r() * 8, 0, 0, 7); c.fill(); } c.globalAlpha = 1;
+    c.fillStyle = grad(c, 0, 214, 0, 330, '#8fb6bd', '#4d8796', '#2f6476'); c.fillRect(-20, 214, 430, 330);
+    for (let i = 0; i < 190; i++) { const y = 217 + r() ** 1.6 * 110, w = 4 + (y - 214) * .22 * r(); c.fillStyle = r() > .45 ? '#e9f2ec' : '#2b5d70'; c.globalAlpha = .25 + r() * .5; c.fillRect(r() * 420 - 20, y, w, .7 + (y - 214) * .012); } c.globalAlpha = 1;
+    // headland
+    P(c, 'M196 222 208 209 226 206 238 193 262 188 300 185 340 187 372 180 412 183V262H352Q300 256 276 244 244 240 224 230Z', '#7c7768');
+    P(c, 'M206 211 226 206 238 193 262 188 300 185 340 187 372 180 412 183V204L380 198 350 206 318 200 286 207 262 201 240 209 222 212Z', '#7f9a55');
+    for (let i = 0; i < 44; i++) { const x = 226 + r() * 180, y = 206 + r() * 34; L(c, `M${x} ${y}l${2 + r() * 5} ${5 + r() * 8}`, r() > .5 ? '#5d594e' : '#a29c89', .9); }
+    // lighthouse
+    P(c, 'M287 187 291 112H309L313 187Z', '#f6f3ea'); P(c, 'M305 187 303 112H309L313 187Z', '#cfcdc4');
+    P(c, 'M289.6 138 290.5 122H309.500L310.4 138Z', '#c5392e'); P(c, 'M288.2 164 289 150H311L311.8 164Z', '#c5392e'); P(c, 'M304 164V150H311L311.8 164ZM303.5 138V122H309.500L310.4 138Z', '#9d2a22');
+    c.fillStyle = '#27323a'; for (const [x, y] of [[298, 128], [297, 156], [299, 142]]) c.fillRect(x, y, 3.4, 5); c.fillRect(295.5, 176, 8, 11);
+    c.fillStyle = '#27323a'; c.fillRect(286, 109, 28, 3); L(c, 'M287 109V103H313V109M291 103v6M295.5 103v6M300 103v6M304.5 103v6M309 103v6', '#27323a', .8);
+    c.fillStyle = '#fff3b8'; c.fillRect(293.5, 94, 13, 11); L(c, 'M293.5 105V94H306.500V105M297.8 94v11M302.2 94v11', '#27323a', .9); P(c, 'M291 94Q300 82 309 94Z', '#c5392e'); L(c, 'M300 87V80', '#27323a', 1);
+    c.fillStyle = '#f2efe6'; c.fillRect(326, 176, 26, 12); P(c, 'M323 177 330 169H348L355 177Z', '#6c5a4e'); c.fillStyle = '#27323a'; c.fillRect(331, 180, 3, 4); c.fillRect(342, 179, 4, 9); c.fillStyle = '#8b4a3c'; c.fillRect(344, 165, 3, 6);
+    for (let x = 246; x < 286; x += 5) L(c, `M${x} ${193 - (x - 246) * .1}v-5`, '#efece2', .8); L(c, 'M246 189.5 286 185.5', '#efece2', .7);
+    for (const [x, y, s] of [[92, 104, 1], [112, 96, .8], [150, 110, .7]]) L(c, `M${x - 7 * s} ${y - 2 * s}q${3.5 * s} ${-3 * s} ${7 * s} ${2 * s}q${3.5 * s} ${-5 * s} ${7 * s} ${-2 * s}`, '#3a4b55', 1.1 * s);
+    P(c, 'M40 224l22 0-4 6H45ZM52 222V204l11 15ZM50 222V208l-8 12Z', '#f4f0e4');
+  }
+  function bench(c) {
+    const r = rng(5), top = (x) => 306 + Math.sin(x * .021 + 1) * 9 + x * .07;
+    P(c, `M-20 ${top(-20)}${Array.from({ length: 44 }, (_, i) => `L${i * 10 - 20} ${top(i * 10 - 20)}`).join('')}V560H-20Z`, '#6d8a43');
+    c.fillStyle = grad(c, 0, 310, 0, 420, '#5c773a55', '#3f5a2c'); c.fillRect(-20, 336, 430, 210);
+    grass(c, r, 420, -20, 412, top, 13, ['#8fa656', '#5b7638', '#a9b86b', '#49652f'], 1.1);
+    for (let i = 0; i < 46; i++) dot(c, r() * 400, 326 + r() * 34, 1.5, r() > .5 ? '#f2e6f0' : '#e6c93f');
+    // bench
+    for (const x of [34, 142]) { L(c, `M${x} 322V262`, '#453424', 5); L(c, `M${x + 1} 296h13v28`, '#453424', 4.5); }
+    for (const [y, k] of [[264, '#a37c54'], [274, '#946f49'], [284, '#a37c54']]) { c.fillStyle = k; c.fillRect(24, y, 128, 7); c.fillStyle = '#5f452c'; c.fillRect(24, y + 6, 128, 1.2); for (let i = 0; i < 7; i++) { c.fillStyle = '#7d5c3b'; c.fillRect(30 + r() * 100, y + 1 + r() * 4, 8 + r() * 14, .7); } dot(c, 34, y + 3.5, 1.2, '#d8d2c6'); dot(c, 142, y + 3.5, 1.2, '#d8d2c6'); }
+    P(c, 'M20 298H160L164 305H16Z', '#b38a5f'); c.fillStyle = '#5f452c'; c.fillRect(16, 305, 148, 2.5); L(c, 'M19 301.500H161', '#7d5c3b', .8);
+    // gull
+    P(c, 'M78 246q2-15 20-16 22-1 36 11l12 3-16 6q-18 9-36 6-15-3-16-10Z', '#f7f6f1'); P(c, 'M94 240q16-8 34 2l20 3-22 6q-22 4-32-11Z', '#93a0aa'); P(c, 'M132 244l19-1-15 6Z', '#23282d');
+    P(c, 'M77 248q-2-22 10-25 12-1 11 13l-4 14Z', '#fbfaf6'); P(c, 'M79 230 66 234 79 237Z', '#eeb02c'); dot(c, 68.5, 235, 1, '#cf3d2c'); dot(c, 85, 230, 1.7, '#1d2226'); L(c, 'M102 254v9M110 254v9', '#e09a6a', 1.8);
+    L(c, 'M100 244q14 5 28 2M104 248q10 3 20 1', '#71808b', .9);
+  }
+  function friend(c) {
+    const r = rng(23), top = (x) => 404 + Math.sin(x * .03) * 7 - x * .03;
+    P(c, `M-20 ${top(-20)}${Array.from({ length: 44 }, (_, i) => `L${i * 10 - 20} ${top(i * 10 - 20)}`).join('')}V560H-20Z`, '#b79f78');
+    for (let i = 0; i < 230; i++) { const x = r() * 420 - 14, y = 410 + r() * 130; c.fillStyle = ['#8f7a59', '#d2bf9b', '#9d8a6b', '#746349'][r() * 4 | 0]; c.beginPath(); c.ellipse(x, y, 1 + r() * 4, .8 + r() * 2, 0, 0, 7); c.fill(); }
+    grass(c, r, 130, -20, 120, top, 24, ['#7f9348', '#56702f', '#a3ab5d'], 1.6); grass(c, r, 130, 280, 412, top, 26, ['#7f9348', '#56702f', '#a3ab5d'], 1.6);
+    c.fillStyle = '#0003'; c.beginPath(); c.ellipse(208, 446, 62, 9, 0, 0, 7); c.fill();
+    P(c, 'M178 356 174 436H202L205 372 211 372 214 436H242L238 356Z', '#34435a'); L(c, 'M190 372 188 430M226 372 228 430', '#232f42', 1.3);
+    P(c, 'M172 424h32v20q-20 5-34 1ZM212 424h32l3 21q-16 4-35-1Z', '#2f5d49'); L(c, 'M171 441h33M212 441h34', '#1c3a2d', 2.5); L(c, 'M173 429h30M213 429h30', '#4b8068', 1.4);
+    // coat
+    P(c, 'M176 224q32-14 64 0 22 10 27 44l9 62q-9 6-17 3l-7-34 4 74q-48 16-96 0l4-74-7 34q-8 3-17-3l9-62q5-34 27-44Z', '#f2bd1d');
+    P(c, 'M240 224q22 10 27 44l9 62q-9 6-17 3l-7-34 4 74q-14 5-30 7-4-80 14-156Z', '#d79d0c'); P(c, 'M164 299l-7 34q-8 3-17-3l2-12q10 3 15-1Z', '#d79d0c');
+    P(c, 'M141 327q6 4 14 5l-2 11q-8 4-13-3ZM275 327q-6 4-14 5l2 11q8 4 13-3Z', '#c98d6a');
+    L(c, 'M208 226V379', '#a87706', 2); L(c, 'M212 228V378', '#ffdc66', 1); for (const y of [250, 278, 306, 334]) { L(c, `M200 ${y}h16`, '#6b4a22', 2.2); L(c, `M203 ${y}h10`, '#e9d9b4', 3.8); L(c, `M203 ${y}h10`, '#7d5c33', 1); }
+    P(c, 'M171 316h26l-1 28h-26ZM220 316h26l1 28h-26Z', '#e4ac12'); L(c, 'M171 316h26l-1 28h-26ZM220 316h26l1 28h-26Z', '#a87706', 1.3); L(c, 'M171 323h26M220 323h26', '#a87706', 1);
+    c.setLineDash([2.5, 2.5]); L(c, 'M163 366q45 14 90 0M182 230q-10 22-14 60M234 230q10 22 14 60', '#a87706', .9); c.setLineDash([]);
+    // head and hood
+    P(c, 'M166 214q-4-52 42-54 46 2 42 54-18 22-42 22t-42-22Z', '#f2bd1d'); P(c, 'M232 170q20 14 18 44-10 12-24 18 14-28 6-62Z', '#d79d0c'); L(c, 'M174 212q-4-40 34-42 38 2 34 42', '#a87706', 1.5);
+    P(c, 'M180 206q-2-34 28-34t28 34q-2 24-28 26-26-2-28-26Z', '#3b241b'); P(c, 'M185 208q0-26 23-27 23 1 23 27-2 21-23 23-21-2-23-23Z', '#d39a76');
+    P(c, 'M184 203q3-27 26-26 17 1 22 23-14-4-22-14-8 13-26 17Z', '#4b2f23'); for (let i = 0; i < 9; i++) L(c, `M${186 + i * 2.6} ${197 - i * 1.5}q8-8 ${13 + i} -${13 - i * .4}`, '#2c1a13', .7);
+    for (const x of [198, 219]) { dot(c, x, 207, 2.2, '#2a1b17'); dot(c, x + .7, 206.3, .6, '#fff'); L(c, `M${x - 4.5} 201q4-2.5 9 0`, '#4b2f23', 1.4); }
+    L(c, 'M208 208q-2.5 6 1.5 7', '#a86f50', 1.2); L(c, 'M200 220q8 5 16-1', '#8d4a3c', 1.7); for (const [x, y] of [[193, 213], [196, 215], [223, 213], [226, 215], [221, 216]]) dot(c, x, y, .6, '#a86f50');
+    L(c, 'M196 232q-2 14-1 22M221 232q3 14 1 24', '#f7f3e6', 1.7); dot(c, 195, 255, 2.2, '#6b4a22'); dot(c, 222, 257, 2.2, '#6b4a22');
+  }
+  function fence(c) {
+    const r = rng(31);
+    grass(c, r, 150, -20, 412, 520, 62, ['#6d7f3a', '#8d9950', '#48602b', '#b1ac66'], 2.4);
+    for (const [y, sag] of [[344, 8], [396, 11], [450, 9]]) { L(c, `M-10 ${y - 4}Q180 ${y + sag * 2} 352 ${y}T420 ${y + 3}`, '#4b5257', 3); L(c, `M-10 ${y - 5}Q180 ${y + sag * 2 - 1} 352 ${y - 1}T420 ${y + 2}`, '#c3c9cb', 1);
+      for (let x = 34; x < 340; x += 76) { const t = (x + 10) / 362, Y = (1 - t) ** 2 * (y - 4) + 2 * t * (1 - t) * (y + sag * 2) + t * t * y; L(c, `M${x - 7} ${Y - 7}l14 14M${x + 7} ${Y - 8}l-13 15`, '#4b5257', 2.2); L(c, `M${x - 4} ${Y - 5}l9 9`, '#dfe3e3', .8); } }
+    P(c, 'M334 268 341 262 366 264 371 272 373 560H331Z', '#806a52'); P(c, 'M358 264 366 264 371 272 373 560H356Z', '#5d4b39');
+    for (let i = 0; i < 26; i++) { const x = 336 + r() * 32, y = 276 + r() * 240; L(c, `M${x} ${y}q${r() * 3 - 1.5} ${10 + r() * 20} 0 ${20 + r() * 34}`, r() > .5 ? '#4d3d2e' : '#a68e72', .9 + r() * .8); } c.strokeStyle = '#4d3d2e'; c.lineWidth = 1.3; for (const q of [3, 6]) { c.beginPath(); c.ellipse(349, 318, q * .7, q, 0, 0, 7); c.stroke(); }
+    for (const y of [344, 396, 450]) { L(c, `M344 ${y - 7}q9-4 12 3v8q-3 7-11 4`, '#b9c0c2', 2.4); dot(c, 345, y - 6, 1.6, '#4b5257'); }
+    for (let i = 0; i < 26; i++) { const x = 258 + r() * 24, y = 356 + r() * 20; L(c, `M${x} ${y}q${r() * 12 - 6} ${-r() * 8} ${r() * 14 - 7} ${r() * 12}`, r() > .4 ? '#f3efe3' : '#c9c2ae', 1.6); }
+  }
+  function thistle(c) {
+    const r = rng(47);
+    for (const [x, b, l, w, k] of [[330, -60, 170, 11, '#4c6a2c'], [372, -30, 230, 13, '#5f7f36'], [300, 30, 120, 9, '#7d9447'], [8, 40, 150, 12, '#4c6a2c'], [150, 60, 110, 9, '#6a8439']]) P(c, `M${x - w} 560Q${x + b * .2} ${540 - l * .5} ${x + b} ${530 - l}Q${x + b * .3 + w} ${540 - l * .4} ${x + w} 560Z`, k);
+    L(c, 'M88 560Q80 470 98 392', '#4f6d38', 12); L(c, 'M85 560Q77 470 95 392', '#84a45c', 3); L(c, 'M84 500Q122 470 134 440', '#4f6d38', 7);
+    for (const [x, y, s, a] of [[84, 470, 1, -.35], [90, 512, 1.15, .2], [82, 520, 1, Math.PI - .1], [86, 452, .8, Math.PI + .5]]) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); P(c, 'M0 0 16-9 14-20 30-12 32-26 46-13 52-24 62-9 82-6 62 3 56 15 46 6 36 20 30 7 16 16 14 5Z', '#5d8144'); L(c, 'M4 0Q40-6 78-5M16-1 15-17M31-3 32-22M46-4 52-20M17 1 17 13M32 0 36 16M47 0 55 12', '#a9c388', 1.4); c.restore(); }
+    const head = (x, y, s) => { c.save(); c.translate(x, y); c.scale(s, s);
+      for (let i = 0; i < 120; i++) { const a = -Math.PI / 2 + (r() - .5) * 2.1, l = 30 + r() * 26; L(c, `M${Math.cos(a) * 8} ${-8 + Math.sin(a) * 6}Q${Math.cos(a) * l * .5} ${-14 + Math.sin(a) * l * .7} ${Math.cos(a) * l} ${-10 + Math.sin(a) * l}`, ['#a43fa6', '#c45cc0', '#7e2d8c', '#e08fd8'][i % 4], 1.9); }
+      P(c, 'M-25 2Q-28 34 0 36 28 34 25 2 14-14 0-14T-25 2Z', '#587c46'); for (let y = 0; y < 4; y++) for (let k = -3; k < 4; k++) { const X = k * 7.5 + (y % 2) * 3.7, Y = -4 + y * 10; if (Math.abs(X) > 24 - y * 3) continue; P(c, `M${X - 4} ${Y + 8}L${X} ${Y - 5} ${X + 4} ${Y + 8}Z`, y % 2 ? '#7ea062' : '#466a3a'); L(c, `M${X} ${Y - 5}l${k * 1.7} -6`, '#e6e3bf', 1.1); }
+      c.restore(); };
+    head(134, 432, .62); head(98, 372, 1.15);
+    // bee
+    c.save(); c.translate(122, 318); c.rotate(.35); c.globalAlpha = .72; c.fillStyle = '#e8f1f2'; c.beginPath(); c.ellipse(-2, -14, 8, 15, -.6, 0, 7); c.fill(); c.beginPath(); c.ellipse(10, -13, 7, 13, .3, 0, 7); c.fill(); c.globalAlpha = 1; L(c, 'M-4-4Q-8-16-10-26M-3-4Q0-16-2-26M8-4Q10-14 13-24', '#6a7a80', .9);
+    c.fillStyle = '#e5a41c'; c.beginPath(); c.ellipse(4, 0, 18, 10.5, 0, 0, 7); c.fill(); c.save(); c.clip(); c.fillStyle = '#2a1c12'; for (const x of [-9, 0, 9, 18]) c.fillRect(x, -12, 4.6, 24); c.restore(); dot(c, -15, 1, 7.5, '#3b2818'); dot(c, -18, -1, 2, '#0d0907'); dot(c, -18.6, -1.7, .7, '#fff'); L(c, 'M-20-4l-7-6M-17-6l-4-8M-6 9l-5 8M2 10l-1 9M10 9l4 8', '#2a1c12', 1.5);
+    for (let i = 0; i < 34; i++) { const a = r() * TAU; L(c, `M${-11 + Math.cos(a) * 7} ${Math.sin(a) * 7}l${Math.cos(a) * 3} ${Math.sin(a) * 3}`, '#d9a648', .8); } c.restore();
+  }
+
+  /* ================================================================== blur, prepared once ====
+     Each sheet is kept at seven softnesses. A frame only mixes the two nearest, so turning the ring stays quick. */
+  const LEVELS = [0, 0.8, 2, 4.4, 9, 17, 30];
+  function boxBlur(cv, a) {
+    const g = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h = cv.height, im = g.getImageData(0, 0, w, h), d = im.data; let p = new Float32Array(w * h * 4), q = new Float32Array(w * h * 4);
+    for (let i = 0; i < d.length; i += 4) { const k = d[i + 3] / 255; p[i] = d[i] * k; p[i + 1] = d[i + 1] * k; p[i + 2] = d[i + 2] * k; p[i + 3] = d[i + 3]; }
+    const n = Math.floor(a), f = a - n, inv = 1 / (1 + 2 * a);
+    const pass = (s, o, len, lines, step, jump) => { for (let l = 0; l < lines; l++) for (let c = 0; c < 4; c++) { const b = l * jump + c, at = (i) => s[b + (i < 0 ? 0 : i >= len ? len - 1 : i) * step]; let sum = 0; for (let i = -n; i <= n; i++) sum += at(i); for (let i = 0; i < len; i++) { o[b + i * step] = (sum + f * (at(i - n - 1) + at(i + n + 1))) * inv; sum += at(i + n + 1) - at(i - n); } } };
+    for (let k = 0; k < 2; k++) { pass(p, q, w, h, 4, w * 4); pass(q, p, h, w, w * 4, 4); }
+    for (let i = 0; i < d.length; i += 4) { const k = p[i + 3] ? 255 / p[i + 3] : 0; d[i] = p[i] * k; d[i + 1] = p[i + 1] * k; d[i + 2] = p[i + 2] * k; d[i + 3] = p[i + 3]; }
+    g.putImageData(im, 0, 0); return cv;
+  }
+  function sheets(whole, s) { // whole: area in picture px, s = canvas px per picture px
+    return PLANES.map((p) => {
+      const y = Math.max(whole.y, p.top - 46), area = { ...whole, y, h: whole.y + whole.h - y }; if (area.h < 4) return null;
+      const sharp = make(area.w * s, area.h * s), c = sharp.getContext('2d', { willReadFrequently: true }); c.scale(s, s); c.translate(-area.x, -area.y); p.draw(c);
+      const set = LEVELS.map((r) => { if (!r) return sharp; const f = 2 ** Math.max(0, Math.ceil(Math.log2(r * s / 3.2))); let cv = sharp; for (let q = 2; q <= f; q *= 2) { const n = make(area.w * s / q, area.h * s / q), g = n.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, 0, n.width, n.height); cv = n; } if (cv === sharp) { const n = make(sharp.width, sharp.height); n.getContext('2d', { willReadFrequently: true }).drawImage(sharp, 0, 0); cv = n; } return boxBlur(cv, r * s / f * .72); });
+      return { area, set, edge: edges(sharp, s > 2 ? 2 : 1) };
+    });
+  }
+  function edges(src, k) { // Sobel, as white on clear. Tinted later, when the theme is known
+    const cv = make(src.width / k, src.height / k), g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, cv.width, cv.height);
+    const w = cv.width, h = cv.height, im = g.getImageData(0, 0, w, h), d = im.data, l = new Float32Array(w * h), al = new Uint8Array(w * h);
+    for (let i = 0; i < l.length; i++) { al[i] = d[i * 4 + 3]; const a = al[i] / 255; l[i] = (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) * a + 118 * (1 - a) - al[i] * .3; }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, o = i * 4; d[o] = d[o + 1] = d[o + 2] = 255; if (!x || !y || x === w - 1 || y === h - 1) { d[o + 3] = 0; continue; } const gx = l[i - w + 1] + 2 * l[i + 1] + l[i + w + 1] - l[i - w - 1] - 2 * l[i - 1] - l[i + w - 1], gy = l[i + w - 1] + 2 * l[i + w] + l[i + w + 1] - l[i - w - 1] - 2 * l[i - w] - l[i - w + 1]; d[o + 3] = smooth(140, 340, Math.hypot(gx, gy)) * 255; }
+    g.putImageData(im, 0, 0); return cv;
+  }
+  function tint(set, colour) { for (const p of set) if (p) { const line = make(p.edge.width, p.edge.height), g = line.getContext('2d'); g.drawImage(p.edge, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, 9999, 9999); const dark = make(line.width, line.height), h = dark.getContext('2d'); h.drawImage(p.edge, 0, 0); h.globalCompositeOperation = 'source-in'; h.fillStyle = '#000'; h.fillRect(0, 0, 9999, 9999); p.peak = make(line.width, line.height); const c = p.peak.getContext('2d'); c.globalAlpha = .4; for (const [x, y] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) c.drawImage(dark, x, y); c.globalAlpha = 1; c.drawImage(line, 0, 0); } }
+
+  const AREA = { x: -8, y: -8, w: W + 16, h: H + 16 }, LR = 25, LM = 12; // loupe: 25 px radius of picture shown three times larger
+  const main = sheets(AREA, K); let close = null, closeArea = null;
+  const img = $('img'), over = $('over'), limg = $('limg'), lover = $('lover');
+  for (const c of [img, over]) { c.width = W * K; c.height = H * K; } for (const c of [limg, lover]) c.width = c.height = 150 * KL;
+  const tmp = make(W * K, H * K), ltmp = make(150 * KL, 150 * KL);
+
+  /* ================================================================== state ==== */
+  let focus = 1 / 0.4, af = true, afMark = focus, ev = 1, peaking = true, lens = 'auto', frames = 214;
+  let spot = { x: 208, y: 262 }, css = {};
+  const blurOf = (i) => Math.min(LEVELS.at(-1), Math.abs(PLANES[i].d - focus) * SOFT), gain = () => 2 ** (ev / 3 * .5);
+  const sharpness = (i) => 1 - smooth(.35, 1.25, blurOf(i));
+  function nearest() { let b = 0; PLANES.forEach((_, i) => { if (blurOf(i) < blurOf(b)) b = i; }); return b; }
+  const metres = () => focus < .032 ? '\u221e' : 1 / focus < .995 ? (1 / focus).toFixed(2) + ' m' : 1 / focus < 9.95 ? (1 / focus).toFixed(1) + ' m' : Math.round(1 / focus) + ' m';
+  const spoken = () => focus < .032 ? 'infinity' : metres().replace(' m', ' metres');
+  function verdict() {
+    const i = nearest(); if (blurOf(i) < .9) return { sharp: PLANES[i].name, text: `${PLANES[i].name} sharp` };
+    const nearer = [...PLANES].reverse().find((p, k, a) => p.d < focus && a[k - 1]?.d > focus), farther = PLANES.find((p) => p.d > focus);
+    return { text: nearer && farther ? `Between ${farther.name.toLowerCase()} and ${nearer.name.toLowerCase()}` : 'Closer than anything here' };
+  }
+
+  /* ================================================================== drawing a frame ==== */
+  let clock = 0, swayRate = 1;
+  function paint(cv, ov, scratch, set, zoom, cx, cy) {
+    const c = cv.getContext('2d'), t = scratch.getContext('2d'), o = ov.getContext('2d'), k = cv.width / (cv === img ? W : 150), sx = Math.sin(clock * .9) * 1.3 + Math.sin(clock * 2.3) * .5, sy = Math.sin(clock * 1.2 + 1) * 1.1 + Math.sin(clock * 2.9) * .4, z = zoom * (1.012 + focus / NEAR * .012);
+    const aim = (g, p) => { const m = hf.reducedMotion ? 0 : .6 + p.d * .5; g.setTransform(k * z, 0, 0, k * z, k * (cv === img ? W / 2 : 75) + k * zoom * sx * m - k * z * cx, k * (cv === img ? H / 2 : 75) + k * zoom * sy * m - k * z * cy); };
+    const lay = (g, i, layer) => { const a = set[i].area; g.drawImage(layer, a.x, a.y, a.w, a.h); };
+    o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, ov.width, ov.height);
+    PLANES.forEach((p, i) => {
+      if (!set[i]) return; const r = blurOf(i); let n = LEVELS.findIndex((v) => v > r); n = n < 0 ? LEVELS.length - 1 : n; const f = clamp((r - LEVELS[n - 1]) / (LEVELS[n] - LEVELS[n - 1]), 0, 1), a = set[i].set[n - 1], b = set[i].set[n];
+      if (!i || f < .02) { aim(c, p); c.globalAlpha = 1; lay(c, i, a); if (f >= .02) { c.globalAlpha = f; lay(c, i, b); c.globalAlpha = 1; } }
+      else { t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, scratch.width, scratch.height); aim(t, p); t.globalCompositeOperation = 'lighter'; t.globalAlpha = 1 - f; lay(t, i, a); t.globalAlpha = f; lay(t, i, b); t.globalAlpha = 1; t.globalCompositeOperation = 'source-over'; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(scratch, 0, 0); }
+      if (peaking && !af) { aim(o, p); if (i) { o.globalCompositeOperation = 'destination-out'; lay(o, i, f > .5 ? b : a); o.globalCompositeOperation = 'source-over'; } const q = sharpness(i); if (q > .01) { o.globalAlpha = q; lay(o, i, set[i].peak); o.globalAlpha = 1; } }
+    });
+  }
+
+  /* ---- clipping stripes and histogram, read back from a tiny copy ---- */
+  const tiny = make(98, 130), tctx = tiny.getContext('2d', { willReadFrequently: true }), zeb = make(98, 130), stripes = make(8, 8), zl = make(W * K, H * K); let clipped = 0;
+  { const g = stripes.getContext('2d'); g.strokeStyle = '#1a1a1a'; g.lineWidth = 2; for (const o of [-8, 0, 8]) { g.beginPath(); g.moveTo(o - 1, 9); g.lineTo(o + 9, -1); g.stroke(); } }
+  function meter() {
+    tctx.drawImage(img, 0, 0, 98, 130); const d = tctx.getImageData(0, 0, 98, 130).data, z = zeb.getContext('2d'), im = z.createImageData(98, 130), bins = new Float32Array(42), g = gain(); let n = 0;
+    for (let i = 0; i < 98 * 130; i++) { const l = (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) * g; bins[clamp(l / 255 * 42 | 0, 0, 41)]++; if (l >= 252) { im.data[i * 4 + 3] = 255; n++; } }
+    z.putImageData(im, 0, 0); clipped = n / (98 * 130) < .002 ? 0 : n / (98 * 130);
+    const c = zl.getContext('2d'); c.clearRect(0, 0, zl.width, zl.height);
+    if (clipped) { c.drawImage(zeb, 0, 0, zl.width, zl.height); c.globalCompositeOperation = 'source-in'; const p = c.createPattern(stripes, 'repeat'); p.setTransform(new DOMMatrix().scale(K)); c.fillStyle = p; c.fillRect(0, 0, zl.width, zl.height); c.globalCompositeOperation = 'source-over'; }
+    const h = $('hist').getContext('2d'), top = Math.max(...[...bins].sort((a, b) => b - a).slice(2, 3)); h.clearRect(0, 0, 168, 56); h.fillStyle = css['text-muted'];
+    bins.forEach((b, i) => { const y = Math.min(1, b / top) * 52; h.fillStyle = i === 41 && clipped ? css.warn : css['text-muted']; h.fillRect(i * 4, 54 - y, 3, y); }); h.fillStyle = css.border; h.fillRect(0, 54, 168, 2);
+    const v = ev / 3, t = ev ? (v < 0 ? '\u2212' : '+') + Math.abs(v).toFixed(1) : '0.0';
+    $('evt').textContent = t; $('ev').classList.toggle('is-set', ev !== 0); $('ev').classList.toggle('is-clip', clipped > 0); $('ev').setAttribute('aria-label', `Exposure ${t}${clipped ? ', highlights clipped' : ''}. ${ev ? 'Reset to zero' : 'At zero'}`);
+    $('hist').setAttribute('aria-label', clipped ? `Histogram: ${Math.max(1, Math.round(clipped * 100))}% of the picture is clipped white` : 'Histogram: nothing is clipped');
+    $('pic').setAttribute('aria-valuenow', v.toFixed(1)); $('pic').setAttribute('aria-valuetext', `${t.replace('\u2212', 'minus ').replace('+', 'plus ')}${clipped ? ', highlights clipped' : ''}`);
+  }
+
+  /* ---- the ring: a lens barrel seen from the side. Marks and ribs bunch up as they turn away ---- */
+  const ring = $('ring'), PXD = 320, R = 212, MARKS = [[0, '\u221e'], [8], [5], [3], [2], [1.5], [1], [.7], [.5], [.4]].map(([m, t]) => [m ? 1 / m : 0, t || String(m)]);
+  let open = 0, bend = 0, kick = 0, RW = 390;
+  function sizeRing() { RW = $('dial').clientWidth || 390; ring.width = RW * 2; ring.height = 148; }
+  function drawRing() {
+    const c = ring.getContext('2d'), mid = RW / 2, H1 = 24, o = open; c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, RW, 74);
+    const at = (d) => ((focus - d) * PXD + bend) / R, X = (a) => mid + Math.sin(a) * R, top = 27, h = 44 * o, y0 = top + (44 - h) / 2;
+    if (o < 1) { c.globalAlpha = 1 - o; c.fillStyle = css.border; c.fillRect(20, 48, RW - 40, 2); c.globalAlpha = 1; }
+    if (o > .02) {
+      c.globalAlpha = Math.min(1, o * 1.5); c.fillStyle = css['surface-2']; c.fillRect(0, y0, RW, h);
+      const step = 11 / R, first = Math.ceil((-1.15 - at(0)) / step); // ribs are cut into the barrel, so they pass with it
+      for (let i = first, a; (a = at(0) + i * step) < 1.15; i++) {
+        const x0 = X(a - step * .34), x1 = X(a + step * .34), w = x1 - x0; if (x1 < -4 || x0 > RW + 4) continue;
+        c.fillStyle = css.rib; c.fillRect(x0, y0 + 2, w, h - 4); c.fillStyle = css.lit; c.fillRect(x0, y0 + 2, Math.max(.6, w * .22), h - 4); c.fillStyle = css.dark; c.fillRect(x1, y0, Math.max(.8, w * .3), h);
+      }
+      const sh = c.createLinearGradient(0, 0, RW, 0); sh.addColorStop(0, '#000a'); sh.addColorStop(.2, '#0003'); sh.addColorStop(.42, '#0000'); sh.addColorStop(.62, '#0000'); sh.addColorStop(.82, '#0003'); sh.addColorStop(1, '#000a'); c.fillStyle = sh; c.fillRect(0, y0, RW, h);
+      const vg = c.createLinearGradient(0, y0, 0, y0 + h); vg.addColorStop(0, '#fff4'); vg.addColorStop(.12, '#fff0'); vg.addColorStop(.8, '#0000'); vg.addColorStop(1, '#0005'); c.fillStyle = vg; c.fillRect(0, y0, RW, h);
+      c.font = `600 14px ${css.font}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (const [d, t] of MARKS) { const a = at(d); if (Math.abs(a) > 1.25) continue; const q = Math.cos(a), dim = Math.abs(a) < .05 ? 1 : .35 + .65 * q; c.save(); c.translate(X(a), 0); c.scale(Math.max(.2, q), 1); c.globalAlpha = o * dim; c.fillStyle = css.text; c.font = `600 ${t === '\u221e' ? 19 : 14}px ${css.font}`; c.fillText(t, 0, 10); c.fillRect(-.8, 20, 1.6, 6); c.restore(); }
+      for (let d = 0; d <= NEAR; d += .1) { const a = at(d); if (Math.abs(a) < 1.2) { c.globalAlpha = o * .5 * Math.cos(a); c.fillStyle = css.text; c.fillRect(X(a) - .5, 23, 1, 3); } }
+      const m = at(afMark); if (Math.abs(m) < 1.2) { c.globalAlpha = o * Math.cos(m); dot(c, X(m), 23, 3, css['accent-2']); } // where autofocus left it
+      c.globalAlpha = 1;
+    }
+    c.fillStyle = css.bg; c.fillRect(mid - 2.5, o > .5 ? 18 : 40, 5, o > .5 ? 56 : 18); c.fillStyle = css.accent; const wide = 2.5 + kick * 3; c.fillRect(mid - wide / 2, (o > .5 ? 18 : 40), wide, o > .5 ? 56 : 18);
+  }
+
+  /* ================================================================== the loop ==== */
+  let raf = 0, last = 0, dirty = true, busyUntil = 0, meterAt = -1e9, meterDue = true, spin = 0, openTo = 0, hunt = null, held = false, shown = '';
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, stir = (ms = 3500) => { busyUntil = Math.max(busyUntil, performance.now() + ms); dirty = true; wake(); };
+  function tick(now) {
+    const dt = clamp((now - last) / 1000, .001, .05); last = now; const still = hf.reducedMotion;
+    if (spin && !held) { const v = spin; turn(-v * dt / PXD); spin *= Math.exp(-dt / .17); if (Math.abs(spin) < 14 || focus <= 0 || focus >= NEAR) spin = 0; }
+    if (!held && bend) { bend *= Math.exp(-dt * 16); if (Math.abs(bend) < .3) bend = 0; dirty = true; }
+    if (kick) { kick *= Math.exp(-dt * 14); if (kick < .03) kick = 0; dirty = true; }
+    if (open !== openTo) { open = still ? openTo : clamp(open + Math.sign(openTo - open) * dt / .22, 0, 1); dirty = true; }
+    if (hunt) { // autofocus overshoots a little, then settles
+      const t = still ? 1 : (now - hunt.t0) / 380, a = hunt.from, b = hunt.to, past = clamp(b + Math.sign(b - a) * Math.min(.1, Math.abs(b - a) * .12), 0, NEAR);
+      focus = t >= 1 ? b : t < .62 ? a + (past - a) * smooth(0, .62, t) : past + (b - past) * smooth(.62, 1, t); dirty = true; if (t >= 1) { hunt = null; afMark = focus; meterDue = true; settle(); }
+    }
+    const lively = !still && now < busyUntil; swayRate += ((lively ? 1 : 0) - swayRate) * (1 - Math.exp(-dt * 3)); if (!lively && swayRate < .02) swayRate = 0; if (swayRate && !still) { clock += dt * swayRate; dirty = true; }
+    if (dirty) draw(now);
+    raf = dirty || spin || bend || kick || hunt || open !== openTo || swayRate || meterDue ? requestAnimationFrame(tick) : 0;
+  }
+  function draw(now) {
+    dirty = false; paint(img, over, tmp, main, 1, W / 2, H / 2);
+    if (meterDue && now - meterAt > 70) { meterAt = now; meterDue = false; meter(); }
+    const f = `brightness(${gain().toFixed(3)})`; if (img.style.filter !== f) img.style.filter = limg.style.filter = f;
+    if (clipped) { const o = over.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = .5; o.drawImage(zl, 0, 0); o.globalAlpha = 1; }
+    if (loupeOn) { magnify(); paint(limg, lover, ltmp, close, 3, spot.x, spot.y); }
+    drawRing();
+    const v = verdict(), key = metres() + v.text + af; if (key !== shown) { shown = key; $('dist').textContent = metres(); $('what').textContent = v.text; $('what').classList.toggle('is-sharp', !!v.sharp); $('dial').setAttribute('aria-valuenow', Math.round((1 - focus / NEAR) * 100)); $('dial').setAttribute('aria-valuetext', `${af ? 'Automatic, ' : ''}${spoken()}, ${v.text.toLowerCase()}`); }
+  }
+  function magnify() { // a crisp copy of the scenery around the spot, drawn at the loupe's own scale
+    if (closeArea && closeArea.sx === spot.x && closeArea.sy === spot.y) return; closeArea = { x: spot.x - LR - LM, y: spot.y - LR - LM, w: (LR + LM) * 2, h: (LR + LM) * 2, sx: spot.x, sy: spot.y }; close = sheets(closeArea, 3 * KL); tint(close, css['accent-2']);
+  }
+
+  /* ---- loupe: there while you turn, gone shortly after ---- */
+  let loupeOn = false, loupeTimer;
+  function loupe(on, wait = 0) {
+    clearTimeout(loupeTimer); if (!on && lens === 'always' && !af) on = true; if (on && (lens === 'off' || af)) on = false;
+    const go = () => { loupeOn = on; $('loupe').classList.toggle('is-on', on); $('spot').style.opacity = on ? 0 : 1; dirty = true; wake(); };
+    if (!on && wait) loupeTimer = setTimeout(go, wait); else if (loupeOn !== on) go();
+  }
+  function aim(x, y) { spot = { x: clamp(x, 20, W - 20), y: clamp(y, 20, H - 20) }; const k = $('pic').clientWidth / W; $('spot').style.transform = `translate(${spot.x * k}px, ${spot.y * k}px)`; $('loupe').style.transform = `translate(${clamp(spot.x * k, 84, W * k - 84)}px, ${clamp(spot.y * k, 84, H * k - 84)}px)`; dirty = true; }
+
+  let sayTimer, hushTimer;
+  function say(t, ms = 2200) { $('say').textContent = t; $('say').classList.add('is-on'); clearTimeout(sayTimer); sayTimer = setTimeout(() => $('say').classList.remove('is-on'), ms); if (!hf.preview) hf.announce(t); }
+  const settle = () => { clearTimeout(hushTimer); hushTimer = setTimeout(() => { if (!hf.preview && document.activeElement !== $('dial')) hf.announce(`${spoken()}, ${verdict().text}`); }, 600); };
+
+  /* ================================================================== hands ==== */
+  let mark = 0; const markOf = () => MARKS.filter(([d]) => d >= focus).length;
+  function manual(on, quiet) {
+    if (af === !on) return; af = !on; hunt = null; spin = 0; openTo = on ? 1 : 0; root.classList.toggle('is-af', af); $('mode').setAttribute('aria-pressed', af); shown = ''; mark = markOf();
+    if (!on) { loupe(false); refocus(); } else { afMark = focus; loupe(false); if (!quiet) say('Manual focus. Turn the ring'); } stir();
+  }
+  function turn(d, elastic) { // d in dioptres, positive is nearer
+    const want = focus + d, v = clamp(want, 0, NEAR), past = want - v; focus = v;
+    if (past) { if (elastic) bend = clamp(bend + past * PXD * .35 * (1 - Math.abs(bend) / 34), -34, 34); else if (Math.abs(bend) < 2 && !kick) { bend = Math.sign(past) * 9; kick = 1; } if (spin) { bend = clamp(-spin * .014, -20, 20) * -1 * Math.sign(past) * Math.sign(-spin); kick = 1; } }
+    const m = markOf(); if (m !== mark) { mark = m; kick = Math.max(kick, .8); if (held && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(5); }
+    dirty = true; meterDue = true;
+  }
+  function nudge(d) { if (af) manual(true, true); spin = 0; loupe(true); turn(d); loupe(false, 900); settle(); stir(); }
+
+  const dial = $('dial'); let g = null;
+  dial.addEventListener('pointerdown', (e) => { if (e.button || g) return; dial.setPointerCapture(e.pointerId); spin = 0; held = true; g = { id: e.pointerId, x: e.clientX, x0: e.clientX, t: e.timeStamp, v: 0, live: false }; stir(); });
+  dial.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== g?.id) return; if (!g.live) { if (Math.abs(e.clientX - g.x0) < 3) return; g.live = true; g.x = g.x0; if (af) manual(true, true); loupe(true); }
+    const dx = e.clientX - g.x, dt = (e.timeStamp - g.t) / 1000; g.x = e.clientX; if (dt > 0) { g.v += (dx / dt - g.v) * Math.min(1, dt / .045); g.t = e.timeStamp; }
+    if (bend && Math.sign(dx) !== Math.sign(bend)) { bend += dx * .5; if (Math.sign(bend) === Math.sign(dx)) bend = 0; dirty = true; } else turn(dx / PXD, true); // the barrel stays under the thumb
+    stir();
+  });
+  const drop = (e) => { if (e.pointerId !== g?.id) return; const { live, v, t } = g; g = null; held = false; if (live) { if (e.type === 'pointerup' && e.timeStamp - t < 60 && Math.abs(v) > 140 && !bend) spin = -clamp(v, -2600, 2600); loupe(false, 450 + (spin ? 350 : 0)); settle(); } else if (af) say('Slide the ring to take over from autofocus'); stir(); };
+  dial.addEventListener('pointerup', drop); dial.addEventListener('pointercancel', drop);
+
+  function expose(n) { n = clamp(n, -9, 9); if (n === ev) return; ev = n; meterDue = true; $('scale').querySelector('b').style.transform = `translateY(${-ev * 12}px)`; stir(1200); }
+  let scaleTimer; function scale(on) { clearTimeout(scaleTimer); if (on) $('scale').classList.add('is-on'); else scaleTimer = setTimeout(() => $('scale').classList.remove('is-on'), 700); }
+  const pic = $('pic'); let p = null;
+  pic.addEventListener('pointerdown', (e) => { if (e.button || p) return; pic.setPointerCapture(e.pointerId); p = { id: e.pointerId, x: e.clientX, y: e.clientY, ev, how: '' }; });
+  pic.addEventListener('pointermove', (e) => { if (e.pointerId !== p?.id) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (!p.how && Math.hypot(dx, dy) > 8) { p.how = Math.abs(dy) > Math.abs(dx) ? 'light' : 'none'; p.y = e.clientY; if (p.how === 'light') scale(true); } if (p.how === 'light') expose(p.ev + Math.round((p.y - e.clientY) / 24)); });
+  const up = (e) => {
+    if (e.pointerId !== p?.id) return; const q = p; p = null; if (q.how) { scale(false); if (q.how === 'light' && !hf.preview && ev !== q.ev) setTimeout(() => hf.announce(`Exposure ${pic.getAttribute('aria-valuetext')}`), 200); return; } if (e.type !== 'pointerup') return;
+    const r = pic.getBoundingClientRect(), k = W / r.width; aim((e.clientX - r.left) * k, (e.clientY - r.top) * k);
+    if (af) refocus(); else { say('Loupe moved here. Focus unchanged', 1600); loupe(true); loupe(false, 1300); } stir();
+  };
+  pic.addEventListener('pointerup', up); pic.addEventListener('pointercancel', up);
+  function under() { for (let i = PLANES.length - 1; i > 0; i--) { const s = main[i].set[0], c = s.getContext('2d'), z = 6 * K, d = c.getImageData((spot.x - AREA.x) * K - z / 2, (spot.y - main[i].area.y) * K - z / 2, z, z).data; let n = 0; for (let k = 3; k < d.length; k += 4) n += d[k] > 128; if (n > z * z * .4) return i; } return 0; }
+  function refocus() { const i = under(); hunt = { from: focus, to: PLANES[i].d, t0: performance.now() }; const s = $('spot'); if (!hf.reducedMotion) s.animate([{ scale: 1.25 }, { scale: .92 }, { scale: 1 }], { duration: 380, easing: 'ease-out' }); stir(); }
+
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; nudge(-clamp(d, -120, 120) * .55 / PXD * (e.shiftKey ? .25 : 1)); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const on = document.activeElement, fine = e.shiftKey ? .2 : 1;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); nudge((e.key === 'ArrowLeft' ? 1 : -1) * 11 / PXD * fine * (e.repeat ? 1.5 : 1)); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); scale(true); expose(ev + (e.key === 'ArrowUp' ? 1 : -1)); scale(false); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); nudge(e.key === 'Home' ? NEAR : -NEAR); }
+    else if ((e.key === ' ' || e.key === 'Enter') && !on.matches('button')) { e.preventDefault(); if (!e.repeat) shoot(); }
+    else if (e.repeat && on.matches('button') && e.key === 'Enter') e.preventDefault();
+  });
+
+  $('mode').addEventListener('click', () => manual(af));
+  $('peak').addEventListener('click', () => { peaking = !peaking; $('peak').setAttribute('aria-pressed', peaking); say(peaking ? 'Peaking on: sharp edges glow' : 'Peaking off'); stir(); });
+  const lensLabel = () => { $('lens').dataset.mode = lens; $('lens').setAttribute('aria-label', `Loupe: ${{ auto: 'while focusing', always: 'always on', off: 'off' }[lens]}`); };
+  $('lens').addEventListener('click', () => { lens = { auto: 'always', always: 'off', off: 'auto' }[lens]; lensLabel(); say({ auto: 'Loupe: while focusing', always: 'Loupe: always on', off: 'Loupe: off' }[lens]); loupe(lens !== 'off'); if (lens === 'auto') loupe(false, 900); });
+  $('ev').addEventListener('click', () => { if (!ev) return say('Slide up or down on the picture'); expose(0); say('Exposure back to 0'); });
+
+  let shooting = 0;
+  function shoot() {
+    if (performance.now() - shooting < 350 || !frames) return; shooting = performance.now(); frames--; $('left').textContent = frames;
+    const v = verdict(), i = nearest(), copy = make(W, H); copy.getContext('2d').drawImage(img, 0, 0, W, H); copy.style.filter = `brightness(${gain().toFixed(3)})`;
+    const b = $('blink'); b.classList.remove('is-on'); void b.offsetWidth; b.classList.add('is-on');
+    const text = v.sharp ? `Sharp: ${v.sharp.toLowerCase()}, ${metres()}` : `Nothing is sharp. Closest: ${PLANES[i].name.toLowerCase()}`; say(text, 2800);
+    const land = () => { copy.className = ''; copy.removeAttribute('style'); copy.style.filter = `brightness(${gain().toFixed(3)})`; $('shot').replaceChildren(copy); $('shot').setAttribute('aria-label', `Last photo. ${text}`); };
+    if (hf.reducedMotion) return land();
+    copy.className = 'frl-fly'; const o = root.getBoundingClientRect(), a = pic.getBoundingClientRect(), t = $('shot').getBoundingClientRect(); copy.style.top = '0'; root.append(copy); const s = t.width / W;
+    copy.animate([{ transform: `translate(${a.left - o.left}px, ${a.top - o.top}px) scale(${a.width / W})`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${t.left - o.left}px, ${t.top - o.top - 9}px) scale(${s})`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.then(land, land);
+  }
+  $('fire').addEventListener('click', shoot);
+
+  /* ================================================================== start ==== */
+  function theme() {
+    const s = getComputedStyle(document.documentElement); for (const k of ['bg', 'surface-2', 'border', 'text', 'text-muted', 'accent', 'accent-2', 'warn']) css[k] = s.getPropertyValue('--' + k).trim(); css.font = getComputedStyle(document.body).fontFamily;
+    const dark = s.colorScheme.includes('dark'); css.rib = dark ? '#ffffff14' : '#0000000d'; css.lit = dark ? '#ffffff52' : '#ffffffd0'; css.dark = dark ? '#00000090' : '#00000048';
+    tint(main, css['accent-2']); if (close) tint(close, css['accent-2']); meterDue = true; dirty = true; shown = ''; wake();
+  }
+  for (let i = -9; i <= 9; i++) { const l = document.createElement('i'); l.style.top = 117 - i * 12 + 'px'; if (i % 3 === 0) l.className = 'is-full'; $('scale').prepend(l); }
+  $('scale').querySelector('b').style.transform = `translateY(${-ev * 12}px)`;
+  $('mode').setAttribute('aria-pressed', 'true'); lensLabel(); sizeRing(); aim(112, 330); theme(); stir(2500);
+  hf.on('theme', theme); addEventListener('resize', () => { sizeRing(); aim(spot.x, spot.y); wake(); });
+  setTimeout(() => { if (af) aim(spot.x, spot.y); }, 0);
+
+  draw(performance.now());
+
+  /* Gallery card: a slow pull from the thistle to the lighthouse and back. */
+  if (hf.preview) {
+    af = false; root.classList.remove('is-af'); open = openTo = 1; ev = 0; expose(0); aim(208, 262); $('mode').setAttribute('aria-pressed', 'false');
+    if (hf.reducedMotion) { focus = .4; dirty = true; wake(); } else {
+      focus = .95; let t = 1500, prev = 0, id = 0; const stops = [[0, 2.5], [900, 2.5], [2600, .4], [4600, .4], [6000, 0], [7800, 0], [10400, 2.5]];
+      const run = (now) => { t = (t + Math.min(50, now - (prev || now))) % 10400; prev = now; const k = stops.findIndex((q) => q[0] > t), [a, x] = stops[k - 1], [b, y] = stops[k]; const f = x + (y - x) * smooth(a, b, t), moving = Math.abs(f - focus) > .0004; focus = f; if (moving && t < 4300) loupe(true); else if (loupeOn && !moving) loupe(false, 700); meterDue = !moving && meterDue; stir(400); id = requestAnimationFrame(run); };
+      hf.on('pause', () => { cancelAnimationFrame(id); prev = 0; }); hf.on('resume', () => { id = requestAnimationFrame(run); }); if (!hf.paused) id = requestAnimationFrame(run);
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

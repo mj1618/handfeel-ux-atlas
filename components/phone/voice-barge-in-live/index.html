@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Barge-In Live</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .vbl {
+    --plate: color-mix(in srgb, var(--surface) 91%, transparent);
+    position: relative; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .vbl [hidden] { display: none !important; }
+  .vbl button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .vbl-live { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 12px; padding: 20px 16px 20px; pointer-events: none; }
+  .vbl-live > * { position: relative; }
+  .vbl-live button { pointer-events: auto; }
+  .vbl-sky, .vbl-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vbl .vbl-stage { cursor: pointer; touch-action: none; }
+  .vbl-stage:focus-visible { outline-offset: -5px; border-radius: 28px; }
+  .vbl-sky { transition: filter .25s, opacity .25s; }
+  .is-held .vbl-sky { filter: grayscale(1); opacity: .45; }
+
+  .vbl-plate { background: var(--plate); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+  .vbl-head { display: flex; gap: 8px; align-items: center; }
+  .vbl-who { flex: 1; min-width: 0; height: 56px; padding: 8px 18px; border-radius: 28px; line-height: 19px; }
+  .vbl-who b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vbl-who span { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .vbl .vbl-round { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--plate); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); }
+  .vbl-round[aria-pressed="true"] { color: var(--accent); }
+  .vbl-round svg, .vbl-disc svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .vbl-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-radius: 20px; }
+  .vbl-facts div { padding: 8px 4px 9px; text-align: center; border-left: 1px solid var(--border); }
+  .vbl-facts div:first-child { border-left: 0; }
+  .vbl-facts dd { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vbl-facts dt { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .vbl-facts .is-fresh dd { animation: vbl-fresh 1.6s var(--ease-out); }
+  @keyframes vbl-fresh { 0%, 45% { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent); border-radius: 4px; } }
+
+  /* One plate between the two sides. Juniper's words sit on top, yours at the bottom. */
+  .vbl-mid { align-self: center; padding: 16px 18px 14px; border-radius: 28px; }
+  .vbl-state { display: flex; align-items: center; gap: 9px; min-height: 24px; font-size: 16px; font-weight: 600; }
+  .vbl-state i { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); transition: background 60ms; }
+  .vbl-state[data-side="j"] i { background: var(--accent); } .vbl-state[data-side="u"] i { background: var(--accent-2); }
+  .vbl-state time { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .vbl-hint { min-height: 20px; margin: 0 0 8px 19px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .vbl-hint.is-nudge { color: var(--accent-2); font-weight: 600; }
+  .vbl-cap { height: 96px; overflow: hidden; font-size: 22px; line-height: 32px; font-weight: 500; letter-spacing: -.01em; }
+  .vbl-cap div { transition: transform .18s var(--ease-out); }
+  .vbl-cap span { visibility: hidden; border-radius: 5px; }
+  .vbl-cap .is-said { visibility: visible; }
+  .vbl-cap .is-now { color: var(--accent); }
+  .vbl-cap .is-unsaid { visibility: visible; color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent-2); animation: vbl-unsaid .3s var(--ease-out); }
+  @keyframes vbl-unsaid { from { text-decoration-color: transparent; color: var(--text); } }
+  .vbl-you { display: flex; align-items: flex-end; justify-content: flex-end; min-height: 56px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 18px; line-height: 24px; text-align: right; color: var(--accent-2); font-weight: 600; }
+  .is-held .vbl-cap span, .is-held .vbl-you { color: var(--text-muted); }
+  .no-caps .vbl-cap, .no-caps .vbl-you { display: none; }
+
+  .vbl-chips { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 8px; min-height: 104px; }
+  .vbl .vbl-chips button { min-height: 48px; padding: 0 17px; border-radius: 24px; background: var(--plate); border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--border)); font-size: 15px; font-weight: 500; }
+  .vbl .vbl-chips button:active { background: var(--accent-2); color: var(--on-accent-2); }
+
+  .vbl-bar { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 8px 9px; border-radius: 34px; }
+  .vbl-bar button { display: grid; justify-items: center; gap: 5px; font-size: 13px; font-weight: 600; border-radius: 26px; }
+  .vbl-disc { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--surface-2); transition: transform var(--dur-1) var(--ease-out); }
+  .vbl-bar button:active .vbl-disc { transform: scale(.93); }
+  .vbl-bar [aria-pressed="true"] .vbl-disc { background: var(--text); color: var(--bg); }
+  .vbl-end .vbl-disc { background: var(--bad); color: var(--surface); }
+  .vbl-ears { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--accent-2); opacity: 0; }
+  .vbl-bar .is-nudge .vbl-disc { animation: vbl-nudge .36s; }
+  @keyframes vbl-nudge { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+  /* Settings */
+  .vbl-sheet { width: 100%; max-width: 100%; margin: auto 0 0; padding: 22px 16px 26px; border: 0; border-radius: 28px 28px 0 0; background: var(--surface); color: var(--text); }
+  .vbl-sheet::backdrop { background: rgb(0 0 0 / .45); }
+  .vbl-sheet h2 { margin: 0 0 8px 6px; font-size: 18px; }
+  .vbl .vbl-set { display: grid; grid-template-columns: 1fr 54px; align-items: center; gap: 2px 14px; width: 100%; min-height: 68px; padding: 8px 6px; text-align: left; font-size: 16px; font-weight: 500; border-top: 1px solid var(--border); }
+  .vbl-set small { grid-column: 1; font-size: 14px; font-weight: 400; color: var(--text-muted); line-height: 18px; }
+  .vbl-set i { grid-area: 1 / 2 / span 2; height: 32px; padding: 4px; border-radius: 16px; background: var(--text-muted); transition: background var(--dur-1); }
+  .vbl-set i::after { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); transition: transform var(--dur-2) var(--ease-out); }
+  .vbl-set[aria-checked="true"] i { background: var(--accent); } .vbl-set[aria-checked="true"] i::after { transform: translateX(22px); }
+  .vbl .vbl-wide { width: 100%; min-height: 54px; border-radius: 27px; background: var(--surface-2); font-size: 16px; font-weight: 600; }
+  .vbl .vbl-wide.is-main { background: var(--accent); color: var(--on-accent); }
+
+  /* Transcript */
+  .vbl-after { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); }
+  .vbl-after header { display: flex; align-items: center; gap: 12px; padding: 24px 20px 12px; }
+  .vbl-after h1 { margin: 0; font: 600 24px/30px var(--font-display); }
+  .vbl-after header p { margin: 2px 0 0; font-size: 14px; color: var(--text-muted); }
+  .vbl-after header div { flex: 1; }
+  .vbl .vbl-jump { min-height: 48px; padding: 0 16px; border-radius: 24px; background: var(--accent-2); color: var(--on-accent-2); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .vbl-log { overflow-y: auto; padding: 4px 20px 20px; user-select: text; -webkit-user-select: text; }
+  .vbl-log h2 { margin: 18px 0 2px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .vbl-log .is-you { text-align: right; } .vbl-log .is-you h2 { color: var(--accent-2); }
+  .vbl-log p { margin: 0; font-size: 17px; line-height: 25px; }
+  .vbl-log .is-you p { padding-left: 48px; }
+  .vbl-log s { color: var(--text-muted); text-decoration-color: var(--accent-2); }
+  .vbl-cut { display: flex; align-items: center; gap: 10px; margin: 8px -20px 0; padding: 4px 20px; font-size: 13px; font-weight: 600; color: var(--accent-2); scroll-margin: 120px; }
+  .vbl-cut::after { content: ""; flex: 1; border-top: 2px dashed currentColor; }
+  .vbl-cut.is-found { background: var(--accent-2); color: var(--on-accent-2); }
+  .vbl-after footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px 24px; border-top: 1px solid var(--border); }
+
+  @media (min-width: 700px) { .vbl-live, .vbl-after { max-width: 620px; margin: auto; } }
+  @media (max-height: 760px) { .vbl-live { gap: 8px; padding-block: 12px; } .vbl-cap { height: 64px; } .vbl-facts { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .vbl *, .vbl *::after { animation-duration: .01s !important; transition: none !important; } }
+</style>
+
+<main class="vbl" id="vbl">
+  <div class="vbl-live" id="vbl-live">
+    <canvas class="vbl-sky" id="vbl-sky" aria-hidden="true" style="position:absolute"></canvas>
+    <button type="button" class="vbl-stage" id="vbl-stage" style="position:absolute" aria-label="Conversation. Press to stop Juniper, press and hold to keep your turn"></button>
+
+    <header class="vbl-head">
+      <div class="vbl-who vbl-plate"><b>Mushroom barley stew</b><span id="vbl-clock"></span></div>
+      <button type="button" class="vbl-round" id="vbl-caps" aria-label="Captions" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="2.5" y="5" width="21" height="16" rx="4"/><path d="M7 12.5h5M15.500 12.500H19M7 16.500h2.500M13 16.500h6"/></svg></button>
+      <button type="button" class="vbl-round" id="vbl-prefs" aria-label="Settings" aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 8h10M20 8h3M3 18h3M13 18h10"/><circle cx="16.500" cy="8" r="3"/><circle cx="9.500" cy="18" r="3"/></svg></button>
+    </header>
+
+    <dl class="vbl-facts vbl-plate" id="vbl-facts" aria-label="Recipe so far"></dl>
+
+    <section class="vbl-mid vbl-plate" aria-label="Captions">
+      <div class="vbl-state" id="vbl-state"><i></i><span></span><time hidden></time></div>
+      <p class="vbl-hint" id="vbl-hint"></p>
+      <div class="vbl-cap" id="vbl-cap"><div></div></div>
+      <div class="vbl-you" id="vbl-you"></div>
+    </section>
+
+    <div class="vbl-chips" id="vbl-chips" role="group" aria-label="Say"></div>
+
+    <div class="vbl-bar vbl-plate">
+      <button type="button" id="vbl-mute" aria-pressed="false" aria-keyshortcuts="M"><span class="vbl-disc"><span class="vbl-ears" id="vbl-ears"></span><svg width="28" height="28" viewBox="0 0 28 28"><rect x="10" y="3" width="8" height="14" rx="4"/><path d="M5.500 13.500a8.500 8.500 0 0 0 17 0M14 22v3.500"/><path id="vbl-slash" d="M4 4l20 20" stroke-width="2.600"/></svg></span><span>Mute</span></button>
+      <button type="button" id="vbl-hold" aria-pressed="false" aria-keyshortcuts="H"><span class="vbl-disc"><svg width="28" height="28" viewBox="0 0 28 28" stroke-width="3"><path id="vbl-holdicon" d="M10 6v16M18 6v16" stroke-width="3.500"/></svg></span><span>Hold</span></button>
+      <button type="button" id="vbl-end" class="vbl-end"><span class="vbl-disc"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 8l12 12M20 8L8 20" stroke-width="3"/></svg></span><span>End</span></button>
+    </div>
+  </div>
+
+  <section class="vbl-after" id="vbl-after" aria-labelledby="vbl-h1" hidden>
+    <header><div><h1 id="vbl-h1" tabindex="-1">What was said</h1><p id="vbl-sum"></p></div><button type="button" class="vbl-jump" id="vbl-jump"></button></header>
+    <div class="vbl-log" id="vbl-log" tabindex="0" role="region" aria-label="Transcript"></div>
+    <footer><button type="button" class="vbl-wide" id="vbl-again">Start over</button><button type="button" class="vbl-wide is-main" id="vbl-back">Resume chat</button></footer>
+  </section>
+
+  <dialog class="vbl-sheet" id="vbl-sheet" aria-labelledby="vbl-h2">
+    <h2 id="vbl-h2">Conversation</h2>
+    <button type="button" role="switch" class="vbl-set" id="vbl-s-cut" aria-checked="true">Interrupt by voice<small>Off: only a tap on the screen stops Juniper</small><i></i></button>
+    <button type="button" role="switch" class="vbl-set" id="vbl-s-slow" aria-checked="false">Speak slowly<small>Longer pauses between words</small><i></i></button>
+    <button type="button" role="switch" class="vbl-set" id="vbl-s-sound" aria-checked="false" style="margin-bottom:12px">Murmur<small>Hear a wordless voice, and how fast it stops</small><i></i></button>
+    <button type="button" class="vbl-wide" id="vbl-done">Done</button>
+  </dialog>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('vbl-' + id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  /* ---- the recipe, sentence by sentence, always spoken with today's numbers ---- */
+  const RECIPE = [
+    () => "Let's start with the barley.",
+    (r) => `Rinse ${r.n * 50} grams of it until the water runs clear, then toast it dry for three minutes so it keeps some bite.`,
+    (r) => `Slice ${r.n * 100} grams of mushrooms nice and thick, and brown them in two batches so they don't steam.`,
+    () => 'Add an onion, two carrots and some thyme, and let them soften for about five minutes.',
+    (r) => r.wine ? 'Pour in a glass of red wine and let it bubble until the pan is nearly dry.' : 'Pour in a splash of stock with a spoon of cider vinegar, and scrape up the brown bits.',
+    (r) => `The barley goes back in now, with ${+(r.n * 0.3).toFixed(1)} litres of hot stock.`,
+    () => 'Put the lid on and move it to the oven at 160 degrees for fifty minutes.',
+    () => "That's everything. I'm here if something looks odd.",
+  ];
+  const BRIDGE = ['Now, where were we.', 'So.', 'Back to the pan.'];
+
+  /* ---- state ---- */
+  let r, at, pending, going, bridge, log, clock, S;
+  const set = { cut: true, slow: false, sound: false };
+  function fresh() {
+    r = { n: 4, wine: true }; at = 0; pending = []; going = true; bridge = 0; log = []; clock = 0;
+    S = { phase: 'gap', wait: 0.7, cur: null, you: null, muted: false, held: false, heldFor: 0, offline: !navigator.onLine, latch: false, ended: false, duck: 0, nudge: '', nudgeFor: 0, echo: 0 };
+  }
+
+  /* ---- understanding ---- */
+  const MURMUR = /^(mm+-?\s?h?mm*|mhm|okay|ok|right|uh-?\s?huh|yeah|yep|got it|sure)[.!,]*$/i;
+  function guests(t) {
+    const m = t.match(new RegExp(`\\b(\\d{1,2}|${NUM.slice(1).join('|')})\\b`, 'i'));
+    if (!m || !/there|we'?re|make it|\bfor\b|of us|people|guests|serve|coming/i.test(t) || /degree|minute|gram/i.test(t)) return 0;
+    const n = Number(m[1]) || NUM.indexOf(m[1].toLowerCase());
+    return n <= 12 ? n : 0;
+  }
+  function answer(text) {
+    const out = [], n = guests(text);
+    going = true;
+    if (/from the (top|start)|start (over|again)/i.test(text)) { at = 0; return ['From the top, then.']; }
+    if (n) {
+      const same = n === r.n;
+      r.n = n;
+      out.push(same ? `${cap(NUM[n])}, yes.` : at <= 1 ? `${cap(NUM[n])}, then.` : `${cap(NUM[n])}, then. ${at < 3 ? `That makes ${n * 50} grams of barley.` : `You'll want ${n * 50} grams of barley and ${n * 100} of mushrooms, and there's still time.`}`);
+    }
+    if (/wine|alcohol/i.test(text)) {
+      if (at <= 4) { r.wine = false; out.push(n ? 'And no wine. Cider vinegar does the same job.' : 'Sure, no wine. A spoon of cider vinegar does the same job.'); }
+      else out.push('That part is done, but another two minutes on the heat will take the edge off.');
+    }
+    if (/slow|too fast/i.test(text)) { flip('slow', true); out.push('Of course. I will take it slower.'); }
+    else if (/faster|speed up|hurry/i.test(text)) { flip('slow', false); out.push('Picking up the pace.'); }
+    if (/oven|temperature|how hot|degrees/i.test(text)) out.push('160 degrees, lid on, for fifty minutes.');
+    else if (/how long/i.test(text)) out.push('About an hour and a quarter from here, most of it in the oven.');
+    if (!out.length && /again|repeat|pardon|what was that/i.test(text)) { if (at && !S.recut) at--; return []; }
+    if (!out.length && /^(please )?(carry on|go on|continue|keep going|yes|next|go ahead)/i.test(text)) return [];
+    if (!out.length && /\b(stop|wait|hold on|hang on|quiet|pause)\b/i.test(text)) { going = false; return ["Okay. I'll wait."]; }
+    if (!out.length) { going = false; return [`I heard \u201c${text.length > 60 ? text.slice(0, 58) + '\u2026' : text}\u201d, and I can't help with that one. Shall I carry on?`]; }
+    if (!n && at < RECIPE.length) out.push(BRIDGE[bridge++ % BRIDGE.length]);
+    return out;
+  }
+
+  /* ---- Juniper's side ---- */
+  function say(text, step = -1) {
+    const words = text.split(' ');
+    const entry = { who: 'j', words, said: 0, cut: '' };
+    log.push(entry);
+    S.cur = { words, said: 0, step, entry, wait: 0.05 };
+    S.phase = 'speaking';
+    if (step >= 0) $('you').textContent = ''; // answered and moving on
+    paintCaption();
+    if (!hf.preview) hf.announce(text); // nothing is audible here, so a screen reader gets the sentence as it starts
+  }
+  function next() {
+    if (pending.length) return say(pending.shift());
+    if (going && at < RECIPE.length) { const k = at++; say(RECIPE[k](r), k); if (k === RECIPE.length - 1) going = false; return; }
+    going = false; S.phase = 'listening'; paint();
+  }
+  const pace = () => set.slow ? 1.5 : 1;
+  const wordTime = (w) => (0.17 + Math.min(9, w.length) * 0.043 + (/[,;]$/.test(w) ? 0.16 : /[.?!]$/.test(w) ? 0.3 : 0)) * pace();
+
+  /* The heart of it. Everything here happens in the same frame as the first sound or touch. */
+  function yieldTurn(why) {
+    S.nudge = '';
+    const c = S.cur;
+    if (S.phase === 'speaking' && c) {
+      if (c.said < c.words.length) {
+        c.entry.cut = why; c.entry.said = c.said;
+        const nearly = c.words.length - c.said <= 2;
+        S.recut = c.step >= 0 && !nearly;
+        if (S.recut) at = c.step;            // the unheard part will be said again, never assumed known
+        if (c.step === RECIPE.length - 1) at = RECIPE.length;
+      }
+      c.cut = true;
+      pending = [];
+      level.j = 0; kick = 1;
+      hush();
+      if (why === 'tap' || !hf.preview) navigator.userActivation?.hasBeenActive && navigator.vibrate?.(12);
+      strike();
+    }
+    S.phase = 'listening';
+  }
+
+  /* ---- your side: phrases, the voice event, or holding the screen ---- */
+  function speak(text) {
+    text = text.trim();
+    if (!text || S.ended) return;
+    if (S.held) return nudge('On hold. Press Resume first', 'hold');
+    if (S.offline) return nudge('No connection yet');
+    if (S.muted) return nudge('You are muted', 'mute');
+    if (S.phase === 'speaking' && MURMUR.test(text)) { // "mm-hm" means go on
+      S.duck = 0.55; S.echo = 1.3;
+      $('you').textContent = text;
+      const c = S.cur.entry; (c.murmurs ||= []).push(text);
+      return;
+    }
+    if ((S.phase === 'speaking' || (S.phase === 'gap' && log.length)) && !set.cut && !S.latch) return nudge('Interrupt by voice is off. Tap to stop Juniper');
+    const words = text.split(/\s+/);
+    if (S.you && (S.phase === 'user' || S.phase === 'thinking')) { // still your turn: it all counts as one request
+      const last = S.you.words.length - 1;
+      if (last >= 0 && !/[.,?!]$/.test(S.you.words[last])) S.you.words[last] += '.';
+      S.you.words.push(...words); S.you.silence = 0; S.you.script = null;
+      S.phase = 'user';
+      return paint();
+    }
+    yieldTurn('voice');
+    listenTo(words);
+  }
+  function listenTo(words) {
+    S.you = { words, said: 0, wait: 0.07, silence: 0, script: null };
+    S.phase = 'user';
+    paint(); paintYou();
+  }
+  function endTurn() {
+    const text = S.you.words.slice(0, S.you.said).join(' ');
+    if (!text) { S.you = null; S.phase = 'listening'; return paint(); }
+    S.phase = 'thinking'; S.wait = 0.32 + Math.random() * 0.3;
+    paint();
+  }
+  function reply() {
+    const text = S.you.words.slice(0, S.you.said).join(' ');
+    log.push({ who: 'u', text });
+    S.you = null;
+    const was = JSON.stringify(r);
+    pending = answer(text);
+    if (was !== JSON.stringify(r)) paintFacts(true);
+    next();
+    paint();
+  }
+
+  /* Press and hold keeps the turn. Nobody can talk to this page, so the held turn is a person thinking aloud. */
+  const ALOUD = () => r.n === 4 && r.wine ? ['Hang on,', "there are six of us", 'and nobody wants wine.'] : ['Hmm, two things.', 'What was the oven temperature?', 'And can you slow down?'];
+  let press = null;
+  function pressDown(x, y, id) {
+    if (S.ended || press) return;
+    if (S.held) return nudge('On hold. Press Resume first', 'hold');
+    press = { x, y, id, t: 0 };
+    if (S.phase === 'speaking' || (S.phase === 'gap' && log.length)) { if (S.phase === 'gap') pending = []; yieldTurn('tap'); going = false; paint(); }
+    else if (S.phase === 'thinking') { S.you && log.push({ who: 'u', text: S.you.words.slice(0, S.you.said).join(' ') }); S.you = null; S.phase = 'listening'; paint(); }
+  }
+  function pressUp(id) {
+    if (!press || press.id !== id) return;
+    press = null;
+    if (!S.latch) return;
+    S.latch = false;
+    if (S.phase === 'user') { S.you.script = null; S.you.words.length = S.you.said; S.you.silence = 1.2; }
+    paint();
+  }
+  function latch() {
+    if (S.muted) { press = null; return nudge('You are muted', 'mute'); }
+    if (S.offline) return;
+    S.latch = true;
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.([8, 40, 8]);
+    if (S.phase !== 'user') { const [a, ...rest] = ALOUD(); listenTo(a.split(' ')); S.you.wait = 0.35; S.you.script = rest; }
+    paint();
+  }
+
+  /* ---- clockwork ---- */
+  let level = { j: 0, u: 0 }, kick = 0, goal = { j: 0, u: 0 };
+  function step(dt) {
+    if (S.nudgeFor > 0 && (S.nudgeFor -= dt) <= 0) { S.nudge = ''; paint(); }
+    if (S.held) { S.heldFor += dt; const s = Math.floor(S.heldFor); $('state').lastChild.textContent = mmss(s); return; }
+    if (S.offline) return;
+    clock += dt;
+    if (press && !S.latch && (press.t += dt) > 0.34) latch();
+    if (S.duck > 0) S.duck -= dt;
+    if (S.echo > 0 && (S.echo -= dt) <= 0) paintYou();
+    goal.j = goal.u = 0;
+
+    if (S.phase === 'gap') { if ((S.wait -= dt) <= 0) next(); paint(); }
+    else if (S.phase === 'speaking') {
+      const c = S.cur;
+      c.wait -= dt;
+      if (c.wait <= 0) {
+        if (c.said < c.words.length) {
+          const w = c.words[c.said++];
+          c.wait += wordTime(w); c.len = c.wait; c.entry.said = Math.max(c.entry.said, c.said);
+          c.loud = 0.55 + ((w.length * 7 + c.said * 5) % 10) / 22;
+          tone(w, c.len, c.said, c.words.length);
+          paintWord();
+        } else { S.phase = 'gap'; S.wait = 0.3 * pace(); if (!pending.length && !(going && at < RECIPE.length)) { S.phase = 'listening'; paint(); } }
+      }
+      if (S.phase === 'speaking') { const p = clamp(1 - c.wait / (c.len || 1), 0, 1); goal.j = (c.loud || 0) * Math.sin(Math.PI * Math.min(1, p * 1.25)) ** 0.7 * (S.duck > 0 ? 0.25 : 1); }
+      if (S.duck > 0) goal.u = 0.35;
+    } else if (S.phase === 'user') {
+      const y = S.you;
+      y.wait -= dt;
+      if (y.said < y.words.length) {
+        if (y.wait <= 0) { const w = y.words[y.said++]; y.wait = 0.13 + w.length * 0.034; y.len = y.wait; y.silence = 0; paintYou(); }
+        goal.u = 0.75 * Math.sin(Math.PI * clamp(1 - y.wait / (y.len || 1), 0.1, 1)) ** 0.6;
+      } else {
+        if (y.wait > 0) goal.u = 0.4;
+        y.silence += dt;
+        if (S.latch) { if (y.script?.length && y.silence > 1.15) { y.words.push(...y.script.shift().split(' ')); y.silence = 0; y.wait = 0; } }
+        else if (y.silence > (/[.?!]$/.test(y.words[y.said - 1] || '') ? 0.45 : 0.75)) endTurn();
+      }
+    } else if (S.phase === 'thinking') { if ((S.wait -= dt) <= 0) reply(); }
+
+    for (const k of ['j', 'u']) level[k] += (goal[k] - level[k]) * (1 - Math.exp(-dt / (goal[k] > level[k] ? 0.035 : 0.09)));
+  }
+
+  /* ---- words on screen ---- */
+  const LINE = 32;
+  function paintCaption() {
+    $('cap').firstChild.innerHTML = S.cur.words.map((w) => `<span>${esc(w)}</span>`).join(' ');
+    $('cap').firstChild.style.transform = '';
+    paint();
+  }
+  function paintWord() {
+    const c = S.cur, spans = $('cap').firstChild.children, el = spans[c.said - 1];
+    spans[c.said - 2]?.classList.remove('is-now');
+    el.className = 'is-said is-now';
+    // The current line never goes below the second row, so there is always room to show what went unsaid.
+    const row = Math.round((el.offsetTop - spans[0].offsetTop) / LINE), rows = $('cap').clientHeight / LINE;
+    $('cap').firstChild.style.transform = `translateY(${-Math.max(0, row - Math.max(0, rows - 2)) * LINE}px)`;
+  }
+  function strike() {
+    const c = S.cur;
+    [...$('cap').firstChild.children].forEach((el, i) => { el.className = i < c.said ? 'is-said' : 'is-unsaid'; });
+  }
+  function paintYou() {
+    const y = S.you;
+    let text = y ? y.words.slice(0, y.said).join(' ') : '';
+    if (text.length > 74) text = '\u2026' + text.slice(-72).replace(/^\S*\s/, '');
+    $('you').textContent = text;
+  }
+
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function put(el, text) { if (el.textContent !== text) el.textContent = text; }
+  let chipKey = '';
+  function paint() {
+    const p = S.phase, talking = p === 'speaking' || (p === 'gap' && log.length > 0 && going);
+    let label, hint = '', side = '';
+    if (S.offline) { label = 'Connection lost'; hint = 'Juniper will pick up this sentence again'; }
+    else if (S.held) { label = 'On hold'; hint = 'Nobody is listening or talking'; }
+    else if (p === 'user') { side = 'u'; label = 'You are talking'; hint = S.latch ? 'Your turn stays open until you let go' : ''; }
+    else if (p === 'thinking') { label = 'Juniper is thinking'; }
+    else if (talking || p === 'gap') { side = 'j'; label = 'Juniper is talking'; hint = S.muted ? 'You are muted, Juniper can still talk' : set.cut ? 'Talk or tap to cut in' : 'Tap to cut in'; }
+    else if (S.muted) { label = 'Muted'; hint = 'Unmute to say something'; }
+    else { side = 'u'; label = 'Listening'; hint = S.latch ? 'Your turn stays open until you let go' : at < RECIPE.length ? 'Juniper stopped for you' : 'Ask anything about the stew'; }
+    $('state').dataset.side = side;
+    put($('state').children[1], label);
+    $('state').lastChild.hidden = !S.held;
+    put($('hint'), S.nudge || hint);
+    $('hint').classList.toggle('is-nudge', !!S.nudge);
+    $('live').classList.toggle('is-held', S.held || S.offline);
+
+    $('mute').setAttribute('aria-pressed', S.muted);
+    put($('mute').lastElementChild, S.muted ? 'Muted' : 'Mute');
+    $('slash').style.display = S.muted ? '' : 'none';
+    $('hold').setAttribute('aria-pressed', S.held);
+    put($('hold').lastElementChild, S.held ? 'Resume' : 'Hold');
+    $('holdicon').setAttribute('d', S.held ? 'M10 6l12 8-12 8z' : 'M10 6v16M18 6v16');
+    if (p !== 'user' || !chipKey) paintChips(talking); // never swap a phrase under a finger mid-sentence
+  }
+  function paintChips(talking) {
+    const list = [];
+    if (at >= RECIPE.length && !talking) list.push('Say that again', 'Start from the top');
+    else list.push(talking || S.phase === 'thinking' || S.phase === 'gap' ? 'Mm-hm' : 'Carry on');
+    if (r.n === 4) list.push('Actually, there are six of us');
+    if (r.wine && at <= 5) list.push('Can I skip the wine?');
+    if (!set.slow) list.push('Slow down');
+    if (r.n !== 4 || !r.wine) list.push('How hot is the oven?');
+    if (r.n !== 4) list.push('Make it for two');
+    const four = list.slice(0, 4), key = four.join('|');
+    if (key === chipKey) return;
+    chipKey = key;
+    const had = document.activeElement?.parentElement === $('chips') ? [...$('chips').children].indexOf(document.activeElement) : -1;
+    $('chips').innerHTML = four.map((t) => `<button type="button">${t}</button>`).join('');
+    if (had >= 0) $('chips').children[Math.min(had, four.length - 1)].focus();
+  }
+  function paintFacts(flash) {
+    const list = [['People', String(r.n)], ['Barley', `${r.n * 50} g`], ['Wine', r.wine ? 'A glass' : 'None']];
+    const old = [...$('facts').querySelectorAll('dd')].map((d) => d.textContent);
+    $('facts').innerHTML = list.map(([k, v], i) => `<div class="${flash && old[i] !== v ? 'is-fresh' : ''}"><dd>${v}</dd><dt>${k}</dt></div>`).join('');
+  }
+  function nudge(text, which) {
+    S.nudge = text; S.nudgeFor = 2.4;
+    paint();
+    if (!hf.preview) hf.announce(text);
+    if (!which) return;
+    const el = $(which);
+    el.classList.remove('is-nudge'); void el.offsetWidth; el.classList.add('is-nudge');
+  }
+
+  /* ---- the horizon: two tides of light. Whoever has the turn pushes the other back ---- */
+  const sky = $('sky'), g = sky.getContext('2d');
+  let W = 0, H = 0, col = {}, tideJ = 0.2, tideU = 0.2, vU = 0, time = 0, flat = 0;
+  function readColours() { const c = getComputedStyle(document.documentElement); for (const k of ['accent', 'accent-2', 'text-muted']) col[k] = c.getPropertyValue('--' + k).trim(); draw(0); }
+  function size() {
+    const d = Math.min(2, devicePixelRatio || 1);
+    W = sky.clientWidth; H = sky.clientHeight;
+    if (!W) return;
+    sky.width = W * d; sky.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    draw(0);
+  }
+  function sheet(height, lev, colour, down, calm) {
+    const LAYERS = 5;
+    g.fillStyle = colour;
+    for (let i = 0; i < LAYERS; i++) {
+      const h = height * (1 - i * 0.13) + lev * (46 - i * 5), amp = calm ? 0 : 5 + lev * (30 - i * 3), sp = 0.7 + i * 0.23;
+      g.globalAlpha = 0.15 + i * 0.035;
+      g.beginPath();
+      g.moveTo(0, down ? 0 : H);
+      for (let x = 0; x <= W; x += 10) {
+        const u = x / W * Math.PI * 2;
+        const y = h + amp * (0.6 * Math.sin(u * (0.8 + i * 0.13) + time * sp * 1.7 + i) + 0.4 * Math.sin(u * 1.9 - time * sp * 2.6 + i * 2)) - Math.cos(u) * lev * 16;
+        g.lineTo(x, down ? y : H - y);
+      }
+      g.lineTo(W, down ? 0 : H);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  function draw(dt) {
+    if (!W) return;
+    const p = S.phase, j = p === 'speaking' || (p === 'gap' && log.length), u = p === 'user' || S.latch;
+    const wantJ = j ? 0.47 : p === 'thinking' ? 0.24 : 0.1, wantU = S.muted ? 0.24 : u ? 0.5 : p === 'listening' ? 0.36 : p === 'thinking' ? 0.2 : 0.2;
+    if (hf.reducedMotion) { tideJ = wantJ; tideU = wantU; flat = S.muted ? 1 : 0; } else if (dt) {
+      tideJ += (wantJ - tideJ) * (1 - Math.exp(-dt / (wantJ < tideJ ? 0.045 : 0.2))); // gives way at once, comes back gently
+      for (let i = 0; i < 3; i++) { vU += (190 * (wantU - tideU) - 17 * vU) * dt / 3; tideU += vU * dt / 3; }
+      flat += ((S.muted ? 1 : 0) - flat) * (1 - Math.exp(-dt / 0.06));
+      kick *= Math.exp(-dt / 0.12);
+    }
+    g.clearRect(0, 0, W, H);
+    const still = hf.reducedMotion, lj = still ? 0 : level.j, lu = still ? 0 : level.u + kick * 0.4;
+    if (p === 'thinking' && !still) { const b = 0.5 + 0.5 * Math.sin(time * 9); sheet(H * (tideJ + b * 0.02), 0.1 * b, col.accent, true); }
+    else sheet(H * tideJ, lj, col.accent, true, still);
+    if (flat < 0.5) sheet(H * tideU, lu, col['accent-2'], false, still);
+    else { // muted: your side is a hard, dead level
+      const y = H * (1 - tideU);
+      g.fillStyle = col['text-muted']; g.globalAlpha = 0.16; g.fillRect(0, y, W, H - y); g.globalAlpha = 1; g.fillRect(0, y, W, 3);
+    }
+    if (still) for (const [lev, y, c] of [[level.j, H * tideJ, col.accent], [level.u, H * (1 - tideU), col['accent-2']]]) {
+      g.fillStyle = c; const n = Math.round(lev * 12);
+      for (let i = 0; i < n; i++) g.fillRect(W / 2 - n * 7 + i * 14, y - 5, 9, 10);
+    }
+    if (press) { // the ring closes around the finger, then stays shut
+      const q = clamp(press.t / 0.34, 0, 1), e = 1 - (1 - q) ** 3, rad = still ? 52 : 92 - 40 * e + level.u * 16;
+      g.lineWidth = S.latch ? 7 : 4; g.strokeStyle = col['accent-2']; g.lineCap = 'round';
+      g.beginPath(); g.arc(press.x, press.y, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.02, S.latch ? 1 : e)); g.stroke();
+    }
+    const ears = S.muted || S.held ? 0 : u ? 0.35 + level.u * 0.65 : p === 'listening' ? 0.3 : 0;
+    $('ears').style.opacity = ears; $('ears').style.transform = still ? '' : `scale(${1 + level.u * 0.14})`;
+  }
+
+  let raf = 0, before = 0;
+  function frame(now) {
+    const dt = Math.min(0.1, (now - before) / 1000 || 0); before = now;
+    step(dt);
+    if (!S.ended) { if (!S.held && !S.offline) time += dt * (1 + level.j + level.u); draw(S.held || S.offline ? 0 : dt); put($('clock'), `with Juniper, ${mmss(clock)}`); }
+    raf = S.ended ? 0 : requestAnimationFrame(frame);
+  }
+  const run = () => { if (!raf && !hf.paused && !S.ended) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  const halt = () => { cancelAnimationFrame(raf); raf = 0; hush(); };
+
+  /* ---- optional murmur: one oscillator, no words ---- */
+  let ac, osc, amp;
+  function tone(w, len, i, n) {
+    if (!set.sound || !ac) return;
+    const t = ac.currentTime, f = 205 - 45 * i / n + (w.length * 13 + i * 29) % 34;
+    osc.frequency.setTargetAtTime(f, t, 0.03);
+    amp.gain.cancelScheduledValues(t);
+    amp.gain.setTargetAtTime(S.duck > 0 ? 0.03 : 0.12, t, 0.02);
+    amp.gain.setTargetAtTime(0, t + len * 0.6, 0.05);
+  }
+  function hush() { if (!ac) return; const t = ac.currentTime; amp.gain.cancelScheduledValues(t); amp.gain.setTargetAtTime(0, t, 0.006); }
+  function flip(key, on = !set[key]) {
+    set[key] = on;
+    $('s-' + key).setAttribute('aria-checked', on);
+    if (key === 'sound') {
+      if (on && !ac) {
+        ac = new AudioContext(); osc = ac.createOscillator(); osc.type = 'sawtooth'; amp = ac.createGain(); amp.gain.value = 0;
+        const a = ac.createBiquadFilter(); a.type = 'lowpass'; a.frequency.value = 620; a.Q.value = 5;
+        osc.connect(a).connect(amp).connect(ac.destination); osc.start();
+      }
+      if (!on) hush();
+    }
+    paint();
+  }
+
+  /* ---- controls ---- */
+  function mute() {
+    S.muted = !S.muted; S.nudge = '';
+    if (S.muted) { if (S.latch) { S.latch = false; press = null; } if (S.phase === 'user') { S.you.words.length = S.you.said; endTurn(); } }
+    paint();
+  }
+  function again() { // back from a break: the interrupted sentence starts over
+    if (S.phase === 'speaking') { S.cur.said = 0; S.cur.wait = 0.5; paintCaption(); }
+    if (S.phase === 'user') { S.you.script = null; S.you.words.length = S.you.said; endTurn(); }
+  }
+  function hold() {
+    S.held = !S.held; S.heldFor = 0; S.nudge = ''; S.latch = false; press = null;
+    if (S.held) { hush(); level.j = level.u = 0; } else again();
+    paint();
+  }
+  addEventListener('offline', () => { S.offline = true; S.latch = false; press = null; hush(); paint(); hf.announce('Connection lost'); });
+  addEventListener('online', () => { S.offline = false; if (!S.held) again(); paint(); hf.announce('Back online'); });
+
+  let jumped = -1;
+  function end() {
+    if (S.ended) return;
+    if (S.phase === 'speaking' && S.cur.said < S.cur.words.length) { S.cur.entry.cut = 'end'; if (S.cur.step >= 0) at = S.cur.step; }
+    if (S.you?.said) log.push({ who: 'u', text: S.you.words.slice(0, S.you.said).join(' ') });
+    S.ended = true; S.held = S.latch = false; S.you = null; press = null; pending = [];
+    halt();
+    const cuts = log.filter((e) => e.cut === 'voice' || e.cut === 'tap').length;
+    const times = ['never cut in', 'cut in once', 'cut in twice'][cuts] || `cut in ${cuts} times`;
+    $('sum').textContent = `${mmss(clock)} long, you ${times}`;
+    jumped = -1;
+    $('jump').hidden = !cuts;
+    $('jump').textContent = cuts > 1 ? `Find ${cuts} cut-ins` : 'Find the cut-in';
+    let html = '', who = '';
+    for (const e of log) {
+      if (e.who === 'u' ? !e.text : !e.said && !e.cut) continue;
+      if (e.who !== who) { html += `${who ? '</div>' : ''}<div class="${e.who === 'u' ? 'is-you' : ''}"><h2>${e.who === 'u' ? 'You' : 'Juniper'}</h2>`; who = e.who; }
+      if (e.who === 'u') { html += `<p>${esc(e.text)}</p>`; continue; }
+      const rest = e.words.slice(e.said).join(' ');
+      html += `<p>${esc(e.words.slice(0, e.said).join(' '))}${e.cut && rest ? ` <s aria-label="Not said: ${esc(rest)}">${esc(rest)}</s>` : ''}</p>`;
+      if (e.cut) html += `<div class="vbl-cut" ${e.cut === 'end' ? '' : 'data-cut tabindex="-1"'}>${{ voice: 'You cut in here', tap: 'You tapped to stop here', end: 'You ended the chat here' }[e.cut]}</div>`;
+    }
+    $('log').innerHTML = html ? html + '</div>' : '<p>Nothing was said.</p>';
+    $('live').hidden = true; $('after').hidden = false;
+    $('h1').focus({ preventScroll: true });
+    $('log').scrollTop = $('log').scrollHeight;
+  }
+  function back(restart) {
+    if (restart) fresh(); else { S.ended = false; S.cur = null; S.phase = 'gap'; S.wait = 0.4; going = at < RECIPE.length; pending = [going ? 'Welcome back.' : 'Welcome back. What do you need?']; }
+    chipKey = '';
+    $('after').hidden = true; $('live').hidden = false;
+    $('cap').firstChild.innerHTML = ''; $('you').textContent = '';
+    paintFacts(); size(); paint(); run();
+    $('stage').focus({ preventScroll: true, focusVisible: false });
+  }
+  $('jump').addEventListener('click', () => {
+    const cuts = [...$('log').querySelectorAll('[data-cut]')];
+    cuts.forEach((c) => c.classList.remove('is-found'));
+    const c = cuts[jumped = (jumped + 1) % cuts.length];
+    c.classList.add('is-found');
+    c.scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+    $('jump').textContent = cuts.length > 1 ? `${jumped + 1} of ${cuts.length}, next` : 'Cut-in found';
+    hf.announce(`Cut-in ${jumped + 1} of ${cuts.length}. After: ${c.previousElementSibling.firstChild.textContent}`);
+  });
+
+  $('stage').addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    $('stage').setPointerCapture(e.pointerId);
+    pressDown(e.offsetX, e.offsetY, e.pointerId);
+  });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) $('stage').addEventListener(t, (e) => pressUp(e.pointerId));
+  $('stage').addEventListener('contextmenu', (e) => e.preventDefault());
+  // Pressed by assistive technology, which sends a click without a pointer or key.
+  $('stage').addEventListener('click', (e) => { if (!e.detail && !e.pointerType) { pressDown(W / 2, H / 2, 'at'); pressUp('at'); } });
+  $('chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) speak(b.textContent); });
+  $('mute').addEventListener('click', mute);
+  $('hold').addEventListener('click', hold);
+  $('end').addEventListener('click', end);
+  $('back').addEventListener('click', () => back());
+  $('again').addEventListener('click', () => back(true));
+  $('caps').addEventListener('click', caps);
+  function caps() { const on = $('caps').getAttribute('aria-pressed') !== 'true'; $('caps').setAttribute('aria-pressed', on); $('live').classList.toggle('no-caps', !on); }
+  $('prefs').addEventListener('click', () => $('sheet').showModal());
+  $('done').addEventListener('click', () => $('sheet').close());
+  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) $('sheet').close(); });
+  for (const k of ['cut', 'slow', 'sound']) $('s-' + k).addEventListener('click', () => flip(k));
+  hf.on('voice', (t) => { if (S.ended) back(); speak(t); });
+
+  /* Space belongs to the focused button. Anywhere else it is the finger on the screen. */
+  const free = (e) => !e.target.closest?.('button, dialog') || e.target === $('stage');
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || $('sheet').open || S.ended) return;
+    const k = e.key.toLowerCase();
+    if (e.key === ' ' && free(e)) { e.preventDefault(); if (!e.repeat) pressDown(W / 2, H * 0.56, 'key'); return; }
+    if (e.key === 'Enter' && e.target === $('stage')) { e.preventDefault(); if (!e.repeat) { pressDown(W / 2, H * 0.56, 'key'); pressUp('key'); } return; }
+    if (e.repeat) return;
+    if (k === 'm') mute(); else if (k === 'h') hold(); else if (k === 'c') caps(); else if (e.key === 'Escape') { e.preventDefault(); end(); }
+  });
+  addEventListener('keyup', (e) => { if (e.key === ' ') { if (free(e) && !S.ended) e.preventDefault(); pressUp('key'); } });
+  addEventListener('blur', () => pressUp('key'));
+
+  /* ---- start ---- */
+  fresh(); paintFacts(); paint(); size(); readColours();
+  addEventListener('resize', size);
+  hf.on('theme', readColours);
+  hf.on('pause', halt); hf.on('resume', run);
+
+  /* Gallery card: mid-sentence, a guest list changes, Juniper gives way and picks it up again. */
+  if (hf.preview) {
+    let wait = 0.45;
+    const begin = (said) => {
+      fresh(); chipKey = ''; at = 2; $('you').textContent = '';
+      say(RECIPE[1](r), 1); for (let i = 0; i < said; i++) { S.cur.said++; paintWord(); }
+      S.cur.entry.said = said; tideJ = 0.47; paintFacts(); paint();
+    };
+    begin(11);
+    let done = false, t = 0;
+    const old = step;
+    step = (dt) => { // eslint-disable-line no-func-assign
+      old(dt); t += dt;
+      if (!done && t > wait) { done = true; speak('Actually, there are six of us'); }
+      if (t > wait + 9) { t = 0; done = false; wait = 2.4; begin(5); }
+    };
+  }
+  run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

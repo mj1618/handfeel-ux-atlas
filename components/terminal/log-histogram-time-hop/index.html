@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Histogram Time Hop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lht {
+    display: grid; grid-template: 44px minmax(0, 1fr) 26px 30px / minmax(0, 1fr); height: 100%; min-height: 320px; overflow: hidden;
+    background: var(--bg); color: var(--text); font: 13px/20px var(--font-mono); font-variant-ligatures: none; user-select: none; -webkit-user-select: none;
+  }
+  .lht button, .lht input { font: inherit; }
+  .lht button { cursor: pointer; }
+  .lht [hidden] { display: none !important; }
+  .lht-e { color: var(--bad); } .lht-w { color: var(--warn); } .lht-i { color: var(--text-muted); }
+
+  .lht-top { display: flex; align-items: center; gap: 14px; padding: 0 14px; background: var(--surface); border-bottom: 1px solid var(--border); white-space: nowrap; min-width: 0; }
+  .lht-clock { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lht-hop { min-width: 9ch; color: var(--accent); transition: opacity 500ms; }
+  .lht-hop.is-old { opacity: 0; }
+  .lht-crumb { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
+  .lht-crumb b { color: var(--text); }
+  .lht-chips { display: flex; gap: 6px; margin-left: auto; min-width: 0; }
+  .lht-chip { display: flex; align-items: center; min-width: 0; height: 28px; padding: 0 0 0 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); border-radius: min(4px, var(--radius)); }
+  .lht-chip span { overflow: hidden; text-overflow: ellipsis; max-width: 25ch; }
+  .lht-chip b { padding-left: 1ch; color: var(--text); }
+  .lht-chip button { width: 28px; height: 26px; border: 0; background: none; color: var(--text-muted); }
+  .lht-chip button:hover { color: var(--text); background: var(--surface-2); }
+
+  .lht-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 66px; min-height: 0; }
+  .lht-view { position: relative; overflow: hidden; outline: 0; touch-action: none; }
+  .lht-view:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); pointer-events: none; z-index: 3; }
+  .lht-pane { position: absolute; inset: 0; will-change: transform; }
+  .lht-msg, .lht-bin { position: absolute; left: 0; right: 0; top: 0; white-space: pre; overflow: hidden; cursor: pointer; }
+  .is-gliding .lht-msg, .is-gliding .lht-bin { transition: transform 190ms var(--ease-out), opacity 190ms; }
+  .lht-msg { padding: 0 8px 0 24px; }
+  .lht-msg > div { height: 20px; overflow: hidden; text-overflow: ellipsis; }
+  .lht-msg .lht-sub { color: var(--text-muted); }
+  .lht-msg.is-e > div:first-child { color: var(--bad); } .lht-msg.is-w > div:first-child { color: var(--warn); }
+  .lht-msg.is-i i { color: var(--text-muted); }
+  .lht-msg i { font-style: normal; } .lht-msg.is-e i:nth-of-type(2), .lht-msg.is-w i:nth-of-type(2) { font-weight: 700; }
+  .lht-msg:hover { background: var(--surface); }
+  .lht-msg.is-on, .lht-bin.is-on { background: var(--surface-2); }
+  .lht-msg.is-on::before, .lht-bin.is-on::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); }
+  .lht-msg.is-on > div:first-child { font-weight: 700; }
+  .lht-msg.is-mark::after { content: "\25C6"; position: absolute; left: 10px; top: 0; color: var(--accent-2); }
+  .lht-msg.is-going { opacity: .6; } .lht-msg.is-going > div { text-decoration: line-through; }
+  .lht-msg mark { background: var(--accent-2); color: var(--on-accent-2); }
+
+  .lht-bin { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 6ch 6ch 7ch; gap: 1ch; padding: 0 14px 0 24px; height: 20px; }
+  .lht-bin:hover { background: var(--surface); } .lht-bin.is-on:hover { background: var(--surface-2); }
+  .lht-bin.is-on span:first-child { font-weight: 700; }
+  .lht-bin span { text-align: right; font-variant-numeric: tabular-nums; } .lht-bin span:first-child { text-align: left; }
+  .lht-bin div { display: flex; height: 14px; margin-top: 3px; }
+  .lht-bin div i { display: block; height: 100%; }
+  .is-gliding .lht-bin div i { transition: width 190ms var(--ease-out); }
+  .lht-bin div i:nth-child(1) { background: var(--bad); }
+  .lht-bin div i:nth-child(2) { background: repeating-linear-gradient(90deg, var(--warn) 0 3px, transparent 3px 5px); }
+  .lht-bin div i:nth-child(3) { background: color-mix(in srgb, var(--text-muted) 45%, var(--bg)); }
+  .lht-bin em { font-style: normal; color: var(--text-muted); opacity: .8; }
+
+  .lht-rail { position: relative; border-left: 1px solid var(--border); background: var(--surface); cursor: pointer; touch-action: none; }
+  .lht-rail canvas { position: absolute; inset: 0; }
+  .lht-rail span { position: absolute; right: 6px; font-size: 12px; line-height: 14px; color: var(--text-muted); transform: translateY(-50%); pointer-events: none; }
+  .lht-thumb { position: absolute; left: 0; width: 35px; border: 2px solid var(--text); border-left: 0; pointer-events: none; }
+
+  .lht-say { position: relative; display: flex; align-items: center; gap: 3ch; padding: 0 14px 0 24px; background: var(--surface); border-top: 1px solid var(--border); white-space: nowrap; overflow: hidden; }
+  .lht-say > * { flex: none; }
+  .lht-say p { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; }
+  .lht-say p.is-note { color: var(--accent); font-weight: 700; }
+  .lht-hidden b { display: inline-block; padding: 0 .5ch; }
+  .lht-ask { position: absolute; inset: 0; display: flex; align-items: center; gap: 1ch; padding: 0 14px 0 24px; background: var(--surface-2); }
+  .lht-ask input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: 0; background: none; caret-color: var(--accent); }
+  .lht-ask b { color: var(--accent); }
+  .lht-ask.is-bad span { color: var(--bad); }
+
+  .lht-keys { display: flex; align-items: center; gap: 4px; padding: 0 10px; background: var(--surface); }
+  .lht-keys button { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 8px 0 4px; border: 0; border-radius: min(4px, var(--radius)); background: none; white-space: nowrap; }
+  .lht-keys button:hover { background: var(--surface-2); }
+  .lht-keys kbd { min-width: 20px; padding: 0 5px; font: 700 13px/20px var(--font-mono); text-align: center; background: var(--text); color: var(--bg); border-radius: min(2px, var(--radius)); }
+  .lht-keys button.is-hit kbd { background: var(--accent); color: var(--on-accent); }
+  .lht button:focus-visible { outline-offset: -2px; }
+
+  @media (max-width: 760px) { .lht-chips, .lht-hop { display: none; } .lht-keys { overflow-x: auto; } }
+  @media (pointer: coarse) { .lht { grid-template-rows: 44px minmax(0, 1fr) 26px 46px; } .lht-keys button { height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .lht *, .lht .is-gliding * { transition: none !important; } }
+</style>
+
+<main class="lht" id="lht">
+  <header class="lht-top">
+    <div class="lht-clock" id="lht-clock"></div>
+    <div class="lht-hop is-old" id="lht-hop" aria-hidden="true"></div>
+    <div class="lht-crumb" id="lht-crumb"></div>
+    <div class="lht-chips" id="lht-chips" role="group" aria-label="Hidden messages"></div>
+  </header>
+  <div class="lht-main">
+    <div class="lht-view" id="lht-view" role="listbox" tabindex="0" aria-label="Log lines">
+      <div class="lht-pane" id="lht-log" role="presentation"></div>
+      <div class="lht-pane" id="lht-hist" role="presentation" hidden></div>
+    </div>
+    <div class="lht-rail" id="lht-rail" title="Jump to a time"><canvas id="lht-cv" aria-hidden="true"></canvas><div class="lht-thumb" id="lht-thumb"></div></div>
+  </div>
+  <div class="lht-say">
+    <p id="lht-note"></p><span id="lht-pos" class="lht-i"></span><span id="lht-errs"></span><span id="lht-hid" class="lht-hidden"></span>
+    <div class="lht-ask" id="lht-ask" hidden><b id="lht-sign">/</b><input id="lht-q" aria-label="Search the log by text or regular expression" autocomplete="off" autocapitalize="off" spellcheck="false"><span id="lht-found" role="status"></span></div>
+  </div>
+  <footer class="lht-keys" id="lht-keys" role="toolbar" aria-label="Commands"></footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lht-' + id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const num = (n) => n.toLocaleString('en-US');
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const RH = 20, START = 21 * 3600, SPAN = 6 * 3600;
+  const clock = (t, sec = true) => { const s = (START + Math.floor(t)) % 86400; return [s / 3600, s / 60 % 60, ...(sec ? [s % 60] : [])].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':'); };
+
+  /* ---- one night at a ferry ticket office, the same every time ---- */
+  let seed = 77;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), one = (list) => list[Math.floor(rnd() * list.length)];
+  const msgs = [];
+  const at = (h, m, s = 0) => ((h < 12 ? h + 24 : h) - 21) * 3600 + m * 60 + s;
+  const log = (t, lv, who, text, sub) => { if (t >= 0 && t < SPAN) msgs.push({ t: Math.floor(t), lv, who, text, sub: sub || [], o: msgs.length }); };
+  const some = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`;
+  const id = () => 'LF-' + int(20000, 99999), PORTS = ['Skerry', 'Holm', 'North Quay', 'Tarn Point', 'Vik'];
+  for (let t = 4, i = 0; t < SPAN; t += 10, i++) log(t, 'i', 'lb', `health check ok web-${i % 3 + 1} in ${int(2, 9)} ms`);
+  for (let t = 0; t < SPAN;) {
+    t += -Math.log(1 - rnd()) * lerp(4.6, 10.5, t / SPAN);
+    const p = one(PORTS);
+    log(t, 'i', ...one([
+      ['booking', `held 2 seats on ${clock(at(6, 0) + int(0, 14) * 1800, false)} to ${p}, order ${id()}`], ['booking', `order ${id()} confirmed, ${some(int(1, 6), 'ticket')} to ${p}`],
+      ['payments', `charge accepted for ${id()} in ${int(180, 640)} ms`], ['mail', `ticket sent for ${id()}`], ['web', `GET /timetable/${p.toLowerCase().replace(' ', '-')} 200 in ${int(8, 60)} ms`],
+      ['gate', `scanned ticket ${id()} at ${p}, berth ${int(1, 4)}`], ['web', `GET /seats/${int(100, 480)} 200 in ${int(12, 90)} ms`], ['booking', `released ${some(int(1, 4), 'seat')}, hold ran out`],
+    ]));
+  }
+  const SLOW = (t) => log(t, 'w', 'db', `slow query on seat_map took ${int(900, 2400)} ms`);
+  [at(21, 34, 11), at(22, 18, 52), at(22, 57, 3), at(2, 12, 40)].forEach(SLOW);
+  log(at(23, 41, 27), 'w', 'tls', 'card gateway certificate expires at 00:03, renewal failed: disk quota reached', ['  renew  gateway.pem  written 0 of 4096 bytes', '  next attempt in 12 h']);
+  const TRACE = ['  at Gateway.handshake (gateway:212)', '  at Gateway.charge (gateway:88)', '  at Checkout.pay (checkout:141)'];
+  const fail = (t, sub) => log(t, 'e', 'payments', `charge timed out for ${id()} after 8000 ms, gateway closed the handshake`, sub);
+  fail(at(0, 3, 12), TRACE); fail(at(0, 4, 40)); fail(at(0, 5, 58));
+  for (let t = at(0, 7, 2); t < at(0, 12, 10); t += rnd() * (t > at(0, 9) && t < at(0, 10) ? 1.7 : 4.4)) {
+    const k = rnd();
+    if (k < .55) fail(t, k < .08 ? TRACE : null);
+    else if (k < .86) log(t, 'w', 'payments', `retry ${int(1, 5)} of 5 for ${id()} in ${int(1, 16)} s`);
+    else log(t, 'e', 'booking', `order ${id()} dropped, no payment after 5 tries`);
+  }
+  log(at(0, 12, 14), 'w', 'payments', 'switched to the spare gateway'); log(at(0, 12, 15), 'i', 'payments', 'charges are going through again');
+  log(at(1, 29, 58), 'i', 'backup', 'nightly backup started, 41 tables');
+  for (let t = at(1, 30, 20); t < at(1, 31, 50); t += 1 + rnd() * 4.5) rnd() < .6 ? log(t, 'e', 'db', `no free connection after ${int(3000, 5000)} ms, pool 40 of 40`, rnd() < .15 ? ['  waiting: backup holds 32', '  at Pool.take (pool:57)'] : null) : log(t, 'w', 'db', `waiting for a connection, ${int(6, 31)} in line`);
+  log(at(1, 32, 6), 'i', 'backup', 'backup slowed down to 4 connections'); log(at(1, 58, 31), 'i', 'backup', 'backup finished, 41 tables');
+  msgs.sort((a, b) => a.t - b.t || a.o - b.o);
+  msgs.forEach((m, i) => { m.i = i; m.key = `${m.who} ${m.text}`; m.rows = 1 + m.sub.length; });
+  const WORD = { e: 'ERROR', w: 'WARN ', i: 'INFO ' }, SAID = { e: 'error', w: 'warning', i: 'info' };
+
+  /* ---- state: one focused message. Its time is the clock that both views share ---- */
+  const ZOOMS = [3600, 1800, 600, 300, 60, 10], NAMES = ['1 hour', '30 min', '10 min', '5 min', '1 min', '10 s'];
+  let focus = 0, mode = 'log', zoom = 2, filters = [], query = '', hits = [], marks = new Set(), pending = null;
+  let vis = [], starts = [], rowsTotal = 0, bins = [], binMax = 1;
+  const top = { log: 0, hist: 0 };
+  const view = $('view'), H = () => view.clientHeight;
+  const lower = (arr, v, f = (x) => x) => { let a = 0, b = arr.length; while (a < b) { const m = (a + b) >> 1; f(arr[m]) < v ? a = m + 1 : b = m; } return a; };
+  const posOf = (i) => lower(vis, i); // place of a message among the visible ones
+  const binOf = (t) => Math.floor(t / ZOOMS[zoom]);
+
+  function sift() {
+    vis = []; starts = []; rowsTotal = 0;
+    filters.forEach((f) => { f.n = 0; });
+    for (const m of msgs) {
+      const f = filters.find((x) => x.re.test(m.key));
+      if (f) { f.n++; continue; }
+      vis.push(m.i); starts.push(rowsTotal); rowsTotal += m.rows;
+    }
+    count(); find();
+  }
+  function count() {
+    const size = ZOOMS[zoom];
+    bins = Array.from({ length: SPAN / size }, () => ({ e: 0, w: 0, i: 0, first: -1, err: -1 }));
+    for (const i of vis) { const m = msgs[i], b = bins[Math.floor(m.t / size)]; b[m.lv]++; if (b.first < 0) b.first = i; if (m.lv === 'e' && b.err < 0) b.err = i; }
+    binMax = Math.max(1, ...bins.map((b) => b.e + b.w + b.i));
+  }
+  let re = null;
+  const find = () => { hits = re ? vis.filter((i) => re.test(msgs[i].key)) : []; };
+
+  /* ---- drawing: only the rows on screen exist ---- */
+  const live = { log: new Map(), hist: new Map() };
+  const MAXTOP = { log: () => Math.max(0, rowsTotal * RH - H()), hist: () => Math.max(0, bins.length * RH - H()) };
+  function lineHtml(m) {
+    let body = esc(m.text);
+    if (re) { const parts = []; let last = 0; const g = new RegExp(re.source, re.flags + 'g'); for (const x of m.text.matchAll(g)) { if (!x[0]) break; parts.push(esc(m.text.slice(last, x.index)), '<mark>', esc(x[0]), '</mark>'); last = x.index + x[0].length; } if (parts.length) body = parts.join('') + esc(m.text.slice(last)); }
+    return `<div><i>${clock(m.t)}</i>  <i>${WORD[m.lv]}</i>  <i>${m.who.padEnd(9)}</i> ${body}</div>` + m.sub.map((s) => `<div class="lht-sub">${' '.repeat(27)}${esc(s)}</div>`).join('');
+  }
+  function put(pool, pane, key, y, make, from) {
+    let el = pool.get(key);
+    if (!el) {
+      el = make(); el.id = `lht-${mode}-${key}`; pool.set(key, el); pane.append(el);
+      if (from) { el.style.transform = `translateY(${from.y}px)`; el.style.opacity = from.o; el.offsetTop; }
+    }
+    el.style.transform = `translateY(${y}px)`; el.style.opacity = '';
+    el.seen = tick;
+    return el;
+  }
+  let tick = 0;
+  function render(enter) {
+    tick++;
+    const pool = live[mode], pane = $(mode), t = top[mode] = clamp(top[mode], 0, MAXTOP[mode]());
+    let on = null;
+    if (mode === 'log') {
+      for (let p = Math.max(0, lower(starts, t / RH + .001) - 1); p < vis.length && starts[p] * RH < t + H(); p++) {
+        const m = msgs[vis[p]];
+        const el = put(pool, pane, m.i, starts[p] * RH - t, () => { const d = document.createElement('div'); d.setAttribute('role', 'option'); d.innerHTML = lineHtml(m); d.q = re; d.m = m.i; return d; }, enter?.(m, starts[p] * RH - t));
+        if (el.q !== re) { el.innerHTML = lineHtml(m); el.q = re; }
+        el.className = `lht-msg is-${m.lv}${m.i === focus ? ' is-on' : ''}${marks.has(m.i) ? ' is-mark' : ''}${pending && pending.re.test(m.key) ? ' is-going' : ''}`;
+        el.setAttribute('aria-setsize', vis.length); el.setAttribute('aria-posinset', p + 1); el.setAttribute('aria-selected', m.i === focus);
+        if (m.i === focus) on = el;
+      }
+    } else {
+      const size = ZOOMS[zoom], sel = binOf(msgs[focus].t);
+      for (let b = Math.floor(t / RH); b < bins.length && b * RH < t + H(); b++) {
+        const d = bins[b], el = put(pool, pane, `${size}-${b}`, b * RH - t, () => { const x = document.createElement('div'); x.setAttribute('role', 'option'); x.b = b; x.innerHTML = `<span>${clock(b * size, size < 60)}</span><div><i></i><i></i><i></i></div><span></span><span></span><span></span>`; return x; }, enter?.(b * size, b * RH - t));
+        el.className = 'lht-bin' + (b === sel ? ' is-on' : '');
+        const [e, w, i] = el.querySelectorAll('i');
+        for (const [bar, n] of [[e, d.e], [w, d.w], [i, d.i]]) bar.style.width = n / binMax * 100 + '%';
+        const s = el.querySelectorAll('span'), none = '<em>\u00b7</em>';
+        s[1].className = 'lht-e'; s[2].className = 'lht-w'; s[3].className = 'lht-i';
+        s[1].innerHTML = d.e ? d.e + 'E' : none; s[2].innerHTML = d.w ? d.w + 'W' : none; s[3].innerHTML = d.e + d.w + d.i || none;
+        el.setAttribute('aria-label', `${clock(b * size, size < 60)}, ${some(d.e, 'error')}, ${some(d.w, 'warning')}, ${some(d.e + d.w + d.i, 'line')}`);
+        el.setAttribute('aria-selected', b === sel); el.setAttribute('aria-setsize', bins.length); el.setAttribute('aria-posinset', b + 1);
+        if (b === sel) on = el;
+      }
+    }
+    for (const [k, el] of pool) if (el.seen !== tick) { el.remove(); pool.delete(k); }
+    if (on) view.setAttribute('aria-activedescendant', on.id); else view.removeAttribute('aria-activedescendant');
+    status(); rail();
+    return on;
+  }
+  let glideTimer;
+  function glide(fn) { // whatever changes inside fn slides to its new place
+    if (hf.reducedMotion) { fn(); return; }
+    clearTimeout(glideTimer); view.classList.add('is-gliding'); fn();
+    glideTimer = setTimeout(() => view.classList.remove('is-gliding'), 210);
+  }
+
+  /* ---- the clock spins through the time it skips ---- */
+  let shownT = 0, clockRaf = 0, hopTimer, saidT = 0;
+  function setClock(animate) {
+    const goal = msgs[focus].t; cancelAnimationFrame(clockRaf);
+    const from = shownT, t0 = performance.now();
+    if (!animate || hf.reducedMotion || Math.abs(goal - from) < 3) { shownT = goal; $('clock').textContent = clock(goal); return; }
+    const go = (now) => { const p = clamp((now - t0) / 240, 0, 1), e = 1 - (1 - p) ** 3; shownT = lerp(from, goal, e); $('clock').textContent = clock(shownT); if (p < 1) clockRaf = requestAnimationFrame(go); };
+    clockRaf = requestAnimationFrame(go);
+  }
+  function hopped(from, to) {
+    const d = to - from; if (!d) return;
+    const a = Math.abs(d), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+    $('hop').textContent = (d > 0 ? '+' : '\u2212') + (h ? `${h}h ${m}m` : m ? `${m}m ${s}s` : `${s}s`);
+    $('hop').classList.remove('is-old'); clearTimeout(hopTimer); hopTimer = setTimeout(() => $('hop').classList.add('is-old'), 1600);
+  }
+
+  /* ---- words around the view ---- */
+  let noteTimer;
+  function note(text, ms = 3200) { $('note').textContent = text; $('note').className = 'is-note'; clearTimeout(noteTimer); noteTimer = setTimeout(() => { $('note').className = ''; status(); }, ms); if (!hf.preview) hf.announce(text); }
+  const quiet = () => { if ($('note').className) { clearTimeout(noteTimer); $('note').className = ''; status(); } };
+  function status() {
+    const m = msgs[focus], b = bins[binOf(m.t)];
+    if (!$('note').classList.contains('is-note')) {
+      if (mode === 'hist') $('note').textContent = b.first < 0 ? 'Nothing here' : `Opens at ${clock(m.t)} ${WORD[m.lv].trim()} ${m.who}: ${m.text}`;
+      else $('note').textContent = pending ? '' : query ? `${hits.length ? num(hits.length) : 'No'} ${hits.length === 1 ? 'line matches' : 'lines match'} "${query}"` : `lanternfish, ${clock(0, false)} to ${clock(SPAN, false)}`;
+    }
+    $('crumb').innerHTML = mode === 'log' ? `<b>LOG</b> &gt; ${m.who}` : `<b>HISTOGRAM</b> &gt; ${NAMES[zoom]} per row &gt; full bar is ${num(binMax)} lines`;
+    $('pos').textContent = mode === 'log' ? `${num(posOf(focus) + 1)}/${num(vis.length)}` : `${binOf(m.t) + 1}/${bins.length}`;
+    let e = 0; for (const x of bins) e += x.e;
+    $('errs').textContent = `${num(e)} errors`; $('errs').className = 'lht-e';
+    const hid = $('hid'), text = `${num(msgs.length - vis.length)} hidden`;
+    if (hid.dataset.t !== text) { const first = !hid.dataset.t; hid.dataset.t = text; hid.innerHTML = `<b>${text}</b>`; if (!first && !hf.reducedMotion) hid.firstChild.animate([{ background: 'var(--accent)', color: 'var(--on-accent)' }, { background: 'var(--accent)', color: 'var(--on-accent)', offset: .5 }, {}], 700); }
+  }
+  function chips() {
+    $('chips').innerHTML = filters.slice(-2).map((f) => `<span class="lht-chip"><span>${esc(f.label)}</span><b>${num(f.n)}</b><button type="button" data-f="${filters.indexOf(f)}" aria-label="Show again: ${esc(f.label)}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9" stroke="currentColor" stroke-width="1.600"/></svg></button></span>`).join('');
+  }
+  function speak() {
+    if (hf.preview || document.activeElement === $('q')) return;
+    const m = msgs[focus], b = bins[binOf(m.t)];
+    hf.announce(mode === 'log' ? `${SAID[m.lv]}, ${clock(m.t)}, ${m.who}, ${m.text}` : `${clock(binOf(m.t) * ZOOMS[zoom], ZOOMS[zoom] < 60)}, ${some(b.e, 'error')}, ${some(b.w, 'warning')}, ${some(b.e + b.w + b.i, 'line')}`);
+  }
+
+  /* ---- the time rail: the whole night, drawn to scale, the same in both views ---- */
+  const cv = $('cv'), g = cv.getContext('2d'); let railH = 0;
+  const RY = (t) => 6 + t / SPAN * (railH - 12);
+  function railMarks() {
+    const w = 66, dpr = Math.min(3, devicePixelRatio || 1); railH = $('rail').clientHeight;
+    cv.width = w * dpr; cv.height = railH * dpr; cv.style.width = w + 'px'; cv.style.height = railH + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, railH);
+    const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue(n).trim();
+    g.fillStyle = c('--border'); for (let h = 0; h <= 6; h++) g.fillRect(0, Math.round(RY(h * 3600)), 36, 1);
+    // Width of a red mark grows with the errors in that slice, so the storm looks like one.
+    const lanes = { e: new Map(), w: new Map() };
+    for (const i of vis) { const m = msgs[i]; if (m.lv !== 'i') { const y = Math.floor(RY(m.t) / 2) * 2; lanes[m.lv].set(y, (lanes[m.lv].get(y) || 0) + 1); } }
+    g.fillStyle = c('--warn'); for (const [y, n] of lanes.w) g.fillRect(17, y, Math.min(9, 4 + Math.sqrt(n) * 1.5), 2);
+    g.fillStyle = c('--bad'); for (const [y, n] of lanes.e) g.fillRect(3, y, Math.min(13, 5 + Math.sqrt(n) * 1.7), 2);
+    g.fillStyle = c('--accent'); for (const i of hits) g.fillRect(28, Math.round(RY(msgs[i].t)), 4, 2);
+    g.fillStyle = c('--accent-2'); for (const i of marks) { const y = RY(msgs[i].t); g.beginPath(); g.moveTo(24, y); g.lineTo(29, y - 5); g.lineTo(34, y); g.lineTo(29, y + 5); g.fill(); }
+  }
+  function rail() {
+    const t = top[mode]; let a, b;
+    if (mode === 'log') { const p = Math.max(0, lower(starts, t / RH + .001) - 1), q = clamp(lower(starts, (t + H()) / RH) - 1, 0, vis.length - 1); a = msgs[vis[p] ?? 0].t; b = msgs[vis[q] ?? 0].t; } else { a = t / RH * ZOOMS[zoom]; b = Math.min(SPAN, (t + H()) / RH * ZOOMS[zoom]); }
+    const y = RY(a), h = Math.max(7, RY(b) - y), s = $('thumb').style;
+    s.top = clamp(y - (h === 7 ? 3 : 0), 0, railH - h) + 'px'; s.height = h + 'px';
+  }
+
+  /* ---- moving ---- */
+  const yOf = () => mode === 'log' ? starts[posOf(focus)] * RH : binOf(msgs[focus].t) * RH;
+  const tall = () => mode === 'log' ? msgs[focus].rows * RH : RH;
+  function reveal() { const y = yOf(); top[mode] = clamp(top[mode], y + tall() - H(), y); }
+  let flashOn = null;
+  function flash(el) { if (!el || hf.reducedMotion) return; flashOn?.cancel(); flashOn = el.animate([{ background: 'var(--accent)', color: 'var(--on-accent)' }, {}], { duration: 460, easing: 'ease-out' }); }
+  function hop(i) { // a leap: put the target a third down, unless it is on screen already
+    const from = msgs[focus].t, y0 = top[mode]; focus = i;
+    const y = yOf(), here = y >= top[mode] && y + tall() <= top[mode] + H();
+    if (!here) top[mode] = y - Math.floor(H() / 3 / RH) * RH;
+    const el = render(), went = top[mode] - y0;
+    if (went && !hf.reducedMotion) { const d = clamp(went, -56, 56); $(mode).animate([{ transform: `translateY(${d}px)`, opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+    flash(el); setClock(true); hopped(from, msgs[i].t); speak();
+  }
+  const land = (b) => bins[b].err >= 0 ? bins[b].err : bins[b].first;
+  function step(d) {
+    if (mode === 'log') { const p = clamp(posOf(focus) + d, 0, vis.length - 1); if (vis[p] === focus) return note(d > 0 ? 'End of the log' : 'Start of the log', 1400); focus = vis[p]; } else {
+      let b = clamp(binOf(msgs[focus].t) + d, 0, bins.length - 1); const s = Math.sign(d);
+      while (bins[b] && bins[b].first < 0) b += s; // buckets with no lines have nowhere to land
+      if (!bins[b] || b === binOf(msgs[focus].t)) return note(d > 0 ? 'End of the log' : 'Start of the log', 1400);
+      focus = land(b);
+    }
+    reveal(); render(); setClock(false); later();
+  }
+  let speakTimer; const later = () => { clearTimeout(speakTimer); speakTimer = setTimeout(speak, 180); };
+  const PLURAL = { e: 'errors', w: 'warnings' };
+  function nextLevel(lv, d) {
+    const m = msgs[focus];
+    if (mode === 'hist') {
+      for (let b = binOf(m.t) + d; bins[b]; b += d) if (bins[b][lv]) return hop(lv === 'e' ? bins[b].err : vis.find((i) => msgs[i].lv === lv && binOf(msgs[i].t) === b));
+    } else for (let p = posOf(focus) + d; p >= 0 && p < vis.length; p += d) if (msgs[vis[p]].lv === lv) return hop(vis[p]);
+    let any = null; for (const i of vis) if (msgs[i].lv === lv) { any = i; if (d < 0) break; }
+    note(any === null ? `No ${PLURAL[lv]} in view` : `No more ${PLURAL[lv]} ${d > 0 ? 'after' : 'before'} ${clock(msgs[any].t)}`);
+    shake(d);
+  }
+  function shake(d) { if (!hf.reducedMotion) $(mode).animate([{ transform: 'none' }, { transform: `translateY(${-d * 7}px)` }, { transform: 'none' }], { duration: 160, easing: 'ease-out' }); }
+  function nextOf(list, d, what) {
+    if (!list.length) return note(what === 'hit' ? (query ? `Nothing matches "${query}"` : 'Search first: press /') : 'No bookmarks yet: press M on a line');
+    const p = lower(list, focus), i = d > 0 ? (list[p] === focus ? p + 1 : p) : p - 1;
+    if (list[i] !== undefined) return mode === 'log' ? hop(list[i]) : openAt(list[i]);
+    if (what === 'hit') { note(`No more matches ${d > 0 ? 'after' : 'before'} ${clock(msgs[d > 0 ? list.at(-1) : list[0]].t)}`); return shake(d); }
+    const j = d > 0 ? list[0] : list.at(-1); // bookmarks are few, so they go round, and say so
+    if (j === focus) return note('The only bookmark'); mode === 'log' ? hop(j) : openAt(j); note(`Went round to the ${d > 0 ? 'first' : 'last'} bookmark`);
+  }
+
+  /* ---- swapping views: the chosen moment stays at the same height on the screen ---- */
+  function swap(to = mode === 'log' ? 'hist' : 'log') {
+    if (to === mode) return;
+    if (pending) cancelHide();
+    const y = clamp(yOf() - top[mode], 0, H() - RH), old = $(mode);
+    mode = to; $('log').hidden = to !== 'log'; $('hist').hidden = to !== 'hist';
+    view.setAttribute('aria-label', to === 'log' ? 'Log lines' : `Histogram, ${NAMES[zoom]} per row`);
+    top[mode] = yOf() - Math.round(y / RH) * RH;
+    render(); keys();
+    if (!hf.reducedMotion) {
+      const pane = $(mode); pane.style.transformOrigin = `0 ${yOf() - top[mode] + RH / 2}px`;
+      pane.animate([{ transform: `scaleY(${to === 'hist' ? 2.6 : .3})`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    setClock(false); $('note').className = ''; status(); speak();
+  }
+  function openAt(i) { const from = msgs[focus].t; focus = i; if (mode === 'hist') swap('log'); else render(); flash(live.log.get(focus)); setClock(true); hopped(from, msgs[i].t); }
+  function zoomBy(d) {
+    if (mode !== 'hist') return;
+    const z = clamp(zoom + d, 0, ZOOMS.length - 1);
+    if (z === zoom) return note(d > 0 ? 'Finest: 10 seconds per row' : 'Coarsest: 1 hour per row', 1600);
+    const y = yOf() - top.hist, was = ZOOMS[zoom], wasTop = top.hist, t = msgs[focus].t;
+    zoom = z; count(); top.hist = yOf() - y;
+    // Each new row starts where its time was a moment ago: a bucket visibly splits, or folds up.
+    glide(() => render((time) => ({ y: Math.floor(time / was) * RH - wasTop, o: time % was ? 0 : 1 })));
+    view.setAttribute('aria-label', `Histogram, ${NAMES[zoom]} per row`);
+    speak();
+  }
+
+  /* ---- hide lines like this one ---- */
+  function askHide() {
+    if (mode !== 'log') return;
+    if (pending) return doHide();
+    const m = msgs[focus], port = new RegExp(PORTS.join('|') + '|' + PORTS.map((p) => p.toLowerCase().replace(' ', '-')).join('|'), 'g');
+    const words = m.key.replace(port, '\u0001').split(' '), wild = words.map((w) => /[\d\u0001]/.test(w));
+    const r = new RegExp('^' + words.map((w, i) => wild[i] ? (w.includes('\u0001') ? '\\S+(?: \\S+)?' : '\\S+') : w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(' ') + '$');
+    pending = { re: r, label: words.map((w, i) => wild[i] ? '*' : w).join(' ') };
+    const n = vis.filter((i) => r.test(msgs[i].key)).length;
+    $('ask').hidden = false; $('ask').className = 'lht-ask'; $('q').hidden = true; $('sign').textContent = 'hide'; $('found').textContent = `${pending.label}  \u2014  ${num(n)} ${n === 1 ? 'line' : 'lines'}. Enter hides, Esc keeps`;
+    render(); keys();
+  }
+  function closeAsk() { $('ask').hidden = true; $('q').hidden = false; $('sign').textContent = '/'; $('found').textContent = ''; }
+  function cancelHide() { pending = null; closeAsk(); render(); keys(); }
+  function refilter(change) {
+    const y = yOf() - top[mode]; change(); sift();
+    if (vis.length && vis[posOf(focus)] !== focus) { // the focused line went: take the nearest one in time
+      const p = posOf(focus), a = vis[p - 1], b = vis[p], t = msgs[focus].t; focus = b === undefined || (a !== undefined && t - msgs[a].t <= msgs[b].t - t) ? a : b;
+    }
+    top[mode] = yOf() - Math.round(y / RH) * RH;
+    glide(() => render((x, y) => ({ y, o: 0 }))); railMarks(); chips(); setClock(true); keys();
+  }
+  function doHide() {
+    const f = pending; if (vis.every((i) => f.re.test(msgs[i].key))) { cancelHide(); return note('That would hide everything'); }
+    pending = null; closeAsk(); refilter(() => filters.push(f)); note(`Hid ${num(f.n)} lines. Shift+O brings them back`);
+  }
+  function unhide(i = filters.length - 1) { if (!filters[i]) return note('Nothing is hidden'); const f = filters[i]; const n = f.n; refilter(() => filters.splice(i, 1)); note(`${num(n)} lines are back`); }
+
+  /* ---- search: the view follows while you type, Esc puts you back ---- */
+  let before = null;
+  function ask() { if (pending) cancelHide(); before = { focus, top: { ...top }, query, re, mode }; $('ask').hidden = false; $('ask').className = 'lht-ask'; $('q').value = ''; $('found').textContent = ''; $('q').focus(); }
+  function typed() {
+    const v = $('q').value; let r = null;
+    try { r = v ? new RegExp(v, /[A-Z]/.test(v) ? '' : 'i') : null; } catch { $('ask').classList.add('is-bad'); $('found').textContent = `unfinished pattern, still showing ${num(hits.length)}`; return; }
+    $('ask').classList.remove('is-bad'); re = r; query = v; find();
+    $('found').textContent = v ? `${hits.length ? num(hits.length) : 'no'} ${hits.length === 1 ? 'line' : 'lines'}` : '';
+    if (hits.length && mode === 'log') { const h = hits[lower(hits, before.focus)] ?? hits.at(-1); focus = h; const y = yOf(); if (y < top.log || y + tall() > top.log + H()) top.log = y - Math.floor(H() / 3 / RH) * RH; setClock(true); }
+    render(); railMarks();
+  }
+  function endAsk(keep) {
+    if (!keep) { ({ focus, query, re } = before); Object.assign(top, before.top); find(); setClock(true); }
+    const from = before.focus; before = null; closeAsk(); view.focus({ preventScroll: true });
+    if (keep && !query) { re = null; find(); }
+    if (keep && hits.length && mode === 'hist') openAt(hits[lower(hits, from)] ?? hits.at(-1));
+    const el = render(); railMarks(); keys();
+    if (keep && query) { if (hits.length) { flash(el); hopped(msgs[from].t, msgs[focus].t); } else note(`Nothing matches "${query}"`); speak(); }
+  }
+  $('q').addEventListener('input', typed);
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (!$('ask').classList.contains('is-bad')) endAsk(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endAsk(false); } });
+  $('q').addEventListener('blur', () => setTimeout(() => { if (before && document.activeElement !== $('q') && document.hasFocus()) endAsk(true); }, 0));
+
+  function mark() {
+    if (mode !== 'log') return;
+    const on = !marks.has(focus); on ? marks.add(focus) : marks.delete(focus); render(); railMarks(); keys(); note(on ? `Marked ${clock(msgs[focus].t)}. U comes back here` : 'Mark removed', 2200);
+  }
+
+  /* ---- keys and buttons share one table ---- */
+  const DO = {
+    e: ['next error', () => nextLevel('e', 1), () => nextLevel('e', -1)], w: ['next warning', () => nextLevel('w', 1), () => nextLevel('w', -1)],
+    i: [() => mode === 'log' ? 'histogram' : 'log', () => swap()], z: ['finer', () => zoomBy(1), () => zoomBy(-1)],
+    '/': ['search', ask], n: ['next hit', () => nextOf(hits, 1, 'hit'), () => nextOf(hits, -1, 'hit')],
+    o: [() => pending ? 'hide them' : 'hide alike', askHide, () => unhide()], m: ['mark', mark],
+    u: ['to mark', () => nextOf([...marks].filter((i) => vis[posOf(i)] === i).sort((a, b) => a - b), 1, 'mark'), () => nextOf([...marks].filter((i) => vis[posOf(i)] === i).sort((a, b) => a - b), -1, 'mark')],
+  };
+  function keys() {
+    const list = mode === 'log' ? ['e', 'w', 'i', '/', ...(query ? ['n'] : []), 'o', 'm', ...(marks.size ? ['u'] : [])] : ['e', 'w', 'i', 'z', 'Z', '/'];
+    const held = document.activeElement?.dataset?.k;
+    $('keys').innerHTML = list.map((k) => `<button type="button" data-k="${k}"><kbd>${k === 'Z' ? 'Shift+Z' : k.toUpperCase()}</kbd>${k === 'Z' ? 'coarser' : [].concat(DO[k][0]).map((x) => typeof x === 'function' ? x() : x)}</button>`).join('');
+    if (held) ($('keys').querySelector(`[data-k="${held}"]`) || view).focus({ preventScroll: true });
+  }
+  $('keys').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.k; if (k) quiet(); if (k) k === 'Z' ? zoomBy(-1) : DO[k][1](); });
+  $('chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { unhide(+b.dataset.f); view.focus({ preventScroll: true }); } });
+  function blink(k) { const b = $('keys').querySelector(`[data-k="${k}"]`); if (b) { b.classList.add('is-hit'); setTimeout(() => b.classList.remove('is-hit'), 130); } }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target === $('q')) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, page = Math.floor(H() / RH) - 2, onButton = e.target.closest?.('button');
+    if (!/^(Shift|Tab|CapsLock)$/.test(e.key)) quiet();
+    if (DO[k]) { if (k === 'z' && mode !== 'hist') return; blink(k === 'z' && e.shiftKey ? 'Z' : k); (e.shiftKey && DO[k][2] || DO[k][1])(); }
+    else if (k === 'ArrowDown') step(1); else if (k === 'ArrowUp') step(-1);
+    else if (k === 'PageDown' || (k === ' ' && !onButton)) step(page); else if (k === 'PageUp') step(-page);
+    else if (k === 'Home') hop(vis[0]); else if (k === 'End') hop(vis.at(-1));
+    else if (k === 'Enter' && !onButton) { if (pending) doHide(); else if (mode === 'hist') openAt(focus); else return; }
+    else if (k === 'Escape') { if (pending) cancelHide(); else if (mode === 'hist') swap('log'); else if (query) { query = ''; re = null; find(); render(); railMarks(); keys(); } else return; }
+    else return;
+    e.preventDefault();
+  });
+
+  /* ---- wheel, finger, clicks ---- */
+  function scrollBy(d) {
+    const max = MAXTOP[mode](), was = top[mode]; top[mode] = clamp(was + d, 0, max);
+    if (top[mode] === was) return false;
+    const y = yOf(), t = top[mode]; // the cursor is carried along at the edge, so the clock always tells what you see
+    if (y < t || y + tall() > t + H()) {
+      if (mode === 'log') { const p = y < t ? lower(starts, t / RH) : lower(starts, (t + H()) / RH - 1 + .001) - 1; focus = vis[clamp(p, 0, vis.length - 1)]; }
+      else { let b = y < t ? Math.ceil(t / RH) : Math.floor((t + H()) / RH) - 1; const s = y < t ? 1 : -1; while (bins[b] && bins[b].first < 0) b += s; if (bins[b]) focus = land(b); }
+    }
+    render(); setClock(false); return true;
+  }
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); scrollBy(e.deltaMode === 1 ? e.deltaY * RH : e.deltaY); }, { passive: false });
+  let pan = null, coast = 0;
+  view.addEventListener('pointerdown', (e) => { cancelAnimationFrame(coast); if (e.pointerType === 'mouse' || hf.preview) return; pan = { id: e.pointerId, y: e.clientY, last: e.clientY, t: e.timeStamp, v: 0, moved: false }; });
+  view.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pan?.id) return;
+    if (!pan.moved && Math.abs(e.clientY - pan.y) < 6) return;
+    if (!pan.moved) { pan.moved = true; view.setPointerCapture(e.pointerId); }
+    const dt = Math.max(1, e.timeStamp - pan.t), d = pan.last - e.clientY; pan.v = lerp(pan.v, d / dt, .4); pan.last = e.clientY; pan.t = e.timeStamp; scrollBy(d);
+  });
+  let panned = 0;
+  const drop = (e) => { if (e.pointerId !== pan?.id) return; const { v, moved, t } = pan; pan = null; if (!moved) return; panned = performance.now(); if (hf.reducedMotion || e.type !== 'pointerup' || e.timeStamp - t > 60) return; let s = v * 16; const go = () => { s *= .95; if (Math.abs(s) > .3 && scrollBy(s)) coast = requestAnimationFrame(go); }; go(); };
+  view.addEventListener('pointerup', drop); view.addEventListener('pointercancel', drop);
+  view.addEventListener('click', (e) => {
+    if (performance.now() - panned < 80) return;
+    const m = e.target.closest('.lht-msg'), b = e.target.closest('.lht-bin');
+    if (m) { if (pending) cancelHide(); focus = m.m; reveal(); render(); setClock(true); speak(); }
+    else if (b) { if (bins[b.b].first < 0) return note('Nothing was logged then'); openAt(binOf(msgs[focus].t) === b.b ? focus : land(b.b)); }
+  });
+  let scrub = null;
+  function toTime(e) {
+    const r = $('rail').getBoundingClientRect(), t = clamp((e.clientY - r.top - 6) / (r.height - 12), 0, 1) * SPAN, y = e.clientY;
+    let i = vis[clamp(lower(vis, t, (x) => msgs[x].t), 0, vis.length - 1)];
+    // A fat finger or a hurried mouse means the red mark, not the line beside it.
+    for (const lv of ['e', 'w']) { const near = vis.filter((x) => msgs[x].lv === lv && Math.abs(RY(msgs[x].t) - (y - r.top)) < 4); if (near.length && !scrub.moved) { i = near[0]; break; } }
+    focus = i; top[mode] = yOf() - Math.floor(H() / 3 / RH) * RH; return render();
+  }
+  $('rail').addEventListener('pointerdown', (e) => { if (e.button || hf.preview) return; e.preventDefault(); view.focus({ preventScroll: true }); scrub = { id: e.pointerId, from: msgs[focus].t, y: e.clientY, moved: false }; $('rail').setPointerCapture(e.pointerId); flash(toTime(e)); setClock(true); });
+  $('rail').addEventListener('pointermove', (e) => { if (e.pointerId !== scrub?.id) return; if (!scrub.moved && Math.abs(e.clientY - scrub.y) < 3) return; scrub.moved = true; toTime(e); setClock(false); });
+  const unscrub = (e) => { if (e.pointerId !== scrub?.id) return; hopped(scrub.from, msgs[focus].t); scrub = null; speak(); };
+  $('rail').addEventListener('pointerup', unscrub); $('rail').addEventListener('pointercancel', unscrub);
+
+  /* ---- start ---- */
+  function size() { const n = Math.floor($('rail').clientHeight); if (n !== railH) railMarks(); for (const s of $('rail').querySelectorAll('span')) s.style.top = clamp(RY(+s.dataset.h * 3600), 8, railH - 8) + 'px'; render(); }
+  for (let h = 0; h <= 6; h++) { const s = document.createElement('span'); s.dataset.h = h; s.textContent = String((21 + h) % 24).padStart(2, '0'); $('rail').append(s); }
+  sift(); keys(); setClock(false); size();
+  hf.on('theme', railMarks);
+  new ResizeObserver(size).observe(view);
+
+  /* Gallery card: hop to three errors, swap, zoom in on the storm, open its worst minute. */
+  if (hf.preview) {
+    const worst = () => { let b = 0; bins.forEach((x, i) => { if (x.e > bins[b].e) b = i; }); return b; };
+    if (hf.reducedMotion) { zoom = 3; count(); focus = land(worst()); mode = 'hist'; $('log').hidden = true; $('hist').hidden = false; top.hist = yOf() - 200; render(); keys(); setClock(false); } else {
+      const press = (k) => { blink(k); DO[k][1](); };
+      const script = [[1100, () => press('e')], [900, () => press('e')], [900, () => press('e')], [1300, () => press('i')], [1500, () => press('z')], [900, () => press('z')], [1100, () => hop(land(worst()))], [1500, () => press('i')], [2600, () => { zoom = 2; count(); hop(0); }]];
+      let i = 7, timer; // the card opens on the storm, minute by minute
+      zoom = 4; count(); focus = land(worst()); swap('hist'); top.hist = yOf() - 200; render(); setClock(false);
+      const play = () => { const [gap, fn] = script[i % script.length]; timer = setTimeout(() => { fn(); i++; play(); }, gap); };
+      const start = () => { clearTimeout(timer); play(); };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', start);
+      if (!hf.paused) start();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

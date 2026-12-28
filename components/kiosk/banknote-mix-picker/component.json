@@ -1,0 +1,138 @@
+{
+  "id": "banknote-mix-picker",
+  "name": "Banknote Mix Picker",
+  "origin": "sourced",
+  "summary": "Choose how a cash withdrawal is made up: tap a note to break it into smaller ones, or count notes up and down.",
+  "description": "The withdrawal is drawn as a bar of banknotes, each as wide as it is worth, and it opens on the fewest notes so one press is enough. Tapping a note in the bar cracks it into smaller notes that fill exactly the same width, so the total cannot go wrong. Plus and minus change one kind at a time; anything unallocated shows as a hatched gap with the amount left. When one more note does not fit, the machine says why and offers the smallest swap that would make it fit.",
+  "formFactors": [
+    "kiosk",
+    "phone"
+  ],
+  "category": "commerce",
+  "domains": [
+    "finance"
+  ],
+  "styles": [
+    "minimal"
+  ],
+  "interactions": [
+    "tap",
+    "long-press",
+    "keyboard"
+  ],
+  "aka": [
+    "bill mix",
+    "cash denominations",
+    "ATM withdrawal",
+    "custom denominations",
+    "note selector",
+    "change maker"
+  ],
+  "tags": [
+    "stepper",
+    "sum-constraint",
+    "allocation",
+    "cash-machine",
+    "fast-path",
+    "stock-limits",
+    "undo",
+    "direct-manipulation"
+  ],
+  "sources": [
+    {
+      "title": "Choose Cash Denominations at ATM",
+      "url": "https://www.numericacu.com/articles/cash-denominations-atm",
+      "product": "Numerica Credit Union ATMs",
+      "publisher": "Numerica Credit Union",
+      "howUsed": "Lists the steps: cash withdrawal, account, amount, then set the mix of $5, $20 and $50 bills with plus and minus. The Fast Cash route skips the choice and uses the fewest bills it can.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "ATM Upgrades",
+      "url": "https://www.ctbi.com/banking/personal-banking/card-services/atm-upgrades",
+      "product": "Community Trust Bank ATMs",
+      "publisher": "Community Trust Bank",
+      "howUsed": "Introduces a Bill Mix feature with examples of several ways to make up $100, and notes that the options depend on what the particular machine has in stock.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Fast Cash ATM",
+      "url": "https://www.usbank.com/online-mobile-banking/atm/fast-cash-atm.html",
+      "product": "U.S. Bank ATMs",
+      "publisher": "U.S. Bank",
+      "howUsed": "Separates two routes: Fast Cash lets the machine decide the denominations, while the standard withdrawal is for people who want to choose their bills.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "The sources document the plus and minus mix step, limits set by what the machine holds, and a separate fast route. The proportional bar, breaking a note by tapping it, the swap suggestions, 'Fill the rest', keeping a mix when the amount changes, and Undo are our additions. Card, PIN and account steps are left out, and the banknote artwork is invented.",
+  "whenToUse": [
+    "Splitting a fixed total across a few units with different values",
+    "People have a real reason to care about composition, such as tips, markets or pocket money",
+    "Stock differs from machine to machine"
+  ],
+  "whenNotToUse": [
+    "Most withdrawals, unless a fast path stays one tap away",
+    "More than about five unit types",
+    "Continuous splits, where a slider or typed percentage suits better"
+  ],
+  "a11y": "Each kind of note is a focusable spin button that speaks its count and value; Left and Right change it, and Up and Down move between kinds, which differs from the usual spin button keys. The notes in the bar are grouped into one button per breakable kind, named for what it does (Break a 50 into two 20s and two 5s). The amount left is announced after a 0.7 second pause, not at every press. Plus buttons that cannot work stay pressable and explain why, with a swap button. Numerals and pictures, not only colour, tell the notes apart. With reduced motion nothing slides or shakes and the notes simply appear. Known gaps: plus and minus are out of the tab order because the spin button covers them, the narrowest notes lose their numeral on amounts above about $290 on a kiosk, and the 20 second limit for taking the cash cannot be extended.",
+  "controls": [
+    {
+      "input": "Tap an amount, or Other and type it",
+      "does": "Sets the total. Amounts the machine cannot pay offer the nearest ones it can"
+    },
+    {
+      "input": "Fast button",
+      "does": "Pays $40 at once without choosing notes"
+    },
+    {
+      "input": "Tap a 50 or 20 in the bar",
+      "does": "Breaks that note into smaller ones of the same value"
+    },
+    {
+      "input": "Plus / minus, Arrow Right / Left",
+      "does": "One note more or fewer. Hold to repeat, speeding up"
+    },
+    {
+      "input": "Arrow Up / Down",
+      "does": "Moves between kinds of note"
+    },
+    {
+      "input": "Swap button, or Enter while it shows",
+      "does": "Makes the smallest swap that allows the note you asked for"
+    },
+    {
+      "input": "Fill the rest / F",
+      "does": "Completes the remainder with the fewest notes and leaves your choices alone"
+    },
+    {
+      "input": "Fewest notes",
+      "does": "Goes back to the machine's own mix, with Undo"
+    },
+    {
+      "input": "Take / Enter",
+      "does": "Pays out once everything is allocated. Tap the notes to take them within 20 seconds"
+    },
+    {
+      "input": "Change amount / Escape",
+      "does": "Back to the amounts. A mix you built is kept as far as it fits, with Undo"
+    }
+  ],
+  "simulates": "The touchscreen of a cash machine. The notes and the slot are drawn, stock and balance go down after each withdrawal, and no card or PIN is requested.",
+  "portingNotes": "Solve the mix with bounded coin change against live cassette counts, never a simple greedy method. Use a stepper with accessibilityAdjustableAction in SwiftUI or progress semantics with setProgress in Compose. Reserve notes on the server or device controller before confirming.",
+  "tasks": [
+    "Withdraw 180 with at least six 5s for a market stall",
+    "Ask for 180 with one 50 and as many 20s as possible, and let the machine finish the rest",
+    "Change the total to 60 after building a mix, see what happens to it, and undo that",
+    "Take a quick 40 without choosing any notes"
+  ],
+  "related": [
+    "drink-mixer-pour",
+    "conductor-punch-ticket",
+    "hand-height-band"
+  ],
+  "created": "2026-12-28"
+}

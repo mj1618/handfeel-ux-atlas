@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumb Microgesture D-pad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tmd {
+    --cabin: color-mix(in srgb, var(--bg) 94%, var(--text)); --ink: color-mix(in srgb, var(--text) 86%, var(--bg)); --skin: color-mix(in srgb, var(--surface) 84%, var(--text));
+    position: relative; width: 100%; height: 100%; min-height: 760px; overflow: hidden; background: var(--cabin); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .tmd button { border: 0; padding: 0; background: none; cursor: pointer; }
+  .tmd-stage { position: absolute; left: 50%; top: 50%; width: 1200px; height: 760px; margin: -380px 0 0 -600px; }
+  .tmd-room, .tmd-hand { position: absolute; inset: 0; width: 1200px; height: 760px; pointer-events: none; overflow: visible; }
+  /* the film in focus tints the cabin, the way a screen lights a dark room */
+  .tmd-glow { position: absolute; left: -200px; top: -160px; width: 1100px; height: 760px; opacity: .34; background: radial-gradient(closest-side, var(--lit, var(--accent)), transparent); transition: opacity 500ms; pointer-events: none; }
+
+  .tmd-info { position: absolute; left: 218px; top: 26px; width: 740px; height: 74px; z-index: 3; }
+  .tmd-info h2 { margin: 0; font: 600 34px/42px var(--font-display); white-space: nowrap; }
+  .tmd-info p { margin: 2px 0 0; font-size: 17px; line-height: 24px; color: var(--text); }
+  .tmd-info p i { font-style: normal; color: var(--accent); font-weight: 600; }
+  .tmd .tmd-flip { position: absolute; z-index: 6; right: 28px; top: 24px; height: 60px; padding: 0 20px 0 16px; border-radius: 30px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 15px; line-height: 19px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent); }
+  .tmd-flip small { display: block; font-size: 14px; color: var(--text-muted); }
+  .tmd-flip b { font-weight: 600; }
+  .tmd-flip svg { transition: transform 260ms var(--ease-out); }
+  .tmd-flip[aria-checked="true"] svg { transform: rotate(180deg); }
+
+  /* ---- shelf ---- */
+  .tmd-shelf { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 32%; transition: opacity 220ms, filter 220ms; }
+  .tmd-shelf:focus { outline: 0; }
+  .tmd-shelf.is-behind { opacity: .22; pointer-events: none; }
+  .tmd-row { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+  .tmd-row h3 { position: absolute; left: 218px; top: -154px; margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+  .tmd-film { position: absolute; left: -70px; top: -103px; width: 140px; height: 206px; border-radius: calc(var(--radius) * .6); background: var(--surface); cursor: pointer; will-change: transform; box-shadow: 0 10px 20px rgb(0 0 0 / .22); }
+  .tmd-film::after { content: ""; position: absolute; inset: -5px; border-radius: calc(var(--radius) * .6 + 5px); border: 4px solid var(--accent); opacity: var(--on, 0); }
+  .tmd-shelf:focus-visible .tmd-film.is-cur::after { inset: -8px; border-width: 6px; }
+  .tmd-art { display: block; width: 100%; height: 150px; border-radius: calc(var(--radius) * .6) calc(var(--radius) * .6) 0 0; }
+  .tmd-film b { display: grid; align-content: center; height: 56px; padding: 0 10px; font-size: 15px; line-height: 19px; font-weight: 600; }
+  .tmd-film u { position: absolute; left: 0; bottom: 56px; height: 5px; background: var(--accent); }
+  .tmd-mark { position: absolute; right: 12px; top: 0; width: 22px; height: 34px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); transform: translateY(-110%) scaleY(.4); transform-origin: top; opacity: 0; transition: transform 380ms cubic-bezier(.3, 1.7, .5, 1), opacity 80ms; }
+  .is-kept .tmd-mark { transform: none; opacity: 1; }
+  .tmd-film.is-flash { animation: tmd-flash 420ms; }
+  @keyframes tmd-flash { 0%, 60% { outline: 6px solid var(--accent-2); outline-offset: 5px; } 100% { outline: 6px solid transparent; outline-offset: 5px; } }
+
+  /* scenery holds still until the preview plays */
+  .tmd-art * { animation-play-state: paused; }
+  .is-playing .tmd-art * { animation-play-state: running; }
+  .tmd-drift { animation: tmd-drift 5s infinite linear; } .tmd-fast { animation: tmd-drift 1.1s infinite linear; }
+  .tmd-bob { animation: tmd-bob 2.4s infinite ease-in-out alternate; } .tmd-fall { animation: tmd-fall 2.6s infinite linear; } .tmd-rain { animation: tmd-fall .6s infinite linear; }
+  .tmd-cross { animation: tmd-cross 5s infinite linear; } .tmd-sweep { animation: tmd-sweep 3s infinite ease-in-out alternate; transform-origin: 98px 48px; } .tmd-buzz { animation: tmd-buzz .3s infinite steps(3); }
+  @keyframes tmd-drift { to { transform: translateX(-140px); } } @keyframes tmd-bob { from { transform: translateY(-3px) rotate(-2deg); } to { transform: translateY(4px) rotate(3deg); } }
+  @keyframes tmd-fall { to { transform: translate(-20px, 150px); } } @keyframes tmd-cross { from { transform: translateX(0); } 50% { transform: translateX(-190px); } 50.01% { transform: translateX(170px); } }
+  @keyframes tmd-sweep { from { transform: rotate(-16deg); } to { transform: rotate(38deg); } } @keyframes tmd-buzz { to { transform: translateY(18px); } }
+
+  /* ---- detail ---- */
+  .tmd-sheet { position: absolute; z-index: 4; left: 206px; top: 62px; width: 800px; height: 372px; border-radius: calc(var(--radius) + 14px); overflow: hidden; display: grid; grid-template-columns: 300px 1fr; background: color-mix(in srgb, var(--surface) 95%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent), 0 30px 70px rgb(0 0 0 / .34); transform-origin: 12% 50%; transform: scale(.3); opacity: 0; visibility: hidden; transition: transform 180ms ease-in, opacity 130ms, visibility 0s 180ms; }
+  .tmd-sheet.is-on { transform: none; opacity: 1; visibility: visible; transition: transform 340ms cubic-bezier(.2, 1.12, .3, 1), opacity 120ms; }
+  .tmd-sheet .tmd-art { width: 300px; height: 372px; border-radius: 0; }
+  .tmd-text { padding: 34px 32px 0; }
+  .tmd-text h2 { margin: 0; font: 600 34px/40px var(--font-display); }
+  .tmd-text p { margin: 10px 0 0; font-size: 17px; line-height: 25px; }
+  .tmd-text p.m { margin-top: 4px; color: var(--text-muted); }
+  .tmd-acts { position: absolute; left: 332px; right: 28px; bottom: 30px; display: flex; gap: 12px; }
+  .tmd .tmd-act { flex: 1; height: 60px; border-radius: 30px; font-size: 17px; font-weight: 600; background: var(--surface-2); transition: transform 200ms cubic-bezier(.3, 1.6, .5, 1), background 120ms, color 120ms; }
+  .tmd .tmd-act.is-cur { background: var(--accent); color: var(--on-accent); transform: scale(1.05); }
+  .tmd :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  /* ---- hand ---- */
+  .tmd-hand path { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .tmd .tmd-pad, .tmd .tmd-tip { position: absolute; z-index: 5; touch-action: none; cursor: grab; }
+  .tmd .tmd-pad { left: 536px; top: 500px; width: 262px; height: 172px; border-radius: 60px; }
+  .tmd .tmd-tip { left: 396px; top: 540px; width: 134px; height: 134px; border-radius: 67px; cursor: pointer; }
+  .tmd-lit { transition: opacity 160ms; }
+  .tmd-ghost { opacity: 0; transition: opacity 260ms; }
+  .tmd-why { position: absolute; z-index: 5; right: 822px; top: 578px; padding: 9px 18px; border-radius: 22px; font-size: 18px; line-height: 26px; font-weight: 600; white-space: nowrap; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border), 0 6px 18px rgb(0 0 0 / .2); opacity: 0; transform: translateX(10px); transition: opacity 260ms, transform 260ms; pointer-events: none; }
+  .tmd-why.is-on { opacity: 1; transform: none; transition-duration: 70ms, 160ms; }
+  @media (prefers-reduced-motion: reduce) { .tmd *, .tmd *::before, .tmd *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; } .tmd-film.is-flash { animation-duration: 420ms !important; } }
+</style>
+
+<main class="tmd" id="tmd">
+  <div class="tmd-stage" id="tmd-stage">
+    <svg class="tmd-room" viewBox="0 0 1200 760" aria-hidden="true"><g fill="none" stroke="var(--text)" stroke-opacity=".08" stroke-width="2"><path d="M-10 60Q600 130 1210 60M-10 180Q600 215 1210 180M-10 300Q600 300 1210 300M-10 420Q600 388 1210 420M-10 540Q600 480 1210 540M120 0V71M430 0V95M790 0V95M1090 0V70M250 86V196M700 96V198M980 84V190M90 187V300M520 198V300M860 194V300M340 300V402M640 300V404M1040 300V411"/></g><path d="M-10 560Q600 494 1210 560V770H-10z" fill="var(--text)" fill-opacity=".07"/></svg>
+    <div class="tmd-glow" id="tmd-glow"></div>
+    <header class="tmd-info" id="tmd-info"><h2 id="tmd-name"></h2><p id="tmd-meta"></p></header>
+    <div class="tmd-shelf" id="tmd-shelf" role="listbox" tabindex="0" aria-label="Fernlight films"></div>
+    <section class="tmd-sheet" id="tmd-sheet" role="dialog" aria-labelledby="tmd-big" inert>
+      <div id="tmd-still"></div>
+      <div class="tmd-text"><h2 id="tmd-big"></h2><p class="m" id="tmd-facts"></p><p id="tmd-plot"></p></div>
+      <div class="tmd-acts"><button type="button" class="tmd-act" id="tmd-play"></button><button type="button" class="tmd-act" id="tmd-keep"></button><button type="button" class="tmd-act" id="tmd-back">Back</button></div>
+    </section>
+
+    <svg class="tmd-hand" id="tmd-hand" viewBox="0 0 1200 760" aria-hidden="true"></svg>
+    <button type="button" class="tmd-pad" id="tmd-pad" aria-label="Finger pad: thumb tap plays or pauses, swipe to move"></button>
+    <button type="button" class="tmd-tip" id="tmd-tip" aria-label="Fingertip: pinch to open"></button>
+    <div class="tmd-why" id="tmd-why" aria-hidden="true"></div>
+    <button type="button" class="tmd-flip" id="tmd-flip" role="switch" aria-checked="false" aria-label="Swipes move the posters instead of the highlight"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h20M17 7l7 7-7 7"/></svg><span><small>A swipe moves</small><b id="tmd-flipn">the highlight</b></span></button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tmd-' + id);
+  const root = document.getElementById('tmd'), stage = $('stage'), shelf = $('shelf'), sheet = $('sheet'), pad = $('pad'), tip = $('tip'), svg = $('hand');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, still = () => hf.reducedMotion;
+
+  /* What counts. Swipes are judged when the thumb lifts: one stroke is one step, however long it is. */
+  const RULE = { tapMove: 10, tapMs: 260, swipePx: 28, swipeMs: 450, diagonal: .72, doubleMs: 300 };
+
+  /* ---- films ---- */
+  const ROWS = [
+    ['Continue', [['The Salt Ferry', 'sea', 'A ferry captain keeps one last timetable for passengers who stopped coming.', 62], ['Orchard Static', 'orchard', 'A radio left on in an orchard starts answering the weather.', 18], ['Nine Kilometre Bridge', 'bridge', 'Two toll keepers, one at each end, have never met.', 84], ['Low Cloud', 'hills', 'A hill village waits for the fog to give back a road.', 40], ['The Lamp Rota', 'beam', 'Three sisters share the night shifts of an automatic lighthouse.', 9], ['Second Winter', 'snow', 'The snow arrives twice and the town pretends not to notice.', 71], ['Paper Harbour', 'sea', 'A mapmaker draws a port and ships begin to arrive.', 33], ['Rain Date', 'rain', 'A wedding is postponed for eleven years, cheerfully.', 55]]],
+    ['Slow Cinema', [['A Field at Four', 'hills', 'One field, one afternoon, one very patient horse.'], ['Moth Season', 'beam', 'A night watchman befriends whatever comes to his torch.'], ['Eleven Swans', 'sea', 'Counting swans is easy until the twelfth.'], ['Drift Ice', 'snow', 'A research hut moves four metres a day.'], ['Tuesday, Mostly', 'rain', 'Nothing happens, and then it is Wednesday.'], ['Peat', 'orchard', 'A family cuts turf and finds a letter.'], ['The Long Kettle', 'hills', 'Tea takes ninety minutes at this altitude.'], ['Weir', 'sea', 'A lock keeper learns to swim at sixty.']]],
+    ['Night Trains', [['Sleeper to Vossa', 'train', 'Six strangers, five beds, one snowbound border.'], ['Tunnel Light', 'train', 'A driver counts the seconds of dark.'], ['The Buffet Car', 'bridge', 'The last cook on the line refuses to microwave.'], ['Platform Rain', 'rain', 'Two people miss the same train every night.'], ['Red Signal', 'beam', 'A signal stays red. Nobody knows who to ring.'], ['Window Seat', 'train', 'A girl draws every station between two seas.'], ['Snow on the Points', 'snow', 'A stationmaster digs out a single switch.'], ['Freight', 'bridge', 'Forty wagons and one stowaway piano.']]],
+  ];
+  const waves = (y, a) => `M0 ${y}` + Array.from({ length: 16 }, (_, i) => `q8.75 ${i % 2 ? a : -a} 17.5 0`).join('') + 'V150H0z';
+  function art(kind, n) {
+    const A = `var(--c${n % 6 + 1})`, B = `var(--c${(n + 2) % 6 + 1})`, m = (c, k, w = 'var(--bg)') => `color-mix(in srgb,${c} ${k}%,${w})`, dark = m('var(--text)', 72), lite = m('var(--surface)', 80, B);
+    const base = `<path d="M0 0h140v150H0z" fill="${m(A, 46)}"/>`, dots = (cls, len) => `<g class="${cls}">${Array.from({ length: 34 }, (_, i) => `<path d="M${(i * 47) % 170} ${(i * 61) % 300 - 150}${len}" stroke="var(--surface)" stroke-width="${len === 'h.1' ? 4 : 1.8}" stroke-linecap="round"/>`).join('')}</g>`;
+    const S = {
+      sea: `<circle cx="96" cy="44" r="19" fill="${B}"/><path d="${waves(92, 7)}" fill="${m(A, 75)}" class="tmd-drift"/><g class="tmd-bob" style="transform-origin:64px 100px"><path d="M30 92h66l-11 20H42zM46 76h30v16H46zM58 62h9v14h-9z" fill="${dark}"/><path d="M51 81h6v5h-6zM64 81h6v5h-6z" fill="${lite}"/></g><path d="${waves(112, 6)}" fill="${m(B, 55)}" class="tmd-drift" style="animation-duration:3s"/>`,
+      orchard: `<path d="M0 98h140v52H0z" fill="${m(B, 60)}"/><g class="tmd-buzz">${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${i * 18 - 30}h140" stroke="var(--surface)" stroke-opacity=".45" stroke-width="${i % 3 + 1}"/>`).join('')}</g>${[18, 56, 94, 128].map((x, i) => `<path d="M${x} 124v-26" stroke="${dark}" stroke-width="5"/><circle cx="${x}" cy="${84 - i % 2 * 8}" r="19" fill="${m(A, 90)}"/><circle cx="${x + 6}" cy="${82 - i % 2 * 8}" r="4" fill="${lite}"/>`).join('')}`,
+      bridge: `<circle cx="34" cy="38" r="13" fill="${lite}"/><path d="M0 116h140v34H0z" fill="${m(B, 58)}"/><g class="tmd-cross"><path d="M54 62h34v14H54zM92 62h34v14H92zM130 62h34v14h-34z" fill="${dark}"/><path d="M58 66h8v5h-8zM72 66h8v5h-8zM96 66h8v5h-8zM110 66h8v5h-8z" fill="${B}"/></g><path d="M0 76h140v10H0zM8 86h9v46H8zM52 86h9v46h-9zM96 86h9v46h-9z" fill="${dark}"/><path d="M17 100q17-20 35 0M61 100q17-20 35 0M105 100q17-20 35 0" fill="none" stroke="${dark}" stroke-width="5"/>`,
+      hills: `<circle cx="104" cy="36" r="15" fill="${lite}"/><path d="M0 90Q34 42 74 82T140 70V150H0z" fill="${m(A, 78)}"/><g class="tmd-drift" style="animation-duration:9s" fill="var(--surface)" opacity=".75">${[0, 140].map((x) => `<path d="M${x + 10} 92q12-14 26-4 16-12 28 4 12 0 12 8H${x + 4}q0-8 6-8M${x + 88} 72q10-10 20-2 14-8 20 6H${x + 82}q0-4 6-4"/>`).join('')}</g><path d="M0 122Q60 92 140 116V150H0z" fill="${m(B, 70)}"/><path d="M42 108l10-9 10 9v11H42z" fill="${dark}"/>`,
+      beam: `<g class="tmd-sweep"><path d="M98 48L-60 10V96z" fill="${lite}" opacity=".8"/></g><path d="M88 62h20l7 66H81z" fill="${dark}"/><path d="M89 40h18v22H89zM86 36l12-10 12 10z" fill="${B}"/><path d="${waves(124, 5)}" fill="${m(B, 60)}" class="tmd-drift"/>`,
+      snow: `<path d="M0 104l34-52 26 36 24-44 56 62v44H0z" fill="${m(A, 80)}"/><path d="M34 52l-12 18 12 6 10-8zM84 44l-14 26 14-2 14 8z" fill="var(--surface)"/><path d="M0 116q70-18 140 0v34H0z" fill="${m('var(--surface)', 78, A)}"/><path d="M58 104h26v18H58zM54 104l17-14 17 14z" fill="${dark}"/><path d="M66 110h7v7h-7z" fill="${B}"/>${dots('tmd-fall', 'h.1')}`,
+      rain: `<path d="M0 116h140v34H0z" fill="${m(B, 52)}"/>${dots('tmd-rain', 'l-3 13')}<path d="M40 74q30-40 60 0z" fill="${B}"/><path d="M70 54v64q0 8-8 8" fill="none" stroke="${dark}" stroke-width="4"/><path d="M58 90q12-10 24 0l4 34H54z" fill="${dark}"/>`,
+      train: `<circle cx="38" cy="34" r="12" fill="${lite}"/><path d="M0 84l30-22 34 18 30-26 46 30v66H0z" fill="${m(A, 78)}"/><g class="tmd-fast" fill="${dark}">${[0, 70, 140, 210].map((x) => `<path d="M${x + 30} 60h5v90h-5z"/>`).join('')}</g><path d="M0 92h140v34H0z" fill="${B}"/><path d="M8 99h22v14H8zM40 99h22v14H40zM72 99h22v14H72zM104 99h22v14h-22z" fill="${lite}"/><path d="M0 126h140v5H0z" fill="${dark}"/><g class="tmd-fast" stroke="${dark}" stroke-width="4">${Array.from({ length: 18 }, (_, i) => `<path d="M${i * 17.5} 140h9"/>`).join('')}</g>`,
+    };
+    return `<svg class="tmd-art" viewBox="0 0 140 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${base}${S[kind]}</svg>`;
+  }
+  const films = ROWS.map(([label, list], r) => {
+    const row = document.createElement('div'); row.className = 'tmd-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', label); row.innerHTML = `<h3 aria-hidden="true">${label}</h3>`; shelf.append(row);
+    return { row, label, x: 0, v: 0, col: 0, items: list.map(([name, kind, plot, seen], i) => {
+      const el = document.createElement('div'), n = r * 3 + i; el.className = 'tmd-film'; el.id = `tmd-f${r}-${i}`; el.setAttribute('role', 'option'); el.setAttribute('aria-label', name);
+      el.innerHTML = `${art(kind, n)}${seen ? `<u style="width:${seen}%"></u>` : ''}<b aria-hidden="true">${name}</b><i class="tmd-mark"></i>`; row.append(el);
+      el.addEventListener('click', () => { if (!sheetOn) { if (r === at.r && i === films[r].col) open(); else { stopPreview(); at.r = r; films[r].col = i; land(); } } });
+      return { el, name, kind, plot, seen, n, kept: n === 5, mins: 78 + (n * 37) % 64, year: 1961 + (n * 23) % 60 };
+    }) };
+  });
+  const at = { r: 0, y: 0, v: 0 };
+  let playing = false, sheetOn = false, act = 0, invert = false, keysOn = false;
+  const cur = () => films[at.r].items[films[at.r].col];
+  const facts = (f) => `${f.year}, ${Math.floor(f.mins / 60)} h ${f.mins % 60} min`;
+  function paint() {
+    const f = cur();
+    films.forEach((row, r) => row.items.forEach((g, i) => { const on = g === f; g.el.classList.toggle('is-cur', on); g.el.setAttribute('aria-selected', on); g.el.classList.toggle('is-kept', g.kept); g.el.classList.toggle('is-playing', on && playing && !sheetOn); g.el.style.zIndex = r === at.r && i === row.col ? 2 : 1; }));
+    shelf.setAttribute('aria-activedescendant', f.el.id);
+    $('name').textContent = f.name;
+    $('meta').innerHTML = `${facts(f)}${f.kept ? ', on your watchlist' : ''}${playing ? '. <i>Preview playing</i>' : ''}`;
+    root.style.setProperty('--lit', `var(--c${f.n % 6 + 1})`);
+    $('play').textContent = playing ? 'Pause' : f.seen ? 'Resume' : 'Play'; $('keep').textContent = f.kept ? 'Kept' : 'Keep for later'; $('keep').setAttribute('aria-pressed', f.kept);
+    sheet.classList.toggle('is-playing', playing);
+    [$('play'), $('keep'), $('back')].forEach((b, i) => { b.classList.toggle('is-cur', i === act); });
+  }
+  const stopPreview = () => { playing = false; };
+  function land() { paint(); const f = cur(); hf.announce(`${f.name}, ${films[at.r].label} ${films[at.r].col + 1} of ${films[at.r].items.length}`); if (still()) { f.el.classList.remove('is-flash'); void f.el.offsetWidth; f.el.classList.add('is-flash'); } wake(); }
+
+  /* ---- the four signals ---- */
+  function step(dx, dy) { // returns false at an edge
+    if (sheetOn) {
+      if (dy > 0) { close(); return true; }
+      const next = clamp(act + dx, 0, 2); if (next === act) return false;
+      act = next; paint(); const b = [$('play'), $('keep'), $('back')][act]; if (keysOn) b.focus({ focusVisible: true }); else hf.announce(b.textContent); return true;
+    }
+    const row = films[at.r];
+    if (dx) {
+      const next = clamp(row.col + dx, 0, row.items.length - 1);
+      if (next === row.col) { row.v += dx * 2.1; wake(); return false; } // leans over the edge and comes back
+      row.col = next;
+    } else {
+      const next = clamp(at.r + dy, 0, films.length - 1);
+      if (next === at.r) { at.v += dy * 1.3; wake(); return false; }
+      at.r = next; // each row keeps the column it was left on
+    }
+    stopPreview(); land(); return true;
+  }
+  let lastTap = { t: -1e9 };
+  function tap(t = performance.now()) {
+    if (t - lastTap.t < RULE.doubleMs) { // the first tap already acted, so nobody waits. Take it back and keep the film instead
+      playing = lastTap.was; lastTap = { t: -1e9 }; keep(); return 'double';
+    }
+    lastTap = { t, was: playing }; playing = !playing; paint(); hf.announce(playing ? `${cur().name} playing` : 'Paused'); return 'tap';
+  }
+  function keep() { const f = cur(); f.kept = !f.kept; paint(); hf.announce(f.kept ? `${f.name} kept for later` : `${f.name} removed from watchlist`); }
+  function open() {
+    if (sheetOn) return [() => { playing = !playing; paint(); hf.announce(playing ? 'Playing' : 'Paused'); }, keep, close][act]();
+    const f = cur(); sheetOn = true; act = 0; playing = false;
+    $('still').innerHTML = art(f.kind, f.n); $('big').textContent = f.name; $('facts').textContent = facts(f) + (f.seen ? `, ${f.seen}% watched` : ''); $('plot').textContent = f.plot;
+    sheet.inert = false; sheet.classList.add('is-on'); shelf.classList.add('is-behind'); shelf.inert = true; $('info').style.opacity = 0; paint();
+    hf.announce(`${f.name} opened. ${f.plot}`); if (keysOn) $('play').focus({ focusVisible: true });
+  }
+  function close() { if (!sheetOn) return; sheetOn = false; playing = false; const back = sheet.contains(document.activeElement); sheet.classList.remove('is-on'); sheet.inert = true; shelf.inert = false; shelf.classList.remove('is-behind'); $('info').style.opacity = 1; if (back) shelf.focus({ preventScroll: true, focusVisible: true }); paint(); hf.announce('Back to the shelf'); }
+  $('play').addEventListener('click', () => { act = 0; open(); }); $('keep').addEventListener('click', () => { act = 1; open(); }); $('back').addEventListener('click', close);
+  $('flip').addEventListener('click', () => { invert = !invert; $('flip').setAttribute('aria-checked', invert); $('flipn').textContent = invert ? 'the posters' : 'the highlight'; });
+
+  /* ---- a right hand at rest: index finger pointing left, thumb above it ---- */
+  const el = (d, w, c, parent = svg, extra = '') => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('d', d); g.setAttribute('stroke-width', w); g.setAttribute('stroke', c); if (extra) g.setAttribute('class', extra); parent.append(g); return g; };
+  const group = (cls) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); if (cls) g.setAttribute('class', cls); svg.append(g); return g; };
+  const limb = (d, w, parent) => [el(d, w + 7, 'var(--ink)', parent), el(d, w, 'var(--skin)', parent)];
+  const palm = group(), PALM = 'M858 652C900 590 968 556 1046 560C1130 566 1200 604 1290 650V860H820C806 780 822 706 858 652Z';
+  el(PALM, 7, 'var(--ink)', palm); el(PALM, 1, 'none', palm).style.fill = 'var(--skin)';
+  const cut = (n) => { n.style.strokeLinecap = 'butt'; return n; }; // an outline that stops, so the finger grows out of the hand
+  el('M900 712L712 694Q650 690 630 716', 83, 'var(--ink)', palm); el('M1000 730L900 712L712 694Q650 690 630 716', 76, 'var(--skin)', palm);
+  el('M668 714q-4 12 2 22', 3, 'var(--ink)', palm).setAttribute('stroke-opacity', '.5');
+  const index = group(), iLine = el('', 91, 'var(--ink)', index), iBody = el('', 84, 'var(--skin)', index), lit = el('', 66, 'var(--accent)', index, 'tmd-lit'), folds = el('', 3, 'var(--ink)', index);
+  const trail = el('', 13, 'var(--accent)'), chev = el('', 7, 'var(--accent)'), sparks = group(), shade = el('', 50, '#000'), kiss = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  kiss.setAttribute('r', 58); kiss.setAttribute('fill', 'var(--accent)'); svg.append(kiss);
+  const ghost = group('tmd-ghost'); ghost.innerHTML = '<mask id="tmd-rim" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="760"><path stroke="#fff" stroke-width="92"/><path stroke="#000" stroke-width="82"/></mask><path style="fill:var(--accent)" d="M0 0H1200V760H0z" mask="url(#tmd-rim)"/>'; // an outline only
+  const [gLine, gBody] = ghost.querySelectorAll('mask path');
+  const thumb = group(), tLine = cut(el('', 91, 'var(--ink)', thumb)), tCap = el('', 91, 'var(--ink)', thumb), tBody = el('', 84, 'var(--skin)', thumb), tFold = el('', 3, 'var(--ink)', thumb), nail0 = el('', 47, 'var(--ink)', thumb), nail = el('', 42, 'color-mix(in srgb, var(--skin) 80%, var(--text))', thumb);
+  nail0.style.strokeLinecap = nail.style.strokeLinecap = 'round';
+  const P = (a) => a[0].toFixed(1) + ' ' + a[1].toFixed(1);
+  function bones([tx, ty]) { // two-bone thumb: the base slides a little so the tip can reach
+    const b = [886 - clamp((650 - tx) / 150, -.7, 1) * 84, 590 - clamp((650 - tx) / 150, 0, 1) * 36], L1 = 166, L2 = 132;
+    const dx = tx - b[0], dy = ty - b[1], d = clamp(Math.hypot(dx, dy), 60, L1 + L2 - 2), a = (d * d + L1 * L1 - L2 * L2) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a)), ux = dx / d, uy = dy / d;
+    return [b, [b[0] + ux * a - uy * h, b[1] + uy * a + ux * h], [b[0] + ux * d, b[1] + uy * d]];
+  }
+  const thumbPath = ([b, j, t], from = '1030 656') => `M${from}L${P(b)}Q${P([mix(b[0], j[0], .86), mix(b[1], j[1], .86)])} ${P([mix(j[0], t[0], .14), mix(j[1], t[1], .14)])}L${P(t)}`;
+
+  const REST = [652, 514], thumbAt = { x: REST[0], y: REST[1], vx: 0, vy: 0 };
+  let touch = null /* thumb on the pad */, script = null /* thumb moving by itself for keys, voice and the card */, pinchK = 0, pinching = false, shown = 0, fade = 0, dir = [0, 0], good = true, learnt = false, ghostT = -900, strokes = 0, raf = 0, last = 0;
+  const contact = (x, y) => [x + 8, y - 34]; // the ball of the thumb lands where the pointer is
+  const drag = { pts: [] };
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.034, (t - last) / 1000 || .016), n = 3, h = dt / n; last = t;
+    if (script) runScript(t);
+    /* shelf: every row and the stack of rows is a spring */
+    let moving = false;
+    for (let k = 0; k < n; k++) {
+      for (const row of films) { row.v += (300 * (row.col - row.x) - 27 * row.v) * h; row.x += row.v * h; }
+      at.v += (280 * (at.r - at.y) - 27 * at.v) * h; at.y += at.v * h;
+    }
+    if (still()) { films.forEach((r) => { r.x = r.col; r.v = 0; }); at.y = at.r; at.v = 0; }
+    for (const [r, row] of films.entries()) { if (Math.abs(row.v) > .004 || Math.abs(row.x - row.col) > .0008) moving = true; void r; }
+    if (Math.abs(at.v) > .004 || Math.abs(at.y - at.r) > .0008) moving = true;
+    if (moving || dirty) { layout(); dirty = moving; }
+
+    /* thumb */
+    const live = touch || script?.down, idle = still() ? 0 : Math.sin(t / 900) * 3;
+    const goal = pinchK > .02 || pinching ? [mix(REST[0], 512, pinchK), mix(REST[1], 516, pinchK)] : live ? contact(clamp(live.x, 540, 800), clamp(live.y, 530, 650)) : [REST[0], REST[1] - 8 + idle];
+    const k = live ? 1900 : 300, c = live ? 80 : 21;
+    for (let i = 0; i < n; i++) { thumbAt.vx += (k * (goal[0] - thumbAt.x) - c * thumbAt.vx) * h; thumbAt.vy += (k * (goal[1] - thumbAt.y) - c * thumbAt.vy) * h; thumbAt.x += thumbAt.vx * h; thumbAt.y += thumbAt.vy * h; }
+    if (still()) { [thumbAt.x, thumbAt.y] = goal; thumbAt.vx = thumbAt.vy = 0; }
+    pinchK += ((pinching ? 1 : 0) - pinchK) * (still() ? 1 : 1 - Math.exp(-dt * (pinching ? 26 : 14)));
+    drawHand(t, live); drawTrail(t, dt, live);
+
+    /* first use: an outlined thumb shows one stroke, and never comes back after the first success */
+    if (!learnt && !live && !pinching && !hf.preview) {
+      ghostT += dt * 1000; const q = ghostT % 3400;
+      const gk = still() ? 1 : clamp((q - 250) / 420, 0, 1), e = gk * gk * (3 - 2 * gk);
+      ghost.style.opacity = q > 0 && q < 1000 ? .9 : 0;
+      const d = thumbPath(bones(contact(mix(620, 742, e), 590))); gLine.setAttribute('d', d.replace(/^M[^L]*L/, 'M')); gBody.setAttribute('d', d); thumb.style.opacity = q > 0 && q < 1000 ? .3 : 1;
+    } else { ghost.style.opacity = 0; thumb.style.opacity = 1; }
+  }
+  let dirty = true;
+  const wake = () => { dirty = true; };
+
+  function layout() {
+    const lean = clamp(at.v * 2.2, -9, 9);
+    films.forEach((row, r) => {
+      const dy = r - at.y, y = 262 + dy * 284, on = clamp(1 - Math.abs(dy), 0, 1);
+      row.row.style.transform = `translateY(${y.toFixed(1)}px)`; row.row.style.opacity = dy < 0 ? clamp(1 + dy * 1.9, 0, 1) : 1; row.row.style.visibility = dy < -.55 ? 'hidden' : 'visible';
+      const tilt = clamp(row.v * 2.4, -20, 20);
+      row.items.forEach((f, i) => {
+        const d = i - row.x, near = clamp(1 - Math.abs(d), 0, 1), x = 292 + d * 160 + clamp(d, -1, 1) * 13 * on, off = (x - 600) / 600;
+        // Posters sit on a curved wall, and lean into the direction of travel while the row moves.
+        f.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${(off * off * 70 + near * on * 46).toFixed(1)}px) rotateY(${(-off * 17 + tilt * (.35 + near * .65)).toFixed(2)}deg) rotateX(${(-lean).toFixed(2)}deg) scale(${(1 + .13 * near * on).toFixed(4)})`;
+        f.el.style.opacity = d < -1.3 ? clamp(2.3 + d, 0, 1) : 1; f.el.style.visibility = d < -2.25 || d > 7 ? 'hidden' : 'visible';
+        f.el.style.setProperty('--on', (near * on).toFixed(2));
+      });
+    });
+  }
+
+  function drawHand(t, live) {
+    const q = pinchK, press = live ? 5 : 0, pip = [mix(716, 716, q), mix(592, 584, q) + press], dip = [mix(566, 572, q), mix(600, 578, q) + press], end = [mix(478, 494, q), mix(626, 604, q) + press * .4];
+    const start = [880, 640], d = (a) => `M${P(a)}Q${P([mix(a[0], pip[0], .8), mix(a[1], pip[1], .92)])} ${P(pip)}Q${P([mix(pip[0], dip[0], .75), mix(pip[1], dip[1], .5) - 4])} ${P(dip)}L${P(end)}`;
+    iLine.setAttribute('d', d(start)); iBody.setAttribute('d', d([980, 668]));
+    lit.setAttribute('d', `M${P([mix(pip[0], dip[0], .1), pip[1] + 1])}L${P([mix(pip[0], dip[0], .9), dip[1] - 1])}`); lit.style.opacity = live ? .5 : .2 + (still() ? 0 : .05 * Math.sin(t / 700));
+    folds.setAttribute('d', `M${P([pip[0] + 2, pip[1] + 16])}q6 14 0 24M${P([pip[0] + 14, pip[1] + 18])}q5 10 0 20M${P([dip[0] - 6, dip[1] + 18])}q3 10-3 20`); folds.setAttribute('stroke-opacity', .6);
+    const b = bones([thumbAt.x, thumbAt.y]), path = thumbPath(b), [, j, e] = b, len = Math.hypot(e[0] - j[0], e[1] - j[1]) || 1, u = [(e[0] - j[0]) / len, (e[1] - j[1]) / len], v = [u[1], -u[0]];
+    tLine.setAttribute('d', path.replace(/^M[^L]*L/, 'M')); tCap.setAttribute('d', `M${P(e)}h.1`); tBody.setAttribute('d', path);
+    const up = v[1] < 0 ? 1 : -1, N = [v[0] * up, v[1] * up];
+    const n1 = [e[0] + N[0] * 13 + u[0] * 8, e[1] + N[1] * 13 + u[1] * 8], n2 = [n1[0] - u[0] * 24, n1[1] - u[1] * 24], nd = `M${P(n1)}L${P(n2)}`; nail0.setAttribute('d', nd); nail.setAttribute('d', nd);
+    const f = [j[0] + u[0] * 12, j[1] + u[1] * 12]; tFold.setAttribute('d', `M${P([f[0] + N[0] * 30, f[1] + N[1] * 30])}q${(-N[0] * 9 + u[0] * 5).toFixed(1)} ${(-N[1] * 9 + u[1] * 5).toFixed(1)} ${(-N[0] * 18).toFixed(1)} ${(-N[1] * 18).toFixed(1)}`); tFold.setAttribute('stroke-opacity', .6);
+    const gap = clamp((566 - thumbAt.y) / 60, 0, 1); shade.setAttribute('d', `M${(thumbAt.x + 4).toFixed(1)} ${mix(588, 594, gap).toFixed(1)}h34`); shade.setAttribute('stroke-opacity', mix(.24, .1, gap)); shade.setAttribute('stroke-width', mix(44, 30, gap));
+    kiss.setAttribute('cx', 498); kiss.setAttribute('cy', 562); kiss.setAttribute('opacity', (q * q * .55).toFixed(2)); kiss.setAttribute('r', mix(20, 62, q));
+  }
+
+  /* ---- the trail: says while you move whether this stroke will count ---- */
+  function judge(s, now) {
+    const dx = s.x - s.x0, dy = s.y - s.y0, far = Math.hypot(dx, dy), ax = Math.abs(dx), ay = Math.abs(dy);
+    if (far < RULE.tapMove) return now - s.t0 <= RULE.tapMs ? { tap: true } : { why: 'Held too long' };
+    if (now - (s.tm || s.t0) > RULE.swipeMs) return { why: 'Too slow' };
+    if (Math.max(ax, ay) < RULE.swipePx) return { why: 'Too short' };
+    if (Math.min(ax, ay) / Math.max(ax, ay) > RULE.diagonal) return { why: 'Too diagonal' };
+    return { dir: ax > ay ? [Math.sign(dx), 0] : [0, Math.sign(dy)] };
+  }
+  function drawTrail(t, dt, live) {
+    if (live) {
+      const v = judge(live, live.now ? live.now() : performance.now()); good = !v.why || v.why === 'Too short'; dir = v.dir || [0, 0]; fade = 1;
+      drag.pts = live.pts.slice(-26); shown += ((v.dir ? 1 : 0) - shown) * (1 - Math.exp(-dt * 30));
+    } else { fade = Math.max(0, fade - dt * (good ? 5.5 : 1.9)); shown *= Math.exp(-dt * 14); }
+    const pts = drag.pts;
+    trail.setAttribute('d', fade && pts.length > 1 ? 'M' + pts.map(P).join('L') : ''); trail.setAttribute('stroke', good ? 'var(--accent)' : 'var(--text-muted)'); trail.setAttribute('stroke-opacity', (fade * .9).toFixed(2)); trail.setAttribute('stroke-dasharray', good ? '' : '2 18');
+    const [dx, dy] = dir, x = thumbAt.x - 8 + dx * (dx > 0 ? 66 : 78), y = 594 + dy * (dy < 0 ? 108 : 74); // the arrow means: lift now and this is what you get
+    chev.setAttribute('d', dx || dy ? `M${x - dx * 13 - dy * 17} ${y - dy * 13 - dx * 17}L${x} ${y}L${x - dx * 13 + dy * 17} ${y - dy * 13 + dx * 17}` : ''); chev.setAttribute('stroke-opacity', shown.toFixed(2)); chev.setAttribute('stroke-width', 9);
+    if (chev.parentNode.lastChild !== chev) svg.append(chev);
+  }
+  function burst([dx, dy], edge) {
+    if (still()) return;
+    const x = thumbAt.x + dx * 44, y = 590 + dy * 34 - (dy < 0 ? 40 : 0);
+    for (let i = 0; i < (edge ? 3 : 8); i++) {
+      const a = Math.atan2(dy, dx) + (i / 7 - .5) * 1.1, far = (edge ? 30 : 80) + (i * 37 % 60), s = el(`M0 0L${Math.cos(a) * 20} ${Math.sin(a) * 20}`, 8, i % 3 ? 'var(--accent)' : 'var(--accent-2)', sparks);
+      s.animate([{ transform: `translate(${x}px,${y}px)`, opacity: 1 }, { transform: `translate(${x + Math.cos(a) * far}px,${y + Math.sin(a) * far}px) scale(.3)`, opacity: 0 }], { duration: 380 + i * 24, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => s.remove();
+    }
+    svg.append(sparks);
+  }
+  let whyTimer;
+  function explain(text, ms = 1300) { const w = $('why'); w.textContent = text; w.classList.add('is-on'); clearTimeout(whyTimer); whyTimer = setTimeout(() => w.classList.remove('is-on'), ms); }
+  function finish(v, t) {
+    if (v.why) { good = false; explain(v.why); hf.announce(`${v.why}. Nothing moved.`); return; }
+    $('why').classList.remove('is-on'); good = true; learnt = true;
+    if (v.tap) { if (tap(t) === 'double') explain(cur().kept ? 'Kept for later' : 'Removed', 1100); return; }
+    const s = invert ? -1 : 1, moved = step(v.dir[0] * s, v.dir[1] * s);
+    burst(v.dir, !moved);
+    if (touch?.kind === 'touch' || v.finger) navigator.vibrate?.(moved ? 8 : [4, 30, 4]);
+    if (++strokes === 40) explain('40 strokes. Rest your thumb.', 4000);
+  }
+
+  /* ---- thumb on the pad ---- */
+  const toStage = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button || touch) return;
+    const [x, y] = toStage(e); keysOn = false; script = null;
+    pad.setPointerCapture(e.pointerId);
+    touch = { id: e.pointerId, kind: e.pointerType, x, y, x0: x, y0: y, t0: e.timeStamp, tm: 0, pts: [[x, y]] };
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== touch?.id) return;
+    [touch.x, touch.y] = toStage(e); touch.pts.push([touch.x, touch.y]);
+    if (!touch.tm && Math.hypot(touch.x - touch.x0, touch.y - touch.y0) > 5) touch.tm = e.timeStamp; // a thumb may rest first. The clock starts when it moves
+  });
+  pad.addEventListener('pointerup', (e) => { if (e.pointerId !== touch?.id) return; [touch.x, touch.y] = toStage(e); const v = judge(touch, e.timeStamp); v.finger = touch.kind === 'touch'; touch = null; finish(v, e.timeStamp); });
+  pad.addEventListener('pointercancel', () => { touch = null; good = false; });
+  pad.addEventListener('click', (e) => { if (!e.detail) auto('tap'); });
+  pad.addEventListener('contextmenu', (e) => e.preventDefault()); tip.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- fingertip pinch: closes on press, opens the film on release ---- */
+  let pinchId = null;
+  tip.addEventListener('pointerdown', (e) => { if (e.button || pinchId !== null) return; pinchId = e.pointerId; keysOn = false; pinching = true; tip.setPointerCapture(e.pointerId); });
+  tip.addEventListener('pointerup', (e) => { if (e.pointerId !== pinchId) return; pinchId = null; setTimeout(() => { if (pinchId === null) pinching = false; }, 150); const r = tip.getBoundingClientRect(); if (Math.hypot(e.clientX - r.left - 67, e.clientY - r.top - 67) < 100) open(); });
+  tip.addEventListener('pointercancel', () => { pinchId = null; pinching = false; });
+  const pinch = () => { pinching = true; setTimeout(() => { if (pinchId === null) pinching = false; }, 170); open(); };
+  tip.addEventListener('click', (e) => { if (!e.detail) pinch(); });
+
+  /* ---- keys, voice and the card move the same thumb ---- */
+  function auto(what, slow = 1) { // act first, then let the hand show it
+    const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[what], c = [d ? 660 - d[0] * 46 : 660, d ? 592 - d[1] * 26 : 592];
+    script = { t: performance.now(), d, ms: (d ? 150 : 110) * slow, c, early: slow === 1, down: { x: c[0], y: c[1], x0: c[0], y0: c[1], t0: 0, tm: 1, pts: [c], now: () => 60 } };
+    if (script.early) commit(what, d);
+  }
+  function commit(what, d) { learnt = true; if (d) { const moved = step(...d); burst(d, !moved); } else tap(); }
+  function runScript(t) {
+    const s = script, k = clamp((t - s.t) / s.ms, 0, 1), e = k * (2 - k);
+    if (s.d) { s.down.x = s.c[0] + s.d[0] * 96 * e; s.down.y = s.c[1] + s.d[1] * 56 * e; s.down.pts.push([s.down.x, s.down.y]); }
+    if (k >= 1) { script = null; good = true; if (!s.early) commit(s.d ? '' : 'tap', s.d); }
+  }
+  const KEY = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+  let keyAt = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const f = document.activeElement, onButton = f?.matches?.('.tmd button');
+    if (KEY[e.key]) {
+      e.preventDefault(); const now = performance.now(); if (e.repeat && now - keyAt < 130) return; keyAt = now; keysOn = true;
+      if (sheetOn && !sheet.contains(f)) [$('play'), $('keep'), $('back')][act].focus({ focusVisible: true });
+      return auto(KEY[e.key]);
+    }
+    if (e.key === 'Escape') { if (sheetOn) { e.preventDefault(); close(); } return; }
+    if (onButton || e.repeat) return; // buttons answer Enter and Space themselves
+    if (e.key === 'Enter') { e.preventDefault(); keysOn = true; pinch(); } else if (e.key === ' ') { e.preventDefault(); keysOn = true; auto('tap'); }
+  });
+  sheet.addEventListener('focusin', (e) => { const i = [$('play'), $('keep'), $('back')].indexOf(e.target); if (i >= 0 && i !== act) { act = i; paint(); } });
+  hf.on('voice', (said) => {
+    const s = String(said).toLowerCase(), d = ['left', 'right', 'up', 'down'].find((w) => s.includes(w));
+    if (d) auto(d); else if (/keep|watchlist/.test(s)) keep(); else if (/back|close/.test(s)) close(); else if (/open|select/.test(s)) { if (!sheetOn) pinch(); } else if (/play|pause|stop/.test(s)) auto('tap'); else hf.announce('Say left, right, up, down, play, open, keep or back');
+  });
+
+  /* ---- start ---- */
+  films[0].col = 1; films[0].x = 1; paint(); layout();
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; root.classList.add('is-paused'); });
+  hf.on('resume', () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } });
+  if (!hf.paused) raf = requestAnimationFrame(frame);
+
+  if (hf.preview) { // gallery card: right, right, down, tap, and home again
+    if (still()) { playing = false; return; }
+    const list = [['right', 1000], ['right', 1000], ['down', 1300], ['tap', 2600], ['left', 1000], ['up', 1200], ['left', 1000], ['left', 1500]]; let i = 0, timer;
+    const next = () => { const [w, ms] = list[i++ % list.length]; auto(w, 2.2); timer = setTimeout(next, ms); };
+    hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(next, 500); });
+    if (!hf.paused) timer = setTimeout(next, 350);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

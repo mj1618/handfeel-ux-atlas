@@ -62,9 +62,18 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     return `<section class="d-feel"><h3 class="vh">How it feels</h3>
       <blockquote class="d-quote">${esc(r.feel)}</blockquote>
       <div class="d-scores"><p class="d-total"><b>${r.score?.toFixed(1) ?? ''}</b><span>${VERDICT[r.verdict] ?? ''}</span></p><dl>${rows}</dl></div>
+      <div class="d-blind">${blindHtml(r.blind)}</div>
       <div class="pair"><div><h4>Easy</h4>${list(r.easy)}</div><div><h4>Hard</h4>${list(r.hard)}</div></div>
       <p class="fine">Reported by an AI tester in a real browser engine, not a person${r.tester ? `. Playing: ${esc(r.tester)}` : ''}.</p></section>`;
   }
+  /** First use from screenshots alone. The catalogue may not carry it, so the full review can fill it in later. */
+  function blindHtml(b) {
+    if (!b?.goals?.length) return '';
+    const of = b.goals.length, n = (k) => b.goals.filter((g) => g[k]).length;
+    const facts = [`First press right <b>${n('firstPressRight')} of ${of}</b>`, b.meanEase != null && `Ease <b>${Number(b.meanEase).toFixed(1)} of 7</b>`, `Goals reached <b>${n('reached')} of ${of}</b>`].filter(Boolean);
+    return `<h4>First use, seeing only the screen</h4><ul>${facts.map((f) => `<li>${f}</li>`).join('')}</ul>`;
+  }
+  const blindGoals = (b) => (b?.goals?.length ? `<h4>First use, seeing only the screen</h4><ul class="found">${b.goals.map((g) => `<li class="${g.reached ? 'fixed' : 'open'}"><p>${esc(g.goal)}</p><p class="fix">${g.reached ? `${icon('tick')}Got there in ${g.presses} press${g.presses === 1 ? '' : 'es'}` : 'Did not get there'}${g.wrongTurns ? `, ${g.wrongTurns} wrong turn${g.wrongTurns === 1 ? '' : 's'}` : ''}. Ease ${g.ease} of 7${g.stoppedBy ? `. Slowed by: ${esc(g.stoppedBy)}` : ''}</p></li>`).join('')}</ul>` : '');
   const section = (title, body, open) => (body ? `<details class="d-more"${open ? ' open' : ''}><summary>${title}</summary><div>${body}</div></details>` : '');
   const para = (s) => (s ? `<p>${esc(s)}</p>` : '');
 
@@ -81,7 +90,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     const facts = [m.minTargetPx != null && `Smallest target ${m.minTargetPx} px`, m.minContrast != null && `Lowest text contrast ${m.minContrast}:1`, m.keyboardOnly != null && (m.keyboardOnly ? 'Works with a keyboard alone' : 'Not usable with a keyboard alone'), m.consoleErrors != null && `${m.consoleErrors} console errors`].filter(Boolean);
     const rounds = (full?.rounds ?? []).map((round) => `<h4>Round ${round.round}<span>${esc([round.tester, round.date].filter(Boolean).join(', '))}</span></h4>${round.findings?.length ? `<ul class="found">${round.findings.map((f) => `<li class="${f.fixed ? 'fixed' : 'open'}"><p>${esc(f.what)}<span class="sev">${esc(f.severity)}</span></p>${f.fixed ? `<p class="fix">${icon('tick')}${esc(f.fix || 'Fixed')}</p>` : '<p class="fix">Still open</p>'}</li>`).join('')}</ul>` : '<p>Nothing to fix.</p>'}`).join('');
     const tasks = (full?.final?.tasks ?? []).map((t) => `<li class="${t.completed ? 'fixed' : 'open'}"><p>${esc(t.task)}</p><p class="fix">${t.completed ? `${icon('tick')}Done${t.steps ? ` in ${t.steps} step${t.steps === 1 ? '' : 's'}` : ''}` : 'Not completed'}${t.note ? `. ${esc(t.note)}` : ''}</p></li>`).join('');
-    return `${rounds}${tasks ? `<h4>Final run<span>${esc([full.final.tester, full.final.date].filter(Boolean).join(', '))}</span></h4><ul class="found">${tasks}</ul>` : ''}
+    return `${rounds}${tasks ? `<h4>Final run<span>${esc([full.final.tester, full.final.date].filter(Boolean).join(', '))}</span></h4><ul class="found">${tasks}</ul>` : ''}${blindGoals(full?.final?.blind)}
       ${r.openIssues?.length ? `<h4>Known issues</h4>${list(r.openIssues)}` : ''}${facts.length ? `<h4>Measured</h4>${list(facts)}` : ''}
       ${full ? '' : `<p class="fine">${r.findings} problem${r.findings === 1 ? '' : 's'} found over ${r.rounds} round${r.rounds === 1 ? '' : 's'}, ${r.fixed} fixed.</p>`}`;
   };
@@ -128,7 +137,8 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     let run = siblings(); if (!run.includes(c)) run = [...data.items].sort((a, b) => a.mix - b.mix);
     const at = run.indexOf(c), prev = run[at - 1], after = run[at + 1];
     const hw = hardwareHtml(c), narrow = c.viewport.w / c.viewport.h < 1.12;
-    dialog.dataset.shape = narrow ? 'narrow' : 'wide';
+    dialog.dataset.shape = narrow ? 'narrow' : c.viewport.w >= 1000 && !hw ? 'screen' : 'wide'; // a whole desktop screen gets the most room
+    dialog.style.setProperty('--ar', c.viewport.w / c.viewport.h);
     dialog.innerHTML = `<span class="vh" tabindex="0" data-edge="start"></span>
       <div class="d-bar">
         <button type="button" class="btn" data-nav="prev" ${prev ? '' : 'disabled'} aria-label="Previous${prev ? `: ${esc(prev.name)}` : ''}">${icon('prev')}<span class="d-nav-name">${prev ? esc(prev.name) : ''}</span></button>
@@ -161,7 +171,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
           ${section('Accessibility', para(c.a11y))}
           ${c.review ? section(`Test history<span>${c.review.findings} found, ${c.review.fixed} fixed</span>`, `<div class="history">${testedHtml(c)}</div>`) : ''}
           ${section('Building it natively', para(c.portingNotes))}
-          ${section('Filed under', `<p class="tags">${[data.label('categories', c.category), ...c.domains.map((d) => data.label('domains', d)), ...c.styles.map((s) => data.label('styles', s)), ...c.interactions.map((s) => data.label('interactions', s)), ...c.tags].map((t) => `<span>${esc(t)}</span>`).join('')}</p>${c.aka.length ? `<p>Also called ${c.aka.map(esc).join(', ')}.</p>` : ''}`)}
+          ${section('Filed under', `<p class="tags">${[...(c.level ? [data.label('levels', c.level)] : []), data.label('categories', c.category), ...c.domains.map((d) => data.label('domains', d)), ...c.styles.map((s) => data.label('styles', s)), ...c.interactions.map((s) => data.label('interactions', s)), ...c.tags].map((t) => `<span>${esc(t)}</span>`).join('')}</p>${c.aka.length ? `<p>Also called ${c.aka.map(esc).join(', ')}.</p>` : ''}`)}
           ${(c.related ?? []).some((id) => data.byId.has(id)) ? `<section><h3>Related</h3><p class="related">${c.related.filter((id) => data.byId.has(id)).map((id) => { const o = data.byId.get(id); return `<a href="?c=${id}" data-c="1">${deviceGlyph(o.form)}${esc(o.name)}</a>`; }).join('')}</p></section>` : ''}
         </div>
           <div class="d-take">
@@ -180,10 +190,14 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     fit();
     const target = refocus && dialog.querySelector(`[data-nav=${refocus}]:not(:disabled)`);
     (target || dialog.querySelector('#d-name')).focus({ preventScroll: true });
+    dialog.querySelector('.d-scroll').scrollTop = 0; // showModal() may have scrolled to whatever it focused first
     document.title = `${c.name} | Handfeel`;
 
     if (c.reviewFile) fetch(c.reviewFile).then((r) => (r.ok ? r.json() : null)).then((full) => {
-      if (full && mine === token) dialog.querySelector('.history').innerHTML = testedHtml(c, full);
+      if (full && mine === token) {
+        dialog.querySelector('.history').innerHTML = testedHtml(c, full);
+        if (full.final?.blind) dialog.querySelector('.d-blind').innerHTML = blindHtml(full.final.blind);
+      }
     }).catch(() => {});
   }
 

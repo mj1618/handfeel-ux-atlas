@@ -1,0 +1,140 @@
+{
+  "id": "tonal-range-colour-wheels",
+  "name": "Tonal Range Colour Wheels",
+  "origin": "sourced",
+  "summary": "Push shadows, midtones and highlights toward any hue on three trackballs while a live scope proves what you did.",
+  "description": "Three balls inside colour rings govern overlapping bands of brightness, and a fourth shifts everything. The ball rolls one to one under the pointer while the balance moves a third as far, so nudges are small and nothing jumps when you press. A ribbed strip below sets that band's lightness. An RGB parade shows the channels lining up, a shaded wedge shows which brightnesses the wheel in hand can reach, and three things in the picture that should be grey report how far off they are.",
+  "formFactors": [
+    "desktop",
+    "tablet"
+  ],
+  "category": "creation-editing",
+  "domains": [
+    "video",
+    "photography"
+  ],
+  "styles": [
+    "dense-pro"
+  ],
+  "interactions": [
+    "drag",
+    "double-tap",
+    "keyboard",
+    "type",
+    "scroll",
+    "hover"
+  ],
+  "aka": [
+    "lift gamma gain",
+    "colour grading wheels",
+    "color grading wheels",
+    "three-way colour corrector",
+    "color balance trackball",
+    "primaries wheels",
+    "shadows midtones highlights",
+    "RGB parade scope"
+  ],
+  "tags": [
+    "relative-drag",
+    "trackball",
+    "scope",
+    "live-preview",
+    "before-after",
+    "fine-control",
+    "numeric-entry",
+    "undo",
+    "neutral-check"
+  ],
+  "sources": [
+    {
+      "title": "DaVinci Resolve 18 Reference Manual, Color section (Primaries Palette chapter), mirrored PDF",
+      "url": "https://ltbits.github.io/davinci-resolve-manuals/DR18/DR18-RM10-Color.pdf",
+      "product": "DaVinci Resolve",
+      "publisher": "Blackmagic Design",
+      "howUsed": "Dragging anywhere in a ring moves the balance indicator relative to its last position, Shift-drag jumps it to the pointer, and double-click clears the colour but keeps the contrast. The master wheel beneath darkens to the left and lightens to the right. Number fields below show the per-channel result and can be edited. Lift fades out toward white, gain fades out toward black and gamma peaks in the middle.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "DaVinci Resolve: Color",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+      "product": "DaVinci Resolve",
+      "publisher": "Blackmagic Design",
+      "howUsed": "The product page presents the primary wheels as the first correction step: each wheel covers part of the tonal range, you drag inside it for colour and use the master dial under it for brightness. It pairs them with scopes, including a parade that reveals when one channel is stronger than the others.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "One procedurally drawn still, 8-bit canvas processing and primaries only: no nodes, curves, log or HDR wheels. The rolling ball, the wedge that shows a wheel's reach, the floor lines across the parade and the three grey references are our additions. Numbers are offsets from neutral in hundredths for every wheel, not the source's mix of 0.00, 1.00 and 25.00. Holding for the original also switches the scope.",
+  "whenToUse": [
+    "Correcting a colour cast that differs between shadows and highlights",
+    "Expert tools where small, continuous, reversible nudges matter more than exact values",
+    "Any control of hue plus strength, where a two-dimensional pad beats two sliders"
+  ],
+  "whenNotToUse": [
+    "Casual editing, where one warmth slider or a preset is enough",
+    "Choosing one exact brand colour; use a picker with values",
+    "Small touch screens that cannot fit the wheels and the picture together"
+  ],
+  "controls": [
+    {
+      "input": "Drag inside a ring",
+      "does": "Rolls the ball and nudges the balance from where it was, at a third of the distance"
+    },
+    {
+      "input": "Alt or Ctrl while dragging",
+      "does": "A quarter of the normal movement"
+    },
+    {
+      "input": "Shift-drag inside a ring",
+      "does": "Jumps the balance to the pointer"
+    },
+    {
+      "input": "Drag the strip under a ring, or scroll over a wheel",
+      "does": "Darkens (left) or lightens (right) that band"
+    },
+    {
+      "input": "Double-click or double-tap a ring, or Delete",
+      "does": "Clears its colour, keeps its lightness"
+    },
+    {
+      "input": "Round arrow beside a wheel's name",
+      "does": "Clears colour and lightness. Only there when something has changed"
+    },
+    {
+      "input": "Arrow keys on a ring or strip",
+      "does": "Move the balance or lightness. Shift for larger steps"
+    },
+    {
+      "input": "Click a number and type; Up / Down",
+      "does": "Sets an exact channel value, or steps it by 0.1 (Shift: 1)"
+    },
+    {
+      "input": "Hold the Hold for original button, or backslash",
+      "does": "Shows the untouched picture and its scope until released"
+    },
+    {
+      "input": "Point at the picture",
+      "does": "Reads red, green and blue under the pointer"
+    },
+    {
+      "input": "Ctrl/Cmd-Z, Shift-Ctrl/Cmd-Z",
+      "does": "Undo, redo. One step per gesture"
+    }
+  ],
+  "simulates": "The trackballs and surrounding rings of a hardware grading panel: relative pointer drag stands in for the ball, the horizontal strip for the ring.",
+  "portingNotes": "macOS/iPadOS: a custom view with DragGesture accumulating deltas, plus a Metal or Core Image kernel for the maths; use SwiftUI accessibilityAdjustableAction per axis. Web: WebGL fragment shader for the image and a downsampled read-back for the scope. Store hue and strength as RGB offsets, not as pixels. MIDI or HID trackballs can feed the same delta handler.",
+  "tasks": [
+    "Remove the green cast from the shadows until the dark coat reads Neutral",
+    "Warm only the highlights without tinting the dark coat",
+    "Clear the colour of the midtones wheel while keeping its brightness change",
+    "Compare against the original, then undo your last two moves"
+  ],
+  "related": [
+    "node-eq-curve",
+    "hold-step-parameter-lock",
+    "focus-ring-loupe-peaking"
+  ],
+  "created": "2026-12-28",
+  "a11y": "Each ring is a focusable slider with the role description \"2D slider\": all four arrows move it (Shift for larger steps), Delete clears it, and its value is spoken as a direction and a strength, such as toward magenta, strength 31. Each strip is a normal slider. Every channel also has a labelled number field, which is the exact route for people who cannot use a two-axis control. After a pointer gesture the live region says the new balance and how far each grey reference is off. Undo and redo name what they affect. Undo glides are skipped with reduced motion. Known gaps: colour is the subject, so the picture itself has no equivalent beyond the grey readouts; the parade is one labelled image; a 2D slider is not a standard role, and screen readers that take over the arrow keys may only pass left and right; the number fields and strips are 26 to 30 px high, below the 44 px wanted on a tablet."
+}

@@ -1,0 +1,144 @@
+{
+  "id": "trick-play-filmstrip",
+  "name": "Trick-Play Filmstrip",
+  "origin": "sourced",
+  "summary": "Pause, step or speed through a film by its preview frames, then play from the new spot or back out to where you were.",
+  "description": "Seeking on a TV without a pointer. Left and right pause the film and slide a strip of preview frames under a fixed window, always one frame per step, while the step itself grows from 10 seconds to a minute as you hold. Q and E scan at 1x, 2x and 3x. The starting place stays marked with a signed difference; OK makes the framed picture grow into the film, and Back runs the strip home.",
+  "formFactors": [
+    "tv"
+  ],
+  "category": "media",
+  "domains": [
+    "video"
+  ],
+  "styles": [
+    "minimal"
+  ],
+  "interactions": [
+    "dpad",
+    "keyboard",
+    "drag",
+    "tap",
+    "swipe",
+    "long-press"
+  ],
+  "aka": [
+    "trick play",
+    "scrubbing thumbnails",
+    "seek preview",
+    "filmstrip scrubber",
+    "fast forward previews",
+    "BIF thumbnails",
+    "timeline scrub"
+  ],
+  "tags": [
+    "ten-foot",
+    "remote",
+    "seek",
+    "preview",
+    "cancelable",
+    "timeline"
+  ],
+  "sources": [
+    {
+      "title": "Control video playback on Apple TV 4K",
+      "url": "https://support.apple.com/guide/tv/atvb7944597f",
+      "product": "Apple TV 4K",
+      "publisher": "Apple",
+      "howUsed": "Pausing and swiping moves along the timeline with a thumbnail above the playhead, and circling the clickpad ring gives finer control. Play/Pause commits to the new place, while Back or Menu cancels and returns to the original one.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "TCL 49S403 manual, Live TV Pause (page 61)",
+      "url": "https://www.manualslib.com/manual/1356516/Tcl-49s403.html?page=61",
+      "product": "TCL Roku TV",
+      "publisher": "TCL, via ManualsLib",
+      "howUsed": "While paused, each left or right press moves about 10 seconds and small frames appear across the screen. Repeated fast forward or rewind presses cycle through three speeds, and an instant replay button repeats the last several seconds.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "trickplay-samples",
+      "url": "https://www.github.com/rokudev/trickplay-samples",
+      "product": "Roku developer samples",
+      "publisher": "Roku",
+      "howUsed": "Sample players for preview frames. The custom version shows a group of five posters spaced 5 seconds apart over a progress bar, and the ad-supported version keeps advert frames out of the strip.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Trick play thumbnail on seek",
+      "url": "https://vodlix.com/features/trick-play-thumbnail-on-seek",
+      "product": "Vodlix TV app",
+      "publisher": "Vodlix",
+      "howUsed": "Up, rewind or fast forward pauses the title and opens a filmstrip. Left and right move the highlight in two-second steps, the time next to the bar follows, and OK plays from the highlighted frame.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Combines behaviours from several players: Apple's cancel to origin, Roku's five-frame group and 10 second step, and the three scan speeds of Roku TVs. Ours: the strip re-spaces itself so that one step or scan beat is always one frame, holding to accelerate, chapter jumps, the marked origin with a signed difference, and Back undoing a landing for 8 seconds. OK at 3x lands about half a frame gap (30 seconds) early to make up for reaction time. The advert break is only a dotted gap in the timeline. The film is drawn in code instead of decoded from video, and there is no sound.",
+  "whenToUse": [
+    "Long video controlled by a remote",
+    "Finding a moment by what it looked like instead of by its time",
+    "When going back to the starting place must be safe"
+  ],
+  "whenNotToUse": [
+    "Clips shorter than a minute or two",
+    "Audio, where frames carry nothing",
+    "When previews would spoil a live result; hide frames beyond the live point",
+    "Pointer-first players, where direct dragging is quicker"
+  ],
+  "controls": [
+    {
+      "input": "Left / Right",
+      "does": "Open the strip and move 10 seconds. Hold: steps grow to 20, 30 and 60 seconds, and stop when you let go"
+    },
+    {
+      "input": "Q / E",
+      "does": "Rewind / fast forward. Press again for 2x, 3x and back to 1x. The other key starts at 1x the other way"
+    },
+    {
+      "input": "Enter or Space",
+      "does": "Strip open: play from the framed picture. Otherwise pause or play"
+    },
+    {
+      "input": "Escape",
+      "does": "Strip open: return to the starting place. Within 8 seconds of landing: go back there too. Otherwise hide the controls"
+    },
+    {
+      "input": "Up / Down with the strip open",
+      "does": "Previous / next chapter"
+    },
+    {
+      "input": "R",
+      "does": "Instant replay: back 10 seconds with captions for that stretch. With the strip open, one step back"
+    },
+    {
+      "input": "Drag or flick the picture or strip",
+      "does": "Slide the frames; they settle on the nearest one"
+    },
+    {
+      "input": "Drag or tap the timeline",
+      "does": "Jump in tens of seconds"
+    },
+    {
+      "input": "Tap a frame",
+      "does": "Side frame: bring it to the middle. Middle frame: play from it. The dimmed picture above: return"
+    }
+  ],
+  "simulates": "Remote D-pad = arrow keys, OK = Enter, Back = Escape, rewind and fast forward = q/e, instant replay = r. New frames appear blurred for about 0.1 second to imitate preview images loading.",
+  "portingNotes": "tvOS: AVPlayerViewController supplies this, with I-frame playlists or thumbnail tracks for previews. Roku: the Video node with HLS or DASH thumbnail tracks, or older BIF files. Android TV: Media3 with a custom time bar and image tracks. Web TV: sprite sheets plus a WebVTT thumbnail track. Load coarse frames first and fill in the detail.",
+  "tasks": [
+    "Find the scene where the lighthouse lamp comes on and play from there",
+    "Scan forward, then cancel and return to where you were",
+    "Go back 10 seconds to repeat a line",
+    "Reach 3x speed and stop close to a chosen scene"
+  ],
+  "related": [
+    "multiview-audio-focus-grid",
+    "immersive-focus-rail"
+  ],
+  "created": "2026-12-28",
+  "a11y": "The timeline is a focusable slider whose spoken value is a time, a chapter and the distance from the start, for example 27 minutes 50 seconds, The Climb, 6 minutes 10 seconds ahead. It is updated at most every 400 ms while moving, and when the slider is not focused the resting place is announced. Scan speed, landing, cancelling and replay are announced. The return control is a real button. With reduced motion frames change in place, without sliding or zooming. Known gaps: previews have no spoken description beyond the chapter name, focus is not needed for the arrow keys so they are taken from the whole page, captions exist only for the replayed 10 seconds, and the offer to return after landing ends after 8 seconds."
+}

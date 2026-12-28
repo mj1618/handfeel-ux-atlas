@@ -1,0 +1,71 @@
+{
+  "id": "next-match-multicursor",
+  "name": "Next-Match Multi-Cursor Editor",
+  "origin": "sourced",
+  "summary": "Select a word, press Cmd/Ctrl+D to add each next match, skip the ones you do not want, then type in all of them at once.",
+  "description": "A text editor where edits happen at many places together. Each press adds the next occurrence of the current word, so you see and approve every change before typing. A pick can be stepped back or skipped, and selected lines can be split into one cursor per line for column edits. Letters land at every cursor in the same frame, with a brief tint behind each, and a bar beside the newest pick offers the next step.",
+  "formFactors": ["desktop"],
+  "category": "creation-editing",
+  "domains": ["developer", "productivity"],
+  "styles": ["dense-pro", "minimal"],
+  "interactions": ["keyboard", "type", "drag", "tap"],
+  "aka": ["multiple cursors", "multi-cursor editing", "multiple selection", "quick add next", "add selection to next find match", "column editing", "simultaneous editing", "multi caret"],
+  "tags": ["text-editing", "batch-edit", "skip-match", "column-selection", "soft-undo", "keyboard-first"],
+  "viewport": { "w": 860, "h": 660 },
+  "sources": [
+    {
+      "title": "Multiple Selection with the Keyboard",
+      "url": "https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html",
+      "product": "Sublime Text",
+      "publisher": "Sublime HQ",
+      "howUsed": "Quick Add Next (Ctrl/Cmd+D) adds the next occurrence of the current word. Quick Skip Next (Ctrl/Cmd+K, then D) passes over one. Undo Selection (Ctrl/Cmd+U) steps back. A block can be split into one selection per line, cursors can be added above or below, and Escape returns to a single selection.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Basic editing",
+      "url": "https://code.visualstudio.com/docs/editing/codebasics",
+      "product": "Visual Studio Code",
+      "publisher": "Microsoft",
+      "howUsed": "The same key selects the word at the cursor or the next occurrence of the current selection, with a chord to skip a match so unwanted ones are left out. A separate shortcut adds a selection at every occurrence.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "A small purpose-built editor with one document and light colouring. Our additions: a bar beside the newest pick with Add, Skip, Back and All and a count, outlines on the matches still to come, marks for all of them at the right edge, a tint behind letters as they land, a switch between whole word and any text, and a note when cursors are out of sight. Skipping the last match simply drops it.",
+  "whenToUse": [
+    "Renaming or reformatting several similar lines when a blind replace-all is risky",
+    "Editors, query builders, tables and lists where people make the same small change many times",
+    "When seeing each target before the change matters"
+  ],
+  "whenNotToUse": [
+    "Renames across many files or by meaning: use a refactoring tool",
+    "Hundreds of matches: use find and replace",
+    "Audiences who write prose and never meet repeated structure"
+  ],
+  "a11y": "A labelled multi-line text field takes all typing. Each added, skipped or stepped-back match is announced with its count, line number and line text, as is the number of places changed. With one cursor, moving to another line reads that line. Buttons mirror add, skip, back, all, split, one cursor and undo, and never take focus from the text when clicked. Escape then Tab leaves the editor, and Shift+Tab always does. Skipped, chosen and remaining matches differ in shape as well as colour. Known gaps: screen readers have no native idea of several cursors and cannot browse the text letter by letter, because it is drawn outside the field. Built for a hardware keyboard: Backspace on some on-screen keyboards does nothing.",
+  "controls": [
+    { "input": "Cmd/Ctrl + D", "does": "Select the word, then add the next match" },
+    { "input": "Cmd/Ctrl + K, then D (Cmd/Ctrl held or not)", "does": "Skip this match and take the next. Waits 1.5 seconds for the D" },
+    { "input": "Cmd/Ctrl + U", "does": "Step back one pick without touching the text" },
+    { "input": "Cmd/Ctrl + Shift + L", "does": "Split selected lines into one cursor each. On a single word, add all matches" },
+    { "input": "Cmd/Ctrl + Alt + Up / Down", "does": "Add a cursor on the line above or below" },
+    { "input": "Alt + click, Alt + drag", "does": "Add or remove a cursor, or select a block" },
+    { "input": "Type, Backspace, arrows, Home / End, Shift + arrows", "does": "Act at every cursor. A quote or bracket typed over selections goes around each of them" },
+    { "input": "Copy and paste", "does": "Copies one line per selection. Pasting as many lines as there are cursors gives each its own" },
+    { "input": "Escape", "does": "Return to the first cursor. Pressed again, Tab leaves the editor" },
+    { "input": "Cmd/Ctrl + Z, add Shift to redo", "does": "Undo at all cursors together. Typing without a pause of 0.9 seconds is one step" },
+    { "input": "Double-click, or drag down the line numbers", "does": "Select a word, or whole lines" },
+    { "input": "Whole word / Any text, in the status bar", "does": "Choose whether matches inside longer words count" }
+  ],
+  "simulates": "",
+  "portingNotes": "Web: CodeMirror 6 with allowMultipleSelections, or Monaco. macOS: NSTextView supports several selected ranges but edits need care. Keep selections as a sorted list of non-overlapping {anchor, head} offsets, build the new text in one pass, then merge overlaps. Group one keystroke at all cursors as one undo step, and store the selections with it. Keep the history of picks apart from the history of edits.",
+  "tasks": [
+    "Rename every 'crate' to 'basket' except the one inside 'crate_deposit'",
+    "Add one match too many, step back, then carry on",
+    "Put quotation marks around six plain lines in as few keystrokes as you can",
+    "Return to a single cursor and undo the whole rename"
+  ],
+  "related": ["line-staging-diff", "action-panel-launcher", "scrolling-tile-strip"],
+  "created": "2026-12-28"
+}

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Attention Ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .atr { display: grid; grid-template-rows: 1fr 94px auto; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .atr button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .atr [hidden] { display: none !important; }
+
+  /* The room, from above. Lamps go out at "good night". */
+  .atr-room { --floor: var(--bg); --line: color-mix(in srgb, var(--text-muted) 42%, var(--bg)); --ink: var(--text-muted); position: relative; min-height: 0; background: var(--floor); transition: background 1.4s; }
+  .atr-room.is-dark { --floor: color-mix(in srgb, var(--bg) 14%, #0a0c11); --line: #4b5160; --ink: #c6ccd8; }
+  .atr-plan, .atr-light { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .atr-plan { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke 1.4s; }
+  .atr-plan text { fill: var(--ink); stroke: none; font: 500 14px var(--font-ui); transition: fill 1.4s; }
+  .atr-lamp { stroke: none; fill: url(#atr-glow); transition: opacity 1.4s; }
+  .is-dark .atr-lamp { opacity: 0; }
+
+  .atr-body { position: absolute; border-radius: 50%; }
+  .atr .atr-tap { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+  .atr-tap:focus-visible { outline-offset: 5px; }
+  .atr-tap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; border: 2px solid #aeb5c2; transition: transform var(--dur-1), background var(--dur-1); }
+  .atr-tap:hover::after { background: #aeb5c2; } .atr-tap:active::after { transform: scale(.7); background: #fff; }
+  .atr .atr-key { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 50px; height: 50px; margin: -25px; border-radius: 50%; color: #dfe3ea; transition: background var(--dur-1), transform var(--dur-1); }
+  .atr-key:hover { background: #ffffff14; } .atr-key:active { background: #ffffff26; }
+  .atr-key svg, .atr-sound svg, .atr-icon svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .atr .atr-mic[aria-pressed="true"] { background: #cf1f2e; color: #fff; }
+  .atr-mic span { position: absolute; top: 0; left: 50%; height: 50px; padding: 0 18px; border-radius: 25px; background: #cf1f2e; color: #fff; font-size: 14px; font-weight: 600; line-height: 50px; white-space: nowrap; transform: translateX(-50%) scale(.3, .8); opacity: 0; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-1); pointer-events: none; }
+  .atr-mic.is-told span { transform: translateX(-50%); opacity: 1; }
+
+  .atr-who { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-muted); font-size: 14px; font-weight: 600; cursor: grab; touch-action: none; box-shadow: var(--shadow); transition: background var(--dur-2), color var(--dur-2); }
+  .atr-who.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .atr-who.is-held { cursor: grabbing; }
+  .atr-who:focus-visible { outline-color: var(--text); }
+  .is-dark .atr-who:focus-visible, .is-dark :focus-visible { outline-color: #fff; }
+
+  .atr .atr-sound { position: absolute; left: 10px; top: 8px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--ink); }
+  .atr-timers { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; gap: 8px; }
+  .atr .atr-timers button { min-height: 48px; padding: 0 16px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .atr-timers small { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+
+  .atr-cap { display: grid; grid-template-columns: 172px 1fr; align-items: center; gap: 14px; margin: 10px 16px 0; padding: 0 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .atr-state { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 19px; font-weight: 600; }
+  .atr-icon { flex: none; color: var(--text-muted); }
+  .atr-words { min-width: 0; font-size: 16px; line-height: 21px; }
+  .atr-words p { margin: 0; }
+  .atr-words .atr-heard { font-size: 14px; line-height: 20px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .atr-say { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 12px 16px; }
+  .atr .atr-say button { min-height: 48px; padding: 0 15px; border-radius: 24px; background: var(--surface-2); font-size: 14px; font-weight: 500; transition: background var(--dur-1), color var(--dur-1); }
+  .atr-say button:hover { background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); }
+  .atr .atr-say button:active { background: var(--accent); color: var(--on-accent); }
+  @media (max-width: 560px) { .atr-cap { grid-template-columns: 1fr; gap: 0; align-content: center; } .atr-icon { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .atr *, .atr *::after { transition: none !important; } }
+</style>
+
+<main class="atr" id="atr">
+  <div class="atr-room" id="atr-room">
+    <svg class="atr-plan" viewBox="0 0 640 392" aria-hidden="true">
+      <defs><radialGradient id="atr-glow"><stop offset="0" stop-color="var(--warn)" stop-opacity=".3"/><stop offset="1" stop-color="var(--warn)" stop-opacity="0"/></radialGradient></defs>
+      <circle class="atr-lamp" cx="70" cy="170" r="120"/><circle class="atr-lamp" cx="560" cy="300" r="94"/>
+      <circle cx="320" cy="198" r="146" stroke-dasharray="2 7"/>
+      <path d="M36 196h42a10 10 0 0 1 10 10v128a10 10 0 0 1-10 10H36a16 16 0 0 1-16-16V212a16 16 0 0 1 16-16zM38 212v116M38 270h50"/><circle cx="60" cy="168" r="14"/><circle cx="60" cy="168" r="4"/>
+      <path d="M446 0v44h148v128h46M494 12h52v22h-52zM520 12v8"/><circle cx="617" cy="70" r="9"/><circle cx="617" cy="98" r="9"/><circle cx="617" cy="130" r="9"/>
+      <circle cx="560" cy="306" r="42"/><circle cx="560" cy="306" r="10"/><path d="M612 286a22 22 0 0 1 0 40M540 364a22 22 0 0 0 40 0"/>
+      <path d="M96 0v0a62 62 0 0 0 62 62V0"/>
+      <text x="20" y="366">Sofa</text><text x="538" y="62">Kitchen</text><text x="166" y="22">Back door</text><text x="486" y="378">Table</text>
+    </svg>
+    <canvas class="atr-light" id="atr-light" aria-hidden="true"></canvas>
+    <div class="atr-body" id="atr-body">
+      <button type="button" class="atr-tap" id="atr-tap" aria-label="Juniper speaker. Press to wake or interrupt"></button>
+      <button type="button" class="atr-key" id="atr-less" aria-label="Quieter"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 11h12"/></svg></button>
+      <button type="button" class="atr-key" id="atr-more" aria-label="Louder"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 11h12M11 5v12"/></svg></button>
+      <button type="button" class="atr-key atr-mic" id="atr-mic" aria-label="Microphone off" aria-pressed="false" aria-keyshortcuts="M"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21"/><path id="atr-slash" d="M4 4l16 16"/></svg><span aria-hidden="true">Microphone is off</span></button>
+    </div>
+    <div class="atr-who" id="atr-imani" role="slider" tabindex="0" aria-label="Imani, place in the room" aria-valuemin="0" aria-valuemax="359">Imani</div>
+    <div class="atr-who" id="atr-teo" role="slider" tabindex="0" aria-label="Teo, place in the room" aria-valuemin="0" aria-valuemax="359">Teo</div>
+    <button type="button" class="atr-sound" id="atr-sound" aria-label="Chimes" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5l-6 5z"/><path id="atr-waves" d="M18 9.500a5 5 0 0 1 0 7M20.500 6.500a9 9 0 0 1 0 13"/><path id="atr-nowaves" d="M18.500 10.500l5 5M23.500 10.500l-5 5"/></svg></button>
+    <div class="atr-timers" id="atr-timers"></div>
+  </div>
+
+  <section class="atr-cap" aria-label="Captions">
+    <div class="atr-state"><span class="atr-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path id="atr-glyph"/></svg></span><span id="atr-word"></span></div>
+    <div class="atr-words"><p class="atr-heard" id="atr-heard"></p><p id="atr-reply"></p></div>
+  </section>
+
+  <div class="atr-say" id="atr-say" role="group"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('atr-' + id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const TAU = Math.PI * 2, wrap = (a) => a - TAU * Math.round(a / TAU); // shortest way round
+  const near = (d, w) => Math.exp(-(d * d) / (2 * w * w));
+
+  /* Light colours carry meaning, so they are the same in every theme. */
+  const BLUE = [22, 74, 255], CYAN = [120, 236, 255], RED = [255, 30, 40], YELLOW = [255, 190, 20], PURPLE = [168, 60, 255], WHITE = [255, 250, 240];
+
+  /* ---- state ---- */
+  const people = { imani: { name: 'Imani', a: 4.25 }, teo: { name: 'Teo', a: 1.1 } }; // a: angle on the orbit, clockwise from the top
+  let active = 'imani';
+  let state = 'idle', t = 0;       // idle, waking, listening, silence, thinking, responding, follow, error, night, alarm
+  let req = null, res = null;      // what is being said to it, what it says back
+  let micOff = false, redFor = 0, told = 0;
+  let volume = 4, volFor = 0;
+  let waiting = true, dark = false, sound = false, asked = '';
+  let timers = [], clock = 0, level = 0, goal = 0, heard = '', reply = '', stateKey = '';
+  let dir = Math.PI, vdir = 0, looking = 0;   // where the bright segment points, and how strongly
+
+  /* ---- what it can do ---- */
+  const PHRASES = ['Set a timer for ten minutes', 'What did I miss?', 'Is the back door locked?', 'Tell me about the northern lights', 'Good night', 'Sing like a whale'];
+  const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+  const TENS = { thirty: 30, forty: 40, 'forty-five': 45, fifty: 50, sixty: 60, ninety: 90 };
+  function number(s) {
+    const m = s.toLowerCase().match(/\d+|forty[- ]five|[a-z]+/g) || [];
+    for (const w of m) { if (/^\d/.test(w)) return +w; const k = w.replace(' ', '-'); if (TENS[k]) return TENS[k]; const i = ONES.indexOf(w); if (i > 0) return i; }
+    return /half an hour/i.test(s) ? 30 : /\ban? (minute|hour)/i.test(s) ? 1 : 0;
+  }
+  function answer(q) {
+    const n = number(q), was = asked; asked = '';
+    if (/(cancel|stop|clear).*timer/i.test(q)) { const had = timers.length; timers = []; return { say: had ? 'Timer cancelled.' : 'There is no timer running.' }; }
+    if (/timer|remind/i.test(q) || (was === 'timer' && n)) {
+      if (!n) { asked = 'timer'; return { say: 'For how long?' }; }
+      const unit = /sec/i.test(q) ? 1 : /hour/i.test(q) && !/half/i.test(q) ? 3600 : 60;
+      const word = `${n} ${{ 1: 'second', 60: 'minute', 3600: 'hour' }[unit]}${n > 1 ? 's' : ''}`;
+      return { say: `${word}, starting now.`, begin: () => { timers = [...timers, { left: Math.min(n * unit, 86400), name: word }].slice(-2); } };
+    }
+    if (/miss|notification|message|anything new|yellow/i.test(q)) {
+      const had = waiting; waiting = false;
+      return { say: had ? 'One thing. A parcel was left behind the blue gate at ten past two.' : 'Nothing new since you last asked.' };
+    }
+    if (/door|lock/i.test(q)) return { say: 'Yes. The back door locked itself at six this evening.', think: 5.6 };
+    if (/northern|aurora/i.test(q)) return { say: 'They start on the sun. It throws off a stream of charged particles, and about two days later some of them reach us. The planet\'s magnetic field steers them toward the poles, where they run into oxygen and nitrogen high above the clouds. Oxygen glows green, or deep red if it is higher up. Nitrogen gives the blue and purple edges. The best nights are clear, moonless and very cold.' };
+    if (/good ?night|do not disturb/i.test(q)) return { say: 'Good night. Lamps off, and I will keep quiet until morning.', begin: () => { dark = true; }, after: 'night' };
+    if (/good ?morning|lights? on|wake up/i.test(q)) return { say: 'Good morning. Lamps on.', begin: () => { dark = false; } };
+    if (/lights? off/i.test(q)) return { say: 'Lamps off.', begin: () => { dark = true; } };
+    if (/volume|louder|quieter|turn (it )?(up|down)/i.test(q)) { setVolume(n || (/loud|up/i.test(q) ? volume + 2 : volume - 2)); return { say: `Volume ${volume}.` }; }
+    if (/time is it|what time/i.test(q)) return { say: `It is ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.` };
+    return { say: 'I can\'t do that one. You could try \u201cWhat did I miss?\u201d', error: true };
+  }
+
+  /* ---- transitions ---- */
+  const at = (key) => { const p = people[key]; return Math.atan2(RX * Math.sin(p.a), RY * Math.cos(p.a)); }; // true bearing from the speaker
+  function go(next) {
+    state = next; t = 0;
+    if (next === 'waking') { looking = 0; chime(520, 780); }
+    if (next === 'thinking') chime(660, 440);
+    if (next === 'idle' || next === 'night') { req = res = null; }
+    paint();
+  }
+  /* Somebody in the room says something. */
+  function speak(text, who = active) {
+    text = text.trim().replace(/^(hey |ok(ay)? )?juniper[,.!]?\s*/i, '').slice(0, 160);
+    choose(who);
+    if (state === 'alarm') { timers = timers.filter((x) => x.left > 0); if (/^(stop|okay|ok|thanks|thank you|quiet)/i.test(text) || !text) return go('idle'); }
+    const awake = !['idle', 'night', 'alarm', 'waking'].includes(state);
+    const words = ((awake ? '' : 'Juniper, ') + (awake || !text ? text : text[0].toLowerCase() + text.slice(1))).split(' ').filter(Boolean);
+    waves.push({ who, r: 34, a: 1 });
+    if (micOff) { req = { words, said: 0, who, lost: true, next: 0 }; return tell(); }
+    res = null; reply = ''; heard = '';                 // barge-in: the reply is gone in the same frame
+    req = { words, said: 0, who, text, next: awake ? 0 : 0.3 };
+    if (awake) { vdir = 0; go('listening'); } else go('waking');
+  }
+  function press() { // the top of the speaker
+    if (micOff) return tell();
+    if (state === 'alarm') { timers = timers.filter((x) => x.left > 0); return go('idle'); }
+    if (state === 'listening' || state === 'waking' || state === 'thinking' || state === 'silence') return cancel();
+    const talking = state === 'responding';
+    req = res = null; heard = reply = '';
+    go(talking ? 'listening' : 'waking');
+    say(talking ? 'Stopped. Listening' : 'Listening');
+  }
+  function cancel() { if (state !== 'idle') { heard = reply = asked = ''; go('idle'); } }
+  function tell() { told = 1.9; $('mic').classList.add('is-told'); say('Microphone is off'); }
+  function mic() {
+    micOff = !micOff; redFor = micOff ? 1.6 : 0; told = 0; $('mic').classList.remove('is-told');
+    heard = reply = ''; go('idle');
+    say(micOff ? 'Microphone off' : 'Microphone on');
+  }
+  function setVolume(v) {
+    volume = clamp(Math.round(v), 0, 10); volFor = 1.5; paint();
+    $('less').setAttribute('aria-disabled', volume === 0); $('more').setAttribute('aria-disabled', volume === 10);
+    clearTimeout(volTalk); volTalk = setTimeout(() => say(`Volume ${volume}`), 350);
+  }
+  let volTalk;
+  const say = (s) => { if (!hf.preview) hf.announce(s); };
+
+  /* ---- one step of time ---- */
+  function step(dt) {
+    t += dt; clock += dt; goal = 0;
+    if (volFor > 0 && (volFor -= dt) <= 0) paint();
+    if (redFor > 0) redFor -= dt;
+    if (told > 0 && (told -= dt) <= 0) $('mic').classList.remove('is-told');
+
+    for (const x of timers) { const b = x.left; x.left -= dt; if (b > 0 && x.left <= 0) { heard = ''; reply = `Your timer for ${x.name} is done.`; req = res = null; go('alarm'); say(reply); } }
+    paintTimers();
+
+    if (req && (state === 'listening' || state === 'waking' || req.lost)) {
+      req.next -= dt;
+      if (req.next <= 0 && req.said < req.words.length) {
+        const w = req.words[req.said++];
+        req.next = req.len = 0.13 + w.length * 0.035; req.loud = 0.5 + ((w.length * 7 + req.said * 3) % 10) / 18;
+        if (!req.lost) { heard = req.words.slice(0, req.said).join(' '); paint(); }
+        if (req.said % 2) waves.push({ who: req.who, r: 34, a: 0.6 + req.loud * 0.4 });
+      }
+      if (req.next > 0) goal = (req.loud || 0) * Math.sin(Math.PI * clamp(1 - req.next / (req.len || 1), 0.1, 1));
+    }
+
+    if (state === 'waking' && t > 0.42) go('listening');
+    else if (state === 'listening') {
+      if (req && req.said >= req.words.length && req.next <= 0.05 && t > 0.3) { if (!req.text) { req = null; heard = ''; t = 0; } else go('silence'); }
+      else if (!req && t > 7) { say('Stopped listening'); cancel(); }
+    } else if (state === 'silence' && t > 0.4) { res = answer(req.text); go('thinking'); }
+    else if (state === 'thinking') {
+      if (t > (res.think || 0.95)) {
+        res.words = res.say.split(' '); res.said = 0; res.next = 0; res.begin?.(); req = null;
+        go('responding'); say(res.say);
+      } else if (t > 4 && !res.slow) { res.slow = true; paint(); say('Still looking'); }
+    } else if (state === 'responding') {
+      res.next -= dt;
+      if (res.next <= 0) {
+        if (res.said < res.words.length) {
+          const w = res.words[res.said++], stop = /[.?]$/.test(w) ? 0.34 : /,$/.test(w) ? 0.16 : 0;
+          res.len = 0.14 + w.length * 0.034; res.gap = stop; res.next = res.len + stop; res.loud = 0.45 + ((w.length * 5 + res.said * 7) % 11) / 20;
+          // Long answers show the last two lines' worth, cut at a sentence.
+          let from = 0; for (let i = 0; i < res.said - 1; i++) if (/[.?]$/.test(res.words[i]) && res.said > 16) from = i + 1;
+          reply = res.words.slice(from, res.said).join(' '); paint();
+        } else go(res.error ? 'error' : res.after || 'follow');
+      }
+      if (state === 'responding') { const p = (res.len + res.gap - res.next) / res.len; goal = p < 1 ? res.loud * Math.sin(Math.PI * clamp(p, 0.08, 1)) ** 0.6 : 0.04; }
+    } else if (state === 'error' && t > 0.9) go('follow');
+    else if (state === 'night' && t > 2.2) { heard = reply = ''; go('idle'); }
+    else if (state === 'follow' && t > (asked ? 8 : 5)) { heard = reply = asked = ''; go('idle'); }
+
+    level += (goal - level) * (1 - Math.exp(-dt / (goal > level ? 0.03 : 0.08)));
+
+    // The head turn: a light spring along the shortest arc, a touch past the talker and back.
+    const want = at(req ? req.who : active), on = (state === 'waking' && t > 0.1) || state === 'listening' || state === 'silence';
+    looking += ((on ? 1 : 0) - looking) * (1 - Math.exp(-dt / 0.07));
+    if (hf.reducedMotion) { dir = want; vdir = 0; } else if (on) for (let i = 0; i < 3; i++) { vdir += (210 * wrap(want - dir) - 21 * vdir) * dt / 3; dir += vdir * dt / 3; }
+  }
+
+  /* ---- 24 lights, each with its own inertia ---- */
+  const N = 24, cells = Array.from({ length: N }, () => ({ c: [0, 0, 0], v: 0 }));
+  const mix = (a, b, p) => a.map((x, i) => x + (b[i] - x) * p);
+  function target(i) {
+    const a = i / N * TAU, low = Math.abs(wrap(a - Math.PI)) / Math.PI; // 0 at the base of the ring, 1 at the top
+    const still = hf.reducedMotion;
+    if (volFor > 0) { const from = (a - Math.PI + TAU) % TAU / TAU * N; return [WHITE, clamp(volume / 10 * N - from, 0, 1) * 0.9]; }
+    if (micOff) return [RED, redFor > 0 ? 1 : 0.34];
+    switch (state) {
+      case 'waking': case 'listening': case 'silence': {
+        const w = (1.25 + level * 2.6) / N * TAU, p = near(wrap(a - dir), w) * looking;
+        return [mix(BLUE, CYAN, p), 0.42 + 0.58 * p * (state === 'silence' ? 0.75 : 1)];
+      }
+      case 'thinking': {
+        if (still) return [mix(BLUE, CYAN, 0.4), low < 0.5 ? 0.5 + 0.3 * Math.sin(clock * 3) : 0.12];
+        const lap = res.slow ? 1.9 : 0.85, head = (t % lap) / lap * 1.45, d = head - low; // runs up both sides and meets at the top
+        const p = d < 0 ? near(d, 0.05) : Math.exp(-d / 0.24);
+        return [mix(BLUE, CYAN, p * 0.95), 0.1 + 0.9 * p];
+      }
+      case 'responding': { const l = still ? 0.45 + 0.15 * Math.sin(clock * 3) : level, p = near(low, 0.1 + l * 0.5); return [mix(BLUE, CYAN, p * 0.85), 0.1 + p * (0.3 + l * 0.8)]; }
+      case 'follow': return [BLUE, (0.26 + 0.05 * Math.sin(clock * 2.4)) * clamp(((asked ? 8 : 5) - t) / 0.6, 0, 1)];
+      case 'error': return [PURPLE, still ? 0.7 : Math.sin(Math.PI * clamp((t % 0.42) / 0.34, 0, 1)) * (t < 0.84 ? 1 : 0)];
+      case 'night': return [PURPLE, 0.7 * Math.sin(Math.PI * clamp(t / 2.1, 0, 1))];
+      case 'alarm': return [mix(BLUE, WHITE, 0.55), still ? 0.7 : 0.25 + 0.75 * Math.max(0, Math.sin(clock * 6 + (i % 2) * Math.PI))];
+    }
+    if (waiting && !dark) { const p = (clock % 4.2) / 2.3; return [YELLOW, p < 1 ? 0.78 * Math.sin(Math.PI * p) ** 2 : 0.05]; }
+    return [null, 0];
+  }
+
+  const canvas = $('light'), g = canvas.getContext('2d');
+  let W = 0, H = 0, k = 1, CX = 0, CY = 0, R = 0, RX = 240, RY = 152, waveColour = '#888';
+  const waves = [];
+  const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`;
+  function draw(dt) {
+    if (!W) return;
+    g.clearRect(0, 0, W, H);
+    // Voices cross the room to the speaker.
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i], [x, y] = spot(w.who), gap = Math.hypot(x - CX, y - CY) - R;
+      w.r += dt * 260;
+      const fade = w.a * clamp(1 - (w.r - 34) / Math.max(20, gap - 28), 0, 1);
+      if (fade <= 0 || hf.reducedMotion) { waves.splice(i, 1); continue; }
+      const a = Math.atan2(CY - y, CX - x);
+      g.beginPath(); g.arc(x, y, w.r, a - 0.5, a + 0.5); g.strokeStyle = waveColour; g.globalAlpha = fade; g.lineWidth = 3; g.lineCap = 'round'; g.stroke(); g.globalAlpha = 1;
+    }
+    // Ease every light on its own: quick to light, slower to die, like LEDs behind milky plastic.
+    for (let i = 0; i < N; i++) {
+      const [c, v] = target(i), o = cells[i], fast = volFor > 0 || state === 'responding' || redFor > 1.4;
+      if (c) o.c = o.v < 0.03 ? [...c] : mix(o.c, c, 1 - Math.exp(-dt / 0.05));
+      o.v += (v - o.v) * (1 - Math.exp(-dt / (v > o.v ? (fast ? 0.025 : 0.045) : 0.11)));
+    }
+    const ring = R * 0.885, pos = (i) => [CX + Math.sin(i / N * TAU) * ring, CY - Math.cos(i / N * TAU) * ring];
+    const blobs = (rad, alpha) => cells.forEach((o, i) => {
+      if (o.v < 0.02) return;
+      const [x, y] = pos(i), f = g.createRadialGradient(x, y, 0, x, y, rad);
+      f.addColorStop(0, rgba(o.c, o.v * alpha)); f.addColorStop(0.45, rgba(o.c, o.v * alpha * 0.32)); f.addColorStop(1, rgba(o.c, 0));
+      g.fillStyle = f; g.beginPath(); g.arc(x, y, rad, 0, TAU); g.fill();
+    });
+    blobs(R * 0.72, 0.17);                                    // light on the floor
+    const b = g.createRadialGradient(CX - R * 0.3, CY - R * 0.5, R * 0.1, CX, CY, R);
+    b.addColorStop(0, '#2b2f38'); b.addColorStop(1, '#14161b');
+    g.fillStyle = b; g.beginPath(); g.arc(CX, CY, R, 0, TAU); g.fill();
+    g.lineWidth = 1; g.strokeStyle = '#ffffff24'; g.beginPath(); g.arc(CX, CY, R - 0.5, 0, TAU); g.stroke();
+    g.save(); g.beginPath(); g.arc(CX, CY, R - 1, 0, TAU); g.clip(); g.globalCompositeOperation = 'lighter';
+    g.lineWidth = R * 0.1; g.strokeStyle = '#ffffff0d'; g.beginPath(); g.arc(CX, CY, ring, 0, TAU); g.stroke();
+    blobs(R * 0.42, 0.24);
+    const band = (width, colour, alpha) => {                  // the diffuser itself, smooth between lights
+      const f = g.createConicGradient(-Math.PI / 2, CX, CY);
+      for (let i = 0; i <= N; i++) { const o = cells[i % N]; f.addColorStop(i / N, rgba(colour(o.c), alpha(o.v))); }
+      g.lineWidth = width; g.strokeStyle = f; g.beginPath(); g.arc(CX, CY, ring, 0, TAU); g.stroke();
+    };
+    band(R * 0.1, (c) => c, (v) => v * 0.92);
+    band(R * 0.034, (c) => mix(c, WHITE, 0.5), (v) => v * v * 0.6);
+    g.restore();
+  }
+
+  /* ---- words ---- */
+  const GLYPH = {
+    idle: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', hear: 'M8 9a4.500 4.500 0 1 1 7 4c-2 1.500-1.500 4-3.500 5a2.500 2.500 0 0 1-3.500-2M4 6a10 10 0 0 0 0 8', think: 'M5 12h.01M12 12h.01M19 12h.01',
+    talk: 'M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4', off: 'M9 9V6a3 3 0 0 1 6 0v5M5 11.500a7 7 0 0 0 11 5M12 18.500V21M4 4l16 16', bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10.500 21h3',
+    moon: 'M19 14A8 8 0 1 1 10 5a6.500 6.500 0 0 0 9 9z', vol: 'M4 9.500v5h3.500L13 19V5L7.500 9.500zM17 9a4 4 0 0 1 0 6', what: 'M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18h.01', clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2',
+  };
+  const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  function paint() {
+    const who = people[req ? req.who : active].name;
+    let [glyph, word] = {
+      waking: ['hear', `Turning to ${who}`], listening: ['hear', `Listening to ${who}`], silence: ['hear', `Listening to ${who}`],
+      thinking: ['think', res?.slow ? 'Still looking' : 'Thinking'], responding: ['talk', 'Answering'], follow: ['hear', 'Still listening'],
+      error: ['what', 'Did not get that'], night: ['moon', 'Do not disturb'], alarm: ['clock', 'Timer done'],
+    }[state] || (waiting && !dark ? ['bell', 'Something waiting'] : dark ? ['moon', 'Do not disturb'] : ['idle', 'Resting']);
+    if (micOff) [glyph, word] = ['off', 'Microphone off'];
+    if (volFor > 0) [glyph, word] = ['vol', `Volume ${volume}`];
+    $('glyph').setAttribute('d', GLYPH[glyph]);
+    put($('word'), word);
+    put($('heard'), heard ? `${people[lastWho].name}: ${heard}` : '');
+    put($('reply'), reply);
+    $('room').classList.toggle('is-dark', dark);
+    $('mic').setAttribute('aria-pressed', micOff);
+    $('slash').style.display = micOff ? '' : 'none';
+    if (req) lastWho = req.who;
+    const list = PHRASES.map((p) => p === 'Good night' && dark ? 'Good morning' : p), key = list.join();
+    if (key !== stateKey) { stateKey = key; const f = [...$('say').children].indexOf(document.activeElement); $('say').innerHTML = list.map((p) => `<button type="button">${p}</button>`).join(''); if (f >= 0) $('say').children[f].focus(); }
+  }
+  let lastWho = 'imani', timerKey = '';
+  function paintTimers() {
+    const live = timers.filter((x) => x.left > 0), key = live.map((x) => x.name).join();
+    if (key !== timerKey) { timerKey = key; $('timers').innerHTML = live.map((x) => `<button type="button" aria-label="Cancel timer, ${x.name}"><span></span> <small>cancel</small></button>`).join(''); }
+    live.forEach((x, i) => { const s = Math.ceil(x.left); put($('timers').children[i].firstChild, `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`); });
+  }
+
+  /* ---- people ---- */
+  const spot = (key) => { const p = people[key]; return [CX + RX * Math.sin(p.a), CY - RY * Math.cos(p.a)]; };
+  const PLACES = [[0.35, 'between the back door and the kitchen'], [1.75, 'in the kitchen'], [2.7, 'at the table'], [3.6, 'near the door to the hall'], [5.1, 'on the sofa'], [6.1, 'by the back door'], [7, 'between the back door and the kitchen']];
+  function place(key) {
+    const el = $(key), p = people[key], [x, y] = spot(key), a = (p.a % TAU + TAU) % TAU;
+    el.style.transform = `translate(${x}px, ${y}px)`;
+    el.setAttribute('aria-valuenow', Math.round(a / TAU * 360) % 360);
+    el.setAttribute('aria-valuetext', PLACES.find((q) => a < q[0])[1]);
+    el.classList.toggle('is-active', key === active);
+  }
+  function choose(key) { active = key; place('imani'); place('teo'); $('say').setAttribute('aria-label', `${people[key].name} says`); }
+  function moveTo(key, a) {
+    const p = people[key], o = people[key === 'teo' ? 'imani' : 'teo'], room = 0.42;
+    p.a = a;
+    const d = wrap(o.a - p.a); // nobody stands inside anybody: the other one shuffles along
+    if (Math.abs(d) < room) o.a = p.a + (d < 0 ? -room : room);
+    choose(key);
+  }
+  for (const key of ['imani', 'teo']) {
+    const el = $(key); let grab = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      const box = canvas.getBoundingClientRect(), [x, y] = spot(key);
+      grab = { id: e.pointerId, dx: x - (e.clientX - box.left), dy: y - (e.clientY - box.top), box };
+      el.setPointerCapture(e.pointerId); el.classList.add('is-held'); choose(key);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== grab?.id) return;
+      const x = e.clientX - grab.box.left + grab.dx - CX, y = e.clientY - grab.box.top + grab.dy - CY;
+      if (Math.hypot(x, y) > 20) moveTo(key, Math.atan2(x / RX, -y / RY));
+    });
+    for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { grab = null; el.classList.remove('is-held'); });
+    el.addEventListener('focus', () => choose(key));
+  }
+
+  /* ---- controls ---- */
+  $('say').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) speak(b.textContent); });
+  $('timers').addEventListener('click', (e) => { const i = [...$('timers').children].indexOf(e.target.closest('button')); if (i >= 0) { timers.splice(timers.indexOf(timers.filter((x) => x.left > 0)[i]), 1); say('Timer cancelled'); paintTimers(); } });
+  $('tap').addEventListener('pointerdown', (e) => { if (!e.button) press(); }); // on touch, not on release: stopping must feel instant
+  $('tap').addEventListener('click', (e) => { if (!e.detail) press(); }); // keyboard and assistive technology
+  $('mic').addEventListener('click', mic);
+  $('less').addEventListener('click', () => setVolume(volume - 1));
+  $('more').addEventListener('click', () => setVolume(volume + 1));
+  $('sound').addEventListener('click', () => { sound = !sound; $('sound').setAttribute('aria-pressed', sound); $('waves').style.display = sound ? '' : 'none'; $('nowaves').style.display = sound ? 'none' : ''; chime(520, 780); });
+  $('nowaves').style.display = ''; $('waves').style.display = 'none';
+  hf.on('voice', (x) => speak(x));
+
+  let turn = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (Math.sign(e.deltaY) !== Math.sign(turn)) turn = 0;
+    turn += e.deltaY;
+    if (Math.abs(turn) >= 40) { setVolume(volume - Math.sign(turn)); turn = 0; }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], v = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (d) { e.preventDefault(); moveTo(active, people[active].a + d * 0.13); }
+    else if (v) { e.preventDefault(); setVolume(volume + v); }
+    else if (e.repeat) return;
+    else if (e.key === 'Escape') { e.preventDefault(); cancel(); }
+    else if (e.key.toLowerCase() === 'm') mic();
+    else if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); press(); }
+  });
+
+  let ac;
+  function chime(a, b) {
+    if (!sound || hf.preview) return;
+    ac ||= new AudioContext();
+    [a, b].forEach((f, i) => {
+      const o = ac.createOscillator(), v = ac.createGain(), s = ac.currentTime + i * 0.09;
+      o.frequency.value = f; v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(0.018 * volume, s + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, s + 0.24);
+      o.connect(v).connect(ac.destination); o.start(s); o.stop(s + 0.26);
+    });
+  }
+
+  /* ---- layout and loop ---- */
+  function size() {
+    const d = Math.min(2, devicePixelRatio || 1);
+    W = canvas.clientWidth; H = canvas.clientHeight; if (!W) return;
+    canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    k = Math.min(W / 640, H / 392); CX = W / 2; CY = H / 2 + 2 * k; R = 112 * k; RX = 240 * k; RY = Math.min(152 * k, H / 2 - 34);
+    Object.assign($('body').style, { left: CX - R + 'px', top: CY - R + 'px', width: R * 2 + 'px', height: R * 2 + 'px' });
+    const o = R * 0.52;
+    $('less').style.transform = `translateX(${-o}px)`; $('more').style.transform = `translateX(${o}px)`; $('mic').style.transform = `translateY(${o}px)`;
+    place('imani'); place('teo'); draw(0);
+  }
+  const colours = () => { waveColour = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); };
+  let raf = 0, before = 0;
+  function frame(now) { const dt = Math.min(0.1, (now - before) / 1000 || 0); before = now; step(dt); draw(dt); raf = requestAnimationFrame(frame); }
+  const run = () => { if (!raf && !hf.paused) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', run);
+  hf.on('theme', colours); 
+  colours(); paint(); size(); choose('imani'); new ResizeObserver(size).observe(canvas);
+
+  /* Gallery card: one question from the sofa, one from the kitchen. */
+  if (hf.preview) {
+    waiting = false;
+    const live = step; let c = 0, i = 0;
+    const cues = [[0.05, () => speak('Set a timer for ten minutes', 'imani')], [8.4, () => { cancel(); timers = []; }], [9.4, () => speak('Is the back door locked?', 'teo')], [21, () => { cancel(); c = 0; i = -1; }]];
+    step = (dt) => { live(dt); c += dt; if (cues[i] && c > cues[i][0]) { cues[i][1](); i++; } }; // eslint-disable-line no-func-assign
+  }
+  run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

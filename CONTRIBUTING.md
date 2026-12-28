@@ -6,6 +6,7 @@ People and agents follow the same rules. The contract is [docs/component-spec.md
 
 1. Search for it first: `node scripts/find.mjs your words here`. If something close exists, improve that.
 2. Create `components/<form>/<id>/` with `component.json` and `index.html`. `components/watch/crown-value-scrubber/` is a good model.
+   For everyday pieces, such as layouts, menus and forms, read [docs/PRINCIPLES.md](docs/PRINCIPLES.md) first. We need these most.
 3. Check it and render the preview:
    ```
    npm install
@@ -13,7 +14,7 @@ People and agents follow the same rules. The contract is [docs/component-spec.md
    node scripts/check.mjs <id>
    node scripts/shots.mjs <id>
    ```
-4. Have it tested. `review.json` must be written by someone other than the builder. If you work with an agent, give a fresh one [prompts/test-and-fix.md](prompts/test-and-fix.md) and then another [prompts/final-test.md](prompts/final-test.md). You can also open the pull request without a review and say so: it is listed as untested until somebody does it.
+4. Have it tested. `review.json` must be written by someone other than the builder. If you work with an agent, give a fresh one [prompts/test-and-fix.md](prompts/test-and-fix.md) and then another [prompts/final-test.md](prompts/final-test.md). Everyday pieces get [prompts/blind-test.md](prompts/blind-test.md) in between. You can also open the pull request without a review and say so: it is listed as untested until somebody does it.
 5. Regenerate the index and run everything:
    ```
    npm run index

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dive Safety Stop Gate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dsg {
+    position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none; font-variant-numeric: tabular-nums;
+  }
+  .dsg [hidden] { display: none !important; }
+  .dsg-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .dsg-svg text { font-size: 11px; fill: var(--text-muted); font-weight: 600; }
+  .dsg-gate rect { fill: var(--text); transition: transform var(--dur-3) var(--ease-spring); }
+  .is-clear .dsg-gate rect:first-child { transform: rotate(-90deg); transform-origin: 13px 50px; }
+  .is-clear .dsg-gate rect:last-child { transform: rotate(90deg); transform-origin: 49px 50px; }
+  @media (prefers-reduced-motion: reduce) { .dsg-gate rect, .dsg-block, .dsg-level { transition: none; } }
+  .dsg-block { transition: fill var(--dur-1); }
+
+  .dsg-half { position: absolute; left: 0; width: 56px; height: 124px; padding: 0; border: 0; background: none; touch-action: none; outline-offset: -4px; cursor: pointer; border-radius: 10px; }
+  .dsg-half:first-of-type { top: 0; border-top-left-radius: 34px; }
+  .dsg-half + .dsg-half { top: 124px; border-bottom-left-radius: 34px; }
+  .dsg-half:active { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+
+  .dsg-speed { position: absolute; right: 0; top: 24px; width: 38px; height: 172px; border-radius: 10px; outline-offset: -3px; cursor: ns-resize; }
+
+  .dsg-mid { position: absolute; left: 60px; width: 110px; top: 0; bottom: 0; pointer-events: none; }
+  .dsg-mid > * { position: absolute; left: 0; right: 0; margin: 0; }
+  .dsg-info { top: 11px; display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--text-muted); font-weight: 600; }
+  .dsg-depth { top: 27px; display: flex; align-items: baseline; font-weight: 650; letter-spacing: -2px; line-height: 62px; font-size: 58px; }
+  .dsg-depth small { font-size: 31px; letter-spacing: -1px; }
+  .dsg-depth i { font: 600 13px/1 var(--font-ui); letter-spacing: 0; color: var(--text-muted); margin-left: 3px; }
+  .dsg-rate { top: 88px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+  .dsg-rate svg { width: 11px; height: 11px; fill: currentColor; }
+  .dsg-level {
+    top: 111px; height: 38px; padding: 0; pointer-events: auto; border: 1.5px solid var(--text); border-radius: 9px; background: none; color: var(--text);
+    font-size: 15px; font-weight: 650; cursor: pointer; touch-action: none; transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1);
+  }
+  .dsg-level:active { background: var(--surface-2); }
+  .dsg-level.is-level { border-color: transparent; background: var(--surface-2); color: var(--text-muted); }
+
+  .dsg-box { top: 156px; height: 82px; }
+  .dsg-box > * { margin: 0; }
+  .dsg-say { display: flex; align-items: center; gap: 7px; height: 18px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+  .dsg-say svg { display: none; flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .dsg-say b { display: none; }
+  .dsg-clock { display: flex; align-items: center; gap: 6px; font-size: 38px; line-height: 40px; font-weight: 650; letter-spacing: -1px; white-space: nowrap; }
+  .dsg-clock small { font-size: 18px; letter-spacing: 0; margin-left: 4px; }
+  .dsg-clock svg { display: none; width: 15px; height: 18px; fill: currentColor; }
+  .dsg-hint { font-size: 13px; line-height: 17px; color: var(--text-muted); white-space: nowrap; }
+  /* An instruction takes over the block, solid, with the verb first. The time left stays put underneath. */
+  .dsg-box.is-order .dsg-say { gap: 5px; height: 42px; margin: 0 0 0 -4px; padding: 0 4px 0 6px; border-radius: 9px; background: var(--tone); color: var(--bg); font-size: 12px; line-height: 14px; }
+  .dsg-box.is-order .dsg-say svg { display: block; }
+  .dsg-box.is-order .dsg-say b { display: block; font-size: 17px; line-height: 19px; font-weight: 700; }
+  .dsg-box.is-order .dsg-clock { font-size: 32px; line-height: 38px; }
+  .dsg-box.is-order .dsg-hint { display: none; }
+  .is-paused .dsg-clock svg { display: block; }
+  .is-paused .dsg-clock { color: var(--text-muted); }
+
+  .dsg-tap { position: absolute; inset: 0; border: 5px solid var(--tone, var(--accent)); border-radius: 35px; opacity: 0; pointer-events: none; }
+
+  .dsg-up { position: absolute; inset: 0; padding: 15px 16px 10px; display: flex; flex-direction: column; background: var(--bg); }
+  .dsg-up h1 { display: flex; align-items: center; gap: 7px; margin: 0 0 0 6px; font-size: 17px; line-height: 22px; font-weight: 650; }
+  .dsg-up h1 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .dsg-up p { margin: 0; }
+  .dsg-why { margin-left: 6px !important; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .dsg-trace { flex: 1; min-height: 0; width: 100%; margin: 5px 0 4px; }
+  .dsg-nums { display: flex; justify-content: space-between; padding: 0 6px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .dsg-nums b { color: var(--text); font-weight: 650; }
+  .dsg-again { flex: none; height: 42px; margin: 6px 0 5px; border: 0; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 650; cursor: pointer; }
+  .dsg-fine { font-size: 11px; line-height: 14px; text-align: center; color: var(--text-muted); }
+</style>
+
+<main class="dsg" id="dsg">
+  <div id="dsg-dive">
+    <button type="button" class="dsg-half" id="dsg-rise" aria-label="Rise a little faster"></button>
+    <button type="button" class="dsg-half" id="dsg-sink" aria-label="Rise slower, or sink"></button>
+    <svg class="dsg-svg" viewBox="0 0 208 248" preserveAspectRatio="none" aria-hidden="true">
+      <defs><clipPath id="dsg-zoneclip"><rect x="30" y="50" width="18" height="48" rx="2"/></clipPath></defs>
+      <rect x="30" y="50" width="18" height="48" rx="2" fill="var(--good)" opacity=".24"/>
+      <rect id="dsg-fill" x="30" width="18" fill="var(--good)" clip-path="url(#dsg-zoneclip)"/>
+      <path d="M25 13l5-5 5 5M25 235l5 5 5-5" fill="none" stroke="var(--text-muted)" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="dsg-ticks"></g>
+      <g class="dsg-gate"><rect x="12" y="48" width="19" height="4" rx="1.5"/><rect x="31" y="48" width="19" height="4" rx="1.5"/></g>
+      <g id="dsg-bubbles" fill="none" stroke="var(--text)" stroke-width="1.3"></g>
+      <g id="dsg-diver"><path id="dsg-trend" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M29 0l12-7.500h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9z" fill="var(--text)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"/></g>
+      <g id="dsg-ladder"></g>
+      <path id="dsg-ask" d="M0 0l-9-6v12z" fill="var(--text)" stroke="var(--bg)" stroke-width="2" paint-order="stroke"/>
+    </svg>
+    <div class="dsg-speed" id="dsg-speed" role="slider" tabindex="0" aria-label="Ascent speed" aria-orientation="vertical" aria-valuemin="-18" aria-valuemax="18"></div>
+    <div class="dsg-mid">
+      <p class="dsg-info"><span id="dsg-time" aria-label="Dive time"></span><span>14 °C</span></p>
+      <div class="dsg-depth" id="dsg-depth" role="meter" aria-label="Depth" aria-valuemin="0" aria-valuemax="20"><span id="dsg-m"></span><small id="dsg-d"></small><i>m</i></div>
+      <p class="dsg-rate" id="dsg-rate" aria-hidden="true"><svg viewBox="0 0 12 12"><path id="dsg-arrow"/></svg><span id="dsg-mpm"></span></p>
+      <button type="button" class="dsg-level" id="dsg-level">Level off</button>
+      <div class="dsg-box" id="dsg-box">
+        <p class="dsg-say"><svg viewBox="0 0 22 22" aria-hidden="true"><path id="dsg-icon"/></svg><span><b id="dsg-verb"></b><span id="dsg-rest"></span></span></p>
+        <div class="dsg-clock"><svg viewBox="0 0 15 18" aria-hidden="true"><path d="M1 1h4.500v16H1zM9.500 1H14v16H9.500z"/></svg><span id="dsg-left" role="timer" aria-label="Stop time left"><span></span><small></small></span></div>
+        <p class="dsg-hint" id="dsg-hint"></p>
+      </div>
+    </div>
+  </div>
+  <section class="dsg-up" id="dsg-up" aria-label="Dive summary" hidden>
+    <h1><svg viewBox="0 0 20 20" aria-hidden="true"><path id="dsg-mark"/></svg><span id="dsg-result"></span></h1>
+    <p class="dsg-why" id="dsg-why"></p>
+    <svg class="dsg-trace" viewBox="0 0 176 60" preserveAspectRatio="none" role="img" aria-label="Your ascent, depth over time">
+      <rect y="7.800" width="176" height="14.400" fill="var(--good)" opacity=".24"/><path d="M0 .75H176" stroke="var(--text-muted)" stroke-width="1.5"/>
+      <path id="dsg-line" fill="none" stroke="var(--text)" stroke-width="2.200" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <p class="dsg-nums"><span><b id="dsg-total"></b> min</span><span>max <b>24.6</b> m</span></p>
+    <button type="button" class="dsg-again" id="dsg-again">Dive again</button>
+    <p class="dsg-fine">Simulation, not for real dives</p>
+  </section>
+  <div class="dsg-tap" id="dsg-tap"></div>
+  <div id="dsg-alert" role="alert" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dsg-' + id), root = document.getElementById('dsg');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  const attr = (el, k, v) => { v = String(v); if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
+
+  /* One clock drives everything, six times faster than life: a 3 minute stop takes 30 seconds. */
+  const PACE = 6, STOP = 180, FLOOR = 20, TOP = 18, SINK = -18;
+  const CEIL = 2.6, DEEP = 7.4, START_AT = 6, RESET_AT = 11;     // metres
+  const GOOD = 7.9, FAST = 10.1, WARN_AT = 9.1, WARN_AFTER = 5;  // metres a minute, seconds
+  const BACK = 0.3;                                              // re-enter a little inside the zone, so the swell cannot flicker the timer
+
+  let depth, speed, push, ask, t, left, started, hold, cleared, fastFor, slow, resetTill, surfaced, trace, traceAt, warned;
+  function dive() {
+    depth = 18; speed = 0; push = 0; ask = 0;                    // speed: metres a minute, up is positive. ask: what the crown wants
+    t = 0; left = STOP; started = false; hold = '';              // hold: '' counting, 'high' too shallow, 'low' too deep
+    cleared = slow = surfaced = warned = false; fastFor = 0; resetTill = -1; trace = [[0, 18]]; traceAt = 0;
+  }
+  dive();
+
+  /* ---- the dive ---- */
+  function step(dt) {                                            // dt in real seconds
+    const sim = dt * PACE, lift = depth < 10 && depth > 0.6 ? (10 - depth) * 0.06 : 0; // air swells as you rise, and lifts you more
+    const want = ask + lift;
+    push += (52 * (want - speed) - 11.5 * push) * dt; speed += push * dt;              // water: a moment to answer, a little too far
+    depth = clamp(depth - speed * sim / 60, 0, FLOOR);
+    if (depth === FLOOR && speed < 0) { speed = push = 0; if (ask < 0) setAsk(0); }
+    t += sim;
+    if (t - traceAt > 3) { traceAt = t; trace.push([t, depth]); }
+
+    fastFor = speed > WARN_AT ? fastFor + sim : 0;
+    if (!slow && fastFor > WARN_AFTER) { slow = warned = true; shout('Slow your ascent', 'bad'); }
+    if (slow && speed < GOOD) { slow = false; if (hold === 'high') shout('Descend to finish the stop', 'warn'); }
+
+    const d = seen();
+    if (!cleared) {
+      if (!started && d <= START_AT) { started = true; hold = ''; tapWrist('accent'); hf.announce('Safety stop started. Hold near 5 metres for 3 minutes'); }
+      else if (started && d > RESET_AT) { started = false; hold = ''; left = STOP; resetTill = t + 24; shout('Stop reset. Return to 5 metres', 'warn'); }
+      if (started) {
+        const was = hold;
+        if (d < CEIL) hold = 'high'; else if (d > DEEP) hold = 'low';
+        else if (d > CEIL + BACK && d < DEEP - BACK) hold = '';
+        if (hold !== was) {
+          if (hold === 'high' && !slow) shout('Descend to finish the stop', 'warn');
+          else if (hold === 'low') { tapWrist('accent'); hf.announce(`Timer paused at ${mmss(left)}. Return to 5 metres`); }
+          else if (!hold) { tapWrist('accent'); hf.announce(`Timer running. ${mmss(left)} left`); }
+        }
+        if (!hold) left -= sim;
+        if (left <= 0) { left = 0; cleared = true; started = false; hold = ''; tapWrist('good'); hf.announce('Safety stop cleared. Rise slowly'); }
+      }
+    }
+    if (depth < 0.15) surface();
+  }
+  const swell = () => 0.13 * Math.sin(t / 40 * 2 * Math.PI) * Math.exp(-depth / 9) * clamp(depth / 1.5, 0, 1);
+  const seen = () => Math.max(0, depth + swell());
+  const mmss = (s) => { const n = Math.ceil(s); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
+
+  function surface() {
+    surfaced = true; trace.push([t, 0]);
+    const missed = !cleared;
+    put($('result'), missed ? 'Stop missed' : 'Stop completed');
+    $('mark').setAttribute('d', missed ? 'M10 3v8.500M10 16.500v.2' : 'm3.500 10.500 4.500 4.500 9-10.500');
+    $('mark').ownerSVGElement.style.color = missed ? 'var(--warn)' : 'var(--good)';
+    put($('why'), missed ? (left < STOP ? `${mmss(left)} was left on the timer` : 'You came straight up') : warned ? 'One fast stretch on the way' : 'Steady all the way up');
+    put($('total'), String(Math.floor((38 * 60 + t) / 60)));
+    $('line').setAttribute('d', trace.map(([x, d], i) => `${i ? 'L' : 'M'}${(x / t * 176).toFixed(1)} ${(d * 3 + 0.75).toFixed(1)}`).join(''));
+    const inside = root.contains(document.activeElement);
+    $('dive').hidden = true; $('up').hidden = false;
+    if (inside) $('again').focus();
+    hf.announce(`Surface. ${$('result').textContent}. ${$('why').textContent}`);
+    if (!hf.reducedMotion) $('line').animate([{ strokeDasharray: '600 600', strokeDashoffset: 600 }, { strokeDasharray: '600 600', strokeDashoffset: 0 }], { duration: 900, easing: 'ease-out' });
+  }
+  $('again').addEventListener('click', () => {
+    dive(); $('up').hidden = true; $('dive').hidden = false;
+    if (document.activeElement === document.body || document.activeElement === $('again')) $('speed').focus({ preventScroll: true, focusVisible: lastInput === 'key' });
+    hf.announce('18 metres. Ascend to 5 metres'); draw();
+  });
+
+  /* ---- alerts: words for the ear, a pulse at the rim for the wrist ---- */
+  let clearAlert;
+  function shout(text, tone) {
+    tapWrist(tone, 2);
+    if (hf.preview) return;
+    $('alert').textContent = ''; setTimeout(() => { $('alert').textContent = text; }, 40);
+    clearTimeout(clearAlert); clearAlert = setTimeout(() => { $('alert').textContent = ''; }, 4000);
+  }
+  function tapWrist(tone, times = 1) {
+    $('tap').style.setProperty('--tone', `var(--${tone})`);
+    $('tap').animate([{ opacity: hf.reducedMotion ? 0.8 : 1 }, { opacity: 0 }], { duration: 480, iterations: hf.reducedMotion ? 1 : times, easing: 'ease-out' });
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(times > 1 ? [40, 90, 40] : 20);
+  }
+
+  /* ---- fixed drawing ---- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (parent, tag, a, text) => { const el = document.createElementNS(NS, tag); for (const k in a) el.setAttribute(k, a[k]); if (text) el.textContent = text; parent.append(el); return el; };
+  const Y = (d) => 24 + d * 10;
+  for (let m = 0; m <= FLOOR; m++) {
+    add($('ticks'), 'path', { d: `M30 ${Y(m)}h${m % 5 ? -4 : -7}`, stroke: `var(--${m % 5 ? 'text-muted' : 'text'})`, 'stroke-width': m % 5 ? 1 : 2 });
+    if (m % 5 === 0) add($('ticks'), 'text', { x: 21, y: Y(m) + 4, 'text-anchor': 'end' }, String(m));
+  }
+  add($('ticks'), 'path', { d: `M30 ${Y(0)}V${Y(FLOOR)}`, stroke: 'var(--text-muted)', 'stroke-width': 1 });
+  // The ladder: one block for each metre a minute. Above 9 it widens towards the crown, so too fast is a shape too.
+  const ZERO = 138, blocks = [];
+  for (let n = -9; n < TOP; n++) {
+    const w = n < 8 ? 10 : n < 10 ? 13 : 16;
+    blocks.push({ n, el: add($('ladder'), 'rect', { class: 'dsg-block', x: 202 - w, y: ZERO - n * 6 - 5.5, width: w, height: 5, rx: 1 }) });
+  }
+  add($('ladder'), 'path', { d: `M186 ${ZERO + 0.500}h18`, stroke: 'var(--text)', 'stroke-width': 2 });
+
+  /* ---- what to say ---- */
+  const DOWN = 'M11 3v15M4.500 11.500 11 18l6.500-6.500', UP = 'M11 19V4M4.500 10.500 11 4l6.500 6.500', EASE = 'M4 6.500h14M4 15.500h14', DONE = 'm3.500 11.500 5 5 10-11';
+  function message(d) {
+    if (slow) return { verb: 'Slow', rest: 'your ascent', icon: EASE, tone: 'bad' };
+    if (hold === 'high') return { verb: 'Descend', rest: 'to finish stop', icon: DOWN, tone: 'warn' };
+    if (hold === 'low') return { verb: 'Return', rest: 'to 5 m', icon: UP, tone: 'info' };
+    if (t < resetTill) return { verb: 'Reset', rest: 'return to 5 m', icon: UP, tone: 'warn' };
+    if (cleared) return { verb: 'Cleared', rest: 'rise slowly', icon: DONE, tone: 'good' };
+    if (started) return { say: 'Stop at 5 m', hint: d < 3.3 ? 'Ease down a little' : d > 6.7 ? 'Ease up a little' : 'Hold it here' };
+    if (d < RESET_AT) return { say: 'Stop at 5 m', hint: 'Starts at 6 m' };
+    return { say: 'No-stop time', hint: 'Ascend to 5 m' };
+  }
+
+  let notch = 0, hintAt = 0;
+  function draw() {
+    if (surfaced) return;
+    const d = seen(), shown = d.toFixed(1), rate = speed, up = Math.round(rate);
+    const blink = !hf.reducedMotion && Math.floor(performance.now() / 300) % 2;         // under two flashes a second
+    const tone = rate > FAST ? 'bad' : rate > GOOD ? 'warn' : 'good';
+    put($('m'), shown.split('.')[0]); put($('d'), '.' + shown.split('.')[1]);
+    $('depth').style.color = hold === 'high' && !blink ? 'var(--warn)' : '';
+    $('depth').setAttribute('aria-valuenow', shown); $('depth').setAttribute('aria-valuetext', `${shown} metres`);
+    const min = 38 * 60 + t; put($('time'), `${Math.floor(min / 60)}:${String(Math.floor(min % 60)).padStart(2, '0')}`);
+
+    attr($('arrow'), 'd', up > 0 ? 'M6 1l5.500 10H.5z' : up < 0 ? 'M6 11L.5 1h11z' : 'M0 4.500h12v3H0z');
+    put($('mpm'), up ? `${Math.abs(up)} m/min` : 'Holding level');
+    $('rate').style.color = rate > GOOD ? `var(--${tone})` : '';
+    $('level').classList.toggle('is-level', !Math.round(ask));
+    put($('level'), !Math.round(ask) ? 'Level' : 'Level off');
+
+    const y = Y(d);
+    $('diver').setAttribute('transform', `translate(0 ${y.toFixed(2)})`);
+    const reach = clamp(rate * 2.4, -30, 44), end = clamp(y - reach, 14, 236) - y;      // where this speed takes you next
+    attr($('trend'), 'd', Math.abs(rate) > 0.8 ? `M39 0V${end.toFixed(1)}` : 'M0 0');
+    $('trend').style.stroke = rate > 0 ? `var(--${tone})` : 'var(--info)';
+    const part = (cleared ? 1 : 1 - left / STOP) * 48;
+    $('fill').setAttribute('y', 98 - part); $('fill').setAttribute('height', part);
+    root.classList.toggle('is-clear', cleared);
+    root.classList.toggle('is-paused', !!hold);
+
+    for (const b of blocks) {
+      const band = b.n < 0 ? 'info' : b.n < 8 ? 'good' : b.n < 10 ? 'warn' : 'bad';
+      const lit = b.n >= 0 ? rate > (b.n === 8 ? GOOD : b.n === 10 ? FAST : b.n + 0.25) : rate < b.n + 0.75;
+      const off = lit && rate > FAST && blink && b.n % 2;
+      attr(b.el, 'fill', `var(--${band})`); attr(b.el, 'opacity', lit && !off ? 1 : 0.24);
+    }
+    $('ask').setAttribute('transform', `translate(184 ${ZERO - clamp(ask, -9, 18) * 6 + notch})`);
+
+    const m = message(d), box = $('box');
+    box.classList.toggle('is-order', !!m.verb);
+    if (m.verb) { box.style.setProperty('--tone', `var(--${m.tone})`); put($('verb'), m.verb); put($('rest'), m.rest); attr($('icon'), 'd', m.icon); }
+    else { put($('verb'), ''); put($('rest'), m.say); put($('hint'), m.hint); }
+    const free = !started && !cleared && d >= RESET_AT && t >= resetTill;
+    put($('left').firstChild, free ? String(Math.round(21 + (18 - d) * 4)) : mmss(left)); put($('left').lastChild, free ? 'min' : '');
+    $('left').setAttribute('aria-label', free ? 'No-stop time' : 'Stop time left');
+  }
+
+  /* ---- bubbles: letting air out is something you can see ---- */
+  function bubbles() {
+    if (hf.reducedMotion) return;
+    for (let i = 0; i < 3; i++) {
+      const c = add($('bubbles'), 'circle', { cx: 41 + Math.random() * 12, cy: Y(seen()) - 6, r: 1.500 + Math.random() * 1.5 });
+      c.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: `translate(${Math.random() * 8 - 4}px, -${26 + Math.random() * 22}px)`, opacity: 0 }], { duration: 700 + Math.random() * 300, delay: i * 60, easing: 'ease-out', fill: 'both' }).onfinish = () => c.remove();
+    }
+  }
+
+  /* ---- buoyancy: the crown asks for a speed, the water takes its time ---- */
+  let lastInput = '';
+  function setAsk(v) {
+    const next = clamp(v, SINK, TOP);
+    if (Math.round(next) < Math.round(ask) && !hf.preview) bubbles();
+    ask = next;
+    const n = Math.round(ask);
+    $('speed').setAttribute('aria-valuenow', n);
+    $('speed').setAttribute('aria-valuetext', n ? `${n > 0 ? 'Rise' : 'Sink'} ${Math.abs(n)} metres a minute` : 'Level');
+  }
+  const turn = (n) => { if (!surfaced) { hintAt = Infinity; setAsk((n > 0 ? Math.floor(ask + 1e-6) : Math.ceil(ask - 1e-6)) + n); } };
+  setAsk(0);
+
+  let carry = 0, carryTimer;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; // browser zoom
+    e.preventDefault(); lastInput = 'crown';
+    const click = Math.abs(e.wheelDeltaY || 0), px = Math.abs(e.deltaY); // one click of a mouse wheel is one detent
+    const amount = px % 100 === 0 ? px / 100 : click && click % 120 === 0 && click !== px * 3 ? click / 120 : px / 40;
+    carry -= Math.sign(e.deltaY) * amount;
+    const whole = Math.trunc(carry + Math.sign(carry) * 1e-6);
+    if (whole) { carry -= whole; turn(whole); }
+    clearTimeout(carryTimer); carryTimer = setTimeout(() => { carry = 0; }, 200);
+  }, { passive: false });
+
+  let keyAt = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    lastInput = 'key';
+    if (surfaced) { if (e.key === 'Enter' && e.target === document.body) { e.preventDefault(); $('again').click(); } return; }
+    const dir = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    if (dir) {
+      e.preventDefault();
+      if (e.repeat && performance.now() - keyAt < 110) return;   // held keys must not run away with the diver
+      keyAt = performance.now(); turn(dir);
+    } else if (e.key === ' ' || e.key === 'Enter' || e.key === 'Home') {
+      if (e.target.matches('button') && e.key !== 'Home') return;
+      e.preventDefault(); setAsk(0);
+    }
+  });
+  $('level').addEventListener('click', () => { if (!moved) setAsk(0); });
+  $('rise').addEventListener('click', () => { if (!moved) turn(2); });
+  $('sink').addEventListener('click', () => { if (!moved) turn(-2); });
+
+  /* a finger dragged up or down the glass turns the same crown */
+  let grab = null, moved = false;
+  root.addEventListener('pointerdown', (e) => {
+    moved = false; lastInput = e.pointerType;
+    if (e.button || grab || surfaced) return;
+    grab = { id: e.pointerId, y: e.clientY, live: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    if (!grab.live) { if (Math.abs(e.clientY - grab.y) < 9) return; grab.live = moved = true; root.setPointerCapture(e.pointerId); }
+    const n = Math.trunc((grab.y - e.clientY) / 9);
+    if (n) { grab.y -= n * 9; turn(n); }
+  });
+  const drop = (e) => { if (e.pointerId === grab?.id) grab = null; };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+
+  /* ---- run ---- */
+  let raf = 0, before = 0, pilot = null;
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, 0, 0.05);
+    before = now;
+    if (pilot) pilot(dt);
+    if (!surfaced) step(dt);
+    // Until the crown is touched, its pointer gives a small tug now and then.
+    const wait = now - hintAt;
+    notch = !hf.reducedMotion && wait > 0 ? -7 * Math.max(0, Math.sin(wait / 160)) * (wait % 3600 < 1000 ? 1 : 0) : 0;
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  const go = () => { cancelAnimationFrame(raf); before = performance.now(); raf = requestAnimationFrame(frame); };
+  hf.on('pause', () => cancelAnimationFrame(raf));
+  hf.on('resume', go);
+
+  /* Gallery card: holding the stop, one slip too shallow, and back down to finish. */
+  if (hf.preview) {
+    hintAt = Infinity;
+    depth = 5.2; left = 114; started = true; t = 290; trace = [];
+    let clock = 0;
+    pilot = (dt) => {
+      clock = (clock + dt) % 17;
+      const aim = clock < 5.5 ? 5.2 : clock < 10 ? 2.2 : 5.3;
+      setAsk(clamp((depth - aim) * 7, -7, 6));
+      if (left < 66) left = 122;
+    };
+    if (hf.reducedMotion) { pilot = null; draw(); return; }
+  } else hintAt = performance.now() + 700;
+  draw();
+  if (!hf.paused) go();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

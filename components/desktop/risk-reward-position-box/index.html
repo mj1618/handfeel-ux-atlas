@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk and Reward Position Box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rrb {
+    --hit: 24px; --r: calc(var(--radius) * .4);
+    display: grid; grid-template-rows: auto minmax(240px, 1fr) auto auto; width: 100%; height: 100%; min-width: 860px; overflow: hidden;
+    background: var(--bg); color: var(--text); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none;
+  }
+  .rrb button { height: 32px; border: 1px solid var(--border); border-radius: var(--r); padding: 0 12px; background: var(--surface); color: var(--text); font-size: 13px; line-height: 1; font-weight: 600; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  .rrb button:hover { background: var(--surface-2); }
+  .rrb button:active { transform: translateY(1px); }
+  .rrb button:disabled { color: var(--text-muted); border-style: dashed; background: none; cursor: default; transform: none; }
+  .rrb button svg { width: 14px; height: 14px; margin: 0 6px 0 -2px; vertical-align: -2px; }
+
+  .rrb-top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .rrb-top h1 { margin: 0 14px 0 4px; font-size: 15px; font-weight: 700; } .rrb-top h1 span { margin-left: 6px; font-weight: 400; color: var(--text-muted); }
+  .rrb-gap { flex: 1; }
+  .rrb-seg { display: flex; }
+  .rrb-seg button { border-radius: 0; margin-left: -1px; } .rrb-seg button:first-child { border-radius: var(--r) 0 0 var(--r); margin: 0; } .rrb-seg button:last-child { border-radius: 0 var(--r) var(--r) 0; }
+  .rrb [aria-pressed="true"], .rrb [aria-pressed="true"]:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .rrb .rrb-play { min-width: 148px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .rrb .rrb-play:hover { background: var(--accent); filter: brightness(1.08); }
+
+  .rrb-chart { position: relative; overflow: hidden; background: var(--surface); touch-action: none; }
+  .rrb-chart > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .rrb-grid { stroke: var(--border); stroke-width: 1; opacity: .55; }
+  .rrb-ax { fill: var(--text-muted); font-size: 12px; }
+  .rrb-axis { fill: var(--bg); }
+  .rrb-c { stroke: var(--text-muted); fill: var(--text-muted); stroke-width: 1; } .rrb-c.is-up rect { fill: var(--surface); }
+  .rrb-c.is-new { stroke: var(--text); fill: var(--text); }
+  .rrb-ring { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .rrb-win { fill: color-mix(in srgb, var(--good) 20%, transparent); } .rrb-lose { fill: color-mix(in srgb, var(--bad) 20%, transparent); }
+  .rrb-past { fill: var(--surface); opacity: .45; }
+  .rrb-edge { stroke-width: 2; } .rrb-out { stroke-width: 1; stroke-dasharray: 2 4; }
+  .rrb-e-t { stroke: var(--good); } .rrb-e-s { stroke: var(--bad); } .rrb-e-e { stroke: var(--text); }
+  .rrb-knob { fill: var(--surface); stroke-width: 2; }
+  .rrb-knob.is-on { fill: var(--accent); stroke: var(--surface); }
+  .rrb-run { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+  .rrb-hit { stroke: var(--surface); stroke-width: 2; }
+
+  .rrb-s { position: absolute; left: 0; top: 0; pointer-events: none; outline: 0; }
+  .is-keyed .rrb-s:focus-visible::after { content: ""; position: absolute; inset: calc(50% - 5px) -5px; border: 3px solid var(--accent); border-radius: 6px; }
+  .is-keyed .rrb-s[data-e="d"]:focus-visible::after { inset: -5px calc(50% - 5px); }
+  .rrb-tag { position: absolute; z-index: 1; left: 0; top: 0; padding: 0 8px; border-radius: var(--r); font-size: 12px; line-height: 22px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+  .rrb-tag b { font-weight: 800; }
+  .rrb-t { background: var(--good); color: var(--bg); } .rrb-st { background: var(--bad); color: var(--bg); } .rrb-e { background: var(--text); color: var(--bg); }
+  .rrb-price { position: absolute; right: 0; top: 0; width: 68px; border-radius: var(--r) 0 0 var(--r); padding: 0 0 0 8px; font-size: 13px; line-height: 20px; font-weight: 700; pointer-events: none; }
+  .rrb-price.is-now { background: var(--surface-2); color: var(--text); font-weight: 500; box-shadow: inset 0 0 0 1px var(--border); }
+  .rrb-price.is-on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px currentColor; }
+
+  .rrb-sum { display: grid; grid-template-columns: 218px 20px 104px 20px 186px minmax(120px, 1fr) minmax(190px, 1.1fr) 236px; align-items: stretch; border-top: 1px solid var(--border); height: 116px; }
+  .rrb-sum > div { padding: 12px 0 0 14px; min-width: 0; }
+  .rrb-sum h2 { margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+  .rrb-sum strong { display: block; width: fit-content; margin: 2px 0 6px -4px; padding: 0 4px; border-radius: 4px; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; } .rrb-sum strong small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  .rrb-sum p { margin: 0; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+  .rrb-sum p.is-warn { color: var(--warn); font-weight: 600; }
+  .rrb-sum > i { align-self: start; margin-top: 30px; text-align: center; font-size: 20px; line-height: 32px; font-style: normal; color: var(--text-muted); }
+  .rrb .rrb-seg.is-small button { height: 26px; padding: 0 9px; }
+  .rrb-pic svg { display: block; width: 100%; height: 72px; overflow: hidden; }
+  .rrb-pic rect { fill: color-mix(in srgb, var(--bad) 30%, transparent); stroke: var(--bad); stroke-width: 1.5; }
+  .rrb-sum > .rrb-ratio, .rrb-sum > .rrb-res { border-left: 1px solid var(--border); }
+  .rrb-ratio { padding-right: 16px !important; }
+  .rrb-meter { position: relative; height: 22px; margin: 0; font-size: 11px; line-height: 14px; color: var(--text-muted); }
+  .rrb-meter::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+  .rrb-meter i { position: absolute; left: 0; top: 0; width: 100%; height: 5px; border-radius: 3px; background: var(--text); transform-origin: left; }
+  .rrb-meter span { position: absolute; top: 0; padding-top: 8px; transform: translateX(-50%); } .rrb-meter span::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 8px; background: var(--text-muted); }
+  .rrb-res { padding-right: 12px !important; }
+  .rrb-res dl { margin: 6px 0 0; } .rrb-res dl div { display: flex; justify-content: space-between; font-size: 13px; line-height: 24px; } .rrb-res dt { color: var(--text-muted); } .rrb-res dd { margin: 0; font-weight: 700; }
+  .is-good { color: var(--good); } .is-bad { color: var(--bad); }
+  .rrb [hidden] { display: none; }
+  .rrb-foot { display: flex; justify-content: space-between; padding: 0 16px; border-top: 1px solid var(--border); background: var(--surface-2); font-size: 12px; line-height: 24px; color: var(--text-muted); }
+
+  @media (pointer: coarse) { .rrb { --hit: 44px; } .rrb button, .rrb .rrb-seg.is-small button { height: 44px; } .rrb-sum { height: 132px; } }
+  @media (max-width: 1100px) { .rrb-sum { grid-template-columns: 200px 14px 104px 14px 168px minmax(90px, 1fr) minmax(160px, 1.1fr) 212px; } .rrb-top h1 span { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .rrb button:active { transform: none; } }
+</style>
+
+<main class="rrb" id="rrb">
+  <header class="rrb-top">
+    <h1>BRPC<span>Bramblewood Paper Co., daily</span></h1>
+    <div class="rrb-seg" role="group" aria-label="Direction"><button type="button" id="rrb-long" aria-pressed="true">Long</button><button type="button" id="rrb-short" aria-pressed="false">Short</button></div>
+    <button type="button" id="rrb-mag" aria-pressed="false" title="Snap to candle highs and lows. Or hold Alt while dragging"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.500 1.500v5a4.500 4.500 0 0 0 9 0v-5M1 4.500h3M10 4.500h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Magnet</button>
+    <button type="button" id="rrb-undo" disabled>Undo</button>
+    <span class="rrb-gap"></span>
+    <button type="button" id="rrb-back" disabled>Rewind</button>
+    <button type="button" id="rrb-step">One day</button>
+    <button type="button" id="rrb-play" class="rrb-play">Play forward</button>
+  </header>
+
+  <div class="rrb-chart" id="rrb-chart">
+    <svg id="rrb-svg" aria-hidden="true">
+      <g id="rrb-grid"></g><g id="rrb-candles"></g>
+      <rect id="rrb-win" class="rrb-win"/><rect id="rrb-lose" class="rrb-lose"/>
+      <g id="rrb-ahead"></g><rect id="rrb-past" class="rrb-past"/>
+      <line id="rrb-lt" class="rrb-edge rrb-e-t"/><line id="rrb-ls" class="rrb-edge rrb-e-s"/><line id="rrb-le" class="rrb-edge rrb-e-e"/>
+      <line id="rrb-ot" class="rrb-out rrb-e-t"/><line id="rrb-os" class="rrb-out rrb-e-s"/><line id="rrb-oe" class="rrb-out rrb-e-e"/>
+      <path id="rrb-run" class="rrb-run"/><circle id="rrb-hit" class="rrb-hit" r="6"/>
+      <circle id="rrb-ring" class="rrb-ring" r="6"/>
+      <g id="rrb-knobs"></g>
+    </svg>
+    <div class="rrb-price is-now" id="rrb-pn" aria-hidden="true"></div>
+    <div class="rrb-price rrb-t" id="rrb-pt" data-e="t" aria-hidden="true"></div><div class="rrb-price rrb-st" id="rrb-ps" data-e="s" aria-hidden="true"></div><div class="rrb-price rrb-e" id="rrb-pe" data-e="e" aria-hidden="true"></div>
+    <div class="rrb-tag rrb-t" id="rrb-tt" aria-hidden="true"></div><div class="rrb-tag rrb-e" id="rrb-te" aria-hidden="true"></div><div class="rrb-tag rrb-st" id="rrb-ts" aria-hidden="true"></div>
+    <div class="rrb-s" role="slider" tabindex="0" data-e="t" id="rrb-st" aria-label="Target" aria-orientation="vertical"></div>
+    <div class="rrb-s" role="slider" tabindex="0" data-e="e" id="rrb-se" aria-label="Entry" aria-orientation="vertical"></div>
+    <div class="rrb-s" role="slider" tabindex="0" data-e="s" id="rrb-ss" aria-label="Stop" aria-orientation="vertical"></div>
+    <div class="rrb-s" role="slider" tabindex="0" data-e="d" id="rrb-sd" aria-label="Days the plan may last" aria-orientation="horizontal"></div>
+  </div>
+
+  <section class="rrb-sum" aria-label="The plan in numbers">
+    <div><h2>Money at risk, of $25,000</h2><strong id="rrb-risk"></strong><div class="rrb-seg is-small" id="rrb-pct" role="group" aria-label="Share of the account at risk"></div></div>
+    <i>&divide;</i>
+    <div><h2>Stop distance</h2><strong id="rrb-dist"></strong><p>a share</p></div>
+    <i>=</i>
+    <div><h2>Quantity</h2><strong id="rrb-qty"></strong><p id="rrb-cost"></p></div>
+    <div class="rrb-pic"><svg viewBox="0 0 200 72" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect id="rrb-area"/></svg><p>Area = money at risk</p></div>
+    <div class="rrb-ratio"><h2>Reward per $1 of risk</h2><strong id="rrb-ratio"></strong><div class="rrb-meter" id="rrb-meter" aria-hidden="true"><i id="rrb-fill"></i><span style="left:20%">1:1</span><span style="left:40%">2:1</span><span style="left:60%">3:1</span></div></div>
+    <div class="rrb-res"><h2 id="rrb-rh"></h2><strong id="rrb-rv" hidden></strong><p id="rrb-rp" hidden></p><dl id="rrb-if"><div><dt>At target</dt><dd class="is-good" id="rrb-iw"></dd></div><div><dt>At stop</dt><dd class="is-bad" id="rrb-il"></dd></div></dl></div>
+  </section>
+  <footer class="rrb-foot"><span>Practice only, fictional prices</span><span id="rrb-even"></span></footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('rrb-' + id);
+  const chart = $('chart');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  /* Prices are whole ticks of 0.05 everywhere. They become dollars only when written. */
+  const TICK = .05, ACCOUNT = 25000, LO = 852, HI = 1108, PAST = 90, AHEAD = 20;
+  const T = (p) => Math.round(p / TICK), px = (t) => (t * TICK).toFixed(2);
+  const usd = (v, d = Math.abs(v % 1) > .004 ? 2 : 0) => '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sgn = (v) => v > 0 ? '+' : v < 0 ? '\u2212' : '';
+  const gain = (v) => sgn(v) + usd(v);
+
+  /* ---- candles ---- */
+  const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const history = (() => {
+    const rnd = random(77), path = [[0, 45.4], [14, 48], [33, 44.2], [46, 46.4], [62, 51.3], [69, 49.5], [76, 50.7], [84, 47.2], [89, 48.2]];
+    let prev = T(45.2), n = 0;
+    return Array.from({ length: PAST }, (_, i) => {
+      const k = Math.max(1, path.findIndex((q) => q[0] >= i)), a = path[k - 1], b = path[k];
+      n = n * .55 + (rnd() - .5) * 1.1;
+      const c = i === 89 ? T(48.2) : T(a[1] + (b[1] - a[1]) * (i - a[0]) / (b[0] - a[0]) + n), o = prev;
+      prev = c;
+      return { o, c, h: Math.max(o, c) + Math.floor(rnd() * 9), l: Math.min(o, c) - Math.floor(rnd() * 9) };
+    });
+  })();
+  // The first ending shakes out a tight stop on day 7 and reaches the target ten days later.
+  const FIRST = [48.75, 49.3, 49.05, 48.3, 47.9, 47.4, 47.3, 47.95, 48.6, 48.4, 49.3, 50.1, 49.85, 50.7, 51.35, 51.1, 52.15, 51.9, 52.6, 52.2];
+  function ending(n) {
+    const rnd = random(1000 + n * 97), drift = (rnd() - .5) * 7;
+    let prev = history[PAST - 1].c;
+    return Array.from({ length: AHEAD }, (_, i) => {
+      const o = prev, c = n ? clamp(Math.round(o + drift + (rnd() + rnd() - 1) * 24), LO + 14, HI - 14) : T(FIRST[i]);
+      prev = c;
+      return { o, c, h: Math.max(o, c) + (n ? Math.floor(rnd() * 9) : 3), l: !n && i === 6 ? T(46.85) : Math.min(o, c) - (n ? Math.floor(rnd() * 9) : 3) };
+    });
+  }
+  let endingNo = 0, future = ending(0);
+
+  /* ---- the plan ---- */
+  let plan = { dir: 1, e: T(48.2), s: T(46.95), t: T(51.95), days: 20, risk: 1 };
+  let view = { s: plan.s, t: plan.t };   // what is drawn: differs from the plan only while it flips over
+  let seen = 0, live = null;             // days revealed, and the candle being drawn right now
+  function sums(p = plan) {
+    const d = Math.abs(p.e - p.s), g = Math.abs(p.t - p.e), risk = ACCOUNT * p.risk / 100;
+    const want = Math.floor(risk / (d * TICK) + 1e-9), can = Math.floor(ACCOUNT / (p.e * TICK)), qty = Math.min(want, can);
+    return { d, g, risk, want, qty, capped: can < want, ratio: g / d, win: qty * g * TICK, lose: qty * d * TICK, cost: qty * p.e * TICK };
+  }
+  // Follows the revealed days and says how the plan ended. Pure, so it can be asked again after every drag.
+  function result(p = plan) {
+    const list = future.slice(0, seen);
+    if (live) list.push(live);
+    let day = 0;
+    for (let i = 0; i < Math.min(list.length, p.days); i++) {
+      const c = list[i], whole = future[i];
+      if (!day) { if (c.l <= p.e && c.h >= p.e) day = i + 1; else continue; }
+      const down = (q) => p.dir > 0 ? q.l <= p.s : q.h >= p.s, up = (q) => (p.dir > 0 ? q.h >= p.t : q.l <= p.t) && (day <= i || whole.o === p.e);
+      if (down(c)) return { end: 'stop', day: i + 1, from: day, at: p.s, both: up(whole) };
+      if (up(c) && !down(whole)) return { end: 'target', day: i + 1, from: day, at: p.t };
+    }
+    const n = Math.min(list.length, p.days), over = seen >= p.days;
+    if (!day) return { end: over ? 'never' : 'wait', day: n };
+    return { end: over ? 'time' : 'open', day: n, from: day, at: list[n - 1].c };
+  }
+  const settled = (r) => r.end !== 'open' && r.end !== 'wait';
+
+  /* ---- drawing ---- */
+  const AXIS = 72, FOOT = 24;
+  let W = 1200, H = 520, slot = 9.8, start = 0;
+  const X = (i) => (i - start) * slot, Y = (t) => (HI + 12 - t) / (HI - LO + 24) * (H - FOOT);
+  const set = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+  const text = (el, t) => { if (el._t !== t) { el._t = t; el.textContent = t; return true; } };
+  const candle = (c, i, cls = '') => {
+    const x = X(i) + slot / 2, w = Math.max(3, Math.round(slot * .62)), a = Y(Math.max(c.o, c.c)), b = Y(Math.min(c.o, c.c));
+    return `<g class="rrb-c ${c.c >= c.o ? 'is-up' : ''} ${cls}"><path d="M${x.toFixed(1)} ${Y(c.h).toFixed(1)}V${Y(c.l).toFixed(1)}"/><rect x="${(x - w / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${w}" height="${Math.max(1, b - a).toFixed(1)}"/></g>`;
+  };
+  const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const dates = []; for (let t = Date.UTC(2026, 11, 28); dates.length < PAST; t -= 864e5) { const d = new Date(t); if (d.getUTCDay() % 6) dates.unshift(d); }
+  let gridPrices = [];
+  function scenery() {
+    let g = `<rect class="rrb-axis" x="${W - AXIS}" y="0" width="${AXIS}" height="${H}"/>`;
+    gridPrices = [];
+    for (let p = 44; p <= 54; p += 2) { g += `<line class="rrb-grid" x1="0" x2="${W - AXIS}" y1="${Y(T(p))}" y2="${Y(T(p))}"/><text class="rrb-ax" data-t="${T(p)}" x="${W - AXIS + 8}" y="${Y(T(p)) + 4}">${p}.00</text>`; }
+    dates.forEach((d, i) => { if (i && d.getUTCMonth() !== dates[i - 1].getUTCMonth() && X(i) > 20) g += `<line class="rrb-grid" y1="0" y2="${H - FOOT}" x1="${X(i)}" x2="${X(i)}"/><text class="rrb-ax" x="${X(i) + 4}" y="${H - 8}">${MON[d.getUTCMonth()]}</text>`; });
+    for (const d of [1, 5, 10, 15, 20]) g += `<text class="rrb-ax" text-anchor="middle" x="${X(PAST + d - .5)}" y="${H - 8}">${d === 1 ? 'Day 1' : d}</text>`;
+    $('grid').innerHTML = g;
+    gridPrices = [...$('grid').querySelectorAll('[data-t]')];
+    $('candles').innerHTML = history.map((c, i) => i >= start ? candle(c, i) : '').join('');
+  }
+  function ahead() {
+    $('ahead').innerHTML = future.slice(0, seen).map((c, i) => candle(c, PAST + i, 'is-new')).join('') + (live ? candle(live, PAST + seen, 'is-new') : '');
+  }
+
+  let on = null;      // the edge being pointed at, dragged or focused
+  let first = true;
+  function tell(id, t) { // a number that changed blinks; one that held still does not
+    if (text($(id), t) && !first && !hf.reducedMotion) $(id).animate([{ backgroundColor: 'color-mix(in srgb, var(--accent) 40%, transparent)' }, { backgroundColor: 'transparent' }], { duration: 420 });
+  }
+  function draw() {
+    const p = plan, q = sums(), r = result(), up = p.dir > 0;
+    const x0 = X(PAST), x1 = X(PAST + p.days), ye = Y(p.e), yt = Y(view.t), ys = Y(view.s), edge = W - AXIS;
+    set($('win'), { x: x0, y: Math.min(ye, yt), width: x1 - x0, height: Math.abs(ye - yt) });
+    set($('lose'), { x: x0, y: Math.min(ye, ys), width: x1 - x0, height: Math.abs(ye - ys) });
+    for (const [k, y] of [['t', yt], ['s', ys], ['e', ye]]) {
+      set($('l' + k), { x1: x0, x2: x1, y1: y, y2: y });
+      set($('o' + k), { x1, x2: edge, y1: y, y2: y });
+      const s = $('s' + k), h = hit();
+      s.style.cssText = `width:${x1 - x0}px;height:${h}px;transform:translate(${x0}px,${y - h / 2}px)`;
+    }
+    const top = Math.min(yt, ys), tall = Math.abs(yt - ys), h = hit();
+    $('sd').style.cssText = `width:${h}px;height:${Math.max(h, tall)}px;transform:translate(${x1 - h / 2}px,${top}px)`;
+    $('knobs').innerHTML = [['t', yt], ['s', ys], ['e', ye]].flatMap(([k, y]) => [x0, x1].map((x) => `<rect class="rrb-knob rrb-e-${k} ${on === k || on === 'all' ? 'is-on' : ''}" x="${x - 4}" y="${y - 4}" width="8" height="8"/>`)).join('') + `<rect class="rrb-knob rrb-e-e ${on === 'd' ? 'is-on' : ''}" x="${x1 - 3}" y="${top + tall / 2 - 9}" width="6" height="18" rx="2"/>`;
+
+    // tags
+    const delta = (a) => `${sgn(a - p.e)}${px(Math.abs(a - p.e))} (${sgn(a - p.e)}${(Math.abs(a - p.e) / p.e * 100).toFixed(2)}%)`;
+    text($('tt'), `Target ${delta(p.t)}  \u00b7  balance ${usd(ACCOUNT + q.win)}`);
+    text($('ts'), `Stop ${delta(p.s)}  \u00b7  balance ${usd(ACCOUNT - q.lose)}`);
+    const running = r.from && !settled(r) ? q.qty * (r.at - p.e) * p.dir * TICK : 0;
+    text($('te'), seen || live ? r.end === 'wait' ? `Day ${r.day}  \u00b7  waiting for ${px(p.e)}` : r.end === 'open' ? `Day ${r.day}  \u00b7  ${gain(running)}` : `Qty ${q.qty}  \u00b7  Ratio ${q.ratio.toFixed(1)}` : `Qty ${q.qty}  \u00b7  Ratio ${q.ratio.toFixed(1)}`);
+    const over = Math.min(yt, ys), under = Math.max(yt, ys), place = (el, y) => { const w = el.offsetWidth; el.style.transform = `translate(${clamp((x0 + x1) / 2 - w / 2, 4, edge - w - 6)}px, ${y}px)`; };
+    const mid = clamp(ye - 11, 28, H - FOOT - 50);
+    place($('te'), mid);
+    if (seen || live) $('te').style.transform = `translate(${x0 - $('te').offsetWidth - 10}px, ${mid}px)`; // out of the way of the new candles
+    const hiTag = Math.min(over - 28, mid - 26), loTag = Math.max(under + 6, mid + 26);
+    place(yt <= ys ? $('tt') : $('ts'), Math.max(2, hiTag));
+    place(yt <= ys ? $('ts') : $('tt'), Math.min(H - FOOT - 24, loTag));
+
+    // price labels stick to the axis and push each other apart
+    const now = live ? live.c : seen ? future[seen - 1].c : history[PAST - 1].c;
+    const labels = [['pt', p.t, yt], ['pe', p.e, ye], ['ps', p.s, ys]].sort((a, b) => a[2] - b[2]).map(([id, v, y]) => ({ id, v, y: clamp(y - 10, 0, H - 44) }));
+    for (let i = 1; i < 3; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 21);
+    for (let i = 1; i >= 0; i--) labels[i].y = Math.min(labels[i].y, labels[i + 1].y - 21);
+    for (const l of labels) { text($(l.id), px(l.v)); $(l.id).style.transform = `translateY(${l.y}px)`; $(l.id).classList.toggle('is-on', on === $(l.id).dataset.e || on === 'all'); }
+    const yn = Y(now) - 10;
+    text($('pn'), px(now)); $('pn').style.transform = `translateY(${yn}px)`;
+    $('pn').style.visibility = labels.some((l) => Math.abs(l.y - yn) < 20) ? 'hidden' : '';
+    for (const g of gridPrices) { const y = Y(+g.dataset.t) - 10; g.style.opacity = labels.some((l) => Math.abs(l.y - y) < 20) || ($('pn').style.visibility !== 'hidden' && Math.abs(yn - y) < 20) ? 0 : 1; }
+
+    // how it went
+    const done = settled(r) && r.from;
+    $('run').style.display = r.from ? '' : 'none'; $('hit').style.display = done ? '' : 'none'; $('past').style.display = done && r.day < p.days ? '' : 'none';
+    if (r.from) {
+      const a = X(PAST + r.from - .5), b = X(PAST + r.day - .5);
+      set($('run'), { d: `M${a} ${ye}L${b} ${Y(r.at)}` });
+      set($('hit'), { cx: b, cy: Y(r.at) }); $('hit').style.fill = r.end === 'stop' ? 'var(--bad)' : r.end === 'target' ? 'var(--good)' : 'var(--text)';
+      set($('past'), { x: X(PAST + r.day), width: Math.max(0, x1 - X(PAST + r.day)), y: top, height: tall });
+    }
+
+    // the sum, readable left to right
+    tell('risk', usd(q.risk)); tell('dist', usd(q.d * TICK, 2)); tell('qty', String(q.qty));
+    text($('cost'), q.capped ? `Size limited by account balance: ${usd(q.lose)} at risk` : `shares, costing ${usd(q.cost)}`);
+    $('cost').className = q.capped ? 'is-warn' : '';
+    set($('area'), { x: 2, width: Math.max(3, q.qty / 518 * 190), height: clamp(q.d * TICK * 13, 2, 68), y: 36 - clamp(q.d * TICK * 13, 2, 68) / 2 });
+    tell('ratio', `$${q.ratio.toFixed(2)}`);
+    $('fill').style.transform = `scaleX(${Math.min(1, q.ratio / 5)})`;
+    text($('iw'), `${gain(q.win)}`); text($('il'), `${gain(-q.lose)}`);
+    text($('even'), `At this ratio, ${(100 / (1 + q.ratio)).toFixed(0)}% of trades must win to break even`);
+
+    // the outcome
+    const money = r.from ? q.qty * (r.at - p.e) * p.dir * TICK : 0, begun = seen > 0 || !!live;
+    const head = { stop: `Stopped out on day ${r.day}`, target: `Target reached on day ${r.day}`, time: `Plan ran out on day ${r.day}`, never: `Entry not reached in ${r.day} days`, open: `Still open, day ${r.day}`, wait: `Waiting for entry, day ${r.day}` }[r.end];
+    text($('rh'), begun ? head : 'If it plays out');
+    $('if').hidden = begun; $('rv').hidden = $('rp').hidden = !begun;
+    if (begun) {
+      text($('rv'), gain(money) || '$0'); $('rv').className = money > 0 ? 'is-good' : money < 0 ? 'is-bad' : '';
+      text($('rp'), r.both ? 'Both levels were touched that day. The stop is counted first, to be cautious' : settled(r) ? 'Drag any edge to replay these days' : `Target ${gain(q.win)}, stop ${gain(-q.lose)}`);
+    }
+    $('back').disabled = !begun;
+    $('step').disabled = playing || settled(r) || seen >= AHEAD;
+    text($('play'), playing ? 'Pause' : settled(r) || seen >= AHEAD ? 'Another ending' : begun ? 'Keep playing' : 'Play forward');
+    $('undo').disabled = !undo.length;
+    $('long').setAttribute('aria-pressed', up); $('short').setAttribute('aria-pressed', !up);
+    for (const b of $('pct').children) b.setAttribute('aria-pressed', +b.dataset.v === p.risk);
+
+    const lim = bounds();
+    for (const k of ['t', 'e', 's']) set($('s' + k), { 'aria-valuemin': px(lim[k][0]), 'aria-valuemax': px(lim[k][1]), 'aria-valuenow': px(p[k]) });
+    const where = (a) => `${px(Math.abs(a - p.e))} ${a > p.e ? 'above' : 'below'} entry`;
+    $('st').setAttribute('aria-valuetext', `${px(p.t)}, ${where(p.t)}, makes ${usd(q.win)}, ratio ${q.ratio.toFixed(1)}`);
+    $('ss').setAttribute('aria-valuetext', `${px(p.s)}, ${where(p.s)}, loses ${usd(q.lose)}, quantity ${q.qty}${q.capped ? ', limited by account balance' : ''}, ratio ${q.ratio.toFixed(1)}`);
+    $('se').setAttribute('aria-valuetext', `${px(p.e)}, ${up ? 'long' : 'short'}, quantity ${q.qty}, ratio ${q.ratio.toFixed(1)}`);
+    set($('sd'), { 'aria-valuemin': 2, 'aria-valuemax': AHEAD, 'aria-valuenow': p.days, 'aria-valuetext': `${p.days} days` });
+    first = false;
+    return r;
+  }
+  const coarse = matchMedia('(pointer: coarse)'), hit = () => coarse.matches ? 44 : 24;
+
+  /* ---- changing the plan ---- */
+  const undo = [];
+  let keyed = '', keyAt = 0;
+  function save(tag = '') { // key presses on one edge count as one change
+    const now = performance.now(), same = tag && tag === keyed && now - keyAt < 900;
+    keyed = tag; keyAt = now;
+    if (!same) { undo.push({ ...plan }); if (undo.length > 60) undo.shift(); }
+  }
+  function bounds() {
+    const { dir, e, s, t } = plan;
+    return dir > 0 ? { t: [e + 1, HI], s: [LO, e - 1], e: [s + 1, t - 1] } : { t: [LO, e - 1], s: [e + 1, HI], e: [t + 1, s - 1] };
+  }
+  let pushed = 0;
+  function resist(k, way) { // the edge gives a little and springs back instead of turning the box inside out
+    const now = performance.now();
+    if (hf.reducedMotion || now - pushed < 160) return;
+    pushed = now;
+    for (const el of [$('l' + k), $('p' + k)]) { const base = el.style.transform || 'none', move = `translateY(${way * 4}px)`; el.animate([{ transform: base }, { transform: base === 'none' ? move : `${base} ${move}` }, { transform: base }], { duration: 90, easing: 'ease-out' }); }
+  }
+  function put(k, tick) {
+    if (k === 'd') { const n = clamp(tick, 2, AHEAD); if (n === plan.days) return false; plan.days = n; }
+    else {
+      const [a, b] = bounds()[k], v = clamp(tick, a, b);
+      if (tick !== v) resist(k, tick > v ? -1 : 1);
+      if (v === plan[k]) return false;
+      plan[k] = v;
+    }
+    view = { s: plan.s, t: plan.t };
+    cancelAnimationFrame(turning);
+    draw();
+    return true;
+  }
+  function shift(by, from = plan) { // the whole plan, distances kept
+    const lo = Math.min(from.s, from.t), hi = Math.max(from.s, from.t), n = clamp(by, LO - lo, HI - hi);
+    if (n !== by) resist('e', by > n ? -1 : 1);
+    if (plan.e === from.e + n) return;
+    plan.e = from.e + n; plan.s = from.s + n; plan.t = from.t + n;
+    view = { s: plan.s, t: plan.t };
+    draw();
+  }
+  let turning = 0;
+  function swing() { // the drawn box follows the plan over 220 ms. The numbers are already right
+    cancelAnimationFrame(turning);
+    const a = { ...view }, t0 = performance.now();
+    if (hf.reducedMotion) { view = { s: plan.s, t: plan.t }; return draw(); }
+    (function go(now) {
+      const f = clamp((now - t0) / 220, 0, 1), k = 1 - (1 - f) ** 3;
+      view = { s: a.s + (plan.s - a.s) * k, t: a.t + (plan.t - a.t) * k };
+      draw();
+      if (f < 1) turning = requestAnimationFrame(go);
+    })(t0);
+  }
+  function flip(dir) {
+    if (dir === plan.dir) return;
+    save();
+    const { e, s, t } = plan;
+    plan.dir = dir;
+    plan.s = clamp(2 * e - s, LO, HI); plan.t = clamp(2 * e - t, LO, HI);
+    swing();
+    hf.announce(`${dir > 0 ? 'Long' : 'Short'}. Stop ${px(plan.s)}, ${dir > 0 ? 'below' : 'above'} entry. Target ${px(plan.t)}`);
+  }
+
+  /* ---- pointer ---- */
+  let drag = null, magnet = false;
+  const at = (e) => { const b = chart.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  function pick({ x, y }) { // the nearest edge wins; stop and target win over entry when they are as close
+    const x0 = X(PAST), x1 = X(PAST + plan.days), reach = hit() / 2, ys = { t: Y(plan.t), s: Y(plan.s), e: Y(plan.e) };
+    const near = Object.entries(ys).map(([k, v]) => [k, Math.abs(y - v) + (k === 'e' ? 4 : 0)]).filter((q) => q[1] <= reach + (q[0] === 'e' ? 4 : 0)).sort((a, b) => a[1] - b[1])[0];
+    if (x > W - AXIS) { const l = ['t', 's', 'e'].find((k) => { const b = new DOMMatrix($('p' + k).style.transform).f; return y >= b - 2 && y <= b + 22; }); return l ?? null; }
+    if (near && x >= x0 - 10 && x <= x1 + (near ? 10 : 0)) return near[0];
+    const top = Math.min(ys.t, ys.s), bottom = Math.max(ys.t, ys.s);
+    if (y < top || y > bottom) return null;
+    if (Math.abs(x - x1) <= Math.max(8, reach * .7)) return 'd';
+    return x > x0 && x < x1 ? 'all' : null;
+  }
+  const CURSOR = { t: 'ns-resize', s: 'ns-resize', e: 'ns-resize', d: 'ew-resize', all: 'grab' };
+  function point(k) {
+    chart.style.cursor = drag ? (drag.k === 'all' ? 'grabbing' : CURSOR[drag.k]) : CURSOR[k] ?? 'default';
+    if (on !== k) { on = k; draw(); }
+  }
+  function snap(y, force) {
+    $('ring').style.display = 'none';
+    if (!magnet && !force) return null;
+    let best = null;
+    const all = [...history, ...future.slice(0, seen)];
+    for (let i = Math.max(start, PAST - 60); i < all.length; i++) for (const v of [all[i].h, all[i].l]) {
+      const d = Math.abs(Y(v) - y);
+      if (d < 8 && (!best || d < best.d || (d === best.d && i > best.i))) best = { d, v, i };
+    }
+    if (best) { $('ring').style.display = ''; set($('ring'), { cx: X(best.i + .5), cy: Y(best.v) }); }
+    return best?.v ?? null;
+  }
+  $('ring').style.display = 'none';
+  chart.addEventListener('pointerdown', (e) => {
+    if (e.button || drag) return;
+    const p = at(e), k = pick(p);
+    if (!k) return;
+    e.preventDefault();
+    halt(); cancelAnimationFrame(turning); view = { s: plan.s, t: plan.t };
+    chart.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, k, from: { ...plan }, y: p.y, x: p.x, gap: k === 'd' ? X(PAST + plan.days) - p.x : k === 'all' ? 0 : Y(plan[k]) - p.y };
+    $('s' + (k === 'all' ? 'e' : k)).focus({ preventScroll: true });
+    on = null; point(k);
+  });
+  const tickAt = (y) => Math.round(HI + 12 - y / (H - FOOT) * (HI - LO + 24));
+  chart.addEventListener('pointermove', (e) => {
+    const p = at(e);
+    if (!drag) { if (e.pointerType === 'mouse') point(pick(p)); return; }
+    if (e.pointerId !== drag.id) return;
+    if (drag.k === 'd') put('d', Math.round((p.x + drag.gap) / slot + start - PAST));
+    else if (drag.k === 'all') shift(tickAt(p.y) - tickAt(drag.y), drag.from);
+    else put(drag.k, snap(p.y + drag.gap, e.altKey) ?? tickAt(p.y + drag.gap));
+  });
+  function drop(e) {
+    if (e.pointerId !== drag?.id) return;
+    const { from } = drag;
+    drag = null; $('ring').style.display = 'none';
+    if (e.type === 'pointercancel') plan = from;
+    else if (JSON.stringify(from) !== JSON.stringify(plan)) { undo.push(from); keyed = ''; }
+    view = { s: plan.s, t: plan.t };
+    on = null; draw(); point(e.pointerType === 'mouse' ? pick(at(e)) : null);
+    if (e.type === 'pointerup') report();
+  }
+  chart.addEventListener('pointerup', drop);
+  chart.addEventListener('pointercancel', drop);
+  chart.addEventListener('pointerleave', () => { if (!drag) point(null); });
+
+  let reportTimer;
+  function report() { // spoken once things rest
+    clearTimeout(reportTimer);
+    if (hf.preview) return;
+    reportTimer = setTimeout(() => {
+      const q = sums(), r = result();
+      hf.announce(seen ? `${$('rh').textContent}. ${gain(r.from ? q.qty * (r.at - plan.e) * plan.dir * TICK : 0) || '$0'}` : `Quantity ${q.qty}, ratio ${q.ratio.toFixed(1)}, makes ${usd(q.win)} or loses ${usd(q.lose)}${q.capped ? '. Size limited by account balance' : ''}`);
+    }, 350);
+  }
+
+  /* ---- keyboard ---- */
+  addEventListener('keydown', () => document.getElementById('rrb').classList.add('is-keyed'), true); // the focus frame is for keys: after a drag it would hide the edge
+  addEventListener('pointerdown', () => document.getElementById('rrb').classList.remove('is-keyed'), true);
+  for (const k of ['t', 'e', 's', 'd']) {
+    const el = $('s' + k);
+    el.addEventListener('focus', () => { if (!drag && el.matches(':focus-visible')) { on = k; draw(); } });
+    el.addEventListener('blur', () => { if (!drag) { on = null; draw(); } });
+    el.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      const lim = k === 'd' ? [2, AHEAD] : bounds()[k], now = k === 'd' ? plan.days : plan[k], big = e.shiftKey ? (k === 'd' ? 5 : 10) : 1;
+      const by = { ArrowUp: big, ArrowRight: big, ArrowDown: -big, ArrowLeft: -big, PageUp: k === 'd' ? 5 : 10, PageDown: k === 'd' ? -5 : -10 }[e.key];
+      const to = e.key === 'Home' ? lim[0] : e.key === 'End' ? lim[1] : by === undefined ? null : now + by;
+      if (to === null) return;
+      e.preventDefault(); halt();
+      const before = { ...plan };
+      if (e.altKey && k !== 'd' && by) shift(by); else put(k, to);
+      if (JSON.stringify(before) !== JSON.stringify(plan)) { const after = plan; plan = before; save(k + e.altKey); plan = after; draw(); }
+      if (seen) report(); // the slider speaks its own value; the replay needs a sentence
+    });
+  }
+  function back() {
+    const p = undo.pop();
+    if (!p) return;
+    keyed = ''; plan = p; swing(); report();
+    if ($('undo').disabled && [document.body, $('undo')].includes(document.activeElement)) $('se').focus({ preventScroll: true });
+  }
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); back(); }
+    else if (e.key === 'Escape' && drag) { plan = drag.from; view = { s: plan.s, t: plan.t }; drag = null; $('ring').style.display = 'none'; draw(); }
+    else if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); $('play').click(); }
+  });
+
+  /* ---- playing the days ahead: each candle is drawn the way the price ran ---- */
+  let playing = false, raf = 0;
+  const DAY = 300;
+  function halt() { if (!playing && !live) return; playing = false; cancelAnimationFrame(raf); if (live) { live = null; seen++; } ahead(); draw(); }
+  function run(once) {
+    const c = future[seen];
+    if (!c || settled(result())) { playing = false; draw(); return; }
+    const stops = c.c >= c.o ? [c.o, c.l, c.h, c.c] : [c.o, c.h, c.l, c.c], way = [1, 2, 3].map((i) => Math.abs(stops[i] - stops[i - 1])), total = way[0] + way[1] + way[2] || 1;
+    const t0 = performance.now();
+    const next = () => {
+      live = null; seen++;
+      ahead();
+      const r = draw();
+      if (settled(r) || seen >= AHEAD) { playing = false; draw(); finish(r); } else if (playing && !once) run(); else { playing = false; draw(); report(); }
+    };
+    if (hf.reducedMotion) { raf = 0; setTimeout(() => { if (playing) next(); }, once ? 0 : DAY); return; }
+    (function go(now) {
+      if (!playing) return;
+      const f = clamp((now - t0) / DAY, 0, 1);
+      if (f >= 1) return next();
+      let left = f * total, i = 0;
+      while (i < 2 && left > way[i]) left -= way[i++];
+      const p = Math.round(stops[i] + Math.sign(stops[i + 1] - stops[i]) * left), past = [...stops.slice(0, i + 1), p];
+      live = { o: c.o, c: p, h: Math.max(...past), l: Math.min(...past) };
+      ahead(); draw();
+      raf = requestAnimationFrame(go);
+    })(t0);
+  }
+  function finish(r) {
+    if (!hf.reducedMotion && r.from) {
+      const line = r.end === 'stop' ? $('ls') : r.end === 'target' ? $('lt') : null;
+      line?.animate([{ strokeWidth: 10 }, { strokeWidth: 2 }], { duration: 420, easing: 'ease-out' });
+      $('hit').animate([{ r: '22px', opacity: .3 }, { r: '6px', opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    }
+    report();
+  }
+  function rewind() { playing = false; cancelAnimationFrame(raf); live = null; seen = 0; ahead(); draw(); }
+  $('play').addEventListener('click', () => {
+    if (playing) return halt();
+    if (settled(result()) || seen >= AHEAD) { rewind(); future = ending(++endingNo); }
+    playing = true; draw(); run();
+  });
+  $('step').addEventListener('click', () => { if (playing) return; playing = true; run(true); });
+  $('back').addEventListener('click', () => { rewind(); hf.announce('Back to day 0'); if ($('back').disabled) $('play').focus(); });
+
+  /* ---- buttons ---- */
+  $('long').addEventListener('click', () => { halt(); flip(1); });
+  $('short').addEventListener('click', () => { halt(); flip(-1); });
+  $('mag').addEventListener('click', () => { magnet = !magnet; $('mag').setAttribute('aria-pressed', magnet); });
+  $('undo').addEventListener('click', () => { halt(); back(); });
+  for (const v of [.5, 1, 2, 5]) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = `${v}%`; b.dataset.v = v;
+    b.addEventListener('click', () => { if (plan.risk === v) return; save(); plan.risk = v; draw(); report(); });
+    $('pct').append(b);
+  }
+
+  function size() {
+    W = chart.clientWidth; H = chart.clientHeight;
+    const room = W - AXIS;
+    slot = Math.max(8, room / (PAST + AHEAD + 2.5));
+    start = Math.max(0, Math.ceil(PAST + AHEAD + 2.5 - room / slot));
+    scenery(); ahead(); draw();
+  }
+  size();
+  new ResizeObserver(size).observe(chart);
+
+  /* Gallery card: the stop slides, quantity answers, then the days play out. */
+  if (hf.preview && !hf.reducedMotion) {
+    let id = 0, t = 2600, before = 0, phase = 'slide', wait = 0;
+    const home = { ...plan };
+    const loop = (now) => {
+      const dt = Math.min(50, now - before); before = now; t += dt;
+      if (phase === 'slide') {
+        on = 's';
+        put('s', home.s + Math.round(9 - 9 * Math.cos(t / 1500) - 14 * Math.max(0, Math.sin(t / 3000))));
+        if (t > 1500 * Math.PI * 4) { put('s', home.s); on = null; phase = 'play'; playing = true; run(); }
+      } else if (!playing) { wait += dt; if (wait > 2600) { wait = 0; t = 0; phase = 'slide'; rewind(); } }
+      id = requestAnimationFrame(loop);
+    };
+    const go = () => { before = performance.now(); id = requestAnimationFrame(loop); };
+    hf.on('pause', () => { cancelAnimationFrame(id); if (playing) { halt(); } });
+    hf.on('resume', () => { cancelAnimationFrame(id); go(); });
+    if (!hf.paused) go();
+  } else hf.on('pause', halt);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

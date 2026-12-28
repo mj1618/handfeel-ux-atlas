@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osprey: book a hall for the spring concert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .afs { position: relative; display: grid; grid-template: 50px minmax(200px, 1fr) 60px 152px / minmax(0, 1fr) 292px; column-gap: 20px; height: 100%; min-height: 560px; padding: 0 20px 10px; background: var(--bg); color: var(--text); font-size: 14px; line-height: 19px; overflow: hidden; }
+  .afs [hidden] { display: none !important; }
+  .afs button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .afs svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .afs canvas { display: block; }
+
+  .afs-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+  .afs-top b { font-size: 15px; font-weight: 600; }
+  .afs-top span { color: var(--text-muted); }
+  .afs-top p { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .afs-top p i { width: 8px; height: 8px; border-radius: 4px; background: var(--good); }
+  .afs.is-past .afs-top p { color: var(--warn); }
+  .afs.is-past .afs-top p i { border-radius: 0; width: 4px; height: 11px; background: none; border: solid var(--warn); border-width: 0 3px; box-sizing: content-box; }
+
+  .afs-view { position: relative; align-self: center; width: 100%; aspect-ratio: 1000 / 560; max-height: 100%; min-height: 0; border-radius: 6px; overflow: hidden; background: var(--surface-2); box-shadow: 0 0 0 1px var(--border); }
+  .afs-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .afs-side { grid-row: 2 / 3; grid-column: 2; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 14px; margin: -4px; padding: 4px; }
+  .afs-side h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-muted); }
+  .afs-ask { margin: 0; padding: 0 0 14px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 62px 1fr; gap: 3px 0; }
+  .afs-ask dt { color: var(--text-muted); } .afs-ask dd { margin: 0; font-weight: 500; }
+  .afs-plan { list-style: none; margin: 0; padding: 0; }
+  .afs-plan button { position: relative; display: grid; grid-template-columns: 28px 1fr auto; align-items: center; width: 100%; min-height: 40px; padding: 0 8px; border-radius: 6px; text-align: left; }
+  .afs-plan button:hover { background: var(--surface-2); }
+  .afs-plan button::before { content: ""; width: 14px; height: 14px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .afs-plan .is-done button::before { background: var(--good); box-shadow: none; }
+  .afs-plan .is-done button::after { content: ""; position: absolute; left: 12.500px; top: 50%; width: 6px; height: 3.500px; margin-top: -3.500px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .afs-plan .is-on button { background: var(--surface); box-shadow: 0 0 0 1px var(--border); font-weight: 600; }
+  .afs-plan .is-on button::before { box-shadow: inset 0 0 0 4px var(--accent); }
+  .afs-plan .is-yet button { color: var(--text-muted); }
+  .afs-plan small { font-size: 13px; color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+  .afs-bar { grid-column: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .afs .afs-play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 20px; flex: none; }
+  .afs-play:hover { background: var(--surface-2) !important; }
+  .afs-play svg { fill: currentColor; }
+  .afs-at { font: 600 21px/28px var(--font-mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 66px; }
+  .afs-act { min-width: 0; margin-right: auto; }
+  .afs-act b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .afs-act span { color: var(--text-muted); }
+  .afs .afs-restore { flex: none; min-width: 214px; height: 46px; padding: 0 16px 0 14px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); display: grid; grid-template-columns: 26px 1fr; align-items: center; text-align: left; line-height: 17px; font-variant-numeric: tabular-nums; }
+  .afs-restore svg { width: 18px; color: var(--accent); }
+  .afs-restore b { display: block; font-weight: 600; } .afs-restore span { font-size: 13px; color: var(--text-muted); }
+  .afs-restore:hover:not([aria-disabled=true]), .afs-restore[aria-expanded=true] { background: var(--accent) !important; color: var(--on-accent); }
+  .afs-restore:hover:not([aria-disabled=true]) :is(svg, span), .afs-restore[aria-expanded=true] :is(svg, span) { color: var(--on-accent); }
+  .afs .afs-restore[aria-disabled=true] { box-shadow: inset 0 0 0 1px var(--border); background: none; color: var(--text-muted); cursor: default; }
+  .afs-restore[aria-disabled=true] svg { color: inherit; opacity: .5; }
+  .afs-livebox { grid-column: 2; display: grid; align-items: center; }
+  .afs .afs-live { height: 46px; padding: 0 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .afs .afs-live[aria-disabled=true] { background: none; color: var(--text-muted); cursor: default; font-weight: 500; padding: 0; justify-content: flex-end; }
+  .afs-live span { font-weight: 500; }
+  .afs-live.is-bump span { animation: afs-bump 380ms var(--ease-spring); }
+  @keyframes afs-bump { from { transform: translateY(-7px); opacity: .3; } }
+
+  /* ---- the strip ---- */
+  .afs-strip { position: relative; grid-column: 1 / -1; height: 148px; cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 4px; }
+  .afs-strip:focus-visible { outline-offset: 4px; }
+  .afs-strip > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .afs-later { position: absolute; top: 0; bottom: 6px; right: 0; background: var(--bg); opacity: .5; pointer-events: none; }
+  .afs.is-asking .afs-later { opacity: .82; background: repeating-linear-gradient(-45deg, var(--bg) 0 6px, color-mix(in srgb, var(--bad) 40%, var(--bg)) 6px 8px); }
+  .afs-head, .afs-ghost { position: absolute; left: 0; top: 0; bottom: 12px; width: 0; pointer-events: none; }
+  .afs-head::before { content: ""; position: absolute; left: -1.500px; top: 6px; bottom: 0; width: 3px; background: var(--accent); box-shadow: 0 0 0 1.500px var(--bg); }
+  .afs-head::after { content: ""; position: absolute; left: -9px; top: 0; width: 18px; height: 20px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); transition: transform var(--dur-2) var(--ease-spring); transform-origin: 50% 100%; }
+  .afs-strip.is-held .afs-head::after { transform: scale(1.35); }
+  .afs-ghost::before { content: ""; position: absolute; left: -.5px; top: 0; bottom: 0; width: 1px; background: var(--text); }
+  .afs-tip { position: absolute; z-index: 4; left: 0; bottom: 100%; margin-bottom: 8px; width: 250px; padding: 5px; border-radius: 8px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); pointer-events: none; }
+  .afs-tip canvas { width: 240px; height: 134px; border-radius: 4px; }
+  .afs-tip p { display: flex; gap: 10px; margin: 5px 4px 2px; font-weight: 600; }
+  .afs-tip p span { font-family: var(--font-mono); font-weight: 500; color: var(--text-muted); }
+  .afs-fine { position: absolute; z-index: 4; left: 0; bottom: 100%; margin-bottom: 8px; padding: 4px 10px; border-radius: 14px; background: var(--text); color: var(--bg); font-weight: 600; white-space: nowrap; pointer-events: none; }
+
+  .afs-ask-box { position: absolute; z-index: 5; right: 332px; bottom: 222px; width: 420px; padding: 16px 18px; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); transform-origin: 80% 100%; animation: afs-in 240ms var(--ease-spring); }
+  @keyframes afs-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+  .afs-ask-box h2 { margin: 0 0 4px; font-size: 17px; line-height: 23px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .afs-ask-box p { margin: 0 0 10px; color: var(--text-muted); }
+  .afs-ask-box .afs-warn { display: grid; grid-template-columns: 26px 1fr; align-items: start; color: var(--warn); font-weight: 600; }
+  .afs-warn svg { width: 18px; margin-top: 1px; }
+  .afs-ask-box label { display: block; margin-bottom: 4px; font-weight: 600; }
+  .afs-ask-box label span { color: var(--text-muted); font-weight: 400; }
+  .afs-ask-box input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--text-muted); border-radius: 7px; background: var(--bg); font-size: 15px; }
+  .afs-ask-box input::placeholder { color: var(--text-muted); opacity: 1; }
+  .afs-ask-box div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .afs-ask-box button { height: 42px; padding: 0 16px; border-radius: 8px; font-weight: 600; }
+  .afs-ask-box button:hover { background: var(--surface-2); }
+  .afs-ask-box .afs-yes, .afs-ask-box .afs-yes:hover { background: var(--accent); color: var(--on-accent); }
+  .afs-toast { position: absolute; z-index: 6; left: 50%; bottom: 226px; display: flex; align-items: center; min-height: 46px; padding: 0 4px 0 18px; border-radius: 8px; background: var(--text); color: var(--bg); transform: translateX(-50%); animation: afs-up var(--dur-2) var(--ease-out); font-variant-numeric: tabular-nums; }
+  .afs-toast button { height: 44px; padding: 0 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .afs-toast button:focus-visible { outline-color: var(--bg); outline-offset: -5px; }
+  @keyframes afs-up { from { opacity: 0; transform: translate(-50%, 12px); } }
+  @media (prefers-reduced-motion: reduce) { .afs *, .afs *::after { transition-duration: 0s !important; animation-duration: 1ms !important; } }
+</style>
+
+<main class="afs" id="afs">
+  <header class="afs-top"><b>Osprey</b><span>Book a hall for the spring concert</span><p id="afs-status"><i></i><span style="color:inherit"></span></p></header>
+  <div class="afs-view" id="afs-view"><canvas id="afs-screen" role="img"></canvas></div>
+  <section class="afs-side">
+    <div><h2>You asked for</h2>
+      <dl class="afs-ask"><dt>Date</dt><dd>Sunday 12 March, 7 pm</dd><dt>Seats</dt><dd>140, with a tuned piano</dd><dt>Budget</dt><dd>Up to £300</dd></dl></div>
+    <div><h2>Osprey's plan</h2><ol class="afs-plan" id="afs-plan"></ol></div>
+  </section>
+  <div class="afs-bar">
+    <button type="button" class="afs-play" id="afs-play" aria-label="Play from here"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path stroke="none" d="M4 2.500v11l9-5.500z"/></svg></button>
+    <div class="afs-at" id="afs-at"></div>
+    <div class="afs-act"><b id="afs-act"></b><span id="afs-sub"></span></div>
+    <button type="button" class="afs-restore" id="afs-restore" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3v4.500h4.500M3.400 7.300A6.300 6.300 0 1 1 3 11"/></svg><div><b></b><span></span></div></button>
+  </div>
+  <div class="afs-livebox"><button type="button" class="afs-live" id="afs-live"><b></b><span></span></button></div>
+  <div class="afs-strip" id="afs-strip" role="slider" tabindex="0" aria-label="Session timeline" aria-valuemin="0">
+    <canvas id="afs-film"></canvas>
+    <div class="afs-later" id="afs-later"></div>
+    <div class="afs-ghost" id="afs-ghost" hidden></div>
+    <div class="afs-head" id="afs-head"></div>
+    <div class="afs-tip" id="afs-tip" hidden><canvas id="afs-mini"></canvas><p><span></span><b></b></p></div>
+    <div class="afs-fine" id="afs-fine" hidden>Fine scrubbing</div>
+  </div>
+  <form class="afs-ask-box" id="afs-box" role="dialog" aria-labelledby="afs-q" hidden>
+    <h2 id="afs-q"></h2><p id="afs-why"></p>
+    <p class="afs-warn" id="afs-warn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14v10H2zM2 5l7 5 7-5"/></svg><span></span></p>
+    <label for="afs-hint">Hint for Osprey <span>(optional)</span></label>
+    <input id="afs-hint" type="text" autocomplete="off" maxlength="120" placeholder="What should it do differently?">
+    <div><button type="button" id="afs-no">Cancel</button><button type="submit" class="afs-yes" id="afs-yes"></button></div>
+  </form>
+  <div class="afs-toast" id="afs-toast" hidden><span></span><button type="button">Undo</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('afs-' + id);
+  const root = document.getElementById('afs');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (k) => k * k * (3 - 2 * k);
+  const sec = (s) => { const [m, n] = s.split(':'); return m * 60 + +n; };
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const spoken = (t) => { const m = Math.floor(t / 60), s = Math.floor(t % 60); return [m && `${m} min`, (s || !m) && `${s} s`].filter(Boolean).join(' '); };
+
+  /* ---- the run ----
+     Each moment changes a few facts about the agent's screen. Everything drawn, large or small, comes from render(t). */
+  const STEPS = ['Read the brief', 'Search halls', 'Compare prices', 'Fill in the booking form', 'Prepare confirmation'];
+  const HALLS = [['Tithe Barn', 90, 'No', 180], ['Weir Street Hall', 160, 'Yes', 260], ['Old Corn Exchange', 300, 'Yes', 520], ['Scout Hut', 60, 'No', 75]];
+  const MONTHS = { 1: ['February', 2, 29], 2: ['March', 3, 31], 3: ['April', 6, 30], 4: ['May', 1, 31] }; // name, column of the 1st with Monday as 1, days
+  const DATES = { 2: 'Sunday 12 March', 4: 'Friday 12 May' };
+  const LETTER = [(s) => 'Dear choir,', (s) => `Weir Street Hall is held for us on ${DATES[s.date] || 'our date'}, from 7 pm.`, () => 'Doors open at 6.15. The hall has 160 seats and a tuned piano.', () => 'The hire costs £260, inside our budget of £300.', () => 'The address is 4 Weir Street, behind the library.', () => 'Parking is free after six in the mill yard.', () => 'Please bring your own folders and a pencil.', () => 'With best wishes, Osprey'];
+  const QUESTION = 'Hello. Is the piano at Weir Street tuned, and is there step-free access to the stage?';
+  const D = (at, step, act, set, cur, more) => ({ at: sec(at), step, act, set, cur, ...more });
+  const RUN = [
+    D('0:00', 1, 'Opens the brief', { app: 'brief', hl: '' }, [500, 300], { cp: false }),
+    D('0:12', 1, 'Reads the seating line', { hl: 'seats' }, [560, 284]),
+    D('0:21', 1, 'Marks the date', { hl: 'date' }, [610, 236]),
+    D('0:31', 1, 'Marks the budget', { hl: 'budget' }, [540, 380]),
+    D('0:42', 1, 'Checks the piano note', { hl: 'piano' }, [520, 332]),
+    D('0:52', 2, 'Opens the council site', { app: 'web', page: 'search', q: '' }, [300, 21]),
+    D('1:01', 2, 'Clicks the search box', { focus: 'q' }, [360, 226], { click: 1 }),
+    D('1:06', 2, 'Types a search', { q: '140 seats, piano' }, [400, 240], { type: ['q', 6], w: 2 }),
+    D('1:16', 2, 'Runs the search', { page: 'results', scroll: 0 }, [812, 226], { click: 1 }),
+    D('1:26', 2, 'Scrolls the results', { scroll: 90 }, [820, 380]),
+    D('1:38', 2, 'Opens Tithe Barn', { page: 'hall', hall: 0, scroll: 0 }, [330, 150], { click: 1 }),
+    D('1:52', 2, 'Goes back, too few seats', { page: 'results' }, [40, 21], { click: 1 }),
+    D('2:01', 2, 'Opens Weir Street Hall', { page: 'hall', hall: 1 }, [350, 270], { click: 1 }),
+    D('2:16', 2, 'Looks at the photos', { photo: 1 }, [780, 210], { click: 1 }),
+    D('2:27', 2, 'Reads about the piano', { photo: 2 }, [420, 448]),
+    D('2:36', 3, 'Waits in the site queue', { page: 'queue' }, [640, 21], { click: 1, idle: 190 }),
+    D('5:46', 3, 'Gets the price list', { page: 'prices', sorted: 0, row: -1 }, [500, 330]),
+    D('5:55', 3, 'Sorts by price', { sorted: 1 }, [812, 152], { click: 1 }),
+    D('6:06', 3, 'Compares two halls', { row: 0 }, [300, 280]),
+    D('6:19', 3, 'Picks Weir Street Hall', { row: 1 }, [300, 336], { click: 1 }),
+    D('6:30', 3, 'Starts an email to the caretaker', { app: 'mail', body: '', sent: 0, reply: 0 }, [200, 100], { tag: 'mail' }),
+    D('6:38', 3, 'Writes a question', { body: QUESTION }, [260, 240], { type: ['body', 15], w: 2.4, tag: 'mail' }),
+    D('6:56', 3, 'Sends the email', { sent: 1 }, [132, 470], { click: 1, tag: 'mail', ext: 'email', w: 1.4 }),
+    D('7:00', 3, 'Waits for a reply', {}, [420, 420], { idle: 84, tag: 'mail', cp: false }),
+    D('8:24', 3, 'Reads the reply', { reply: 1 }, [300, 330]),
+    D('8:36', 4, 'Opens the booking form', { app: 'web', page: 'form', name: '', seats: '', date: 0, time: '', piano: 0, cal: 0 }, [500, 21]),
+    D('8:45', 4, 'Types the group name', { name: 'Fernhill Choir' }, [300, 134], { type: ['name', 5], w: 2 }),
+    D('8:55', 4, 'Types the number of seats', { seats: '140' }, [240, 210], { type: ['seats', 2] }),
+    D('9:03', 4, 'Opens the date picker', { cal: 1 }, [440, 286], { click: 1 }),
+    D('9:09', 4, 'Presses next month', { cal: 2 }, [880, 146], { click: 1, tag: 'pick' }),
+    D('9:12', 4, 'Presses next month', { cal: 3 }, [880, 146], { click: 1, tag: 'pick' }),
+    D('9:14', 4, 'Presses next month', { cal: 4 }, [880, 146], { click: 1, tag: 'pick' }),
+    D('9:20', 4, 'Picks the 12th', { cal: 0, date: 4 }, [796, 256], { click: 1, tag: 'pick', w: 1.4 }),
+    D('9:31', 4, 'Sets the start time', { time: '7 pm' }, [300, 362], { click: 1 }),
+    D('9:42', 4, 'Ticks the piano', { piano: 1 }, [100, 428], { click: 1 }),
+    D('9:54', 4, 'Rereads the form', {}, [420, 340]),
+    D('10:06', 4, 'Waits for the availability check', { page: 'checking' }, [150, 496], { click: 1, idle: 52 }),
+    D('10:58', 5, 'Gets the hold', { page: 'summary' }, [500, 340]),
+    D('11:10', 5, 'Reads the summary', {}, [420, 280]),
+    D('11:22', 5, 'Opens a blank letter', { app: 'letter', paras: 0 }, [500, 200]),
+    D('11:30', 5, 'Writes the opening', { paras: 2 }, [300, 190], { type: ['paras', 12], w: 2.4 }),
+    D('11:50', 5, 'Writes about doors and seats', { paras: 3 }, [300, 280], { type: ['paras', 12], w: 2 }),
+    D('12:12', 5, 'Adds the price', { paras: 4 }, [300, 330], { type: ['paras', 7], w: 1.6 }),
+    D('12:26', 5, 'Saves a copy', { app: 'term', term: 1 }, [500, 300]),
+    D('12:38', 5, 'Makes a calendar file', { term: 2 }, [500, 340], { w: 1.4 }),
+    D('12:52', 5, 'Goes back to the letter', { app: 'letter' }, [420, 230]),
+    D('13:03', 5, 'Rereads the letter', {}, [600, 300]),
+    D('13:14', 5, 'Adds the address', { paras: 5 }, [300, 380], { type: ['paras', 4] }),
+    D('13:20', 5, 'Checks the budget', {}, [520, 334]),
+    D('13:27', 5, 'Adds a parking note', { paras: 6 }, [300, 430], { type: ['paras', 4] }),
+    D('13:33', 5, 'Adds a reminder', { paras: 7 }, [300, 470], { type: ['paras', 4] }),
+    D('13:40', 5, 'Signs the letter', { paras: 8 }, [300, 510], { type: ['paras', 2] }),
+    D('13:46', 5, 'Attaches the calendar file', { attach: 1 }, [800, 74], { click: 1 }),
+    D('13:52', 5, 'Waits for your approval', { done: 1 }, [500, 520], { idle: 1e6 })
+  ];
+  RUN.forEach((d, i) => { d.ri = i; }); // where to pick the script up again after a restore
+  const START = 789; // 13:09: most of the run has happened, a few moments are still to come
+
+  let M = [], queue = [], now = START;
+  const push = (def, t) => { M.push({ ...def, t, state: { ...(M.at(-1)?.state || {}), ...def.set } }); };
+  RUN.forEach((d) => { if (d.at <= START) push(d, d.at); else queue.push({ ...d, gap: 0, due: d.at }); });
+
+  const indexAt = (t, arr = M) => { let lo = 0, hi = arr.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (arr[mid].t <= t + 1e-6) lo = mid; else hi = mid - 1; } return lo; };
+
+  /* ---- time to pixels: active time is to scale, idle stretches shrink to a narrow break ---- */
+  const BREAK = 30, LINGER = 4;
+  let W = 1160, cap = 530, capGoal = 530, pieces = [];
+  function layout() {
+    pieces = []; let t = 0, active = 0, breaks = 0;
+    M.forEach((m, i) => {
+      const end = M[i + 1]?.t ?? now;
+      if (m.idle && end - m.t > LINGER + 6) { pieces.push([t, m.t + LINGER, 0], [m.t + LINGER, end, 1, i]); active += m.t + LINGER - t; breaks++; t = end; }
+    });
+    if (now > t) { pieces.push([t, now, 0]); active += now - t; }
+    let x = 0; const k = (W - breaks * BREAK) / cap;
+    pieces.forEach((p) => { p.x0 = x; x += p[2] ? BREAK : (p[1] - p[0]) * k; p.x1 = x; });
+    layout.active = active; layout.k = k;
+  }
+  const xOf = (t) => { const p = pieces.find((q) => t <= q[1]) || pieces.at(-1); return p.x0 + clamp((t - p[0]) / (p[1] - p[0] || 1), 0, 1) * (p.x1 - p.x0); };
+  const tOf = (x) => { const p = pieces.find((q) => x <= q.x1) || pieces.at(-1); return p[0] + clamp((x - p.x0) / (p.x1 - p.x0 || 1), 0, 1) * (p[1] - p[0]); };
+
+  /* ---- drawing the agent's screen, on a 1000 by 560 sheet ---- */
+  let C = {}, FONT = 'sans-serif', MONO = 'monospace';
+  function readTheme() {
+    const s = getComputedStyle(document.documentElement), g = (n) => s.getPropertyValue('--' + n).trim();
+    C = Object.fromEntries(['bg', 'surface', 'surface-2', 'text', 'text-muted', 'border', 'accent', 'on-accent', 'good', 'warn', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6'].map((n) => [n, g(n)]));
+    FONT = g('font-ui'); MONO = g('font-mono');
+  }
+  let c; // the context being drawn to
+  const box = (x, y, w, h, fill, line, r = 5) => { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = 1.5; c.stroke(); } };
+  const say = (s, x, y, size = 18, col = C.text, weight = 400, align = 'left', font = FONT) => { c.font = `${weight} ${size}px ${font}`; c.textAlign = align; c.fillStyle = col; c.fillText(s, x, y); };
+  const fade = (a, fn) => { const o = c.globalAlpha; c.globalAlpha = o * a; fn(); c.globalAlpha = o; };
+  function wrap(s, x, y, w, size, lh, col, weight) {
+    c.font = `${weight || 400} ${size}px ${FONT}`; let ln = '';
+    for (const wd of s.split(' ')) { const t = ln ? ln + ' ' + wd : wd; if (c.measureText(t).width > w && ln) { say(ln, x, y, size, col, weight); y += lh; ln = wd; } else ln = t; }
+    say(ln, x, y, size, col, weight); return y + lh;
+  }
+  function photo(x, y, w, h, i) { // a hall, as simple shapes
+    c.save(); c.beginPath(); c.roundRect(x, y, w, h, 5); c.clip();
+    const k = C['c' + (i % 6 + 1)]; c.fillStyle = C['surface-2']; c.fillRect(x, y, w, h);
+    fade(.35, () => { c.fillStyle = k; c.fillRect(x, y, w, h); });
+    c.fillStyle = k; c.beginPath(); c.moveTo(x + w * .15, y + h * .5); c.lineTo(x + w * .5, y + h * .2); c.lineTo(x + w * .85, y + h * .5); c.fill();
+    fade(.75, () => c.fillRect(x + w * .2, y + h * .5, w * .6, h * .5));
+    c.fillStyle = C.surface; for (let n = 0; n < 3; n++) c.fillRect(x + w * (.28 + n * .18), y + h * .6, w * .08, h * .22);
+    c.restore();
+  }
+  function chrome(title, web) {
+    c.fillStyle = C['surface-2']; c.fillRect(0, 0, 1000, 42); c.fillStyle = C.border; c.fillRect(0, 41, 1000, 1);
+    if (web) { say('\u2039', 30, 29, 26, C['text-muted']); box(70, 8, 640, 26, C.surface, null, 13); say(title, 88, 27, 15, C['text-muted']); } else say(title, 24, 28, 17, C.text, 600);
+  }
+  const field = (label, val, x, y, w, on) => { say(label, x, y, 15, C['text-muted']); box(x, y + 9, w, 42, C.surface, on ? C.accent : C.border); say(val, x + 14, y + 37, 20, C.text, 500); if (on) { c.fillStyle = C.accent; c.fillRect(x + 17 + c.measureText(val).width, y + 19, 2, 23); } };
+  const btn = (s, x, y, w, on = true) => { box(x, y, w, 42, on ? C.accent : C['surface-2']); say(s, x + w / 2, y + 28, 18, on ? C['on-accent'] : C['text-muted'], 600, 'center'); };
+
+  const SCENE = {
+    brief(s) {
+      chrome('Brief from the choir'); c.fillStyle = C.bg; c.fillRect(0, 42, 1000, 518); box(180, 72, 640, 520, C.surface, C.border, 3);
+      say('Fernhill Choir, spring concert', 230, 136, 30, C.text, 600);
+      const rows = [['date', 'When', 'Sunday 12 March, 7 pm'], ['seats', 'Seats', '140'], ['piano', 'Piano', 'Yes, and tuned'], ['budget', 'Budget', 'Up to £300']];
+      rows.forEach(([k, a, b], i) => { const y = 206 + i * 48; if (s.hl === k) fade(.28, () => box(222, y - 27, 480, 40, C.c4)); say(a, 234, y, 20, C['text-muted']); say(b, 340, y, 22, C.text, 500); });
+      wrap('Please show me a draft confirmation before anything is paid.', 234, 424, 520, 19, 28, C.text);
+    },
+    web(s, f, m) {
+      c.fillStyle = C.bg; c.fillRect(0, 42, 1000, 518);
+      SCENE[s.page](s, f, m);
+      chrome({ search: 'fernhill.example/halls', results: 'fernhill.example/halls?find', hall: 'fernhill.example/halls/' + HALLS[s.hall ?? 0][0].toLowerCase().replace(/ /g, '-'), queue: 'fernhill.example/prices', prices: 'fernhill.example/prices', form: 'fernhill.example/book', checking: 'fernhill.example/book', summary: 'fernhill.example/book/held' }[s.page], true);
+    },
+    search(s) { say('Halls and rooms to hire', 130, 140, 34, C.text, 600); say('Fernhill Town Council', 130, 172, 18, C['text-muted']); box(130, 200, 600, 50, C.surface, s.focus ? C.accent : C.border); say(s.q || 'Seats, equipment or street', 150, 232, 20, s.q ? C.text : C['text-muted']); btn('Search', 746, 204, 130); for (let i = 0; i < 3; i++) photo(130 + i * 254, 300, 238, 170, i + 3); },
+    results(s) { HALLS.forEach((h, i) => { const y = 66 + i * 122 - (s.scroll || 0); box(110, y, 780, 108, C.surface, C.border); photo(122, y + 12, 140, 84, i); say(h[0], 284, y + 44, 24, C.text, 600); say(`${h[1]} seats${h[2] === 'Yes' ? ', piano' : ''}`, 284, y + 76, 18, C['text-muted']); say('View', 860, y + 62, 18, C.accent, 600, 'right'); }); },
+    hall(s) { const h = HALLS[s.hall]; photo(110, 66, 780, 300, s.hall + (s.photo && s.hall === 1 ? s.photo * 2 : 0)); say(h[0], 110, 414, 32, C.text, 600); say(`${h[1]} seats`, 890, 414, 24, C['text-muted'], 400, 'right'); say(h[2] === 'Yes' ? 'Upright piano on the stage. Ask the caretaker about tuning.' : 'No piano. Folding chairs only.', 110, 454, 20, C.text); say('Kitchen, step-free entrance, 20 parking spaces', 110, 486, 20, C['text-muted']); },
+    queue(s, f) { const left = Math.ceil(212 * (1 - f)); say('You are in a queue', 500, 200, 36, C.text, 600, 'center'); say('The price list is busy. Keep this page open.', 500, 238, 20, C['text-muted'], 400, 'center'); say(String(left), 500, 350, 84, C.text, 600, 'center'); say('people ahead of you', 500, 386, 20, C['text-muted'], 400, 'center'); box(250, 424, 500, 10, C['surface-2'], null, 5); box(250, 424, Math.max(10, 500 * f), 10, C.accent, null, 5); },
+    prices(s) {
+      say('Evening hire, Friday to Sunday', 110, 104, 28, C.text, 600); [['Hall', 130], ['Seats', 470], ['Piano', 600], ['Evening', 860]].forEach(([t, x], i) => say(t + (i === 3 && s.sorted ? ' \u2191' : ''), x, 158, 17, C['text-muted'], 600, i === 3 ? 'right' : 'left'));
+      const order = s.sorted ? [3, 0, 1, 2] : [0, 1, 2, 3], hot = s.row >= 0 ? (s.row ? 1 : 0) : -1;
+      order.forEach((h, i) => { const y = 176 + i * 58, r = HALLS[h]; box(110, y, 780, 50, C.surface, h === hot ? C.accent : C.border); if (h === hot) fade(.16, () => box(110, y, 780, 50, C.accent)); say(r[0], 130, y + 33, 21, C.text, 500); say(r[1], 470, y + 33, 21); say(r[2], 600, y + 33, 21); say('£' + r[3], 860, y + 33, 21, C.text, 600, 'right'); });
+    },
+    form(s, f, m) {
+      say('Book Weir Street Hall', 70, 88, 28, C.text, 600);
+      const on = m?.type?.[0];
+      field('Group', s.name || '', 70, 116, 440, on === 'name'); field('Seats', s.seats || '', 70, 192, 200, on === 'seats');
+      field('Date', DATES[s.date] || '', 70, 268, 440, !!s.cal); field('Start', s.time || '', 70, 344, 200);
+      box(70, 414, 26, 26, s.piano ? C.accent : C.surface, s.piano ? null : C.border, 4);
+      if (s.piano) { c.beginPath(); c.moveTo(76, 427); c.lineTo(81, 433); c.lineTo(90, 421); c.strokeStyle = C['on-accent']; c.lineWidth = 3; c.stroke(); }
+      say('We need the piano', 108, 434, 19); btn('Continue', 70, 474, 160, !!s.piano);
+      if (s.cal) {
+        const [name, first, days] = MONTHS[s.cal]; box(560, 110, 370, 326, C.surface, C.border, 8); say(name, 745, 154, 24, C.text, 600, 'center'); say('\u2039', 610, 153, 28, C['text-muted'], 400, 'center'); say('\u203a', 880, 153, 28, C.text, 600, 'center');
+        'MTWTFSS'.split('').forEach((d, i) => say(d, 595 + i * 50, 190, 15, C['text-muted'], 600, 'center'));
+        for (let d = 1; d <= days; d++) { const n = d + first - 2, x = 595 + n % 7 * 50, y = 224 + Math.floor(n / 7) * 38; say(d, x, y, 18, C.text, 400, 'center'); }
+      } else { photo(560, 116, 370, 200, 1); say('Weir Street Hall', 560, 352, 22, C.text, 600); say('160 seats, piano, £260 an evening', 560, 382, 18, C['text-muted']); }
+    },
+    checking(s, f) { fade(.4, () => SCENE.form(s, 0)); box(320, 210, 360, 130, C.surface, C.border, 8); say('Checking the hall is free', 500, 262, 22, C.text, 600, 'center'); c.beginPath(); c.arc(500, 302, 14, f * 80, f * 80 + 4.4); c.strokeStyle = C.accent; c.lineWidth = 4; c.stroke(); },
+    summary(s) { box(200, 80, 600, 430, C.surface, C.border, 8); c.fillStyle = C.good; c.beginPath(); c.arc(250, 134, 16, 0, 7); c.fill(); say('Held for 48 hours', 282, 143, 28, C.text, 600); [['Hall', 'Weir Street Hall'], ['Date', DATES[s.date]], ['Start', s.time], ['Seats', s.seats], ['Price', '£260']].forEach(([a, b], i) => { const y = 216 + i * 50; say(a, 236, y, 19, C['text-muted']); say(b, 360, y, 22, C.text, 500); c.fillStyle = C.border; c.fillRect(236, y + 16, 528, 1); }); },
+    mail(s, f, m) {
+      chrome('Mail'); c.fillStyle = C.surface; c.fillRect(0, 42, 1000, 518);
+      say('To', 70, 96, 18, C['text-muted']); say('Caretaker, Weir Street Hall', 170, 96, 20, C.text, 500); say('Subject', 70, 136, 18, C['text-muted']); say('A question about the piano', 170, 136, 20, C.text, 500); c.fillStyle = C.border; c.fillRect(70, 160, 860, 1);
+      wrap(s.body || '', 70, 206, 820, 21, 31, C.text);
+      if (!s.sent) btn('Send', 70, 450, 120, !!s.body); else if (!s.reply) { box(70, 450, 220, 42, C['surface-2']); say('Sent at 6:56', 180, 478, 18, C.good, 600, 'center'); }
+      if (s.reply) { box(70, 300, 820, 190, C['surface-2'], null, 8); say('Caretaker, Weir Street Hall', 96, 340, 18, C['text-muted'], 600); wrap('Tuned in January. The ramp is on the left of the stage, and I can open up from five.', 96, 378, 760, 21, 31, C.text); }
+    },
+    letter(s, f, m) {
+      chrome('Confirmation, draft'); c.fillStyle = C.bg; c.fillRect(0, 42, 1000, 518); box(140, 66, 720, 520, C.surface, C.border, 3);
+      if (s.attach) { box(690, 56, 200, 36, C['surface-2'], C.border); say(`concert-12-${s.date === 2 ? 'mar' : 'may'}.ics`, 790, 80, 16, C.text, 500, 'center'); }
+      let y = 124; const n = s.paras || 0, typing = m?.type?.[0] === 'paras';
+      const from = typing ? m.from : n;
+      const full = LETTER.map((l) => l(s)); const fresh = full.slice(from, n).join('').length; let room = typing ? Math.floor(fresh * f) : 1e9;
+      for (let i = 0; i < n; i++) { let t = full[i]; if (i >= from) { t = t.slice(0, Math.max(0, room)); room -= full[i].length; } if (t) y = wrap(t, 190, y, 620, 20, 29, C.text) + 14; }
+      if (typing && f < 1) { c.fillStyle = C.accent; c.fillRect(190, y - 12, 2, 20); }
+      if (s.done) { box(300, 494, 400, 50, C.accent, null, 8); say('Ready for you to approve', 500, 526, 20, C['on-accent'], 600, 'center'); }
+    },
+    term(s) {
+      chrome('Terminal'); c.fillStyle = C.text; c.fillRect(0, 42, 1000, 518);
+      const d = s.date === 2 ? 'mar' : 'may', L = [['$ save letter --to concert', 0], ['  wrote confirmation.txt, 4 paragraphs', 1], ...(s.term > 1 ? [['$ calendar add "Spring concert" --draft', 0], [`  wrote concert-12-${d}.ics`, 1], ['  1 event, 7 pm to 10 pm', 1]] : [])];
+      L.forEach(([t, dim], i) => fade(dim ? .8 : 1, () => say(t, 40, 96 + i * 36, 22, C.bg, dim ? 400 : 600, 'left', MONO)));
+    }
+  };
+
+  // The one drawing function. Give it a context, a size and a time.
+  function render(ctx, w, h, t, arr = M, small = false) {
+    c = ctx;
+    const i = indexAt(t, arr), m = arr[i], next = arr[i + 1] || (arr === M && queue[0] ? { ...queue[0], t: queue[0].due } : null);
+    const s = { ...m.state };
+    let f = 0;
+    if (m.type) {
+      f = clamp((t - m.t) / m.type[1], 0, 1);
+      if (typeof s[m.type[0]] === 'string') { const v = s[m.type[0]]; s[m.type[0]] = v.slice(0, Math.ceil(v.length * f)); }
+    } else if (m.idle) f = clamp((t - m.t) / Math.max(20, (next?.t ?? now + 30) - m.t), 0, 1);
+    const prev = arr[i - 1]?.state;
+    if (prev && !hf.reducedMotion && s.app === 'web' && prev.page === s.page && prev.scroll !== s.scroll) s.scroll = (prev.scroll || 0) + ((s.scroll || 0) - (prev.scroll || 0)) * ease(clamp((t - m.t) / 1.2, 0, 1));
+    const meta = m.type ? { type: f < 1 || m.type[0] === 'paras' ? m.type : null, from: prev?.paras || 0 } : null;
+    const k = Math.min(w / 1000, h / 560), ox = (w - 1000 * k) / 2, oy = (h - 560 * k) / 2;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = C['surface-2']; if (!small) c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore();
+    c.save(); c.translate(ox, oy); c.scale(k, k); c.beginPath(); c.rect(0, 0, 1000, 560); c.clip();
+    SCENE[s.app](s, f, meta);
+    // The agent's cursor glides to its next target just before it acts, so scrubbing shows intent as well as result.
+    let [x, y] = m.cur;
+    if (next && !hf.reducedMotion) { const lead = Math.min(3.2, (next.t - m.t) * .7), g = ease(clamp((t - next.t + lead) / lead, 0, 1)); x += (next.cur[0] - x) * g; y += (next.cur[1] - y) * g; }
+    const since = t - m.t;
+    if (m.click && since < 2.4) fade(.55 * (1 - since / 2.4), () => { c.beginPath(); c.arc(m.cur[0], m.cur[1], 12 + since * 9, 0, 7); c.fillStyle = C.accent; c.fill(); });
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y + 27); c.lineTo(x + 9, y + 20.500); c.lineTo(x + 19, y + 20); c.closePath(); c.fillStyle = C.accent; c.strokeStyle = C.surface; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(); c.fill();
+    c.restore();
+  }
+  function describe(m) { // the same screen in words
+    const s = m.state;
+    if (s.app === 'brief') return 'The brief: Sunday 12 March, 7 pm, 140 seats, piano, up to £300';
+    if (s.app === 'mail') return s.reply ? 'Mail: the caretaker says the piano is tuned and there is a ramp' : `Mail to the caretaker${s.sent ? ', sent' : ', not sent yet'}`;
+    if (s.app === 'term') return 'Terminal, saving files';
+    if (s.app === 'letter') return `Draft letter${s.paras > 1 ? `: Weir Street Hall is held on ${DATES[s.date]}` : ', empty'}`;
+    return { search: 'Council site, hall search', results: 'Four halls found', hall: `${HALLS[s.hall ?? 0][0]}, ${HALLS[s.hall ?? 0][1]} seats`, queue: 'A queue page for the price list', prices: 'Price list. Weir Street Hall costs £260', form: `Booking form. ${s.cal ? `Calendar open on ${MONTHS[s.cal][0]}` : `Date: ${DATES[s.date] || 'empty'}`}`, checking: `Checking availability for ${DATES[s.date]}`, summary: `Hold for ${DATES[s.date]}, 7 pm` }[s.page];
+  }
+
+  /* ---- canvases ---- */
+  const screen = $('screen'), film = $('film'), mini = $('mini'), dpr = () => Math.min(2, devicePixelRatio || 1);
+  const sx = screen.getContext('2d'), fx = film.getContext('2d'), mx = mini.getContext('2d');
+  function fit(cv, w, h) { const d = dpr(); if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } cv.getContext('2d').setTransform(d, 0, 0, d, 0, 0); }
+  let VW = 0, VH = 0;
+  function drawScreen() { sx.setTransform(dpr(), 0, 0, dpr(), 0, 0); render(sx, VW, VH, at()); }
+
+  const Y = { curve: [6, 40], label: 58, film: [66, 56], dot: 132 };
+  const TILE = Y.film[1] * 1000 / 560;
+  let mark = null; // while folding: { img, x, k }
+  function drawFilm() {
+    layout();
+    const d = dpr(), g = fx; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, 148);
+    const xe = pieces.at(-1).x1, [cy, ch] = Y.curve, [fy, fh] = Y.film;
+    // activity
+    const live = pieces.filter((p) => !p[2]);
+    g.beginPath(); g.moveTo(0, cy + ch);
+    const pts = [];
+    for (let x = 0; x <= xe; x += 3) { const p = pieces.find((q) => x <= q.x1), t = tOf(x); let v = 0; if (!p[2]) for (const m of M) { const u = (t - m.t - (m.type ? m.type[1] / 2 : 0)) / (m.type ? 6 + m.type[1] / 2 : 6); if (u > -3 && u < 3) v += (m.w || 1) * Math.exp(-u * u); } pts.push([x, cy + ch - (1 - Math.exp(-v / 1.9)) * ch]); }
+    pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(xe, cy + ch); g.closePath(); g.fillStyle = C.accent; g.globalAlpha = .2; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.strokeStyle = C.accent; g.lineWidth = 1.5; g.stroke();
+    // plan steps
+    c = g;
+    const turns = M.filter((m, i) => !i || M[i - 1].step !== m.step);
+    turns.forEach((a, n) => {
+      const i = a.step - 1, name = STEPS[i], x0 = xOf(a.t), x1 = turns[n + 1] ? xOf(turns[n + 1].t) : W;
+      g.fillStyle = C['text-muted']; g.fillRect(x0, cy + ch, 1, Y.film[0] - cy - ch);
+      const long = `${i + 1} ${name}`; g.font = `600 12px ${FONT}`;
+      say(g.measureText(long).width < x1 - x0 - 12 ? long : String(i + 1), x0 + 6, Y.label + 2, 12, C['text-muted'], 600);
+    });
+    // frames
+    live.forEach((p) => {
+      for (let x = p.x0; x < p.x1 - .5; x += TILE) {
+        const w = Math.min(TILE, p.x1 - x);
+        g.save(); g.beginPath(); g.rect(x, fy, Math.max(0, w - 1), fh); g.clip(); g.translate(x, fy);
+        render(g, TILE, fh, tOf(Math.min(p.x1, x + TILE * .5)), M, true);
+        g.strokeStyle = C['text-muted']; g.lineWidth = 1; g.globalAlpha = .55; g.strokeRect(.5, .5, w - 2, fh - 1);
+        g.restore();
+      }
+    });
+    c = g;
+    // idle breaks
+    pieces.filter((p) => p[2]).forEach((p) => {
+      g.save(); g.beginPath(); g.rect(p.x0 + 2, fy, p.x1 - p.x0 - 5, fh); g.clip(); g.strokeStyle = C['text-muted']; g.lineWidth = 1.2; g.globalAlpha = .75;
+      for (let x = p.x0 - fh; x < p.x1; x += 6) { g.beginPath(); g.moveTo(x, fy + fh); g.lineTo(x + fh, fy); g.stroke(); } g.restore();
+    });
+    // checkpoints, and the one action that reached the outside world
+    M.forEach((m) => {
+      const x = xOf(m.t);
+      if (m.ext) { g.fillStyle = C.warn; g.beginPath(); g.roundRect(x - 7, Y.dot - 5, 14, 10, 2); g.fill(); g.strokeStyle = C.bg; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - 6, Y.dot - 4); g.lineTo(x, Y.dot + 1); g.lineTo(x + 6, Y.dot - 4); g.stroke(); }
+      else if (m.cp !== false) { g.fillStyle = C['text-muted']; g.beginPath(); g.arc(x, Y.dot, 2, 0, 7); g.fill(); }
+    });
+    // room for what is still to come
+    if (xe < W) { g.setLineDash([3, 5]); g.strokeStyle = C.border; g.lineWidth = 1.5; g.strokeRect(xe + 3, fy + .5, W - xe - 4, fh - 1); g.setLineDash([]); }
+    if (mark) { // a fold in progress: the discarded part closes like a fan towards the checkpoint
+      const { img, x, k } = mark, keep = 1 - k;
+      g.clearRect(x, 0, W - x, 148); g.globalAlpha = Math.max(0, keep);
+      if (keep > .01) g.drawImage(img, x * d, 0, img.width - x * d, img.height, x, 0, (W - x) * keep, 148);
+      g.globalAlpha = 1;
+    }
+  }
+
+  /* ---- where we are looking ---- */
+  let p = null;            // null follows live; otherwise a time in seconds
+  let missed = 0, grab = null, playing = false, hoverX = null;
+  const at = () => p ?? now;
+  function target() { // the checkpoint a restore would use
+    if (p == null) return null;
+    let i = indexAt(p); while (i >= 0 && M[i].cp === false) i--;
+    return i < 0 ? null : i;
+  }
+  const idleAt = (t) => { const i = indexAt(t), m = M[i]; return m.idle && t - m.t > 2 ? Math.round((M[i + 1]?.t ?? now) - m.t) : 0; };
+
+  let shownI = -1;
+  function paint(all = true) {
+    const t = at(), i = indexAt(t), m = M[i], x = p == null ? pieces.at(-1).x1 : xOf(t), past = p != null;
+    drawScreen();
+    $('head').style.transform = `translateX(${x}px)`;
+    $('later').style.left = x + 'px'; $('later').hidden = !past;
+    $('at').textContent = clock(t);
+    if (!all) return;
+    root.classList.toggle('is-past', past);
+    const st = $('status').lastElementChild, behind = now - t;
+    const status = past ? `Viewing ${clock(t)}, ${behind >= 90 ? Math.round(behind / 60) + ' min' : Math.round(behind) + ' s'} behind` : m.state.done ? 'Live, waiting for you' : 'Live';
+    if (st.textContent !== status) st.textContent = status;
+    const idle = idleAt(t);
+    $('act').textContent = m.act; $('sub').textContent = idle ? `Idle ${spoken(idle)}` : `Step ${m.step}, ${STEPS[m.step - 1].toLowerCase()}`;
+    // restore names its effect before it is pressed
+    const r = $('restore'), n = target(), ok = n != null;
+    r.setAttribute('aria-disabled', !ok);
+    const later = ok ? M.length - 1 - n : 0;
+    r.querySelector('b').textContent = ok ? `Restore to ${clock(M[n].t)}` : 'Restore';
+    r.querySelector('span').textContent = ok ? `Discards ${later} later action${later === 1 ? '' : 's'}` : past ? `First checkpoint is ${clock(M.find((q) => q.cp !== false)?.t ?? 0)}` : 'Scrub back to a checkpoint';
+    if (!$('box').hidden) fillBox();
+    const l = $('live'); l.setAttribute('aria-disabled', !past);
+    l.firstElementChild.textContent = past ? 'Back to live' : 'Following live'; l.lastElementChild.textContent = past ? (missed ? `${missed} new` : clock(now)) : '';
+    l.lastElementChild.hidden = !past;
+    [...$('plan').children].forEach((li, k) => { const s = k + 1, a = M.find((q) => q.step === s); li.className = m.state.done || s < m.step ? 'is-done' : s === m.step ? 'is-on' : 'is-yet'; li.querySelector('small').textContent = a ? clock(a.t) : ''; if (s === m.step) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current'); });
+    const strip = $('strip');
+    strip.setAttribute('aria-valuemax', Math.round(now)); strip.setAttribute('aria-valuenow', Math.round(t));
+    const words = `${past ? spoken(t) : 'Live'}, ${m.act}${idle ? `, idle ${spoken(idle)}` : ''}, step ${m.step}`;
+    if (strip.getAttribute('aria-valuetext') !== words && (past || i !== shownI)) strip.setAttribute('aria-valuetext', words);
+    screen.setAttribute('aria-label', `Osprey's screen. ${describe(m)}`);
+    shownI = i;
+  }
+  function look(t) { // t = null for live
+    if (t != null && t >= now - .01) t = null;
+    if (t == null) missed = 0;
+    if (t == null && !$('box').hidden) shutBox();
+    p = t == null ? null : Math.max(0, t);
+    paint();
+  }
+
+  /* ---- the strip under the hand ---- */
+  const strip = $('strip');
+  const localX = (e) => e.clientX - strip.getBoundingClientRect().left;
+  function toX(x) { const end = pieces.at(-1).x1; look(x >= end - 5 ? null : tOf(clamp(x, 0, end))); }
+  strip.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    play(false); hover(null);
+    strip.setPointerCapture(e.pointerId);
+    const x = localX(e), px = p == null ? pieces.at(-1).x1 : xOf(p);
+    const onHead = Math.abs(x - px) < 8; // taking hold of the playhead must not nudge it
+    grab = { id: e.pointerId, x: onHead ? px : x, last: e.clientX, was: p, fine: false };
+    strip.classList.add('is-held');
+    if (!onHead) toX(x);
+  });
+  strip.addEventListener('pointermove', (e) => {
+    if (!grab) { if (e.pointerType === 'mouse') hover(localX(e)); return; }
+    if (e.pointerId !== grab.id) return;
+    const up = strip.getBoundingClientRect().top - e.clientY, fine = up > 46;
+    const dx = e.clientX - grab.last; grab.last = e.clientX;
+    if (!dx && fine === grab.fine) return;
+    grab.x += dx * (fine ? .2 : 1);
+    if (!fine) grab.x += (localX(e) - grab.x) * Math.min(1, Math.abs(dx) * .06); // drifts back under the hand after fine work
+    grab.x = clamp(grab.x, 0, pieces.at(-1).x1);
+    grab.fine = fine;
+    $('fine').hidden = !fine;
+    toX(grab.x);
+    if (fine) $('fine').style.transform = `translateX(${clamp(grab.x - 54, 0, W - 112)}px)`;
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const was = grab.was; grab = null; strip.classList.remove('is-held'); $('fine').hidden = true;
+    if (e.type === 'pointercancel') look(was); else if (e.pointerType === 'mouse') hover(localX(e));
+  };
+  strip.addEventListener('pointerup', drop); strip.addEventListener('pointercancel', drop);
+  strip.addEventListener('pointerleave', () => { if (!grab) hover(null); });
+  strip.addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); hover(null); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; play(false); toX((p == null ? pieces.at(-1).x1 : xOf(p)) + d * .35); }, { passive: false });
+
+  function hover(x) {
+    const end = pieces.at(-1).x1, inside = x != null && x >= 0 && x <= end;
+    hoverX = inside ? x : null;
+    $('ghost').hidden = $('tip').hidden = !inside;
+    if (!inside) return;
+    const t = tOf(x), m = M[indexAt(t)], q = pieces.find((k) => x <= k.x1), idle = q[2] ? Math.round((M[q[3] + 1]?.t ?? now) - M[q[3]].t) : 0;
+    $('ghost').style.transform = `translateX(${x}px)`;
+    $('tip').style.transform = `translateX(${clamp(x - 125, 0, W - 250)}px)`;
+    fit(mini, 240, 134); render(mx, 240, 134.4, t);
+    const [a, b] = $('tip').querySelector('p').children; a.textContent = clock(t); b.textContent = idle ? `Idle ${spoken(idle)}` : m.act;
+  }
+
+  /* ---- keys: moments, plan steps, ends ---- */
+  function step(dir, whole) {
+    play(false); hover(null);
+    const t = at(), stops = M.filter((m, i) => !whole || !i || M[i - 1].step !== m.step).map((m) => m.t);
+    if (dir < 0) { const b = stops.filter((s) => s < t - .4).at(-1); look(b ?? 0); }
+    else { const n = stops.find((s) => s > t + .01); look(n ?? null); }
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!$('box').hidden) { e.preventDefault(); shutBox(true); } else if (grab) { const w = grab.was; grab = null; strip.classList.remove('is-held'); $('fine').hidden = true; look(w); } return; }
+    if (e.target.matches?.('input') || e.altKey) return;
+    if ((e.ctrlKey || e.metaKey)) { if (e.key.toLowerCase() === 'z' && undo) { e.preventDefault(); undoNow(); } return; }
+    const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (d) step(d, e.shiftKey);
+    else if (e.key === 'PageDown' || e.key === 'PageUp') step(e.key === 'PageUp' ? 1 : -1, true);
+    else if (e.key === 'Home') { play(false); look(0); }
+    else if (e.key === 'End') { play(false); look(null); }
+    else if (e.key === ' ' && !e.target.closest?.('button')) play(!playing);
+    else return;
+    e.preventDefault();
+  });
+  $('plan').innerHTML = STEPS.map((s, i) => `<li><button type="button" data-s="${i + 1}"><span>${s}</span><small></small></button></li>`).join('');
+  $('plan').addEventListener('click', (e) => { const s = +e.target.closest('button')?.dataset.s, m = s && M.find((q) => q.step === s); if (m) { play(false); look(m.t); } });
+  $('live').onclick = () => { if (p == null) return; play(false); look(null); hf.announce('Following live'); strip.focus({ preventScroll: true }); };
+  function play(on) {
+    if (on && p == null) p = 0;
+    if (on === playing) return;
+    playing = on;
+    $('play').setAttribute('aria-label', on ? 'Pause' : 'Play from here');
+    $('play').querySelector('path').setAttribute('d', on ? 'M3.500 2.500h3.200v11H3.500zM9.300 2.500h3.200v11H9.300z' : 'M4 2.500v11l9-5.500z');
+    paint();
+  }
+  $('play').onclick = () => play(!playing);
+
+  /* ---- restore ---- */
+  function fillBox() {
+    const n = target(); if (n == null) return shutBox();
+    const t = M[n].t, later = M.length - 1 - n, sent = M.find((m, i) => i > n && m.ext), snap = p - t > 2;
+    $('q').textContent = `Go back to ${clock(t)}?`;
+    $('why').textContent = `${snap ? (idleAt(p) ? 'Osprey was idle here, so this is the last checkpoint. ' : 'This is the nearest checkpoint before. ') : ''}${later} later action${later === 1 ? ' is' : 's are'} discarded, and Osprey carries on from there.`;
+    $('warn').hidden = !sent; if (sent) $('warn').lastElementChild.textContent = `The email sent at ${clock(sent.t)} stays sent.`;
+    $('yes').textContent = `Restore to ${clock(t)}`;
+  }
+  function shutBox(back) { if ($('box').hidden) return; $('box').hidden = true; root.classList.remove('is-asking'); $('restore').setAttribute('aria-expanded', 'false'); if (back) $('restore').focus({ preventScroll: true }); }
+  $('restore').onclick = () => {
+    if (target() == null) { hf.announce(p == null ? 'Nothing to restore at live. Scrub back first.' : 'There is no checkpoint this early.'); return; }
+    if (!$('box').hidden) return shutBox();
+    play(false); $('box').hidden = false; root.classList.add('is-asking'); $('restore').setAttribute('aria-expanded', 'true');
+    fillBox(); $('hint').focus({ preventScroll: true });
+  };
+  $('no').onclick = () => shutBox(true);
+
+  // What Osprey does next depends on where it was put back and what it was told.
+  function plan(n, hint) {
+    const s = M[n].state, said = /\bmar|month|date|12th|brief|calendar|sunday/i.test(hint), out = [];
+    const idx = M[n].ri, OPENS = RUN.findIndex((d) => d.act === 'Opens the date picker');
+    const rest = RUN.slice(idx + 1), sure = !s.date || s.date === 2;
+    const add = (act, step, set, cur, more) => out.push({ act, step, set, cur, ...more });
+    const pick = (month) => { for (let m = month; m > 2; m--) add('Presses previous month', 4, { cal: m - 1 }, [610, 146], { click: 1 }); for (let m = month; m < 2; m++) add('Presses next month', 4, { cal: m + 1 }, [880, 146], { click: 1 }); add('Picks the 12th of March', 4, { cal: 0, date: 2 }, [896, 256], { click: 1, w: 1.4 }); };
+    if (hint) add('Reads your hint', M[n].step, {}, M[n].cur);
+    let picked = false, mail = false;
+    const check = () => { picked = true; add('Checks the date in the brief', 4, { app: 'brief', hl: 'date' }, [610, 236]); add('Goes back to the form', 4, { app: 'web' }, [500, 21]); pick(1); };
+    if (!sure && said) { // the wrong date is already in: go back and mend it
+      add('Reopens the form', 4, { app: 'web', page: 'form', name: 'Fernhill Choir', seats: '140', cal: 0 }, [500, 21]); add('Opens the date picker', 4, { cal: 4 }, [440, 286], { click: 1 }); pick(4); picked = true;
+      const from = RUN.findIndex((d) => d.act === 'Sets the start time'); RUN.slice(from).forEach((d) => out.push(d)); return out;
+    }
+    if (s.cal) { add('Rereads the brief', 4, { app: 'brief', hl: 'date' }, [610, 236]); add('Goes back to the form', 4, { app: 'web' }, [500, 21]); pick(s.cal); picked = true; }
+    else if (!s.date && idx > OPENS) check();
+    rest.forEach((d) => {
+      if (d.tag === 'pick' && sure) { if (!picked) check(); return; }
+      if (d.tag === 'mail') { // it went out in the first run, whatever is rolled back
+        if (!mail && !s.sent) { mail = true; add('Sees the email already went out', 3, { app: 'mail', body: QUESTION, sent: 1, reply: 0 }, [300, 240]); } return; }
+      out.push(d);
+    });
+    return out;
+  }
+  let undo = null, undoTimer, anim = 0;
+  function fold(img, x, from, to, done) {
+    cancelAnimationFrame(anim);
+    if (hf.reducedMotion) return done();
+    const t0 = performance.now();
+    const tick = (t) => { const k = clamp((t - t0) / 460, 0, 1); mark = { img, x, k: from + (to - from) * ease(k) }; if (k < 1) { drawFilm(); anim = requestAnimationFrame(tick); } else { anim = 0; done(); } };
+    anim = requestAnimationFrame(tick);
+  }
+  const copy = () => { const o = document.createElement('canvas'); o.width = film.width; o.height = film.height; o.getContext('2d').drawImage(film, 0, 0); return o; };
+  $('box').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = target(); if (n == null || anim) return;
+    const t = M[n].t, later = M.length - 1 - n, hint = $('hint').value.trim(), next = plan(n, hint), x = xOf(t);
+    shutBox(); drawFilm();
+    undo = { M, queue, now, cap: capGoal, x, img: copy(), n: later };
+    M[n].t === t && (p = t); paint();
+    frozen = true;
+    fold(undo.img, x, 0, 1, () => {
+      mark = null; frozen = false;
+      M = M.slice(0, n + 1); M[n] = { ...M[n], idle: 0 }; now = t + .8;
+      let ri = RUN.length - 1; for (let i = next.length - 1; i >= 0; i--) { if (next[i].ri == null) next[i].ri = ri; else ri = next[i].ri - 1; }
+      queue = next.map((d) => ({ ...d, gap: d.idle > 1e5 ? 3 : (d.type ? Math.min(d.type[1], 3.2) + .8 : 2.4), idle: d.idle > 1e5 ? d.idle : 0, type: d.type && [d.type[0], Math.min(d.type[1], 3)] }));
+      due(); missed = 0; p = null; $('hint').value = '';
+      layout(); capGoal = layout.active + 70; drawFilm(); paint();
+      strip.focus({ preventScroll: true });
+      hf.announce(`Restored to ${spoken(t)}. ${later} actions discarded. Undo is available.`);
+    });
+    const box = $('toast'); box.firstChild.textContent = `Back to ${clock(t)}, ${later} action${later === 1 ? '' : 's'} discarded`; box.hidden = false;
+    clearTimeout(undoTimer);
+    const away = () => { undoTimer = setTimeout(() => { if (box.matches(':hover, :focus-within')) return away(); box.hidden = true; undo = null; }, 30000); };
+    away();
+  });
+  function undoNow() {
+    if (!undo || anim) return;
+    const u = undo; undo = null; clearTimeout(undoTimer); $('toast').hidden = true;
+    M = u.M; queue = u.queue; now = u.now; cap = capGoal = u.cap; missed = 0; p = null; frozen = true;
+    fold(u.img, u.x, 1, 0, () => { mark = null; frozen = false; drawFilm(); paint(); });
+    drawFilm(); paint(); strip.focus({ preventScroll: true });
+    hf.announce(`Undone. ${u.n} actions are back.`);
+  }
+  $('toast').lastElementChild.onclick = undoNow;
+
+  /* ---- the session is still running ---- */
+  let frozen = false, last = 0, raf = 0, filmAt = 0;
+  const due = () => { if (queue[0]) queue[0].due = queue[0].at && !queue[0].gap ? queue[0].at : M.at(-1).t + queue[0].gap; };
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(.1, (t - last) / 1000 || 0); last = t;
+    if (frozen) return;
+    now += dt;
+    let fresh = false;
+    while (queue[0] && now >= queue[0].due) {
+      const d = queue.shift(); push(d, d.due); due(); fresh = true;
+      if (p != null) { missed++; const l = $('live'); l.classList.remove('is-bump'); void l.offsetWidth; l.classList.add('is-bump'); }
+      if (d.idle > 1e5 && !hf.preview) hf.announce('Osprey is waiting for your approval');
+    }
+    if (layout.active > cap - 6 && capGoal <= cap) capGoal = cap + 70;
+    let zoom = false;
+    if (Math.abs(capGoal - cap) > .3 && !grab) { cap = hf.reducedMotion ? capGoal : cap + (capGoal - cap) * (1 - Math.exp(-dt * 7)); if (Math.abs(capGoal - cap) <= .3) cap = capGoal; zoom = true; }
+    if (playing) { const x = xOf(p) + dt * 46; if (x >= pieces.at(-1).x1 - 2) { play(false); look(null); } else { p = tOf(x); paint(); } }
+    if (fresh || zoom || t - filmAt > 1000) { filmAt = t; drawFilm(); paint(); if (hoverX != null && !grab) hover(hoverX); }
+    else if (p == null) { layout(); const m = M.at(-1); if (m.type || m.click || queue[0]) paint(false); }
+  }
+  const run = () => { if (!raf && !hf.paused) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; }); hf.on('resume', run);
+
+  function size() {
+    const r = $('view').getBoundingClientRect(); VW = r.width; VH = r.height; W = strip.clientWidth;
+    fit(screen, VW, VH); fit(film, W, 148); drawFilm(); paint();
+  }
+  readTheme(); size();
+  new ResizeObserver(size).observe($('view'));
+  hf.on('theme', () => { readTheme(); drawFilm(); paint(); if (hoverX != null) hover(hoverX); });
+
+  /* Gallery card: the playhead sweeps back through the run and forward again. */
+  if (hf.preview) {
+    p = 556; paint();
+    if (!hf.reducedMotion) {
+      let a = xOf(p) / W; let phase = Math.acos(clamp((.47 - a) / .36, -1, 1)), t0 = 0, id = 0;
+      const sweep = (t) => { phase += Math.min(.05, (t - t0) / 1000) * .22; t0 = t; toX(W * (.47 - .36 * Math.cos(phase))); id = requestAnimationFrame(sweep); };
+      const go = () => { t0 = performance.now(); id = requestAnimationFrame(sweep); };
+      hf.on('pause', () => cancelAnimationFrame(id)); hf.on('resume', go); if (!hf.paused) go();
+    }
+  }
+  run();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

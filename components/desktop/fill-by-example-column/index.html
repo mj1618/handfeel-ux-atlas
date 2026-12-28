@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill by Example Column</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .fe { display: grid; grid-template-rows: 46px 40px minmax(0, 1fr); height: 100%; background: var(--surface); font-size: 13px; line-height: 1.3; overflow: hidden; }
+  .fe button { border: 0; background: none; padding: 0; cursor: pointer; }
+  .fe kbd { font: 600 11px/1 var(--font-ui); padding: 3px 5px; border-radius: 4px; border: 1px solid currentColor; }
+
+  .fe-bar { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 16px; background: var(--bg); }
+  .fe-bar h1 { margin: 0 auto 0 0; font-size: 15px; font-weight: 650; }
+  .fe-bar h1 span { margin-left: 8px; font-weight: 400; color: var(--text-muted); }
+  .fe .fe-bar button { height: 30px; padding: 0 12px; border-radius: calc(var(--radius) * .5); font-weight: 600; }
+  .fe .fe-bar button:hover { background: var(--surface-2); }
+  .fe .fe-bar button[aria-disabled="true"] { color: var(--text-muted); font-weight: 400; background: none; cursor: default; }
+  .fe .fe-fill { display: flex; align-items: center; gap: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+
+  /* Where a spreadsheet shows a formula, this one says the pattern in words. */
+  .fe-says { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-block: 1px solid var(--border); font-size: 13.5px; min-width: 0; white-space: nowrap; }
+  .fe-says > svg { flex: none; color: var(--accent); }
+  .fe-line { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 28px; color: var(--text-muted); }
+  .fe-line b { color: var(--text); font-weight: 600; }
+  .fe-line .fe-piece { color: var(--text); font-weight: 550; padding-bottom: 2px; border-bottom: 3px solid var(--fe-ink, transparent); }
+  .fe-line i { font-style: normal; padding: 0 6px; }
+  .fe .fe-jump { height: 28px; padding: 0 10px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--warn); color: var(--warn); font-weight: 650; }
+  .fe .fe-jump:hover { background: color-mix(in srgb, var(--warn) 12%, transparent); }
+
+  .fe-sheet { position: relative; overflow: auto; scrollbar-width: thin; }
+  .fe table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 1080px; }
+  .fe th { position: sticky; top: 0; z-index: 3; height: 24px; padding: 0 9px; background: var(--bg); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 400; color: var(--text-muted); text-align: center; }
+  .fe thead tr:last-child th { top: 24px; height: 27px; text-align: left; font-size: 13px; font-weight: 650; color: var(--text); background: var(--surface); border-bottom: 2px solid var(--border); }
+  .fe tbody th { position: static; padding: 0; font-variant-numeric: tabular-nums; }
+  .fe th.is-on { background: color-mix(in srgb, var(--accent) 16%, var(--bg)) !important; color: var(--text); font-weight: 650; }
+  .fe td { position: relative; height: 26px; padding: 0 9px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: cell; font-size: 13.5px; outline: 0; }
+  .fe td.is-now { overflow: visible; box-shadow: inset 0 0 0 2px var(--accent); }
+  .fe:focus-within td.is-now { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 1px var(--accent); z-index: 1; }
+
+  .fe-src { padding-bottom: 1px; border-bottom: 3px solid var(--fe-ink); }
+  .fe-ghost { color: var(--text-muted); font-style: italic; }
+  .fe-was { color: var(--text-muted); text-decoration: line-through; margin-right: 7px; }
+  .fe-wash { display: inline-block; animation: fe-wash 110ms var(--ease-out) backwards; animation-delay: calc(var(--fe-r) * 8ms); }
+  @keyframes fe-wash { from { opacity: 0; transform: translateY(-7px); } }
+  .fe-set { animation: fe-set 140ms linear; }
+  @keyframes fe-set { from { color: var(--text-muted); } }
+  td.is-check { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+  .fe .fe-mark { position: absolute; right: 1px; top: 1px; width: 24px; height: 24px; display: grid; place-items: center; color: var(--warn); }
+  .fe-mark::before { content: "?"; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 11px/13px var(--font-ui); text-align: center; }
+  .fe .fe-mark:hover::before { background: var(--warn); color: var(--surface); }
+
+  .fe-edit { position: absolute; inset: 0; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); }
+  .fe-edit input, .fe-rest { position: absolute; inset: 0; width: 100%; padding: 0 9px; border: 0; background: none; font: inherit; font-size: 13.5px; line-height: 26px; letter-spacing: inherit; outline: 0; white-space: pre; }
+  .fe-rest { pointer-events: none; color: var(--text-muted); font-style: italic; overflow: hidden; }
+  .fe-rest span { visibility: hidden; font-style: normal; }
+
+  .fe-edge { position: absolute; z-index: 2; width: 4px; margin-left: -2px; background: var(--accent); transform-origin: top; pointer-events: none; opacity: 0; }
+
+  /* ---- the offer, and the second reading. Both sit beside the cell, never over the column being checked ---- */
+  .fe-pop { position: absolute; z-index: 5; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: calc(var(--radius) * .7); background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); white-space: nowrap; }
+  .fe-pop[hidden] { display: none; }
+  .fe .fe-pop button { height: 28px; padding: 0 10px; border-radius: calc(var(--radius) * .5); font-weight: 600; display: flex; align-items: center; gap: 7px; }
+  .fe .fe-pop button:hover { background: var(--surface-2); }
+  .fe .fe-pop .fe-yes { background: var(--accent); color: var(--on-accent); }
+  .fe .fe-pop .fe-yes:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+  .fe-pop span { padding: 0 6px 0 8px; color: var(--text-muted); }
+  .fe .fe-pop .fe-alt { box-shadow: inset 0 0 0 1px var(--text-muted); }
+  .fe .fe-pop button:active { transform: scale(.97); }
+  .fe .fe-pop button:focus { outline: 3px solid var(--accent); outline-offset: 1px; } /* reached with Alt+Down, which browsers do not count as keyboard use */
+
+  @media (prefers-reduced-motion: reduce) { .fe * { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="fe">
+  <header class="fe-bar">
+    <h1>Lace and Knot Fair<span>Registrations</span></h1>
+    <button type="button" id="fe-undo">Undo</button>
+    <button type="button" id="fe-redo">Redo</button>
+    <button type="button" class="fe-fill" id="fe-fill" aria-keyshortcuts="Control+E">Fill column <kbd>Ctrl E</kbd></button>
+  </header>
+  <div class="fe-says">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h6M3 9h4M3 13.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M12.5 3v11M9.7 11.3l2.8 3 2.8-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="fe-line" id="fe-line"></div>
+    <button type="button" class="fe-jump" id="fe-jump" hidden></button>
+  </div>
+  <div class="fe-sheet" id="fe-sheet">
+    <table role="grid" aria-label="Registrations" id="fe-table">
+      <colgroup><col style="width:40px"><col style="width:205px"><col style="width:250px"><col style="width:110px"><col style="width:200px"><col style="width:165px"><col></colgroup>
+      <thead></thead><tbody></tbody>
+    </table>
+    <div class="fe-edge" id="fe-edge"></div>
+    <div class="fe-pop" id="fe-pop" role="group" aria-label="Suggestion" hidden></div>
+  </div>
+</main>
+
+<script>
+/* engine:start  Programming by example, small enough to read. No DOM in here.
+   A target text is a row of pieces. Each piece is either fixed text or a part of a source cell (surname, day, email name)
+   put through one change (first letter, capitals, month as a word). All examples are walked at once, cheapest pieces first,
+   so every program that comes out explains every example. */
+function fillByExample() {
+  const WORD = /[\p{L}\p{M}'\u2019]+|\d+/gu;
+  const words = (t, s, e) => [...t.slice(s, e).matchAll(WORD)].map((m) => [s + m.index, s + m.index + m[0].length]);
+  const split = (mark, side) => (t) => { const i = t.indexOf(mark); if (i < 0) return null; let [s, e] = side ? [i + mark.length, t.length] : [0, i]; while (t[s] === ' ') s++; while (e > s && t[e - 1] === ' ') e--; return e > s ? [s, e] : null; };
+  const whole = (t) => t ? [0, t.length] : null;
+  const nth = (part, n) => (t) => { const p = part(t); return p ? words(t, ...p).at(n) || null : null; };
+  // [what to call it, cost, where it is]. Low cost is the more natural reading.
+  function parts(kind, title) {
+    const w = (n, c) => [`word ${n + 1} of ${title}`, c, nth(whole, n)];
+    if (kind === 'name') return [
+      ['first name', 1, nth(split(',', 1), 0)], ['all first names', 1.3, split(',', 1)], ['last of the first names', 1.6, nth(split(',', 1), -1)],
+      ['surname', 1, split(',', 0)], ['first word of the surname', 1.35, nth(split(',', 0), 0)], ['last word of the surname', 1.35, nth(split(',', 0), -1)],
+      [title, 1.5, whole], w(0, 2.2), w(1, 2.3), w(2, 2.4), [`last word of ${title}`, 2.3, nth(whole, -1)]];
+    if (kind === 'email') return [['email name', 2, split('@', 0)], ['email domain', 2, split('@', 1)], ['first word of the email domain', 2.2, nth(split('@', 1), 0)], [title, 2, whole], w(0, 2.5), w(1, 2.6)];
+    if (kind === 'date') return [['year', 1.2, nth(whole, 0)], ['month', 1.2, nth(whole, 1)], ['day', 1.2, nth(whole, 2)], [title, 1.4, whole]];
+    return [[title, 2, whole], w(0, 2.5), w(1, 2.6), [`last word of ${title}`, 2.6, nth(whole, -1)]];
+  }
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const cap = (t) => t.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  const first = (t) => [...t][0];
+  const LETTERS = [
+    [0, (n) => n, (t) => t], [.5, (n) => `first letter of ${n}`, first], [.8, (n) => `first letter of ${n} as a capital`, (t) => first(t).toUpperCase()],
+    [.8, (n) => `initials of ${n}`, (t) => words(t, 0, t.length).map(([s]) => t[s]).join('')], [1.1, (n) => `first 3 letters of ${n}`, (t) => t.slice(0, 3)], [1.2, (n) => `first 2 letters of ${n}`, (t) => t.slice(0, 2)],
+    [.6, (n) => `${n} in capitals`, (t) => t.toUpperCase()], [.6, (n) => `${n} in small letters`, (t) => t.toLowerCase()], [.7, (n) => `${n} with capitals`, cap],
+    [.9, (n) => `first letter of ${n}, small`, (t) => first(t).toLowerCase()], [1.5, (n) => `first 3 letters of ${n} in capitals`, (t) => t.slice(0, 3).toUpperCase()]];
+  const DIGITS = [[0, (n) => n, (t) => t], [.3, (n) => `${n} without the zero`, (t) => t.replace(/^0+(?=\d)/, '')], [.6, (n) => `last 2 digits of ${n}`, (t) => t.length > 2 ? t.slice(-2) : null]];
+  const MONTH = [[.4, () => 'month as a word', (t) => MONTHS[t - 1]], [.5, () => 'month as 3 letters', (t) => MONTHS[t - 1]?.slice(0, 3)]];
+
+  // Every possible piece, worked out for every row. Pieces that agree on the whole sheet are one piece.
+  function table(cols, count) {
+    const seen = new Map();
+    cols.forEach(({ kind, title, cells, index }) => {
+      for (const [name, cost, find] of parts(kind, title)) {
+        const spots = cells.map((t) => (t ? find(t) : null));
+        const texts = spots.map((s, r) => s && cells[r].slice(...s));
+        const digits = texts.every((t) => !t || /^\d+$/.test(t));
+        for (const [extra, say, change] of digits ? [...DIGITS, ...(name === 'month' ? MONTH : [])] : LETTERS) {
+          const out = texts.map((t) => (t && change(t)) || null), key = out.join('\u0001');
+          const piece = { cost: cost + extra, say: say(name), field: name, out, spots, col: index };
+          if (out.some(Boolean) && !(seen.get(key)?.cost <= piece.cost)) seen.set(key, piece);
+        }
+      }
+    });
+    return [...seen.values()].sort((a, b) => a.cost - b.cost);
+  }
+
+  const plain = (ch) => /[\s\p{P}\p{S}]/u.test(ch);
+  // examples: [{ row, text, open }]. `open` means still being typed: the program only has to agree so far.
+  function search(pieces, examples, { most = 40, slack = 1, effort = 6000 } = {}) {
+    const found = [], visits = new Map(), heap = [{ cost: 0, at: examples.map(() => 0), last: null, lit: false }];
+    const push = (n) => { let i = heap.push(n) - 1; while (i) { const p = (i - 1) >> 1; if (heap[p].cost <= heap[i].cost) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+    const pop = () => { const top = heap[0], end = heap.pop(); if (heap.length) { heap[0] = end; let i = 0; for (;;) { let m = i; for (const k of [2 * i + 1, 2 * i + 2]) if (k < heap.length && heap[k].cost < heap[m].cost) m = k; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+    const lead = examples.findIndex((x) => !x.open);
+    if (lead < 0) return [];
+    while (heap.length && effort-- > 0 && found.length < most) {
+      const n = pop();
+      if (found.length && n.cost > found[0].cost + slack) break;
+      if (n.at.every((p, k) => p === examples[k].text.length)) { const list = []; for (let s = n; s.last; s = s.from) list.unshift(s.last); found.push({ cost: n.cost, pieces: list }); continue; }
+      if (n.at[lead] === examples[lead].text.length) continue;
+      const key = n.at.join() + n.lit, v = visits.get(key) || 0;
+      if (v >= 14) continue;
+      visits.set(key, v + 1);
+      const ch = examples[lead].text[n.at[lead]];
+      if (examples.every((x, k) => (x.open && n.at[k] === x.text.length) || x.text[n.at[k]] === ch)) {
+        const at = n.at.map((p, k) => Math.min(p + 1, examples[k].text.length)), cost = n.cost + (plain(ch) ? (n.lit ? .1 : .5) : n.lit && !plain(n.last.text.at(-1)) ? 2 : 4.5);
+        push(n.lit ? { cost, at, lit: true, last: { text: n.last.text + ch }, from: n.from } : { cost, at, lit: true, last: { text: ch }, from: n });
+      }
+      for (const p of pieces) {
+        const at = [];
+        for (let k = 0; k < examples.length; k++) {
+          const x = examples[k], out = p.out[x.row], left = x.text.length - n.at[k];
+          if (!out || !(x.text.startsWith(out, n.at[k]) || (x.open && left < out.length && out.startsWith(x.text.slice(n.at[k]))))) break;
+          at.push(n.at[k] + Math.min(out.length, left));
+        }
+        if (at.length === examples.length) push({ cost: n.cost + p.cost + .3, at, lit: false, last: p, from: n });
+      }
+    }
+    return found;
+  }
+  const run = (program, row) => { let t = ''; for (const p of program.pieces) { const o = p.text ?? p.out[row]; if (!o) return null; t += o; } return t; };
+  // One row's answer, other fair readings of it, and why it may need a look.
+  function read(programs, row) {
+    const v = run(programs[0], row), alts = [];
+    for (const p of programs.slice(1)) { const a = run(p, row); if (a && a !== v && !alts.includes(a) && alts.length < 3) alts.push(a); }
+    const gap = v === null && programs[0].pieces.find((p) => !p.text && !p.out[row]);
+    return { v: v || '', alts, why: gap ? `No ${gap.field.replace('all ', '')} in this row` : '' };
+  }
+  const MARKS = { ' ': 'space', '.': 'full stop', ',': 'comma', '-': 'dash', '/': 'slash', '@': 'at sign', '_': 'underscore', ':': 'colon', '(': 'bracket', ')': 'closing bracket', '&': 'and sign', ', ': 'comma and space', '. ': 'full stop and space', ' - ': 'dash with spaces' };
+  const name = (p) => p.text ? MARKS[p.text] || `\u201c${p.text}\u201d` : p.say;
+  return { table, search, read, run, name };
+}
+/* engine:end */
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById('fe-' + id);
+  const engine = fillByExample(), sheet = $('sheet'), pop = $('pop');
+  const tell = (t) => hf.announce(t.replace(/\.\./g, '.')); // badge names end in a full stop too
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---- the sheet ---- */
+  const COLS = [['Registered as', 'name'], ['Email', 'email'], ['Arrives', 'date'], ['Badge name'], ['Table code'], ['Notes']];
+  const FIRST = 3; // columns before this one came with data
+  const ROWS = [
+    ['Okafor, Adaeze', 'adaeze.okafor@threadpost.example', '2027-03-12'], ['Lindqvist, Per Olof', 'perolof@bobbinmail.example', '2027-03-12'],
+    ['Marchetti, Lucia', 'lucia.m@threadpost.example', '2027-03-13'], ['de Wit, Marijke', 'marijke@dewitkant.example', '2027-03-12'],
+    ["O'Hanlon, Siobhan", 's.ohanlon@bobbinmail.example', '2027-03-13'], ['Nakagawa, Ren', 'ren@picotpress.example', '2027-03-12'],
+    ['Baptiste, C\u00e9lestine', 'c.baptiste@threadpost.example', '2027-03-14'], ['Thornwick Lace Guild', 'desk@thornwickguild.example', '2027-03-12'],
+    ['Reyes, Ana Sof\u00eda', 'anasofia.reyes@bobbinmail.example', '2027-03-13'], ['Holloway, Greta', 'greta.holloway@threadpost.example', '2027-03-13'],
+    ['van der Berg, Joost', 'joost@vdberg.example', '2027-03-12'], ['Achterberg, Noor', 'noor.a@bobbinmail.example', '2027-03-14'],
+    ['Ferreira, Davi', 'davi.ferreira@threadpost.example', '2027-03-12'], ['Kowalczyk, Zofia', '', '2027-03-13'],
+    ['Eriksen, Maja', 'maja@fjordtatting.example', ''], ['Adeyemi, Folake', 'folake.adeyemi@threadpost.example', '2027-03-13'],
+    ['St. Clair, Imogen', 'imogen@stclairknots.example', '2027-03-12'], ['Haddad, Samir', 'samir.haddad@bobbinmail.example', '2027-03-14'],
+    ['Blackwood, Una', 'una.b@threadpost.example', '2027-03-13'], ['Rossi, Gianmarco', 'gianmarco@macramerossi.example', '2027-03-12'],
+    ['Petrov, Ilya', 'ilya.petrov@bobbinmail.example', '2027-03-13'], ['Quispe, Wayra', 'wayra@andeanknots.example', '2027-03-12'],
+    ['Marsh, Dorothea', 'dorothea.marsh@threadpost.example', '2027-03-14'], ['Yilmaz, Ece', 'ece.yilmaz@bobbinmail.example', '2027-03-13'],
+  ];
+  const H = ROWS.length, W = COLS.length;
+  // by: 'typed' cells are examples and never overwritten. 'fill' cells came from a pattern.
+  const cell = (v = '', by = '', alts = [], why = '') => ({ v, by, alts, why });
+  let data = ROWS.map((r) => COLS.map((_, c) => cell(r[c], r[c] ? 'typed' : '')));
+  data[0][FIRST] = cell('Adaeze O.', 'typed');
+  const START = data;
+  let known = {};                  // column -> programs behind its last fill
+  let now = { r: 1, c: FIRST };
+  let edit = null;                 // { r, c, input, rest, fresh }: fresh means typing over, so an unfinished word may be completed
+  let offer = null;                // { c, r, own, rows: Map(row -> answer), programs }
+  let refused = null, note = '';
+  const past = [], future = [];
+
+  $('table').tHead.innerHTML = `<tr><th></th>${COLS.map((_, c) => `<th scope="col" aria-hidden="true">${'ABCDEF'[c]}</th>`).join('')}</tr><tr><th></th>${COLS.map(([t]) => `<th scope="col">${t}</th>`).join('')}</tr>`;
+  $('table').tBodies[0].innerHTML = data.map((_, r) => `<tr><th scope="row">${r + 1}</th>${COLS.map((_, c) => `<td role="gridcell" tabindex="-1" data-r="${r}" data-c="${c}"></td>`).join('')}</tr>`).join('');
+  const tds = [...$('table').tBodies[0].rows].map((tr) => [...tr.cells].slice(1));
+  const drawn = tds.map((r) => r.map(() => null));
+
+  /* ---- asking the engine ---- */
+  let pieces = {}, piecesFor = {};
+  function piecesOf(c) {
+    const cols = [];
+    for (let k = 0; k < c; k++) {
+      const cells = data.map((row) => (row[k].by === 'typed' || k < FIRST ? row[k].v : ''));
+      if (cells.filter(Boolean).length > H / 2) cols.push({ title: COLS[k][0], kind: COLS[k][1], cells, index: k });
+    }
+    const key = JSON.stringify(cols.map((x) => x.cells));
+    if (piecesFor[c] !== key) { piecesFor[c] = key; pieces[c] = engine.table(cols, H); }
+    return pieces[c];
+  }
+  const examples = (c, except = -1) => data.flatMap((row, r) => (r !== except && c >= FIRST && row[c].by === 'typed' && row[c].v && !row[c].odd ? [{ row: r, text: row[c].v }] : []));
+  const learn = (c, list) => { const p = list.length ? engine.search(piecesOf(c), list) : []; return p.length ? p : null; };
+  const blank = (r) => data[r].slice(0, FIRST).every((x) => !x.v);
+  // Answers for every row the person has not typed. When a column is already filled, only the rows that would change.
+  function answers(c, programs, except = -1) {
+    const rows = new Map();
+    data.forEach((row, r) => {
+      if (r === except || row[c].by === 'typed' || blank(r)) return;
+      const a = engine.read(programs, r);
+      if (row[c].by === 'fill' ? a.v && a.v !== row[c].v : a.v || a.why) rows.set(r, a);
+    });
+    return rows;
+  }
+  const unsure = (a) => !!(a.alts.length || a.why);
+
+  /* ---- drawing ---- */
+  const inks = (program) => { let k = 0; return program.pieces.map((p) => (p.text ? 0 : ++k)); };
+  function draw(wash = false) {
+    const program = (offer?.c === now.c ? offer.programs : known[now.c])?.[0];
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+      const td = tds[r][c], x = data[r][c], here = r === now.r && c === now.c, g = offer?.c === c ? offer.rows.get(r) : null;
+      if (td.classList.contains('is-now') !== here) { td.classList.toggle('is-now', here); td.tabIndex = here ? 0 : -1; td.setAttribute('aria-selected', here); }
+      const check = g ? unsure(g) : x.by === 'fill' && unsure(x);
+      td.classList.toggle('is-check', check);
+      if (edit && here) continue;
+      let html = esc(x.v);
+      if (g) html = `${x.v ? `<span class="fe-was">${esc(x.v)}</span>` : ''}<span class="fe-ghost">${esc(g.v)}</span>`;
+      else if (program && r === now.r && c < now.c && c !== now.c) html = traced(program, r, c, x.v);
+      if (check) html += `<button type="button" class="fe-mark" tabindex="-1" aria-label="Check this one"></button>`;
+      if (drawn[r][c] === html) continue;
+      const was = drawn[r][c]; drawn[r][c] = html;
+      td.innerHTML = html;
+      if (html) td.removeAttribute('aria-label'); else td.setAttribute('aria-label', `${COLS[c][0]}, empty`);
+      if (g && wash) { const s = td.querySelector('.fe-ghost'); s.classList.add('fe-wash'); s.style.setProperty('--fe-r', r); }
+      else if (!g && x.by === 'fill' && was?.includes('fe-ghost')) td.classList.add('fe-set');
+      else td.classList.remove('fe-set');
+    }
+    $('table').tHead.rows[0].querySelectorAll('th').forEach((th, i) => th.classList.toggle('is-on', i === now.c + 1));
+    [...$('table').tBodies[0].rows].forEach((tr, r) => tr.cells[0].classList.toggle('is-on', r === now.r));
+    drawLine(); drawPop();
+    $('undo').setAttribute('aria-disabled', !past.length); $('redo').setAttribute('aria-disabled', !future.length);
+  }
+  // Underline the letters the pattern takes from this row, in the same colours as the words in the bar above.
+  function traced(program, r, c, text) {
+    const ink = inks(program), cuts = [];
+    program.pieces.forEach((p, i) => { if (!p.text && p.col === c && p.spots[r]) { let [s, e] = p.spots[r]; const n = p.out[r]?.length || 0; if (/^first|small$/.test(p.say) && /letter/.test(p.say)) e = s + n; if (/^last 2/.test(p.say)) s = e - 2; cuts.push([s, e, ink[i]]); } });
+    cuts.sort((a, b) => a[0] - b[0]);
+    let at = 0, html = '';
+    for (const [s, e, k] of cuts) { if (s < at) continue; html += `${esc(text.slice(at, s))}<span class="fe-src" style="--fe-ink:var(--c${k > 6 ? 6 : k})">${esc(text.slice(s, e))}</span>`; at = e; }
+    return html + esc(text.slice(at));
+  }
+  function toCheck(c) { return data.flatMap((row, r) => { const g = offer?.c === c ? offer.rows.get(r) : null; return (g ? unsure(g) : row[c].by === 'fill' && unsure(row[c])) ? [r] : []; }); }
+  function drawLine() {
+    const c = now.c, programs = offer?.c === c ? offer.programs : known[c], n = c >= FIRST ? examples(c, edit ? now.r : -1).length : 0, title = COLS[c][0];
+    let html;
+    if (note) html = note;
+    else if (programs) {
+      const ink = inks(programs[0]);
+      html = programs[0].pieces.map((p, i) => `<span class="fe-piece"${ink[i] ? ` style="--fe-ink:var(--c${Math.min(6, ink[i])})"` : ''}>${esc(i ? engine.name(p) : engine.name(p).replace(/^./, (x) => x.toUpperCase()))}</span>`).join('<i>+</i>');
+    } else if (c < FIRST) html = esc(data[now.r][c].v) || 'Empty';
+    else if (n >= 2 || (n && edit?.input.value)) html = '<b>No pattern fits all of these.</b> One more example may do it, or just type the rest';
+    else if (n) html = `<b>One example in ${title}.</b> Start typing another`;
+    else html = `<b>${title} is empty.</b> Type one result the way you want it`;
+    if ($('line').innerHTML !== html) $('line').innerHTML = html;
+    const k = toCheck(c).length;
+    $('jump').hidden = !k;
+    $('jump').textContent = `${k} to check`;
+    $('jump').setAttribute('aria-label', `${k} to check. Go to the next one`);
+  }
+
+  let peek = null, peekTimer; // a flagged cell under the pointer
+  function drawPop() {
+    let at = null, html = '';
+    if (offer && offer.c === now.c) {
+      const n = offer.rows.size, changes = [...offer.rows.keys()].some((r) => data[r][offer.c].v);
+      at = now;
+      html = `<button type="button" class="fe-yes" data-do="yes"><kbd>Enter</kbd>${changes ? `also changes ${n} row${n > 1 ? 's' : ''}` : `fills ${n} row${n > 1 ? 's' : ''}`}</button><button type="button" data-do="no" aria-label="${changes ? 'Leave them' : 'No thanks'}"><kbd>Esc</kbd>${now.c > FIRST ? '' : changes ? 'leave them' : 'no thanks'}</button>`;
+    } else if (!edit) {
+      at = peek || now;
+      const x = data[at.r][at.c];
+      if (x.by === 'fill' && unsure(x)) {
+        html = x.alts.length ? `<span>${x.v ? 'or' : esc(x.why)}</span>${x.alts.map((a, i) => `<button type="button" class="fe-alt" data-do="alt" data-i="${i}">${esc(a)}</button>`).join('')}<button type="button" data-do="keep">${x.v ? 'Keep it' : 'Leave empty'}</button>`
+          : `<span>${esc(x.why)}</span><button type="button" data-do="type">Type it</button><button type="button" data-do="keep">Leave empty</button>`;
+      }
+    }
+    pop.hidden = !html;
+    if (!html) { pop.dataset.html = ''; return; }
+    if (pop.dataset.html !== html) { pop.dataset.html = html; pop.innerHTML = html; }
+    pop.dataset.r = at.r; pop.dataset.c = at.c;
+    const td = tds[at.r][at.c], right = td.offsetLeft + td.offsetWidth + 7, w = pop.offsetWidth;
+    pop.style.left = (right + w > $('table').offsetWidth - 6 ? td.offsetLeft - w - 7 : right) + 'px';
+    pop.style.top = Math.max(sheet.scrollTop + 52, Math.min(td.offsetTop - 5, sheet.scrollTop + sheet.clientHeight - pop.offsetHeight - 4)) + 'px';
+  }
+
+  /* ---- the offer: recomputed on every keystroke, from the second example on ---- */
+  function think() {
+    const had = offer, { r, c, input, fresh } = edit, text = input.value;
+    offer = null; note = '';
+    if (c >= FIRST && text.trim() && refused !== text) {
+      const others = examples(c, r);
+      const programs = others.length ? learn(c, [...others, { row: r, text, open: fresh }]) : null;
+      if (programs) {
+        const rows = answers(c, programs, r), own = engine.read(programs, r).v;
+        if (rows.size) offer = { c, r, own, rows, programs };
+      }
+    }
+    edit.rest.innerHTML = offer && offer.own.length > text.length ? `<span>${esc(text)}</span>${esc(offer.own.slice(text.length))}` : '';
+    draw(!had && !!offer);
+    if (offer && !had) { const k = [...offer.rows.values()].filter(unsure).length; tell(`${offer.rows.size} suggestions${k ? `, ${k} to check` : ''}. This row: ${offer.own}. Enter accepts, Escape dismisses.`); }
+  }
+
+  /* ---- changing the sheet ---- */
+  const save = () => { past.push({ data, known, now: { ...now } }); if (past.length > 80) past.shift(); future.length = 0; };
+  const put = (r, c, x) => { data = data.map((row, i) => (i === r ? row.map((y, k) => (k === c ? x : y)) : row)); };
+  function commit(r, c, v) {
+    const old = data[r][c];
+    if (v === old.v && old.by === 'typed') return;
+    if (!v && !old.v) return;
+    save();
+    put(r, c, cell(v, v ? 'typed' : ''));
+    if (c < FIRST || !known[c]) return;
+    // The column was filled from a pattern. Does this cell teach it something, or is it a one-off?
+    const programs = v ? learn(c, examples(c)) : null;
+    if (programs) relearn(c, programs);
+    else if (v) { data[r][c].odd = true; note = `<b>Kept as an exception.</b> The other rows stay as they are`; tell('Kept as an exception. The other rows stay as they are.'); }
+  }
+  // Same answers, better informed: rows that were ambiguous may be settled by the new example.
+  function relearn(c, programs) {
+    known = { ...known, [c]: programs };
+    data = data.map((row, r) => row.map((x, k) => { if (k !== c || x.by !== 'fill') return x; const a = engine.read(programs, r); return a.v === x.v ? cell(x.v, 'fill', a.alts, a.why) : { ...x, alts: [...new Set([a.v, ...x.alts])].filter(Boolean).slice(0, 3) }; }));
+  }
+  function pour(o) {
+    save();
+    known = { ...known, [o.c]: o.programs };
+    const same = o.programs;
+    data = data.map((row, r) => row.map((x, k) => { if (k !== o.c) return x; const a = o.rows.get(r); if (a) return cell(a.v, 'fill', a.alts, a.why); if (x.by === 'fill') { const b = engine.read(same, r); return cell(x.v, 'fill', b.alts, b.why); } return x; }));
+    const k = [...o.rows.values()].filter(unsure).length;
+    tell(`${o.rows.size} rows filled${k ? `, ${k} to check` : ''}.`);
+    flash(o.c);
+  }
+  function flash(c) {
+    if (hf.reducedMotion) return;
+    const el = $('edge'), top = tds[0][c], end = tds[H - 1][c];
+    el.style.left = top.offsetLeft + 'px'; el.style.top = top.offsetTop + 'px'; el.style.height = end.offsetTop + end.offsetHeight - top.offsetTop + 'px';
+    el.animate([{ opacity: 1, transform: 'scaleY(0)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 0, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function accept() {
+    const o = offer; offer = null;
+    if (edit) { const { r, c, input } = edit; const v = o.own.length >= input.value.length ? o.own : input.value; stopEdit(); if (data[r][c].v !== v || data[r][c].by !== 'typed') { save(); put(r, c, cell(v, 'typed')); } }
+    pour(o); note = '';
+    const sure = learn(o.c, examples(o.c)); // the finished example may settle rows the half-typed one could not
+    if (sure) relearn(o.c, sure);
+  }
+  function fill() { // Ctrl+E: do it now, from whatever examples there are
+    const c = now.c;
+    if (offer) { accept(); return draw(); }
+    if (edit) { const { r, input } = edit; const v = input.value; stopEdit(); commit(r, c, v); }
+    if (c < FIRST) note = 'This column came with the sheet. Pick an empty one to fill';
+    else {
+      const list = examples(c), programs = learn(c, list);
+      if (!list.length) note = '<b>Nothing to go on yet.</b> Type one result the way you want it, then fill';
+      else if (!programs) note = '<b>No pattern fits all of these.</b> One more example may do it';
+      else {
+        const rows = answers(c, programs);
+        if (rows.size) { note = ''; offer = { c, r: now.r, own: '', rows, programs }; draw(); const o = offer; offer = null; pour(o); }
+        else note = 'Every row already fits the pattern';
+      }
+    }
+    draw(); refocus();
+    if (note) tell($('line').textContent);
+  }
+  function travel(from, to) {
+    if (edit) { stopEdit(); } offer = null; note = '';
+    if (!from.length) return;
+    to.push({ data, known, now: { ...now } });
+    ({ data, known, now } = from.pop());
+    now = { ...now };
+    draw(); refocus();
+    tell(from === past ? 'Undone.' : 'Redone.');
+  }
+  $('undo').addEventListener('click', () => travel(past, future));
+  $('redo').addEventListener('click', () => travel(future, past));
+  $('fill').addEventListener('click', fill);
+  $('jump').addEventListener('click', () => {
+    if (edit) finish();
+    const list = toCheck(now.c); if (!list.length) return;
+    if (offer) { accept(); }
+    go(list.find((r) => r > now.r) ?? list[0], now.c);
+    tell(`Row ${now.r + 1}, ${data[now.r][now.c].v || 'empty'}. ${data[now.r][now.c].why || 'Or: ' + data[now.r][now.c].alts.join(', ')}. Alt and Down Arrow for the choices.`);
+  });
+
+  /* ---- editing ---- */
+  function startEdit(text, fresh) {
+    const { r, c } = now, td = tds[r][c];
+    offer = null; note = ''; peek = null; refused = null;
+    td.innerHTML = `<div class="fe-edit"><div class="fe-rest" aria-hidden="true"></div><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${COLS[c][0]}, row ${r + 1}"></div>`;
+    drawn[r][c] = null;
+    const input = td.querySelector('input');
+    edit = { r, c, input, rest: td.querySelector('.fe-rest'), fresh: fresh && data[r][c].by !== 'fill' };
+    input.value = text;
+    if (!hf.preview) input.focus({ preventScroll: true });
+    input.addEventListener('input', () => { refused = null; think(); });
+    draw();
+  }
+  function stopEdit() { const { r, c } = edit; edit = null; drawn[r][c] = null; }
+  function finish() { if (!edit) return; const { r, c, input } = edit; offer = null; stopEdit(); note = ''; commit(r, c, input.value.trim()); }
+  function refocus() { if (!hf.preview && !edit) { tds[now.r][now.c].focus({ preventScroll: true }); show(); } }
+  function show() { // keep clear of the sticky header
+    const td = tds[now.r][now.c], top = td.offsetTop - 52, end = td.offsetTop + td.offsetHeight + 2;
+    if (top < sheet.scrollTop) sheet.scrollTop = top; else if (end > sheet.scrollTop + sheet.clientHeight) sheet.scrollTop = end - sheet.clientHeight;
+    if (td.offsetLeft < sheet.scrollLeft) sheet.scrollLeft = td.offsetLeft - 40; else if (td.offsetLeft + td.offsetWidth > sheet.scrollLeft + sheet.clientWidth) sheet.scrollLeft = td.offsetLeft + td.offsetWidth - sheet.clientWidth;
+  }
+  function go(r, c) {
+    if (edit) finish(); else { note = ''; if (c !== now.c) offer = null; }
+    now = { r: Math.min(H - 1, Math.max(0, r)), c: Math.min(W - 1, Math.max(0, c)) };
+    peek = null;
+    draw(); refocus();
+  }
+
+  /* ---- keys ---- */
+  addEventListener('keydown', (e) => {
+    const mod = e.metaKey || e.ctrlKey, key = e.key, el = document.activeElement;
+    if (mod && !e.altKey && key.toLowerCase() === 'z') { e.preventDefault(); if (edit) { offer = null; stopEdit(); draw(); refocus(); return; } return e.shiftKey ? travel(future, past) : travel(past, future); }
+    if (e.ctrlKey && !e.altKey && key.toLowerCase() === 'y') { e.preventDefault(); return travel(future, past); }
+    if (mod && !e.altKey && !e.shiftKey && key.toLowerCase() === 'e') { e.preventDefault(); return fill(); }
+    if (pop.contains(el)) {
+      const all = [...pop.querySelectorAll('button')], i = all.indexOf(el);
+      if (key === 'Escape') { e.preventDefault(); refocus(); } else if (key === 'ArrowRight' || key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length].focus(); } else if (key === 'ArrowLeft' || key === 'ArrowUp') { e.preventDefault(); all[(i || all.length) - 1].focus(); }
+      return;
+    }
+    if (el !== document.body && !$('table').contains(el)) return; // toolbar buttons
+    if (e.altKey && key === 'ArrowDown' && !pop.hidden) { e.preventDefault(); pop.querySelector('button').focus(); return; }
+    if (mod || (e.altKey && key.length > 1)) return;
+    const { r, c } = now, step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[key];
+    if (edit) {
+      if (e.isComposing) return;
+      if (key === 'Enter') { e.preventDefault(); if (offer) { accept(); go(r + 1, c); } else go(r + (e.shiftKey ? -1 : 1), c); }
+      else if (key === 'Tab') { e.preventDefault(); go(r, c + (e.shiftKey ? -1 : 1)); }
+      else if (key === 'Escape') {
+        e.preventDefault();
+        if (offer) { refused = edit.input.value; offer = null; edit.rest.innerHTML = ''; draw(); tell('Suggestions dismissed. Enter keeps what you typed.'); } else { stopEdit(); note = ''; draw(); refocus(); }
+      } else if (step && (step[0] || edit.fresh)) { e.preventDefault(); go(r + step[0], c + step[1]); }
+      return;
+    }
+    if (offer && (key === 'Enter' || key === 'Escape')) { e.preventDefault(); if (key === 'Enter') accept(); else { offer = null; tell('The other rows stay as they are.'); } draw(); refocus(); return; }
+    if (step) { e.preventDefault(); go(r + step[0], c + step[1]); }
+    else if (key === 'Enter') { e.preventDefault(); go(r + (e.shiftKey ? -1 : 1), c); }
+    else if (key === 'Tab') { if (el !== document.body && (e.shiftKey ? c : c < W - 1)) { e.preventDefault(); go(r, c + (e.shiftKey ? -1 : 1)); } } // past the last column Tab leaves the sheet
+    else if (key === 'Home') { e.preventDefault(); go(r, 0); } else if (key === 'End') { e.preventDefault(); go(r, W - 1); }
+    else if (key === 'PageUp') { e.preventDefault(); go(r - 10, c); } else if (key === 'PageDown') { e.preventDefault(); go(r + 10, c); }
+    else if (key === 'F2') { e.preventDefault(); startEdit(data[r][c].v, false); }
+    else if (key === 'Delete' || key === 'Backspace') { e.preventDefault(); commit(r, c, ''); draw(); }
+    else if (key.length === 1) startEdit('', true); // the character itself lands in the new input
+  });
+
+  /* ---- pointer ---- */
+  const spot = (e) => { const td = e.target.closest('td'); return td && { r: +td.dataset.r, c: +td.dataset.c }; };
+  $('table').addEventListener('pointerdown', (e) => {
+    const s = spot(e);
+    if (!s || e.button || e.target.closest('input')) return;
+    e.preventDefault();
+    if (offer && !edit && s.c === offer.c) { now = s; draw(); return refocus(); }
+    go(s.r, s.c);
+  });
+  $('table').addEventListener('dblclick', (e) => { const s = spot(e); if (s && !edit) startEdit(data[s.r][s.c].v, false); });
+  $('table').addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || edit || offer) return;
+    const s = e.target.closest('.fe-mark') && spot(e);
+    clearTimeout(peekTimer);
+    if (s) { peek = s; drawPop(); } else if (peek) peekTimer = setTimeout(() => { peek = null; drawPop(); }, 280);
+  });
+  pop.addEventListener('pointerenter', () => clearTimeout(peekTimer));
+  pop.addEventListener('pointerleave', () => { if (peek) peekTimer = setTimeout(() => { peek = null; drawPop(); }, 280); });
+  pop.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the caret where it is
+  pop.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const what = b.dataset.do, r = +pop.dataset.r, c = +pop.dataset.c, x = data[r][c];
+    if (what === 'yes') { const down = !!edit; accept(); if (down) return go(r + 1, c); }
+    else if (what === 'no') { if (edit) refused = edit.input.value; offer = null; if (edit) { edit.rest.innerHTML = ''; draw(); edit.input.focus(); return; } }
+    else {
+      now = { r, c }; peek = null;
+      if (what === 'type') { draw(); return startEdit('', true); }
+      const v = what === 'alt' ? x.alts[+b.dataset.i] : x.v;
+      if (!v) { save(); put(r, c, cell('', 'typed')); } else {
+        commit(r, c, v);
+        if (what === 'alt' && !data[r][c].odd) { // a better example: offer to change the rows that read the same way
+          const programs = known[c], rows = answers(c, programs);
+          if (rows.size) { offer = { c, r, own: '', rows, programs }; const n = rows.size; tell(`${v} it is. Read the same way, ${n} other row${n > 1 ? 's' : ''} would change. Enter accepts, Escape leaves them.`); }
+        }
+      }
+    }
+    draw(); refocus();
+  });
+  sheet.addEventListener('scroll', () => { if (!pop.hidden) drawPop(); });
+  addEventListener('resize', drawPop);
+
+  draw();
+
+  /* Gallery card: somebody types P, e, r in row 2, the column answers, Enter keeps it. */
+  if (hf.preview) {
+    const type = (t) => { edit.input.value = t; think(); };
+    const reset = () => { if (edit) stopEdit(); offer = null; note = ''; data = START; known = {}; past.length = 0; now = { r: 1, c: FIRST }; draw(); };
+    if (hf.reducedMotion) { startEdit('', true); type('P'); } else {
+      const steps = [[1100, () => startEdit('', true)], [260, () => type('P')], [420, () => type('Pe')], [260, () => type('Per')], [2300, () => { accept(); now = { r: 2, c: FIRST }; draw(); }], [1500, () => { now = { r: 3, c: FIRST }; draw(); }], [3000, reset]];
+      let i = 4, timer; // the first thing a card shows is the column answering
+      startEdit('', true); type('Per');
+      const play = () => { timer = setTimeout(() => { steps[i][1](); i = (i + 1) % steps.length; play(); }, steps[i][0]); };
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

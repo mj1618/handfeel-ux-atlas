@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrist Touch Messages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .wtm { position: relative; width: 100%; height: 100%; min-height: 200px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .wtm button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .wtm [hidden] { display: none !important; }
+
+  /* ---- thread ---- */
+  .wtm-thread { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; }
+  .wtm-head { display: flex; align-items: center; gap: 8px; padding: 11px 22px 5px 24px; }
+  .wtm-face { position: relative; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .wtm-face::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--accent-2); opacity: 0; }
+  .wtm.is-incoming .wtm-face::after { animation: wtm-near 900ms var(--ease-out) infinite; }
+  @keyframes wtm-near { from { opacity: 1; transform: scale(.9); } to { opacity: 0; transform: scale(1.7); } }
+  .wtm-who { min-width: 0; line-height: 15px; }
+  .wtm-who b { display: block; font-size: 14px; font-weight: 650; }
+  .wtm-who span { font-size: 11px; color: var(--text-muted); }
+
+  .wtm-list { overflow-y: auto; scrollbar-width: none; padding: 4px 12px 6px; margin: 0; list-style: none; overscroll-behavior: contain; }
+  .wtm-list::-webkit-scrollbar { display: none; }
+  .wtm-list li + li { margin-top: 8px; }
+  .wtm-row { display: flex; align-items: center; gap: 10px; width: 100%; border-radius: 16px; text-align: left; }
+  .wtm-row.is-me { flex-direction: row-reverse; text-align: right; }
+  .wtm-row:focus-visible { outline-offset: -1px; }
+  .wtm-thumb { flex: none; display: block; width: 76px; height: 90px; border-radius: 15px; background: #000; box-shadow: 0 0 0 1px var(--border); transition: transform var(--dur-1) var(--ease-out); }
+  .wtm-row:active .wtm-thumb { transform: scale(.94); }
+  .wtm-cap { min-width: 0; font-size: 13px; line-height: 17px; font-weight: 600; }
+  .wtm-cap small { display: block; font-size: 11px; line-height: 15px; font-weight: 450; color: var(--text-muted); }
+  .wtm-beat { display: block; width: 78px; height: 12px; margin: 3px 0 2px; color: var(--accent); }
+  .wtm-row.is-me .wtm-beat { margin-left: auto; }
+
+  .wtm-open { display: flex; align-items: center; justify-content: center; gap: 9px; height: 42px; margin: 2px 14px 9px; border-radius: 21px; background: var(--accent) !important; color: var(--on-accent); font-size: 15px; font-weight: 650; transition: transform var(--dur-1) var(--ease-out); }
+  .wtm-open:active { transform: scale(.96); }
+  .wtm-open i { width: 22px; height: 22px; border-radius: 50%; background: #000; display: grid; place-items: center; }
+  .wtm-open i::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wtm-ink, #fff); }
+
+  /* ---- the canvas: true black in every theme, like the glass itself ---- */
+  .wtm-stage { position: absolute; inset: 0; border-radius: 35px; overflow: hidden; background: #000; color: #fff; will-change: transform; transform-origin: 0 0; }
+  .wtm-pad { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; outline: 0; }
+  .wtm-pad:focus-visible ~ .wtm-focus { opacity: 1; }
+  .wtm-focus { position: absolute; inset: 1px; border: 2px dotted #fff; border-radius: 34px; opacity: 0; pointer-events: none; }
+  .wtm-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 160ms; }
+  .wtm-ring.is-on { opacity: 1; }
+  .wtm-haptic { position: absolute; inset: 0; border-radius: 35px; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 2px var(--wtm-ink), inset 0 0 22px 2px var(--wtm-ink); }
+  .wtm-key { position: absolute; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #2b2b2e !important; color: #fff; transition: opacity 160ms, transform var(--dur-2) var(--ease-spring), background 160ms; }
+  .wtm-stage .wtm-key:focus-visible, .wtm-stage .wtm-tail:focus-visible { outline: 3px solid var(--wtm-ink); outline-offset: 1px; }
+  .wtm-key:active { transform: scale(.88); }
+  .wtm-x { left: 9px; top: 9px; }
+  .wtm-dot { right: 9px; top: 9px; background: none !important; }
+  .wtm-dot svg { width: 40px; height: 40px; display: block; }
+  .wtm-more { left: 9px; bottom: 9px; }
+  .wtm-two { right: 9px; bottom: 9px; }
+  .wtm-two[aria-pressed="true"] { background: var(--wtm-ink) !important; color: #000; }
+  .wtm-stage.is-busy .wtm-key { opacity: .22; }
+  .wtm-stage.is-held .wtm-x { opacity: 1; transform: scale(1.12); }
+  .wtm-stage.is-held .wtm-x.is-hot { background: #fff !important; color: #000; transform: scale(1.4); }
+  .wtm-stage.is-flying .wtm-key, .wtm-stage.is-flying .wtm-say { opacity: 0; transition-duration: 60ms; }
+  .wtm-say { position: absolute; left: 0; right: 0; bottom: 20px; margin: 0; text-align: center; font-size: 12px; line-height: 17px; font-weight: 600; color: #e4e4e8; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .wtm-hint { position: absolute; left: 34px; right: 34px; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; font-size: 15px; line-height: 20px; color: #b4b4bb; pointer-events: none; opacity: 0; transition: opacity 300ms; }
+  .wtm-hint.is-on { opacity: 1; }
+  .wtm-tail { position: absolute; left: 58px; right: 9px; bottom: 9px; height: 40px; border-radius: 20px; background: #2b2b2e !important; color: #fff; font-size: 14px; font-weight: 650; }
+
+  /* ---- the key to the vocabulary ---- */
+  .wtm-sheet { position: absolute; inset: 0; background: var(--bg); color: var(--text); border-radius: 35px; overflow-y: auto; scrollbar-width: none; padding: 10px 12px 16px; animation: wtm-up 240ms var(--ease-out); }
+  .wtm-sheet::-webkit-scrollbar { display: none; }
+  @keyframes wtm-up { from { transform: translateY(40%); opacity: 0; } }
+  .wtm-sheet h2 { display: flex; align-items: center; gap: 8px; height: 40px; margin: 0 0 4px; font-size: 14px; font-weight: 650; }
+  .wtm-sheet h2 button { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; }
+  .wtm-fx { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 4px 10px !important; margin-top: 5px; border-radius: 15px; background: var(--surface) !important; text-align: left; font-size: 14px; line-height: 17px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+  .wtm-fx small { display: block; font-size: 11px; line-height: 14px; font-weight: 450; color: var(--text-muted); }
+  .wtm-fx svg { width: 28px; height: 28px; color: var(--accent); }
+  .wtm-fx:active { background: var(--surface-2) !important; }
+
+  @media (prefers-reduced-motion: reduce) { .wtm *, .wtm *::after { animation: none !important; transition: none !important; } .wtm.is-incoming .wtm-face::after { opacity: 1; } }
+</style>
+
+<main class="wtm" id="wtm">
+  <section class="wtm-thread" id="wtm-thread" aria-label="Touches with Kestrel">
+    <header class="wtm-head">
+      <div class="wtm-face" aria-hidden="true">K</div>
+      <div class="wtm-who"><b>Kestrel</b><span id="wtm-status">Baking till 05:00</span></div>
+    </header>
+    <ul class="wtm-list" id="wtm-list"></ul>
+    <button class="wtm-open" id="wtm-open" type="button"><i id="wtm-seed" aria-hidden="true"></i>Send a touch</button>
+  </section>
+
+  <section class="wtm-stage" id="wtm-stage" aria-label="Touch canvas" hidden>
+    <canvas class="wtm-pad" id="wtm-pad" tabindex="0" role="application" aria-label="Blank canvas. T taps, K kisses, H sends a heartbeat, B a broken heart, F a fireball. Escape discards."></canvas>
+    <div class="wtm-focus"></div>
+    <p class="wtm-hint" id="wtm-hint" aria-hidden="true"></p>
+    <p class="wtm-say" id="wtm-say" aria-hidden="true"></p>
+    <svg class="wtm-ring" id="wtm-ring" viewBox="0 0 208 248" preserveAspectRatio="none" aria-hidden="true"><path d="M104 3H173A32 32 0 0 1 205 35V213A32 32 0 0 1 173 245H35A32 32 0 0 1 3 213V35A32 32 0 0 1 35 3Z" pathLength="1" fill="none" stroke="var(--wtm-ink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 2"/></svg>
+    <div class="wtm-haptic" id="wtm-haptic"></div>
+    <button class="wtm-key wtm-x" id="wtm-x" type="button" aria-label="Back"></button>
+    <button class="wtm-key wtm-dot" id="wtm-dot" type="button"></button>
+    <button class="wtm-key wtm-more" id="wtm-more" type="button" aria-label="All touches"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="14" r="2"/><rect x="9" y="5" width="8" height="2" rx="1"/><rect x="9" y="13" width="8" height="2" rx="1"/></svg></button>
+    <button class="wtm-key wtm-two" id="wtm-two" type="button" aria-pressed="false" aria-label="Two fingers"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7.500" cy="10" r="2.600" fill="currentColor"/><circle cx="18.500" cy="10" r="2.600" fill="currentColor"/><path d="M12 6.200a6 6 0 1 0 0 7.600M14 6.200a6 6 0 1 1 0 7.600" stroke-linecap="round"/></svg></button>
+    <button class="wtm-key wtm-more" id="wtm-again" type="button" aria-label="Play again" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M6 2.5v3.3h3.3"/></svg></button>
+    <button class="wtm-tail" id="wtm-reply" type="button" hidden>Touch back</button>
+    <div class="wtm-sheet" id="wtm-sheet" role="dialog" aria-label="All touches" hidden>
+      <h2><button type="button" id="wtm-shut" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>All touches</h2>
+      <button class="wtm-fx" type="button" data-fx="tap"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="14" cy="14" r="4" fill="currentColor"/><circle cx="14" cy="14" r="10"/></svg><span>Taps<small>Tap a rhythm</small></span></button>
+      <button class="wtm-fx" type="button" data-fx="fire"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M15 3c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2.500-5.500 3-9 2 1 3 2.500 3 4.500C14 10 15 7 15 3z"/></svg><span>Fireball<small>Press and hold</small></span></button>
+      <button class="wtm-fx" type="button" data-fx="kiss"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M2 14c4-4 7-7 9.500-6.500 1.200.2 1.800 1 2.500 1s1.300-.8 2.500-1C19 7 22 10 26 14c-4 .3-7-1.200-12-1.200S6 14.300 2 14z"/><path d="M4 16c4 0 6-1 10-1s6 1 10 1c-3 4-6 6-10 6s-7-2-10-6z"/></svg><span>Kiss<small>Two-finger tap</small></span></button>
+      <button class="wtm-fx" type="button" data-fx="heart"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M14 9c-2-6-11-5-11 2 0 6 7 9 11 14 4-5 11-8 11-14 0-7-9-8-11-2z"/></svg><span>Heartbeat<small>Two fingers, hold</small></span></button>
+      <button class="wtm-fx" type="button" data-fx="break"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M12 8C9 3 2 5 2 11c0 6 6 9 10 13l1-5-3-4 4-3z"/><path d="M16 8c3-5 10-3 10 3 0 6-6 9-10 13l-1-5 3-4-3-3z"/></svg><span>Broken heart<small>Hold, then pull down</small></span></button>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('wtm-' + id);
+  const root = document.getElementById('wtm'), stage = $('stage'), pad = $('pad'), list = $('list'), sheet = $('sheet');
+  const W = 208, H = 248;                       // every touch is stored in this space, so a thumbnail is the same drawing, smaller
+  const HOLD = 500, SLOP = 6, PAIR = 120;       // ms to a hold, px to a drag, ms for two fingers to count as one touch
+  const STILL = { taps: 1200, kiss: 1300, sketch: 2500, fire: 1600, heart: 1600 }; // stillness before it sends itself
+  const LIMIT = 10000, BEAT = 860, DUB = 180;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const outCubic = (u) => 1 - (1 - clamp(u, 0, 1)) ** 3;
+  const calm = () => hf.reducedMotion;
+  const hash = (i) => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+
+  /* ================= colour: theme tokens, lifted until they glow on black ================= */
+  let inks = [], fire = {}, rose = '#fff', ink = 0;
+  const rgb = (h) => { h = h.trim().replace('#', ''); if (h.length === 3) h = [...h].map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = (c) => c.map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  function lift(c, want) { // brighten first, which keeps the hue, then add white
+    const top = Math.max(...c, 1);
+    let out = lum(c) < want ? c.map((v) => v * Math.min(255 / top, 3)) : c;
+    for (let i = 0; i < 40 && lum(out) < want; i++) out = out.map((v) => v + (255 - v) * .06);
+    return out.map(Math.round);
+  }
+  const css = (c, a = 1) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${a})`;
+  function readColours() {
+    const st = getComputedStyle(document.documentElement), get = (n, l = .3) => lift(rgb(st.getPropertyValue(n)), l);
+    const all = ['--accent', '--accent-2', '--c3', '--c4', '--c5', '--c6', '--c2'].map((n) => get(n)).concat([[255, 255, 255]]);
+    inks = [all.shift()];
+    while (inks.length < 5) { // the five that are easiest to tell apart
+      const far = (c) => Math.min(...inks.map((k) => Math.hypot(...k.map((v, i) => v - c[i]))));
+      all.sort((a, b) => far(b) - far(a)); inks.push(all.shift());
+    }
+    fire = { edge: get('--bad', .2), mid: get('--warn', .42), core: [255, 246, 226] };
+    rose = get('--bad', .22);
+    sprites.clear();
+    paintInk();
+  }
+  const sprites = new Map();
+  function glow(c) { // a soft round light, cached
+    const k = c.join();
+    if (!sprites.has(k)) {
+      const s = document.createElement('canvas'); s.width = s.height = 96;
+      const x = s.getContext('2d'), g = x.createRadialGradient(48, 48, 0, 48, 48, 48);
+      g.addColorStop(0, css(c)); g.addColorStop(.32, css(c, .62)); g.addColorStop(.68, css(c, .16)); g.addColorStop(1, css(c, 0));
+      x.fillStyle = g; x.fillRect(0, 0, 96, 96); sprites.set(k, s);
+    }
+    return sprites.get(k);
+  }
+  const lamp = (c, col, x, y, r, a = 1) => { if (a <= 0 || r <= 0) return; c.globalAlpha = clamp(a, 0, 1); c.drawImage(glow(col), x - r, y - r, r * 2, r * 2); };
+
+  /* ================= drawing: every touch is a pure function of time =================
+     So live input, the replay and the thumbnail cannot disagree about the rhythm. */
+  const along = (arr, t, keys) => { // where a recorded finger was at time t
+    if (t <= arr[0].t) return arr[0];
+    let lo = 0, hi = arr.length - 1;
+    if (t >= arr[hi].t) return arr[hi];
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; arr[m].t <= t ? lo = m : hi = m; }
+    const a = arr[lo], b = arr[hi], u = (t - a.t) / (b.t - a.t || 1), o = {};
+    for (const k of keys) o[k] = a[k] + (b[k] - a[k]) * u;
+    return o;
+  };
+  const DRAW = {
+    taps(c, m, t, o) {
+      for (const p of m.taps) {
+        const a = t - p.t; if (a < 0) continue;
+        const col = inks[p.c];
+        c.globalAlpha = 1;
+        lamp(c, col, p.x, p.y, 9 + 22 * Math.exp(-a / 260), o.still ? .7 : .5 + .5 * Math.exp(-a / 300));
+        c.globalAlpha = .9; c.fillStyle = css(col); c.beginPath(); c.arc(p.x, p.y, 4.5 + 9 * Math.exp(-a / 110), 0, 7); c.fill();
+        c.strokeStyle = css(col);
+        if (o.still || calm()) { c.globalAlpha = .55; c.lineWidth = 2.5; c.beginPath(); c.arc(p.x, p.y, 16, 0, 7); c.stroke(); continue; }
+        for (const [late, far, w] of [[0, 34, 4], [110, 46, 2]]) {
+          const u = (a - late) / 420; if (u <= 0 || u >= 1.4) continue;
+          c.globalAlpha = clamp(1 - u / 1.4, 0, 1); c.lineWidth = w * (1.2 - u * .7);
+          c.beginPath(); c.arc(p.x, p.y, 6 + (far - 6) * outCubic(u), 0, 7); c.stroke();
+        }
+      }
+    },
+    sketch(c, m, t) {
+      c.lineCap = c.lineJoin = 'round';
+      for (const s of m.strokes) {
+        const p = s.pts; let n = p.length;
+        while (n && p[n - 1].t > t) n--;
+        if (!n) continue;
+        const col = inks[s.c];
+        c.strokeStyle = c.fillStyle = css(col);
+        if (n === 1) { c.globalAlpha = 1; c.beginPath(); c.arc(p[0].x, p[0].y, 4.5, 0, 7); c.fill(); lamp(c, col, p[0].x, p[0].y, 14, .5); continue; }
+        c.globalAlpha = .2; c.lineWidth = 13; c.beginPath(); c.moveTo(p[0].x, p[0].y);
+        for (let i = 1; i < n; i++) c.lineTo(p[i].x, p[i].y);
+        c.stroke(); c.globalAlpha = 1;
+        let mx = p[0].x, my = p[0].y;
+        for (let i = 1; i < n; i++) {
+          const last = i === n - 1, nx = last ? p[i].x : (p[i].x + p[i + 1].x) / 2, ny = last ? p[i].y : (p[i].y + p[i + 1].y) / 2;
+          c.lineWidth = p[i].w; c.beginPath(); c.moveTo(mx, my); c.quadraticCurveTo(p[i].x, p[i].y, nx, ny); c.stroke();
+          mx = nx; my = ny;
+        }
+      }
+    },
+    kiss(c, m, t, o) {
+      for (const k of m.kisses) {
+        const a = t - k.t; if (a < 0) continue;
+        const u = o.still || calm() ? 1 : outCubic(a / 170);
+        lamp(c, rose, k.x, k.y, 52, .34 * u);
+        c.save(); c.translate(k.x, k.y); c.rotate(k.r);
+        const s = 1.75 - .75 * u, press = 1 + .1 * Math.exp(-(((a - 210) / 60) ** 2)); // lands, presses, eases
+        c.scale(s * press, s / press); c.globalAlpha = u; c.fillStyle = css(rose);
+        c.beginPath(); c.moveTo(-34, 1); c.bezierCurveTo(-22, -9, -15, -20, -7, -19); c.bezierCurveTo(-3, -18, -2, -14, 0, -14); c.bezierCurveTo(2, -14, 3, -18, 7, -19); c.bezierCurveTo(15, -20, 22, -9, 34, 1); c.bezierCurveTo(20, 1, 12, -4, 0, -3); c.bezierCurveTo(-12, -4, -20, 1, -34, 1); c.fill();
+        c.beginPath(); c.moveTo(-29, 5); c.bezierCurveTo(-16, 5, -10, 1, 0, 2); c.bezierCurveTo(10, 1, 16, 5, 29, 5); c.bezierCurveTo(20, 17, 11, 21, 0, 21); c.bezierCurveTo(-11, 21, -20, 17, -29, 5); c.fill();
+        c.strokeStyle = 'rgb(0 0 0 / .5)'; c.lineWidth = 1.1; c.lineCap = 'round'; c.beginPath(); // creases
+        for (let i = -4; i <= 4; i++) { const x = i * 5.6; c.moveTo(x, -5 - (4 - Math.abs(i))); c.lineTo(x * 1.06, -9 - (4 - Math.abs(i)) * .8); c.moveTo(x, 7); c.lineTo(x * .92, 11 + (4 - Math.abs(i)) * 1.1); }
+        c.stroke(); c.restore();
+      }
+    },
+    fire(c, m, t, o) {
+      const at = (tt) => {
+        const p = along(m.path, tt, ['x', 'y']);
+        if (m.go == null || tt < m.go) return p;
+        const u = (tt - m.go) / 560; // crouch, then up and out
+        return { x: p.x, y: p.y + 16 * Math.sin(Math.PI * clamp(u / .34, 0, 1)) - 330 * clamp((u - .2) / .8, 0, 1.4) ** 2.1 };
+      };
+      const grow = o.still ? 1 : .32 + .68 * outCubic(t / 900), here = at(t);
+      c.globalCompositeOperation = 'lighter';
+      if (calm() || o.still) {
+        if (m.go != null && t > m.go) return void (c.globalCompositeOperation = 'source-over');
+        for (let i = 5; i >= 0; i--) { const f = i / 5; lamp(c, i > 2 ? fire.edge : fire.mid, here.x + (hash(i) - .5) * 8 * f, here.y - f * 58 * grow, (40 - f * 26) * grow, .62); }
+      } else {
+        const N = o.few ? 26 : 64, LIFE = 620;
+        for (let i = 0; i < N; i++) {
+          const age = ((t / LIFE + hash(i)) % 1) * LIFE, born = t - age;
+          if (born < 0 && age > t) continue;
+          const u = age / LIFE, from = at(born), side = hash(i * 7 + Math.floor((t / LIFE + hash(i)))) - .5;
+          const x = from.x + side * 40 * grow * (1 - u * .8) + Math.sin(t / 170 + i) * 3 * u, y = from.y + 8 - u * u * 26 - u * 58 * grow;
+          lamp(c, u < .22 ? fire.mid : fire.edge, x, y, (22 - 17 * u) * grow, .36 * (1 - u) + .05);
+        }
+      }
+      const flick = 1 + (calm() ? 0 : .05 * Math.sin(t / 74) + .04 * Math.sin(t / 131)); // about 2 Hz, shallow: no strobing
+      lamp(c, fire.edge, here.x, here.y, 62 * grow * flick, .42);
+      lamp(c, fire.mid, here.x, here.y, 34 * grow * flick, .95);
+      lamp(c, fire.core, here.x, here.y + 3, 19 * grow * flick, 1);
+      c.globalCompositeOperation = 'source-over';
+    },
+    heart(c, m, t, o) {
+      const split = o.still ? (m.broken ? 1 : 0) : along(m.drag, t, ['s']).s;
+      const after = m.go != null && t > m.go ? t - m.go : 0, fall = m.broken && !o.still && !calm() ? after / 700 : 0;
+      const ph = t % BEAT, bump = (p, k) => p < 0 ? 0 : k * Math.min(1, p / 26) * Math.exp(-p / 90);
+      const live = o.still || calm() ? 0 : (1 - split);
+      const beat = live * (bump(ph, 1) + bump(ph - DUB, .62)) , size = (1 + .2 * beat) * (o.still ? 1.12 : .55 + .45 * outCubic(t / 260));
+      const tint = rose.map((v) => Math.round(v * (1 - .3 * split)));
+      const path = () => { c.beginPath(); c.moveTo(0, -20); c.bezierCurveTo(-8, -44, -50, -42, -50, -10); c.bezierCurveTo(-50, 17, -18, 30, 0, 50); c.bezierCurveTo(18, 30, 50, 17, 50, -10); c.bezierCurveTo(50, -42, 8, -44, 0, -20); c.closePath(); };
+      c.save(); c.translate(m.x, m.y);
+      if (live > .2) for (const late of [0, DUB]) { // each thump leaves the heart as a ring of itself
+        const u = (ph - late) / 620; if (u <= 0 || u >= 1) continue;
+        c.save(); const s = 1 + .75 * outCubic(u); c.translate(0, 2); c.scale(s, s); path(); c.globalAlpha = (1 - u) * (late ? .3 : .5) * live; c.strokeStyle = css(rose); c.lineWidth = 2.5 / s; c.stroke(); c.restore();
+      }
+      lamp(c, tint, 0, 0, 92 * size, .34 * (1 - split * .6) + .2 * beat);
+      const zig = [[-60, 0], [-30, 1], [-20, -8], [-7, 6], [6, -7], [19, 5], [31, -4], [42, 3], [60, 0]]; // [y, x] of the tear
+      for (const side of split > .01 ? [-1, 1] : [0]) {
+        c.save();
+        c.scale(size, size);
+        if (side) {
+          const open = split * .2 + fall * .9;
+          c.translate(side * (split * 5 + fall * 34), fall * fall * 190); c.translate(0, 48); c.rotate(side * open); c.translate(0, -48);
+          c.beginPath(); c.moveTo(side * 90, -70); for (const [y, x] of zig) c.lineTo(x, y); c.lineTo(side * 90, 70); c.closePath(); c.clip();
+        }
+        path(); const g = c.createRadialGradient(-16, -20, 4, 0, 0, 66); g.addColorStop(0, css(tint.map((v) => v + (255 - v) * .5))); g.addColorStop(.45, css(tint)); g.addColorStop(1, css(tint.map((v) => v * .62)));
+        c.globalAlpha = clamp(1 - fall * .8, 0, 1); c.fillStyle = g; c.fill(); c.restore();
+      }
+      c.restore();
+    }
+  };
+  const lengthOf = (m) => m.kind === 'taps' ? m.taps.at(-1).t + 900 : m.kind === 'kiss' ? m.kisses.at(-1).t + 1100
+    : m.kind === 'sketch' ? m.strokes.at(-1).pts.at(-1).t + 900 : m.kind === 'fire' ? m.go + 640 : m.go + (m.broken ? 760 : 60);
+  function bumps(m) { // the moments you would feel
+    if (m.kind === 'taps') return m.taps.map((p) => p.t);
+    if (m.kind === 'kiss') return m.kisses.map((k) => k.t + 120);
+    if (m.kind === 'fire') return m.go == null ? [] : [m.go + 110];
+    if (m.kind === 'heart') { const out = [], end = m.go ?? 1e9; for (let t = 0; t < Math.min(end, 20000); t += BEAT) if (along(m.drag, t, ['s']).s < .5) out.push(t, t + DUB); if (m.broken) out.push((m.drag.find((d) => d.s >= .5) || m.drag.at(-1)).t); return out; }
+    return [];
+  }
+  function fit(cv) {
+    const r = Math.min(3, devicePixelRatio || 1), w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
+    if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
+    const c = cv.getContext('2d'); c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); return c;
+  }
+  function paint(cv, m, t, o = {}) {
+    const c = fit(cv);
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+    if (m) DRAW[m.kind](c, m, t, o);
+    c.globalAlpha = 1; return c;
+  }
+  function strip(c, m, t, y = 219) { // the rhythm, written down as you tap it
+    const L = 60, R = 148, span = Math.max(1600, m.go ?? 0, m.taps.at(-1).t + 200, Math.min(t, m.taps.at(-1).t + 1200));
+    const x = (tt) => L + (R - L) * tt / span;
+    c.globalAlpha = .4; c.fillStyle = '#fff'; c.fillRect(L, y, R - L, 1.5);
+    for (const p of m.taps) { const a = t - p.t; if (a < 0) { c.globalAlpha = .4; c.fillStyle = '#fff'; c.fillRect(x(p.t) - 1.5, y - 5, 3, 11); continue; } c.globalAlpha = 1; c.fillStyle = css(inks[p.c]); const h = 7 + 7 * Math.exp(-a / 130); c.fillRect(x(p.t) - 2, y - h + 1, 4, h * 2); }
+    c.globalAlpha = 1;
+  }
+
+  /* ================= what a touch is called ================= */
+  const TITLE = (m) => m.kind === 'taps' ? (m.taps.length === 1 ? '1 tap' : `${m.taps.length} taps`) : m.kind === 'kiss' ? (m.kisses.length === 1 ? 'Kiss' : `${m.kisses.length} kisses`)
+    : m.kind === 'sketch' ? 'Sketch' : m.kind === 'fire' ? 'Fireball' : m.broken ? 'Broken heart' : 'Heartbeat';
+  function spoken(m) {
+    if (m.kind !== 'taps' || m.taps.length < 3) return TITLE(m);
+    const gaps = m.taps.slice(1).map((p, i) => p.t - m.taps[i].t), mid = (Math.min(...gaps) + Math.max(...gaps)) / 2;
+    return `Tap pattern, ${TITLE(m)}, ${Math.max(...gaps) < Math.min(...gaps) * 1.4 ? 'steady' : 'gaps ' + gaps.map((g) => g > mid ? 'long' : 'short').join(' ')}`;
+  }
+
+  /* ================= thread ================= */
+  const items = []; let view = 'thread', loopItem = null, loopFrom = 0, busyUntil = 0;
+  const born = Date.now(), clock = () => { const t = 2 * 60 + 16 + Math.floor((Date.now() - born) / 60000); return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+  function add(m, me, note) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'wtm-row' + (me ? ' is-me' : '');
+    b.innerHTML = '<canvas class="wtm-thumb"></canvas><span class="wtm-cap"><span></span><small></small></span>';
+    li.append(b); list.append(li);
+    const it = { m, me, el: li, b, cv: b.firstChild };
+    b.querySelector('.wtm-cap > span').textContent = TITLE(m);
+    if (m.kind === 'taps') {
+      const last = Math.max(m.taps.at(-1).t, 500);
+      b.querySelector('small').insertAdjacentHTML('beforebegin', `<svg class="wtm-beat" viewBox="0 0 78 12" aria-hidden="true">${m.taps.map((p) => `<rect x="${(p.t / last * 74).toFixed(1)}" y="0" width="4" height="12" rx="1.5" fill="currentColor"/>`).join('')}</svg>`);
+    }
+    note && status(it, note); if (!note) status(it, 'Sending');
+    b.addEventListener('click', () => { if (view === 'thread') replay(it); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) loop(it); });
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') loop(it); });
+    items.push(it);
+    if (items.length > 12) items.shift().el.remove();
+    list.scrollTop = list.scrollHeight;
+    paint(it.cv, m, 0, { still: true, few: true });
+    return it;
+  }
+  function status(it, text) {
+    it.b.querySelector('small').textContent = text;
+    it.b.setAttribute('aria-label', `${it.me ? 'You sent' : 'Kestrel sent'}: ${spoken(it.m)}. ${text}. Replay`);
+  }
+  function loop(it) { // plays three times, then rests on a still
+    if (calm() || it === loopItem) return;
+    if (loopItem) paint(loopItem.cv, loopItem.m, 0, { still: true, few: true });
+    loopItem = it; loopFrom = performance.now(); wake();
+  }
+  function rest() { if (loopItem) paint(loopItem.cv, loopItem.m, 0, { still: true, few: true }); loopItem = null; }
+
+  /* ================= the stage flies between full screen and its place in the thread ================= */
+  function fly(rect, out, ms) {
+    const a = root.getBoundingClientRect(), s = rect.width / a.width, small = { transform: `translate(${rect.left - a.left}px, ${rect.top - a.top + (rect.height - a.height * s) / 2}px) scale(${s})` };
+    stage.classList.add('is-flying');
+    if (calm()) ms = 1;
+    const an = stage.animate(out ? [{ transform: 'none' }, small] : [small, { transform: 'none' }], { duration: ms, easing: out ? 'cubic-bezier(.5,-.12,.2,1)' : 'cubic-bezier(.2,.9,.25,1)', fill: 'both' });
+    return an.finished.then(() => { an.cancel(); stage.classList.remove('is-flying'); }, () => {});
+  }
+  const hush = () => { $('say').textContent = ''; $('hint').classList.remove('is-on'); };
+  function mode(v) {
+    view = v;
+    const play = v === 'replay';
+    for (const k of ['dot', 'more', 'two']) $(k).hidden = play;
+    $('again').hidden = $('reply').hidden = !play;
+    $('thread').inert = v !== 'thread';
+    icons();
+  }
+  function icons() {
+    const live = view === 'canvas' && cur;
+    $('x').setAttribute('aria-label', live ? 'Discard' : 'Back');
+    const want = live ? 'x' : 'back';
+    if ($('x').dataset.i === want) return;
+    $('x').dataset.i = want;
+    $('x').innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${live ? 'M5 5l10 10M15 5L5 15' : 'M12 4 6 10l6 6'}"/></svg>`;
+  }
+  function open(from = $('seed')) {
+    rest(); cur = null; setTwo(false); stage.hidden = false; hush(); mode('canvas'); showHint();
+    paint(pad, null); wake();
+    if (from) fly(from.getBoundingClientRect(), false, 340);
+    if (!hf.preview) pad.focus({ preventScroll: true });
+  }
+  function close() {
+    const to = view === 'replay' ? shown.cv : $('seed'), back = view === 'replay' ? shown.b : $('open');
+    cur = null; g = null; clearTimeout(holdTimer); ring(null); hush();
+    mode('thread');
+    const inside = stage.contains(document.activeElement);
+    fly(to.getBoundingClientRect(), true, 260).then(() => { if (view === 'thread') stage.hidden = true; });
+    if (inside) back.focus({ preventScroll: true });
+    answer();
+  }
+  let hintTimer;
+  function showHint() {
+    clearTimeout(hintTimer);
+    if (cur || g || view !== 'canvas') return;
+    $('hint').textContent = two ? 'Tap to kiss. Hold for a heartbeat' : 'Tap, draw or hold';
+    hintTimer = setTimeout(() => { if (!cur && !g && view === 'canvas') $('hint').classList.add('is-on'); }, hf.preview ? 4000 : 450);
+  }
+
+  /* ================= making a touch ================= */
+  let cur = null;      // { m, t0, held, end, len, out, sending }
+  let g = null;        // the finger that is down
+  let two = false, holdTimer;
+  const now = () => performance.now();
+  const since = () => now() - cur.t0;
+  function begin(m, t0) { cur = { m, t0, held: false, felt: -1 }; $('hint').classList.remove('is-on'); icons(); wake(); }
+  function ring(ms) { if (!cur) { $('ring').classList.remove('is-on'); return; } cur.end = ms ? now() + ms : 0; cur.len = ms; $('ring').classList.toggle('is-on', !!ms); }
+  function settle() { // you stopped: the countdown starts, in plain sight
+    if (!cur || cur.sending) return;
+    const k = cur.m.kind;
+    let ms = STILL[k];
+    if (k === 'taps') ms = Math.min(ms, Math.max(200, LIMIT - since()));
+    ring(ms);
+    if (!cur.told && !hf.preview) { cur.told = true; hf.announce('Sends by itself. Escape discards.'); }
+  }
+  function buzz(k = 1) {
+    if (!calm()) $('haptic').animate([{ opacity: .85 * k }, { opacity: 0 }], { duration: 190 + 120 * k, easing: 'ease-out' });
+    if (touching && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8 + 10 * k);
+  }
+  let touching = false;
+  const kindOf = () => cur && !cur.out ? cur.m.kind : '';
+  function addTap(x, y, at) {
+    const k = kindOf();
+    if (k === 'sketch') { cur.m.strokes.push({ c: ink, pts: [{ t: at - cur.t0, x, y, w: 6 }] }); return settle(); }
+    if (k !== 'taps') begin({ kind: 'taps', taps: [] }, at);
+    cur.m.taps.push({ t: at - cur.t0, x, y, c: ink });
+    settle(); wake();
+  }
+  function addKiss(x, y, at) {
+    if (kindOf() !== 'kiss') begin({ kind: 'kiss', kisses: [] }, at);
+    cur.m.kisses.push({ t: at - cur.t0, x: clamp(x, 34, W - 34), y: clamp(y, 24, H - 24), r: (Math.random() - .5) * .9 });
+    settle(); wake();
+  }
+  function light(x, y) { begin({ kind: 'fire', path: [{ t: 0, x, y }] }, now()); cur.held = true; $('say').textContent = 'Lift to send'; stage.classList.add('is-held'); buzz(.6); }
+  function pulse(x, y) { begin({ kind: 'heart', x: clamp(x, 60, W - 60), y: clamp(y, 74, H - 90), drag: [{ t: 0, s: 0 }] }, now()); cur.held = true; $('say').textContent = '70 bpm'; stage.classList.add('is-held'); }
+  function tear(s) {
+    const m = cur.m, was = m.drag.at(-1).s;
+    m.drag.push({ t: since(), s });
+    if ((was < .5) !== (s < .5)) buzz(s < .5 ? .4 : 1);
+    $('say').textContent = s >= .5 ? 'Broken' : s > .04 ? 'Breaking' : '70 bpm';
+  }
+  function letGo() {
+    const m = cur.m, t = since(), broke = m.kind === 'heart' && m.drag.at(-1).s >= .5;
+    if (m.kind === 'heart') {
+      m.broken = broke;
+      if (!broke && m.drag.at(-1).s > 0) m.drag.push({ t: t + 120, s: 0 });
+      m.go = broke ? Math.max(t, 300) : Math.max(Math.ceil((t + 1) / BEAT) * BEAT - 60, BEAT * 2 - 60); // whole beats, two at least
+      if (broke) m.drag.push({ t: m.go + 90, s: 1 });
+    } else m.go = t;
+    send();
+  }
+  function send() {
+    if (!cur || cur.sending || cur.out) return;
+    const c = cur, m = c.m;
+    c.sending = true; c.held = false; ring(null); stage.classList.remove('is-held'); stage.classList.add('is-busy'); $('say').textContent = '';
+    if (m.kind === 'sketch') { // keep the order of the strokes, lose the thinking time
+      let shift = 0, prev = 0, all = m.strokes.flatMap((s) => s.pts);
+      for (const p of all) { const gap = p.t - prev; prev = p.t; if (gap > 220) shift += gap - 220; p.t -= shift; }
+      const k = Math.min(1, 3600 / Math.max(1, all.at(-1).t)); for (const p of all) p.t *= k;
+    }
+    const linger = m.kind === 'fire' || m.kind === 'heart' ? Math.max(0, lengthOf(m) - since()) : 0;
+    c.leave = setTimeout(() => {
+      if (cur !== c) return;
+      const it = add(m, true);
+      it.cv.style.visibility = 'hidden';
+      c.flying = true;
+      mode('thread');
+      const inside = stage.contains(document.activeElement);
+      fly(it.cv.getBoundingClientRect(), true, 430).then(() => {
+        it.cv.style.visibility = '';
+        if (cur === c) { cur = null; stage.hidden = true; stage.classList.remove('is-busy'); }
+        if (!calm()) it.cv.animate([{ transform: 'scale(1.09)' }, { transform: 'none' }], { duration: 320, easing: getComputedStyle(root).getPropertyValue('--ease-spring') });
+        loop(it);
+        setTimeout(() => { status(it, 'Delivered'); if (!hf.preview) { hf.announce(`${spoken(m)}, delivered`); plan(it); } }, 420);
+      });
+      if (inside) $('open').focus({ preventScroll: true });
+    }, linger);
+  }
+  function discard(say = true) {
+    if (!cur || cur.flying) return false;
+    clearTimeout(cur.leave); clearTimeout(holdTimer); clearInterval(cur.act);
+    cur.out = now(); cur.sending = cur.held = false; g = null; ring(null);
+    stage.classList.remove('is-held', 'is-busy'); $('x').classList.remove('is-hot'); $('say').textContent = '';
+    if (say && !hf.preview) hf.announce('Discarded');
+    icons(); wake();
+    return true;
+  }
+
+  /* ================= fingers ================= */
+  const spot = (e) => { const r = pad.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+  const overX = (p) => Math.hypot(p.x - 29, p.y - 29) < 34;
+  function down(id, p, pair) {
+    if (view !== 'canvas' || cur?.sending || cur?.held) return;
+    if (cur?.out) cur = null;
+    const k = kindOf(), at = now();
+    if (k === 'fire' || k === 'heart') return;
+    if (g && g.mode === 'press' && !g.pair && at - g.at < PAIR && (!k || k === 'kiss')) { // second finger, in time
+      g.id2 = id; g.b = p; g.pair = true; g.x = (g.x + p.x) / 2; g.y = (g.y + p.y) / 2; g.y0 = g.y; return;
+    }
+    if (g) { if (g.mode !== 'press' || g.pair) return; addTap(g.x, g.y, g.at); }   // drumming with two fingers; a late finger never spoils a drawing
+    g = { id, at, x: p.x, y: p.y, y0: p.y, a: p, b: pair ? { x: p.x + 32, y: p.y } : null, pair: pair || k === 'kiss', mode: 'press', canHold: !k };
+    if (pair) { g.a = { x: p.x - 16, y: p.y }; g.b = { x: p.x + 16, y: p.y }; }
+    if (cur) { cur.end = 0; $('ring').classList.remove('is-on'); }
+    $('hint').classList.remove('is-on'); stage.classList.add('is-busy');
+    clearTimeout(holdTimer);
+    if (g.canHold) holdTimer = setTimeout(held, HOLD);
+    wake();
+  }
+  function held() { if (!g || g.mode !== 'press') return; g.mode = g.pair ? 'heart' : 'fire'; g.y0 = g.y; g.pair ? pulse(g.x, g.y) : light(g.x, g.y); }
+  function move(id, p) {
+    if (!g || (id !== g.id && id !== g.id2)) return;
+    if (g.id2 != null) { id === g.id ? g.a = p : g.b = p; p = { x: (g.a.x + g.b.x) / 2, y: (g.a.y + g.b.y) / 2 }; }
+    else if (g.pair && g.b) { g.a = { x: p.x - 16, y: p.y }; g.b = { x: p.x + 16, y: p.y }; } else g.a = p;
+    if (g.mode === 'press' && Math.hypot(p.x - g.x, p.y - g.y) > (g.pair ? 16 : SLOP)) {
+      if (g.pair) { if (!g.canHold) return; clearTimeout(holdTimer); held(); } else {
+        clearTimeout(holdTimer);
+        if (kindOf() === 'taps') { const m = cur.m; m.kind = 'sketch'; m.strokes = m.taps.map((q) => ({ c: q.c, pts: [{ t: q.t, x: q.x, y: q.y, w: 6 }] })); } // taps before a line become its dots
+        else if (kindOf() !== 'sketch') begin({ kind: 'sketch', strokes: [] }, g.at);
+        g.mode = 'ink'; g.stroke = { c: ink, pts: [{ t: g.at - cur.t0, x: g.x, y: g.y, w: 5.5 }] }; cur.m.strokes.push(g.stroke);
+      }
+    }
+    if (g.mode === 'ink') {
+      const q = g.stroke.pts.at(-1), d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 1.2) return;
+      const t = since(), v = d / Math.max(4, t - q.t);
+      g.stroke.pts.push({ t, x: p.x, y: p.y, w: q.w + (clamp(7.4 - v * 6, 3.2, 7.4) - q.w) * .3 });
+    } else if (g.mode === 'fire') { const y = p.y - 6; cur.m.path.push({ t: since(), x: p.x, y }); hot(overX(p)); }
+    else if (g.mode === 'heart') { tear(clamp((p.y - g.y0 - 10) / 60, 0, 1)); hot(overX(p)); }
+  }
+  function hot(on) { $('x').classList.toggle('is-hot', on); if (on) $('say').textContent = 'Let go to put out'; else if (cur.m.kind === 'fire') $('say').textContent = 'Lift to send'; }
+  function up(id, cancelled) {
+    if (!g || (id !== g.id && id !== g.id2)) return;
+    const q = g; g = null; clearTimeout(holdTimer); stage.classList.remove('is-busy');
+    if (q.mode === 'press') { if (cancelled) { cur ? settle() : showHint(); } else q.pair ? addKiss(q.x, q.y, q.at) : addTap(q.x, q.y, q.at); return; }
+    if (q.mode === 'ink') return settle();
+    const tiny = cur && q.mode === 'fire' && since() < 220; // let go as it caught: too small to throw
+    if (cancelled || tiny || $('x').classList.contains('is-hot')) discard(); else letGo();
+  }
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    touching = e.pointerType === 'touch';
+    if (view === 'replay') return startReplay();
+    try { pad.setPointerCapture(e.pointerId); } catch {}
+    down(e.pointerId, spot(e), two || e.shiftKey);
+  });
+  pad.addEventListener('pointermove', (e) => { for (const s of e.getCoalescedEvents?.() ?? [e]) move(e.pointerId, spot(s)); });
+  pad.addEventListener('pointerup', (e) => up(e.pointerId));
+  pad.addEventListener('pointercancel', (e) => up(e.pointerId, true));
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ================= the same five touches without the gestures ================= */
+  const SPOTS = [[104, 112], [76, 138], [132, 132], [98, 86], [128, 100], [80, 100]]; let spotN = 0;
+  function perform(fx) {
+    if (view === 'replay' || view === 'thread') { stage.hidden = false; const was = view; open(was === 'thread' ? $('seed') : null); }
+    if (!sheet.hidden) shutSheet();
+    if (cur?.sending || g) return;
+    if (cur?.out) cur = null;
+    const k = kindOf(), wants = { tap: 'taps', kiss: 'kiss' }[fx];
+    if (k && !(wants === k || (fx === 'tap' && k === 'sketch'))) { if (!hf.preview) hf.announce('Send or discard this touch first'); return buzz(.4); }
+    const [x, y] = SPOTS[spotN++ % SPOTS.length];
+    if (fx === 'tap') return addTap(x, y, now()), buzz(.8);
+    if (fx === 'kiss') return addKiss(x, y, now());
+    if (fx === 'fire') light(104, 150); else pulse(104, 116);
+    cur.held = false; $('say').textContent = '';
+    stage.classList.remove('is-held');
+    if (fx === 'break') { const c = cur, t0 = now() + 900; c.act = setInterval(() => { if (cur !== c || c.out) return clearInterval(c.act); const s = clamp((now() - t0) / 700, 0, 1); if (s > 0) tear(s); if (s === 1) { clearInterval(c.act); $('say').textContent = ''; settle(); } }, 16); }
+    else settle();
+  }
+  const finish = () => { // ring ran out, or Enter
+    if (!cur || cur.sending || cur.out || cur.held || g) return;
+    if (cur.m.kind === 'fire' || cur.m.kind === 'heart') { if (cur.m.kind === 'heart' && cur.act && cur.m.drag.at(-1).s > 0 && cur.m.drag.at(-1).s < 1) return; clearInterval(cur.act); letGo(); } else send();
+  };
+
+  /* ================= replay ================= */
+  let shown = null, playFrom = 0, playFelt = -1, playing = false;
+  function replay(it) {
+    rest(); shown = it; stage.hidden = false; hush(); mode('replay');
+    paint(pad, it.m, 0, { still: true });
+    const inside = !hf.preview;
+    fly(it.cv.getBoundingClientRect(), false, 320).then(() => { if (view === 'replay') startReplay(); });
+    if (inside) $('again').focus({ preventScroll: true });
+    hf.announce(`Playing ${spoken(it.m)}`);
+  }
+  function startReplay() { playFrom = now() + 180; playFelt = -1; playing = true; wake(); }
+
+  /* ================= Kestrel touches back ================= */
+  const queue = []; let answers = 0, answerTimer;
+  function plan(it) {
+    const m = it.m, n = answers++; let back = null;
+    if (m.kind === 'taps') { // your rhythm, and one more
+      const t = m.taps, step = t.length > 1 ? (t.at(-1).t - t[0].t) / (t.length - 1) : 420;
+      back = { kind: 'taps', taps: [...t.map((p, i) => ({ t: p.t, x: W - p.x, y: p.y, c: 1 })), { t: t.at(-1).t + clamp(step, 260, 700), x: 104, y: 70, c: 2 }] };
+      if (n % 3 === 2) back = null;
+    } else if (m.kind === 'heart') back = m.broken ? { kind: 'kiss', kisses: [{ t: 0, x: 84, y: 100, r: -.25 }, { t: 420, x: 128, y: 150, r: .3 }] } : { kind: 'heart', x: 104, y: 118, drag: [{ t: 0, s: 0 }], go: BEAT * 3 - 60, broken: false };
+    else if (m.kind === 'fire') back = { kind: 'taps', taps: [0, 120, 240, 360].map((t, i) => ({ t, x: 70 + i * 24, y: 150 - i * 22, c: 1 })) };
+    queue.push({ it, back }); answer();
+  }
+  function answer() {
+    clearTimeout(answerTimer);
+    if (!queue.length) return;
+    answerTimer = setTimeout(() => {
+      if (view !== 'thread') return; // waits until you are back in the thread
+      const { it, back } = queue.shift();
+      status(it, `Felt ${clock()}`);
+      if (!back) return answer();
+      root.classList.add('is-incoming'); $('status').textContent = 'Touching the glass';
+      answerTimer = setTimeout(function arrive() {
+        root.classList.remove('is-incoming'); $('status').textContent = 'Baking till 05:00';
+        const got = add(back, false, clock());
+        if (!calm()) got.cv.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: getComputedStyle(root).getPropertyValue('--ease-spring') });
+        if (view === 'thread') loop(got);
+        hf.announce(`Kestrel sent ${spoken(back)}`); answer();
+      }, 1500);
+    }, 1300);
+  }
+
+  /* ================= one clock for everything that moves ================= */
+  let raf = 0;
+  const wake = () => { if (!raf && !hf.paused) raf = requestAnimationFrame(frame); };
+  function frame() {
+    raf = 0; const at = now(); let more = false;
+    if (view === 'replay' && playing) {
+      const m = shown.m, t = at - playFrom, end = lengthOf(m);
+      for (const b of bumps(m)) if (b > playFelt && b <= t) buzz(.9);
+      playFelt = t;
+      const done = t > end + 250, c = paint(pad, m, Math.max(0, t), done ? { still: true } : {});
+      if (m.kind === 'taps') strip(c, m, done ? 1e6 : t, 182);
+      if (done) playing = false; else more = true;
+    } else if (!stage.hidden && view !== 'replay') {
+      let c;
+      if (cur?.out) {
+        const u = (at - cur.out) / 300;
+        c = paint(pad, cur.m, cur.out - cur.t0);
+        c.fillStyle = `rgb(0 0 0 / ${clamp(u, 0, 1)})`; c.fillRect(0, 0, W, H);
+        if (cur.m.kind === 'fire' && !calm()) { const p = cur.m.path.at(-1); for (let i = 0; i < 5; i++) lamp(c, [150, 150, 158], p.x + (hash(i) - .5) * 26, p.y - 20 - u * (30 + i * 9), 14 + u * 14, .3 * (1 - u)); c.globalAlpha = 1; }
+        if (u >= 1) { cur = null; paint(pad, null); icons(); showHint(); } else more = true;
+      } else if (cur) {
+        const t = at - cur.t0;
+        c = paint(pad, cur.m, t);
+        if (cur.m.kind === 'taps' && !cur.flying) strip(c, cur.m, t);
+        if (!cur.flying) { for (const b of bumps(cur.m)) if (b > cur.felt && b <= t) buzz(cur.m.kind === 'heart' ? (b % BEAT ? .35 : .6) : .8); cur.felt = t; }
+        if (cur.end) { $('ring').firstElementChild.setAttribute('stroke-dashoffset', clamp(1 - (cur.end - at) / cur.len, 0, 1)); if (at >= cur.end) { cur.end = 0; finish(); } }
+        more = true;
+      } else c = paint(pad, null);
+      if (g?.mode === 'press' && !cur?.out) { // under the finger: ink colour, warming up if a hold is on its way
+        const u = clamp((at - g.at) / HOLD, 0, 1), warm = g.canHold ? clamp((u - .3) / .7, 0, 1) : 0, to = g.pair ? rose : fire.mid, col = (g.pair ? rose : inks[ink]).map((v, i) => Math.round((v + (to[i] - v) * warm) / 16) * 16);
+        for (const p of g.b ? [g.a, g.b] : [g.a]) { lamp(c, col, p.x, p.y, 24 + 14 * warm, .9); c.globalAlpha = 1; c.fillStyle = css(col); c.beginPath(); c.arc(p.x, p.y, 10 + 2 * Math.sin(u * 6), 0, 7); c.fill(); }
+        more = true;
+      }
+    }
+    if (loopItem && view === 'thread' && stage.hidden) {
+      const m = loopItem.m, span = lengthOf(m) + 900, t = at - loopFrom;
+      if (t > span * 3) rest(); else { const u = t % span; paint(loopItem.cv, m, u, { few: true, still: u > span - 500 }); more = true; }
+    } else if (loopItem && view === 'thread') more = true;
+    if (more) wake();
+  }
+
+  /* ================= buttons, crown, keys ================= */
+  function paintInk() {
+    if (!inks.length) return;
+    const R = 16, n = inks.length, arc = inks.map((c, i) => { const a0 = (i - .5) / n * 2 * Math.PI - Math.PI / 2 + .13, a1 = (i + .5) / n * 2 * Math.PI - Math.PI / 2 - .13, p = (a) => `${(20 + R * Math.cos(a)).toFixed(1)} ${(20 + R * Math.sin(a)).toFixed(1)}`; return `<path d="M${p(a0)}A${R} ${R} 0 0 1 ${p(a1)}" fill="none" stroke="${css(c)}" stroke-width="${i === ink ? 4.5 : 2.5}" stroke-linecap="round" opacity="${i === ink ? 1 : .7}"/>`; }).join('');
+    $('dot').innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#000"/>${arc}<circle cx="20" cy="20" r="9.5" fill="${css(inks[ink])}"/></svg>`;
+    $('dot').setAttribute('aria-label', `Ink colour ${ink + 1} of ${n}`);
+    root.style.setProperty('--wtm-ink', css(inks[ink]));
+  }
+  function nextInk(d = 1) {
+    ink = (ink + d + inks.length) % inks.length; paintInk();
+    if (!calm()) $('dot').firstChild.animate([{ transform: `rotate(${-d * 72}deg) scale(.86)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.9,.25,1.2)' });
+    if (cur?.end && (cur.m.kind === 'sketch' || cur.m.kind === 'taps')) settle(); // choosing a colour is not being finished
+  }
+  function setTwo(on) { two = on; $('two').setAttribute('aria-pressed', on); }
+  function shutSheet() { const inside = sheet.contains(document.activeElement); sheet.hidden = true; if (inside) pad.focus({ preventScroll: true }); if (cur?.wait) { cur.wait = false; settle(); } }
+  function back() {
+    if (!sheet.hidden) return shutSheet();
+    if (view === 'canvas' && cur && !cur.out) { discard(); return; }
+    if (view !== 'thread') close();
+  }
+  $('open').addEventListener('click', () => { if (view === 'thread') open(); });
+  $('x').addEventListener('click', back);
+  $('dot').addEventListener('click', () => nextInk());
+  $('two').addEventListener('click', () => { setTwo(!two); $('hint').classList.remove('is-on'); showHint(); });
+  $('more').addEventListener('click', () => { if (cur?.sending) return; if (cur?.end) { cur.end = 0; cur.wait = true; $('ring').classList.remove('is-on'); } sheet.hidden = false; sheet.scrollTop = 0; $('shut').focus({ preventScroll: true }); });
+  $('shut').addEventListener('click', shutSheet);
+  $('again').addEventListener('click', startReplay);
+  $('reply').addEventListener('click', () => { playing = false; open(null); });
+  sheet.addEventListener('click', (e) => { const b = e.target.closest('[data-fx]'); if (b) perform(b.dataset.fx); });
+
+  let turn = 0;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (view === 'thread') list.scrollTop += e.deltaY;
+    else if (!sheet.hidden) sheet.scrollTop += e.deltaY;
+    else if (view === 'canvas') { turn += clamp(e.deltaY, -60, 60); if (Math.abs(turn) >= 40) { nextInk(Math.sign(turn)); turn = 0; } }
+  }, { passive: false });
+  const FX = { t: 'tap', f: 'fire', k: 'kiss', h: 'heart', b: 'break' };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, onPad = e.target === pad || e.target === document.body;
+    if (FX[k]) { e.preventDefault(); if (!e.repeat) perform(FX[k]); }
+    else if (k === 'c' && view === 'canvas') nextInk();
+    else if (k === '2' && view === 'canvas') $('two').click();
+    else if (k === 'Escape') { e.preventDefault(); back(); }
+    else if (k === ' ' && e.target === pad && view === 'canvas') { e.preventDefault(); if (!e.repeat) perform('tap'); }
+    else if (k === 'Enter' && onPad && !e.repeat) { e.preventDefault(); if (view === 'canvas') finish(); else if (view === 'thread') open(); }
+    else if (k === 'ArrowDown' || k === 'ArrowUp') {
+      e.preventDefault(); const d = k === 'ArrowDown' ? 1 : -1;
+      if (!sheet.hidden) { const all = [...sheet.querySelectorAll('button')], i = all.indexOf(document.activeElement); all[clamp(i + d, 0, all.length - 1)].focus(); }
+      else if (view === 'canvas') nextInk(d);
+      else if (view === 'thread') { const all = items.map((i) => i.b).concat($('open')), i = all.indexOf(document.activeElement); all[i < 0 ? all.length - 1 : clamp(i + d, 0, all.length - 1)].focus(); }
+    }
+    else if (k === 'Tab' && !sheet.hidden) { const all = [...sheet.querySelectorAll('button')]; if (e.shiftKey && document.activeElement === all[0]) { e.preventDefault(); all.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === all.at(-1)) { e.preventDefault(); all[0].focus(); } }
+  });
+
+  /* ================= start ================= */
+  function line(c, t0, ms, f, n = 40) { return { c, pts: Array.from({ length: n + 1 }, (_, i) => { const [x, y] = f(i / n); return { t: t0 + ms * i / n, x, y, w: 5.4 }; }) }; }
+  const moon = () => ({ kind: 'sketch', strokes: [
+    line(3, 0, 700, (u) => { const a = -1.9 + u * 4.5; return [98 + 46 * Math.cos(a), 118 + 46 * Math.sin(a)]; }),
+    line(3, 850, 500, (u) => { const a = 2.6 - u * 4.5, x = 98 + 46 * Math.cos(-1.9), y = 118 + 46 * Math.sin(-1.9), x2 = 98 + 46 * Math.cos(2.6), y2 = 118 + 46 * Math.sin(2.6), b = Math.sin(u * Math.PI) * 26; return [x2 + (x - x2) * u + b, y2 + (y - y2) * u + b * .3]; }),
+    line(1, 1500, 120, (u) => [150 + u * 14, 72], 3), line(1, 1700, 120, (u) => [157, 65 + u * 14], 3) ] });
+  const knock = () => ({ kind: 'taps', taps: [[0, 72, 150], [360, 104, 118], [540, 122, 132], [720, 136, 104], [1260, 104, 76]].map(([t, x, y]) => ({ t, x, y, c: 1 })) });
+  let ready = false;
+  readColours();
+  hf.on('theme', () => { readColours(); if (ready) { items.forEach((i) => paint(i.cv, i.m, 0, { still: true, few: true })); wake(); } });
+  add(moon(), true, 'Felt 01:52');
+  const first = add(knock(), false, '02:14');
+  ready = true; mode('thread');
+  if (!hf.preview) loop(first);
+  addEventListener('resize', () => { items.forEach((i) => paint(i.cv, i.m, 0, { still: true, few: true })); list.scrollTop = list.scrollHeight; wake(); });
+  addEventListener('blur', () => { if (cur?.held && !hf.preview && g) up(g.id, true); });
+  hf.on('resume', wake);
+
+  /* Gallery card: someone tapping a rhythm, drawing a heart, then resting two fingers on the glass. */
+  if (hf.preview) {
+    if (hf.reducedMotion) { open(null); cur = null; begin({ kind: 'taps', taps: knock().taps.map((p, i) => ({ ...p, c: i % 3 })) }, now()); cancelAnimationFrame(raf); raf = 1; const c = paint(pad, cur.m, 1e5, { still: true }); strip(c, cur.m, 1e5); }
+    else {
+      let run = 0;
+      const show = async () => {
+        const me = ++run, nap = (ms) => new Promise((ok, no) => setTimeout(() => me === run ? ok() : no(0), ms));
+        const drag = async (f, ms) => { const t0 = now(); let u = 0; while (u < 1) { await nap(16); u = Math.min(1, (now() - t0) / ms); const [x, y] = f(u); move(1, { x, y }); } };
+        try {
+          for (;;) {
+            open(null); ink = 0; paintInk();
+            for (const [x, y, gap, c] of [[70, 150, 300, 0], [104, 112, 180, 0], [124, 128, 180, 1], [140, 96, 420, 1], [88, 78, 0, 2]]) { ink = c; paintInk(); down(1, { x, y }); await nap(70); up(1); await nap(gap); }
+            await nap(3900); ink = 0; paintInk(); open(); await nap(700);
+            const h = (s) => (u) => { const a = u * Math.PI * s; return [104 + 3.6 * 16 * Math.sin(a) ** 3, 112 - 3.6 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]; };
+            const p0 = h(1)(0); down(1, { x: p0[0], y: p0[1] }); await drag(h(-1), 800); up(1); await nap(160);
+            ink = 1; paintInk(); down(1, { x: p0[0], y: p0[1] }); await drag(h(1), 800); up(1);
+            await nap(6200); open(); await nap(500);
+            down(1, { x: 104, y: 116 }, true); await nap(3400); up(1);
+            await nap(5200);
+            while (items.length > 2) items.pop().el.remove();
+          }
+        } catch (err) { if (err) console.error(err); }
+      };
+      hf.on('pause', () => { run++; cancelAnimationFrame(raf); raf = 0; });
+      hf.on('resume', () => { cur = null; g = null; clearTimeout(holdTimer); stage.classList.remove('is-busy', 'is-held'); while (items.length > 2) items.pop().el.remove(); show(); });
+      if (!hf.paused) show();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

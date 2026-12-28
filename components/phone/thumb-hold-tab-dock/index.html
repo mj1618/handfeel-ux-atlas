@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hold-and-Slide Thumb Button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .htd {
+    --spring: linear(0, .02 2%, .32 12%, .72 24%, .96 36%, 1.04 45%, 1.05 52%, 1.02 66%, 1);
+    position: relative; width: 100%; height: 100%; min-height: 560px; overflow: clip; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .htd button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+  .htd [hidden] { display: none !important; }
+
+  /* ---- pages ---- */
+  .htd-page { position: absolute; inset: 0; background: var(--bg); }
+  .htd-scroll { height: 100%; overflow-y: auto; scrollbar-width: none; padding: 62px 22px 150px; }
+  .htd-scroll::-webkit-scrollbar { display: none; }
+  .htd-page h1 { margin: 0 0 6px; font: 600 31px/1.1 var(--font-display); text-wrap: balance; }
+  .htd-page h2 { margin: 24px 0 6px; font-size: 17px; }
+  .htd-page p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+  .htd-page .htd-meta { color: var(--text-muted); font-size: 14px; margin: 0; }
+  .htd-hero { display: block; width: calc(100% + 44px); height: 210px; margin: 16px -22px 8px; }
+  .htd-list { list-style: none; margin: 0; padding: 0; font-size: 17px; }
+  .htd-list li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .htd-list li > :last-child { margin-left: auto; text-align: right; }
+  .htd-list small { display: block; color: var(--text-muted); font-size: 14px; }
+  .htd-list b { font-weight: 650; }
+  .htd-plat { display: inline-flex; align-items: center; gap: 8px; }
+  .htd-plat s { color: var(--text-muted); }
+  .htd-plat i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--c1); color: var(--on-accent); background: var(--accent); font: 700 19px/1 var(--font-ui); }
+  .htd-page a, .htd-link { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 64px; text-align: left; font-size: 17px; }
+  .htd-page .htd-start { display: grid; align-content: center; justify-items: center; text-align: center; height: 100%; color: var(--text-muted); }
+  .htd-page .htd-start button { min-height: 46px; margin-top: 12px; padding: 0 20px; border-radius: 23px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+
+  /* ---- bar ---- */
+  .htd-fade { position: absolute; z-index: 1; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, var(--bg) 62%); pointer-events: none; }
+  .htd-top { position: absolute; z-index: 5; inset: 0 0 auto; height: 46px; padding: 8px 30px 0; display: flex; justify-content: space-between; align-items: center; background: var(--bg); font-size: 16px; font-weight: 650; pointer-events: none; }
+  .htd-bar { position: absolute; z-index: 5; left: 16px; right: 132px; bottom: 56px; height: 52px; translate: 0 calc(var(--kb, 0) * -1px); }
+  .htd.is-left .htd-bar { left: 132px; right: 16px; }
+  .htd .htd-url { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; padding: 0 18px; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); font-size: 16px; overflow: hidden; }
+  .htd-url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .htd-url svg { flex: none; color: var(--accent); }
+  .htd-url i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .htd-field { width: 100%; height: 52px; padding: 0 20px; border: 2px solid var(--accent); border-radius: 26px; background: var(--surface); font-size: 17px; outline: 0; user-select: text; -webkit-user-select: text; }
+  .htd-field::placeholder { color: var(--text-muted); opacity: 1; }
+  .htd-side { display: flex; height: 52px; padding: 4px; border-radius: 26px; background: var(--surface-2); }
+  .htd .htd-side button { flex: 1; border-radius: 22px; font-size: 15px; font-weight: 600; color: var(--text-muted); }
+  .htd .htd-side button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgb(0 0 0 / .2); }
+
+  /* ---- the fan ---- */
+  .htd-veil { position: absolute; z-index: 5; inset: 0; background: color-mix(in srgb, var(--bg) 93%, transparent); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity 160ms, visibility 0s 160ms; }
+  .is-open .htd-veil { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .htd-fan { position: absolute; z-index: 6; left: var(--bx); top: var(--by); width: 0; height: 0; }
+  .htd-lane { position: absolute; left: 0; top: 0; border-radius: 50%; transform: translate(-50%, -50%) scale(.1); opacity: 0; transition: transform 200ms var(--ease-out), opacity 140ms; pointer-events: none; }
+  .htd-lane:nth-child(1) { width: 540px; height: 540px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); }
+  .htd-lane:nth-child(2) { width: 306px; height: 306px; background: var(--surface-2); transition-delay: 20ms; }
+  .is-open .htd-lane { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  .is-open .htd-lane:nth-child(1) { transition: transform 300ms var(--spring), opacity 80ms; }
+  .is-open .htd-lane:nth-child(2) { transition: transform 330ms var(--spring) 20ms, opacity 80ms 20ms; }
+  .htd-goo { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; fill: var(--accent); }
+
+  .htd .htd-spot {
+    position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; touch-action: none; outline: 0;
+    transform: translate(var(--hx, 0px), var(--hy, 0px)) scale(var(--hs, .2)); opacity: var(--ho, 0);
+    transition: transform 200ms var(--ease-out), opacity 120ms;
+  }
+  .htd .htd-spot.is-act { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  .is-open .htd-spot { transform: translate(var(--x), var(--y)); opacity: 1; transition: transform 300ms var(--spring) var(--d), opacity 100ms var(--d); }
+  .htd-spot > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 160ms var(--spring), color 80ms; }
+  .htd-spot svg { display: block; }
+  .htd-spot.is-saved svg { fill: currentColor; }
+  .htd-spot .htd-art { width: 100%; height: 100%; }
+  .htd-spot.is-tab > span { box-shadow: inset 0 0 0 1px var(--border); }
+  .htd:not(.is-open) .htd-spot.is-tab > span { box-shadow: 0 0 0 6px var(--bg); }
+  .htd.is-cross:not(.is-open) .htd-spot { opacity: 0; }
+  .htd-spot.is-on > span { transform: translate(var(--lx, 0px), calc(var(--ly, 0px) - 6px)) scale(1.12); }
+  .htd-spot.is-on:not(.is-tab) > span { color: var(--on-accent); }
+  .htd-spot[aria-disabled="true"] > span { color: var(--text-muted); opacity: .45; }
+  .htd-spot.is-none > span { opacity: 1; border: 2px dashed var(--border); box-shadow: none; }
+  .htd-count { display: grid; place-items: center; width: 40px; height: 40px; border: 2.5px solid currentColor; border-radius: 11px; font-size: 17px; font-weight: 700; }
+  .htd-all > span { background: var(--surface-2); }
+  .htd-all.is-on > span { background: none; }
+  .htd-tick { animation: htd-tick 200ms var(--ease-out); }
+  @keyframes htd-tick { 0% { scale: 1; } 35% { scale: 1.07; } }
+
+  .htd-name { position: absolute; z-index: 6; left: 20px; right: 20px; top: calc(var(--by) - 368px); height: 74px; display: grid; align-content: end; justify-items: center; text-align: center; pointer-events: none; opacity: 0; transition: opacity 120ms; }
+  .is-open .htd-name { opacity: 1; }
+  .htd-name b { font: 600 25px/1.15 var(--font-display); text-wrap: balance; }
+  .htd-name span { font-size: 15px; color: var(--text-muted); }
+  .htd-name.is-quiet b { font: 500 17px/1.3 var(--font-ui); color: var(--text-muted); }
+
+  .htd .htd-btn {
+    position: absolute; z-index: 8; left: var(--bx); top: var(--by); width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--on-accent); touch-action: none; translate: 0 calc(var(--kb, 0) * -1px);
+    box-shadow: 0 6px 18px rgb(0 0 0 / .25); transition: scale 220ms var(--spring), box-shadow 160ms;
+  }
+  .htd .htd-btn.is-down { scale: .92; box-shadow: 0 2px 6px rgb(0 0 0 / .3); transition-duration: 60ms; }
+  .htd-btn svg { grid-area: 1 / 1; transition: opacity 120ms, rotate 220ms var(--ease-out); }
+  .htd-btn svg:last-child, .is-cross .htd-btn svg:first-child { opacity: 0; }
+  .htd-btn svg:last-child { rotate: -90deg; }
+  .is-cross .htd-btn svg:last-child { opacity: 1; rotate: 0deg; }
+  .htd-btn:focus-visible { outline-offset: 4px; }
+
+  /* ---- search and all tabs ---- */
+  .htd-over { position: absolute; z-index: 4; inset: 0; background: var(--bg); padding: 56px 16px 124px; overflow-y: auto; scrollbar-width: none; animation: htd-in 180ms var(--ease-out); }
+  @keyframes htd-in { from { opacity: 0; transform: translateY(14px); } }
+  .htd-over h2 { margin: 0 6px 12px; font: 600 27px/1.2 var(--font-display); }
+  .htd-search { display: flex; flex-direction: column; }
+  .htd-search > :first-child { margin-top: auto; }
+  .htd-acts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .htd .htd-acts button { display: grid; justify-items: center; gap: 2px; padding: 9px 0 7px; border-radius: 16px; background: var(--surface-2); font-size: 13px; font-weight: 500; }
+  .htd .htd-acts button:active { scale: .95; }
+  .htd .htd-acts button[aria-disabled="true"] { background: none; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); }
+  .htd-acts .htd-count { width: 24px; height: 24px; margin: 1px; border-width: 2.5px; border-radius: 7px; font-size: 12px; }
+  .htd-link { padding: 0 8px !important; border-radius: 14px; }
+  .htd-link:active { background: var(--surface-2) !important; }
+  .htd-link .htd-art, .htd-link > svg { flex: none; width: 44px; height: 44px; border-radius: 50%; }
+  .htd-link span { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .htd-link small { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .htd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .htd-card { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  .htd-card.is-now { box-shadow: 0 0 0 3px var(--accent); }
+  .htd .htd-card > button:first-child { display: block; width: 100%; text-align: left; border-radius: 18px; }
+  .htd-card > button:focus-visible { outline-offset: -4px; }
+  .htd-card .htd-art { display: block; width: 100%; height: 104px; }
+  .htd-card strong { display: block; height: 56px; padding: 8px 12px; font-size: 15px; line-height: 1.3; font-weight: 600; }
+  .htd .htd-card > button:last-child { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; }
+  .htd-card > button:last-child svg { width: 28px; height: 28px; padding: 7px; border-radius: 50%; background: var(--surface); }
+
+  .htd-toast { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: 124px; display: flex; align-items: center; height: 52px; padding: 0 6px 0 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 15px; animation: htd-in 200ms var(--ease-out); }
+  .htd-toast span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .htd .htd-toast button { min-width: 64px; height: 44px; font-weight: 700; border-radius: 12px; }
+  .htd-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  .htd-finger { position: absolute; z-index: 9; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; background: rgb(128 128 128 / .45); border: 2px solid rgb(255 255 255 / .55); box-shadow: 0 2px 8px rgb(0 0 0 / .3); opacity: 0; transition: opacity 160ms; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .htd *, .htd *::before { animation: none !important; transition-property: opacity, visibility !important; transition-delay: 0s !important; }
+  }
+</style>
+
+<main class="htd" id="htd">
+  <div id="htd-pages"></div>
+  <div class="htd-top" aria-hidden="true"><span>17:58</span><svg width="50" height="14" viewBox="0 0 50 14" fill="currentColor"><rect y="9" width="3.5" height="5" rx="1"/><rect x="5" y="6" width="3.5" height="8" rx="1"/><rect x="10" y="3" width="3.5" height="11" rx="1"/><rect x="15" width="3.5" height="14" rx="1"/><rect x="25" y="1" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="27.5" y="3.5" width="9" height="7" rx="1.5"/><rect x="47.5" y="5" width="2" height="4" rx="1"/></svg></div>
+  <div class="htd-fade"></div>
+
+  <div class="htd-over htd-search" id="htd-search" hidden></div>
+  <div class="htd-over" id="htd-tabs" hidden></div>
+
+  <div class="htd-bar" id="htd-bar">
+    <button type="button" class="htd-url" id="htd-url"></button>
+    <input class="htd-field" id="htd-q" type="text" role="searchbox" inputmode="search" enterkeyhint="search" placeholder="Search or open a tab" aria-label="Search or open a tab" autocomplete="off" spellcheck="false" hidden>
+    <div class="htd-side" id="htd-side" role="group" aria-label="Which hand" hidden><button type="button" data-side="left">Left hand</button><button type="button" data-side="right">Right hand</button></div>
+  </div>
+  <div class="htd-toast" id="htd-toast" hidden><span></span><button type="button">Undo</button></div>
+
+  <button type="button" class="htd-btn" id="htd-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Tabs and actions" aria-description="Press Enter for the menu. A quick tap opens search.">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="7.5"/><path d="m18.8 18.8 6 6"/></svg>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m7 7 14 14M21 7 7 21"/></svg>
+  </button>
+
+  <div class="htd-veil" id="htd-veil"></div>
+  <div class="htd-name" id="htd-name" aria-hidden="true"><b></b><span></span></div>
+  <div class="htd-fan" id="htd-fan" role="menu" aria-label="Tabs and page actions" aria-hidden="true" inert>
+    <div class="htd-lane" role="none"></div><div class="htd-lane" role="none"></div>
+    <svg class="htd-goo" aria-hidden="true"><path id="htd-goo"/></svg>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('htd-' + id);
+  const root = document.getElementById('htd'), btn = $('btn'), fan = $('fan'), nameBox = $('name'), q = $('q');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  /* ---- the web, all of it ---- */
+  const tint = (c, n) => `color-mix(in srgb, var(--${c}) ${n}%, var(--surface))`;
+  const ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${tint('c3', 26)}" stroke="${tint('c3', 85)}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="none" stroke="${tint('c3', 60)}" stroke-width="2.5"/>`;
+  const ART = {
+    line4: `<rect x="-200" width="600" height="200" fill="${tint('c1', 16)}"/><g fill="none" stroke-width="15" stroke-linejoin="round"><path d="M-200 62H52l84 84H400" stroke="var(--c4)"/><path d="M-200 134H64l66-66H400" stroke="var(--c1)"/></g><g fill="var(--surface)" stroke="var(--text)" stroke-width="5"><circle cx="99" cy="101" r="15"/><circle cx="22" cy="134" r="9"/><circle cx="170" cy="68" r="9"/><circle cx="172" cy="146" r="9"/><circle cx="24" cy="62" r="9"/></g>`,
+    gratin: `<rect x="-200" width="600" height="200" fill="${tint('c4', 30)}"/><ellipse cx="100" cy="106" rx="92" ry="66" fill="${tint('c2', 75)}"/><ellipse cx="100" cy="100" rx="82" ry="56" fill="${tint('c4', 42)}"/>${ring(62, 88, 15)}${ring(96, 72, 14)}${ring(132, 84, 16)}${ring(80, 122, 15)}${ring(118, 120, 16)}${ring(150, 112, 11)}${ring(46, 112, 10)}<g fill="${tint('c2', 60)}"><circle cx="100" cy="98" r="4"/><circle cx="76" cy="66" r="3"/><circle cx="142" cy="132" r="4"/><circle cx="60" cy="134" r="3"/><circle cx="114" cy="54" r="3"/></g>`,
+    bikes: `<rect x="-200" width="600" height="200" fill="${tint('c6', 26)}"/><path d="M-200 152H400V200H-200z" fill="${tint('c6', 48)}"/><g fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="152" cy="128" r="25"/><circle cx="36" cy="134" r="19"/><path d="M152 128 128 82l-14 48h38M128 82l-6-12M114 130H62L36 134M100 130 92 72h-14"/><path d="M112 70h20" stroke-width="8"/></g><path d="M36 92h58l-10 36H46z" fill="var(--c2)"/>`,
+    market: `<rect x="-200" width="600" height="200" fill="${tint('c5', 22)}"/><path d="M34 88h132v74H34z" fill="var(--surface)"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${22 + i * 26} 48h26v40a13 13 0 0 1-26 0z" fill="${i % 2 ? 'var(--surface)' : 'var(--c5)'}"/>`).join('')}<path d="M26 138h148v30H26z" fill="${tint('c4', 70)}"/><g fill="var(--c2)"><circle cx="52" cy="134" r="11"/><circle cx="74" cy="132" r="11"/><circle cx="63" cy="122" r="10"/></g><g fill="var(--c3)"><circle cx="112" cy="132" r="13"/><circle cx="140" cy="130" r="14"/></g>`,
+    words: `<rect x="-200" width="600" height="200" fill="${tint('c4', 18)}"/><g stroke="var(--text)" stroke-width="2.5">${Array.from({ length: 25 }, (_, i) => `<rect x="${35 + i % 5 * 26}" y="${35 + (i / 5 | 0) * 26}" width="26" height="26" fill="${[1, 8, 12, 16, 23].includes(i) ? 'var(--text)' : 'var(--surface)'}"/>`).join('')}</g>`,
+    sky: `<rect x="-200" width="600" height="200" fill="#141a3a"/><circle cx="112" cy="92" r="42" fill="#f3e7c4"/><circle cx="130" cy="80" r="38" fill="#141a3a"/><g fill="#fff"><circle cx="40" cy="60" r="3"/><circle cx="62" cy="136" r="2.5"/><circle cx="164" cy="52" r="3"/><circle cx="150" cy="150" r="3.5"/><circle cx="34" cy="110" r="2"/><circle cx="-60" cy="70" r="3"/><circle cx="250" cy="100" r="3"/><circle cx="-110" cy="130" r="2.5"/></g>`,
+    find: `<rect x="-200" width="600" height="200" fill="${tint('text', 8)}"/><g fill="none" stroke="var(--text-muted)" stroke-width="12" stroke-linecap="round"><circle cx="88" cy="88" r="36"/><path d="m116 116 34 34"/></g>`
+  };
+  const art = (k, cls = 'htd-art') => `<svg class="${cls}" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[k]}</svg>`;
+  const items = (list) => `<ul class="htd-list">${list.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+  const plat = (time, to, a, b) => `<b>${time}</b><span>${to}</span><span class="htd-plat">${b ? `<s aria-label="not ${a}">${a}</s><i>${b}</i>` : `<i>${a}</i>`}</span>`;
+  const PAGES = {
+    line4: { title: 'Platform changes, Line 4', site: 'line4.example', art: 'line4', head: 'Platform changes this evening', body: (n) => items([plat('18:12', 'Harrow Mill', 2, 5), n % 2 ? plat('18:24', 'Quarry Road', 3, 4) : plat('18:24', 'Quarry Road', 3), plat('18:31', 'Harrow Mill', 2, 5), plat('18:47', 'Eastmere', 1), plat('19:02', 'Quarry Road', 3)]) + '<h2>Why</h2><p>Signal repairs at the north end close platform 2 until the last train. Lifts to platform 5 are working.</p>' },
+    gratin: { title: 'Miso leek gratin', site: 'smallstove.example', art: 'gratin', meta: '4 people, 50 minutes', body: () => '<h2>You need</h2>' + items(['<span>Leeks</span><b>5 fat ones</b>', '<span>White miso</span><b>2 tbsp</b>', '<span>Oat cream</span><b>250 ml</b>', '<span>Gruyere, grated</span><b>120 g</b>', '<span>Rye crumbs</span><b>a handful</b>']) + '<h2>Then</h2><p>Cut the leeks into corks and stand them up in a dish. Brown the tops under the grill.</p><p>Whisk miso into the warm cream, pour it round the leeks, cover and bake for 30 minutes at 190.</p><p>Cheese and crumbs on, lid off, 10 more minutes.</p>' },
+    bikes: { title: 'Second-hand cargo bikes', site: 'swapyard.example', art: 'bikes', meta: '4 within 10 km', body: () => items(['<span><b>Long john, blue box</b><small>2019, new chain, one scratch</small></span><b>1,450</b>', '<span><b>Three-wheeler with rain cover</b><small>Seats two children</small></span><b>980</b>', '<span><b>Longtail, electric</b><small>Battery holds about 40 km</small></span><b>2,100</b>', '<span><b>Frame and box only</b><small>For somebody patient</small></span><b>260</b>']) },
+    market: { title: 'Market hall, open late', site: 'markethall.example', art: 'market', meta: 'Tonight until 21:00', body: () => items(['<span><b>Greens and roots</b><small>Stall 4</small></span><span>until 21:00</span>', '<span><b>Cheese counter</b><small>Stall 11</small></span><span>until 20:00</span>', '<span><b>Miso, tofu, noodles</b><small>Stall 17</small></span><span>until 20:30</span>', '<span><b>Bread</b><small>Stall 2</small></span><span>sold out</span>']) },
+    words: { title: 'Crossword no. 118', site: 'pausepaper.example', art: 'words', meta: 'Easy, 5 by 5', body: () => '<h2>Across</h2>' + items(['<b>1</b><span>Bee product, not honey</span><span>3</span>', '<b>4</b><span>Quiet, please</span><span>5</span>', '<b>7</b><span>Lighthouse output</span><span>4</span>']) },
+    sky: { title: 'What is up tonight', site: 'backyardsky.example', art: 'sky', meta: 'Clear until 02:00', body: () => items(['<b>19:40</b><span>Venus sets, low in the west</span><span></span>', '<b>21:15</b><span>Space station, 4 minutes</span><span></span>', '<b>23:05</b><span>Jupiter at its highest</span><span></span>']) },
+    leeks: { title: 'Results for leek recipes', site: 'nook search', art: 'find', results: 'leek' }
+  };
+  const find = (text) => { const t = text.trim().toLowerCase(); return Object.keys(PAGES).filter((k) => k !== 'leeks' && !k.startsWith('?') && (PAGES[k].title + PAGES[k].body(0).replace(/<[^>]+>/g, ' ')).toLowerCase().includes(t)); };
+
+  let uid = 0;
+  const tab = (...stack) => ({ id: ++uid, stack, loads: 0, scroll: 0 });
+  let tabs = [tab('line4'), tab('market'), tab('leeks', 'gratin'), tab('bikes'), tab('words'), tab('sky')]; // newest first: tabs[0] is on screen
+  const saved = new Set(), closed = [];
+  const page = (t) => PAGES[t.stack.at(-1)];
+
+  function html(t) {
+    if (!t) return `<div class="htd-start"><p>No open tabs</p>${closed.length ? '<button type="button" data-reopen>Reopen the last one</button>' : ''}</div>`;
+    const p = page(t), hits = p.results && find(p.results);
+    if (hits) return `<div class="htd-scroll" tabindex="0"><h1>${esc(p.title)}</h1><p class="htd-meta">${hits.length ? `${hits.length} ${hits.length > 1 ? 'pages' : 'page'}` : 'Nothing found. Try a shorter word.'}</p><div style="margin:14px -8px">${hits.map((k) => `<button type="button" class="htd-link" data-go="${k}">${art(PAGES[k].art)}<span>${PAGES[k].title}<small>${PAGES[k].site}</small></span></button>`).join('')}</div></div>`;
+    return `<div class="htd-scroll" tabindex="0"><h1>${p.head || p.title}</h1><p class="htd-meta">${p.meta ? p.meta + '. ' : ''}${t.loads ? 'Loaded just now' : 'Loaded 12 minutes ago'}</p>${art(p.art, 'htd-hero')}${p.body(t.loads)}</div>`;
+  }
+
+  /* ---- showing a page. A chosen tab grows out of the very circle the thumb was on ---- */
+  let view = null;
+  function show(from, dir) {
+    const old = view, t = tabs[0], el = document.createElement('div');
+    el.className = 'htd-page';
+    el.innerHTML = html(t);
+    view = el;
+    $('pages').append(el);
+    if (t && el.firstChild) el.firstChild.scrollTop = t.scroll;
+    const done = () => old?.remove();
+    const R = Math.hypot(root.clientWidth, root.clientHeight);
+    if (hf.reducedMotion || !old) { el.animate([{ opacity: 0 }, { opacity: 1 }], old ? 160 : 0).finished.then(done, done); }
+    else if (from && dir === 'shut') { // the closed page drains into the button, the next one was underneath
+      el.after(old);
+      old.animate([{ clipPath: `circle(${R}px at ${from.x}px ${from.y}px)` }, { clipPath: `circle(0px at ${from.x}px ${from.y}px)` }], { duration: 300, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).finished.then(done, done);
+    } else if (from) {
+      el.style.zIndex = 7; // over the fading fan, under the button
+      const inner = el.firstChild, opts = { duration: 300, easing: 'cubic-bezier(.35,.05,.2,1)' };
+      inner.style.transformOrigin = `${from.x}px ${from.y}px`;
+      inner.animate([{ transform: 'scale(.45)' }, { transform: 'none' }], opts);
+      const seed = document.createElement('div');
+      seed.style.cssText = `position:absolute;left:${from.x - 47}px;top:${from.y - 47}px;width:94px;height:94px;border-radius:50%;overflow:hidden;opacity:0`;
+      seed.innerHTML = t ? art(page(t).art) : '';
+      el.append(seed);
+      seed.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, offset: .25 }, { opacity: 0, transform: 'scale(4)' }], opts);
+      el.animate([{ clipPath: `circle(47px at ${from.x}px ${from.y}px)` }, { clipPath: `circle(${R}px at ${from.x}px ${from.y}px)` }], opts).finished.then(() => { done(); seed.remove(); el.style.zIndex = ''; }, done);
+    } else {
+      el.animate([{ opacity: 0, transform: `translateX(${dir === 'back' ? -24 : 0}px)` }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' }).finished.then(done, done);
+    }
+    paint();
+  }
+  const remember = () => { if (tabs[0] && view?.firstChild) tabs[0].scroll = view.firstChild.scrollTop; };
+  function switchTo(t, from) {
+    remember();
+    tabs = [t, ...tabs.filter((o) => o !== t)];
+    show(from);
+    hf.announce(page(t).title);
+  }
+
+  /* ---- where things are. Two arcs round the button: actions near, tabs far ---- */
+  const ACT_R = 112, TAB_R = 211, HOME = 40;
+  let side = 1; // 1: button on the right, fan opens to the left
+  let B = { x: 0, y: 0 };
+  const spots = []; // { el, x, y, r, kind, ... } offsets from the button
+  const icon = (d) => `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ACTIONS = [
+    { key: 'save', name: () => saved.has(tabs[0]?.stack.at(-1)) ? 'Unsave' : 'Save', icon: '<path d="M7 4h12v18l-6-5-6 5z"/>', angle: 75 },
+    { key: 'reload', name: () => 'Reload', icon: '<path d="M21 13a8 8 0 1 1-2.6-5.900M21 3v5h-5"/>', angle: 105 },
+    { key: 'back', name: () => 'Back', icon: '<path d="M22 13H4M11 6l-7 7 7 7"/>', angle: 135 },
+    { key: 'close', name: () => 'Close tab', icon: '<path d="m6 6 14 14M20 6 6 20"/>', angle: 165 }
+  ];
+
+  function build() {
+    spots.splice(0).forEach((s) => s.el.remove());
+    const put = (o, angle, dist, r, d, inner, cls) => {
+      const a = angle * Math.PI / 180, el = document.createElement('button');
+      el.type = 'button'; el.tabIndex = -1; el.setAttribute('role', 'menuitem'); el.className = 'htd-spot ' + cls;
+      el.innerHTML = `<span>${inner}</span>`;
+      el.setAttribute('aria-label', o.label);
+      if (o.off) el.setAttribute('aria-disabled', 'true');
+      Object.assign(o, { el, x: Math.cos(a) * dist * side, y: -Math.sin(a) * dist, r });
+      el.style.cssText = `--x:${o.x}px;--y:${o.y}px;--d:${d}ms`;
+      if (o.kind === 'tab') { // three little edges behind the resting button say what is in there
+        const h = (92 + o.i * 43) * Math.PI / 180;
+        el.style.cssText += `;--hx:${Math.cos(h) * 37 * side}px;--hy:${-Math.sin(h) * 37}px;--hs:.33;--ho:1`;
+      }
+      fan.append(el); spots.push(o);
+    };
+    const now = tabs[0];
+    ACTIONS.forEach((a, i) => {
+      const off = !now || (a.key === 'back' && now.stack.length < 2);
+      put({ kind: 'act', key: a.key, i, off, title: a.name(), sub: off ? 'Nothing to go back to' : now ? page(now).title : '', label: a.name() }, a.angle, ACT_R, 26, i * 12, icon(a.icon), 'is-act' + (a.key === 'save' && saved.has(now?.stack.at(-1)) ? ' is-saved' : ''));
+    });
+    const others = tabs.slice(now ? 1 : 0, now ? 4 : 3);
+    if (others.length) others.forEach((t, i) => put({ kind: 'tab', tab: t, i, title: page(t).title, sub: page(t).site, label: page(t).title }, 90 + i * 30, TAB_R, 42, 20 + i * 20, art(page(t).art), 'is-tab'));
+    else put({ kind: 'none', i: 0, off: true, title: 'No other tabs', sub: '', label: 'No other tabs' }, 90, TAB_R, 42, 20, '', 'is-tab is-none');
+    put({ kind: 'all', i: 3, title: 'All tabs', sub: `${tabs.length} open`, label: `All tabs, ${tabs.length} open` }, 180, TAB_R, 42, 80, `<span class="htd-count">${tabs.length}</span>`, 'htd-all');
+  }
+
+  function paint() {
+    const t = tabs[0], p = t && page(t), isSaved = saved.has(t?.stack.at(-1));
+    $('url').innerHTML = `${isSaved ? '<svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M1 0h12v18l-6-5-6 5z" fill="currentColor"/></svg>' : ''}<span>${p ? esc(p.site) : 'Search'}</span><i></i>`;
+    $('url').setAttribute('aria-label', p ? `${p.site}${isSaved ? ', saved' : ''}. Search` : 'Search');
+    build();
+  }
+
+  /* ---- the drop of accent colour that follows the thumb ---- */
+  let open = false, latched = false, sel = null, mode = 'home'; // mode: what letting go here would do
+  let finger = null; // offset from the button while pressed
+  const blob = { x: 0, y: 0, r: 30, vx: 0, vy: 0, vr: 0 };
+  let raf = 0, before = 0;
+  function aim() {
+    if (!open) return [0, 0, 24];
+    if (sel && !sel.off) {
+      const lean = finger ? .16 : 0;
+      return [sel.x + ((finger?.x ?? sel.x) - sel.x) * lean, sel.y - 6 + ((finger?.y ?? sel.y) - sel.y) * lean, sel.r * 1.12 + 7];
+    }
+    // Slide right off the fan and the drop lets go and runs home: nothing will be picked.
+    return finger && mode !== 'home' && Math.hypot(finger.x, finger.y) < 285 ? [finger.x, finger.y, 15] : [0, 0, 24];
+  }
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, .001, .032), [tx, ty, tr] = aim();
+    before = now;
+    if (hf.reducedMotion) { blob.x = tx; blob.y = ty; blob.r = tr; blob.vx = blob.vy = blob.vr = 0; } else for (let i = 0; i < 4; i++) {
+      const h = dt / 4;
+      blob.vx += (900 * (tx - blob.x) - 44 * blob.vx) * h; blob.vy += (900 * (ty - blob.y) - 44 * blob.vy) * h; blob.vr += (900 * (tr - blob.r) - 40 * blob.vr) * h;
+      blob.x += blob.vx * h; blob.y += blob.vy * h; blob.r += blob.vr * h;
+    }
+    const d = Math.hypot(blob.x, blob.y), r = Math.max(2, blob.r);
+    if (d < 6) $('goo').setAttribute('d', ''); else {
+      // a neck between the button and the drop: thick when close, a thread when far
+      const ux = blob.x / d, uy = blob.y / d, nx = -uy, ny = ux, R = 32, c = Math.cos(1.05), s = Math.sin(1.05), neck = clamp(30 * (1 - d / 235), 3, 26);
+      const P = (cx, cy, a, b) => `${(cx + ux * a + nx * b).toFixed(1)} ${(cy + uy * a + ny * b).toFixed(1)}`;
+      const m = R * c + (d - R * c - r * c) * .5;
+      $('goo').setAttribute('d', `M${P(0, 0, R * c, R * s)}Q${P(0, 0, m, neck)} ${P(blob.x, blob.y, -r * c, r * s)}A${r} ${r} 0 1 0 ${P(blob.x, blob.y, -r * c, -r * s)}Q${P(0, 0, m, -neck)} ${P(0, 0, R * c, -R * s)}Z`);
+    }
+    const busy = Math.hypot(tx - blob.x, ty - blob.y) > .2 || Math.abs(tr - blob.r) > .2 || Math.hypot(blob.vx, blob.vy) > 4;
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf) { before = performance.now() - 8; raf = requestAnimationFrame(frame); } };
+
+  function say(title, sub = '', quiet = false) {
+    nameBox.classList.toggle('is-quiet', quiet);
+    nameBox.firstChild.textContent = title; nameBox.lastChild.textContent = sub;
+  }
+  function select(s) {
+    if (sel !== s) {
+      if (sel) { sel.el.classList.remove('is-on', 'htd-tick'); sel.el.style.setProperty('--lx', '0px'); sel.el.style.setProperty('--ly', '0px'); }
+      sel = s;
+      if (s && !s.off) { s.el.classList.add('is-on', 'htd-tick'); if (finger && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); }
+    }
+    if (s) {
+      say(s.title, s.sub);
+      if (finger && !s.off) { s.el.style.setProperty('--lx', (finger.x - s.x) * .16 + 'px'); s.el.style.setProperty('--ly', (finger.y - s.y) * .16 + 'px'); }
+    } else say(mode === 'home' ? (latched ? 'Tap a tab or an action' : 'Let go to keep it open') : 'Let go to close', '', true);
+    wake();
+  }
+  function track(x, y) { // nearest target wins, and the current one is a little sticky
+    finger = { x, y };
+    const near = (s) => Math.hypot(s.x - x, s.y - y) - s.r - (s === sel ? 9 : 0);
+    let best = null;
+    if (Math.hypot(x, y) > HOME) for (const s of spots) if (near(s) < 32 && (!best || near(s) < near(best))) best = s;
+    mode = best ? 'pick' : Math.hypot(x, y) <= HOME ? 'home' : 'empty';
+    select(best);
+  }
+
+  function setOpen(on, how) {
+    if (open === on) return;
+    open = on; latched = on && how !== 'hold';
+    root.classList.toggle('is-open', on);
+    root.classList.toggle('is-cross', latched);
+    fan.inert = !on; fan.toggleAttribute('aria-hidden', false); if (!on) fan.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', on);
+    if (on) { hideToast(); mode = 'home'; select(null); if (navigator.userActivation?.hasBeenActive && how === 'hold') navigator.vibrate?.(12); } else { const text = [nameBox.firstChild.textContent, nameBox.lastChild.textContent, nameBox.classList.contains('is-quiet')]; select(null); say(...text); finger = null; }
+    for (const el of [view, $('bar')]) if (el) el.inert = on;
+    wake();
+  }
+
+  /* ---- doing it ---- */
+  function run(s) {
+    const at = { x: B.x + s.x, y: B.y + s.y - 6 }, back = document.activeElement?.closest('#htd-fan');
+    if (s.off) return;
+    setOpen(false);
+    if (back) btn.focus({ preventScroll: true });
+    if (s.kind === 'tab') return switchTo(s.tab, at);
+    if (s.kind === 'all') return showTabs(!!back);
+    const t = tabs[0], key = t.stack.at(-1);
+    if (s.key === 'save') { const on = !saved.delete(key); if (on) saved.add(key); paint(); toast(on ? 'Saved' : 'No longer saved', () => { if (!saved.delete(key)) saved.add(key); paint(); }); }
+    if (s.key === 'reload') reload(t);
+    if (s.key === 'back') { t.stack.pop(); t.scroll = 0; show(null, 'back'); hf.announce(`Back to ${page(t).title}`); }
+    if (s.key === 'close') close(t, at);
+  }
+  function reload(t) {
+    const line = $('url').querySelector('i');
+    line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(.7)', offset: .6 }, { transform: 'scaleX(1)' }], { duration: 520, easing: 'ease-out' });
+    setTimeout(() => {
+      t.loads++;
+      if (tabs[0] !== t) return;
+      remember(); show(); hf.announce('Reloaded');
+    }, 480);
+  }
+  function close(t, at) {
+    remember();
+    const i = tabs.indexOf(t);
+    tabs.splice(i, 1); closed.push({ t, i });
+    if (i === 0) show(at, at ? 'shut' : ''); else paint();
+    if (!$('tabs').hidden) drawTabs();
+    toast(`Closed ${page(t).title}`, reopen);
+  }
+  function reopen() {
+    const c = closed.pop();
+    if (!c) return;
+    remember();
+    tabs.splice(Math.min(c.i, tabs.length), 0, c.t);
+    if (c.i === 0) show($('tabs').hidden ? { x: root.clientWidth - 60, y: root.clientHeight - 150 } : null); else paint();
+    if (!$('tabs').hidden) drawTabs();
+    hf.announce(`${page(c.t).title} is open again`);
+  }
+  let toastTimer, undo;
+  function hideToast() { clearTimeout(toastTimer); $('toast').hidden = true; }
+  function toast(text, fn) {
+    const el = $('toast');
+    hideToast(); void el.offsetWidth;
+    el.firstElementChild.textContent = text; undo = fn; el.hidden = false;
+    hf.announce(text + '. Undo is available.');
+    const wait = () => { toastTimer = setTimeout(() => el.contains(document.activeElement) ? wait() : hideToast(), 6000); };
+    wait();
+  }
+  $('toast').lastElementChild.addEventListener('click', () => { hideToast(); undo?.(); btn.focus({ preventScroll: true }); });
+
+  /* ---- search: the address grows into a field and the thumb stays where it is ---- */
+  const searching = () => !$('search').hidden, listing = () => !$('tabs').hidden;
+  function overlay(which) { // 'search', 'tabs' or ''
+    $('search').hidden = which !== 'search'; $('tabs').hidden = which !== 'tabs';
+    $('q').hidden = which !== 'search'; $('side').hidden = which !== 'tabs'; $('url').hidden = !!which;
+    root.classList.toggle('is-cross', !!which);
+    if (view) view.inert = !!which;
+    btn.setAttribute('aria-label', which ? 'Close' : 'Tabs and actions');
+    btn.toggleAttribute('aria-haspopup', !which); if (!which) btn.setAttribute('aria-haspopup', 'menu');
+    if (which) hideToast();
+  }
+  function openSearch() { q.value = ''; overlay('search'); results(); q.focus({ preventScroll: true }); }
+  function results() {
+    const text = q.value.trim().toLowerCase(), hits = tabs.filter((t) => `${page(t).title} ${page(t).site.replace('.example', '')}`.toLowerCase().includes(text));
+    // The same actions as the fan, for whoever would rather tap, or cannot hold.
+    const acts = text || !tabs[0] ? '' : `<div class="htd-acts">${spots.filter((s) => s.kind === 'act' || s.kind === 'all').map((s) => `<button type="button" data-act="${s.key || 'all'}" ${s.off ? 'aria-disabled="true"' : ''}>${s.el.firstChild.innerHTML}${s.title}</button>`).join('')}</div>`;
+    $('search').innerHTML = acts + hits.map((t) => `<button type="button" class="htd-link" data-tab="${t.id}">${art(page(t).art)}<span>${esc(page(t).title)}<small>${t === tabs[0] ? 'This tab' : 'Open tab'}</small></span></button>`).join('') +
+      (text ? `<button type="button" class="htd-link" data-find><svg viewBox="0 0 200 200" aria-hidden="true">${ART.find}</svg><span>${esc(q.value.trim())}<small>Search the web in a new tab</small></span></button>` : '') || '<p style="text-align:center;color:var(--text-muted)">No open tabs</p>';
+  }
+  function search() {
+    const text = q.value.trim();
+    if (!text) return;
+    const key = '?' + text;
+    PAGES[key] = { title: `Results for ${text}`, site: 'nook search', art: 'find', results: text };
+    overlay('');
+    switchTo(tab(key));
+    btn.focus({ preventScroll: true });
+  }
+  q.addEventListener('input', results);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); search(); } });
+  $('search').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if ('find' in b.dataset) return search();
+    if (b.dataset.act) { const s = spots.find((o) => (o.key || 'all') === b.dataset.act && o.kind !== 'tab' && o.kind !== 'none'); if (s.off) return hf.announce(s.sub); overlay(''); btn.focus({ preventScroll: true }); return run(s); }
+    const t = tabs.find((o) => o.id === +b.dataset.tab), r = b.firstElementChild.getBoundingClientRect(), o = root.getBoundingClientRect();
+    overlay('');
+    if (t !== tabs[0]) switchTo(t, { x: r.left - o.left + 22, y: r.top - o.top + 22 });
+    btn.focus({ preventScroll: true });
+  });
+  $('url').addEventListener('click', openSearch);
+
+  /* ---- all tabs ---- */
+  function drawTabs() {
+    $('tabs').innerHTML = `<h2>${tabs.length ? `${tabs.length} open ${tabs.length > 1 ? 'tabs' : 'tab'}` : 'No open tabs'}</h2><div class="htd-grid">` + tabs.map((t, i) => `<div class="htd-card${i ? '' : ' is-now'}"><button type="button" data-tab="${t.id}">${art(page(t).art)}<strong>${esc(page(t).title)}</strong></button><button type="button" data-shut="${t.id}" aria-label="Close ${esc(page(t).title)}"><svg viewBox="0 0 14 14" stroke="var(--text)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button></div>`).join('') + '</div>';
+    for (const b of $('side').children) b.setAttribute('aria-pressed', (b.dataset.side === 'left') === (side < 0));
+  }
+  function showTabs(byKeys) { overlay('tabs'); drawTabs(); $('tabs').scrollTop = 0; if (byKeys) $('tabs').querySelector('button')?.focus({ preventScroll: true }); }
+  $('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.shut) { const i = [...$('tabs').querySelectorAll('[data-shut]')].indexOf(b); close(tabs.find((t) => t.id === +b.dataset.shut)); const left = $('tabs').querySelectorAll('[data-shut]'); (left[Math.min(i, left.length - 1)] || btn).focus({ preventScroll: true }); return; }
+    const t = tabs.find((o) => o.id === +b.dataset.tab), r = b.getBoundingClientRect(), o = root.getBoundingClientRect();
+    overlay('');
+    if (t !== tabs[0]) switchTo(t, { x: r.left - o.left + r.width / 2, y: r.top - o.top + 52 });
+    btn.focus({ preventScroll: true });
+  });
+  $('side').addEventListener('click', (e) => { const s = e.target.closest('button')?.dataset.side; if (s) { side = s === 'left' ? -1 : 1; place(); drawTabs(); hf.announce(`Button moved for your ${s} hand`); } });
+
+  $('pages').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.go) { tabs[0].stack.push(b.dataset.go); tabs[0].scroll = 0; show(); btn.focus({ preventScroll: true }); }
+    if ('reopen' in b.dataset) { hideToast(); reopen(); btn.focus({ preventScroll: true }); }
+  });
+
+  /* ---- one press, from start to finish ---- */
+  const HOLD = 180, SLOP = 10;
+  let press = null, handled = -Infinity;
+  const offset = (e) => { const o = root.getBoundingClientRect(); return [e.clientX - o.left - B.x, e.clientY - o.top - B.y]; };
+  function down(e) {
+    const onBtn = btn.contains(e.target), onFan = open && latched && (fan.contains(e.target) || e.target === $('veil'));
+    if (e.button || press || !(onBtn || onFan)) return;
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, was: open, onBtn, timer: 0 };
+    handled = performance.now();
+    if (onBtn) {
+      btn.classList.add('is-down');
+      if (!open && !searching() && !listing()) press.timer = setTimeout(() => { setOpen(true, 'hold'); track(...offset(press.last || e)); }, HOLD);
+    } else { e.preventDefault(); track(...offset(e)); }
+    root.setPointerCapture(e.pointerId);
+  }
+  function move(e) {
+    if (e.pointerId !== press?.id) return;
+    press.last = e;
+    if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) > SLOP) {
+      press.moved = true;
+      if (press.onBtn && !open && !searching() && !listing()) { clearTimeout(press.timer); setOpen(true, 'hold'); } // already sliding: no reason to wait
+    }
+    if (open && (press.moved || !press.was || !press.onBtn)) track(...offset(e));
+  }
+  function up(e) {
+    if (e.pointerId !== press?.id) return;
+    const p = press, lost = e.type !== 'pointerup';
+    press = null; handled = performance.now();
+    clearTimeout(p.timer);
+    btn.classList.remove('is-down');
+    if (!open) {
+      if (lost || !p.onBtn) return;
+      if (searching() || listing()) { if (!p.moved) overlay(''); } else openSearch();
+      return;
+    }
+    if (lost) return setOpen(false);
+    if (p.moved || !p.onBtn) track(...offset(e));
+    const s = sel;
+    finger = null;
+    if (s && !s.off) run(s);
+    else if (s) { latched = true; root.classList.add('is-cross'); mode = 'home'; setTimeout(() => { if (open && sel === s) select(null); }, 900); wake(); } // a dead target: stay open and leave the reason on screen
+    else if (mode === 'home' && !p.was) { latched = true; root.classList.add('is-cross'); select(null); }
+    else setOpen(false);
+  }
+  root.addEventListener('pointerdown', down);
+  root.addEventListener('pointermove', move);
+  root.addEventListener('pointerup', up);
+  root.addEventListener('pointercancel', up);
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+  root.addEventListener('dragstart', (e) => e.preventDefault());
+
+  /* ---- keyboard and assistive tech: the same fan as a menu ---- */
+  const byHand = () => performance.now() - handled < 600; // this click is the tail of a press we already dealt with
+  function openMenu() {
+    if (searching() || listing()) { overlay(''); btn.focus({ preventScroll: true }); return; }
+    if (open) return setOpen(false);
+    setOpen(true, 'menu');
+    spots.find((s) => s.kind === 'tab' || s.kind === 'all').el.focus({ preventScroll: true });
+  }
+  btn.addEventListener('mousedown', (e) => e.preventDefault()); // or the button would take focus back from the search field
+  btn.addEventListener('click', () => { if (!byHand()) openMenu(); });
+  btn.addEventListener('keydown', (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); });
+  fan.addEventListener('focusin', (e) => { const s = spots.find((o) => o.el === e.target); if (s && !press) { finger = null; mode = 'pick'; select(s); } });
+  fan.addEventListener('click', (e) => { const s = spots.find((o) => o.el.contains(e.target)); if (s && !byHand()) run(s); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') {
+      if (press) { clearTimeout(press.timer); press = null; btn.classList.remove('is-down'); }
+      if (open) { setOpen(false); btn.focus({ preventScroll: true }); } else if (searching() || listing()) { overlay(''); btn.focus({ preventScroll: true }); }
+      return;
+    }
+    if (searching() && /^Arrow(Up|Down)$/.test(e.key)) {
+      const all = [...$('search').querySelectorAll('button'), q], i = all.indexOf(document.activeElement);
+      e.preventDefault(); all[clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, all.length - 1)].focus();
+      return;
+    }
+    if (!open) return;
+    if (e.key === 'Tab') { e.preventDefault(); setOpen(false); btn.focus({ preventScroll: true }); return; }
+    const near = spots.filter((s) => s.kind === 'act'), far = spots.filter((s) => s.kind !== 'act'), at = spots.find((s) => s.el === document.activeElement) || far[0];
+    const row = at.kind === 'act' ? near : far, i = row.indexOf(at), out = side > 0 ? 'ArrowLeft' : 'ArrowRight', back = side > 0 ? 'ArrowRight' : 'ArrowLeft';
+    let to;
+    if (e.key === out) to = row[(i + 1) % row.length];
+    else if (e.key === back) to = row[(i + row.length - 1) % row.length];
+    else if (e.key === 'ArrowUp') to = far[Math.min(i, far.length - 1)];
+    else if (e.key === 'ArrowDown') to = near[Math.min(i, near.length - 1)];
+    else if (e.key === 'Home') to = row[0];
+    else if (e.key === 'End') to = row.at(-1);
+    else return;
+    e.preventDefault(); to.el.focus({ preventScroll: true });
+  });
+
+  /* ---- start ---- */
+  function place() {
+    const w = root.clientWidth, h = root.clientHeight;
+    B = { x: side > 0 ? w - 66 : 66, y: h - 82 };
+    root.style.setProperty('--bx', B.x + 'px'); root.style.setProperty('--by', B.y + 'px');
+    root.classList.toggle('is-left', side < 0);
+    build();
+  }
+  addEventListener('resize', () => { if (!press && !open) place(); });
+  window.visualViewport?.addEventListener('resize', () => root.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - visualViewport.height))));
+  place(); show();
+
+  /* Gallery card: hold, slide across two tabs, let go on the second. */
+  if (hf.preview) {
+    const f = document.createElement('div');
+    f.className = 'htd-finger'; root.append(f);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const ready = () => hf.paused ? new Promise((r) => { const off = hf.on('resume', () => { off(); r(); }); }) : null;
+    const at = (x, y) => { f.style.transform = `translate(${B.x + x}px, ${B.y + y}px)`; };
+    const slide = (a, b, ms) => new Promise((done) => {
+      const t0 = performance.now(), step = (t) => {
+        const k = clamp((t - t0) / ms, 0, 1), s = k * k * (3 - 2 * k), x = a.x + (b.x - a.x) * s, y = a.y + (b.y - a.y) * s;
+        at(x, y); track(x, y); k < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    const tabSpot = (i) => { const s = spots.filter((o) => o.kind === 'tab')[i]; return { x: s.x + 6, y: s.y + 10 }; };
+    if (hf.reducedMotion) { setOpen(true, 'hold'); const p = tabSpot(1); track(p.x, p.y); } else (async () => {
+      for (let first = true; ; first = false) { // the first round starts with the thumb already out on a tab
+        await ready();
+        f.style.opacity = 1; btn.classList.add('is-down');
+        if (first) { setOpen(true, 'hold'); const p = tabSpot(0); at(p.x, p.y); track(p.x, p.y); await wait(260); } else {
+          at(0, 0); await wait(260);
+          setOpen(true, 'hold'); await wait(280);
+          await slide({ x: 0, y: 0 }, tabSpot(0), 520); await wait(420);
+        }
+        await slide(tabSpot(0), tabSpot(1), 420); await wait(first ? 1500 : 900);
+        const s = sel; f.style.opacity = 0; btn.classList.remove('is-down'); finger = null;
+        if (s) run(s);
+        await wait(2600);
+      }
+    })();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

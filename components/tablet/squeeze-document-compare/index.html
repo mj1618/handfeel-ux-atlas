@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeeze-to-Compare Document</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sdc {
+    --sdc-read: Charter, "Iowan Old Style", "Source Serif 4", Georgia, serif;
+    --sdc-hl: color-mix(in oklab, #ffd21f 28%, var(--surface)); /* a marker pen is yellow in every scheme */
+    position: relative; display: grid; grid-template-columns: 60px 552px minmax(0, 1fr); grid-template-rows: 60px minmax(0, 1fr);
+    width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none;
+  }
+  .sdc button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .sdc [hidden] { display: none !important; }
+
+  /* ---- bar over the document ---- */
+  .sdc-bar { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border-bottom: 1px solid var(--border); }
+  .sdc-chip { height: 44px; padding: 0 14px !important; border-radius: calc(var(--radius) * .75); font-size: 15px; font-weight: 550; white-space: nowrap; }
+  .sdc-chip i { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .sdc-chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .sdc-find { flex: 1; display: flex; align-items: center; height: 44px; border-radius: calc(var(--radius) * .75); background: var(--surface-2); padding-left: 12px; }
+  .sdc-find input { flex: 1; min-width: 0; height: 44px; padding: 0 8px; border: 0; background: none; font-size: 15px; outline: 0; user-select: text; -webkit-user-select: text; }
+  .sdc-find input::placeholder { color: var(--text-muted); opacity: 1; }
+  .sdc-find input::-webkit-search-cancel-button { display: none; }
+  .sdc-find:focus-within { outline: 3px solid var(--accent); }
+  .sdc-find output { font-size: 13px; color: var(--text-muted); white-space: nowrap; padding-right: 12px; }
+  .sdc-find button { width: 44px; height: 44px; padding: 0; }
+  .sdc-bar svg, .sdc-card svg { display: block; margin: auto; }
+
+  /* ---- margin rail: the whole report, with a pin on each side of the fold ---- */
+  .sdc-rail { position: relative; border-right: 1px solid var(--border); }
+  .sdc-map { position: absolute; left: 0; right: 0; top: 48px; bottom: 48px; }
+  .sdc-map i { position: absolute; left: 45px; width: 6px; border-radius: 1px; background: color-mix(in oklab, var(--text-muted) 45%, var(--bg)); }
+  .sdc-map b { position: absolute; left: 41px; width: 14px; height: 3px; border-radius: 1px; background: var(--accent-2); }
+  .sdc-map u { position: absolute; left: 44px; width: 8px; border-radius: 2px; background: var(--accent); }
+  .sdc-map s { position: absolute; left: 36px; width: 24px; background: repeating-linear-gradient(var(--bg) 0 2px, color-mix(in oklab, var(--text-muted) 55%, var(--bg)) 2px 3px); }
+  .sdc-pin { position: absolute; left: 0; width: 60px; height: 44px; cursor: ns-resize; touch-action: none; display: flex; justify-content: flex-start; outline: 0; }
+  .sdc-pin span {
+    width: 46px; height: 30px; margin-left: 4px; display: flex; align-items: center; justify-content: center; gap: 3px;
+    background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .sdc-pin svg { width: 9px; height: 9px; }
+  .sdc-pin.is-a { align-items: flex-end; } .sdc-pin.is-b { align-items: flex-start; }
+  .sdc-pin.is-a span { border-radius: 9px 9px 0 0; box-shadow: 0 1px 0 var(--on-accent); transform-origin: bottom; }
+  .sdc-pin.is-b span { border-radius: 0 0 9px 9px; transform-origin: top; }
+  .sdc-pin:hover span, .sdc-pin.is-held span { transform: scale(1.08); }
+  .sdc-pin:focus-visible span { outline: 3px solid var(--text); outline-offset: 2px; }
+
+  /* ---- the document ---- */
+  .sdc-stage { position: relative; overflow: hidden; touch-action: none; background: var(--surface); cursor: default; }
+  .sdc-sec { position: absolute; left: 0; top: 0; width: 100%; outline: 0; }
+  .sdc-sec:focus-visible::after { content: ""; position: absolute; inset: -4px 6px -6px; border: 3px solid var(--accent); border-radius: 6px; pointer-events: none; }
+  .sdc-no { position: absolute; left: 0; top: 0; width: 44px; text-align: center; font: 600 13px/27px var(--font-ui); color: var(--text-muted); }
+  .sdc-row { position: absolute; left: 52px; top: 0; white-space: pre; font: 17px/27px var(--sdc-read); }
+  .sdc-row.is-h { font: 650 17px/34px var(--font-ui); letter-spacing: -.005em; }
+  .sdc-row.is-t { font: 600 30px/40px var(--sdc-read); letter-spacing: -.015em; }
+  .sdc-row.is-m { font: 14px/30px var(--font-ui); color: var(--text-muted); }
+  .sdc-s { padding: 2px 0; }
+  .sdc-s.is-hl { background: var(--sdc-hl); }
+  .sdc-s.is-sel { background: var(--accent); color: var(--on-accent); }
+  .sdc-s.is-flash { background: var(--accent-2); color: var(--on-accent-2); }
+  .sdc-row mark { background: none; color: inherit; font-weight: 700; text-decoration: underline 2px var(--accent); text-underline-offset: 3px; }
+  .is-lights .sdc-s:not(.is-hl, .is-sel, .is-flash) { color: var(--text-muted); }
+  .sdc-measure { position: absolute; visibility: hidden; left: 52px; width: 466px; white-space: normal; }
+
+  /* A band is the edge view of folded paper: pleats with a zigzag side. It is also the button that opens it. */
+  .sdc-band { position: absolute; left: 0; top: 0; width: 100%; padding: 0; z-index: 2; cursor: pointer; outline: 0; }
+  .sdc .sdc-band { cursor: pointer; touch-action: none; }
+  .sdc-band::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
+  .sdc-pleats { position: absolute; inset: 0; background:
+      repeating-linear-gradient(to bottom, transparent 0 calc(var(--p) * .5 - 1px), color-mix(in oklab, var(--text) 30%, transparent) calc(var(--p) * .5 - 1px) calc(var(--p) * .5), transparent calc(var(--p) * .5) var(--p)),
+      repeating-linear-gradient(to bottom, color-mix(in oklab, var(--surface) 96%, var(--text)) 0, color-mix(in oklab, var(--surface) 86%, var(--text)) calc(var(--p) * .5), color-mix(in oklab, var(--surface) 72%, var(--text)) calc(var(--p) * .5), color-mix(in oklab, var(--surface) 92%, var(--text)) var(--p)); }
+  .sdc-curl { position: absolute; left: 0; right: 0; height: 18px; pointer-events: none; }
+  .sdc-curl.is-up { bottom: 100%; background: linear-gradient(transparent, color-mix(in oklab, var(--text) 16%, transparent)); }
+  .sdc-curl.is-dn { top: 100%; background: linear-gradient(color-mix(in oklab, var(--text) 20%, transparent), transparent); }
+  .sdc-band em {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0 12px; border-radius: 99px; white-space: nowrap;
+    font: 600 13px/24px var(--font-ui); background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border);
+    transition: background var(--dur-1), color var(--dur-1);
+  }
+  .sdc-band:hover em, .sdc-band.is-held em { background: var(--text); color: var(--bg); }
+  .sdc-band:focus-visible em { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .sdc-empty { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; gap: 6px; text-align: center; padding: 60px; background: var(--surface); }
+  .sdc-empty b { font: 600 21px/28px var(--sdc-read); } .sdc-empty span { color: var(--text-muted); font-size: 15px; max-width: 34ch; }
+
+  .sdc-tools { position: absolute; z-index: 6; left: 0; top: 0; display: flex; border-radius: 12px; background: var(--text); color: var(--bg); box-shadow: var(--shadow); }
+  .sdc-tools button { height: 44px; padding: 0 16px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .sdc-tools button + button { border-left: 1px solid color-mix(in oklab, var(--bg) 30%, transparent); }
+  .sdc-tools button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-radius: 12px; }
+
+  /* ---- workspace ---- */
+  .sdc-work { grid-column: 3; grid-row: 1 / 3; position: relative; border-left: 1px solid var(--border); background-color: var(--bg);
+    background-image: radial-gradient(color-mix(in oklab, var(--text-muted) 45%, transparent) 1px, transparent 1.4px); background-size: 24px 24px; background-position: 11px 11px; }
+  .sdc-work h2 { margin: 0; padding: 0 20px; font-size: 15px; line-height: 60px; font-weight: 600; }
+  .sdc-work.is-over::after { content: ""; position: absolute; inset: 8px; border: 2px dashed var(--accent); border-radius: var(--radius); pointer-events: none; }
+  .sdc-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+  .sdc-links path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .sdc-links path.is-in { stroke-dasharray: 4 5; }
+  .sdc-links circle { fill: var(--accent); }
+  .sdc-card {
+    position: absolute; left: 0; top: 0; width: 272px; padding: 12px 48px 14px 16px; z-index: 4; cursor: grab; touch-action: none; outline-offset: 2px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * .7); box-shadow: var(--shadow);
+  }
+  .sdc-card.is-held { cursor: grabbing; z-index: 8; }
+  .sdc-card p { margin: 0; font: 15px/22px var(--sdc-read); }
+  .sdc-card small { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .sdc-card button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; color: var(--text-muted); }
+  .sdc-card.is-ghost { z-index: 20; pointer-events: none; }
+  .sdc-toast { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 9; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 4px 0 18px;
+    border-radius: var(--radius); background: var(--text); color: var(--bg); font-size: 15px; }
+  .sdc-toast button { height: 44px; padding: 0 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .sdc-toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .sdc * { transition: none !important; } }
+</style>
+
+<main class="sdc" id="sdc">
+  <div class="sdc-bar">
+    <button type="button" class="sdc-chip" id="sdc-lights" aria-pressed="false">Highlights<i></i></button>
+    <form class="sdc-find" id="sdc-form" role="search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 11 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="sdc-q" type="search" aria-label="Find in report" placeholder="Find in report" autocomplete="off" spellcheck="false">
+      <output id="sdc-count" for="sdc-q"></output>
+      <button type="button" id="sdc-clear" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </form>
+    <button type="button" class="sdc-chip" id="sdc-open" hidden>Unfold all</button>
+  </div>
+  <div class="sdc-rail" id="sdc-rail">
+    <div class="sdc-map" id="sdc-map" aria-hidden="true"></div>
+    <div class="sdc-pin is-a" id="sdc-a" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Fold starts after"><span><b></b><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 6.5 4.5 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="sdc-pin is-b" id="sdc-b" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Fold ends before"><span><b></b><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 2.5 4.5 6.5 8 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <div class="sdc-stage" id="sdc-stage" role="document" aria-label="Harbour Baths Reopening Review">
+    <div class="sdc-empty" id="sdc-empty" hidden><b></b><span></span></div>
+  </div>
+  <section class="sdc-work" id="sdc-work" aria-labelledby="sdc-wh"><h2 id="sdc-wh">Quotes</h2></section>
+  <svg class="sdc-links" id="sdc-links" aria-hidden="true"></svg>
+  <div class="sdc-tools" id="sdc-tools" role="toolbar" aria-label="Selected sentence" hidden><button type="button" id="sdc-hl">Highlight</button><button type="button" id="sdc-ex">Pull quote</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('sdc-' + id);
+  const root = document.getElementById('sdc'), stage = $('stage'), work = $('work'), map = $('map'), links = $('links');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* [heading, text]. "==" in front of a sentence means highlighted when the report opens. */
+  const TEXT = [
+    ['Why this review', `The Harbour Baths closed after a winter storm cracked the outer wall and flooded the pump room. Nineteen months later the tidal pool is full again. The town asked three people who did not work on the repair to walk the site, read the paperwork and say plainly whether it is ready for the public. This report is their answer. ==It finds a sound building and a set of plans that do not always agree with one another.==`],
+    ['Opening hours and capacity', `==From the first of May the baths open at 6:30 every morning, including Sundays.== Early swimmers have asked for this since the old timetable was dropped, and the ferry crews finish their night shift at six. The last entry is at 19:15 and the water is cleared by eight. ==Capacity is set at 180 people inside the gates at one time.== The figure counts the terrace as well as the water, and it assumes that both exits onto the quay are unlocked.`],
+    ['The sea wall', `The crack ran for eleven metres along the north corner. Divers packed it with lime mortar, then tied the old granite to a new inner wall with steel pins. Two spring tides have passed since, and the gauges have moved by less than a millimetre. We saw one damp patch behind the ladder store. The engineer believes it is old water working its way out. She will measure it again in September.`],
+    ['Heating the small pool', `Only the children's pool is heated. A heat pump takes warmth from the harbour and holds the water at 27 degrees. ==The heater was approved with a yearly running budget of £48,000, which includes one service visit.== On still days the pump can rest after noon, because the dark tiles do much of the work. A cover goes on at closing time. Without it, half the heat is gone by morning.`],
+    ['Water quality', `The big pool empties and fills with the tide twice a day, so it needs no chlorine. Samples are taken at the sluice every Monday and Thursday. All but one passed. The failure followed a night of heavy rain, when street water reached the harbour before the gate could be shut. Staff now close the sluice whenever more than ten millimetres is forecast. A board at the entrance shows the date and result of the latest test.`],
+    ['Changing rooms', `The green tiled rooms have been kept, along with the brass coat hooks that visitors kept asking about. Twelve cubicles are new. Hot showers run for ninety seconds at a press, which nobody liked and everybody accepted. The floor drains slowly at the far end, where a puddle was still standing an hour after closing. We suggest a second drain before the school groups arrive in June.`],
+    ['Getting in and getting around', `A ramp now replaces the seven steps at the gate, and it can be used without help. A pool hoist stands beside the shallow end. Three members of staff can work it, and one of them should be on every shift. The path to the terrace narrows to 80 centimetres beside the kiosk, which is too tight for many wheelchairs. Moving the ice cream freezer would solve it for nothing.`],
+    ['Staffing', `Eleven lifeguards have been trained and four more are waiting for certificates. The rota is built around two chairs on the big pool and one on the small pool. It leaves little slack in August, when three people have already booked holidays. Volunteers will run the gate at weekends. They are keen, but none has practised clearing the site, and we would like to see that done once before the first busy Saturday.`],
+    ['An ordinary summer day', `We asked the duty manager to talk us through a day in July. She unlocks the pump room, walks the edge and checks the ladders. The public opening is at 7:00, once the first test has been read. By eleven the terrace is full. ==Her team stops selling tickets at 150 people, because one of the quay exits stays locked until the fishing boats have unloaded.== After four the crowd thins, and the evening regulars take over.`],
+    ['Swimming lessons', `Every seven-year-old in the town will be offered ten free lessons. The small pool is reserved for them on weekday mornings from nine to eleven during term. Teachers praised the new shallow shelf, where a nervous child can stand and watch. They were less sure about the echo. On a busy morning it is hard to hear an instruction from three metres away, so hand signals are being taught first.`],
+    ['The cold months', `From November the small pool closes and the big pool stays open at weekends, for those who like that sort of thing. Opening in the dark needs lights along the edge, and these have been ordered. The cold-water club has offered to sweep the terrace in return for the use of the old boiler room, where they want to put a bench and a kettle. We can see no reason to refuse.`],
+    ['What it costs', `The repair came in four per cent over its estimate, mostly because the steel arrived late. Daily running costs are lower than before the storm. Tickets should cover about two thirds of them. The heater is entered in the accounts at £61,000 a year, with servicing listed separately on the next line. Kiosk rent is new income and has not been counted, as no tenant has signed.`],
+    ['What people told us', `We read 312 comments left at the library. Most were happy, and many were about the hooks. The commonest question was a simple one: when do the gates open? People had seen different answers on the poster and at the kiosk. Several older swimmers asked for a handrail on the harbour side. One comment, in crayon, asked for a slide. We have passed it on.`],
+    ['Before the gates open', `The baths are safe and the work is good. Our advice is to spend one afternoon putting the plans side by side. Agree on one opening time and one limit on numbers, and print them everywhere. Settle which heater figure is right. Fit the second drain, move the freezer and practise clearing the site. Then open, and let people swim.`],
+  ];
+
+  /* ================= natural layout: the report cut into lines, once ================= */
+  const LINE = 27, HEAD = 34, GAP = 26;
+  const rows = [], secs = [], sents = [];
+  let DH = 0;
+  (function build() {
+    const measure = document.createElement('div');
+    measure.className = 'sdc-measure sdc-row';
+    stage.append(measure);
+    let y = 22;
+    const add = (sec, kind, h, parts) => {
+      const el = document.createElement(kind === 't' ? 'h1' : kind === 'h' ? 'h2' : 'div');
+      el.className = 'sdc-row' + (kind ? ' is-' + kind : ''); el.style.margin = 0;
+      const row = { el, top: y, h, sec, parts, kind, i: rows.length };
+      rows.push(row); y += h;
+      return row;
+    };
+    TEXT.forEach(([title, text], si) => {
+      const el = document.createElement('section');
+      el.className = 'sdc-sec'; el.tabIndex = 0; el.setAttribute('aria-label', `Section ${si + 1}, ${title}`);
+      const no = document.createElement('span'); no.className = 'sdc-no'; no.textContent = si + 1; no.setAttribute('aria-hidden', 'true');
+      el.append(no);
+      const sec = { i: si, title, el, no, top: si ? y : 0, rows: [], sents: [] };
+      secs.push(sec);
+      if (!si) {
+        sec.rows.push(add(sec, 't', 40, [{ t: 'Harbour Baths Reopening Review' }]), add(sec, 'm', 30, [{ t: 'Read for the town by M. Okoro, L. Brandt and P. Sato' }]));
+        y += 14;
+      }
+      sec.rows.push(add(sec, 'h', HEAD, [{ t: title }]));
+      // Sentences, then words, then lines as the browser breaks them.
+      const words = [];
+      measure.textContent = '';
+      (text.match(/==.+?==|[^.?]+[.?]+(?=\s|$)|\S+/g) || []).map((s) => s.trim()).filter(Boolean).reduce((all, s) => {
+        // "6:30" and "£48,000" have no full stop inside, so a stop always ends a sentence here.
+        all.push(s); return all;
+      }, []).forEach((s) => {
+        const hl = s.startsWith('==');
+        const clean = s.replace(/==/g, '');
+        const sent = { i: sents.length, sec, text: clean, hl, rows: [] };
+        sents.push(sent); sec.sents.push(sent);
+        clean.split(' ').forEach((w) => {
+          const span = document.createElement('span'); span.textContent = w;
+          measure.append(span, ' '); words.push({ w, span, sent });
+        });
+      });
+      let line = [], last = null;
+      const flush = () => {
+        if (!line.length) return;
+        const parts = [];
+        line.forEach(({ w, sent }) => { const p = parts[parts.length - 1]; if (p && p.sent === sent) p.t += ' ' + w; else { if (p) p.t += ' '; parts.push({ sent, t: w }); } });
+        const row = add(sec, '', LINE, parts);
+        parts.forEach((p) => p.sent.rows.push(row));
+        sec.rows.push(row); line = [];
+      };
+      words.forEach((o) => { const t = o.span.offsetTop; if (last !== null && t > last + 8) flush(); last = t; line.push(o); });
+      flush();
+      y += GAP;
+      sec.end = y;
+      sec.rows.forEach((r) => el.append(r.el));
+      stage.append(el);
+    });
+    DH = y + 20; secs[secs.length - 1].end = DH;
+    measure.remove();
+  })();
+
+  /* ================= the fold model =================
+     Nothing is scaled. A fold is a stretch [a, b] of the natural document that is tucked into a band.
+     `ref` says which natural position n sits at which screen position s. Everything else follows. */
+  let folds = [], ref = { n: 0, s: 0 }, mode = 'read'; // read | lights | find
+  let VH = 0;
+  const bandOf = (H) => { const m = 31 + 0.03 * H; return H <= 0 ? 0 : m * (1 - Math.exp(-H / (1.6 * m))); };
+  function C(n) { // natural to compressed
+    let c = n;
+    for (const f of folds) {
+      if (n <= f.a) break;
+      const H = f.b - f.a;
+      if (n >= f.b) c += bandOf(H) - H; else c += (n - f.a) * (bandOf(H) / H - 1);
+    }
+    return c;
+  }
+  const Y = (n) => C(n) - C(ref.n) + ref.s;
+  function at(s) { // screen to natural, and the fold it lands on if any
+    let n = s - Y(0);
+    for (const f of folds) {
+      if (n <= f.a) return { n };
+      const H = f.b - f.a, B = bandOf(H);
+      if (n < f.a + B) return { n: f.a + (n - f.a) / B * H, fold: f };
+      n += H - B;
+    }
+    return { n };
+  }
+  const passageAt = (s) => folds.filter((f) => (Y(f.a) + Y(f.b)) / 2 < s).length; // 0 = above the first fold
+  const tidy = () => { folds = folds.filter((f) => f.b - f.a > 0.5); };
+  const secAt = (n) => secs.find((s) => n < s.end) || secs[secs.length - 1];
+  const bounds = secs.map((s) => s.top).slice(1);
+
+  /* ================= drawing ================= */
+  const bands = [];
+  function band(i) {
+    if (!bands[i]) {
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'sdc-band';
+      el.innerHTML = '<div class="sdc-pleats"></div><div class="sdc-curl is-up"></div><div class="sdc-curl is-dn"></div><em></em>';
+      el.addEventListener('click', (e) => { if (!e.detail && el.fold) openFold(el.fold); });
+      stage.append(el);
+      bands[i] = el;
+    }
+    return bands[i];
+  }
+  const css = (el, k, v) => { if (el['_' + k] !== v) { el['_' + k] = v; el.style[k] = v; } };
+  function foldName(f) {
+    const whole = secs.filter((s) => s.top >= f.a - 2 && s.end <= f.b + 2).map((s) => s.i + 1);
+    if (whole.length > 1) return `Sections ${whole[0]}\u2013${whole[whole.length - 1]}`;
+    if (whole.length) return `Section ${whole[0]}`;
+    const n = rows.filter((r) => r.top + r.h / 2 > f.a && r.top + r.h / 2 < f.b).length;
+    return `${n || 1} ${n > 1 ? 'lines' : 'line'}`;
+  }
+  let queued = 0;
+  const draw = () => { if (!queued) queued = requestAnimationFrame(paint); };
+  function paint() {
+    cancelAnimationFrame(queued); queued = 0;
+    const filtered = mode !== 'read';
+    for (const sec of secs) {
+      let first = null, y0 = 0, y1 = 0, cut = false;
+      const shown = [];
+      for (const r of sec.rows) {
+        let top = r.top, bot = r.top + r.h;
+        for (const f of folds) {
+          if (f.b <= top || f.a >= bot) continue;
+          if (f.a <= top && f.b >= bot) { top = bot; break; }
+          if (f.a > top && f.b < bot) { if (f.a - top > bot - f.b) bot = f.a; else top = f.b; }
+          else if (f.a > top) bot = Math.min(bot, f.a); else top = Math.max(top, f.b);
+        }
+        if (bot - top < 0.5) { css(r.el, 'visibility', 'hidden'); continue; }
+        const y = Y(top) - (top - r.top);
+        if (!first) { first = r; y0 = Y(top); cut = r.i !== sec.rows[0].i; }
+        y1 = Y(bot);
+        shown.push([r, y, top - r.top, r.top + r.h - bot]);
+      }
+      css(sec.el, 'visibility', first ? 'visible' : 'hidden');
+      sec.shown = !!first;
+      if (!first) { css(sec.no, 'visibility', 'hidden'); continue; }
+      sec.y0 = y0; sec.y1 = y1;
+      css(sec.el, 'transform', `translateY(${y0.toFixed(2)}px)`);
+      css(sec.el, 'height', Math.max(1, y1 - y0).toFixed(1) + 'px');
+      for (const [r, y, ct, cb] of shown) {
+        css(r.el, 'visibility', 'visible');
+        css(r.el, 'transform', `translateY(${(y - y0).toFixed(2)}px)`);
+        css(r.el, 'clipPath', ct > 0.5 || cb > 0.5 ? `inset(${ct.toFixed(1)}px -20px ${cb.toFixed(1)}px)` : 'none');
+      }
+      const headRow = sec.rows.find((r) => r.kind === 'h');
+      const numAt = cut ? 0 : Y(headRow.top) - y0 + 3;
+      css(sec.no, 'visibility', !cut && headRow.el._visibility === 'hidden' ? 'hidden' : 'visible');
+      css(sec.no, 'transform', `translateY(${numAt.toFixed(1)}px)`);
+    }
+    folds.forEach((f, i) => {
+      const el = band(i), H = f.b - f.a, B = bandOf(H), y = Y(f.a);
+      el.fold = f; el.hidden = false;
+      css(el, 'transform', `translateY(${y.toFixed(2)}px)`);
+      css(el, 'height', B.toFixed(1) + 'px');
+      const n = clamp(Math.round(H / 95), 1, 7), pl = el.firstChild, p = B / n;
+      el.style.setProperty('--p', p.toFixed(2) + 'px');
+      const zig = Math.min(11, p * .8), left = [], right = [];
+      for (let k = 0; k <= n; k++) {
+        left.push(`0 ${(k * p).toFixed(1)}px`); right.push(`100% ${(k * p).toFixed(1)}px`);
+        if (k < n) { left.push(`${zig}px ${((k + .5) * p).toFixed(1)}px`); right.push(`calc(100% - ${zig}px) ${((k + .5) * p).toFixed(1)}px`); }
+      }
+      pl.style.clipPath = `polygon(${left.concat(right.reverse()).join(',')})`;
+      const name = foldName(f), em = el.lastChild;
+      if (em.textContent !== name) { em.textContent = name; el.setAttribute('aria-label', `${name} folded. Open`); }
+      em.style.opacity = clamp((B - 14) / 8, 0, 1);
+      for (const c of [el.children[1], el.children[2]]) c.style.opacity = clamp(H / 40, 0, 1);
+    });
+    for (let i = folds.length; i < bands.length; i++) { bands[i].hidden = true; bands[i].fold = null; }
+    $('open').hidden = !folds.length || filtered;
+    paintRail(); paintTools(); paintLinks();
+  }
+
+  const railY = (n) => n / DH * map.clientHeight;
+  const bars = secs.map((s) => { const i = document.createElement('i'); map.append(i); return i; });
+  const extra = [];
+  let seam = secs[1].end;
+  const mainFold = () => folds.reduce((m, f) => (!m || f.b - f.a > m.b - m.a ? f : m), null);
+  function paintRail() {
+    secs.forEach((s, i) => { css(bars[i], 'top', railY(s.top).toFixed(1) + 'px'); css(bars[i], 'height', (railY(s.end) - railY(s.top) - 3).toFixed(1) + 'px'); });
+    const want = [];
+    // What is on screen right now, passage by passage.
+    let from = Math.max(0, at(0).n);
+    const end = Math.min(DH, at(VH).n);
+    for (const f of folds) { if (f.a > from) want.push(['u', from, Math.min(f.a, end)]); from = Math.max(from, f.b); if (from > end) break; }
+    if (from < end) want.push(['u', from, end]);
+    folds.forEach((f) => want.push(['s', f.a, f.b]));
+    (mode === 'find' ? hits.map((h) => h.row.top + 12) : sents.filter((s) => s.hl).map((s) => s.rows[0].top + 12)).forEach((n) => want.push(['b', n]));
+    want.forEach(([tag, a, b], i) => {
+      let el = extra[i];
+      if (!el || el.localName !== tag) { const n = document.createElement(tag); if (el) el.replaceWith(n); else map.append(n); el = extra[i] = n; }
+      el.style.top = railY(a).toFixed(1) + 'px';
+      if (tag !== 'b') el.style.height = Math.max(0, railY(b) - railY(a) - (tag === 'u' ? 1 : 0)).toFixed(1) + 'px';
+    });
+    extra.splice(want.length).forEach((el) => el.remove());
+    const f = mainFold();
+    if (!f && !pinHeld) { const mid = clamp(at(VH * .8).n, 0, DH); seam = bounds.reduce((m, b) => (Math.abs(b - mid) < Math.abs(m - mid) ? b : m), bounds[0]); }
+    const a = f ? f.a : seam, b = f ? f.b : seam;
+    const hide = mode !== 'read';
+    for (const [id, n, sec] of [['a', a, secAt(a - 6)], ['b', b, secAt(b + 1)]]) {
+      const el = $(id);
+      el.hidden = hide;
+      el.style.top = (48 + railY(n) - (id === 'a' ? 44 : 0)).toFixed(1) + 'px';
+      const t = el.querySelector('b'); if (t.textContent !== String(sec.i + 1)) t.textContent = sec.i + 1;
+      el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', secs.length); el.setAttribute('aria-valuenow', sec.i + 1);
+      el.setAttribute('aria-valuetext', `Section ${sec.i + 1}, ${sec.title}`);
+    }
+  }
+
+  /* ================= moving ================= */
+  let raf = 0, stopMotion = () => {};
+  function run(step) { // step(dt) returns false when it is done
+    stopMotion();
+    let before = performance.now();
+    const loop = (now) => { const dt = clamp(now - before, 1, 40); before = now; const more = step(dt); paint(); raf = more ? requestAnimationFrame(loop) : 0; };
+    raf = requestAnimationFrame(loop);
+    stopMotion = () => { cancelAnimationFrame(raf); raf = 0; stopMotion = () => {}; };
+  }
+  const total = (fs) => fs.reduce((t, f) => t + bandOf(f.b - f.a) - (f.b - f.a), DH);
+  const hidden = (n, fs) => fs.some((f) => n > f.a && n < f.b);
+
+  /* Glide to another set of folds. One visible spot is carried along so the reader never loses the place. */
+  function morph(to, { keep, s1, ms = 300, done } = {}) {
+    stopMotion();
+    const from = folds.map((f) => ({ ...f })), goal = to.map((f) => ({ ...f }));
+    if (keep == null) {
+      const spots = [];
+      for (let s = VH * .5, d = 0; d < VH * .5; d += 9) for (const q of [s - d, s + d]) { const h = at(q); if (!h.fold && h.n > 0 && h.n < DH) spots.push(h.n); }
+      keep = spots.find((n) => !hidden(n, goal)) ?? goal.reduce((m, f) => (Math.abs(f.b - at(VH / 2).n) < Math.abs(m - at(VH / 2).n) ? f.b : m), goal[0]?.b ?? 0);
+    }
+    const s0 = Y(keep);
+    // Where will it end up? Keep the page inside its frame.
+    const saveF = folds, saveR = ref;
+    folds = goal; ref = { n: keep, s: s1 ?? s0 };
+    const t = total(goal), top = Y(0);
+    const sEnd = ref.s + (goal.length && mode === 'read' ? Math.min(0, -top) : clamp(top, Math.min(0, VH - t), 0) - top);
+    folds = saveF; ref = saveR;
+    const pairs = [], used = new Set();
+    goal.forEach((g) => { const m = from.find((f) => !used.has(f) && f.a < g.b && f.b > g.a); if (m) used.add(m); const c = (g.a + g.b) / 2; pairs.push([m || { a: c, b: c }, g]); });
+    from.forEach((f) => { if (!used.has(f)) { const c = clamp(keep, f.a, f.b), k = c > f.a && c < f.b ? c : (f.a + f.b) / 2; pairs.push([f, { a: k, b: k }]); } });
+    const set = (k) => {
+      const list = pairs.map(([p, q]) => ({ a: p.a + (q.a - p.a) * k, b: p.b + (q.b - p.b) * k })).filter((f) => f.b - f.a > .5).sort((x, y) => x.a - y.a);
+      folds = [];
+      list.forEach((f) => { const l = folds[folds.length - 1]; if (l && f.a <= l.b) l.b = Math.max(l.b, f.b); else folds.push(f); });
+      ref = { n: keep, s: s0 + (sEnd - s0) * k };
+    };
+    const finish = () => { folds = goal.filter((f) => f.b - f.a > .5); ref = { n: keep, s: sEnd }; paint(); done?.(); };
+    if (hf.reducedMotion || ms <= 0) return finish();
+    let el = 0;
+    run((dt) => { el += dt; const k = Math.min(1, el / ms); set(ms > 900 ? k * k * (3 - 2 * k) : 1 - (1 - k) ** 3); if (k < 1) return true; finish(); return false; });
+  }
+
+  /* Scroll by d px. With a fold on the page only the passage under the pointer moves: it feeds into or out of the fold. */
+  function scroll(d, part) {
+    const n = folds.length;
+    if (!n || part === 'all' || mode !== 'read') {
+      const top = Y(0), end = Y(DH), lo = Math.min(top, VH - total(folds), folds.length && mode === 'read' ? 80 - Y(folds[0].a) + top : 0);
+      const next = clamp(top - d, Math.min(lo, 0), Math.max(0, top));
+      const moved = top - next;
+      ref = { n: ref.n, s: ref.s - moved };
+      if (Math.abs(moved) < .01 && Math.abs(d) > .5) return false;
+      return end !== null;
+    }
+    const up = part > 0 ? folds[part - 1] : null, dn = part < n ? folds[part] : null;
+    if (up) ref = { n: up.a, s: Y(up.a) }; else ref = { n: dn.b, s: Y(dn.b) };
+    let m = d;
+    if (d > 0) { if (dn) m = Math.min(m, dn.b - dn.a); else m = Math.min(m, Math.max(0, Y(DH) - VH + 30)); }
+    else { if (up) m = Math.max(m, up.a - up.b); else m = Math.max(m, Math.min(0, Y(0))); }
+    if (up) up.b += m;
+    if (dn) dn.a += m;
+    tidy();
+    return Math.abs(m) > .01;
+  }
+  function fling(v, part) { // px per ms
+    if (hf.reducedMotion || Math.abs(v) < .06) return;
+    v = clamp(v, -4.5, 4.5);
+    run((dt) => { const ok = scroll(v * dt, part); v *= Math.exp(-dt / 330); return ok && Math.abs(v) > .02; });
+  }
+
+  /* ---- squeezing ---- */
+  const snapEdge = (n, reach = 34) => {
+    const s = bounds.reduce((m, b) => (Math.abs(b - n) < Math.abs(m - n) ? b : m), bounds[0]);
+    if (Math.abs(s - n) <= reach) return s;
+    return rows.reduce((m, r) => (Math.abs(r.top - n) < Math.abs(m - n) ? r.top : m), 0);
+  };
+  function settle(span) { // after a squeeze: too little springs open, the rest lands on whole lines
+    const goal = folds.map((f) => ({ a: snapEdge(f.a), b: snapEdge(f.b) })).filter((f, i) => f.b - f.a > Math.max(30, i === span?.i ? span.n * .08 : 0));
+    const f0 = mainFold();
+    morph(goal, { keep: f0 && goal.length ? undefined : at(VH / 2).n, ms: 220, done: sayFold });
+  }
+  function sayFold() {
+    const f = mainFold();
+    if (hf.preview) return;
+    if (!f) return hf.announce('Unfolded. The whole report is showing.');
+    const n = secs.filter((s) => s.top >= f.a - 2 && s.end <= f.b + 2).length;
+    hf.announce(`Folded ${n ? n + (n > 1 ? ' sections' : ' section') : foldName(f)}. Section ${secAt(f.a - 6).i + 1} now next to section ${secAt(f.b + 1).i + 1}.`);
+  }
+  function openFold(f) {
+    if (mode !== 'read') { // in a filtered view, opening a strip leaves the filter there
+      const n = f.a, s = Y(f.a);
+      setMode('read', { keep: n, s1: clamp(s, 40, VH * .5) });
+      return;
+    }
+    const i = folds.indexOf(f);
+    if (i < 0) return;
+    const focus = document.activeElement?.classList.contains('sdc-band');
+    const sec = secAt(f.b + 1);
+    morph(folds.filter((x) => x !== f), { keep: f.a, s1: Math.min(Y(f.a), VH * .6), done: sayFold });
+    if (focus) secAt(f.a + 1).el.style.visibility = 'visible', secAt(f.a + 1).el.focus({ preventScroll: true });
+    return sec;
+  }
+
+  let pinch = null;
+  function startPinch(p, q) {
+    stopMotion();
+    const [u, l] = p.y <= q.y ? [p, q] : [q, p];
+    const flat = Math.abs(p.x - q.x) > Math.abs(p.y - q.y) * 1.2; // fingers side by side: squeeze at the midpoint instead
+    let n1 = at(u.y), n2 = at(l.y);
+    n1 = n1.fold ? n1.fold.a : n1.n; n2 = n2.fold ? n2.fold.b : n2.n;
+    const mid = at((u.y + l.y) / 2);
+    let f = folds.filter((x) => (flat ? x === mid.fold : x.a >= n1 - 1 && x.b <= n2 + 1)).sort((x, y) => (y.b - y.a) - (x.b - x.a))[0];
+    if (!f) {
+      const c = clamp(flat ? mid.n : (n1 + n2) / 2, 60, DH - 60);
+      f = { a: c, b: c }; folds.push(f); folds.sort((x, y) => x.a - y.a);
+    }
+    pinch = { u, l, flat, n1, n2, f, a0: f.a, b0: f.b, d0: Math.hypot(p.x - q.x, p.y - q.y), y0: Y((f.a + f.b) / 2) };
+  }
+  function movePinch() {
+    const { u, l, flat, n1, n2, f, a0, b0 } = pinch;
+    const H0 = b0 - a0;
+    if (flat) {
+      const H = Math.max(0, H0 + (pinch.d0 - Math.hypot(u.x - l.x, u.y - l.y)) * 4);
+      const i = folds.indexOf(f), lo = i > 0 ? folds[i - 1].b : 60, hi = i < folds.length - 1 ? folds[i + 1].a : DH - 60;
+      const grow = H - H0;
+      f.a = clamp(a0 - grow * .3, lo, a0 + H0 * .3); f.b = clamp(f.a + H, f.a, hi);
+      ref = { n: (f.a + f.b) / 2, s: pinch.y0 };
+      return;
+    }
+    // The text under each finger stays under that finger: solve for how much must hide in between.
+    const others = folds.reduce((t, x) => (x !== f && x.a >= n1 && x.b <= n2 ? t + (x.b - x.a) - bandOf(x.b - x.a) : t), 0);
+    const need = (n2 - n1) - others - (l.y - u.y);
+    const roomA = Math.max(0, a0 - n1 - 16), roomB = Math.max(0, n2 - b0 - 16), max = H0 + roomA + roomB;
+    let lo = 0, hi = max;
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (m - bandOf(m) < need) lo = m; else hi = m; }
+    const H = need <= 0 ? 0 : (lo + hi) / 2;
+    if (H >= H0) { const g = H - H0, w = roomA + roomB || 1; f.a = a0 - g * roomA / w; f.b = b0 + g * roomB / w; }
+    else { const k = H0 ? H / H0 : 0, c = (a0 + b0) / 2; f.a = c - (c - a0) * k; f.b = c + (b0 - c) * k; }
+    ref = { n: n1, s: u.y };
+    const slack = (l.y - u.y) - (Y(n2) - Y(n1)); // stretched or squashed past what paper can do: share the slip
+    ref.s = u.y + slack / 2;
+  }
+
+  /* ---- pointers on the document ---- */
+  const pts = new Map();
+  let g = null; // the current one-pointer gesture
+  const local = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const grab = (el, id) => { try { el.setPointerCapture(id); } catch { /* the pointer is already gone */ } };
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button || pts.size > 1 || g?.mode === 'excerpt') return;
+    if (e.target.closest('.sdc-empty')) return;
+    e.preventDefault(); $('q').blur();
+    if (mode === 'read' || pts.size === 0) stopMotion();
+    const p = { id: e.pointerId, ...local(e) };
+    pts.set(e.pointerId, p); grab(stage, e.pointerId);
+    if (pts.size === 2 && mode === 'read') { bandHeld(null); g = null; startPinch(...pts.values()); return; }
+    if (pts.size === 2) return;
+    const b = e.target.closest('.sdc-band'), s = e.target.closest('.sdc-s');
+    g = { id: e.pointerId, mode: 'wait', x0: p.x, y0: p.y, y: p.y, t: e.timeStamp, v: 0, fold: b?.fold, sent: s ? sents[s.dataset.s] : null, part: b ? 'all' : passageAt(p.y) };
+    bandHeld(b);
+  });
+  const bandHeld = (b) => bands.forEach((x) => x.classList.toggle('is-held', x === b));
+  stage.addEventListener('pointermove', (e) => {
+    const p = pts.get(e.pointerId);
+    if (!p) return;
+    Object.assign(p, local(e));
+    if (pinch) { movePinch(); draw(); return; }
+    if (g?.id !== e.pointerId) return;
+    const dx = p.x - g.x0, dy = p.y - g.y0;
+    if (g.mode === 'wait') {
+      if (Math.hypot(dx, dy) < 8) return;
+      if (g.sent && !g.fold && (g.sent === picked || Math.abs(dx) > Math.abs(dy) * 1.2)) { g.mode = 'excerpt'; liftQuote(g.sent, e); }
+      else { g.mode = 'scroll'; g.y = p.y; g.t = e.timeStamp; return; }
+    }
+    if (g.mode === 'excerpt') return carryQuote(e);
+    const step = g.y - p.y, dt = Math.max(1, e.timeStamp - g.t);
+    g.v += (step / dt - g.v) * Math.min(1, dt / 45); g.y = p.y; g.t = e.timeStamp;
+    scroll(step, g.part); draw();
+  });
+  function lift(e) {
+    if (!pts.delete(e.pointerId)) return;
+    if (pinch) {
+      const left = [...pts.values()][0];
+      const span = { i: folds.indexOf(pinch.f), n: pinch.flat ? 0 : pinch.n2 - pinch.n1 };
+      pinch = null; tidy();
+      if (left) g = { id: left.id, mode: 'scroll', y: left.y, t: e.timeStamp, v: 0, part: passageAt(left.y), after: true };
+      else settle(span);
+      return;
+    }
+    if (g?.id !== e.pointerId) return;
+    const done = g; g = null; bandHeld(null);
+    if (done.mode === 'excerpt') return dropQuote(e, e.type === 'pointercancel');
+    if (e.type === 'pointercancel') return draw();
+    if (done.mode === 'scroll') {
+      if (done.after && Math.abs(done.v) < .1) return settle();
+      if (e.timeStamp - done.t < 70) fling(done.v, done.part);
+      return;
+    }
+    if (done.fold) return openFold(done.fold);
+    pick(done.sent && done.sent !== picked ? done.sent : null);
+  }
+  stage.addEventListener('pointerup', lift);
+  stage.addEventListener('pointercancel', lift);
+  for (const t of ['gesturestart', 'gesturechange']) stage.addEventListener(t, (e) => e.preventDefault());
+
+  let squeezeTimer, wheelPart, wheelAt = 0;
+  addEventListener('wheel', (e) => {
+    const r = stage.getBoundingClientRect(), inDoc = e.clientX >= 0 && e.clientX < work.getBoundingClientRect().left || !e.isTrusted;
+    if (e.ctrlKey) e.preventDefault();
+    if (!inDoc) return;
+    e.preventDefault();
+    const y = clamp(e.isTrusted ? e.clientY - r.top : VH / 2, 0, VH - 1);
+    stopMotion();
+    if (e.ctrlKey) {
+      if (mode !== 'read') return;
+      const d = clamp(e.deltaY * (e.deltaMode ? 16 : 1), -60, 60) * 5;
+      let f = folds.slice().sort((p, q) => Math.abs((Y(p.a) + Y(p.b)) / 2 - y) - Math.abs((Y(q.a) + Y(q.b)) / 2 - y))[0];
+      if (!f) { if (d <= 0) return; const c = clamp(at(y).n, 60, DH - 60); f = { a: c, b: c }; folds = [f]; }
+      const s = Y(f.a), i = folds.indexOf(f);
+      f.b = clamp(f.b + d, f.a, folds[i + 1]?.a ?? secs[secs.length - 1].top); // the text above stays, what follows is pulled up
+      ref = { n: f.a, s }; tidy(); draw();
+      clearTimeout(squeezeTimer); squeezeTimer = setTimeout(() => settle(), 180);
+      return;
+    }
+    if (e.timeStamp - wheelAt > 160) { const h = at(y); wheelPart = h.fold ? 'all' : passageAt(y); }
+    wheelAt = e.timeStamp;
+    scroll((e.deltaY || 0) * (e.deltaMode ? 27 : 1), wheelPart); draw();
+  }, { passive: false });
+
+  /* ---- pins on the rail ---- */
+  let pinHeld = null;
+  function pinTo(which, n, ease = 1) {
+    let f = mainFold();
+    if (!f) { f = { a: seam, b: seam }; folds = [f]; }
+    const s = which === 'b' ? Y(f.a) : Y(f.b);
+    if (which === 'b') { f.b = Math.max(f.a, n); const want = clamp(s, VH * .34, VH * .56); ref = { n: f.a, s: Math.min(s + (want - s) * ease, f.a) }; }
+    else { f.a = Math.min(f.b, n); const want = clamp(s, VH * .42, VH * .66); ref = { n: f.b, s: s + (want - s) * ease }; }
+  }
+  for (const which of ['a', 'b']) {
+    const el = $(which);
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || pinHeld || mode !== 'read') return;
+      e.preventDefault(); el.focus({ preventScroll: true, focusVisible: false }); grab(el, e.pointerId); stopMotion();
+      const f = mainFold(), n = f ? f[which] : seam;
+      folds = f ? [f] : [{ a: seam, b: seam }]; // the pins drive one fold
+      pinHeld = { id: e.pointerId, off: railY(n) - e.clientY, want: n, now: n };
+      el.classList.add('is-held');
+      run(() => {
+        if (!pinHeld) return false;
+        pinHeld.now += (pinHeld.want - pinHeld.now) * (hf.reducedMotion ? 1 : .38);
+        pinTo(which, pinHeld.now, .16);
+        return true;
+      });
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (pinHeld?.id !== e.pointerId) return;
+      let n = (e.clientY + pinHeld.off) / map.clientHeight * DH;
+      const near = bounds.reduce((m, b) => (Math.abs(b - n) < Math.abs(m - n) ? b : m), bounds[0]);
+      if (Math.abs(railY(near) - railY(n)) < 11) n = near; // section starts are sticky
+      pinHeld.want = clamp(n, bounds[0], bounds[bounds.length - 1]);
+    });
+    const drop = (e) => {
+      if (pinHeld?.id !== e.pointerId) return;
+      const f = folds[0], end = snapEdge(pinHeld.want, 90);
+      pinHeld = null; el.classList.remove('is-held'); stopMotion();
+      const goal = which === 'b' ? { a: f.a, b: Math.max(f.a, end) } : { a: Math.min(f.b, end), b: f.b };
+      const keep = which === 'b' ? goal.a : goal.b;
+      const s = Y(which === 'b' ? f.a : f.b);
+      morph(goal.b - goal.a > 40 ? [goal] : [], { keep, s1: which === 'b' ? Math.min(clamp(s, VH * .34, VH * .56), goal.a) : clamp(s, VH * .42, VH * .66), ms: 200, done: sayFold });
+    };
+    el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+    el.addEventListener('keydown', (e) => {
+      const f = mainFold() || { a: seam, b: seam }, n = f[which];
+      const next = bounds.find((b) => b > n + 2), prev = bounds.slice().reverse().find((b) => b < n - 2);
+      const to = { ArrowDown: next, ArrowRight: next, ArrowUp: prev, ArrowLeft: prev, Home: bounds[0], End: bounds[bounds.length - 1] }[e.key];
+      if (!(e.key in { ArrowDown: 1, ArrowRight: 1, ArrowUp: 1, ArrowLeft: 1, Home: 1, End: 1 })) return;
+      e.preventDefault(); e.stopPropagation();
+      if (to == null) return;
+      const goal = which === 'b' ? { a: f.a, b: Math.max(f.a, to) } : { a: Math.min(f.b, to), b: f.b };
+      const keep = which === 'b' ? goal.a : goal.b;
+      morph(goal.b - goal.a > 40 ? [goal] : [], { keep, s1: which === 'b' ? Math.min(clamp(Y(keep), VH * .34, VH * .56), goal.a) : clamp(Y(keep), VH * .42, VH * .66), ms: 200, done: sayFold });
+    });
+  }
+
+  /* ================= highlights and search ================= */
+  let hits = [];
+  function dress(r) { // the words of one line, with highlight, selection and search marks
+    r.el.textContent = '';
+    const q = mode === 'find' ? $('q').value.trim().toLowerCase() : '';
+    r.parts.forEach((p) => {
+      const span = document.createElement('span');
+      if (p.sent) { span.className = 'sdc-s' + (p.sent.hl ? ' is-hl' : '') + (p.sent === picked ? ' is-sel' : '') + (p.sent.flash ? ' is-flash' : ''); span.dataset.s = p.sent.i; }
+      let rest = p.t;
+      while (q && rest.toLowerCase().includes(q)) {
+        const i = rest.toLowerCase().indexOf(q), m = document.createElement('mark');
+        m.textContent = rest.slice(i, i + q.length); span.append(rest.slice(0, i), m); rest = rest.slice(i + q.length);
+      }
+      const gap = rest.endsWith(' ') ? ' ' : '';
+      span.append(gap ? rest.slice(0, -1) : rest); r.el.append(span, gap); // a highlight stops at the full stop
+    });
+  }
+  const dressSent = (s) => s && s.rows.forEach(dress);
+  const dressAll = () => { rows.forEach(dress); $('lights').querySelector('i').textContent = sents.filter((s) => s.hl).length; };
+  function keepOnly(list) { // folds that hide everything except these rows
+    const keep = new Set(list.map((r) => r.i)), out = [];
+    let a = 0;
+    rows.forEach((r) => { if (!keep.has(r.i)) return; if (r.top - a > LINE * 3) out.push({ a, b: r.top }); a = r.top + r.h; });
+    if (DH - a > LINE * 2.2) out.push({ a, b: DH - 8 });
+    return out;
+  }
+  let before = null; // the reader's own folds, brought back when a filter is switched off
+  function setMode(next, place = {}) {
+    if (mode === 'read' && next !== 'read') { const f = mainFold(); before = { folds: folds.map((x) => ({ ...x })), at: f ? { keep: f.a, s1: Y(f.a) } : { keep: at(8).n, s1: 8 } }; }
+    const was = mode; mode = next;
+    pick(null);
+    $('lights').setAttribute('aria-pressed', next === 'lights');
+    stage.classList.toggle('is-lights', next === 'lights');
+    if (next !== 'find') { if ($('q').value) $('q').value = ''; hits = []; }
+    $('clear').hidden = !$('q').value;
+    let list = [];
+    if (next === 'lights') list = sents.filter((s) => s.hl).flatMap((s) => s.rows);
+    if (next === 'find') {
+      const q = $('q').value.trim().toLowerCase();
+      hits = [];
+      rows.forEach((row) => { const t = row.parts.map((p) => p.t).join('').toLowerCase(); for (let i = t.indexOf(q); i >= 0; i = t.indexOf(q, i + q.length)) hits.push({ row }); });
+      hits.forEach((h) => { list.push(...[rows[h.row.i - 1], h.row, rows[h.row.i + 1]].filter((r) => r && r.sec === h.row.sec)); });
+    }
+    $('count').textContent = next === 'find' ? `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}` : '';
+    dressAll();
+    const none = next !== 'read' && !list.length;
+    $('empty').hidden = !none;
+    if (none) {
+      $('empty').children[0].textContent = next === 'lights' ? 'Nothing highlighted yet' : `No \u201c${$('q').value.trim()}\u201d in this report`;
+      $('empty').children[1].textContent = next === 'lights' ? 'Tap a sentence in the report, then Highlight. It will be waiting here.' : 'Try a shorter word, or part of one.';
+    }
+    if (next === 'read' && place.keep == null && before) place = before.at; else if (next === 'read') before = null;
+    morph(next === 'read' ? before?.folds || [] : none ? [] : keepOnly(list), { ms: 340, ...place });
+    if (!hf.preview && was + next !== 'readread') hf.announce(next === 'lights' ? `Only highlights are showing: ${sents.filter((s) => s.hl).length}.` : next === 'find' ? hits.length ? `${$("count").textContent}. The rest is folded.` : "No matches." : 'The full report is showing.');
+  }
+  $('lights').addEventListener('click', () => setMode(mode === 'lights' ? 'read' : 'lights'));
+  $('q').addEventListener('input', () => { const v = $('q').value.trim(); if (v.length > 1) setMode('find'); else if (mode === 'find') { const keep = $('q').value; setMode('read'); $('q').value = keep; $('clear').hidden = !keep; } else $('clear').hidden = !v; });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); $('q').blur(); });
+  $('clear').addEventListener('click', () => { $('q').value = ''; setMode('read'); $('q').focus(); });
+  $('q').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') { $('q').value = ''; setMode('read'); $('q').blur(); } });
+  $('open').addEventListener('click', () => { const f = mainFold(); morph([], { keep: f?.a, s1: f ? Math.min(Y(f.a), VH * .6) : undefined, done: sayFold }); $('b').focus({ preventScroll: true, focusVisible: false }); });
+
+  /* ================= one sentence ================= */
+  let picked = null;
+  function pick(s, say) {
+    if (s === picked) return;
+    const old = picked; picked = s;
+    dressSent(old); dressSent(s);
+    if (s) { $('hl').textContent = s.hl ? 'Remove highlight' : 'Highlight'; if (say) hf.announce(s.text); }
+    draw();
+  }
+  function paintTools() {
+    const el = $('tools');
+    const row = picked?.rows.find((r) => r.el._visibility !== 'hidden');
+    const y = row ? Y(row.top) : -99, y2 = row ? Y(picked.rows[picked.rows.length - 1].top + LINE) : 0;
+    const on = row && y2 > 10 && y < VH - 10 && !(g && g.mode === 'excerpt');
+    el.hidden = !on;
+    if (!on) return;
+    const seg = row.el.querySelector(`[data-s="${picked.i}"]`), left = seg ? seg.offsetLeft + seg.offsetWidth / 2 + 112 : 340;
+    const above = y - 54 > 0;
+    el.style.transform = `translate(${clamp(left - el.offsetWidth / 2, 66, 606 - el.offsetWidth)}px, ${60 + (above ? y - 52 : Math.min(y2 + 8, VH - 50))}px)`;
+  }
+  function mark(s) { s.hl = !s.hl; hf.announce(s.hl ? 'Highlighted.' : 'Highlight removed.'); pick(null); dressAll(); if (mode === 'lights') setMode('lights'); draw(); }
+  $('hl').addEventListener('click', () => picked && mark(picked));
+  $('ex').addEventListener('click', () => { if (picked) { const s = picked; pick(null); addCard(s); } });
+
+  /* ================= workspace ================= */
+  const cards = [];
+  let toastTimer;
+  function cardEl(s) {
+    const el = document.createElement('article');
+    el.className = 'sdc-card'; el.innerHTML = '<p></p><small></small>';
+    el.firstChild.textContent = s.text; el.lastChild.textContent = `Section ${s.sec.i + 1}`;
+    return el;
+  }
+  const place = (c) => { c.el.style.transform = `translate(${c.x}px, ${c.y}px)`; };
+  function fit(c) { c.x = clamp(c.x, 10, Math.max(10, work.clientWidth - 282)); c.y = clamp(c.y, 60, Math.max(60, work.clientHeight - c.el.offsetHeight - 12)); }
+  function addCard(s, x, y, quiet) {
+    const el = cardEl(s), c = { s, el, x: x ?? 92, y: y ?? 64 };
+    el.tabIndex = 0; el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', 'quote');
+    el.setAttribute('aria-label', `Quote from section ${s.sec.i + 1}: ${s.text} Press Enter to go to it.`);
+    const x_ = document.createElement('button');
+    x_.type = 'button'; x_.setAttribute('aria-label', `Remove quote from section ${s.sec.i + 1}`);
+    x_.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m1.5 1.5 9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    el.append(x_); work.append(el);
+    if (x == null) { // first free place from the top
+      const hit = () => cards.find((o) => Math.abs(o.x - c.x) < 278 && c.y < o.y + o.el.offsetHeight + 14 && c.y + el.offsetHeight + 14 > o.y);
+      for (let o, i = 0; (o = hit()) && i < 30; i++) c.y = o.y + o.el.offsetHeight + 16;
+      if (c.y + el.offsetHeight > work.clientHeight - 12) { c.y = 72 + cards.length * 14 % 200; c.x = 20; }
+    }
+    cards.push(c); fit(c); place(c); cardEvents(c, x_);
+    if (!quiet) { hf.announce(`Quote from section ${s.sec.i + 1} added.`); if (!hf.reducedMotion) el.animate([{ scale: 1.06 }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+    draw(); return c;
+  }
+  function removeCard(c) {
+    const i = cards.indexOf(c); if (i < 0) return;
+    const had = c.el.contains(document.activeElement);
+    cards.splice(i, 1); c.el.remove();
+    clearTimeout(toastTimer); work.querySelector('.sdc-toast')?.remove();
+    const t = document.createElement('div'); t.className = 'sdc-toast'; t.innerHTML = '<span>Quote removed</span><button type="button">Undo</button>';
+    t.lastChild.addEventListener('click', () => { clearTimeout(toastTimer); t.remove(); cards.push(c); work.append(c.el); c.el.focus({ preventScroll: true }); draw(); hf.announce('Quote is back.'); });
+    work.append(t); if (had) t.lastChild.focus();
+    const wait = () => { toastTimer = setTimeout(() => (t.contains(document.activeElement) ? wait() : t.remove()), 8000); }; wait();
+    hf.announce('Quote removed.'); draw();
+  }
+  function cardEvents(c, x_) {
+    let d = null;
+    x_.addEventListener('pointerdown', (e) => e.stopPropagation());
+    x_.addEventListener('click', () => removeCard(c));
+    c.el.addEventListener('pointerdown', (e) => { if (e.button || d) return; grab(c.el, e.pointerId); d = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: c.x, y0: c.y, moved: false }; });
+    c.el.addEventListener('pointermove', (e) => {
+      if (d?.id !== e.pointerId) return;
+      if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+      d.moved = true; c.el.classList.add('is-held'); c.x = d.x0 + e.clientX - d.x; c.y = d.y0 + e.clientY - d.y; fit(c); place(c); draw();
+    });
+    const end = (e) => { if (d?.id !== e.pointerId) return; const m = d.moved; d = null; c.el.classList.remove('is-held'); if (!m && e.type === 'pointerup') source(c.s); };
+    c.el.addEventListener('pointerup', end); c.el.addEventListener('pointercancel', end);
+    c.el.addEventListener('keydown', (e) => {
+      if (e.target !== c.el) return;
+      const m = { ArrowUp: [0, -24], ArrowDown: [0, 24], ArrowLeft: [-24, 0], ArrowRight: [24, 0] }[e.key];
+      if (m) { c.x += m[0]; c.y += m[1]; fit(c); place(c); draw(); }
+      else if (e.key === 'Enter') source(c.s);
+      else if (e.key === 'Delete' || e.key === 'Backspace') removeCard(c);
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+  }
+  /* Go to where a quote came from. A fold gives up only as much as it takes to show it. */
+  function source(s) {
+    const a = s.rows[0].top - 6, b = s.rows[s.rows.length - 1].top + LINE + 6;
+    const show = () => { s.flash = true; dressSent(s); setTimeout(() => { s.flash = false; dressSent(s); }, 900); hf.announce(`Section ${s.sec.i + 1}: ${s.text}`); };
+    if (mode !== 'read') { if (!hidden((a + b) / 2, folds)) { const y = Y(a); if (y < 0 || y > VH - 90) morph(folds, { keep: a, s1: VH * .35, done: show }); else show(); return; } return setMode('read', { keep: a, s1: VH * .35, done: show }); }
+    const f = folds.find((x) => x.a < b && x.b > a);
+    if (!f) {
+      const y = Y(a), y2 = Y(b);
+      if (y >= 0 && y2 <= VH) return show();
+      const part = passageAt((y + y2) / 2);
+      if (!folds.length) return morph([], { keep: a, s1: VH * .35, done: show });
+      // Only its own passage moves.
+      const up = folds[part - 1], dn = folds[part], lo = up ? Y(up.b) : 0, hi = dn ? Y(dn.a) : VH;
+      const d = clamp(y < lo ? y - lo - 10 : y2 - hi + 10, -4000, 4000);
+      let left = d;
+      if (hf.reducedMotion) { scroll(d, part); draw(); return show(); }
+      return run((dt) => { const st = Math.abs(left) < 1 ? left : left * Math.min(1, dt / 70); left -= st; const ok = scroll(st, part); if (ok && Math.abs(left) > .5) return true; show(); return false; });
+    }
+    // Hidden: open from whichever side is nearer.
+    const goal = folds.map((x) => ({ ...x })), t = goal[folds.indexOf(f)], up = b - f.a <= f.b - a;
+    if (up) t.a = s.sec.end - b < 90 ? s.sec.end : b; else t.b = a - s.sec.top < 90 ? s.sec.top : a;
+    t.a = Math.min(t.a, f.b); t.b = Math.max(t.b, t.a);
+    if (up) morph(goal, { keep: f.b, s1: clamp(Y(f.b), VH * .45, VH * .7), done: show });
+    else morph(goal, { keep: f.a, s1: clamp(Y(f.a), VH * .3, VH * .55), done: show });
+  }
+
+  let ghost = null;
+  function liftQuote(s, e) {
+    pick(null);
+    ghost = cardEl(s); ghost.classList.add('is-ghost'); ghost.s = s; root.append(ghost);
+    s.flash = true; dressSent(s); carryQuote(e);
+  }
+  const overWork = (e) => e.clientX > work.getBoundingClientRect().left - 30;
+  function carryQuote(e) {
+    const r = root.getBoundingClientRect(), k = clamp((e.clientX - r.left - 300) / 300, 0, 1);
+    ghost.style.transform = `translate(${e.clientX - r.left - 60}px, ${e.clientY - r.top - 34}px) rotate(${(1 - k) * -2}deg)`;
+    work.classList.toggle('is-over', overWork(e)); draw();
+  }
+  function dropQuote(e, cancelled) {
+    const s = ghost.s, w = work.getBoundingClientRect(), el = ghost; ghost = null;
+    work.classList.remove('is-over'); s.flash = false; dressSent(s);
+    if (!cancelled && overWork(e)) { el.remove(); addCard(s, e.clientX - 60 - w.left, e.clientY - 34 - w.top); return; }
+    // Let go too early: the quote slides back into its line.
+    if (hf.reducedMotion) el.remove();
+    else el.animate([{}, { transform: `translate(110px, ${60 + Y(s.rows[0].top)}px) scale(.9)`, opacity: 0 }], { duration: 200, easing: 'ease-in' }).finished.then(() => el.remove());
+    draw();
+  }
+  function paintLinks() {
+    const left = work.offsetLeft;
+    let out = '';
+    cards.forEach((c) => {
+      const n = c.s.rows[0].top + LINE / 2, f = folds.find((x) => n > x.a && n < x.b);
+      const y = f ? (Y(f.a) + Y(f.b)) / 2 : Y(n);
+      if (y < 4 || y > VH - 4) return;
+      const x1 = left - 14, y1 = 60 + y, x2 = left + c.x, y2 = c.y + 24, m = Math.max(24, (x2 - x1) / 2);
+      out += `<path class="${f ? 'is-in' : ''}" d="M${x1} ${y1.toFixed(1)}C${x1 + m} ${y1.toFixed(1)} ${x2 - m} ${y2} ${x2} ${y2}"/><circle cx="${x1}" cy="${y1.toFixed(1)}" r="${f ? 3 : 4}"/>`;
+    });
+    if (links._h !== out) { links._h = out; links.innerHTML = out; }
+  }
+
+  /* ================= keyboard ================= */
+  let pinned = null;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const sec = secs.find((s) => s.el === document.activeElement), key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const move = { ArrowDown: 60, ArrowUp: -60, PageDown: VH * .7, PageUp: -VH * .7, Home: -1e5, End: 1e5 }[key];
+    if (key === ' ' && !e.target.closest('button')) { e.preventDefault(); scroll(VH * .7, 'all'); return draw(); }
+    if (move) { e.preventDefault(); stopMotion(); scroll(move, folds.length && sec ? passageAt((sec.y0 + sec.y1) / 2) : 'all'); return draw(); }
+    if (key === 'Escape') { if (picked) return pick(null); if (mode !== 'read') return setMode('read'); if (folds.length) return $('open').click(); return; }
+    if (key === '+' || key === '=') { const f = folds.find((x) => sec && Math.abs(x.a - sec.end) < 60) || folds.find((x) => sec && Math.abs(x.b - sec.top) < 60) || mainFold(); if (f && mode === 'read') openFold(f); return; }
+    if (!sec) return;
+    if (key === 'ArrowRight' || key === 'ArrowLeft') {
+      const i = picked?.sec === sec ? sec.sents.indexOf(picked) : key === 'ArrowRight' ? -1 : sec.sents.length;
+      e.preventDefault(); return pick(sec.sents[clamp(i + (key === 'ArrowRight' ? 1 : -1), 0, sec.sents.length - 1)], true);
+    }
+    if (key === 'h' && picked) return mark(picked);
+    if (key === 'e' && picked) { const s = picked; pick(null); return addCard(s); }
+    if (mode !== 'read') return;
+    if (key === 'p') {
+      if (!pinned || pinned === sec) { pinned = pinned === sec ? null : sec; return hf.announce(pinned ? `Section ${sec.i + 1} pinned. Press P on another section to bring them together.` : 'Pin removed.'); }
+      const [u, l] = pinned.i < sec.i ? [pinned, sec] : [sec, pinned]; pinned = null;
+      if (l.i - u.i < 2) return hf.announce('These sections are already next to each other.');
+      return morph([{ a: u.end, b: l.top }], { keep: u.end, s1: VH * .46, done: sayFold });
+    }
+    if (key === '-') {
+      if (secs.filter((s) => s.shown).length < 3) return;
+      let nf = { a: sec.i ? sec.top : 60, b: sec.end };
+      const rest = folds.filter((f) => { if (f.a <= nf.b + 1 && f.b >= nf.a - 1) { nf = { a: Math.min(f.a, nf.a), b: Math.max(f.b, nf.b) }; return false; } return true; });
+      const next = secs.find((s) => s.i > sec.i && s.shown) || secs.slice(0, sec.i).reverse().find((s) => s.shown);
+      next?.el.focus({ preventScroll: true });
+      return morph([...rest, nf].sort((a, b) => a.a - b.a), { keep: nf.a, done: sayFold });
+    }
+  });
+  // Tabbing through sections keeps the focused one on screen.
+  secs.forEach((s) => s.el.addEventListener('focus', () => {
+    if (!s.el.matches(':focus-visible') || pts.size) return;
+    if (s.y0 < 0 || s.y0 > VH - 140) { const p = folds.length && mode === 'read' ? passageAt((s.y0 + s.y1) / 2) : 'all'; stopMotion(); scroll(s.y0 - (typeof p === 'number' && folds[p - 1] ? Y(folds[p - 1].b) : 16), p); draw(); }
+  }));
+  stage.addEventListener('scroll', () => { stage.scrollTop = stage.scrollLeft = 0; }); // the browser must not scroll the frame to a focused line
+
+  /* ================= start ================= */
+  const size = () => { VH = stage.clientHeight; cards.forEach((c) => { fit(c); place(c); }); paint(); };
+  size(); dressAll();
+  addCard(sents.find((s) => s.text.startsWith('The heater was approved')), 104, 84, true);
+  size();
+  new ResizeObserver(size).observe(stage);
+
+  if (hf.preview) {
+    /* Gallery card: sections 2 and 9 come together and part again. */
+    const home = { a: secs[1].end, b: secs[8].top };
+    addCard(secs[8].sents.find((s) => s.text.startsWith('The public opening')), 60, 380, true);
+    ref = { n: secs[1].top, s: 24 }; folds = [{ ...home }]; paint();
+    if (!hf.reducedMotion) {
+      let timer, shut = true;
+      const beat = () => { timer = setTimeout(() => { shut = !shut; morph(shut ? [home] : [{ a: secs[1].end, b: secs[2].top + 1 }], { keep: secs[1].end, s1: Y(secs[1].end), ms: 2200, done: beat }); }, shut ? 2600 : 700); };
+      hf.on('pause', () => { clearTimeout(timer); stopMotion(); });
+      hf.on('resume', () => { clearTimeout(timer); beat(); });
+      if (!hf.paused) beat();
+    }
+  } else if (!hf.reducedMotion) {
+    /* One breath as the page opens: the paper gives a little at the seam, so it is clear that it folds. */
+    let t = 0;
+    const c = secs[0].end, f = { a: c, b: c };
+    const wake = setTimeout(() => { folds = [f]; const s = Y(c); run((dt) => { t += dt; const k = Math.min(1, t / 1000); f.b = c + 120 * Math.sin(Math.PI * k) ** 2; ref = { n: c, s }; if (k < 1) return true; folds = []; return false; }); const old = stopMotion; stopMotion = () => { folds = folds.filter((x) => x !== f); ref = { n: Math.min(ref.n, c), s: ref.s }; old(); }; }, 450);
+    for (const t of ['pointerdown', 'wheel', 'keydown', 'focusin']) addEventListener(t, () => clearTimeout(wake), { once: true, capture: true });
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

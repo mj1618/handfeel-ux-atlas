@@ -1,0 +1,58 @@
+{
+  "id": "two-finger-range-compare",
+  "name": "Two-Finger Range Compare",
+  "origin": "sourced",
+  "summary": "Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates.",
+  "description": "A line chart that answers two questions with one gesture family. One finger held on the chart shows the price at that moment and dims the future. A second finger turns the pair into the ends of a range: only the stretch between them stays lit, and the header switches from a price to the gain or loss. The ends are ordered by time, so crossing fingers never flips the sign. The rows below follow the lit stretch too: its high, its low, the deepest dip on the way and what it meant for the shares held.",
+  "formFactors": ["phone", "tablet"],
+  "category": "data-viz",
+  "domains": ["finance"],
+  "styles": ["native-ios", "minimal"],
+  "interactions": ["long-press", "drag", "keyboard", "tap"],
+  "aka": ["chart scrubbing", "dual-touch chart", "range delta", "two-finger scrub", "stock chart inspector", "crosshair compare"],
+  "tags": ["multi-touch", "scrubbing", "line-chart", "comparison", "gesture"],
+  "sources": [
+    {
+      "title": "Check stocks on iPhone",
+      "url": "https://support.apple.com/guide/iphone/check-stocks-iph1ac0b1bc/ios",
+      "product": "Stocks for iPhone",
+      "publisher": "Apple",
+      "howUsed": "Apple's iPhone User Guide says to touch and hold the chart with one finger to see the value for a specific date or time, and with two fingers to see the difference in value over time. Time range options sit above the chart.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Adds a visible Compare mode with two handles and one-point steppers, a mouse equivalent, keyboard control, and rows that recalculate for the chosen stretch. None of these are described in the source. The dimming, the dotted level with its rise or drop bar, and markers that cling to the highest and lowest point are our design. Company and prices are fictional.",
+  "whenToUse": [
+    "People ask 'how much did it change between then and then' on a small screen",
+    "A dense time series where a permanent range control would crowd the chart"
+  ],
+  "whenNotToUse": [
+    "The comparison is the main task: use visible range handles, since a two-finger hold is hard to discover",
+    "One-handed use on the move",
+    "The chart sits in a horizontally swiping pager that would steal the drag"
+  ],
+  "a11y": "Each marker is a focusable slider whose value text gives the date and price, and in a range also the change in words (up, down, percent, from and to). Space drops or lifts the second marker, Escape clears, H and L jump to the highest and lowest point. Compare, the steppers and the span buttons are ordinary buttons of 44px, so no step needs two fingers or a drag. Pointer readings are announced after half a second of rest. Direction is shown by arrow, sign and colour. With reduced motion the line, the lit stretch and the dot change at once. Known gaps: when both markers sit on the same day their grips overlap; the comparison made with two fingers fades half a second after both lift (Compare brings it back); a drag cannot stop within about three days of the year's high or low because the marker clings to it, so use the steppers there.",
+  "controls": [
+    { "input": "Hold, or drag sideways, on the chart", "does": "Read the price at one moment. Lifting returns to the live price" },
+    { "input": "Second finger", "does": "Read the change between the two fingers. Lift one to go back to a single moment" },
+    { "input": "Tap the chart", "does": "Show that moment for a second and a half" },
+    { "input": "Shift + drag (mouse)", "does": "The press is one end, the drag is the other. The handles stay" },
+    { "input": "Compare / Done", "does": "Put two draggable handles on the chart, starting from the last range held, or take them away" },
+    { "input": "Step buttons", "does": "Move the selected handle one point. Hold to repeat" },
+    { "input": "Left / Right on a marker", "does": "Move it one point; with Shift, ten. Home and End go to the edges, H and L to the highest and lowest" },
+    { "input": "Space", "does": "Drop a second marker, or lift the other one" },
+    { "input": "Escape", "does": "Clear the markers" },
+    { "input": "1D to 5Y", "does": "Change the time span and clear the markers" }
+  ],
+  "simulates": "Two-finger touch works directly on touch screens. With a mouse, Shift + drag stands in for the second finger. The haptic tick at each data point is a ring on the dot, plus a real vibration on phones that allow it.",
+  "portingNotes": "SwiftUI Charts: chartOverlay with a UIKit gesture recogniser that tracks two touches, plus UISelectionFeedbackGenerator on each new data point. Compose: pointerInput with awaitPointerEventScope reading all pressed pointers. Lock the parent scroll view once the hold is recognised, and wait about 90 ms after one finger lifts before going back to a single marker, because two fingers never leave together.",
+  "tasks": [
+    "Find the price on a specific past date in the 1Y view",
+    "Measure the rise from the lowest point of the year to today",
+    "Measure a range that lost value and check that the colour and sign agree",
+    "Do the same comparison using only the keyboard"
+  ],
+  "related": ["risk-reward-position-box", "draw-your-guess-chart", "ache-flag-arc"],
+  "created": "2026-12-28"
+}

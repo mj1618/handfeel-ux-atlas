@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakpoint Widget Resizer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .bwr {
+    --tone: color-mix(in oklab, var(--accent) 9%, var(--surface));
+    --soft: color-mix(in oklab, var(--text) 84%, var(--tone));
+    position: relative; width: 100%; height: 100%; min-height: 700px; overflow: hidden; background: var(--bg); color: var(--text);
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .bwr-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bwr-status { position: absolute; inset: 0 0 auto; height: 48px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; transition: opacity var(--dur-2); }
+  .is-editing .bwr-status { opacity: 0; }
+
+  .bwr-grid { position: absolute; left: 14px; right: 14px; top: 60px; bottom: 164px; margin: 0; padding: 0; list-style: none; }
+  .bwr-icon { position: absolute; left: 0; top: 0; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; transition: transform 380ms var(--ease-spring); }
+  .bwr-tile { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--k) 24%, var(--surface)); color: color-mix(in oklab, var(--k) 70%, var(--text)); }
+  .bwr-tile svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Where the widget will land while it is carried */
+  .bwr-slot { position: absolute; left: 0; top: 0; border-radius: 26px; background: color-mix(in oklab, var(--accent) 20%, transparent); opacity: 0; transition: opacity var(--dur-1), transform 260ms var(--ease-out); }
+  .is-moving .bwr-slot { opacity: 1; }
+
+  .bwr-w { position: absolute; left: 0; top: 0; cursor: grab; touch-action: none; border-radius: 26px; }
+  .bwr-w:focus-visible { outline-offset: 5px; }
+  .is-editing .bwr-w:focus-visible { outline: 0; }
+  .is-moving .bwr-w { cursor: grabbing; }
+  .bwr-face { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; background: var(--tone); box-shadow: 0 1px 2px rgb(0 0 0 / .14); transition: box-shadow var(--dur-2); }
+  .is-lifted .bwr-face { box-shadow: 0 14px 34px rgb(0 0 0 / .3); }
+  .is-editing .bwr-face * { pointer-events: none; }
+
+  .bwr-p { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; line-height: 1; }
+  .bwr-num { font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .bwr-unit { font-weight: 600; }
+  .bwr-say { font-weight: 650; color: color-mix(in oklab, var(--good) 88%, var(--text)); }
+  .bwr-tip, .bwr-pct { color: var(--soft); font-weight: 500; }
+  .bwr-pct { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .bwr-sun svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bwr-bat { border-radius: 9px; background: color-mix(in oklab, var(--text) 15%, var(--tone)); overflow: hidden; }
+  .bwr-bat i { position: absolute; left: 0; bottom: 0; background: var(--good); border-radius: 5px; }
+  .bwr-strip { overflow: hidden; }
+  .bwr-strip div { position: absolute; bottom: 0; text-align: center; font-size: 12px; font-weight: 500; color: var(--soft); }
+  .bwr-strip span { position: absolute; left: 0; right: 0; bottom: 1px; }
+  .bwr-strip b { position: absolute; left: 0; right: 0; bottom: 19px; font-weight: 650; color: var(--text); line-height: 14px; }
+  .bwr-strip i { position: absolute; left: 50%; bottom: 18px; width: 22px; margin-left: -11px; border-radius: 6px; background: color-mix(in oklab, var(--text) 26%, var(--tone)); }
+  .bwr-strip .is-good i { background: var(--accent); }
+  .bwr-curve { touch-action: none; border-radius: 14px; }
+  .bwr-curve.can-scrub { cursor: ew-resize; }
+  .bwr-curve:focus-visible { outline-offset: -3px; }
+  .bwr-curve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .bwr-curve text { font-size: 12px; font-weight: 500; fill: var(--soft); text-anchor: middle; }
+  .bwr-read { position: absolute; top: 0; left: 0; padding: 5px 9px; border-radius: 9px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bwr-wash { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 0 14px; border: 0; border-radius: 16px; background: color-mix(in oklab, var(--text) 8%, var(--tone)); color: var(--text); font-size: 14.5px; font-weight: 600; cursor: pointer; }
+  .bwr-wash span { flex: none; width: 48px; height: 28px; border-radius: 14px; border: 2px solid var(--soft); position: relative; transition: background var(--dur-2), border-color var(--dur-2); }
+  .bwr-wash span::after { content: ""; position: absolute; left: 5px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--soft); transition: transform 300ms var(--ease-spring), background var(--dur-2); }
+  .bwr-wash[aria-checked=true] span { background: var(--accent); border-color: var(--accent); }
+  .bwr-wash[aria-checked=true] span::after { background: var(--on-accent); transform: translateX(20px) scale(1.35); }
+
+  .bwr-edit { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--dur-1), visibility 0s var(--dur-1); }
+  .is-editing .bwr-edit, .is-hinting .bwr-edit { opacity: 1; visibility: visible; transition: opacity var(--dur-1); }
+  .is-moving .bwr-edit { opacity: 0; }
+  .bwr-line { position: absolute; inset: 0; border: 2.5px solid var(--e, var(--accent)); border-radius: 31px; }
+  .is-limit { --e: var(--warn); }
+  .bwr-dot { position: absolute; width: 44px; height: 44px; margin: -22px; border: 0; padding: 0; background: none; border-radius: 50%; pointer-events: auto; touch-action: none; }
+  .is-hinting:not(.is-editing) .bwr-dot { pointer-events: none; }
+  .bwr-dot::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--e, var(--accent)); border: 2px solid var(--surface); transition: transform 260ms var(--ease-spring); box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+  .bwr-dot:hover::before { transform: scale(1.25); }
+  .bwr-dot.is-held::before { transform: scale(1.7); }
+  .bwr-dot:focus-visible { outline: 0; }
+  .bwr-dot:focus-visible::before { outline: 3px solid var(--text); outline-offset: 2px; }
+  .bwr-dot[data-e=l] { left: 1px; top: 50%; cursor: ew-resize; } .bwr-dot[data-e=r] { left: calc(100% - 1px); top: 50%; cursor: ew-resize; }
+  .bwr-dot[data-e=t] { left: 50%; top: 1px; cursor: ns-resize; } .bwr-dot[data-e=b] { left: 50%; top: calc(100% - 1px); cursor: ns-resize; }
+
+  .bwr-pill { position: absolute; left: 0; top: 0; height: 30px; padding: 0 13px; border-radius: 15px; display: flex; align-items: center; gap: 7px; background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-1); }
+  .bwr-pill b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .is-editing .bwr-pill { opacity: 1; }
+  .is-moving .bwr-pill { opacity: 0; }
+
+  .bwr-chip { position: absolute; left: 50%; bottom: 114px; z-index: 5; display: flex; align-items: center; height: 48px; padding: 0 4px 0 18px; border-radius: 24px; background: var(--text); color: var(--bg); font-size: 14.5px; white-space: nowrap; transform: translate(-50%, 0); transition: transform 320ms var(--ease-spring), opacity var(--dur-1), visibility 0s; }
+  .bwr-chip[data-off] { opacity: 0; visibility: hidden; transform: translate(-50%, 24px) scale(.92); transition: transform var(--dur-1), opacity var(--dur-1), visibility 0s var(--dur-1); }
+  .bwr-chip button { height: 44px; padding: 0 16px; margin-left: 4px; border: 0; border-radius: 22px; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .bwr-chip button:hover { background: color-mix(in oklab, var(--bg) 16%, transparent); }
+  .bwr-chip button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  .bwr-pages { position: absolute; left: 0; right: 0; bottom: 136px; display: flex; justify-content: center; gap: 8px; }
+  .bwr-pages i { width: 7px; height: 7px; border-radius: 50%; background: var(--text); opacity: .35; }
+  .bwr-pages i:first-child { width: 18px; border-radius: 4px; opacity: .85; }
+  .bwr-dock { position: absolute; left: 14px; right: 14px; bottom: 34px; height: 84px; display: flex; align-items: center; justify-content: space-around; border-radius: 30px; background: color-mix(in oklab, var(--surface) 72%, transparent); }
+  .bwr-home { position: absolute; left: 50%; bottom: 10px; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--text); opacity: .7; }
+  .bwr-finger { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in oklab, var(--text) 26%, transparent); border: 2px solid color-mix(in oklab, var(--bg) 70%, transparent); pointer-events: none; transition: opacity var(--dur-2); }
+
+  @media (prefers-reduced-motion: reduce) { .bwr *, .bwr *::before, .bwr *::after { transition-duration: 1ms !important; } }
+</style>
+
+<main class="bwr" id="bwr">
+  <svg class="bwr-wall" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="bwr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in oklab, var(--accent) 16%, var(--bg))"/><stop offset=".62" stop-color="color-mix(in oklab, var(--accent-2) 12%, var(--bg))"/></linearGradient></defs>
+    <rect width="390" height="844" fill="url(#bwr-sky)"/>
+    <circle cx="292" cy="418" r="46" fill="color-mix(in oklab, var(--accent-2) 30%, var(--bg))"/>
+    <path d="M0 470C60 440 96 428 148 448s92 6 132-14 78-10 110 4v60H0z" fill="color-mix(in oklab, var(--accent) 24%, var(--bg))"/>
+    <path d="M0 486h390v358H0z" fill="color-mix(in oklab, var(--accent) 13%, var(--bg))"/>
+    <path d="M250 500h84M262 514h60M274 528h36M286 542h14" stroke="color-mix(in oklab, var(--accent-2) 34%, var(--bg))" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 560c70-36 128-18 158 14s20 70 74 96 108 26 158 20v154H0z" fill="color-mix(in oklab, var(--accent) 21%, var(--bg))"/>
+    <path d="M0 660c80-14 126 18 176 62s132 40 214 34v88H0z" fill="color-mix(in oklab, var(--accent) 15%, var(--bg))"/>
+  </svg>
+  <div class="bwr-status" aria-hidden="true"><span>11:10</span><svg width="44" height="14" viewBox="0 0 44 14" fill="currentColor"><path d="M0 12 14 0v12z"/><rect x="21" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="23.5" y="4.5" width="11" height="5" rx="1"/></svg></div>
+
+  <div class="bwr-grid" id="bwr-grid">
+    <div class="bwr-slot" id="bwr-slot"></div>
+    <div class="bwr-w" id="bwr-w" role="group" tabindex="0" aria-roledescription="widget" aria-describedby="bwr-help">
+      <div class="bwr-face" id="bwr-face">
+        <div class="bwr-p bwr-sun" data-p="sun" aria-hidden="true"><svg viewBox="-50 -50 100 100"></svg></div>
+        <div class="bwr-p bwr-num" data-p="num">3.4</div>
+        <div class="bwr-p bwr-unit" data-p="unit">kW</div>
+        <div class="bwr-p bwr-say" data-p="say"></div>
+        <div class="bwr-p bwr-tip" data-p="tip"></div>
+        <div class="bwr-p bwr-strip" data-p="strip"></div>
+        <div class="bwr-p bwr-curve" data-p="curve" aria-label="Solar output today"><svg aria-hidden="true"></svg><div class="bwr-read" aria-hidden="true"></div></div>
+        <div class="bwr-p bwr-bat" data-p="bat" role="img" aria-label="Battery 72 percent"><i></i></div>
+        <div class="bwr-p bwr-pct" data-p="pct" aria-hidden="true">72%</div>
+        <button class="bwr-p bwr-wash" data-p="wash" type="button" role="switch" aria-checked="false">Run washing at 12:30<span></span></button>
+      </div>
+    </div>
+    <div class="bwr-edit" id="bwr-edit">
+      <div class="bwr-line" id="bwr-line"></div>
+      <button class="bwr-dot" type="button" role="slider" data-e="l" aria-orientation="horizontal"></button>
+      <button class="bwr-dot" type="button" role="slider" data-e="t" aria-orientation="vertical"></button>
+      <button class="bwr-dot" type="button" role="slider" data-e="r" aria-orientation="horizontal"></button>
+      <button class="bwr-dot" type="button" role="slider" data-e="b" aria-orientation="vertical"></button>
+    </div>
+    <div class="bwr-pill" id="bwr-pill" aria-hidden="true"></div>
+  </div>
+  <div class="bwr-pages" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bwr-dock" id="bwr-dock" aria-hidden="true"></div>
+  <div class="bwr-home" aria-hidden="true"></div>
+  <div class="bwr-chip" id="bwr-chip" data-off><span id="bwr-chip-text"></span><button type="button" id="bwr-undo">Undo</button></div>
+  <span id="bwr-help" hidden>Press E to edit. Then arrow keys move it, Shift and arrow keys resize it, and Escape finishes.</span>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('bwr-' + id);
+  const root = document.getElementById('bwr'), grid = $('grid'), wEl = $('w'), editEl = $('edit'), pill = $('pill'), chip = $('chip');
+  const COLS = 4, ROWS = 6, MAX = 4, INSET = 5, OUT = 6;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- today, in kilowatts from 06:00 to 20:00 ---- */
+  const DAY = [.1, .5, 1.3, 2.2, 3, 3.4, 3.9, 4.1, 3.8, 2.6, 1.4, 1, .6, .2, 0], FIRST = 6, NOW = 11 + 1 / 6, GOOD = 2.5, TOP = 4.4;
+  const at = (h) => { const i = clamp(h - FIRST, 0, DAY.length - 1), a = Math.floor(i), f = i - a, d = (k) => DAY[clamp(a + k, 0, DAY.length - 1)], p = d(0), q = d(1), m = (q - d(-1)) / 2, n = (d(2) - p) / 2; return Math.max(0, p + f * (m + f * (3 * (q - p) - 2 * m - n + f * (2 * (p - q) + m + n)))); };
+  const clock = (h) => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+  let washing = false, picked = 13;
+
+  /* ---- icons ---- */
+  const GLYPH = {
+    Tides: 'M3 9c3-3 5-3 7 0s5 3 7 0 5-3 8 0M3 15c3-3 5-3 7 0s5 3 7 0 5-3 8 0M3 21c3-3 5-3 7 0s5 3 7 0 5-3 8 0',
+    Ferry: 'M4 17h20l-3 6H7zM8 17v-6h12v6M14 11V5l5 3',
+    Notes: 'M7 4h10l5 5v15H7zM11 13h7M11 18h5',
+    Garden: 'M14 25V13M14 15C6 15 5 9 5 6c6 0 9 3 9 9zM14 19c0-6 4-8 9-8 0 5-3 8-9 8z',
+    Radio: 'M4 11h20v13H4zM9 11 20 4M17 17.500h.1M8 16h4M8 20h4',
+    Ledger: 'M6 4h16v20H6zM10 9h8M10 14h3M16 14h2M10 19h3M16 19h2',
+    Photos: 'M4 6h20v17H4zM4 19l6-6 5 5 3-3 6 5M18 11h.1',
+    Recipes: 'M5 13h18c0 6-3 10-9 10S5 19 5 13zM10 9c-2-2 1-3 0-5M15 9c-2-2 1-3 0-5',
+    a: 'M9 4 5 7c0 9 7 16 16 16l3-4-6-4-3 3c-3-1-5-3-6-6l3-3z', b: 'M4 5h20v14H13l-6 5v-5H4z', c: 'M14 4a10 10 0 1 0 .1 0M4 14h20M14 4c-6 6-6 14 0 20M14 4c6 6 6 14 0 20', d: 'M4 9h5l2-3h6l2 3h5v14H4zM14 12a4 4 0 1 0 .1 0'
+  };
+  const tile = (name, k) => `<div class="bwr-tile" style="--k:var(--c${k})"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="${GLYPH[name]}"/></svg></div>`;
+  // An icon never forgets its own cell, so the page is always a pure function of where the widget is.
+  const icons = [['Tides', 2, 0, 1], ['Ferry', 3, 0, 2], ['Notes', 2, 1, 4], ['Garden', 3, 1, 3], ['Radio', 0, 5, 5], ['Ledger', 1, 5, 6], ['Photos', 2, 5, 2], ['Recipes', 3, 5, 3]].map(([name, c, r, k]) => {
+    const el = document.createElement('div');
+    el.className = 'bwr-icon'; el.innerHTML = tile(name, k) + `<span>${name}</span>`;
+    grid.insertBefore(el, $('slot'));
+    return { el, name, c, r };
+  });
+  $('dock').innerHTML = tile('a', 3) + tile('b', 1) + tile('c', 6) + tile('d', 5);
+
+  function placeIcons(R) {
+    const taken = new Set(), key = (c, r) => c + ',' + r, away = [];
+    for (let c = R.c; c < R.c + R.w; c++) for (let r = R.r; r < R.r + R.h; r++) taken.add(key(c, r));
+    for (const i of icons) { if (taken.has(key(i.c, i.r))) away.push(i); else { taken.add(key(i.c, i.r)); i.at = [i.c, i.r]; } }
+    for (const i of away) {
+      let best = null, cost = 1e9;
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const d = Math.hypot(c - i.c, (r - i.r) * 1.05) - (r > i.r ? .02 : 0);
+        if (!taken.has(key(c, r)) && d < cost) { cost = d; best = [c, r]; }
+      }
+      taken.add(key(...best)); i.at = best; // 24 cells hold the largest widget and all eight icons, so there is always a cell
+    }
+    for (const i of icons) i.el.style.transform = `translate(${i.at[0] * cw}px, ${i.at[1] * ch}px)`;
+  }
+
+  /* ---- parts of the widget ---- */
+  const part = {};
+  root.querySelectorAll('[data-p]').forEach((el) => { part[el.dataset.p] = { el, on: false, o: 0, delay: 0, v: {}, t: {} }; });
+  const probe = document.createElement('span');
+  probe.className = 'bwr-num'; probe.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;transition:none 0s !important'; probe.textContent = '3.4';
+  root.append(probe); const NUMW = probe.offsetWidth / 100;
+  const textW = (cls, text, size) => { probe.className = cls; probe.style.fontSize = size + 'px'; probe.textContent = text; return probe.offsetWidth; };
+
+  const RAYS = 20, lit = Math.round(3.4 / 4.1 * RAYS);
+  part.sun.el.firstChild.innerHTML = '<circle r="34" fill="color-mix(in oklab, var(--accent) 19%, var(--tone))"/>' + Array.from({ length: RAYS }, (_, i) =>
+    `<path d="M0-40V-48" transform="rotate(${i * 360 / RAYS})" stroke="${i < lit ? 'var(--accent)' : 'color-mix(in oklab, var(--text) 22%, var(--tone))'}" stroke-width="4.500" stroke-linecap="round"/>`).join('');
+
+  const hours = [12, 13, 14, 15, 16].map((h) => {
+    const el = document.createElement('div');
+    el.innerHTML = `<b>${at(h).toFixed(1)}</b><i></i><span>${h}:00</span>`;
+    el.classList.toggle('is-good', at(h) >= GOOD);
+    part.strip.el.append(el);
+    return { h, el, bar: el.children[1], num: el.children[0] };
+  });
+
+  const NS = 'http://www.w3.org/2000/svg', svg = part.curve.el.firstChild, read = part.curve.el.lastChild;
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
+  const g = {
+    area: mk('path', { fill: 'color-mix(in oklab, var(--accent) 26%, var(--tone))' }), line: mk('path', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+    band: mk('path', { stroke: 'var(--good)', 'stroke-width': 5, 'stroke-linecap': 'round' }),
+    wash: mk('path', { stroke: 'var(--accent-2)', 'stroke-width': 3, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' }),
+    pick: mk('path', { stroke: 'var(--text)', 'stroke-width': 2 }), pickDot: mk('circle', { r: 7, fill: 'var(--text)', stroke: 'var(--tone)', 'stroke-width': 3 }),
+    now: mk('circle', { r: 7, fill: 'var(--accent)', stroke: 'var(--tone)', 'stroke-width': 3 }), ticks: [8, 11 + 1 / 6, 14, 17].map((h) => { const t = mk('text', {}); t.textContent = h === NOW || h % 1 ? 'Now' : h + ':00'; return [h, t]; })
+  };
+  g.ticks[1][1].style.cssText = 'font-weight:700;fill:var(--text)';
+  const FROM = 7, TO = 19;
+  const goodFrom = 9 + .4, goodTo = 15.05;
+
+  function drawCurve(w, h) {
+    const base = h - 22, top = part.curve.scrub ? 34 : 8, X = (t) => 10 + (t - FROM) / (TO - FROM) * (w - 20), Y = (t) => base - 6 - at(t) / TOP * (base - 6 - top);
+    let d = '';
+    for (let t = FROM; t <= TO + .001; t += .25) d += `${d ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(t).toFixed(1)}`;
+    g.line.setAttribute('d', d); g.area.setAttribute('d', `${d}L${X(TO)} ${base - 5}L${X(FROM)} ${base - 5}z`);
+    g.band.setAttribute('d', `M${X(goodFrom)} ${base}H${X(goodTo)}`);
+    g.now.setAttribute('cx', X(NOW)); g.now.setAttribute('cy', Y(NOW));
+    g.wash.setAttribute('d', `M${X(12.5)} ${Y(12.5) + 6}V${base - 6}`); g.wash.style.opacity = washing ? 1 : 0;
+    for (const [t, el] of g.ticks) { el.setAttribute('x', X(t)); el.setAttribute('y', h - 4); }
+    const s = part.curve.scrub ? 1 : 0;
+    g.pick.style.opacity = g.pickDot.style.opacity = read.style.opacity = s;
+    g.pick.setAttribute('d', `M${X(picked)} 26V${base - 4}`); g.pickDot.setAttribute('cx', X(picked)); g.pickDot.setAttribute('cy', Y(picked));
+    if (s) read.style.transform = `translateX(${clamp(X(picked) - read.offsetWidth / 2, 2, w - read.offsetWidth - 2)}px)`;
+  }
+
+  /* ---- what fits: chosen by the pixels available, never by the name of a size ---- */
+  const isGood = at(NOW) >= GOOD;
+  function compose(W, H) {
+    const L = {}, tip = washing ? 'Washing at 12:30' : 'Clear until 15:00', brief = isGood ? 'Use now' : 'Wait', full = isGood ? 'Good time to use power' : 'Better to wait';
+    const num = (x, y, s) => { L.num = { x, y, s }; };
+    const unit = (s) => { L.unit = { x: L.num.x + NUMW * L.num.s + 4, y: L.num.y + L.num.s * .86 - s * .86, s }; };
+    const inSun = (cx, cy, d, s) => { L.sun = { x: cx - d / 2, y: cy - d / 2, s: d }; num(cx - NUMW * s / 2, cy - s / 2, s); };
+    const say = (text, x, y, s, centre) => { L.say = { x: centre ? x - textW('bwr-say', text, s) / 2 : x, y, s, text }; };
+    if (W < 130) {
+      if (H < 130) { inSun(W / 2, 40, 64, 23); say(brief, W / 2, H - 19, 13, true); return [L, 'just the answer']; }
+      inSun(W / 2, 42, 64, 23); say(brief, W / 2, 81, 13, true);
+      L.bat = { x: W / 2 - 19, y: 106, w: 38, h: H - 106 - 34 }; L.pct = { x: W / 2 - textW('bwr-pct', '72%', 14) / 2, y: H - 25, s: 14 };
+      return [L, 'answer and battery'];
+    }
+    if (W < 230) {
+      if (H < 130) { num(16, 13, 34); unit(15); say(brief, 16, 50, 15); L.tip = { x: 16, y: 71, s: 13, text: tip }; L.sun = { x: W - 52, y: 12, s: 40 }; return [L, 'one line of advice']; }
+      const more = H > 250;
+      inSun(W / 2, 64, 104, 36); L.unit = { x: W / 2 - textW('bwr-unit', 'kW', 12) / 2, y: 83, s: 12 };
+      say(full, W / 2, 126, 13.5, true);
+      if (more) L.strip = { x: 12, y: 150, w: W - 24, h: H - 150 - 52 };
+      L.bat = { x: 16, y: H - 38, w: W - 32 - 42, h: 22 }; L.pct = { x: W - 16 - textW('bwr-pct', '72%', 14), y: H - 34, s: 14 };
+      return [L, more ? 'battery and next hours' : 'dial and battery'];
+    }
+    if (H < 130) { num(16, 18, 34); unit(15); say(brief, 16, 60, 15); L.strip = { x: 108, y: 12, w: W - 108 - 10, h: H - 22 }; return [L, 'the next hours']; }
+    num(16, 16, 38); unit(16);
+    const wide = W > 300;
+    say(wide ? full : brief, 114, 18, 15); L.tip = { x: 114, y: 40, s: 13, text: tip };
+    if (wide) L.sun = { x: W - 54, y: 14, s: 42 };
+    if (H < 250) { L.curve = { x: 6, y: 66, w: W - 12, h: H - 74 }; return [L, 'today\u2019s curve']; }
+    L.curve = { x: 6, y: 66, w: W - 12, h: H - 66 - 104, scrub: true };
+    L.bat = { x: 16, y: H - 94, w: W - 32 - 42, h: 22 }; L.pct = { x: W - 16 - textW('bwr-pct', '72%', 14), y: H - 90, s: 14 };
+    L.wash = { x: 9, y: H - 59, w: W - 18, h: 50 };
+    return [L, 'hour chart and washing'];
+  }
+
+  /* ---- geometry and springs ---- */
+  let cw = 90, ch = 103;
+  let R = { c: 0, r: 0, w: 2, h: 2 };
+  const box = (q) => ({ x: q.c * cw + INSET, y: q.r * ch + INSET, w: q.w * cw - INSET * 2, h: q.h * ch - INSET * 2 });
+  const F = { x: 0, y: 0, w: 0, h: 0, vx: 0, vy: 0, vw: 0, vh: 0 };        // widget
+  const O = { l: 0, t: 0, r: 0, b: 0, vl: 0, vt: 0, vr: 0, vb: 0 };        // outline, by edge
+  let lift = 1, vLift = 0, liftTo = 1, tick = 0, saying = '';
+  let drag = null, editing = false, before = 0, raf = 0;
+
+  function spring(o, k, to, stiff, ratio, dt) {
+    if (hf.reducedMotion) { o[k] = to; o['v' + k] = 0; return false; }
+    let v = o['v' + k] || 0, x = o[k];
+    const c = 2 * ratio * Math.sqrt(stiff);
+    for (let i = 0; i < 3; i++) { v += (stiff * (to - x) - c * v) * dt / 3; x += v * dt / 3; }
+    if (Math.abs(to - x) < .05 && Math.abs(v) < 2) { x = to; v = 0; }
+    o[k] = x; o['v' + k] = v;
+    return x !== to;
+  }
+
+  function relayout(first) {
+    const b = box(R), [L, name] = compose(b.w, b.h);
+    saying = name;
+    for (const k in part) {
+      const p = part[k], t = L[k];
+      if (t) {
+        if (t.text && p.el.textContent !== t.text) { p.el.textContent = t.text; if (p.on) { p.o = .25; } }
+        if (!p.on || first) { // a part that was not on screen starts where it belongs
+          if (p.o < .05 || first) { p.v = { ...t, y: t.y + (first ? 0 : 6) }; if (!first) p.delay = .08; }
+          if (first) p.o = 1;
+        }
+        if (k === 'curve') p.scrub = !!t.scrub;
+        if (t.s) p.el.style.fontSize = t.s + 'px';
+        p.t = t;
+      }
+      p.on = !!t;
+    }
+    part.curve.el.classList.toggle('can-scrub', !!L.curve?.scrub);
+    interactive();
+    placeIcons(R);
+    const s = box(R);
+    $('slot').style.cssText = `width:${s.w}px;height:${s.h}px;transform:translate(${s.x}px,${s.y}px)`;
+    wEl.setAttribute('aria-label', `Sunroof solar, ${R.w} by ${R.h}. 3.4 kilowatts now, ${isGood ? 'good time to use power' : 'better to wait'}`);
+    for (const d of root.querySelectorAll('.bwr-dot')) {
+      const side = d.dataset.e, across = side === 'l' || side === 'r', n = across ? R.w : R.h, name2 = { l: 'Left', r: 'Right', t: 'Top', b: 'Bottom' }[side];
+      d.setAttribute('aria-label', name2 + ' edge'); d.setAttribute('aria-valuemin', 1); d.setAttribute('aria-valuemax', MAX); d.setAttribute('aria-valuenow', n);
+      d.setAttribute('aria-valuetext', `${n} ${across ? 'column' : 'row'}${n > 1 ? 's' : ''}, showing ${saying}`);
+    }
+    wake();
+  }
+  // Inside edit mode the content is a picture. Outside it, only what can be seen can be reached.
+  function interactive() {
+    const c = part.curve.el, w = part.wash.el, scrub = part.curve.on && part.curve.scrub && !editing;
+    if (scrub) { c.setAttribute('role', 'slider'); c.tabIndex = 0; c.setAttribute('aria-valuemin', FROM); c.setAttribute('aria-valuemax', TO); } else { c.setAttribute('role', 'img'); c.removeAttribute('tabindex'); for (const a of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext']) c.removeAttribute(a); }
+    w.disabled = editing || !part.wash.on;
+    for (const k in part) part[k].el.style.visibility = part[k].on || part[k].o > 0 ? 'visible' : 'hidden';
+    speakHour(scrub);
+  }
+  function speakHour(live = true) {
+    const v = at(picked), good = v >= GOOD;
+    if (live) { part.curve.el.setAttribute('aria-valuenow', picked.toFixed(2)); part.curve.el.setAttribute('aria-valuetext', `${clock(picked)}, ${v.toFixed(1)} kilowatts, ${good ? 'good time' : 'better to wait'}`); }
+    read.textContent = `${clock(picked)}  ${v.toFixed(1)} kW`;
+  }
+
+  function paint() {
+    wEl.style.width = F.w + 'px'; wEl.style.height = F.h + 'px';
+    wEl.style.transform = `translate(${F.x}px,${F.y}px) scale(${lift})`;
+    for (const k in part) {
+      const p = part[k], v = p.v, t = p.t;
+      p.el.style.opacity = p.o;
+      if (p.o <= 0 && !p.on) { p.el.style.visibility = 'hidden'; continue; }
+      p.el.style.visibility = 'visible';
+      const scale = k === 'sun' || !t.s ? 1 : v.s / t.s;
+      p.el.style.transform = `translate(${v.x}px,${v.y}px)${scale !== 1 ? ` scale(${scale})` : ''}`;
+      if (k === 'sun') { p.el.style.width = p.el.style.height = v.s + 'px'; }
+      if (v.w) { p.el.style.width = v.w + 'px'; p.el.style.height = v.h + 'px'; }
+      if (k === 'bat') { const m = 4, i = p.el.firstChild, up = v.h > v.w; i.style.cssText = `margin:${m}px;width:${up ? v.w - 2 * m : (v.w - 2 * m) * .72}px;height:${up ? (v.h - 2 * m) * .72 : v.h - 2 * m}px`; }
+      if (k === 'curve') drawCurve(v.w, v.h);
+      if (k === 'strip') {
+        const n = clamp(Math.floor((t.w + 2) / 46), 2, 5), step = v.w / n;
+        hours.forEach((h, i) => {
+          h.el.style.opacity = i < n ? 1 : 0; h.el.style.width = step + 'px'; h.el.style.left = i * step + 'px'; h.el.style.height = v.h + 'px';
+          const bh = Math.max(3, at(h.h) / TOP * (v.h - 36)); h.bar.style.height = bh + 'px'; h.num.style.transform = `translateY(${-bh - 2}px)`;
+        });
+      }
+    }
+    editEl.style.width = O.r - O.l + 'px'; editEl.style.height = O.b - O.t + 'px'; editEl.style.transform = `translate(${O.l}px,${O.t}px)`;
+    $('line').style.boxShadow = tick ? `0 0 0 ${tick * 5}px color-mix(in oklab, var(--e, var(--accent)) ${tick * 45}%, transparent)` : '';
+    const pw = pill.offsetWidth, px = clamp((O.l + O.r) / 2 - pw / 2, 0, cw * COLS - pw);
+    pill.style.transform = `translate(${px}px,${Math.max(-52, O.t - 46)}px)`;
+  }
+
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, .001, .034); before = now;
+    let busy = false;
+    const b = box(R);
+    if (drag?.kind === 'move' && drag.live) { F.x = drag.x; F.y = drag.y; F.vx = F.vy = 0; } else { busy = spring(F, 'x', b.x, 520, .78, dt) || busy; busy = spring(F, 'y', b.y, 520, .78, dt) || busy; }
+    busy = spring(F, 'w', b.w, 520, .8, dt) || busy; busy = spring(F, 'h', b.h, 520, .8, dt) || busy;
+    const e = drag?.kind === 'size' ? drag.edge : '';
+    const to = { l: b.x - OUT, t: b.y - OUT, r: b.x + b.w + OUT, b: b.y + b.h + OUT };
+    for (const k in to) { if (k === e) { O[k] = drag.px; O['v' + k] = 0; } else busy = spring(O, k, to[k], 620, .72, dt) || busy; }
+    for (const k in part) {
+      const p = part[k];
+      if (p.on) for (const q in p.t) if (typeof p.t[q] === 'number') { if (p.v[q] == null) p.v[q] = p.t[q]; const o = p.v; busy = spring(o, q, p.t[q], 480, .86, dt) || busy; }
+      const was = p.o;
+      if (p.on) { if (p.delay > 0) { p.delay -= dt; busy = true; } else p.o = Math.min(1, p.o + dt / .16); } else { p.o = Math.max(0, p.o - dt / .09); p.delay = 0; }
+      if (p.o !== was) busy = true;
+    }
+    const s = { l: lift, vl: vLift }; busy = spring(s, 'l', liftTo, 420, .55, dt * 1) && Math.abs(s.l - liftTo) > .0005 || busy; lift = Math.abs(s.l - liftTo) < .0005 && Math.abs(s.vl) < .01 ? liftTo : s.l; vLift = s.vl;
+    if (hf.reducedMotion) lift = 1;
+    tick = tick > .02 && !hf.reducedMotion ? tick * Math.exp(-dt * 11) : 0; if (tick) busy = true;
+    paint();
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  function wake() { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  function label(warn) {
+    root.classList.toggle('is-limit', !!warn);
+    pill.innerHTML = warn ? `<b>${warn}</b>` : `<b>${R.w} \u00d7 ${R.h}</b>${saying}`;
+  }
+  const buzz = (ms) => { if (navigator.userActivation?.hasBeenActive && !hf.preview) navigator.vibrate?.(ms); };
+  const same = (a, b) => a.c === b.c && a.r === b.r && a.w === b.w && a.h === b.h;
+  function setRect(n) { if (same(n, R)) return false; R = n; relayout(); label(); return true; }
+
+  /* ---- edit mode ---- */
+  let hintTimer;
+  function edit(on, quiet) {
+    if (editing === on) return;
+    editing = on; clearTimeout(hintTimer); root.classList.remove('is-hinting');
+    root.classList.toggle('is-editing', on);
+    interactive(); label();
+    if (!on) { if (editEl.contains(document.activeElement)) wEl.focus({ preventScroll: true }); liftTo = 1; if (chip.dataset.off == null) startChip(5000); }
+    if (!quiet) hf.announce(on ? `Editing. ${R.w} by ${R.h}, showing ${saying}.` : `Done. ${R.w} by ${R.h}, showing ${saying}.`);
+    wake();
+  }
+
+  /* ---- undo ---- */
+  const past = []; let chipTimer;
+  function startChip(ms) { clearTimeout(chipTimer); chipTimer = setTimeout(() => { if (chip.contains(document.activeElement)) return startChip(2000); chip.dataset.off = ''; }, ms); }
+  function changed(from) {
+    if (same(from, R)) return;
+    past.push(from);
+    $('chip-text').textContent = from.w !== R.w || from.h !== R.h ? `Resized to ${R.w} \u00d7 ${R.h}` : 'Moved';
+    if (hf.preview) return;
+    delete chip.dataset.off; startChip(editing ? 9000 : 6000);
+    hf.announce(from.w !== R.w || from.h !== R.h ? `Now ${R.w} by ${R.h}, showing ${saying}` : `Moved to column ${R.c + 1}, row ${R.r + 1}`);
+  }
+  function undo() {
+    const p = past.pop(); if (!p) return;
+    const refocus = chip.contains(document.activeElement);
+    R = p; relayout(); label(); tick = 1;
+    if (past.length) { $('chip-text').textContent = `Back to ${R.w} \u00d7 ${R.h}`; startChip(5000); } else chip.dataset.off = '';
+    if (refocus && !past.length) wEl.focus({ preventScroll: true });
+    hf.announce(`Undone. ${R.w} by ${R.h}, showing ${saying}`);
+  }
+  $('undo').addEventListener('click', undo);
+
+  /* ---- resizing ---- */
+  function limits(edge, q) {
+    const right = q.c + q.w, bottom = q.r + q.h;
+    return edge === 'r' ? [q.c + 1, Math.min(COLS, q.c + MAX)] : edge === 'l' ? [Math.max(0, right - MAX), right - 1] : edge === 'b' ? [q.r + 1, Math.min(ROWS, q.r + MAX)] : [Math.max(0, bottom - MAX), bottom - 1];
+  }
+  const edgeOf = (e, q) => e === 'r' ? q.c + q.w : e === 'l' ? q.c : e === 'b' ? q.r + q.h : q.r;
+  const withEdge = (e, q, n) => e === 'r' ? { ...q, w: n - q.c } : e === 'l' ? { ...q, c: n, w: q.c + q.w - n } : e === 'b' ? { ...q, h: n - q.r } : { ...q, r: n, h: q.r + q.h - n };
+  const outward = (e) => e === 'r' || e === 'b' ? 1 : -1;
+  function limitWord(e, dir) { // dir 1 = pulled outward
+    if (dir < 0) return 'Smallest size';
+    const size = e === 'l' || e === 'r' ? R.w : R.h; return size === MAX ? 'Largest size' : 'Edge of the page';
+  }
+  function beginSize(edge) { drag = { kind: 'size', edge, from: { ...R }, start: O[edge], cell: edgeOf(edge, R), n: edgeOf(edge, R), px: O[edge], warn: '' }; root.querySelector(`[data-e=${edge}]`).classList.add('is-held'); wake(); }
+  function sizeBy(d) {
+    const e = drag.edge, unit = e === 'l' || e === 'r' ? cw : ch, [lo, hi] = limits(e, drag.from), f = drag.cell + d / unit;
+    // A boundary has to be passed by 55 percent, and is given back at 45, so the layout never flickers on the line.
+    let n = drag.n;
+    if (f > n + .55) n = Math.floor(f + .45); else if (f < n - .55) n = Math.ceil(f - .45);
+    n = clamp(n, lo, hi);
+    const over = f > hi ? f - hi : f < lo ? f - lo : 0, soft = over ? Math.sign(over) * (1 - 1 / (Math.abs(over) * unit / 60 + 1)) * 26 : 0;
+    drag.px = drag.start + (over ? clamp(f, lo, hi) - drag.cell : f - drag.cell) * unit + soft;
+    const warn = Math.abs(over) > .14 ? limitWord(e, Math.sign(over) * outward(e)) : '';
+    if (n !== drag.n) { drag.n = n; setRect(withEdge(e, drag.from, n)); tick = 1; buzz(6); }
+    if (warn !== drag.warn) { drag.warn = warn; label(warn); if (warn) { tick = 1; buzz(14); } }
+    wake();
+  }
+  function endSize(cancel) {
+    const d = drag; drag = null;
+    root.querySelector(`[data-e=${d.edge}]`).classList.remove('is-held');
+    if (cancel) setRect(d.from); else changed(d.from);
+    label(); wake();
+  }
+  root.querySelectorAll('.bwr-dot').forEach((dot) => {
+    const edge = dot.dataset.e, across = edge === 'l' || edge === 'r';
+    let s = null;
+    dot.addEventListener('pointerdown', (e) => {
+      if (e.button || drag) return; stopTour();
+      dot.setPointerCapture(e.pointerId); s = { id: e.pointerId, at: across ? e.clientX : e.clientY }; beginSize(edge);
+    });
+    dot.addEventListener('pointermove', (e) => { if (s?.id === e.pointerId && drag) sizeBy((across ? e.clientX : e.clientY) - s.at); });
+    const end = (e) => { if (s?.id !== e.pointerId) return; s = null; if (drag) endSize(e.type === 'pointercancel'); };
+    dot.addEventListener('pointerup', end); dot.addEventListener('pointercancel', end);
+    dot.addEventListener('keydown', (e) => {
+      const grow = { ArrowRight: 1, ArrowUp: across ? 1 : 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!grow || e.shiftKey) return;
+      e.preventDefault(); e.stopPropagation(); stopTour();
+      // The arrow pushes the edge the way it points. Up and down on a side edge, and left and right on top and bottom, mean more and less.
+      const along = across ? /Left|Right/.test(e.key) : /Up|Down/.test(e.key);
+      const step = along ? (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) : grow * outward(edge);
+      nudge(edge, step);
+    });
+  });
+  let warnTimer;
+  function nudge(edge, step) {
+    const [lo, hi] = limits(edge, R), n = edgeOf(edge, R) + step, from = { ...R };
+    tick = 1; wake();
+    if (n < lo || n > hi) {
+      const word = limitWord(edge, step * outward(edge)); label(word); O['v' + edge] = step * 260;
+      clearTimeout(warnTimer); warnTimer = setTimeout(() => label(), 1100); hf.announce(word); return;
+    }
+    setRect(withEdge(edge, R, n)); changed(from);
+  }
+
+  /* ---- holding and carrying ---- */
+  let press = null;
+  wEl.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || press) return; stopTour();
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, ox: F.x, oy: F.y, target: e.target };
+    if (editing) { wEl.setPointerCapture(e.pointerId); liftTo = 1.03; wake(); return; }
+    const chart = e.target.closest('.can-scrub');
+    if (chart) { press.scrub = false; wEl.setPointerCapture(e.pointerId); } else if (!e.target.closest('button')) wEl.setPointerCapture(e.pointerId);
+    liftTo = .975; wake();                       // it gives a little, then comes loose
+    press.hold = setTimeout(() => {
+      if (!press) return;
+      press.held = true; wEl.setPointerCapture(press.id); press.ox = F.x; press.oy = F.y;
+      root.classList.add('is-lifted'); liftTo = 1.03; tick = 1; buzz(18); edit(true);
+    }, 450);
+  });
+  function carry(x, y) {
+    if (!drag) { drag = { kind: 'move', from: { ...R }, live: true, x: F.x, y: F.y }; root.classList.add('is-moving', 'is-lifted'); }
+    drag.x = x; drag.y = y;
+    const fc = (x - INSET) / cw, fr = (y - INSET) / ch, near = (f, n, max) => { let m = n; if (Math.abs(f - n) > .58) m = Math.round(f); return clamp(m, 0, max); };
+    const c = near(fc, R.c, COLS - R.w), r = near(fr, R.r, ROWS - R.h);
+    if (setRect({ ...R, c, r })) buzz(6);
+    wake();
+  }
+  function setDown(cancel) {
+    if (drag?.kind === 'move') { const d = drag; drag = null; if (cancel) setRect(d.from); else changed(d.from); label(); }
+    root.classList.remove('is-moving', 'is-lifted'); liftTo = 1; wake();
+  }
+  function scrubTo(clientX) {
+    const b = part.curve.el.getBoundingClientRect();
+    picked = clamp(Math.round((FROM + (clientX - b.left - 10) / (b.width - 20) * (TO - FROM)) * 6) / 6, FROM, TO);
+    speakHour(); wake();
+  }
+  wEl.addEventListener('pointermove', (e) => {
+    if (press?.id !== e.pointerId) return;
+    const dx = e.clientX - press.x, dy = e.clientY - press.y, far = Math.hypot(dx, dy);
+    if (editing) { if (drag || far > 5) carry(press.ox + dx, press.oy + dy); return; }
+    if (far > 10 && !press.gone) { press.gone = true; clearTimeout(press.hold); liftTo = 1; if (press.scrub === false) press.scrub = true; wake(); }
+    if (press.scrub) scrubTo(e.clientX);
+  });
+  const letGo = (e) => {
+    if (press?.id !== e.pointerId) return;
+    const p = press; press = null; clearTimeout(p.hold); setDown(e.type === 'pointercancel');
+    if (p.held) { swallow = performance.now(); return; }
+    if (e.type === 'pointercancel' || editing || p.gone) return;
+    if (p.scrub === false) return scrubTo(e.clientX);
+    if (!p.target.closest('button')) hint();
+  };
+  let swallow = -1e4;
+  wEl.addEventListener('pointerup', letGo); wEl.addEventListener('pointercancel', letGo);
+  wEl.addEventListener('contextmenu', (e) => e.preventDefault());
+  // A short tap shows for a moment that there is an outline to be had.
+  function hint() { root.classList.add('is-hinting'); tick = 1; vLift = -.6; wake(); clearTimeout(hintTimer); hintTimer = setTimeout(() => root.classList.remove('is-hinting'), 900); hf.announce('Hold to resize'); }
+  part.wash.el.addEventListener('click', (e) => {
+    if (editing || performance.now() - swallow < 400) return e.preventDefault();
+    washing = !washing; part.wash.el.setAttribute('aria-checked', washing); relayout();
+  });
+  part.curve.el.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5, PageUp: 2, PageDown: -2, Home: -99, End: 99 }[e.key];
+    if (!d || e.shiftKey || editing) return; e.preventDefault(); e.stopPropagation(); picked = clamp(Math.round((picked + d) * 2) / 2, FROM, TO); speakHour(); wake();
+  });
+
+  root.addEventListener('pointerdown', (e) => { if (editing && !e.button && !e.target.closest('.bwr-w, .bwr-dot, .bwr-chip')) { stopTour(); edit(false); } });
+
+  addEventListener('keydown', (e) => {
+    stopTour();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const inChip = chip.contains(document.activeElement), onW = document.activeElement === wEl || document.activeElement === document.body;
+    if (e.key === 'Escape' && drag) { const d = drag; if (d.kind === 'size') endSize(true); else setDown(true); press = null; return; }
+    if (e.key === 'Escape' && editing) return edit(false);
+    if (inChip) return;
+    if (!editing) { if ((e.key === 'Enter' || e.key.toLowerCase() === 'e') && onW && !e.repeat) { e.preventDefault(); edit(true); } return; }
+    if (e.key === 'Enter' && !e.repeat && onW) { e.preventDefault(); return edit(false); }
+    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!dir || drag) return;
+    e.preventDefault();
+    const from = { ...R };
+    if (e.shiftKey) {
+      const across = dir[0] !== 0, grow = (dir[0] || dir[1]) > 0;
+      let edge = across ? 'r' : 'b';
+      // Against the far side of the page there is only one way to grow
+      if (grow && (across ? R.c + R.w === COLS && R.c > 0 : R.r + R.h === ROWS && R.r > 0)) edge = across ? 'l' : 't';
+      nudge(edge, grow ? outward(edge) : -outward(edge));
+    } else {
+      const c = clamp(R.c + dir[0], 0, COLS - R.w), r = clamp(R.r + dir[1], 0, ROWS - R.h);
+      if (setRect({ ...R, c, r })) changed(from); else { F.vx = dir[0] * 180; F.vy = dir[1] * 180; hf.announce('Edge of the page'); wake(); }
+    }
+  });
+
+  /* ---- start ---- */
+  function measure() {
+    cw = grid.clientWidth / COLS; ch = grid.clientHeight / ROWS;
+    for (const i of icons) { i.el.style.width = cw + 'px'; i.el.style.height = ch + 'px'; }
+    const b = box(R); Object.assign(F, b); Object.assign(O, { l: b.x - OUT, t: b.y - OUT, r: b.x + b.w + OUT, b: b.y + b.h + OUT });
+    relayout(true); label(); paint();
+  }
+  let tour = null;
+  function stopTour() { if (tour) { tour.stop(); tour = null; } }
+  measure(); addEventListener('resize', measure);
+  edit(true, true); // begins held, as if a finger had just let go: the dots say the rest
+
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  if (hf.preview) {
+    if (!hf.reducedMotion) {
+      const finger = document.createElement('div'); finger.className = 'bwr-finger'; root.append(finger);
+      const steps = [['r', 2], ['b', 1], ['b', -2], ['r', -3], ['b', 1], ['r', 1]];
+      let i = 0, clockT = -.5, last = 0, id = 0;
+      const tickTour = (now) => {
+        const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clockT += dt;
+        const [edge, by] = steps[i % steps.length], long = .75 + Math.abs(by) * .45, across = edge === 'r', unit = across ? cw : ch;
+        if (clockT >= 0 && !drag) beginSize(edge);
+        if (drag) sizeBy(ease(clamp(clockT / long, 0, 1)) * by * unit);
+        const X = grid.offsetLeft + (across ? O.r : (O.l + O.r) / 2), Y = grid.offsetTop + (across ? (O.t + O.b) / 2 : O.b);
+        finger.style.transform = `translate(${X}px,${Y}px)`; finger.style.opacity = clockT > -.25 && clockT < long + .1 ? 1 : 0;
+        if (clockT > long + .12) { endSize(); past.length = 0; i++; clockT = -1.5; }
+        id = requestAnimationFrame(tickTour);
+      };
+      const go = () => { last = performance.now(); id = requestAnimationFrame(tickTour); };
+      hf.on('pause', () => cancelAnimationFrame(id)); hf.on('resume', go);
+      if (!hf.paused) go();
+    }
+  } else if (!hf.reducedMotion) {
+    // Two small tugs on the right-hand dot
+    let n = 0; const id = setInterval(() => { if (drag || n++ > 1) return stopTour(); O.vr = 420; tick = .5; wake(); }, 900);
+    tour = { stop: () => clearInterval(id) };
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

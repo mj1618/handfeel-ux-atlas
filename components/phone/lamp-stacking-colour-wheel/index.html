@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamp Stacking Colour Wheel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lsw { position: relative; width: 390px; height: 780px; margin: 0 auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .lsw button { border: 0; padding: 0; background: none; cursor: pointer; font-weight: 600; touch-action: manipulation; }
+  .lsw [hidden] { display: none !important; }
+
+  /* The room is lit for real: a light map underneath, the painted room multiplied over it. */
+  .lsw-room { position: absolute; inset: 0 0 auto; height: 264px; isolation: isolate; overflow: hidden; background: #14151d; cursor: pointer; }
+  .lsw-room canvas, .lsw-room svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lsw-paint { mix-blend-mode: multiply; }
+  .lsw-bloom { mix-blend-mode: screen; pointer-events: none; }
+  .lsw-title { position: absolute; left: 20px; top: 14px; margin: 0; font: 600 20px/24px var(--font-display); color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
+  .lsw-flag { fill: #fff; stroke: rgb(0 0 0 / .55); stroke-width: 1; opacity: 0; transition: opacity var(--dur-1); }
+  .lsw-flag.is-on { opacity: 1; }
+
+  .lsw-area { position: absolute; left: 0; top: 264px; width: 390px; height: 340px; touch-action: none; }
+  .lsw-wheel { position: absolute; left: 37px; top: 14px; width: 316px; height: 316px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 0 0 5px var(--surface), 0 0 0 6px var(--border), var(--shadow); }
+  .lsw-ties { position: absolute; left: 195px; top: 172px; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+  .lsw-ties line { stroke: #111; stroke-width: 2; stroke-opacity: .65; }
+  .lsw-ties circle { fill: #fff; stroke: #111; stroke-width: 1.5; }
+  .lsw-ties .lsw-wave { fill: none; stroke: #fff; stroke-width: 3; }
+
+  /* ---- counters ---- */
+  .lsw-pin {
+    position: absolute; left: 172px; top: 149px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--c); color: var(--i); cursor: grab; will-change: transform; outline: 0;
+    box-shadow: inset 0 0 0 3px #fff, 0 0 0 1.5px #16181c, 0 3px 7px rgb(0 0 0 / .4);
+  }
+  .lsw-pin svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .lsw-pin::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid transparent; transition: border-color var(--dur-1); }
+  .lsw-pin.is-sel::before { border-color: #16181c; }
+  .lsw-pin.is-sel::after { content: ""; position: absolute; inset: -5.5px; border-radius: 50%; border: 2px solid #fff; }
+  .lsw-pin:focus-visible::before { inset: -10px; border: 5px solid #16181c; }
+  .lsw-pin:focus-visible::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2.5px solid #fff; }
+  .lsw.is-dragging .lsw-pin.is-open-to::before { inset: -8px; border: 2.5px dashed rgb(22 24 28 / .75); }
+  .lsw-hub { font: 700 22px/1 var(--font-ui); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px color-mix(in srgb, var(--i) 55%, var(--c)), 0 0 0 1.5px #16181c, 0 4px 9px rgb(0 0 0 / .45); }
+  .lsw-area.is-grabbing, .lsw-area.is-grabbing .lsw-pin { cursor: grabbing; }
+
+  .lsw-off { position: absolute !important; right: 8px; top: 6px; width: 48px; height: 48px; border-radius: 50%; color: var(--text-muted); background: var(--surface-2) !important; box-shadow: inset 0 0 0 1.5px var(--text-muted); display: grid; place-items: center; }
+  .lsw-off svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lsw-off::after { content: ""; position: absolute; width: 34px; height: 2.5px; background: var(--text-muted); box-shadow: 0 2px 0 var(--surface-2); transform: rotate(-45deg); }
+  .lsw-off.is-asking svg { animation: lsw-ask .5s ease-in-out infinite alternate; }
+  @keyframes lsw-ask { to { opacity: .25; } }
+  .lsw-undo { position: absolute !important; right: 8px; bottom: 2px; width: 48px; height: 48px; border-radius: 50%; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border), var(--shadow); display: grid; place-items: center; }
+  .lsw-undo[aria-disabled="true"] { color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); cursor: default; }
+  .lsw-undo[aria-disabled="true"] svg { opacity: .5; }
+
+  /* ---- what is in hand ---- */
+  .lsw-row { position: absolute; left: 20px; right: 16px; top: 608px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .lsw-row b { display: block; font-size: 17px; line-height: 22px; font-weight: 650; }
+  .lsw-row span { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
+  .lsw-row span.is-hint { color: var(--text); font-weight: 550; }
+  .lsw-row div { min-width: 0; }
+  .lsw .lsw-act { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 15px; }
+  .lsw .lsw-act.is-quiet { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+  .lsw-act:active, .lsw-scenes button:active, .lsw-undo:active { transform: scale(.96); }
+
+  .lsw-dim { position: absolute; left: 20px; right: 20px; top: 664px; height: 44px; border-radius: 22px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); touch-action: none; cursor: ew-resize; }
+  .lsw-dim:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .lsw-dim i { position: absolute; inset: 0 auto 0 0; width: 100%; transform-origin: 0 50%; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 35%, #16181c), var(--c)); }
+  .lsw-dim u { position: absolute; left: -5px; top: 7px; width: 6px; height: 30px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1.5px #16181c; }
+  .lsw-dim em { position: absolute; top: 9px; padding: 0 8px; border-radius: 13px; background: var(--surface); color: var(--text); font: 600 14px/26px var(--font-ui); font-variant-numeric: tabular-nums; }
+
+  .lsw-scenes { position: absolute; left: 20px; right: 20px; top: 720px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .lsw-scenes button { position: relative; height: 46px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; line-height: 16px; }
+  .lsw-scenes button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--text); }
+  .lsw-scenes i { display: flex; justify-content: center; gap: 0; margin-bottom: 3px; }
+  .lsw-scenes i s { width: 12px; height: 12px; margin: 0 -1.5px; border-radius: 50%; box-shadow: 0 0 0 1px #16181c; }
+  @media (prefers-reduced-motion: reduce) { .lsw *, .lsw *::before { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="lsw" id="lsw">
+  <div class="lsw-room" id="lsw-room">
+    <canvas id="lsw-light" width="390" height="264" aria-hidden="true"></canvas>
+    <!-- What the room is painted in. Black means it takes no light. -->
+    <svg class="lsw-paint" viewBox="0 0 390 264" aria-hidden="true">
+      <rect width="390" height="264" fill="#d9cfc2"/>
+      <path d="M0 0H92L0 96zM298 0h92v96z" fill="#a5978a"/>
+      <path d="M92 0 0 96M298 0l92 96" stroke="#6b5d52" stroke-width="7"/>
+      <path d="M44 0 0 46M346 0l44 46" stroke="#85776b" stroke-width="5"/>
+      <rect y="206" width="390" height="58" fill="#a77a55"/>
+      <path d="M0 218h390M0 234h390M0 252h390M60 206l-14 12M150 218l-8 16M250 206l4 12M320 218l10 16M90 234l-14 18M210 234v18M300 252l6 12M180 252l-3 12" stroke="#7a5538" stroke-width="1.3" fill="none"/>
+      <rect y="200" width="390" height="6" fill="#f2ebe1"/>
+      <ellipse cx="196" cy="238" rx="128" ry="18" style="fill:color-mix(in srgb, var(--c2) 45%, #dccfbf)"/>
+      <ellipse cx="196" cy="238" rx="106" ry="13" fill="none" stroke="#fff7ea" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <!-- window -->
+      <rect x="128" y="34" width="76" height="80" rx="38" fill="#f6efe5"/><path d="M135 114V72a31 31 0 0 1 62 0v42z" fill="#28304c"/>
+      <path d="M166 41v73M135 78h62" stroke="#f6efe5" stroke-width="4"/><rect x="122" y="111" width="88" height="8" rx="2" fill="#fffaf2"/>
+      <!-- shelf, records and player -->
+      <rect x="18" y="117" width="96" height="6" rx="1" fill="#8a5f3e"/>
+      <path d="M24 117V95h7v22zM32 117V91h5v26zM38 117V97h8v20zM48 117l5-23 6 1-5 22zM86 117V93h5v24zM92 117V97h9v20zM102 117V90h6v27z" fill="#c98f6a"/>
+      <path d="M32 117V91h5v26zM92 117V97h9v20z" style="fill:color-mix(in srgb, var(--c6) 55%, #cdbfae)"/><path d="M66 117v-9h12v9zM69 108c-6-9 0-12 3-16 2 6 8 8 3 16z" fill="#7d9b6e"/>
+      <rect x="16" y="168" width="104" height="36" rx="3" fill="#9c6a45"/><path d="M50 168v36M84 168v36" stroke="#6f4a2f" stroke-width="2"/>
+      <path d="M22 174h22v26H22zM56 174h22v26H56zM90 174h24v26H90z" fill="#54382a"/>
+      <path d="M25 176v24M29 176v24M34 177v23M38 176v24M59 176v24M64 176v24M68 178v22M93 176v24M97 176v24M102 177v23M107 176v24" stroke="#d8b98d" stroke-width="2.4"/>
+      <rect x="38" y="158" width="56" height="10" rx="2" fill="#3d3531"/><ellipse cx="62" cy="157" rx="19" ry="3.4" fill="#22201f"/><ellipse cx="62" cy="156.6" rx="6" ry="1.2" fill="#e6b070"/><path d="M88 150v7l-9 1" stroke="#ece4d8" stroke-width="2" fill="none"/>
+      <!-- sofa and a sleeping cat -->
+      <g style="fill:color-mix(in srgb, var(--c1) 34%, #b9ae9f)"><rect x="140" y="146" width="112" height="46" rx="13"/><rect x="128" y="162" width="24" height="44" rx="11"/><rect x="240" y="162" width="24" height="44" rx="11"/></g>
+      <rect x="148" y="178" width="96" height="22" rx="7" style="fill:color-mix(in srgb, var(--c1) 26%, #d5cabb)"/><path d="M196 180v18" stroke="#8c8276" stroke-width="1.5"/><path d="M136 206v5M256 206v5" stroke="#54382a" stroke-width="5"/>
+      <rect x="152" y="158" width="26" height="22" rx="6" transform="rotate(-9 165 169)" style="fill:color-mix(in srgb, var(--c4) 55%, #e9dcc8)"/>
+      <path d="M203 179c-1-9 8-13 17-12 4 0 6 1 8 2l1-5 4 3 4-2 1 7c1 5-2 8-6 8z" fill="#6c5a4d"/><path d="M204 178c-6 1-6-5-2-6" stroke="#6c5a4d" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <!-- side table -->
+      <path d="M274 172h34v4h-34zM280 176l-3 30M302 176l3 30" stroke="#8a5f3e" stroke-width="3" fill="#8a5f3e"/><rect x="278" y="166" width="16" height="5" rx="1" style="fill:color-mix(in srgb, var(--c5) 50%, #d8c8b6)"/>
+      <!-- plant -->
+      <path d="M372 206l3-22h22v22z" fill="#d28a63"/><path d="M382 184c-16-10-16-30-10-38 6 8 12 20 10 38 2-20 6-34 16-40v36z" fill="#6f9167"/>
+    </svg>
+    <svg id="lsw-lamps" viewBox="0 0 390 264" aria-hidden="true">
+      <g id="lsw-sky" fill="#dfe6ff"><circle cx="150" cy="62" r="1"/><circle cx="183" cy="54" r="1.2"/><circle cx="176" cy="90" r=".9"/><circle cx="146" cy="92" r="1"/><path d="M190 66a8 8 0 1 1-8-9 6.500 6.500 0 0 0 8 9z" opacity=".9"/></g>
+      <rect x="24" y="123" width="84" height="4" rx="2" style="fill:var(--e-strip)"/>
+      <path d="M250 0v36" stroke="#0c0c10" stroke-width="1.6"/><ellipse cx="250" cy="60" rx="24" ry="22" style="fill:var(--e-lantern)"/><path d="M229 50h42M226 60h48M229 70h42M234 42h32M235 78h30" stroke="#000" stroke-opacity=".16" stroke-width="1.2"/><path d="M243 37h14M243 83h14" stroke="#1b1614" stroke-width="3"/>
+      <path d="M298 171v-6M291 171h14M298 166l6-24-16-14" stroke="#17151a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 120 276 131l11 15c5-2 11-9 12-15z" fill="#26222a"/><path d="M276 131l11 15c-6 3-15-6-11-15z" style="fill:var(--e-read)"/>
+      <path d="M345 112v96M333 209h24" stroke="#17151a" stroke-width="3" stroke-linecap="round"/><path d="M333 82h24l9 31h-42z" style="fill:var(--e-floor)"/>
+      <path d="M159 111h12l-2-5h-8z" fill="#1b1614"/><circle cx="165" cy="96" r="11.500" style="fill:var(--e-globe)"/><path d="M165 84.500v23M153.500 96h23M157 88c5 4 11 4 16 0" stroke="#000" stroke-opacity=".2" fill="none"/>
+      <g id="lsw-flags"></g>
+    </svg>
+    <canvas class="lsw-bloom" id="lsw-bloom" width="390" height="264" aria-hidden="true"></canvas>
+    <h1 class="lsw-title">Attic Room</h1>
+  </div>
+
+  <div class="lsw-area" id="lsw-area" role="group" aria-label="Colour wheel">
+    <div class="lsw-wheel" id="lsw-wheel"></div>
+    <svg class="lsw-ties" id="lsw-ties" aria-hidden="true"></svg>
+    <button type="button" class="lsw-off" id="lsw-off" aria-label="Window globe, not reachable. Switched off at the wall"></button>
+    <button type="button" class="lsw-undo" id="lsw-undo" aria-label="Undo" aria-keyshortcuts="Control+Z Meta+Z"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 4 8l4 4M4 8h9a5 5 0 0 1 0 10H8"/></svg></button>
+  </div>
+
+  <div class="lsw-row"><div><b id="lsw-name"></b><span id="lsw-sub"></span></div><button type="button" class="lsw-act" id="lsw-act" hidden></button></div>
+  <div class="lsw-dim" id="lsw-dim" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="100"><i id="lsw-fill"></i><u id="lsw-grip"></u><em id="lsw-pct" aria-hidden="true"></em></div>
+  <div class="lsw-scenes" id="lsw-scenes" role="group" aria-label="Scenes"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lsw-' + id);
+  const root = document.getElementById('lsw'), area = $('area');
+  const R = 154;            // where a hue is at full strength, in px from the middle
+  const CATCH = 26, LET_GO = 38, LIFT = 52;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const still = () => hf.reducedMotion;
+
+  /* ---- colour. These are the colours of light, so they do not follow the theme ---- */
+  const WARM = [255, 236, 208], TOP = 35; // hue at twelve o'clock: amber
+  function pure(h) { // a hue at full strength
+    const f = (n) => { const k = (n + h / 60) % 6; return Math.round(255 * (1 - Math.max(0, Math.min(k, 4 - k, 1)))); };
+    return [f(5), f(3), f(1)];
+  }
+  const hueAt = (x, y) => (Math.atan2(x, -y) * 180 / Math.PI + TOP + 720) % 360;
+  const satAt = (x, y) => Math.min(1, Math.hypot(x, y) / R);
+  const light = (x, y) => { const s = satAt(x, y), p = pure(hueAt(x, y)); return WARM.map((w, i) => w + (p[i] - w) * s); };
+  const spot = (h, s) => { const a = (h - TOP) * Math.PI / 180; return { x: Math.sin(a) * s * R, y: -Math.cos(a) * s * R }; };
+  const css = (c) => `rgb(${c.map(Math.round).join(' ')})`;
+  const NAMES = [[14, 'red', 'dusty rose'], [30, 'orange', 'apricot'], [48, 'amber', 'candlelight'], [68, 'yellow', 'cream'], [95, 'lime', 'pale lime'], [150, 'green', 'mint'], [188, 'teal', 'pale aqua'], [212, 'sky blue', 'ice blue'], [252, 'blue', 'powder blue'], [288, 'violet', 'lavender'], [325, 'magenta', 'orchid'], [346, 'rose', 'blush'], [361, 'red', 'dusty rose']];
+  function called(x, y) {
+    const s = satAt(x, y), n = NAMES.find((n) => hueAt(x, y) < n[0]);
+    return s < 0.15 ? 'warm white' : n[s < 0.55 ? 2 : 1];
+  }
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  $('wheel').style.background = `radial-gradient(circle at center, rgb(${WARM.join(' ')}) 0, rgb(${WARM.join(' ')} / 0) ${R}px), conic-gradient(${Array.from({ length: 73 }, (_, i) => css(pure((TOP + i * 5) % 360))).join(',')})`;
+
+  /* ---- lamps ---- */
+  const ICONS = {
+    floor: '<path d="M9 3h6l3 7H6zM12 10v10M8 21h8"/>',
+    read: '<path d="M6 21h9M10 21l-3-8 6-6M11 4l7 5c-1 3-4 5-7 4z"/>',
+    strip: '<path d="M3 7h18M6 12l-1 4M12 12v5M18 12l1 4"/>',
+    lantern: '<ellipse cx="12" cy="13" rx="8" ry="7"/><path d="M12 2v4M5 10.500h14M5 15.500h14"/>',
+    globe: '<circle cx="12" cy="10" r="7"/><path d="M8 21h8M12 17v4M5 10h14"/>'
+  };
+  // flag: where its marker sits in the room. glow: x, y, rx, ry, power
+  const lamps = {
+    floor: { name: 'Floor lamp', short: 'floor', flag: [345, 70], at: [345, 100], glow: [[345, 50, 62, 66, .9], [345, 162, 68, 82, .85], [345, 228, 96, 32, .55], [345, 98, 170, 140, .3]] },
+    read: { name: 'Reading lamp', short: 'reading', flag: [292, 108], at: [287, 135], glow: [[258, 166, 64, 54, 1], [236, 186, 90, 44, .45], [246, 226, 90, 26, .35]] },
+    strip: { name: 'Shelf strip', short: 'shelf', flag: [66, 80], at: [66, 122], glow: [[66, 142, 96, 58, .95], [66, 128, 64, 24, .9], [66, 196, 130, 56, .4], [66, 96, 90, 50, .25]] },
+    lantern: { name: 'Paper lantern', short: 'lantern', flag: [250, 28], at: [250, 60], glow: [[250, 60, 150, 136, .75], [250, 60, 62, 60, .7], [250, 226, 130, 40, .3]] },
+    globe: { name: 'Window globe', short: 'globe', flag: [165, 76], at: [165, 97], glow: [[165, 98, 72, 58, .95], [165, 104, 130, 96, .3]] }
+  };
+  const IDS = Object.keys(lamps);
+  const spring = (v) => ({ v, to: v, d: 0 });
+  for (const id of IDS) {
+    const L = lamps[id], el = document.createElement('div');
+    Object.assign(L, { id, el, b: 0.6, x: spring(0), y: spring(0), s: spring(0), o: spring(0), r: spring(0), cx: spring(0), cy: spring(0), lit: spring(0), wink: 0 });
+    el.className = 'lsw-pin'; el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`; el.dataset.lamp = id;
+    area.insertBefore(el, $('off')); // counters come first in the tab order
+    const f = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    f.setAttribute('d', `M${L.flag[0] - 6} ${L.flag[1] - 7}h12l-6 8z`); f.setAttribute('class', 'lsw-flag'); $('flags').append(f); L.mark = f;
+  }
+  const hubs = [0, 1].map((i) => {
+    const el = document.createElement('div');
+    el.className = 'lsw-pin lsw-hub'; el.dataset.hub = i; area.insertBefore(el, $('off'));
+    return { el, x: spring(0), y: spring(0), s: spring(0), o: spring(0), r: spring(0), pin: null };
+  });
+  $('off').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.globe}</svg>`;
+  let reachable = false; // the globe
+
+  const SCENES = [
+    { name: 'Late Record', set: { floor: [32, .82, .8], read: [40, .3, .6], strip: [282, .78, .75], lantern: [345, .62, .5], globe: [222, .6, .6] } },
+    { name: 'Slow Sunday', set: { floor: [42, .55, .9], read: [42, .55, .7], strip: [16, .66, .75], lantern: [72, .18, .8], globe: [200, .4, .6] }, lock: ['read', 'floor'] },
+    { name: 'Night Swim', set: { floor: [206, .92, .6], read: [160, .42, .4], strip: [240, .92, .95], lantern: [276, .7, .55], globe: [180, .85, .7] } }
+  ];
+
+  /* ---- state ----
+     A pin is one counter on the wheel: one lamp, an open stack, or a locked group.
+     x, y is its colour. ox, oy is how far the counter stands beside that colour, when somebody else is already there. */
+  let pins = [], sel = null, fan = null, scene = 0, note = '', drag = null, before = [];
+  const pinOf = (id) => pins.find((p) => p.ids.includes(id));
+  const top = (p) => p.ids[p.ids.length - 1];
+  const px = (p) => p.x + p.ox + p.nx, py = (p) => p.y + p.oy + p.ny; // where the counter is
+  const make = (ids, x, y, more) => ({ ids, x, y, ox: 0, oy: 0, nx: 0, ny: 0, sealed: false, ...more });
+  const level = (p) => Math.max(...p.ids.map((id) => lamps[id].b));
+  const names = (p) => p.ids.length === 1 ? lamps[p.ids[0]].name : p.ids.length === 2 ? `${cap(lamps[p.ids[0]].short)} and ${lamps[p.ids[1]].short} lamps` : `${p.ids.length} lamps`;
+
+  const snap = () => ({ pins: pins.map((p) => ({ ...p, ids: [...p.ids] })), b: IDS.map((id) => lamps[id].b), scene });
+  function remember() { before.push(snap()); if (before.length > 20) before.shift(); }
+  function undo() {
+    if (dimming || drag?.moved === false) return;
+    const s = before.pop();
+    if (!s) { note = 'Nothing left to undo'; return tell(); }
+    const keep = sel && top(sel);
+    pins = s.pins; IDS.forEach((id, i) => { lamps[id].b = s.b[i]; }); scene = s.scene;
+    if (reachable && !pinOf('globe')) pins.push(make(['globe'], lamps.globe.cx.v, lamps.globe.cy.v));
+    fan = null; drag = null; note = ''; sel = pinOf(keep) || pins[0];
+    const had = document.activeElement?.classList.contains('lsw-pin');
+    settle(); if (had) elOf(sel).focus({ preventScroll: true, focusVisible: kb });
+    hf.announce('Undone');
+  }
+
+  // Two counters on nearly the same colour stand apart, so either can be picked up.
+  function settle() {
+    pins.forEach((p) => { p.nx = p.ny = 0; });
+    for (let n = 0; n < 14; n++) for (let i = 0; i < pins.length; i++) for (let j = 0; j < i; j++) {
+      const a = pins[i], b = pins[j], dx = px(a) - px(b), dy = py(a) - py(b), d = Math.hypot(dx, dy);
+      if (d >= 42) continue;
+      const u = d > 1 ? [dx / d, dy / d] : [Math.cos(i * 2.4), Math.sin(i * 2.4)], m = (42 - d) / 2 + 0.2;
+      for (const [p, k] of [[a, m], [b, -m]]) {
+        p.nx += u[0] * k; p.ny += u[1] * k;
+        const r = Math.hypot(px(p), py(p)); // never off the wheel
+        if (r > R) { p.nx -= px(p) * (1 - R / r); p.ny -= py(p) * (1 - R / r); }
+      }
+    }
+    for (const h of hubs) if (h.pin && !(pins.includes(h.pin) && h.pin.sealed)) h.pin = null;
+    for (const p of pins) if (p.sealed && !hubs.some((h) => h.pin === p)) {
+      const h = hubs.find((h) => !h.pin), L = lamps[top(p)];
+      if (h) { h.pin = p; h.x.v = L.x.v; h.y.v = L.y.v; h.s.v = 0.7; h.s.d = 9; }
+    }
+    if (fan && !(pins.includes(fan) && fan.sealed)) fan = null;
+    tell(); wake();
+  }
+
+  function choose(p, wink = true) {
+    if (sel !== p) note = '';
+    sel = p;
+    if (wink) p.ids.forEach((id) => { lamps[id].wink = 1; });
+  }
+  function stack(p, onto) {
+    const locked = p.sealed || onto.sealed; // a locked group keeps what lands on it
+    pins.splice(pins.indexOf(p), 1);
+    onto.ids.push(...p.ids); onto.sealed = locked;
+    choose(onto);
+    hf.announce(locked ? `${onto.ids.length} lamps locked together` : `Stacked on ${lamps[onto.ids[0]].name}. ${onto.ids.length} lamps, not locked yet`);
+  }
+  function seal(p) {
+    p.sealed = true; fan = null; note = '';
+    choose(p);
+  }
+  function lock(list) {
+    if (!list.length) return;
+    remember(); scene = -1;
+    const focused = list.some((p) => lamps[top(p)].el === document.activeElement);
+    list.forEach(seal); settle();
+    if (focused || document.activeElement === $('act')) elOf(sel).focus();
+    hf.announce(`${sel.ids.length} lamps locked together. They move as one`);
+  }
+  // Take one lamp out. It glides to a free spot and keeps its colour until somebody drags it.
+  function takeOut(p, id, held) {
+    p.ids.splice(p.ids.indexOf(id), 1);
+    const out = make([id], p.x, p.y);
+    if (p.ids.length === 1) { p.sealed = false; if (fan === p) fan = null; }
+    if (!held) {
+      let best = -1;
+      for (let i = 0; i < 24; i++) {
+        const a = i * Math.PI / 12, x = px(p) + Math.cos(a) * 56, y = py(p) + Math.sin(a) * 56;
+        if (Math.hypot(x, y) > R) continue;
+        const room = Math.min(80, ...pins.filter((q) => q !== p).map((q) => Math.hypot(px(q) - x, py(q) - y))) - Math.hypot(x, y) / 60;
+        if (room > best) { best = room; out.ox = x - p.x; out.oy = y - p.y; }
+      }
+    }
+    pins.push(out);
+    return out;
+  }
+  function split(p) {
+    remember(); scene = -1;
+    while (p.ids.length > 1) takeOut(p, top(p));
+    choose(p); settle(); elOf(p).focus({ preventScroll: true, focusVisible: kb });
+    hf.announce('Split up. Each lamp moves on its own again');
+  }
+  function apply(i) {
+    remember();
+    const s = SCENES[i], here = IDS.filter((id) => id !== 'globe' || reachable);
+    const keep = sel ? top(sel) : 'floor';
+    pins = [];
+    for (const id of here) {
+      lamps[id].b = s.set[id][2];
+      if (s.lock?.includes(id) && id !== s.lock[0]) continue;
+      const at = spot(s.set[id][0], s.set[id][1]);
+      pins.push(make(s.lock?.[0] === id ? [...s.lock] : [id], at.x, at.y, { sealed: s.lock?.[0] === id }));
+    }
+    scene = i; fan = null; note = ''; sel = pinOf(keep) || pins[0];
+    settle(); if (!first) hf.announce(s.name);
+  }
+  const elOf = (p) => p.sealed ? hubs.find((h) => h.pin === p).el : lamps[top(p)].el;
+
+  /* ---- words ---- */
+  function tell() {
+    const open = pins.find((p) => p.ids.length > 1 && !p.sealed), act = $('act');
+    if (!pins.includes(sel)) sel = pins[0];
+    const p = sel, colour = called(p.x, p.y), asking = note === 'globe';
+    root.classList.toggle('is-dragging', !!drag?.moved);
+    $('name').textContent = asking ? 'Window globe' : names(p);
+    let sub = cap(colour), hint = false, mode = '';
+    if (asking) { sub = 'Switched off at the wall'; mode = 'retry'; }
+    else if (note) { sub = note; hint = true; }
+    else if (drag?.moved) sub = drag.on ? `Let go to ${drag.on.sealed || p.sealed ? 'add to the group' : 'stack'}` : sub;
+    else if (open) { sub = `Tap the wheel to lock ${open.ids.length === 2 ? 'both' : `all ${open.ids.length}`}`; hint = true; }
+    else if (fan) { sub = 'Tap a lamp to take it out'; hint = true; }
+    if (!mode && !drag?.moved) mode = open ? 'lock' : p.sealed ? 'split' : '';
+    $('sub').textContent = sub; $('sub').className = hint ? 'is-hint' : '';
+    act.hidden = !mode; act.dataset.mode = mode;
+    act.className = 'lsw-act' + (mode === 'split' ? ' is-quiet' : '');
+    act.textContent = { lock: 'Lock together', split: 'Split up', retry: 'Try again' }[mode] || '';
+
+    const lv = Math.max(1, Math.round(level(p) * 100));
+    $('dim').setAttribute('aria-label', `Brightness, ${names(p)}`);
+    $('dim').setAttribute('aria-valuenow', lv); $('dim').setAttribute('aria-valuetext', `${lv} percent`);
+    $('pct').textContent = lv + '%';
+    $('undo').setAttribute('aria-disabled', !before.length);
+    [...$('scenes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === scene));
+
+    for (const id of IDS) {
+      const L = lamps[id], q = pinOf(id), el = L.el;
+      L.mark.classList.toggle('is-on', !!q && q === p && !asking);
+      const face = q && !q.sealed && top(q) === id, inFan = q && q === fan;
+      el.style.pointerEvents = face || inFan ? '' : 'none';
+      el.classList.toggle('is-sel', !!face && q === p);
+      el.classList.toggle('is-open-to', !!face && q !== p);
+      if (face) {
+        Object.entries(slider(q)).forEach(([k, v]) => el.setAttribute(k, v));
+      } else if (inFan) {
+        for (const k of ['aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-valuetext', 'aria-roledescription']) el.removeAttribute(k);
+        el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Take ${L.name} out`);
+      }
+      el.tabIndex = face || inFan ? 0 : -1;
+      if (face || inFan) el.style.visibility = ''; // or it cannot take focus yet
+      if (face || inFan) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+    }
+    for (const h of hubs) {
+      const q = h.pin;
+      h.el.style.pointerEvents = q ? '' : 'none';
+      h.el.tabIndex = q ? 0 : -1;
+      if (q) { h.el.style.visibility = ''; h.el.removeAttribute('aria-hidden'); h.el.textContent = q.ids.length; Object.entries(slider(q)).forEach(([k, v]) => h.el.setAttribute(k, v)); } else h.el.setAttribute('aria-hidden', 'true');
+      h.el.classList.toggle('is-sel', !!q && q === p);
+      h.el.classList.toggle('is-open-to', !!q && q !== p);
+    }
+  }
+  const slider = (p) => ({
+    role: 'slider', 'aria-roledescription': 'colour pin', 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-valuenow': Math.round(hueAt(p.x, p.y)) % 360,
+    'aria-label': p.sealed ? `Group: ${p.ids.map((id) => lamps[id].name).join(', ')}` : p.ids.length > 1 ? `${lamps[top(p)].name}, on top of ${p.ids.length - 1} more` : lamps[p.ids[0]].name,
+    'aria-valuetext': `${called(p.x, p.y)}, ${Math.round(satAt(p.x, p.y) * 100)} percent saturation`
+  });
+
+  /* ---- motion ---- */
+  const go = (s, dt, k, z) => {
+    if (still()) { s.v = s.to; s.d = 0; return false; }
+    const c = 2 * z * Math.sqrt(k);
+    for (let i = 0; i < 3; i++) { s.d += (k * (s.to - s.v) - c * s.d) * dt / 3; s.v += s.d * dt / 3; }
+    if (Math.abs(s.to - s.v) < 0.003 && Math.abs(s.d) < 0.03) { s.v = s.to; s.d = 0; return false; }
+    return true;
+  };
+  let raf = 0, last = 0, first = true, dimShown = spring(0.8), wave = null, slow = false;
+  const ties = {};
+  function fanSpot(p, i) { // an arc that opens towards the middle of the wheel
+    const n = p.ids.length, mid = Math.hypot(px(p), py(p)) < 40 ? -Math.PI / 2 : Math.atan2(-py(p), -px(p)), a = mid + (i - (n - 1) / 2) * 0.92;
+    return [px(p) + Math.cos(a) * 66, py(p) + Math.sin(a) * 66];
+  }
+  function frame(now) {
+    const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
+    last = now;
+    if (drag?.moved) carry(dt);
+    let busy = !!drag?.moved, dirty = false;
+    for (const id of IDS) {
+      const L = lamps[id], p = pinOf(id);
+      if (!p) { L.o.to = 0; L.s.to = 0.4; L.lit.to = 0; } else {
+        const k = p.ids.length - 1 - p.ids.indexOf(id), held = drag?.moved && drag.pin === p;
+        const hot = drag?.on === p ? 1.16 : 1;
+        L.o.to = p.sealed && p !== fan ? 0 : fan && p !== fan ? 0.3 : 1; // an open group clears the table
+        L.s.to = p.sealed && p !== fan ? 0.75 : p === fan ? 0.96 : (held ? 1.2 : 1) * hot;
+        L.r.to = p.sealed ? 0 : -14 * k;
+        if (p === fan) [L.x.to, L.y.to] = fanSpot(p, p.ids.indexOf(id));
+        else { L.x.to = px(p) - (p.sealed ? 0 : 17 * k); L.y.to = py(p) - (p.sealed ? 0 : 7 * k); }
+        L.el.style.zIndex = held ? 30 : p === fan ? 25 : 10 - k + (p === sel ? 8 : 0);
+        L.cx.to = p.x; L.cy.to = p.y; L.lit.to = L.b;
+        if (held && !drag.on && drag.eased) { L.x.v = L.x.to; L.y.v = L.y.to; L.x.d = L.y.d = 0; } // stuck to the finger
+        if (held && !drag.on) { L.cx.v = p.x; L.cy.v = p.y; L.cx.d = L.cy.d = 0; }
+      }
+      const kk = slow ? 90 : drag ? 700 : 300, move = go(L.x, dt, kk, .8) | go(L.y, dt, kk, .8) | go(L.s, dt, 500, .55) | go(L.o, dt, 500, 1) | go(L.r, dt, 300, .7);
+      const shine = go(L.cx, dt, slow ? 90 : 260, 1) | go(L.cy, dt, slow ? 90 : 260, 1) | go(L.lit, dt, 220, 1);
+      if (L.wink) { L.wink = still() ? 0 : Math.max(0, L.wink - dt * 3.4); dirty = true; busy = true; }
+      if (move | shine) busy = true;
+      if (shine || held(p)) dirty = true;
+      const c = light(L.cx.v, L.cy.v);
+      L.rgb = c;
+      L.el.style.transform = `translate(${L.x.v}px,${L.y.v}px) rotate(${L.r.v}deg) scale(${Math.max(0, L.s.v)})`;
+      L.el.style.opacity = clamp(L.o.v, 0, 1);
+      L.el.style.visibility = L.o.v < 0.02 && L.o.to === 0 ? 'hidden' : '';
+      tint(L.el, c);
+    }
+    for (const h of hubs) {
+      const p = h.pin;
+      if (p) { h.x.to = px(p); h.y.to = py(p); h.o.to = fan && p !== fan ? 0.3 : 1; h.s.to = (drag?.moved && drag.pin === p ? 1.28 : 1.1) * (drag?.on === p ? 1.14 : 1) * (p === fan ? 0.8 : 1); tint(h.el, light(lamps[top(p)].cx.v, lamps[top(p)].cy.v)); } else { h.o.to = 0; h.s.to = 0.6; }
+      if (p && drag?.moved && drag.pin === p && !drag.on && drag.eased) { h.x.v = h.x.to; h.y.v = h.y.to; h.x.d = h.y.d = 0; }
+      const kk = slow ? 90 : drag ? 700 : 300;
+      if (go(h.x, dt, kk, .8) | go(h.y, dt, kk, .8) | go(h.s, dt, 420, .45) | go(h.o, dt, 700, 1)) busy = true;
+      h.el.style.transform = `translate(${h.x.v}px,${h.y.v}px) scale(${Math.max(0, h.s.v)})`;
+      h.el.style.opacity = clamp(h.o.v, 0, 1); h.el.style.visibility = h.o.v < 0.02 && !p ? 'hidden' : '';
+      h.el.style.zIndex = p && drag?.pin === p ? 30 : p === fan ? 24 : p === sel ? 19 : 12;
+    }
+    // a thread from a counter to its real colour
+    for (const id of IDS) {
+      const p = pinOf(id), L = lamps[id];
+      ties[id] ||= (() => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = '<line/><circle r="4.500"/>'; $('ties').append(g); return g; })();
+      const show = p && top(p) === id && p !== fan && !(drag?.moved && drag.pin === p) && Math.hypot(p.ox + p.nx, p.oy + p.ny) > 16;
+      ties[id].style.display = show ? '' : 'none';
+      if (show) {
+        const [l, c] = ties[id].children;
+        l.setAttribute('x1', L.x.v); l.setAttribute('y1', L.y.v); l.setAttribute('x2', p.x); l.setAttribute('y2', p.y); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+      }
+    }
+    if (wave) {
+      wave.t += dt * 2.6; const t = Math.min(1, wave.t);
+      wave.el.setAttribute('r', still() ? 0 : 10 + wave.r * (1 - (1 - t) ** 2)); wave.el.style.opacity = (1 - t) * 0.9;
+      if (t >= 1) { wave.el.remove(); wave = null; } else busy = true;
+    }
+    dimShown.to = level(sel);
+    if (go(dimShown, dt, 700, 1)) busy = true;
+    const w = $('dim').clientWidth, x = clamp(dimShown.v, 0, 1) * (w - 26) + 18;
+    $('fill').style.transform = `scaleX(${x / w})`; $('grip').style.transform = `translateX(${x}px)`;
+    $('pct').style.transform = `translateX(${x > w / 2 ? x - 66 : x + 12}px)`;
+    $('dim').style.setProperty('--c', css(lamps[top(sel)].rgb));
+    if (dirty || first) { paint(); first = false; }
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+  const held = (p) => drag?.moved && drag.pin === p;
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function tint(el, c) {
+    el.style.setProperty('--c', css(c));
+    el.style.setProperty('--i', c[0] * .3 + c[1] * .59 + c[2] * .11 > 118 ? '#16181c' : '#fff');
+  }
+
+  /* ---- the room ---- */
+  const lc = $('light').getContext('2d'), bc = $('bloom').getContext('2d');
+  function blob(g, x, y, rx, ry, c, a, core) {
+    if (a <= 0.004) return;
+    g.save(); g.translate(x, y); g.scale(rx, ry);
+    const f = g.createRadialGradient(0, 0, 0, 0, 0, 1), s = (o, k) => f.addColorStop(o, `rgb(${c.map(Math.round).join(' ')} / ${clamp(a * k, 0, 1)})`);
+    if (core) { s(0, 1); s(.3, .5); s(.6, .14); s(1, 0); } else { s(0, 1); s(.18, .82); s(.4, .46); s(.65, .16); s(.85, .04); s(1, 0); }
+    g.fillStyle = f; g.fillRect(-1, -1, 2, 2); g.restore();
+  }
+  function paint() {
+    lc.globalCompositeOperation = 'source-over';
+    const sky = lc.createLinearGradient(0, 0, 0, 264); sky.addColorStop(0, '#383c55'); sky.addColorStop(1, '#292a38');
+    lc.fillStyle = sky; lc.fillRect(0, 0, 390, 264);
+    lc.globalCompositeOperation = 'lighter'; // light adds up
+    bc.clearRect(0, 0, 390, 264); bc.globalCompositeOperation = 'lighter';
+    for (const id of IDS) {
+      const L = lamps[id], b = clamp(L.lit.v, 0, 1) ** 1.05 * (1 - 0.6 * Math.sin(L.wink * Math.PI) * (L.wink > 0));
+      for (const [x, y, rx, ry, p] of L.glow) blob(lc, x, y, rx * 1.12, ry * 1.12, L.rgb, p * b * 1.18);
+      blob(bc, L.at[0], L.at[1], id === 'strip' ? 66 : 48, id === 'strip' ? 26 : 44, L.rgb, 0.5 * b, true);
+      const hot = Math.min(1, b * 1.6), off = [74, 68, 66];
+      $('room').style.setProperty('--e-' + id, css(L.rgb.map((v, i) => off[i] + (v + (255 - v) * 0.42 - off[i]) * hot)));
+    }
+  }
+
+  /* ---- hands ---- */
+  const at = (e) => { const b = area.getBoundingClientRect(); return { x: e.clientX - b.left - 195, y: e.clientY - b.top - 172 }; };
+  function hit(p, reach) {
+    let best = null, near = reach;
+    const look = (x, y, what) => { const d = Math.hypot(x - p.x, y - p.y); if (d < near) { near = d; best = what; } };
+    if (fan) fan.ids.forEach((id, i) => look(...fanSpot(fan, i), { pin: fan, out: id }));
+    if (!best) for (const q of pins) look(px(q), py(q), { pin: q });
+    return best;
+  }
+  let kb = false;
+  addEventListener('pointerdown', () => { kb = false; }, true);
+  addEventListener('keydown', () => { kb = true; }, true);
+
+  area.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || e.target.closest('button')) return;
+    e.preventDefault(); // focus is given by hand below
+    const p = at(e), touch = e.pointerType !== 'mouse', h = hit(p, touch ? 34 : 27);
+    area.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, touch, from: p, p, moved: false, pin: h?.pin, out: h?.out, on: null, speed: 0, t: e.timeStamp };
+    if (h && !h.out) { choose(h.pin); elOf(h.pin).focus({ preventScroll: true, focusVisible: false }); }
+    tell(); wake();
+  });
+  function lift() { // the press has become a drag
+    const d = drag;
+    remember(); scene = -1; note = ''; d.moved = true;
+    const at0 = d.out ? [lamps[d.out].x.v, lamps[d.out].y.v] : [px(d.pin), py(d.pin)];
+    if (d.out) { d.pin = takeOut(d.pin, d.out, true); choose(d.pin); }
+    else if (!d.pin.sealed && d.pin.ids.length > 1) { // an open stack gives up its top lamp
+      d.pin = takeOut(d.pin, top(d.pin), true); choose(d.pin, false);
+      note = 'Only the top lamp came out';
+    }
+    fan = null;
+    d.gx = at0[0] - d.from.x; d.gy = at0[1] - d.from.y; d.eased = !d.touch;
+    d.shy = d.out || note ? 1 : 0; // do not snap straight back onto the stack it left
+    const keepNote = note; settle(); note = keepNote;
+    area.classList.add('is-grabbing');
+  }
+  function carry(dt) { // every frame: where the counter wants to be
+    const d = drag, p = d.pin;
+    if (d.touch) { const k = still() ? 1 : 1 - Math.exp(-dt * 16); d.gx += (0 - d.gx) * k; d.gy += (-LIFT - d.gy) * k; }
+    let x = d.p.x + d.gx, y = d.p.y + d.gy;
+    const r = Math.hypot(x, y); if (r > R) { x *= R / r; y *= R / r; } // slides along the rim
+    let on = null, near = d.on ? LET_GO : CATCH;
+    for (const q of pins) if (q !== p) { const m = Math.hypot(px(q) - x, py(q) - y); if (m < near) { near = m; on = q; } }
+    if (d.shy) { if (on) on = null; else if (Math.min(...pins.filter((q) => q !== p).map((q) => Math.hypot(px(q) - x, py(q) - y)), 99) > LET_GO) d.shy = 0; }
+    if (on && !d.on && d.speed > 900) on = null; // sweeping past is not a drop
+    d.speed *= Math.exp(-dt * 14);
+    if (on !== d.on) { d.on = on; if (on && d.touch && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(9); }
+    p.ox = p.oy = p.nx = p.ny = 0;
+    if (on) { p.x = on.x; p.y = on.y; p.ox = px(on) - on.x + 9; p.oy = py(on) - on.y - 8; d.eased = false; } else {
+      p.x = x; p.y = y;
+      if (!d.eased) { const L = p.sealed ? hubs.find((h) => h.pin === p) : lamps[top(p)]; if (Math.hypot(L.x.v - x, L.y.v - y) < 3) d.eased = true; }
+    }
+    tell();
+  }
+  area.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== drag?.id) return;
+    const p = at(e), dt = Math.max(1, e.timeStamp - drag.t) / 1000;
+    drag.speed = Math.max(drag.speed * 0.6, Math.hypot(p.x - drag.p.x, p.y - drag.p.y) / dt); drag.t = e.timeStamp;
+    drag.p = p;
+    if (!drag.moved && Math.hypot(p.x - drag.from.x, p.y - drag.from.y) > (drag.touch ? 7 : 3)) { if (drag.pin) lift(); else drag.stray = true; }
+    wake();
+  });
+  function drop(cancel) {
+    const d = drag;
+    if (!d) return;
+    if (d.moved) { d.speed = 0; if (!cancel) carry(0); }
+    drag = null; area.classList.remove('is-grabbing');
+    if (d.moved) {
+      if (cancel) return undo();
+      const kept = note;
+      if (d.on) { d.pin.ox = d.pin.oy = 0; stack(d.pin, d.on); note = ''; } else note = kept;
+      settle();
+      if (!hf.preview) elOf(sel).focus({ preventScroll: true, focusVisible: false });
+      note && setTimeout(() => { if (note === kept) { note = ''; tell(); } }, 4200);
+      return;
+    }
+    if (cancel || d.stray) return tell();
+    if (d.out) { remember(); scene = -1; const out = takeOut(d.pin, d.out); choose(out); settle(); hf.announce(`${lamps[d.out].name} is out of the group. Its colour has not changed`); return; }
+    if (d.pin) { fan = d.pin.sealed && fan !== d.pin ? d.pin : null; return settle(); }
+    if (Math.hypot(d.p.x, d.p.y) > 160) return tell();
+    if (fan) { fan = null; return settle(); }
+    const open = pins.filter((q) => q.ids.length > 1 && !q.sealed);
+    if (open.length) { ripple(d.p, Math.hypot(px(open[0]) - d.p.x, py(open[0]) - d.p.y)); lock(open); } else { note = ''; tell(); }
+  }
+  function ripple(p, r) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('class', 'lsw-wave'); el.setAttribute('cx', p.x); el.setAttribute('cy', p.y); $('ties').append(el);
+    wave?.el.remove(); wave = { el, t: 0, r };
+  }
+  area.addEventListener('pointerup', (e) => { if (e.pointerId === drag?.id) { drag.p = at(e); drop(false); } });
+  area.addEventListener('pointercancel', (e) => { if (e.pointerId === drag?.id) drop(true); });
+
+  // The lamp in the picture is the same lamp.
+  $('room').addEventListener('click', (e) => {
+    const b = $('room').getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    const id = IDS.map((id) => [Math.hypot(lamps[id].at[0] - x, lamps[id].at[1] - y), id]).sort((a, b) => a[0] - b[0])[0];
+    if (id[0] > 46) return;
+    if (!pinOf(id[1])) return ask();
+    choose(pinOf(id[1])); settle();
+  });
+  function ask() { note = 'globe'; tell(); hf.announce('Window globe is switched off at the wall, so its colour cannot change'); }
+  $('off').onclick = ask;
+  function retry() {
+    $('off').classList.add('is-asking'); $('name').textContent = 'Window globe'; $('sub').textContent = 'Looking for it…'; $('act').hidden = true;
+    setTimeout(() => {
+      reachable = true; $('off').hidden = true; $('off').classList.remove('is-asking');
+      const G = lamps.globe, s = SCENES[0].set.globe, p = spot(s[0], s[1]);
+      G.x.v = 163; G.y.v = -142; G.cx.v = p.x; G.cy.v = p.y; G.b = s[2]; // comes in from where it was waiting
+      pins.push(make(['globe'], p.x, p.y)); choose(pins.at(-1)); note = 'Back on, and ready to move'; const n = note; settle(); note = n; tell();
+      hf.announce('Window globe is back on'); setTimeout(() => { if (note === n) { note = ''; tell(); } }, 3500);
+      G.el.focus({ preventScroll: true, focusVisible: kb });
+    }, 1100);
+  }
+  $('act').onclick = () => { const m = $('act').dataset.mode; if (m === 'lock') lock(pins.filter((p) => p.ids.length > 1 && !p.sealed)); else if (m === 'split') split(sel); else retry(); };
+  $('undo').onclick = undo;
+
+  /* ---- keys on a counter ---- */
+  let nudged = null, nudgeTimer;
+  area.addEventListener('focusin', (e) => {
+    const p = e.target.dataset.lamp ? pinOf(e.target.dataset.lamp) : hubs[e.target.dataset.hub]?.pin;
+    if (p && p !== sel && !drag && p !== fan) { choose(p); tell(); wake(); }
+  });
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey || drag) return;
+    const el = document.activeElement === document.body ? elOf(sel) : document.activeElement, id = el?.dataset?.lamp, p = id ? pinOf(id) : hubs[el?.dataset?.hub]?.pin;
+    if (e.key === 'Escape' && fan) { const f = fan; fan = null; settle(); elOf(f).focus(); return; }
+    if (!p) return;
+    if (p === fan && id) { // a lamp in an open group
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault(); remember(); scene = -1; choose(takeOut(p, id)); settle(); el.focus();
+      return hf.announce(`${lamps[id].name} is out of the group. Its colour has not changed`);
+    }
+    const turn = { ArrowLeft: -1, ArrowRight: 1 }[e.key], out = { ArrowUp: 1, ArrowDown: -1 }[e.key], k = e.key.toLowerCase();
+    if (turn || out) {
+      e.preventDefault();
+      let q = p;
+      if (nudged !== p) { remember(); scene = -1; }
+      if (p.ids.length > 1 && !p.sealed) { q = takeOut(p, id, true); note = 'Only the top lamp came out'; }
+      const h = hueAt(q.x, q.y) + (turn || 0) * (e.shiftKey ? 15 : 4), s = clamp(satAt(q.x, q.y) + (out || 0) * (e.shiftKey ? 0.12 : 0.04), 0.02, 1);
+      Object.assign(q, spot(h, s), { ox: 0, oy: 0 });
+      nudged = sel = q; clearTimeout(nudgeTimer); nudgeTimer = setTimeout(() => { nudged = null; }, 900);
+      settle();
+    } else if (k === 'g') {
+      const near = pins.filter((q) => q !== p).sort((a, b) => Math.hypot(px(a) - px(p), py(a) - py(p)) - Math.hypot(px(b) - px(p), py(b) - py(p)))[0];
+      if (!near) return;
+      remember(); scene = -1; stack(p, near); seal(near); settle(); elOf(near).focus();
+      hf.announce(`Grouped: ${near.ids.map((i) => lamps[i].name).join(', ')}`);
+    } else if (k === 'u' && p.ids.length > 1) split(p);
+    else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (p.sealed) { fan = fan === p ? null : p; settle(); if (fan) { lamps[p.ids[0]].el.focus(); hf.announce('Group open. Choose a lamp to take out, Escape to close'); } } else if (p.ids.length > 1) lock([p]);
+    }
+  });
+
+  /* ---- brightness: lamps in a group keep their ratio ---- */
+  const dim = $('dim');
+  let dimming = null, dimmed = 0;
+  function setLevel(v) {
+    const p = sel, now = level(p), next = clamp(v, 0.01, 1);
+    p.ids.forEach((id) => { lamps[id].b *= next / now; });
+    scene = -1; tell(); wake();
+  }
+  const dimAt = (e) => { const b = dim.getBoundingClientRect(); return (e.clientX - b.left - 18) / (b.width - 26); };
+  dim.addEventListener('pointerdown', (e) => {
+    if (e.button || dimming) return;
+    if (note === 'globe') note = '';
+    dim.setPointerCapture(e.pointerId); remember();
+    const grip = (dimAt(e) - level(sel)); // on the grip it does not jump; elsewhere it comes to the finger
+    dimming = { id: e.pointerId, off: Math.abs(grip) < 0.07 ? grip : 0 };
+    setLevel(dimAt(e) - dimming.off);
+  });
+  dim.addEventListener('pointermove', (e) => { if (e.pointerId === dimming?.id) setLevel(dimAt(e) - dimming.off); });
+  for (const t of ['pointerup', 'pointercancel']) dim.addEventListener(t, (e) => { if (e.pointerId === dimming?.id) { dimming = null; if (t === 'pointercancel') undo(); else tell(); } });
+  function dimBy(d) { const now = performance.now(); if (now - dimmed > 900) remember(); dimmed = now; setLevel(Math.round(level(sel) * 100 + d) / 100); }
+  dim.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 20, PageDown: -20, Home: -100, End: 100 }[e.key];
+    if (d && !e.ctrlKey && !e.metaKey) { e.preventDefault(); dimBy(d); }
+  });
+  addEventListener('wheel', (e) => { if (e.ctrlKey || drag) return; e.preventDefault(); dimBy(clamp(-e.deltaY / 10, -5, 5)); }, { passive: false });
+
+  SCENES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<i aria-hidden="true">${['strip', 'lantern', 'floor', 'read'].map((id) => { const p = spot(...s.set[id]); return `<s style="background:${css(light(p.x, p.y))}"></s>`; }).join('')}</i>${s.name}`;
+    b.onclick = () => apply(i);
+    $('scenes').append(b);
+  });
+
+  /* ---- start ---- */
+  apply(0); before = []; sel = pinOf('floor');
+  for (const id of IDS) { const L = lamps[id], p = pinOf(id) || { x: 0, y: 0 }; L.cx.v = p.x; L.cy.v = p.y; L.b = SCENES[0].set[id][2]; L.lit.v = pinOf(id) ? L.b : 0; L.x.v = p.x * 0.55; L.y.v = p.y * 0.55; L.s.v = 0.6; }
+  settle();
+
+  /* Gallery card: one counter is laid on another, they lock, and the pair crosses from blue to amber. */
+  if (hf.preview && !still()) {
+    let timer, step = 0;
+    const mv = (x, y) => { drag.p = { x, y }; wake(); };
+    const grab = (id) => { const p = pinOf(id); choose(p); drag = { from: { x: px(p), y: py(p) }, p: { x: px(p), y: py(p) }, moved: false, pin: p, on: null, speed: 0 }; lift(); };
+    let run = null;
+    function glide(to, ms, then) { // eased along an arc through the wheel
+      const a = { ...drag.p }, t0 = performance.now(), b = typeof to === 'function' ? to : (k) => [a.x + (to.x - a.x) * k, a.y + (to.y - a.y) * k];
+      run = () => { const k = Math.min(1, (performance.now() - t0) / ms), q = k * k * (3 - 2 * k); mv(...b(q)); if (k < 1) timer = setTimeout(run, 16); else timer = setTimeout(then, 260); };
+      run();
+    }
+    const blue = spot(232, 0.8), acts = [
+      () => { grab('strip'); glide(blue, 1300, next); },
+      () => { drop(false); timer = setTimeout(next, 300); },
+      () => { grab('floor'); glide({ x: blue.x + 6, y: blue.y - 6 }, 1500, next); },
+      () => { drop(false); timer = setTimeout(next, 1000); },
+      () => { ripple({ x: 40, y: 60 }, 120); lock(pins.filter((p) => p.ids.length > 1)); timer = setTimeout(next, 700); },
+      () => { grab('strip'); glide((k) => { const s = spot(232 + 166 * k, 0.8); return [s.x, s.y]; }, 3600, next); },
+      () => { drop(false); timer = setTimeout(next, 2000); },
+      () => { apply(0); before = []; sel = pinOf('floor'); tell(); timer = setTimeout(next, 1700); }
+    ];
+    function next() { acts[step++ % acts.length](); }
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', () => { clearTimeout(timer); if (drag) drop(false); step = 0; apply(0); before = []; timer = setTimeout(next, 900); });
+    // The card opens on a locked pair, about to cross the wheel.
+    const pair = pinOf('strip'); pins.splice(pins.indexOf(pinOf('floor')), 1); pair.ids.push('floor'); Object.assign(pair, blue, { sealed: true }); scene = -1; sel = pair; step = 5; settle();
+    if (!hf.paused) timer = setTimeout(next, 1500);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

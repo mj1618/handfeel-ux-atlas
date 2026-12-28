@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bezel Twist to Answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { display: grid; place-items: center; }
+  .btw {
+    --cw: var(--good); --ccw: var(--bad); --side: var(--good);
+    position: relative; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: var(--surface); color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none; line-height: 1.2; text-align: center;
+  }
+  .btw[data-kind="alarm"] { --ccw: var(--info); }
+  .btw [hidden] { display: none !important; }
+
+  /* The ring: 24 detents, a pawl that flicks as they pass, and a track on each side of the top. */
+  .btw-ring { position: absolute; inset: 0; width: 240px; height: 240px; pointer-events: none; z-index: 3; overflow: visible; }
+  .btw-ring .tick { stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
+  .btw-ring .tick.big { stroke: var(--text); stroke-width: 3.5; }
+  .btw-ring .track { fill: none; stroke: var(--surface-2); stroke-width: 10; stroke-linecap: round; }
+  .btw-ring .arc { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .btw-ring .pawl { fill: var(--accent); stroke: var(--surface); stroke-width: 2; stroke-linejoin: round; }
+  .btw-ring .chev { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: btw-lead 1.8s infinite; }
+  .btw-ring .chev.b { animation-delay: .22s; }
+  .btw-ring .gate circle { stroke: var(--surface); stroke-width: 2; }
+  .btw-ring .gate path { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btw.is-turning .chev { visibility: hidden; }
+  @keyframes btw-lead { 0%, 45%, 100% { opacity: .35; } 20% { opacity: 1; } }
+
+  /* The hit area of the ring: everything outside a 172 px circle. Scenes sit above it, so their buttons win. */
+  .btw-band { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+  .btw.is-held, .btw.is-held .btw-band { cursor: grabbing; }
+
+  .btw-flood { position: absolute; inset: 0; pointer-events: none; background: color-mix(in oklab, var(--side) 24%, var(--surface)); clip-path: circle(0 at 50% 50%); }
+  .btw-flood.is-done { z-index: 2; background: var(--side); display: grid; place-content: center; justify-items: center; gap: 6px; color: var(--surface); font-size: 21px; font-weight: 700; }
+  .btw.is-done .gate, .btw.is-done #btw-tracks { visibility: hidden; }
+  .btw-flood svg { width: 58px; height: 58px; display: none; }
+  .btw-flood span { display: none; }
+  .btw-flood.is-done svg { display: block; }
+  .btw-flood.is-done span { display: block; }
+
+  .btw section { position: absolute; inset: 0; pointer-events: none; outline: 0; }
+  .btw section > * { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; }
+  .btw button, .btw [role=slider] { pointer-events: auto; }
+  .btw button { border: 0; padding: 0; background: none; color: var(--text); cursor: pointer; touch-action: manipulation; font-weight: 600; }
+  .btw button:focus-visible, .btw [role=slider]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .btw-name { top: 55px; width: 140px; font-size: 18px; line-height: 20px; font-weight: 650; text-wrap: balance; }
+  .btw-tag { top: 77px; width: 140px; font-size: 13px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .btw[data-kind="alarm"] .btw-name { top: 60px; }
+  .btw[data-kind="alarm"] .btw-tag { top: 40px; font-size: 16px; line-height: 20px; }
+
+  .btw-face { top: 106px; width: 60px; height: 60px; }
+  .btw[data-kind="alarm"] .btw-face { top: 112px; }
+  .btw-disc { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 22px; font-weight: 700; }
+  .btw-disc svg { width: 40px; height: 40px; }
+  .btw-face::before, .btw-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: btw-pulse 2s infinite cubic-bezier(.2,.6,.3,1); }
+  .btw-face::after { animation-delay: .35s; }
+  .btw.is-turning .btw-face::before, .btw.is-turning .btw-face::after { animation: none; }
+  @keyframes btw-pulse { 0% { opacity: .8; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.42); } }
+
+  .btw section > .btw-pick { top: 111px; width: 58px; height: 72px; transform: none; display: grid; justify-items: center; align-content: start; gap: 5px; font-size: 13px; line-height: 16px; border-radius: 16px; }
+  .btw[data-kind="alarm"] section > .btw-pick { top: 117px; }
+  .btw section > .btw-no { left: 27px; } .btw section > .btw-yes { left: 155px; }
+  .btw-pick i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; color: var(--surface); }
+  .btw-no i { background: var(--ccw); } .btw-yes i { background: var(--cw); }
+  .btw-pick svg { width: 26px; height: 26px; }
+  .btw-pick:active i { filter: brightness(.88); }
+
+  .btw .hand { fill: none; stroke: currentColor; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
+  .btw .line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* In the call */
+  .btw-who { top: 40px; width: 150px; font-size: 16px; line-height: 20px; font-weight: 650; }
+  .btw-clock { top: 60px; font-size: 14px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .btw-wave { top: 82px; width: 122px; height: 48px; display: flex; align-items: center; justify-content: space-between; border-radius: 12px; }
+  .btw-wave i { width: 4px; height: 44px; border-radius: 2px; background: var(--accent); transform: scaleY(.1); }
+  .btw section > .btw-round { top: 141px; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; transform: none; }
+  .btw section > .btw-less { left: 39px; } .btw section > .btw-more { left: 157px; }
+  .btw section > .btw-end { left: 90px; top: 144px; width: 60px; height: 60px; background: var(--bad); color: var(--surface); }
+  .btw-round svg { width: 22px; height: 22px; } .btw-end svg { width: 32px; height: 32px; }
+  .btw-round:active, .btw-reply:active, .btw-chip:active { filter: brightness(.9); }
+
+  /* Rejected: say why */
+  .btw-said { top: 34px; width: 130px; font-size: 15px; line-height: 18px; font-weight: 650; }
+  .btw section > .btw-reply { width: 156px; height: 40px; border-radius: 20px; background: var(--surface-2); font-size: 15px; }
+  .btw section > .btw-reply:focus { background: var(--accent); color: var(--on-accent); }
+
+  /* Watch face */
+  .btw-time { top: 46px; font-size: 53px; line-height: 60px; font-weight: 300; font-variant-numeric: tabular-nums; }
+  .btw-day { top: 32px; font-size: 13px; line-height: 16px; color: var(--text-muted); }
+  .btw-last { top: 110px; width: 170px; font-size: 14px; line-height: 18px; min-height: 36px; display: grid; place-content: center; }
+  .btw section > .btw-chip { top: 154px; height: 42px; border-radius: 21px; background: var(--surface-2); font-size: 14px; transform: none; }
+  .btw section > .btw-again { left: 43px; width: 82px; } .btw section > .btw-wake { left: 131px; width: 66px; }
+  .btw section > .btw-off { left: 74px; width: 92px; }
+
+  .btw.is-paused *, .btw.is-paused *::before, .btw.is-paused *::after { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) { .btw *, .btw *::before, .btw *::after { animation: none !important; } .btw-ring .chev { opacity: 1; } }
+</style>
+
+<main class="btw" id="btw" data-kind="call">
+  <div class="btw-flood" id="btw-flood" aria-hidden="true"><svg viewBox="0 0 24 24"></svg><span></span></div>
+  <div class="btw-band" id="btw-band"></div>
+
+  <section data-scene="ask" tabindex="-1" role="group" aria-label="Incoming call" hidden>
+    <h1 class="btw-name" id="btw-name"></h1>
+    <p class="btw-tag" id="btw-tag"></p>
+    <div class="btw-face" aria-hidden="true"><div class="btw-disc" id="btw-disc"></div></div>
+    <button type="button" class="btw-pick btw-no" id="btw-no"><i><svg viewBox="0 0 24 24" aria-hidden="true"></svg></i><span></span></button>
+    <button type="button" class="btw-pick btw-yes" id="btw-yes" data-focus><i><svg viewBox="0 0 24 24" aria-hidden="true"></svg></i><span></span></button>
+  </section>
+
+  <section data-scene="talk" tabindex="-1" role="group" aria-label="Call with Odette Marsh" hidden>
+    <h1 class="btw-who">Odette Marsh</h1>
+    <p class="btw-clock" id="btw-clock">0:00</p>
+    <div class="btw-wave" id="btw-wave" role="slider" tabindex="0" data-focus aria-label="Volume" aria-valuemin="0" aria-valuemax="10"></div>
+    <button type="button" class="btw-round btw-less" id="btw-less" aria-label="Quieter"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M6 12h12"/></svg></button>
+    <button type="button" class="btw-round btw-end" id="btw-end" aria-label="End call"></button>
+    <button type="button" class="btw-round btw-more" id="btw-more" aria-label="Louder"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M6 12h12M12 6v12"/></svg></button>
+  </section>
+
+  <section data-scene="reply" tabindex="-1" role="group" aria-label="Call rejected. Send a reply?" hidden>
+    <h1 class="btw-said">Send a reply?</h1>
+    <button type="button" class="btw-reply" style="top:62px" data-focus>In a meeting</button>
+    <button type="button" class="btw-reply" style="top:106px">Call you in 10</button>
+    <button type="button" class="btw-reply" style="top:150px">On my way</button>
+  </section>
+
+  <section data-scene="face" tabindex="-1" role="group" aria-label="Watch face" hidden>
+    <p class="btw-day">Tue 6 Oct</p>
+    <p class="btw-time" id="btw-time">06:41</p>
+    <p class="btw-last" id="btw-last"></p>
+    <button type="button" class="btw-chip btw-again" id="btw-again" data-focus>New call</button>
+    <button type="button" class="btw-chip btw-wake" id="btw-wake">Alarm</button>
+    <button type="button" class="btw-chip btw-off" id="btw-off" data-focus>Turn off</button>
+  </section>
+
+  <svg class="btw-ring" viewBox="-120 -120 240 240" aria-hidden="true">
+    <g id="btw-ticks"></g>
+    <g id="btw-tracks">
+      <path class="track" id="btw-trackl"/><path class="track" id="btw-trackr"/>
+      <path class="chev" d="M-3 -4l4 4l-4 4" transform="rotate(12) translate(0 -103)"/><path class="chev b" d="M-3 -4l4 4l-4 4" transform="rotate(23) translate(0 -103)"/>
+      <path class="chev" d="M3 -4l-4 4l4 4" transform="rotate(-12) translate(0 -103)"/><path class="chev b" d="M3 -4l-4 4l4 4" transform="rotate(-23) translate(0 -103)"/>
+    </g>
+    <path class="track" id="btw-voltrack"/>
+    <path class="arc" id="btw-arc"/>
+    <g class="gate" id="btw-gate-l"><circle r="10"/><path/></g>
+    <g class="gate" id="btw-gate-r"><circle r="10"/><path/></g>
+    <g id="btw-pawl"><path class="pawl" d="M-6 -119.5L6 -119.5L0 -106Z"/></g>
+  </svg>
+  <div role="alert" id="btw-alert" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('btw-' + id);
+  const root = $('btw') || document.getElementById('btw');
+  const ringer = $('ticks'), arc = $('arc'), flood = $('flood'), band = $('band'), pawl = $('pawl');
+
+  const DETENT = 15, NEED = 3;            // 24 stops round the ring, three of them commit (45 degrees)
+  const IDLE = hf.preview ? 1600 : 700;                       // hands off this long before the commit: it all springs back
+  const DEAF = 500;                       // after a commit: a real flick overshoots, and must not leak into the next screen
+  const R = 103, RIM = 86;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const still = () => hf.reducedMotion;
+
+  const HANG = '<path class="hand" d="M4.4 16v-2.4c4.6-3.8 10.6-3.8 15.2 0V16"/>';
+  const LIFT = `<g transform="rotate(-135 12 12)">${HANG}</g>`;
+  const TICK = '<path class="line" d="M5 12.5l5 5L19.5 7"/>';
+  const ZED = '<path class="line" d="M4 10h7l-7 9h7M14 4h6l-6 7h6"/>';
+  const LOAF = '<svg viewBox="0 0 40 40"><path d="M5 20c0-7 7-11 15-11s15 4 15 11c0 3-1.600 4.400-3 5v5H8v-5c-1.400-.6-3-2-3-5z" fill="currentColor"/><path d="M14 13l3 7M21 12l3 7M28 14l2 5" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round"/></svg>';
+  const ASKS = {
+    call: { name: 'Odette Marsh', tag: 'Harbour Bakery', disc: 'OM', no: ['Reject', HANG, 'Rejected'], yes: ['Answer', LIFT, 'Answered'], alert: 'Incoming call from Odette Marsh, Harbour Bakery. Answer or reject.' },
+    alarm: { name: 'Take the sourdough out', tag: '06:45', disc: LOAF, no: ['Snooze', ZED, 'Snoozed'], yes: ['Dismiss', TICK, 'Dismissed'], alert: 'Alarm: take the sourdough out. Dismiss or snooze.' },
+  };
+  const GATE = { yes: 'M-4.500 .5l3 3l6-6.500', x: 'M-3.500 -3.500l7 7M3.500 -3.500l-7 7', zz: 'M-3.500 -3.500h7l-7 7h7' };
+
+  /* ---- the ring ---- */
+  for (let i = 0; i < 24; i++) ringer.insertAdjacentHTML('beforeend', `<path class="tick${i % 6 ? '' : ' big'}" d="M0 -117.500V-112" transform="rotate(${i * DETENT})"/>`);
+  const at = (deg, r = R) => { const a = deg * Math.PI / 180; return `${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`; };
+  function sweep(from, to) { // an arc from one bearing to another, clockwise when to > from
+    const span = clamp(to - from, -359.9, 359.9);
+    return `M${at(from)}A${R} ${R} 0 ${Math.abs(span) > 180 ? 1 : 0} ${span > 0 ? 1 : 0} ${at(from + span)}`;
+  }
+  $('trackl').setAttribute('d', sweep(0, -45)); $('trackr').setAttribute('d', sweep(0, 45)); $('voltrack').setAttribute('d', sweep(-75, 75));
+  $('gate-l').setAttribute('transform', `translate(${at(-45)})`); $('gate-r').setAttribute('transform', `translate(${at(45)})`);
+  $('end').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${HANG}</svg>`;
+
+  let scene = '', kind = 'call';
+  let want = 0, pos = 0, vel = 0;     // ring position in detents: asked for, and where it is
+  let home = 0;                       // where this question started
+  let clicked = 0, kick = 0, kickV = 0;
+  let deafUntil = 0, held = null, raf = 0, before = 0;
+  let commit = null;                  // { dir, from, t } while an outcome closes the ring
+  let volume = 6, spin = 0, talkT = 0, shownVol = 0;
+  let drain = null;                   // { from, ms, left } a ring that empties: the reply offer and the snooze
+  const now = () => performance.now();
+  const turned = () => want - home;
+
+  const bars = Array.from({ length: 15 }, () => $('wave').appendChild(document.createElement('i')));
+
+  function draw(t) {
+    // A detent lingers on its stop and hurries to the next.
+    const whole = Math.floor(pos), f = pos - whole, a = f ** 1.7, near = whole + a / (a + (1 - f) ** 1.7);
+    ringer.setAttribute('transform', `rotate(${near * DETENT})`);
+    pawl.setAttribute('transform', `rotate(${kick * 5}) translate(0 ${-Math.abs(kick) * 2.5})`);
+
+    if (scene === 'ask') {
+      const p = clamp((near - home) / NEED, -1.05, 1.05), side = Math.sign(p) || 1, m = Math.min(1, Math.abs(p));
+      let deg = p * 45, reach = m * 74;
+      if (commit) { // the arc runs on from where the hand left it, right round to the top
+        const c = clamp((t - commit.t) / (still() ? 1 : 260), 0, 1), e = c * c * (3 - 2 * c);
+        deg = commit.dir * (Math.abs(commit.from) + (360 - Math.abs(commit.from)) * e);
+        reach = 74 + e * 150;
+      }
+      const s = commit ? commit.dir : side;
+      root.style.setProperty('--side', s > 0 ? 'var(--cw)' : 'var(--ccw)');
+      arc.setAttribute('d', Math.abs(deg) > 0.5 ? sweep(0, deg) : '');
+      arc.style.stroke = flood.classList.contains('is-done') ? 'var(--surface)' : 'var(--side)';
+      const lit = m > 0.02 || commit;
+      flood.style.clipPath = `circle(${lit ? 16 + reach : 0}px at ${120 + s * 64}px ${kind === 'alarm' ? 142 : 136}px)`;
+      $('disc').style.transform = still() ? '' : `translateX(${p * 13}px) rotate(${p * 22}deg)`;
+      for (const [id, dir] of [['no', -1], ['yes', 1]]) {
+        const mine = dir === s ? m : 0, other = dir === s ? 0 : m, el = $(id);
+        el.firstChild.style.transform = `translateX(${-dir * mine * 3}px) scale(${1 + mine * 0.2 - other * 0.28})`;
+        el.style.opacity = 1 - other * 0.6;
+        el.lastChild.style.transform = `translateY(${mine * 7}px) scale(${1 + mine * 0.25})`;
+        el.lastChild.style.fontWeight = mine > 0.05 ? 800 : 600;
+      }
+      root.classList.toggle('is-turning', !!lit);
+    } else if (scene === 'talk') {
+      const v = clamp(volume + (near - Math.round(want)), 0, 10);
+      arc.setAttribute('d', v > 0.03 ? sweep(-75, -75 + v * 15) : '');
+      arc.style.stroke = 'var(--accent)';
+      bars.forEach((b, i) => {
+        const x = (t - talkT) / 1000, talk = 0.5 + 0.5 * Math.sin(x * 1.7) * Math.sin(x * 0.63 + 1);
+        const n = still() ? 0.35 + 0.3 * Math.sin(i * 1.9) : Math.abs(Math.sin(x * 7.3 + i * 1.1) * Math.sin(x * 4.1 + i * 2.3)) * (0.35 + 0.65 * talk) * (1 - Math.abs(i - 7) / 11);
+        b.style.transform = `scaleY(${clamp(0.09 + n * (0.1 + v / 10 * 1.5), 0.09, 1)})`;
+      });
+    } else if (drain) {
+      arc.setAttribute('d', drain.left > 0.004 ? sweep(0, 360 * drain.left) : '');
+      arc.style.stroke = scene === 'face' ? 'var(--info)' : 'var(--text-muted)';
+    } else arc.setAttribute('d', '');
+  }
+
+  function frame(t) {
+    const dt = clamp((t - before) / 1000, 0.001, 0.034);
+    before = t;
+    if (still()) { pos = want; vel = kick = kickV = 0; } else {
+      // Turning is stiff. Springing back is softer and goes a little past.
+      const back = want === home && scene === 'ask', k = held ? 5200 : back ? 420 : 1900, c = 2 * Math.sqrt(k) * (held ? 1 : back ? 0.62 : 0.55);
+      for (let i = 0; i < 6; i++) {
+        vel += (k * (want - pos) - c * vel) * dt / 6; pos += vel * dt / 6;
+        kickV += (-900 * kick - 26 * kickV) * dt / 6; kick += kickV * dt / 6;
+      }
+      if (Math.abs(want - pos) < 0.003 && Math.abs(vel) < 0.05) { pos = want; vel = 0; }
+      if (Math.abs(kick) < 0.02 && Math.abs(kickV) < 0.4) kick = kickV = 0;
+    }
+    if (scene === 'talk') {
+      const s = Math.floor((t - talkT) / 1000), text = t < shownVol ? `Volume ${volume}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      if ($('clock').textContent !== text) $('clock').textContent = text;
+    }
+    if (drain && !drain.hold) {
+      drain.left = Math.max(0, drain.left - dt * 1000 / drain.ms);
+      drain.tick?.(drain.left);
+      if (!drain.left) { const done = drain.done; drain = null; done(); }
+    }
+    draw(t);
+    if (commit && t - commit.t > (still() ? 700 : 620)) { const { dir } = commit; commit = null; outcome(dir); }
+    const busy = pos !== want || vel || kick || commit || drain || scene === 'talk';
+    raf = busy && !hf.paused ? requestAnimationFrame(frame) : 0;
+  }
+  function wake() { if (!raf && !hf.paused) { before = now() - 8; raf = requestAnimationFrame(frame); } }
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; root.classList.add('is-paused'); });
+  hf.on('resume', () => { root.classList.remove('is-paused'); wake(); });
+  root.classList.toggle('is-paused', hf.paused);
+
+  /* ---- one twist, whatever made it. d is in detents, clockwise is positive ---- */
+  let idle, ringing, touchy = false;
+  function click(dir, hard) {
+    kick = dir; kickV = 0;
+    if (touchy && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(hard ? 30 : 8);
+  }
+  function twist(d, wheel) {
+    const t = now();
+    if (t < deafUntil) { if (wheel) deafUntil = Math.min(t + 160, deafUntil + 160, deafCap); return; }
+    if (commit || !d) return;
+    want += d;
+    clearTimeout(idle);
+    if (scene === 'ask') {
+      waitForAnswer();
+      if (Math.abs(turned()) >= NEED - 0.001) { want = home + Math.sign(turned()) * NEED; choose(Math.sign(turned())); return; }
+    }
+    const step = Math.round(want);
+    if (step !== clicked) {
+      const n = step - clicked;
+      clicked = step;
+      click(Math.sign(n));
+      if (scene === 'talk') loud(n, true);
+      if (scene === 'reply') pick(Math.sign(n));
+    }
+    idle = setTimeout(settle, scene === 'ask' ? IDLE : 160);
+    wake();
+  }
+  function settle() { // let go, or gone quiet
+    if (held || commit) return;
+    want = scene === 'ask' ? home : Math.round(want);
+    clicked = Math.round(want);
+    wake();
+  }
+
+  let deafCap = 0;
+  function choose(dir) {
+    if (commit || scene !== 'ask') return;
+    clearTimeout(idle); clearTimeout(ringing);
+    const from = clamp((pos - home) / NEED, -1, 1) * 45;
+    want = home + dir * NEED; // a tap turns the ring too, so it teaches the twist
+    clicked = want;
+    commit = { dir, from: Math.sign(from) === dir ? from : 0, t: now() };
+    deafUntil = now() + 620 + DEAF; deafCap = now() + 2400;
+    const [, icon, word] = ASKS[kind][dir > 0 ? 'yes' : 'no'];
+    flood.children[0].innerHTML = icon;
+    flood.children[1].textContent = word;
+    setTimeout(() => { if (commit) { flood.classList.add('is-done'); root.classList.add('is-done'); } }, still() ? 0 : 90);
+    click(dir, true);
+    wake();
+  }
+
+  function outcome(dir) {
+    const word = ASKS[kind][dir > 0 ? 'yes' : 'no'][2];
+    if (kind === 'call') {
+      if (dir > 0) { talkT = now(); hf.announce('Answered. Volume 6 of 10.'); go('talk'); }
+      else {
+        hf.announce('Call rejected. Send a reply?');
+        go('reply');
+        drain = { ms: 4000, left: 1, done: () => rest('Call rejected') };
+        wake();
+      }
+    } else if (dir > 0) { hf.announce('Alarm dismissed'); woken = true; rest('Alarm dismissed'); }
+    else snooze(word);
+  }
+
+  /* ---- scenes ---- */
+  let usedKeys = false, guard = 0;
+  function go(next) {
+    const had = root.contains(document.activeElement) && document.activeElement !== document.body;
+    scene = next; drain = null; guard = now() + 400;
+    clearTimeout(idle); clearTimeout(ringing); clearTimeout(soon);
+    flood.classList.remove('is-done'); root.classList.remove('is-done');
+    flood.style.clipPath = 'circle(0 at 50% 50%)';
+    root.classList.remove('is-turning');
+    for (const s of root.querySelectorAll('[data-scene]')) s.hidden = s.dataset.scene !== next;
+    $('tracks').style.display = $('gate-l').style.display = $('gate-r').style.display = next === 'ask' ? '' : 'none';
+    $('voltrack').style.display = next === 'talk' ? '' : 'none';
+    want = pos = home = Math.round(pos); vel = 0; clicked = home; held = null; root.classList.remove('is-held');
+    if (next === 'talk') { volume = 6; loud(0); }
+    if (had && !hf.preview) { // after a tap only the screen takes focus: a focused reply would stop its countdown
+      const s = root.querySelector(`[data-scene="${next}"]`);
+      (usedKeys && s.querySelector('[data-focus]:not([hidden])') || s).focus({ preventScroll: true });
+    }
+    if (!still() && !hf.preview) root.querySelector(`[data-scene="${next}"]`).animate([{ opacity: 0, scale: .96 }, { opacity: 1, scale: 1 }], { duration: 160, easing: 'ease-out' });
+    draw(now()); wake();
+  }
+
+  function ask(which) {
+    kind = which;
+    const a = ASKS[which];
+    root.dataset.kind = which;
+    if (which === 'alarm') setClock(snoozed ? '06:54' : '06:45');
+    $('name').textContent = a.name; $('tag').textContent = which === 'alarm' ? $('time').textContent : a.tag;
+    $('disc').innerHTML = a.disc;
+    for (const id of ['no', 'yes']) { $(id).querySelector('svg').innerHTML = a[id][1]; $(id).querySelector('span').textContent = a[id][0]; }
+    $('gate-l').children[0].style.fill = 'var(--ccw)'; $('gate-r').children[0].style.fill = 'var(--cw)';
+    $('gate-r').children[1].setAttribute('d', GATE.yes);
+    $('gate-l').children[1].setAttribute('d', which === 'call' ? GATE.x : GATE.zz);
+    go('ask');
+    root.querySelector('[data-scene="ask"]').setAttribute('aria-label', which === 'call' ? 'Incoming call' : 'Alarm');
+    $('alert').textContent = '';
+    if (!hf.preview) setTimeout(() => { $('alert').textContent = a.alert; }, 60);
+    waitForAnswer();
+  }
+  function waitForAnswer() { // any touch of the ring starts the wait again
+    clearTimeout(ringing);
+    if (hf.preview) return;
+    ringing = setTimeout(() => {
+      if (scene !== 'ask' || held || commit) return;
+      if (kind === 'call') { hf.announce('Missed call from Odette Marsh'); rest('Missed call\nOdette Marsh'); } else snooze();
+    }, 25000);
+  }
+
+  let soon, woken = false, snoozed = false;
+  const setClock = (t) => { $('time').textContent = t; };
+  function rest(note) {
+    root.dataset.kind = 'call';
+    $('again').hidden = $('wake').hidden = false; $('off').hidden = true;
+    go('face');
+    $('last').innerText = note;
+    snoozed = false;
+    if (!woken && !hf.preview) soon = setTimeout(() => ask('alarm'), 6000); // the oven does not wait
+  }
+  function snooze() {
+    hf.announce('Snoozed for 9 minutes');
+    $('again').hidden = $('wake').hidden = true; $('off').hidden = false;
+    go('face');
+    $('last').innerText = 'Snoozed, 9 min';
+    snoozed = true; woken = true;
+    // Nine minutes in five seconds
+    drain = { ms: 5000, left: 1, tick: (l) => { const m = Math.ceil(l * 9); setClock(`06:${54 - m}`); const s = m ? `Snoozed, ${m} min` : 'Back again'; if ($('last').innerText !== s) $('last').innerText = s; }, done: () => ask('alarm') };
+    wake();
+  }
+
+  function loud(n, ringMoved) {
+    const next = clamp(volume + n, 0, 10), over = volume + n - next;
+    volume = next;
+    if (n) shownVol = now() + 1100;
+    if (ringMoved && over && !held) { want -= over; clicked = Math.round(want); pos = want + over * 0.45; } // no further: the ring bounces
+    if (!ringMoved) { want += n - over; clicked = Math.round(want); if (n) click(Math.sign(n)); }
+    $('wave').setAttribute('aria-valuenow', volume);
+    $('wave').setAttribute('aria-valuetext', volume === 0 ? 'Silent' : volume === 10 ? '10, loudest' : String(volume));
+    $('less').setAttribute('aria-disabled', volume === 0); $('more').setAttribute('aria-disabled', volume === 10);
+    wake();
+  }
+
+  const replies = [...root.querySelectorAll('.btw-reply')];
+  function pick(dir) {
+    const i = replies.indexOf(document.activeElement);
+    replies[i < 0 ? (dir > 0 ? 0 : 2) : clamp(i + dir, 0, 2)].focus({ preventScroll: true });
+  }
+  for (const r of replies) {
+    r.addEventListener('focus', () => { if (drain) { drain.hold = true; } }); // no hurry once someone is choosing
+    r.addEventListener('blur', () => { if (drain) { drain.hold = false; drain.left = 1; wake(); } });
+    r.addEventListener('click', () => { if (now() < guard) return; hf.announce(`Sent: ${r.textContent}`); rest(`Sent to Odette\n\u201c${r.textContent}\u201d`); });
+  }
+
+  /* ---- buttons. A second tap must not land on whatever appears underneath ---- */
+  const press = (id, fn) => $(id).addEventListener('click', () => { if (now() < guard) return; fn(); });
+  press('no', () => choose(-1)); press('yes', () => choose(1));
+  press('end', () => { const s = Math.floor((now() - talkT) / 1000); hf.announce('Call ended'); rest(`Call ended\n${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`); });
+  press('less', () => loud(-1)); press('more', () => loud(1));
+  press('again', () => { setClock('06:41'); ask('call'); });
+  press('wake', () => { snoozed = false; ask('alarm'); });
+  press('off', () => { hf.announce('Alarm off'); rest('Alarm off'); });
+  root.addEventListener('keydown', (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); });
+
+  /* ---- hardware ring (wheel). Down is clockwise, the way a rotary bezel reports it ---- */
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    touchy = false;
+    const px = Math.abs(e.deltaY || e.deltaX), sign = Math.sign(e.deltaY || e.deltaX), notch = Math.abs(e.wheelDeltaY || 0);
+    // A mouse wheel notch is one detent, whatever distance the system gives it. Everything else counts in pixels.
+    twist(sign * (px % 100 === 0 ? px / 100 : notch && notch % 120 === 0 && notch !== px * 3 ? notch / 120 : px / 40), true);
+  }, { passive: false });
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    usedKeys = true; touchy = false;
+    if (e.key === 'Escape' && scene === 'ask' && !commit) { clearTimeout(idle); settle(); return; }
+    let dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (scene === 'talk') { // here the arrows mean louder and quieter
+      if (e.key === 'ArrowUp') dir = 1;
+      if (e.key === 'ArrowDown') dir = -1;
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); if (now() >= deafUntil) loud(e.key === 'End' ? 10 - volume : -volume); return; }
+    }
+    if (!dir) return;
+    e.preventDefault();
+    twist(dir);
+  });
+
+  /* ---- finger round the edge ---- */
+  const bearing = (e) => { const b = root.getBoundingClientRect(); return { a: Math.atan2(e.clientY - b.top - 120, e.clientX - b.left - 120) * 180 / Math.PI, r: Math.hypot(e.clientX - b.left - 120, e.clientY - b.top - 120) }; };
+  addEventListener('pointerdown', (e) => {
+    usedKeys = false;
+    if (e.button || held || e.target.closest?.('button')) return;
+    const { a, r } = bearing(e);
+    if (r < RIM || r > 150) return; // the middle of the screen is not the ring
+    touchy = e.pointerType !== 'mouse';
+    held = { id: e.pointerId, a };
+    try { band.setPointerCapture(e.pointerId); } catch {}
+    root.classList.add('is-held');
+    clearTimeout(idle);
+  });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== held?.id) return;
+    const { a, r } = bearing(e);
+    if (r < 30) { held.a = a; return; } // near the centre an angle means nothing
+    const d = ((a - held.a + 540) % 360) - 180; // unwrapped across the seam
+    held.a = a;
+    twist(d / DETENT);
+  });
+  const drop = (e) => { if (e.pointerId !== held?.id) return; held = null; root.classList.remove('is-held'); clearTimeout(idle); settle(); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+
+  /* ---- start ---- */
+  ask('call');
+
+  /* Gallery card: two thirds of the way, a change of mind, then an answer. */
+  if (hf.preview) {
+    let i = 0, timer;
+    const script = [[500, () => twist(1)], [330, () => twist(1)], [3000, () => twist(1)], [230, () => twist(1)], [230, () => twist(1)], [3300, () => { deafUntil = 0; twist(1); }], [260, () => twist(1)], [2200, () => { ask('call'); deafUntil = 0; }]];
+    const play = () => { timer = setTimeout(() => { script[i % script.length][1](); i++; play(); }, script[i % script.length][0]); };
+    if (still()) { want = pos = home + 2; draw(now()); } else {
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

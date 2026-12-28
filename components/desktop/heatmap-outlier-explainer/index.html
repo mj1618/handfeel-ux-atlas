@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heatmap Outlier Explainer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hox { display: flex; flex-direction: column; height: 100%; overflow: hidden auto; background: var(--surface); color: var(--text); font-size: 13px; line-height: 18px; }
+  .hox button, .hox input { font: inherit; }
+  .hox button { cursor: pointer; }
+  .hox [hidden] { display: none !important; }
+  .hox code { font-family: var(--font-mono); font-size: 12px; }
+
+  .hox-query { display: flex; align-items: center; gap: 6px; flex: none; min-height: 48px; padding: 8px 20px; background: var(--bg); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .hox-query em { font: 600 11px/18px var(--font-ui); letter-spacing: .06em; color: var(--text-muted); margin: 0 2px 0 10px; }
+  .hox-query em:first-child { margin-left: 0; }
+  .hox-query > span { color: var(--text-muted); }
+  .hox-chip { display: inline-flex; align-items: center; height: 30px; padding: 0 0 0 10px; border-radius: min(8px, var(--radius)); background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+  .hox-chip.is-fixed { padding-right: 10px; }
+  .hox-chip i { font-style: normal; color: var(--accent); font-weight: 600; padding: 0 .6ch; }
+  .hox-chip button { display: grid; place-items: center; width: 28px; height: 30px; margin-left: 4px; border: 0; background: none; color: var(--text-muted); border-radius: inherit; }
+  .hox-chip button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); }
+  .hox-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .hox-undo { height: 30px; padding: 0 11px; margin-left: 10px; border: 1px solid var(--border); border-radius: min(8px, var(--radius)); background: var(--surface); }
+  .hox-undo:hover { background: var(--surface-2); }
+  .hox-undo[aria-disabled=true] { color: var(--text-muted); background: none; border-style: dashed; cursor: default; }
+
+  .hox-head { display: flex; align-items: center; gap: 12px; height: 34px; padding: 6px 20px 0; flex: none; }
+  .hox-head h1 { margin: 0; font-size: 14px; font-weight: 650; }
+  .hox-head h1 span { font-weight: 400; color: var(--text-muted); }
+  .hox-cell { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hox-ramp { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12px; }
+  .hox-ramp i { display: block; width: 72px; height: 9px; border-radius: 1px; }
+
+  .hox-plot { position: relative; flex: none; height: 294px; margin: 0 20px 0 64px; }
+  .hox-map { position: absolute; inset: 0 0 22px; cursor: crosshair; touch-action: none; outline: 0; user-select: none; -webkit-user-select: none; }
+  .hox-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hox-map:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .hox-plot span { position: absolute; color: var(--text-muted); font-size: 11px; line-height: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+  .hox-y { right: 100%; margin: -7px 8px 0 0; }
+  .hox-x { bottom: 3px; transform: translateX(-50%); }
+
+  .hox-box { position: absolute; border: 2px solid var(--text); cursor: move; box-shadow: 0 0 0 1px var(--surface); }
+  .hox-box b { position: absolute; display: block; }
+  .hox-box b[data-h=n], .hox-box b[data-h=s] { left: 8px; right: 8px; height: 14px; cursor: ns-resize; }
+  .hox-box b[data-h=e], .hox-box b[data-h=w] { top: 8px; bottom: 8px; width: 14px; cursor: ew-resize; }
+  .hox-box b[data-h*=n] { top: -9px; } .hox-box b[data-h*=s] { bottom: -9px; } .hox-box b[data-h*=e] { right: -9px; } .hox-box b[data-h*=w] { left: -9px; }
+  .hox-box b:nth-child(n+5) { width: 18px; height: 18px; }
+  .hox-box b:nth-child(n+5)::after { content: ""; position: absolute; inset: 4px; background: var(--surface); border: 2px solid var(--text); transition: transform var(--dur-1) var(--ease-out); }
+  .hox-box b:nth-child(n+5):hover::after { transform: scale(1.35); }
+  .hox-box b[data-h=nw], .hox-box b[data-h=se] { cursor: nwse-resize; } .hox-box b[data-h=ne], .hox-box b[data-h=sw] { cursor: nesw-resize; }
+  .hox-tag { position: absolute; z-index: 2; padding: 3px 8px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; border-radius: min(4px, var(--radius)); }
+  .hox-cursor { position: absolute; border: 2px solid var(--text); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+  .hox-ghost { position: absolute; z-index: 5; width: 18px; height: 22px; pointer-events: none; }
+
+  .hox-say { display: flex; align-items: center; gap: 16px; flex: none; min-height: 44px; margin: 4px 20px 0; border-top: 1px solid var(--border); }
+  .hox-say p { flex: 1; margin: 0; min-width: 0; font-size: 14px; line-height: 19px; }
+  .hox-say p b { font-weight: 650; }
+  .hox-say p small { font-size: 13px; color: var(--text-muted); }
+  .hox-key { display: flex; gap: 14px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .hox-key i { display: inline-block; width: 16px; height: 8px; margin-right: 6px; }
+  .hox-in { background: var(--accent); }
+  .hox-out { border: 1px solid var(--text-muted); background: repeating-linear-gradient(135deg, transparent 0 2.5px, color-mix(in srgb, var(--text-muted) 55%, transparent) 2.5px 3.5px); }
+  .hox-filter { width: 172px; height: 30px; padding: 0 10px; border: 1px solid var(--border); border-radius: min(8px, var(--radius)); background: var(--bg); }
+  .hox-filter::placeholder { color: var(--text-muted); opacity: 1; }
+  .hox-filter:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+
+  .hox-low { flex: 1 0 318px; display: flex; gap: 12px; min-height: 0; padding: 0 20px 14px; }
+  .hox-cards { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: 150px; gap: 10px 26px; align-content: start; overflow: auto; margin: 0 -6px; padding: 2px 6px; }
+  .hox-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding-top: 5px; border-top: 1px solid var(--border); background: var(--surface); }
+  .hox-card.is-open { grid-row: span 2; }
+  .hox-card::before { content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(var(--apart, 0)); transform-origin: 0 0; transition: transform var(--dur-2) var(--ease-out); }
+  .hox-card h2 { margin: 0 0 1px; font-size: 12px; }
+  .hox-card h2 button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 24px; padding: 0 2px; border: 0; background: none; text-align: left; font: 600 12px/18px var(--font-mono); border-radius: min(4px, var(--radius)); }
+  .hox-card h2 button:hover { background: var(--surface-2); }
+  .hox-card h2 small { font: 400 11px/18px var(--font-ui); color: var(--text-muted); }
+  .hox-row { position: relative; display: grid; grid-template-columns: 88px 1fr 38px; align-items: center; gap: 7px; width: 100%; height: 26px; padding: 0 2px; border: 0; border-radius: min(4px, var(--radius)); background: none; text-align: left; }
+  .hox-row:hover, .hox-row[aria-expanded=true] { background: var(--surface-2); }
+  .hox-row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px/16px var(--font-mono); }
+  .hox-row > span:last-child { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .hox-row em { display: none; font-style: normal; color: var(--text-muted); }
+  .hox-row:hover em, .hox-row:focus-visible em, .hox-row[aria-expanded=true] em { display: inline; }
+  .hox-row:hover > span:last-child, .hox-row:focus-visible > span:last-child, .hox-row[aria-expanded=true] > span:last-child { z-index: 1; justify-self: end; padding-left: 6px; background: var(--surface-2); white-space: nowrap; }
+  .hox-row.is-rest em { display: none !important; }
+  .hox-row div { position: relative; height: 17px; }
+  .hox-row div i { position: absolute; left: 0; width: 100%; height: 8px; transform-origin: 0 0; }
+  .hox-row div .hox-out { top: 9px; border-left: 0; }
+  .hox-row.is-rest { color: var(--text-muted); cursor: default; } .hox-row.is-rest:hover { background: none; }
+  .hox-cols { display: flex; flex: 1; gap: 3px; min-height: 0; max-height: 112px; }
+  .hox-cols .hox-row { display: flex; flex-direction: column; flex: 1; width: auto; height: auto; gap: 2px; padding: 2px 0 0; }
+  .hox-cols .hox-row div { flex: 1; width: 100%; height: auto; }
+  .hox-cols .hox-row div i { left: 4px; width: calc(50% - 5px); height: auto; top: 0; bottom: 0; }
+  .hox-cols .hox-row div .hox-out { left: 50%; top: 0; border: 1px solid var(--text-muted); border-bottom: 0; }
+  .hox-cols .hox-row > span:first-child { order: 2; width: 100%; text-align: center; font: 11px/16px var(--font-ui); }
+  .hox-cols .hox-row > span:last-child { display: none; }
+  .hox-none { margin: 6px 2px; color: var(--text-muted); }
+
+  .hox-table { flex: 0 0 292px; min-width: 0; overflow: auto; border-top: 1px solid var(--border); padding: 5px 4px 0 0; }
+  .hox-table h2 { display: grid; grid-template-columns: 1fr 52px 66px; gap: 8px; margin: 0; padding: 0 8px; font-size: 12px; line-height: 24px; }
+  .hox-table h2 span { text-align: right; font-weight: 400; color: var(--text-muted); }
+  .hox-table h2 code { font-weight: 600; }
+  .hox-table button { display: grid; grid-template-columns: 1fr 52px 66px; gap: 8px; align-items: center; width: 100%; height: 28px; padding: 0 8px; border: 0; border-radius: min(4px, var(--radius)); background: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .hox-table button:focus-visible { outline-offset: -3px; }
+  .hox-table button[aria-pressed=true]:focus-visible { outline-color: var(--on-accent); }
+  .hox-table button code { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hox-table button:hover { background: var(--surface-2); }
+  .hox-table button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+
+  .hox-menu { position: fixed; z-index: 10; width: 268px; padding: 6px; border-radius: min(10px, var(--radius)); background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); transform-origin: var(--ox, 0) var(--oy, 0); animation: hox-in 140ms var(--ease-out); }
+  @keyframes hox-in { from { opacity: 0; transform: scale(.94); } }
+  .hox-menu p { margin: 0; padding: 4px 8px 8px; color: var(--text-muted); line-height: 17px; }
+  .hox-menu p code { display: block; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+  .hox-menu button { display: flex; justify-content: space-between; gap: 10px; width: 100%; height: 32px; align-items: center; padding: 0 8px; border: 0; border-radius: min(6px, var(--radius)); background: none; text-align: left; font-weight: 550; }
+  .hox-menu button span { color: var(--text-muted); font-weight: 400; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .hox-menu button:hover, .hox-menu button:focus { background: var(--accent); color: var(--on-accent); outline: 0; }
+  .hox-menu button:hover span, .hox-menu button:focus span { color: inherit; }
+
+  @media (pointer: coarse) {
+    .hox-box b[data-h=n], .hox-box b[data-h=s] { height: 44px; } .hox-box b[data-h=e], .hox-box b[data-h=w] { width: 44px; }
+    .hox-box b[data-h*=n] { top: -30px; } .hox-box b[data-h*=s] { bottom: -30px; } .hox-box b[data-h*=e] { right: -30px; } .hox-box b[data-h*=w] { left: -30px; }
+    .hox-box b:nth-child(n+5) { width: 44px; height: 44px; } .hox-box b:nth-child(n+5)::after { inset: 23px 11px 11px 23px; }
+    .hox-box b[data-h=nw]::after { inset: 24px 10px 10px 24px; } .hox-box b[data-h=ne]::after { inset: 24px 24px 10px 10px; } .hox-box b[data-h=sw]::after { inset: 10px 10px 24px 24px; } .hox-box b[data-h=se]::after { inset: 10px 24px 24px 10px; }
+    .hox-menu button { height: 44px; }
+  }
+  @media (max-width: 900px) { .hox-key { display: none; } .hox-table { flex-basis: 240px; } }
+  @media (prefers-reduced-motion: reduce) { .hox *, .hox *::before { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="hox" id="hox">
+  <div class="hox-query" id="hox-query" role="group" aria-label="Query"></div>
+
+  <div class="hox-head">
+    <h1>API requests <span>Marrow &amp; Rye, 13:20 to 15:20</span></h1>
+    <span class="hox-cell" id="hox-cell"></span>
+    <span class="hox-ramp">1 <i id="hox-ramp"></i> <span id="hox-max"></span> per cell</span>
+  </div>
+
+  <div class="hox-plot" id="hox-plot">
+    <div class="hox-map" id="hox-map" role="application" tabindex="0" aria-label="Heatmap of request duration over time. Arrow keys move, Shift and arrow keys draw a box, Enter goes to the comparison." aria-describedby="hox-line">
+      <canvas id="hox-cv" aria-hidden="true"></canvas>
+      <div class="hox-cursor" id="hox-cursor" hidden></div>
+      <div class="hox-box" id="hox-box" hidden><b data-h="n"></b><b data-h="s"></b><b data-h="e"></b><b data-h="w"></b><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b></div>
+      <div class="hox-tag" id="hox-tag" hidden></div>
+    </div>
+  </div>
+
+  <div class="hox-say">
+    <p id="hox-line"></p>
+    <div class="hox-key" id="hox-key"><span><i class="hox-in"></i><span id="hox-kin"></span></span><span><i class="hox-out"></i><span id="hox-kout"></span></span></div>
+    <input class="hox-filter" id="hox-filter" type="text" placeholder="Find a field" aria-label="Find a field" autocomplete="off" spellcheck="false">
+  </div>
+
+  <div class="hox-low">
+    <div class="hox-table" id="hox-table" role="group" aria-label="Groups" hidden></div>
+    <div class="hox-cards" id="hox-cards" role="toolbar" aria-label="Fields, most different first"></div>
+  </div>
+  <div class="hox-menu" id="hox-menu" role="menu" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('hox-' + id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  const num = (n) => n.toLocaleString('en-US');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  /* ---- two hours of made-up requests, the same every time ---- */
+  const N = 6000, COLS = 90, ROWS = 36, START = 13 * 60 + 20, SPAN = 120, LO = Math.log(30), HI = Math.log(2400);
+  let seed = 20261;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.2832 * rnd());
+  const pick = (o) => { let r = rnd(), last; for (const k in o) { last = k; if ((r -= o[k]) < 0) return k; } return last; };
+  const FIELDS = ['endpoint', 'region', 'app_version', 'payment_provider', 'customer_tier', 'cart_size', 'cache_hit', 'build_id', 'device', 'trace_id'];
+  const BUILDS = { '7.2.8': ['b2207', 'b2209'], '7.2.9': ['b2231', 'b2236', 'b2240'], '7.3.0': ['b2268', 'b2271'], '7.3.1': ['b2284', 'b2286'] };
+  const events = Array.from({ length: N }, () => {
+    const t = clamp(SPAN * (rnd() * .94 + rnd() * .06), 0, SPAN - .001); // minutes after 13:20
+    const v = pick(t < 42 ? { '7.2.8': .17, '7.2.9': .38, '7.3.0': .45 } : { '7.2.8': .08, '7.2.9': .2, '7.3.0': .25, '7.3.1': .47 });
+    const endpoint = pick({ '/catalogue': .31, '/checkout': .29, '/track': .17, '/basket': .12, '/bakeries': .07, '/refund': .04 });
+    const pays = endpoint === '/checkout' || endpoint === '/refund';
+    const e = {
+      t, endpoint, app_version: v, build_id: BUILDS[v][Math.floor(rnd() * BUILDS[v].length)],
+      payment_provider: pays ? pick({ quillpay: .4, cardinal: .35, tillwise: .17, voucher: .08 }) : 'not set',
+      customer_tier: pick({ regular: .68, loaf_club: .24, wholesale: .08 }), cache_hit: endpoint === '/catalogue' || endpoint === '/bakeries' ? pick({ yes: .86, no: .14 }) : 'no',
+      device: pick({ ios: .37, android: .33, web: .22, courier: .08 }), trace_id: Math.floor(rnd() * 2 ** 32).toString(16).padStart(8, '0'),
+    };
+    const n = 1 + Math.floor(-Math.log(1 - rnd()) * 3.4);
+    e.cart_size = n < 3 ? '1-2' : n < 5 ? '3-4' : n < 7 ? '5-6' : n < 9 ? '7-8' : n < 13 ? '9-12' : '13+';
+    let ms = Math.exp(Math.log(112) + gauss() * .36) * (endpoint === '/checkout' ? 1.25 : endpoint === '/track' ? .8 : 1) * (e.cache_hit === 'yes' ? .82 : 1);
+    if (rnd() < .004) ms *= 3 + rnd() * 5; // the odd slow one, for no reason
+    const slow = t > 60 && endpoint === '/checkout' && v === '7.3.1' && e.payment_provider === 'quillpay';
+    if (slow) ms = Math.exp(Math.log(1130) + gauss() * .155);
+    if (t > 89 && t < 97 && endpoint === '/catalogue' && rnd() < .62) { e.cache_hit = 'no'; ms = Math.exp(Math.log(430) + gauss() * .13); }
+    e.region = pick(slow ? { 'eu-west': .5, 'eu-north': .21, 'us-east': .17, 'ap-south': .12 } : { 'eu-west': .37, 'eu-north': .22, 'us-east': .25, 'ap-south': .16 });
+    e.ms = ms;
+    e.c = Math.floor(t / SPAN * COLS); e.r = clamp(Math.floor((Math.log(ms) - LO) / (HI - LO) * ROWS), 0, ROWS - 1);
+    return e;
+  });
+  const CART = ['1-2', '3-4', '5-6', '7-8', '9-12', '13+'];
+  const fields = FIELDS.map((name) => {
+    const freq = new Map();
+    for (const e of events) freq.set(e[name], (freq.get(e[name]) || 0) + 1);
+    const unique = freq.size > N * .5;
+    const values = unique ? [] : name === 'cart_size' ? CART : [...freq.keys()].sort((a, b) => freq.get(b) - freq.get(a));
+    const code = unique ? null : Uint8Array.from(events, (e) => values.indexOf(e[name]));
+    return { name, unique, values, code, numeric: name === 'cart_size', order: values.map((_, i) => i), open: false };
+  });
+  const field = Object.fromEntries(fields.map((f) => [f.name, f]));
+
+  const clock = (c) => { const m = START + c * SPAN / COLS; return `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, '0')}`; };
+  const msAt = (r) => { const v = Math.exp(LO + r / ROWS * (HI - LO)); return v < 100 ? Math.round(v) : Math.round(v / 10) * 10; };
+
+  /* ---- state ---- */
+  let filters = [], group = null, sel = null; // sel: { c0, c1, r0, r1 } in cells, or { f, v } for a group
+  let past = [];
+  let pop = [], cells = new Float32Array(COLS * ROWS), from = cells.slice(), shown = cells.slice(), max = 1, mapT = 1;
+  let peek = null;       // hovering a value: light up only its events
+  let stats = null, live = false, onlyFields = '';
+  const pass = (e, fs) => fs.every((f) => (e[f.f] === f.v) === (f.op === '='));
+  const inSel = (i) => { const e = events[i]; return sel.f ? e[sel.f] === sel.v : e.c >= sel.c0 && e.c <= sel.c1 && e.r >= sel.r0 && e.r <= sel.r1; };
+
+  function countCells(list) { const out = new Float32Array(COLS * ROWS); for (const i of list) out[events[i].r * COLS + events[i].c]++; return out; }
+  function requery(animate = true) {
+    pop = []; for (let i = 0; i < N; i++) if (pass(events[i], filters)) pop.push(i);
+    from = shown.slice(); cells = countCells(pop);
+    max = Math.max(4, ...cells);
+    peek = null;
+    if (animate && !hf.reducedMotion) { mapT = 0; const t0 = performance.now(); const go = (now) => { mapT = clamp((now - t0) / 220, 0, 1); paint(); if (mapT < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+    else { mapT = 1; paint(); }
+    drawQuery(); compare(); drawTable();
+  }
+  function remember() { past.push(JSON.stringify({ filters, group, sel })); if (past.length > 60) past.shift(); }
+  function undo() {
+    if (!past.length) return;
+    const was = JSON.parse(past.pop()); closeMenu(false);
+    filters = was.filters; group = was.group; sel = was.sel;
+    requery(); hf.announce(`Undone. ${plainLine()}`);
+  }
+
+  /* ---- compare inside with outside ---- */
+  function compare() {
+    let nIn = 0;
+    const inside = new Uint8Array(pop.length);
+    if (sel) for (let k = 0; k < pop.length; k++) nIn += inside[k] = inSel(pop[k]) ? 1 : 0;
+    const nOut = pop.length - nIn;
+    for (const f of fields) {
+      f.apart = 0;
+      if (f.unique) continue;
+      const a = f.in = new Float64Array(f.values.length), b = f.out = new Float64Array(f.values.length);
+      for (let k = 0; k < pop.length; k++) (inside[k] ? a : b)[f.code[pop[k]]]++;
+      for (let v = 0; v < a.length; v++) { a[v] = nIn ? a[v] / nIn : 0; b[v] = nOut ? b[v] / nOut : 0; }
+      if (!nIn || !nOut || sel.f === f.name) continue; // a group always differs in the field it was grouped by
+      // How far apart the two mixes are (0 to 1), less what a sample this small would show by luck.
+      let d = 0, luck = 0;
+      for (let v = 0; v < a.length; v++) { d += Math.abs(a[v] - b[v]) / 2; luck += Math.sqrt(2 * b[v] * (1 - b[v]) / Math.PI / nIn) / 2; }
+      f.apart = Math.max(0, d - luck);
+    }
+    stats = { nIn, nOut };
+    drawCards(); drawLine(); drawBox();
+  }
+  const ranked = () => [...fields].sort((a, b) => a.unique - b.unique || (sel && stats.nIn ? b.apart - a.apart : 0) || FIELDS.indexOf(a.name) - FIELDS.indexOf(b.name));
+  const share = (p) => p > 0 && p < .01 ? '<1%' : p < 1 && p > .99 ? '>99%' : Math.round(p * 100) + '%';
+
+  /* ---- the sentence ---- */
+  const inWord = () => sel && sel.f ? `${sel.f} = ${sel.v}` : 'in the box';
+  function lead(html) {
+    const { nIn, nOut } = stats, mark = html ? (s) => `<b>${esc(s)}</b>` : (s) => s, soft = html ? (s) => `<small>${s}</small>` : (s) => s;
+    if (!pop.length) return 'No request matches all of these filters. ' + soft('Remove one to widen the query.');
+    if (!sel) return 'Something look odd? ' + soft('Drag a box around it to see how those requests differ from the rest.');
+    if (!nIn) return 'Nothing in this box.';
+    if (!nOut) return 'Everything is selected, so there is nothing to compare with.';
+    const small = nIn < 20 ? soft(` Small sample, ${nIn === 1 ? '1 event' : nIn + ' events'}: treat this as a hint.`) : '';
+    const top = ranked()[0];
+    if (top.apart < .1) return `This selection looks like everything else.${small || ' ' + soft('No field differs by much.')}`;
+    let v = 0; top.values.forEach((_, i) => { if (top.in[i] - top.out[i] > top.in[v] - top.out[v]) v = i; });
+    return `Differs most in ${mark(top.name)}: ${mark(top.values[v])} is ${share(top.in[v])} ${sel.f ? 'of this group' : 'of the box'} and ${share(top.out[v])} of the rest.${small}`;
+  }
+  const plainLine = () => lead(false);
+  function drawLine() {
+    $('line').innerHTML = live && stats.nIn ? 'Comparing as you draw. <small>Let go to put the most different fields first.</small>' : lead(true);
+    $('key').hidden = !sel || !stats.nIn;
+    $('kin').textContent = `${inWord()} (${num(stats.nIn)})`; $('kout').textContent = `the rest (${num(stats.nOut)})`;
+  }
+
+  /* ---- cards ---- */
+  const cards = $('cards');
+  for (const f of fields) {
+    const el = f.el = document.createElement('section');
+    el.className = 'hox-card';
+    el.innerHTML = `<h2><button type="button" tabindex="-1" data-title>${f.name}<small></small></button></h2>` + (f.unique ? '<p class="hox-none">Almost every value is different, so there is nothing to compare.</p>' : f.numeric ? '<div class="hox-cols"></div>' : '<div class="hox-list"></div>');
+    f.box = el.querySelector('.hox-cols, .hox-list');
+    f.rows = f.values.map((v, i) => {
+      const r = document.createElement('button');
+      r.type = 'button'; r.className = 'hox-row'; r.tabIndex = -1; r.setAttribute('aria-haspopup', 'menu');
+      r.innerHTML = `<span>${esc(v)}</span><div><i class="hox-in"></i><i class="hox-out"></i></div><span></span>`;
+      r.hoxField = f; r.hoxValue = i;
+      return r;
+    });
+    if (f.box) { f.rest = document.createElement('div'); f.rest.className = 'hox-row is-rest'; f.rest.innerHTML = '<span></span><div><i class="hox-in"></i><i class="hox-out"></i></div><span></span>'; }
+    cards.append(el);
+  }
+  let cardOrder = [];
+  // Slide things from where they were to where they are now.
+  function slide(els, change, ms) {
+    const was = new Map(els.filter((e) => e.isConnected).map((e) => [e, [e.offsetLeft, e.offsetTop]]));
+    change();
+    if (hf.reducedMotion) return;
+    els.forEach((e, i) => {
+      if (!e.isConnected) return;
+      const p = was.get(e), dx = p ? p[0] - e.offsetLeft : 0, dy = p ? p[1] - e.offsetTop : 0;
+      if (!p) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms });
+      else if (dx || dy) {
+        const up = dy > 0 || (dy === 0 && dx > 0); // the ones that rise travel on top
+        e.style.zIndex = up ? 2 : 1;
+        e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)', delay: i * 12, fill: 'backwards' }).onfinish = () => { e.style.zIndex = ''; };
+      }
+    });
+  }
+  function drawCards() {
+    const has = sel && stats.nIn > 0 && stats.nOut > 0;
+    const rowsFor = (f) => {
+      if (f.unique) return;
+      if (!live) f.order = f.numeric ? f.values.map((_, i) => i) : f.values.map((_, i) => i).sort((a, b) => has ? Math.abs(f.in[b] - f.out[b]) - Math.abs(f.in[a] - f.out[a]) || a - b : f.out[b] - f.out[a] || a - b);
+      const room = f.numeric || f.open || visible.length < 6 ? 9 : 4, cut = f.order.length > room ? room - 1 : f.order.length;
+      const show = f.order.slice(0, cut), rest = f.order.slice(cut);
+      slide(f.rows, () => { f.box.replaceChildren(...show.map((i) => f.rows[i]), ...(rest.length ? [f.rest] : [])); }, 260);
+      const bar = (el, a, b) => {
+        const [i, o] = el.querySelectorAll('i'), k = f.numeric ? 'scaleY' : 'scaleX';
+        const big = f.numeric ? Math.max(.01, ...f.in, ...f.out) : 1;
+        if (f.numeric) { i.style.transformOrigin = o.style.transformOrigin = '0 100%'; o.style.transform = 'none'; o.style.top = (1 - b / big) * 100 + '%'; } else o.style.width = b * 100 + '%';
+        i.style.transform = `${k}(${a / big})`;
+        el.lastElementChild.innerHTML = has ? `${share(a)}<em> vs ${share(b)}</em>` : share(b);
+      };
+      for (const i of show) {
+        bar(f.rows[i], f.in[i], f.out[i]);
+        f.rows[i].setAttribute('aria-label', `${f.name} ${f.values[i]}: ` + (has ? `${share(f.in[i])} of selection, ${share(f.out[i])} of the rest` : `${share(f.out[i])} of requests`));
+      }
+      if (rest.length) { bar(f.rest, rest.reduce((t, i) => t + f.in[i], 0), rest.reduce((t, i) => t + f.out[i], 0)); f.rest.firstElementChild.textContent = `${rest.length} others`; }
+    };
+    const visible = fields.filter((f) => f.name.includes(onlyFields));
+    const order = live ? cardOrder.filter((f) => visible.includes(f)) : ranked().filter((f) => visible.includes(f));
+    for (const f of fields) {
+      f.el.style.setProperty('--apart', has ? clamp(f.apart, 0, 1).toFixed(3) : 0);
+      const tall = f.open || visible.length < 6;
+      f.el.classList.toggle('is-open', tall && !f.numeric && f.values.length > 4);
+      const more = !f.numeric && !f.unique && f.values.length > 4, t = f.el.querySelector('[data-title]');
+      t.lastElementChild.textContent = f.unique ? 'unique' : more && visible.length > 5 ? (f.open ? 'show less' : `all ${f.values.length}`) : '';
+      if (more) t.setAttribute('aria-expanded', f.open); else t.removeAttribute('aria-expanded');
+      rowsFor(f);
+    }
+    if (order.length !== cardOrder.length || order.some((f, i) => f !== cardOrder[i]) || !cardOrder.length) {
+      slide(order.map((f) => f.el), () => cards.replaceChildren(...(order.length ? order.map((f) => f.el) : [Object.assign(document.createElement('p'), { className: 'hox-none', textContent: 'No field has that name.' })])), 340);
+      if (!live) cards.scrollTop = 0;
+    }
+    cardOrder = order;
+    rove();
+  }
+  // One tab stop for all the bars; arrows walk them.
+  function rove(to) {
+    const stops = [...cards.querySelectorAll('button')], keep = to || stops.find((s) => s === document.activeElement) || stops.find((s) => s.matches('.hox-row'));
+    for (const s of stops) s.tabIndex = s === keep ? 0 : -1;
+    if (to) to.focus();
+  }
+
+  /* ---- heatmap ---- */
+  const map = $('map'), cv = $('cv'), g = cv.getContext('2d');
+  let W = 0, H = 0, ink = {};
+  const rgb = (name) => { g.fillStyle = '#000'; g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return [1, 3, 5].map((i) => parseInt(g.fillStyle.slice(i, i + 2), 16)); };
+  const mixed = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(' ')})`;
+  const X = (c) => Math.round(c / COLS * W), Y = (r) => Math.round(H - r / ROWS * H); // Y of a row's lower edge
+  function paint() {
+    if (!W) return;
+    const dpr = cv.width / W;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = mixed(ink.surface, ink.bg, 1); g.fillRect(0, 0, W, H);
+    g.fillStyle = mixed(ink.bg, ink.muted, .16);
+    for (const v of [50, 100, 200, 500, 1000, 2000]) g.fillRect(0, Math.round(H - (Math.log(v) - LO) / (HI - LO) * H), W, 1);
+    for (let c = 7.5; c < COLS; c += 15) g.fillRect(X(c), 0, 1, H);
+    let part = null, lit = null;
+    if (peek) lit = countCells(peek);
+    else if (sel && sel.f) part = countCells(pop.filter(inSel));
+    for (let i = 0; i < cells.length; i++) {
+      const n = shown[i] = lerp(from[i], cells[i], mapT);
+      if (n < .04) continue;
+      const c = i % COLS, r = (i / COLS) | 0;
+      let hue = ink.accent, k = n;
+      if (lit) { if (lit[i]) k = lit[i]; else hue = ink.muted; }
+      else if (part) { if (part[i]) k = part[i]; else hue = ink.muted; }
+      else if (sel && !(c >= sel.c0 && c <= sel.c1 && r >= sel.r0 && r <= sel.r1)) hue = ink.muted;
+      const t = Math.min(1, k) * (.3 + .7 * Math.sqrt(Math.max(0, k - 1) / (max - 1)));
+      g.fillStyle = mixed(ink.bg, hue, clamp(t, 0, 1) * (hue === ink.muted ? (lit || part ? .32 : .72) : 1));
+      const x = X(c), y = Y(r + 1);
+      g.fillRect(x, y, X(c + 1) - x - 1, Y(r) - y - 1);
+    }
+  }
+  function theme() {
+    ink = { bg: rgb('--bg'), surface: rgb('--surface'), accent: rgb('--accent'), muted: rgb('--text-muted') };
+    $('ramp').style.background = `linear-gradient(90deg, ${mixed(ink.bg, ink.accent, .3)}, ${mixed(ink.bg, ink.accent, 1)})`;
+    paint();
+  }
+  function size() {
+    W = map.clientWidth; H = map.clientHeight;
+    const dpr = Math.min(3, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    paint(); drawBox();
+  }
+  const place = (el, b) => { const s = el.style, x = X(b.c0), y = Y(b.r1 + 1); s.left = x - 2 + 'px'; s.top = y - 2 + 'px'; s.width = X(b.c1 + 1) - x + 3 + 'px'; s.height = Y(b.r0) - y + 3 + 'px'; };
+  function drawBox() {
+    const on = !!sel && !sel.f;
+    $('box').hidden = $('tag').hidden = !on;
+    $('max').textContent = Math.max(...cells) || 0;
+    if (!on) return;
+    place($('box'), sel);
+    const tag = $('tag');
+    tag.textContent = `${stats.nIn === 1 ? '1 event' : num(stats.nIn) + ' events'}, ${msAt(sel.r0)} to ${msAt(sel.r1 + 1)} ms`;
+    const y = Y(sel.r1 + 1), up = y > 30;
+    tag.style.left = clamp(X(sel.c0) - 2, 0, W - tag.offsetWidth) + 'px';
+    tag.style.top = (up ? y - 32 : Math.min(H - 26, Y(sel.r0) + 8)) + 'px';
+  }
+
+  /* ---- drawing, moving and stretching the box ---- */
+  let drag = null, queued = false;
+  const cellAt = (e) => { const r = map.getBoundingClientRect(); return { c: clamp(Math.floor((e.clientX - r.left) / r.width * COLS), 0, COLS - 1), r: clamp(Math.floor((r.bottom - e.clientY) / r.height * ROWS), 0, ROWS - 1) }; };
+  const refresh = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; compare(); paint(); }); };
+  function setBox(b) { if (sel && !sel.f && b.c0 === sel.c0 && b.c1 === sel.c1 && b.r0 === sel.r0 && b.r1 === sel.r1) return; sel = b; refresh(); }
+  function settle() { live = false; queued = false; compare(); paint(); if (sel && !hf.preview) hf.announce(`${sel.f ? `${num(stats.nIn)} requests with ${sel.f} ${sel.v}` : $('tag').textContent}. ${plainLine()}`); }
+  map.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || hf.preview) return;
+    closeMenu(false);
+    const h = e.target.dataset?.h, inBox = e.target === $('box');
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: cellAt(e), how: h || (inBox ? 'move' : 'new'), was: sel, box: sel && { ...sel }, moved: false, state: JSON.stringify({ filters, group, sel }) };
+    map.setPointerCapture(e.pointerId);
+    $('cursor').hidden = true;
+  });
+  map.addEventListener('pointermove', (e) => {
+    if (!drag) { hoverCell(e); return; }
+    if (e.pointerId !== drag.id) return;
+    if (!drag.moved) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return; drag.moved = live = true; peek = null; $('cell').textContent = ''; }
+    const p = cellAt(e), o = drag.at, b = drag.box;
+    if (drag.how === 'new') setBox({ c0: Math.min(o.c, p.c), c1: Math.max(o.c, p.c), r0: Math.min(o.r, p.r), r1: Math.max(o.r, p.r) });
+    else if (drag.how === 'move') {
+      const dc = clamp(p.c - o.c, -b.c0, COLS - 1 - b.c1), dr = clamp(p.r - o.r, -b.r0, ROWS - 1 - b.r1);
+      setBox({ c0: b.c0 + dc, c1: b.c1 + dc, r0: b.r0 + dr, r1: b.r1 + dr });
+    } else { // pull an edge past its opposite and the box turns inside out, as it should
+      let { c0, c1, r0, r1 } = b; const dc = p.c - o.c, dr = p.r - o.r, h = drag.how;
+      if (h.includes('w')) c0 += dc; if (h.includes('e')) c1 += dc; if (h.includes('n')) r1 += dr; if (h.includes('s')) r0 += dr;
+      const cc = [c0, c1].map((v) => clamp(v, 0, COLS - 1)).sort((x, y) => x - y), rr = [r0, r1].map((v) => clamp(v, 0, ROWS - 1)).sort((x, y) => x - y);
+      setBox({ c0: cc[0], c1: cc[1], r0: rr[0], r1: rr[1] });
+    }
+  });
+  const end = (e) => {
+    if (e.pointerId !== drag?.id) return;
+    const d = drag; drag = null;
+    if (e.type === 'pointercancel') { sel = d.was; settle(); return; }
+    if (!d.moved) { if (d.how === 'new' && sel) { past.push(d.state); clearBox(false); } return; } // a plain click beside the box puts it away
+    past.push(d.state); drawQuery(); cursor = { c: sel.c1, r: sel.r1 }; settle();
+  };
+  map.addEventListener('pointerup', end); map.addEventListener('pointercancel', end);
+  function hoverCell(e) {
+    if (e.pointerType === 'touch') return;
+    const p = cellAt(e), n = cells[p.r * COLS + p.c];
+    $('cell').textContent = e.target.closest?.('.hox-box') ? 'Drag to move, pull an edge to resize' : `${clock(p.c)}, ${msAt(p.r)} to ${msAt(p.r + 1)} ms: ${n || 'no'} ${n === 1 ? 'request' : 'requests'}`;
+  }
+  map.addEventListener('pointerleave', () => { if (!drag) $('cell').textContent = ''; });
+  function clearBox(store = true) {
+    if (!sel) return false;
+    if (store) remember();
+    sel = null; live = false; compare(); paint(); drawQuery(); drawTable();
+    if (!hf.preview) hf.announce('Selection cleared');
+    return true;
+  }
+
+  /* ---- keyboard on the map: arrows move, Shift stretches ---- */
+  let cursor = { c: 60, r: 14 }, anchor = null, run = 0, keyTimer;
+  const showCursor = () => { const on = document.activeElement === map && map.matches(':focus-visible') && (!sel || sel.f); $('cursor').hidden = !on; if (on) place($('cursor'), { c0: cursor.c, c1: cursor.c, r0: cursor.r, r1: cursor.r }); };
+  map.addEventListener('focus', showCursor); map.addEventListener('blur', () => { $('cursor').hidden = true; });
+  map.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (e.key === 'Enter') { e.preventDefault(); rove(cards.querySelector('.hox-row')); return; }
+    if (!d || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    run = e.repeat ? run + 1 : 0;
+    const k = run > 10 ? 3 : 1, dc = d[0] * k, dr = d[1] * k, boxed = sel && !sel.f;
+    if (boxed && !live) remember();
+    if (e.shiftKey) {
+      if (!boxed) { remember(); anchor = { ...cursor }; } else if (!anchor) { anchor = { c: sel.c0, r: sel.r0 }; cursor = { c: sel.c1, r: sel.r1 }; }
+      cursor = { c: clamp(cursor.c + dc, 0, COLS - 1), r: clamp(cursor.r + dr, 0, ROWS - 1) };
+      live = true; setBox({ c0: Math.min(anchor.c, cursor.c), c1: Math.max(anchor.c, cursor.c), r0: Math.min(anchor.r, cursor.r), r1: Math.max(anchor.r, cursor.r) });
+    } else if (boxed) { // the box is an object now: arrows carry it
+      const x = clamp(dc, -sel.c0, COLS - 1 - sel.c1), y = clamp(dr, -sel.r0, ROWS - 1 - sel.r1);
+      anchor = null; live = true; setBox({ c0: sel.c0 + x, c1: sel.c1 + x, r0: sel.r0 + y, r1: sel.r1 + y });
+    } else {
+      cursor = { c: clamp(cursor.c + dc, 0, COLS - 1), r: clamp(cursor.r + dr, 0, ROWS - 1) };
+      const n = cells[cursor.r * COLS + cursor.c], text = `${clock(cursor.c)}, ${msAt(cursor.r)} to ${msAt(cursor.r + 1)} ms: ${n || 'no'} ${n === 1 ? 'request' : 'requests'}`;
+      $('cell').textContent = text; hf.announce(text);
+    }
+    showCursor();
+    if (live) { clearTimeout(keyTimer); keyTimer = setTimeout(() => { if (!drag) { settle(); drawQuery(); } }, 420); }
+  });
+
+  /* ---- a value: peek at it, then keep, exclude or group ---- */
+  const holds = (f, v) => pop.filter((i) => f.code[i] === v);
+  function look(list) { peek = list; paint(); }
+  const rowOf = (t) => { const r = t.closest?.('.hox-row'); return r && r.hoxField ? r : null; };
+  cards.addEventListener('pointerover', (e) => { if (hf.preview || e.pointerType === 'touch' || !$('menu').hidden) return; const r = rowOf(e.target); if (r) { look(holds(r.hoxField, r.hoxValue)); caption(r); } else if (peek) unlook(); });
+  cards.addEventListener('pointerleave', () => { if ($('menu').hidden) unlook(); });
+  cards.addEventListener('focusin', (e) => { const r = rowOf(e.target); if (r && r.matches(':focus-visible')) { look(holds(r.hoxField, r.hoxValue)); caption(r); } });
+  cards.addEventListener('focusout', () => { if ($('menu').hidden) unlook(); });
+  function unlook() { if (!peek) return; peek = null; $('cell').textContent = ''; paint(); }
+  function caption(r) {
+    const f = r.hoxField, v = r.hoxValue;
+    $('cell').textContent = sel && stats.nIn ? `${f.values[v]}: ${share(f.in[v])} of ${sel.f ? 'this group' : 'the box'}, ${share(f.out[v])} of the rest` : `${f.values[v]}: ${share(f.out[v])} of requests`;
+  }
+  let menuFor = null;
+  function openMenu(r) {
+    const f = r.hoxField, v = r.hoxValue, m = $('menu'), kept = holds(f, v), rest = pop.filter((i) => f.code[i] !== v);
+    closeMenu(false);
+    menuFor = r; r.setAttribute('aria-expanded', 'true');
+    m.setAttribute('aria-label', `${f.name} ${f.values[v]}`);
+    m.innerHTML = `<p><code>${f.name} = ${esc(f.values[v])}</code></p>
+      <button type="button" role="menuitem" data-do="keep">Keep only these<span>${num(kept.length)}</span></button>
+      <button type="button" role="menuitem" data-do="drop">Exclude these<span>leaves ${num(rest.length)}</span></button>
+      <button type="button" role="menuitem" data-do="group">Group by ${f.name.length > 14 ? 'this field' : f.name}<span>${f.values.length} groups</span></button>`;
+    m.hidden = false;
+    // Show the outcome on the heatmap before it is chosen.
+    const show = { keep: kept, drop: rest, group: null };
+    for (const b of m.querySelectorAll('button')) {
+      const on = () => look(show[b.dataset.do]);
+      b.addEventListener('pointerenter', () => { b.focus({ preventScroll: true }); }); b.addEventListener('focus', on);
+      b.addEventListener('click', () => choose(b.dataset.do, f, v));
+    }
+    const a = r.getBoundingClientRect(), w = 268, hh = m.offsetHeight, below = a.bottom + hh + 8 < innerHeight;
+    const left = clamp(a.left + 40, 8, innerWidth - w - 8);
+    m.style.left = left + 'px'; m.style.top = (below ? a.bottom + 4 : Math.max(8, a.top - hh - 4)) + 'px';
+    m.style.setProperty('--ox', a.left + 60 - left + 'px'); m.style.setProperty('--oy', below ? '0' : '100%');
+    if (!hf.preview) m.querySelector('button').focus({ preventScroll: true });
+  }
+  function closeMenu(refocus = true) {
+    if ($('menu').hidden) return;
+    $('menu').hidden = true;
+    const r = menuFor; menuFor = null; r.setAttribute('aria-expanded', 'false');
+    peek = null; $('cell').textContent = ''; paint();
+    if (refocus) rove(r);
+  }
+  function choose(what, f, v) {
+    remember(); closeMenu(false);
+    const value = f.values[v];
+    if (what === 'group') { group = f.name; sel = null; }
+    else {
+      filters = filters.filter((x) => !(x.f === f.name && (x.v === value || what === 'keep')));
+      filters.push({ f: f.name, op: what === 'keep' ? '=' : '!=', v: value }); sel = null; // the crowd changed, so the old box means something else
+    }
+    requery();
+    if (hf.preview) return;
+    if (what === 'group') $('table').querySelector('button')?.focus(); else map.focus({ preventScroll: true });
+    hf.announce(what === 'group' ? `Grouped by ${f.name}` : `${what === 'keep' ? 'Only' : 'Without'} ${f.name} ${value}: ${num(pop.length)} requests`);
+  }
+  cards.addEventListener('click', (e) => {
+    const r = rowOf(e.target), t = e.target.closest('[data-title]');
+    if (r) { if (menuFor === r) closeMenu(); else openMenu(r); }
+    else if (t) { const f = fields.find((x) => x.el.contains(t)); if (f.values.length > 4 && !f.numeric) { f.open = !f.open; slide(cardOrder.map((x) => x.el), drawCards, 240); rove(t); } }
+  });
+  cards.addEventListener('keydown', (e) => {
+    const cur = document.activeElement; if (!cur || !cards.contains(cur)) return;
+    const card = cardOrder.findIndex((f) => f.el.contains(cur)), stops = (i) => [...cardOrder[i].el.querySelectorAll('button')], all = [...cards.querySelectorAll('button')];
+    const across = getComputedStyle(cards).gridTemplateColumns.split(' ').length;
+    const vertical = cardOrder[card]?.numeric && cur.matches('.hox-row');
+    let to;
+    if (e.key === 'ArrowDown') to = vertical ? stops(Math.min(cardOrder.length - 1, card + across))[0] : all[all.indexOf(cur) + 1];
+    else if (e.key === 'ArrowUp') to = vertical ? stops(card)[0] : all[all.indexOf(cur) - 1];
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const d = e.key === 'ArrowRight' ? 1 : -1, s = stops(card), i = s.indexOf(cur);
+      if (vertical && s[i + d]?.matches('.hox-row')) to = s[i + d];
+      else if (cardOrder[card + d]) { const n = stops(card + d); to = n[Math.min(i, n.length - 1)]; }
+    } else if (e.key === 'Home') to = all[0]; else return;
+    e.preventDefault(); e.stopPropagation(); if (to) rove(to);
+  });
+  $('menu').addEventListener('keydown', (e) => {
+    const items = [...$('menu').querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') items[(i + 1) % 3].focus(); else if (e.key === 'ArrowUp') items[(i + 2) % 3].focus();
+    else if (e.key === 'Escape' || e.key === 'Tab') closeMenu(); else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  addEventListener('pointerdown', (e) => { if (!$('menu').hidden && !$('menu').contains(e.target) && !rowOf(e.target)) closeMenu(false); });
+  cards.addEventListener('scroll', () => closeMenu(false));
+
+  /* ---- query chips and groups ---- */
+  function drawQuery() {
+    const X12 = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9" stroke="currentColor" stroke-width="1.600"/></svg>';
+    $('query').innerHTML = `<em>SHOW</em><span class="hox-chip is-fixed">heatmap(duration)</span><em>WHERE</em>${filters.length ? filters.map((f, i) => `<span class="hox-chip">${f.f}<i>${f.op === '=' ? '=' : '\u2260'}</i>${esc(f.v)}<button type="button" data-x="${i}" aria-label="Remove filter ${f.f} ${f.op === '=' ? 'is' : 'is not'} ${esc(f.v)}">${X12}</button></span>`).join('') : '<span>anything</span>'}` +
+      (group ? `<em>GROUP BY</em><span class="hox-chip">${group}<button type="button" data-x="g" aria-label="Remove grouping by ${group}">${X12}</button></span>` : '') +
+      `<span class="hox-count">${pop.length === N ? num(N) : `${num(pop.length)} of ${num(N)}`} requests</span><button type="button" class="hox-undo" data-x="undo" aria-disabled="${!past.length}">Undo</button>`;
+  }
+  $('query').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const x = b.dataset.x;
+    if (x === 'undo') { undo(); $('query').querySelector('.hox-undo').focus(); return; }
+    remember();
+    if (x === 'g') { group = null; if (sel && sel.f) sel = null; } else filters.splice(+x, 1);
+    sel = null; requery(); hf.announce(`${num(pop.length)} requests`);
+    ($('query').querySelector('.hox-chip button') || map).focus({ preventScroll: true });
+  });
+  function drawTable() {
+    const el = $('table'); el.hidden = !group;
+    if (!group) return;
+    const f = field[group], rows = f.values.map((v, i) => { const d = holds(f, i).map((k) => events[k].ms).sort((a, b) => a - b); return { v, i, n: d.length, p: d.length ? d[Math.min(d.length - 1, Math.floor(d.length * .95))] : 0 }; }).filter((r) => r.n).sort((a, b) => b.p - a.p);
+    el.innerHTML = `<h2><code>${group}</code><span>count</span><span>95th pct</span></h2>` + rows.map((r) => `<button type="button" data-v="${r.i}" aria-pressed="${!!sel && sel.f === group && sel.v === r.v}" aria-label="${esc(r.v)}, ${r.n} requests, 95 percent faster than ${Math.round(r.p)} milliseconds. Compare with the rest"><code>${esc(r.v)}</code><span>${num(r.n)}</span><span>${num(Math.round(r.p))} ms</span></button>`).join('');
+  }
+  $('table').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const v = field[group].values[b.dataset.v]; remember();
+    sel = sel && sel.f === group && sel.v === v ? null : { f: group, v };
+    peek = null; settle(); drawTable(); drawQuery();
+    $('table').querySelector(`[data-v="${b.dataset.v}"]`).focus();
+  });
+  $('table').addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType !== 'touch') look(holds(field[group], +b.dataset.v)); });
+  $('table').addEventListener('pointerleave', unlook);
+
+  $('filter').addEventListener('input', () => { onlyFields = $('filter').value.trim().toLowerCase().replace(/\s+/g, '_'); drawCards(); });
+  $('filter').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); const r = cards.querySelector('.hox-row'); if (r) rove(r); } });
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && e.target !== $('filter')) { e.preventDefault(); undo(); return; }
+    if (e.key !== 'Escape') return;
+    if (drag) { sel = drag.was; drag = null; settle(); return; }
+    if (e.target === $('filter') && $('filter').value) { $('filter').value = onlyFields = ''; drawCards(); return; }
+    clearBox(); showCursor();
+  });
+
+  /* ---- axes and start ---- */
+  for (const v of [50, 100, 200, 500, 1000, 2000]) { const s = document.createElement('span'); s.className = 'hox-y'; s.textContent = v < 1000 ? `${v} ms` : `${v / 1000} s`; s.style.top = (1 - (Math.log(v) - LO) / (HI - LO)) * 272 + 'px'; $('plot').append(s); }
+  for (let m = 10; m < SPAN; m += 20) { const s = document.createElement('span'); s.className = 'hox-x'; s.textContent = clock(m / SPAN * COLS); s.style.left = m / SPAN * 100 + '%'; $('plot').append(s); }
+  theme(); requery(false); size();
+  hf.on('theme', theme);
+  new ResizeObserver(size).observe(map);
+
+  /* Gallery card: box the slow band, watch the fields rise, pick the top value, start over. */
+  if (hf.preview) {
+    const goal = { c0: 43, c1: 89, r0: 26, r1: 34 };
+    if (hf.reducedMotion) { sel = goal; settle(); } else {
+      const ghost = document.createElement('div');
+      ghost.className = 'hox-ghost';
+      ghost.innerHTML = '<svg width="18" height="22" viewBox="0 0 18 22"><path d="M2 1v16l4.500-4 3 7 3-1.300-3-6.700H16z" fill="var(--text)" stroke="var(--surface)" stroke-width="1.500"/></svg>';
+      map.append(ghost);
+      const at = (x, y) => { ghost.style.transform = `translate(${x}px,${y}px)`; };
+      let t = 5200, last = 0, raf = 0, stage = '';
+      const once = (name, fn) => { if (stage !== name) { stage = name; fn(); } };
+      const ease = (p) => p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+      const tick = (now) => {
+        raf = requestAnimationFrame(tick);
+        t += Math.min(50, now - last); last = now;
+        const T = t % 9800, x0 = X(goal.c0), y0 = Y(goal.r1 + 1) + 4, x1 = X(goal.c1) + 4, y1 = Y(goal.r0) - 4;
+        if (T < 900) { once('rest', () => { live = false; sel = null; filters = []; past = []; closeMenu(false); requery(); }); at(lerp(x0 - 90, x0, ease(T / 900)), lerp(y0 + 90, y0, ease(T / 900))); }
+        else if (T < 2700) { stage = 'draw'; const p = ease((T - 900) / 1800); live = true; at(lerp(x0, x1, p), lerp(y0, y1, p)); setBox({ c0: goal.c0, c1: Math.max(goal.c0, Math.round(lerp(goal.c0, goal.c1, p))), r0: Math.min(goal.r1, Math.round(lerp(goal.r1, goal.r0, p))), r1: goal.r1 }); }
+        else if (T < 5200) once('settle', () => { sel = goal; settle(); });
+        else if (T < 6900) {
+          once('peek', () => { if (!sel) { sel = goal; live = false; settle(); } const f = cardOrder[0]; look(holds(f, f.order[0])); caption(f.rows[f.order[0]]); });
+          const r = cardOrder[0].rows[cardOrder[0].order[0]].getBoundingClientRect(), m = map.getBoundingClientRect(), p = ease(clamp((T - 5200) / 700, 0, 1));
+          at(lerp(x1, r.left + 120 - m.left, p), lerp(y1, r.top + 12 - m.top, p));
+        } else once('keep', () => { const f = cardOrder[0]; choose('drop', f, f.order[0]); past = []; drawQuery(); });
+      };
+      const start = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick); };
+      hf.on('pause', () => cancelAnimationFrame(raf)); hf.on('resume', start);
+      if (!hf.paused) start();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

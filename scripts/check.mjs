@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Validates components against docs/component-spec.md.
-// Usage: node scripts/check.mjs [id...] [--static] [--quiet]
+// Usage: node scripts/check.mjs [id...] [--static] [--quiet] [--strict] [--jobs n] [--shard i/n]
 // Output: one line per problem, "FAIL|warn  id  message". Exit 1 if anything failed.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJson, taxonomy, devices, listComponents, pick, viewportOf, demoUrl, parseArgs, rejectUnknown } from './lib/components.mjs';
 import { validate } from './lib/schema.mjs';
-import { withBrowser, watchPage, pool } from './lib/browser.mjs';
+import { watchPage, runJobs, jobCount, shard, assertLoaded } from './lib/browser.mjs';
 import { installAudit } from './lib/audit.mjs';
 
-const opts = parseArgs(process.argv.slice(2), ['static', 'quiet']);
-rejectUnknown(opts, ['static', 'quiet']);
+const opts = parseArgs(process.argv.slice(2), ['static', 'quiet', 'strict']);
+rejectUnknown(opts, ['static', 'quiet', 'strict', 'jobs', 'shard']);
+const jobs = jobCount(opts.jobs);
 const THEMES = ['paper', 'blueprint', 'phosphor']; // light, mid-tone, near-black
 const KIT_HEAD = ['../../../kit/tokens.css', '../../../kit/themes.css', '../../../kit/demo.js'];
 const FILES = new Set(['component.json', 'index.html', 'review.json', 'preview.jpg']);
@@ -25,6 +26,7 @@ function checkRepo() {
   same('formFactors', p.formFactors.items.enum, Object.keys(taxonomy.formFactors));
   same('category', p.category.enum, Object.keys(taxonomy.categories));
   for (const k of ['domains', 'styles', 'interactions']) same(k, p[k].items.enum, Object.keys(taxonomy[k]));
+  if (taxonomy.levels || p.level) same('level', p.level?.enum, Object.keys(taxonomy.levels ?? {}));
   same('devices.json keys', Object.keys(devices), Object.keys(taxonomy.formFactors));
   const seen = new Map();
   for (const c of listComponents()) {
@@ -44,7 +46,7 @@ function checkStatic(c, ids) {
     if (m.id !== c.id) fail(`component.json id "${m.id}" does not match folder "${c.id}"`);
     if (m.formFactors?.[0] !== c.form) fail(`first formFactor "${m.formFactors?.[0]}" does not match folder "${c.form}"`);
     (Array.isArray(m.sources) ? m.sources : []).forEach((s, i) => { if (s?.verified === false) warn(`sources[${i}] is not verified`); });
-    (Array.isArray(m.related) ? m.related : []).forEach((r) => { if (r === c.id) fail('related lists itself'); else if (!ids.has(r)) warn(`related "${r}" does not exist (yet)`); });
+    (Array.isArray(m.related) ? m.related : []).forEach((r) => { if (r === c.id) fail('related lists itself'); else if (!ids.has(r)) (opts.strict ? fail : warn)(`related "${r}" does not exist${opts.strict ? '' : ' (yet)'}`); });
     if (m.interactions?.some((i) => ['crown', 'dpad', 'gamepad', 'voice', 'gaze', 'tilt', 'stylus'].includes(i)) && !m.simulates) warn('uses hardware input but "simulates" is empty');
   }
   if (c.review) {
@@ -78,64 +80,82 @@ function checkStatic(c, ids) {
 
 const list = (items, show, max = 3) => items.slice(0, max).map(show).join('; ') + (items.length > max ? `; and ${items.length - max} more` : '');
 
-async function checkBrowser(c, { browser, base }) {
-  const fail = (m) => report('FAIL', c.id, m), warn = (m) => report('warn', c.id, m);
+/** Opens one component in one mode. Returns [{ level, msg, key }]; findings that share a key are reported for the first mode only. */
+async function checkBrowser(job, tools) {
+  const found = [];
+  try { await inspect(job, tools, found); } catch (err) { err.found = found; throw err; }
+  return found;
+}
+
+async function inspect({ c, mode }, { base, open, timeout }, found) {
+  const add = (level) => (msg, key) => found.push({ level, msg: `${mode}: ${msg}`, key });
+  const fail = add('FAIL'), warn = add('warn');
   const viewport = viewportOf(c);
   const dev = devices[c.form] ?? {};
-  const said = new Set();
-  const once = (fn, key, msg) => { if (!said.has(key)) { said.add(key); fn(msg); } };
-
-  for (const mode of [...THEMES, 'preview']) {
-    const context = await browser.newContext({ viewport });
-    try {
-      await installAudit(context);
-      const page = await context.newPage();
-      const log = await watchPage(page, base, c.dir);
-      let frame = page;
-      if (mode === 'preview') {
-        // Embedded like a gallery card, with focus in the host page.
-        const { width: w, height: h } = viewport;
-        await page.route(`${base}/__host`, (r) => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0"><iframe style="border:0;display:block" width="${w}" height="${h}"></iframe><input id="host" aria-label="host">` }));
-        await page.goto(`${base}/__host`);
-        await page.focus('#host');
-        await page.evaluate((src) => new Promise((done) => { const f = document.querySelector('iframe'); f.onload = done; f.src = src; }), demoUrl(base, c, { theme: THEMES[0], preview: true }));
-        frame = page.frames()[1];
-      } else {
-        await page.goto(demoUrl(base, c, { theme: mode }), { waitUntil: 'load', timeout: 30_000 });
-      }
-      await page.waitForTimeout(700);
-      if (mode === 'preview' && await page.evaluate(() => document.activeElement?.id !== 'host')) fail('preview: steals keyboard focus from the gallery');
-
-      const { over, bare } = await frame.evaluate(() => ({ over: __hfAudit.overflow(), bare: __hfAudit.unlabelled() }));
-      if (over.x > 1) once(fail, 'x', `${mode}: page overflows sideways by ${over.x}px at ${viewport.width}x${viewport.height}`);
-      if (over.y > 1) once(warn, 'y', `${mode}: page is ${over.y}px taller than the ${viewport.height}px screen`);
-      if (bare.length) once(fail, 'label', `${mode}: ${bare.length} interactive element(s) without a name: ${list(bare, String)}`);
-      if (mode !== 'preview') {
-        const contrast = await frame.evaluate(() => __hfAudit.contrast());
-        if (contrast.low.length) warn(`${mode}: low contrast: ${list(contrast.low, (l) => `"${l.text}" ${l.ratio} needs ${l.need}`)}`);
-      }
-      if (mode === THEMES[0]) {
-        const { targets, small } = await frame.evaluate((min) => ({ targets: __hfAudit.targets(), small: __hfAudit.smallText(min) }), dev.minText ?? 11);
-        const tiny = targets.filter((t) => !t.exempt && t.min < (dev.minTarget ?? 24)).sort((a, b) => a.min - b.min);
-        if (tiny.length) warn(`${tiny.length} target(s) under ${dev.minTarget}px: ${list(tiny, (t) => `${t.el} ${t.w}x${t.h}`)}`);
-        if (small.length) warn(`text under ${dev.minText}px: ${list(small, (t) => `"${t.text}" ${t.px}px`)}`);
-      }
-      for (const e of new Set(log.errors)) once(fail, `e${e}`, `${mode}: console error: ${e.split('\n')[0].slice(0, 200)}`);
-      for (const r of new Set(log.requests)) once(fail, `r${r}`, `${mode}: request outside the component and kit: ${r}`);
-    } catch (err) {
-      fail(`${mode}: could not be tested: ${err.message.split('\n')[0]}`);
-    } finally { await context.close(); }
+  const context = await open({ viewport });
+  await installAudit(context);
+  const page = await context.newPage();
+  const log = await watchPage(page, base, c.dir);
+  let frame = page;
+  if (mode === 'preview') {
+    // Embedded like a gallery card, with focus in the host page.
+    const { width: w, height: h } = viewport;
+    await page.route(`${base}/__host`, (r) => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0"><iframe style="border:0;display:block" width="${w}" height="${h}"></iframe><input id="host" aria-label="host">` }));
+    await page.goto(`${base}/__host`, { timeout });
+    await page.focus('#host');
+    await page.evaluate((src) => new Promise((done) => { const f = document.querySelector('iframe'); f.onload = done; f.src = src; }), demoUrl(base, c, { theme: THEMES[0], preview: true }));
+    frame = page.frames()[1];
+  } else {
+    await page.goto(demoUrl(base, c, { theme: mode }), { waitUntil: 'load', timeout });
   }
+  // 700 ms on an idle machine. On a busy one the frames make sure the page got as far as it would have in that time.
+  await Promise.all([page.waitForTimeout(700), frame.evaluate(() => __hfAudit.frames(20))]);
+  if (mode !== 'preview') await frame.evaluate(() => __hfAudit.settle());
+  assertLoaded(log);
+  if (mode === 'preview' && await page.evaluate(() => document.activeElement?.id !== 'host')) fail('steals keyboard focus from the gallery');
+
+  const { over, bare } = await frame.evaluate(() => __hfAudit.structure());
+  if (over.x > 1) fail(`page overflows sideways by ${over.x}px at ${viewport.width}x${viewport.height}`, 'x');
+  if (over.y > 1) warn(`page is ${over.y}px taller than the ${viewport.height}px screen`, 'y');
+  if (bare.length) fail(`${bare.length} interactive element(s) without a name: ${list(bare, String)}`, 'label');
+  // Measured before the contrast check, which may wait and look again.
+  const sizes = mode === THEMES[0] && await frame.evaluate((min) => ({ targets: __hfAudit.targets(), small: __hfAudit.smallText(min) }), dev.minText ?? 11);
+  if (mode !== 'preview') {
+    const contrast = await frame.evaluate(() => __hfAudit.contrastSettled());
+    if (contrast.low.length) warn(`low contrast: ${list(contrast.low, (l) => `"${l.text}" ${l.ratio} needs ${l.need}`)}`);
+  }
+  if (sizes) {
+    const { targets, small } = sizes;
+    const tiny = targets.filter((t) => !t.exempt && t.min < (dev.minTarget ?? 24)).sort((a, b) => a.min - b.min);
+    if (tiny.length) found.push({ level: 'warn', msg: `${tiny.length} target(s) under ${dev.minTarget}px: ${list(tiny, (t) => `${t.el} ${t.w}x${t.h}`)}` });
+    if (small.length) found.push({ level: 'warn', msg: `text under ${dev.minText}px: ${list(small, (t) => `"${t.text}" ${t.px}px`)}` });
+  }
+  assertLoaded(log);
+  for (const e of new Set(log.errors)) fail(`console error: ${e.split('\n')[0].slice(0, 200)}`, `e${e}`);
+  for (const r of new Set(log.requests)) fail(`request outside the component and kit: ${r}`, `r${r}`);
 }
 
 const ids = checkRepo();
-const chosen = pick(opts._);
+const chosen = shard(pick(opts._), opts.shard);
 chosen.forEach((c) => checkStatic(c, ids));
 const live = opts.static ? [] : chosen.filter((c) => c.hasDemo);
-if (live.length) await withBrowser((env) => pool(live, (c) => checkBrowser(c, env)));
+const work = live.flatMap((c) => [...THEMES, 'preview'].map((mode) => ({ c, mode })));
+const results = await runJobs(work, checkBrowser, { jobs });
+const said = new Set();
+results.forEach(({ value, error }, i) => {
+  const { c, mode } = work[i];
+  for (const { level, msg, key } of value ?? error.found ?? []) {
+    if (key !== undefined && said.has(`${c.dir} ${key}`)) continue;
+    said.add(`${c.dir} ${key}`);
+    report(level, c.id, msg);
+  }
+  if (error) report('FAIL', c.id, `${mode}: could not be tested: ${error.message.split('\n')[0]}`);
+});
+const retried = results.filter((r) => r.retried).length;
+if (retried) console.error(`${retried} page(s) crashed or timed out and were opened a second time`);
 
 problems.sort((a, b) => a.id.localeCompare(b.id) || a.level.localeCompare(b.level));
 const fails = problems.filter((p) => p.level === 'FAIL').length;
 for (const p of problems) if (!opts.quiet || p.level === 'FAIL') console.log(`${p.level}  ${p.id}  ${p.msg}`);
-console.log(`${fails ? 'FAILED' : 'ok'}: ${chosen.length} component(s), ${fails} failure(s), ${problems.length - fails} warning(s)${opts.static ? ' [static only]' : ''}`);
+console.log(`${fails ? 'FAILED' : 'ok'}: ${chosen.length} component(s), ${fails} failure(s), ${problems.length - fails} warning(s)${opts.static ? ' [static only]' : ''}${opts.shard ? ` [shard ${opts.shard}]` : ''}`);
 process.exitCode = fails ? 1 : 0;

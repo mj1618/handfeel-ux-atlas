@@ -1,0 +1,149 @@
+{
+  "id": "fuzzy-finder-preview",
+  "name": "Fuzzy Finder with Live Preview",
+  "origin": "sourced",
+  "summary": "Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor.",
+  "description": "A query line, a ranked list and a preview pane act as one instrument. Every keystroke re-filters and re-ranks 612 paths, the letters that earned the rank light up inside each row, and the pane shows the focused file. Marks survive every new query and stay visible in a tray. A dead end underlines the part of the query that caused it, and Enter takes back only that part.",
+  "formFactors": [
+    "terminal",
+    "desktop"
+  ],
+  "category": "selection",
+  "domains": [
+    "developer",
+    "productivity"
+  ],
+  "styles": [
+    "retro-terminal",
+    "dense-pro"
+  ],
+  "interactions": [
+    "type",
+    "keyboard",
+    "tap",
+    "double-tap",
+    "drag",
+    "scroll"
+  ],
+  "aka": [
+    "fzf",
+    "fuzzy search",
+    "file picker",
+    "quick open",
+    "incremental filter",
+    "command-line finder",
+    "type-ahead list"
+  ],
+  "tags": [
+    "keyboard-first",
+    "incremental-search",
+    "multi-select",
+    "split-pane",
+    "ranking",
+    "query-syntax"
+  ],
+  "sources": [
+    {
+      "title": "junegunn/fzf README",
+      "url": "https://github.com/junegunn/fzf",
+      "product": "fzf",
+      "publisher": "Junegunn Choi",
+      "howUsed": "A general-purpose command-line filter. Up and down move through matches, Enter accepts, Tab and Shift-Tab mark several rows in multi-select mode, and an optional split window runs a command on the focused line and shows its output.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "fzf: Search syntax",
+      "url": "https://junegunn.github.io/fzf/search-syntax/",
+      "product": "fzf",
+      "publisher": "Junegunn Choi",
+      "howUsed": "Documents the query language: space-separated terms are matched separately, a leading quote means exact, caret means prefix, a trailing dollar sign means suffix, an exclamation mark excludes and a bar means OR. It also explains that matches at word boundaries score higher, so acronym-like queries work well.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Searches a fixed fictional file tree in memory instead of piped input. Previews are written by hand for 25 files and composed from the path for the rest. Accepting prints the command that would run. Our additions: a tray that shows marked rows the query has hidden, and a one-key way back from a query with no matches. Shift with the arrows and Page Up and Down scroll the preview, and shortcuts that browsers own are left out.",
+  "whenToUse": [
+    "Hundreds to many thousands of items whose names users half remember",
+    "Expert, repeated picking where hands stay on the keyboard",
+    "When the name alone is ambiguous and a glance at the content settles it"
+  ],
+  "whenNotToUse": [
+    "Users who do not know what exists and need to browse by category",
+    "Short lists where a plain menu is faster",
+    "Touch-only screens, where typing covers the list with a keyboard"
+  ],
+  "a11y": "A combobox controls a multi-select listbox through aria-activedescendant. Each row's name is its full path plus 'marked', with its position in the whole result. The match count and best match are announced 0.5 seconds after typing stops, and marking and accepting are announced too. Tab marks rows only while the query has focus and the finder is open; Escape clears the query, then closes, after which Tab behaves normally. Marks have a plus sign and matched letters an underline, so neither depends on colour. With reduced motion the finder opens and closes at once. Known gaps: the preview text is not announced as the cursor moves, the tray, Tab and syntax buttons are for the pointer only (their keys do the same job), Tab cannot leave the open finder without Escape, and rows are 22px high.",
+  "controls": [
+    {
+      "input": "Type",
+      "does": "Filter and re-rank at once. Spaces separate terms, and a capital letter makes case count"
+    },
+    {
+      "input": "Up / Down or Ctrl-K / Ctrl-J",
+      "does": "Move away from or back to the best match. Stops at the ends"
+    },
+    {
+      "input": "Tab / Shift-Tab",
+      "does": "Mark or unmark the row, then move up or down one"
+    },
+    {
+      "input": "Enter",
+      "does": "Open the marked files, or the focused one. With no matches: take back the underlined part of the query"
+    },
+    {
+      "input": "Escape",
+      "does": "Close the syntax list, then clear the query, then close the finder"
+    },
+    {
+      "input": "Ctrl-U",
+      "does": "Clear the query"
+    },
+    {
+      "input": "'word ^start end$ !not a | b",
+      "does": "Exact, prefix, suffix, exclude, either"
+    },
+    {
+      "input": "? on an empty query",
+      "does": "Show the search syntax in the preview pane"
+    },
+    {
+      "input": "Shift + Up / Down, Page Up / Page Down, wheel over preview",
+      "does": "Scroll the preview"
+    },
+    {
+      "input": "Click / double-click a row",
+      "does": "Focus it / open it"
+    },
+    {
+      "input": "Click the left edge of a row, or Ctrl-, Cmd- or Shift-click",
+      "does": "Mark or unmark it"
+    },
+    {
+      "input": "Wheel or finger drag on the list",
+      "does": "Move through the matches"
+    },
+    {
+      "input": "Click a name in the tray",
+      "does": "Unmark that file"
+    },
+    {
+      "input": "Enter or any letter at the shell prompt",
+      "does": "Open the finder again. Marks kept after Escape are still there"
+    }
+  ],
+  "simulates": "A terminal alternate screen. Keys map one to one except shortcuts the browser owns.",
+  "portingNotes": "In a shell, use fzf itself with --multi and --preview. In Rust consider the nucleo or skim matchers; in Go, Bubble Tea's list with a fuzzy matcher; in Neovim, a picker such as Telescope or fzf-lua. On the web, run scoring in a worker above roughly 20,000 rows, virtualise the list and debounce only the preview, never the filter.",
+  "tasks": [
+    "Find the retry policy test file using no more than five typed letters",
+    "List only .yaml files that are not in the staging folder",
+    "Mark three migration files, search for something else, then open all three",
+    "Type a query with no matches, then recover without retyping everything"
+  ],
+  "related": [
+    "line-staging-diff",
+    "process-tree-signal-menu",
+    "action-panel-launcher"
+  ],
+  "created": "2026-12-28"
+}

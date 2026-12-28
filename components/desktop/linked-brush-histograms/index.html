@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Brush Histograms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lbh {
+    --hit: 24px;
+    display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 316px; height: 100%; background: var(--bg); color: var(--text);
+    font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; overflow: hidden;
+  }
+  .lbh [hidden] { display: none !important; }
+  .lbh button { font-weight: 550; cursor: pointer; touch-action: manipulation; }
+
+  .lbh-top { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 28px; padding: 14px 24px 12px; border-bottom: 2px solid var(--text); }
+  .lbh-count { display: flex; align-items: baseline; gap: 10px; min-width: 330px; }
+  .lbh-count b { font-size: 46px; line-height: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .lbh-count span { font-size: 15px; color: var(--text-muted); }
+  .lbh-sum { font-size: 15px; } .lbh-sum span { display: block; color: var(--text-muted); font-size: 13px; }
+  .lbh-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .lbh-tools button, .lbh-none button { height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); color: var(--text); }
+  .lbh-tools button:hover, .lbh-none button:hover { border-color: var(--text); }
+  .lbh-tools button[aria-disabled=true] { background: none; color: var(--text-muted); border-color: var(--border); cursor: default; }
+  .lbh-tools i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: var(--c2); }
+  .lbh-tools button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .lbh-seg { display: flex; } .lbh-seg button:first-child { border-radius: 3px 0 0 3px; } .lbh-seg button:last-child { border-radius: 0 3px 3px 0; margin-left: -1px; }
+
+  .lbh-charts { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / 1fr 1fr; gap: 4px 28px; padding: 8px 24px 8px; min-height: 0; }
+  .lbh-c { display: grid; grid-template-rows: 22px 28px minmax(0, 1fr) 20px; min-width: 0; min-height: 0; }
+  .lbh-c.is-wide { grid-column: 1 / -1; }
+  .lbh-h { display: flex; justify-content: space-between; gap: 10px; align-items: end; white-space: nowrap; }
+  .lbh-h h2 { margin: 0; font-size: 14px; line-height: 18px; font-weight: 700; }
+  .lbh-h span { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
+
+  /* The plot starts under the flag band but listens there too, so a drag may start a little high. */
+  .lbh-p { grid-row: 2 / 4; position: relative; cursor: crosshair; touch-action: none; outline-offset: 0; }
+  .lbh-p.on-win { cursor: grab; } .lbh-p.on-edge { cursor: ew-resize; } .lbh-p.is-moving { cursor: grabbing; }
+  .lbh-p > svg { position: absolute; left: 0; top: 28px; width: 100%; height: calc(100% - 28px); overflow: visible; }
+  .lbh-base { fill: color-mix(in srgb, var(--text) 24%, var(--bg)); }
+  .lbh-hot { fill: var(--c1); } .lbh-ref { fill: var(--c2); }
+  .lbh-refbase { fill: color-mix(in srgb, var(--c2) 45%, var(--bg)); }
+  .lbh-usual { fill: none; stroke: var(--text); stroke-width: 1; opacity: .5; }
+  .lbh-grid { stroke: var(--border); } .lbh-floor { stroke: var(--text); }
+  .lbh-p text { font-size: 12px; fill: var(--text-muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  .lbh-over { fill: var(--text); opacity: .07; }
+  .lbh-x { position: relative; font-size: 12px; line-height: 20px; color: var(--text-muted); }
+  .lbh-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+
+  .lbh-win { position: absolute; top: 28px; bottom: 0; background: color-mix(in srgb, var(--c1) 11%, transparent); border: solid var(--text); border-width: 0 1.5px; pointer-events: none; }
+  .lbh-win i { position: absolute; top: 50%; width: 7px; height: 26px; margin: -13px -4px; border-radius: 4px; background: var(--bg); border: 1.5px solid var(--text); }
+  .lbh-win i:first-child { left: 0; } .lbh-win i:last-child { right: 0; }
+  .lbh-win.is-thin i:first-child { left: -5px; } .lbh-win.is-thin i:last-child { right: -5px; }
+  .lbh-p.on-edge .lbh-win i, .lbh-p.is-sizing .lbh-win i { background: var(--text); }
+  /* The flag names the range, moves it, and clears it. It stays easy to grab when the window is one day wide. */
+  .lbh-flag { position: absolute; top: 0; left: 0; display: flex; align-items: center; height: 26px; background: var(--text); color: var(--bg); border-radius: 3px; white-space: nowrap; font-weight: 600; cursor: grab; will-change: transform; }
+  .is-moving .lbh-flag { cursor: grabbing; }
+  .lbh-flag::before { content: ""; width: 5px; height: 10px; margin-left: 9px; background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 0 / 5px 5px; opacity: .7; }
+  .lbh-flag span { padding: 0 2px 0 8px; pointer-events: none; }
+  .lbh-flag button { width: 26px; height: 26px; padding: 0; border: 0; background: none; color: inherit; }
+  .lbh-flag button:hover { background: color-mix(in srgb, var(--bg) 22%, transparent); }
+  .lbh-flag button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  .lbh-flag svg { display: block; margin: auto; }
+
+  .lbh-list { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--border); background: var(--surface); }
+  .lbh-list h2 { margin: 0; padding: 12px 18px 8px; font-size: 14px; font-weight: 700; }
+  .lbh-rows { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 10px; }
+  .lbh-day { position: sticky; top: 0; z-index: 1; padding: 6px 10px 4px; background: var(--surface); color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  .lbh-r { display: grid; grid-template-columns: 66px 1fr auto; width: 100%; padding: 6px 10px; border: 0; border-radius: 3px; background: none; color: inherit; text-align: left; font-weight: 400 !important; }
+  .lbh-r:hover { background: var(--surface-2); } .lbh-r:focus-visible { outline-offset: -2px; }
+  .lbh-r span:nth-child(2) { color: var(--text-muted); } .lbh-r span:last-child { font-weight: 600; }
+  .lbh-r.is-ref span:last-child::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--c2); }
+  .lbh-r[aria-expanded=true] { background: var(--surface-2); border-radius: 3px 3px 0 0; }
+  .lbh-d { margin: 0 0 6px; padding: 4px 10px 10px; background: var(--surface-2); border-radius: 0 0 3px 3px; user-select: text; -webkit-user-select: text; }
+  .lbh-d div { display: flex; justify-content: space-between; gap: 12px; } .lbh-d hr { border: 0; border-top: 1px solid var(--border); margin: 5px 0; }
+  .lbh-d p { margin: 6px 0 0; color: var(--text-muted); }
+  .lbh-none { padding: 34px 18px; font-size: 15px; } .lbh-none p { margin: 0 0 14px; }
+
+  @media (max-width: 1100px) { .lbh { grid-template-columns: minmax(0, 1fr) 270px; } .lbh-top { gap: 18px; padding-inline: 18px; } .lbh-charts { padding-inline: 18px; } .lbh-count { min-width: 292px; } }
+  @media (pointer: coarse) {
+    .lbh-tools button, .lbh-none button { height: 44px; } .lbh-r { min-height: 44px; align-items: center; }
+    .lbh-c { grid-template-rows: 22px 34px minmax(0, 1fr) 20px; } .lbh-p > svg, .lbh-win { top: 34px; } .lbh-p > svg { height: calc(100% - 34px); }
+    .lbh-flag, .lbh-flag button { height: 34px; } .lbh-flag button { width: 44px; position: relative; } .lbh-flag button::after { content: ""; position: absolute; inset: -8px 0 -2px; }
+  }
+</style>
+
+<main class="lbh" id="lbh">
+  <header class="lbh-top">
+    <div class="lbh-count"><b id="lbh-n"></b><span id="lbh-of"></span></div>
+    <div class="lbh-sum"><span>Tern &amp; Rye bakeries, taken by card</span><b id="lbh-sum"></b></div>
+    <div class="lbh-tools">
+      <button type="button" id="lbh-ref" aria-pressed="false"><i></i>Refunds only</button>
+      <div class="lbh-seg" role="group" aria-label="Bars show"><button type="button" id="lbh-share" aria-pressed="true">Share</button><button type="button" id="lbh-num" aria-pressed="false">Count</button></div>
+      <button type="button" id="lbh-undo">Undo</button>
+      <button type="button" id="lbh-reset">Reset all</button>
+    </div>
+  </header>
+  <div class="lbh-charts" id="lbh-charts"></div>
+  <section class="lbh-list" aria-labelledby="lbh-lt"><h2 id="lbh-lt"></h2><div class="lbh-rows" id="lbh-rows"></div></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lbh-' + id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const int = (n) => Math.round(n).toLocaleString('en-US');
+  const usd = (c) => (c < 0 ? '\u2212' : '') + '$' + (Math.abs(c) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  /* ==== 90 days of made-up payments, the same every time ==== */
+  let seed = 20260914;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const norm = (m, s) => m + s * Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.2832 * rnd());
+  const any = (a) => a[Math.floor(rnd() * a.length)];
+  const MENU = [['Flat white', 480], ['Filter coffee', 390], ['Pot of tea', 420], ['Cinnamon knot', 450], ['Almond croissant', 560], ['Seeded rye loaf', 890], ['White tin loaf', 640], ['Egg and cress roll', 920], ['Roast beet sandwich', 1150], ['Soup and bread', 1280], ['Box of six buns', 1980], ['Fruit tart', 3400], ['Celebration cake', 5800], ['Slice of plum cake', 610]];
+  const SHOPS = ['Harbour Street', 'Mill Lane', 'Station Arch'];
+  const DAYS = 90, DAY0 = Date.UTC(2026, 8, 14), OPEN = 360, SHUT = 1200, OUTAGE = 36 /* a Tuesday */, RECALL = 67 /* a Friday */;
+  const all = [];
+  const add = (day, min, items, tip, refund) => {
+    const sub = items.reduce((s, i) => s + MENU[i][1], 0), t = Math.round(sub * tip / 100);
+    all.push({ day, min, items, tip: t, pct: t / sub * 100, cents: sub + t, refund, shop: Math.floor(rnd() * 3) });
+  };
+  for (let d = 0; d < DAYS; d++) {
+    const w = d % 7, sat = w === 5, n = Math.round(norm(sat ? 152 : w === 6 ? 112 : 97, 7));
+    for (let j = 0; j < n; j++) {
+      const r = rnd();
+      let m = 60 * (sat ? (r < .62 ? norm(10.3, 1.05) : r < .85 ? norm(13, 1.4) : 7 + rnd() * 11) : w === 6 ? (r < .7 ? norm(11, 1.7) : 8 + rnd() * 9)
+        : r < .4 ? norm(8.05, .55) : r < .7 ? norm(12.6, .7) : r < .9 ? norm(15.6, 1.2) : 7 + rnd() * 12);
+      if (m < OPEN + 20 || m >= SHUT - 20) m = OPEN + 60 + rnd() * 700;
+      if (d === OUTAGE && m >= 660 && m < 780) continue;
+      let items;
+      if (sat && m > 520 && m < 730) { items = [any([5, 5, 6, 10])]; for (let k = 1 + Math.floor(rnd() * 5); k--;) items.push(any([0, 3, 4, 5, 6, 10, 13])); if (rnd() < .16) items.push(any([11, 12])); }
+      else if (m < 600) { items = [any([0, 0, 1, 1, 2])]; if (rnd() < .38) items.push(any([3, 4])); if (rnd() < .08) items.push(0, 4); }
+      else if (m < 870) { items = [any([7, 8, 9])]; if (rnd() < .6) items.push(any([0, 1, 2])); if (rnd() < .3) items.push(any([8, 9, 13])); if (rnd() < .1) items.push(any([7, 8, 9]), 0); }
+      else { items = [any([2, 13, 0, 5, 6])]; if (rnd() < .6) items.push(any([13, 4, 6])); if (rnd() < .06) items.push(any([11, 12])); }
+      const none = m < 480 ? .93 : m < 600 ? .5 : .16;
+      add(d, m, items, rnd() < none ? 0 : clamp(norm(m > 690 && m < 870 ? 14 : 10.5, 4), 1.2, 38), rnd() < .004);
+    }
+    if (d === RECALL) for (let j = 0; j < 76; j++) { const items = [5]; if (rnd() < .4) items.push(5); if (rnd() < .25) items.push(any([6, 3, 4])); add(d, clamp(norm(985, 24), 935, 1048), items, 0, true); }
+  }
+  all.sort((a, b) => a.day - b.day || a.min - b.min);
+  const N = all.length;
+
+  /* ==== dimensions ==== */
+  const clock = (m) => { m = Math.round(m); const h = Math.floor(m / 60), h12 = h % 12 || 12; return [`${h12}:${String(m % 60).padStart(2, '0')}`, h < 12 ? 'am' : 'pm']; };
+  const dayName = (d, week = true) => { const t = new Date(DAY0 + d * 864e5); return (week ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][t.getUTCDay()] + ' ' : '') + t.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]; };
+  const span = (a, b) => { const [x, p] = clock(a), [y, q] = clock(b); return p === q ? `${x} to ${y} ${q}` : `${x} ${p} to ${y} ${q}`; };
+  const DIMS = [
+    { name: 'Time of day', wide: true, min: OPEN, max: SHUT, step: 15, of: (p) => p.min, words: (a, b) => span(Math.round(a / 5) * 5, Math.round(b / 5) * 5), ticks: [360, 480, 600, 720, 840, 960, 1080, 1200], tick: (v) => clock(v).join(' ').replace(':00', '') },
+    { name: 'Payment size', min: 0, max: 82, step: 2, of: (p) => Math.min(81, p.cents / 100), words: (a, b) => b > 81.5 ? `$${Math.min(80, Math.round(a))} and over` : a < .5 ? `Under $${Math.max(1, Math.round(b))}` : `$${Math.round(a)} to $${Math.round(b)}`, ticks: [0, 20, 40, 60, 81], tick: (v) => v === 81 ? '80+' : '$' + v },
+    { name: 'Tip', min: 0, max: 31, step: 1, of: (p) => Math.min(30.5, p.pct), words: (a, b) => b <= 1.4 ? 'No tip' : b > 30.7 ? `${Math.min(30, Math.round(a))}% and over` : `${Math.round(a)}% to ${Math.round(b)}%`, ticks: [0.5, 10, 20, 30.5], tick: (v) => v === .5 ? 'None' : v > 30 ? '30%+' : v + '%' },
+    { name: 'Date', wide: true, min: 0, max: DAYS, step: 1, of: (p) => p.day + (p.min - OPEN) / (SHUT - OPEN), words: (a, b) => { const x = Math.round(a), y = Math.max(x, Math.round(b) - 1); return x === y ? dayName(Math.min(x, DAYS - 1)) : `${dayName(x)} to ${dayName(y)}`; }, ticks: [0, 14, 28, 42, 56, 70, 84], tick: (v) => dayName(v, false) },
+  ];
+  const REF = 16; // mask bit for the refunds switch; bits 1, 2, 4, 8 are the four charts
+
+  /* Each record carries one bit per filter that hides it. Moving a window only visits the records that enter or leave. */
+  const mask = new Uint8Array(N), cents = Int32Array.from(all, (p) => p.refund ? -p.cents : p.cents), isRef = Uint8Array.from(all, (p) => +p.refund);
+  let hits = N, sum = cents.reduce((a, b) => a + b, 0);
+  DIMS.forEach((d, k) => {
+    d.k = k; d.bit = 1 << k; d.bins = Math.round((d.max - d.min) / d.step);
+    const v = Float32Array.from(all, d.of);
+    d.order = Uint16Array.from(all, (_, i) => i).sort((a, b) => v[a] - v[b]);
+    d.sorted = Float32Array.from(d.order, (i) => v[i]);
+    d.bin = Uint8Array.from(v, (x) => clamp(Math.floor((x - d.min) / d.step + 1e-4), 0, d.bins - 1));
+    d.count = new Int32Array(d.bins); d.refs = new Int32Array(d.bins);
+    for (let i = 0; i < N; i++) { d.count[d.bin[i]]++; if (isRef[i]) d.refs[d.bin[i]]++; }
+    d.usual = d.count.slice(); d.usualMax = Math.max(...d.usual);
+    d.lo = 0; d.hi = N; d.win = null;
+    d.h = new Float32Array(d.bins); d.r = new Float32Array(d.bins); d.top = 0;
+  });
+  const bump = (d, i, s) => { const b = d.bin[i]; d.count[b] += s; if (isRef[i]) d.refs[b] += s; };
+  function flip(i, bit) {
+    const rest = mask[i] & ~bit, s = mask[i] & bit ? 1 : -1; // leaving the mask means coming back into view
+    mask[i] ^= bit;
+    if (!rest) { hits += s; sum += s * cents[i]; for (const d of DIMS) if (d.bit !== bit) bump(d, i, s); }
+    else for (const d of DIMS) if (rest === d.bit) bump(d, i, s); // hidden only by that chart's own window, which that chart ignores
+  }
+  const find = (a, x) => { let l = 0, h = a.length; while (l < h) { const m = (l + h) >> 1; if (a[m] < x) l = m + 1; else h = m; } return l; };
+  function filter(d) {
+    const lo = d.win ? find(d.sorted, d.win.a - 1e-3) : 0, hi = d.win ? Math.max(lo, d.win.b >= d.max ? N : find(d.sorted, d.win.b - 1e-3)) : N;
+    const go = (x, y) => { for (let i = Math.min(x, y); i < Math.max(x, y); i++) flip(d.order[i], d.bit); };
+    if (lo >= d.hi || hi <= d.lo) { go(d.lo, d.hi); go(lo, hi); } else { go(d.lo, lo); go(d.hi, hi); }
+    d.lo = lo; d.hi = hi;
+  }
+  // All start visible, so "in range" means bit clear. Flipping both ends keeps that true.
+  let refundsOnly = false, share = true;
+  function setRefunds(on) { if (on === refundsOnly) return; refundsOnly = on; for (let i = 0; i < N; i++) if (!isRef[i]) flip(i, REF); }
+
+  /* ==== charts ==== */
+  const NS = 'http://www.w3.org/2000/svg';
+  $('charts').innerHTML = DIMS.map((d) => `<section class="lbh-c${d.wide ? ' is-wide' : ''}"><div class="lbh-h"><h2>${d.name}</h2><span></span></div>
+    <div class="lbh-p" tabindex="0" role="slider" aria-label="${d.name} filter" aria-valuemin="0" aria-valuemax="${d.bins - 1}">
+      <svg aria-hidden="true"><defs><clipPath id="lbh-clip${d.k}"><rect y="-10" height="999"/></clipPath></defs>
+        <line class="lbh-grid"/><rect class="lbh-over" y="0" height="0"/><path class="lbh-base"/><path class="lbh-refbase"/>
+        <g clip-path="url(#lbh-clip${d.k})"><path class="lbh-hot"/><path class="lbh-ref"/></g><path class="lbh-usual"/><line class="lbh-floor"/><text text-anchor="end"></text></svg>
+      <div class="lbh-win" hidden><i></i><i></i></div>
+    </div><div class="lbh-x">${d.ticks.map((v) => `<span style="left:${(v - d.min) / (d.max - d.min) * 100}%">${d.tick(v)}</span>`).join('')}</div></section>`).join('');
+  document.querySelectorAll('.lbh-c').forEach((el, k) => {
+    const d = DIMS[k], q = (s) => el.querySelector(s);
+    Object.assign(d, { el: q('.lbh-p'), note: q('.lbh-h span'), svg: q('svg'), clip: q('clipPath rect'), box: q('.lbh-win'), over: q('.lbh-over'), paths: ['base', 'refbase', 'hot', 'ref', 'usual'].map((n) => q('.lbh-' + n)), grid: q('.lbh-grid'), floor: q('.lbh-floor'), label: q('text') });
+    // The flag is a sibling of the slider's drawing, inside the same box so it shares the same drag.
+    const flag = document.createElement('div'); flag.className = 'lbh-flag'; flag.hidden = true;
+    flag.innerHTML = `<span></span><button type="button" aria-label="Clear ${d.name.toLowerCase()} filter"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
+    d.flag = flag; d.text = flag.firstElementChild; d.x = flag.lastElementChild; d.el.append(flag);
+    const x = q('.lbh-x'); x.firstElementChild.style.transform = 'none'; if (d.ticks.at(-1) > d.max * .97) x.lastElementChild.style.transform = 'translateX(-100%)';
+  });
+  function measure() { for (const d of DIMS) { d.w = d.el.clientWidth; d.tall = d.svg.clientHeight; for (const l of [d.grid, d.floor]) { l.setAttribute('x1', 0); l.setAttribute('x2', d.w); } d.floor.setAttribute('y1', d.tall); d.floor.setAttribute('y2', d.tall); d.label.setAttribute('x', d.w); } }
+
+  const NICE = [.01, .02, .05, .1, .2, .5, 1];
+  let drag = null, tween = 0;
+  /* Heights as a fraction of the plot. Share: this selection's shape against the usual shape, so the outline hardly moves.
+     The scale may grow while a window is dragged but only sinks back slowly, and only when the bars would be too small to read. */
+  function targets(d) {
+    let total = 0, most = 0;
+    for (let b = 0; b < d.bins; b++) { total += d.count[b]; if (d.count[b] > most) most = d.count[b]; }
+    const unit = share ? Math.max(1, total) : 1, base = share ? N : 1;
+    let top = Math.max(d.usualMax / base, most / unit) * 1.04;
+    if (drag && top < d.top) top = top < d.top * .6 ? d.top - (d.top * .6 - top) * .08 : d.top;
+    d.top = top; d.unit = unit; d.base = base;
+  }
+  function paint(d, t = 1) {
+    const { bins, w, tall } = d, bw = w / bins, gap = bw > 6 ? 1.5 : 1;
+    let bars = '', refs = '', line = '';
+    for (let b = 0; b < bins; b++) {
+      const to = d.count[b] / d.unit / d.top, tr = d.refs[b] / d.unit / d.top;
+      const h = t < 1 ? d.h0[b] + (to - d.h0[b]) * t : to, r = t < 1 ? d.r0[b] + (tr - d.r0[b]) * t : tr;
+      d.h[b] = h; d.r[b] = r;
+      const x = (b * bw).toFixed(1), x2 = ((b + 1) * bw - gap).toFixed(1);
+      if (h > 0) bars += `M${x} ${tall}V${(tall - Math.max(h * tall, 1)).toFixed(1)}H${x2}V${tall}Z`;
+      if (r > 0) refs += `M${x} ${tall}V${(tall - Math.max(r * tall, .7)).toFixed(1)}H${x2}V${tall}Z`;
+      const u = d.usual[b] / d.base / d.shownTop;
+      line += `${b ? 'L' : 'M'}${(b * bw - gap / 2).toFixed(1)} ${(tall - u * tall).toFixed(1)}H${((b + 1) * bw - gap / 2).toFixed(1)}`;
+    }
+    const [p0, p1, p2, p3, p4] = d.paths;
+    p0.setAttribute('d', bars); p2.setAttribute('d', bars); p1.setAttribute('d', refs); p3.setAttribute('d', refs); p4.setAttribute('d', line);
+    p4.style.display = isFiltered() ? '' : 'none';
+    const tick = share ? NICE.filter((n) => n <= d.shownTop * .97).at(-1) : [20, 50, 100, 200, 500, 1000, 2000].filter((n) => n <= d.shownTop * .97).at(-1);
+    if (tick) { const y = tall - tick / d.shownTop * tall; d.grid.setAttribute('y1', y); d.grid.setAttribute('y2', y); d.label.setAttribute('y', y - 4); d.label.textContent = share ? Math.round(tick * 100) + '%' : int(tick); }
+  }
+  const isFiltered = () => refundsOnly || DIMS.some((d) => d.win);
+
+  function paintWindow(d) {
+    const W = d.win, X = (v) => (v - d.min) / (d.max - d.min) * d.w;
+    d.box.hidden = d.flag.hidden = !W;
+    d.clip.setAttribute('x', W ? X(W.a) : -5); d.clip.setAttribute('width', W ? Math.max(0, X(W.b) - X(W.a)) : d.w + 10);
+    if (!W) return;
+    const l = X(W.a), r = X(W.b);
+    d.box.classList.toggle('is-thin', r - l < 18); d.box.style.left = l + 'px'; d.box.style.width = r - l + 'px';
+    d.text.textContent = d.words(W.a, W.b);
+    d.flag.style.transform = `translateX(${clamp((l + r) / 2 - d.flag.offsetWidth / 2, 0, d.w - d.flag.offsetWidth).toFixed(1)}px)`;
+  }
+
+  /* One pass per frame for everything on the screen. ease: only for jumps (a click, undo, reset), never under a moving hand. */
+  function show(ease) {
+    for (const d of DIMS) { if (ease) { d.h0 = d.h.slice(); d.r0 = d.r.slice(); d.top0 = d.shownTop; } targets(d); paintWindow(d); }
+    cancelAnimationFrame(tween);
+    if (ease && !hf.reducedMotion) {
+      const t0 = performance.now(), step = (now) => {
+        const t = clamp((now - t0) / 170, 0, 1), e = 1 - (1 - t) ** 3;
+        for (const d of DIMS) { d.shownTop = d.top0 + (d.top - d.top0) * e; paint(d, e); }
+        if (t < 1) tween = requestAnimationFrame(step);
+      };
+      step(t0);
+    } else for (const d of DIMS) { d.shownTop = d.top; paint(d); }
+    header(); list();
+  }
+  function header() {
+    $('n').textContent = int(hits); $('of').textContent = `of ${int(N)} payments`; $('sum').textContent = usd(sum);
+    $('undo').setAttribute('aria-disabled', !past.length); $('reset').setAttribute('aria-disabled', !isFiltered());
+    $('ref').setAttribute('aria-pressed', refundsOnly); $('share').setAttribute('aria-pressed', share); $('num').setAttribute('aria-pressed', !share);
+    if (drag) return;
+    for (const d of DIMS) {
+      const first = d.win ? Math.round((d.win.a - d.min) / d.step) : 0;
+      d.el.setAttribute('aria-valuenow', first);
+      d.el.setAttribute('aria-valuetext', d.win ? `${d.words(d.win.a, d.win.b)}, ${int(hits)} payment${hits === 1 ? ' matches' : 's match'}` : 'No filter');
+    }
+  }
+
+  /* ==== the list ==== */
+  let openRow = -1, drawn = '';
+  function list() {
+    const ids = [];
+    for (let i = N - 1; i >= 0 && ids.length < 40; i--) if (!mask[i]) ids.push(i);
+    const key = ids.join() + '|' + openRow; if (key === drawn) return; drawn = key;
+    $('lt').textContent = hits > 40 ? 'Latest 40 matches' : hits === 1 ? 'One match' : hits ? `All ${hits} matches` : 'Matches';
+    let html = '', day = -1;
+    for (const i of ids) {
+      const p = all[i], on = i === openRow;
+      if (p.day !== day) html += `<div class="lbh-day">${dayName(day = p.day)}</div>`;
+      html += `<button type="button" class="lbh-r${p.refund ? ' is-ref' : ''}" data-i="${i}" aria-expanded="${on}"><span>${clock(p.min).join(' ')}</span><span>${p.refund ? 'Refund' : SHOPS[p.shop]}</span><span>${usd(p.refund ? -p.cents : p.cents)}</span></button>`;
+      if (on) {
+        const n = {}; p.items.forEach((x) => n[x] = (n[x] || 0) + 1);
+        html += `<div class="lbh-d">${Object.entries(n).map(([x, c]) => `<div><span>${c} \u00d7 ${MENU[x][0]}</span><span>${usd(MENU[x][1] * c)}</span></div>`).join('')}<hr><div><span>Tip</span><span>${p.tip ? `${usd(p.tip)} (${Math.round(p.pct)}%)` : 'None'}</span></div><p>${SHOPS[p.shop]}, receipt TR-${String(10400 + i)}.${p.refund ? (p.day === RECALL && p.items.includes(5) ? ' Refunded: rye batch recalled.' : ' Refunded at the counter.') : ''}</p></div>`;
+      }
+    }
+    $('rows').innerHTML = html || `<div class="lbh-none"><p>No payments match.</p><button type="button" id="lbh-back">Undo the last filter</button></div>`;
+  }
+  $('rows').addEventListener('click', (e) => {
+    if (e.target.id === 'lbh-back') { undo(); $('undo').focus(); return; }
+    const row = e.target.closest('.lbh-r'); if (!row) return;
+    const i = +row.dataset.i; openRow = openRow === i ? -1 : i; list();
+    const again = $('rows').querySelector(`[data-i="${i}"]`); again?.focus({ preventScroll: true });
+    again?.nextElementSibling?.scrollIntoView({ block: 'nearest' });
+  });
+
+  /* ==== undo ==== */
+  let past = [];
+  const snap = () => ({ w: DIMS.map((d) => d.win && { ...d.win }), r: refundsOnly });
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const keep = (before) => { if (!same(before, snap())) { past.push(before); if (past.length > 50) past.shift(); } };
+  function put(s) { DIMS.forEach((d, k) => { d.win = s.w[k] && { ...s.w[k] }; filter(d); }); setRefunds(s.r); show(true); say(); }
+  function undo() { settleNow(); if (drag || !past.length) return; put(past.pop()); }
+  let sayTimer;
+  function say() {
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => { if (!hf.preview) hf.announce(hits ? `${int(hits)} of ${int(N)} payments, ${usd(sum)}` : 'No payments match'); }, 350);
+  }
+
+  /* ==== brushing ==== */
+  let asked = 0, snapping = 0;
+  const soon = (d) => { d.dirty = true; if (!asked) asked = requestAnimationFrame(flush); };
+  function flush() { asked = 0; for (const d of DIMS) if (d.dirty) { d.dirty = false; filter(d); } show(); }
+
+  // Under the hand the window is free. Let go and it clicks onto whole bars.
+  function snapTo(d, before) {
+    const bin = (v) => Math.round((v - d.min) / d.step), from = { ...d.win };
+    let a = bin(from.a), b = bin(from.b);
+    if (b <= a) { a = clamp(Math.floor((from.a - d.min) / d.step), 0, d.bins - 1); b = a + 1; }
+    const to = { a: d.min + a * d.step, b: d.min + b * d.step }, t0 = performance.now(), ms = hf.reducedMotion ? 0 : 120;
+    finishSnap = () => step(Infinity); // a second gesture, or a key, may arrive before the ease is over
+    const step = (now) => {
+      const t = ms ? clamp((now - t0) / ms, 0, 1) : 1, e = 1 - (1 - t) ** 3;
+      d.win = t < 1 ? { a: from.a + (to.a - from.a) * e, b: from.b + (to.b - from.b) * e } : to;
+      filter(d);
+      if (t < 1) { show(); snapping = requestAnimationFrame(step); } else { cancelAnimationFrame(snapping); snapping = 0; finishSnap = null; drag = null; show(true); if (before) { keep(before); header(); } say(); }
+    };
+    step(t0);
+  }
+  let finishSnap = null;
+  const settleNow = () => finishSnap?.();
+
+  const value = (d, e) => d.min + (e.clientX - d.el.getBoundingClientRect().left) / d.w * (d.max - d.min);
+  function zone(d, e) {
+    if (e.target.closest('.lbh-flag')) return 'move';
+    if (!d.win) return 'new';
+    const x = e.clientX - d.el.getBoundingClientRect().left, X = (v) => (v - d.min) / (d.max - d.min) * d.w, l = X(d.win.a), r = X(d.win.b);
+    const inn = Math.min(e.pointerType === 'mouse' ? 6 : 16, (r - l) / 4), out = e.pointerType === 'mouse' ? 8 : 26;
+    if (x > l - out && x < l + inn) return 'a';
+    if (x > r - inn && x < r + out) return 'b';
+    return x >= l && x <= r ? 'move' : 'new';
+  }
+  for (const d of DIMS) {
+    const el = d.el;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || hf.preview || e.target.closest('button')) return;
+      settleNow(); if (drag) return;
+      const before = snap();
+      const v = value(d, e), kind = zone(d, e);
+      el.setPointerCapture(e.pointerId);
+      drag = { d, id: e.pointerId, kind, before, x: e.clientX, v, live: false, win: d.win && { ...d.win } };
+      el.classList.toggle('is-moving', kind === 'move'); el.classList.toggle('is-sizing', kind === 'a' || kind === 'b');
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (hf.preview) return;
+      if (drag?.id !== e.pointerId) { if (!drag) hover(d, e); return; }
+      if (drag.d !== d) return;
+      if (!drag.live) { if (Math.abs(e.clientX - drag.x) < 4) return; drag.live = true; d.note.textContent = ''; d.over.setAttribute('height', 0); if (drag.kind === 'new') el.classList.add('is-sizing'); }
+      const v = clamp(value(d, e), d.min, d.max), { win, kind } = drag;
+      if (kind === 'move') {
+        const width = win.b - win.a, a = clamp(win.a + value(d, e) - drag.v, d.min, d.max - width); // stops at the ends, keeps its width
+        d.win = { a, b: a + width };
+      } else {
+        const fixed = kind === 'new' ? clamp(drag.v, d.min, d.max) : kind === 'a' ? win.b : win.a;
+        const moving = kind === 'new' ? v : clamp((kind === 'a' ? win.a : win.b) + value(d, e) - drag.v, d.min, d.max);
+        d.win = { a: Math.min(fixed, moving), b: Math.max(fixed, moving) };
+      }
+      soon(d);
+    });
+    const up = (e) => {
+      if (drag?.id !== e.pointerId || drag.d !== d) return;
+      const g = drag; el.classList.remove('is-moving', 'is-sizing');
+      if (asked) { cancelAnimationFrame(asked); asked = 0; d.dirty = false; filter(d); }
+      if (g.live) return snapTo(d, g.before);
+      drag = null;
+      if (e.type === 'pointercancel' || g.kind !== 'new') { // a press on the window itself: put it back on whole bars if a settle was cut short
+        if (d.win) snapTo(d); return;
+      }
+      /* A click. On nothing: pick that bar. Beside a wide window: clear it. Beside a single bar: pick the other one. */
+      const b = clamp(Math.floor((g.v - d.min) / d.step), 0, d.bins - 1), one = d.win && d.win.b - d.win.a < d.step * 1.5;
+      d.win = d.win && !one ? null : { a: d.min + b * d.step, b: d.min + (b + 1) * d.step };
+      filter(d); keep(g.before); show(true); say();
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', () => { d.note.textContent = ''; d.over.setAttribute('height', 0); if (!drag) el.classList.remove('on-win', 'on-edge'); });
+    d.x.addEventListener('click', () => { clear(d); el.focus({ preventScroll: true }); });
+
+    el.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target !== el && (e.key === 'Enter' || e.key === ' '))) return;
+      settleNow();
+      if (e.key === 'Escape') { if (d.win && !drag) { e.preventDefault(); clear(d); el.focus({ preventScroll: true }); } return; }
+      const dir = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key], page = { PageUp: 1, PageDown: -1 }[e.key];
+      if (!dir && !page && !['Home', 'End', 'Enter'].includes(e.key) || drag) return;
+      e.preventDefault();
+      const before = snap(), wide = Math.max(1, Math.round(d.bins / 10));
+      let a, b;
+      if (!d.win) { a = Math.round((d.bins - wide) / 2); b = a + wide; if (e.key === 'Home') { b -= a; a = 0; } if (e.key === 'End') { a = d.bins - wide; b = d.bins; } }
+      else {
+        a = Math.round((d.win.a - d.min) / d.step); b = Math.round((d.win.b - d.min) / d.step); const n = b - a;
+        if (e.shiftKey && dir) b = clamp(b + dir, a + 1, d.bins);
+        else { a = clamp(e.key === 'Home' ? 0 : e.key === 'End' ? d.bins : e.key === 'Enter' ? a : a + (dir || page * n), 0, d.bins - n); b = a + n; }
+      }
+      d.win = { a: d.min + a * d.step, b: d.min + b * d.step };
+      const run = performance.now() - keyAt < 900 && keyDim === d; keyAt = performance.now(); keyDim = d;
+      if (!run) keep(before); // a burst of keys is one undo step
+      filter(d); show(!e.repeat); say();
+    });
+  }
+  let keyAt = -1e9, keyDim = null;
+  function clear(d) { settleNow(); if (!d.win) return; const s = snap(); d.win = null; filter(d); keep(s); show(true); say(); }
+
+  function hover(d, e) {
+    const z = zone(d, e); d.el.classList.toggle('on-win', z === 'move'); d.el.classList.toggle('on-edge', z === 'a' || z === 'b');
+    const b = clamp(Math.floor((value(d, e) - d.min) / d.step), 0, d.bins - 1), n = d.count[b], a = d.min + b * d.step;
+    d.over.setAttribute('x', b * d.w / d.bins); d.over.setAttribute('width', d.w / d.bins); d.over.setAttribute('height', d.tall);
+    const times = d.usual[b] && d.unit > 1 && isFiltered() ? (n / d.unit) / (d.usual[b] / N) : 0;
+    d.note.textContent = `${d.words(a, a + d.step)}: ${int(n)}${d.refs[b] ? `, ${int(d.refs[b])} refunded` : ''}${share && times ? `, ${times < .95 || times > 1.05 ? `${times.toFixed(1)} times the usual share` : 'as usual'}` : ''}`;
+  }
+
+  /* ==== buttons ==== */
+  $('ref').addEventListener('click', () => { settleNow(); const s = snap(); setRefunds(!refundsOnly); keep(s); show(true); say(); });
+  const mode = (on) => { share = on; show(true); };
+  $('share').addEventListener('click', () => mode(true)); $('num').addEventListener('click', () => mode(false));
+  $('undo').addEventListener('click', undo);
+  $('reset').addEventListener('click', () => { settleNow(); if (!isFiltered()) return; const s = snap(); past.push(s); put({ w: [null, null, null, null], r: false }); });
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+    if (e.key === 'Escape' && drag?.live && !snapping) { const s = drag.before; drag.d.el.classList.remove('is-moving', 'is-sizing'); if (asked) { cancelAnimationFrame(asked); asked = 0; } for (const d of DIMS) d.dirty = false; drag = null; put(s); }
+  });
+
+  /* Open with a window already in place: its handles and flag show what can be done. */
+  DIMS[0].win = { a: 420, b: 570 }; filter(DIMS[0]);
+  measure(); show();
+  new ResizeObserver(() => { measure(); show(); }).observe($('charts'));
+
+  /* Gallery card: a ninety-minute window drifts through the day and the other charts change shape. */
+  if (hf.preview) {
+    const d = DIMS[0], at = (t) => { const c = 750 - 262 * Math.cos(t); d.win = { a: c - 45, b: c + 45 }; filter(d); drag = {}; show(); drag = null; };
+    let t = .1, raf = 0, before = 0; at(t);
+    if (!hf.reducedMotion) {
+      const step = (now) => { t += Math.min(50, now - before) / 2600; before = now; at(t); raf = requestAnimationFrame(step); };
+      const play = () => { before = performance.now(); raf = requestAnimationFrame(step); };
+      hf.on('pause', () => cancelAnimationFrame(raf)); hf.on('resume', play); if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

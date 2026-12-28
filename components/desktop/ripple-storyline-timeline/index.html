@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple Storyline Timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rst {
+    --tool: var(--accent); --on-tool: var(--on-accent);
+    position: relative; display: grid; grid-template-rows: 288px 46px minmax(0, 1fr); width: 100%; height: 100%; min-height: 620px; overflow: hidden;
+    background: var(--bg); color: var(--text); font-size: 13px; line-height: 18px; user-select: none; -webkit-user-select: none;
+  }
+  .rst.is-position { --tool: var(--warn); --on-tool: var(--bg); }
+  .rst button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .rst button:disabled { color: var(--text-muted); opacity: .7; cursor: default; }
+  .rst svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .rst [hidden] { display: none !important; }
+
+  .rst-top { display: grid; grid-template-columns: 512px minmax(0, 1fr); min-height: 0; }
+  .rst-view { background: #101010; }
+  .rst-view canvas { display: block; width: 512px; height: 288px; }
+
+  .rst-info { display: grid; grid-template-rows: auto auto auto 1fr; gap: 16px; padding: 18px 24px 14px; background: var(--surface); min-width: 0; }
+  .rst-info h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rst-info p { margin: 1px 0 0; color: var(--text-muted); }
+  .rst-source { position: relative; height: 68px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+  .rst-source canvas { display: block; width: 100%; height: 68px; opacity: .35; }
+  .rst-used { position: absolute; top: 0; bottom: 0; overflow: hidden; box-shadow: inset 0 0 0 2px var(--accent); border-radius: 4px; }
+  .rst-used canvas { position: absolute; top: 0; opacity: 1; }
+  .rst-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .rst-acts button { height: 32px; padding: 0 12px; border-radius: calc(var(--radius) * .5); background: var(--surface-2); font-weight: 550; }
+  .rst-acts button:not(:disabled):hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+  .rst-len { display: flex; align-items: center; border-radius: calc(var(--radius) * .5); background: var(--surface-2); }
+  .rst-len output { min-width: 62px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rst-len button { width: 32px; padding: 0; background: none; font-size: 17px; }
+  .rst-hooks { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 0; overflow: hidden; }
+  .rst-hooks span { padding: 4px 0; color: var(--text-muted); }
+  .rst-hooks button { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--border); }
+  .rst-hooks button::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--k); }
+
+  .rst-bar { display: flex; align-items: center; gap: 6px; padding: 0 16px; border-block: 1px solid var(--border); background: var(--surface); }
+  .rst-tools { display: flex; padding: 2px; border-radius: calc(var(--radius) * .5 + 2px); background: var(--surface-2); }
+  .rst-tools button { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: calc(var(--radius) * .5); font-weight: 550; }
+  .rst-tools button[aria-pressed=true] { background: var(--tool); color: var(--on-tool); }
+  .rst kbd { font: 12px/18px var(--font-mono); }
+  .rst-say { flex: 1; min-width: 0; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+  .rst-time { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+  .rst-time b { font: 600 17px/24px var(--font-mono); }
+  .rst-time i { font-style: normal; color: var(--text-muted); }
+  .rst-diff { min-width: 58px; font-weight: 650; color: var(--accent); opacity: 0; }
+  .rst-diff.is-on { opacity: 1; }
+  .rst-ico { width: 32px; height: 32px; display: grid; place-items: center; border-radius: calc(var(--radius) * .5); }
+  .rst-ico:not(:disabled):hover { background: var(--surface-2); }
+  .rst-zoom { width: 104px; height: 24px; margin: 0 0 0 6px; accent-color: var(--accent); }
+
+  /* ---- timeline ---- */
+  .rst-scroll { position: relative; overflow-x: auto; overflow-y: hidden; touch-action: pan-x; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .rst-body { position: relative; height: 100%; min-height: 318px; min-width: 100%; }
+  .rst-ruler { position: absolute; left: 0; top: 0; width: 100%; height: 26px; cursor: ew-resize; touch-action: none; border-bottom: 1px solid var(--border); }
+  .rst-ruler span { position: absolute; top: 5px; padding-left: 5px; font-size: 11px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .rst-ruler span::before { content: ""; position: absolute; left: 0; top: 3px; height: 18px; width: 1px; background: var(--border); }
+  .rst-groove { position: absolute; left: 0; right: 0; top: 132px; height: 84px; background: var(--surface-2); }
+  .rst-lanes { position: absolute; inset: 0; }
+
+  .rst-item { position: absolute; left: 0; top: 0; height: 28px; border-radius: 5px; cursor: grab; touch-action: none; will-change: transform; --k: var(--c1); background: color-mix(in srgb, var(--k) 26%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 60%, var(--surface)); }
+  .rst-item.is-story { height: 76px; }
+  .rst-item[data-kind=title] { --k: var(--c5); }
+  .rst-item[data-kind=sound] { --k: var(--c3); }
+  .rst-item.is-gap { background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--text) 9%, transparent) 7px 8px); box-shadow: none; border: 1.5px dashed var(--text-muted); }
+  .rst-in { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+  .rst-in canvas { position: absolute; left: 0; top: 20px; }
+  .rst-item:not(.is-story) .rst-in canvas { top: 0; opacity: .5; }
+  .rst-item[data-kind=sound] .rst-in canvas { opacity: 1; }
+  .rst-name { position: absolute; left: 0; right: 0; top: 0; height: 20px; padding: 2px 8px 0; font-size: 12px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rst-item:not(.is-story) .rst-name { padding-top: 5px; height: 28px; }
+  .rst-item[data-kind=cutaway]:not(.is-story) .rst-name { right: auto; max-width: 100%; background: color-mix(in srgb, var(--k) 26%, var(--surface)); }
+  .rst-item[data-kind=sound] .rst-name { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); }
+  .rst-item.is-gap .rst-name { color: var(--text-muted); padding-top: 26px; height: 100%; text-align: center; }
+  .rst-item.is-slim .rst-name { display: none; }
+  .rst-item[aria-selected=true]::after { content: ""; position: absolute; inset: -1px; border: 3px solid var(--accent); border-radius: 6px; pointer-events: none; }
+  .rst-item:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; z-index: 3; }
+  .rst-item.is-float { z-index: 6; cursor: grabbing; box-shadow: var(--shadow), inset 0 0 0 1px color-mix(in srgb, var(--k) 60%, var(--surface)); }
+  .rst.is-position .rst-item.is-float.is-story { opacity: .88; }
+  .rst-item.is-along { z-index: 5; opacity: .82; }
+
+  .rst-edge { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; }
+  .rst-edge::after { content: ""; position: absolute; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: var(--accent); opacity: 0; }
+  .rst-edge.is-l { left: 0; } .rst-edge.is-l::after { left: 3px; }
+  .rst-edge.is-r { right: 0; } .rst-edge.is-r::after { right: 3px; }
+  .rst-item:hover .rst-edge::after, .rst-item[aria-selected=true] .rst-edge::after { opacity: 1; }
+  .rst-item.is-slim .rst-edge { width: 5px; }
+  .rst-edge.is-hot::after { top: 4px; bottom: 4px; opacity: 1; }
+  .rst-edge.is-spent::after { background: var(--bad); width: 5px; }
+  @media (pointer: coarse) { .rst-edge { width: 24px; } }
+
+  .rst-stem { position: absolute; left: 0; width: 2px; background: color-mix(in srgb, var(--k) 75%, var(--text)); pointer-events: none; }
+  .rst-stem::after { content: ""; position: absolute; left: -2.5px; width: 7px; height: 7px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 1.5px var(--surface); }
+  .rst-stem.is-down { top: 100%; } .rst-stem.is-down::after { bottom: -4px; }
+  .rst-stem.is-up { bottom: 100%; } .rst-stem.is-up::after { top: -4px; }
+
+  .rst-slot { position: absolute; left: 0; top: 0; height: 76px; border: 2px solid var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; }
+  .rst-over { position: absolute; left: 0; top: 0; height: 76px; z-index: 4; pointer-events: none; border: 2px solid var(--warn); border-radius: 6px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--warn) 62%, transparent) 0 5px, transparent 5px 11px); }
+  .rst-tip { position: absolute; left: 0; top: 0; z-index: 9; padding: 3px 9px; border-radius: 4px; background: var(--text); color: var(--bg); font-weight: 600; font-variant-numeric: tabular-nums; white-space: pre; pointer-events: none; }
+  .rst-tip.is-spent { background: var(--bad); }
+  .rst-skim, .rst-head { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; pointer-events: none; z-index: 7; background: var(--text-muted); }
+  .rst-head { width: 2px; margin-left: -1px; background: var(--accent-2); z-index: 8; }
+  .rst-head::before { content: ""; position: absolute; left: -6px; top: 0; width: 14px; height: 13px; background: var(--accent-2); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
+  .rst-empty { position: absolute; left: 0; right: 0; top: 132px; height: 84px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--text-muted); }
+  .rst-empty button { height: 32px; padding: 0 14px; border-radius: calc(var(--radius) * .5); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .rst-ghost { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; }
+</style>
+
+<main class="rst" id="rst">
+  <div class="rst-top">
+    <div class="rst-view"><canvas id="rst-screen" width="1024" height="576" role="img" aria-label="Viewer"></canvas></div>
+    <section class="rst-info" aria-label="Selected clip">
+      <div><h2 id="rst-name"></h2><p id="rst-about"></p></div>
+      <div class="rst-source" id="rst-source" aria-hidden="true"><canvas></canvas><div class="rst-used"><canvas></canvas></div></div>
+      <div class="rst-acts" id="rst-acts">
+        <div class="rst-len" role="group" aria-label="Length"><button type="button" data-do="shorter" aria-label="Half a second shorter">&minus;</button><output id="rst-len"></output><button type="button" data-do="longer" aria-label="Half a second longer">+</button></div>
+        <button type="button" data-do="earlier">Earlier</button><button type="button" data-do="later">Later</button>
+        <button type="button" data-do="lift"></button>
+        <button type="button" data-do="delete">Delete</button><button type="button" data-do="gap">Delete, keep gap</button>
+      </div>
+      <div class="rst-hooks" id="rst-hooks"></div>
+    </section>
+  </div>
+
+  <div class="rst-bar" role="toolbar" aria-label="Editing">
+    <div class="rst-tools">
+      <button type="button" id="rst-select" aria-pressed="true">Magnetic</button>
+      <button type="button" id="rst-position" aria-pressed="false">Position <kbd aria-hidden="true">P</kbd></button>
+    </div>
+    <span class="rst-say" id="rst-say">The Last Letterpress, rough cut</span>
+    <button type="button" class="rst-ico" id="rst-play" aria-label="Play"></button>
+    <div class="rst-time"><b id="rst-tc"></b><i id="rst-total"></i><span class="rst-diff" id="rst-diff"></span></div>
+    <button type="button" class="rst-ico" id="rst-undo" aria-label="Undo" disabled><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 2.5 5.5l3 3M3 5.5h6.8a3.7 3.7 0 0 1 0 7.5H6"/></svg></button>
+    <button type="button" class="rst-ico" id="rst-redo" aria-label="Redo" disabled><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 13.5 5.5l-3 3M13 5.5H6.2a3.7 3.7 0 0 0 0 7.5H10"/></svg></button>
+    <input type="range" class="rst-zoom" id="rst-zoom" min="0" max="100" value="0" aria-label="Zoom">
+  </div>
+
+  <div class="rst-scroll" id="rst-scroll" tabindex="-1">
+    <div class="rst-body" id="rst-body">
+      <div class="rst-groove"></div>
+      <div class="rst-ruler" id="rst-ruler"></div>
+      <div class="rst-slot" id="rst-slot" hidden></div>
+      <div class="rst-lanes" id="rst-lanes" role="listbox" aria-label="Timeline" aria-orientation="horizontal"></div>
+      <div class="rst-over" id="rst-over" hidden></div>
+      <div class="rst-empty" id="rst-empty" hidden>The story is empty.<button type="button" id="rst-back">Bring the last clip back</button></div>
+      <div class="rst-skim" id="rst-skim" hidden></div>
+      <div class="rst-head" id="rst-head"></div>
+      <div class="rst-tip" id="rst-tip" hidden></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('rst-' + id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const FPS = 24, MIN = 12, s = (n) => Math.round(n * FPS);
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+  /* ================================================================== the model ====
+     The story is an ordered list of lengths. Start times are always derived, never stored, so clips cannot
+     collide or leave an accidental hole. Everything else hangs from a clip: parent id plus an offset in frames.
+     Every edit below is a pure function that returns a new model. A drag previews exactly what it will commit. */
+  const V = (id, name, dur, scene, src, from = 1) => ({ id, kind: 'clip', name, dur: s(dur), in: s(from), src: s(src), scene });
+  const A = (id, kind, name, parent, off, dur, src, extra) => ({ id, kind, name, parent, off: s(off), dur: s(dur), in: 0, src: s(src), ...extra });
+  let model = {
+    story: [
+      V('dawn', 'Street at dawn', 6, 'dawn', 10), V('door', 'Ines unlocks the door', 5, 'door', 8), V('type', 'Hands sorting type', 9, 'type', 15, 2),
+      V('talk1', 'Interview A', 14, 'talk1', 22, 3), V('press', 'Press rolling', 8, 'press', 12, 2), V('talk2', 'Interview B', 11, 'talk2', 18, 4),
+      V('ink', 'Ink close-up', 4, 'ink', 7), V('wide', 'Wide of shop', 7, 'wide', 11, 2),
+    ],
+    att: [
+      A('t-lane', 'title', 'Harbour Lane, 6:10 am', 'dawn', 1, 4.5, 60), A('t-name', 'title', 'Ines Marlow, printer', 'talk1', 1, 5, 60),
+      A('amp', 'cutaway', 'Tray of ampersands', 'talk1', 4, 5, 9, { scene: 'amp' }), A('t-end', 'title', 'The Last Letterpress', 'wide', 1.5, 4.5, 60),
+      A('bell', 'sound', 'Doorbell', 'door', 2, 2.5, 3), A('clank', 'sound', 'Press clank', 'press', .5, 6.5, 12),
+      A('waltz', 'sound', 'Slow waltz, piano', 'dawn', 0, 57, 80),
+    ],
+  };
+  const copy = (m) => structuredClone(m);
+  const total = (m) => m.story.reduce((t, c) => t + c.dur, 0);
+  const starts = (m) => { let t = 0; const o = {}; for (const c of m.story) { o[c.id] = t; t += c.dur; } return o; };
+  const find = (m, id) => m.story.find((c) => c.id === id) || m.att.find((a) => a.id === id);
+  const inStory = (m, id) => m.story.some((c) => c.id === id);
+  const absOf = (m, a) => (starts(m)[a.parent] ?? 0) + a.off;
+  const fresh = (m, base) => { let n = 1, id; do id = `${base}.${n++}`; while (find(m, id)); return id; };
+  const video = (a) => a.kind === 'cutaway';
+
+  // Hang an item from whatever clip is at this time.
+  function hang(m, a, t) {
+    const end = total(m); t = clamp(t, 0, Math.max(0, end - 1)); let at = 0;
+    for (const c of m.story) { if (t < at + c.dur) { a.parent = c.id; a.off = t - at; return true; } at += c.dur; }
+    return false;
+  }
+  // The one rule for items that lose their clip: stay at the same time, on whatever is there now.
+  function rehang(m, lost, before) { for (const a of m.att) if (lost(a)) hang(m, a, before[a.id]); if (!m.story.length) m.att = []; return m; }
+  const absAll = (m) => { const st = starts(m), o = {}; for (const a of m.att) o[a.id] = st[a.parent] + a.off; return o; };
+
+  function reorder(base, id, index) { const m = copy(base), i = m.story.findIndex((c) => c.id === id), [c] = m.story.splice(i, 1); m.story.splice(index, 0, c); return m; }
+  function lift(base, id, t) { // out of the story, hung above it. The space closes
+    const m = copy(base), was = absAll(m), i = m.story.findIndex((c) => c.id === id); if (m.story.length < 2) return base;
+    const [c] = m.story.splice(i, 1);
+    rehang(m, (a) => a.parent === id, was);
+    const a = { ...c, kind: 'cutaway' }; hang(m, a, t); m.att.push(a); return m;
+  }
+  function insert(base, id, index) { const m = copy(base), i = m.att.findIndex((a) => a.id === id), [a] = m.att.splice(i, 1); delete a.parent; delete a.off; m.story.splice(index, 0, { ...a, kind: 'clip' }); return m; }
+  function remove(base, id, gap) {
+    const m = copy(base); if (!inStory(m, id)) { m.att = m.att.filter((a) => a.id !== id); return m; }
+    const was = absAll(m), i = m.story.findIndex((c) => c.id === id), c = m.story[i];
+    if (gap) { const g = { id: fresh(m, 'gap'), kind: 'gap', name: 'Gap', dur: c.dur, in: 0, src: Infinity }; m.story[i] = g; for (const a of m.att) if (a.parent === id) a.parent = g.id; return tidy(m); }
+    m.story.splice(i, 1); return tidy(rehang(m, (a) => a.parent === id, was));
+  }
+  // Position: put a clip at an absolute time. It covers what is there, leaves a gap behind, and nothing else moves.
+  function overwrite(base, id, t, changed) {
+    const m = copy(base), was = absAll(m), st = starts(m), me = { ...find(m, id), ...changed }, end = t + me.dur, all = total(m), next = [];
+    t = Math.max(0, t);
+    const gap = (dur, k) => ({ id: k, kind: 'gap', name: 'Gap', dur, in: 0, src: Infinity });
+    const segs = m.story.map((c) => [st[c.id], c.id === id ? gap(c.dur, `gap-${id}`) : c]);
+    if (t > all) segs.push([all, gap(t - all, `gap-end-${id}`)]);
+    for (const [a, c] of segs) {
+      const b = a + c.dur;
+      if (a < t) next.push([a, { ...c, dur: Math.min(b, t) - a }]);
+      if (b > end) { const cut = Math.max(0, end - a); next.push([a + cut, { ...c, id: a < t ? fresh(m, c.id) : c.id, in: c.in + cut, dur: c.dur - cut }]); }
+    }
+    next.push([t, me]); next.sort((x, y) => x[0] - y[0]);
+    m.story = next.map((n) => n[1]);
+    for (const c of m.story) if (c.kind === 'gap' && c.id.startsWith('gap-')) c.id = fresh(m, 'gap');
+    return tidy(rehang(m, (a) => a.parent !== id, was));
+  }
+  function moveHung(base, id, t) { const m = copy(base); hang(m, find(m, id), t); return m; }
+  function trim(base, id, edge, d, position) {
+    const m = copy(base), c = find(m, id), dur0 = c.dur, in0 = c.in, room = c.kind === 'gap' ? Infinity : c.src;
+    let dd;
+    if (edge === 'r') { c.dur = clamp(dur0 + d, MIN, room - in0); dd = c.dur - dur0; }
+    else { dd = clamp(d, c.kind === 'gap' ? -Infinity : -in0, dur0 - MIN); c.dur = dur0 - dd; if (c.kind !== 'gap') c.in = in0 + dd; }
+    const spent = dd !== d && c.dur > MIN;
+    if (!inStory(m, id)) { if (edge === 'l') { const t = absOf(base, find(base, id)) + dd; if (t < 0) return { m: base, dd: 0, spent: true }; hang(m, c, t); } return { m, dd, spent }; }
+    if (position) {
+      const st = starts(base)[id], b = copy(base); if (edge === 'l' && st + dd < 0) return { m: base, dd: 0, spent: true };
+      if (edge === 'l') for (const a of b.att) if (a.parent === id) a.off = Math.max(0, a.off - dd);
+      const o = overwrite(b, id, st + (edge === 'l' ? dd : 0), { dur: c.dur, in: c.in }); rehang(o, (a) => a.parent === id && a.off >= c.dur, absAll(o));
+      return { m: o, dd, spent };
+    }
+    const was = absAll(base);
+    if (edge === 'l') for (const a of m.att) if (a.parent === id) a.off = Math.max(0, a.off - dd);
+    return { m: rehang(m, (a) => a.parent === id && a.off >= c.dur, was), dd, spent };
+  }
+  function tidy(m) { // neighbouring gaps are one gap
+    for (let i = m.story.length - 1; i > 0; i--) { const b = m.story[i], a = m.story[i - 1]; if (a.kind !== 'gap' || b.kind !== 'gap') continue; for (const x of m.att) if (x.parent === b.id) { x.parent = a.id; x.off += a.dur; } a.dur += b.dur; m.story.splice(i, 1); }
+    return m;
+  }
+
+  /* ================================================================== where things go ==== */
+  const PAD = 24, STORY_Y = 136, STORY_H = 76, LANE_H = 28, UP = (n) => STORY_Y - 6 - (n + 1) * 32 + 2, DOWN = (n) => STORY_Y + STORY_H + 8 + n * 32;
+  let pps = 17.6;
+  const px = (f) => f / FPS * pps, fr = (x) => Math.round(x / pps * FPS);
+  function layout(m) {
+    const st = starts(m), o = {}; let end = total(m);
+    m.story.forEach((c, i) => { o[c.id] = { x: px(st[c.id]), w: px(c.dur), y: STORY_Y, c, i }; });
+    for (const side of [0, 1]) { // stack only what overlaps in time; pictures sit closest to the story
+      const lanes = [];
+      const rank = (a) => (video(a) || (a.kind === 'sound' && a.dur < s(20)) ? 0 : 1);
+      m.att.filter((a) => (a.kind === 'sound') === !!side).map((a) => ({ a, t: st[a.parent] + a.off })).sort((p, q) => rank(p.a) - rank(q.a) || p.t - q.t).forEach(({ a, t }) => {
+        let n = 0; while (lanes[n]?.some(([b, e]) => t < e + 4 && t + a.dur + 4 > b)) n++;
+        (lanes[n] ||= []).push([t, t + a.dur]); n = Math.min(n, 2);
+        o[a.id] = { x: px(t), w: px(a.dur), y: side ? DOWN(n) : UP(n), c: a, lane: n, hung: true }; end = Math.max(end, t + a.dur);
+      });
+    }
+    return { o, end };
+  }
+
+  /* ================================================================== pictures ==== */
+  const ink2 = '#1d1a1a';
+  const person = (c, x, y, k, side = 1) => { // Ines: grey bun, blue apron
+    c.save(); c.translate(x, y); c.scale(k * side, k);
+    c.fillStyle = '#6d3f33'; c.beginPath(); c.moveTo(-34, 70); c.quadraticCurveTo(-34, 24, -10, 20); c.lineTo(12, 20); c.quadraticCurveTo(36, 24, 38, 70); c.fill();
+    c.fillStyle = '#2f4a63'; c.beginPath(); c.moveTo(-18, 70); c.lineTo(-14, 34); c.lineTo(18, 34); c.lineTo(24, 70); c.fill(); c.fillRect(-14, 18, 4, 18); c.fillRect(13, 18, 4, 18);
+    c.fillStyle = '#b97f5e'; c.fillRect(-7, 6, 15, 18); c.beginPath(); c.ellipse(1, -6, 15, 19, 0, 0, 7); c.fill();
+    c.fillStyle = '#d8d3cb'; c.beginPath(); c.arc(-13, -23, 8, 0, 7); c.fill(); c.beginPath(); c.moveTo(-16, -2); c.quadraticCurveTo(-20, -28, 2, -28); c.quadraticCurveTo(18, -27, 16, -12); c.quadraticCurveTo(4, -20, -6, -12); c.lineTo(-10, 0); c.fill();
+    c.fillStyle = ink2; c.beginPath(); c.arc(7, -7, 1.6, 0, 7); c.arc(-1, -7, 1.6, 0, 7); c.fill(); c.strokeStyle = '#33302c'; c.lineWidth = 1.2; c.strokeRect(3.5, -10.5, 8, 7); c.strokeRect(-5.5, -10.5, 7.5, 7);
+    c.restore();
+  };
+  const lin = (c, y0, y1, ...k) => { const g = c.createLinearGradient(0, y0, 0, y1); k.forEach((v, i) => g.addColorStop(i / (k.length - 1), v)); return g; };
+  const SCENES = { // each draws a 320 x 180 frame at t seconds into its source
+    dawn(c, t) {
+      c.fillStyle = lin(c, 0, 130, '#5c7596', '#e8b08c', '#f7d6ab'); c.fillRect(0, 0, 320, 180); c.fillStyle = '#fff3cf'; c.beginPath(); c.arc(168, 104 - t * 1.4, 13, 0, 7); c.fill();
+      for (const [x, w, h, f] of [[0, 70, 118, '#3b3644'], [62, 48, 88, '#4c4552'], [104, 30, 62, '#6a5d66'], [196, 40, 70, '#5c515c'], [228, 40, 96, '#463f4c'], [262, 60, 128, '#332f3c']]) { c.fillStyle = f; c.fillRect(x, 142 - h, w, h); c.beginPath(); c.moveTo(x - 3, 143 - h); c.lineTo(x + w / 2, 128 - h); c.lineTo(x + w + 3, 143 - h); c.fill(); }
+      c.fillStyle = '#ffcf73'; for (const [x, y] of [[14, 52], [40, 52], [14, 82], [278, 40], [240, 70]]) c.fillRect(x, y, 10, 14); c.fillStyle = '#f5d28c'; c.fillRect(24, 108, 26, 34);
+      c.fillStyle = lin(c, 140, 180, '#8c7470', '#2f2a33'); c.fillRect(0, 141, 320, 39); c.fillStyle = '#f7d6ab66'; c.fillRect(150, 141, 36, 39);
+      const x = 280 - t * 17; c.fillStyle = '#201c25'; c.beginPath(); c.arc(x, 111, 5, 0, 7); c.fill(); c.fillRect(x - 5, 116, 10, 22); c.fillRect(x - 5 + Math.sin(t * 7) * 3, 136, 4, 15); c.fillRect(x + 1 - Math.sin(t * 7) * 3, 136, 4, 15);
+    },
+    door(c, t) {
+      c.fillStyle = '#273b36'; c.fillRect(0, 0, 320, 180); c.fillStyle = '#1c2b27'; for (let y = 0; y < 180; y += 15) c.fillRect(0, y, 320, 1.5);
+      const open = clamp((t - 2.6) / 3, 0, 1) * 74; c.fillStyle = '#ffd98f'; c.fillRect(110, 16, 104, 164);
+      c.fillStyle = '#b57735'; c.fillRect(120, 90, 80, 90); c.fillStyle = '#6f4420'; c.fillRect(130, 60, 40, 80);
+      c.fillStyle = '#7d2f27'; c.fillRect(110, 16, 104 - open, 164); c.fillStyle = '#98463a'; c.fillRect(120, 28, (84 - open) * .95, 60); c.fillRect(120, 100, (84 - open) * .95, 66);
+      c.fillStyle = '#e0b655'; c.beginPath(); c.arc(203 - open, 98, 5, 0, 7); c.fill(); c.strokeStyle = '#14201d'; c.lineWidth = 6; c.strokeRect(107, 13, 110, 170);
+      c.fillStyle = '#e9dfc7'; c.fillRect(134, 40, Math.max(0, 54 - open), 22); person(c, 256 - open * .35, 92, 1.25, -1);
+    },
+    type(c, t) {
+      c.fillStyle = '#5a3a22'; c.fillRect(0, 0, 320, 180); const L = 'etaoinshrdlucmfwypvbgkqjxz'; let n = 0;
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 8; x++) { c.fillStyle = '#2d1b10'; c.fillRect(6 + x * 39, 5 + y * 35, 34, 30); for (let k = 0; k < 5; k++) { c.fillStyle = k % 2 ? '#8b8f94' : '#a9adb1'; c.save(); c.translate(13 + x * 39 + k % 3 * 10, 13 + y * 35 + (k > 2 ? 13 : 0)); c.rotate((n * 7 + k * 3) % 5 * .16 - .3); c.fillRect(-4, -5, 9, 11); c.fillStyle = '#33363a'; c.font = '700 8px Georgia, serif'; c.textAlign = 'center'; c.fillText(L[(n + y) % 26], .5, 3); c.restore(); } n++; }
+      const hx = 170 + Math.sin(t * 1.3) * 80, hy = 96 + Math.sin(t * 2.1) * 22; c.strokeStyle = '#6d3f33'; c.lineWidth = 46; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx + 90, hy + 130); c.lineTo(hx + 44, hy + 58); c.stroke();
+      c.strokeStyle = '#b97f5e'; c.lineWidth = 34; c.beginPath(); c.moveTo(hx + 40, hy + 50); c.lineTo(hx + 26, hy + 28); c.stroke(); c.lineWidth = 11; for (const [a, b] of [[-2, 0], [8, -9], [22, -11], [-8, 16]]) { c.beginPath(); c.moveTo(hx + 26, hy + 26); c.lineTo(hx + a, hy + b); c.stroke(); } c.fillStyle = '#d5d9dd'; c.fillRect(hx - 9, hy - 9, 10, 13);
+    },
+    talk1(c, t) {
+      c.fillStyle = lin(c, 0, 180, '#7c6248', '#3f2f24'); c.fillRect(0, 0, 320, 180);
+      for (let y = 0; y < 4; y++) { c.fillStyle = '#2c2019'; c.fillRect(0, 20 + y * 40, 320, 4); for (let x = 0; x < 13; x++) { c.fillStyle = ['#a7825a', '#7d5b3e', '#5b6a6d', '#b79a6b'][(x * 3 + y * 5) % 4]; c.fillRect(6 + x * 25, 0 + y * 40, 17, 20); } }
+      c.fillStyle = '#0003'; c.fillRect(0, 0, 320, 180); person(c, 196, 96 + Math.sin(t * 2.4) * 1.5, 1.55); c.fillStyle = '#b97f5e'; c.beginPath(); c.ellipse(150 + Math.sin(t * 1.7) * 9, 160 - Math.abs(Math.sin(t * 1.1)) * 14, 13, 9, -.4, 0, 7); c.fill();
+    },
+    talk2(c, t) {
+      c.fillStyle = '#56646a'; c.fillRect(0, 0, 320, 180); c.fillStyle = lin(c, 0, 130, '#dcebee', '#b7cdd2'); c.fillRect(188, 10, 112, 118); c.fillStyle = '#39454a'; c.fillRect(240, 10, 6, 118); c.fillRect(188, 62, 112, 6); c.fillRect(180, 128, 128, 9);
+      c.fillStyle = '#6f8f6a'; c.beginPath(); c.arc(214, 118, 13, 0, 7); c.fill(); person(c, 104, 88 + Math.sin(t * 2.1 + 1) * 1.5, 2.1);
+    },
+    press(c, t) {
+      c.fillStyle = lin(c, 0, 180, '#51463d', '#241f1c'); c.fillRect(0, 0, 320, 180); c.save(); c.translate(108, 92); c.rotate(t * 2.6); c.strokeStyle = '#17181a'; c.lineWidth = 13; c.beginPath(); c.arc(0, 0, 66, 0, 7); c.stroke(); c.lineWidth = 7; for (let i = 0; i < 6; i++) { c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(24, 14, 62, 0); c.stroke(); } c.fillStyle = '#c69a45'; c.beginPath(); c.arc(0, 0, 9, 0, 7); c.fill(); c.restore();
+      const o = (Math.sin(t * 2.6) + 1) / 2; c.fillStyle = '#2b2e32'; c.fillRect(176, 60, 26, 120); c.save(); c.translate(206, 158); c.rotate(-.06 - o * .42); c.fillStyle = '#3d4247'; c.fillRect(0, -112, 14, 112); c.fillStyle = '#efe6d2'; c.fillRect(13, -98, 4, 70); c.restore(); c.fillStyle = '#23262a'; c.fillRect(270, 40, 20, 140); c.fillStyle = '#8c2f27'; c.beginPath(); c.arc(262, 62 + o * 70, 9, 0, 7); c.fill(); c.fillStyle = '#181a1c'; c.fillRect(150, 168, 170, 12);
+    },
+    ink(c, t) {
+      c.fillStyle = '#b9b2a4'; c.fillRect(0, 0, 320, 180); c.save(); c.translate(160, 96); c.scale(1, .82); c.fillStyle = '#14203c'; c.beginPath(); c.arc(0, 0, 104, 0, 7); c.fill(); c.rotate(t * .5); for (let i = 0; i < 9; i++) { c.strokeStyle = i % 2 ? '#2b4274' : '#0d1529'; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 16 + i * 10, i, i + 1.7 + i * .12); c.stroke(); } c.restore();
+      const y = 90 + Math.sin(t * 1.8) * 58; c.fillStyle = '#0a1020'; c.fillRect(30, y - 14, 260, 28); c.fillStyle = '#4a66a5'; c.fillRect(30, y - 8, 260, 4); c.fillStyle = '#7a7f86'; c.fillRect(12, y - 5, 18, 10); c.fillRect(290, y - 5, 18, 10);
+    },
+    wide(c, t) {
+      c.fillStyle = lin(c, 0, 180, '#4b3c30', '#231b16'); c.fillRect(0, 0, 320, 180); for (const x of [34, 122, 210]) { c.fillStyle = lin(c, 14, 92, '#fff0c9', '#f0c98c'); c.fillRect(x, 14, 70, 76); c.fillStyle = '#3a2e25'; c.fillRect(x + 33, 14, 4, 76); c.fillRect(x, 48, 70, 4); c.fillStyle = '#ffe2a024'; c.beginPath(); c.moveTo(x, 14); c.lineTo(x + 70, 14); c.lineTo(x + 120, 180); c.lineTo(x + 20, 180); c.fill(); }
+      c.strokeStyle = '#14100d'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 22); c.quadraticCurveTo(160, 40, 320, 20); c.stroke(); for (let i = 0; i < 8; i++) { c.fillStyle = i % 3 ? '#efe6d2' : '#c1543f'; c.save(); c.translate(24 + i * 40, 29 + Math.sin(i * .8) * 3); c.rotate(Math.sin(t + i) * .05); c.fillRect(-9, 0, 18, 25); c.restore(); }
+      c.fillStyle = '#15110f'; c.fillRect(0, 128, 128, 52); c.fillRect(20, 104, 66, 26); c.beginPath(); c.arc(96, 118, 26, 0, 7); c.fill(); c.fillRect(222, 122, 98, 58); c.fillRect(236, 94, 50, 30); person(c, 174 + t * 1.5, 116, .62);
+    },
+    amp(c, t) {
+      c.fillStyle = '#3a2415'; c.fillRect(0, 0, 320, 180); c.textAlign = 'center'; const f = ['Georgia, serif', 'Didot, Georgia, serif', 'Palatino, serif', 'Baskerville, serif', 'Helvetica, sans-serif'];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 7; x++) { const X = 26 + x * 50 - t * 4, Y = 26 + y * 46; c.fillStyle = (x + y) % 3 ? '#9ba0a5' : '#b9a074'; c.fillRect(X - 19, Y - 18, 40, 38); c.fillStyle = '#1e2023'; c.font = `${(x + y) % 2 ? 'italic ' : ''}700 32px ${f[(x * 2 + y) % 5]}`; c.fillText('&', X + 1, Y + 12); }
+    },
+  };
+
+  /* ---- film strips and waveforms ---- */
+  const DPR = Math.min(2, devicePixelRatio || 1), frames = {};
+  function frameAt(scene, sec) { const k = scene + Math.round(sec * 2); return frames[k] ||= (() => { const cv = document.createElement('canvas'); cv.width = 142; cv.height = 80; const c = cv.getContext('2d'); c.scale(142 / 320, 80 / 180); SCENES[scene](c, Math.round(sec * 2) / 2); return cv; })(); }
+  const colour = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const noise = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+  function wave(c, w, y, h, kind, id) {
+    const k = id.length + id.charCodeAt(0); c.beginPath();
+    for (let x = 0; x < w; x += 2) {
+      const t = x / pps; let a;
+      if (id === 'clank') a = Math.exp(-(t % 1.2) * 4.5) * .95 + .08; else if (id === 'bell') a = Math.exp(-((t + .1) % 1.1) * 3) * (.6 + .4 * Math.sin(t * 40) ** 2);
+      else if (kind.startsWith('talk')) a = (.25 + .75 * noise(x, k)) * clamp(Math.sin(t * 2.3 + k) + Math.sin(t * 5.1) * .6 + .5, .06, 1); else a = .1 + .16 * noise(x, k);
+      c.rect(x, y + h - a * h, 1.3, a * h);
+    } c.fill();
+  }
+  function strip(cv, c, story) {
+    const w = Math.ceil(px(isFinite(c.src) ? c.src : 0)), h = story ? 56 : LANE_H, res = Math.min(DPR, 6000 / w);
+    cv.width = Math.max(1, w * res); cv.height = h * DPR; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    const g = cv.getContext('2d'); g.scale(res, DPR); g.imageSmoothingQuality = 'high';
+    if (c.scene) { const fh = story ? 40 : LANE_H, fw = fh * 16 / 9; for (let x = 0; x < w; x += fw) g.drawImage(frameAt(c.scene, x / pps), x, 0, fw + .5, fh); }
+    if (story) { g.fillStyle = colour('--text-muted'); wave(g, w, 41, 14, c.scene, c.id); }
+    if (c.kind === 'sound') { g.fillStyle = colour('--c3'); wave(g, w, 3, 25, '', c.id); }
+  }
+
+  /* ================================================================== drawing and motion ==== */
+  const els = new Map(); // id -> { el, x, y, w and their speeds and targets }
+  const lanes = $('lanes'); let selected = 'wide', focusId = 'wide', shift = 0, shiftTo = 0, view = null, float = null;
+  const secs = (f) => { const v = f / FPS; return (Math.round(v * 10) / 10).toFixed(1) + ' s'; };
+  function ensure(c, isStory) {
+    let n = els.get(c.id);
+    if (!n) {
+      const el = document.createElement('div');
+      el.className = 'rst-item'; el.setAttribute('role', 'option'); el.dataset.id = c.id; el.tabIndex = -1;
+      el.innerHTML = '<div class="rst-in"><canvas></canvas><div class="rst-name"></div></div><i class="rst-edge is-l" data-edge="l"></i><i class="rst-edge is-r" data-edge="r"></i><i class="rst-stem"></i>';
+      lanes.append(el);
+      n = { el, cv: el.querySelector('canvas'), name: el.querySelector('.rst-name'), stem: el.querySelector('.rst-stem'), vx: 0, vy: 0, vw: 0, born: true };
+      els.set(c.id, n);
+    }
+    const key = `${c.scene || c.kind}|${isStory}|${pps}|${hf.theme}|${c.src}`;
+    if (n.key !== key) { n.key = key; if (c.kind === 'gap' || c.kind === 'title') n.cv.width = 0; else strip(n.cv, c, isStory); }
+    n.el.dataset.kind = c.kind; n.el.classList.toggle('is-story', isStory); n.el.classList.toggle('is-gap', c.kind === 'gap');
+    return n;
+  }
+  function describe(m, c, L) {
+    const p = L.o[c.id]; if (!p) return c.name; const hung = m.att.filter((a) => a.parent === c.id);
+    if (p.hung) return `${c.name}, ${c.kind}, ${secs(c.dur)}, attached to ${find(m, c.parent)?.name}`;
+    return `${c.name}, ${secs(c.dur)}, position ${p.i + 1} of ${m.story.length}${hung.length ? `, ${hung.length} attached` : ''}`;
+  }
+  // direct: positions follow the hand exactly. Otherwise they glide.
+  function show(m, direct) {
+    const L = layout(m), alive = new Set(); view = { m, L };
+    for (const c of [...m.story, ...m.att]) {
+      const p = L.o[c.id], n = ensure(c, !p.hung); alive.add(c.id); n.c = c; n.p = p;
+      Object.assign(n, { tx: p.x, ty: p.y, tw: p.w }); n.along = false; n.held = false;
+      if (n.born || direct) { n.x = p.x; n.w = p.w; n.vx = n.vw = 0; } if (n.born) { n.y = p.y; n.born = false; }
+      put(n.name, c.kind === 'gap' ? `${p.w < 76 ? '' : 'Gap '}${secs(c.dur)}` : c.name);
+      n.el.setAttribute('aria-label', describe(m, c, L)); n.el.setAttribute('aria-selected', c.id === selected);
+    }
+    if (float) {
+      const n = els.get(float.id); Object.assign(n, { x: float.x, tx: float.x, vx: 0, ty: float.y ?? n.ty, held: true });
+      const f = find(m, float.id); for (const a of m.att) if (a.parent === float.id && f) { const k = els.get(a.id); k.x = k.tx = float.x + px(a.off); k.vx = 0; k.along = true; }
+    }
+    for (const [id, n] of els) { if (!alive.has(id)) { n.el.remove(); els.delete(id); continue; } n.el.classList.toggle('is-float', !!n.held); n.el.classList.toggle('is-along', !!n.along); }
+    const f = els.has(focusId) ? focusId : m.story[0]?.id; for (const [id, n] of els) n.el.tabIndex = id === f ? 0 : -1;
+    const width = PAD * 2 + px(L.end) + (drag ? 160 : 60); $('body').style.width = Math.max(width, drag ? $('body').offsetWidth : 0) + 'px';
+    $('empty').hidden = m.story.length > 0;
+    wake();
+  }
+  function place() {
+    for (const n of els.values()) {
+      const x = PAD + n.x + shift; n.el.style.transform = `translate(${x}px, ${n.y}px)`; n.el.style.width = Math.max(2, n.w - (n.p.hung ? 0 : 2)) + 'px';
+      n.el.classList.toggle('is-slim', n.w < 34); if (n.c.scene || n.c.kind === 'sound') n.cv.style.transform = `translateX(${-px(n.c.in)}px)`;
+      if (n.p.hung) { const up = n.y < STORY_Y; n.stem.hidden = false; n.stem.className = `rst-stem ${up ? 'is-down' : 'is-up'}`; const parent = els.get(n.c.parent), py = parent ? parent.y : STORY_Y; n.stem.style.height = Math.max(0, up ? py - n.y - LANE_H : n.y - py - STORY_H) + 'px'; } else n.stem.hidden = true;
+    }
+  }
+  let raf = 0, last = 0;
+  function tick(now) {
+    const dt = clamp((now - last) / 1000, .001, .032); last = now; let busy = false;
+    const spring = (o, p, v, t, z = 1) => { // about 180 ms, no wobble. A dropped clip lands with a trace of weight
+      if (hf.reducedMotion) { o[p] = t; o[v] = 0; return; }
+      const w = 27; for (let i = 0; i < 4; i++) { o[v] += (w * w * (t - o[p]) - 2 * z * w * o[v]) * dt / 4; o[p] += o[v] * dt / 4; }
+      if (Math.abs(t - o[p]) < .15 && Math.abs(o[v]) < 4) { o[p] = t; o[v] = 0; } else busy = true;
+    };
+    for (const n of els.values()) { spring(n, 'x', 'vx', n.tx, n.z); spring(n, 'y', 'vy', n.ty, n.z); spring(n, 'w', 'vw', n.tw); if (n.x === n.tx && n.y === n.ty) n.z = 1; }
+    const sh = { a: shift, v: tick.v || 0 }; spring(sh, 'a', 'v', shiftTo); shift = sh.a; tick.v = sh.v;
+    if (drag?.live && !drag.ghost) busy = autoscroll(dt) || busy;
+    if (playing) { play(now); busy = true; }
+    place();
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+
+  /* ---- viewer ---- */
+  const screen = $('screen').getContext('2d');
+  function look(t) {
+    const m = view.m, c = screen, st = starts(m); c.setTransform(3.2, 0, 0, 3.2, 0, 0); c.fillStyle = '#0c0c0c'; c.fillRect(0, 0, 320, 180);
+    const over = m.att.filter((a) => { const b = st[a.parent] + a.off; return t >= b && t < b + a.dur; }), cut = over.filter(video).sort((a, b) => view.L.o[b.id].lane - view.L.o[a.id].lane)[0];
+    const base = m.story.find((k) => t >= st[k.id] && t < st[k.id] + k.dur), pic = cut || base;
+    c.save(); if (pic?.scene) SCENES[pic.scene](c, (pic.in + t - (cut ? st[cut.parent] + cut.off : st[pic.id])) / FPS); c.restore();
+    for (const a of over) if (a.kind === 'title') {
+      const age = Math.min(t - st[a.parent] - a.off, a.dur - 1 - (t - st[a.parent] - a.off)); c.globalAlpha = clamp(age / 10, .15, 1);
+      if (a.id === 't-end') { c.fillStyle = '#0007'; c.fillRect(0, 62, 320, 50); c.fillStyle = '#fff6e2'; c.textAlign = 'center'; c.font = '700 25px Georgia, serif'; c.fillText(a.name, 160, 95); }
+      else { c.textAlign = 'left'; c.font = '600 12px Helvetica, Arial, sans-serif'; const w = c.measureText(a.name).width; c.fillStyle = '#111c'; c.fillRect(16, 146, w + 16, 20); c.fillStyle = '#fff'; c.fillText(a.name, 24, 160.5); }
+      c.globalAlpha = 1;
+    }
+    $('screen').setAttribute('aria-label', `Viewer: ${pic ? pic.name : 'black'}`);
+  }
+  const two = (n) => String(n).padStart(2, '0'), tc = (f) => `${two(f / FPS / 60 | 0)}:${two((f / FPS | 0) % 60)}:${two(f % FPS)}`;
+  const mmss = (f) => { const v = Math.round(f / FPS * 10) / 10; return `${v / 60 | 0}:${(v % 60).toFixed(1).padStart(4, '0')}`; };
+  let head = s(59), skim = null, playing = false;
+  function heads() {
+    $('head').style.transform = `translateX(${PAD + px(head)}px)`; $('skim').hidden = skim === null; if (skim !== null) $('skim').style.transform = `translateX(${PAD + px(skim)}px)`;
+    put($('tc'), tc(skim ?? head)); look(skim ?? head);
+  }
+  function seek(f) { head = clamp(f, 0, Math.max(0, total(model) - 1)); skim = null; heads(); }
+  function play(now) { play.t ??= { now, head }; const f = play.t.head + Math.floor((now - play.t.now) / 1000 * FPS), end = total(model); if (f >= end) { head = Math.max(0, end - 1); toggle(false); } else head = f; const x = PAD + px(head) - $('scroll').scrollLeft; if (x > $('scroll').clientWidth - 40) $('scroll').scrollLeft += $('scroll').clientWidth * .7; heads(); }
+  function toggle(on = !playing) { if (on && head >= total(model) - 1) head = 0; if (on && !model.story.length) return; playing = on; play.t = null; skim = null; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('play').innerHTML = `<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="fill:currentColor">${on ? '<path d="M5 3.5v9M11 3.5v9" stroke-width="3"/>' : '<path d="M5 3l8 5-8 5Z"/>'}</svg>`; wake(); }
+
+  function ruler() {
+    const step = [1, 2, 5, 10, 15, 30].find((n) => n * pps >= 58) || 60, end = Math.ceil(($('body').offsetWidth || 1200) / pps); let h = '';
+    for (let t = 0; t < end; t += step) h += `<span style="left:${PAD + t * pps}px">${t / 60 | 0}:${two(t % 60)}</span>`;
+    if (ruler.h !== h) $('ruler').innerHTML = ruler.h = h;
+  }
+
+  /* ---- panel for the selected clip ---- */
+  function panel(m = model) {
+    const c = find(m, selected), acts = Object.fromEntries([...document.querySelectorAll('#rst-acts [data-do]')].map((b) => [b.dataset.do, b]));
+    for (const b of Object.values(acts)) b.disabled = !c;
+    $('source').style.visibility = c && c.kind !== 'gap' && c.kind !== 'title' ? '' : 'hidden';
+    if (!c) { put($('name'), m.story.length ? 'Nothing selected' : 'Empty story'); put($('about'), m.story.length ? 'Click a clip' : 'Every clip has been deleted'); put($('len'), ''); $('hooks').innerHTML = ''; return; }
+    const story = inStory(m, c.id), i = m.story.indexOf(c), hung = m.att.filter((a) => a.parent === c.id);
+    put($('name'), c.kind === 'gap' ? 'Gap' : c.name); put($('len'), secs(c.dur));
+    put($('about'), c.kind === 'gap' ? 'Black. Drag an edge to close it, or delete it' : story ? `Clip ${i + 1} of ${m.story.length}, ${secs(c.dur)} used of ${secs(c.src)}` : `Attached to ${find(m, c.parent)?.name}, ${secs(c.off)} in`);
+    acts.earlier.disabled = story ? i === 0 : false; acts.later.disabled = story ? i === m.story.length - 1 : false; acts.gap.disabled = !story || c.kind === 'gap';
+    put(acts.lift, story ? 'Lift out' : 'Put in story'); acts.lift.disabled = c.kind === 'gap' || (story ? m.story.length < 2 : !video(c));
+    acts.longer.disabled = c.kind !== 'gap' && c.in + c.dur >= c.src; acts.shorter.disabled = c.dur <= MIN;
+    if (c.kind !== 'gap' && c.kind !== 'title') {
+      const W = $('source').clientWidth, [a, b] = $('source').querySelectorAll('canvas'), used = b.parentNode, key = c.id + hf.theme + W;
+      if (panel.key !== key) { panel.key = key; for (const cv of [a, b]) { cv.width = W * DPR; cv.height = 68 * DPR; cv.style.width = W + 'px'; const g = cv.getContext('2d'); g.scale(DPR, DPR); if (c.scene) for (let x = 0; x < W; x += 121) g.drawImage(frameAt(c.scene, x / W * c.src / FPS), x, 0, 121.5, 68); else { const keep = pps; pps = W / c.src * FPS; g.fillStyle = colour('--c3'); wave(g, W, 6, 62, '', c.id); pps = keep; } } }
+      const l = c.in / c.src * W; used.style.left = l + 'px'; used.style.width = c.dur / c.src * W + 'px'; b.style.left = -l + 'px';
+    }
+    const list = story ? hung : [], html = list.map((a) => `<button type="button" data-id="${a.id}" style="--k:var(--${a.kind === 'title' ? 'c5' : a.kind === 'sound' ? 'c3' : 'c1'})">${a.name}</button>`).join('');
+    const h = (story && c.kind !== 'gap' ? `<span>${list.length ? 'Travels with it:' : 'Nothing attached'}</span>` : '') + html; if (panel.h !== h) $('hooks').innerHTML = panel.h = h;
+  }
+
+  /* ================================================================== edits, undo ==== */
+  const past = [], future = []; let diffTimer;
+  const say = (t) => { put($('say'), t); if (!hf.preview) hf.announce(t); };
+  function flash(d) { if (!d) return; $('diff').textContent = `${d < 0 ? '\u2212' : '+'}${secs(Math.abs(d))}`; $('diff').classList.add('is-on'); clearTimeout(diffTimer); diffTimer = setTimeout(() => $('diff').classList.remove('is-on'), 1800); }
+  function bar() { $('undo').disabled = !past.length; $('redo').disabled = !future.length; for (const [id, l, w] of [['undo', past, 'Undo'], ['redo', future, 'Redo']]) { const e = l.at(-1); $(id).title = e ? `${w} ${e.label}` : w; $(id).setAttribute('aria-label', $(id).title); } put($('total'), `of ${mmss(total(model))}`); }
+  function set(m, direct) { model = m; if (!find(m, selected)) selected = null; head = clamp(head, 0, Math.max(0, total(m) - 1)); show(m, direct); panel(); bar(); heads(); ruler(); }
+  function commit(m, label, text, merge) {
+    if (JSON.stringify(m) === JSON.stringify(model)) { set(model); return false; }
+    const e = past.at(-1), t = performance.now(), d = total(m) - total(model);
+    if (merge && e?.merge === merge && t - e.t < 900) e.t = t; else past.push({ m: model, label, merge, t });
+    future.length = 0; set(m); flash(d); if (text) say(text); return true;
+  }
+  function step(from, to, word) { if (drag) return; const e = from.pop(); if (!e) return; const d = total(e.m) - total(model); to.push({ m: model, label: e.label }); set(e.m); flash(d); say(`${word} ${e.label}`); }
+  const undo = () => step(past, future, 'Undid:'), redo = () => step(future, past, 'Redid:');
+  function pick(id, focus) { selected = id; if (id) focusId = id; for (const [k, n] of els) { n.el.setAttribute('aria-selected', k === id); n.el.tabIndex = k === focusId ? 0 : -1; } panel(); if (focus && id) { els.get(id)?.el.focus({ preventScroll: true }); reveal(id); } }
+  function reveal(id) { const n = els.get(id), sc = $('scroll'); if (!n) return; const l = PAD + n.tx, r = l + n.tw; if (l < sc.scrollLeft + 20) sc.scrollLeft = l - 40; else if (r > sc.scrollLeft + sc.clientWidth - 20) sc.scrollLeft = Math.min(l - 40, r - sc.clientWidth + 40); }
+  function cameAlong(m, id) { const h = m.att.filter((a) => a.parent === id); return h.length ? h.length === 1 ? `, and \u201c${h[0].name}\u201d came along` : `, and ${h.length} attached items came along` : ''; }
+  function orphans(before, after, id) { const n = before.att.filter((a) => a.parent === id && a.id !== id && find(after, a.id) && find(after, a.id).parent !== id); return n.length ? `. \u201c${n[0].name}\u201d${n.length > 1 ? ` and ${n.length - 1} more` : ''} now on ${find(after, find(after, n[0].id).parent)?.name}` : ''; }
+  const posText = (m, id) => { const i = m.story.findIndex((c) => c.id === id); return `position ${i + 1} of ${m.story.length}`; };
+
+  function act(what) {
+    const id = selected, c = find(model, id); if (!c || drag) return; const story = inStory(model, id), i = model.story.findIndex((k) => k.id === id); let m;
+    if (what === 'earlier' || what === 'later') {
+      const d = what === 'later' ? 1 : -1;
+      if (!story) { m = moveHung(model, id, absOf(model, c) + d * FPS); commit(m, `move ${c.name}`, `${c.name} moved, now on ${find(m, find(m, id).parent).name}`, 'mv' + id); }
+      else if (model.story[i + d]) { m = reorder(model, id, i + d); commit(m, `move ${c.name}`, `${c.name} moved to ${posText(m, id)}${cameAlong(m, id)}`); }
+      else say(`${c.name} is already ${d > 0 ? 'last' : 'first'}`);
+    } else if (what === 'lift') {
+      if (story) { if (c.kind === 'gap' || model.story.length < 2) return; m = lift(model, id, starts(model)[id]); commit(m, `lift out ${c.name}`, `${c.name} lifted out, attached to ${find(m, find(m, id).parent).name}${orphans(model, m, id)}`); }
+      else if (video(c)) { const k = model.story.findIndex((x) => x.id === c.parent); m = insert(model, id, k + 1); commit(m, `insert ${c.name}`, `${c.name} put in the story at ${posText(m, id)}`); }
+    } else if (what === 'delete' || what === 'gap') {
+      if (what === 'gap' && (!story || c.kind === 'gap')) return;
+      const near = story ? model.story[i + 1]?.id || model.story[i - 1]?.id : c.parent, had = document.activeElement?.dataset?.id === id;
+      m = remove(model, id, what === 'gap'); const g = what === 'gap' ? m.story[Math.min(i, m.story.length - 1)].id : near;
+      selected = find(m, g) ? g : m.story[0]?.id ?? null; focusId = selected;
+      commit(m, `delete ${c.name}`, `${c.name} deleted, ${what === 'gap' ? 'its gap stays' : story ? 'the rest closed up' : 'nothing else moved'}${orphans(model, m, id)}`); if (had && selected) els.get(selected)?.el.focus({ preventScroll: true }); else if (had) $('back').focus();
+    } else if (what === 'shorter' || what === 'longer') trimBy('r', what === 'longer' ? MIN : -MIN);
+  }
+  function trimBy(edge, d) { const c = find(model, selected); if (!c) return; const r = trim(model, c.id, edge, d, position()); if (!commit(r.m, `trim ${c.name}`, `${c.name}, ${secs(find(r.m, c.id)?.dur ?? 0)}`, 'trim' + c.id + edge) || r.spent) say(c.dur <= MIN && !r.spent ? 'Half a second is the shortest' : 'No more source to use'); }
+  function nudge(d) {
+    const c = find(model, selected); if (!c || c.kind === 'gap') return;
+    if (inStory(model, c.id)) { const t = starts(model)[c.id] + d; if (t < 0) return say('Already at the start'); commit(overwrite(model, c.id, t), `nudge ${c.name}`, `${c.name} ${Math.abs(d)} frame${Math.abs(d) > 1 ? 's' : ''} ${d > 0 ? 'later' : 'earlier'}, over its neighbour`, 'nudge' + c.id); }
+    else commit(moveHung(model, c.id, absOf(model, c) + d), `nudge ${c.name}`, `${c.name} ${Math.abs(d)} frame${Math.abs(d) > 1 ? 's' : ''} ${d > 0 ? 'later' : 'earlier'}`, 'nudge' + c.id);
+  }
+
+  /* ================================================================== tools ==== */
+  let latched = false, borrowed = false; const position = () => latched || borrowed;
+  function tool() { const p = position(); $('position').setAttribute('aria-pressed', p); $('select').setAttribute('aria-pressed', !p); document.getElementById('rst').classList.toggle('is-position', p); if (drag?.live) follow(); }
+  $('select').addEventListener('click', () => { latched = false; tool(); say('Magnetic: clips make room and close up'); });
+  $('position').addEventListener('click', () => { latched = true; tool(); say('Position: clips cover what they land on and leave a gap'); });
+
+  /* ================================================================== dragging ==== */
+  let drag = null;
+  const at = (clientX) => clientX - $('scroll').getBoundingClientRect().left + $('scroll').scrollLeft - PAD;
+  function begin(id, edge, cx, cy, ghost) { const n = els.get(id); drag = { id, edge, cx, cy, x0: cx, y0: cy, base: model, live: false, ghost, grab: at(cx) - n.x, out: false, plan: model, story: inStory(model, id), index: model.story.findIndex((c) => c.id === id) }; }
+  function snapTo(t, dur) { // to cuts and the playhead, by either end
+    const st = starts(drag.base), pts = [0, head]; for (const c of drag.base.story) if (c.id !== drag.id) pts.push(st[c.id], st[c.id] + c.dur); else pts.push(st[c.id]);
+    let best = t, near = fr(6) + 1; for (const p of pts) for (const o of [0, dur]) { const d = Math.abs(p - o - t); if (d < near && p - o >= 0) { near = d; best = p - o; } } return best;
+  }
+  function slotIndex(plan, id, x) { // swap when the pointer passes the middle of a neighbour. The jump of the slot itself is the hysteresis
+    let i = plan.story.findIndex((c) => c.id === id), m = plan;
+    for (let guard = 0; guard < 40; guard++) {
+      const o = layout(m).o, next = m.story[i + 1], prev = m.story[i - 1], mid = (c) => o[c.id].x + o[c.id].w / 2;
+      if (next && x > mid(next) + 3) i++; else if (prev && x < mid(prev) - 3) i--; else break;
+      m = reorder(m, id, i);
+    } return m;
+  }
+  function follow() {
+    const d = drag, c = find(d.base, d.id), dy = d.cy - d.y0, x = at(d.cx), P = position(); let slot = null, over = null, tip = null; float = null;
+    if (d.edge) {
+      const r = trim(d.base, d.id, d.edge, fr(d.cx - d.x0 + ($('scroll').scrollLeft - d.s0)), P); d.plan = r.m;
+      shift = shiftTo = d.edge === 'l' && d.story && !P ? px(r.dd) : 0; // the edge stays under the pointer, whatever ripples
+      show(r.m, true); const n = find(r.m, d.id), p = view.L.o[d.id], ex = d.edge === 'l' ? p.x + shift : p.x + p.w, diff = Math.round(n.dur / FPS * 10) - Math.round(c.dur / FPS * 10);
+      tip = [ex, p.y - 32, `${secs(n.dur)}${diff ? `  ${diff < 0 ? '\u2212' : '+'}${(Math.abs(diff) / 10).toFixed(1)} s` : ''}${r.spent ? '  no more source' : ''}`, r.spent];
+      for (const e of els.get(d.id).el.querySelectorAll('.rst-edge')) { const me = e.dataset.edge === d.edge; e.classList.toggle('is-hot', me); e.classList.toggle('is-spent', me && r.spent); }
+    } else {
+      const want = Math.max(0, fr(x - d.grab));
+      if (P && (d.story || video(c))) { // nothing moves but the clip in hand
+        if (d.story) {
+          const t = snapTo(want, c.dur); d.plan = overwrite(d.base, d.id, t); d.index = d.base.story.indexOf(c); d.keep = null;
+          const still = copy(d.base); still.story[d.index] = { id: 'hole', kind: 'gap', name: 'Gap', dur: c.dur, in: 0, src: Infinity }; still.story.push({ ...c, dur: 0 });
+          float = { id: d.id, x: px(t), y: STORY_Y - 26 }; show(still); const n = els.get(d.id); n.tw = n.w = px(c.dur); n.c = c;
+          over = [t, t + c.dur]; const hit = d.base.story.filter((k) => k.id !== d.id && starts(d.base)[k.id] < over[1] && starts(d.base)[k.id] + k.dur > over[0]);
+          tip = [px(t), STORY_Y - 62, hit.length ? `Covers ${hit.map((k) => k.name).join(', ')}` : 'Back in its own gap'];
+        } else { const t = snapTo(want, c.dur); d.plan = moveHung(d.base, d.id, t); float = { id: d.id, x: px(t) }; show(d.plan); }
+      } else if (d.story) {
+        d.out = c.kind !== 'gap' && d.base.story.length > 1 && dy < (d.out ? -34 : -48);
+        if (d.out) { const t = snapTo(want, c.dur); d.plan = lift(d.base, d.id, t); float = { id: d.id, x: px(t) }; tip = [px(t), 30, 'Lift out, attach here']; d.keep = null; show(d.plan); }
+        else {
+          d.plan = d.keep = slotIndex(d.keep || d.base, d.id, x);
+          float = { id: d.id, x: x - d.grab, y: STORY_Y - 5 + Math.min(0, dy) * .42 }; show(d.plan); const p = view.L.o[d.id]; slot = [p.x, p.w]; // it resists being pulled out, then lets go
+        }
+      } else {
+        const cy = d.cy - $('scroll').getBoundingClientRect().top, inside = video(c) && cy > STORY_Y + 6 && cy < STORY_Y + STORY_H + 30;
+        if (inside) {
+          if (!d.keep) { const st = starts(d.base); let i = d.base.story.findIndex((k) => x < px(st[k.id] + k.dur / 2)); if (i < 0) i = d.base.story.length; d.keep = insert(d.base, d.id, i); }
+          d.plan = d.keep = slotIndex(d.keep, d.id, x); float = { id: d.id, x: x - d.grab, y: STORY_Y - 5 }; show(d.plan); const p = view.L.o[d.id]; slot = [p.x, p.w];
+        } else { d.keep = null; const t = snapTo(want, c.dur); d.plan = moveHung(d.base, d.id, t); const on = find(d.plan, find(d.plan, d.id).parent); float = { id: d.id, x: px(absOf(d.plan, find(d.plan, d.id))) }; show(d.plan); tip = [float.x, view.L.o[d.id].y + (c.kind === 'sound' ? 34 : -30), `On ${on.name}`]; }
+      }
+    }
+    $('slot').hidden = !slot; if (slot) { $('slot').style.width = slot[1] - 2 + 'px'; $('slot').style.transform = `translate(${PAD + slot[0]}px, ${STORY_Y}px)`; }
+    $('over').hidden = !over; if (over) { $('over').style.width = px(over[1] - over[0]) + 'px'; $('over').style.transform = `translate(${PAD + px(over[0])}px, ${STORY_Y}px)`; }
+    $('tip').hidden = !tip; if (tip) { put($('tip'), tip[2]); $('tip').classList.toggle('is-spent', !!tip[3]); const sc = $('scroll'), w = $('tip').offsetWidth; $('tip').style.transform = `translate(${clamp(PAD + tip[0], sc.scrollLeft + 6, sc.scrollLeft + sc.clientWidth - w - 6)}px, ${Math.max(28, tip[1])}px)`; }
+    put($('total'), `of ${mmss(total(d.plan))}`); panel(d.plan); if (d.edge) { const g = find(d.plan, d.id), b = absOfAny(d.plan, d.id); look(d.edge === 'l' ? b : b + g.dur - 1); }
+  }
+  const absOfAny = (m, id) => { const a = m.att.find((k) => k.id === id); return a ? absOf(m, a) : starts(m)[id]; };
+  function moveTo(cx, cy) {
+    drag.cx = cx; drag.cy = cy;
+    if (!drag.live) { if (Math.hypot(cx - drag.x0, cy - drag.y0) < (drag.edge ? 2 : 5)) return; drag.live = true; drag.s0 = $('scroll').scrollLeft; skim = null; $('skim').hidden = true; if (playing) toggle(false); pick(drag.id); panel(); document.body.style.cursor = drag.edge ? 'ew-resize' : 'grabbing'; }
+    follow();
+  }
+  function clean() { float = null; for (const k of ['slot', 'over', 'tip']) $(k).hidden = true; shiftTo = 0; document.body.style.cursor = ''; document.querySelectorAll('.rst-edge').forEach((e) => e.classList.remove('is-hot', 'is-spent')); }
+  function end() {
+    const d = drag; drag = null; if (!d?.live) return false; clean(); const c = find(d.base, d.id), P = position(), n = els.get(d.id), m = d.plan;
+    let text;
+    if (d.edge) text = `${c.name} is now ${secs(find(m, d.id).dur)}${P ? '. Nothing else moved' : ''}`;
+    else if (d.story && !inStory(m, d.id)) text = `${c.name} lifted out, attached to ${find(m, find(m, d.id).parent).name}${orphans(d.base, m, d.id)}`;
+    else if (d.story && P) text = `${c.name} placed at ${mmss(starts(m)[d.id])}. It left a gap`;
+    else if (inStory(m, d.id)) text = `${c.name} moved to ${posText(m, d.id)}${cameAlong(m, d.id)}`;
+    else text = `${c.name} is on ${find(m, find(m, d.id).parent).name}`;
+    if (n) n.z = .74;
+    if (!commit(m, `${d.edge ? 'trim' : 'move'} ${c.name}`, d.ghost ? '' : text) && !d.ghost) say(`${c.name} is back where it was`);
+    return true;
+  }
+  function cancel(quiet) { const d = drag; drag = null; if (!d?.live) return; clean(); set(d.base); if (!quiet) say(`Cancelled. ${find(d.base, d.id).name} is back where it was`); }
+  function autoscroll(dt) { const sc = $('scroll'), r = sc.getBoundingClientRect(), l = drag.cx - r.left - 46, q = drag.cx - r.right + 46, v = l < 0 ? l : q > 0 ? q : 0; if (!v || drag.edge) return false; const b = sc.scrollLeft; sc.scrollLeft += clamp(v, -60, 60) * 14 * dt; if (sc.scrollLeft !== b) { follow(); return true; } return false; }
+
+  const sc = $('scroll'); let scrub = null, captured = null;
+  sc.addEventListener('pointerdown', (e) => {
+    if (e.button || drag || scrub !== null) return; const el = e.target.closest('.rst-item');
+    if (el) { captured = e.pointerId; sc.setPointerCapture(e.pointerId); begin(el.dataset.id, e.target.dataset.edge || '', e.clientX, e.clientY); pick(el.dataset.id); el.focus({ preventScroll: true }); e.preventDefault(); }
+    else if (e.target.closest('.rst-empty')) return;
+    else if (e.target.closest('.rst-ruler') || e.pointerType === 'mouse') { if (e.clientY > sc.getBoundingClientRect().top + sc.clientHeight) return; scrub = captured = e.pointerId; sc.setPointerCapture(e.pointerId); if (playing) toggle(false); seek(magnet(fr(at(e.clientX)))); }
+  });
+  const magnet = (t) => { const st = starts(model); let b = t, near = fr(6) + 1; for (const p of [...Object.values(st), total(model)]) if (Math.abs(p - t) < near) { near = Math.abs(p - t); b = p; } return b; };
+  sc.addEventListener('pointermove', (e) => {
+    if (drag && e.pointerId === captured) return moveTo(e.clientX, e.clientY);
+    if (scrub === e.pointerId) return seek(magnet(fr(at(e.clientX))));
+    if (e.pointerType !== 'mouse' || playing || drag) return; const t = fr(at(e.clientX)); skim = t >= 0 && t < total(model) ? t : null; heads();
+  });
+  sc.addEventListener('pointerleave', () => { if (skim !== null) { skim = null; heads(); } });
+  sc.addEventListener('pointerup', (e) => { if (e.pointerId !== captured) return; captured = null; if (scrub !== null) { scrub = null; return; } if (!drag) return; const x = e.clientX; if (!end()) seek(fr(at(x))); });
+  sc.addEventListener('pointercancel', (e) => { if (e.pointerId !== captured) return; captured = scrub = null; cancel(); });
+  sc.addEventListener('contextmenu', (e) => e.preventDefault());
+  sc.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(pps * Math.exp(-e.deltaY / 260), e.clientX); } else if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); sc.scrollLeft += e.deltaY; if (drag?.live) follow(); } }, { passive: false });
+
+  /* ---- zoom ---- */
+  let fit = 17.6; const MAXZ = 90;
+  function zoom(to, cx) { if (drag) return; const r = sc.getBoundingClientRect(), x = cx === undefined ? clamp(PAD + px(head) - sc.scrollLeft, 0, r.width) : cx - r.left, t = (x + sc.scrollLeft - PAD) / pps; pps = clamp(to, fit, MAXZ); $('zoom').value = Math.log(pps / fit) / Math.log(MAXZ / fit) * 100; $('zoom').setAttribute('aria-valuetext', `${(pps / fit).toFixed(1)} times`); show(model, true); sc.scrollLeft = PAD + t * pps - x; ruler(); heads(); }
+  $('zoom').addEventListener('input', () => zoom(fit * (MAXZ / fit) ** ($('zoom').value / 100)));
+
+  /* ---- buttons ---- */
+  $('acts').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); });
+  $('hooks').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id, true); });
+  $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo); $('back').addEventListener('click', () => { undo(); els.get(focusId)?.el.focus({ preventScroll: true }); }); $('play').addEventListener('click', () => toggle());
+  lanes.addEventListener('focusin', (e) => { const id = e.target.dataset?.id; if (id && id !== selected && !drag) pick(id); });
+
+  /* ---- keyboard ---- */
+  let pDown = 0;
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase(), cmd = e.metaKey || e.ctrlKey, onItem = document.activeElement?.closest?.('.rst-item'), onControl = document.activeElement?.matches?.('button, input');
+    if (e.key === 'Escape') { if (drag?.live) { captured = null; cancel(); e.preventDefault(); } else if (latched) { latched = false; tool(); } return; }
+    if (cmd && k === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo(); }
+    if (cmd && k === 'y') { e.preventDefault(); return redo(); }
+    if (cmd) return;
+    if (k === 'p' && !e.altKey) { if (!e.repeat) { pDown = performance.now(); borrowed = !latched; if (latched) { latched = false; pDown = 0; } tool(); } return; }
+    if (drag) return;
+    if (k === 'v' || k === 'a') { latched = false; return tool(); }
+    if (e.key === ' ' && !onControl) { e.preventDefault(); return e.repeat ? 0 : toggle(); }
+    if (document.activeElement?.matches?.('input')) return;
+    const left = e.key === 'ArrowLeft', right = e.key === 'ArrowRight', up = e.key === 'ArrowUp', down = e.key === 'ArrowDown';
+    if (left || right || up || down) {
+      if (onControl) return; e.preventDefault();
+      if (e.altKey) { if (left || right) act(left ? 'earlier' : 'later'); else if (up === inStory(model, selected)) act('lift'); if (selected) { els.get(selected)?.el.focus({ preventScroll: true }); reveal(selected); } return; }
+      const c = find(model, selected); if (!c) return pick(model.story[0]?.id, true);
+      const L = layout(model).o, row = (q) => q.y < STORY_Y ? -1 : q.y > STORY_Y ? 1 : 0, me = L[c.id], all = Object.entries(L);
+      if (left || right) { const list = all.filter(([, q]) => row(q) === row(me)).sort((a, b) => a[1].x - b[1].x || a[1].y - b[1].y), i = list.findIndex(([id]) => id === c.id) + (right ? 1 : -1); if (list[i]) pick(list[i][0], true); }
+      else { const want = row(me) + (down ? 1 : -1); if (want === 0) { const st = c.parent; return pick(st, true); } const mid = me.x + me.w / 2, list = all.filter(([, q]) => row(q) === want).sort((a, b) => (b[1].c.parent === c.id) - (a[1].c.parent === c.id) || Math.abs(a[1].x + a[1].w / 2 - mid) - Math.abs(b[1].x + b[1].w / 2 - mid)); if (list[0]) pick(list[0][0], true); }
+      return;
+    }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return seek(e.key === 'Home' ? 0 : total(model) - 1); }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return act(e.shiftKey ? 'gap' : 'delete'); }
+    if (e.code === 'Comma' || e.code === 'Period') { e.preventDefault(); return nudge((e.code === 'Comma' ? -1 : 1) * (e.shiftKey ? 10 : 1)); }
+    if (e.code === 'BracketLeft' || e.code === 'BracketRight') { e.preventDefault(); return trimBy(e.shiftKey ? 'l' : 'r', e.code === 'BracketLeft' ? -6 : 6); }
+  });
+  addEventListener('keyup', (e) => { if (e.key.toLowerCase() !== 'p' || !borrowed) return; borrowed = false; if (!drag?.live && pDown && performance.now() - pDown < 260) { latched = true; } tool(); });
+  addEventListener('blur', () => { if (borrowed) { borrowed = false; tool(); } });
+
+  /* ================================================================== start ==== */
+  fit = pps = Math.min(17.6, (sc.clientWidth - PAD * 2) / (total(model) / FPS));
+  toggle(false); set(model, true);
+  hf.on('theme', () => { panel.key = ''; show(drag?.live ? view.m : model); panel(); });
+  addEventListener('resize', () => { ruler(); panel.key = ''; panel(); });
+
+  /* Gallery card: carry the last shot to the front, title and all, then put it back. */
+  if (hf.preview) {
+    const start = model, box = () => sc.getBoundingClientRect(), X = (f) => box().left + PAD + px(f), Y = () => box().top + STORY_Y + 34;
+    if (hf.reducedMotion) { selected = 'wide'; set(reorder(model, 'wide', 0), true); head = s(3); heads(); } else {
+      const g = document.createElement('div'); g.className = 'rst-ghost'; g.innerHTML = '<svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" style="fill:var(--text);stroke:var(--bg);stroke-width:2"><path d="M4 2v21l5.5-5 4 9 4.5-2-4-8.700h7.500Z"/></svg>'; document.getElementById('rst').append(g);
+      const ease = (p) => p * p * (3 - 2 * p), from = X(s(60)), to = X(s(2)); let t = 0, id = 0, prev = 0, stage = 0;
+      const at2 = (x, y) => { g.style.transform = `translate(${x - 3}px, ${y - 2}px)`; if (drag) moveTo(x, y); };
+      const run = (now) => {
+        t += Math.min(50, now - (prev || now)); prev = now; const y = Y();
+        if (t < 250) at2(from, y); else if (t < 2700) { if (!stage) { stage = 1; begin('wide', '', from, y, true); } const p = ease((t - 250) / 2450); at2(from + (to - from) * p, y - 10 * Math.sin(p * Math.PI)); }
+        else if (t < 3300) at2(to, y); else if (t < 5200) { if (stage === 1) { stage = 2; end(); head = s(3); heads(); } }
+        else if (t < 7000) { if (stage === 2) { stage = 3; begin('wide', '', to, y, true); } at2(to + (from - to) * ease((t - 5200) / 1800), y); }
+        else if (t < 8300) { if (stage === 3) { stage = 4; end(); past.length = 0; set(start); head = s(59); heads(); } } else { t = 0; stage = 0; }
+        id = requestAnimationFrame(run);
+      };
+      hf.on('pause', () => { cancelAnimationFrame(id); prev = 0; }); hf.on('resume', () => { id = requestAnimationFrame(run); }); if (!hf.paused) id = requestAnimationFrame(run);
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

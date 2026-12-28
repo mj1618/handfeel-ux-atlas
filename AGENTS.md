@@ -13,6 +13,8 @@ node scripts/find.mjs --category feedback-status --domain aviation,marine --json
 node scripts/find.mjs --list category
 ```
 
+Every component has one `category`. Newer ones also have a `level`: element, component, pattern or layout. For a whole page, start with the category `layout`.
+
 Without a checkout, everything is static under `https://mj1618.github.io/handfeel/`:
 
 | Path | What |
@@ -42,8 +44,10 @@ MIT licensed. The patterns come from the products in `sources`; the code and art
 ## You came to add or change one
 
 1. Read [docs/component-spec.md](docs/component-spec.md). It is the contract and it wins over every other document.
+   For everyday work (layouts, navigation, menus, forms, lists, business screens) also read [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
 2. Search first, by what it does and by its synonyms. Improve a near-duplicate instead of adding another.
-3. Follow [docs/PROCESS.md](docs/PROCESS.md). Each step has a prompt in [prompts/](prompts/). For one component: build, test and fix, final test, integrate.
+3. Follow [docs/PROCESS.md](docs/PROCESS.md). Each step has a prompt in [prompts/](prompts/). For one component: build, test and fix, blind test if it is everyday, final test, integrate.
+   At least half of the library is meant to be everyday parts and layouts. When you choose what to add, start there.
 4. `components/watch/crown-value-scrubber/` is the worked example.
 
 | Command | When |

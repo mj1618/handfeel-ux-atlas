@@ -7,7 +7,7 @@ import { createNap } from './nap.js';
 import { createDetail, fringe, esc, toast } from './detail.js';
 
 const $ = (id) => document.getElementById(id);
-const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), about: $('about') };
+const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), levels: $('levels'), about: $('about') };
 $('search-icon').innerHTML = icon('search');
 $('about-close').innerHTML = icon('close');
 
@@ -20,7 +20,7 @@ try { data = await loadData(); } catch (err) {
 }
 
 let state = readUrl(data);
-let results = [], counts = {}, shown = [];
+let results = [], counts = {}, everyLevel = 0, shown = [];
 const nap = createNap($('nap'));
 const themes = createThemes({
   themes: data.themes, button: $('colours'), popover: $('dyes'),
@@ -48,11 +48,18 @@ el.lineup.insertAdjacentHTML('beforeend', formFacet.options.map((o) => `
   <label title="${esc(o.hint)}"><input class="vh" type="checkbox" name="form" value="${o.key}">${deviceIcon(o.key)}<span class="ln">${o.label}</span><span class="lc"></span></label>`).join(''));
 
 const OPEN = innerHeight > 860 ? ['cat', 'input'] : ['cat'];
-el.facets.innerHTML = data.facets.slice(1).map((f) => {
+el.facets.innerHTML = data.facets.slice(1).filter((f) => f.key !== 'level').map((f) => {
   const rows = f.options.map((o) => `<label title="${esc(o.hint)}"><input type="checkbox" name="${f.key}" value="${o.key}">${f.key === 'origin' ? `<span class="weave ${o.key === 'original' ? 'twill' : 'plain'}"></span>` : ''}<span>${o.label}</span><span class="n"></span></label>`).join('');
   if (f.key === 'origin') return `<fieldset class="origin"><legend class="vh">Origin</legend>${rows}</fieldset>`;
   return `<details class="facet" name="" data-key="${f.key}" ${OPEN.includes(f.key) || state[f.key].length ? 'open' : ''}><summary>${f.title}<span class="on"></span></summary><fieldset><legend class="vh">${f.title}</legend>${rows}</fieldset></details>`;
 }).join('');
+
+/* Level sits above the grid, because "show me the layouts" is the first thing many people want to say. */
+el.levels.hidden = !data.hasLevels;
+$('level-tabs').insertAdjacentHTML('beforeend', [{ key: '', label: 'Everything', hint: 'The whole library' }, ...data.facets.find((f) => f.key === 'level').options.map((o) => ({ ...o, label: `${o.label}s` }))].map((o) => `
+  <label title="${esc(o.hint)}"><input class="vh" type="radio" name="level" value="${o.key}"><span>${o.label}</span><span class="n"></span></label>`).join(''));
+const JUMPS = { navigation: { cat: ['navigation'], q: '' }, menus: { cat: [], q: 'menu' } };
+const jumped = (j) => state.q === j.q && state.cat.join() === j.cat.join();
 
 el.sort.innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 el.density.insertAdjacentHTML('beforeend', [['s', 'Small', 3], ['m', 'Medium', 2], ['l', 'Large', 1]].map(([k, name, n]) => `
@@ -101,10 +108,11 @@ function layout(force) {
   const W = el.grid.clientWidth; if (!W) return;
   const gap = state.size === 's' ? 14 : 20, phone = W < 560;
   const allWide = results.length > 0 && results.every((c) => isWide(c));
-  let N = Math.max(2, Math.floor((W + gap) / (MIN[state.size] + gap)));
+  const screens = results.length > 0 && results.every((c) => c.level === 'layout'); // whole screens need more room to be read
+  let N = Math.max(2, Math.floor((W + gap) / (MIN[state.size] * (screens ? 1.45 : 1) + gap)));
   if (phone) N = { s: 3, m: 2, l: 1 }[state.size];
-  if (allWide && N % 2 && N > 1) N += state.size === 'l' ? 1 : -1;
-  const key = `${W}|${N}|${state.size}|${allWide}`;
+  if (allWide && N % 2 && N > 1) N += state.size === 'l' || screens ? 1 : -1;
+  const key = `${W}|${N}|${state.size}|${allWide}|${screens}`;
   if (!force && key === layoutKey) return;
   layoutKey = key;
   const col = (W - gap * (N - 1)) / N, pair = N === 1 ? col : col * 2 + gap;
@@ -151,6 +159,14 @@ function paintFilters() {
     label.classList.toggle('none', !n);
     label.lastElementChild.textContent = n;
   }
+  for (const input of el.levels.querySelectorAll('input')) {
+    const n = input.value ? counts.level[input.value] ?? 0 : everyLevel, on = (state.level[0] ?? '') === input.value;
+    input.checked = on; input.disabled = !n && !on;
+    const label = input.closest('label');
+    label.classList.toggle('none', !n);
+    label.lastElementChild.textContent = n;
+  }
+  for (const b of el.levels.querySelectorAll('[data-jump]')) b.setAttribute('aria-pressed', jumped(JUMPS[b.dataset.jump]));
   for (const d of el.facets.querySelectorAll('details')) d.querySelector('.on').textContent = state[d.dataset.key].length || '';
   el.lineup.classList.toggle('some', state.form.length > 0);
   if (document.activeElement !== el.q) el.q.value = state.q;
@@ -158,15 +174,15 @@ function paintFilters() {
   el.sort.options[0].textContent = state.q ? 'Best match' : SORTS.mixed;
   for (const i of el.density.querySelectorAll('input')) i.checked = i.value === state.size;
 
-  const active = activeCount(state), n = results.length;
+  const active = activeCount(state), n = results.length, inSheet = active - state.level.length;
   el.count.innerHTML = active ? `<b>${n}</b> of ${total}` : `<b>${total}</b> component${total === 1 ? '' : 's'}`;
   el.chips.hidden = !active;
   el.chips.innerHTML = active ? [
     ...(state.q ? [chip('q', '', `“${state.q}”`)] : []),
-    ...data.facets.flatMap((f) => state[f.key].map((v) => chip(f.key, v, f.options.find((o) => o.key === v).label))),
+    ...data.facets.flatMap((f) => state[f.key].map((v) => chip(f.key, v, f.options.find((o) => o.key === v).label + (f.key === 'level' ? 's' : '')))),
     '<button type="button" class="clear" data-clear>Clear all</button>',
   ].join('') : '';
-  $('open-filters').innerHTML = `${icon('filter')}Filter${active ? `<b>${active}</b>` : ''}`;
+  $('open-filters').innerHTML = `${icon('filter')}Filter${inSheet ? `<b>${inSheet}</b>` : ''}`;
   $('sheet-done').textContent = n ? `Show ${n} component${n === 1 ? '' : 's'}` : 'Nothing matches';
   $('sheet-clear').disabled = !active;
 
@@ -198,7 +214,7 @@ function paintEmpty() {
 /* ---- State ---- */
 
 function render() {
-  ({ results, counts } = query(data, state));
+  ({ results, counts, everyLevel } = query(data, state));
   paintFilters();
   layout(true);
 }
@@ -211,7 +227,7 @@ function commit(patch, mode = 'push') {
   if (url !== before) history[mode === 'push' ? 'pushState' : 'replaceState']({ inApp: mode === 'push' || history.state?.inApp }, '', url);
   if (Object.keys(patch).some((k) => k !== 'c')) {
     render();
-    const top = el.grid.getBoundingClientRect().top + scrollY - $('bar').offsetHeight - 12;
+    const top = (el.levels.hidden ? el.grid : el.levels).getBoundingClientRect().top + scrollY - $('bar').offsetHeight - 12;
     if (!('size' in patch) && scrollY > top) scrollTo({ top, behavior: 'instant' });
   }
   syncDetail();
@@ -250,6 +266,14 @@ const onFacet = (e) => {
 };
 el.lineup.addEventListener('change', onFacet);
 el.facets.addEventListener('change', onFacet);
+el.levels.addEventListener('change', (e) => commit({ level: e.target.value ? [e.target.value] : [] }));
+el.levels.addEventListener('click', (e) => {
+  const j = JUMPS[e.target.closest('[data-jump]')?.dataset.jump];
+  if (!j) return;
+  const patch = jumped(j) ? { cat: [], q: '' } : j;
+  el.q.value = patch.q;
+  commit(patch);
+});
 el.density.addEventListener('change', (e) => commit({ size: e.target.value }, 'replace'));
 el.sort.addEventListener('change', () => commit({ sort: el.sort.value }));
 

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold-a-Step Parameter Lock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .hsl {
+    /* The screen is always the dark one, whichever way round the theme is */
+    --scr: light-dark(var(--text), var(--bg)); --ink: light-dark(var(--bg), var(--text)); --dim: color-mix(in srgb, var(--ink) 72%, var(--scr));
+    --metal: color-mix(in srgb, var(--surface-2) 88%, var(--text)); --edge: color-mix(in srgb, var(--metal) 72%, #000); --lift: color-mix(in srgb, var(--metal) 80%, #fff);
+    position: relative; display: grid; grid-template-rows: 34px minmax(230px, 1fr) 50px minmax(150px, 184px); gap: 12px; width: 100%; height: 100%; min-height: 540px; padding: 12px 22px 18px; overflow: hidden;
+    background: var(--metal); color: var(--text); user-select: none; -webkit-user-select: none; font-size: 13px; line-height: 16px;
+  }
+  .hsl::before { /* powder coat */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: soft-light;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 3 -1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    box-shadow: inset 0 2px 0 var(--lift);
+  }
+  .hsl > * { position: relative; min-width: 0; }
+  .hsl [hidden] { display: none !important; }
+  .hsl :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .hsl button { border: 0; padding: 0; cursor: pointer; touch-action: none; -webkit-touch-callout: none; }
+
+  .hsl-top { display: flex; align-items: center; gap: 12px; }
+  .hsl-top h1 { margin: 0; font: 800 22px/28px var(--font-ui); letter-spacing: -.02em; }
+  .hsl-top h1 span { font-weight: 400; margin-left: 5px; }
+  .hsl-level { margin-left: auto; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .hsl-fader { position: relative; width: 170px; height: 44px; cursor: ew-resize; touch-action: none; }
+  .hsl-fader::before { content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 6px; border-radius: 3px; background: var(--edge); }
+  .hsl-fader i { position: absolute; top: 9px; width: 18px; height: 26px; margin-left: -9px; border-radius: 4px; background: linear-gradient(90deg, var(--surface) 44%, var(--text) 44% 56%, var(--surface) 56%); box-shadow: 0 2px 3px rgb(0 0 0 / .35); }
+
+  .hsl-main { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 20px; }
+
+  /* Screen */
+  .hsl-scr { display: grid; grid-template-rows: 30px 1fr 1fr 46px; border-radius: 10px; background: var(--scr); color: var(--ink); font-family: var(--font-mono); overflow: hidden; box-shadow: 0 0 0 3px var(--edge), 0 0 0 4px var(--lift); }
+  .hsl-head { display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 14px; white-space: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .hsl-head b { font-weight: 700; } .hsl-head span:last-child { margin-left: auto; }
+  .hsl-head em { font-style: normal; border: 1.5px solid currentColor; padding: 0 6px; border-radius: 3px; line-height: 18px; }
+  .hsl-scr.is-step .hsl-head { background: var(--ink); color: var(--scr); }
+  .hsl-par { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .hsl-cell { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 2px; border-radius: 4px; margin: 3px; position: relative; }
+  .hsl-cell svg { order: 2; width: 48px; height: 44px; fill: none; stroke: currentColor; }
+  .hsl-cell span { font-size: 12px; line-height: 14px; color: var(--dim); } .hsl-cell b { order: 3; margin-top: -9px; font-size: 18px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .hsl-cell.is-lock { background: var(--ink); color: var(--scr); } .hsl-cell.is-lock span { color: var(--scr); }
+  .hsl-cell.is-act::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 2px; height: 2px; background: currentColor; }
+  .hsl-lane { display: grid; grid-template-columns: 1fr; border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  .hsl-bars { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; padding: 6px 12px 5px; align-items: end; }
+  .hsl-bars i { position: relative; height: 100%; }
+  .hsl-bars i::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--v) * 100%); min-height: 2px; box-shadow: inset 0 2px 0 color-mix(in srgb, var(--ink) 45%, transparent); }
+  .hsl-bars i.is-on::before { background: color-mix(in srgb, var(--ink) 32%, transparent); }
+  .hsl-bars i.is-lock::before { background: var(--ink); }
+  .hsl-bars i.is-now::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--ink); }
+
+  /* Encoders */
+  .hsl-enc { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; border-radius: 14px; padding: 12px 4px 2px; box-shadow: 0 0 0 1px var(--edge); transition: box-shadow 80ms; }
+  .hsl-scope { position: absolute; left: 18px; top: -10px; padding: 1px 10px; border-radius: 4px; background: var(--metal); font-weight: 700; font-size: 13px; line-height: 18px; }
+  .hsl-enc.is-step { box-shadow: 0 0 0 3px var(--accent-2); }
+  .hsl-enc.is-step .hsl-scope { background: var(--accent-2); color: var(--on-accent-2); }
+  .hsl-knob { position: relative; display: grid; justify-items: center; align-content: center; gap: 7px; cursor: ns-resize; touch-action: none; border-radius: 12px; }
+  .hsl-knob:focus-visible { outline-offset: -4px; }
+  .hsl-cap { position: relative; width: 82px; height: 82px; border-radius: 50%; background: repeating-conic-gradient(from var(--a, 0deg), color-mix(in srgb, var(--text) 82%, #000) 0 5deg, color-mix(in srgb, var(--text) 82%, #fff) 5deg 10deg); box-shadow: 0 5px 0 -1px var(--edge), 0 9px 12px rgb(0 0 0 / .35); }
+  .hsl-cap::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: radial-gradient(circle at 38% 28%, var(--lift), var(--surface-2) 72%); box-shadow: inset 0 -2px 3px rgb(0 0 0 / .18); }
+  .hsl-cap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--text); transform: rotate(var(--a, 0deg)) translateY(-24px); }
+  .hsl-knob.is-down .hsl-cap { box-shadow: 0 3px 0 -1px var(--edge), 0 5px 8px rgb(0 0 0 / .4); }
+  .hsl-tag { font-weight: 700; font-size: 13px; line-height: 18px; min-width: 62px; text-align: center; border-radius: 4px; padding: 0 5px; }
+  .hsl-knob.is-lock .hsl-tag { background: var(--accent-2); color: var(--on-accent-2); }
+
+  /* Function row */
+  .hsl-fn { display: flex; gap: 8px; align-items: stretch; }
+  .hsl-fn button { min-width: 78px; border-radius: 8px; background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 0 12px; box-shadow: 0 4px 0 var(--edge); transition: translate 50ms, box-shadow 50ms; margin-bottom: 4px; }
+  .hsl-fn button:active, .hsl-fn button[aria-pressed="true"] { translate: 0 3px; box-shadow: 0 1px 0 var(--edge); }
+  .hsl-fn button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .hsl-fn .hsl-play { min-width: 96px; } .hsl-fn .hsl-play[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .hsl-fn button[aria-disabled="true"] { color: var(--text-muted); }
+  .hsl-gap { flex: 1; }
+  .hsl-trk i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; } .hsl-trk i.is-hit { background: currentColor; }
+
+  /* Steps */
+  .hsl-steps { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: 1fr 1fr; gap: 10px 9px; }
+  .hsl-key { position: relative; border-radius: 9px; background: var(--surface); color: var(--text); text-align: left; box-shadow: 0 5px 0 var(--edge); margin-bottom: 5px; transition: translate 45ms, box-shadow 45ms; }
+  .hsl-key.is-beat { background: color-mix(in srgb, var(--surface) 84%, var(--text)); }
+  .hsl-key.is-down { translate: 0 4px; box-shadow: 0 1px 0 var(--edge); }
+  .hsl-key.is-held { box-shadow: 0 1px 0 var(--edge), 0 0 0 3px var(--accent-2); }
+  .hsl-key b { position: absolute; left: 12px; bottom: 8px; font-size: 17px; line-height: 20px; font-weight: 700; }
+  .hsl-key kbd { position: absolute; left: 38px; bottom: 9px; font: 500 12px/16px var(--font-mono); color: var(--text); }
+  .hsl-led { position: absolute; left: 12px; right: 12px; top: 11px; height: 9px; border-radius: 3px; background: color-mix(in srgb, var(--text) 13%, transparent); }
+  .is-note .hsl-led { background: var(--accent); }
+  .is-lockd.is-note .hsl-led { animation: hsl-blink 1.1s infinite; }
+  .is-only .hsl-led { background: transparent; box-shadow: inset 0 0 0 2.5px var(--accent-2); animation: hsl-blink 1.1s infinite; }
+  @keyframes hsl-blink { 0%, 62% { opacity: 1 } 63%, 100% { opacity: .22 } }
+  .hsl-key.is-now::after { content: ""; position: absolute; inset: 0; border-radius: 9px; border: 3px solid var(--text); }
+  .hsl-key.is-skip::after { border-style: dotted; opacity: .6; }
+  .hsl-key.is-now.is-note:not(.is-skip) { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+  /* A tiny map of the eight encoders: which ones are locked here */
+  .hsl-map { position: absolute; right: 12px; bottom: 10px; display: grid; grid-template-columns: repeat(4, 6px); gap: 3px; }
+  .hsl-map i { width: 6px; height: 6px; border-radius: 1.5px; } .is-lockd .hsl-map i, .is-only .hsl-map i { background: color-mix(in srgb, var(--text) 20%, transparent); }
+  .hsl-key .hsl-map i.is-lock { background: var(--accent-2); }
+  .hsl-latch { position: absolute; right: 9px; top: 26px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 0 5px; border-radius: 3px; background: var(--accent-2); color: var(--on-accent-2); }
+  @media (prefers-reduced-motion: reduce) {
+    .hsl * { transition: none !important; } .hsl .hsl-led { animation: none !important; }
+    .is-lockd.is-note .hsl-led { clip-path: polygon(0 0, 42% 0, 42% 100%, 58% 100%, 58% 0, 100% 0, 100% 100%, 0 100%); }
+  }
+</style>
+
+<main class="hsl" id="hsl">
+  <header class="hsl-top"><h1>MORTAR<span>16</span></h1>
+    <div class="hsl-level"><span id="hsl-lv">LEVEL</span><div class="hsl-fader" id="hsl-fader" role="slider" tabindex="0" aria-labelledby="hsl-lv" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+  </header>
+  <div class="hsl-main">
+    <section class="hsl-scr" id="hsl-scr" aria-hidden="true">
+      <div class="hsl-head" id="hsl-head"></div><div class="hsl-par" id="hsl-p0"></div><div class="hsl-par" id="hsl-p1"></div>
+      <div class="hsl-lane"><div class="hsl-bars" id="hsl-bars"></div></div>
+    </section>
+    <section class="hsl-enc" id="hsl-enc" role="group" aria-label="Encoders"><div class="hsl-scope" id="hsl-scope" aria-hidden="true"></div></section>
+  </div>
+  <section class="hsl-fn" aria-label="Transport and tracks">
+    <button type="button" class="hsl-play" id="hsl-play" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path id="hsl-tri" d="M2 1l11 6-11 6z"/></svg>PLAY</button>
+    <span class="hsl-gap"></span><span id="hsl-tracks" role="group" aria-label="Track" style="display:flex;gap:8px"></span><span class="hsl-gap"></span>
+    <button type="button" id="hsl-latch" aria-pressed="false">LATCH</button>
+    <button type="button" id="hsl-fill" aria-pressed="false">FILL</button>
+    <button type="button" id="hsl-clear">CLEAR LOCKS</button>
+    <button type="button" id="hsl-undo">UNDO</button>
+  </section>
+  <section class="hsl-steps" id="hsl-steps" role="group" aria-label="Steps"></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('hsl-' + id), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const COND = ['ALWAYS', '25%', '50%', '75%', '1:2', '2:2', '1:4', '2:4', '3:4', '4:4', 'FILL'], COND_SAY = ['always', '25 percent chance', '50 percent chance', '75 percent chance', 'first of every 2 passes', 'second of every 2 passes', 'first of every 4 passes', 'second of every 4 passes', 'third of every 4 passes', 'fourth of every 4 passes', 'only during a fill'];
+  const signed = (v) => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v);
+  const PAR = [
+    { k: 'TUNE', lo: -24, hi: 24, two: 1, fmt: signed }, { k: 'DECAY', lo: 0, hi: 127 }, { k: 'CUTOFF', lo: 0, hi: 127 }, { k: 'RESO', lo: 0, hi: 127 },
+    { k: 'DRIVE', lo: 0, hi: 127 }, { k: 'PAN', lo: -64, hi: 63, two: 1, fmt: (v) => v ? (v < 0 ? 'L' : 'R') + Math.abs(v) : 'MID' }, { k: 'DELAY', lo: 0, hi: 127 }, { k: 'COND', lo: 0, hi: 10, fmt: (v) => COND[v], px: 14 },
+  ].map((p, i) => ({ fmt: String, px: 2, ...p, i }));
+  const COL = 7, BPM = 112, STEP = 60 / BPM / 4;
+
+  /* ================= The pattern. A step stores only what differs from its track ================= */
+  const track = (name, val, notes) => ({ name, val, steps: Array.from({ length: 16 }, (_, i) => ({ kind: notes.includes(i + 1) ? 1 : 0, locks: {} })) }); // kind: 0 empty, 1 note, 2 locks only
+  let tracks = [
+    track('KICK', [0, 58, 96, 10, 34, 0, 0, 0], [1, 4, 7, 11]), track('CLAP', [0, 52, 104, 20, 18, 0, 30, 0], [5, 13]),
+    track('HAT', [0, 24, 92, 24, 0, 8, 14, 0], [1, 3, 5, 7, 9, 11, 13, 15]), track('BASS', [0, 62, 52, 58, 46, 0, 0, 0], [1, 4, 7, 9, 12, 15]),
+  ];
+  Object.assign(tracks[2].steps[10].locks, { 2: 48, 3: 96 }); Object.assign(tracks[2].steps[7], { kind: 2, locks: { 5: -50 } }); // note with two locks, locks without a note
+  Object.assign(tracks[3].steps[6].locks, { 0: 12, 2: 78 }); Object.assign(tracks[3].steps[13], { kind: 2, locks: { 0: 3 } }); tracks[0].steps[10].locks[7] = 5;
+  let cur = 2, active = 2, playing = false, fill = false, latchMode = false, level = 0.7;
+  const latched = new Set(), holds = new Map(); // holds: pointer or key id -> { i, t, used, shown }
+
+  const T = () => tracks[cur], eff = (t, i, p) => t.steps[i].kind && p in t.steps[i].locks ? t.steps[i].locks[p] : t.val[p];
+  const scope = () => { const s = new Set(latched); for (const h of holds.values()) if (h.shown) s.add(h.i); return [...s].sort((a, b) => a - b); };
+  const past = []; const snap = () => JSON.stringify(tracks);
+  let tag = '', tagAt = 0;
+  function remember(t = '') { const n = performance.now(); if (!t || t !== tag || n - tagAt > 900) { past.push(snap()); if (past.length > 80) past.shift(); } tag = t; tagAt = n; }
+  function undo() { if (!past.length) return; tracks = JSON.parse(past.pop()); tag = ''; flash('UNDONE'); hf.announce('Undone'); refresh(); }
+
+  /* ---- turning a knob. With a step in hand it writes to that step, otherwise to the track ---- */
+  const carry = {};
+  function turn(p, units, gesture) {
+    const par = PAR[p]; active = p; carry[p] = (carry[p] || 0) + units; const d = Math.trunc(carry[p]); carry[p] -= d;
+    spin[p] += units * (p === COL ? 30 : 6); for (const h of holds.values()) { h.used = true; h.shown = true; } // moving a knob makes any press a hold, however short
+    if (!d) { refresh(); return; }
+    remember('turn' + p + gesture + scope().join()); const s = scope(), t = T();
+    if (!s.length) t.val[p] = clamp(t.val[p] + d, par.lo, par.hi);
+    for (const i of s) { const st = t.steps[i], from = eff(t, i, p); if (!st.kind) { st.kind = 2; st.locks = {}; } st.locks[p] = clamp(from + d, par.lo, par.hi); } // starts from the track value, never from zero
+    live(p); shownAt[p] = performance.now(); refresh(); clearTimeout(sayT);
+    sayT = setTimeout(() => { if (document.activeElement !== knobs[p]) hf.announce(`${par.k} ${say(p, s.length ? eff(T(), s[0], p) : T().val[p])}${s.length ? `, locked on step ${s.map((i) => i + 1).join(', ')}` : ', whole track'}`); }, 600);
+  }
+  let sayT; const say = (p, v) => p === COL ? COND_SAY[v] : p === 5 ? (v ? `${Math.abs(v)} ${v < 0 ? 'left' : 'right'}` : 'centre') : String(v).replace('-', 'minus ');
+  function unlock(p) {
+    const s = scope().filter((i) => T().steps[i].kind && p in T().steps[i].locks); active = p; for (const h of holds.values()) h.used = true; if (!s.length) return refresh();
+    remember(); for (const i of s) { const st = T().steps[i]; delete st.locks[p]; if (st.kind === 2 && !Object.keys(st.locks).length) st.kind = 0; } live(p); refresh(); hf.announce(`${PAR[p].k} unlocked`);
+  }
+  function clearLocks() {
+    const s = scope(), list = s.length ? s : [...Array(16).keys()]; let n = 0; for (const i of list) if (T().steps[i].kind) n += Object.keys(T().steps[i].locks).length; for (const h of holds.values()) h.used = true;
+    if (!n) return flash('NO LOCKS HERE'); remember(); for (const i of list) { const st = T().steps[i]; st.locks = {}; if (st.kind === 2) st.kind = 0; } flash(`${n} LOCK${n > 1 ? 'S' : ''} CLEARED`); hf.announce(`${n} locks cleared`); refresh();
+  }
+
+  /* ---- pressing a step. A quick tap toggles the note. Anything longer, or any knob, is a hold and never toggles ---- */
+  const TAP = 220; let lastTap = { i: -1, t: -1e4 };
+  function press(id, i, shift, mouse) {
+    if (holds.has(id)) return; const h = { i, t: performance.now(), used: false, shown: false, shift, mouse }; holds.set(id, h);
+    h.timer = setTimeout(() => { h.shown = true; refresh(); }, 110); refresh(); // quick taps do not flicker the screen
+  }
+  function release(id, cancel) {
+    const h = holds.get(id); if (!h) return; holds.delete(id); clearTimeout(h.timer); const now = performance.now(), i = h.i, st = T().steps[i];
+    if (!cancel && !h.used && now - h.t < TAP) {
+      if (latchMode) { latched.has(i) ? latched.delete(i) : latched.add(i); }
+      else if (latched.has(i)) { if (now - (h.since || latched.at || 0) > 60) latched.delete(i); }
+      else if (lastTap.i === i && now - lastTap.t < 380 && !h.shift) { if (past.length) tracks = JSON.parse(past.pop()); latch(i); lastTap.t = -1e4; } // the second tap takes the first one back
+      else { remember(); if (h.shift) { if (st.kind === 2) st.kind = 0; else { if (!st.kind) st.locks = {}; st.kind = 2; } } else st.kind = st.kind === 1 ? 0 : 1; lastTap = { i, t: now }; }
+    }
+    else if (!cancel && !h.used && h.mouse) flash('TAP TWICE TO LATCH'); // one pointer cannot hold and turn
+    refresh();
+  }
+  function latch(i) { latched.clear(); latched.add(i); latched.at = performance.now(); hf.announce(`Step ${i + 1} latched. Escape releases it`); }
+  function letGoAll() { latched.clear(); for (const id of [...holds.keys()]) release(id, true); refresh(); }
+
+  /* ================= Sound ================= */
+  let ctx, master, echo, strips = [], noise, real = false;
+  const clock = () => real ? ctx.currentTime : performance.now() / 1000;
+  const freq = (c) => 60 * 2 ** (c / 127 * 8.2), gainOf = () => level ** 1.6 * 0.8;
+  function build() {
+    ctx = new AudioContext({ latencyHint: 'interactive' }); const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 8; comp.attack.value = 0.003;
+    master = ctx.createGain(); master.gain.value = 0; master.connect(comp).connect(ctx.destination); master.gain.setTargetAtTime(gainOf(), ctx.currentTime, 0.12);
+    echo = ctx.createDelay(1); echo.delayTime.value = STEP * 3; const fb = ctx.createGain(), hp = ctx.createBiquadFilter(); fb.gain.value = 0.42; hp.type = 'highpass'; hp.frequency.value = 300; echo.connect(hp).connect(fb).connect(echo); hp.connect(master);
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i / 512 - 1) * 3));
+    strips = tracks.map(() => { const pre = ctx.createGain(), sh = ctx.createWaveShaper(), post = ctx.createGain(), lp = ctx.createBiquadFilter(), pan = ctx.createStereoPanner(), send = ctx.createGain(); sh.curve = curve; sh.oversample = '2x'; lp.type = 'lowpass'; pre.connect(sh).connect(post).connect(lp).connect(pan).connect(master); pan.connect(send).connect(echo); return { pre, post, lp, pan, send, osc: [] }; });
+  }
+  function setStrip(n, get, when, glide = 0.004) {
+    const s = strips[n]; const to = (q, v) => q.setTargetAtTime(v, when, glide), dr = get(4) / 127;
+    to(s.pre.gain, 0.25 + dr * dr * 5); to(s.post.gain, 1.35 / (1 + dr * 1.7)); to(s.lp.frequency, freq(get(2))); to(s.lp.Q, 0.5 + (get(3) / 127) ** 1.5 * 20); to(s.pan.pan, get(5) / 64); to(s.send.gain, (get(6) / 127) ** 1.4 * 0.7); for (const o of s.osc) to(o.detune, get(0) * 100);
+  }
+  function live(p) { if (!real || !playing || scope().length) return; const st = lastTrig[cur]; if (st != null && p in T().steps[st].locks) return; setStrip(cur, (q) => st != null ? eff(T(), st, q) : T().val[q], ctx.currentTime, 0.01); }
+  function hit(n, get, when) {
+    const s = strips[n], env = ctx.createGain(), d = get(1) / 127, cents = get(0) * 100; env.connect(s.pre); let end; s.osc = []; const G = env.gain; G.setValueAtTime(0, when);
+    const osc = (type, f, out = env) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = cents; o.connect(out); o.start(when); o.stop(end); s.osc.push(o); return o; };
+    const hiss = (type, f, q) => { const b = ctx.createBufferSource(), k = ctx.createBiquadFilter(); b.buffer = noise; b.loop = true; k.type = type; k.frequency.value = f; k.Q.value = q; k.detune.value = cents; b.connect(k).connect(env); b.start(when, Math.random() * 0.5); b.stop(end); };
+    if (n === 0) { end = when + 0.1 + d * d * 1.6; const o = osc('sine', 48); o.frequency.setValueAtTime(230, when); o.frequency.exponentialRampToValueAtTime(48, when + 0.07); G.linearRampToValueAtTime(1.5, when + 0.002); G.exponentialRampToValueAtTime(0.001, end); }
+    if (n === 1) { end = when + 0.07 + d * d * 1.3; hiss('bandpass', 1350, 1.1); for (const k of [0, 0.011, 0.023]) { G.setValueAtTime(1.5, when + k); G.exponentialRampToValueAtTime(0.25, when + k + 0.01); } G.setValueAtTime(1.4, when + 0.034); G.exponentialRampToValueAtTime(0.001, end); }
+    if (n === 2) { end = when + 0.03 + d * d * 1.5; hiss('highpass', 7200, 0.8); G.linearRampToValueAtTime(0.75, when + 0.001); G.exponentialRampToValueAtTime(0.001, end); }
+    if (n === 3) { end = when + 0.09 + d * d * 1.8; osc('sawtooth', 55); osc('square', 54.7); G.linearRampToValueAtTime(0.5, when + 0.004); G.setValueAtTime(0.5, when + (end - when) * 0.45); G.exponentialRampToValueAtTime(0.001, end); }
+  }
+
+  /* ================= Sequencer: a 25 ms timer looking 110 ms ahead. Lights read the same clock ================= */
+  let nextAt = 0, nextStep = 0, pass = 0, timer; const queue = [], lastTrig = [null, null, null, null];
+  const allows = (c, ps) => c === 0 ? true : c < 4 ? Math.random() < c / 4 : c === 10 ? fill : ps % +COND[c][2] === +COND[c][0] - 1;
+  function tick() {
+    if (!playing || hf.paused) return; if (nextAt < clock() - 0.3) nextAt = clock() + 0.02;
+    while (nextAt < clock() + 0.11) {
+      const i = nextStep, res = tracks.map((t, n) => {
+        const st = t.steps[i]; if (!st.kind) return ''; if (!allows(eff(t, i, COL), pass)) return 'skip'; const get = (p) => eff(t, i, p); lastTrig[n] = i;
+        if (real) { setStrip(n, get, nextAt); if (st.kind === 1) hit(n, get, nextAt); } return st.kind === 1 ? 'hit' : 'lock'; // a step without a note bends the one still sounding
+      });
+      queue.push({ at: nextAt, i, res, pass }); nextAt += STEP; nextStep = (i + 1) % 16; if (!nextStep) pass++;
+    }
+  }
+  async function play() {
+    if (playing) { playing = false; clearInterval(timer); queue.length = 0; now = null; if (real) master.gain.setTargetAtTime(0, ctx.currentTime, 0.02); refresh(); return; }
+    playing = true; nextStep = 0; pass = 0; queue.length = 0; lastTrig.fill(null); refresh();
+    if (!hf.preview) { try { if (!ctx) build(); await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 400))]); real = ctx.state === 'running'; if (real) master.gain.setTargetAtTime(gainOf(), ctx.currentTime, 0.01); } catch { real = false; } if (!real) flash('NO SOUND HERE'); }
+    if (!playing) return; nextAt = clock() + 0.04; clearInterval(timer); timer = setInterval(tick, 25); tick();
+  }
+  hf.on('pause', () => { letGoAll(); if (real) ctx.suspend(); }); hf.on('resume', () => { if (real) ctx.resume(); nextAt = Math.max(nextAt, clock() + 0.03); wake(); });
+
+  /* ================= Building the panel ================= */
+  const spin = PAR.map((_, i) => i * 47 - 120), shownAt = PAR.map(() => -1e4), disp = T().val.slice(), cells = [], knobs = [], keys = [], bars = [], trkBtns = [];
+  const frac = (p, v) => (v - PAR[p].lo) / (PAR[p].hi - PAR[p].lo);
+  const HANDS = 'asdfghjkzxcvbnm,';
+  PAR.forEach((par, p) => {
+    const c = document.createElement('div'); c.className = 'hsl-cell'; c.innerHTML = `<svg viewBox="0 0 34 34"><path d="M7.450 26.550a13.500 13.500 0 1 1 19.100 0" stroke-width="1.500" opacity=".45"/><path class="v" d="M7.450 26.550a13.500 13.500 0 1 1 19.100 0" pathLength="100" stroke-width="5"/><path class="t" d="M17 7V1.500" stroke-width="2.500"/></svg><span>${par.k}</span><b></b>`; $(p < 4 ? 'p0' : 'p1').append(c); cells.push(c);
+    const k = document.createElement('div'); k.className = 'hsl-knob'; k.tabIndex = 0; k.setAttribute('role', 'slider'); k.setAttribute('aria-valuemin', par.lo); k.setAttribute('aria-valuemax', par.hi); k.innerHTML = '<div class="hsl-cap"></div><div class="hsl-tag"></div>'; $('enc').append(k); knobs.push(k);
+    let g = null;
+    k.addEventListener('pointerdown', (e) => { if (e.button || g) return; k.setPointerCapture(e.pointerId); g = { id: e.pointerId, y: e.clientY, x: e.clientX, path: 0, n: performance.now() }; active = p; carry[p] = 0; k.classList.add('is-down'); for (const h of holds.values()) { h.used = h.shown = true; } refresh(); });
+    k.addEventListener('pointermove', (e) => { if (e.pointerId !== g?.id) return; const d = (g.y - e.clientY) + (e.clientX - g.x) * 0.5; g.path += Math.abs(d); g.y = e.clientY; g.x = e.clientX; if (g.path < 3) return; turn(p, d / par.px * (e.shiftKey && p !== COL ? 6 : 1), g.n); });
+    const up = (e) => { if (e.pointerId !== g?.id) return; const tap = e.type === 'pointerup' && g.path < 3 && performance.now() - g.n < 350; g = null; k.classList.remove('is-down'); if (tap && scope().length) unlock(p); };
+    k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up); k.addEventListener('focus', () => { active = p; refresh(); });
+  });
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<div class="hsl-led"></div><b>${i + 1}</b><kbd>${HANDS[i].toUpperCase()}</kbd><div class="hsl-map">${'<i></i>'.repeat(8)}</div><div class="hsl-latch" hidden>LATCHED</div>`; $('steps').append(b); keys.push(b);
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); press('p' + e.pointerId, i, e.shiftKey, e.pointerType === 'mouse'); });
+    b.addEventListener('pointerup', (e) => release('p' + e.pointerId)); b.addEventListener('pointercancel', (e) => release('p' + e.pointerId, true)); b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('click', (e) => { if (!e.detail && !viaKey) { press('at', i); release('at'); } }); // assistive tech
+    const l = document.createElement('i'); $('bars').append(l); bars.push(l);
+  }
+  tracks.forEach((t, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hsl-trk'; b.innerHTML = `<i></i>${t.name}`; b.onclick = () => pickTrack(n); $('tracks').append(b); trkBtns.push(b); });
+  function pickTrack(n) { letGoAll(); cur = n; refresh(); hf.announce(`${T().name} track`); }
+  root().addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); // a mouse click leaves the focus alone, so Space stays Play
+  function root() { return document.getElementById('hsl'); }
+  $('play').onclick = play; $('undo').onclick = undo; $('clear').onclick = clearLocks;
+  $('latch').onclick = () => { latchMode = !latchMode; if (!latchMode) latched.clear(); refresh(); flash(latchMode ? 'TAP A STEP TO LATCH' : ''); }; $('fill').onclick = () => { fill = !fill; refresh(); };
+
+  const fader = $('fader'); const setLevel = (v) => { level = clamp(v, 0, 1); fader.firstElementChild.style.left = 9 + level * 152 + 'px'; fader.setAttribute('aria-valuenow', Math.round(level * 100)); if (real && playing) master.gain.setTargetAtTime(gainOf(), ctx.currentTime, 0.02); };
+  let fg = false; const fx = (e) => setLevel((e.clientX - fader.getBoundingClientRect().left - 9) / 152);
+  fader.addEventListener('pointerdown', (e) => { if (e.button) return; fader.setPointerCapture(e.pointerId); fg = true; fx(e); }); fader.addEventListener('pointermove', (e) => { if (fg) fx(e); }); for (const t of ['pointerup', 'pointercancel']) fader.addEventListener(t, () => { fg = false; });
+
+  /* ---- wheel and encoder: the knob under the pointer, or the last one used, so a held step can be scrolled ---- */
+  document.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault(); if (fader.contains(e.target)) return setLevel(level - Math.sign(e.deltaY) * 0.04);
+    const k = knobs.indexOf(e.target.closest?.('.hsl-knob')), p = k < 0 ? active : k, px = e.deltaY * (e.deltaMode ? 33 : 1) || -e.deltaX, notch = Math.abs(px) >= 30 ? Math.sign(px) : px / (p === COL ? 40 : 12);
+    turn(p, -notch * (e.shiftKey && p !== COL ? 8 : 1), 'wheel');
+  }, { passive: false });
+
+  /* ================= Keyboard: the two letter rows are the two rows of keys ================= */
+  let viaKey = false;
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase(), onBtn = e.target.closest?.('.hsl-fn button'), stepFocus = keys.indexOf(e.target), knobFocus = knobs.indexOf(e.target);
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); return undo(); } if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const i = HANDS.indexOf(k === '<' ? ',' : k); if (k.length === 1 && i >= 0) { e.preventDefault(); if (!e.repeat) press('k' + i, i, e.shiftKey); return; }
+    if (k >= '1' && k <= '4' && k.length === 1) return pickTrack(+k - 1);
+    if (k === ' ' && !onBtn) { e.preventDefault(); if (!e.repeat) play(); return; }
+    if (k === 'enter' && stepFocus >= 0) { e.preventDefault(); viaKey = true; if (!e.repeat) press('enter', stepFocus, e.shiftKey); return; }
+    if (k === 'escape') return letGoAll();
+    if (k === 'l') { const h = [...holds.values()].at(-1), s = h ? h.i : stepFocus >= 0 ? stepFocus : lastTap.i; if (s < 0) return; if (h) { h.used = true; latch(s); } else if (latched.has(s)) latched.delete(s); else latch(s); refresh(); return; }
+    if (e.target === fader) { const d = { arrowup: 1, arrowright: 1, arrowdown: -1, arrowleft: -1 }[k]; if (d) { e.preventDefault(); setLevel(level + d * 0.05); } return; }
+    if ((k === 'delete' || k === 'backspace') && scope().length) { e.preventDefault(); return unlock(active); }
+    const d = { arrowup: 1, arrowdown: -1, pageup: 10, pagedown: -10 }[k], h = { arrowright: 1, arrowleft: -1 }[k];
+    if (d) { e.preventDefault(); turn(active, active === COL ? Math.sign(d) : d * (e.shiftKey ? 8 : 1), 'key'); }
+    else if (h && stepFocus >= 0) { e.preventDefault(); keys[(stepFocus + h + 16) % 16].focus(); } else if (h && knobFocus >= 0) { e.preventDefault(); turn(active, h, 'key'); } else if (h && !onBtn) { e.preventDefault(); active = (active + h + 8) % 8; refresh(); }
+  });
+  addEventListener('keyup', (e) => { const i = HANDS.indexOf(e.key === '<' ? ',' : e.key.toLowerCase()); if (e.key.length === 1 && i >= 0) release('k' + i); if (e.key === 'Enter') { release('enter'); setTimeout(() => { viaKey = false; }, 0); } });
+  addEventListener('blur', () => { for (const id of [...holds.keys()]) release(id, true); });
+
+  /* ================= Painting ================= */
+  let now = null, msg = '', msgT; const flash = (t) => { msg = t; clearTimeout(msgT); if (t) msgT = setTimeout(() => { msg = ''; head(); }, 1500); head(); };
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  function head() {
+    const s = scope(), names = s.map((i) => i + 1).join(' '), ps = `PASS ${(now ? now.pass % 4 : 0) + 1}/4`;
+    const html = s.length ? `<b>${s.length > 4 ? s.length + ' STEPS' : (s.length > 1 ? 'STEPS ' : 'STEP ') + names}</b><span>${T().name}</span>${latched.size ? '<em>LATCHED</em>' : ''}<span>${msg || ps}</span>` : `<b>${T().name}</b><span>${msg || 'wet cement'}</span><span>${ps}</span><span>${BPM}</span>`;
+    if (head.was !== html) { head.was = html; $('head').innerHTML = html; }
+  }
+  function refresh() {
+    const s = scope(), t = T(), one = s[0], stepMode = s.length > 0; head(); $('scr').classList.toggle('is-step', stepMode); $('enc').classList.toggle('is-step', stepMode);
+    put($('scope'), stepMode ? (s.length > 1 ? `STEPS ${s.map((i) => i + 1).join(' ')}` : `STEP ${one + 1} ONLY`) : `WHOLE ${t.name} TRACK`);
+    PAR.forEach((par, p) => {
+      const v = stepMode ? eff(t, one, p) : t.val[p], lock = stepMode && s.some((i) => t.steps[i].kind && p in t.steps[i].locks), k = knobs[p], c = cells[p];
+      c.classList.toggle('is-lock', lock); c.classList.toggle('is-act', p === active); put(c.children[2], par.fmt(v)); const tick = c.querySelector('.t'); tick.style.display = lock ? '' : 'none'; tick.setAttribute('transform', `rotate(${frac(p, t.val[p]) * 270 - 135} 17 17)`); // where it goes back to
+      k.classList.toggle('is-lock', lock); k.setAttribute('aria-label', par.k.toLowerCase()); k.setAttribute('aria-valuenow', v); k.setAttribute('aria-valuetext', say(p, v) + (stepMode ? `, step ${one + 1}${lock ? ', locked' : ', from track'}` : '')); k.firstElementChild.style.setProperty('--a', spin[p] + 'deg');
+      target[p] = v;
+    });
+    const held = new Set([...holds.values()].map((h) => h.i));
+    keys.forEach((el, i) => {
+      const st = t.steps[i], n = st.kind ? Object.keys(st.locks).length : 0; el.className = `hsl-key${i % 4 ? '' : ' is-beat'}${st.kind === 1 ? ' is-note' : ''}${n ? ' is-lockd' : ''}${st.kind === 2 ? ' is-only' : ''}${held.has(i) || latched.has(i) ? ' is-down' : ''}${s.includes(i) ? ' is-held' : ''}${now?.i === i ? ' is-now' + (now.res[cur] === 'skip' ? ' is-skip' : '') : ''}`;
+      el.setAttribute('aria-pressed', st.kind === 1); el.setAttribute('aria-label', `Step ${i + 1}, ${['empty', 'note', 'locks without a note'][st.kind]}${n ? `, ${n} lock${n > 1 ? 's' : ''}: ${Object.keys(st.locks).map((p) => PAR[p].k.toLowerCase()).join(', ')}` : ''}${latched.has(i) ? ', latched' : ''}`);
+      [...el.children[3].children].forEach((d, p) => d.classList.toggle('is-lock', !!st.kind && p in st.locks)); el.children[4].hidden = !latched.has(i);
+      bars[i].className = `${st.kind ? 'is-on' : ''}${st.kind && active in st.locks ? ' is-lock' : ''}${now?.i === i ? ' is-now' : ''}`; bars[i].style.setProperty('--v', frac(active, eff(t, i, active)).toFixed(3));
+    });
+    trkBtns.forEach((b, n) => { b.setAttribute('aria-pressed', n === cur); b.firstElementChild.classList.toggle('is-hit', now?.res[n] === 'hit'); });
+    $('play').setAttribute('aria-pressed', playing); $('tri').setAttribute('d', playing ? 'M2 2h10v10H2z' : 'M2 1l11 6-11 6z'); $('play').lastChild.data = playing ? 'STOP' : 'PLAY'; $('latch').setAttribute('aria-pressed', latchMode); $('fill').setAttribute('aria-pressed', fill); $('undo').setAttribute('aria-disabled', !past.length); tags();
+  }
+  const target = []; function tags() { const n = performance.now(); PAR.forEach((par, p) => put(knobs[p].lastElementChild, n - shownAt[p] < 900 ? par.fmt(target[p]) : par.k)); }
+  let raf = 0, last = 0;
+  function frame(t) {
+    raf = 0; const dt = Math.min(0.05, (t - last) / 1000); last = t; act?.(t);
+    let hot = false; const c = clock(); while (queue.length && queue[0].at <= c) { now = queue.shift(); hot = true; } if (hot) refresh(); else tags();
+    PAR.forEach((par, p) => { disp[p] += (target[p] - disp[p]) * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt / 0.028)); const f = frac(p, disp[p]) * 100, el = cells[p].querySelector('.v'), a = par.two ? Math.min(50, f) : 0, w = par.two ? Math.abs(f - 50) : f; const key = `0 ${a.toFixed(1)} ${Math.max(w, 1.5).toFixed(1)} 200`; if (el.was !== key) el.setAttribute('stroke-dasharray', el.was = key); });
+    wake();
+  }
+  const wake = () => { if (!raf && !hf.paused) raf = requestAnimationFrame(frame); };
+
+  /* A gallery card: the pattern runs, a ghost hand holds step 11 and turns CUTOFF, and lets go */
+  let act = null;
+  if (hf.preview) {
+    let from = performance.now() - 900, phase = 0; active = 2; delete tracks[2].steps[10].locks[2];
+    act = (t) => {
+      const s = (t - from) / 1000; if (phase === 0 && s > 1) { press('ghost', 10); phase = 1; } if (phase === 1 && s > 1.7 && s < 3.4) { knobs[2].classList.add('is-down'); turn(2, -0.62, 'ghost'); }
+      if (phase === 1 && s > 5) { knobs[2].classList.remove('is-down'); release('ghost'); phase = 2; } if (phase === 2 && s > 7.6) { delete tracks[2].steps[10].locks[2]; past.length = 0; refresh(); from = t; phase = 0; }
+    }; play();
+  }
+  setLevel(level); refresh(); PAR.forEach((_, p) => { disp[p] = target[p]; }); wake();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

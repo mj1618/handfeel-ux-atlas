@@ -1,0 +1,135 @@
+{
+  "id": "wip-limit-kanban",
+  "name": "WIP-Limit Kanban with Split Columns",
+  "origin": "sourced",
+  "summary": "Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves.",
+  "description": "A kanban board where each stage has a work-in-progress limit and is split into Doing and Done. Finished cards wait in Done and keep their slot until the next stage pulls them, so a stage can be full with nobody working. Going over the limit always succeeds: the count, a slot meter and one line of advice change at once, and they already change while the card is still in the air.",
+  "formFactors": [
+    "desktop"
+  ],
+  "category": "collaboration",
+  "domains": [
+    "productivity"
+  ],
+  "styles": [
+    "minimal",
+    "dense-pro"
+  ],
+  "interactions": [
+    "drag",
+    "keyboard",
+    "tap",
+    "hover",
+    "long-press"
+  ],
+  "aka": [
+    "kanban board",
+    "task board",
+    "work in progress limit",
+    "pull system",
+    "split columns",
+    "doing done columns",
+    "agile board",
+    "card board"
+  ],
+  "tags": [
+    "drag-and-drop",
+    "soft-limit",
+    "bottleneck",
+    "workflow",
+    "definition-of-done",
+    "undo"
+  ],
+  "sources": [
+    {
+      "title": "Set Work in Progress Limits in Azure Boards",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/boards/boards/wip-limits?view=azure-devops",
+      "product": "Azure Boards",
+      "publisher": "Microsoft",
+      "howUsed": "Columns carry a soft limit: teams can exceed it, but the board highlights the column count immediately so they finish existing work before pulling more. Suggested starting point is two or three items per person in a stage.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Manage columns on your board",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/boards/boards/add-columns?view=azure-devops",
+      "product": "Azure Boards",
+      "publisher": "Microsoft",
+      "howUsed": "A stage can be split into Doing and Done. Finished work moves to Done in the same stage and waits for the next person to pull it, which makes idle work visible. Each column can hold a Definition of Done, read from an info icon.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Limit Work in Progress",
+      "url": "https://www.jetbrains.com/help/youtrack/cloud/limit-work-in-progress-kanban.html",
+      "product": "YouTrack",
+      "publisher": "JetBrains",
+      "howUsed": "Describes JetBrains teams using a limit on every active column, tuned to the number of people in that stage. A column over its limit signals a bottleneck, and people swarm on it to unload it.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Adds a live preview of the resulting counts while a card is in the air or the hand-on arrow is hovered, a meter that shows waiting cards as striped slots, full keyboard card moving, and undo. No swimlanes, assignment rules or settings screens; the limit is edited straight on the column header. Counting Doing and Done together against one limit is our choice.",
+  "whenToUse": [
+    "Teams with real hand-offs between stages, where work waits unseen",
+    "When you want to expose bottlenecks rather than assign blame",
+    "Rules that should advise and stay visible instead of blocking"
+  ],
+  "whenNotToUse": [
+    "Personal to-do lists with no hand-offs: the split is overhead",
+    "Work that must be strictly gated: use an enforced approval step",
+    "Hundreds of cards per stage: use a grouped list or grid"
+  ],
+  "a11y": "Each lane is a labelled list and each card a button with maker, act and age in its name. Space or Enter lifts a card, arrows move it, Space drops it and Escape returns it; every step is announced with lane, position and the count it would cause. The hover arrow moves a card one lane on without dragging. Full and over are shown by a word and by the meter as well as by colour, and over-limit advice is also announced. With reduced motion cards change place at once and the header does not dip. Known gaps: the arrow button is not in the tab order (Space and arrows do the same job), a lifted card goes home if focus leaves the board, and lanes must be crossed one at a time.",
+  "controls": [
+    {
+      "input": "Drag a card",
+      "does": "Moves it between lanes or reorders it. On touch, hold for a moment first so lanes can still scroll. Let go outside the board to cancel"
+    },
+    {
+      "input": "Hover a card, click its arrow",
+      "does": "Hands it to the next lane. Resting on the arrow previews the counts"
+    },
+    {
+      "input": "Space or Enter",
+      "does": "Picks up or drops the focused card"
+    },
+    {
+      "input": "Arrow keys, Home, End",
+      "does": "Move focus between cards, or move the held card"
+    },
+    {
+      "input": "Escape",
+      "does": "Cancels the move and returns the card"
+    },
+    {
+      "input": "Click the count",
+      "does": "Opens the limit stepper. Up, Down and 1 to 9 work inside it"
+    },
+    {
+      "input": "Info icon on a stage",
+      "does": "Shows its definition of done"
+    },
+    {
+      "input": "Cmd/Ctrl + Z, or Undo",
+      "does": "Takes back the last move or limit change, up to 60 of them"
+    }
+  ],
+  "portingNotes": "Web: Pointer Events with a drag overlay and FLIP for siblings, or dnd-kit with custom announcements. SwiftUI: draggable and dropDestination on LazyVStack columns. Compose: dragAndDropSource and target. Store order as a sortable key per card so moves sync cleanly; compute limit state from data, never from the DOM.",
+  "tasks": [
+    "Finish the 'Clockwork owl' build so it waits for Paint without entering Paint",
+    "Push a stage over its limit, notice how you were told, then bring it back under",
+    "Move a card two lanes to the right using only the keyboard, then cancel a second move halfway",
+    "Change the Paint limit from 2 to 3 and see what changes"
+  ],
+  "related": [
+    "load-bearing-scope-wall",
+    "fill-by-example-column",
+    "next-match-multicursor"
+  ],
+  "viewport": {
+    "w": 1200,
+    "h": 640
+  },
+  "created": "2026-12-28"
+}

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peek and Drag Lock Screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  /* Black is hard-coded: the whole idea is that unlit pixels cost nothing and show nothing. */
+  .phn {
+    --lit: #f3f4f5; --dim: #a4a8ad; --answer: color-mix(in oklab, var(--accent) 42%, #fff); --keep: color-mix(in oklab, var(--good) 45%, #fff); --drop: color-mix(in oklab, var(--bad) 45%, #fff);
+    position: relative; height: 100%; min-height: 640px; overflow: hidden; background: #000; color: var(--lit);
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .phn [hidden] { display: none !important; }
+  .phn button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+  .phn :focus-visible { outline: 3px solid var(--answer); outline-offset: 4px; }
+  .phn svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* The sleeping screen breathes: up, hold, down, rest. */
+  .phn-sleep { position: absolute; inset: 0; transition: opacity 180ms; }
+  .phn-sleep.is-low { opacity: .5; transition: opacity 1400ms ease-in-out; }
+  .phn-sleep.is-rise { transition: opacity 900ms ease-out; }
+  .phn-sleep.is-off { opacity: 0; transition: opacity 1400ms ease-in-out; }
+  .phn-clock { position: absolute; left: 32px; top: 76px; transition: opacity 160ms; }
+  .phn-time { font-size: 68px; line-height: 72px; font-weight: 200; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .phn-date { font-size: 15px; line-height: 22px; color: var(--dim); }
+  .phn-eye { position: absolute; right: 20px; top: 84px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--dim); transition: opacity 160ms; }
+  .phn button.phn-eye[aria-pressed=true] { color: var(--lit); background: #1c1e20; }
+
+  /* Reading happens up here, clear of the finger. No fade out: letting go is instant darkness. */
+  .phn-note { position: absolute; left: 32px; right: 32px; top: 176px; visibility: hidden; }
+  .phn.is-peek .phn-note { visibility: visible; animation: phn-lit 140ms ease-out; }
+  @keyframes phn-lit { from { opacity: 0; } }
+  .phn-from { font-size: 15px; line-height: 22px; color: var(--dim); }
+  .phn-from b { color: var(--lit); font-weight: 600; }
+  .phn-text { margin: 6px 0 14px; font-size: 27px; line-height: 34px; font-weight: 400; letter-spacing: -.01em; min-height: 102px; text-wrap: pretty; }
+  .phn-will { display: inline-block; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--dim); }
+  .phn.is-peek .phn-clock { opacity: .55; }
+  .phn.is-peek .phn-eye, .phn.is-peek .phn-lock, .phn.is-peek .phn-undo, .phn.is-peek .phn-quiet { opacity: 0; pointer-events: none; }
+
+  .phn-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .phn-tether { stroke: var(--lit); opacity: .5; stroke-width: 1.5; }
+
+  .phn-icon { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; touch-action: none; transition: opacity 120ms; will-change: transform; }
+  .phn-icon > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 1.5px #83878c; }
+  .phn-icon > svg { position: absolute; inset: -4px; width: 68px; height: 68px; transform: rotate(-90deg); stroke-width: 3; color: var(--lit); opacity: 0; }
+  .phn-icon > svg circle { stroke-dasharray: 201; stroke-dashoffset: 201; }
+  .phn-icon.is-down > svg { opacity: 1; }
+  .phn-icon.is-down > svg circle { stroke-dashoffset: 0; transition: stroke-dashoffset 220ms linear; }
+  .phn-icon.is-held { z-index: 3; }
+  .phn-icon.is-held > svg { opacity: 0; }
+  .phn-icon.is-held > span { background: var(--lit); color: #000; box-shadow: none; }
+  .phn.is-peek .phn-icon:not(.is-held) { opacity: .15; pointer-events: none; }
+  .phn-kick { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid var(--lit); opacity: 0; pointer-events: none; }
+
+  /* Four places to let go. They never move, so the thumb can learn them. */
+  .phn .phn-goal {
+    position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; z-index: 1;
+    opacity: 0; transform: scale(.4); pointer-events: none; transition: opacity 90ms, transform 90ms;
+  }
+  .phn.is-peek .phn-goal { opacity: 1; transform: none; transition: opacity 160ms var(--d, 0ms), transform 320ms var(--ease-spring) var(--d, 0ms); }
+  .phn.is-pinned .phn-goal { pointer-events: auto; }
+  .phn-goal::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--tone); transition: background 110ms, transform 260ms var(--ease-spring); }
+  .phn-goal svg, .phn-goal span { position: relative; }
+  .phn-goal { color: var(--tone); }
+  .phn-goal span { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; transition: transform 200ms var(--ease-out); }
+  .phn-goal.is-on::before { background: var(--tone); transform: scale(1.34); }
+  .phn-goal.is-on svg { color: #000; }
+  .phn-goal.is-on span { transform: translate(-50%, -13px) scale(1.25); font-weight: 650; }
+  .phn-goal.is-ate::before { animation: phn-ate 260ms var(--ease-out); }
+  @keyframes phn-ate { 40% { transform: scale(1.6); } to { transform: scale(1); opacity: 0; } }
+
+  .phn-lock { position: absolute; left: 50%; bottom: 58px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; touch-action: none; transition: opacity 120ms; }
+  .phn-lock > span { position: absolute; inset: 4px; display: grid; place-items: center; border-radius: 50%; color: var(--dim); }
+  .phn-lock.is-down > span { background: var(--lit); color: #000; }
+  .phn-slot { position: absolute; left: 50%; bottom: 0; width: 180px; margin-left: -90px; height: 40px; text-align: center; font-size: 14px; line-height: 20px; color: var(--dim); opacity: 0; transition: opacity 160ms; pointer-events: none; }
+  .phn-slot.is-on { opacity: 1; }
+
+  .phn-undo { position: absolute; left: 32px; right: 20px; bottom: 138px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 22px; color: var(--dim); }
+  .phn .phn-undo button { min-width: 80px; height: 48px; border-radius: 24px; box-shadow: inset 0 0 0 1.5px #83878c; color: var(--lit); font-weight: 600; }
+  .phn-quiet { position: absolute; left: 50%; bottom: 210px; transform: translateX(-50%); text-align: center; }
+  .phn .phn-quiet button { height: 48px; padding: 0 20px; color: var(--dim); font-size: 15px; white-space: nowrap; }
+  .phn-quiet button::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--answer); vertical-align: 2px; }
+
+  .phn-chips { position: absolute; left: 32px; right: 32px; bottom: 60px; display: grid; gap: 10px; z-index: 4; }
+  .phn .phn-chips button { height: 56px; border-radius: 28px; font-size: 18px; font-weight: 500; color: var(--answer); box-shadow: inset 0 0 0 1.5px var(--answer); animation: phn-chip 300ms var(--ease-out) backwards; }
+  .phn .phn-chips button:nth-child(2) { animation-delay: 40ms; } .phn .phn-chips button:nth-child(3) { animation-delay: 80ms; }
+  .phn .phn-chips button:active { background: var(--answer); color: #000; }
+  .phn .phn-chips button:last-child { box-shadow: none; color: var(--dim); font-size: 16px; }
+  @keyframes phn-chip { from { opacity: 0; transform: translateY(26px); } }
+  .phn.is-reply .phn-icon, .phn.is-reply .phn-goal { visibility: hidden; }
+  .phn.is-reply .phn-layer { display: none; }
+
+  /* Lit and unlocked: ordinary themed app surface, opening out of the place you let go. */
+  .phn-app { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; padding: 60px 20px 24px; background: var(--bg); color: var(--text); }
+  .phn-app h1 { margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -.01em; }
+  .phn-app h1:focus { outline: none; }
+  .phn-app p { margin: 4px 0 24px; color: var(--text-muted); font-size: 15px; }
+  .phn-list { flex: 1; display: grid; align-content: start; gap: 10px; }
+  .phn-list > * { width: 100%; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); text-align: left; font-size: 17px; line-height: 24px; }
+  .phn .phn-list > button { padding: 14px 16px; background: var(--surface); }
+  .phn-list > .phn-said { padding: 20px; margin-bottom: 8px; background: var(--accent); color: var(--on-accent); font-size: 22px; line-height: 30px; }
+  .phn-list small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .phn .phn-app .phn-sleepnow { height: 56px; border-radius: 28px; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 600; }
+  .phn-app :focus-visible { outline-color: var(--accent); }
+
+  .phn-ghost { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgb(255 255 255 / .34); box-shadow: 0 0 0 1px rgb(255 255 255 / .6); z-index: 5; pointer-events: none; opacity: 0; transition: opacity 200ms; }
+  @media (prefers-reduced-motion: reduce) { .phn *, .phn *::before { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="phn" id="phn-root">
+  <div class="phn-sleep" id="phn-sleep">
+    <div class="phn-clock"><div class="phn-time">22:41</div><div class="phn-date">Wednesday, 64% charged</div></div>
+    <button class="phn-eye" id="phn-eye" type="button" aria-pressed="false" aria-label="Hide message text"></button>
+    <svg class="phn-layer" aria-hidden="true"><line class="phn-tether" id="phn-tether" visibility="hidden"/></svg>
+    <div id="phn-icons" role="group" aria-label="Waiting notifications"></div>
+    <div class="phn-quiet" id="phn-quiet" hidden><button type="button" id="phn-again">Nothing waiting. Start again</button></div>
+    <button class="phn-lock" id="phn-lock" type="button" aria-label="Unlock"><span><svg width="24" height="24" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span></button>
+    <div class="phn-slot" id="phn-slot" aria-hidden="true">Drag down to unlock</div>
+  </div>
+  <div class="phn-note" id="phn-note"><div class="phn-from" id="phn-from"></div><div class="phn-text" id="phn-text"></div><div class="phn-will" id="phn-will"></div></div>
+  <div id="phn-goals" role="group" aria-label="What to do with it"></div>
+  <div class="phn-kick" id="phn-kick"></div>
+  <div class="phn-undo" id="phn-undo" hidden><span id="phn-done"></span><button type="button" id="phn-back">Undo</button></div>
+  <div class="phn-chips" id="phn-chips" role="group" hidden></div>
+  <section class="phn-app" id="phn-app" hidden></section>
+  <div class="phn-ghost" id="phn-ghost"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('phn-' + id);
+  const root = $('root'), sleep = $('sleep');
+  const svg = (d, s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ART = {
+    chat: '<path d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"/>',
+    box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4"/>',
+    walk: '<rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M8 15.500c1.300-1.400 2.700-1.400 4 0s2.700 1.400 4 0"/>',
+    reply: '<path d="M10 6l-6 5.500L10 17v-3.500c5 0 8 1.500 10 5 0-6-3.500-9.500-10-9.500z"/>', later: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>',
+    open: '<path d="M8 16L18 6M10 6h8v8M6 10v8h8"/>', archive: '<rect x="4" y="5" width="16" height="4" rx="1"/><path d="M5.500 9v10h13V9M10 13h4"/>', dismiss: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
+    eye: '<path d="M3 12c2.500-4 5.500-6 9-6s6.500 2 9 6c-2.500 4-5.500 6-9 6s-6.500-2-9-6z"/><circle cx="12" cy="12" r="2.800"/>', shut: '<path d="M3 10c2.500 3.300 5.500 5 9 5s6.500-1.700 9-5M6 13.500L4.500 16M12 15v3M18 13.500l1.500 2.500"/>'
+  };
+  const NOTES = () => [
+    { id: 'tobias', art: 'chat', kind: 'message', from: 'Tobias', when: '4 min ago', text: 'Ferry moved to 07:10. Can you bring the blue rope?', more: [['Earlier', 'I have the tide tables and two flasks'], ['Harbour', 'Slip 3, 12 minutes on foot']], secret: 'A message', what: 'Tobias\u2019s message', slot: 'Reply', chips: ['On it', 'Bringing it', 'Call you in 5'], sent: (c) => `Sent \u201c${c}\u201d` },
+    { id: 'post', art: 'box', kind: 'parcel notice', from: 'Pillar Post', when: '20:15', text: 'Locker 14 is holding a box for you until Friday.', more: [['Pick-up code', '4 7 0 9'], ['Where', 'Pillar 22, by the bakery'], ['Open', '06:00 to 23:00']], secret: 'A parcel notice', what: 'parcel notice', slot: 'Later', chips: ['Tomorrow 08:00', 'Tomorrow 17:30', 'Friday 09:00'], sent: (c) => `Back ${c.toLowerCase()}` },
+    { id: 'walk', art: 'walk', kind: 'calendar nudge', from: 'Calendar', when: 'tomorrow', text: 'Tide pool walk, 08:30. Low water is at 08:52.', more: [['Meet at', 'The steps below the lighthouse'], ['With', 'Tobias and Orla'], ['Bring', 'Boots, a torch, the blue rope']], secret: 'A calendar nudge', what: 'calendar nudge', slot: 'Later', chips: ['At 07:00', 'At 08:00', 'When I leave home'], sent: (c) => `Back ${c[0].toLowerCase() + c.slice(1)}` }
+  ];
+  const LATE = { id: 'orla', art: 'chat', kind: 'message', from: 'Orla', when: 'now', text: 'Kettle\u2019s on. The back door is open.', more: [['Earlier', 'Saved you the window seat']], secret: 'A message', what: 'Orla\u2019s message', slot: 'Reply', chips: ['Two minutes', 'Save me one', 'Already in bed'], sent: (c) => `Sent \u201c${c}\u201d` };
+
+  let list = NOTES(), H = 844, W = 390, rowY = 600;
+  const GOALS = [
+    { id: 'answer', tone: '--answer', x: -122, y: -96, d: 0 }, { id: 'open', tone: '--lit', x: 0, y: -140, d: 25 },
+    { id: 'archive', tone: '--keep', x: 122, y: -96, d: 50 }, { id: 'dismiss', tone: '--drop', x: 0, y: 124, d: 75 }
+  ];
+  for (const g of GOALS) {
+    const b = g.el = document.createElement('button');
+    b.type = 'button'; b.tabIndex = -1; b.className = 'phn-goal'; b.style.cssText = `--tone:var(${g.tone});--d:${g.d}ms`;
+    b.addEventListener('click', () => { if (peek?.pinned) { aim(g); commit(); } });
+    b.addEventListener('focus', () => { if (peek?.pinned) aim(g); });
+    $('goals').append(b);
+  }
+  const goalText = (g, n) => ({ answer: n.slot, open: 'Open', archive: 'Archive', dismiss: 'Dismiss' })[g.id];
+  const outcome = (g, n) => ({ answer: n.slot === 'Reply' ? `Reply to ${n.from}` : 'Bring it back later', open: `Open ${n.what}`, archive: `Archive ${n.what}`, dismiss: `Dismiss ${n.what}` })[g.id];
+
+  /* ---- the icons. Each has a home and a spring ---- */
+  const icons = new Map();
+  let peek = null, hidden = false, waiting = null, shift = 0;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const buzz = (ms) => { if (!hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); };
+
+  function place(snap) {
+    W = root.clientWidth; H = root.clientHeight; rowY = Math.round(H * .715);
+    for (const g of GOALS) { g.px = W / 2 + g.x; g.py = rowY + g.y; g.el.style.left = g.px + 'px'; g.el.style.top = g.py + 'px'; }
+    list.forEach((n, i) => { const o = icons.get(n.id); o.hx = W / 2 + (i - (list.length - 1) / 2) * 84; o.hy = rowY; if (snap) { o.x = o.hx; o.y = o.hy; } });
+    $('quiet').hidden = list.length > 0;
+    if (!list.length && document.activeElement === document.body && !hf.preview && kbd) $('again').focus();
+    wake();
+  }
+  function sync(snap) {
+    for (const [id, o] of icons) if (!list.some((n) => n.id === id)) { o.el.remove(); icons.delete(id); }
+    list.forEach((n, i) => {
+      let o = icons.get(n.id);
+      if (!o) {
+        const el = document.createElement('button');
+        el.type = 'button'; el.className = 'phn-icon';
+        el.innerHTML = `<span>${svg(ART[n.art])}</span><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32"/></svg>`;
+        o = { n, el, x: W / 2 + (i - (list.length - 1) / 2) * 84, y: rowY, vx: 0, vy: 0, s: snap ? 1 : 0, ts: 1, vs: 0 };
+        icons.set(n.id, o); el.dataset.id = n.id; listen(o);
+      }
+      o.el.setAttribute('aria-label', `${n.from}, ${n.kind}. Preview`);
+      o.el.setAttribute('aria-expanded', 'false');
+      $('icons').append(o.el); // order in the tab sequence is order on the screen
+    });
+    place(snap);
+  }
+
+  let raf = 0, before = 0;
+  function wake() { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } }
+  function frame(t) {
+    const dt = Math.min(.032, Math.max(.001, (t - before) / 1000)); before = t;
+    let busy = false;
+    for (const [, o] of icons) {
+      const held = peek?.o === o;
+      let tx = o.hx, ty = o.hy, k = 420, c = 34;
+      if (held && peek.goal) { tx = peek.goal.px; ty = peek.goal.py; k = 900; c = 46; if (!peek.pinned) { tx += (peek.x - tx) * .16; ty += (peek.y - ty) * .16; } } // caught, with a little give
+      else if (held && !peek.pinned) { tx = peek.x; ty = peek.y; k = 0; }
+      else if (held) { ty = o.hy; }
+      if (hf.reducedMotion || (held && k === 0 && !peek.catching)) { o.vx = (tx - o.x) / dt * .4; o.vy = (ty - o.y) / dt * .4; o.x = tx; o.y = ty; if (hf.reducedMotion) o.s = o.ts; }
+      else {
+        if (k === 0) { k = 1600; c = 80; if (Math.hypot(tx - o.x, ty - o.y) < 3) peek.catching = false; } // leaving a target: run back under the finger
+        for (let i = 0; i < 3; i++) { const h = dt / 3; o.vx += (k * (tx - o.x) - c * o.vx) * h; o.vy += (k * (ty - o.y) - c * o.vy) * h; o.x += o.vx * h; o.y += o.vy * h; }
+      }
+      if (!hf.reducedMotion) { o.vs += (520 * (o.ts - o.s) - 26 * o.vs) * dt; o.s += o.vs * dt; }
+      if (Math.abs(tx - o.x) + Math.abs(ty - o.y) + Math.abs(o.vx) * .02 + Math.abs(o.vy) * .02 < .1 && Math.abs(o.ts - o.s) + Math.abs(o.vs) * .02 < .004) { o.x = tx; o.y = ty; o.s = o.ts; o.vx = o.vy = o.vs = 0; } else busy = true;
+      o.el.style.transform = `translate(${o.x + (held ? 0 : shift)}px, ${o.y}px) scale(${Math.max(0, o.s)})`;
+    }
+    const line = $('tether'), o = peek?.o;
+    const far = o ? Math.hypot(o.x - o.hx, o.y - o.hy) : 0;
+    line.setAttribute('visibility', far > 44 ? 'visible' : 'hidden');
+    if (far > 44) { const ux = (o.x - o.hx) / far, uy = (o.y - o.hy) / far; line.setAttribute('x1', o.hx); line.setAttribute('y1', o.hy); line.setAttribute('x2', o.x - ux * 38); line.setAttribute('y2', o.y - uy * 38); line.style.opacity = Math.max(.18, .6 - far / 420); }
+    raf = busy ? requestAnimationFrame(frame) : 0;
+  }
+
+  /* ---- hold to read ---- */
+  let press = null, kbd = false;
+  const secret = (n) => n.kind === 'calendar nudge' ? n.secret : `${n.secret} from ${n.from}`;
+  function open(o, pinned) {
+    hintLock(false);
+    root.classList.toggle('is-pinned', !!pinned);
+    const n = o.n;
+    peek = { o, pinned, x: o.hx, y: o.hy, goal: null };
+    o.ts = 1.25; o.el.classList.add('is-held'); o.el.setAttribute('aria-expanded', 'true');
+    $('from').innerHTML = hidden ? 'Text hidden' : `<b>${n.from}</b>, ${n.when}`;
+    $('text').textContent = hidden ? secret(n) : n.text;
+    for (const g of GOALS) { g.el.innerHTML = svg(ART[g.id === 'answer' ? (n.slot === 'Reply' ? 'reply' : 'later') : g.id]) + `<span>${goalText(g, n)}</span>`; g.el.setAttribute('aria-label', outcome(g, n)); g.el.tabIndex = pinned ? 0 : -1; g.el.classList.remove('is-ate'); }
+    root.classList.add('is-peek');
+    bright(); will(); wake(); buzz(8);
+    if (!hf.reducedMotion) $('kick').animate([{ transform: `translate(${o.hx}px,${o.hy}px) scale(1.2)`, opacity: .8 }, { transform: `translate(${o.hx}px,${o.hy}px) scale(1.95)`, opacity: 0 }], { duration: 320, easing: 'ease-out' });
+    say(hidden ? `${secret(n)}. Text hidden.` : `${n.from}, ${n.when}. ${n.text}${pinned && kbd ? ' Arrow keys choose what to do.' : ''}`);
+  }
+  function will() {
+    const el = $('will'), g = peek.goal;
+    const far = !peek.pinned && Math.hypot(peek.x - peek.o.hx, peek.y - peek.o.hy) > 26;
+    el.textContent = g ? outcome(g, peek.o.n) : far ? 'Let go to leave it' : '';
+    el.style.color = g ? `var(${g.tone})` : '';
+  }
+  function aim(g) {
+    if (!peek || peek.goal === g) return;
+    peek.goal?.el.classList.remove('is-on');
+    if (peek.goal && !g) peek.catching = true;
+    peek.goal = g; g?.el.classList.add('is-on');
+    peek.o.ts = g ? 1 : 1.25;
+    if (g) { buzz(12); say(outcome(g, peek.o.n)); }
+    will(); wake();
+  }
+  function shut() { // instant darkness is what makes peeking feel private
+    if (!peek) return;
+    const { o, goal } = peek;
+    if (document.activeElement?.classList.contains('phn-goal')) document.activeElement.blur();
+    goal?.el.classList.remove('is-on');
+    o.ts = 1; o.el.classList.remove('is-held', 'is-down'); o.el.setAttribute('aria-expanded', 'false');
+    peek = null; root.classList.remove('is-peek', 'is-pinned');
+    for (const g of GOALS) g.el.tabIndex = -1;
+    $('text').textContent = $('from').textContent = $('will').textContent = '';
+    breathe(); wake(); arrive();
+  }
+  function commit() {
+    const { o, goal } = peek, n = o.n, byKey = kbd;
+    if (goal.id === 'answer') return ask(n);
+    buzz(18);
+    if (!hf.reducedMotion) {
+      const c = o.el.cloneNode(true); c.className = 'phn-icon is-held'; c.inert = true; c.style.zIndex = 3; root.append(c); // swallowed by the target
+      c.animate([{ transform: `translate(${o.x}px,${o.y}px) scale(${o.s})` }, { transform: `translate(${goal.px}px,${goal.py}px) scale(0)` }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(() => c.remove());
+      goal.el.classList.add('is-ate');
+    }
+    const at = list.indexOf(n), from = [goal.px, goal.py];
+    list = list.filter((m) => m !== n);
+    shut(); sync();
+    if (goal.id === 'open') return app(n, from);
+    offer(goal.id === 'archive' ? `${n.kind[0].toUpperCase() + n.kind.slice(1)} archived` : `${n.kind[0].toUpperCase() + n.kind.slice(1)} dismissed`, () => { list.splice(Math.min(at, list.length), 0, n); });
+    if (byKey) $('back').focus();
+  }
+
+  /* ---- one of three canned answers ---- */
+  function ask(n) {
+    peek.pinned = true; peek.asking = true;
+    root.classList.add('is-reply');
+    const box = $('chips'), at = list.indexOf(n);
+    box.setAttribute('aria-label', outcome(GOALS[0], n));
+    box.hidden = false; box.textContent = '';
+    const close = () => { box.hidden = true; root.classList.remove('is-reply'); };
+    for (const c of [...n.chips, 'Cancel']) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = c; box.append(b);
+      b.addEventListener('click', () => {
+        close(); shut();
+        if (c === 'Cancel') { if (kbd) icons.get(n.id).el.focus(); return; }
+        list = list.filter((m) => m !== n); sync(); buzz(18);
+        offer(n.sent(c), () => { list.splice(Math.min(at, list.length), 0, n); });
+        if (kbd) $('back').focus();
+      });
+    }
+    peek.cancel = () => { close(); shut(); icons.get(n.id)?.el.focus(); };
+    if (kbd) box.firstChild.focus();
+    say(`${outcome(GOALS[0], n)}. ${n.chips.length} choices`);
+  }
+
+  /* ---- undo, in the same quiet voice ---- */
+  let undo = null, undoTimer;
+  function offer(text, back) {
+    clearTimeout(undoTimer); undo = back;
+    $('done').textContent = text; $('undo').hidden = false;
+    say(text + '. Undo is available.');
+    undoTimer = setTimeout(expire, 6000);
+  }
+  function expire() {
+    if (document.activeElement === $('back')) { undoTimer = setTimeout(expire, 2000); return; }
+    $('undo').hidden = true; undo = null;
+  }
+  $('back').addEventListener('click', () => {
+    if (!undo) return;
+    const had = document.activeElement === $('back');
+    undo(); undo = null; clearTimeout(undoTimer); $('undo').hidden = true;
+    const known = new Set(icons.keys()); sync(); bright(); breathe(); say('Undone');
+    if (had && kbd) for (const [id, o] of icons) if (!known.has(id)) o.el.focus();
+  });
+
+  /* ---- fingers ---- */
+  const CATCH = 54, KEEP = 76;
+  const local = (e) => { const r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function listen(o) {
+    const el = o.el;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || press || peek && !peek.pinned) return;
+      kbd = false;
+      if (peek) { if (peek.o === o) { shut(); press = { id: -1 }; setTimeout(() => { press = null; }); } return; }
+      el.setPointerCapture(e.pointerId); grab(o, e.pointerId, ...local(e));
+    });
+    el.addEventListener('pointermove', (e) => { if (e.pointerId === press?.id) pull(...local(e)); });
+    el.addEventListener('pointerup', (e) => { if (e.pointerId === press?.id) drop(); });
+    for (const type of ['pointercancel', 'lostpointercapture']) el.addEventListener(type, (e) => { if (e.pointerId === press?.id) { clearTimeout(press.timer); el.classList.remove('is-down'); press = null; if (peek && !peek.pinned) shut(); } });
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('click', (e) => { if (!e.detail && !press) { kbd = true; peek ? (peek.goal ? commit() : shut()) : open(o, true); } });
+  }
+  function grab(o, id, x, y) {
+    press = { id, o, x, y, dx: o.x - x, dy: o.y - y, at: performance.now() };
+    bright(); o.el.classList.add('is-down'); o.ts = 1.08; wake();
+    press.timer = setTimeout(() => open(o), 220);
+  }
+  function pull(x, y) {
+    const { o } = press;
+    if (!peek) { if (Math.hypot(x - press.x, y - press.y) < 12) return; clearTimeout(press.timer); open(o); } // experts do not wait
+    peek.x = x + press.dx; peek.y = y + press.dy;
+    const near = GOALS.map((g) => [Math.hypot(g.px - peek.x, g.py - peek.y), g]).sort((a, b) => a[0] - b[0])[0];
+    if (near[0] < CATCH) aim(near[1]); else if (peek.goal && Math.hypot(peek.goal.px - peek.x, peek.goal.py - peek.y) > KEEP) aim(null);
+    will(); wake();
+  }
+  function drop() {
+    const { o, timer } = press; press = null; clearTimeout(timer);
+    o.el.classList.remove('is-down');
+    if (!peek) return open(o, true); // a plain tap keeps it lit, with targets to tap
+    if (peek.goal) commit(); else shut();
+  }
+
+  /* Anywhere else: put a pinned message away, or wake the screen. */
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, .phn-app, .phn-chips')) return;
+    if (peek?.pinned) { if (peek.cancel) peek.cancel(); else shut(); if (!kbd) document.activeElement?.blur?.(); return; }
+    if (!peek) { bright(); breathe(); if (!hf.reducedMotion) for (const [, o] of icons) { o.vs = 1.6; } wake(); }
+  });
+
+  /* ---- unlock: hold the ring and pull it down ---- */
+  const lock = $('lock'); let pullY = null;
+  const slide = (y) => { lock.style.transform = y ? `translateY(${y}px)` : ''; };
+  const hintLock = (on) => $('slot').classList.toggle('is-on', on);
+  lock.addEventListener('pointerdown', (e) => { if (e.button) return; kbd = false; lock.setPointerCapture(e.pointerId); pullY = e.clientY; lock.classList.add('is-down'); hintLock(true); bright(); });
+  lock.addEventListener('pointermove', (e) => { if (pullY == null) return; const d = Math.max(0, e.clientY - pullY); slide(d < 50 ? d : 50 + (d - 50) * .15); $('slot').textContent = d > 42 ? 'Let go to unlock' : 'Drag down to unlock'; });
+  const lockEnd = (e) => {
+    if (pullY == null) return;
+    const d = e.clientY - pullY; pullY = null; lock.classList.remove('is-down');
+    const y = lock.style.transform; slide(0);
+    if (e.type === 'pointerup' && d > 42) { hintLock(false); $('slot').textContent = 'Drag down to unlock'; return app(null, [W / 2, H - 40]); }
+    if (!hf.reducedMotion) lock.animate(d > 4 ? [{ transform: y || 'none' }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translateY(16px)' }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.3,.8,.3,1)' }); // a tap shows the way
+    setTimeout(() => { if (pullY == null) hintLock(false); }, 1600);
+  };
+  lock.addEventListener('pointerup', lockEnd); lock.addEventListener('pointercancel', lockEnd);
+  lock.addEventListener('click', (e) => { if (!e.detail) { kbd = true; app(null, [W / 2, H - 40]); } });
+  lock.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  /* ---- the lit phone ---- */
+  function app(n, [x, y]) {
+    const el = $('app');
+    el.textContent = '';
+    const h = document.createElement('h1'), p = document.createElement('p'), rows = document.createElement('div'), off = document.createElement('button');
+    h.tabIndex = -1; h.textContent = n ? n.from : 'Unlocked'; rows.className = 'phn-list';
+    p.textContent = n ? `${n.kind[0].toUpperCase() + n.kind.slice(1)}, ${n.when}` : list.length ? `${list.length} still waiting` : 'Nothing waiting';
+    if (n) { const d = document.createElement('div'); d.className = 'phn-said'; d.textContent = n.text; rows.append(d); for (const [k, v] of n.more) { const r = document.createElement('div'), s = document.createElement('small'); s.textContent = k; r.append(s, v); rows.append(r); } } else for (const m of [...list]) {
+      const b = document.createElement('button'), s = document.createElement('small'); b.type = 'button'; s.textContent = `${m.from}, ${m.when}`; b.append(s, m.text); rows.append(b);
+      b.addEventListener('click', () => { const r = b.getBoundingClientRect(), q = root.getBoundingClientRect(); list = list.filter((k) => k !== m); sync(); app(m, [r.left - q.left + r.width / 2, r.top - q.top + r.height / 2]); });
+    }
+    off.type = 'button'; off.className = 'phn-sleepnow'; off.textContent = 'Back to sleep'; off.addEventListener('click', night);
+    el.append(h, p, rows, off); el.hidden = false; sleep.inert = true; clearTimeout(breath);
+    clearTimeout(undoTimer); $('undo').hidden = true; undo = null;
+    if (!hf.reducedMotion) el.animate([{ clipPath: `circle(24px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(W, H)}px at ${x}px ${y}px)` }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)' });
+    if (!hf.preview) h.focus({ preventScroll: true });
+    say(n ? `Opened. ${n.text}` : `Unlocked. ${p.textContent}`);
+  }
+  function night() {
+    const el = $('app'), end = () => { el.hidden = true; el.textContent = ''; };
+    sleep.inert = false; bright(); breathe(); place();
+    if (kbd) (icons.values().next().value?.el ?? $('again')).focus();
+    if (hf.reducedMotion) return end();
+    el.animate([{ transform: 'none', filter: 'brightness(1)' }, { transform: 'scale(.97)', filter: 'brightness(0)', opacity: 1 }], { duration: 170, easing: 'ease-in' }).finished.then(end);
+  }
+
+  /* ---- breathing: 3 s lit, 1.4 s down, a rest, 0.9 s up. After a while, properly dark ---- */
+  let breath, cycles = 0, seen = performance.now();
+  function bright() { clearTimeout(breath); cycles = 0; seen = performance.now(); sleep.className = 'phn-sleep'; }
+  function breathe() {
+    clearTimeout(breath);
+    if (hf.paused || hf.preview) return;
+    const steady = () => peek || press || !$('app').hidden || !$('undo').hidden || sleep.contains(document.activeElement);
+    const down = () => {
+      if (steady()) { cycles = 0; breath = setTimeout(down, 3000); return; }
+      if (cycles >= 4) { sleep.className = 'phn-sleep is-off'; return; }
+      if (hf.reducedMotion) { cycles++; breath = setTimeout(down, 8300); return; }
+      sleep.className = 'phn-sleep is-low';
+      breath = setTimeout(() => { cycles++; shift = [3, -3, 2, -2, 0][cycles]; wake(); sleep.className = 'phn-sleep is-rise'; breath = setTimeout(down, 3900); arrive(); }, 5400); // drifts a few pixels, so nothing burns in
+    };
+    breath = setTimeout(down, 3000);
+  }
+  /* One late message. It joins only when nobody is touching the screen. */
+  let late = false;
+  function arrive() {
+    if (!waiting || late || peek || press || !$('app').hidden || !list.length || performance.now() - seen < 6000) return;
+    late = true; list = [...list, waiting]; sync(); say('New message from Orla');
+  }
+  if (!hf.preview) setTimeout(() => { waiting = LATE; }, 26000);
+
+  $('eye').innerHTML = svg(ART.eye, 24);
+  $('eye').addEventListener('click', () => { hidden = !hidden; $('eye').setAttribute('aria-pressed', hidden); $('eye').innerHTML = svg(ART[hidden ? 'shut' : 'eye'], 24); bright(); breathe(); say(hidden ? 'Message text is hidden' : 'Message text is shown'); });
+  $('again').addEventListener('click', () => { const f = document.activeElement === $('again') && kbd; list = NOTES(); sync(); bright(); breathe(); if (f) icons.get('tobias').el.focus(); });
+
+  /* ---- keyboard: the same trip without a finger ---- */
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== 'Tab' && e.key !== 'Shift') kbd = true; else { kbd = true; bright(); breathe(); return; }
+    if (press) return;
+    const dark = sleep.classList.contains('is-off');
+    if (!$('app').hidden) { if (e.key === 'Escape') night(); return; }
+    bright(); breathe();
+    if (dark) { e.preventDefault(); return; }
+    const all = list.map((n) => icons.get(n.id).el), arrow = { ArrowLeft: 'answer', ArrowRight: 'archive', ArrowUp: 'open', ArrowDown: 'dismiss' }[e.key];
+    if (peek?.asking) {
+      const c = [...$('chips').children], i = c.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); peek.cancel(); } else if (arrow) { e.preventDefault(); c[(i + (e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 1) + c.length) % c.length].focus(); }
+      return;
+    }
+    if (peek) {
+      if (arrow) { e.preventDefault(); aim(GOALS.find((g) => g.id === arrow)); if (document.activeElement?.classList.contains('phn-goal')) peek.o.el.focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); if (peek.goal) { const o = peek.o; aim(null); o.el.focus(); } else { const o = peek.o; shut(); o.el.focus(); } }
+      else if (e.key === 'Enter' && e.target === peek.o.el) { e.preventDefault(); if (!e.repeat && peek.goal) commit(); }
+      else if (e.key === ' ' && e.target === peek.o.el) { e.preventDefault(); if (!e.repeat) shut(); }
+      return;
+    }
+    if (all.length && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      const i = all.indexOf(document.activeElement), d = e.key === 'ArrowRight' ? 1 : -1;
+      all[i < 0 ? (d > 0 ? 0 : all.length - 1) : (i + d + all.length) % all.length].focus();
+    } else if ((e.key === ' ' || e.key === 'Enter') && e.target.classList?.contains('phn-icon')) { e.preventDefault(); if (!e.repeat) { open(icons.get(e.target.dataset.id), true); } }
+  });
+  addEventListener('keyup', (e) => { if (e.key === ' ' && e.target.classList?.contains('phn-icon')) e.preventDefault(); }); // the click a button makes on Space
+  addEventListener('blur', () => { if (press?.o) { clearTimeout(press.timer); press.o.el.classList.remove('is-down'); press = null; if (peek && !peek.pinned) shut(); } });
+
+  hf.on('pause', () => { clearTimeout(breath); });
+  hf.on('resume', () => { bright(); breathe(); });
+  addEventListener('resize', () => place(true));
+  sync(true); breathe();
+
+  /* Gallery card: one finger holds, reads, drags to Archive, lets go. The parcel comes back for the next round. */
+  if (hf.preview) {
+    const ghost = $('ghost'); let timers = [], step = 0;
+    const later = (ms, f) => timers.push(setTimeout(f, ms));
+    const move = (x, y) => { ghost.style.transform = `translate(${x}px,${y}px)`; };
+    const round = () => {
+      timers = [];
+      const o = icons.get('post'), g = GOALS[2];
+      move(o.hx + 4, o.hy + 8); 
+      later(700, () => { ghost.style.opacity = 1; });
+      later(950, () => grab(o, 'ghost', o.hx, o.hy));
+      later(2900, () => {
+        const t0 = performance.now(), dur = 900;
+        const go = () => { if (!press) return; const p = Math.min(1, (performance.now() - t0) / dur), q = p * p * (3 - 2 * p), x = o.hx + (g.px - o.hx) * q, y = o.hy + (g.py - o.hy) * q - Math.sin(q * Math.PI) * -26; pull(x, y); move(x + 4, y + 8); if (p < 1) requestAnimationFrame(go); };
+        go();
+      });
+      later(4700, () => { ghost.style.opacity = 0; if (press) drop(); });
+      later(7000, () => { $('back').click(); });
+      later(7600, round);
+    };
+    if (hf.reducedMotion) open(icons.get('tobias'), true); else {
+      hf.on('pause', () => { timers.forEach(clearTimeout); ghost.style.opacity = 0; if (press) { clearTimeout(press.timer); press.o.el.classList.remove('is-down'); press = null; } shut(); });
+      hf.on('resume', () => { if (undo) $('back').click(); round(); });
+      if (!hf.paused) round();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

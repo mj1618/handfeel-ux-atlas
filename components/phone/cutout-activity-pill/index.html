@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutout Activity Pill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cap { position: relative; width: 100%; max-width: 390px; height: 100%; min-height: 560px; margin: 0 auto; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .cap [hidden] { display: none !important; }
+  .cap button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .cap svg { display: block; }
+
+  /* ---- the island: black in every theme, because it has to swallow a hole in the screen ---- */
+  .cap-isle { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: #f5f6f7; --mute: #aeb2b8;
+    --order: color-mix(in oklab, var(--accent) 40%, #fff); --timer: color-mix(in oklab, var(--warn) 45%, #fff); --music: color-mix(in oklab, var(--accent-2) 42%, #fff); }
+  .cap-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #000; filter: drop-shadow(0 0 .6px var(--line, #888)) drop-shadow(0 0 .6px var(--line, #888)); }
+  .cap-body { position: absolute; left: 0; top: 0; }
+  .cap-hit { position: absolute; inset: -4px; border-radius: 26px; pointer-events: auto; }
+  .cap .cap-hit { touch-action: none; }
+  .cap-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .cap-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .cap-c, .cap-m { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; height: 37px; padding: 0 12px 0 7px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cap-m { justify-content: center; padding: 0; height: 100%; }
+  .cap-c > :last-child { color: var(--tint); white-space: nowrap; }
+  .cap-x { position: absolute; left: 50%; top: 0; width: 366px; margin-left: -183px; transform-origin: 50% 0; padding: 12px 20px 16px; }
+  .cap-x.is-open button { pointer-events: auto; }
+  .cap-x :focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
+  .cap-top { display: flex; justify-content: space-between; align-items: center; height: 38px; }
+  .cap-lead { display: flex; align-items: center; gap: 9px; width: 134px; font-size: 15px; line-height: 18px; font-weight: 600; }
+  .cap-lead small, .cap-sub { display: block; font-size: 13px; line-height: 17px; font-weight: 400; color: var(--mute); }
+  .cap-trail { width: 122px; text-align: right; font-size: 22px; font-weight: 650; color: var(--tint); font-variant-numeric: tabular-nums; }
+  .cap-row { display: flex; gap: 8px; }
+  .cap-x .cap-btn { flex: 1; height: 46px; border-radius: 23px; background: #2b2e32; font-size: 16px; font-weight: 600; transition: transform var(--dur-1), background var(--dur-1); }
+  .cap-x .cap-btn.is-main, .cap-x .cap-btn[aria-pressed=true] { background: var(--tint); color: #000; }
+  .cap-x .cap-round { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; }
+  .cap-x .cap-btn:active { transform: scale(.93); }
+  .cap-say { margin: 8px 0 0; font-size: 18px; line-height: 23px; font-weight: 600; }
+  .cap-way { position: relative; height: 26px; margin: 2px 0 8px; }
+  .cap-way::before, .cap-way i { content: ""; position: absolute; left: 0; top: 11px; height: 4px; border-radius: 2px; }
+  .cap-way::before { right: 0; background: #3a3e43; }
+  .cap-way i { width: 100%; background: var(--tint); transform-origin: 0 50%; transition: transform 1.2s var(--ease-out); }
+  .cap-way b { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #3a3e43; border: 3px solid #000; box-sizing: content-box; margin-top: -3px; }
+  .cap-way b.is-past { background: var(--tint); }
+  .cap-way span { position: absolute; left: 0; top: 0; width: 100%; transition: transform 1.2s var(--ease-out); }
+  .cap-way span::before { content: ""; position: absolute; left: -9px; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid var(--tint); }
+  .cap-big { flex: 1; font-size: 54px; line-height: 58px; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cap-lens { position: absolute; left: 195px; top: 30.500px; width: 13px; height: 13px; margin: -6.500px 0 0 -6.500px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #54739b 0 12%, #18222f 30%, #0a0d12 70%); box-shadow: 0 0 0 1px #1d2024; }
+
+  .cap-roll { display: inline-flex; }
+  .cap-roll > span { position: relative; display: inline-block; white-space: pre; }
+  .cap-roll s { position: absolute; left: 0; top: 0; text-decoration: none; }
+  .cap-wave { display: inline-flex; align-items: center; gap: 2px; height: 18px; }
+  .cap-wave i { width: 3px; height: 16px; border-radius: 2px; background: currentColor; animation: cap-wave 900ms ease-in-out infinite alternate; transform: scaleY(.3); }
+  .cap-wave i:nth-child(2) { animation-duration: 620ms; } .cap-wave i:nth-child(3) { animation-duration: 760ms; animation-delay: -300ms; } .cap-wave i:nth-child(4) { animation-duration: 540ms; } .cap-wave i:nth-child(5) { animation-duration: 830ms; animation-delay: -500ms; }
+  .cap-wave.is-still i { animation: none; transform: scaleY(.18); }
+  @keyframes cap-wave { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+  /* ---- the phone around it ---- */
+  .cap-status { position: absolute; inset: 0 0 auto; height: 61px; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding: 0 20px 0 28px; font-size: 16px; font-weight: 650; pointer-events: none; transition: opacity 160ms; }
+  .cap-home { position: absolute; inset: 0; }
+  .cap-home > * { transition: transform 460ms var(--ease-out); }
+  .cap.is-open .cap-home > * { transform: translateY(6px) scale(.965); }
+  .cap.is-open .cap-status { opacity: 0; }
+  .cap-hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cap-day { position: absolute; left: 28px; top: 92px; font-size: 40px; line-height: 44px; font-weight: 300; letter-spacing: -.02em; }
+  .cap-day small { display: block; margin-top: 4px; font-size: 16px; line-height: 22px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+  .cap-cards { position: absolute; left: 20px; right: 20px; top: 262px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+  .cap-card { height: 148px; padding: 12px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; font-size: 15px; line-height: 20px; font-weight: 600; }
+  .cap-card > span { padding: 0 4px; flex: 1; }
+  .cap-card small { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .cap .cap-go { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; margin-top: 6px; padding: 0 14px; border-radius: 16px; background: var(--surface-2); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; transition: transform var(--dur-1); }
+  .cap-go:active, .cap-app-i:active { transform: scale(.95); }
+  .cap .cap-go.is-main { justify-content: center; gap: 8px; background: var(--accent); color: var(--on-accent); }
+  .cap-dock { position: absolute; left: 20px; right: 20px; top: 442px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cap .cap-app-i { display: grid; justify-items: center; gap: 5px; font-size: 13px; line-height: 17px; transition: transform var(--dur-1); }
+  .cap-app-i i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); color: var(--hue); }
+  .cap-scrim { position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / .42); opacity: 0; pointer-events: none; transition: opacity 260ms; }
+  .cap.is-open .cap-scrim { opacity: 1; pointer-events: auto; }
+  .cap-toast { position: absolute; left: 50%; top: 58px; z-index: 3; width: max-content; max-width: 340px; transform: translate(-50%, -50px); padding: 10px 18px; border-radius: 22px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 20px; text-align: center; opacity: 0; transition: transform 320ms var(--ease-out), opacity 200ms; pointer-events: none; }
+  .cap-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+  .cap-app { position: absolute; inset: 0; z-index: 3; padding: 76px 24px 60px; background: var(--surface); display: flex; flex-direction: column; }
+  .cap-app h1 { margin: 0; font-size: 26px; line-height: 32px; letter-spacing: -.01em; }
+  .cap-app h1:focus { outline: 0; }
+  .cap-app p { margin: 4px 0 0; color: var(--text-muted); font-size: 16px; line-height: 22px; }
+  .cap-app .cap-huge { margin: 18px 0 14px; font-size: 76px; line-height: 80px; font-weight: 250; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .cap-dial { position: relative; display: grid; place-items: center; margin: auto; font-size: 60px; line-height: 64px; font-weight: 250; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cap-dial > span { position: absolute; }
+  .cap-app ul { list-style: none; margin: 0 0 auto; padding: 0; }
+  .cap-app li, .cap-app label { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--border); font-size: 16px; }
+  .cap-app li i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .cap-app li.is-past i { background: var(--accent); box-shadow: none; }
+  .cap-app li span { margin-left: auto; color: var(--text-muted); }
+  .cap-app label { border: 0; width: 100%; }
+  .cap-app input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+  .cap .cap-app .cap-do { flex: 1; height: 52px; border-radius: 26px; background: var(--surface-2); font-size: 17px; font-weight: 600; }
+  .cap .cap-app .cap-do.is-main { background: var(--accent); color: var(--on-accent); }
+  .cap .cap-app .cap-bar { position: absolute; left: 50%; bottom: 0; width: 200px; height: 46px; margin-left: -100px; touch-action: none; }
+  .cap-bar::after { content: ""; position: absolute; left: 30px; right: 30px; bottom: 10px; height: 5px; border-radius: 3px; background: var(--text); }
+  .cap-bar:focus-visible { outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .cap *, .cap *::before { animation: none !important; transition: none !important; } .cap.is-open .cap-home > * { transform: none; } }
+</style>
+
+<main class="cap" id="cap-root">
+  <div class="cap-isle" id="cap-isle">
+    <svg class="cap-ink" aria-hidden="true"><rect id="cap-base"/><g id="cap-shapes"></g><path id="cap-neck"/></svg>
+    <div id="cap-bodies" role="group" aria-label="Running now"></div>
+    <div class="cap-lens" aria-hidden="true"></div>
+  </div>
+  <div class="cap-status" aria-hidden="true"><span id="cap-now">19:24</span><svg width="25" height="13" viewBox="0 0 25 13"><rect x=".5" y=".5" width="21" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".6"/><rect x="2.500" y="2.500" width="13" height="8" rx="1.800" fill="currentColor"/><path d="M23.500 4.500v4" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></div>
+
+  <svg class="cap-hills" viewBox="0 0 390 560" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="300" cy="150" r="54" fill="var(--accent)" opacity=".16"/>
+    <path d="M0 250C70 190 130 220 200 236S330 180 390 214V560H0z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0 330c90-60 150-20 230-34s110-52 160-40V560H0z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0 430c80-24 200 14 390-34V560H0z" fill="var(--accent)" opacity=".10"/>
+  </svg>
+  <div class="cap-home" id="cap-home">
+    <div class="cap-day">Tuesday<small>7&deg;, rain by nine</small></div>
+    <div class="cap-cards">
+      <div class="cap-card"><span>Kitchen timer<small>Starts right away</small></span>
+        <button class="cap-go" type="button" data-start="egg" aria-label="Start soft eggs, 6 minutes 30">Soft eggs <span>6:30</span></button>
+      </div>
+      <div class="cap-card"><span>Low Tide Radio<small>The Quiet Ferry</small></span>
+        <button class="cap-go is-main" type="button" data-start="music" id="cap-play">Play</button>
+      </div>
+    </div>
+    <nav class="cap-dock" id="cap-dock" aria-label="Apps"></nav>
+  </div>
+  <section class="cap-app" id="cap-app" hidden></section>
+  <div class="cap-scrim" id="cap-scrim"></div>
+  <div class="cap-toast" id="cap-toast" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cap-' + id);
+  const root = $('root'), bodies = $('bodies'), appEl = $('app');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, p) => a + (b - a) * p;
+  const smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+  const rubber = (d, max) => Math.sign(d) * max * (1 - 1 / (Math.abs(d) / max * .7 + 1)); // moves less and less, never past max
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  let ready = false; // nothing is announced while the page sets itself up
+  const say = (t) => { if (ready && !hf.preview) hf.announce(t); };
+  const buzz = (ms) => { if (!hf.preview && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); };
+  const CX = 195, TOP = 12, H = 37, HOLD = 400;
+
+  const icon = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ART = {
+    bowl: '<path d="M3.500 12h17a8.500 8.500 0 0 1-6 7.500h-5a8.500 8.500 0 0 1-6-7.500zM9 8.500c-1.500-1.500 1-2.500 0-4.500M14 8.500c-1.500-1.500 1-2.500 0-4.500"/>',
+    timer: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/>', note: '<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/>',
+    list: '<path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    pause: '<path d="M8.500 6v12M15.500 6v12" stroke-width="3.500"/>', play: '<path d="M8 5.500l10.500 6.500L8 18.500z" fill="currentColor"/>', stop: '<path d="M7 7l10 10M17 7L7 17" stroke-width="2.600"/>', next: '<path d="M5 6l9 6-9 6zM18.500 6v12" fill="currentColor"/>', check: '<path d="M5 12.500l4.500 4.500L19 7.500" stroke-width="2.800"/>'
+  };
+  const ringArt = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#3a3e43" stroke-width="3.500"/><circle data-ring cx="12" cy="12" r="9" fill="none" stroke="var(--tint)" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="56.550" transform="rotate(-90 12 12)"/></svg>`;
+  const cover = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="var(--music)"/><circle cx="16.500" cy="8" r="3" fill="#000" opacity=".75"/><path d="M0 16c4-3 7-3 12 0s8 3 12 0v2a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#000" opacity=".55"/></svg>`;
+  const wave = '<span class="cap-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
+  /* Digits roll one by one: only what changed moves. */
+  function roll(el, text) {
+    if (!el || el.dataset.v === text) return;
+    const first = el.dataset.v == null; el.dataset.v = text; el.classList.add('cap-roll');
+    while (el.children.length > text.length) el.firstChild.remove();
+    while (el.children.length < text.length) el.prepend(document.createElement('span'));
+    [...text].forEach((c, i) => {
+      const s = el.children[i], was = s.dataset.c ?? ''; if (was === c) return;
+      s.dataset.c = c; s.textContent = c;
+      if (first || hf.reducedMotion || !was) return;
+      const old = document.createElement('s'); old.textContent = was; s.append(old);
+      const o = { duration: 280, easing: 'cubic-bezier(.3,.9,.3,1)', fill: 'forwards' };
+      s.animate([{ transform: 'translateY(45%)', opacity: .2 }, { transform: 'none', opacity: 1 }], o);
+      old.animate([{ transform: 'translateY(-45%)', opacity: .9 }, { transform: 'translateY(-130%)', opacity: 0 }], o).finished.then(() => old.remove(), () => {});
+    });
+  }
+
+  /* ---- what can be running ---- */
+  const TYPES = {
+    order: {
+      tint: '--order', h: 198, name: 'Lantern Noodle Bar',
+      make: () => ({ eta: 11, next: 7, calling: false, door: false }),
+      tick(a, dt) { if (!a.eta) return; a.next -= dt; if (a.next <= 0) { a.eta--; a.next = 7; if (!a.eta) a.calling = false; if (!a.eta) arrive(a, 'Imani is at the door with your noodles'); else if (a.eta === 7 || a.eta === 3) say(TYPES.order.say(a)); } },
+      say: (a) => !a.eta ? 'Imani is at the door' : a.eta > 7 ? '2 stops before you' : a.eta > 3 ? '1 stop before you' : 'You are next',
+      label: (a) => `Lantern Noodle Bar, ${a.eta ? `${a.eta} minute${a.eta > 1 ? 's' : ''} away` : 'at the door'}`,
+      compact: () => `<span style="color:var(--tint)">${icon(ART.bowl, 25)}</span><span><b data-n style="font-weight:600"></b><span data-u></span></span>`,
+      mini: () => `<span style="color:var(--tint)">${icon(ART.bowl, 23)}</span>`,
+      card: () => `<div class="cap-top"><div class="cap-lead"><span style="color:var(--tint)">${icon(ART.bowl, 30)}</span><span>Imani<small data-s>on her bike</small></span></div><div class="cap-trail"><b data-n style="font-weight:650"></b><span data-u></span></div></div>
+        <p class="cap-say" data-t></p><span class="cap-sub">Broth, extra chilli oil</span>
+        <div class="cap-way"><i></i><b style="left:36.4%"></b><b style="left:72.7%"></b><span></span></div>
+        <div class="cap-row"><button class="cap-btn" type="button" data-do="call"></button><button class="cap-btn" type="button" data-do="door"></button></div>`,
+      paint(a, el) {
+        const p = 1 - a.eta / 11;
+        el.querySelectorAll('[data-n]').forEach((n) => roll(n, a.eta ? String(a.eta) : 'Here'));
+        el.querySelectorAll('[data-u]').forEach((n) => { n.textContent = a.eta ? '\u00a0min' : ''; });
+        put(el, '[data-t]', TYPES.order.say(a)); put(el, '[data-s]', a.calling ? 'ringing\u2026' : a.eta ? 'on her bike' : 'outside');
+        el.querySelector('.cap-way i').style.transform = `scaleX(${p})`; el.querySelector('.cap-way span').style.transform = `translateX(${p * 100 - 2}%)`;
+        el.querySelectorAll('.cap-way b').forEach((b, i) => b.classList.toggle('is-past', p >= (i ? .727 : .364) - .01));
+        const [call, door] = el.querySelectorAll('.cap-btn');
+        put(call, '', a.calling ? 'Hang up' : 'Call Imani');
+        put(door, '', a.eta ? 'Leave at door' : 'Got it, thanks'); door.classList.toggle('is-main', !a.eta);
+        if (a.eta) door.setAttribute('aria-pressed', a.door); else door.removeAttribute('aria-pressed');
+      },
+      act(a, what) { if (what === 'call') { a.calling = !a.calling; say(a.calling ? 'Ringing Imani' : 'Call ended'); } else if (!a.eta) end(a); else { a.door = !a.door; say(a.door ? 'Imani will leave it at the door' : 'Imani will hand it over'); } }
+    },
+    timer: {
+      tint: '--timer', h: 144, name: 'Soft eggs',
+      make: () => ({ left: 390, total: 390, on: true }),
+      tick(a, dt) { if (!a.on || a.left <= 0) return; a.left = Math.max(0, a.left - dt); if (!a.left) { a.on = false; arrive(a, 'Soft eggs are ready'); } },
+      label: (a) => { const s = Math.ceil(a.left / 30) * 30; return `Soft eggs timer, ${!a.left ? 'ready' : `about ${s >= 60 ? Math.floor(s / 60) + ' minutes' : ''}${s % 60 ? ' 30 seconds' : ''} left${a.on ? '' : ', paused'}`}`; },
+      compact: () => `${ringArt(25)}<span data-n></span>`, mini: () => ringArt(25),
+      card: () => `<div class="cap-top"><div class="cap-lead">${ringArt(28)}<span>Soft eggs</span></div><div class="cap-trail" style="font-size:15px" data-e></div></div>
+        <div class="cap-row" style="align-items:center;margin-top:12px"><div class="cap-big"><span data-n></span></div><button class="cap-btn cap-round" type="button" data-do="more" aria-label="Add one minute" style="font-size:15px">+1</button><button class="cap-btn cap-round is-main" type="button" data-do="pause"></button><button class="cap-btn cap-round" type="button" data-do="stop" aria-label="Stop the timer">${icon(ART.stop)}</button></div>`,
+      paint(a, el) {
+        const s = Math.ceil(a.left);
+        el.querySelectorAll('[data-n]').forEach((n) => roll(n, s ? mmss(s) : n.closest('.cap-c') ? 'Done' : '0:00'));
+        el.querySelectorAll('[data-ring]').forEach((r) => { r.style.strokeDashoffset = 56.55 * (1 - a.left / a.total); });
+        put(el, '[data-e]', !s ? 'Ready' : a.on ? `until ${clockAt(a.left)}` : 'Paused');
+        const b = el.querySelector('[data-do=pause]'), k = a.on ? 'pause' : 'play';
+        if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = icon(ART[k]); b.setAttribute('aria-label', a.on ? 'Pause' : 'Resume'); }
+        b.hidden = !s; el.querySelector('.cap-c').style.opacity = a.on || !s ? '' : .7;
+      },
+      act(a, what) { if (what === 'stop') return end(a); if (what === 'more') { a.left += 60; a.total = Math.max(a.total, a.left); a.on = true; say('One minute more'); } else { a.on = !a.on; say(a.on ? 'Timer running' : `Paused at ${mmss(Math.ceil(a.left))}`); } }
+    },
+    music: {
+      tint: '--music', h: 158, name: 'Low Tide Radio',
+      make: () => ({ on: true, track: 0, at: 40 }), tracks: ['Low Tide Radio', 'Rope and Lantern', 'Harbour Lights Out'],
+      tick(a, dt) { if (a.on && (a.at += dt) > 210) { a.at = 0; a.track = (a.track + 1) % 3; } },
+      label: (a) => `Music, ${TYPES.music.tracks[a.track]}, ${a.on ? 'playing' : 'paused'}`,
+      compact: () => `${cover(24)}${wave}`, mini: () => cover(24),
+      card: () => `<div class="cap-top"><div class="cap-lead">${cover(36)}</div><div class="cap-trail">${wave}</div></div>
+        <div class="cap-row" style="align-items:center;margin-top:10px"><div style="flex:1;min-width:0"><p class="cap-say" style="margin:0" data-t></p><span class="cap-sub">The Quiet Ferry</span></div><button class="cap-btn cap-round is-main" type="button" data-do="pause"></button><button class="cap-btn cap-round" type="button" data-do="next" aria-label="Next track">${icon(ART.next)}</button></div>
+        <div class="cap-way" style="margin:4px 0 0"><i></i></div>`,
+      paint(a, el) {
+        put(el, '[data-t]', TYPES.music.tracks[a.track]); el.querySelector('.cap-way i').style.transform = `scaleX(${a.at / 210})`;
+        el.querySelectorAll('.cap-wave').forEach((w) => w.classList.toggle('is-still', !a.on));
+        const b = el.querySelector('[data-do=pause]'), k = a.on ? 'pause' : 'play';
+        if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = icon(ART[k]); b.setAttribute('aria-label', a.on ? 'Pause' : 'Play'); }
+      },
+      act(a, what) { if (what === 'next') { a.track = (a.track + 1) % 3; a.at = 0; a.on = true; say(TYPES.music.tracks[a.track]); } else { a.on = !a.on; say(a.on ? 'Playing' : 'Paused'); } }
+    }
+  };
+  function put(el, sel, text) { const n = sel ? el.querySelector(sel) : el; if (n && n.textContent !== text) n.textContent = text; }
+  const START = 19 * 60 + 24; let elapsed = 0;
+  const clockAt = (s) => { const m = START + Math.floor((elapsed + s) / 60); return `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; };
+
+  /* ---- state. Everything on screen follows from these five ---- */
+  let acts = [];          // [attached, bubble, waiting for room]
+  let open = null;        // the one grown into a card
+  let tucked = false;     // swept into the cutout
+  let inApp = null;       // type of the app on screen
+  let drag = null, press = null, kbd = false;
+  const shown = () => acts.filter((a) => a.type !== inApp);
+
+  function start(type) {
+    const had = acts.find((a) => a.type === type);
+    if (had) { // already running: show where it lives
+      if (type === 'music' && had.on !== undefined) { TYPES.music.act(had, 'pause'); }
+      else if (type === 'timer') { Object.assign(had, TYPES.timer.make()); say('Timer started again, 6 minutes 30'); }
+      tucked = false; kick(had, 1); return refresh();
+    }
+    const T = TYPES[type], a = { type, T, ...T.make(), g: { cx: CX, t: TOP, w: H, h: H }, v: { cx: 0, t: 0, w: 0, h: 0 }, o: 0 };
+    const el = a.el = document.createElement('div');
+    el.className = 'cap-body'; el.style.setProperty('--tint', `var(${T.tint})`);
+    el.innerHTML = `<button class="cap-hit" type="button" aria-expanded="false"></button><div class="cap-clip"><div class="cap-c" aria-hidden="true">${T.compact()}</div><div class="cap-m" aria-hidden="true">${T.mini()}</div><div class="cap-x">${T.card()}</div></div>`;
+    a.hit = el.firstChild; a.clip = el.children[1]; [a.c, a.m, a.x] = a.clip.children; a.x.inert = true;
+    a.rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); $('shapes').append(a.rect);
+    bodies.append(el); listen(a);
+    const room = shown().length;
+    acts.splice(room ? Math.min(1, acts.length) : 0, 0, a); // newest arrives as the bubble, the one you chose stays put
+    tucked = false; collapse();
+    if (acts.length > 2 && !inApp) toast(`${acts[2].T.name} is waiting for a free place`);
+    say(`${T.label(a)}. Started`);
+    refresh();
+    return a;
+  }
+  function end(a) {
+    const had = a.el.contains(document.activeElement);
+    acts = acts.filter((b) => b !== a); if (open === a) open = null;
+    a.gone = true; leaving.push(a); a.hit.tabIndex = -1; a.x.inert = true; a.hit.style.pointerEvents = 'none';
+    say(`${a.T.name} dismissed${acts.length ? '. ' + acts[0].T.name + ' is still running' : ''}`);
+    refresh();
+    if (had && kbd) (shown()[0]?.hit ?? $('dock').firstChild).focus();
+  }
+  const leaving = [];
+  function arrive(a, text) { // finished: open by itself for a moment, unless that would interrupt
+    say(text); buzz([12, 60, 12]);
+    if (acts.indexOf(a) > 1) { acts = acts.filter((b) => b !== a); acts.splice(1, 0, a); }
+    if (a.type === inApp) return refresh();
+    tucked = false;
+    if (open || press || inApp) { [0, 700, 1400].forEach((ms) => setTimeout(() => kick(a, 1.6), ms)); return refresh(); }
+    expand(a); a.auto = setTimeout(() => { if (open === a && !a.el.contains(document.activeElement)) collapse(); }, 4500);
+  }
+  function kick(a, n) { a.v.w += 260 * n; a.v.h += 130 * n; wake(); }
+  function expand(a) { clearTimeout(a.auto); open = a; tucked = false; buzz(14); kick(a, .8); refresh(); if (!hf.preview && press?.a !== a) say(`${a.T.label(a)}, expanded`); }
+  function collapse() { if (!open) return; const a = open; clearTimeout(a.auto); if (a.x.contains(document.activeElement)) a.hit.focus({ preventScroll: true }); open = null; refresh(); }
+  let toastTimer;
+  function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('is-on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-on'), 3200); say(t); }
+
+  function refresh() {
+    root.classList.toggle('is-open', !!open);
+    const s = shown();
+    for (const a of acts) {
+      const i = s.indexOf(a), live = i >= 0 && (tucked ? i === 0 : open ? a === open || s.filter((b) => b !== open)[0] === a : i < 2);
+      a.live = live; a.hit.tabIndex = live ? 0 : -1; a.hit.style.pointerEvents = live ? '' : 'none';
+      a.x.inert = a !== open; a.x.classList.toggle('is-open', a === open);
+      a.hit.setAttribute('aria-expanded', a === open);
+      a.el.style.zIndex = a === open ? 3 : i === 0 ? 2 : 1;
+      a.T.paint(a, a.el);
+    }
+    // tab order follows the eye: attached, then bubble
+    const order = [...acts].map((a) => a.el); if ([...bodies.children].filter((e) => order.includes(e)).some((e, i) => e !== order[i]) && !bodies.contains(document.activeElement)) order.forEach((e) => bodies.append(e));
+    labels();
+    const lead = open || s[0]; $('isle').style.setProperty('--line', lead && !tucked ? `color-mix(in srgb, var(${lead.T.tint}) 75%, transparent)` : 'rgb(150 150 150 / .45)');
+    const m = acts.find((a) => a.type === 'music'); put($('play'), '', m?.on ? 'Pause' : 'Play'); $('play').setAttribute('aria-label', (m?.on ? 'Pause' : 'Play') + ' music');
+    if (hf.reducedMotion) for (const a of acts) a.clip.animate([{ opacity: 0 }, { opacity: 1 }], 150);
+    paintApp(); wake();
+  }
+  function labels() { for (const a of acts) { const t = (tucked && a.live ? 'Tucked away: ' : '') + a.T.label(a); if (a.hit.getAttribute('aria-label') !== t) a.hit.setAttribute('aria-label', t); } }
+
+  /* ---- where each black body wants to be ---- */
+  function small(a) {
+    const s = shown(), i = s.indexOf(a);
+    if (a.gone || i < 0 || i > 1) return { cx: CX, t: TOP, w: H, h: H, o: 0 };
+    if (tucked) return { cx: CX, t: TOP, w: i ? H : 126, h: H, o: i ? 0 : 1 };
+    if (i === 0) return s.length > 1 ? { cx: 190, t: TOP, w: 204, h: H, o: 1 } : { cx: CX, t: TOP, w: 236, h: H, o: 1 };
+    return { cx: 318.5, t: TOP, w: H, h: H, o: 1 };
+  }
+  const big = (a) => ({ cx: CX, t: TOP, w: 366, h: a.T.h, o: 1 });
+  function goal(a) {
+    let g;
+    if (open === a) g = big(a);
+    else if (open && !a.gone) { const i = shown().filter((b) => b !== open).indexOf(a); g = i === 0 ? { cx: CX, t: TOP + open.T.h + 10, w: 46, h: 46, o: 1 } : { cx: CX, t: TOP, w: H, h: H, o: 0 }; }
+    else g = small(a);
+    if (drag?.a === a) {
+      const { dx, dy, side } = drag, s = small(a), b = big(a), p = (x, y, q) => ({ cx: mix(x.cx, y.cx, q), t: mix(x.t, y.t, q), w: mix(x.w, y.w, q), h: mix(x.h, y.h, q), o: 1 });
+      if (open === a) { g = dy < 0 ? p(b, s, clamp(-dy / 170) * .9) : { ...g, h: g.h + rubber(dy, 26), w: g.w - rubber(dy, 8) }; }
+      else if (drag.axis === 'y') { const q = dy > 0 ? clamp(dy / 150) : 0; g = p(s, b, q); if (dy < 0) g.h += rubber(dy, 7); if (dy > 150) g.h += rubber(dy - 150, 26); }
+      else { const out = dx * side; g = { ...s }; if (out > 0) { const r = rubber(out, 90); g.w += r; g.cx += side * r / 2; } else if (!tucked && s.w > 100) g.w = Math.max(126, s.w + out * 1.4); else { const r = rubber(out, 14); g.w += r; g.cx += side * r / 2; } }
+    }
+    else if (drag && !a.gone && g.o && !tucked) { // the other one makes way under the same finger
+      const d = goal(drag.a);
+      if (open === drag.a) g.t = TOP + d.h + 10;
+      else if (drag.axis === 'y') { const q = smooth(0, .6, clamp(drag.dy / 150)); if (small(a).cx > CX) g = { ...g, cx: mix(g.cx, CX, q), t: mix(g.t, TOP + d.h + 10, q), w: mix(g.w, 46, q), h: mix(g.h, 46, q) }; }
+      else if (small(a).cx > CX && drag.dx * drag.side > 0 && drag.side > 0) g.cx += d.w - small(drag.a).w;
+    }
+    if (press?.a === a && !press.fired && !drag) { const q = clamp((performance.now() - press.at) / HOLD); g = { ...g, w: g.w + 5 + 11 * q, h: g.h + 2 + 4 * q, t: g.t - .5 }; } // it swells while the hold is being counted
+    return g;
+  }
+
+  let raf = 0, before = 0;
+  function wake() { if (!raf && !hf.paused) { before = performance.now(); raf = requestAnimationFrame(frame); } }
+  const box = (r, g) => { const v = { x: g.cx - g.w / 2, y: g.t, width: Math.max(0, g.w), height: Math.max(0, g.h), rx: Math.min(44, g.h / 2, g.w / 2) }; for (const k in v) r.setAttribute(k, v[k].toFixed(2)); };
+  function frame(now) {
+    const dt = clamp((now - before) / 1000, .001, .032); before = now;
+    let busy = !!press && !press.fired;
+    if (press && !press.fired && !drag && performance.now() - press.at >= HOLD) { press.fired = true; expand(press.a); }
+    for (const a of [...acts, ...leaving]) {
+      const g = goal(a), tight = drag?.a === a, grow = g.h > a.g.h + 1;
+      const k = tight ? 1100 : grow ? 270 : 330, z = tight ? 1 : grow ? .7 : .8, c = 2 * z * Math.sqrt(k);
+      if (hf.reducedMotion) { Object.assign(a.g, { cx: g.cx, t: g.t, w: g.w, h: g.h }); a.o = g.o; } else {
+        for (const p of ['cx', 't', 'w', 'h']) for (let i = 0; i < 3; i++) { a.v[p] += (k * (g[p] - a.g[p]) - c * a.v[p]) * dt / 3; a.g[p] += a.v[p] * dt / 3; if (Math.abs(g[p] - a.g[p]) > .05 || Math.abs(a.v[p]) > 1) busy = true; else { a.g[p] = g[p]; a.v[p] = 0; } }
+        a.o += (g.o - a.o) * (1 - Math.exp(-dt * 16)); if (Math.abs(g.o - a.o) > .01) busy = true; else a.o = g.o;
+      }
+      draw(a);
+      if (a.gone && a.o < .02 && Math.abs(a.g.cx - CX) < 2 && a.g.h < 40) { a.el.remove(); a.rect.remove(); leaving.splice(leaving.indexOf(a), 1); }
+    }
+    neck();
+    raf = busy && !hf.paused ? requestAnimationFrame(frame) : 0;
+  }
+  function draw(a) { // the outline decides what is visible inside it, so an interrupted morph is never wrong
+    const { cx, t, w, h } = a.g;
+    box(a.rect, a.g);
+    const s = a.el.style; s.transform = `translate(${cx - w / 2}px, ${t}px)`; s.width = w + 'px'; s.height = h + 'px';
+    a.clip.style.borderRadius = a.hit.style.borderRadius = Math.min(44, h / 2) + 'px';
+    const p = clamp((h - H) / (a.T.h - H)), card = smooth(.14, .62, p) * smooth(170, 280, w), flat = 1 - smooth(46, 82, h);
+    a.x.style.opacity = card * a.o; a.x.style.transform = `scale(${w / 366})`; a.x.style.filter = card > .98 || card < .01 ? '' : `blur(${(1 - card) * 7}px)`; a.x.style.visibility = card < .01 ? 'hidden' : '';
+    const wideEnough = smooth(140, 196, w); a.c.parentNode.style.setProperty('--w', w);
+    a.c.style.visibility = wideEnough * flat < .01 ? 'hidden' : ''; a.c.style.filter = `opacity(${wideEnough * flat * a.o})`;
+    const lead = shown()[0]; // a bubble shows its face only once it is clear of the pill
+    const clear = lead && lead !== a && !open && Math.abs(t - lead.g.t) < 20 ? smooth(-6, 16, cx - lead.g.cx - lead.g.w / 2) : 1;
+    a.m.style.opacity = (1 - smooth(48, 92, w)) * a.o * clear * (a === open ? 0 : 1);
+  }
+  /* A thread of black between two bodies that are about to part or have just met. */
+  function neck() {
+    const s = shown(), a = open || s[0], b = [...s.filter((x) => x !== a).slice(0, 1), ...leaving][0]; let d = '';
+    if (a && b && !tucked && !hf.reducedMotion) {
+      const down = b.g.t > a.g.t + 60 || (b.g.t > a.g.t + a.g.h - 40 && a.g.h > 60), A = a.g, B = b.g;
+      const from = down ? A.t + A.h : A.cx + A.w / 2, to = down ? B.t : B.cx - B.w / 2, gap = to - from, r = B.h / 2;
+      if (gap > -r && gap < 7) {
+        const q = (gap + r) / (r + 7), th = r * .95 * (1 - q) ** .75, x1 = from - (down ? 4 : 12), x2 = to + r * .7, m = (x1 + x2) / 2, mid = down ? B.cx : A.t + A.h / 2, e1 = down ? r * 1.25 * (1 - q * .5) : A.h / 2 * .82, e2 = r * .92, c = 2 * th - .5 * (e1 + e2);
+        const P = (x, y) => down ? `${(mid + y).toFixed(1)} ${x.toFixed(1)}` : `${x.toFixed(1)} ${(mid + y).toFixed(1)}`;
+        d = `M${P(x1, -e1)}Q${P(m, -c)} ${P(x2, -e2)}L${P(x2, e2)}Q${P(m, c)} ${P(x1, e1)}Z`;
+      }
+    }
+    $('neck').setAttribute('d', d);
+  }
+
+  /* ---- fingers on the island ---- */
+  function listen(a) {
+    const el = a.el;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || press) return;
+      kbd = false; clearTimeout(a.auto);
+      const btn = e.target.closest('.cap-btn');
+      press = { a, id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), fired: open === a, was: open === a, btn, side: e.clientX - root.getBoundingClientRect().left < a.g.cx ? -1 : 1, vy: 0, ly: e.clientY, lt: e.timeStamp };
+      if (!btn) e.target.setPointerCapture(e.pointerId);
+      wake();
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== press?.id) return;
+      const dx = e.clientX - press.x, dy = e.clientY - press.y, dt = e.timeStamp - press.lt;
+      if (dt > 0) { press.vy = mix(press.vy, (e.clientY - press.ly) / dt, .5); press.ly = e.clientY; press.lt = e.timeStamp; }
+      if (!drag) {
+        if (Math.hypot(dx, dy) < 10) return;
+        if (press.fired && !press.was) { press.was = true; press.x = e.clientX; press.y = e.clientY; return; } // grew under the finger: from here on the same finger can push it back
+        if (press.btn) { try { a.hit.setPointerCapture(e.pointerId); } catch {} }
+        press.moved = press.fired = true;
+        drag = { a, axis: Math.abs(dx) > Math.abs(dy) ? 'x' : 'y', side: press.side, ox: Math.sign(dx) * 8, oy: Math.sign(dy) * 8 };
+      }
+      drag.dx = dx - drag.ox; drag.dy = dy - drag.oy;
+      if (open === a && drag.axis === 'x') drag.dy = Math.min(0, drag.dy);
+      wake();
+    });
+    const finish = (e) => {
+      if (e.pointerId !== press?.id) return;
+      const p = press, d = drag; press = drag = null;
+      if (d) {
+        swallow = performance.now();
+        if (e.type === 'pointerup') {
+          const out = d.dx * d.side;
+          if (open === a) { if (d.dy < -40 || (d.dy < -8 && p.vy < -.5)) { say('Collapsed'); collapse(); } }
+          else if (tucked) { if (out > 24 || d.dy > 24) { tucked = false; say(a.T.label(a)); } }
+          else if (d.axis === 'y' ? d.dy > 40 || (d.dy > 10 && p.vy > .5) : out > 34) expand(a);
+          else if (d.axis === 'x' && out < -34) { tucked = true; say('Tucked away. Tap the cutout to bring it back'); }
+        }
+        return refresh();
+      }
+      wake();
+      if (e.type !== 'pointerup' || p.btn || (p.fired && !p.was) || performance.now() - p.at > 700) return;
+      if (p.was && performance.now() - p.at > 350) return;
+      tap(a);
+    };
+    el.addEventListener('pointerup', finish); el.addEventListener('pointercancel', finish);
+    a.hit.addEventListener('contextmenu', (e) => e.preventDefault());
+    a.hit.addEventListener('click', (e) => { if (!e.detail) { kbd = true; tap(a); } }); // Enter, or assistive tech
+    a.hit.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); if (!e.repeat) { kbd = true; tucked ? tap(a) : open === a ? collapse() : expand(a); } } });
+    a.hit.addEventListener('keydown', (e) => { // the same two directions as a finger
+      if (e.key === 'ArrowDown') { e.preventDefault(); kbd = true; if (tucked) tap(a); else if (open !== a) expand(a); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); kbd = true; if (open) collapse(); else if (!tucked && !inApp) { tucked = true; say('Tucked away. Press Down to bring it back'); refresh(); shown()[0].hit.focus(); } }
+    });
+    a.hit.addEventListener('keyup', (e) => { if (e.key === ' ') e.preventDefault(); });
+    a.x.addEventListener('click', (e) => {
+      const b = e.target.closest('.cap-btn'); if (!b || performance.now() - swallow < 60) return;
+      if (!e.detail) kbd = true;
+      buzz(8); a.T.act(a, b.dataset.do); clearTimeout(a.auto);
+      if (!a.gone) { refresh(); if (b.hidden) a.hit.focus(); }
+    });
+  }
+  let swallow = 0;
+  function tap(a) {
+    if (tucked) { tucked = false; kick(a, 1); say(a.T.label(a)); return refresh(); }
+    const s = shown();
+    if (open && a !== open) return expand(a);
+    if (!open && s.indexOf(a) === 1) { const other = s[0]; acts = [a, other, ...acts.filter((b) => b !== a && b !== other)]; buzz(8); kick(a, .6); say(`${a.T.name} is now attached`); return refresh(); } // they trade places
+    launch(a.type, a.g);
+  }
+  $('scrim').addEventListener('click', collapse);
+
+  /* ---- apps. While one is open its own activity leaves the island ---- */
+  const APPS = [['order', 'Lantern', 'bowl', '--c2'], ['timer', 'Timer', 'timer', '--c4'], ['music', 'Tunes', 'note', '--c1'], ['notes', 'Notes', 'list', '--c3']];
+  for (const [type, name, art, hue] of APPS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cap-app-i'; b.style.setProperty('--hue', `var(${hue})`); b.innerHTML = `<i>${icon(ART[art], 30)}</i>${name}`;
+    b.addEventListener('click', () => { const r = b.firstChild.getBoundingClientRect(), q = root.getBoundingClientRect(); cameFrom = b; launch(type, { cx: r.left - q.left + 30, t: r.top - q.top, w: 60, h: 60 }); });
+    $('dock').append(b);
+  }
+  let cameFrom = null, origin = null, appKey = '';
+  const done = new Set([1]);
+  function launch(type, g) {
+    $('toast').classList.remove('is-on');
+    origin = { ...g }; open = null; inApp = type; appKey = ''; appEl.hidden = false; $('home').inert = true;
+    refresh();
+    if (!hf.reducedMotion) appEl.animate([{ clipPath: inset(g) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 380, easing: 'cubic-bezier(.3,.9,.25,1)' });
+    if (!hf.preview) appEl.querySelector('h1').focus({ preventScroll: true });
+    root.scrollTop = 0;
+  }
+  const inset = (g) => `inset(${g.t}px ${root.clientWidth - g.cx - g.w / 2}px ${root.clientHeight - g.t - g.h}px ${g.cx - g.w / 2}px round ${Math.min(44, g.h / 2)}px)`;
+  function leave() {
+    if (!inApp) return;
+    const type = inApp, a = acts.find((b) => b.type === type), to = a ? { cx: CX, t: TOP, w: 200, h: H } : origin;
+    inApp = null; $('home').inert = false;
+    if (a) { acts = [a, ...acts.filter((b) => b !== a)]; tucked = false; setTimeout(() => { if (!open && !press) kick(a, 1.1); }, 420); } // folds back into the pill, which gives one swell: try holding me
+    const finish = () => { if (!inApp) { appEl.hidden = true; appEl.textContent = ''; } };
+    refresh();
+    if (!hf.preview) (a?.hit ?? cameFrom ?? $('dock').firstChild).focus({ preventScroll: true });
+    if (hf.reducedMotion) return finish();
+    appEl.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { clipPath: inset(to), opacity: 1, offset: .9 }, { clipPath: inset(to), opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.4,.1,.2,1)' }).finished.then(finish);
+  }
+  function paintApp() {
+    if (!inApp) return;
+    const a = acts.find((b) => b.type === inApp), key = inApp + !!a + (a ? [a.on, a.eta, a.track, a.left === 0, a.calling, a.door].join() : '');
+    if (key !== appKey) {
+      const f = document.activeElement?.dataset?.app, old = appKey !== ''; appKey = key;
+      const btn = (what, text, main) => `<button class="cap-do${main ? ' is-main' : ''}" type="button" data-app="${what}">${text}</button>`, row = (...b) => `<div class="cap-row" style="margin-top:14px">${b.join('')}</div>`;
+      const step = (past, t, r = '') => `<li class="${past ? 'is-past' : ''}"><i></i>${t}<span>${r}</span></li>`;
+      appEl.innerHTML = {
+        order: () => a ? `<h1 tabindex="-1">Lantern Noodle Bar</h1><p>Broth, extra chilli oil</p><div class="cap-huge">${a.eta ? a.eta + '<small style="font-size:26px;letter-spacing:0"> min</small>' : 'Here'}</div><ul>${step(true, 'Picked up', '19:20')}${step(a.eta < 8, 'Alder Street')}${step(a.eta < 4, 'Mill Lane')}${step(!a.eta, 'You', a.eta ? 'about ' + clockAt(a.eta * 60) : 'at the door')}</ul>${a.eta ? row(btn('call', a.calling ? 'Hang up' : 'Call Imani'), btn('door', a.door ? 'At the door \u2713' : 'Leave at door')) : row(btn('door', 'Got it, thanks', 1))}` : `<h1 tabindex="-1">Lantern Noodle Bar</h1><p>Open until 22:00</p><ul style="margin-top:24px">${step(true, 'Broth, extra chilli oil', '11.50')}${step(true, 'Cucumber, sesame', '4.00')}</ul>${row(btn('start', 'Order the usual', 1))}`,
+        timer: () => `<h1 tabindex="-1">Soft eggs</h1><p>${a ? (a.left ? a.on ? 'Lid on, heat low' : 'Paused' : 'Ready. Into cold water') : 'Set for 6 minutes 30'}</p><div class="cap-dial" style="--tint:var(--accent)">${ringArt(250).replace('#3a3e43', 'var(--surface-2)').replaceAll('"3.500"', '"1.300"')}<span data-big>${a ? '' : '6:30'}</span></div>${a ? row(btn('stop', a.left ? 'Stop' : 'Done', !a.left), a.left ? btn('more', '+1 min') : '', a.left ? btn('pause', a.on ? 'Pause' : 'Resume', 1) : '') : row(btn('start', 'Start', 1))}`,
+        music: () => `<h1 tabindex="-1">${TYPES.music.tracks[a?.track ?? 0]}</h1><p>The Quiet Ferry</p><div style="margin:20px 0 auto;--music:var(--accent-2)">${cover(210)}</div>${a ? row(btn('pause', a.on ? 'Pause' : 'Play', 1), btn('next', 'Next')) : row(btn('start', 'Play', 1))}`,
+        notes: () => `<h1 tabindex="-1">For Wednesday</h1><p>Written while the noodles are on their way</p><div style="margin-top:18px">${['Blue rope', 'Eggs', 'Return the ladder', 'Lamp oil'].map((t, i) => `<label><input type="checkbox" data-i="${i}"${done.has(i) ? ' checked' : ''}>${t}</label>`).join('')}</div>`
+      }[inApp]() + '<button class="cap-bar" type="button" aria-label="Go home"></button>';
+      if (old && !hf.preview && kbd) (appEl.querySelector(`[data-app="${f}"]`) ?? appEl.querySelector('.cap-do') ?? appEl.querySelector('h1')).focus({ preventScroll: true });
+    }
+    if (a && inApp === 'timer') { roll(appEl.querySelector('[data-big]'), mmss(Math.ceil(a.left))); appEl.querySelector('[data-ring]').style.strokeDashoffset = 56.55 * (1 - a.left / a.total); }
+  }
+  appEl.addEventListener('change', (e) => { const i = +e.target.dataset.i; done.has(i) ? done.delete(i) : done.add(i); });
+  let barY = null;
+  appEl.addEventListener('pointerdown', (e) => { kbd = false; if (e.target.closest('.cap-bar')) { barY = e.clientY; e.target.setPointerCapture(e.pointerId); } });
+  appEl.addEventListener('pointermove', (e) => { if (barY != null) appEl.style.transform = `translateY(${rubber(Math.min(0, e.clientY - barY), 90)}px) scale(${1 + rubber(Math.min(0, e.clientY - barY), 90) / 900})`; });
+  for (const type of ['pointerup', 'pointercancel']) appEl.addEventListener(type, (e) => { if (barY == null) return; const d = e.clientY - barY; barY = null; appEl.style.transform = ''; if (e.type === 'pointerup' && d < -24) leave(); });
+  appEl.addEventListener('click', (e) => {
+    if (e.target.closest('.cap-bar')) { if (!e.detail) kbd = true; return leave(); }
+    const what = e.target.closest('[data-app]')?.dataset.app; if (!what) return;
+    if (!e.detail) kbd = true;
+    const a = acts.find((b) => b.type === inApp);
+    if (what === 'start') start(inApp); else if (a) { a.T.act(a, what); refresh(); }
+  });
+
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-start]'); if (!b) return; if (!e.detail) kbd = true; start(b.dataset.start === 'egg' ? 'timer' : 'music'); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') kbd = true;
+    if (e.key === 'Escape') { kbd = true; if (open) collapse(); else leave(); }
+  });
+
+  /* ---- time ---- */
+  let last = performance.now(), beat = 0;
+  function second() {
+    const now = performance.now(), dt = Math.min(2, (now - last) / 1000); last = now; elapsed += dt;
+    for (const a of [...acts]) { a.T.tick(a, dt); a.T.paint(a, a.el); }
+    put($('now'), '', clockAt(0)); labels(); paintApp();
+  }
+  const run = () => { clearInterval(beat); last = performance.now(); beat = setInterval(second, 200); wake(); };
+  hf.on('pause', () => { clearInterval(beat); cancelAnimationFrame(raf); raf = 0; });
+  hf.on('resume', run);
+  addEventListener('blur', () => { if (press) { press = drag = null; wake(); } });
+  hf.on('theme', wake);
+
+  box($('base'), { cx: CX, t: TOP, w: 126, h: H });
+  { const a = start('order'); Object.assign(a.g, small(a)); a.o = 1; draw(a); ready = true; } // already on its way
+  if (!hf.paused) run();
+
+  /* Gallery card: split, hold, card, push back, merge. */
+  if (hf.preview) {
+    if (hf.reducedMotion) start('timer'); else {
+      let i = 0, timer; const get = (t) => acts.find((a) => a.type === t);
+      const hold = (t) => { const a = get(t); if (a) { press = { a, at: performance.now(), fired: false }; wake(); setTimeout(() => { press = null; wake(); }, 900); } };
+      const script = [[250, () => hold('order')], [3300, collapse], [1300, () => hold('timer')], [3000, collapse], [1200, () => { const a = get('timer'); if (a) end(a); }], [1300, () => start('timer')], [1300, () => {}]];
+      { const a = start('timer'); Object.assign(a.g, small(a)); a.o = 1; draw(a); }
+      const play = () => { const [gap, go] = script[i % script.length]; timer = setTimeout(() => { go(); const o = get('order'); if (o && o.eta < 4) o.eta = 11; i++; play(); }, gap); };
+      hf.on('pause', () => clearTimeout(timer)); hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

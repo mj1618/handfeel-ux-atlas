@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge Stop Balancer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .csb { position: relative; display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(320px, 1fr); width: 100%; height: 100vh; min-height: 520px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 18px; user-select: none; -webkit-user-select: none; }
+  .csb [hidden] { display: none !important; }
+  .csb button { border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .csb button:focus-visible, .csb-grip:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+
+  .csb-trip { position: relative; min-width: 0; padding: 14px 0 0 20px; }
+  .csb-title { margin: 0; font-size: 21px; line-height: 26px; font-weight: 650; }
+  .csb-title span { font-weight: 400; color: var(--text-muted); font-size: 18px; }
+  .csb-plot { position: absolute; left: 0; right: 0; top: 44px; bottom: 196px; }
+  .csb-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .csb-plot text { font-size: 18px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .csb-plot text.is-val { fill: var(--text); font-weight: 650; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .csb-drive { fill: none; stroke: var(--text); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .csb-charge { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: butt; }
+  .csb-ghost { fill: none; stroke: var(--text-muted); stroke-width: 2.500; stroke-dasharray: 3 6; stroke-linecap: round; opacity: 0; transition: opacity 500ms; }
+  .csb-ghost.is-on { opacity: 1; transition-duration: 0ms; }
+
+  /* Pills float above the road, so a long stop never hides the chargers beside it */
+  .csb-stop { position: absolute; bottom: 110px; height: 78px; width: 60px; margin-left: -30px; border-radius: 14px; }
+  .csb-stop span { position: absolute; left: 50%; top: 0; height: 54px; transform: translateX(-50%); display: none; place-items: center; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; transition: width var(--dur-2) var(--ease-out); }
+  .csb-stop::before { content: ""; position: absolute; left: 50%; bottom: 8px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2.500px var(--text-muted); }
+  .csb-stop.is-used { z-index: 1; } .csb-stop.is-used span { display: grid; }
+  .csb-stop.is-used::before { background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+  .csb-stop.is-off::before { content: "\00d7"; width: 30px; height: 30px; margin-left: -15px; bottom: -1px; background: none; box-shadow: none; font-size: 32px; line-height: 28px; text-align: center; color: var(--bad); }
+  .csb-stop.is-sel { z-index: 2; } .csb-stop.is-sel span { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--text); }
+  .csb-stop.is-sel:not(.is-used)::before { box-shadow: inset 0 0 0 2.500px var(--text-muted), 0 0 0 4px var(--bg), 0 0 0 7px var(--text); }
+  .csb-stop.is-sel.is-off::before { border-radius: 50%; box-shadow: 0 0 0 3px var(--text); }
+  .csb-road { position: absolute; bottom: 122px; height: 4px; background: var(--border); }
+  .csb-road i { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--text); }
+  .csb-ends { position: absolute; bottom: 86px; left: 20px; right: 20px; display: flex; justify-content: space-between; color: var(--text-muted); line-height: 22px; }
+  .csb-foot { position: absolute; left: 20px; right: 20px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .csb-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-radius: var(--radius); background: var(--surface-2); padding: 0; }
+  .csb-seg button { min-width: 74px; height: 60px; border-radius: var(--radius); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .csb-seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+  .csb-foot p { margin: 0; line-height: 22px; }
+  .csb-foot p small { display: block; font-size: 18px; color: var(--text-muted); }
+
+  .csb-grip { position: absolute; right: 0; width: 84px; height: 72px; margin-top: -36px; touch-action: none; cursor: ns-resize; display: grid; place-items: center; z-index: 3; border-radius: var(--radius); }
+  .csb-grip b { display: flex; align-items: center; justify-content: center; gap: 3px; width: 76px; height: 48px; border-radius: 24px; background: var(--text); color: var(--bg); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; transition: transform var(--dur-1) var(--ease-out); }
+  .csb-grip.is-held b { transform: scale(1.12); }
+  .csb-grip.is-knob b { background: var(--accent); color: var(--on-accent); }
+  .csb-grip svg { position: static; width: 10px; height: 20px; }
+
+  .csb-side { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px 20px 12px; background: var(--surface); }
+  .csb-arr { display: flex; align-items: flex-end; justify-content: space-between; }
+  .csb-arr p { margin: 0; color: var(--text-muted); line-height: 22px; }
+  .csb-time { font-size: 92px; line-height: 84px; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; margin-left: -4px; }
+  .csb-diff { min-width: 96px; padding-bottom: 8px; text-align: right; font-size: 22px; line-height: 26px; font-weight: 700; font-variant-numeric: tabular-nums; transition: opacity 400ms; }
+  .csb-diff.is-late { color: var(--warn); } .csb-diff.is-early { color: var(--good); }
+  .csb-diff.is-gone { opacity: 0; }
+  .csb-styles { position: relative; display: grid; gap: 6px; margin-top: 14px; }
+  .csb-styles button { position: relative; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; column-gap: 12px; min-height: 72px; padding: 0 16px 0 12px; text-align: left; border-radius: var(--radius); background: var(--surface-2); }
+  .csb-styles button > i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--text-muted); }
+  .csb-styles button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+  .csb-styles button[aria-checked="true"] > i { border: 8px solid var(--bg); background: var(--text); }
+  .csb-styles b { display: block; font-size: 22px; line-height: 27px; font-weight: 650; }
+  .csb-styles small { display: block; font-size: 18px; line-height: 23px; color: var(--text-muted); }
+  .csb-styles button[aria-checked="true"] small { color: inherit; }
+  .csb-styles em { font-style: normal; text-align: right; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .csb-say { flex: 1; display: grid; align-items: center; margin: 4px 0; font-size: 18px; line-height: 24px; }
+  .csb-say b { font-weight: 650; }
+  .csb-act { display: grid; grid-template-columns: 1fr 64px; gap: 8px; }
+  .csb-act button { height: 62px; border-radius: var(--radius); background: var(--surface-2); font-weight: 650; }
+  .csb-act svg { display: block; margin: auto; }
+  .csb-act button.is-on { background: var(--accent); color: var(--on-accent); }
+  .csb .csb-go { background: var(--accent); color: var(--on-accent); font-size: 20px; }
+
+  .csb-card { position: absolute; inset: 0; padding: 14px 20px 12px; background: var(--surface); display: flex; flex-direction: column; z-index: 4; animation: csb-in 260ms var(--ease-out); }
+  @keyframes csb-in { from { transform: translateX(28px); opacity: 0; } }
+  .csb-card h2 { margin: 0; font-size: 26px; line-height: 30px; font-weight: 650; }
+  .csb-card h2 + p { margin: 0; color: var(--text-muted); line-height: 24px; }
+  .csb-nums { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .csb-nums span { margin-left: auto; }
+  .csb-card svg.csb-curve { width: 100%; height: 178px; margin-top: 4px; overflow: visible; }
+  .csb-curve text { font-size: 18px; fill: var(--text-muted); }
+  .csb-why { flex: 1; margin: 6px 0; line-height: 24px; }
+  .csb-card .csb-act { grid-template-columns: 1fr 1fr; }
+  .csb .csb-off { color: var(--bad); }
+
+  @media (max-width: 720px) {
+    .csb { grid-template-columns: 1fr; grid-template-rows: 500px auto; height: auto; min-height: 100vh; overflow: visible; } .csb-card { position: absolute; }
+    .csb-time { font-size: 76px; line-height: 72px; } .csb-foot p small { display: none; } .csb-title span { display: block; } .csb-plot { top: 70px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .csb *, .csb-card { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="csb" id="csb">
+  <section class="csb-trip" aria-label="Route and battery">
+    <h1 class="csb-title">Lake Morvane <span>612 km, parked in Port Ellery</span></h1>
+    <div class="csb-plot" id="csb-plot">
+      <svg id="csb-svg" aria-hidden="true">
+        <defs><pattern id="csb-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--bad)" stroke-width="2.500" opacity=".55"/></pattern></defs>
+        <g id="csb-grid"></g><rect id="csb-danger" fill="url(#csb-hatch)"/><path id="csb-line" stroke="var(--bad)" stroke-width="1.500" fill="none"/>
+        <path class="csb-ghost" id="csb-ghost"/><path class="csb-drive" id="csb-drive"/><path class="csb-charge" id="csb-charge"/><g id="csb-vals"></g>
+      </svg>
+    </div>
+    <div class="csb-grip" id="csb-grip" role="slider" tabindex="0" aria-label="Battery wanted on arrival" aria-orientation="vertical" aria-valuemin="10" aria-valuemax="60"><b><svg viewBox="0 0 10 20" aria-hidden="true"><path d="M1.500 7 5 2.500 8.500 7M1.500 13 5 17.500 8.500 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="csb-goal"></span></b></div>
+    <div class="csb-road" id="csb-road"><i style="left:0"></i><i style="left:100%"></i></div>
+    <div id="csb-stops" role="group" aria-label="Chargers on the route"></div>
+    <div class="csb-ends"><span>08:10</span><span>Arrive with</span></div>
+    <div class="csb-foot"><p id="csb-ml">Reach chargers with<small>at least this much left</small></p><div class="csb-seg" id="csb-margin" role="radiogroup" aria-labelledby="csb-ml"><button type="button" role="radio" data-v="5">5%</button><button type="button" role="radio" data-v="10">10%</button><button type="button" role="radio" data-v="15">15%</button></div></div>
+  </section>
+
+  <section class="csb-side" aria-label="Plan">
+    <div class="csb-arr"><div><p>Arrive</p><div class="csb-time" id="csb-time"></div></div><div class="csb-diff is-gone" id="csb-diff"></div></div>
+    <div class="csb-styles" id="csb-styles" role="radiogroup" aria-label="Stopping style"></div>
+    <div class="csb-say" id="csb-say"></div>
+    <div class="csb-act"><button type="button" class="csb-go" id="csb-undo" hidden></button><button type="button" class="csb-go" id="csb-start">Start trip</button><button type="button" id="csb-mic" aria-label="Speak" aria-pressed="false"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><rect x="8.500" y="2" width="9" height="16" rx="4.500"/><path d="M3 13.500a10 10 0 0 0 20 0M13 23.500V28"/></svg></button></div>
+    <div class="csb-card" id="csb-card" role="group" aria-labelledby="csb-cname" hidden>
+      <h2 id="csb-cname"></h2><p id="csb-ckm"></p>
+      <div class="csb-nums" id="csb-cnums"></div>
+      <svg class="csb-curve" id="csb-curve" viewBox="0 0 356 178" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="csb-why" id="csb-why"></div>
+      <div class="csb-act"><button type="button" id="csb-avoid"></button><button type="button" class="csb-go" id="csb-close">Done</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('csb-' + id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+  /* ================= The car and the road ================= */
+  const KM = 612, LEAVE = 8 * 60 + 10, START = 90, KWH = 77, PER100 = 19, SPEED = 104, OVERHEAD = 5, DRIVE = KM / SPEED * 60;
+  const CHARGERS = [[118, 'Alder Junction'], [205, 'Quay Services'], [262, 'Tarn Fell'], [331, 'Milldown'], [402, 'Hollow Bridge'], [468, 'Sable Pass'], [540, 'Morvane South']].map(([km, name]) => ({ km, name }));
+  const CURVE = [[0, 150], [10, 175], [30, 170], [50, 130], [60, 105], [70, 80], [80, 48], [90, 25], [100, 8]];
+  const power = (p) => { let i = 1; while (CURVE[i][0] < p) i++; const [a, x] = CURVE[i - 1], [b, y] = CURVE[i]; return x + (y - x) * (p - a) / (b - a); };
+  const MIN = [0]; for (let p = 0; p < 100; p++) { let m = 0; for (let k = 0; k < 10; k++) m += KWH / 1000 / power(p + (k + .5) / 10) * 60; MIN.push(MIN[p] + m); } // minutes from empty to p percent
+  const use = (km) => km * PER100 / KWH; // percent of battery
+
+  /* ================= The solver: least stopped time for exactly n stops ================= */
+  function solve(goal, margin, avoid) {
+    const memo = new Map(), pts = CHARGERS.map((c, i) => ({ ...c, i })).filter((c) => !avoid.has(c.i));
+    // best plan from charger a, arriving with p percent (rounded down, so always on the safe side), with n more stops after this one
+    const from = (a, p, n) => {
+      const key = a * 10000 + p * 10 + n; if (memo.has(key)) return memo.get(key); let best = null;
+      const offer = (to, need, next) => { need = Math.ceil(need - 1e-9); if (need > 100 || need < p) need = Math.max(need, p); if (need > 100) return; const t = OVERHEAD + MIN[need] - MIN[p] + (next ? next.t : 0); if (!best || t < best.t - 1e-9) best = { t, stops: [{ i: pts[a].i, km: pts[a].km, name: pts[a].name, in: p, out: need, min: OVERHEAD + MIN[need] - MIN[p] }, ...(next ? next.stops : [])] }; };
+      if (!n) offer(KM, goal + use(KM - pts[a].km));
+      else for (let b = a + 1; b < pts.length; b++) { const leg = use(pts[b].km - pts[a].km); for (let q = margin; q <= 100 - leg; q++) { if (q + leg < p - 1) continue; const next = from(b, q, n - 1); if (next) offer(b, q + leg, next); if (q > margin + 45) break; } }
+      memo.set(key, best); return best;
+    };
+    const plans = []; if (START - use(KM) >= goal) plans.push({ t: 0, stops: [] });
+    for (let n = 0; n < 5; n++) { let best = null; pts.forEach((c, a) => { const p = Math.floor(START - use(c.km)); if (p < margin) return; const r = from(a, p, n); if (r && (!best || r.t < best.t)) best = r; }); if (best && best.stops.every((s) => s.out > s.in)) plans.push(best); }
+    return plans;
+  }
+  function options(plans) { // three styles, honestly labelled when they agree
+    if (!plans.length) return null; const quick = plans.reduce((a, b) => b.t < a.t - .5 ? b : a), few = plans.filter((p) => p.t <= quick.t + 15).reduce((a, b) => b.stops.length < a.stops.length ? b : a), least = plans.reduce((a, b) => b.stops.length < a.stops.length ? b : a);
+    return { quick, few, least };
+  }
+  function blocker(margin, goal, avoid) { // when nothing works, name the leg that cannot be driven
+    const pts = [{ km: 0, name: 'Port Ellery' }, ...CHARGERS.filter((_, i) => !avoid.has(i)), { km: KM, name: 'Lake Morvane' }]; let worst = null;
+    for (let i = 1; i < pts.length; i++) { const need = use(pts[i].km - pts[i - 1].km) + (i === pts.length - 1 ? goal : margin), over = need - (i === 1 ? START : 100); if (!worst || over > worst.over) worst = { over, a: pts[i - 1].name, b: pts[i].name, km: pts[i].km - pts[i - 1].km }; } return worst;
+  }
+
+  /* ================= State ================= */
+  const STYLES = [['quick', 'Quickest'], ['few', 'Fewer stops'], ['least', 'Fewest stops']], NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+  let style = 'quick', goal = 10, margin = 10, avoid = new Set(), opts, plan, sel = -1, undo = null, note = '';
+  const clock = (m) => { m = Math.round(LEAVE + DRIVE + m); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }, hm = (m) => `${Math.round(m)} min`, plural = (n) => `${n} stop${n === 1 ? '' : 's'}`;
+  const rows = STYLES.map(([key, name]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.v = key; b.innerHTML = `<i></i><span><b>${name}</b><small></small></span><em></em>`; $('styles').append(b); return b; });
+  const pills = CHARGERS.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'csb-stop'; b.innerHTML = '<span></span>'; b.dataset.i = i; $('stops').append(b); return b; });
+
+  /* ================= Drawing: the battery over the road ================= */
+  let PW = 560, PH = 306; const L = 58, R = 96, T = 14, B = 10;
+  const X = (km) => L + km / KM * (PW - L - R), Y = (p) => T + (100 - p) / 100 * (PH - T - B);
+  // Every plan is described by one battery level in and out for each of the seven chargers, so any plan can melt into any other
+  const levels = (p) => { let at = 0, b = START; const v = [START]; CHARGERS.forEach((c, i) => { b -= use(c.km - at); at = c.km; const s = p.stops.find((q) => q.i === i); v.push(b); if (s) b = Math.max(b, s.out); v.push(b); }); v.push(b - use(KM - at)); return v; };
+  const path = (v) => { let d = `M${X(0)} ${Y(v[0])}`; CHARGERS.forEach((c, i) => { d += `L${X(c.km)} ${Y(v[1 + i * 2])}L${X(c.km)} ${Y(v[2 + i * 2])}`; }); return d + `L${X(KM)} ${Y(v[v.length - 1])}`; };
+  let shown = null, from = null, to = null, t0 = 0, raf = 0, shownMin = 0, fromMin = 0, ghostT = 0, diffT = 0, gripY = 0;
+  function draw() {
+    $('drive').setAttribute('d', path(shown)); let d = ''; CHARGERS.forEach((c, i) => { const a = shown[1 + i * 2], b = shown[2 + i * 2]; if (b - a > .5) d += `M${X(c.km)} ${Y(a)}V${Y(b)}`; }); $('charge').setAttribute('d', d);
+    put($('time'), clock(shownMin)); let s = '';
+    plan?.stops.forEach((q) => { const a = shown[1 + q.i * 2], b = shown[2 + q.i * 2], x = X(q.km), high = b > 90; s += `<text class="is-val" x="${x - 10}" y="${Y(a) + 14}" text-anchor="end">${Math.round(a)}</text><text class="is-val" x="${high ? x - 10 : x}" y="${Y(b) + (high ? 14 : -12)}" text-anchor="${high ? 'end' : 'middle'}">${Math.round(b)}</text>`; }); $('vals').innerHTML = s;
+  }
+  function tick(now) { const e = hf.reducedMotion ? 1 : clamp((now - t0) / 350, 0, 1), k = 1 - (1 - e) ** 3; shown = to.map((v, i) => from[i] + (v - from[i]) * k); shownMin = fromMin + (plan.t - fromMin) * k; draw(); raf = e < 1 ? requestAnimationFrame(tick) : 0; }
+  function morph(quiet) {
+    const next = levels(plan), prev = shown; if (!prev || quiet) { shown = next; from = to = next; shownMin = plan.t; return draw(); }
+    if (next.some((v, i) => Math.abs(v - to[i]) > .4)) { $('ghost').setAttribute('d', path(to)); $('ghost').classList.add('is-on'); clearTimeout(ghostT); ghostT = setTimeout(() => $('ghost').classList.remove('is-on'), 1500); }
+    from = prev; to = next; fromMin = shownMin; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function frame() { // the parts that change only with the size of the screen or the safety margin
+    const r = $('plot').getBoundingClientRect(); PW = r.width || PW; PH = r.height || PH;
+    $('grid').innerHTML = [0, 50, 100].map((p) => `<path d="M${L} ${Y(p)}H${X(KM)}" stroke="var(--border)" stroke-width="1.500"/><text x="${L - 8}" y="${Y(p) + (p ? 6 : 0)}" text-anchor="end">${p}</text>`).join('');
+    const m = $('danger'); m.setAttribute('x', L); m.setAttribute('width', X(KM) - L); m.setAttribute('y', Y(margin)); m.setAttribute('height', Y(0) - Y(margin)); $('line').setAttribute('d', `M${L} ${Y(margin)}H${X(KM)}`);
+    $('road').style.left = X(0) + 'px'; $('road').style.width = X(KM) - X(0) + 'px'; gripAt(goal); if (shown) draw();
+  }
+  const gripAt = (p) => { $('grip').style.top = $('plot').offsetTop + Y(p) + 'px'; };
+
+  /* ================= Paint everything from the state ================= */
+  let sayT; const announce = (extra) => { clearTimeout(sayT); if (!hf.preview) sayT = setTimeout(() => hf.announce(`${extra ? extra + ' ' : ''}${NUM[plan.stops.length]} stop${plan.stops.length === 1 ? '' : 's'}, arrive ${clock(plan.t)} with ${goal}%.`), 450); };
+  function render(why, quiet) {
+    const was = plan ? plan.t : null, next = options(solve(goal, margin, avoid));
+    if (!next) return false;
+    opts = next; plan = opts[style]; const best = opts.quick;
+    rows.forEach((b) => { const p = opts[b.dataset.v], on = b.dataset.v === style, same = p === best && b.dataset.v !== 'quick', twin = b.dataset.v === 'least' && p === opts.few && p !== best; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; put(b.querySelector('small'), same ? 'Same plan as Quickest' : twin ? 'Same plan as Fewer' : `${plural(p.stops.length)}, ${hm(p.t)} stopped`); put(b.querySelector('em'), p === best ? (same ? '' : clock(p.t)) : `+${Math.round(p.t) - Math.round(best.t)} min`); });
+    const need = opts.least.stops.length, one = need > 1;
+    const s = note || (style !== 'quick' && goal > 10 && need > 1 ? `One stop cannot reach the lake with ${goal}%. The fewest is ${NUM[need].toLowerCase()}.` : style !== 'quick' && one ? `One stop is not possible here. The fewest is ${NUM[need].toLowerCase()}.` : style === 'least' && opts.least !== best ? `One long stop has to fill the slow top of the battery: ${Math.round(plan.stops[0].min)} min at ${plan.stops[0].name}.` : plan === best && opts.least !== best ? `${NUM[best.stops.length]} short stops beat ${NUM[need].toLowerCase()} long one${need > 1 ? 's' : ''} by ${Math.round(opts.least.t) - Math.round(best.t)} min. Charging slows as the battery fills.` : `Charging is quickest below 60%, so the stops stay short.`);
+    $('say').innerHTML = `<span>${s}</span>`;
+    pills.forEach((b, i) => { const q = plan.stops.find((v) => v.i === i), off = avoid.has(i), wide = q ? clamp(46 + q.min * .8, 54, 108) : 60; b.className = 'csb-stop' + (q ? ' is-used' : '') + (off ? ' is-off' : '') + (sel === i ? ' is-sel' : ''); b.style.left = X(CHARGERS[i].km) + 'px'; b.firstChild.style.width = wide + 'px'; put(b.firstChild, q ? `${Math.round(q.min)}\u2032` : ''); b.tabIndex = (sel >= 0 ? sel === i : plan.stops.length ? plan.stops[0].i === i : !i) ? 0 : -1; b.setAttribute('aria-label', `${CHARGERS[i].name}, ${CHARGERS[i].km} kilometres. ` + (q ? `Charge ${q.in} to ${q.out} percent, ${Math.round(q.min)} minutes` : off ? 'Avoided' : 'Not needed')); });
+    $('margin').querySelectorAll('button').forEach((b) => { const on = +b.dataset.v === margin; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    put($('goal'), goal + '%'); $('grip').setAttribute('aria-valuenow', goal); $('grip').setAttribute('aria-valuetext', `${goal} percent, arrive ${clock(plan.t)}`);
+    $('undo').hidden = !undo; $('start').hidden = !!undo; if (undo) put($('undo'), undo.label);
+    if (was !== null && !quiet) { const d = Math.round(LEAVE + DRIVE + plan.t) - Math.round(LEAVE + DRIVE + was), el = $('diff'); clearTimeout(diffT); if (d) { put(el, `${d > 0 ? '+' : '\u2212'}${Math.abs(d)} min`); el.className = 'csb-diff ' + (d > 0 ? 'is-late' : 'is-early'); diffT = setTimeout(() => el.classList.add('is-gone'), 3200); } }
+    frame(); morph(quiet); card(); if (!quiet) announce(why); return true;
+  }
+
+  /* ================= One stop, close up ================= */
+  function card() {
+    $('card').hidden = sel < 0; if (sel < 0) return; const c = CHARGERS[sel], q = plan.stops.find((v) => v.i === sel), off = avoid.has(sel);
+    put($('cname'), c.name); put($('ckm'), `${c.km} km from Port Ellery`); $('cnums').innerHTML = q ? `${q.in}% &rarr; ${q.out}% <span>${Math.round(q.min)} min</span>` : off ? 'Avoided' : 'Not needed';
+    const x = (p) => 34 + p * 3.1, y = (k) => 142 - k * .74, dots = (a, b) => { let d = ''; for (let p = a; p <= b; p++) d += `${d ? 'L' : 'M'}${x(p).toFixed(1)} ${y(power(p)).toFixed(1)}`; return d; };
+    const slow = q && q.out > 70;
+    $('curve').innerHTML = `<path d="M${x(0)} ${y(0)}H${x(100)}" stroke="var(--border)" stroke-width="2"/>` + (q ? `<path d="${dots(q.in, q.out)}L${x(q.out)} ${y(0)}L${x(q.in)} ${y(0)}Z" fill="var(--accent)"/>` : '') + `<path d="${dots(0, 100)}" fill="none" stroke="var(--text)" stroke-width="3"/><text x="34" y="164">0</text><text x="${x(50)}" y="164" text-anchor="middle">50</text><text x="${x(100)}" y="164" text-anchor="end">100%</text><text x="${x(100)}" y="20" text-anchor="end">charging speed</text>`;
+    const at = q ? Math.round(power(q.in)) : 0; $('why').textContent = q ? (slow ? `Starts at ${at} kW but ends at ${Math.round(power(q.out))} kW. The last ${q.out - 70}% takes ${Math.round(MIN[q.out] - MIN[70])} min.` : `Stays in the fast part: ${at} kW down to ${Math.round(power(q.out))} kW.`) : off ? 'Left out of every plan until you allow it again.' : `You would pass with ${Math.round(levels(plan)[1 + sel * 2])}%. Stopping here would only add time.`;
+    put($('avoid'), off ? 'Allow this stop' : 'Avoid this stop'); $('avoid').className = off ? '' : 'csb-off';
+  }
+  function open(i, focus) { if (listening) mic(false); sel = i; render('', true); if (focus) $('close').focus({ preventScroll: true }); }
+  function close() { const i = sel; if (i < 0) return; sel = -1; render('', true); pills[i].tabIndex = 0; pills[i].focus({ preventScroll: true }); }
+
+  /* ================= Changes ================= */
+  const snap = (label) => ({ style, goal, margin, avoid: new Set(avoid), label });
+  function restore() { if (!undo) return; const u = undo; undo = null; ({ style, goal, margin } = u); avoid = new Set(u.avoid); note = ''; sel = -1; render('Undone.'); if (document.activeElement === document.body || document.activeElement === $('undo')) rows.find((b) => b.dataset.v === style).focus({ preventScroll: true }); }
+  function setStyle(v) { note = ''; undo = null; if (v !== style) { style = v; render(); } }
+  function setGoal(v) { v = clamp(Math.round(v / 5) * 5, 10, 60); if (v === goal) return; const old = goal; note = ''; undo = null; goal = v; if (!render()) refuse(() => { goal = old; }); }
+  function setMargin(v) { if (v === margin) return; const old = margin; note = ''; undo = null; margin = v; if (!render()) refuse(() => { margin = old; }); }
+  function toggle(i) {
+    const back = avoid.has(i), before = snap(back ? `Undo: avoid ${CHARGERS[i].name}` : `Undo: use ${CHARGERS[i].name}`); note = '';
+    back ? avoid.delete(i) : avoid.add(i); undo = before; sel = -1; note = back ? `${CHARGERS[i].name} is allowed again.` : `Without ${CHARGERS[i].name}. Every leg still keeps ${margin}% in hand.`;
+    if (!render(back ? 'Allowed.' : 'Avoided.')) { undo = null; refuse(() => { avoid.delete(i); }); } else if (!hf.preview) $('undo').focus({ preventScroll: true });
+  }
+  function refuse(putBack) { const w = blocker(margin, goal, avoid); putBack(); note = `<b>Not possible:</b> ${w.a} to ${w.b} is ${w.km} km, more than a full battery allows. Nothing was changed.`; render('Not possible. Nothing was changed.'); if (document.activeElement === document.body && !hf.preview) rows.find((b) => b.dataset.v === style).focus({ preventScroll: true }); }
+
+  $('styles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setStyle(b.dataset.v); }); $('margin').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setMargin(+b.dataset.v); });
+  $('stops').addEventListener('click', (e) => { // chargers sit closer together than a fingertip, so a tap goes to the nearest one, not to whichever pill is on top
+    let b = e.target.closest('button'); if (!b) return; if (e.detail) { const x = e.clientX - $('plot').getBoundingClientRect().left, far = (q, i) => Math.abs(X(CHARGERS[i].km) - x) - (q.classList.contains('is-used') ? 8 : 0); b = pills.reduce((a, q, i) => far(q, i) < far(a, +a.dataset.i) ? q : a); }
+    +b.dataset.i === sel ? close() : open(+b.dataset.i, true); });
+  $('avoid').addEventListener('click', () => toggle(sel)); $('close').addEventListener('click', close); $('undo').addEventListener('click', restore);
+  let started = false; $('start').addEventListener('click', () => { started = !started; put($('start'), started ? 'End trip' : 'Start trip'); note = started ? `<b>On your way.</b> First charge at ${plan.stops[0] ? plan.stops[0].name : 'the lake'}${plan.stops[0] ? `, in ${plan.stops[0].km} km` : ''}.` : ''; render('', true); hf.announce(started ? $('say').textContent : 'Trip ended.'); });
+
+  /* ================= The arrival handle ================= */
+  const grip = $('grip'); let hold = null;
+  grip.addEventListener('pointerdown', (e) => { if (e.button || hold) return; grip.setPointerCapture(e.pointerId); hold = { id: e.pointerId, off: e.clientY - ($('plot').getBoundingClientRect().top + Y(goal)), was: goal }; grip.classList.add('is-held'); });
+  grip.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== hold?.id) return; const y = e.clientY - hold.off - $('plot').getBoundingClientRect().top, p = 100 - (y - T) / (PH - T - B) * 100, soft = p < 10 ? 10 - Math.min(4, (10 - p) * .25) : p > 60 ? 60 + Math.min(4, (p - 60) * .25) : p;
+    if (Math.abs(p - goal) > 3) setGoal(p); // solved once a step, with a little stickiness so that it never flickers between two
+    gripAt(soft);
+  });
+  const drop = (e) => { if (e.pointerId !== hold?.id) return; const h = hold; hold = null; grip.classList.remove('is-held'); if (e.type === 'pointercancel') setGoal(h.was); if (!hf.reducedMotion) { const a = parseFloat(grip.style.top); gripAt(goal); const d = a - parseFloat(grip.style.top); if (d) grip.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' }); } else gripAt(goal); };
+  grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
+
+  /* ================= Rotary knob and keys: turn to move, press to grab ================= */
+  let knob = false, spun = 0; const setKnob = (on) => { knob = on; grip.classList.toggle('is-knob', on); };
+  grip.addEventListener('blur', () => setKnob(false));
+  const ring = () => sel >= 0 ? [$('avoid'), $('close')] : [grip, ...pills.filter((b, i) => b.classList.contains('is-used') || avoid.has(i)), ...$('margin').children, ...rows, $('undo').hidden ? $('start') : $('undo'), $('mic')];
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; e.preventDefault(); spun += Math.abs(e.deltaY) >= 100 ? Math.sign(e.deltaY) * 40 : e.deltaY; if (Math.abs(spun) < 40) return; const n = Math.trunc(spun / 40); spun -= n * 40;
+    if (knob) return setGoal(goal - n * 5); const r = ring(), at = r.indexOf(document.activeElement), next = r[at < 0 ? (sel < 0 ? r.indexOf(rows.find((b) => b.dataset.v === style)) : 1) : clamp(at + Math.sign(n), 0, r.length - 1)]; next.focus({ preventScroll: true });
+  }, { passive: false });
+  const walk = (list, e, pick) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return false; e.preventDefault(); const a = [...list], n = a[(a.indexOf(document.activeElement) + d + a.length) % a.length]; n.focus({ preventScroll: true }); pick(n); return true; };
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); return restore(); } if (e.metaKey || e.ctrlKey || e.altKey) return; const f = document.activeElement;
+    if (e.key === 'Escape') { e.preventDefault(); if (hold) { const h = hold; hold = null; grip.classList.remove('is-held'); setGoal(h.was); gripAt(goal); } else if (listening) mic(false); else if (sel >= 0) close(); else setKnob(false); return; }
+    if (f === grip) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return setKnob(!knob); } const j = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 10, PageDown: -10, Home: -99, End: 99 }[e.key]; if (j) { e.preventDefault(); setGoal(goal + j); } return; }
+    if ($('styles').contains(f)) return walk(rows, e, (b) => setStyle(b.dataset.v)); if ($('margin').contains(f)) return walk($('margin').children, e, (b) => setMargin(+b.dataset.v));
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); if ($('stops').contains(f) || sel >= 0) { const i = clamp((sel >= 0 ? sel : +f.dataset.i) + d, 0, 6); if (sel >= 0) open(i); else { pills.forEach((b) => { b.tabIndex = -1; }); pills[i].tabIndex = 0; pills[i].focus({ preventScroll: true }); } } else if (plan.stops[0]) pills[plan.stops[0].i].focus({ preventScroll: true }); return; }
+    if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && sel < 0) { e.preventDefault(); if (f === document.body) grip.focus({ preventScroll: true }); setGoal(goal + (e.key === 'ArrowUp' ? 5 : -5)); }
+  });
+
+  /* ================= Voice ================= */
+  let listening = false; function mic(on) { listening = on; $('mic').classList.toggle('is-on', on); $('mic').setAttribute('aria-pressed', on); if (on) { note = 'Listening. Try <b>\u201cfewest stops\u201d</b>, <b>\u201carrive with 40\u201d</b> or <b>\u201cavoid Tarn Fell\u201d</b>.'; } else if (note.startsWith('Listening')) note = ''; render('', true); }
+  $('mic').addEventListener('click', () => { if (sel >= 0) close(); mic(!listening); });
+  hf.on('voice', (said) => {
+    const s = said.toLowerCase(), c = CHARGERS.findIndex((q) => s.includes(q.name.toLowerCase())), n = +(/\d+/.exec(s) || [])[0]; listening = false; $('mic').classList.remove('is-on'); $('mic').setAttribute('aria-pressed', false); note = ''; sel = -1;
+    if (/undo/.test(s) && undo) restore(); else if (c >= 0 && /avoid|skip|without/.test(s)) avoid.has(c) ? render('Already avoided.', true) : toggle(c); else if (c >= 0 && /allow|use/.test(s)) avoid.has(c) ? toggle(c) : render('Already allowed.', true); else if (c >= 0) open(c, true);
+    else if (/margin|charger/.test(s) && [5, 10, 15].includes(n)) setMargin(n); else if (n >= 10 && n <= 60) setGoal(n); else if (/fewest|one stop/.test(s)) setStyle('least'); else if (/fewer/.test(s)) setStyle('few'); else if (/quick|fast/.test(s)) setStyle('quick');
+    else { note = `Heard \u201c${said.replace(/[<>&]/g, '')}\u201d. Try \u201cfewest stops\u201d or \u201carrive with 40\u201d.`; }
+    render('', true); announce(note.startsWith('Heard') ? 'Not understood.' : '');
+  });
+
+  /* ================= Start ================= */
+  render('', true); new ResizeObserver(() => { frame(); render('', true); }).observe($('plot'));
+  if (hf.preview) { // Quickest and Fewest, turn about
+    document.querySelectorAll('.csb button, .csb-grip').forEach((b) => { b.tabIndex = -1; }); let id = 0; const flip = () => { style = style === 'quick' ? 'least' : 'quick'; render(); }, go = () => { clearInterval(id); id = setInterval(flip, 4000); };
+    hf.on('pause', () => clearInterval(id)); hf.on('resume', go); if (!hf.paused) { setTimeout(() => { if (!hf.paused) flip(); }, 900); go(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

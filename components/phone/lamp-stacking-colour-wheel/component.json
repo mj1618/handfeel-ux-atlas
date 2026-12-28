@@ -1,0 +1,144 @@
+{
+  "id": "lamp-stacking-colour-wheel",
+  "name": "Lamp Stacking Colour Wheel",
+  "origin": "sourced",
+  "summary": "Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light.",
+  "description": "Every lamp in a room is a counter on a shared colour wheel, so the wheel is both the picker and a map of the current mood. Dropping a counter on another stacks them. Tapping an empty spot seals the stack into one counter showing the number of lamps, which then moves as a unit; tapping it fans the lamps out so that one can be taken back. A picture of the room relights with every movement.",
+  "formFactors": [
+    "phone",
+    "home"
+  ],
+  "category": "selection",
+  "domains": [
+    "smart-home"
+  ],
+  "styles": [
+    "playful",
+    "minimal"
+  ],
+  "interactions": [
+    "drag",
+    "tap",
+    "keyboard",
+    "crown"
+  ],
+  "aka": [
+    "smart light colour picker",
+    "color picker",
+    "colour wheel",
+    "multi-light picker",
+    "light scene editor",
+    "pin grouping",
+    "hue saturation wheel"
+  ],
+  "tags": [
+    "direct-manipulation",
+    "multi-object",
+    "grouping",
+    "live-preview",
+    "scenes",
+    "colour"
+  ],
+  "viewport": {
+    "w": 390,
+    "h": 780
+  },
+  "sources": [
+    {
+      "title": "Philips Hue 4.1: Group lamps and control them together",
+      "url": "https://hueblog.com/2021/07/17/philips-hue-4-1-group-lamps-and-control-them-together/",
+      "product": "Philips Hue app 4.1",
+      "publisher": "Hueblog",
+      "howUsed": "Independent write-up of the behaviour: lamps dragged onto each other in the picker form a stack. After version 4.1, dragging that stack pulls out only the last lamp unless you first tap an empty part of the wheel, which turns it into a group pin with a lamp count that moves as one. Tapping a lamp in the group removes it. The author found the change frustrating until discovering the extra tap.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Philips Hue 3.0 Update: New Interface, New Scenes",
+      "url": "https://www.macrumors.com/2018/05/08/philips-hue-3-0-update-new-interface-new-scenes",
+      "product": "Philips Hue app 3.0",
+      "publisher": "MacRumors",
+      "howUsed": "Reports that the redesigned colour picker lets people group and ungroup the lights of a room and choose an exact colour or shade of white from the palette.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "Adds a small room that is relit live, a written hint and a button for the hidden locking tap, a message when only the top lamp of an unlocked stack comes along, a way to fan a group open, scenes and undo. The write-ups describe the confusion caused by the unhinted version, so ours treats that as the problem to solve. A counter dropped on a locked group joins it at once.",
+  "whenToUse": [
+    "Several objects share one two-dimensional space such as colour, pan and depth, or tone",
+    "People care about the relation between items, for example two lamps slightly warmer than a third",
+    "Changes can be shown live on the real thing",
+    "Groups are temporary and made for the moment"
+  ],
+  "whenNotToUse": [
+    "More than about ten items: pins hide each other",
+    "An exact brand colour or colour temperature must be entered: add a numeric field",
+    "The user cannot see colour differences and there are no names or values",
+    "Groups should be permanent: use rooms or zones instead"
+  ],
+  "controls": [
+    {
+      "input": "Drag a counter",
+      "does": "Change that lamp or group live. On touch the counter floats above the finger; outside the wheel it slides along the rim"
+    },
+    {
+      "input": "Drop a counter on another",
+      "does": "Stack the lamps. A locked group takes the new lamp in"
+    },
+    {
+      "input": "Tap an empty part of the wheel, or Lock together",
+      "does": "Lock the open stack into one counter with a count"
+    },
+    {
+      "input": "Drag an open stack",
+      "does": "Pulls out only the top lamp, and says so"
+    },
+    {
+      "input": "Tap a group, then a lamp",
+      "does": "Fan the group out and take that lamp out. It keeps its colour. Dragging it out works too"
+    },
+    {
+      "input": "Split up / U",
+      "does": "Take a group or stack apart"
+    },
+    {
+      "input": "Tab, arrow keys",
+      "does": "Choose a counter; Left and Right turn its hue, Up and Down its saturation. Shift for bigger steps"
+    },
+    {
+      "input": "G / Enter",
+      "does": "Group with the nearest counter / lock a stack or open a group"
+    },
+    {
+      "input": "Brightness slider, wheel or dial",
+      "does": "Dim the selected lamp or group. A group keeps its ratio"
+    },
+    {
+      "input": "Tap a lamp in the room",
+      "does": "Select its counter; the lamp winks"
+    },
+    {
+      "input": "Scene buttons",
+      "does": "Move every lamp to a saved place"
+    },
+    {
+      "input": "Undo or Ctrl/Cmd+Z",
+      "does": "One step per gesture, 20 levels"
+    }
+  ],
+  "portingNotes": "SwiftUI: Canvas or an angular plus radial gradient with DragGesture per pin and sensory feedback on snap. Compose: detectDragGestures with haptic feedback. Send lamp updates at no more than about 10 per second per lamp or as one group command, and interpolate on the lamp. Work in OKLCH or CIE xy and clamp to what each bulb can show.",
+  "tasks": [
+    "Make the floor lamp and the shelf strip the same colour and move them together to a warm orange",
+    "Take one lamp out of the group without disturbing the others",
+    "Dim only the reading lamp",
+    "Make a mess of the scene, then get back to where you started"
+  ],
+  "related": [
+    "tonal-range-colour-wheels",
+    "thermostat-ring-dial",
+    "month-duration-dial"
+  ],
+  "created": "2026-12-28",
+  "a11y": "Each counter is a focusable slider whose value text names the colour in words with its saturation (amber, 82 percent saturation). Arrow keys turn the hue and move in or out, G groups with the nearest counter, U splits, Enter locks a stack or opens a group, Escape closes it. Lock together, Split up and Undo are also visible buttons, and stacking, locking, taking out and undoing are announced. Counters keep a white and black outline on every colour. With reduced motion counters and light jump to their new place. Known gaps: one slider role carries two axes, so its number is only the hue; without the G key there is no way to stack without dragging; the room picture is hidden from screen readers and tapping a lamp in it is a pointer-only shortcut.",
+  "simulates": "On a smart display the dial (wheel event) changes the brightness of whatever is selected. The snap onto another counter is a short vibration on phones that allow it."
+}

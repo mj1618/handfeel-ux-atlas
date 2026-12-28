@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Crown Time Scrubber</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .sct {
+    position: relative; width: 100%; height: 100%; min-height: 248px; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; touch-action: none; cursor: grab;
+    /* The sky keeps each theme's own hues, but its lightness is fixed so the text on it always reads. */
+    --ink: oklch(from var(--text) .95 min(c, .06) h);
+    --violet: color-mix(in oklab, var(--info) 62%, var(--bad)); --fire: color-mix(in oklab, var(--warn) 45%, var(--bad));
+    --night-up: oklch(from var(--info) .15 calc(c * .3) h);     --night-low: oklch(from var(--info) .25 calc(c * .55) h);
+    --late-up: oklch(from var(--info) .2 calc(c * .5) h);       --late-low: oklch(from var(--violet) .42 max(c, .05) h);
+    --glow-up: oklch(from var(--violet) .31 max(c, .05) h);         --glow-low: oklch(from var(--fire) .6 calc(c * 1.05) h);
+    --low-up: oklch(from var(--info) .38 calc(c * .8) h);       --low-low: oklch(from var(--warn) .78 c h);
+    --day-up: oklch(from var(--info) .43 c h);                  --day-low: oklch(from var(--info) .74 calc(c * .75) h);
+    --disc-low: oklch(from var(--fire) .88 calc(c * .8) h); --sun: oklch(from var(--warn) .96 min(c, .09) h);           --sun-low: oklch(from var(--fire) .74 calc(c * 1.15) h);
+  }
+  .sct.is-held { cursor: grabbing; }
+  .sct-sky { position: absolute; inset: 0 0 auto; height: 164px; }
+  .sct svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .sct-path { fill: none; stroke-width: 1.5; }
+  .sct-trail { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sct-dots { opacity: 0; transition: opacity var(--dur-1); }
+  .is-away .sct-dots { opacity: 1; }
+  .sct-dots circle { stroke-width: 1.6; transform-box: fill-box; transform-origin: center; }
+  .sct-day { opacity: 0; transition: opacity var(--dur-1); }
+  .is-daylight .sct-day { opacity: 1; }
+  .sct-day path { fill: none; stroke: var(--sun); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .is-daylight .sct-day path { stroke-dashoffset: 0; transition: stroke-dashoffset 520ms var(--ease-out); }
+
+  .sct-scrub { position: absolute; inset: 0 0 84px; border-radius: 34px 34px 6px 6px; outline-offset: -4px; }
+  .sct-scrub:focus-visible { outline: 2px solid var(--ink); }
+
+  .sct-top { position: absolute; inset: 0 0 auto; color: var(--ink); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .sct-where { position: absolute; left: 18px; top: 13px; font-size: 13px; line-height: 17px; font-weight: 600; }
+  .sct-where span { display: block; font-size: 12px; font-weight: 400; transition: opacity var(--dur-1); }
+  .sct-now { position: absolute; right: 16px; top: 9px; font-size: 38px; line-height: 40px; font-weight: 600; letter-spacing: -.5px; transform-origin: 100% 0; transition: transform var(--dur-2) var(--ease-out); }
+  .sct-tag { position: absolute; right: 62px; top: 13px; font-size: 13px; line-height: 17px; opacity: 0; transition: opacity var(--dur-1); }
+  .sct-then { position: absolute; left: 16px; top: 28px; opacity: 0; transition: opacity var(--dur-1); }
+  .sct-then b { display: block; font-size: 38px; line-height: 38px; font-weight: 600; letter-spacing: -.5px; }
+  .sct-then span { display: block; margin-left: 2px; font-size: 13px; line-height: 16px; white-space: nowrap; }
+  .is-away .sct-now { transform: translateY(4px) scale(.4); }
+  .is-away .sct-tag, .is-away .sct-then { opacity: 1; }
+  .is-away .sct-where span { opacity: 0; }
+
+  .sct-light {
+    position: absolute; inset: auto 0 0; height: 82px; padding: 17px 20px 0; border: 0; border-radius: 6px 6px 34px 34px;
+    background: none; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; cursor: inherit; touch-action: none; outline-offset: -4px;
+  }
+  .sct-light b { display: block; font-size: 21px; line-height: 26px; font-weight: 600; white-space: nowrap; }
+  .sct-light span { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); white-space: nowrap; }
+  .sct-ends { position: absolute; top: 166px; font-size: 12px; line-height: 15px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity var(--dur-1); pointer-events: none; }
+  .is-daylight .sct-ends { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .sct *, .sct { transition-duration: 0s !important; }
+  }
+</style>
+
+<main class="sct" id="sct">
+  <div class="sct-sky" id="sct-sky"></div>
+  <svg viewBox="0 0 208 248" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <clipPath id="sct-up"><rect x="-20" y="-20" width="248" height="184"/></clipPath>
+      <clipPath id="sct-down"><rect x="-20" y="164" width="248" height="90"/></clipPath>
+      <radialGradient id="sct-halo"><stop offset="0" stop-color="var(--sun)" stop-opacity=".75"/><stop offset=".35" stop-color="var(--sun)" stop-opacity=".28"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sct-ember"><stop offset="0" stop-color="var(--sun-low)" stop-opacity=".95"/><stop offset="1" stop-color="var(--sun-low)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sct-line"><stop offset="0" stop-color="var(--sun-low)" stop-opacity="0"/><stop offset=".3" stop-color="var(--sun-low)"/><stop offset=".7" stop-color="var(--sun-low)"/><stop offset="1" stop-color="var(--sun-low)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g id="sct-stars" fill="var(--ink)"></g>
+    <g clip-path="url(#sct-up)">
+      <ellipse id="sct-embers" cy="164" rx="92" ry="34" fill="url(#sct-ember)"/>
+      <path class="sct-path" data-path stroke="var(--ink)" stroke-opacity=".5"/>
+      <path class="sct-trail" data-trail stroke="var(--ink)"/>
+      <g class="sct-day"><path id="sct-arc" pathLength="1"/></g>
+    </g>
+    <g clip-path="url(#sct-down)">
+      <path class="sct-path" data-path stroke="var(--text-muted)" stroke-opacity=".6"/>
+      <path class="sct-trail" data-trail stroke="var(--text)"/>
+    </g>
+    <path d="M0 164H208" stroke="var(--text)" stroke-width="1"/>
+    <rect id="sct-gleam" y="162.6" height="2.8" fill="url(#sct-line)"/>
+    <circle id="sct-ghost" r="4.5" fill="none" stroke-width="2"/>
+    <g class="sct-dots" id="sct-dots"></g>
+    <circle id="sct-ripple" r="0" fill="none" stroke-width="2"/>
+    <g clip-path="url(#sct-up)"><g data-sun><circle r="46" fill="url(#sct-halo)"/><circle r="12" data-disc/></g><g data-sun><circle r="46" fill="url(#sct-halo)"/><circle r="12" data-disc/></g></g>
+    <g clip-path="url(#sct-down)"><g data-sun><circle r="11" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/></g><g data-sun><circle r="11" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/></g></g>
+  </svg>
+
+  <div class="sct-scrub" id="sct-scrub" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="-1440" aria-valuemax="1440"></div>
+
+  <div class="sct-top" aria-hidden="true">
+    <div class="sct-where"><b id="sct-date"></b><span>Skerra Point</span></div>
+    <div class="sct-tag">now</div>
+    <div class="sct-now" id="sct-now"></div>
+    <div class="sct-then"><b id="sct-time"></b><span id="sct-off"></span></div>
+  </div>
+  <div class="sct-ends" id="sct-rise" aria-hidden="true"></div>
+  <div class="sct-ends" id="sct-set" aria-hidden="true"></div>
+  <button type="button" class="sct-light" id="sct-light"><b id="sct-phase"></b><span id="sct-detail"></span></button>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('sct-' + id), root = document.getElementById('sct');
+  const all = (sel) => [...root.querySelectorAll(sel)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, f) => a + (b - a) * f;
+  const mod = (v, n) => ((v % n) + n) % n;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+  /* ---- the sun: 57.2 N on 15 April, solar noon at 12:00. All times are minutes from midnight today ---- */
+  const DAY = 1440, RAD = Math.PI / 180, LAT = 57.2 * RAD, DEC = 9.7 * RAD;
+  const altitude = (t) => Math.asin(Math.sin(LAT) * Math.sin(DEC) + Math.cos(LAT) * Math.cos(DEC) * Math.cos((t / 4 - 180) * RAD)) / RAD;
+  const hourAngle = (alt) => Math.acos((Math.sin(alt * RAD) - Math.sin(LAT) * Math.sin(DEC)) / (Math.cos(LAT) * Math.cos(DEC))) / RAD * 4;
+  const EVENTS = [[-18, 'Night ends', 'Night falls'], [-12, 'Nautical dawn', 'Nautical dusk'], [-6, 'Civil dawn', 'Civil dusk'], [-0.83, 'Sunrise', 'Sunset']]
+    .flatMap(([alt, dawn, dusk]) => { const h = Math.round(hourAngle(alt)); return [{ t: 720 - h, name: dawn, alt }, { t: 720 + h, name: dusk, alt }]; })
+    .sort((a, b) => a.t - b.t);
+  const RISE = EVENTS.find((e) => e.name === 'Sunrise').t, SET = EVENTS.find((e) => e.name === 'Sunset').t;
+
+  /* ---- the crown turns through a list of stops: every 5 minutes, and every event to the minute ---- */
+  const STEP = 5, PX_PER_DETENT = 40, TOP_SPEED = 90;
+  const START = 16 * 60 + 40, opened = performance.now();
+  let now = START, stops = [], home = 0;
+  function layStops() {
+    const ev = [-1, 0, 1, 2].flatMap((d) => EVENTS.map((e) => ({ t: e.t + d * DAY, name: e.name })));
+    const list = new Map();
+    for (let t = Math.ceil((now - DAY) / STEP) * STEP; t <= now + DAY; t += STEP) list.set(t, null);
+    for (const e of [...ev, { t: now, name: null, home: true }, { t: now - DAY, name: null }, { t: now + DAY, name: null }]) {
+      if (e.t < now - DAY || e.t > now + DAY) continue;
+      for (const t of [...list.keys()]) if (Math.abs(t - e.t) < 2.5 && !list.get(t)) list.delete(t); // no double click beside an event
+      list.set(e.t, e.name || list.get(e.t) || null);
+    }
+    stops = [...list].map(([t, name]) => ({ t, name })).sort((a, b) => a.t - b.t);
+    home = stops.findIndex((s) => s.t === now);
+  }
+  const timeAt = (i) => { const a = clamp(Math.floor(i), 0, stops.length - 1), b = Math.min(a + 1, stops.length - 1); return lerp(stops[a].t, stops[b].t, clamp(i - a, 0, 1)); };
+  const indexOf = (t) => {
+    let a = 0, b = stops.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (stops[m].t <= t) a = m; else b = m; }
+    return a + clamp((t - stops[a].t) / (stops[b].t - stops[a].t), 0, 1);
+  };
+  layStops();
+
+  /* ---- words ---- */
+  const two = (n) => String(n).padStart(2, '0');
+  const clock = (t) => { const m = mod(Math.round(t), DAY); return `${two(Math.floor(m / 60))}:${two(m % 60)}`; };
+  const span = (min) => { const m = Math.round(Math.abs(min)), h = Math.floor(m / 60); return [h && `${h} h`, (m % 60 || !h) && `${m % 60} min`].filter(Boolean).join(' '); };
+  const spoken = (s) => s.replace(/(\d+) h\b/, (_, n) => `${n} hour${n === '1' ? '' : 's'}`).replace(/(\d+) min/, (_, n) => `${n} minute${n === '1' ? '' : 's'}`);
+  const dayName = (t) => ['Yesterday', 'Today', 'Tomorrow'][Math.floor(t / DAY) + 1];
+  const eventAt = (t) => EVENTS.find((e) => Math.abs(mod(t, DAY) - e.t) < 0.5);
+  function light(t) {
+    const m = mod(Math.round(t), DAY), ev = eventAt(m), alt = altitude(m), am = m < 720;
+    const phase = ev ? ev.name : alt > -0.83 ? 'Day' : alt > -18 ? (am ? 'Dawn' : 'Dusk') : 'Night';
+    const detail = m === RISE || m === SET ? `${span(SET - RISE)} of daylight`
+      : m < RISE ? `${span(RISE - m)} before sunrise` : m > SET ? `${span(m - SET)} after sunset`
+      : m - RISE < SET - m ? `${span(m - RISE)} after sunrise` : `${span(SET - m)} before sunset`;
+    return { phase, detail };
+  }
+  function nextTurn() { const m = mod(now, DAY); return m < RISE ? [RISE - m, 'until sunrise'] : m < SET ? [SET - m, 'until sunset'] : [RISE + DAY - m, 'until sunrise']; }
+
+  /* ---- drawing ---- */
+  const W = 208, HOR = 164, K = 1.85;
+  const X = (t) => mod(t, DAY) / DAY * W, Y = (t) => HOR - altitude(t) * K;
+  const trace = (a, b) => { // along the curve, lifting the pen at midnight
+    let d = '', prev = null;
+    const n = Math.max(1, Math.ceil(Math.abs(b - a) / 12));
+    for (let i = 0; i <= n; i++) {
+      const t = lerp(a, b, i / n), x = X(t);
+      if (prev !== null && Math.abs(x - prev) > W / 2) {
+        const out = prev > W / 2 ? W : 0; d += `L${out} ${Y(t).toFixed(1)}M${W - out} ${Y(t).toFixed(1)}`; prev = W - out;
+      }
+      d += `${prev === null ? 'M' : 'L'}${x.toFixed(1)} ${Y(t).toFixed(1)}`; prev = x;
+    }
+    return d;
+  };
+  { let d = ''; for (let t = 0; t <= DAY; t += 12) d += `${t ? 'L' : 'M'}${(t / DAY * W).toFixed(1)} ${Y(t).toFixed(1)}`; all('[data-path]').forEach((p) => p.setAttribute('d', d)); }
+  $('arc').setAttribute('d', trace(RISE, SET));
+  put($('rise'), clock(RISE)); put($('set'), clock(SET));
+  $('rise').style.left = X(RISE) + 9 + 'px'; $('set').style.right = W - X(SET) + 9 + 'px';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const dots = EVENTS.map((e) => {
+    const c = document.createElementNS(NS, 'circle'), up = e.alt > -1;
+    c.setAttribute('cx', X(e.t)); c.setAttribute('cy', Y(e.t)); c.setAttribute('r', up ? 4 : 3.2);
+    $('dots').append(c);
+    return { ...e, el: c, pop: 0 };
+  });
+  // Stars come out one by one: the bright ones while there is still a glow.
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 46 }, () => {
+    const c = document.createElementNS(NS, 'circle'), size = rnd() ** 3;
+    c.setAttribute('cx', (rnd() * W).toFixed(1)); c.setAttribute('cy', (6 + rnd() * 150).toFixed(1)); c.setAttribute('r', (0.5 + size * 0.9).toFixed(2));
+    $('stars').append(c);
+    return { c, from: -5 - (1 - size) * 11 };
+  });
+  const SKY = [[-18, 'night'], [-12, 'late'], [-4.5, 'glow'], [1.5, 'low'], [14, 'day']];
+  function sky(alt) {
+    let i = 0; while (i < SKY.length - 2 && alt > SKY[i + 1][0]) i++;
+    const [a, from] = SKY[i], [b, to] = SKY[i + 1], p = (clamp((alt - a) / (b - a), 0, 1) * 100).toFixed(1);
+    const mix = (end) => `color-mix(in oklab, var(--${to}-${end}) ${p}%, var(--${from}-${end}))`;
+    return `linear-gradient(${mix('up')} 42%, ${mix('low')})`;
+  }
+
+  let target = home, pos = home, vel = 0;   // where the crown points, and where the sun is, in stops
+  let coasting = false, ride = null, bump = 0, ripple = 0, daylight = false, away = false, lastT = now;
+  const suns = all('[data-sun]'), discs = all('[data-disc]'), trails = all('[data-trail]');
+  function draw() {
+    const t = timeAt(pos), x = X(t) + bump * 5, y = Y(t), alt = altitude(t);
+    $('sky').style.background = sky(alt);
+    suns.forEach((g, i) => g.setAttribute('transform', `translate(${i % 2 ? x + (x < W / 2 ? W : -W) : x} ${y})`)); // the second one is the wrap at midnight
+    const heat = clamp((9 - alt) / 10, 0, 1);
+    discs.forEach((c) => { c.style.fill = `color-mix(in oklab, var(--disc-low) ${(heat * 80).toFixed(0)}%, var(--sun))`; });
+    const ember = Math.exp(-(((alt + 1.2) / 4.4) ** 2));
+    $('embers').setAttribute('cx', x); $('embers').setAttribute('opacity', (ember * 0.95).toFixed(3));
+    // The horizon lights up under the sun as the disc touches it.
+    const touch = clamp(1 - Math.abs(y - HOR) / 15, 0, 1), half = 12 + touch * 90;
+    $('gleam').setAttribute('x', x - half); $('gleam').setAttribute('width', half * 2);
+    $('gleam').setAttribute('opacity', touch.toFixed(3));
+    $('stars').style.display = alt < -4 ? '' : 'none';
+    if (alt < -4) for (const s of stars) s.c.setAttribute('opacity', clamp((s.from - alt) / 3, 0, 0.9).toFixed(2));
+
+    const d = away ? trace(now, t) : '';
+    trails.forEach((p) => p.setAttribute('d', d));
+    const gx = X(now), gy = Y(now);
+    $('ghost').setAttribute('cx', gx); $('ghost').setAttribute('cy', gy);
+    $('ghost').style.cssText = `stroke:var(--${gy < HOR ? 'ink' : 'text'});fill:var(--${gy < HOR ? 'day-up' : 'bg'});opacity:${away && !daylight ? 1 : 0}`;
+    const lo = Math.min(now, t), hi = Math.max(now, t);
+    for (const e of dots) {
+      const passed = [-1, 0, 1, 2].some((n) => e.t + n * DAY >= lo - 0.4 && e.t + n * DAY <= hi + 0.4);
+      e.el.style.stroke = 'var(--text)'; e.el.style.fill = passed ? 'var(--text)' : 'var(--bg)';
+      e.el.style.transform = `scale(${1 + e.pop * 1.1})`;
+    }
+    $('ripple').setAttribute('cx', x); $('ripple').setAttribute('cy', y);
+    $('ripple').setAttribute('r', 12 + (1 - ripple) * 22); $('ripple').setAttribute('opacity', (ripple * 0.8).toFixed(3));
+    $('ripple').style.stroke = alt > -0.9 ? 'var(--ink)' : 'var(--text)';
+
+    put($('now'), clock(now));
+    put($('date'), away ? dayName(t) : 'Wed 15');
+    put($('time'), clock(t));
+    const off = Math.round(t - now);
+    put($('off'), off ? `${off > 0 ? '+' : '\u2212'}${span(off)}` : 'now');
+    let a, b;
+    if (daylight) { a = span(SET - RISE); b = 'of daylight'; }
+    else if (away) ({ phase: a, detail: b } = light(t));
+    else { const [m, what] = nextTurn(); a = span(m); b = what; }
+    put($('phase'), a); put($('detail'), b);
+    root.classList.toggle('is-away', away);
+    root.classList.toggle('is-daylight', daylight);
+  }
+
+  function valueText() {
+    const t = timeAt(Math.round(target)), off = Math.round(t - now), l = light(t);
+    return off ? `${clock(t)} ${dayName(t).toLowerCase()}, ${l.phase.toLowerCase()}, ${spoken(span(off))} ${off > 0 ? 'from now' : 'ago'}` : `${clock(now)}, now, ${l.phase.toLowerCase()}`;
+  }
+  function settled() {
+    $('scrub').setAttribute('aria-valuenow', Math.round(timeAt(Math.round(target)) - now));
+    $('scrub').setAttribute('aria-valuetext', valueText());
+    const [m, what] = nextTurn();
+    $('light').setAttribute('aria-label', daylight ? `${spoken(span(SET - RISE))} of daylight, sunrise ${clock(RISE)}, sunset ${clock(SET)}. Hide day length` : away ? 'Back to now' : `${spoken(span(m))} ${what}. Show day length`);
+  }
+
+  /* ---- motion ---- */
+  let raf = 0, before = 0;
+  function crossed(from, to) { // every event the sun rolls over kicks its dot: the haptic we do not have
+    if (Math.abs(to - from) > 300 || from === to) return;
+    for (const e of dots) for (let n = -1; n < 3; n++) {
+      const at = e.t + n * DAY;
+      if ((from < at - 0.4 && to >= at - 0.4) || (from > at + 0.4 && to <= at + 0.4)) {
+        e.pop = 1;
+        if (e.alt > -1) ripple = 1;
+        if (lastInput === 'touch' && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(e.alt > -1 ? 18 : 8);
+      }
+    }
+  }
+  function frame(at) {
+    const dt = clamp((at - before) / 1000, 0.001, 0.032);
+    before = at;
+    if (hf.reducedMotion) { pos = target; vel = bump = ripple = 0; ride = null; dots.forEach((e) => { e.pop = 0; }); }
+    else {
+      if (ride) {
+        const p = clamp((at - ride.at) / ride.ms, 0, 1);
+        pos = lerp(ride.from, target, p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
+        if (p === 1) ride = null;
+      } else {
+        const k = coasting ? 170 : 900, c = 2 * Math.sqrt(k);
+        for (let i = 0; i < 4; i++) { vel += (k * (target - pos) - c * vel) * dt / 4; pos += vel * dt / 4; }
+        if (Math.abs(target - pos) < 0.01 && Math.abs(vel) < 0.1) { pos = target; vel = 0; coasting = false; }
+      }
+      bump *= Math.exp(-dt * 12); if (Math.abs(bump) < 0.02) bump = 0;
+      ripple *= Math.exp(-dt * 5.5); if (ripple < 0.02) ripple = 0;
+      for (const e of dots) { e.pop *= Math.exp(-dt * 9); if (e.pop < 0.02) e.pop = 0; }
+      const t = timeAt(pos); if (!ride) crossed(lastT, t); lastT = t;
+    }
+    if (away && pos === target && target === home && !grab) away = false;
+    draw();
+    raf = ride || pos !== target || bump || ripple || dots.some((e) => e.pop) ? requestAnimationFrame(frame) : 0;
+    if (!raf) settled();
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  /* ---- moving, resting, going home ---- */
+  let lastInput = '', idleTimer, speakTimer, journey = 0;
+  function catchSun() { if (ride || coasting) { ride = null; target = pos; vel = 0; coasting = false; } }
+  function go(next, glide = false) {
+    const end = clamp(next, 0, stops.length - 1);
+    if (next !== end) bump = clamp(bump + (next - end) * 0.3, -1, 1);
+    journey += Math.abs(end - target);
+    target = end; ride = null; coasting = glide; daylight = false;
+    if (Math.abs(target - home) > 0.02) away = true;
+    wake(); settled(); later();
+  }
+  function later() {
+    clearTimeout(idleTimer); clearTimeout(speakTimer);
+    if (grab) return;
+    if (!hf.preview) speakTimer = setTimeout(() => { if (away && document.activeElement !== $('scrub')) hf.announce(valueText()); }, 600);
+    // A stray nudge is put right quickly. After a real look around, there is time to read; longer still from the keyboard.
+    if (!hf.preview && away) idleTimer = setTimeout(goHome, journey <= 1.01 ? 1500 : lastInput === 'key' ? 12000 : 4500);
+  }
+  function goHome() {
+    clearTimeout(idleTimer); clearTimeout(speakTimer);
+    journey = 0; vel = 0; coasting = false;
+    if (hf.reducedMotion && away) root.animate([{ opacity: 0.2 }, { opacity: 1 }], 260);
+    ride = { from: pos, at: performance.now(), ms: 420 + Math.min(260, Math.abs(home - pos)) };
+    target = home;
+    wake(); settled();
+    if (!hf.preview && away) hf.announce(`Back to now, ${clock(now)}`);
+  }
+  function tap() {
+    if (away) return goHome();
+    daylight = !daylight;
+    draw(); settled();
+    if (daylight) hf.announce(`${spoken(span(SET - RISE))} of daylight. Sunrise ${clock(RISE)}, sunset ${clock(SET)}`);
+  }
+  // Let go: slow turns rest on the nearest stop. A hard spin rolls on, and settles on an event if one is close.
+  function release(speed) {
+    const fast = Math.abs(speed) > 26, ahead = clamp(fast ? target + clamp(speed, -TOP_SPEED, TOP_SPEED) * 0.12 : target, 0, stops.length - 1);
+    let best = Math.round(ahead);
+    if (fast) for (let i = Math.ceil(ahead) - 8; i <= ahead + 8; i++) if (stops[i]?.name && (i - target) * Math.sign(speed) >= 0 && (!stops[best].name || Math.abs(i - ahead) < Math.abs(best - ahead))) best = i;
+    go(best, fast);
+  }
+  function nextEvent(dir) {
+    const at = Math.round(target);
+    for (let i = at + dir; i >= 0 && i < stops.length; i += dir) if (stops[i].name || i === home) return i;
+    return dir > 0 ? stops.length - 1 : 0;
+  }
+
+  /* ---- crown (wheel) ---- */
+  let rate = 0, crownAt = 0, budget = 4, restTimer;
+  function crown(turn) { // detents, positive is later. Browsers may merge several events into one
+    const t0 = performance.now(), dt = clamp((t0 - crownAt) / 1000, 0.004, 0.25);
+    crownAt = t0; lastInput = 'crown';
+    if (!turn) return;
+    if (Math.sign(turn) !== Math.sign(rate)) rate = 0;   // changing direction is always precise
+    rate += (turn / dt - rate) * (1 - Math.exp(-dt / 0.07));
+    const f = clamp((Math.abs(rate) - 12) / 24, 0, 1), gain = 1 + 3 * f * f * (3 - 2 * f); // 5 minutes a click, up to 20
+    budget = Math.min(4, budget + TOP_SPEED * dt);
+    const step = Math.min(Math.abs(turn) * gain, budget);
+    budget -= step;
+    if (ride || coasting) { catchSun(); target = Math.round(target); }
+    go(target + Math.sign(turn) * step);
+    if (grab) { grab.t0 = timeAt(target); grab.x = grab.last; }
+    clearTimeout(restTimer);
+    const speed = Math.sign(turn) * Math.min(Math.abs(rate) * gain, TOP_SPEED);
+    restTimer = setTimeout(() => { if (!grab) release(speed); rate = 0; }, 110);
+  }
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; // browser zoom
+    e.preventDefault();
+    const click = Math.abs(e.wheelDeltaY || 0), px = Math.abs(e.deltaY); // one click of a mouse wheel is one detent
+    const turn = px % 100 === 0 ? px / 100 : click && click % 120 === 0 && click !== px * 3 ? click / 120 : px / PX_PER_DETENT;
+    crown(-Math.sign(e.deltaY) * turn);
+  }, { passive: false });
+
+  /* ---- finger on the sun, or anywhere else on the face ---- */
+  let grab = null, dragged = false;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    clearTimeout(restTimer); clearTimeout(idleTimer);
+    catchSun();
+    dragged = false;
+    grab = { id: e.pointerId, x: e.clientX, last: e.clientX, t0: timeAt(target), v: 0, at: e.timeStamp, live: false };
+    lastInput = e.pointerType === 'mouse' ? 'mouse' : 'touch';
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    if (!grab.live) {
+      if (Math.abs(e.clientX - grab.x) < 5) return;
+      grab.live = dragged = true;
+      root.setPointerCapture(e.pointerId); root.classList.add('is-held');
+    }
+    const dt = (e.timeStamp - grab.at) / 1000;
+    if (dt > 0) { grab.v += ((e.clientX - grab.last) / dt - grab.v) * Math.min(1, dt / 0.04); grab.at = e.timeStamp; grab.last = e.clientX; }
+    // The sun stays under the finger, except that it clings to an event for a pixel or so either side.
+    let t = grab.t0 + (e.clientX - grab.x) / W * DAY;
+    const near = stops.find((s) => s.name && Math.abs(s.t - t) < 9);
+    if (near) t = near.t;
+    const i = indexOf(t);
+    go(t < now - DAY || t > now + DAY ? i + Math.sign(t - now) * 0.4 : i);
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const { v, live, at } = grab;
+    grab = null; root.classList.remove('is-held');
+    if (live) release(e.type === 'pointerup' && e.timeStamp - at < 60 ? v / W * DAY / STEP : 0);
+    else if (away) later();
+  };
+  addEventListener('pointerup', drop);
+  addEventListener('pointercancel', drop);
+  root.addEventListener('click', () => { if (dragged) dragged = false; else tap(); });
+
+  /* ---- keyboard ---- */
+  let held = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const dir = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    held = e.repeat ? held + 1 : 0;
+    let next;
+    if (dir) next = Math.round(target) + dir * (held > 10 ? 4 : 1);
+    else if (e.key === 'PageUp') next = nextEvent(1);
+    else if (e.key === 'PageDown') next = nextEvent(-1);
+    else if (e.key === 'Home' || e.key === 'Escape') { if (daylight || away) { e.preventDefault(); tap(); } return; }
+    else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target !== $('light')) { e.preventDefault(); lastInput = 'key'; return tap(); }
+    else return;
+    e.preventDefault();
+    clearTimeout(restTimer); lastInput = 'key';
+    if (ride || coasting) { catchSun(); next = e.key.startsWith('Page') ? nextEvent(e.key === 'PageUp' ? 1 : -1) : Math.round(target) + dir; }
+    go(next, e.key.startsWith('Page'));
+  });
+
+  /* ---- the real clock keeps running ---- */
+  if (!hf.preview) setInterval(() => {
+    const next = START + Math.floor((performance.now() - opened) / 60000);
+    if (next === now || grab || raf) return;
+    const t = timeAt(target), resting = !away;
+    now = next; layStops();
+    target = pos = resting ? home : Math.round(indexOf(t)); lastT = timeAt(pos);
+    draw(); settled();
+  }, 1000);
+
+  draw(); settled();
+
+  /* Gallery card: someone rolls the afternoon into dusk, click by click, and back. */
+  if (hf.preview) {
+    target = pos = indexOf(SET - 60); away = true; lastT = timeAt(pos); draw();
+    if (!hf.reducedMotion) {
+      const turn = (n, dir, gap) => Array.from({ length: n }, () => [gap, dir]);
+      const script = [...turn(12, 1, 82), [1800, 0], ...turn(15, 1, 110), [900, 0], ...turn(20, 1, 100), [1800, 0], [500, 'back'], [2200, 0]];
+      let i = 0, timer;
+      const play = () => {
+        const [gap, move] = script[i % script.length];
+        timer = setTimeout(() => {
+          if (move === 'back') { target = Math.round(indexOf(SET - 60)); ride = { from: pos, at: performance.now(), ms: 1600 }; wake(); }
+          else if (move) go(Math.round(target) + move);
+          i++; play();
+        }, gap);
+      };
+      hf.on('pause', () => clearTimeout(timer));
+      hf.on('resume', () => { clearTimeout(timer); play(); });
+      if (!hf.paused) play();
+    } else { target = pos = indexOf(SET); draw(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

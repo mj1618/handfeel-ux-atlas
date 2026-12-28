@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall label: The Whale in the Stairwell</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .rls { position: relative; display: grid; grid-template-rows: 60px minmax(0, 1fr); height: 100%; min-height: 560px; background: var(--bg); color: var(--text); overflow: hidden; font-size: 14px; line-height: 20px; }
+  .rls [hidden] { display: none !important; }
+  .rls button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .rls button[aria-disabled=true] { color: var(--text-muted); cursor: default; }
+  .rls button[aria-disabled=true] svg { opacity: .45; }
+  .rls svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- toolbar ---- */
+  .rls-bar { display: flex; align-items: center; gap: 6px; padding: 0 24px 0 32px; border-bottom: 1px solid var(--border); }
+  .rls-bar p { margin: 0 auto 0 0; color: var(--text-muted); }
+  .rls-bar p b { color: var(--text); font-weight: 600; margin-right: 10px; }
+  .rls-bar button { height: 44px; padding: 0 12px; border-radius: calc(var(--radius) * .7); font-weight: 600; }
+  .rls-bar button:not([aria-disabled=true]):hover { background: var(--surface-2); }
+  .rls-bar .rls-arrow { width: 44px; padding: 0; display: grid; place-items: center; }
+  .rls-ver { min-width: 176px; text-align: center; line-height: 17px; font-variant-numeric: tabular-nums; }
+  .rls-ver b { display: block; font-weight: 600; }
+  .rls-ver span { font-size: 13px; color: var(--text-muted); }
+  .rls-diff { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+  .rls-diff i { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--text-muted); transition: background var(--dur-2); }
+  .rls-diff i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 12px; height: 12px; border-radius: 6px; background: var(--text-muted); transition: transform var(--dur-2) var(--ease-out), background var(--dur-2); }
+  .rls-diff[aria-pressed=true] i { background: var(--accent); box-shadow: none; }
+  .rls-diff[aria-pressed=true] i::after { transform: translateX(14px); background: var(--on-accent); }
+
+  /* ---- desk: facts, then the label itself ---- */
+  .rls-desk { display: grid; grid-template-columns: 216px minmax(0, 620px); gap: 36px; align-items: start; padding: 32px 0 40px 32px; overflow: hidden auto; }
+  .rls-side { position: sticky; top: 0; }
+  .rls-side h2 { margin: 0 0 6px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .rls-side ul { list-style: none; margin: 0 0 28px; padding: 0; }
+  .rls-side li + li { border-top: 1px solid var(--border); }
+  .rls-side li button { display: grid; grid-template-columns: 24px 1fr; align-items: center; width: 100%; min-height: 44px; text-align: left; color: var(--text-muted); }
+  .rls-side li button:hover, .rls-side li button[aria-pressed=true] { color: var(--text); }
+  .rls-side li svg { width: 15px; color: var(--good); }
+  .rls-side li button.is-lost svg { color: var(--bad); }
+  .rls-sum { margin: 12px 0 0; line-height: 22px; color: var(--text-muted); }
+  .rls-sum ins, .rls-sum del { font-weight: 600; }
+  .rls-base { display: grid; border: 1px solid var(--border); border-radius: calc(var(--radius) * .7); overflow: hidden; }
+  .rls-base button { min-height: 44px; padding: 0 12px; text-align: left; }
+  .rls-base button + button { border-top: 1px solid var(--border); }
+  .rls-base button[aria-checked=true] { background: var(--surface-2); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+  .rls-base button:focus-visible { outline-offset: -3px; }
+
+  .rls-page { position: relative; min-height: 604px; padding: 34px 56px 44px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); overflow: clip; }
+  .rls-bones { width: 100%; height: 104px; stroke-width: 2.2 !important; }
+  .rls-page h1 { margin: 20px 0 20px; font: 600 35px/40px var(--font-display); letter-spacing: -.01em; }
+  .rls-text { font: 400 18px/29px var(--font-display); }
+  .rls-p { position: relative; margin: 0 0 16px; }
+  .rls-layer { position: absolute; inset: 0 0 auto; }
+  .rls-layer span.w { display: inline-block; }
+  .rls-layer.is-new span.w { opacity: 0; }
+  .rls mark { background: none; color: inherit; border-radius: 3px; transition: background var(--dur-2), box-shadow var(--dur-2); }
+  .rls mark.is-lit { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, var(--surface)); }
+  .rls-slip { text-decoration: underline wavy 1.5px var(--bad); text-underline-offset: 4px; }
+  .rls ins { text-decoration: underline 2px; text-underline-offset: 4px; color: var(--good); }
+  .rls del { text-decoration: line-through 1.5px; color: var(--bad); }
+  .rls-text ins { background: color-mix(in srgb, var(--good) 9%, var(--surface)); }
+  .rls-sweep { position: absolute; left: 0; right: 0; top: -150px; height: 150px; opacity: 0; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 17%, transparent) 82%, color-mix(in srgb, var(--accent) 46%, transparent) 99%, transparent); }
+
+  /* ---- dock ---- */
+  .rls-dock { position: absolute; right: 32px; bottom: 28px; width: 56px; z-index: 3; user-select: none; -webkit-user-select: none; }
+  .rls-pill { position: absolute; bottom: 68px; right: 0; width: 56px; height: 56px; border-radius: 28px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); transition: height 420ms var(--ease-spring), opacity var(--dur-1), visibility 0s; }
+  .rls[data-dock=closed] .rls-pill { height: 56px; opacity: 0; visibility: hidden; transform: translateY(40px); transition: height var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), opacity var(--dur-1) 60ms, visibility 0s var(--dur-2); }
+  .rls[data-dock=stack] .rls-pill { height: 224px; }
+  .rls[data-dock=slider] .rls-pill { height: 356px; }
+  .rls-corner { position: relative; width: 56px; height: 56px; border-radius: 28px !important; background: var(--accent) !important; color: var(--on-accent); box-shadow: var(--shadow); display: grid; place-items: center; transition: transform var(--dur-1) var(--ease-out); }
+  .rls-corner:active { transform: scale(.92); }
+  .rls-corner svg { grid-area: 1/1; width: 24px; opacity: 0; transform: scale(.5) rotate(-40deg); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-out); }
+  .rls-corner[data-icon=tools] .i-tools, .rls-corner[data-icon=close] .i-close, .rls-corner[data-icon=back] .i-back, .rls-corner[data-icon=stop] .i-stop { opacity: 1; transform: none; }
+
+  .rls-stack { position: absolute; bottom: 68px; right: 0; width: 56px; height: 224px; display: grid; grid-template-rows: repeat(4, 1fr); padding: 6px 0; opacity: 0; visibility: hidden; transition: opacity var(--dur-1), visibility 0s var(--dur-1); }
+  .rls[data-dock=stack] .rls-stack { opacity: 1; visibility: visible; transition: opacity var(--dur-2) 60ms; }
+  .rls-stack button { position: relative; display: grid; place-items: center; width: 56px; border-radius: 26px; }
+  .rls-stack svg { width: 22px; }
+  .rls-stack span { position: absolute; right: 64px; padding: 7px 12px; border-radius: calc(var(--radius) * .7); background: var(--surface); box-shadow: 0 0 0 1px var(--border); font-weight: 600; white-space: nowrap; transform: translateX(14px); opacity: 0; transition: transform var(--dur-3) var(--ease-spring), opacity var(--dur-2); }
+  .rls-stack button:nth-child(3) span { transition-delay: 30ms; } .rls-stack button:nth-child(2) span { transition-delay: 60ms; } .rls-stack button:nth-child(1) span { transition-delay: 90ms; }
+  .rls[data-dock=stack] .rls-stack span { transform: none; opacity: 1; }
+  .rls-stack button:hover, .rls-stack button:focus-visible { color: var(--accent); }
+  .rls-stack button:hover span { background: var(--text); color: var(--bg); box-shadow: none; transition-delay: 0s; }
+
+  .rls-slider { position: absolute; bottom: 68px; right: 0; width: 226px; height: 356px; border-radius: 28px; cursor: grab; touch-action: none; opacity: 0; visibility: hidden; transition: opacity var(--dur-1), visibility 0s var(--dur-1); }
+  .rls[data-dock=slider] .rls-slider { opacity: 1; visibility: visible; transition: opacity var(--dur-2) 90ms; }
+  .rls-slider.is-held { cursor: grabbing; }
+  .rls-slider:focus-visible { outline: 0; }
+  .rls-slider:focus-visible .rls-thumb { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .rls-rail { position: absolute; right: 27px; top: 30px; bottom: 30px; width: 2px; background: var(--border); }
+  .rls-dot { position: absolute; right: 24px; width: 8px; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--text-muted); }
+  .rls-now { position: absolute; right: 18px; width: 20px; height: 20px; margin-top: -10px; border-radius: 10px; border: 2px solid var(--text); background: var(--surface); }
+  .rls-band { position: absolute; right: 25px; top: 0; width: 6px; height: 1px; transform-origin: top; background: var(--accent); }
+  .rls-thumb { position: absolute; right: 6px; top: -22px; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--text), 0 2px 6px rgb(0 0 0 / .2); transition: background var(--dur-1), color var(--dur-1), box-shadow var(--dur-1); }
+  .rls-thumb.is-off { background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 10px rgb(0 0 0 / .28); }
+  .rls-thumb svg { grid-area: 1/1; width: 22px; }
+  .rls-thumb .i-ring { position: absolute; left: -6px; top: -6px; width: 56px; opacity: 0; color: var(--accent); }
+  .rls-thumb.is-busy .i-ring { opacity: 1; animation: rls-turn .8s linear infinite; }
+  @keyframes rls-turn { to { transform: rotate(1turn); } }
+  .rls-name { position: absolute; right: 68px; width: 158px; height: 40px; margin-top: -20px; display: grid; align-content: center; text-align: right; transform-origin: 100% 50%; transform: scale(calc(1 + .3 * var(--n))); font-weight: 600; line-height: 17px; color: color-mix(in srgb, var(--text) calc(var(--n) * 100%), var(--text-muted)); }
+  .rls-name small { font-size: 11px; line-height: 14px; font-weight: 500; color: var(--text-muted); height: calc(14px * var(--n)); opacity: var(--n); overflow: hidden; }
+
+  .rls-note { position: absolute; right: 68px; bottom: 6px; display: flex; align-items: center; justify-content: flex-end; min-height: 44px; width: 188px; text-align: right; color: var(--text); line-height: 18px; animation: rls-in var(--dur-2) var(--ease-out); }
+  .rls-note button { flex: none; height: 44px; padding: 0 0 0 12px; color: var(--accent); font-weight: 600; }
+  @keyframes rls-in { from { opacity: 0; transform: translateX(10px); } }
+
+  @media (max-width: 1130px) { /* tablet: the facts move under the label */
+    .rls-desk { grid-template-columns: minmax(0, 620px); gap: 20px; }
+    .rls-side { grid-row: 2; position: static; }
+    .rls-page { padding-inline: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rls *, .rls *::after { transition-duration: 0s !important; transition-delay: 0s !important; } .rls-note { animation: none; } .rls-thumb.is-busy .i-ring { animation-duration: 3s; } }
+</style>
+
+<main class="rls" id="rls" data-dock="closed">
+  <header class="rls-bar">
+    <p><b>Wall label 14</b>Marrow Lane Museum</p>
+    <button type="button" id="rls-first" hidden>Back to original</button>
+    <button type="button" class="rls-arrow" id="rls-prev" aria-label="Previous version"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+    <div class="rls-ver" id="rls-ver"></div>
+    <button type="button" class="rls-arrow" id="rls-next" aria-label="Next version"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button>
+    <button type="button" class="rls-diff" id="rls-diff" aria-pressed="false"><i></i>Show changes</button>
+  </header>
+
+  <div class="rls-desk" id="rls-desk">
+    <aside class="rls-side">
+      <h2>Facts that must survive</h2>
+      <ul id="rls-facts"></ul>
+      <div id="rls-changes" hidden>
+        <h2>Compared with</h2>
+        <div class="rls-base" id="rls-base" role="radiogroup" aria-label="Compared with"></div>
+        <p class="rls-sum" id="rls-sum"></p>
+      </div>
+    </aside>
+    <article class="rls-page" id="rls-page">
+      <svg class="rls-bones" id="rls-bones" viewBox="0 0 508 104" role="img" aria-label="Drawing of a whale skeleton"></svg>
+      <h1>The Whale in the Stairwell</h1>
+      <div class="rls-text" id="rls-text"></div>
+      <div class="rls-sweep" id="rls-sweep"></div>
+    </article>
+  </div>
+
+  <div class="rls-dock" id="rls-dock">
+    <div class="rls-note" id="rls-note" hidden></div>
+    <div class="rls-pill"></div>
+    <div class="rls-stack" id="rls-stack" role="menu" aria-label="Rewrite the whole label">
+      <button type="button" role="menuitem" tabindex="-1" data-do="emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14.500c1.200 1.600 2.500 2.300 4 2.300s2.800-.7 4-2.300M9 9.500v.2M15 9.500v.2"/></svg><span id="rls-emoji">Add emojis</span></button>
+      <button type="button" role="menuitem" tabindex="-1" data-do="polish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14 6.500l3.500 3.500"/></svg><span>Final polish</span></button>
+      <button type="button" role="menuitem" tabindex="-1" data-do="length"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8.500 6.500 12 3l3.500 3.500M8.500 17.500 12 21l3.500-3.500"/></svg><span>Length</span></button>
+      <button type="button" role="menuitem" tabindex="-1" data-do="level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-13C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg><span>Reading level</span></button>
+    </div>
+    <div class="rls-slider" id="rls-slider" role="slider" tabindex="-1" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5">
+      <div class="rls-rail"></div><div id="rls-stops" aria-hidden="true"></div>
+      <div class="rls-now" id="rls-now"></div><div class="rls-band" id="rls-band"></div>
+      <div class="rls-thumb" id="rls-thumb"><svg class="i-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" stroke-width="3" stroke-dasharray="50 114"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.500 12 5.500l4 4M8 14.500l4 4 4-4"/></svg></div>
+    </div>
+    <button type="button" class="rls-corner" id="rls-corner" data-icon="tools" aria-haspopup="menu" aria-expanded="false" aria-label="Rewrite tools">
+      <svg class="i-tools" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v5M7 15v5M17 4v9M17 19v1"/><circle cx="7" cy="12" r="2.600"/><circle cx="17" cy="16" r="2.600"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <svg class="i-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="6.500" width="11" height="11" rx="1.500" fill="currentColor"/></svg>
+    </button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('rls-' + id);
+  const root = document.getElementById('rls');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---- the writing ----
+     Each reading level is three paragraphs of numbered sentences. The number is the shortest length that includes the
+     sentence, so every level exists at five lengths and the facts sit in the sentences that are never cut.
+     {slip|fix} marks a mistake in the first draft that Final polish repairs. */
+  const TEXT = [
+    [ // Kindergarten
+      { 1: 'Look up! This is a whale. She is 18 metres long.', 2: 'Only one kind of whale is bigger.', 3: 'She was still growing.', 5: 'She was as heavy as eight elephants.' },
+      { 1: 'The sea left her on our beach in 1911. People washed all 262 of her bones.', 3: 'It took all winter.', 4: 'It was very, very smelly!', 5: 'The last bone they found was as small as your hand.' },
+      { 1: 'She was too long for our rooms. So she came in four pieces, and now she hangs over the stairs.', 2: 'Go up and say hello to her big mouth.', 3: 'Can you find the shiny pins? They hold her together.', 4: 'The bars above her are very strong.', 5: 'She is as long as 41 steps. Count them!' }],
+    [ // Middle school
+      { 1: 'This is the skeleton of a fin whale. From her nose to her tail, she measures 18 metres.', 2: 'Blue whales are the only animals that grow bigger.', 3: 'She was not fully grown when she died.', 5: 'Alive, she weighed as much as eight elephants.' },
+      { 1: 'In 1911 she washed up on the beach at Cawdle Sands. People from the town cleaned her 262 bones by hand.', 3: 'The job lasted all winter.', 4: 'The newspaper said you could smell it from the train station.', 5: 'The last piece they found was an ear bone about the size of a fist.' },
+      { 1: 'She was too long for any room in the museum. Workers brought her here in four pieces and hung her over the stairs.', 2: 'Go up to the second landing and you can look right into her jaws.', 3: 'See if you can spot the brass pins where the pieces join.', 4: 'The iron beams above her were first made for a railway bridge.', 5: 'She stretches past 41 steps.' }],
+    [ // General visitor: the first draft
+      { 1: 'The skeleton above you is a fin whale, 18 metres from snout to tail.', 2: 'Only the blue whale {grows grows|grows} larger.', 3: 'This one was young and might have gained another five metres.', 5: 'In life she weighed about as much as eight elephants.' },
+      { 1: 'She washed ashore at Cawdle Sands in 1911, and volunteers cleaned all 262 bones.', 3: 'The work took {a whole entire|a whole} winter.', 4: 'The smell, according to the town newspaper, reached the railway station.', 5: 'The last bone to turn up was from the ear, no bigger than a fist.' },
+      { 1: 'No gallery was long enough, so she was moved here in four pieces and hung in the {stairwel|stairwell}.', 2: 'Climb to the second landing to look straight into her jaws.', 3: 'The brass pins show where the pieces were joined.', 4: 'The iron beams that hold her were made for a railway bridge.', 5: 'From end to end she spans 41 stairs.' }],
+    [ // College
+      { 1: 'Suspended above you is the articulated skeleton of a fin whale, Balaenoptera physalus, measuring 18 metres from rostrum to tail.', 2: 'Among living animals, only the blue whale exceeds the species in size.', 3: 'Unfused growth plates in the spine show that she was still growing at death.', 5: 'Her living weight is estimated at forty tonnes, roughly that of eight elephants.' },
+      { 1: 'She stranded at Cawdle Sands in 1911, where volunteers recovered and cleaned 262 bones, an unusually complete set.', 3: 'Preparation occupied an entire winter, largely because whale bone holds so much oil.', 4: 'The town newspaper complained that the smell carried as far as the railway station.', 5: 'The last element recovered was an ear bone the size of a fist, a part that strandings often lose.' },
+      { 1: 'Because no gallery could accommodate her length, the skeleton was moved in four pieces and reassembled in the stairwell.', 2: 'The second landing offers the clearest view of the jaws, which are toothless because fin whales filter their food.', 3: 'Brass pins mark the joins between sections and were left visible by choice.', 4: 'The iron beams were salvaged from a railway bridge, so the mount is itself a piece of local industry.', 5: 'The span covers 41 stairs, which lets visitors inspect the spine at close range.' }],
+    [ // Graduate school
+      { 1: 'The mounted skeleton overhead represents a subadult Balaenoptera physalus with a total length of 18 metres, measured from the tip of the rostrum to the terminal caudal vertebra.', 2: 'Among extant taxa, the species is second in body size only to Balaenoptera musculus.', 3: 'Ontogenetic status is inferred from incomplete epiphyseal fusion along the thoracic column.', 5: 'Allometric regression yields a body mass near forty tonnes, although such estimates carry wide confidence intervals.' },
+      { 1: 'The specimen derives from a stranding at Cawdle Sands in 1911; 262 bones were recovered, a completeness seldom matched in strandings of the period.', 3: 'Maceration extended over one winter, a duration attributable to the high lipid content of cetacean bone.', 4: 'Contemporary press accounts, preoccupied with odour, remain the principal record of the process.', 5: 'The tympanic bulla, recovered last, corroborates attribution to a single individual.' },
+      { 1: 'Its length exceeding that of every gallery, the skeleton was transported in four pieces and rearticulated within the stairwell, a solution that now governs how it is read.', 2: 'From the second landing, the edentulous mandibles and the attachment sites for baleen may be examined directly.', 3: 'Brass pins leave the sectional joins legible, anticipating later norms of reversible conservation.', 4: 'The supporting ironwork, reused from a railway bridge, binds the specimen to the industrial economy that hunted its kind.', 5: 'Distributed across 41 stairs, the vertebral column invites a mode of inspection that a conventional plinth denies.' }]
+  ];
+  const MOODS = ['\u{1F40B}', '\u{1F9B4}', '\u{1F529}'];
+  const KIND = {
+    level: { title: 'Reading level', names: ['Kindergarten', 'Middle school', 'General visitor', 'College', 'Graduate school'] },
+    length: { title: 'Length', names: ['Shortest', 'Shorter', 'As first written', 'Longer', 'Longest'] }
+  };
+  const FACTS = [['18 metres', '18 metres long'], ['1911', 'Found in 1911'], ['262', '262 bones'], ['four pieces', 'Moved in four pieces']];
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+  // A document version is just these four numbers. slots() turns it into prose.
+  function slots(v) {
+    return TEXT[v.level].map((para, pi) => {
+      const out = {};
+      for (const n in para) if (n <= v.length + 1) out[n] = para[n].replace(/\{(.*?)\|(.*?)\}/g, (_, slip, fix) => v.draft ? `\u0001${slip}\u0002` : fix);
+      if (v.emoji) out[9] = MOODS[pi];
+      return out;
+    });
+  }
+  const plain = (s) => s.replace(/[\u0001\u0002]/g, '');
+  const text = (v) => slots(v).map((p) => Object.values(p).map(plain).join(' ')).join('\n');
+  const words = (s) => s.match(/[\p{L}\d][\p{L}\d'’-]*/gu) || [];
+  const html = (s) => {
+    let h = esc(s).replace(/\u0001/g, '<span class="rls-slip">').replace(/\u0002/g, '</span>');
+    FACTS.forEach(([key], i) => { h = h.replace(key, `<mark data-f="${i}">${key}</mark>`); });
+    return h;
+  };
+  function measure(v) {
+    const t = text(v), n = words(t).length;
+    return { n, per: Math.round(n / (t.match(/[.!?](\s|$)/g) || [1]).length) };
+  }
+
+  /* ---- versions: snapshots that are only ever added ---- */
+  let versions = [{ level: 2, length: 2, draft: true, emoji: false, name: 'Original', from: 0 }], cur = 0;
+  let diffOn = false, base = 'original', lit = -1, pinned = -1;
+  const doc = $('text');
+  const now = () => versions[cur];
+
+  function paragraphs(v) { return slots(v).map((p) => Object.values(p).map(html).join(' ')); }
+  function renderPlain(v) { doc.innerHTML = paragraphs(v).map((h) => `<p class="rls-p">${h}</p>`).join(''); paintLit(); }
+
+  // Longest common run of words, sentence by sentence. Tiny islands of agreement are folded in, or a rewrite reads as confetti.
+  function diffWords(a, b) {
+    const A = a.split(' '), B = b.split(' '), L = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
+    for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const runs = []; let i = 0, j = 0;
+    const add = (t, w) => { const r = runs.at(-1); if (r?.t === t) r.w.push(w); else runs.push({ t, w: [w] }); };
+    while (i < A.length || j < B.length) {
+      if (i < A.length && j < B.length && A[i] === B[j]) { add('=', A[i]); i++; j++; }
+      else if (j >= B.length || (i < A.length && L[i + 1][j] >= L[i][j + 1])) add('-', A[i++]);
+      else add('+', B[j++]);
+    }
+    const out = []; let del = [], ins = [];
+    const flush = () => { if (del.length) out.push({ t: '-', w: del }); if (ins.length) out.push({ t: '+', w: ins }); del = []; ins = []; };
+    runs.forEach((r, k) => {
+      if (r.t === '=' && (r.w.length > 3 || (runs.length <= 4 && L[0][0] > A.length * .6))) { flush(); out.push(r); }
+      else if (r.t === '=') { del.push(...r.w); ins.push(...r.w); }
+      else (r.t === '-' ? del : ins).push(...r.w);
+    });
+    flush();
+    return out;
+  }
+  function renderDiff() {
+    const ref = versions[baseIndex()], A = slots(ref), B = slots(now());
+    let plus = 0, minus = 0;
+    const tag = (t, ws) => {
+      const s = ws.join(' ');
+      if (t === '=') return html(s);
+      if (t === '+') plus += words(s).length; else minus += words(s).length;
+      return t === '+' ? `<ins>${html(s)}</ins>` : `<del>${esc(s)}</del>`;
+    };
+    doc.innerHTML = B.map((para, pi) => {
+      const parts = [];
+      for (const n of [1, 2, 3, 4, 5, 9]) {
+        const a = A[pi][n] && plain(A[pi][n]), b = para[n] && plain(para[n]);
+        if (!a && !b) continue;
+        if (!a) parts.push(tag('+', [b])); else if (!b) parts.push(tag('-', [a])); else for (const r of diffWords(a, b)) parts.push(tag(r.t, r.w));
+      }
+      return `<p class="rls-p">${parts.join(' ')}</p>`;
+    }).join('');
+    $('sum').innerHTML = plus || minus ? `<ins>${plus} word${plus === 1 ? '' : 's'} added</ins><br><del>${minus} word${minus === 1 ? '' : 's'} removed</del>` : doc.querySelector('ins, del') ? 'Only emojis changed.' : cur === 0 ? 'This is the original.' : 'No differences.';
+    paintLit();
+  }
+  const baseIndex = () => base === 'original' ? 0 : now().from;
+
+  function render() { if (diffOn) renderDiff(); else renderPlain(now()); chrome(); }
+  function chrome() {
+    $('ver').innerHTML = `<b>Version ${cur + 1} of ${versions.length}</b><span>${now().name}</span>`;
+    const off = (id, v) => $(id).setAttribute('aria-disabled', v);
+    off('prev', cur === 0); off('next', cur === versions.length - 1);
+    $('first').hidden = cur < 2;
+    $('diff').setAttribute('aria-pressed', diffOn);
+    $('changes').hidden = !diffOn;
+    const from = now().from, opts = [['original', 'The original']];
+    if (from > 0) opts.push(['from', `Version ${from + 1}, before this rewrite`]);
+    const pick = opts.length > 1 ? base : 'original';
+    const had = $('base').contains(document.activeElement);
+    $('base').innerHTML = opts.map(([k, t]) => `<button type="button" role="radio" data-b="${k}" aria-checked="${k === pick}" tabindex="${k === pick ? 0 : -1}">${t}</button>`).join('');
+    if (had) $('base').querySelector('[aria-checked=true]').focus();
+    const t = text(now());
+    [...$('facts').querySelectorAll('button')].forEach((b, i) => {
+      const kept = t.includes(FACTS[i][0]);
+      b.classList.toggle('is-lost', !kept);
+      b.querySelector('path').setAttribute('d', kept ? 'M2.500 8.500l3.500 3.500 7-8' : 'M3 3l9 9M12 3l-9 9');
+      b.setAttribute('aria-label', `${FACTS[i][1]}, ${kept ? 'kept' : 'missing'}. Show where`);
+    });
+    $('emoji').textContent = now().emoji ? 'Remove emojis' : 'Add emojis';
+  }
+
+  /* ---- facts: point at one and see where the words are ---- */
+  $('facts').innerHTML = FACTS.map(([, label], i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><svg viewBox="0 0 15 15" aria-hidden="true"><path d=""/></svg><span>${label}</span></button></li>`).join('');
+  function paintLit() { doc.querySelectorAll('mark').forEach((m) => m.classList.toggle('is-lit', +m.dataset.f === lit)); }
+  $('facts').querySelectorAll('button').forEach((b, i) => {
+    const show = (n) => { lit = n < 0 ? pinned : n; paintLit(); };
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
+    b.addEventListener('pointerleave', () => show(-1));
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(i); });
+    b.addEventListener('blur', () => show(-1));
+    b.addEventListener('click', () => {
+      pinned = pinned === i ? -1 : i;
+      $('facts').querySelectorAll('button').forEach((o, k) => o.setAttribute('aria-pressed', k === pinned));
+      show(pinned);
+      doc.querySelector(`mark[data-f="${i}"]`)?.scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---- recasting the page: a soft light moves down and the words change under it ---- */
+  function wrapWords(el) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach((n) => {
+      const f = document.createDocumentFragment();
+      n.data.split(/(\s+)/).forEach((s) => {
+        if (!s) return;
+        if (/^\s/.test(s)) return f.append(' ');
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = s; f.append(w);
+      });
+      n.replaceWith(f);
+    });
+    return [...el.querySelectorAll('.w')];
+  }
+  let anims = [], playing = 0;
+  function recast(to, total, done) {
+    const mine = ++playing;
+    anims.forEach((a) => a.cancel()); anims = [];
+    if (hf.reducedMotion) {
+      renderPlain(to);
+      const a = doc.animate([{ opacity: .2 }, { opacity: 1 }], 220); anims = [a];
+      a.finished.then(() => { if (mine === playing) done(); }, () => {});
+      return;
+    }
+    if (diffOn || doc.querySelector('.rls-layer')) renderPlain(now());
+    const ps = [...doc.children], next = paragraphs(to), top0 = doc.getBoundingClientRect().top;
+    const box = ps.map((p) => ({ h: p.offsetHeight, html: p.innerHTML }));
+    const plan = ps.map((p, i) => {
+      if (box[i].html === next[i]) return null;
+      const old = document.createElement('div'), neu = document.createElement('div');
+      old.className = 'rls-layer'; neu.className = 'rls-layer is-new';
+      old.innerHTML = box[i].html; neu.innerHTML = next[i]; neu.setAttribute('aria-hidden', true);
+      p.replaceChildren(old, neu);
+      p.style.height = box[i].h + 'px';
+      return { p, h0: box[i].h, wo: wrapWords(old), wn: wrapWords(neu), neu };
+    });
+    // Read every position first, then start every animation.
+    const span = doc.offsetHeight || 1;
+    plan.forEach((k) => {
+      if (!k) return;
+      k.h1 = k.neu.offsetHeight; k.at = (k.p.getBoundingClientRect().top - top0) / span; k.part = k.h0 / span;
+      const place = (w, h) => { const y = w.offsetTop / h, x = w.offsetLeft / 520; return total * (k.at + k.part * y) * .82 + x * 90; };
+      k.to = k.wo.map((w) => place(w, k.h0)); k.tn = k.wn.map((w) => place(w, k.h1));
+    });
+    const go = (el, frames, o) => { const a = el.animate(frames, { fill: 'both', easing: 'cubic-bezier(.2,.8,.2,1)', ...o }); anims.push(a); return a; };
+    plan.forEach((k) => {
+      if (!k) return;
+      k.wo.forEach((w, i) => {
+        go(w, [{ opacity: 1 }, { opacity: 0 }], { delay: k.to[i], duration: 170 });
+        const slip = w.closest('.rls-slip'); // its underline belongs to the wrapper
+        if (slip && slip.querySelector('.w') === w) go(slip, [{ opacity: 1 }, { opacity: 0 }], { delay: k.to[i], duration: 170 });
+      });
+      k.wn.forEach((w, i) => go(w, [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { delay: k.tn[i] + 90, duration: 300 }));
+      go(k.p, [{ height: k.h0 + 'px' }, { height: k.h1 + 'px' }], { delay: total * k.at * .82, duration: Math.max(260, total * k.part) , easing: 'cubic-bezier(.4,0,.2,1)' });
+    });
+    if (total > 600) {
+      // The light keeps to the line that is changing, even while the paragraphs grow or shrink around it.
+      const y0 = doc.offsetTop + 14, keys = [];
+      let y = 0;
+      plan.forEach((k, i) => { const h0 = box[i].h, at = (ps[i].getBoundingClientRect().top - top0) / span; keys.push([at * .82, y]); y += k ? k.h1 : h0; keys.push([(at + h0 / span) * .82, y]); y += 16; });
+      const end = keys.at(-1);
+      go($('sweep'), [{ opacity: 0, transform: `translateY(${y0 - 30}px)`, offset: 0 }, ...keys.map(([o, py]) => ({ opacity: 1, transform: `translateY(${y0 + py}px)`, offset: clamp(o * .9 + .06, .06, .9) })), { opacity: 0, transform: `translateY(${y0 + end[1] + 40}px)`, offset: 1 }], { duration: total, easing: 'linear' });
+    }
+    Promise.all(anims.map((a) => a.finished)).then(() => { if (mine === playing) { anims.forEach((a) => a.cancel()); anims = []; done(); } }, () => {});
+  }
+
+  /* ---- a rewrite, from commit to new version ---- */
+  let job = null;
+  function rewrite(change, say) {
+    finishNow();
+    const next = { ...now(), ...change, from: cur };
+    next.name = nameOf(next);
+    const thumbKind = change.level != null || change.length != null;
+    job = { next, say, timer: setTimeout(() => {
+      const n = measure(next).n, big = change.level != null || change.length != null;
+      recast(next, big ? clamp(700 + n * 4, 900, 1400) : 520, land);
+    }, hf.reducedMotion ? 150 : 380) };
+    $('thumb').classList.toggle('is-busy', thumbKind);
+    note('');
+    corner();
+  }
+  const nameOf = (v) => [KIND.level.names[v.level], v.length !== 2 && KIND.length.names[v.length].toLowerCase(), !v.draft && v.level === 2 && v.length === 2 && 'polished', v.emoji && 'emojis'].filter(Boolean).join(', ');
+  function land() {
+    const { next, say } = job;
+    job = null;
+    const from = cur;
+    if (hf.preview) versions = versions.slice(0, 1);
+    versions.push(next); cur = versions.length - 1;
+    next.from = Math.min(from, cur - 1);
+    base = 'original';
+    $('thumb').classList.remove('is-busy');
+    render(); syncSlider(); corner();
+    if (hf.preview) return;
+    const branched = from < cur - 1 ? `, made from version ${from + 1}` : '';
+    note(`${say.replace(/^Rewritten at (.)/, (_, c) => c.toUpperCase())}${branched ? `, made from version ${from + 1}` : ''}`, true);
+    hf.announce(`${say}, version ${cur + 1}${branched}`);
+  }
+  function finishNow() { // a second rewrite never waits for the first
+    if (!job) return;
+    clearTimeout(job.timer); playing++; anims.forEach((a) => a.cancel()); anims = []; land();
+  }
+  function stop() {
+    if (!job) return;
+    clearTimeout(job.timer); playing++; anims.forEach((a) => a.cancel()); anims = []; job = null;
+    $('thumb').classList.remove('is-busy');
+    render(); syncSlider(); corner();
+    note('Stopped. Nothing changed');
+    hf.announce('Stopped. Nothing changed.');
+  }
+
+  function step(to, quiet) {
+    finishNow();
+    to = clamp(to, 0, versions.length - 1);
+    if (to === cur) return;
+    const target = versions[to];
+    note('');
+    if (diffOn) { cur = to; render(); }
+    else recast(target, 260, () => { renderPlain(now()); });
+    cur = to; chrome(); syncSlider();
+    if (!quiet) hf.announce(`Version ${cur + 1} of ${versions.length}, ${now().name}`);
+  }
+  $('prev').onclick = () => step(cur - 1);
+  $('next').onclick = () => step(cur + 1);
+  $('first').onclick = () => { step(0); $('next').focus({ preventScroll: true }); };
+  $('diff').onclick = () => { finishNow(); playing++; anims.forEach((a) => a.cancel()); anims = []; diffOn = !diffOn; render(); hf.announce(diffOn ? `Showing changes. ${$('sum').innerText.replace(/\n/g, ', ')}` : 'Changes hidden'); };
+  $('base').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) { base = b.dataset.b; render(); } });
+  $('base').addEventListener('keydown', (e) => {
+    if (!/^Arrow/.test(e.key) || $('base').children.length < 2) return;
+    e.preventDefault(); e.stopPropagation(); base = base === 'original' ? 'from' : 'original'; render();
+  });
+
+  let noteTimer;
+  function note(t, undo) {
+    clearTimeout(noteTimer);
+    const n = $('note'), had = n.contains(document.activeElement);
+    n.hidden = true;
+    if (had) $('corner').focus({ preventScroll: true });
+    if (!t) return;
+    n.innerHTML = `<span>${t}</span>${undo ? '<button type="button">Undo</button>' : ''}`;
+    n.hidden = false;
+    if (undo) { const back = versions[cur].from; n.querySelector('button').onclick = () => step(back); }
+    const away = () => { noteTimer = setTimeout(() => n.matches(':hover, :focus-within') ? away() : (n.hidden = true), undo ? 9000 : 4000); };
+    away();
+  }
+
+  /* ---- dock ---- */
+  let mode = 'closed', kind = 'level', byHover = false, hoverTimer, slidTimer;
+  const items = [...$('stack').children].reverse(); // the first thing to reach is nearest the corner button
+  function dock(m, focus) {
+    clearTimeout(hoverTimer);
+    mode = m; root.dataset.dock = m;
+    $('slider').tabIndex = m === 'slider' ? 0 : -1;
+    corner();
+    if (m === 'closed') byHover = false;
+    if (focus) (m === 'closed' ? $('corner') : m === 'stack' ? items[focus === true ? 0 : focus - 1] : $('slider')).focus({ preventScroll: true });
+  }
+  function corner() {
+    const c = $('corner'), icon = job ? 'stop' : { closed: 'tools', stack: 'close', slider: 'back' }[mode];
+    c.dataset.icon = icon;
+    c.setAttribute('aria-expanded', mode !== 'closed');
+    c.setAttribute('aria-label', { tools: 'Rewrite tools', close: 'Close rewrite tools', back: 'Back to all rewrite tools', stop: 'Stop rewriting' }[icon]);
+  }
+  $('corner').addEventListener('click', (e) => {
+    if (job) return stop();
+    const key = !e.detail;
+    if (mode === 'closed') return dock('stack', key);
+    if (mode === 'slider') { reset(); return dock('stack', key ? (kind === 'level' ? 1 : 2) : false); }
+    if (byHover) { byHover = false; return; } // it only just opened under the pointer: this click means "yes, open"
+    dock('closed', key);
+  });
+  $('dock').addEventListener('pointerenter', (e) => {
+    clearTimeout(slidTimer);
+    if (e.pointerType !== 'mouse' || mode !== 'closed' || job || e.buttons) return;
+    hoverTimer = setTimeout(() => { byHover = true; dock('stack'); }, 110);
+  });
+  $('dock').addEventListener('pointerleave', () => {
+    clearTimeout(hoverTimer); clearTimeout(slidTimer);
+    if (mode === 'stack' && byHover) slidTimer = setTimeout(() => { if (mode === 'stack' && byHover) dock('closed'); }, 420);
+  });
+  $('stack').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const act = b.dataset.do;
+    if (act === 'level' || act === 'length') { finishNow(); return openSlider(act, true); }
+    finishNow();
+    if (act === 'polish') {
+      if (now().draft && now().level === 2) rewrite({ draft: false }, `Polished, ${(slots(now()).map((p) => Object.values(p).join('')).join('').match(/\u0001/g) || []).length} slips fixed`);
+      else { note('No slips left to polish'); hf.announce('No slips left to polish. Nothing changed.'); }
+    } else rewrite({ emoji: !now().emoji }, now().emoji ? 'Emojis removed' : 'Emojis added');
+    dock('closed', !e.detail);
+  });
+  $('stack').addEventListener('keydown', (e) => {
+    const i = items.indexOf(document.activeElement), d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+    if (d) { e.preventDefault(); items[(i + d + 4) % 4].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[3].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[0].focus(); }
+    else if (e.key === 'Tab') dock('closed');
+  });
+  addEventListener('pointerdown', (e) => { if (mode !== 'closed' && !$('dock').contains(e.target) && !e.target.closest('.rls-bar')) { reset(); dock('closed'); } });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (grab) return cancelGrab();
+      if (job) return stop();
+      if (mode !== 'closed') { e.preventDefault(); const was = mode; reset(); dock('closed', true); if (was === 'slider' ) hf.announce('Closed. Nothing changed.'); }
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (job) stop(); else step(e.shiftKey ? cur + 1 : cur - 1); }
+  });
+
+  /* ---- the slider ---- */
+  const H = 356, PAD = 30, GAP = (H - 2 * PAD) / 4, yOf = (p) => H - PAD - p * GAP;
+  const sl = $('slider'), thumb = $('thumb');
+  let pos = 2, vel = 0, goal = 2, raf = 0, last = 0, grab = null, keyed = false;
+  $('stops').innerHTML = [0, 1, 2, 3, 4].map((i) => `<i class="rls-dot" style="top:${yOf(i)}px"></i><div class="rls-name" style="top:${yOf(i)}px"><span></span><small></small></div>`).join('');
+  const names = [...$('stops').querySelectorAll('.rls-name')];
+
+  function openSlider(k, focus) {
+    kind = k; keyed = false;
+    sl.setAttribute('aria-label', KIND[k].title);
+    pos = goal = now()[k]; vel = 0;
+    syncSlider(); note('');
+    dock('slider', focus);
+  }
+  function syncSlider() { // after anything that changes the document
+    names.forEach((el, i) => {
+      el.firstChild.textContent = KIND[kind].names[i];
+      const m = measure({ ...now(), [kind]: i });
+      el.dataset.m = kind === 'level' ? `${m.per} words a sentence` : `${m.n} words`;
+    });
+    $('now').style.top = yOf(now()[kind]) + 'px';
+    if (!grab) goal = now()[kind];
+    wake(); paint();
+  }
+  const reset = () => { if (grab) cancelGrab(); if (job) return; goal = now()[kind]; keyed = false; wake(); paint(); };
+  function paint() {
+    const here = now()[kind], near = clamp(Math.round(pos), 0, 4), a = yOf(here), b = yOf(pos);
+    thumb.style.transform = `translateY(${b}px)`;
+    $('band').style.transform = `translateY(${Math.min(a, b)}px) scaleY(${Math.abs(a - b)})`;
+    thumb.classList.toggle('is-off', near !== here || !!(job && job.next[kind] !== here));
+    names.forEach((el, i) => {
+      const n = clamp(1 - Math.abs(pos - i) * 1.35, 0, 1);
+      el.style.setProperty('--n', (n * n * (3 - 2 * n)).toFixed(3));
+      const t = grab?.away ? 'Let go to change nothing' : i === here ? 'The text as it is now' : keyed && i === goal ? 'Press Enter to rewrite' : el.dataset.m;
+      if (el.lastChild.textContent !== t) el.lastChild.textContent = t;
+    });
+    const v = grab ? near : goal;
+    sl.setAttribute('aria-valuenow', v + 1);
+    sl.setAttribute('aria-valuetext', `${KIND[kind].names[v]}, ${v === here ? 'the text as it is now' : names[v].dataset.m}`);
+  }
+  function frame(t) {
+    const dt = Math.min(.032, (t - last) / 1000 || .016); last = t; raf = 0;
+    if (grab && !grab.away) return;
+    if (hf.reducedMotion) { pos = goal; vel = 0; }
+    else for (let i = 0; i < 4; i++) { vel += (420 * (goal - pos) - 27 * vel) * dt / 4; pos += vel * dt / 4; } // a small overshoot: it lands in the stop
+    if (Math.abs(goal - pos) < .002 && Math.abs(vel) < .02) { pos = goal; vel = 0; } else raf = requestAnimationFrame(frame);
+    paint();
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  function commit() {
+    const here = now()[kind], name = KIND[kind].names[goal];
+    keyed = false;
+    if (goal === here) { note(kind === 'level' ? `Already at ${name.toLowerCase()} level` : 'Already this length'); hf.announce(`The text already has this ${kind === 'level' ? 'reading level' : 'length'}. Nothing changed.`); return paint(); }
+    const say = kind === 'level' ? `Rewritten at ${name.toLowerCase()} level` : goal > here ? 'Made longer' : 'Made shorter';
+    const target = goal;
+    rewrite(kind === 'level' ? { level: goal, draft: goal === 2 ? false : now().draft } : { length: goal }, say);
+    goal = target; wake(); paint();
+  }
+  sl.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    finishNow();
+    sl.setPointerCapture(e.pointerId);
+    const r = sl.getBoundingClientRect(), y = e.clientY - r.top, onThumb = Math.abs(y - yOf(pos)) < 26 && e.clientX > r.right - 60;
+    grab = { id: e.pointerId, off: onThumb ? y - yOf(pos) : 0, x: e.clientX, y: e.clientY, moved: false, away: false };
+    keyed = false; note('');
+    sl.classList.add('is-held');
+    if (!onThumb) { goal = clamp(Math.round((H - PAD - y) / GAP), 0, 4); grab.jump = true; grab.away = false; follow(e, true); }
+  });
+  function follow(e, first) {
+    const r = sl.getBoundingClientRect();
+    if (!first && !grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 3) return;
+    if (!first) grab.moved = true;
+    const away = e.clientX < r.left - 70;          // pulled over onto the page: a way out without lifting
+    if (away !== grab.away) { grab.away = away; goal = now()[kind]; if (away) { vel = 0; wake(); } }
+    if (away) return;
+    pos = clamp((H - PAD - (e.clientY - r.top - grab.off)) / GAP, 0, 4); vel = 0;
+    paint();
+  }
+  sl.addEventListener('pointermove', (e) => { if (e.pointerId === grab?.id) follow(e); });
+  function cancelGrab() {
+    try { sl.releasePointerCapture(grab.id); } catch {}
+    grab = null; sl.classList.remove('is-held'); goal = now()[kind]; wake(); paint();
+  }
+  sl.addEventListener('pointerup', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const { away, moved, jump } = grab;
+    grab = null; sl.classList.remove('is-held');
+    if (away) { goal = now()[kind]; wake(); paint(); note('Nothing changed'); hf.announce('Nothing changed.'); return; }
+    goal = clamp(Math.round(pos), 0, 4);
+    wake();
+    if (moved || jump) commit(); else paint();
+  });
+  sl.addEventListener('pointercancel', (e) => { if (e.pointerId === grab?.id) cancelGrab(); });
+  sl.addEventListener('keydown', (e) => {
+    const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 2, PageDown: -2, Home: -9, End: 9 }[e.key];
+    if (d) { e.preventDefault(); if (job) finishNow(); goal = clamp(goal + d, 0, 4); keyed = goal !== now()[kind]; wake(); paint(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat && !job) commit(); }
+  });
+  sl.addEventListener('blur', () => { if (keyed && !job) reset(); });
+
+  /* ---- the whale ---- */
+  {
+    const spine = (t) => [118 + t * 372, 40 - Math.sin(t * Math.PI * .95) * 14 + t * t * 26];
+    let d = '';
+    for (let i = 0; i <= 40; i++) { const [x, y] = spine(i / 40), s = 5.5 * (1 - i / 52); d += `M${x.toFixed(1)} ${(y - s).toFixed(1)}v${(s * 1.7).toFixed(1)}`; }
+    for (let i = 0; i < 13; i++) { const [x, y] = spine(.03 + i / 40), l = 50 * Math.sin((i + 3) / 17 * Math.PI) + 6; d += `M${x.toFixed(1)} ${(y + 6).toFixed(1)}q${(9 + i * .4).toFixed(1)} ${(l * .55).toFixed(1)} -3 ${l.toFixed(1)}`; }
+    d += 'M112 34C92 22 52 26 10 50 46 44 84 46 112 48zM110 54C80 84 40 80 12 58M122 58C116 70 104 86 96 96 108 92 122 78 130 62M490 62l14-16M490 62l16 12';
+    $('bones').innerHTML = `<path d="${d}"/>`;
+  }
+
+  render(); syncSlider();
+  $('corner').setAttribute('aria-controls', 'rls-stack');
+
+  /* Gallery card: a hand on the slider, from kindergarten up to graduate school and back. */
+  if (hf.preview) {
+    openSlider('level', false);
+    const order = [0, 1, 3, 4, 3, 1]; let i = 0, timer;
+    const beat = () => {
+      const from = pos, to = order[i++ % order.length], t0 = performance.now();
+      if (hf.reducedMotion) { goal = to; pos = to; if (goal !== now().level) commit(); timer = setTimeout(beat, 4200); return; }
+      grab = { away: false };
+      (function slide(t) {
+        if (hf.paused) { grab = null; return; }
+        const k = clamp((t - t0) / 900, 0, 1), e = k * k * (3 - 2 * k);
+        pos = from + (to - from) * e; paint();
+        if (k < 1) return void requestAnimationFrame(slide);
+        grab = null; goal = to; commit(); timer = setTimeout(beat, 3600);
+      })(t0);
+    };
+    hf.on('pause', () => { clearTimeout(timer); });
+    hf.on('resume', () => { clearTimeout(timer); timer = setTimeout(beat, 600); });
+    if (!hf.paused) timer = setTimeout(beat, 900);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

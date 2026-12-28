@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag Fill Threshold</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dft {
+    position: relative; display: grid; grid-template-rows: 72px 1fr; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .dft-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 0 14px 0 12px; background: var(--surface); box-shadow: 0 1px 0 var(--border); }
+  .dft button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .dft-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: background var(--dur-1), transform var(--dur-1) var(--ease-out); }
+  .dft-icon:active { transform: scale(.9); background: var(--surface-2); }
+  .dft-icon[aria-disabled="true"] { color: var(--text-muted); cursor: default; }
+  .dft-icon[aria-disabled="true"] svg { opacity: .45; }
+  .dft-title { margin: 0 auto 0 10px; font: 600 20px/1.1 var(--font-display); white-space: nowrap; }
+
+  .dft .dft-keep {
+    display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; margin-right: 10px; border-radius: 22px;
+    font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--border); white-space: nowrap;
+    transition: opacity var(--dur-2), transform var(--dur-3) var(--ease-spring), background var(--dur-1), color var(--dur-1), visibility 0s;
+  }
+  .dft .dft-keep.is-away { opacity: 0; transform: translateX(16px) scale(.92); visibility: hidden; }
+  .dft-keep i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+  .dft .dft-keep[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .dft-keep[aria-pressed="true"] i { background: currentColor; }
+
+  .dft-paints { display: flex; }
+  .dft .dft-paint { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+  .dft-paint i { width: 28px; height: 28px; border-radius: 50%; background: var(--p); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); transition: transform var(--dur-3) var(--ease-spring); }
+  .dft-paint:active i { transform: scale(.82); }
+  .dft-paint[aria-checked="true"] i { transform: scale(.72); box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px var(--text); }
+
+  /* The disc sits in a well, so that it reads as something to pick up. */
+  .dft-well { position: relative; width: 64px; height: 64px; margin-left: 20px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 2px 5px rgb(0 0 0 / .28), inset 0 0 0 1px var(--border); }
+  .dft-prev { position: absolute; left: -9px; bottom: -1px; width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 3px var(--surface); transition: background var(--dur-2); }
+  .dft .dft-disc {
+    position: absolute; inset: 5px; border-radius: 50%; background: var(--paint); cursor: grab; touch-action: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 5px 12px rgb(0 0 0 / .3), inset 0 0 0 1px rgb(0 0 0 / .14), inset 0 3px 4px rgb(255 255 255 / .32);
+    transition: transform var(--dur-3) var(--ease-spring), opacity var(--dur-1), background var(--dur-2);
+  }
+  .dft-disc.is-pressed { transform: scale(1.14); transition-duration: var(--dur-1); }
+  .dft-disc.is-out { opacity: 0; transform: scale(.4); transition: none; }
+
+  .dft-room { position: relative; overflow: hidden; background: var(--surface-2); touch-action: none; }
+  .dft-page { position: absolute; left: 50%; top: 50%; touch-action: none; outline-offset: -5px; background: #fffdf8; }
+  .dft-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .dft-page.is-keep { cursor: crosshair; }
+
+  .dft-cross { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .dft-cross::before { content: ""; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px #1b1d22, inset 0 0 0 1.5px #1b1d22; }
+  .dft-cross::after { content: ""; position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #1b1d22; box-shadow: 0 0 0 1.5px #fff; }
+
+  /* A drop of paint held by its tip. The head carries a magnifier because a finger hides the tip. */
+  .dft-drop { position: absolute; z-index: 5; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .dft-lean { position: absolute; left: -40px; top: -118px; width: 80px; height: 118px; transform-origin: 40px 118px; }
+  .dft-lean svg { position: absolute; inset: 0; overflow: visible; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .3)); }
+  .dft-lean canvas { position: absolute; left: 12px; top: 12px; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 255 255 / .85); }
+
+  .dft-meter { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 12px; pointer-events: none; opacity: 0; transform: translateY(-12px); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-out); }
+  .dft-meter.is-on { opacity: 1; transform: none; }
+  .dft-meter:focus-visible { outline: 0; }
+  .dft-track { position: absolute; inset: 0; background: var(--surface); box-shadow: 0 1px 0 var(--border), 0 4px 12px rgb(0 0 0 / .18); overflow: hidden; }
+  .dft-level { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 0; }
+  .dft-leak { position: absolute; top: 0; width: 4px; height: 12px; margin-left: -2px; background: var(--text); box-shadow: 0 0 0 1.5px var(--surface); }
+  .dft-read { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); display: flex; gap: 8px; align-items: baseline; padding: 7px 18px 8px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); font-size: 15px; white-space: nowrap; }
+  .dft-meter:focus-visible .dft-read { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dft-read b { font-size: 24px; line-height: 28px; min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+
+  .dft-most { position: absolute; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 20px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); font-size: 15px; white-space: nowrap; }
+  .dft-most[hidden] { display: none; }
+  .dft-most button { height: 44px; padding: 0 16px; border-radius: 22px; color: var(--accent); font-weight: 700; }
+
+  @media (prefers-reduced-motion: reduce) { .dft *, .dft *::before { transition: none !important; } }
+</style>
+
+<main class="dft" id="dft">
+  <header class="dft-bar">
+    <button type="button" class="dft-icon" id="dft-undo" aria-label="Undo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+    <button type="button" class="dft-icon" id="dft-redo" aria-label="Redo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M19.500 10H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+    <h1 class="dft-title">Lantern Point</h1>
+    <button type="button" class="dft-keep is-away" id="dft-keep" aria-pressed="false"><i></i>Keep filling</button>
+    <div class="dft-paints" id="dft-paints" role="radiogroup" aria-label="Paint"></div>
+    <div class="dft-well" id="dft-well"><span class="dft-prev" id="dft-prev"></span><button type="button" class="dft-disc" id="dft-disc"></button></div>
+  </header>
+
+  <div class="dft-room" id="dft-room">
+    <div class="dft-page" id="dft-page" role="application" tabindex="0" aria-label="Colouring page: a lighthouse on a headland" aria-describedby="dft-how">
+      <canvas id="dft-base"></canvas><canvas id="dft-live"></canvas><canvas id="dft-ink"></canvas>
+      <div class="dft-cross" id="dft-cross" hidden></div>
+    </div>
+    <span id="dft-how" hidden>Arrow keys move the target, Page Down jumps to the next area, Enter pours the paint.</span>
+    <div class="dft-meter" id="dft-meter" role="slider" tabindex="-1" aria-label="Fill threshold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
+      <div class="dft-track"><div class="dft-level" id="dft-level"></div><div id="dft-leaks"></div></div>
+      <div class="dft-read" aria-hidden="true">Threshold <b id="dft-pct"></b></div>
+    </div>
+    <div class="dft-most" id="dft-most" hidden>That filled most of the page<button type="button" id="dft-most-undo">Undo</button></div>
+  </div>
+
+  <div class="dft-drop" id="dft-drop" hidden>
+    <div class="dft-lean" id="dft-lean">
+      <svg viewBox="0 0 80 118" aria-hidden="true">
+        <path d="M40 118C37 100 0 74 0 40a40 40 0 0 1 80 0c0 34-37 60-40 78Z" fill="var(--paint)" stroke="rgb(0 0 0 / .2)"/>
+        <circle id="dft-dwell" cx="40" cy="40" r="34" fill="none" stroke="#fff" stroke-width="6" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 40 40)"/>
+      </svg>
+      <canvas id="dft-loupe"></canvas>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dft-' + id);
+  const root = document.getElementById('dft'), page = $('page'), room = $('room'), disc = $('disc'), meter = $('meter'), drop = $('drop');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const W = 1024, H = 696, N = W * H;
+
+  const HOLD_MS = 450, HOLD_SLOP = 8;   // how long to rest, and how still, before the drop becomes a slider
+  const PX_PER_PCT = 5;                 // slider travel. Shrinks when the screen edge is close
+  const STICK_PX = 26;                  // extra travel needed to push paint through a line
+  const STEPS_BACK = 30;
+
+  const PAINTS = [['Lamp yellow', '#f4b92f'], ['Buoy red', '#d2402f'], ['Shell pink', '#eba3a0'], ['Sand', '#e2c08c'],
+    ['Moss', '#83a04b'], ['Glass green', '#57ab98'], ['Deep water', '#2f6796'], ['Heather', '#8c70b4']];
+  let paint = 1, previous = 0;
+
+  /* ================= the drawing ================= */
+  const PAPER = '#fffdf8';
+  const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const read = { willReadFrequently: true };
+  const base = $('base'), live = $('live'), ink = $('ink');
+  base.width = live.width = W; base.height = live.height = H;
+  const baseCtx = base.getContext('2d', read), liveCtx = live.getContext('2d', read);
+  const inkLow = canvas(W, H), areaMap = canvas(W, H), mix = canvas(W, H);
+  const lowCtx = inkLow.getContext('2d', read), areaCtx = areaMap.getContext('2d', read), mixCtx = mix.getContext('2d', read);
+
+  // Straight runs or a smooth curve through the points, sampled finely and nudged so it looks drawn by hand.
+  function trace(pts, curve, closed, seed) {
+    const out = [], n = pts.length, last = closed ? n : n - 1;
+    const at = (i) => closed ? pts[(i + n) % n] : pts[clamp(i, 0, n - 1)];
+    for (let i = 0; i < last; i++) {
+      const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], steps = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 5));
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        out.push([0, 1].map((k) => curve
+          ? 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)
+          : b[k] + (c[k] - b[k]) * t));
+      }
+    }
+    if (!closed) out.push(pts[n - 1]);
+    return out.map(([x, y], i) => [x + Math.sin(i * 0.37 + seed) * 0.7 + Math.sin(i * 0.11 + seed * 2) * 0.7, y + Math.sin(i * 0.29 + seed * 3) * 0.7 + Math.cos(i * 0.13 + seed) * 0.6]);
+  }
+  const areas = ['line'];
+  const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+  const cloud = (x, y, s) => [[-118, 24], [-112, -4], [-84, -16], [-66, -46], [-24, -52], [2, -36], [28, -58], [66, -46], [78, -18], [108, -8], [116, 20], [84, 34], [30, 30], [-30, 36], [-84, 34]].map(([a, b]) => [x + a * s, y + b * s]);
+
+  function artwork(c, layer) {
+    let seed = 1;
+    const run = (p, closed) => { c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); if (closed) c.closePath(); };
+    const pens = { ink: ['#22252d', 0.95, 3.2], fine: ['#22252d', 0.95, 2.4], firm: ['#4d5361', 0.64, 2.6], soft: ['#5a6070', 0.44, 2.6], faint: ['#5a6070', 0.27, 2.4] };
+    function put(name, pts, pen, { curve, open, wash, gap } = {}) {
+      const p = trace(pts, curve, !open, ++seed);
+      if (name) {
+        run(p, true);
+        if (layer === 'areas') { c.fillStyle = `rgb(${areas.includes(name) ? areas.indexOf(name) : areas.push(name) - 1} 0 0)`; c.fill(); }
+        if (layer === 'paper') {
+          if (!wash) { c.fillStyle = PAPER; c.fill(); } else { // row by row: a canvas gradient is dithered, and a threshold would show it
+            c.save(); c.clip();
+            for (let y = wash[0]; y < wash[1]; y++) { const t = (y - wash[0]) / (wash[1] - wash[0]); c.fillStyle = `rgb(${wash[2].map((v, k) => Math.round(v + (wash[3][k] - v) * t))})`; c.fillRect(0, y, W, 1); }
+            c.restore();
+          }
+        }
+        if (layer === 'ink') { c.save(); c.globalCompositeOperation = 'destination-out'; c.fill(); c.restore(); }
+      }
+      if (layer !== 'ink' || !pen) return;
+      const [colour, alpha, width] = pens[pen];
+      const q = gap ? [...p.slice(gap + 2), ...p.slice(0, gap)] : p;
+      c.strokeStyle = colour; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.globalAlpha = alpha; c.lineWidth = width; run(q, !open && !gap); c.stroke();
+      c.globalAlpha = alpha * 0.35; c.lineWidth = width * 0.5; run(q.map(([x, y], i) => [x + Math.sin(i * 0.5 + seed) * 1.1, y + Math.cos(i * 0.4) * 1.1]), !open && !gap); c.stroke();
+      c.globalAlpha = 1;
+    }
+    const sky = [0, 430, [196, 217, 230], [255, 253, 248]], sea = [423, 696, [246, 248, 244], [208, 226, 227]];
+    put('sky', box(-9, -9, 1042, 440), null, { wash: sky });
+    put('beam of light', [[660, 138], [404, 74], [396, 134], [404, 196]], 'faint');
+    put('left cloud', cloud(176, 130, 1.06), 'soft', { curve: true });
+    put('middle cloud', cloud(430, 302, 0.82), 'soft', { curve: true, gap: 40 });
+    put('right cloud', cloud(872, 140, 1), 'soft', { curve: true });
+
+    const wave = (y) => Array.from({ length: 13 }, (_, i) => [i * 90 - 20, y + (i % 2 ? 7 : -7)]);
+    const tide = [430, 506, 574, 640].map((y, i) => i ? wave(y) : [[-9, 430], [500, 431], [1033, 430]]);
+    ['far sea', 'open sea', 'near sea', 'shallows'].forEach((name, i) => {
+      put(name, [...tide[i], [1040, 705], [-9, 705]], null, { wash: sea, curve: i > 0 && layer === 'none' });
+    });
+    tide.forEach((line, i) => put(null, line, i ? 'faint' : 'fine', { open: true, curve: i > 0 }));
+
+    put('front sail', [[222, 384], [222, 508], [148, 506]], 'ink');
+    put('back sail', [[234, 404], [306, 506], [234, 508]], 'ink');
+    put('boat', [[136, 522], [318, 520], [288, 562], [170, 562]], 'ink');
+    put('headland', [[452, 720], [474, 640], [520, 600], [548, 548], [606, 512], [690, 498], [860, 490], [1050, 496], [1050, 720]], 'ink', { curve: true });
+    put('garden path', [[900, 486], [936, 486], [946, 530], [900, 590], [900, 720], [780, 720], [816, 590], [886, 530]], 'soft', { curve: true });
+    [[600, 610], [682, 572], [990, 590], [972, 652], [700, 660]].forEach(([x, y]) => [-9, 0, 9].forEach((d) => put(null, [[x + d * 0.5, y], [x + d * 1.5, y - 15 + Math.abs(d)]], 'soft', { open: true })));
+    put('rock', [[512, 664], [534, 628], [574, 624], [598, 652], [592, 678], [530, 682]], 'ink', { curve: true });
+
+    // The tower: ink outside, firm pencil between the bands. One push joins the bands and stays inside the ink.
+    const side = (y) => 40 + (y - 192) * 0.071;
+    const rows = [192, 264, 336, 408, 506], ring = (y, s = 1) => [[690 - side(y) * s, y], [690, y + 9], [690 + side(y) * s, y]];
+    ['top band', 'second band', 'third band', 'bottom band'].forEach((name, i) => {
+      const a = rows[i], b = rows[i + 1];
+      put(name, [[690 - side(a), a], [690, a + (i && 9)], [690 + side(a), a], [690 + side(b), b], [690, b + 9], [690 - side(b), b]], null);
+    });
+    rows.slice(1, 4).forEach((y) => put(null, ring(y), 'firm', { open: true, curve: true }));
+    put(null, [[690 - side(192), 192], [690 - side(506), 506], [690, 515], [690 + side(506), 506], [690 + side(192), 192]], 'ink', { open: true });
+    put('tower door', [[672, 510], [672, 464], [679, 450], [690, 445], [701, 450], [708, 464], [708, 510]], 'ink');
+    put('lantern', box(656, 112, 68, 62), 'ink');
+    put(null, [[679, 114], [679, 172]], 'soft', { open: true }); put(null, [[701, 114], [701, 172]], 'soft', { open: true });
+    put('gallery', box(634, 172, 112, 24), 'ink');
+    put('dome', [[646, 112], [658, 82], [690, 62], [722, 82], [734, 112]], 'ink', { curve: false });
+    put(null, [[690, 62], [690, 40]], 'ink', { open: true });
+
+    put('chimney', box(918, 252, 32, 52), 'ink');
+    put('cottage wall', box(776, 374, 224, 122), 'ink');
+    put('cottage roof', [[758, 380], [806, 290], [970, 290], [1018, 380]], 'ink');
+    [320, 350].forEach((y) => put(null, [[790 - (y - 320) * 0.5, y], [986 + (y - 320) * 0.5, y]], 'soft', { open: true }));
+    put('first window', box(788, 402, 42, 48), 'ink'); put('second window', box(844, 402, 42, 48), 'ink'); put('third window', box(948, 402, 42, 48), 'ink');
+    put('cottage door', box(899, 402, 37, 94), 'ink');
+    [[330, 236], [92, 300], [588, 360]].forEach(([x, y]) => { put(null, [[x - 20, y - 5], [x - 9, y - 11], [x, y]], 'fine', { open: true, curve: true }); put(null, [[x, y], [x + 9, y - 11], [x + 21, y - 4]], 'fine', { open: true, curve: true }); });
+  }
+
+  baseCtx.fillStyle = PAPER; baseCtx.fillRect(0, 0, W, H);
+  artwork(baseCtx, 'paper'); artwork(lowCtx, 'ink'); artwork(areaCtx, 'areas');
+  const inkCtx = ink.getContext('2d');
+  { const k = Math.min(2, Math.max(1, devicePixelRatio || 1)); ink.width = W * k; ink.height = H * k; inkCtx.scale(k, k); artwork(inkCtx, 'ink'); }
+  const inkAlpha = new Uint8Array(N), areaOf = new Uint8Array(N), areaSize = new Uint32Array(256), spots = [];
+  {
+    const a = lowCtx.getImageData(0, 0, W, H).data, r = areaCtx.getImageData(0, 0, W, H).data, sx = new Float64Array(256), sy = new Float64Array(256);
+    for (let i = 0; i < N; i++) { inkAlpha[i] = a[i * 4 + 3]; const g = areaOf[i] = r[i * 4]; areaSize[g]++; sx[g] += i % W; sy[g] += i / W | 0; }
+    const near = new Float32Array(256).fill(1e9);
+    for (let i = 0; i < N; i += 3) { // a clear spot inside every area, for jumping there with the keyboard
+      const g = areaOf[i]; if (!g || g >= areas.length || inkAlpha[i]) continue;
+      const x = i % W, y = i / W | 0, d = (x - sx[g] / areaSize[g]) ** 2 + (y - sy[g] / areaSize[g]) ** 2;
+      if (d < near[g]) { near[g] = d; spots[g] = [x, y]; }
+    }
+  }
+  const nameAt = (x, y) => areas[areaOf[(y | 0) * W + (x | 0)]] || 'line';
+
+  /* ================= the flood =================
+     One pass per drop. need[p] is the lowest threshold whose fill reaches p: the worst colour step on the best route from the seed.
+     away[p] is how far the paint has run since it broke into that level, so a leak can pour out of the hole it came through.
+     After that, any threshold is one table lookup per pixel. */
+  const need = new Uint8Array(N), away = new Uint16Array(N), hops = new Uint16Array(N), from = new Int32Array(N), next = new Int32Array(N), seen = new Uint8Array(N);
+  const reach = new Float32Array(256), covered = new Uint32Array(256), frontAt = new Float32Array(256);
+  const out = liveCtx.createImageData(W, H), pix = new Uint32Array(out.data.buffer);
+  let seedX = 0, seedY = 0, breaks = [];
+
+  function flood(x, y) {
+    mixCtx.globalCompositeOperation = 'copy'; mixCtx.drawImage(base, 0, 0);
+    mixCtx.globalCompositeOperation = 'source-over'; mixCtx.drawImage(inkLow, 0, 0);
+    const c = mixCtx.getImageData(0, 0, W, H).data;
+    seedX = x = clamp(x | 0, 0, W - 1); seedY = y = clamp(y | 0, 0, H - 1);
+    const seed = y * W + x, r = c[seed * 4], g = c[seed * 4 + 1], b = c[seed * 4 + 2];
+    const head = new Int32Array(256).fill(-1), tail = new Int32Array(256).fill(-1);
+    seen.fill(0); reach.fill(0); covered.fill(0);
+    seen[seed] = 1; need[seed] = away[seed] = hops[seed] = 0; from[seed] = seed; next[seed] = -1; head[0] = tail[0] = seed;
+    for (let level = 0; level < 256; level++) {
+      for (let p = head[level]; p >= 0; p = next[p]) {
+        covered[level]++;
+        const px = p % W;
+        for (let k = 0; k < 4; k++) {
+          const q = k === 0 ? p - 1 : k === 1 ? p + 1 : k === 2 ? p - W : p + W;
+          if (q < 0 || q >= N || (k === 0 && px === 0) || (k === 1 && px === W - 1) || seen[q]) continue;
+          seen[q] = 1;
+          const o = q * 4, d0 = Math.abs(c[o] - r), d1 = Math.abs(c[o + 1] - g), d2 = Math.abs(c[o + 2] - b);
+          let step = Math.min(255, (d0 > d1 ? (d0 > d2 ? d0 : d2) : (d1 > d2 ? d1 : d2)) * 1.1 | 0);
+          if (step > level) { from[q] = q; hops[q] = 0; away[q] = 0; } else {
+            step = level;
+            const s = from[p]; from[q] = s; hops[q] = hops[p] + 1;
+            const ex = q % W - s % W, ey = (q / W | 0) - (s / W | 0);
+            away[q] = Math.max(Math.sqrt(ex * ex + ey * ey), hops[q] * 0.707);
+            if (away[q] > reach[level]) reach[level] = away[q];
+          }
+          need[q] = step; next[q] = -1;
+          if (tail[step] < 0) head[step] = q; else next[tail[step]] = q;
+          tail[step] = q;
+        }
+      }
+    }
+    // Slip the paint three pixels under every line, so no pale halo is left beside the ink.
+    from.set(need); hops.set(away); // read from copies while both are being changed
+    for (let i = W * 3 + 3; i < N - W * 3 - 3; i++) {
+      const x = i % W; if (inkAlpha[i] < 3 || x < 3 || x > W - 4) continue;
+      let low = need[i], d = away[i];
+      for (const o of [-1, 1, -W, W, -2, 2, -2 * W, 2 * W, -3, 3, -3 * W, 3 * W]) if (from[i + o] < low) { low = from[i + o]; d = hops[i + o]; }
+      if (low < need[i]) { need[i] = low; away[i] = d; }
+    }
+    // Thresholds where the paint breaks into somewhere big.
+    breaks = [];
+    let sum = 0;
+    for (let l = 0; l < 256; l++) {
+      if (l > 6 && covered[l] > N * 0.006) { const pct = l / 2.55; if (!breaks.length || pct - breaks[breaks.length - 1] > 2.5) breaks.push(pct); }
+      covered[l] = sum += covered[l];
+    }
+    breaks = breaks.slice(-7);
+  }
+
+  /* ---- showing a threshold ---- */
+  let level = 14, threshold = 14, pourAt = 0, pouring = false; // threshold: remembered between fills, in percent
+  const toLevel = (pct) => Math.round(pct * 2.55);
+  const rgba = (hex) => { const v = parseInt(hex.slice(1), 16); return (v >> 16) | (v & 0xff00) | (v & 255) << 16; };
+  function render(whole) {
+    const rgb = rgba(PAINTS[paint][1]), full = (rgb | 0xff000000) >>> 0, top = toLevel(threshold);
+    if (whole) for (let l = 0; l < 256; l++) frontAt[l] = l <= top ? 1e6 : -1;
+    for (let i = 0; i < N; i++) {
+      const f = frontAt[need[i]] - away[i];
+      pix[i] = f >= 6 ? full : f <= 0 ? 0 : (rgb | (f * 42.5 << 24)) >>> 0;
+    }
+    liveCtx.putImageData(out, 0, 0);
+  }
+  // Paint runs out through a gap, and is sucked back through it a little faster.
+  function pour(dt) {
+    const top = toLevel(threshold);
+    let moving = false;
+    for (let l = 0; l < 256; l++) {
+      const f = frontAt[l], end = reach[l] + 8;
+      if (l <= top) { if (f < end) { frontAt[l] = hf.reducedMotion ? 1e6 : Math.max(0, f) + dt * (1.1 + Math.max(0, f) * 0.006); moving = true; } }
+      else if (f > 0) { frontAt[l] = hf.reducedMotion ? 0 : Math.min(f, end) - dt * (2 + reach[l] * 0.004); moving = true; }
+    }
+    if (moving) render(false);
+    return moving;
+  }
+
+  const coverage = () => covered[toLevel(threshold)] / N;
+  function setThreshold(pct) {
+    const old = toLevel(threshold);
+    threshold = clamp(pct, 0, 100);
+    const now = toLevel(threshold);
+    if (now > old && breaks.some((b) => toLevel(b) > old && toLevel(b) <= now) && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12);
+    paintMeter(); pouring = true; wake();
+  }
+  function paintMeter() {
+    const whole = Math.round(threshold);
+    $('level').style.transform = `scaleX(${threshold / 100})`;
+    $('pct').textContent = whole + '%';
+    meter.setAttribute('aria-valuenow', whole);
+    meter.setAttribute('aria-valuetext', `${whole} percent, covers ${Math.max(1, Math.round(coverage() * 100))} percent of the page`);
+  }
+
+  /* ================= one gesture: carry, rest, slide, let go ================= */
+  let mode = 'idle';        // idle | press | carry | slide
+  let hand = null;          // { id, x, y (screen), px, py (page), restX, restY, restT, startX, base, creep }
+  let byKeys = false, keep = false;
+  let scale = 1, left = 0, topY = 0;
+
+  const toPage = (x, y) => [(x - left) / scale, (y - topY) / scale];
+  const overPage = () => { const r = room.getBoundingClientRect(); return hand.y > r.top + 2 && hand.px >= 0 && hand.px < W && hand.py >= 0 && hand.py < H; };
+  function moveHand(x, y) { hand.x = x; hand.y = y; [hand.px, hand.py] = toPage(x, y); }
+  function setCross(x, y) { $('cross').style.transform = `translate(${x * scale}px, ${y * scale}px)`; }
+
+  let lean = 0, leanV = 0, lastX = 0, size = 1, flying = null;
+  function lift(x, y) { // take the paint out of its well
+    finishBloom();
+    mode = 'carry'; flying = null; size = hf.reducedMotion ? 1 : 0.45; lean = leanV = 0; lastX = x;
+    hand.restX = x; hand.restY = y; hand.restT = performance.now();
+    disc.classList.add('is-out'); drop.hidden = false;
+  }
+  function loupe() {
+    const c = $('loupe'), k = devicePixelRatio || 1, g = c.getContext('2d');
+    if (c.width !== 56 * k) c.width = c.height = 56 * k;
+    g.fillStyle = overPage() ? PAPER : getComputedStyle(root).getPropertyValue('--surface-2'); g.fillRect(0, 0, 99 * k, 99 * k);
+    if (!overPage()) return;
+    const span = 34, s = ink.width / W, z = 56 * k / span;
+    g.setTransform(z, 0, 0, z, (span / 2 - hand.px) * z, (span / 2 - hand.py) * z);
+    g.drawImage(base, 0, 0); g.drawImage(ink, 0, 0, ink.width, ink.height, 0, 0, ink.width / s, ink.height / s);
+    g.setTransform(k, 0, 0, k, 28 * k, 28 * k);
+    for (const [w, col] of [[4, '#fff'], [1.6, '#1b1d22']]) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.moveTo(-9, 0); g.lineTo(-3, 0); g.moveTo(3, 0); g.lineTo(9, 0); g.moveTo(0, -9); g.lineTo(0, -3); g.moveTo(0, 3); g.lineTo(0, 9); g.stroke(); }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  /* Resting turns the same touch into a slider. The seed is pinned; from here only sideways movement counts. */
+  function startSlide(x, y) {
+    finishBloom();
+    $('most').hidden = true;
+    flood(x, y);
+    mode = 'slide';
+    level = threshold;
+    render(true);
+    bloom(true);
+    if (hand) { hand.startX = hand.x; hand.base = threshold; hand.creep = 0; }
+    $('leaks').innerHTML = breaks.map((b) => `<i class="dft-leak" style="left:${b}%"></i>`).join('');
+    meter.classList.add('is-on');
+    $('cross').hidden = false; setCross(seedX, seedY);
+    paintMeter();
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8);
+  }
+  function slideTo() {
+    const wide = room.clientWidth, dx = hand.x - hand.startX + hand.creep, t0 = hand.base;
+    if (dx <= 0) return setThreshold(t0 + dx / clamp((hand.startX - 24) / Math.max(1, t0), 1.8, PX_PER_PCT));
+    const ahead = breaks.filter((b) => b > t0 + 0.5), gain = clamp((wide - hand.startX - 24 - ahead.length * STICK_PX) / Math.max(1, 100 - t0), 1.8, PX_PER_PCT);
+    let t = t0, rest = dx;
+    for (const b of ahead) { // paint piles up behind a line before it gives way
+      const until = b - 0.6 - t;
+      if (rest < until * gain) break;
+      rest -= until * gain; t = b - 0.6;
+      if (rest < STICK_PX) return setThreshold(t);
+      rest -= STICK_PX;
+    }
+    setThreshold(t + rest / gain);
+  }
+
+  /* ---- landing ---- */
+  let bloomEnd = null, bloomAnim = null;
+  function bloom(stay, done) {
+    const r = Math.ceil(Math.hypot(Math.max(seedX, W - seedX), Math.max(seedY, H - seedY))) * scale;
+    live.style.clipPath = '';
+    bloomAnim?.cancel(); bloomAnim = null; bloomEnd = done || null;
+    if (hf.reducedMotion) { finishBloom(); return; }
+    const at = `${seedX * scale}px ${seedY * scale}px`;
+    bloomAnim = live.animate([{ clipPath: `circle(0px at ${at})` }, { clipPath: `circle(${Math.min(r, 130)}px at ${at})`, offset: 0.4 }, { clipPath: `circle(${r}px at ${at})` }], { duration: stay ? 280 : 340, easing: 'linear' });
+    bloomAnim.onfinish = finishBloom;
+  }
+  function finishBloom() { const end = bloomEnd; bloomEnd = null; bloomAnim?.cancel(); bloomAnim = null; end?.(); }
+
+  const past = [], future = [];
+  function commit() {
+    pouring = false;
+    render(true);
+    const share = coverage(), touched = new Uint32Array(256), start = nameAt(seedX, seedY), pct = Math.round(threshold);
+    let x0 = W, y0 = H, x1 = 0, y1 = 0;
+    for (let i = 0; i < N; i++) if (pix[i]) { const x = i % W, y = i / W | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; touched[areaOf[i]]++; }
+    const others = areas.filter((n, i) => i && n !== start && areaSize[i] > 300 && touched[i] > areaSize[i] * 0.4);
+    const w = Math.max(1, x1 - x0 + 1), h = Math.max(1, y1 - y0 + 1), before = baseCtx.getImageData(x0, y0, w, h);
+    baseCtx.drawImage(live, 0, 0);
+    past.push({ x: x0, y: y0, before, after: baseCtx.getImageData(x0, y0, w, h), what: start });
+    if (past.length > STEPS_BACK) past.shift();
+    future.length = 0;
+    liveCtx.clearRect(0, 0, W, H);
+    if (threshold > 97) threshold = 97; // a remembered 100 would drown the page on the next drop
+    $('keep').classList.remove('is-away');
+    history();
+    clearTimeout(mostTimer);
+    $('most').hidden = share < 0.6;
+    if (share >= 0.6) mostTimer = setTimeout(() => { if (!$('most').contains(document.activeElement)) $('most').hidden = true; }, 7000);
+    say(`Filled ${start}${others.length > 2 ? ` and ${others.length} other areas` : others.length ? ' and ' + others.join(' and ') : ''}, ${PAINTS[paint][0]}, threshold ${pct} percent`);
+  }
+  let mostTimer;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+
+  function endGesture() {
+    mode = 'idle'; hand = null; pouring = false;
+    meter.classList.remove('is-on');
+    $('cross').hidden = document.activeElement !== page || !page.matches(':focus-visible');
+    setCross(...cursor);
+  }
+  const refill = () => { disc.classList.remove('is-out', 'is-pressed'); };
+  function same(x, y) { // this area already has this paint
+    const p = baseCtx.getImageData(clamp(x | 0, 0, W - 1), clamp(y | 0, 0, H - 1), 1, 1).data;
+    return (p[0] | p[1] << 8 | p[2] << 16) === rgba(PAINTS[paint][1]);
+  }
+  function shake() {
+    if (!hf.reducedMotion) $('well').animate([0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 340 });
+    say(`Already ${PAINTS[paint][0]}`);
+  }
+  function letGo() {
+    const { px, py } = hand, inside = overPage();
+    if (mode === 'slide') { drop.hidden = true; finishBloom(); commit(); refill(); return endGesture(); }
+    if (!inside) return goHome();
+    drop.hidden = true; refill();
+    if (same(px, py)) { shake(); return endGesture(); }
+    flood(px, py); render(true); endGesture();
+    bloom(false, commit);
+  }
+  function goHome() { // spring the drop back into its well
+    liveCtx.clearRect(0, 0, W, H); finishBloom();
+    const wasSlide = mode === 'slide', at = hand && { x: hand.x, y: hand.y };
+    if (wasSlide) threshold = level;
+    endGesture();
+    if (!at || hf.reducedMotion || wasSlide) { drop.hidden = true; refill(); return; }
+    flying = { ...at, t: 0 }; wake();
+  }
+  function cancel() {
+    if (mode === 'idle') return false;
+    if (mode === 'press') { clearTimeout(swapTimer); refill(); endGesture(); return true; }
+    const keys = byKeys;
+    goHome(); byKeys = false;
+    if (keys) { page.focus(); }
+    say('Cancelled');
+    return true;
+  }
+
+  /* ---- one clock ---- */
+  let raf = 0, before = 0;
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  function frame(now) {
+    const dt = Math.min(40, now - before || 16);
+    before = now; raf = 0;
+    let busy = false;
+    if (mode === 'carry') {
+      busy = true;
+      if (Math.hypot(hand.x - hand.restX, hand.y - hand.restY) > HOLD_SLOP || !overPage()) { hand.restX = hand.x; hand.restY = hand.y; hand.restT = now; }
+      const held = now - hand.restT, k = clamp((held - 110) / (HOLD_MS - 110), 0, 1);
+      $('dwell').setAttribute('stroke-dasharray', `${k * 100} 100`);
+      if (held >= HOLD_MS) {
+        if (same(hand.px, hand.py)) { drop.hidden = true; refill(); shake(); endGesture(); }
+        else startSlide(hand.px, hand.py);
+      }
+    }
+    if (mode === 'slide' && hand) {
+      busy = true;
+      size += (0 - size) * (1 - Math.exp(-dt / 38)); // the drop empties into the page
+      if (size < 0.03) drop.hidden = true;
+      const edge = room.clientWidth - 10;
+      if (hand.x >= edge && threshold < 100 && hand.x > hand.startX) { hand.creep += dt * 0.16; slideTo(); }
+      else if (hand.x <= 10 && threshold > 0 && hand.x < hand.startX) { hand.creep -= dt * 0.16; slideTo(); }
+    } else if (mode === 'carry') size += (1 - size) * (1 - Math.exp(-dt / 55));
+    if (pouring) { pouring = pour(dt); busy = true; }
+    if (flying) {
+      busy = true; flying.t = Math.min(1, flying.t + dt / 260);
+      const r = $('well').getBoundingClientRect(), e = 1 - (1 - flying.t) ** 3, tx = r.left + 32, ty = r.top + 64;
+      size = 1 - e * 0.45;
+      drop.style.transform = `translate(${flying.x + (tx - flying.x) * e}px, ${flying.y + (ty - flying.y) * e}px)`;
+      if (flying.t >= 1) { flying = null; drop.hidden = true; refill(); }
+    } else if (hand && !drop.hidden) {
+      const speed = clamp((hand.x - lastX) / dt, -3, 3); lastX = hand.x;
+      const goal = hf.reducedMotion ? 0 : clamp(-speed * 26, -34, 34); // hangs back like something wet
+      for (let i = 0; i < 4; i++) { leanV += ((goal - lean) * 260 - leanV * 15) * dt / 4000; lean += leanV * dt / 4000; }
+      drop.style.transform = `translate(${mode === 'slide' ? left + seedX * scale : hand.x}px, ${mode === 'slide' ? topY + seedY * scale : hand.y}px)`;
+      loupe();
+    }
+    $('lean').style.transform = `rotate(${lean}deg) scale(${size})`;
+    if (busy && !hf.paused) raf = requestAnimationFrame(frame);
+  }
+  hf.on('resume', wake);
+
+  /* ================= input ================= */
+  let swapTimer;
+  const newHand = (e) => { measure(); hand = { id: e.pointerId, x: 0, y: 0, x0: e.clientX, y0: e.clientY }; moveHand(e.clientX, e.clientY); };
+  disc.addEventListener('pointerdown', (e) => {
+    if (e.button || mode !== 'idle') return;
+    disc.setPointerCapture(e.pointerId);
+    finishBloom(); newHand(e); mode = 'press'; disc.classList.add('is-pressed');
+    swapTimer = setTimeout(() => { if (mode === 'press') { choose(previous); refill(); endGesture(); navigator.vibrate?.(10); } }, 560);
+  });
+  function onMove(e) {
+    if (!hand || e.pointerId !== hand.id) return;
+    moveHand(e.clientX, e.clientY);
+    if (mode === 'press' && Math.hypot(hand.x - hand.x0, hand.y - hand.y0) > 6) { clearTimeout(swapTimer); lift(hand.x, hand.y); wake(); }
+    if (mode === 'slide') slideTo();
+  }
+  function onUp(e) {
+    if (!hand || e.pointerId !== hand.id) return;
+    clearTimeout(swapTimer);
+    if (e.type === 'pointercancel') return void cancel();
+    if (mode === 'press') { refill(); endGesture(); hop(room.clientWidth / 2, 400); say('Drag the paint onto the picture'); return; }
+    letGo();
+  }
+  for (const el of [disc, page]) {
+    el.addEventListener('pointermove', onMove);
+    for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, onUp);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+  disc.addEventListener('click', (e) => { if (!e.detail) { page.focus(); } }); // keyboard: carry on at the target
+
+  // Not dropping, just poking the picture: the disc leans towards the finger to say it is the thing to drag.
+  function hop(x, y) {
+    if (hf.reducedMotion || mode !== 'idle') return;
+    const r = $('well').getBoundingClientRect(), a = Math.atan2(y - r.top - 32, x - r.left - 32);
+    disc.animate([{ transform: 'none' }, { transform: `translate(${Math.cos(a) * 30}px, ${Math.sin(a) * 30}px) scale(1.1)`, offset: 0.35, easing: 'ease-in' }, { transform: 'none', offset: 0.7 }, { transform: 'scale(.94)', offset: 0.82 }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+
+  const fingers = new Map(); let tap2 = 0;
+  page.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    e.preventDefault(); // no text selection, and the focus ring stays for the keyboard
+    if (e.pointerType === 'touch') {
+      fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (fingers.size === 2) { tap2 = e.timeStamp; if (hand && mode === 'carry') { drop.hidden = true; refill(); endGesture(); } return; }
+    }
+    if (mode !== 'idle') return;
+    if (!keep) return hop(e.clientX, e.clientY);
+    page.setPointerCapture(e.pointerId);
+    newHand(e); lift(hand.x, hand.y); size = 0; wake();
+  });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => {
+    const f = fingers.get(e.pointerId); if (!f) return;
+    fingers.delete(e.pointerId);
+    if (Math.hypot(e.clientX - f[0], e.clientY - f[1]) > 14) tap2 = 0;
+    if (!fingers.size && tap2) { if (t === 'pointerup' && e.timeStamp - tap2 < 320) undo(); tap2 = 0; }
+  }, true);
+
+  /* ---- keyboard ---- */
+  let cursor = [690, 310], sayTimer, spot = 0;
+  const showCursor = () => { setCross(...cursor); $('cross').hidden = false; clearTimeout(sayTimer); sayTimer = setTimeout(() => say(nameAt(...cursor)), 350); };
+  page.addEventListener('focus', () => { if (page.matches(':focus-visible')) showCursor(); });
+  page.addEventListener('blur', () => { if (mode === 'idle') $('cross').hidden = true; });
+  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  let run = 0;
+  page.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || mode !== 'idle') return;
+    const a = ARROWS[e.key];
+    run = e.repeat ? run + 1 : 0;
+    if (a) { const s = e.shiftKey ? 2 : Math.min(26, 10 + run); cursor = [clamp(cursor[0] + a[0] * s, 2, W - 3), clamp(cursor[1] + a[1] * s, 2, H - 3)]; showCursor(); }
+    else if (e.key === 'PageDown' || e.key === 'PageUp') { do spot = (spot + (e.key === 'PageDown' ? 1 : -1) + areas.length) % areas.length; while (!spots[spot]); cursor = spots[spot].slice(); showCursor(); }
+    else if (e.key === 'Enter' || e.key === ' ') {
+      if (e.repeat) return e.preventDefault();
+      if (same(...cursor)) shake(); else { byKeys = true; startSlide(...cursor); meter.focus(); }
+    } else return;
+    e.preventDefault();
+  });
+  meter.addEventListener('keydown', (e) => {
+    if (mode !== 'slide' || !byKeys || e.ctrlKey || e.metaKey) return;
+    const step = e.shiftKey ? 10 : e.repeat ? 2 : 1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') setThreshold(Math.round(threshold) + step);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') setThreshold(Math.round(threshold) - step);
+    else if (e.key === 'PageUp') setThreshold(threshold + 10);
+    else if (e.key === 'PageDown') setThreshold(threshold - 10);
+    else if (e.key === 'Home') setThreshold(0);
+    else if (e.key === 'End') setThreshold(100);
+    else if (e.key === 'Enter' || e.key === ' ') { if (e.repeat) return e.preventDefault(); byKeys = false; finishBloom(); commit(); endGesture(); page.focus(); showCursor(); clearTimeout(sayTimer); }
+    else return;
+    e.preventDefault();
+  });
+  meter.addEventListener('blur', () => { if (byKeys && mode === 'slide') { byKeys = false; goHome(); } });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cancel()) return e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (mode === 'idle') e.shiftKey ? redo() : undo(); }
+    else if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && mode === 'idle') choose(previous);
+  });
+
+  /* ---- paints, undo, keep filling ---- */
+  PAINTS.forEach(([name, hex], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dft-paint'; b.style.setProperty('--p', hex); b.innerHTML = '<i></i>';
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name); b.title = name;
+    b.addEventListener('click', () => choose(i));
+    b.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); choose((paint + d + PAINTS.length) % PAINTS.length); $('paints').children[paint].focus(); }
+    });
+    $('paints').append(b);
+  });
+  function choose(i) {
+    if (mode === 'slide' || mode === 'carry') return;
+    finishBloom();
+    if (i !== paint) { previous = paint; paint = i; }
+    root.style.setProperty('--paint', PAINTS[paint][1]);
+    $('prev').style.background = PAINTS[previous][1];
+    disc.setAttribute('aria-label', `${PAINTS[paint][0]}. Drag onto the picture to fill. Hold to swap with ${PAINTS[previous][0]}`);
+    [...$('paints').children].forEach((b, k) => { b.setAttribute('aria-checked', k === paint); b.tabIndex = k === paint ? 0 : -1; });
+  }
+  function history() {
+    $('undo').setAttribute('aria-disabled', !past.length); $('redo').setAttribute('aria-disabled', !future.length);
+  }
+  function step(a, b, which, word) {
+    if (mode !== 'idle') return;
+    finishBloom();
+    const s = a.pop(); if (!s) return;
+    b.push(s); baseCtx.putImageData(s[which], s.x, s.y);
+    $('most').hidden = true; history(); say(`${word} ${s.what}`);
+  }
+  const undo = () => step(past, future, 'before', 'Undone:'), redo = () => step(future, past, 'after', 'Filled again:');
+  $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
+  $('most-undo').addEventListener('click', () => { undo(); if (!hf.preview) $('undo').focus({ focusVisible: false }); });
+  $('keep').addEventListener('click', () => {
+    keep = !keep;
+    $('keep').setAttribute('aria-pressed', keep); page.classList.toggle('is-keep', keep);
+    say(keep ? 'Tap areas to fill them' : 'Drag the paint to fill');
+  });
+
+  function measure() { const r = page.getBoundingClientRect(); left = r.left; topY = r.top; }
+  function layout() {
+    scale = Math.min(room.clientWidth / W, room.clientHeight / H);
+    Object.assign(page.style, { width: W * scale + 'px', height: H * scale + 'px', marginLeft: -W * scale / 2 + 'px', marginTop: -H * scale / 2 + 'px' });
+    measure(); setCross(...cursor);
+  }
+  addEventListener('resize', layout);
+
+  /* ---- start: a page somebody has already begun ---- */
+  layout();
+  for (const [p, t, x, y] of [[6, 12, 220, 540], [2, 12, 860, 304], [2, 12, 860, 336], [2, 12, 860, 366], [4, 40, 640, 660]]) {
+    paint = p; threshold = t; flood(x, y); render(true); baseCtx.drawImage(live, 0, 0);
+  }
+  liveCtx.clearRect(0, 0, W, H);
+  paint = 1; previous = 0; threshold = 14;
+  choose(1); history(); paintMeter();
+  if (!hf.preview) setTimeout(() => hop(512, 500), 700);
+
+  /* Gallery card: carry red to the tower, push through the pencil, once too far, back, let go. */
+  if (hf.preview) {
+    const well = () => { const r = $('well').getBoundingClientRect(); return [r.left + 32, r.top + 32]; };
+    const spotAt = (x, y) => [left + x * scale, topY + y * scale];
+    if (hf.reducedMotion) { hand = { x: 0, y: 0 }; moveHand(...spotAt(690, 390)); startSlide(690, 390); setThreshold(60); drop.hidden = true; }
+    else {
+      let t = -900, last = 0;
+      const ease = (k) => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+      const loop = (now) => {
+        if (hf.paused) { last = 0; return; }
+        const dt = last ? Math.min(50, now - last) : 16; last = now; t += dt;
+        const a = well(), b = spotAt(690, 390);
+        if (t >= 0 && t < 900 && mode === 'idle') { choose(1); hand = { id: -1, x0: 0, y0: 0 }; moveHand(...a); lift(...a); wake(); }
+        if (t < 900 && mode === 'carry') { const k = ease(t / 850); moveHand(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * 40); }
+        if (mode === 'slide' && t > 1900) {
+          const go = 220 * ease((t - 1900) / 1100) + 190 * ease((t - 3500) / 1000) - 190 * ease((t - 5400) / 900);
+          moveHand(b[0] + go * room.clientWidth / W, b[1]); slideTo();
+        }
+        if (t > 7200 && mode !== 'idle') letGo();
+        if (t > 9600) { undo(); $('most').hidden = true; threshold = 14; t = -700; }
+        requestAnimationFrame(loop);
+      };
+      hf.on('resume', () => requestAnimationFrame(loop));
+      if (!hf.paused) requestAnimationFrame(loop);
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

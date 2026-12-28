@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Ladder Order Entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lad {
+    --cols: 1fr 82px 92px 82px 1fr; --row: 24px; --buy: var(--accent); --on-buy: var(--on-accent); --sell: var(--accent-2); --on-sell: var(--on-accent-2);
+    position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 480px; overflow: hidden;
+    background: var(--bg); color: var(--text); font: 13px/24px var(--font-mono); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none;
+  }
+  .lad button { height: 28px; border: 1px solid var(--border); border-radius: calc(var(--radius) * .35); padding: 0 10px; background: var(--surface); color: var(--text); font: 600 12px/1 var(--font-ui); cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  .lad button:hover { background: var(--surface-2); }
+  .lad button:active { background: var(--text); color: var(--bg); }
+  .lad button:disabled { color: var(--text-muted); background: transparent; border-style: dashed; cursor: default; }
+  .lad :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .lad [hidden] { display: none !important; }
+
+  .lad-top { display: flex; align-items: center; gap: 6px; padding: 8px 8px 4px 12px; font-family: var(--font-ui); }
+  .lad-top h1 { flex: 1; margin: 0; font-size: 14px; font-weight: 700; white-space: nowrap; } .lad-top h1 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+  .lad .lad-top [aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: var(--bg); }
+  .lad-size { display: flex; align-items: center; gap: 4px; padding: 2px 8px 8px 12px; font-family: var(--font-ui); font-size: 12px; color: var(--text-muted); }
+  .lad-size span { flex: 1; }
+  .lad .lad-size button { width: 52px; padding: 0; font: 600 14px/1 var(--font-mono); }
+  .lad .lad-size [aria-pressed="true"], .lad .lad-size [aria-pressed="true"]:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+  .lad-cols { display: grid; grid-template-columns: var(--cols); border-block: 1px solid var(--border); background: var(--surface); font: 600 11px/20px var(--font-ui); color: var(--text-muted); text-align: right; }
+  .lad-cols span { padding: 0 8px; } .lad-cols span:nth-child(1), .lad-cols span:nth-child(5) { text-align: center; } .lad-cols span:nth-child(3) { text-align: center; }
+
+  .lad-view { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--surface); outline: 0; touch-action: none; cursor: default; }
+  .lad-view:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .lad-row { position: absolute; left: 0; right: 0; top: 0; height: var(--row); display: grid; grid-template-columns: var(--cols); border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }
+  .lad-row > div { position: relative; min-width: 0; }
+  .lad-bid, .lad-ask { text-align: right; padding-right: 8px; cursor: pointer; }
+  .lad-bid > i, .lad-ask > i { position: absolute; top: 2px; bottom: 2px; width: 100%; pointer-events: none; }
+  .lad-bid > .bar { right: 0; transform-origin: right; background: color-mix(in srgb, var(--buy) 21%, transparent); }
+  .lad-ask > .bar { left: 0; transform-origin: left; background: color-mix(in srgb, var(--sell) 21%, transparent); }
+  .lad-bid > .flash, .lad-ask > .flash { inset: 2px 38px 2px 0; width: auto; opacity: 0; background: color-mix(in srgb, var(--text) 38%, transparent); } /* beside the number, never behind it */
+  .lad-bid > b, .lad-ask > b { position: relative; font-weight: 500; }
+  .lad-bid:hover, .lad-bid.is-cursor { box-shadow: inset 0 0 0 2px var(--buy); }
+  .lad-ask:hover, .lad-ask.is-cursor { box-shadow: inset 0 0 0 2px var(--sell); }
+  .is-dragging :is(.lad-bid, .lad-ask) { box-shadow: none; }
+  .lad-bid.is-armed { background: var(--buy); color: var(--on-buy); } .lad-ask.is-armed { background: var(--sell); color: var(--on-sell); }
+
+  /* The price column is the one thing that never moves on its own. */
+  .lad-px { background: color-mix(in srgb, var(--text) var(--warm, 0%), var(--surface-2)); text-align: center; cursor: ns-resize; }
+  .lad-px b { font-weight: 500; } .lad-px.is-round b { font-weight: 700; }
+  .lad-px small { position: absolute; right: 4px; font-size: 11px; }
+  .lad-px.is-last { background: var(--text); color: var(--bg); } .lad-px.is-last b { font-weight: 700; }
+  .lad-row.is-target > div { background: color-mix(in srgb, var(--lift) 30%, var(--surface)); color: var(--text); }
+  .lad-row.is-inside { border-bottom-color: var(--text); }
+
+  .lad-chip { position: absolute; inset: 1px 3px; display: flex; align-items: center; border-radius: 3px; padding-left: 7px; font-weight: 700; line-height: 20px; cursor: grab; touch-action: none; overflow: hidden; white-space: nowrap; }
+  .lad-chip.is-buy { background: var(--buy); color: var(--on-buy); } .lad-chip.is-sell { background: var(--sell); color: var(--on-sell); }
+  .lad-chip span { flex: 1; }
+  .lad .lad-chip button { width: 24px; height: 24px; margin: -1px 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: 700 15px/1 var(--font-ui); }
+  .lad .lad-chip button:hover { background: color-mix(in srgb, currentColor 25%, transparent); }
+  .lad-chip.is-pending { background: transparent; color: var(--text); outline: 2px dashed var(--tone); outline-offset: -2px; }
+  .lad-chip.is-buy { --tone: var(--buy); } .lad-chip.is-sell { --tone: var(--sell); }
+  .lad-chip.is-ghost { background: transparent; color: var(--text-muted); outline: 1px dashed var(--tone); outline-offset: -1px; } .lad-chip.is-ghost button { visibility: hidden; }
+  /* How many contracts are still ahead in the queue: runs dry just before the fill. */
+  .lad-chip em { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: currentColor; opacity: .75; transform-origin: left; }
+  .lad-chip.is-pending em, .lad-chip.is-ghost em { display: none; }
+  .lad-hint { position: absolute; inset: 1px 3px; border-radius: 3px; text-align: center; font: 600 11px/21px var(--font-ui); letter-spacing: -.01em; white-space: nowrap; pointer-events: none; outline: 1px dashed var(--tone); outline-offset: -1px; }
+
+  .lad-pl { position: absolute; left: calc(50% - 46px); top: 0; width: 6px; pointer-events: none; }
+  .lad-pl.is-up { background: var(--good); } .lad-pl.is-down { background: var(--bad); }
+  .lad-avg { position: absolute; left: calc(50% - 46px); top: 0; width: 0; height: 0; border: 7px solid transparent; border-left: 10px solid var(--text); border-right: 0; margin-top: -7px; filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg)); pointer-events: none; }
+  .lad-pop { position: absolute; z-index: 3; width: 88px; height: 22px; border-radius: 3px; text-align: center; font-weight: 700; line-height: 22px; pointer-events: none; }
+  .lad .lad-edge { position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; background: var(--text); color: var(--bg); border-color: var(--text); font-family: var(--font-mono); font-size: 13px; }
+  .lad-edge.is-up { top: 6px; } .lad-edge.is-down { bottom: 6px; }
+  .lad-lift { position: absolute; left: 0; top: 0; z-index: 9; display: flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 4px; box-shadow: var(--shadow); font-weight: 700; white-space: nowrap; pointer-events: none; }
+  .lad-lift.is-buy { background: var(--buy); color: var(--on-buy); } .lad-lift.is-sell { background: var(--sell); color: var(--on-sell); }
+  .lad-lift.is-off { background: var(--surface); color: var(--bad); outline: 2px solid var(--bad); }
+
+  .lad-pull { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 7px 8px; border-top: 1px solid var(--border); }
+  .lad-pos { display: grid; grid-template-columns: 1fr 1fr 1.150fr 1.150fr auto; align-items: center; gap: 0 8px; margin: 0; padding: 0 8px 6px 12px; }
+  .lad-pos div { min-width: 0; } .lad-pos dt { font: 11px/14px var(--font-ui); color: var(--text-muted); } .lad-pos dd { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; }
+  .lad-pos .is-up { color: var(--good); } .lad-pos .is-down { color: var(--bad); }
+  .lad-foot { display: flex; justify-content: space-between; gap: 10px; padding: 0 12px; background: var(--surface-2); font: 12px/26px var(--font-ui); white-space: nowrap; }
+  .lad-foot #lad-say { overflow: hidden; text-overflow: ellipsis; font-weight: 600; } .lad-foot span:last-child { flex: none; color: var(--text-muted); }
+</style>
+
+<main class="lad" id="lad">
+  <header class="lad-top">
+    <h1>JCH<span>Juniper Copper, March</span></h1>
+    <button type="button" id="lad-pause" aria-pressed="false" title="P">Pause</button>
+    <button type="button" id="lad-centre" title="C">Centre</button>
+  </header>
+  <div class="lad-size" id="lad-size" role="group" aria-label="Order size"><span>Order size</span></div>
+  <div class="lad-cols" aria-hidden="true"><span>My buys</span><span>Bid</span><span>Price</span><span>Ask</span><span>My sells</span></div>
+  <div class="lad-view" id="lad-view" role="grid" tabindex="0" aria-label="Price ladder. B buys and S sells at the cursor, Shift with up or down moves an order, Delete cancels" aria-colcount="5">
+    <div class="lad-pl" id="lad-pl" aria-hidden="true"></div><div class="lad-avg" id="lad-avg" aria-hidden="true"></div>
+    <button type="button" class="lad-edge is-up" id="lad-up" tabindex="-1" hidden></button>
+    <button type="button" class="lad-edge is-down" id="lad-down" tabindex="-1" hidden></button>
+  </div>
+  <div class="lad-pull">
+    <button type="button" id="lad-xb">Cancel buys</button><button type="button" id="lad-xa">Cancel all</button><button type="button" id="lad-xs">Cancel sells</button>
+  </div>
+  <dl class="lad-pos">
+    <div><dt>Position</dt><dd id="lad-net">Flat</dd></div>
+    <div><dt>Average</dt><dd id="lad-mean">&ndash;</dd></div>
+    <div><dt>Open P/L</dt><dd id="lad-open">$0.00</dd></div>
+    <div><dt>Closed P/L</dt><dd id="lad-shut">$0.00</dd></div>
+    <button type="button" id="lad-flat" title="Close the position at the market and cancel every order">Flatten</button>
+  </dl>
+  <div class="lad-foot"><span id="lad-say"></span><span>Simulated market</span></div>
+  <div class="lad-lift" id="lad-lift" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('lad-' + id);
+  const root = document.getElementById('lad'), view = $('view');
+  const TICK = .05, MONEY = 12.5 /* dollars per tick per contract */, ROW = 24, HOME = 8247;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const px = (t) => (t * TICK).toFixed(2);
+  const cash = (v) => `${v < 0 ? '\u2212' : v > 0 ? '+' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const NAME = { buy: 'Buy', sell: 'Sell' }, DID = { buy: 'Bought', sell: 'Sold' };
+  let seed = 4;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  /* ---- the market: whole ticks everywhere, prices only when written ---- */
+  let bid = HOME - 1, ask = HOME, last = HOME, lastSize = 4, mood = 0, push = null;
+  const book = new Map(), hot = new Set(), warm = new Map();
+  function size(t) {
+    if (!book.has(t)) {
+      const far = Math.min(12, t <= bid ? bid - t : t - ask);
+      book.set(t, Math.round((14 + far * 4 + (t % 20 === 0 ? 62 : t % 10 === 0 ? 34 : 0)) * (.6 + rnd() * .8)));
+    }
+    return book.get(t);
+  }
+  function resize(t, v) { book.set(t, v); hot.add(t); }
+  // Somebody trades at the inside. Whoever is resting there is served in the order they came.
+  function trade(side, n, mine) {
+    const t = side === 'buy' ? ask : bid, left = size(t) - n;
+    last = t; lastSize = n; warm.set(t, performance.now());
+    if (!mine) for (const o of orders.filter((o) => o.tick === t && o.side !== side)) { o.ahead -= n; if (o.ahead < 0) fill(o); }
+    if (left > 0) return resize(t, left);
+    book.delete(t); hot.add(t);
+    if (side === 'buy') { ask = t + 1; if (rnd() < .75) { bid = t; resize(t, 3 + Math.floor(rnd() * 12)); } }
+    else { bid = t - 1; if (rnd() < .75) { ask = t; resize(t, 3 + Math.floor(rnd() * 12)); } }
+    sweep();
+  }
+  // Anything the market has gone past is done.
+  function sweep() { for (const o of [...orders]) if (o.side === 'buy' ? o.tick >= ask : o.tick <= bid) fill(o); }
+  function event(side) {
+    mood = mood * .985 + (rnd() - .5) * .12 - (last - HOME) * .0012;
+    if (ask - bid > 1 && rnd() < .5) { // the gap closes
+      if (rnd() < .5) { bid = ask - 1; book.delete(bid); resize(bid, 4 + Math.floor(rnd() * 14)); } else { ask = bid + 1; book.delete(ask); resize(ask, 4 + Math.floor(rnd() * 14)); }
+      sweep();
+    }
+    const up = push ?? clamp(.5 + mood, .16, .84);
+    if (side || rnd() < .46) return trade(side ?? (rnd() < up ? 'buy' : 'sell'), 1 + Math.floor(rnd() * rnd() * 26));
+    const far = Math.floor(rnd() * rnd() * 12), t = rnd() < .5 ? bid - far : ask + far, now = size(t);
+    const next = Math.max(2, now + Math.round((rnd() - (now > 60 ? .6 : .42)) * 16));
+    if (next < now) for (const o of orders) if (o.tick === t) o.ahead = Math.min(o.ahead, next);
+    resize(t, next);
+  }
+
+  /* ---- orders and position ---- */
+  let orders = [], qty = 5, serial = 0, net = 0, avg = 0, shut = 0;
+  function take(side, n, t) {
+    const dir = side === 'buy' ? 1 : -1;
+    if (net * dir >= 0) avg = (avg * Math.abs(net) + t * n) / (Math.abs(net) + n);
+    else {
+      const closing = Math.min(n, Math.abs(net));
+      shut += closing * (t - avg) * Math.sign(net) * MONEY;
+      if (n > closing) avg = t;
+    }
+    net += n * dir;
+    if (!net) avg = 0;
+  }
+  const holding = () => net ? `Position ${net > 0 ? 'long' : 'short'} ${Math.abs(net)}.` : 'Position flat.';
+  function fill(o) {
+    orders = orders.filter((x) => x !== o);
+    take(o.side, o.qty, o.tick);
+    pop(o.tick, o.side, `Filled ${o.qty}`);
+    if (drag && drag.ids.includes(o.id)) { endDrag(); tell(`Filled before the move: ${DID[o.side].toLowerCase()} ${o.qty} @ ${px(o.tick)}`); }
+    else tell(`${DID[o.side]} ${o.qty} @ ${px(o.tick)}`, holding());
+  }
+  const crosses = (side, t) => side === 'buy' ? t >= ask : t <= bid;
+  function send(side, tick, n, old) {
+    let rest = n, paid = 0;
+    while (rest && crosses(side, tick)) { // takes what is there, level by level
+      const t = side === 'buy' ? ask : bid, k = Math.min(rest, size(t));
+      take(side, k, t); paid += k * t; rest -= k;
+      trade(side, k, true);
+    }
+    if (rest < n) {
+      const got = n - rest, mean = paid / got;
+      pop(last, side, `Filled ${got}`);
+      tell(`${DID[side]} ${got} at the market, ${px(mean)}`, holding());
+    }
+    if (rest) {
+      orders.push({ id: old ?? ++serial, side, tick, qty: rest, ahead: size(tick), from: Math.max(1, size(tick)), at: performance.now() });
+      if (rest === n) tell(`${old ? 'Moved: ' : ''}${old ? NAME[side].toLowerCase() : NAME[side]} ${n} @ ${px(tick)} working`);
+      setTimeout(paint, 125);
+    }
+    paint();
+  }
+  function cancel(list, how) {
+    if (!list.length) return;
+    orders = orders.filter((o) => !list.includes(o));
+    const n = list.reduce((s, o) => s + o.qty, 0);
+    tell(list.length === 1 ? `Cancelled ${list[0].side} ${n} @ ${px(list[0].tick)}` : `Cancelled ${list.length} orders`);
+    paint();
+  }
+  const at = (tick, side) => orders.filter((o) => o.tick === tick && (!side || o.side === side));
+
+  let sayText = '', sayAt = 0;
+  function tell(t, more = '') { sayText = t; sayAt = performance.now(); if (!hf.preview) hf.announce(`${t}. ${more}`); }
+
+  /* ---- the ladder ---- */
+  let N = 20, top = HOME + 10;   // top: the price in the first row. Only a person changes it
+  let rows = [];
+  function build() {
+    const n = Math.floor(view.clientHeight / ROW);
+    if (n === N && rows.length) return;
+    if (rows.length) top += Math.round((n - N) / 2); else top = HOME + Math.floor(n / 2);
+    N = n;
+    rows.forEach((r) => r.el.remove());
+    rows = Array.from({ length: N + 2 }, (_, k) => {
+      const el = document.createElement('div');
+      el.className = 'lad-row'; el.setAttribute('role', 'row');
+      const chip = `<div class="lad-chip" hidden><span></span><button type="button" tabindex="-1" aria-label="Cancel order">\u00d7</button><em></em></div><div class="lad-hint" hidden></div>`;
+      el.innerHTML = `<div role="gridcell" class="lad-buys" data-side="buy">${chip}</div><div role="gridcell" class="lad-bid" data-side="buy" id="lad-c${k}-buy"><i class="bar"></i><i class="flash"></i><b></b></div><div role="rowheader" class="lad-px"><b></b><small></small></div><div role="gridcell" class="lad-ask" data-side="sell" id="lad-c${k}-sell"><i class="bar"></i><i class="flash"></i><b></b></div><div role="gridcell" class="lad-sells" data-side="sell">${chip}</div>`;
+      view.insertBefore(el, $('pl'));
+      const [buys, b, p, a, sells] = el.children;
+      const work = (c, side) => ({ chip: c.children[0], label: c.children[0].children[0], bar: c.children[0].children[2], hint: c.children[1], side });
+      return { el, k, tick: null, buy: b, sell: a, p, price: p.children[0], n: p.children[1], work: [work(buys, 'buy'), work(sells, 'sell')] };
+    });
+    rows.flatMap((r) => r.work.map((w) => w.hint.style.setProperty('--tone', `var(--${w.side})`)));
+  }
+  const text = (el, t) => { if (el._t !== t) { el._t = t; el.textContent = t; } };
+  const flag = (el, c, on) => { if (el['_' + c] !== on) { el['_' + c] = on; el.classList.toggle(c, on); } };
+  const Y = (t) => (top - t) * ROW;
+  const inView = (t) => t <= top && t > top - N;
+
+  let hover = null, armed = null, drag = null, cursor = { tick: HOME - 1, side: 'buy', on: false };
+  let queued = 0;
+  function paint() { if (!queued) queued = requestAnimationFrame(draw); }
+  function draw() {
+    queued = 0;
+    const now = performance.now(), first = Math.ceil(top), shift = (first - top) * ROW;
+    const groups = new Map();
+    for (const o of orders) { const k = o.side + o.tick, g = groups.get(k) ?? { n: 0, qty: 0, ahead: 0, from: 1, fresh: false }; g.n++; g.qty += o.qty; if (g.n === 1) { g.ahead = o.ahead; g.from = o.from; } g.fresh ||= now - o.at < 120; groups.set(k, g); }
+    let label = null;
+    for (const r of rows) {
+      const t = first - r.k, moved = r.tick !== t;
+      r.tick = t;
+      r.el.style.transform = `translateY(${r.k * ROW - shift}px)`;
+      for (const side of ['buy', 'sell']) {
+        const c = r[side], on = side === 'buy' ? t <= bid : t >= ask, v = on ? size(t) : 0;
+        text(c.children[2], v ? String(v) : '');
+        c.children[0].style.transform = `scaleX(${Math.min(1, v / 130)})`;
+        if (!moved && on && hot.has(t) && !hf.reducedMotion) c.children[1].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170 });
+        const here = cursor.on && cursor.tick === t && cursor.side === side;
+        flag(c, 'is-cursor', here);
+        flag(c, 'is-armed', !!armed && armed.tick === t && armed.side === side && armed.over);
+        if (here) {
+          view.setAttribute('aria-activedescendant', c.id);
+          const own = at(t).map((o) => `your ${o.side} ${o.qty}`).join(', ');
+          c.setAttribute('aria-label', `${px(t)}, ${side === 'buy' ? 'bid' : 'ask'} ${v || 'empty'}${t === last ? ', last trade' : ''}${own ? ', ' + own : ''}`);
+        } else if (!v) c.setAttribute('aria-label', side === 'buy' ? 'No bids' : 'No offers');
+        else c.removeAttribute('aria-label');
+      }
+      text(r.price, px(t));
+      flag(r.p, 'is-round', t % 10 === 0);
+      flag(r.p, 'is-last', t === last);
+      text(r.n, t === last ? String(lastSize) : '');
+      const heat = Math.max(0, 1 - (now - (warm.get(t) ?? -1e6)) / 7000); // where it has just been trading, cooling off
+      r.p.style.setProperty('--warm', `${Math.round(heat * 22)}%`);
+      flag(r.el, 'is-inside', t === ask);
+      flag(r.el, 'is-target', !!drag?.lifted && drag.to === t && drag.to !== drag.tick);
+      for (const w of r.work) {
+        const g = groups.get(w.side + t), point = hover && !drag && hover.side === w.side && hover.tick === t ? hover : cursor.on && !hover && !drag && cursor.side === w.side && cursor.tick === t ? cursor : null;
+        w.chip.hidden = !g;
+        if (g) {
+          text(w.label, `${w.side === 'buy' ? 'B' : 'S'} ${g.qty}${g.n > 1 ? ` (${g.n})` : ''}`);
+          w.chip.className = `lad-chip is-${w.side}${g.fresh ? ' is-pending' : ''}${drag?.lifted && drag.tick === t && drag.side === w.side ? ' is-ghost' : ''}`;
+          w.bar.style.transform = `scaleX(${clamp(g.ahead / g.from, 0, 1)})`;
+        }
+        w.hint.hidden = !point || !!g;
+        if (point) {
+          const go = crosses(w.side, t);
+          text(w.hint, go ? `${NAME[w.side]} ${qty} now` : `${NAME[w.side]} ${qty} @ ${px(t)}`);
+          label = go ? `${NAME[w.side]} ${qty} now, at the market` : `${NAME[w.side]} ${qty} @ ${px(t)}, behind ${size(t) + at(t, w.side).reduce((s, o) => s + o.qty, 0)}`;
+        }
+      }
+    }
+    hot.clear();
+
+    // profit or loss, drawn at its real length between the average and the last price
+    const gain = net ? (last - avg) * Math.sign(net) : 0;
+    $('pl').style.display = $('avg').style.display = net ? '' : 'none';
+    if (net) {
+      const a = Y(avg) + ROW / 2, b = Y(last) + ROW / 2;
+      $('pl').style.transform = `translateY(${Math.min(a, b)}px)`; $('pl').style.height = `${Math.abs(a - b)}px`;
+      $('pl').className = `lad-pl ${gain >= 0 ? 'is-up' : 'is-down'}`;
+      $('avg').style.transform = `translateY(${a}px)`;
+    }
+    const open = gain * Math.abs(net) * MONEY;
+    text($('net'), net ? `${net > 0 ? 'Long' : 'Short'} ${Math.abs(net)}` : 'Flat');
+    text($('mean'), net ? (avg * TICK).toFixed(2) : '\u2013');
+    for (const [id, v] of [['open', open], ['shut', shut]]) { text($(id), cash(v)); $(id).className = v > 0 ? 'is-up' : v < 0 ? 'is-down' : ''; }
+
+    const nb = orders.filter((o) => o.side === 'buy').length, ns = orders.length - nb;
+    for (const [id, word, n] of [['xb', 'Cancel buys', nb], ['xa', 'Cancel all', orders.length], ['xs', 'Cancel sells', ns]]) {
+      text($(id), n ? `${word} (${n})` : word);
+      if ($(id).disabled !== !n) { const had = document.activeElement === $(id); $(id).disabled = !n; if (had && !n) view.focus(); }
+    }
+    if ($('flat').disabled !== (!net && !orders.length)) { const had = document.activeElement === $('flat'); $('flat').disabled = !net && !orders.length; if (had && $('flat').disabled) view.focus(); }
+
+    const above = last > top, below = last <= top - N;
+    if (!slide) { $('up').hidden = !above; $('down').hidden = !below; if (above) text($('up'), `\u25b2 ${px(last)}`); if (below) text($('down'), `\u25bc ${px(last)}`); }
+
+    if (drag?.lifted) {
+      root.style.setProperty('--lift', `var(--${drag.side})`);
+      const off = drag.to === null, el = $('lift');
+      el.hidden = false;
+      el.className = `lad-lift is-${drag.side}${off ? ' is-off' : ''}`;
+      text(el, off ? 'Release to cancel' : drag.to !== drag.tick && crosses(drag.side, drag.to) ? `${NAME[drag.side]} ${drag.qty} now` : `${drag.side === 'buy' ? 'B' : 'S'} ${drag.qty} @ ${px(drag.to)}`);
+      const w = el.offsetWidth, x = drag.x + 16 + w > root.clientWidth ? drag.x - 14 - w : drag.x + 16;
+      el.style.transform = `translate(${clamp(x, 2, root.clientWidth - w - 2)}px, ${clamp(drag.y - 13, 2, root.clientHeight - 28)}px)`;
+      label = off ? `Release to cancel ${drag.side} ${drag.qty}` : `Move ${drag.side} ${drag.qty} from ${px(drag.tick)} to ${px(drag.to)}`;
+    } else $('lift').hidden = true;
+    flag(root, 'is-dragging', !!drag?.lifted);
+    text($('say'), (now - sayAt < 1600 && !drag?.lifted ? sayText : label) || sayText || (paused ? 'Market paused' : ''));
+  }
+
+  function pop(t, side, word) {
+    if (!inView(t)) return;
+    const el = document.createElement('div');
+    el.className = 'lad-pop'; el.textContent = word;
+    el.style.cssText = `top:${Y(t) + 1}px;${side === 'buy' ? 'left:5px' : 'right:5px'};background:var(--${side});color:var(--on-${side})`;
+    view.append(el);
+    if (hf.reducedMotion) return void setTimeout(() => el.remove(), 700);
+    el.animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)', offset: .16 }, { transform: 'scale(1)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 0 }], { duration: 850 }).onfinish = () => el.remove();
+    $('net').animate([{ background: `var(--${side})`, color: `var(--on-${side})` }, {}], { duration: 420 });
+  }
+
+  /* ---- moving the view: always the person's doing ---- */
+  let slide = 0;
+  function scroll(n) { cancelAnimationFrame(slide); slide = 0; top = Math.round(top) + n; armed = null; track(); paint(); }
+  function centre() {
+    cancelAnimationFrame(slide);
+    const from = top, to = last + Math.floor(N / 2), t0 = performance.now();
+    if (cursor.on) cursor.tick = bid;
+    $('up').hidden = $('down').hidden = true;
+    if (hf.reducedMotion || from === to) { slide = 0; top = to; track(); return paint(); }
+    (function go(now) {
+      const f = clamp((now - t0) / 200, 0, 1);
+      top = f < 1 ? from + (to - from) * (1 - (1 - f) ** 3) : to;
+      slide = f < 1 ? requestAnimationFrame(go) : 0;
+      if (!slide) track();
+      cancelAnimationFrame(queued); draw();
+    })(t0);
+  }
+  let spare = 0;
+  root.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const notch = Math.abs(e.deltaY) >= 100 || e.deltaMode ? Math.sign(e.deltaY) * 3 : e.deltaY / ROW; // a mouse click is three rows, a trackpad follows the fingers
+    spare += notch;
+    const n = Math.trunc(spare);
+    spare -= n;
+    if (n) scroll(-n);
+  }, { passive: false });
+
+  /* ---- pointer. The price is read from the row at the press, and nothing can change it before the release ---- */
+  let mouse = null;
+  function spot(x, y) {
+    const b = view.getBoundingClientRect();
+    if (x < b.left || x >= b.right || y < b.top || y >= b.top + N * ROW) return null;
+    const c = rows[0].el.children, at = [...c].findIndex((el) => x < el.getBoundingClientRect().right);
+    return { tick: Math.round(top) - Math.floor((y - b.top) / ROW), col: at };
+  }
+  function track() { // what is under a resting pointer after the ladder moved
+    const s = mouse && spot(mouse.x, mouse.y);
+    hover = s && (s.col === 1 || s.col === 3) ? { tick: s.tick, side: s.col === 1 ? 'buy' : 'sell' } : null;
+    if (drag) drag.to = s ? s.tick : null;
+  }
+  function endDrag() { drag = null; paint(); }
+  view.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('button') || drag || armed || slide) return;
+    mouse = { x: e.clientX, y: e.clientY };
+    const s = spot(e.clientX, e.clientY);
+    if (!s) return;
+    view.setPointerCapture(e.pointerId);
+    cursor.on = false;
+    const side = s.col < 2 ? 'buy' : 'sell';
+    if (s.col === 1 || s.col === 3) armed = { ...s, side, id: e.pointerId, over: true };
+    else if (s.col === 2) armed = { id: e.pointerId, y: e.clientY, from: Math.round(top), pan: true };
+    else {
+      const mine = at(s.tick, side);
+      if (mine.length) drag = { id: e.pointerId, ids: mine.map((o) => o.id), side, tick: s.tick, qty: mine.reduce((n, o) => n + o.qty, 0), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, to: s.tick, lifted: false };
+    }
+    track(); paint();
+  });
+  view.addEventListener('pointermove', (e) => {
+    mouse = { x: e.clientX, y: e.clientY };
+    if (armed?.pan) { const n = armed.from + Math.round((e.clientY - armed.y) / ROW); if (n !== top) { top = n; paint(); } return; } // pull the price column
+    track();
+    if (armed) armed.over = !!hover && hover.tick === armed.tick && hover.side === armed.side;
+    if (drag) {
+      const b = root.getBoundingClientRect();
+      drag.x = e.clientX - b.left; drag.y = e.clientY - b.top;
+      if (!drag.lifted && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 3) drag.lifted = true;
+    }
+    paint();
+  });
+  view.addEventListener('pointerup', (e) => {
+    if (drag?.id === e.pointerId) {
+      const d = drag; drag = null;
+      if (d.lifted) move(orders.filter((o) => d.ids.includes(o.id)), d.to);
+    } else if (armed?.id === e.pointerId) {
+      const a = armed; armed = null;
+      if (a.over && !a.pan) send(a.side, a.tick, qty);
+    }
+    if (e.pointerType !== 'mouse') mouse = null;
+    track(); paint();
+  });
+  view.addEventListener('pointercancel', () => { armed = null; mouse = null; track(); endDrag(); });
+  view.addEventListener('pointerleave', () => { if (!drag) { mouse = null; track(); paint(); } });
+  function move(list, to) {
+    if (to === null) return cancel(list);
+    for (const o of list) { if (o.tick === to) continue; orders = orders.filter((x) => x !== o); send(o.side, to, o.qty, o.id); }
+    paint();
+  }
+  view.addEventListener('click', (e) => {
+    const x = e.target.closest('.lad-chip button');
+    if (!x) return;
+    const r = rows.find((q) => q.el.contains(x));
+    cancel(at(r.tick, x.closest('[data-side]').dataset.side));
+  });
+  view.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    const s = spot(e.clientX, e.clientY);
+    if (s && s.col !== 2) cancel(at(s.tick, s.col < 2 ? 'buy' : 'sell'));
+  });
+
+  /* ---- keyboard ---- */
+  const SIZES = [1, 5, 10, 25];
+  function setQty(n) { qty = n; for (const b of $('size').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.textContent === n); paint(); }
+  view.addEventListener('focus', () => { if (view.matches(':focus-visible')) { cursor.on = true; if (!inView(cursor.tick)) cursor.tick = Math.round(top) - Math.floor(N / 2); paint(); } });
+  view.addEventListener('blur', () => { cursor.on = false; paint(); });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { if (drag || armed) { armed = null; endDrag(); tell('Left where it was'); } return; }
+    const el = document.activeElement, inside = el === view;
+    if (!inside && el !== document.body) return; // letters never trade while another control has focus
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, dir = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[k];
+    if (k === 'c') { centre(); hf.announce(`Centred. Last trade ${px(last)}`); }
+    else if (k === 'p') $('pause').click();
+    else if (k === '+' || k === '=' || k === '-') { setQty(SIZES[clamp(SIZES.indexOf(qty) + (k === '-' ? -1 : 1), 0, 3)]); hf.announce(`Size ${qty}`); }
+    else if (dir || k === 'ArrowLeft' || k === 'ArrowRight') {
+      if (!inside) { view.focus(); cursor.on = true; }
+      else if (!cursor.on) cursor.on = true;
+      else if (!dir) cursor.side = k === 'ArrowLeft' ? 'buy' : 'sell';
+      else {
+        const mine = e.shiftKey ? at(cursor.tick) : [], to = cursor.tick + dir;
+        if (e.shiftKey && !mine.length) { tell(`No order at ${px(cursor.tick)}`); e.preventDefault(); return paint(); }
+        cursor.tick = to;
+        if (mine.length) move(mine, to);
+        if (to > top) top = to; else if (to <= top - N) top = to + N - 1;
+      }
+      hover = null; paint();
+    } else if (inside && (k === 'b' || k === 's' || k === 'Enter')) {
+      if (e.repeat) return e.preventDefault();
+      if (!cursor.on) { cursor.on = true; tell('Cursor shown. Press again to trade'); return paint(); } // never trade at a price nobody can see
+      if (k !== 'Enter') cursor.side = k === 'b' ? 'buy' : 'sell';
+      send(cursor.side, cursor.tick, qty);
+    } else if (inside && cursor.on && (k === 'Delete' || k === 'Backspace')) cancel(at(cursor.tick));
+    else return;
+    e.preventDefault();
+  });
+
+  /* ---- buttons ---- */
+  for (const n of SIZES) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => setQty(n)); $('size').append(b); }
+  setQty(5);
+  $('xb').addEventListener('click', () => cancel(orders.filter((o) => o.side === 'buy')));
+  $('xs').addEventListener('click', () => cancel(orders.filter((o) => o.side === 'sell')));
+  $('xa').addEventListener('click', () => cancel([...orders]));
+  $('centre').addEventListener('click', centre);
+  for (const id of ['up', 'down']) $(id).addEventListener('click', () => { view.focus({ preventScroll: true }); centre(); });
+  function flatten() {
+    const n = Math.abs(net), side = net > 0 ? 'sell' : 'buy', before = shut, had = orders.length;
+    orders = [];
+    if (n) { send(side, side === 'buy' ? 1e6 : 0, n); tell(`Flat. This one made ${cash(shut - before)}`); } else if (had) tell(`Cancelled ${had} order${had > 1 ? 's' : ''}. Already flat`);
+    paint();
+  }
+  $('flat').addEventListener('click', flatten);
+
+  /* ---- the feed: 4 to 8 changes a second, now and then a burst ---- */
+  let paused = false, timer = 0;
+  function feed() {
+    clearTimeout(timer);
+    if (paused || hf.paused) return;
+    timer = setTimeout(() => {
+      if (rnd() < .025) { const side = rnd() < .5 + mood ? 'buy' : 'sell'; for (let i = 0; i < 5; i++) event(side); } else event();
+      if (hf.preview) act();
+      paint(); feed();
+    }, 90 + rnd() * 170);
+  }
+  $('pause').addEventListener('click', () => {
+    paused = !paused;
+    $('pause').setAttribute('aria-pressed', paused);
+    $('pause').textContent = paused ? 'Paused' : 'Pause';
+    tell(paused ? 'Market paused. Orders still work' : 'Market running');
+    feed(); paint();
+  });
+  hf.on('pause', () => clearTimeout(timer));
+  hf.on('resume', feed);
+
+  for (let i = 0; i < 90; i++) event();
+  build(); top = last + Math.floor(N / 2);
+  cursor.tick = bid;
+  warm.forEach((v, t) => { if (Math.abs(t - last) > 4) warm.delete(t); });
+  orders.push({ id: ++serial, side: 'buy', tick: bid - 7, qty: 10, ahead: Math.round(size(bid - 7) * .6), from: size(bid - 7), at: -1e4 });
+
+  /* Gallery card: an order rests below the market, the market comes down to it, the position runs into profit, repeat. */
+  let step = 0, since = 0;
+  function act() {
+    const now = performance.now();
+    if (step === 0) { orders = []; send('buy', bid - 2, 5); push = .12; step = 1; since = now; }
+    else if (step === 1 && net) { push = .9; step = 2; since = now; }
+    else if (step === 2 && (last - avg > 6 || now - since > 14000)) { flatten(); push = .5; step = 3; since = now; }
+    else if (step === 3 && now - since > 2200) { if (Math.abs(top - N / 2 - last) > 4) centre(); step = 0; }
+  }
+  if (hf.preview) { take('buy', 5, last - 3); orders[0].tick = bid - 4; push = .85; step = 2; since = performance.now(); }
+
+  draw(); feed();
+  new ResizeObserver(() => { build(); paint(); }).observe(view);
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

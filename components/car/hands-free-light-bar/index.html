@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-Free Driving Light Bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { overflow: hidden; background: var(--bg); }
+  .hfb {
+    /* In light themes the rim stays dark, so the lamps are lifted to glow on it. */
+    --rim: light-dark(color-mix(in srgb, var(--text) 90%, var(--bg)), color-mix(in srgb, var(--surface-2) 90%, var(--text)));
+    --rim-hi: light-dark(color-mix(in srgb, var(--text) 66%, var(--bg)), color-mix(in srgb, var(--surface-2) 66%, var(--text)));
+    --led-good: light-dark(color-mix(in oklab, var(--good) 62%, #d9ffe6), var(--good));
+    --led-info: light-dark(color-mix(in oklab, var(--info) 58%, #d8f1ff), var(--info));
+    --led-bad: light-dark(color-mix(in oklab, var(--bad) 80%, #ffd9d2), var(--bad));
+    --led: var(--led-good);
+    position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; margin: -270px 0 0 -480px;
+    overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none;
+  }
+  .hfb-car { position: absolute; inset: 0; transition: filter 260ms var(--ease-out), scale 420ms var(--ease-out), translate 420ms var(--ease-out); transform-origin: 40% 60%; }
+  /* Eyes on the phone: everything but the phone falls into peripheral vision. */
+  .hfb.is-away .hfb-car { filter: blur(7px) saturate(1.15); scale: 1.05; translate: -34px -8px; }
+  .hfb.is-red.is-away .hfb-car { filter: blur(4px) saturate(1.3); }
+  .hfb canvas { position: absolute; left: 0; top: 0; width: 960px; height: 350px; display: block; }
+  .hfb-svg { position: absolute; inset: 0; width: 960px; height: 540px; overflow: hidden; pointer-events: none; }
+  .hfb-spill { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px 190px at 480px 300px, var(--led), transparent 72%), linear-gradient(transparent 70%, color-mix(in srgb, var(--led) 40%, transparent)); mix-blend-mode: normal; }
+
+  .hfb-wheel { position: absolute; left: 122px; top: 262px; width: 716px; height: 278px; border-radius: 358px 358px 0 0 / 278px 278px 0 0; cursor: grab; touch-action: none; }
+  .hfb-wheel.is-held { cursor: grabbing; }
+  .hfb-wheel:focus-visible { outline: 0; }
+  .hfb-focus { fill: none; stroke: var(--accent); stroke-width: 4; opacity: 0; }
+  .hfb:has(.hfb-wheel:focus-visible) .hfb-focus { opacity: 1; }
+
+  .hfb-say { position: absolute; z-index: 1; left: 290px; top: 334px; width: 380px; text-align: center; pointer-events: none; }
+  .hfb-ico { position: relative; width: 58px; height: 58px; margin: 0 auto 2px; }
+  .hfb-ico svg { position: absolute; inset: 0; width: 58px; height: 58px; }
+  .hfb-ring { fill: none; stroke-width: 4; stroke-linecap: round; stroke: var(--tone); transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .hfb-title { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.01em; color: var(--tone); }
+  .hfb-tip { min-height: 26px; margin: 0 auto; font-size: 19px; line-height: 25px; color: var(--text); }
+  .hfb.is-loud .hfb-title { font-size: 38px; line-height: 42px; }
+  .hfb-road { display: flex; justify-content: center; align-items: baseline; gap: 7px; margin-top: 10px; font-size: 18px; line-height: 26px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hfb-road b { min-width: 2.2ch; text-align: right; font-size: 26px; font-weight: 650; color: var(--text); }
+  .hfb-haz { width: 28px; height: 24px; margin: 0 8px; align-self: center; fill: var(--warn); opacity: 0; }
+
+  .hfb button { border: 0; color: var(--text); cursor: pointer; touch-action: none; }
+  .hfb-assist {
+    position: absolute; left: 18px; top: 418px; width: 128px; height: 104px; padding: 10px 6px 8px; border-radius: 22px;
+    background: var(--surface-2); box-shadow: 0 5px 0 color-mix(in srgb, var(--surface-2) 72%, var(--text) 28%), var(--shadow);
+    font-size: 18px; line-height: 21px; font-weight: 650; transition: transform 90ms, box-shadow 90ms, background var(--dur-2), color var(--dur-2);
+  }
+  .hfb-assist:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--surface-2) 72%, var(--text) 28%); }
+  .hfb-assist svg { display: block; width: 44px; height: 44px; margin: 0 auto 2px; }
+  .hfb-assist[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 70%, #000), var(--shadow); }
+  .hfb-assist[aria-disabled="true"] { background: var(--surface); color: var(--text-muted); cursor: default; }
+  .hfb-assist .hfb-fill { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
+  .hfb-sound { position: absolute; right: 16px; top: 16px; display: flex; align-items: center; gap: 9px; height: 60px; padding: 0 20px 0 16px; border-radius: 30px; background: color-mix(in srgb, var(--surface) 88%, transparent); font-size: 18px; font-weight: 600; }
+  .hfb-sound svg { width: 26px; height: 26px; }
+  .hfb-sound[aria-pressed="false"] .hfb-on, .hfb-sound[aria-pressed="true"] .hfb-off { display: none; }
+
+  .hfb-phone {
+    position: absolute; right: 22px; top: 430px; width: 218px; height: 372px; padding: 14px 12px; border-radius: 30px; text-align: left;
+    background: var(--surface); box-shadow: 0 0 0 5px color-mix(in srgb, var(--text) 82%, var(--bg)), 0 14px 40px rgb(0 0 0 / .4);
+    transition: translate 420ms var(--ease-spring), rotate 420ms var(--ease-out); translate: 48px 20px; rotate: 5deg; overflow: hidden; display: block;
+  }
+  .hfb-phone:focus-visible { outline-offset: 6px; }
+  .hfb.is-away .hfb-phone { translate: -14px -290px; rotate: 0deg; }
+  .hfb-who { position: absolute; left: 14px; right: 12px; top: 16px; display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 21px; font-weight: 650; }
+  .hfb-who i { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--accent-2); color: var(--on-accent-2); display: grid; place-items: center; font-style: normal; font-size: 20px; }
+  .hfb-who small { display: block; font-size: 18px; font-weight: 500; color: var(--text-muted); }
+  .hfb-chat { position: absolute; left: 12px; right: 12px; bottom: 14px; top: 72px; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; overflow: hidden; opacity: 0; transition: opacity 200ms; }
+  .hfb.is-away .hfb-chat { opacity: 1; }
+  .hfb-chat span { align-self: flex-start; max-width: 94%; flex: none; padding: 7px 12px; border-radius: 6px 16px 16px 16px; background: var(--surface-2); font-size: 18px; line-height: 23px; font-weight: 450; animation: hfb-in 260ms var(--ease-out); }
+  .hfb-chat svg { display: block; width: 140px; height: 74px; }
+  @keyframes hfb-in { from { opacity: 0; translate: 0 14px; } }
+  .hfb-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (prefers-reduced-motion: reduce) {
+    .hfb *, .hfb-car, .hfb-phone { transition: none !important; animation: none !important; }
+    .hfb.is-away .hfb-car { scale: 1; translate: 0; }
+  }
+</style>
+
+<main class="hfb" id="hfb">
+  <div class="hfb-car" id="hfb-car">
+    <canvas id="hfb-road" width="960" height="350" role="img" aria-label="Harrow Ridge Parkway at dusk, seen from the driver's seat"></canvas>
+    <svg class="hfb-svg" viewBox="0 0 960 540" aria-hidden="true">
+      <defs>
+        <linearGradient id="hfb-dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--surface-2)"/><stop offset=".18" stop-color="var(--surface)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient>
+      </defs>
+      <path d="M0 338C170 322 270 300 480 300S790 322 960 338V540H0Z" fill="url(#hfb-dash)"/>
+      <path d="M0 338C170 322 270 300 480 300S790 322 960 338" fill="none" stroke="var(--border)" stroke-width="2"/>
+    </svg>
+    <div class="hfb-spill" id="hfb-spill"></div>
+    <div class="hfb-say">
+      <div class="hfb-ico" aria-hidden="true">
+        <svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" fill="none" stroke="var(--border)" stroke-width="3"/><circle id="hfb-ring" class="hfb-ring" cx="29" cy="29" r="26" pathLength="1" stroke-dasharray="1 2"/></svg>
+        <svg viewBox="0 0 58 58" id="hfb-sym" fill="none" stroke="var(--tone)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </div>
+      <div class="hfb-title" id="hfb-title"></div>
+      <div class="hfb-tip" id="hfb-tip"></div>
+      <div class="hfb-road"><svg class="hfb-haz" viewBox="0 0 28 24"><path d="M0 12 14 1v6h14v10H14v6Z"/></svg><b id="hfb-kmh">98</b><span>km/h</span><svg class="hfb-haz" viewBox="0 0 28 24"><path d="M28 12 14 1v6H0v10h14v6Z"/></svg></div>
+    </div>
+    <svg class="hfb-svg" viewBox="0 0 960 540" aria-hidden="true">
+      <g id="hfb-spin">
+        <circle cx="480" cy="625" r="335" fill="none" stroke="var(--rim)" stroke-width="50"/>
+        <circle cx="480" cy="625" r="354" fill="none" stroke="var(--rim-hi)" stroke-width="3" opacity=".7"/>
+        <circle cx="480" cy="625" r="312" fill="none" stroke="var(--rim-hi)" stroke-width="1.5" opacity=".5"/>
+        <circle class="hfb-focus" cx="480" cy="625" r="363"/><circle class="hfb-focus" cx="480" cy="625" r="307"/>
+        <g id="hfb-stitch" stroke="var(--rim-hi)" stroke-width="2" opacity=".8"></g>
+        <g id="hfb-bar" fill="none"></g>
+        <g id="hfb-hands"></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hfb-wheel" id="hfb-wheel" role="slider" tabindex="0" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></div>
+  <button type="button" class="hfb-assist" id="hfb-assist" aria-pressed="false">
+    <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle class="hfb-fill" id="hfb-fill" cx="22" cy="22" r="20" pathLength="1" stroke-dasharray="0 2"/><g id="hfb-aico"></g></svg>
+    <span id="hfb-alabel">Hands-free</span>
+  </button>
+  <button type="button" class="hfb-sound" id="hfb-sound" aria-pressed="false">
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v6h4l6 5V5l-6 5Z" fill="currentColor"/><path class="hfb-on" d="M17 9q3 4 0 8M20 6q6 7 0 14"/><path class="hfb-off" d="m18 10 6 6m0-6-6 6"/></svg>
+    <span>Alert sound</span>
+  </button>
+  <button type="button" class="hfb-phone" id="hfb-phone" aria-pressed="false" aria-label="Look away at the phone. Hold.">
+    <span class="hfb-who"><i>I</i><span>Ines<small id="hfb-unread">Hold to read</small></span></span>
+    <span class="hfb-chat" id="hfb-chat" aria-hidden="true"></span>
+  </button>
+  <div class="hfb-live" id="hfb-live" aria-live="assertive"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('hfb-' + id);
+  const root = document.getElementById('hfb'), NS = 'http://www.w3.org/2000/svg';
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+
+  /* Demo timings, in seconds. Invented and compressed: a real system tunes these with drivers. */
+  const T = { attention: 2.5, takeover: 5.5, voice: 8.5, stopping: 11.5, settle: 0.9, stop: 5, restart: 1.5 };
+  const CENTRED = 0.16;         // share of the room to the lane edge that counts as centred
+  const CRUISE = 98;
+  const HZ = { yours: 1 / 1.6, attention: 1.5, red: 2.6 };  // never above three flashes a second
+
+  /* phase: ready | yours (assist on, a person steers) | active | attention | takeover | voice | stopping | locked | boot */
+  let phase = 'ready', since = 0, away = false, lapse = 0;
+  let hold = false, grab = null, keyDir = 0, turn = 0;         // turn: degrees added by a person
+  let offset = 0.42, drift = 1, speed = CRUISE, settle = 0, restart = 0, restarting = false;
+  let dist = 0, clock = 0, bend = 0, rumble = 0, note = null, handsOn = 1, easeBack = 1;
+  let bike = { z: 210, done: false };
+  const lead = { z: 46 };
+  const red = () => phase === 'takeover' || phase === 'voice' || phase === 'stopping';
+  const steering = () => hold || keyDir !== 0;
+
+  /* ---- what each phase says ---- */
+  const S = {
+    wheel: '<circle cx="29" cy="29" r="14"/><circle cx="29" cy="29" r="3.5"/><path d="M15.500 27H25M33 27h9.500M29 33v10"/>',
+    hands: '<path d="M17 34a14 14 0 1 1 24 0"/><path d="M14 27q-3 6 1 11l6 4M44 27q3 6-1 11l-6 4" stroke-width="5.500"/>',
+    eye: '<path d="M13 29q16-19 32 0-16 19-32 0Z"/><circle cx="29" cy="29" r="4.500" fill="var(--tone)"/>',
+    alert: '<path d="M29 14 45 42H13Z"/><path d="M29 24v9M29 37.500v.2" stroke-width="4"/>',
+    stop: '<path d="M22 16h14l7 7v12l-7 7H22l-7-7V23Z"/><path d="M22 29h14" stroke-width="4"/>'
+  };
+  const LOOK = {
+    ready: ['wheel', '--text', 'Hands-free ready'], yours: ['hands', '--info', 'You are steering'], active: ['wheel', '--good', 'Car is steering'],
+    attention: ['eye', '--good', 'Look at the road'], takeover: ['alert', '--bad', 'Take the wheel'], voice: ['alert', '--bad', 'Take the wheel now'],
+    stopping: ['alert', '--bad', 'Stopping'], locked: ['stop', '--text', 'Stopped in lane'], boot: ['wheel', '--text-muted', 'Starting']
+  };
+  function tip(steady) { // steady: without passing remarks, for the spoken version
+    if (phase === 'yours') {
+      if (Math.abs(offset) > CENTRED) return offset > 0 ? '\u25C0  Steer left to the lane centre' : 'Steer right to the lane centre  \u25B6';
+      return steering() ? 'Centred. Let go to hand back' : 'Handing over\u2026';
+    }
+    if (phase === 'takeover' || phase === 'voice') return 'Hands-free has let go. Grab it anywhere';
+    if (phase === 'stopping') return 'Grab the wheel to keep driving';
+    if (phase === 'locked') return 'Help is called. Hands-free stays off until you restart the car';
+    if (phase === 'boot') return 'Back up to speed';
+    if (note && note.until > clock) return note.text;
+    if (phase === 'attention') return 'That is all it needs';
+    if (bikeNear() && !steady) return 'Cyclist ahead. Steer left for room';
+    return phase === 'active' ? 'Hands can rest. Eyes on the road' : 'You are driving';
+  }
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+  function to(next, quiet) {
+    if (next === phase && since) return;
+    const was = phase;
+    phase = next; since = 0; settle = 0; note = null;
+    if (next === 'active' && was === 'attention') easeBack = 0;
+    if (['ready', 'yours', 'locked', 'boot'].includes(next)) lapse = 0;
+    paintPhase();
+    if (quiet || hf.preview) return;
+    const [, , title] = LOOK[next];
+    if (red() || next === 'locked') $('live').textContent = title + '. ' + tip(true);
+    else { $('live').textContent = ''; hf.announce(title + '. ' + tip(true)); }
+  }
+  function paintPhase() {
+    const [sym, tone, title] = LOOK[phase];
+    $('sym').innerHTML = S[sym];
+    root.style.setProperty('--tone', `var(${tone})`);
+    root.style.setProperty('--led', `var(${red() ? '--led-bad' : phase === 'yours' ? '--led-info' : '--led-good'})`);
+    put($('title'), title);
+    root.classList.toggle('is-red', red());
+    root.classList.toggle('is-loud', phase === 'voice');
+    const on = ['yours', 'active', 'attention'].includes(phase), locked = phase === 'locked';
+    $('assist').setAttribute('aria-pressed', on);
+    $('assist').setAttribute('aria-disabled', phase === 'boot');
+    put($('alabel'), locked ? 'Hold to restart' : on ? 'Hands-free on' : 'Hands-free');
+    $('aico').innerHTML = locked ? '<path d="M22 11v11M15 15a10 10 0 1 0 14 0"/>' : '<circle cx="22" cy="22" r="13"/><circle cx="22" cy="22" r="3"/><path d="M9.500 20H18M26 20h8.500M22 26v8.500"/>';
+  }
+
+  /* ---- the driver's hands ---- */
+  function takeOver() {
+    look(false);
+    to('ready');
+    note = { text: 'Good. Hands-free is off', until: clock + 3.5 };
+  }
+  function touchWheel() {
+    if (red()) takeOver();
+    else if (phase === 'active' || phase === 'attention') to('yours'); // a person always wins, at once
+    settle = 0;
+  }
+  function assist() {
+    if (red()) return takeOver();
+    if (phase === 'ready') to('yours');
+    else if (['yours', 'active', 'attention'].includes(phase)) { to('ready'); note = { text: 'Hands-free is off. You have it', until: clock + 3 }; }
+  }
+  function look(on) {
+    if (away === on || (on && phase === 'locked')) return;
+    away = on;
+    root.classList.toggle('is-away', on);
+    $('phone').setAttribute('aria-pressed', on);
+    put($('unread'), on ? 'online' : 'Hold to read');
+    if (on) { chatAt = clock + 0.35; }
+  }
+  const DOG = '<svg viewBox="0 0 140 74"><rect width="140" height="74" rx="10" fill="var(--accent-2)" opacity=".25"/><path d="M34 62q-3-24 14-27l26 1q8-15 21-13l3-8 8 10 12 5-2 8-14 3-4 21h-8l-2-14-28 2-4 12h-9l1-14-8 14Z" fill="var(--accent-2)"/><path d="M36 42q-12-6-12-20" stroke="var(--accent-2)" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="103" cy="26" r="2" fill="var(--bg)"/></svg>';
+  const CHAT = ['are you close?', 'soup is on', 'also', DOG, 'he ate the bread', 'ALL of it', 'hello??', 'you are driving, aren\u2019t you', 'put this away!'];
+  let chatN = 0, chatAt = 0;
+  function chat() {
+    if (!away || clock < chatAt) return;
+    const el = document.createElement('span');
+    const line = CHAT[chatN++ % CHAT.length];
+    if (line[0] === '<') el.innerHTML = line; else el.textContent = line;
+    $('chat').append(el);
+    while ($('chat').children.length > 7) $('chat').firstChild.remove();
+    chatAt = clock + 1.25;
+  }
+
+  /* ---- the world, one step ---- */
+  const bikeNear = () => bike.z < 125 && bike.z > 4;
+  const wheelAngle = () => (phase === 'locked' ? 0 : bend * 5500 + Math.sin(clock * 1.7) * (phase === 'active' || phase === 'attention' ? 1.6 : 0.3)) + turn;
+
+  function step(dt) {
+    clock += dt; since += dt; easeBack = Math.min(1, easeBack + dt / 0.3);
+
+    if (phase === 'active' || phase === 'attention') {
+      lapse = away ? lapse + dt : Math.max(0, lapse - dt * 2);  // glancing back does not wipe the slate
+      if (lapse >= T.takeover) to('takeover');
+      else if (away && lapse >= T.attention) to('attention');
+      else if (!away && phase === 'attention') to('active');
+      offset *= Math.exp(-dt * 1.4);
+    } else if (red()) {
+      lapse += dt;
+      if (lapse >= T.stopping && phase === 'voice') to('stopping');
+      else if (lapse >= T.voice && phase === 'takeover') to('voice');
+      offset *= Math.exp(-dt * 0.8);
+    }
+
+    // speed
+    if (phase === 'stopping') { speed -= dt * stopFrom / T.stop; if (speed <= 0) { speed = 0; look(false); hold = false; to('locked'); } }
+    else if (phase === 'takeover' || phase === 'voice') { speed -= dt * 4; stopFrom = speed; }
+    else if (phase !== 'locked') speed = Math.min(CRUISE, speed + dt * (phase === 'boot' ? 26 : 9));
+    if (phase === 'boot' && speed > 88 && since > 1.5) to('ready');
+
+    // steering
+    if (keyDir) turn = clamp(turn + keyDir * dt * 130, -23, 23);
+    else if (!hold) turn *= Math.exp(-dt * 11);
+    if (['ready', 'yours', 'boot'].includes(phase)) {
+      offset += turn / 17 * 0.95 * dt * (speed / CRUISE);
+      if (away) offset += drift * 0.24 * dt;                    // nobody is watching the lane
+      if (Math.abs(offset) >= 1) {
+        offset = Math.sign(offset); drift = -drift;
+        if (!rumble) { note = { text: 'Lane edge', until: clock + 1.2 }; }
+        rumble = 0.35;
+      }
+    }
+    rumble = Math.max(0, rumble - dt);
+    if (phase === 'yours' && !steering() && Math.abs(offset) <= CENTRED) {
+      settle += dt / T.settle;
+      if (settle >= 1) to('active');
+    } else settle = Math.max(0, settle - dt * 4);
+
+    // locked: hold to restart
+    restart = restarting ? restart + dt / T.restart : Math.max(0, restart - dt * 3);
+    if (restart >= 1) { restarting = false; restart = 0; to('boot'); bike.z = 300; }
+
+    // road
+    const v = speed / 3.6;
+    if (!hf.reducedMotion) { // otherwise the lane stays still and only the car, the cyclist and the bar change
+      dist += v * dt;
+      bend = 0.0011 * Math.sin(dist / 260) + 0.0006 * Math.sin(dist / 97);
+    }
+    if (!red() && phase !== 'locked') bike.z -= v * 0.78 * dt; else if (bike.z > 5) bike.z = Math.max(bike.z, 60);
+    if (bike.z < 3 && !bike.done) {
+      bike.done = true;
+      const gap = 1.95 - (offset * 1.1 + 0.95);
+      note = { text: gap > 1.35 ? `You gave the cyclist ${gap.toFixed(1)} m. Thank you` : `Only ${gap.toFixed(1)} m to that cyclist`, until: clock + 3 };
+      if (!hf.preview && !red()) hf.announce(note.text);
+    }
+    if (bike.z < -20) bike = { z: 460, done: false };
+    lead.z = 46 + Math.sin(clock * 0.3) * 8 + (CRUISE - speed) * 1.4;
+
+    const lettingGo = phase === 'active' || phase === 'attention' || red() || phase === 'locked';
+    handsOn = clamp(handsOn + (lettingGo && !steering() ? -dt / 0.45 : dt / 0.14), 0, 1);
+    chat();
+  }
+  let stopFrom = CRUISE;
+
+  /* ---- the bar: 36 lamps set into the rim ---- */
+  const at = (deg, r) => [480 + r * Math.sin(deg * Math.PI / 180), 625 - r * Math.cos(deg * Math.PI / 180)];
+  const arc = (a, b, r) => { const [x, y] = at(a, r), [X, Y] = at(b, r); return `M${x.toFixed(1)} ${y.toFixed(1)}A${r} ${r} 0 0 1 ${X.toFixed(1)} ${Y.toFixed(1)}`; };
+  const make = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.append(el); return el; };
+  const N = 36, SPAN = 32, bar = $('bar');
+  const glows = [[118, 0.035], [104, 0.045], [90, 0.055], [78, 0.065], [66, 0.075], [55, 0.09], [44, 0.14]].map(([w, o]) => [make('path', { d: arc(-SPAN + 2, SPAN - 2, 335), 'stroke-width': w, 'stroke-linecap': 'round', stroke: 'var(--led)' }, bar), o]);
+  make('path', { d: arc(-SPAN - 0.6, SPAN + 0.6, 335), 'stroke-width': 30, 'stroke-linecap': 'round', stroke: 'color-mix(in srgb, var(--rim) 60%, #000)' }, bar);
+  const lamps = Array.from({ length: N }, (_, i) => {
+    const a = -SPAN + i * SPAN * 2 / N;
+    return { el: make('path', { d: arc(a + 0.16, a + SPAN * 2 / N - 0.16, 335), 'stroke-width': 22 }, bar), mid: Math.abs(i - (N - 1) / 2) / (N / 2), c: '', o: -1 };
+  });
+  for (let a = -88; a <= 88; a += 4) if (Math.abs(a) > SPAN + 4) { const [x, y] = at(a, 326), [X, Y] = at(a + 1.2, 318); make('path', { d: `M${x} ${y}L${X} ${Y}` }, $('stitch')); }
+
+  function level() { // 0..1 for the whole bar right now: the rhythm is the message
+    if (hf.reducedMotion) return phase === 'ready' || phase === 'locked' || phase === 'boot' ? 0 : 1;
+    if (phase === 'active') return mix(0.35, 1, easeBack);
+    if (phase === 'yours') return 0.36 + 0.64 * (0.5 - 0.5 * Math.cos(since * 2 * Math.PI * HZ.yours + 1.9));
+    if (phase === 'attention') return (since * HZ.attention) % 1 < 0.52 ? 1 : 0.08;
+    if (red()) return (since * HZ.red) % 1 < 0.5 ? 1 : 0.06;
+    return 0;
+  }
+  function paintBar() {
+    const l = level();
+    for (const lamp of lamps) {
+      let c = red() ? '--led-bad' : phase === 'yours' ? '--led-info' : '--led-good', o = l;
+      const i = lamps.indexOf(lamp);
+      if (phase === 'yours') { // the car's green grows out of the middle while it takes the wheel back
+        const seed = Math.abs(offset) <= CENTRED ? 0.09 : 0, reach = Math.max(seed, settle);
+        if (lamp.mid <= reach) { c = '--led-good'; o = 1; }
+      }
+      if (phase === 'ready') { c = '--text'; o = i === 17 || i === 18 ? 0.8 : 0; c = '--led-good'; }
+      if (phase === 'boot') { const head = since / 1.1; o = clamp(1 - Math.abs(lamp.mid - head) * 4, 0, 1); }
+      if (hf.reducedMotion && (phase === 'attention' || red())) o = Math.floor(i / (red() ? 3 : 6)) % 2 ? 0.12 : 1; // rhythm in space, not time
+      if (lamp.c !== c) lamp.el.setAttribute('stroke', `var(${lamp.c = c})`);
+      if (Math.abs(lamp.o - o) > 0.01) lamp.el.setAttribute('opacity', (lamp.o = o).toFixed(2));
+    }
+    const g = phase === 'ready' || phase === 'boot' || phase === 'locked' ? 0 : l;
+    for (const [el, o] of glows) el.setAttribute('opacity', (g * o).toFixed(3));
+    $('spill').style.opacity = (g * (red() ? 0.42 : 0.24)).toFixed(3);
+  }
+
+  /* ---- gloves ---- */
+  const hands = [-1, 1].map((side) => {
+    const [x, y] = at(side * 46, 335);
+    const outer = make('g', { transform: `translate(${x} ${y}) rotate(${side * 46}) scale(${side} 1)` }, $('hands'));
+    const ghost = make('g', { fill: 'none', stroke: 'var(--led-bad)', 'stroke-width': 4 }, outer);
+    make('rect', { x: -40, y: -36, width: 80, height: 72, rx: 26 }, ghost);
+    const g = make('g', {}, outer);
+    make('path', { d: 'M-30 20Q-24 66 26 96L70 60Q46 40 36 14Z', fill: 'var(--glove)' }, g);          // wrist
+    make('path', { d: 'M30 92 74 56 92 78 50 112Z', fill: 'var(--cuff)' }, g);                         // cuff
+    make('path', { d: 'M-34 16q-24-2-30-16-2-10 8-10 18 2 34 12Z', fill: 'var(--glove)' }, g);         // thumb
+    for (let i = 0; i < 4; i++) make('rect', { x: -37 + i * 19, y: -35 + (i === 0 || i === 3 ? 4 : 0), width: 18, height: 62, rx: 9, fill: 'var(--glove)', stroke: 'var(--glove-line)', 'stroke-width': 1.6 }, g);
+    make('path', { d: 'M-34 6Q0-6 38 6V26Q0 40-34 26Z', fill: 'var(--glove)' }, g);                   // back of the hand
+    make('path', { d: 'M-26 10h54', stroke: 'var(--glove-line)', 'stroke-width': 2, 'stroke-dasharray': '3 4' }, g);
+    return { g, ghost, side };
+  });
+  root.style.setProperty('--glove', 'light-dark(color-mix(in oklab, var(--accent-2) 34%, #b99a7c), color-mix(in oklab, var(--accent-2) 22%, #6e5a4a))');
+  root.style.setProperty('--glove-line', 'color-mix(in oklab, var(--glove) 62%, #000)');
+  root.style.setProperty('--cuff', 'color-mix(in oklab, var(--glove) 40%, #14161a)');
+
+  function paintCar() {
+    const a = wheelAngle(), e = handsOn * handsOn * (3 - 2 * handsOn);
+    $('spin').setAttribute('transform', `rotate(${a.toFixed(2)} 480 625)`);
+    for (const h of hands) {
+      h.g.setAttribute('transform', `translate(${(1 - e) * 46} ${(1 - e) * 118}) rotate(${(1 - e) * 20})`);
+      h.g.setAttribute('opacity', e.toFixed(2));
+      h.ghost.setAttribute('opacity', red() ? (hf.reducedMotion ? 1 : 0.35 + 0.65 * level()).toFixed(2) : 0);
+    }
+    paintBar();
+
+    let ring = 0;                                             // time left before the next step
+    if (phase === 'active') ring = 1 - lapse / T.attention;
+    else if (phase === 'attention') ring = (T.takeover - lapse) / (T.takeover - T.attention);
+    else if (phase === 'takeover') ring = (T.voice - lapse) / (T.voice - T.takeover);
+    else if (phase === 'voice') ring = (T.stopping - lapse) / (T.stopping - T.voice);
+    else if (phase === 'stopping') ring = speed / stopFrom;
+    else if (phase === 'yours') ring = settle;
+    ring = clamp(ring, 0, 1);
+    $('ring').setAttribute('stroke-dasharray', `${ring.toFixed(3)} 2`);
+    $('ring').style.opacity = ring > 0.01 ? 1 : 0;
+    $('fill').setAttribute('stroke-dasharray', `${restart.toFixed(3)} 2`);
+    $('fill').style.opacity = restart > 0.02 ? 1 : 0;
+
+    put($('tip'), tip());
+    put($('kmh'), String(Math.round(speed)));
+    const blink = phase === 'stopping' || phase === 'locked' ? (hf.reducedMotion || (clock * 1.3) % 1 < 0.5 ? 1 : 0.15) : 0;
+    for (const h of root.querySelectorAll('.hfb-haz')) h.style.opacity = blink;
+    // Seat pulse and rumble strip, as far as a screen can shake
+    const shake = hf.reducedMotion ? 0 : rumble ? 3 : red() && phase !== 'stopping' && (since * HZ.red / 2) % 1 < 0.3 ? 2.6 : 0;
+    $('car').style.transform = shake ? `translateX(${(Math.sin(clock * 130) * shake).toFixed(1)}px)` : '';
+    const w = $('wheel'), now = Math.round(offset * 100);
+    w.setAttribute('aria-valuenow', now);
+    w.setAttribute('aria-valuetext', Math.abs(offset) <= CENTRED ? 'Centred in lane' : offset < 0 ? 'Left of lane centre' : 'Right of lane centre');
+  }
+
+  /* ---- the road ---- */
+  const cv = $('road'), g = cv.getContext('2d');
+  let P = {};
+  function palette() {
+    const probe = document.createElement('i'); root.append(probe);
+    const c = (v) => { probe.style.color = v; return getComputedStyle(probe).color; };
+    P = {
+      top: c('light-dark(color-mix(in oklab, var(--info) 30%, var(--bg)), color-mix(in oklab, var(--bg) 88%, #000))'),
+      low: c('light-dark(color-mix(in oklab, var(--accent-2) 16%, var(--surface)), color-mix(in oklab, var(--c1) 34%, var(--bg)))'),
+      far: c('light-dark(color-mix(in oklab, var(--info) 34%, var(--surface-2)), color-mix(in oklab, var(--bg) 78%, var(--c1)))'),
+      near: c('light-dark(color-mix(in oklab, var(--good) 26%, var(--surface-2)), color-mix(in oklab, var(--bg) 86%, var(--text)))'),
+      land: c('light-dark(color-mix(in oklab, var(--good) 20%, var(--surface-2)), color-mix(in oklab, var(--bg) 93%, var(--text)))'),
+      road: c('light-dark(color-mix(in oklab, var(--text) 40%, var(--bg)), color-mix(in oklab, var(--bg) 80%, var(--text)))'),
+      line: c('light-dark(#fff, color-mix(in oklab, var(--text) 82%, var(--bg)))'),
+      car: c('light-dark(color-mix(in oklab, var(--text) 82%, var(--bg)), color-mix(in oklab, var(--bg) 70%, #000))'),
+      glass: c('color-mix(in oklab, var(--info) 40%, var(--bg))'),
+      lamp: c('var(--led-bad)'), rider: c('var(--accent-2)'), skin: c('var(--warn)'), green: c('var(--led-good)'), blue: c('var(--led-info)')
+    };
+    probe.remove();
+  }
+  const F = 520, EYE = 1.25, HOR = 152;
+  const sx = (X, z) => 480 - turn * 1.5 + (X - offset * 1.1 + bend * z * z / 2) * F / z;
+  const sy = (z, up = 0) => HOR + (EYE - up) * F / z;
+  function strip(a, b, z0, z1, color, alpha = 1) {
+    const zs = []; for (let z = z0; z < z1; z *= 1.16) zs.push(z); zs.push(z1);
+    g.beginPath();
+    for (const z of zs) g.lineTo(sx(a, z), sy(z));
+    for (const z of zs.reverse()) g.lineTo(sx(b, z), sy(z));
+    g.globalAlpha = alpha; g.fillStyle = color; g.fill(); g.globalAlpha = 1;
+  }
+  function rr(x, y, w, h, r, color) { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }
+  function hills(color, base, amp, k, shift) {
+    g.beginPath(); g.moveTo(0, HOR + 4);
+    for (let x = 0; x <= 960; x += 12) { const u = (x + shift) * k; g.lineTo(x, base - amp * (Math.sin(u) + 0.55 * Math.sin(u * 2.3 + 1) + 0.25 * Math.sin(u * 5.1))); }
+    g.lineTo(960, HOR + 4); g.fillStyle = color; g.fill();
+  }
+  let pan = 0;
+  function road() {
+    const d = cv.width / 960; g.setTransform(d, 0, 0, d, 0, 0);
+    const sky = g.createLinearGradient(0, 0, 0, HOR); sky.addColorStop(0, P.top); sky.addColorStop(1, P.low);
+    g.fillStyle = sky; g.fillRect(0, 0, 960, HOR + 2);
+    pan = bend * 60000 + turn * 1.5 + dist * 0.01;
+    hills(P.far, HOR - 26, 17, 0.0085, pan * 0.7 + 300);
+    hills(P.near, HOR - 8, 9, 0.015, pan * 1.2);
+    g.fillStyle = P.land; g.fillRect(0, HOR, 960, 200);
+    strip(-9.6, 3.6, 3, 420, P.road);
+    strip(-9.3, -9.12, 3, 260, P.line, 0.8); strip(1.88, 2.02, 3, 260, P.line, 0.9); strip(-5.5, -5.36, 3, 260, P.line, 0.35);
+    for (let i = 0; i < 13; i++) { const z = i * 12 - dist % 12; if (z + 4 > 3) strip(-1.92, -1.78, Math.max(3, z), z + 4.5, P.line, 0.9 * clamp(1.3 - z / 130, 0.1, 1)); }
+    // The lane itself takes a wash of whoever is steering
+    const who = phase === 'active' || phase === 'attention' ? P.green : phase === 'yours' ? P.blue : red() ? P.lamp : null;
+    if (who) for (let i = 0; i < 6; i++) strip(-1.45, 1.55, 3 + i * 7, 45, who, 0.055 * (0.4 + 0.6 * level()));
+    // Marker posts give pace at the edge of the eye
+    for (let i = 7; i >= 0; i--) {
+      const z = i * 22 - dist % 22 + 3; if (z < 3.4) continue;
+      for (const X of [4.6, -10.6]) { const k = F / z, x = sx(X, z), y = sy(z); rr(x - 0.06 * k, y - 0.95 * k, 0.12 * k, 0.95 * k, 0, P.line); rr(x - 0.06 * k, y - 0.82 * k, 0.12 * k, 0.16 * k, 0, X > 0 ? P.lamp : P.skin); }
+    }
+    vehicle(lead.z);
+    if (bike.z > 2.6 && bike.z < 240) rider(bike.z);
+  }
+  function vehicle(z) {
+    const k = F / z, x = sx(0, z), y = sy(z), w = 1.85 * k, h = 1.42 * k;
+    g.fillStyle = 'rgb(0 0 0 / .35)'; g.beginPath(); g.ellipse(x, y, w * 0.62, 0.16 * k, 0, 0, 7); g.fill();
+    rr(x - w * 0.4, y - h, w * 0.8, h * 0.6, 0.3 * k, P.car); rr(x - w * 0.32, y - h * 0.92, w * 0.64, h * 0.36, 0.14 * k, P.glass);
+    rr(x - w / 2, y - h * 0.62, w, h * 0.48, 0.16 * k, P.car);
+    rr(x - w * 0.42, y - h * 0.18, w * 0.16, h * 0.18, 0, P.car); rr(x + w * 0.26, y - h * 0.18, w * 0.16, h * 0.18, 0, P.car);
+    for (const s of [-1, 1]) rr(x + s * w * 0.37 - w * 0.09, y - h * 0.53, w * 0.18, h * 0.12, 0.03 * k, P.lamp);
+  }
+  function rider(z) {
+    const k = F / z, x = sx(2.35, z), y = sy(z), sway = Math.sin(clock * 5) * 0.05 * k, leg = Math.sin(clock * 9) * 0.13 * k;
+    rr(x - 0.04 * k, y - 0.68 * k, 0.08 * k, 0.68 * k, 0.04 * k, P.car);
+    g.strokeStyle = P.car; g.lineCap = 'round'; g.lineWidth = 0.13 * k;
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * 0.09 * k, y - 0.95 * k); g.lineTo(x + s * 0.13 * k, y - 0.32 * k + s * leg); g.stroke(); }
+    rr(x - 0.23 * k + sway, y - 1.52 * k, 0.46 * k, 0.62 * k, 0.17 * k, P.rider);
+    rr(x - 0.2 * k + sway, y - 1.26 * k, 0.4 * k, 0.09 * k, 0, P.line);
+    g.fillStyle = P.line; g.beginPath(); g.arc(x + sway * 1.3, y - 1.68 * k, 0.15 * k, 0, 7); g.fill();
+    rr(x - 0.06 * k, y - 0.84 * k, 0.12 * k, 0.1 * k, 0.03 * k, P.lamp);
+  }
+
+  /* ---- alert sound, only after the driver asks for it ---- */
+  let audio = null, beat = -1;
+  function beep() {
+    if (!audio || hf.preview) return;
+    const f = phase === 'attention' ? HZ.attention : red() ? HZ.red : 0, n = f ? Math.floor(since * f) : -1;
+    if (n === beat || n < 0) { beat = n; return; }
+    beat = n;
+    if (phase === 'attention' && n % 2) return;
+    const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
+    o.type = red() ? 'square' : 'sine'; o.frequency.value = red() ? 880 : 620;
+    v.gain.setValueAtTime(red() ? 0.05 : 0.09, t); v.gain.exponentialRampToValueAtTime(0.0005, t + (red() ? 0.13 : 0.3));
+    o.connect(v).connect(audio.destination); o.start(t); o.stop(t + 0.32);
+  }
+  $('sound').addEventListener('click', () => {
+    const on = $('sound').getAttribute('aria-pressed') !== 'true';
+    $('sound').setAttribute('aria-pressed', on);
+    if (on) { audio = new AudioContext(); const o = audio.createOscillator(), v = audio.createGain(); v.gain.value = 0.05; o.frequency.value = 620; o.connect(v).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.12); }
+    else { audio?.close(); audio = null; }
+  });
+
+  /* ---- input ---- */
+  let scale = 1;
+  const angleAt = (e) => { const b = root.getBoundingClientRect(); return Math.atan2((e.clientY - b.top) / scale - 625, (e.clientX - b.left) / scale - 480) * 180 / Math.PI; };
+  const wheel = $('wheel');
+  wheel.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    if (phase === 'locked') return;
+    wheel.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, a: angleAt(e), from: turn };
+    hold = true; wheel.classList.add('is-held');
+    touchWheel();
+  });
+  wheel.addEventListener('pointermove', (e) => { if (e.pointerId === grab?.id) turn = clamp(grab.from + angleAt(e) - grab.a, -70, 70); });
+  const drop = (e) => { if (e.pointerId === grab?.id) { grab = null; hold = false; wheel.classList.remove('is-held'); } };
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) wheel.addEventListener(t, drop);
+
+  const phone = $('phone');
+  let phoneId = null, keyClick = 0;
+  phone.addEventListener('pointerdown', (e) => { if (e.button) return; phoneId = e.pointerId; phone.setPointerCapture(e.pointerId); look(true); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) phone.addEventListener(t, (e) => { if (e.pointerId === phoneId) { phoneId = null; look(false); } });
+  phone.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Switch and screen reader presses cannot hold, so there it is an on/off button
+  phone.addEventListener('click', (e) => { if (!e.detail && performance.now() - keyClick > 400) look(!away); });
+
+  const btn = $('assist');
+  let held = false;
+  btn.addEventListener('pointerdown', (e) => { if (e.button) return; if (phase === 'locked') { restarting = held = true; btn.setPointerCapture(e.pointerId); } });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) btn.addEventListener(t, () => { restarting = false; });
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  btn.addEventListener('click', (e) => {
+    if (held) { held = false; return; }
+    if (phase === 'locked') { if (!e.detail && performance.now() - keyClick > 400) to('boot'); return; }
+    assist();
+  });
+
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, on = e.target.closest?.('button');
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { keyDir = k === 'ArrowLeft' ? -1 : 1; if (!e.repeat) touchWheel(); }
+    else if (k === 'l' || k === 'q' || (on === phone && (k === ' ' || k === 'Enter') && !red())) { if (!e.repeat) look(true); keyClick = performance.now(); }
+    else if (k === 'Enter' && red()) { if (!e.repeat) takeOver(); keyClick = performance.now(); }
+    else if (k === 'r' || ((k === 'Enter' || (k === ' ' && on === btn)) && phase === 'locked')) { if (phase === 'locked') restarting = true; keyClick = performance.now(); }
+    else if (k === 'Enter' && !on) { if (!e.repeat) assist(); }
+    else if (k === 'Enter' && e.repeat) { /* a held Enter must not flip the assist on and off */ }
+    else return;
+    e.preventDefault();
+  });
+  addEventListener('keyup', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') keyDir = 0;
+    if (k === 'l' || k === 'q' || k === ' ' || k === 'Enter') { if (away && phoneId === null) look(false); }
+    if (k === 'r' || k === 'Enter' || k === ' ') restarting = false;
+    if (k === ' ' && document.activeElement === phone) e.preventDefault();
+  });
+  addEventListener('blur', () => { keyDir = 0; restarting = false; if (phoneId === null && !hf.preview) look(false); });
+
+  /* ---- gallery card: a glance too long, a look back, and a nudge round a cyclist ---- */
+  let tape = 0;
+  function play(dt) {
+    const was = tape; tape += dt;
+    const hit = (t) => was < t && tape >= t;
+    if (hit(2.2)) look(true);
+    if (hit(6.4)) look(false);
+    if (hit(8.6)) { keyDir = -1; touchWheel(); }
+    if (hit(9.8)) keyDir = 1;
+    if (hit(10.7)) { keyDir = 0; }
+    if (tape > 10.7 && phase === 'yours') offset *= Math.exp(-dt * 3);
+    if (tape > 15) { tape = 0; lapse = 0; bike = { z: 212, done: false }; }
+  }
+
+  /* ---- loop ---- */
+  let raf = 0, before = 0;
+  function frame(now) {
+    let left = Math.min(0.4, (now - before) / 1000); before = now;
+    while (left > 0) { // a slow screen must not slow the alerts down
+      const dt = Math.min(0.04, left); left -= dt;
+      if (hf.preview && !hf.reducedMotion) play(dt);
+      step(dt);
+    }
+    road(); paintCar(); beep();
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+  hf.on('pause', () => { cancelAnimationFrame(raf); raf = 0; keyDir = 0; hold = false; restarting = false; });
+  hf.on('resume', start);
+  hf.on('theme', palette);
+  function fit() {
+    scale = Math.min(innerWidth / 960, innerHeight / 540);
+    root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+    const d = Math.min(2, (devicePixelRatio || 1) * scale);
+    cv.width = 960 * d; cv.height = 350 * d;
+  }
+  addEventListener('resize', fit);
+  if (hf.preview) { phase = 'active'; offset = 0.05; handsOn = 0; bike.z = 212; }
+  fit(); palette(); paintPhase(); step(0); road(); paintCar();
+  if (!hf.paused) start();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

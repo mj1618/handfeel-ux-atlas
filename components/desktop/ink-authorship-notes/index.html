@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes: Saltmarsh Kite Festival planning call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ian { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 0; height: 100%; min-height: 520px; background: var(--surface); color: var(--text); overflow: hidden; font-size: 14px; line-height: 20px; transition: grid-template-columns 380ms var(--ease-out); }
+  .ian.has-script { grid-template-columns: minmax(0, 1fr) 420px; }
+  .ian [hidden] { display: none !important; }
+  .ian button { border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; font-weight: 600; }
+  .ian svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- the sheet: one column with a ruled margin, like a legal pad ---- */
+  .ian-scroll { position: relative; overflow: hidden auto; scrollbar-gutter: stable; }
+  .ian-sheet { position: relative; width: min(100% - 32px, 760px); min-height: 100%; margin: 0 auto; padding: 22px 0 72px; }
+  .ian-sheet::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--accent-2) 50%, var(--surface)); }
+  .ian-head { padding-left: 56px; }
+  .ian-head h1 { margin: 0 0 4px; font: 600 32px/38px var(--font-display); letter-spacing: -.01em; }
+  .ian-head > p { margin: 0; color: var(--text-muted); }
+  .ian-tools { display: flex; align-items: center; gap: 14px; min-height: 44px; margin: 10px 0 8px; }
+  .ian-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 22px; background: var(--surface-2); }
+  .ian-switch::before { content: ""; position: absolute; inset: 3px 50% 3px 3px; border-radius: 19px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .22); transition: transform var(--dur-2) var(--ease-out); }
+  .ian-switch.is-right::before { transform: translateX(100%); }
+  .ian-switch button { position: relative; height: 38px; padding: 0 16px; border-radius: 19px; color: var(--text-muted); }
+  .ian-switch button[aria-checked=true] { color: var(--text); }
+  .ian-link { display: flex; align-items: center; gap: 8px; height: 44px; margin-left: auto; padding: 0 12px !important; border-radius: calc(var(--radius) * .7); }
+  .ian-link:hover { background: var(--surface-2) !important; }
+  .ian-key { display: flex; gap: 18px; margin: 0; animation: ian-in var(--dur-3) var(--ease-out); }
+  .ian-key span:first-child { font-weight: 500; }
+  .ian-key span:last-child { padding-left: 10px; color: var(--text-muted); border-left: 2px dotted var(--text-muted); }
+  @keyframes ian-in { from { opacity: 0; } }
+
+  .ian-list { list-style: none; margin: 0; padding: 0; }
+  .ian-line { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) 40px; align-items: start; border-radius: calc(var(--radius) * .6); }
+  .ian-line::after { content: ""; position: absolute; left: 44px; top: 7px; bottom: 7px; border-left: 2px dotted var(--text-muted); transform: scaleY(0); transform-origin: top; transition: transform 250ms var(--ease-out); }
+  .ian-line[data-ink=ai]::after { transform: none; }
+  .ian-txt { grid-column: 2; margin-left: 14px; padding: 4px 8px; font-size: 17px; line-height: 26px; min-height: 34px; color: var(--text); font-weight: 500; border-radius: 6px; overflow-wrap: anywhere; transition: color 250ms var(--ease-out); cursor: text; }
+  .ian-line[data-ink=ai] .ian-txt { color: var(--text-muted); font-weight: 400; }
+  .ian-line[data-from=ai] .ian-txt { font-weight: 400; }
+  .ian-txt:focus { outline: 0; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+  .ian-txt:focus-visible { outline: 0; }
+  .ian-txt:empty::before { content: "Write a line"; color: var(--text-muted); font-weight: 400; }
+  .ian-line.is-head { margin-top: 10px; }
+  .ian-line.is-head .ian-txt { font: 600 19px/28px var(--font-display) !important; padding-block: 3px; }
+  .ian-line.is-lit { background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
+  .ian-txt.is-inking { color: transparent !important; background: linear-gradient(90deg, var(--text) 0 46%, var(--text-muted) 54%) 100% 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; animation: ian-ink 420ms cubic-bezier(.3,.1,.3,1) both; }
+  @keyframes ian-ink { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  /* The lens waits at the end of the line and comes up when the line is pointed at. */
+  .ian-lens { grid-column: 3; display: grid; place-items: center; width: 38px; height: 34px; border-radius: 17px; color: var(--accent); opacity: 0; transform: scale(.7); transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-spring), background var(--dur-1); }
+  .ian-line:hover .ian-lens, .ian-line:focus-within .ian-lens, .ian-line.is-lit .ian-lens, .ian-line.is-open .ian-lens, .ian-line.is-weak .ian-lens { opacity: 1; transform: none; }
+  .ian-lens:hover, .ian-line.is-open .ian-lens { background: var(--accent) !important; color: var(--on-accent); }
+  .ian-line.is-weak .ian-lens { color: var(--warn); }
+  .ian-line.is-weak .ian-lens:hover, .ian-line.is-weak.is-open .ian-lens { color: var(--on-accent); }
+  .ian-lens svg { width: 20px; }
+  @media (hover: none), (pointer: coarse) { .ian-line { grid-template-columns: 34px minmax(0, 1fr) 46px; } .ian-lens { opacity: .75; transform: none; width: 44px; height: 44px; } .ian-txt { padding-block: 9px; min-height: 44px; } }
+
+  .ian-pop { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); width: 440px; max-width: calc(100vw - 60px); padding: 14px 14px 8px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow); transform-origin: calc(100% - 20px) 0; animation: ian-pop 240ms var(--ease-spring); cursor: default; }
+  .ian-pop.is-up { top: auto; bottom: calc(100% + 8px); transform-origin: calc(100% - 20px) 100%; }
+  .ian-pop::before { content: ""; position: absolute; right: 13px; top: -6px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); box-shadow: -1px -1px 0 var(--border); }
+  .ian-pop.is-up::before { top: auto; bottom: -6px; box-shadow: 1px 1px 0 var(--border); }
+  @keyframes ian-pop { from { opacity: 0; transform: scale(.8); } }
+  .ian-pop p { margin: 0 2px 10px; }
+  .ian-pop p b { display: block; color: var(--warn); }
+  .ian-quote { position: relative; display: block; width: 100%; margin-bottom: 6px; padding: 9px 38px 9px 14px !important; border-radius: calc(var(--radius) * .6); background: var(--surface-2) !important; text-align: left; font-weight: 400 !important; font-size: 15px; line-height: 21px; }
+  .ian-quote small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .ian-quote svg { position: absolute; right: 12px; top: 50%; width: 16px; margin-top: -8px; color: var(--accent); transition: transform var(--dur-2) var(--ease-out); }
+  .ian-quote:hover, .ian-quote:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .ian-quote:hover svg { transform: translateX(3px); }
+  .ian-foot { display: flex; gap: 4px; margin: 4px -6px 0; }
+  .ian-foot button { min-height: 44px; padding: 0 10px; border-radius: calc(var(--radius) * .6); }
+  .ian-foot button:hover { background: var(--surface-2); }
+  .ian-foot button:first-child { color: var(--accent); }
+
+  .ian-after { padding: 14px 0 0 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--text-muted); }
+  .ian .ian-go { height: 48px; padding: 0 22px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-size: 16px; transition: transform var(--dur-1) var(--ease-out); }
+  .ian .ian-go:active { transform: scale(.96); }
+  .ian .ian-quiet { height: 44px; padding: 0 14px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--border); color: var(--text); }
+  .ian .ian-quiet:hover { background: var(--surface-2); }
+  .ian-ask { flex-basis: 100%; margin: 0; color: var(--text); font-size: 15px; }
+
+  .ian-toast { position: absolute; z-index: 7; left: 50%; bottom: 22px; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 6px 0 18px; border-radius: 24px; background: var(--text); color: var(--bg); transform: translateX(-50%); animation: ian-toast var(--dur-2) var(--ease-out); }
+  .ian-toast button { height: 44px; padding: 0 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .ian-toast button:focus-visible { outline-color: var(--bg); outline-offset: -5px; border-radius: 20px; }
+  @keyframes ian-toast { from { opacity: 0; transform: translate(-50%, 14px); } }
+
+  /* ---- transcript ---- */
+  .ian-script { min-width: 0; overflow: hidden; background: var(--bg); visibility: hidden; transition: visibility 0s 380ms; }
+  .has-script .ian-script { visibility: visible; transition: none; }
+  .ian-in { width: 420px; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); border-left: 1px solid var(--border); }
+  .ian-in header { display: flex; align-items: center; gap: 2px; min-height: 60px; padding: 0 10px 0 28px; border-bottom: 1px solid var(--border); }
+  .ian-in h2 { margin: 0 auto 0 0; font-size: 16px; font-weight: 600; }
+  .ian-in header button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; }
+  .ian-in header button:hover { background: var(--surface-2); }
+  .ian-nav { display: flex; align-items: center; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ian-turns { margin: 0; padding: 18px 24px 60px 28px; overflow: hidden auto; }
+  .ian-turns div { margin-bottom: 14px; }
+  .ian-turns dt { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .ian-turns dt b { color: var(--text); font-weight: 600; margin-right: 6px; }
+  .ian-turns dd { margin: 0; font-size: 15px; line-height: 22px; }
+  .ian-turns mark { color: inherit; background: none; border-radius: 3px; }
+  .ian-turns mark.is-of { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+  .ian-turns mark.is-now { background: color-mix(in srgb, var(--accent) 26%, var(--bg)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, var(--bg)); animation: ian-pulse 900ms var(--ease-out) 260ms; }
+  @keyframes ian-pulse { 30% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 34%, var(--bg)); } }
+  .ian-thread { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+  .ian-thread path { stroke: var(--accent); stroke-width: 2; }
+  .ian-thread circle { fill: var(--accent); stroke: none; }
+
+  @media (max-width: 1100px) { .ian.has-script { grid-template-columns: minmax(0, 1fr) 370px; } .ian-in { width: 370px; } .has-script .ian-key { display: none; } .has-script .ian-head h1 { font-size: 27px; } }
+  @media (prefers-reduced-motion: reduce) { .ian, .ian *, .ian *::before, .ian *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 1ms !important; } }
+</style>
+
+<div class="ian" id="ian">
+  <main class="ian-scroll" id="ian-scroll">
+    <div class="ian-sheet" id="ian-sheet">
+      <header class="ian-head">
+        <h1>Saltmarsh Kite Festival, planning call</h1>
+        <p>Tuesday 2 June, 10:00 to 10:41. You, Ines, Tobias, Priya</p>
+        <div class="ian-tools">
+          <div class="ian-switch" id="ian-switch" role="radiogroup" aria-label="Notes to show">
+            <button type="button" role="radio" data-v="rough">My notes</button><button type="button" role="radio" data-v="full">Enhanced</button>
+          </div>
+          <p class="ian-key" id="ian-key" hidden><span>Yours</span><span>Added by AI</span></p>
+          <button type="button" class="ian-link" id="ian-open" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M3 8h8M3 12h12M3 16h6"/></svg>Transcript</button>
+        </div>
+      </header>
+      <ul class="ian-list" id="ian-list"></ul>
+      <div class="ian-after" id="ian-after"></div>
+    </div>
+  </main>
+  <aside class="ian-script" aria-label="Transcript">
+    <div class="ian-in">
+      <header><h2>Transcript</h2>
+        <div class="ian-nav" id="ian-nav" hidden><button type="button" id="ian-back" aria-label="Previous quote for this line"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5"/></svg></button><span id="ian-nth"></span><button type="button" id="ian-fwd" aria-label="Next quote for this line"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></button></div>
+        <button type="button" id="ian-shut" aria-label="Close transcript"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button></header>
+      <dl class="ian-turns" id="ian-turns" tabindex="0" aria-label="What was said"></dl>
+    </div>
+  </aside>
+  <svg class="ian-thread" id="ian-thread" aria-hidden="true"><path d=""/><circle r="4"/><circle r="4"/></svg>
+  <div class="ian-toast" id="ian-toast" hidden><span></span><button type="button">Undo</button></div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('ian-' + id);
+  const root = document.getElementById('ian'), list = $('list'), scroll = $('scroll');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const calm = () => hf.reducedMotion;
+
+  /* ---- what was said. [id|words] marks a passage that a note can point at ---- */
+  const SAID = [
+    ['10:01', 'Ines', 'Morning, everyone. Three things today: the day itself, the money, and the food.'],
+    ['10:02', 'Priya', 'Can food go last? I am still parking.'],
+    ['10:02', 'Ines', 'Food last. Tobias, start us off with the site.'],
+    ['10:04', 'Tobias', 'The council has cut the grass on the seaward side, so the big kites have their usual field.'],
+    ['10:06', 'Tobias', 'The trouble last year was cars. [g1|If the gates open at nine, the car park queue is gone before anything flies.]'],
+    ['10:07', 'Ines', '[g2|Nine, then, not ten. First kites still go up at ten.]'],
+    ['10:08', 'Tobias', '[g3|I want the stewards there at half past seven so we can walk the site.] They found two rabbit holes last time.'],
+    ['10:09', 'Ines', 'By falling in them, as I remember.'],
+    ['10:12', 'Ines', 'Now the wind. What is the rule this year?'],
+    ['10:13', 'Tobias', '[w1|Anything over three metres comes down at twenty-five miles an hour.] [w2|At thirty-two the whole sky comes down, no arguments.]'],
+    ['10:14', 'Ines', 'And who decides?'],
+    ['10:14', 'Tobias', 'Me. [w3|I will read the meter every quarter of an hour, and I make the call.]'],
+    ['10:16', 'Priya', 'I have parked. Next to a very large octopus.'],
+    ['10:17', 'Ines', 'That will be the Dunmore family. Right, money.'],
+    ['10:19', 'Tobias', '[d1|The field deposit is £450, and they want it by the 14th.]'],
+    ['10:19', 'Ines', 'That is more than I expected.'],
+    ['10:20', 'Tobias', '[d2|Sorry, no, £400. I was reading last year\'s form.] Same date, though.'],
+    ['10:20', 'Ines', '[d3|Fine. I will pay it out of the festival account today.]'],
+    ['10:23', 'Ines', 'The raffle covered the insurance, so that is one worry gone.'],
+    ['10:26', 'Ines', 'Priya, food. We had three emails about gluten last year.'],
+    ['10:27', 'Priya', '[f1|I can run the gluten free stall myself, with its own fryer.]'],
+    ['10:28', 'Priya', '[f2|It has to sit well away from the doughnuts, or there is no point.]'],
+    ['10:29', 'Tobias', 'I can put you by the first aid tent. It is upwind.'],
+    ['10:31', 'Ines', 'Lovely. Do we have a menu for the poster?'],
+    ['10:33', 'Priya', 'Not yet. [f3|I will send something over when I can.]'],
+    ['10:36', 'Ines', 'Then the poster can say "good food" and we leave it there.'],
+    ['10:40', 'Ines', 'That is everything. Thank you, both. Mind the octopus.']
+  ];
+  const QUOTE = {};
+  $('turns').innerHTML = SAID.map(([t, who, words]) => `<div><dt><b>${who}</b>${t}</dt><dd>${esc(words).replace(/\[(\w+)\|(.*?)\]/g, (_, id, q) => { QUOTE[id] = { t, who, q }; return `<mark data-q="${id}">${q}</mark>`; })}</dd></div>`).join('');
+
+  /* ---- what the AI makes of it: two wordings of each line, so writing it again looks written again ---- */
+  const TOPICS = [
+    { key: /gate|\b9\b|nine/i, head: 'On the day', ai: [
+      ['a1', ['Opening an hour earlier clears the car park queue before the first kites go up at 10.', 'The extra hour lets the car park empty before flying starts at 10.'], 'Tobias gave the reason and Ines agreed the times.', ['g1', 'g2']],
+      ['a2', ['Stewards meet at 7:30 to walk the site.', 'Site walk with the stewards at 7:30.'], 'From one thing Tobias said.', ['g3']]] },
+    { key: /wind|mph/i, head: 'On the day', ai: [
+      ['a3', ['Kites over 3 m come down at 25 mph, and everything at 32 mph.', 'Two limits: 25 mph for kites over 3 m, 32 mph for all of them.'], 'Tobias set both limits.', ['w1', 'w2']],
+      ['a4', ['Tobias reads the meter every 15 minutes and makes the call.', 'Tobias checks the wind every 15 minutes. It is his decision.'], 'From one thing Tobias said.', ['w3']]] },
+    { key: /deposit|\b4[05]0\b|money/i, head: 'Money', ai: [
+      ['a5', ['The field deposit is £450, due on the 14th.', 'The council wants a £450 deposit for the field by the 14th.'], 'Tobias mentioned the deposit twice.', ['d1', 'd2']],
+      ['a6', ['Ines is paying it from the festival account today.', 'Ines will pay it today, from the festival account.'], 'From one thing Ines said.', ['d3']]] },
+    { key: /priya|gluten|food|stall/i, head: 'Food', ai: [
+      ['a7', ['Priya runs the stall herself, with its own fryer, well away from the doughnuts.', 'It gets its own fryer and a pitch far from the doughnuts. Priya runs it.'], 'Priya explained this in two parts.', ['f1', 'f2']],
+      ['a8', ['Priya will send the full menu by Friday.', 'Full menu to come from Priya by Friday.'], 'Nobody said Friday or promised a full menu. This is the closest thing in the transcript.', ['f3'], true]] }
+  ];
+  const AI = {}; TOPICS.forEach((t) => t.ai.forEach(([id, texts, why, quotes, weak]) => { AI[id] = { texts, why, quotes, weak }; }));
+  const FIX = [[/\blimt\b/gi, 'limit'], [/\bglutten\b/gi, 'gluten'], [/\bdeposti\b/gi, 'deposit'], [/ - /g, ': '], [/\s+/g, ' ']];
+  const tidy = (s) => { FIX.forEach(([a, b]) => { s = s.replace(a, b); }); s = s.trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+
+  /* ---- the model: authorship is data on each line, never only a style ---- */
+  let uid = 0;
+  const line = (text, more) => ({ id: 'n' + uid++, text, ...more });
+  let rough = ['gates 9 not 10', 'wind limt', 'deposit 400??', 'priya - gluten free stall'].map((t) => line(t));
+  let full = null, view = 'rough', madeFrom = '', take = 0;
+  const isAi = (l) => !!l.ai && !l.kept && l.text === l.was;         // back to the exact words: back to grey
+  const roughKey = () => JSON.stringify(rough.map((l) => l.text.trim()).filter(Boolean));
+  const lines = () => view === 'rough' ? rough : full;
+
+  function build() {
+    const out = [], heads = new Map(), used = new Set();
+    const head = (h) => { if (heads.has(h)) return; heads.set(h, 1); out.push({ id: 'h' + h, head: true, text: h, was: h, ai: 'h' + h }); };
+    const add = (t) => t.ai.forEach(([id]) => { const text = AI[id].texts[take % 2]; out.push({ id, ai: id, text, was: text }); });
+    rough.filter((l) => l.text.trim()).forEach((l) => {
+      const t = TOPICS.find((x) => x.key.test(l.text) && !used.has(x));
+      if (t) { used.add(t); head(t.head); }
+      out.push({ id: l.id, text: tidy(l.text), src: l.text });
+      if (t) add(t);
+    });
+    TOPICS.forEach((t) => { if (!used.has(t)) { head(t.head); add(t); } });
+    return out;
+  }
+  const edited = () => (full || []).filter((l) => l.ai && !isAi(l));
+
+  /* ---- drawing ---- */
+  const LENS = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.200"/><path d="m12.500 12.500 4.500 4.500"/></svg>';
+  const LENSQ = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6"/><path d="m13 13 4 4M8.500 5.500v3.400M8.500 11.300v.1"/></svg>';
+  function make(l) {
+    const li = document.createElement('li'), t = document.createElement('div');
+    li.className = 'ian-line' + (l.head ? ' is-head' : ''); li.dataset.id = l.id;
+    if (l.ai) li.dataset.from = 'ai';
+    t.className = 'ian-txt'; t.contentEditable = 'plaintext-only';
+    if (t.contentEditable !== 'plaintext-only') t.contentEditable = 'true';
+    t.setAttribute('role', 'textbox'); t.spellcheck = false; t.textContent = l.text;
+    li.append(t);
+    if (l.ai && !l.head) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ian-lens'; b.innerHTML = AI[l.ai].weak ? LENSQ : LENS;
+      b.setAttribute('aria-expanded', 'false');
+      li.append(b);
+    }
+    ink(li, l);
+    return li;
+  }
+  function ink(li, l) {
+    const ai = isAi(l);
+    li.dataset.ink = ai ? 'ai' : 'me';
+    li.classList.toggle('is-weak', ai && !l.head && AI[l.ai].weak === true);
+    li.firstChild.setAttribute('aria-label', ai ? (l.head ? 'Heading, added by AI' : 'Added by AI') : l.ai ? 'Your line, from an AI draft' : 'Your line');
+    li.querySelector('.ian-lens')?.setAttribute('aria-label', ai && AI[l.ai]?.weak ? 'No direct quote. Show the closest' : 'Show where this comes from');
+  }
+  const el = (id) => list.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  const of = (li) => lines().find((l) => l.id === li?.dataset.id);
+
+  // Lines that survive a change glide to where they belong. Nothing jumps.
+  function flip(change, ms = 320) {
+    const was = new Map([...list.children].map((li) => [li.dataset.id, li.getBoundingClientRect().top]));
+    const after0 = $('after').getBoundingClientRect().top;
+    change();
+    if (calm()) return new Set();
+    const moved = new Set();
+    [...list.children].forEach((li) => {
+      if (!was.has(li.dataset.id)) return;
+      moved.add(li);
+      const dy = was.get(li.dataset.id) - li.getBoundingClientRect().top;
+      if (Math.abs(dy) > .5) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.3,.9,.25,1)' });
+    });
+    const dy = after0 - $('after').getBoundingClientRect().top;
+    if (Math.abs(dy) > .5 && ms < 600) $('after').animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.3,.9,.25,1)' });
+    return moved;
+  }
+  function paint() { list.replaceChildren(...lines().map(make)); chrome(); }
+
+  function chrome() {
+    const f = view === 'full';
+    $('switch').classList.toggle('is-right', f);
+    [...$('switch').children].forEach((b) => { const on = b.dataset.v === view; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    $('key').hidden = !f;
+    const a = $('after');
+    if (f) a.innerHTML = `${roughKey() !== madeFrom ? '<p class="ian-ask">Your rough notes have changed since this was written.</p>' : ''}<button type="button" class="ian-quiet" data-a="again">Write it again</button>`;
+    else a.innerHTML = full ? '<span>These are your own notes, as you typed them.</span>' : '<button type="button" class="ian-go" data-a="go">Enhance notes</button><span>41 minutes of transcript to draw on</span>';
+  }
+
+  /* ---- the big moment ---- */
+  function writeIn(li, delay, step) { // grey words arrive one after another
+    const t = li.firstChild, words = t.textContent.split(/(\s+)/);
+    t.innerHTML = words.map((w) => /\S/.test(w) ? `<span class="ian-w">${esc(w)}</span>` : w).join('');
+    const spans = [...t.children];
+    const lens = li.querySelector('.ian-lens');
+    lens?.animate([{ opacity: 0 }, { opacity: 0 }], { duration: delay + 400 });
+    li.animate([{ clipPath: 'inset(0 0 0 60px)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 200, delay, fill: 'backwards' });
+    let end;
+    spans.forEach((s, i) => { end = s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: delay + i * step, fill: 'backwards' }); });
+    end?.finished.then(() => { if (t.children.length && document.activeElement !== t) t.textContent = t.textContent; }, () => {});
+  }
+  function show(next, { big = false, fresh = null } = {}) {
+    shutPop(); unlink();
+    const moved = flip(() => { view = next; paint(); }, big ? 720 : 360);
+    if (view === 'rough') return;
+    const newcomers = [...list.children].filter((li) => !moved.has(li) || fresh?.has(li.dataset.id));
+    if (calm()) return newcomers.forEach((li) => li.animate([{ opacity: 0 }, { opacity: 1 }], 200));
+    let n = 0;
+    newcomers.forEach((li) => {
+      if (li.classList.contains('is-head')) return void li.animate([{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: big ? 260 : 60, fill: 'backwards', easing: 'ease-out' });
+      if (big) writeIn(li, 560 + n++ * 105, 26); else li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 90 + n++ * 14, fill: 'backwards' });
+    });
+    if (big) {
+      $('after').animate([{ opacity: 0 }, { opacity: 0, offset: .85 }, { opacity: 1 }], { duration: 1900 });
+    }
+  }
+  const count = () => full.filter((l) => !l.head && isAi(l)).length;
+  function enhance(key) {
+    take = 0; full = build(); madeFrom = roughKey();
+    show('full', { big: true });
+    hf.announce(`Notes enhanced, ${count()} lines added`);
+    if (key) $('switch').querySelector('[aria-checked=true]').focus({ preventScroll: true });
+  }
+  function again(keep) {
+    const before = { full: full.map((l) => ({ ...l })), madeFrom, take }, old = full;
+    take++;
+    let next = build();
+    const has = new Map(old.map((l) => [l.id, l]));
+    if (keep) {
+      next = next.filter((l) => !l.ai || has.has(l.id) || !JSON.parse(madeFrom).length)
+        .map((l) => { const o = has.get(l.id); return o && (l.ai ? !isAi(o) : o.src === l.src) ? o : l; });
+      old.forEach((l, i) => { // lines you added yourself go back after the line they followed
+        if (l.ai || l.src != null) return;
+        const at = next.findIndex((x) => x.id === old[i - 1]?.id);
+        next.splice(at < 0 ? next.length : at + 1, 0, l);
+      });
+    }
+    full = next; madeFrom = roughKey();
+    show('full', { big: true, fresh: new Set(full.filter((l) => isAi(l) && !l.head).map((l) => l.id)) });
+    toast('Written again', () => { ({ full, madeFrom, take } = before); show('full'); });
+    hf.announce(keep && edited().length ? 'Written again. The lines you changed were kept.' : 'Written again');
+  }
+  $('after').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]')?.dataset.a, key = !e.detail;
+    if (!a) return;
+    if (a === 'go') return enhance(key);
+    const n = edited().length;
+    if (a === 'again' && n) {
+      $('after').innerHTML = `<p class="ian-ask">You changed ${n === 1 ? 'one of the AI\'s lines' : n + ' of the AI\'s lines'}. Keep your wording?</p><button type="button" class="ian-go" data-a="keep">Keep mine, rewrite the rest</button><button type="button" class="ian-quiet" data-a="all">Replace mine too</button><button type="button" class="ian-quiet" data-a="no">Cancel</button>`;
+      $('after').scrollIntoView({ block: 'nearest' });
+      hf.announce(n === 1 ? 'One line you changed could be replaced.' : `${n} lines you changed could be replaced.`);
+      $('after').querySelector('button').focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'no') { chrome(); $('after').querySelector('button').focus(); return; }
+    again(a !== 'all');
+    if (key || a !== 'again') $('after').querySelector('button')?.focus({ preventScroll: true });
+  });
+  function choose(v, key) {
+    if (v === view) return;
+    if (v === 'full' && !full) return enhance(key);
+    show(v);
+    if (key) $('switch').querySelector('[aria-checked=true]').focus({ preventScroll: true });
+    hf.announce(v === 'full' ? 'Enhanced notes' : 'Your own notes');
+  }
+  $('switch').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) choose(b.dataset.v, !e.detail); });
+  $('switch').addEventListener('keydown', (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); e.stopPropagation(); choose(view === 'full' ? 'rough' : 'full', true); } });
+
+  /* ---- typing ---- */
+  function caret(t, end) { t.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(t); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.scrollIntoView({ block: 'nearest' }); }
+  list.addEventListener('input', (e) => {
+    const li = e.target.closest('.ian-line'), l = of(li); if (!l) return;
+    l.text = li.firstChild.textContent.replace(/[\n\u00a0]/g, ' ');
+    const before = li.dataset.ink;
+    ink(li, l);
+    if (popFor === li) shutPop();
+    if (li.dataset.ink !== before) hf.announce(li.dataset.ink === 'me' ? 'This line is yours now' : 'Back to the AI\'s wording');
+  });
+  function insert(after, text) {
+    const arr = lines(), at = after ? arr.findIndex((l) => l.id === after.dataset.id) + 1 : arr.length, l = line(text);
+    let li;
+    flip(() => { arr.splice(at, 0, l); li = make(l); if (after) after.after(li); else list.append(li); }, 160);
+    caret(li.firstChild);
+    return li;
+  }
+  function remove(li, focusBack) {
+    const arr = lines(), i = arr.findIndex((l) => l.id === li.dataset.id), l = arr[i], v = view;
+    const near = li.previousElementSibling || li.nextElementSibling;
+    shutPop(); if (linked?.id === l.id) unlink();
+    const text = l.text;
+    flip(() => { arr.splice(i, 1); li.remove(); }, 220);
+    if (near && focusBack) caret(near.firstChild, true);
+    if (text.trim() || l.ai) {
+      toast('Line removed', () => { if (v !== view) show(v); if (!l.text.trim() && l.ai) l.text = l.was; flip(() => { arr.splice(Math.min(i, arr.length), 0, l); const n = make(l); if (arr[i + 1]) el(arr[i + 1].id).before(n); else list.append(n); }, 220); caret(el(l.id).firstChild, true); hf.announce('Line is back'); });
+      hf.announce('Line removed');
+    }
+  }
+  list.addEventListener('keydown', (e) => {
+    const t = e.target.closest('.ian-txt'); if (!t || e.isComposing) return;
+    const li = t.parentElement, l = of(li), s = getSelection();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const r = s.getRangeAt(0).cloneRange(); r.setEndAfter(t.lastChild || t);
+      const tail = r.toString();
+      if (tail) { r.deleteContents(); l.text = t.textContent; ink(li, l); }
+      insert(li, tail);
+    } else if (e.key === 'Backspace' && !t.textContent) { e.preventDefault(); if (lines().length > 1 || view === 'full') remove(li, true); }
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && s.isCollapsed) {
+      const up = e.key === 'ArrowUp', to = up ? li.previousElementSibling : li.nextElementSibling;
+      const at = s.getRangeAt(0).getClientRects()[0], box = t.getBoundingClientRect();
+      if (to && (!at || (up ? at.top - box.top < 24 : box.bottom - at.bottom < 24))) { e.preventDefault(); caret(to.firstChild, true); }
+    }
+  });
+  list.addEventListener('focusout', (e) => { // an emptied line cleans up after itself
+    const li = e.target.closest?.('.ian-line');
+    if (li && e.target.matches('.ian-txt') && !e.target.textContent.trim() && li.isConnected) setTimeout(() => { if (li.isConnected && !li.contains(document.activeElement) && document.hasFocus() && of(li)) remove(li); });
+  });
+  $('sheet').addEventListener('click', (e) => { // the empty paper below the notes takes a new line
+    if (e.target !== $('sheet') || e.clientY < list.getBoundingClientRect().bottom || popFor) return;
+    const last = list.lastElementChild;
+    if (last && !last.firstChild.textContent) caret(last.firstChild); else insert(last, '');
+  });
+
+  let toastTimer;
+  function toast(text, undo) {
+    const t = $('toast');
+    clearTimeout(toastTimer);
+    t.hidden = true; void t.offsetWidth; t.hidden = false;
+    t.firstChild.textContent = text;
+    const shut = () => { clearTimeout(toastTimer); t.hidden = true; };
+    t.lastChild.onclick = () => { shut(); undo(); };
+    const away = () => { toastTimer = setTimeout(() => t.matches(':hover, :focus-within') ? away() : shut(), 8000); };
+    away();
+  }
+
+  /* ---- the lens ---- */
+  let popFor = null;
+  list.addEventListener('click', (e) => { const b = e.target.closest('.ian-lens'); if (b) popFor === b.parentElement ? shutPop() : openPop(b.parentElement, !e.detail); });
+  function openPop(li, key) {
+    shutPop(); unlink();
+    const l = of(li), a = AI[l.ai], mine = !isAi(l), changed = mine && l.text !== l.was;
+    const pop = document.createElement('div');
+    pop.className = 'ian-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Where this line comes from');
+    pop.innerHTML = `<p>${a.weak ? '<b>No direct quote found</b>' : ''}${changed ? `You changed this. The AI wrote: ${esc(l.was)}` : a.why}</p>`
+      + a.quotes.map((q) => `<button type="button" class="ian-quote" data-q="${q}">${QUOTE[q].q}<small>${QUOTE[q].who}, ${QUOTE[q].t}</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>`).join('')
+      + `<div class="ian-foot"><button type="button" data-a="ink">${changed ? 'Put the AI wording back' : mine ? 'Mark as AI\'s words' : 'Keep as mine'}</button><button type="button" data-a="cut">Remove line</button></div>`;
+    li.append(pop); li.classList.add('is-open'); popFor = li;
+    li.querySelector('.ian-lens').setAttribute('aria-expanded', 'true');
+    const r = pop.offsetHeight, box = scroll.getBoundingClientRect(), at = li.getBoundingClientRect();
+    li.style.zIndex = 6;
+    if (at.bottom + r + 16 > box.bottom && at.top - r - 16 > box.top) pop.classList.add('is-up');
+    else if (at.bottom + r + 16 > box.bottom) scroll.scrollBy({ top: at.bottom + r + 16 - box.bottom, behavior: calm() ? 'auto' : 'smooth' });
+    if (key) pop.querySelector('button').focus({ preventScroll: true });
+    pop.addEventListener('click', (e) => {
+      const q = e.target.closest('[data-q]')?.dataset.q, act = e.target.closest('[data-a]')?.dataset.a;
+      if (q) { shutPop(); link(l, a.quotes.indexOf(q), !e.detail); }
+      if (act === 'cut') { const k = !e.detail; remove(li, k); }
+      if (act === 'ink') {
+        shutPop();
+        const t = li.firstChild;
+        if (changed) { l.text = l.was; l.kept = false; t.textContent = l.was; }
+        else l.kept = !l.kept;
+        if (l.kept && !calm()) { t.classList.add('is-inking'); t.addEventListener('animationend', () => t.classList.remove('is-inking'), { once: true }); }
+        ink(li, l);
+        hf.announce(isAi(l) ? 'Marked as added by AI' : 'Kept. This line is yours now');
+        if (!e.detail) li.querySelector('.ian-lens').focus({ preventScroll: true });
+      }
+    });
+    if (!key && !hf.preview) hf.announce(`${a.weak ? 'No direct quote found. ' : ''}${a.quotes.length} quote${a.quotes.length > 1 ? 's' : ''}`);
+  }
+  function shutPop(back) {
+    if (!popFor) return;
+    const li = popFor, had = li.querySelector('.ian-pop').contains(document.activeElement); popFor = null;
+    li.querySelector('.ian-pop').remove(); li.classList.remove('is-open'); li.style.zIndex = '';
+    li.querySelector('.ian-lens').setAttribute('aria-expanded', 'false');
+    if (back || had) li.querySelector('.ian-lens').focus({ preventScroll: true });
+  }
+  addEventListener('pointerdown', (e) => { if (popFor && !popFor.contains(e.target)) shutPop(); });
+
+  /* ---- transcript, and the thread from the note to the words ---- */
+  let linked = null, threadUntil = 0, threadRaf = 0;
+  function script(open) {
+    root.classList.toggle('has-script', open);
+    $('open').setAttribute('aria-expanded', open);
+    if (!open) unlink();
+  }
+  function link(l, n, key) {
+    unlink();
+    linked = { id: l.id, n, quotes: AI[l.ai].quotes };
+    el(l.id).classList.add('is-lit');
+    script(true);
+    go(n);
+    setTimeout(() => el(l.id)?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }), 60);
+    if (key) $('turns').focus({ preventScroll: true });
+  }
+  function go(n) {
+    const k = linked.quotes.length; linked.n = n = (n + k) % k;
+    const marks = $('turns').querySelectorAll('mark');
+    marks.forEach((m) => { m.classList.remove('is-now'); m.classList.toggle('is-of', linked.quotes.includes(m.dataset.q)); });
+    const m = $('turns').querySelector(`[data-q="${linked.quotes[n]}"]`), q = QUOTE[linked.quotes[n]], box = $('turns');
+    void m.offsetWidth; m.classList.add('is-now');
+    const y = m.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight * .38;
+    box.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' });
+    $('nav').hidden = false; $('nth').textContent = `${n + 1} of ${k}`;
+    $('back').hidden = $('fwd').hidden = k < 2;
+    hf.announce(`${q.who}, ${q.t}: ${q.q}`);
+    follow(900);
+  }
+  function unlink() {
+    if (!linked) return;
+    el(linked.id)?.classList.remove('is-lit'); linked = null;
+    $('nav').hidden = true;
+    $('turns').querySelectorAll('mark').forEach((m) => m.classList.remove('is-now', 'is-of'));
+    thread();
+  }
+  function thread() {
+    const svg = $('thread'), li = linked && el(linked.id);
+    svg.style.display = li ? '' : 'none';
+    if (!li) return;
+    const o = root.getBoundingClientRect(), a = li.getBoundingClientRect(), m = $('turns').querySelector('mark.is-now'), b = m.getClientRects()[0], box = $('turns').getBoundingClientRect();
+    const y0 = Math.min(Math.max(a.top + 17, 8), o.height - 8) - o.top, x0 = a.right - o.left;
+    const seen = b.bottom > box.top && b.top < box.bottom;
+    const x1 = seen ? Math.max(box.left + 14, b.left - 9) - o.left : box.left - o.left + 14, y1 = Math.min(Math.max(b.top + b.height / 2, box.top + 6), box.bottom - 6) - o.top;
+    const mid = (x0 + box.left - o.left) / 2;
+    const dx = Math.max(24, (x1 - x0) / 2);
+    const [p, c0, c1] = svg.children;
+    p.setAttribute('d', `M${x0} ${y0}C${Math.max(x0 + dx, mid)} ${y0} ${x1 - dx} ${y1} ${x1} ${y1}`);
+    p.style.strokeDasharray = seen ? '' : '2 6';
+    c0.setAttribute('cx', x0); c0.setAttribute('cy', y0); c1.setAttribute('cx', x1); c1.setAttribute('cy', y1); c1.style.opacity = seen ? 1 : 0;
+  }
+  function follow(ms) { // keep the thread tied while things slide
+    threadUntil = performance.now() + ms;
+    if (threadRaf) return;
+    const tick = () => { thread(); threadRaf = performance.now() < threadUntil ? requestAnimationFrame(tick) : 0; };
+    tick();
+  }
+  scroll.addEventListener('scroll', () => { if (linked) thread(); }, { passive: true });
+  $('turns').addEventListener('scroll', () => { if (linked) thread(); }, { passive: true });
+  addEventListener('resize', () => { if (linked) follow(400); });
+  $('back').onclick = () => go(linked.n - 1);
+  $('fwd').onclick = () => go(linked.n + 1);
+  $('open').onclick = () => { shutPop(); script(!root.classList.contains('has-script')); };
+  const shutScript = () => { const id = linked?.id, had = $('turns').closest('aside').contains(document.activeElement); script(false); if (had) (id && el(id)?.querySelector('.ian-lens') || $('open')).focus({ preventScroll: true }); };
+  $('shut').onclick = shutScript;
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (popFor) shutPop(true); else if (root.classList.contains('has-script')) shutScript(); else if ($('after').querySelector('[data-a=no]')) { chrome(); $('after').querySelector('button').focus(); } }
+    else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !$('toast').hidden && !document.activeElement.isContentEditable) { e.preventDefault(); $('toast').lastChild.click(); }
+  });
+
+  paint(); thread();
+
+  /* Gallery card: rough notes, the grey ink arriving, then one line checked against what was said. */
+  if (hf.preview) {
+    let i = 0, timer;
+    const first = rough;
+    const script1 = [
+      [1500, () => enhance()],
+      [3600, () => openPop(el('a5'))],
+      [2600, () => { const l = full.find((x) => x.id === 'a5'); shutPop(); link(l, 0); }],
+      [2400, () => go(1)],
+      [3400, () => { script(false); full = null; rough = first; show('rough'); }]
+    ];
+    const beat = () => { const [ms, fn] = script1[i % script1.length]; timer = setTimeout(() => { fn(); i++; beat(); }, ms); };
+    hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); beat(); });
+    enhance(); i = 1;
+    if (!hf.paused) beat();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

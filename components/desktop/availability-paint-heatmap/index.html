@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability Paint Heatmap</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .ah {
+    --ah-row: 28px; --ah-free: var(--accent);
+    display: grid; grid-template: auto minmax(0, 1fr) / minmax(300px, 1fr) 52px minmax(300px, 1fr) 270px; column-gap: 0; align-content: start;
+    width: 100%; min-height: 100%; padding: 20px 26px 18px; background: var(--surface); font-size: 13px; line-height: 1.35;
+    user-select: none; -webkit-user-select: none;
+  }
+  .ah h1, .ah h2, .ah p, .ah ol, .ah ul { margin: 0; padding: 0; list-style: none; }
+  .ah button { border: 0; background: none; padding: 0; text-align: inherit; cursor: pointer; }
+
+  .ah-top { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; }
+  .ah-top h1 { font: 600 23px/1.2 var(--font-display); }
+  .ah-top p { color: var(--text-muted); font-size: 14px; }
+
+  .ah-side { display: grid; grid-template-rows: 34px 26px auto; min-width: 0; align-content: start; }
+  .ah-cap { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .ah-cap h2 { font-size: 15px; font-weight: 650; margin-right: auto; white-space: nowrap; }
+  .ah .ah-cap button { height: 28px; padding: 0 9px; border-radius: 7px; font-weight: 550; }
+  .ah .ah-cap button:hover { background: var(--surface-2); }
+  .ah .ah-cap button[aria-disabled="true"] { color: var(--text-muted); background: none; cursor: default; }
+  .ah-saved { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; color: var(--text-muted); white-space: nowrap; }
+  .ah-saved svg { flex: none; }
+  .ah-saved path { stroke-dasharray: 14; transition: stroke-dashoffset var(--dur-2) var(--ease-out); }
+  .ah-saved.is-busy path { stroke-dashoffset: 14; transition: none; }
+  .ah-saved.is-done { color: var(--good); }
+  .ah-saved:not(.is-busy, .is-done) svg { display: none; }
+
+  .ah-days { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; padding-bottom: 5px; font-size: 12.5px; text-align: center; color: var(--text-muted); }
+  .ah-days b { font-weight: 600; color: var(--text); }
+  .ah-days span.is-on { color: var(--accent); } .ah-days span.is-on b { color: inherit; }
+  .ah-hours { padding-top: 60px; text-align: center; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .ah-hours div { height: calc(var(--ah-row) * 2); line-height: 1; transform: translateY(-6px); transition: color var(--dur-1); }
+  .ah-hours div:last-child { height: 12px; margin-bottom: -12px; }
+  .ah-hours div.is-on { color: var(--accent); font-weight: 700; }
+
+  /* ---- the two sheets. Same rows, so the eye can go straight across ---- */
+  .ah-grid { position: relative; border-radius: 8px; box-shadow: 0 0 0 1px var(--border); outline: 0; }
+  .ah-row { display: grid; grid-template-columns: repeat(5, 1fr); height: var(--ah-row); }
+  .ah-cell { position: relative; border-left: 1px solid var(--border); outline: 0; }
+  .ah-cell:first-child { border-left: 0; }
+  .ah-row:nth-child(even) .ah-cell { border-top: 1px dotted color-mix(in srgb, var(--border) 60%, transparent); }
+  .ah-row:nth-child(odd):not(:first-child) .ah-cell { border-top: 1px solid var(--border); }
+
+  .ah-mine { cursor: cell; touch-action: none; background: var(--bg); }
+  .ah-mine .ah-cell::before {
+    content: ""; position: absolute; inset: 0 3px; background: var(--ah-free); opacity: 0; z-index: 1;
+    border-radius: var(--ah-r, 0); /* only the ends of a block are round, so painted time reads as one piece */
+  }
+  .ah-mine .is-free::before { opacity: 1; }
+  .ah-mine .is-head::before { top: 2px; border-radius: 7px 7px 0 0; }
+  .ah-mine .is-tail::before { bottom: 2px; border-radius: 0 0 7px 7px; }
+  .ah-mine .is-head.is-tail::before { border-radius: 7px; }
+  .ah-mine .is-free:not(.is-head)::before { top: -1px; }
+  .ah-time { position: absolute; z-index: 2; inset: 5px 5px 5px; background: var(--ah-free); display: grid; place-items: center; font-size: 11.5px; font-weight: 600; letter-spacing: -.02em; color: var(--on-accent); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+  @media (hover: hover) {
+    .ah-mine:not(.is-busy) .ah-cell:hover:not(.is-free)::before { opacity: .22; border-radius: 7px; inset: 2px 3px; }
+    .ah-mine:not(.is-busy) .is-free:hover { --ah-free: color-mix(in srgb, var(--accent) 90%, var(--text)); }
+  }
+
+  .ah-all { cursor: default; background: var(--surface); }
+  .ah-all .ah-cell { display: grid; place-items: center; font-size: 12px; font-variant-numeric: tabular-nums; background: var(--ah-bg); color: var(--ah-fg); border-color: transparent !important; box-shadow: inset 0 0 0 .5px var(--surface); transition: background 70ms linear; cursor: pointer; }
+  .ah-all .is-every { font-weight: 800; }
+  .ah-all .is-every::after { content: ""; position: absolute; inset: 3px; border-radius: 5px; border: 2px solid currentColor; }
+  .ah-all[data-who] .ah-cell:not(.is-theirs) { opacity: .28; }
+  .ah-all[data-who] .is-theirs::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 4px; background: currentColor; }
+
+  /* ---- outlines that float over the cells ---- */
+  .ah-box { position: absolute; z-index: 4; pointer-events: none; border: 2px solid var(--text); border-radius: 8px; opacity: 0; }
+  .ah-box.is-on { opacity: 1; }
+  .ah-pick { transition: transform 90ms var(--ease-out), width 90ms var(--ease-out), height 90ms var(--ease-out), opacity var(--dur-1); left: 0; top: 0; }
+  .ah-mine .ah-pick { border-style: dashed; }
+  .ah-brush { left: 0; top: 0; border-width: 2px; box-shadow: 0 0 0 1px var(--surface); }
+  .ah-brush.is-erase { border-style: dashed; }
+  .ah-brush.is-rest { opacity: 0; transition: opacity var(--dur-2); }
+  .ah-ring { position: absolute; z-index: 5; left: 0; top: 0; pointer-events: none; border-radius: 8px; opacity: 0; box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px var(--surface), inset 0 0 0 2px var(--surface); }
+  .ah[data-keys] .ah-grid:focus-within .ah-ring { opacity: 1; }
+  .ah-tag {
+    position: absolute; z-index: 9; left: 0; top: 0; padding: 4px 9px; border-radius: 7px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600;
+    white-space: nowrap; pointer-events: none; opacity: 0; font-variant-numeric: tabular-nums; box-shadow: var(--shadow);
+  }
+  .ah-tag.is-on { opacity: 1; }
+  .ah-blank { position: absolute; z-index: 3; left: 50%; top: 38%; transform: translate(-50%, -50%); width: 264px; padding: 12px 14px; text-align: center; font-size: 14px; line-height: 1.45; pointer-events: none; background: var(--bg); border-radius: 10px; }
+  .ah-blank b { display: block; font-size: 16px; }
+  .ah-blank[hidden] { display: none; }
+
+  /* ---- who, and the best hours ---- */
+  .ah-info { padding-left: 28px; min-width: 0; }
+  .ah-when { height: 34px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .ah-when span { font-weight: 500; color: var(--text-muted); font-size: 13px; }
+  .ah-split { display: grid; grid-template-columns: 1fr 1fr; height: 26px; align-items: center; font-size: 12px; font-weight: 600; }
+  .ah-split span { display: flex; align-items: center; gap: 5px; }
+  .ah-split span:first-child { color: var(--good); } .ah-split span:last-child { color: var(--bad); }
+  .ah-people { position: relative; border-radius: 9px; background: linear-gradient(90deg, var(--bg) calc(50% - 3px), transparent 0 calc(50% + 3px), var(--bg) 0); padding: 4px 0 !important; }
+  .ah-people li { height: 32px; }
+  .ah .ah-person { display: flex; align-items: center; gap: 7px; width: 50%; height: 32px; padding: 0 0 0 6px; border-radius: 8px; font-size: 13.5px; font-weight: 550; transition: transform 190ms var(--ease-spring), opacity var(--dur-1); white-space: nowrap; }
+  .ah-person.is-out { transform: translateX(calc(100% + 1px)); }
+  .ah-person.is-quiet { opacity: 1; font-style: italic; font-weight: 400; }
+  .ah-person i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 650 11px/1 var(--font-ui); background: var(--good); color: var(--bg); transition: background var(--dur-1); }
+  .ah-person.is-out i { background: none; color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+  .ah-person.is-quiet i { background: none; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--text-muted); }
+  .ah-person:hover, .ah-person[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+
+  .ah-info h2 { margin: 18px 0 6px; font-size: 15px; font-weight: 650; }
+  .ah-best { position: relative; }
+  .ah-best li { border-top: 1px solid var(--border); }
+  .ah .ah-hour { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; width: 100%; height: 50px; align-content: center; padding: 0 8px; margin: 0; font-variant-numeric: tabular-nums; }
+  .ah-hour b { font-size: 14px; font-weight: 600; }
+  .ah-hour em { font-style: normal; font-weight: 650; }
+  .ah-hour small { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ah-hour:hover, .ah-hour[aria-pressed="true"] { background: var(--surface-2); }
+  .ah-hour[aria-pressed="true"] small { color: var(--text); }
+  .ah-best li.is-top em { color: var(--good); }
+  .ah-more { padding: 8px 8px 0; color: var(--text-muted); font-size: 12px; }
+
+  @media (prefers-reduced-motion: reduce) { .ah *, .ah *::before { transition: none !important; } }
+</style>
+
+<main class="ah" id="ah">
+  <header class="ah-top"><h1>Alto sectional, one hour</h1><p>Mossgate Community Choir, 11 to 15 May</p></header>
+
+  <section class="ah-side" aria-labelledby="ah-h1">
+    <div class="ah-cap">
+      <h2 id="ah-h1">When you are free</h2>
+      <span class="ah-saved" id="ah-saved"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Saves as you paint</span></span>
+      <button type="button" id="ah-undo">Undo</button><button type="button" id="ah-clear">Clear</button>
+    </div>
+    <div class="ah-days" aria-hidden="true"></div>
+    <div class="ah-grid ah-mine" id="ah-mine" role="grid" aria-label="When you are free. Space toggles half an hour, Shift and arrows paint a block" aria-multiselectable="true"></div>
+  </section>
+
+  <div class="ah-hours" id="ah-hours" aria-hidden="true"></div>
+
+  <section class="ah-side" aria-labelledby="ah-h2">
+    <div class="ah-cap"><h2 id="ah-h2">When everyone is</h2><span class="ah-saved" id="ah-tally"></span></div>
+    <div class="ah-days" aria-hidden="true"></div>
+    <div class="ah-grid ah-all" id="ah-all" role="grid" aria-label="How many people are free" aria-readonly="true"></div>
+  </section>
+
+  <aside class="ah-info" aria-label="People and best hours">
+    <div class="ah-when" id="ah-when"></div>
+    <div class="ah-split" aria-hidden="true"><span>Can make it</span><span>Cannot</span></div>
+    <ul class="ah-people" id="ah-people"></ul>
+    <h2>Best hours</h2>
+    <ol class="ah-best" id="ah-best"></ol>
+    <p class="ah-more" id="ah-more"></p>
+  </aside>
+  <div class="ah-tag" id="ah-tag" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('ah-' + id);
+  const root = document.getElementById('ah'), mineEl = $('mine'), allEl = $('all');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], DATE = 11;
+  const D = 5, R = 18, N = D * R, OPEN = 9; // half hours from 09:00 to 18:00
+  const at = (d, r) => r * D + d;
+
+  /* ---- people: ranges in hours, one list per day ---- */
+  const PEOPLE = [
+    ['Ines', [[[9, 12]], [[9, 13]], [], [[10, 15]], [[10, 15]]]],
+    ['Tomas', [[[9, 11], [13, 15.5]], [[10, 13]], [[14, 18]], [[11, 14.5]], [[9, 12]]]],
+    ['Bea', [[[10, 15]], [[9, 13.5]], [[9, 13]], [[12.5, 15]], [[9, 11.5]]]],
+    ['Dov', [[[13, 18]], [[13, 17]], [[13, 16]], [[13, 18]], [[13, 16]]]],
+    ['Priya', [[[13, 17]], [[9.5, 12.5]], [[10, 12], [16, 18]], [[13, 16.5]], [[14, 17]]]],
+  ].map(([name, week]) => ({ name, free: fill(week) }));
+  function fill(week) {
+    const a = new Uint8Array(N);
+    week.forEach((day, d) => day.forEach(([from, to]) => { for (let r = (from - OPEN) * 2; r < (to - OPEN) * 2; r++) a[at(d, r)] = 1; }));
+    return a;
+  }
+  const me = { name: 'You', free: fill([[], [], [[16, 18]], [], [[9, 10.5]]]) };
+  const everyone = [me, ...PEOPLE];
+  const answered = () => me.free.includes(1);
+
+  /* ---- words ---- */
+  const clock = (r) => `${OPEN + (r >> 1)}:${r % 2 ? '30' : '00'}`;
+  const short = (r) => `${OPEN + (r >> 1)}${r % 2 ? ':30' : ''}`;
+  const span = (a, b) => `${clock(a)}\u2013${clock(b)}`;
+  const list = (names) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+
+  const when = (i) => `${LONG[i % D]} ${clock(Math.floor(i / D))} to ${clock(Math.floor(i / D) + 1)}`;
+  function groupLabel(i) {
+    const out = everyone.filter((p) => !p.free[i] && (p !== me || answered())).map((p) => p.name);
+    return `${when(i)}, ${people - out.length} of ${people} free. ${out.length ? 'Cannot: ' + list(out) : 'Everyone can come'}`;
+  }
+
+  /* ---- DOM ---- */
+  document.querySelectorAll('.ah-days').forEach((el) => { el.innerHTML = DAYS.map((n, d) => `<span><b>${n}</b> ${DATE + d}</span>`).join(''); });
+  $('hours').innerHTML = Array.from({ length: R / 2 + 1 }, (_, h) => `<div>${OPEN + h}:00</div>`).join('');
+  for (const [el, kind] of [[mineEl, 'mine'], [allEl, 'all']]) {
+    el.innerHTML = Array.from({ length: R }, (_, r) => `<div class="ah-row" role="row">${DAYS.map((_, d) => `<div class="ah-cell" role="gridcell" tabindex="-1" data-i="${at(d, r)}"></div>`).join('')}</div>`).join('')
+      + `<div class="ah-box ah-pick"></div><div class="ah-box ah-brush"></div><div class="ah-ring"></div>${kind === 'mine' ? '<div class="ah-blank" hidden><b>You have not answered yet</b>Press and drag over the hours you could make</div>' : ''}`;
+  }
+  const cellsOf = (el) => [...el.querySelectorAll('.ah-cell')].sort((a, b) => a.dataset.i - b.dataset.i);
+  const mine = cellsOf(mineEl), all = cellsOf(allEl);
+  mine.forEach((c, i) => c.setAttribute('aria-label', when(i)));
+  $('people').innerHTML = everyone.map((p, i) => `<li><button type="button" class="ah-person" data-p="${i}" aria-pressed="false"><i aria-hidden="true"></i><span>${p.name}</span></button></li>`).join('');
+  const persons = [...$('people').querySelectorAll('button')];
+
+  /* ---- shades. The ramp is worked out from the theme so that the count on every shade stays readable ---- */
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgb = (name) => { probe.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const lum = (c) => c.map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  let shades = [];
+  function makeShades() {
+    const people = PEOPLE.length + (answered() ? 1 : 0), paper = rgb('--surface'), ink = rgb('--accent'), text = rgb('--text'), on = rgb('--on-accent');
+    const mix = (p) => paper.map((v, i) => Math.round(v + (ink[i] - v) * p));
+    shades = []; let floor = 0;
+    for (let k = 0; k <= people; k++) {
+      const want = k === people ? 1 : .8 * (k / (people - 1)) ** 1.35;
+      let best = null;
+      for (let p = floor; p <= 1; p += .01) {
+        const c = mix(p), [fg, r] = [text, on, paper].map((f) => [f, ratio(f, c)]).sort((a, b) => b[1] - a[1])[0];
+        if (r >= 4.6 && (!best || Math.abs(p - want) < Math.abs(best.p - want))) best = { p, c, fg };
+      }
+      best ||= { p: want, c: mix(want), fg: on };
+      floor = Math.min(.96, best.p + .045);
+      shades.push([`rgb(${best.c.join()})`, `rgb(${best.fg.join()})`]);
+    }
+  }
+
+  /* ---- drawing ---- */
+  const counts = () => Array.from({ length: N }, (_, i) => everyone.reduce((s, p) => s + p.free[i], 0));
+  const setClass = (el, name, on) => { if (el.classList.contains(name) !== !!on) el.classList.toggle(name, !!on); };
+  const drawn = new Int8Array(N).fill(-1); let people = 0;
+  function draw() {
+    const n = PEOPLE.length + (answered() ? 1 : 0), fresh = n !== people || !shades.length;
+    if (fresh) { people = n; makeShades(); drawn.fill(-1); }
+    const c = counts();
+    for (let i = 0; i < N; i++) {
+      const on = me.free[i], above = i >= D && me.free[i - D], below = i < N - D && me.free[i + D], el = mine[i];
+      setClass(el, 'is-free', on); setClass(el, 'is-head', on && !above); setClass(el, 'is-tail', on && !below);
+      let label = '';
+      if (on && !above) { let r = Math.floor(i / D), e = r; while (e < R && me.free[at(i % D, e)]) e++; label = `${short(r)}\u2013${short(e)}`; }
+      if ((el.dataset.t || '') !== label) { el.dataset.t = label; el.innerHTML = label && `<span class="ah-time" aria-hidden="true">${label}</span>`; }
+      const sel = String(!!on);
+      if (el.getAttribute('aria-selected') !== sel) el.setAttribute('aria-selected', sel);
+      if (drawn[i] !== c[i]) {
+        const g = all[i], [bg, fg] = shades[c[i]];
+        drawn[i] = c[i];
+        g.style.setProperty('--ah-bg', bg); g.style.setProperty('--ah-fg', fg);
+        g.textContent = c[i] || '';
+        setClass(g, 'is-every', c[i] === n);
+        g.setAttribute('aria-label', groupLabel(i));
+      }
+    }
+    mineEl.querySelector('.ah-blank').hidden = answered() || !!stroke;
+    $('tally').textContent = answered() ? '6 answers' : '5 answers, yours missing';
+    $('clear').setAttribute('aria-disabled', !answered());
+    drawBest(); drawWho();
+  }
+
+  /* ---- best hours: two half hours next to each other with the same people in both ---- */
+  function windows() {
+    const out = [];
+    for (let d = 0; d < D; d++) {
+      let run = null;
+      for (let r = 0; r < R - 1; r++) {
+        const who = everyone.reduce((m, p, i) => m | (p.free[at(d, r)] && p.free[at(d, r + 1)] ? 1 << i : 0), 0);
+        if (run && who === run.who) { run.end = r + 2; continue; }
+        run = { d, start: r, end: r + 2, who, n: everyone.filter((_, i) => who >> i & 1).length };
+        out.push(run);
+      }
+    }
+    return out.filter((w) => w.n > 1).sort((a, b) => b.n - a.n || (b.end - b.start) - (a.end - a.start) || a.d - b.d || a.start - b.start);
+  }
+  const SHOWN = 4;
+  let best = [], pinned = null, looking = null, bestSig = '';
+  const rowsEl = new Map();
+  function drawBest() {
+    best = windows();
+    const sig = JSON.stringify([best, people]);
+    if (sig === bestSig) return;
+    bestSig = sig;
+    const host = $('best'), was = new Map([...rowsEl].map(([k, li]) => [k, li.getBoundingClientRect().top]));
+    const keep = new Set(), top = best.slice(0, SHOWN);
+    top.forEach((w, i) => {
+      let key = `${w.d}-${w.start >> 2}`; while (keep.has(key)) key += 'x'; // a slot stays the same row while its edges change
+      keep.add(key);
+      let li = rowsEl.get(key);
+      if (!li) { li = document.createElement('li'); li.innerHTML = '<button type="button" class="ah-hour" aria-pressed="false"><b></b><em></em><small></small></button>'; rowsEl.set(key, li); }
+      const b = li.firstChild, out = everyone.filter((p, k) => !(w.who >> k & 1) && (p !== me || answered())).map((p) => p === me ? 'you' : p.name);
+      b.win = w;
+      b.children[0].textContent = `${DAYS[w.d]} ${span(w.start, w.end)}`;
+      b.children[1].textContent = `${w.n} of ${people}`;
+      b.children[2].textContent = (w.end - w.start > 2 ? 'Any hour in it. ' : '') + (out.length ? `Without ${list(out)}` : answered() ? 'Everyone can come' : 'All who answered can come');
+      b.setAttribute('aria-pressed', !!pinned && pinned.d === w.d && pinned.r >= w.start && pinned.r < w.end);
+      li.classList.toggle('is-top', w.n === best[0].n);
+      if (host.children[i] !== li) host.insertBefore(li, host.children[i] || null);
+    });
+    for (const [k, li] of rowsEl) if (!keep.has(k)) { li.remove(); rowsEl.delete(k); }
+    if (!hf.reducedMotion) for (const [k, li] of rowsEl) {
+      const dy = was.has(k) ? was.get(k) - li.getBoundingClientRect().top : 0;
+      if (Math.abs(dy) > 1) li.animate([{ transform: `translateY(${dy}px)`, zIndex: 1 }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      else if (!was.has(k)) li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
+    }
+    const n = best[0]?.n, ties = best.filter((w, i) => i >= SHOWN && w.n >= best[SHOWN - 1].n).length;
+    $('more').textContent = !n ? 'No hour suits two people yet.' : ties ? `${ties} more with ${best[SHOWN - 1].n} of ${people}` : '';
+  }
+
+  /* ---- who can come to the cell being looked at ---- */
+  const place = (box, a, on = true) => { // a = {d0, d1, r0, r1}, inclusive
+    box.classList.toggle('is-on', !!a && on);
+    if (!a) return;
+    const w = mineEl.clientWidth / D, h = mineEl.clientHeight / R;
+    box.style.transform = `translate(${a.d0 * w}px, ${a.r0 * h}px)`;
+    box.style.width = (a.d1 - a.d0 + 1) * w + 'px'; box.style.height = (a.r1 - a.r0 + 1) * h + 'px';
+  };
+  function drawWho() {
+    const top = best[0], spot = looking || pinned || (top && { d: top.d, r: top.start, r1: top.end - 1, auto: true });
+    if (!spot) { $('when').innerHTML = '<b>Nobody is free yet</b>'; return; }
+    const r1 = spot.r1 ?? spot.r, cells = []; for (let r = spot.r; r <= r1; r++) cells.push(at(spot.d, r));
+    let n = 0;
+    everyone.forEach((p, k) => {
+      const can = cells.every((i) => p.free[i]), quiet = p === me && !answered(), b = persons[k];
+      n += can;
+      setClass(b, 'is-out', !can && !quiet); setClass(b, 'is-quiet', quiet);
+      b.firstChild.textContent = quiet ? '?' : can ? '\u2713' : '\u00d7';
+      b.lastChild.textContent = quiet ? 'You, no answer yet' : p.name;
+      b.setAttribute('aria-label', `${p.name}, ${quiet ? 'not answered yet' : can ? 'can make it' : 'cannot make it'}. Show their hours`);
+    });
+    const html = `${DAYS[spot.d]} ${span(spot.r, r1 + 1)}<span>${n} of ${people}</span>`;
+    if ($('when').innerHTML !== html) $('when').innerHTML = html;
+    const area = { d0: spot.d, d1: spot.d, r0: spot.r, r1 };
+    place(allEl.querySelector('.ah-pick'), area, !stroke && !spot.auto);
+    place(mineEl.querySelector('.ah-pick'), area, !stroke && !spot.auto);
+    glow(spot.auto || stroke ? null : area);
+  }
+  function glow(a) { // light up the day and the hour in the margins
+    document.querySelectorAll('.ah-days span').forEach((el, i) => setClass(el, 'is-on', a && i % D >= a.d0 && i % D <= a.d1));
+    [...$('hours').children].forEach((el, h) => setClass(el, 'is-on', a && h >= a.r0 >> 1 && h <= a.r1 >> 1));
+  }
+  const look = (i) => { looking = i == null ? null : { d: i % D, r: Math.floor(i / D) }; drawWho(); };
+
+  /* ---- one stroke. The first cell decides paint or erase for all of it, and the stroke is always the rectangle
+          from there to here, worked out again from a snapshot, so pulling back gives cells back ---- */
+  let stroke = null;
+  const past = [];
+  const brushes = [mineEl, allEl].map((el) => el.querySelector('.ah-brush'));
+  function begin(d, r, mode = me.free[at(d, r)] ? 0 : 1, base = me.free.slice()) {
+    stroke = { d, r, d2: d, r2: r, mode, base };
+    mineEl.classList.add('is-busy');
+    brushes.forEach((b) => { b.classList.remove('is-rest'); b.classList.toggle('is-erase', !mode); });
+    stretch(d, r);
+  }
+  const area = (s) => ({ d0: Math.min(s.d, s.d2), d1: Math.max(s.d, s.d2), r0: Math.min(s.r, s.r2), r1: Math.max(s.r, s.r2) });
+  const say = (a) => `${DAYS[a.d0]}${a.d1 > a.d0 ? ` to ${DAYS[a.d1]}` : ''} ${span(a.r0, a.r1 + 1)}`;
+  function stretch(d, r) {
+    const s = stroke; s.d2 = d; s.r2 = r;
+    const a = area(s);
+    me.free.set(s.base);
+    for (let y = a.r0; y <= a.r1; y++) for (let x = a.d0; x <= a.d1; x++) me.free[at(x, y)] = s.mode;
+    draw(); glow(a);
+    brushes.forEach((b) => place(b, a));
+  }
+  // Between cells the outline keeps following the pointer, so the edge never feels stuck to the grid.
+  function follow(px, py) {
+    const s = stroke, w = mineEl.clientWidth / D, h = mineEl.clientHeight / R, a = area(s);
+    const x0 = a.d0 * w, x1 = (a.d1 + 1) * w, y0 = a.r0 * h, y1 = (a.r1 + 1) * h, b = brushes[0], give = .32;
+    const edge = (p, lo, hi, forward) => forward ? [lo, hi + (p - hi) * give] : [lo + (p - lo) * give, hi];
+    const [l, rr] = s.d2 === s.d ? [x0, x1] : edge(clamp(px, 0, D * w), x0, x1, s.d2 > s.d);
+    const [t, bb] = s.r2 === s.r ? [y0, y1] : edge(clamp(py, 0, R * h), y0, y1, s.r2 > s.r);
+    b.style.transform = `translate(${l}px, ${t}px)`; b.style.width = rr - l + 'px'; b.style.height = bb - t + 'px';
+  }
+  let savedTimer;
+  function saved() {
+    const el = $('saved'); clearTimeout(savedTimer);
+    el.className = 'ah-saved is-busy'; el.lastChild.textContent = 'Saving';
+    savedTimer = setTimeout(() => { el.className = 'ah-saved is-done'; el.lastChild.textContent = 'Saved'; }, 380);
+  }
+  function finish(keep) {
+    if (!stroke) return;
+    const s = stroke, a = area(s), changed = keep && s.base.some((v, i) => v !== me.free[i]);
+    if (!keep) me.free.set(s.base);
+    stroke = null;
+    mineEl.classList.remove('is-busy');
+    brushes.forEach((b) => { place(b, a); b.classList.add('is-rest'); });
+    $('tag').classList.remove('is-on');
+    draw();
+    if (changed) { past.push(s.base); saved(); drawUndo(); }
+    if (changed) hf.announce(`${say(a)} ${s.mode ? 'marked free' : 'cleared'}. ${best[0] ? `Best hour ${DAYS[best[0].d]} ${span(best[0].start, best[0].end)}, ${best[0].n} of ${people}.` : ''}`);
+    else if (!keep) hf.announce('Stroke cancelled.');
+  }
+  const drawUndo = () => $('undo').setAttribute('aria-disabled', !past.length);
+  function undo() {
+    if (stroke) return finish(false);
+    if (!past.length) return;
+    me.free.set(past.pop()); anchor = null;
+    draw(); drawUndo(); saved(); hf.announce('Undone.');
+  }
+  function clear() {
+    if (!answered()) return;
+    past.push(me.free.slice()); me.free.fill(0); anchor = null;
+    draw(); drawUndo(); saved(); hf.announce('All your hours cleared. Undo brings them back.');
+  }
+  $('undo').addEventListener('click', undo);
+  $('clear').addEventListener('click', clear);
+
+  /* ---- pointer ---- */
+  const hit = (el, x, y) => { const b = el.getBoundingClientRect(); return { d: clamp(Math.floor((x - b.left) / b.width * D), 0, D - 1), r: clamp(Math.floor((y - b.top) / b.height * R), 0, R - 1), x: x - b.left, y: y - b.top }; };
+  let pid = null;
+  function tag(x, y) {
+    const el = $('tag'), box = root.getBoundingClientRect(), a = area(stroke), t = (stroke.mode ? '' : 'Clear ') + say(a);
+    if (el.textContent !== t) el.textContent = t;
+    el.classList.add('is-on');
+    const w = el.offsetWidth;
+    el.style.transform = `translate(${clamp(x - box.left + 18, 8, box.width - w - 8)}px, ${clamp(y - box.top - 38, 6, box.height - 40)}px)`;
+  }
+  function move(x, y) {
+    const c = hit(mineEl, x, y);
+    if (c.d !== stroke.d2 || c.r !== stroke.r2) stretch(c.d, c.r);
+    follow(c.x, c.y); tag(x, y);
+  }
+  mineEl.addEventListener('pointerdown', (e) => {
+    if (e.button || pid !== null) return;
+    if (stroke) finish(true);
+    e.preventDefault(); // no text selection and no late focus: focus is set by hand below
+    pid = e.pointerId; mineEl.setPointerCapture(pid);
+    const c = hit(mineEl, e.clientX, e.clientY);
+    rove(mineEl, at(c.d, c.r)).focus({ preventScroll: true });
+    looking = null; anchor = null;
+    begin(c.d, c.r); tag(e.clientX, e.clientY);
+  });
+  mineEl.addEventListener('pointermove', (e) => { if (e.pointerId === pid && stroke) move(e.clientX, e.clientY); else if (pid === null && e.pointerType === 'mouse') { const c = hit(mineEl, e.clientX, e.clientY); glow({ d0: c.d, d1: c.d, r0: c.r, r1: c.r }); } });
+  mineEl.addEventListener('pointerleave', () => { if (pid === null) drawWho(); });
+  mineEl.addEventListener('pointerup', (e) => { if (e.pointerId !== pid) return; pid = null; finish(true); });
+  mineEl.addEventListener('pointercancel', (e) => { if (e.pointerId !== pid) return; pid = null; finish(false); });
+  mineEl.addEventListener('contextmenu', (e) => { if (stroke) e.preventDefault(); });
+
+  allEl.addEventListener('pointermove', (e) => { const c = hit(allEl, e.clientX, e.clientY); if (!looking || looking.d !== c.d || looking.r !== c.r) look(at(c.d, c.r)); });
+  allEl.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') look(null); });
+  allEl.addEventListener('click', (e) => {
+    const c = hit(allEl, e.clientX, e.clientY), same = pinned && pinned.d === c.d && pinned.r === c.r;
+    pin(same ? null : { d: c.d, r: c.r });
+  });
+  function pin(p) { pinned = p; looking = null; bestSig = ''; drawBest(); drawWho(); }
+
+  $('best').addEventListener('pointerover', (e) => { const w = e.target.closest('.ah-hour')?.win; if (w && !stroke) { looking = { d: w.d, r: w.start, r1: w.end - 1 }; drawWho(); } });
+  $('best').addEventListener('pointerleave', () => look(null));
+  $('best').addEventListener('focusin', (e) => { const w = e.target.win; if (w && e.target.matches(':focus-visible')) { looking = { d: w.d, r: w.start, r1: w.end - 1 }; drawWho(); hf.announce(whoText()); } });
+  $('best').addEventListener('focusout', () => look(null));
+  $('best').addEventListener('click', (e) => { const w = e.target.closest('.ah-hour')?.win; if (w) pin(pinned && pinned.d === w.d && pinned.r === w.start ? null : { d: w.d, r: w.start, r1: w.end - 1 }); });
+  const whoText = () => { const out = persons.filter((b) => b.classList.contains('is-out')).map((b) => b.lastChild.textContent); return `${$('when').firstChild.textContent}. ${$('when').lastChild.textContent}. ${out.length ? `Cannot: ${list(out)}.` : 'Everyone can come.'}`; };
+
+  let held = -1;
+  function showPerson(k) {
+    if (k == null) delete allEl.dataset.who; else allEl.dataset.who = k;
+    all.forEach((el, i) => setClass(el, 'is-theirs', k != null && everyone[k].free[i]));
+  }
+  persons.forEach((b, k) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showPerson(k); });
+    b.addEventListener('pointerleave', () => showPerson(held < 0 ? null : held));
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) showPerson(k); });
+    b.addEventListener('blur', () => showPerson(held < 0 ? null : held));
+    b.addEventListener('click', () => { held = held === k ? -1 : k; persons.forEach((p, i) => p.setAttribute('aria-pressed', i === held)); showPerson(held < 0 ? null : held); });
+  });
+
+  /* ---- keyboard ---- */
+  const cursor = new Map([[mineEl, at(1, 2)], [allEl, at(1, 2)]]);
+  function rove(el, i) {
+    const cells = el === mineEl ? mine : all;
+    cells[cursor.get(el)].tabIndex = -1; cursor.set(el, i); cells[i].tabIndex = 0;
+    const c = cells[i], ring = el.querySelector('.ah-ring'), d = i % D, r = Math.floor(i / D);
+    place(ring, { d0: d, d1: d, r0: r, r1: r });
+    return c;
+  }
+  addEventListener('keydown', () => { root.dataset.keys = ''; }, true);
+  addEventListener('pointerdown', () => { delete root.dataset.keys; }, true);
+  let anchor = null; // where the last keyboard stroke began, so that Shift can carry on from a cell just toggled
+  const STEP = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], PageUp: [0, -4], PageDown: [0, 4], Home: [-D, 0], End: [D, 0] };
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape') { if (stroke) { finish(false); anchor = null; } else if (pinned) pin(null); return; }
+    let el = document.activeElement?.closest?.('.ah-grid');
+    const go = STEP[e.key];
+    if (!el) {
+      if (document.activeElement !== document.body || !go || hf.preview) return;
+      e.preventDefault(); rove(mineEl, cursor.get(mineEl)).focus(); return;
+    }
+    if (pid !== null) return;
+    const i = cursor.get(el), d = i % D, r = Math.floor(i / D);
+    if (go) {
+      e.preventDefault();
+      const nd = clamp(d + go[0], 0, D - 1), nr = clamp(r + go[1], 0, R - 1);
+      if (el === mineEl && e.shiftKey) {
+        if (!stroke) { if (!anchor) anchor = { d, r, mode: me.free[i] ? 0 : 1, base: me.free.slice() }; begin(anchor.d, anchor.r, anchor.mode, anchor.base.slice()); }
+        stretch(nd, nr); rove(el, at(nd, nr)).focus({ preventScroll: true });
+        const box = mine[at(nd, nr)].getBoundingClientRect(); tag(box.left + box.width / 2, box.top);
+        hf.announce(say(area(stroke)));
+      } else {
+        if (stroke) finish(true);
+        anchor = null;
+        rove(el, at(nd, nr)).focus({ preventScroll: true });
+        if (el === allEl) look(at(nd, nr)); else glow({ d0: nd, d1: nd, r0: nr, r1: nr });
+      }
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (el === allEl) return pin(pinned && pinned.d === d && pinned.r === r ? null : { d, r });
+      if (stroke) return finish(true);
+      const keep = { d, r, mode: me.free[i] ? 0 : 1, base: me.free.slice() };
+      begin(d, r); finish(true); anchor = keep;
+    }
+  });
+  addEventListener('keyup', (e) => { if (e.key === 'Shift' && stroke && pid === null) finish(true); });
+  addEventListener('blur', () => { if (stroke && !hf.preview) { pid = null; finish(false); } });
+  mineEl.addEventListener('focusout', (e) => { if (stroke && pid === null && !hf.preview && !mineEl.contains(e.relatedTarget)) finish(true); });
+  allEl.addEventListener('focusin', (e) => { const i = +e.target.dataset.i; rove(allEl, i); if (e.target.matches(':focus-visible')) look(i); });
+  allEl.addEventListener('focusout', (e) => { if (!allEl.contains(e.relatedTarget)) look(null); });
+
+  /* ---- start ---- */
+  draw(); drawUndo(); rove(mineEl, at(1, 2)); rove(allEl, at(1, 2));
+  hf.on('theme', () => { shades = []; draw(); });
+  addEventListener('resize', () => { drawWho(); rove(mineEl, cursor.get(mineEl)); rove(allEl, cursor.get(allEl)); });
+
+  /* Gallery card: a slow stroke paints Tuesday morning, and the other sheet deepens with it. */
+  if (hf.preview) {
+    if (hf.reducedMotion) { begin(1, 2); stretch(1, 7); finish(true); } else {
+      const home = me.free.slice(); let run = 0, timer;
+      const point = (d, r) => { const b = mineEl.getBoundingClientRect(); return [b.left + b.width * d / D, b.top + b.height * r / R]; };
+      const wait = (ms, my) => new Promise((ok) => { timer = setTimeout(() => my === run && ok(), ms); });
+      const drag = (from, to, ms, my) => new Promise((ok) => {
+        const t0 = performance.now();
+        const tick = (now) => {
+          if (my !== run) return;
+          const t = clamp((now - t0) / ms, 0, 1), e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+          move(...point(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e));
+          t < 1 ? requestAnimationFrame(tick) : ok();
+        };
+        requestAnimationFrame(tick);
+      });
+      const play = async () => {
+        const my = ++run;
+        if (stroke) finish(false);
+        me.free.set(home); past.length = 0; draw(); drawUndo();
+        for (;;) {
+          await wait(700, my);
+          begin(1, 2); await drag([1.5, 2.4], [1.6, 7.6], 1900, my); await wait(500, my); finish(true);
+          await wait(1100, my);
+          begin(3, 8); await drag([3.4, 8.4], [3.6, 10.6], 1000, my); await wait(350, my); finish(true);
+          await wait(2600, my);
+          me.free.set(home); past.length = 0; draw(); drawUndo();
+        }
+      };
+      hf.on('pause', () => { run++; clearTimeout(timer); });
+      hf.on('resume', play);
+      if (!hf.paused) play();
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

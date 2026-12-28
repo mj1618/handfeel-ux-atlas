@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinning Loop Reels</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .slr { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .slr button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .slr-side { position: absolute; top: 0; bottom: 0; left: 0; width: 240px; }
+  .slr-main { position: absolute; top: 0; bottom: 0; left: 240px; right: 16px; display: grid; grid-template-rows: 72px 1fr 100px; }
+  .slr.is-flipped .slr-side { left: auto; right: 0; }
+  .slr.is-flipped .slr-main { left: 16px; right: 240px; }
+  .slr h1 { position: absolute; left: 20px; right: 12px; top: 22px; margin: 0; font: 600 22px/28px var(--font-display); }
+
+  .slr-side canvas { position: absolute; inset: 0; pointer-events: none; }
+  .slr-reel { position: absolute; left: 0; top: 0; border-radius: 50%; cursor: grab; touch-action: none; }
+  .slr-reel.is-held { cursor: grabbing; }
+  .slr-reel:focus-visible { outline-offset: 3px; }
+  .slr-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30%; height: 30%; min-width: 44px; min-height: 44px; border-radius: 50%; display: grid; place-items: center; }
+  .slr-hub svg { width: 60%; height: 60%; max-width: 34px; }
+  .slr-hub:active svg { transform: scale(.84); }
+  .slr-name { position: absolute; left: 0; top: 0; width: 100px; font-size: 16px; line-height: 20px; font-weight: 600; pointer-events: none; transition: opacity var(--dur-2); }
+  .slr-name span { display: block; font-size: 13px; line-height: 17px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .slr .slr-add { position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 50%; border: 2px dashed var(--text-muted); color: var(--text-muted); display: grid; place-items: center; transition: transform var(--dur-3) var(--ease-out), background var(--dur-1); }
+  .slr .slr-add:active { background: var(--surface-2); }
+
+  .slr-top { display: flex; align-items: center; gap: 6px; }
+  .slr-meet { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 15px; color: var(--text-muted); white-space: nowrap; }
+  .slr-meet b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .slr-meet svg { width: 26px; height: 26px; transform: rotate(-90deg); }
+  .slr-meet circle { fill: none; stroke: var(--border); stroke-width: 4; }
+  .slr-meet circle + circle { stroke: var(--accent); }
+  .slr-chip { height: 44px; padding: 0 14px !important; border-radius: 22px; font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--border); white-space: nowrap; }
+  .slr .slr-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); box-shadow: none; }
+  .slr-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+  .slr-icon:active { background: var(--surface-2); }
+  .slr [aria-disabled="true"] { color: var(--text-muted); cursor: default; }
+  .slr [aria-disabled="true"] svg { opacity: .45; }
+
+  .slr-stage { position: relative; border-radius: calc(var(--radius) * 1.5); background: var(--surface); box-shadow: 0 0 0 1px var(--border); overflow: hidden; touch-action: none; cursor: crosshair; }
+  .slr-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .slr-into { position: absolute; left: 18px; bottom: 14px; font-size: 15px; line-height: 20px; color: var(--text-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .slr-into b { color: var(--text); }
+  .slr-empty { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); padding: 9px 20px; border-radius: 22px; background: var(--text); color: var(--bg); font-size: 16px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+
+  .slr-bar { display: flex; align-items: center; justify-content: space-between; }
+  .slr-step { display: grid; grid-template-columns: 48px 58px 48px; align-items: center; height: 60px; border-radius: 30px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  .slr-step button { width: 48px; height: 60px; display: grid; place-items: center; border-radius: 30px; }
+  .slr-step button:active svg { transform: scale(.8); }
+  .slr-step div { text-align: center; font-size: 13px; line-height: 16px; color: var(--text-muted); }
+  .slr-step b { display: block; font-size: 22px; line-height: 24px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .slr-modes { display: flex; height: 60px; padding: 6px; border-radius: 30px; background: var(--surface-2); }
+  .slr-modes button { min-width: 72px; height: 48px; border-radius: 24px; font-size: 15px; font-weight: 600; color: var(--text); }
+  .slr .slr-modes [aria-checked="true"] { background: var(--text); color: var(--bg); }
+  .slr .slr-all { height: 60px; width: 132px; border-radius: 30px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .slr-all:active { filter: brightness(.92); }
+  .slr [hidden] { display: none; }
+</style>
+
+<main class="slr" id="slr">
+  <section class="slr-side" id="slr-side" aria-label="Reels"><h1>Night Kettle</h1><canvas id="slr-reels"></canvas>
+    <button type="button" class="slr-add" id="slr-add" aria-label="Add a reel"><svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M13 4v18M4 13h18"/></svg></button>
+  </section>
+  <div class="slr-main">
+    <div class="slr-top">
+      <div class="slr-meet"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle id="slr-ring" cx="13" cy="13" r="10" pathLength="100" stroke-dasharray="0 100"/></svg><span id="slr-meet"></span></div>
+      <button type="button" class="slr-chip" id="slr-ghost" aria-pressed="true">Ghosts</button>
+      <button type="button" class="slr-chip" id="slr-auto" aria-pressed="false">Step after stroke</button>
+      <button type="button" class="slr-icon" id="slr-undo" aria-label="Undo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4.500 10H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+      <button type="button" class="slr-icon" id="slr-redo" aria-label="Redo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5M19.500 10H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+      <button type="button" class="slr-icon" id="slr-flip" aria-label="Move the reels to the other side"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 3 9l4 4M3 9h18M17 11l4 4-4 4M21 15H3" /></svg></button>
+    </div>
+    <div class="slr-stage" id="slr-stage"><canvas id="slr-canvas" role="img" aria-label="Looping drawing: a kettle on a flame, steam, and a cat with a moving tail"></canvas><div class="slr-into" id="slr-into"></div><div class="slr-empty" id="slr-empty" hidden>Draw to fill the first hole</div></div>
+    <div class="slr-bar">
+      <div class="slr-step" role="group" aria-label="Frames in this reel"><button type="button" id="slr-less" aria-label="Remove this frame"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14"/></svg></button><div><b id="slr-n"></b><span id="slr-nl">frames</span></div><button type="button" id="slr-more" aria-label="Insert an empty frame"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></button></div>
+      <div class="slr-step" role="group" aria-label="Speed of this reel"><button type="button" id="slr-slow" aria-label="Slower"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14"/></svg></button><div><b id="slr-f"></b>a second</div><button type="button" id="slr-fast" aria-label="Faster"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></button></div>
+      <div class="slr-modes" role="radiogroup" aria-label="Pen" id="slr-modes"><button type="button" role="radio" data-m="line">Line</button><button type="button" role="radio" data-m="shape">Shape</button><button type="button" role="radio" data-m="rub">Rub out</button></div>
+      <button type="button" class="slr-all" id="slr-all"></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('slr-' + id);
+  const root = document.getElementById('slr'), side = $('side'), stage = $('stage'), ctx = $('canvas').getContext('2d'), rctx = $('reels').getContext('2d');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mod = (a, n) => ((a % n) + n) % n, TAU = Math.PI * 2;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  const LW = 768, LH = 596;             // the drawing's own coordinates
+  const MAX_FRAMES = 24, MAX_REELS = 5, BIG = 100, SMALL = 54;
+  const K = Math.min(2, devicePixelRatio || 1);
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.86l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.500" y="4" width="4.500" height="16" rx="1.400"/><rect x="14" y="4" width="4.500" height="16" rx="1.400"/></svg>';
+
+  /* ================= the loop somebody started =================
+     A frame is { id, ink: [stroke] }, never changed once undo may point at it. A stroke is { fill, pts: [[x, y, width]] }. */
+  let ids = 0, rnd = 11;
+  const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647 - 0.5;
+  const newFrame = (ink = []) => ({ id: ++ids, ink });
+  function bend(pts, w, wob = 3, closed) { // a hand-drawn curve through the points
+    const p = pts.map(([x, y]) => [x + rand() * wob, y + rand() * wob]), n = p.length, out = [], at = (i) => closed ? p[mod(i, n)] : p[clamp(i, 0, n - 1)];
+    for (let i = 0; i < (closed ? n : n - 1); i++) for (let t = 0; t < 1; t += 0.125) {
+      const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+      out.push([...[0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)), w * (1 + 0.16 * Math.sin(i * 2 + t * 2))]);
+    }
+    out.push([...at(closed ? 0 : n - 1), w]); return { fill: false, pts: out };
+  }
+  const solid = (pts, wob) => ({ ...bend(pts, 3, wob, true), fill: true });
+  const kettle = Array.from({ length: 4 }, () => newFrame([
+    bend([[212, 486], [196, 420], [222, 348], [300, 322], [378, 348], [404, 420], [388, 486], [300, 492]], 6, 4, true),
+    bend([[240, 340], [262, 316], [300, 306], [338, 316], [360, 340]], 5), bend([[292, 304], [294, 288], [308, 288], [308, 304]], 5, 2),
+    bend([[234, 344], [222, 268], [300, 226], [378, 268], [366, 344]], 7, 4),
+    bend([[200, 440], [166, 424], [150, 372], [128, 352]], 6), bend([[206, 396], [184, 384], [172, 350], [146, 338]], 6), bend([[126, 354], [148, 336]], 6, 2),
+    bend([[362, 392], [370, 424], [362, 456]], 4), bend([[96, 508], [300, 504], [496, 508]], 6, 3),
+    ...[232, 266, 300, 334, 368].map((x) => solid([[x - 9, 548], [x - 10 + rand() * 4, 534], [x + rand() * 14, 514 + rand() * 8], [x + 10, 534], [x + 8, 548]], 3)),
+  ]));
+  const steam = Array.from({ length: 9 }, (_, f) => newFrame([0, 1, 2].flatMap((k) => {
+    const t = (f / 9 + k / 3) % 1, x = 126 + Math.sin(t * 5.4) * 30 + t * 36, y = 322 - t * 262, r = 8 + t * 32, w = 7 * (1 - t * 0.62);
+    const curl = Array.from({ length: 10 }, (_, i) => { const a = 2.4 + i * 0.62, q = r * (1 - i * 0.075); return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
+    return [bend([[x + r * 0.5, y + r * 2], [x - r * 0.35, y + r * 1.4], ...curl], w, 1.5)];
+  })));
+  const tail = Array.from({ length: 6 }, (_, f) => {
+    const s = Math.sin(f / 6 * TAU), c = Math.cos(f / 6 * TAU);
+    return newFrame([
+      solid([[536, 506], [520, 452], [540, 384], [562, 340], [550, 296], [552, 246], [580, 268], [604, 268], [632, 246], [634, 296], [622, 340], [648, 386], [668, 452], [652, 506]], 3),
+      bend([[644, 494], [690, 500], [716 + s * 8, 462], [708 + s * 26, 412 + c * 6], [724 + s * 44, 372 + c * 10]], 17, 2),
+      bend([[552, 300], [514, 294 + s * 3]], 2.500, 2), bend([[552, 308], [516, 314 + s * 3]], 2.500, 2), bend([[632, 300], [670, 294 - s * 3]], 2.500, 2), bend([[632, 308], [668, 314 - s * 3]], 2.500, 2),
+    ]);
+  });
+  const newReel = (name, frames, fps) => ({ name, frames, fps, playing: false, phase: 0, goal: 0, v: 0, held: null, w: new Map(), shown: -1, x: 0, y: 0, r: 20, tint: 1, thumbs: new Map(), bounds: null });
+  let reels = [newReel('Kettle', kettle, 8), newReel('Steam', steam, 10), newReel('Tail', tail, 6)];
+  let active = 1, mode = 'line', ghosts = true, auto = false, flipped = false;
+  const frameOf = (r) => mod(Math.round(r.phase), r.frames.length);
+
+  /* ================= ink ================= */
+  let col = {};
+  const readColours = () => { const s = getComputedStyle(root); for (const k of ['c1', 'c2', 'c3', 'c4', 'c5', 'text', 'surface', 'surface-2', 'bg', 'info', 'warn', 'text-muted', 'border']) col[k] = s.getPropertyValue('--' + k).trim(); };
+  const thread = (i) => col['c' + (i + 1)];
+  function lay(g, ink, colour, min = 0) {
+    g.strokeStyle = g.fillStyle = colour; g.lineCap = g.lineJoin = 'round';
+    for (const { fill, pts: p } of ink) {
+      if (fill) { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); g.lineWidth = Math.max(min, 3); g.stroke(); continue; }
+      if (p.length === 1) { g.beginPath(); g.arc(p[0][0], p[0][1], Math.max(min, p[0][2]) / 2, 0, TAU); g.fill(); continue; }
+      for (let i = 1; i < p.length; i += 3) { // short runs of one width: smooth to the eye, cheap to draw
+        g.beginPath(); g.moveTo(p[i - 1][0], p[i - 1][1]); g.lineWidth = Math.max(min, p[i][2]);
+        for (let k = i; k < Math.min(p.length, i + 3); k++) g.lineTo(p[k][0], p[k][1]);
+        g.stroke();
+      }
+    }
+  }
+  function thumb(r, i, f) { // what is in the hole, cropped to where this reel draws
+    if (!r.bounds) {
+      let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+      r.frames.forEach((fr) => fr.ink.forEach((s) => s.pts.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); })));
+      const mx = (a + c) / 2, my = (b + d) / 2; let far = 45;
+      r.frames.forEach((fr) => fr.ink.forEach((s) => s.pts.forEach(([x, y]) => { far = Math.max(far, Math.hypot(x - mx, y - my)); })));
+      r.bounds = [mx, my, far * 2.12]; r.thumbs.clear();
+    }
+    let t = r.thumbs.get(f);
+    if (!t) {
+      t = document.createElement('canvas'); t.width = t.height = 112; const g = t.getContext('2d'), z = 112 / r.bounds[2];
+      g.translate(56, 56); g.scale(z, z); g.translate(-r.bounds[0], -r.bounds[1]); lay(g, f.ink, thread(i), 5 / z); r.thumbs.set(f, t);
+    }
+    return t;
+  }
+  const changed = (r) => { r.bounds = null; r.thumbs.clear(); };
+
+  let sz = 1, sx = 0, sy = 0, stale = true;
+  const veil = document.createElement('canvas');
+  function faint(ink, colour, alpha) { // drawn solid on its own layer first, or overlapping runs would show as dots
+    const c = $('canvas'), g = veil.getContext('2d'); if (veil.width !== c.width || veil.height !== c.height) { veil.width = c.width; veil.height = c.height; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(sz * K, 0, 0, sz * K, sx * K, sy * K); lay(g, ink, colour);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(veil, 0, 0); ctx.restore();
+  }
+  function drawStage() {
+    const c = $('canvas'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height); ctx.setTransform(sz * K, 0, 0, sz * K, sx * K, sy * K);
+    const r = reels[active], n = r.frames.length, k = frameOf(r);
+    if (ghosts && !r.playing && n > 1) {
+      faint(r.frames[mod(k - 1, n)].ink, col.info, 0.28);
+      if (n > 2) faint(r.frames[mod(k + 1, n)].ink, col.warn, 0.28);
+    }
+    reels.forEach((q, i) => lay(ctx, q.frames[frameOf(q)].ink, thread(i)));
+    if (stroke?.path && r.playing) faint([{ fill: false, pts: stroke.path }], thread(active), 0.22);
+  }
+
+  /* ================= reels ================= */
+  const slotW = (r, f) => r.w.get(f) ?? 1;
+  let finger = null; // preview only
+  function drawReels() {
+    const c = $('reels'); rctx.setTransform(K, 0, 0, K, 0, 0); rctx.clearRect(0, 0, 240, c.height / K);
+    reels.forEach((r, i) => {
+      const g = rctx, R = r.r, n = r.frames.length, u = R / BIG;
+      const pos = [0]; r.frames.forEach((f, k) => pos.push(pos[k] + slotW(r, f))); const total = pos[n];
+      // Sticky holes: the disc lingers where a hole meets the marker.
+      const p = mod(r.phase, n), whole = Math.floor(p), q = p - whole, eased = q - Math.sin(q * TAU) / TAU * (r.held ? 0.35 : 0.75);
+      const here = pos[whole] + (pos[whole + 1] - pos[whole]) * eased;
+      g.save(); g.translate(r.x, r.y);
+      g.shadowColor = 'rgb(0 0 0 / .28)'; g.shadowBlur = 12 * u * K; g.shadowOffsetY = (r.held ? 2 : 5) * u * K;
+      g.fillStyle = thread(i); g.beginPath(); g.arc(0, 0, R * (r.held ? 0.985 : 1), 0, TAU); g.fill(); g.shadowColor = 'transparent';
+      const ring = 71 * u, gap = TAU / Math.max(total, 1), base = Math.min(24 * u, ring * gap * 0.43), k0 = frameOf(r);
+      // Rim teeth make slow turning visible even when the holes look alike.
+      g.strokeStyle = col.surface; g.globalAlpha = 0.45; g.lineWidth = 2 * u; g.beginPath();
+      for (let a = 0; a < 48; a++) { const t = a / 48 * TAU + here / total * TAU; g.moveTo(Math.cos(t) * R * 0.965, Math.sin(t) * R * 0.965); g.lineTo(Math.cos(t) * R, Math.sin(t) * R); } g.stroke(); g.globalAlpha = 1;
+      const holes = r.frames.map((f, k) => { let a = (here - pos[k]) / total; a -= Math.round(a); return { f, k, a: a * TAU }; }).sort((a, b) => Math.abs(b.a) - Math.abs(a.a));
+      for (const { f, k, a } of holes) {
+        const near = Math.max(0, 1 - Math.abs(a) / gap), h = Math.max(0.5, Math.min(1, slotW(r, f)) * base * (1 + 0.42 * near * (n > 5 ? 1 : 0.25)));
+        g.save(); g.rotate(a); g.translate(0, -ring);
+        g.beginPath(); g.arc(0, 0, h, 0, TAU);
+        if (f.ink.length) { g.fillStyle = col.surface; g.fill(); g.save(); g.clip(); const s = h * 2.02; g.drawImage(thumb(r, i, f), -s / 2, -s / 2, s, s); g.restore(); }
+        else { g.fillStyle = col.surface; g.globalAlpha = 0.25; g.fill(); g.globalAlpha = 1; g.strokeStyle = col.surface; g.lineWidth = 2 * u; g.setLineDash([4 * u, 4 * u]); g.stroke(); g.setLineDash([]); }
+        if (k === k0) { g.beginPath(); g.arc(0, 0, h + 1.5 * u, 0, TAU); g.strokeStyle = col.text; g.lineWidth = 3.6 * u; g.stroke(); }
+        g.restore();
+      }
+      g.fillStyle = col.surface; g.beginPath(); g.arc(0, 0, Math.max(22, 30 * u), 0, TAU); g.fill();
+      g.fillStyle = col.text; g.beginPath(); g.moveTo(-8 * u - 1, -R - 8 * u); g.lineTo(8 * u + 1, -R - 8 * u); g.lineTo(0, -R + 5 * u); g.closePath(); g.fill();
+      g.restore();
+      if (finger && finger.reel === r) { g.globalAlpha = 0.55; g.fillStyle = col.text; g.beginPath(); g.arc(r.x + finger.x, r.y + finger.y, 15, 0, TAU); g.fill(); g.globalAlpha = 0.9; g.strokeStyle = col.surface; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
+    });
+  }
+
+  function build() { // one element per reel, for hands and for screen readers
+    side.querySelectorAll('.slr-reel, .slr-name').forEach((e) => e.remove());
+    reels.forEach((r) => {
+      r.icon = ''; const el = r.el = document.createElement('div'); el.className = 'slr-reel'; el.tabIndex = 0;
+      el.setAttribute('role', 'slider'); el.setAttribute('aria-label', `${r.name} reel`); el.setAttribute('aria-valuemin', 1);
+      const hub = r.hub = document.createElement('button'); hub.type = 'button'; hub.className = 'slr-hub';
+      hub.addEventListener('click', (e) => { if (!e.detail) toggle(r); });
+      const name = r.label = document.createElement('div'); name.className = 'slr-name';
+      el.append(hub); side.insertBefore(el, $('add')); side.insertBefore(name, $('add'));
+      grabbable(r, el, hub);
+    });
+  }
+  const H = () => root.clientHeight;
+  function home(i) { // the active reel sits in the corner under the thumb, the rest queue above it in a fixed order
+    if (i === active) return [flipped ? 126 : 114, H() - 116, BIG];
+    const q = i < reels.length ? reels.map((_, k) => k).filter((k) => k !== active).indexOf(i) : reels.length - 1;
+    return [flipped ? 174 : 66, H() - 296 - q * 116, SMALL];
+  }
+  let moving = true;
+  function arrange(dt) {
+    let busy = false; const e = hf.reducedMotion || dt < 0 ? 1 : 1 - Math.exp(-dt / 0.075);
+    reels.forEach((r, i) => {
+      const [x, y, R] = home(i); r.x += (x - r.x) * e; r.y += (y - r.y) * e; r.r += (R - r.r) * e;
+      if (Math.abs(x - r.x) + Math.abs(y - r.y) + Math.abs(R - r.r) > 0.3) busy = true; else { r.x = x; r.y = y; r.r = R; }
+      Object.assign(r.el.style, { width: 2 * r.r + 'px', height: 2 * r.r + 'px', transform: `translate(${r.x - r.r}px, ${r.y - r.r}px)` });
+      r.label.style.opacity = i === active ? 0 : 1; r.label.style.transform = `translate(${flipped ? 16 : 132}px, ${home(i)[1] - 20}px)`;
+    });
+    const [x, y] = home(reels.length); $('add').hidden = reels.length >= MAX_REELS; $('add').style.transform = `translate(${x - 42}px, ${y - 42}px)`;
+    return busy;
+  }
+
+  /* ---- touch a reel like a record: it stops under the finger, and slips back up to speed when let go ---- */
+  function grabbable(r, el, hub) {
+    const angle = (e) => { const b = side.getBoundingClientRect(); return [Math.atan2(e.clientY - b.top - r.y, e.clientX - b.left - r.x), Math.hypot(e.clientY - b.top - r.y, e.clientX - b.left - r.x)]; };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button || r.held) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      const [a] = angle(e);
+      r.held = { id: e.pointerId, a, v: 0, t: e.timeStamp, t0: e.timeStamp, x: e.clientX, y: e.clientY, moved: false, hub: hub.contains(e.target) };
+      r.v = 0; el.classList.add('is-held'); disturb(); wake();
+    });
+    el.addEventListener('pointermove', (e) => {
+      const h = r.held; if (!h || h.id !== e.pointerId) return;
+      const [a, far] = angle(e); let d = a - h.a; d -= Math.round(d / TAU) * TAU;
+      if (!h.moved) { if (Math.hypot(e.clientX - h.x, e.clientY - h.y) < 6) return; h.moved = true; h.a = a; h.t = e.timeStamp; return; }
+      h.a = a; if (far < 18) return;
+      const dt = Math.max(1, e.timeStamp - h.t) / 1000, df = d / TAU * r.frames.length; h.t = e.timeStamp;
+      r.phase += df; h.v += (df / dt - h.v) * Math.min(1, dt / 0.045); disturb(); wake();
+    });
+    const release = (e) => {
+      const h = r.held; if (!h || h.id !== e.pointerId) return;
+      r.held = null; el.classList.remove('is-held');
+      const quick = e.timeStamp - h.t0 < 320;
+      if (e.type === 'pointerup' && !h.moved) { if (h.hub) toggle(r); else if (quick) choose(reels.indexOf(r)); }
+      r.v = h.moved && e.timeStamp - h.t < 70 && !hf.reducedMotion ? clamp(h.v, -45, 45) : 0;
+      r.goal = Math.round(r.phase); disturb(); wake(); speakSoon(r);
+    };
+    el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('wheel', (e) => { e.preventDefault(); disturb(); if (r.playing) r.v += clamp(e.deltaY, -120, 120) * 0.14; else { r.v = 0; r.goal = Math.round(r.goal + clamp(e.deltaY / 50, -1, 1) || 0); } wake(); }, { passive: false });
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.ctrlKey || e.metaKey) return;
+      const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (d) step(r, d); else if (e.key === 'Home') step(r, -frameOf(r)); else if (e.key === 'End') step(r, r.frames.length - 1 - frameOf(r));
+      else if (e.key === 'Enter') choose(reels.indexOf(r)); else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+  }
+  let speakTimer;
+  function speakSoon(r) { clearTimeout(speakTimer); speakTimer = setTimeout(() => { if (!r.playing && document.activeElement !== r.el) say(`${r.name}, frame ${frameOf(r) + 1} of ${r.frames.length}`); }, 700); }
+  function step(r, d) { if (r.playing) { r.playing = false; r.goal = Math.round(r.phase); paint(); } r.v = 0; r.goal = Math.round(r.goal) + d; disturb(); wake(); speakSoon(r); }
+  function play(r, on) { if (r.playing === on) return; r.playing = on; if (!on) { r.goal = Math.ceil(r.phase - 0.2); r.v = 0; } }
+  function toggle(r) { play(r, !r.playing); disturb(); paint(); wake(); say(`${r.name} ${r.playing ? 'playing' : `stopped at frame ${mod(r.goal, r.frames.length) + 1}`}`); }
+  function toggleAll() { const on = !reels.some((r) => r.playing); reels.forEach((r) => play(r, on)); disturb(); paint(); wake(); say(on ? 'All reels playing' : 'All reels stopped'); }
+  function choose(i) { if (!reels[i] || i === active || stroke) return; active = i; moving = stale = true; paint(); wake(); say(`${reels[i].name} reel, ${reels[i].frames.length} frames`); }
+
+  /* ---- one clock, one phase per reel ---- */
+  let raf = 0, before = 0, since = 0, period = 0;
+  const disturb = () => { since = 0; };
+  const wake = () => { if (!raf && !hf.paused) { before = performance.now(); raf = requestAnimationFrame(tick); } };
+  function tick(now) {
+    const dt = clamp((now - before) / 1000, 0.001, 0.05); before = now; raf = 0; let busy = false;
+    for (const r of reels) {
+      if (r.held) busy = true;
+      else if (r.playing) { r.v += (r.fps - r.v) * (1 - Math.exp(-dt / 0.22)); if (hf.reducedMotion) r.v = r.fps; r.phase += r.v * dt; busy = true; }
+      else if (Math.abs(r.v) > 2.200) { r.v *= Math.exp(-dt / 0.42); r.phase += r.v * dt; r.goal = r.v > 0 ? Math.ceil(r.phase) : Math.floor(r.phase); busy = true; }
+      else if (r.phase !== r.goal) { r.v = 0; r.phase += (r.goal - r.phase) * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt / 0.04)); if (Math.abs(r.goal - r.phase) < 0.004) r.phase = r.goal; busy = true; }
+      for (const [f, w] of r.w) { const n = w + (1 - w) * (hf.reducedMotion ? 1 : 1 - Math.exp(-dt / 0.06)); if (Math.abs(1 - n) < 0.01) r.w.delete(f); else r.w.set(f, n); busy = true; }
+      const k = frameOf(r);
+      if (k !== r.shown) {
+        r.shown = k; stale = true; text(r);
+        if (r.held?.moved && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(4); // a click for each hole
+        if (r === reels[active] && stroke) flow();
+      }
+    }
+    if (moving) { moving = arrange(dt); busy ||= moving; }
+    if (period && reels.every((r) => r.playing && !r.held)) {
+      since += dt; const k = since % period / period; $('ring').setAttribute('stroke-dasharray', `${(k * 100).toFixed(1)} 100`);
+      if (Math.floor(since / period) > Math.floor((since - dt) / period) && !hf.reducedMotion) $('ring').parentNode.animate([{ transform: 'rotate(-90deg) scale(1.5)' }, { transform: 'rotate(-90deg)' }], { duration: 500, easing: 'ease-out' });
+    } else $('ring').setAttribute('stroke-dasharray', '0 100');
+    if (stale) { stale = false; drawStage(); }
+    drawReels();
+    if (busy || stroke) { if (!hf.paused) raf = requestAnimationFrame(tick); }
+  }
+  hf.on('resume', wake);
+
+  /* ================= words and numbers ================= */
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
+  function meet() { // when every loop is back where it started together
+    let top = 1, bottom = 0;
+    for (const r of reels) { const g = gcd(r.frames.length, r.fps); top = lcm(top, r.frames.length / g); bottom = gcd(bottom, r.fps / g); }
+    return top / bottom;
+  }
+  function text(r) {
+    const k = mod(Math.round(r.phase), r.frames.length), n = r.frames.length;
+    if (r === reels[active]) $('into').innerHTML = `<b>${r.name}</b>, frame ${k + 1} of ${n}`;
+    if (!r.playing || !r.el.hasAttribute('aria-valuenow')) { r.el.setAttribute('aria-valuenow', k + 1); r.el.setAttribute('aria-valuetext', `${r.name}, frame ${k + 1} of ${n}, ${r.fps} frames per second${r.playing ? ', playing' : ''}`); }
+  }
+  function paint() {
+    const r = reels[active], any = reels.some((q) => q.playing);
+    reels.forEach((q, i) => {
+      const want = q.playing ? PAUSE : PLAY; if (q.icon !== want) q.hub.innerHTML = q.icon = want;
+      q.hub.setAttribute('aria-label', `${q.playing ? 'Stop' : 'Play'} ${q.name}`); q.el.setAttribute('aria-valuemax', q.frames.length);
+      q.el.toggleAttribute('aria-current', i === active);
+      q.label.innerHTML = `${q.name}<span>${q.frames.length} frame${q.frames.length > 1 ? 's' : ''}</span><span>${q.fps} a second</span>`; text(q);
+    });
+    $('n').textContent = r.frames.length; $('nl').textContent = r.frames.length > 1 ? 'frames' : 'frame'; $('f').textContent = r.fps;
+    $('less').setAttribute('aria-disabled', r.frames.length <= 1); $('more').setAttribute('aria-disabled', r.frames.length >= MAX_FRAMES);
+    $('slow').setAttribute('aria-disabled', r.fps <= 1); $('fast').setAttribute('aria-disabled', r.fps >= 24);
+    $('undo').setAttribute('aria-disabled', !past.length); $('redo').setAttribute('aria-disabled', !future.length);
+    $('all').innerHTML = `${(any ? PAUSE : PLAY).replace('<svg', '<svg width="24" height="24"')}${any ? 'Stop all' : 'Play all'}`;
+    $('empty').hidden = r.frames.some((f) => f.ink.length);
+    for (const b of $('modes').children) { const on = b.dataset.m === mode; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+    const p = meet(); if (Math.abs(p - period) > 1e-6) { period = p; since = 0; }
+    const s = p >= 3600 ? 'hour or more' : p >= 60 ? `${Math.floor(p / 60)} min ${Math.round(p % 60)} s` : `${+p.toFixed(1)} s`;
+    $('meet').innerHTML = reels.length > 1 ? `Loops line up every <b>${s}</b>` : `Loops every <b>${s}</b>`;
+    stale = true;
+  }
+
+  /* ================= undo ================= */
+  const past = [], future = [];
+  const snap = () => ({ active, reels: reels.map((r) => ({ r, frames: r.frames.slice(), fps: r.fps })) });
+  function remember() { past.push(snap()); if (past.length > 60) past.shift(); future.length = 0; }
+  function restore(from, to, word) {
+    if (stroke || !from.length) return;
+    to.push(snap()); const s = from.pop(), rebuilt = s.reels.length !== reels.length;
+    reels = s.reels.map(({ r, frames, fps }) => { if (r.frames.length !== frames.length) { const k = clamp(frameOf(r), 0, frames.length - 1); r.phase = r.goal = k; } r.frames = frames; r.fps = fps; r.w.clear(); changed(r); return r; });
+    active = Math.min(s.active, reels.length - 1); if (rebuilt) build();
+    moving = true; disturb(); paint(); wake(); say(word);
+  }
+  const undo = () => restore(past, future, 'Undone'), redo = () => restore(future, past, 'Done again');
+
+  /* ================= frames, speed, reels ================= */
+  function addFrame() {
+    const r = reels[active]; if (r.frames.length >= MAX_FRAMES) return say(`${MAX_FRAMES} frames is the most a reel holds`);
+    remember(); const n = r.frames.length, k = r.playing ? frameOf(r) : mod(Math.round(r.goal), n), f = newFrame();
+    const at = mod(r.phase, n); r.frames = [...r.frames.slice(0, k + 1), f, ...r.frames.slice(k + 1)]; r.w.set(f, 0.02);
+    r.phase = r.playing ? at : k; r.goal = k + (r.playing ? 0 : 1); // the new, empty hole comes to the marker, ready to draw in
+    disturb(); paint(); wake(); say(`Empty frame added, ${n + 1} frames`);
+  }
+  function dropFrame() {
+    const r = reels[active], n = r.frames.length; if (n <= 1) return say('A reel needs one frame');
+    remember(); const k = r.playing ? frameOf(r) : mod(Math.round(r.goal), n), next = r.frames[(k + 1) % n], inked = r.frames[k].ink.length;
+    r.frames = r.frames.filter((_, i) => i !== k); r.w.set(next, 1.900); r.phase = r.goal = k % (n - 1); r.shown = -1; changed(r);
+    disturb(); paint(); wake(); say(`Frame removed${inked ? ' with its drawing, undo brings it back' : ''}, ${n - 1} left`);
+  }
+  function speed(d) { const r = reels[active], f = clamp(r.fps + d, 1, 24); if (f === r.fps) return; r.fps = f; disturb(); paint(); wake(); clearTimeout(speakTimer); speakTimer = setTimeout(() => say(`${r.name}, ${r.fps} frames a second`), 400); }
+  function addReel() {
+    if (reels.length >= MAX_REELS || stroke) return;
+    remember(); const i = reels.length, r = newReel(`Reel ${i + 1}`, Array.from({ length: 6 }, () => newFrame()), 8), [x, y] = home(i);
+    r.x = x; r.y = y; r.r = 30; r.playing = false; reels.push(r); active = i; build(); moving = true; disturb(); paint(); wake(); say(`${r.name} added, 6 empty frames`);
+  }
+  function press(id, fn, repeat) { // act on the press, repeat while held
+    const b = $(id); let t; const stop = () => clearTimeout(t);
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; fn(); if (!repeat) return; const again = () => { fn(); t = setTimeout(again, 90); }; t = setTimeout(again, 420); });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(type, stop);
+    b.addEventListener('click', (e) => { if (!e.detail) fn(); });
+  }
+  press('less', dropFrame); press('more', addFrame); press('slow', () => speed(-1), true); press('fast', () => speed(1), true);
+  for (const [id, fn] of [['undo', undo], ['redo', redo], ['all', toggleAll], ['add', addReel]]) $(id).addEventListener('click', fn);
+  $('ghost').addEventListener('click', () => { ghosts = !ghosts; $('ghost').setAttribute('aria-pressed', ghosts); stale = true; wake(); });
+  $('auto').addEventListener('click', () => { auto = !auto; $('auto').setAttribute('aria-pressed', auto); });
+  $('flip').addEventListener('click', () => { flipped = !flipped; root.classList.toggle('is-flipped', flipped); arrange(-1); layout(); });
+  $('modes').addEventListener('click', (e) => { const m = e.target.dataset.m; if (m) { mode = m; paint(); wake(); } });
+  $('modes').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); const all = [...$('modes').children], b = all[mod(all.findIndex((x) => x.dataset.m === mode) + d, 3)]; mode = b.dataset.m; paint(); wake(); b.focus(); });
+
+  /* ================= drawing, also while everything turns ================= */
+  let stroke = null; // { id, reel, frame, seg, path, last }
+  const local = (e) => { const b = stage.getBoundingClientRect(); return [(e.clientX - b.left - sx) / sz, (e.clientY - b.top - sy) / sz]; };
+  function flow() { // the frame under the pen may have changed: carry on in the new one from the same point
+    const s = stroke, r = s.reel, k = frameOf(r), f = r.frames[k];
+    if (s.frame && f === s.frame) return;
+    const joint = s.path.slice(s.frame ? -1 : 0).map((p) => p.slice());
+    if (s.frame) r.thumbs.delete(s.frame);
+    if (mode === 'rub') { s.frame = f; rub(s.path[s.path.length - 1]); s.frame = r.frames[k]; return; }
+    s.seg = { fill: mode === 'shape', pts: joint };
+    s.frame = { id: f.id, ink: [...f.ink, s.seg] }; r.frames = r.frames.map((x, i) => i === k ? s.frame : x); if (r.w.has(f)) { r.w.set(s.frame, r.w.get(f)); r.w.delete(f); }
+    stale = true;
+  }
+  function rub([x, y]) {
+    const r = stroke.reel, k = frameOf(r), f = r.frames[k], ink = f.ink.filter((s) => !s.pts.some((p) => Math.hypot(p[0] - x, p[1] - y) < 13 + p[2] / 2));
+    if (ink.length !== f.ink.length) { r.frames = r.frames.map((q, i) => i === k ? { id: f.id, ink } : q); stroke.rubbed = true; stale = true; }
+  }
+  function penDown(x, y, id, p) {
+    remember(); const r = reels[active]; if (!r.playing) { r.phase = r.goal; r.v = 0; }
+    stroke = { id, reel: r, frame: null, path: [[x, y, mode === 'rub' ? 1 : p]], t: performance.now(), w: 5.500 }; $('empty').hidden = true; flow(); stale = true; wake();
+  }
+  function penMove(x, y, w) {
+    const s = stroke, q = s.path[s.path.length - 1]; if (Math.hypot(x - q[0], y - q[1]) < 1.2) return;
+    s.path.push([x, y, w]); if (mode === 'rub') rub([x, y]); else { flow(); s.seg.pts.push([x, y, w]); } stale = true; wake();
+  }
+  function penUp(cancel) {
+    const s = stroke; stroke = null; if (!s) return;
+    if (cancel) { const last = past.pop(); s.reel.frames = last.reels.find((q) => q.r === s.reel).frames; }
+    else if (mode === 'rub' && !s.rubbed) past.pop();
+    changed(s.reel); paint(); wake();
+    if (!cancel && auto && !s.reel.playing && mode !== 'rub') { s.reel.goal++; speakSoon(s.reel); }
+  }
+  const weight = (e, s) => { // pressure from a pen, otherwise slower is thicker
+    const now = e.timeStamp, d = Math.hypot(e.clientX - s.cx, e.clientY - s.cy), v = d / Math.max(1, now - s.ct); s.cx = e.clientX; s.cy = e.clientY; s.ct = now;
+    const goal = e.pointerType === 'pen' && e.pressure ? 2 + e.pressure * 11 : clamp(8.500 - v * 2.200, 3.200, 8.500); return s.w += (goal - s.w) * 0.25;
+  };
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button || stroke) return; e.preventDefault(); stage.setPointerCapture(e.pointerId);
+    penDown(...local(e), e.pointerId, e.pointerType === 'pen' && e.pressure ? 2 + e.pressure * 11 : 5.500); Object.assign(stroke, { cx: e.clientX, cy: e.clientY, ct: e.timeStamp });
+  });
+  stage.addEventListener('pointermove', (e) => { if (stroke?.id !== e.pointerId) return; const l = e.getCoalescedEvents?.() || []; for (const q of l.length ? l : [e]) penMove(...local(q), weight(q, stroke)); });
+  stage.addEventListener('pointerup', (e) => { if (stroke?.id === e.pointerId) penUp(false); });
+  stage.addEventListener('pointercancel', (e) => { if (stroke?.id === e.pointerId) penUp(true); });
+
+  root.addEventListener('mousedown', (e) => e.preventDefault()); // a tapped button must not keep the keyboard, or Space would press it again
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo(); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); if (!e.repeat) toggleAll(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(reels[active], e.key === 'ArrowRight' ? 1 : -1); }
+    else if (e.key >= '1' && e.key <= '5') choose(e.key - 1);
+    else if (e.key.toLowerCase() === 'o') $('ghost').click();
+  });
+
+  function layout() {
+    const w = stage.clientWidth, h = stage.clientHeight, c = $('canvas'), g = $('reels');
+    c.width = w * K; c.height = h * K; g.width = 240 * K; g.height = H() * K; g.style.width = '240px'; g.style.height = H() + 'px';
+    sz = Math.min(w / LW, h / LH); sx = (w - LW * sz) / 2; sy = (h - LH * sz) / 2; arrange(-1); stale = true; wake();
+  }
+  addEventListener('resize', layout);
+  hf.on('theme', () => { readColours(); reels.forEach(changed); stale = true; wake(); });
+
+  /* ---- start ---- */
+  readColours(); build(); if (!hf.reducedMotion) reels.forEach((r) => { r.playing = true; r.v = r.fps; }); paint(); layout();
+  drawStage(); drawReels(); // the first picture does not wait for the clock
+
+  /* Gallery card: everything turns, and now and then a finger stops the big reel, rocks it and lets it go. */
+  if (hf.preview && !hf.reducedMotion) {
+    let t = 0, last = 0, a = 0;
+    const loop = (now) => {
+      if (hf.paused) { last = 0; return; }
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; t += dt; const r = reels[active];
+      if (t > 1.6 && t < 5.2) {
+        if (!r.held) { r.held = { id: -1, moved: true }; r.v = 0; a = -0.5; disturb(); }
+        const s = t - 1.6, want = -0.5 + (s < 0.5 ? 0 : s < 2.700 ? Math.sin((s - 0.5) * 2.85) * 1.15 : -0.02 + (s - 2.700) * 2.400), d = want - a; a = want; r.phase += d / TAU * r.frames.length;
+        finger = { reel: r, x: Math.cos(a) * 74, y: Math.sin(a) * 74 };
+      } else if (r.held) { r.held = null; finger = null; r.v = 9; r.goal = Math.round(r.phase); }
+      if (t > 9.500) t = 0;
+      requestAnimationFrame(loop);
+    };
+    hf.on('resume', () => requestAnimationFrame(loop)); if (!hf.paused) requestAnimationFrame(loop);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

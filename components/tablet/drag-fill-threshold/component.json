@@ -1,0 +1,130 @@
+{
+  "id": "drag-fill-threshold",
+  "name": "Drag Fill Threshold",
+  "origin": "sourced",
+  "summary": "Drag a drop of paint onto line art, keep holding, then slide sideways to set how far the fill spreads.",
+  "description": "The active colour is a physical disc in a well that you drag into the drawing and release to flood an area. If you rest instead of releasing, the same touch becomes a horizontal slider for fill tolerance, with a bar across the top and the fill updating live. Notches on the bar mark where the paint will break through a line. The line holds for a moment before it gives way, then the paint runs out of the gap, and is sucked back when you slide back. Colour, target and tolerance are one unbroken gesture, and the last tolerance is remembered.",
+  "formFactors": [
+    "tablet"
+  ],
+  "category": "creation-editing",
+  "domains": [
+    "education"
+  ],
+  "styles": [
+    "native-ios",
+    "minimal"
+  ],
+  "interactions": [
+    "drag",
+    "long-press",
+    "stylus",
+    "tap",
+    "keyboard"
+  ],
+  "aka": [
+    "ColorDrop",
+    "flood fill",
+    "paint bucket",
+    "fill tolerance slider",
+    "drag to fill",
+    "threshold scrub",
+    "colour drop with threshold scrub"
+  ],
+  "tags": [
+    "one-gesture",
+    "live-preview",
+    "drawing",
+    "colour",
+    "canvas",
+    "hold-to-refine"
+  ],
+  "sources": [
+    {
+      "title": "Interface - Procreate Handbook (Colors)",
+      "url": "https://help.procreate.com/procreate/handbook/colors/colors-interface",
+      "product": "Procreate",
+      "publisher": "Savage Interactive",
+      "howUsed": "The Active Color disc at the top right is dragged onto the canvas to flood an area up to a boundary. Holding before release starts Threshold: a blue bar shows a percentage, dragging left lowers it and right raises it. The value is remembered, with 100% saved back as 97.6% to avoid overflow, and Continue Filling lets later taps fill more areas.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to fill an area using ColorDrop",
+      "url": "https://help.procreate.com/articles/zmlayd-fill-an-area-using-colordrop",
+      "product": "Procreate",
+      "publisher": "Savage Interactive",
+      "howUsed": "Help article giving the same sequence for beginners: drag the colour, hold until a thin blue bar shows above the artwork, slide left for less area or right for more, lift to commit.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "One fixed colouring page instead of a painting app, with eight paints beside the disc. Our additions: the carried colour is a drop with a magnifier in its head, a ring counts down the hold, notches show where the fill will break through, the slider sticks for 26 px just before each break, and leaks pour out of the gap they came through. Hold time (450 ms) and slider travel (5 px per percent, less near the screen edge) are our own values because the source does not publish them. A remembered 100% comes back as 97%. Hover-pen and reference-layer variants are left out.",
+  "whenToUse": [
+    "Filling or selecting regions where the right tolerance is only obvious by seeing it",
+    "Touch tools where a value follows directly from a drop, so one gesture can cover both",
+    "Expert canvases with little room for permanent sliders"
+  ],
+  "whenNotToUse": [
+    "Users must set an exact numeric tolerance repeatedly: give them a field",
+    "The action is destructive and has no undo",
+    "The hold is the only route to an essential setting and nothing on screen hints at it"
+  ],
+  "a11y": "The picture is a focusable application region: arrow keys move a target (Shift for fine steps), Page Up/Down jumps between areas, the area under the target is announced, and Enter pours. Focus then moves to the threshold bar, a slider whose spoken value includes how much of the page is covered. Enter commits, Escape cancels, and focus returns to the picture. Fills announce the area, colour, threshold and what else was covered. Paints are a radio group. With reduced motion fills and leaks appear at once. Known gaps: the leak notches are not spoken, area names exist only because the drawing is known in advance, the result is visual, and two-finger undo needs a touch screen (buttons and Ctrl/Cmd+Z do the same).",
+  "controls": [
+    {
+      "input": "Drag the disc onto the picture, release",
+      "does": "Fill the area under the tip at the remembered threshold"
+    },
+    {
+      "input": "Drag, then hold still for about half a second",
+      "does": "The ring in the drop closes, the target is pinned and the fill appears with its threshold bar"
+    },
+    {
+      "input": "Slide left / right while holding",
+      "does": "Lower / raise the threshold. At the screen edge it keeps going"
+    },
+    {
+      "input": "Escape while dragging, or drop on the top bar",
+      "does": "Cancel without filling"
+    },
+    {
+      "input": "Tap a paint",
+      "does": "Set the active colour"
+    },
+    {
+      "input": "Press and hold the disc, or X",
+      "does": "Swap to the previous colour, shown behind the disc"
+    },
+    {
+      "input": "Keep filling, then tap areas",
+      "does": "Fill more areas with the same colour. Hold a tap to slide the threshold"
+    },
+    {
+      "input": "Tab to the picture, arrow keys, Page Up / Page Down, Enter",
+      "does": "Move the target or jump between areas, then pour"
+    },
+    {
+      "input": "Left / Right (Shift for 10), Home / End, Enter, Escape",
+      "does": "On the threshold bar: adjust, commit, cancel"
+    },
+    {
+      "input": "Ctrl/Cmd+Z, Shift+Ctrl/Cmd+Z, or a two-finger tap",
+      "does": "Undo / redo (two-finger tap only undoes)"
+    }
+  ],
+  "simulates": "Apple Pencil or finger is any pointer: mouse drag, touch or pen. Pressure is not used.",
+  "portingNotes": "SwiftUI: a DragGesture whose state machine moves from carrying to scrubbing after a stationary timer; run flood fill in Metal or Accelerate off the main thread. Android: awaitPointerEventScope with a dwell timer and a scanline fill on a Bitmap in a coroutine. Compute one distance map per drop, then threshold it per frame.",
+  "tasks": [
+    "Fill the whole lighthouse tower with red in one drop, without any colour leaking into the sky",
+    "Raise the threshold until the fill breaks through a soft pencil line, then bring it back so it does not",
+    "Start a fill, change your mind and cancel it",
+    "Fill the three cottage windows in a row with the same yellow"
+  ],
+  "related": [
+    "spinning-loop-reels",
+    "canvas-tool-wheel",
+    "loop-ring-canvas"
+  ],
+  "created": "2026-12-28"
+}

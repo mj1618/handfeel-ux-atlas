@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banknote Mix Picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .bmp { --pad: 36px; --n50: var(--c3); --n20: var(--c2); --n5: var(--c1); position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 720px; padding: 0 var(--pad) 32px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 20px; line-height: 28px; user-select: none; -webkit-user-select: none; }
+  .bmp [hidden] { display: none !important; }
+  .bmp button { font: inherit; font-weight: 600; min-height: 72px; min-width: 72px; padding: 0 24px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; touch-action: manipulation; transition: transform var(--dur-1) var(--ease-out), background var(--dur-1), border-color var(--dur-1); }
+  .bmp button:active { transform: scale(.97); background: var(--surface-2); }
+  .bmp button:focus-visible, .bmp [tabindex="0"]:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+
+  .bmp-top { flex: none; height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bmp-top > span:last-child { text-align: right; color: var(--text-muted); }
+  .bmp-top b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bmp-brand { font-weight: 600; }
+  .bmp-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .bmp h1 { margin: 12px 0 28px; font: 600 60px/68px var(--font-display); letter-spacing: -.02em; }
+
+  /* banknotes: pictures of nothing you could spend */
+  .bmp-note { position: relative; display: block; overflow: hidden; border-radius: 6px; border: 2px solid var(--n); background: color-mix(in oklab, var(--n) 20%, var(--surface)); color: var(--text); }
+  .bmp-note svg { position: absolute; left: 50%; top: 50%; height: 84%; width: auto; aspect-ratio: 1.6; transform: translate(-50%, -50%); fill: none; stroke: color-mix(in oklab, var(--n) 82%, var(--text)); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .bmp-note svg .k { fill: color-mix(in oklab, var(--n) 45%, var(--surface)); }
+  .bmp-note b { position: absolute; left: 6px; top: 3px; font: 700 20px/24px var(--font-ui); font-variant-numeric: tabular-nums; }
+  .bmp-note b + b { left: auto; top: auto; right: 6px; bottom: 3px; }
+
+  /* amount */
+  .bmp .bmp-fast { display: flex; align-items: center; justify-content: space-between; min-height: 172px; padding: 0 28px; text-align: left; background: var(--accent); border-color: transparent; color: var(--on-accent); }
+  .bmp .bmp-fast:active { background: var(--accent); }
+  .bmp-fast strong { display: block; font: 600 48px/56px var(--font-display); }
+  .bmp-fast span span { font-weight: 500; }
+  .bmp-fan { position: relative; width: 200px; height: 110px; flex: none; }
+  .bmp-fan .bmp-note { position: absolute; width: 150px; height: 76px; left: 24px; top: 18px; box-shadow: 0 2px 8px rgb(0 0 0 / .25); }
+  .bmp-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; margin-top: 16px; }
+  .bmp .bmp-tile { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 22px 24px; text-align: left; font: 600 48px/56px var(--font-display); font-variant-numeric: tabular-nums; }
+  .bmp-tile small { font: 500 18px/24px var(--font-ui); color: var(--text-muted); }
+  .bmp-mini { display: flex; gap: 3px; height: 14px; }
+  .bmp-mini i { flex: var(--v) 0 0; border-radius: 3px; background: var(--n); }
+  .bmp-mini + small { margin-top: -6px; }
+  .bmp .bmp-tile[aria-disabled="true"] { color: var(--text-muted); background: transparent; }
+
+  /* any other amount */
+  .bmp-typed { display: flex; align-items: center; font: 600 110px/120px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .bmp-typed i { width: 5px; height: 84px; margin-left: 8px; background: var(--accent); animation: bmp-blink 1.1s steps(1) infinite; }
+  @keyframes bmp-blink { 50% { opacity: 0; } }
+  .bmp-tell { min-height: 176px; margin: 8px 0 20px; }
+  .bmp-tell p { margin: 0 0 16px; min-height: 28px; color: var(--text-muted); }
+  .bmp-tell div { display: flex; gap: 12px; }
+  .bmp-tell button { flex: 1; min-height: 88px; font-size: 26px; }
+  .bmp .bmp-primary { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+  .bmp .bmp-primary:active { background: var(--accent); }
+  .bmp-keys { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .bmp-keys button { font-size: 36px; }
+
+  /* mix */
+  .bmp-sum { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; }
+  .bmp-sum strong { font: 600 88px/88px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .bmp-left { text-align: right; color: var(--text-muted); font-size: 24px; line-height: 36px; font-variant-numeric: tabular-nums; }
+  .bmp-left.is-short { color: var(--text); font-weight: 600; font-size: 28px; }
+  .bmp-bar { position: relative; flex: none; height: 148px; border-radius: 8px;
+    background: repeating-linear-gradient(135deg, var(--surface-2) 0 9px, color-mix(in oklab, var(--text) 22%, var(--surface-2)) 9px 12px); }
+  .bmp-bar.is-paying { background: var(--surface-2); }
+  .bmp-bar.is-nudge { animation: bmp-shake 300ms; }
+  .bmp-bar .bmp-note { position: absolute; top: 0; height: 100%; box-shadow: 0 0 0 1px var(--bg); pointer-events: none; will-change: transform; }
+  .bmp-bar .bmp-note.is-slim svg, .bmp-bar .bmp-note.is-slim b + b { display: none; }
+  .bmp-bar .bmp-note.is-slim b { left: 0; right: 0; text-align: center; letter-spacing: -.04em; }
+  .bmp-bar .bmp-note.is-sliver b { display: none; }
+  .bmp-bar .bmp-note.is-under { background: color-mix(in oklab, var(--n) 42%, var(--surface)); }
+  .bmp .bmp-split { position: absolute; top: 0; height: 100%; min-width: 0; padding: 0; border: 0; background: transparent; z-index: 2; cursor: pointer; }
+  .bmp .bmp-split:active { transform: none; background: transparent; }
+
+  .bmp-say { flex: none; min-height: 72px; margin: 10px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--text-muted); }
+  .bmp-say.is-news { color: var(--text); }
+  .bmp-say.is-news > * { animation: bmp-rise 240ms var(--ease-out); }
+  @keyframes bmp-rise { from { transform: translateY(10px); opacity: 0; } }
+  .bmp-say button { min-height: 64px; padding: 0 20px; border-color: var(--accent); }
+
+  .bmp-rows { flex: 1; display: grid; grid-auto-rows: 1fr; border-top: 2px solid var(--border); max-height: 480px; }
+  .bmp-row { display: grid; grid-template-columns: 132px 1fr 80px 84px 80px; align-items: center; gap: 12px; border-bottom: 2px solid var(--border); }
+  .bmp-row > .bmp-note { width: 132px; height: 74px; } .bmp-row > .bmp-note svg, .bmp-end .bmp-note svg { height: 66%; }
+  .bmp-row.is-out > .bmp-note { opacity: .45; }
+  .bmp-row p { margin: 0; font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .bmp-row p small { display: block; font-weight: 400; font-size: 18px; line-height: 24px; color: var(--text-muted); }
+  .bmp-count { height: 84px; border-radius: var(--radius); display: grid; place-items: center; font: 600 48px/56px var(--font-display); font-variant-numeric: tabular-nums; }
+  .bmp-count.is-shake, .bmp button.is-shake { animation: bmp-shake 260ms; }
+  @keyframes bmp-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  .bmp .bmp-step { width: 80px; height: 80px; padding: 0; border-radius: 50%; }
+  .bmp .bmp-step:active { transform: scale(.9); }
+  .bmp-step svg { display: block; margin: auto; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+  .bmp .bmp-step[aria-disabled="true"] { background: transparent; color: var(--text-muted); border-style: dashed; }
+
+  .bmp-act { flex: none; display: grid; grid-template-columns: 220px 1fr; gap: 14px; margin-top: 22px; }
+  .bmp-act button { min-height: 104px; padding: 0 12px; font-size: 24px; }
+  .bmp .bmp-take { font-size: 34px; font-variant-numeric: tabular-nums; }
+  .bmp-act button[aria-disabled="true"] { background: transparent; color: var(--text-muted); border-color: var(--border); }
+  .bmp .bmp-fill.is-wanted { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+
+  /* the slot */
+  .bmp-out { flex: 1; position: relative; display: flex; flex-direction: column; margin-top: 40px; }
+  .bmp-slot { position: relative; height: 26px; border-radius: 13px; background: var(--text); z-index: 2; box-shadow: inset 0 0 0 5px var(--text), inset 0 0 0 8px color-mix(in oklab, var(--text) 60%, var(--bg)); }
+  .bmp .bmp-cash { position: relative; flex: 1; margin: -13px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: hidden; }
+  .bmp .bmp-cash:active { transform: none; background: transparent; }
+  .bmp .bmp-cash:focus-visible { outline-offset: -4px; }
+  .bmp-cash .bmp-note { position: absolute; left: 50%; top: 0; width: 230px; height: 118px; margin-left: -115px; transform-origin: 50% -190px; box-shadow: 0 2px 6px rgb(0 0 0 / .22); }
+  .bmp-status { margin: 0; text-align: center; min-height: 104px; }
+  .bmp-status strong { display: block; font: 600 48px/56px var(--font-display); }
+  .bmp-status.is-ready strong { animation: bmp-pulse 1.4s ease-in-out infinite; }
+  @keyframes bmp-pulse { 50% { transform: scale(1.045); } }
+  .bmp-status span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  .bmp-end { justify-content: center; }
+  .bmp-end h1 { font-size: 84px; line-height: 92px; margin: 0 0 16px; }
+  .bmp-end h1:focus { outline: 0; }
+  .bmp-end p { margin: 0 0 28px; font-size: 26px; line-height: 36px; max-width: 18em; }
+  .bmp-end ul { margin: 0 0 40px; padding: 0; list-style: none; border-top: 2px solid var(--border); }
+  .bmp-end li { display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 2px solid var(--border); font-size: 26px; font-variant-numeric: tabular-nums; }
+  .bmp-end li .bmp-note { width: 110px; height: 58px; }
+  .bmp-end li span:last-child { margin-left: auto; }
+  .bmp-end button { min-height: 104px; font-size: 28px; }
+
+  @media (max-width: 600px) {
+    .bmp { --pad: 16px; font-size: 18px; line-height: 24px; padding-bottom: 16px; }
+    .bmp-top { height: 72px; } .bmp-top button { min-height: 56px; padding: 0 14px; }
+    .bmp h1 { font-size: 38px; line-height: 44px; margin: 4px 0 16px; }
+    .bmp .bmp-fast { min-height: 124px; padding: 0 16px; } .bmp-fast strong, .bmp .bmp-tile { font-size: 34px; line-height: 40px; }
+    .bmp-fan { width: 120px; height: 80px; } .bmp-fan .bmp-note { width: 100px; height: 52px; left: 8px; }
+    .bmp .bmp-tile { padding: 12px 14px; } .bmp-grid { gap: 10px; margin-top: 10px; }
+    .bmp-typed { font-size: 76px; line-height: 84px; } .bmp-typed i { height: 60px; }
+    .bmp-sum strong { font-size: 60px; line-height: 60px; } .bmp-left, .bmp-left.is-short { font-size: 20px; line-height: 26px; }
+    .bmp-bar { height: 104px; } .bmp-say { gap: 10px; line-height: 22px; } .bmp-say button { padding: 0 12px; }
+    .bmp-row { grid-template-columns: 64px 1fr 60px 48px 60px; gap: 6px; } .bmp-row > .bmp-note { width: 64px; height: 44px; } .bmp-row > .bmp-note svg, .bmp-row > .bmp-note b + b { display: none; }
+    .bmp-row p { font-size: 20px; } .bmp-row p small { font-size: 14px; line-height: 18px; } .bmp .bmp-step { width: 60px; height: 60px; min-width: 60px; min-height: 60px; } .bmp-count { font-size: 34px; }
+    .bmp-act { grid-template-columns: 118px 1fr; gap: 10px; margin-top: 14px; } .bmp-act button { min-height: 72px; font-size: 18px; } .bmp .bmp-take { font-size: 24px; }
+    .bmp-end h1 { font-size: 56px; line-height: 64px; }
+    .bmp-cash .bmp-note { width: 160px; height: 84px; margin-left: -80px; } .bmp-count:focus-visible { outline-offset: -4px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bmp *, .bmp button:active { animation: none !important; transition: none !important; } .bmp button:active { transform: none; } }
+</style>
+
+<main class="bmp" id="bmp">
+  <header class="bmp-top">
+    <button type="button" id="bmp-back" hidden></button><span class="bmp-brand" id="bmp-brand">Kestrel Mutual</span>
+    <span>Available<br><b id="bmp-bal"></b></span>
+  </header>
+
+  <section class="bmp-view" id="bmp-amount" aria-label="Choose an amount">
+    <h1>How much, Rowan?</h1>
+    <button type="button" class="bmp-fast" id="bmp-fast"></button>
+    <div class="bmp-grid" id="bmp-grid"></div>
+  </section>
+
+  <section class="bmp-view" id="bmp-other" aria-label="Type an amount" hidden>
+    <div class="bmp-typed" id="bmp-typed" role="status"><span></span><i aria-hidden="true"></i></div>
+    <div class="bmp-tell"><p id="bmp-tell"></p><div id="bmp-near"></div></div>
+    <div class="bmp-keys" id="bmp-keys" role="group" aria-label="Number keys"></div>
+  </section>
+
+  <section class="bmp-view" id="bmp-mix" aria-label="Choose your notes" hidden>
+    <div class="bmp-sum"><strong id="bmp-total"></strong><span class="bmp-left" id="bmp-left"></span></div>
+    <div class="bmp-bar" id="bmp-bar" role="group" aria-label="Your notes"></div>
+    <div id="bmp-pick" class="bmp-view">
+      <div class="bmp-say" id="bmp-say"><span></span><button type="button" hidden></button></div>
+      <div class="bmp-rows" id="bmp-rows"></div>
+      <div class="bmp-act"><button type="button" class="bmp-fill" id="bmp-fill"></button><button type="button" class="bmp-take bmp-primary" id="bmp-take"></button></div>
+    </div>
+    <div id="bmp-out" class="bmp-out" hidden>
+      <p class="bmp-status" id="bmp-status"><strong></strong><span></span></p>
+      <div class="bmp-slot" aria-hidden="true"></div>
+      <button type="button" class="bmp-cash" id="bmp-cash" aria-label="Take your cash"></button>
+    </div>
+  </section>
+
+  <section class="bmp-view bmp-end" id="bmp-end" hidden>
+    <h1 id="bmp-endh" tabindex="-1"></h1><p id="bmp-endp"></p><ul id="bmp-endl"></ul>
+    <button type="button" class="bmp-primary" id="bmp-again"></button>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('bmp-' + id);
+  const D = [50, 20, 5];                                   // always largest first
+  const MOST_NOTES = 40, MOST = 500;
+  const stock = { 50: 2, 20: 60, 5: 40 };                  // what this machine really holds, and it goes down
+  let balance = 642;
+
+  const ART = {
+    50: '<svg viewBox="0 0 80 50"><path class="k" d="M40 9C44 9 46 12 46 16C56 17 66 12 76 6C75 19 62 28 47 29L52 44Q40 49 28 44L33 29C18 28 5 19 4 6C14 12 24 17 34 16C34 12 36 9 40 9Z"/><path d="M40 32V45M36 32L33 44M44 32L47 44M14 13L24 24M66 13L56 24"/></svg>',
+    20: '<svg viewBox="0 0 80 50"><path d="M6 44Q18 38 30 44T54 44T76 43"/><path class="k" d="M34 42L37 16H43L46 42Z"/><path d="M35 9H45V16H35ZM36 26H44M35 34H45M35 9L40 4L45 9M50 11L68 6M50 14H70M30 11L12 6M30 14H10"/></svg>',
+    5: '<svg viewBox="0 0 80 50"><path d="M8 44H72"/><path class="k" d="M22 28C30 18 44 18 50 24C50 16 60 14 62 20C62 28 52 34 42 35C34 35 28 32 22 28Z"/><path d="M62 20L74 24M42 35V44M36 34L33 44M22 28L12 26"/></svg>',
+  };
+  const NAME = { 50: 'kestrel', 20: 'lighthouse', 5: 'sandpiper' };
+  const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const word = (n) => WORDS[n] ?? String(n);
+  const some = (n, d) => n === 1 ? `a ${d}` : `${word(n)} ${d}s`;
+  const join = (list) => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
+  const list = (c) => join(D.filter((d) => c[d]).map((d) => some(c[d], d)));
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const note = (d, tag = 'span') => `<${tag} class="bmp-note" style="--n:var(--n${d})" aria-hidden="true">${ART[d]}<b>${d}</b><b>${d}</b></${tag}>`;
+
+  /* ---- arithmetic: every mix this machine can really pay. Small enough to list them all, and never greedy ---- */
+  const worth = (c) => D.reduce((s, d) => s + c[d] * d, 0), notes = (c) => D.reduce((s, d) => s + c[d], 0);
+  function mixes(total) {
+    const out = [];
+    for (let a = 0; a <= Math.min(stock[50], total / 50); a++) for (let b = 0; b <= Math.min(stock[20], (total - a * 50) / 20); b++) {
+      const c = (total - a * 50 - b * 20) / 5;
+      if (Number.isInteger(c) && c <= stock[5] && a + b + c <= MOST_NOTES) out.push({ 50: a, 20: b, 5: c });
+    }
+    return out;
+  }
+  const least = (all, cost) => all.reduce((m, c) => !m || cost(c) < cost(m) ? c : m, null);
+  const fewest = (total) => least(mixes(total), notes);
+  const holding = (total, floor) => least(mixes(total).filter((c) => D.every((d) => c[d] >= floor[d])), notes);
+  const moved = (from) => (c) => D.reduce((s, d) => s + Math.abs(c[d] - from[d]) * d, 0) + notes(c) / 100;
+  const can = (total) => total > 0 && total <= Math.min(balance, MOST) && mixes(total).length > 0;
+  function around(total) { // nearest amounts that can be paid, one each side
+    let lo = Math.min(total - 1, MOST, balance), hi = Math.max(5, total + 1);
+    while (lo > 0 && !can(lo)) lo--;
+    while (hi <= MOST && !can(hi)) hi++;
+    return [lo > 0 ? lo : 0, hi <= MOST && can(hi) ? hi : 0].filter(Boolean);
+  }
+
+  /* ---- state ---- */
+  let total = 0, have = { 50: 0, 20: 0, 5: 0 }, touched = false, view = 'amount', typed = '', phase = 'pick', changedAt = 0;
+  const short = () => total - worth(have);
+  const still = () => hf.reducedMotion;
+
+  function go(next) {
+    view = next; changedAt = performance.now();
+    for (const v of ['amount', 'other', 'mix', 'end']) $(v).hidden = v !== next;
+    const label = next === 'mix' && phase === 'pick' ? 'Change amount' : next === 'other' ? 'Back' : next === 'amount' && total ? `Back to $${total}` : '';
+    $('back').hidden = !label; $('brand').hidden = !!label; $('back').textContent = label;
+    $('bal').textContent = `$${balance}`;
+    if (next === 'amount') paintAmounts();
+    if (next === 'other') { typed = ''; paintTyped(); }
+  }
+
+  /* ---- amounts ---- */
+  function paintAmounts() {
+    const quick = can(40) ? 40 : around(40)[0], q = quick && fewest(quick);
+    $('fast').hidden = !quick;
+    if (quick) {
+      const pics = D.flatMap((d) => Array(q[d]).fill(d)).slice(0, 4);
+      $('fast').innerHTML = `<span><strong>Fast $${quick}</strong><span>${cap(list(q))}, straight out</span></span><span class="bmp-fan" aria-hidden="true">${pics.map((d, i) => note(d).replace('style="', `style="transform:rotate(${(i - (pics.length - 1) / 2) * 14}deg);`)).join('')}</span>`;
+      $('fast').onclick = () => { total = quick; have = { ...q }; touched = false; phase = 'pick'; go('mix'); paint(); dispense(); };
+    }
+    $('grid').innerHTML = '';
+    const seen = new Set();
+    for (const want of [40, 60, 100, 180, 250]) {
+      const n = can(want) ? want : around(want).find((x) => !seen.has(x)); // a stock-out quietly moves the button to something payable
+      if (!n || seen.has(n)) continue;
+      seen.add(n);
+      const c = fewest(n), b = document.createElement('button');
+      b.type = 'button'; b.className = 'bmp-tile'; b.setAttribute('aria-label', `$${n}, usually ${list(c)}`);
+      b.innerHTML = `$${n}<span class="bmp-mini">${D.flatMap((d) => Array(c[d]).fill(`<i style="--v:${d};--n:var(--n${d})"></i>`)).join('')}</span>`;
+      b.addEventListener('click', () => choose(n));
+      $('grid').append(b);
+    }
+    const o = document.createElement('button');
+    o.type = 'button'; o.className = 'bmp-tile'; o.innerHTML = 'Other<small>Up to $' + Math.min(MOST, balance) + '</small>';
+    o.addEventListener('click', () => go('other'));
+    $('grid').append(o);
+  }
+
+  function choose(n) {
+    const was = { total, have: { ...have }, touched };
+    phase = 'pick';
+    if (was.total && touched && n !== was.total) {
+      // Keep what fits of a mix somebody built: let go of the largest notes first, then make up the difference.
+      const c = { ...have };
+      while (worth(c) > n) c[D.find((d) => c[d])]--;
+      const next = holding(n, c) || fewest(n), lost = {}, more = {};
+      D.forEach((d) => { lost[d] = Math.max(0, was.have[d] - next[d]); more[d] = Math.max(0, next[d] - was.have[d]); });
+      total = n; have = next; go('mix'); paint();
+      const said = [notes(lost) && `took out ${list(lost)}`, notes(more) && `added ${list(more)}`].filter(Boolean).join(' and ');
+      say(`Kept your mix, ${said}.`, 'Undo', () => { total = was.total; have = was.have; touched = true; paint(); say(`Back to $${total}, as you had it.`); });
+    } else {
+      if (n !== was.total) { have = fewest(n); touched = false; }
+      total = n; go('mix'); paint(); say();
+    }
+    if (!hf.preview) { $('rows').querySelector('[role=spinbutton]').focus({ preventScroll: true }); hf.announce(`$${n} as ${list(have)}.`); }
+  }
+
+  /* ---- typing an amount ---- */
+  function paintTyped() {
+    const n = Number(typed), near = $('near');
+    $('typed').firstChild.textContent = '$' + typed;
+    near.innerHTML = '';
+    const offer = (v, text, main) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (main) b.className = 'bmp-primary'; b.addEventListener('click', () => choose(v)); near.append(b); };
+    const max = Math.min(MOST, balance), kinds = D.filter((d) => stock[d]).reverse();
+    if (!typed) $('tell').textContent = `This machine has ${join(kinds.map((d) => d + 's'))}.`;
+    else if (can(n)) { $('tell').textContent = `That works. ${cap(list(fewest(n)))}, or your own mix.`; offer(n, 'Choose notes', true); }
+    else {
+      const text = n > max ? `The most you can take today is $${max}.` : `${join(kinds.map((d) => d + 's'))} cannot make $${n}. Close to it:`;
+      $('tell').textContent = text; around(n).forEach((v) => offer(v, `$${v}`));
+    }
+  }
+  function press(k) {
+    if (k === 'Clear') typed = ''; else if (k === 'Delete') typed = typed.slice(0, -1);
+    else if (typed.length < 3 && !(k === '0' && !typed)) typed += k;
+    paintTyped();
+  }
+  for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Clear', '0', 'Delete']) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = k; if (k.length > 1) b.style.fontSize = '22px';
+    b.addEventListener('click', () => press(k));
+    $('keys').append(b);
+  }
+
+  /* ---- the bar: one piece per note, as wide as it is worth ---- */
+  let pieces = []; // { d, el, x }
+  const bar = $('bar');
+  const splits = {};
+  for (const d of [50, 20]) {
+    const b = splits[d] = document.createElement('button');
+    b.type = 'button'; b.className = 'bmp-split';
+    const under = (e) => pieces.filter((p) => p.d === d).find((p) => { const r = p.el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; });
+    b.addEventListener('pointermove', (e) => { const u = under(e); pieces.forEach((p) => p.el.classList.toggle('is-under', p === u)); });
+    b.addEventListener('pointerleave', () => pieces.forEach((p) => p.el.classList.remove('is-under')));
+    b.addEventListener('click', (e) => breakNote(d, e.detail ? under(e) : null));
+    bar.append(b);
+  }
+  function paintBar(from) { // from: the note that was just broken, so its pieces start inside it
+    const old = new Map(pieces.map((p) => [p, p.x])), next = [], gone = [], wide = bar.clientWidth || 640, px = wide / total;
+    for (const d of D) {
+      const mine = pieces.filter((p) => p.d === d), extra = mine.length - have[d];
+      if (extra > 0) { const cut = from && from.d === d ? [from] : mine.slice(-extra); cut.forEach((p) => { gone.push(p); mine.splice(mine.indexOf(p), 1); }); }
+      while (mine.length < have[d]) mine.push({ d, isNew: true });
+      next.push(...mine);
+    }
+    let x = 0, inside = from ? from.x : 0, fresh = 0;
+    for (const p of next) {
+      if (!p.el) { const t = document.createElement('template'); t.innerHTML = note(p.d); p.el = t.content.firstChild; bar.append(p.el); }
+      const w = p.d * px;
+      p.el.style.left = `${x / total * 100}%`; p.el.style.width = `${p.d / total * 100}%`;
+      p.el.classList.toggle('is-slim', w < 62); p.el.classList.toggle('is-sliver', w < (p.d > 9 ? 21 : 11));
+      if (!still()) {
+        if (p.isNew && from) {
+          const dx = (inside - x) * px, tilt = fresh++ % 2 ? 1.5 : -1.5;
+          p.el.animate([{ transform: `translateX(${dx}px)` }, { transform: `translate(${dx}px, 7px) rotate(${tilt}deg)`, offset: .3, easing: 'cubic-bezier(.3,0,.2,1)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+          inside += p.d;
+        } else if (p.isNew) p.el.animate([{ transform: `translateY(90px) rotate(${(Math.random() * 12 - 6).toFixed(1)}deg)`, opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none' }], { duration: 190, delay: Math.min(fresh++ * 28, 300), fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1.15)' });
+        else if (old.get(p) !== x) p.el.animate([{ transform: `translateX(${(old.get(p) - x) * px}px)` }, { transform: 'none' }], { duration: 220, delay: from ? 110 : 0, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+      p.x = x; p.isNew = false; x += p.d;
+    }
+    for (const p of gone) {
+      if (still() || from) p.el.remove();
+      else { p.el.style.zIndex = 1; p.el.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(100px) rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`, opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = () => p.el.remove(); }
+    }
+    pieces = next;
+    for (const d of [50, 20]) {
+      const b = splits[d], start = d === 50 ? 0 : have[50] * 50, into = parts(d);
+      b.hidden = !have[d] || phase !== 'pick';
+      b.style.left = `${start / total * 100}%`; b.style.width = `${have[d] * d / total * 100}%`;
+      b.setAttribute('aria-label', into ? `Break a ${d} into ${list(into)}` : `A ${d} cannot be broken here`);
+    }
+  }
+  // What one note turns into: fewest smaller notes, leaving everything else alone.
+  function parts(d) {
+    const floor = { ...have, [d]: have[d] - 1 }, sum = worth(have);
+    const c = least(mixes(sum).filter((c) => D.every((k) => k === d ? c[k] === floor[k] : k > d ? c[k] === have[k] : c[k] >= have[k])), notes);
+    return c && { 50: 0, 20: c[20] - floor[20], 5: c[5] - floor[5] };
+  }
+  function breakNote(d, piece) {
+    const into = parts(d);
+    if (!into) { shake(bar); return say(notes(have) + 3 > MOST_NOTES ? `${MOST_NOTES} notes is the most that fits through the slot.` : `Not enough small notes left to break a ${d}.`); }
+    piece ||= pieces.filter((p) => p.d === d).at(-1);
+    have[d]--; have[20] += into[20]; have[5] += into[5]; touched = true;
+    paint(piece); say(); tellLater();
+  }
+
+  /* ---- rows ---- */
+  const rows = {};
+  for (const d of D) {
+    const el = document.createElement('div');
+    el.className = 'bmp-row';
+    el.innerHTML = `${note(d)}<p>$${d}<small></small></p>
+      <button type="button" class="bmp-step" tabindex="-1" aria-label="One ${d} fewer"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15H25"/></svg></button>
+      <div class="bmp-count" role="spinbutton" tabindex="0" aria-label="$${d} notes, ${NAME[d]}" aria-valuemin="0"></div>
+      <button type="button" class="bmp-step" tabindex="-1" aria-label="One ${d} more"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15H25M15 5V25"/></svg></button>`;
+    const [less, more] = el.querySelectorAll('button');
+    rows[d] = { el, less, more, count: el.querySelector('.bmp-count'), sub: el.querySelector('small') };
+    $('rows').append(el);
+    for (const [btn, dir] of [[less, -1], [more, 1]]) {
+      let timer;
+      const stop = () => clearTimeout(timer);
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button) return;
+        let gap = 160; stop();
+        if (!change(d, dir)) return;
+        const again = () => { if (!change(d, dir, true)) return; gap = Math.max(70, gap * .86); timer = setTimeout(again, gap); };
+        timer = setTimeout(again, 400);
+      });
+      for (const t of ['pointerup', 'pointercancel', 'pointerleave']) btn.addEventListener(t, stop);
+      addEventListener('blur', stop);
+      btn.addEventListener('click', (e) => { if (!e.detail) change(d, dir); }); // assistive tech
+      btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
+  }
+  function shake(el) { el.classList.remove('is-shake', 'is-nudge'); void el.offsetWidth; el.classList.add(el === bar ? 'is-nudge' : 'is-shake'); }
+
+  // Why one more is impossible, and the smallest swap that would make it possible.
+  function blocked(d) {
+    if (have[d] >= stock[d]) return [stock[d] ? `Only ${word(stock[d])} ${d}s in this machine.` : `No ${d}s left in this machine.`];
+    if (notes(have) >= MOST_NOTES) return [`${MOST_NOTES} notes is the most that fits through the slot.`];
+    if (d <= short()) return null;
+    const why = short() ? `Only $${short()} left.` : `All $${total} is chosen.`;
+    const to = least(mixes(total).filter((c) => c[d] > have[d]), moved(have));
+    if (!to) return [why];
+    const out = {}, into = {};
+    D.forEach((k) => { out[k] = Math.max(0, have[k] - to[k]); into[k] = Math.max(0, to[k] - have[k]); });
+    return [why, `Swap ${list(out)} for ${list(into)}`, () => { have = to; touched = true; paint(); say(); tellLater(); }];
+  }
+  function change(d, dir, repeat) {
+    if (phase !== 'pick') return false;
+    if (dir > 0) {
+      const no = blocked(d);
+      if (no) { if (still()) rows[d].count.classList.remove('is-shake'); else shake(rows[d].count); if (!repeat || no[0].startsWith('Only') || !short()) say(...no); return false; }
+    } else if (!have[d]) { shake(rows[d].count); return false; }
+    have[d] += dir; touched = true;
+    if (!still()) rows[d].count.animate([{ transform: `translateY(${dir * -9}px)` }, { transform: 'none' }], { duration: 110, easing: 'ease-out' });
+    paint(); say(); tellLater();
+    return true;
+  }
+  let speak;
+  function tellLater() { clearTimeout(speak); if (!hf.preview) speak = setTimeout(() => hf.announce(short() ? `$${short()} left to choose.` : `All $${total} chosen: ${list(have)}.`), 700); }
+
+  /* ---- one line of help, news or repair ---- */
+  let offer = null;
+  function say(text, action, fn) {
+    const box = $('say'), [t, b] = box.children;
+    const focused = document.activeElement === b;
+    box.classList.toggle('is-news', !!text);
+    t.textContent = text || (have[50] + have[20] && !short() ? 'Tap a note to break it into smaller ones.' : '');
+    b.hidden = !action; offer = action ? fn : null;
+    if (action) b.textContent = action;
+    if (text) { t.style.animation = b.style.animation = 'none'; void t.offsetWidth; t.style.animation = b.style.animation = ''; if (!hf.preview) { clearTimeout(speak); hf.announce(text + (action ? ` ${action}?` : '')); } }
+    if (focused && !action) rows[20].count.focus({ preventScroll: true });
+  }
+  $('say').lastElementChild.addEventListener('click', () => offer?.());
+
+  function paint(from) {
+    const left = short(), done = left === 0, best = fewest(total);
+    $('total').textContent = `$${total}`;
+    $('left').textContent = done ? (notes(have) === 1 ? '1 note' : `${notes(have)} notes`) : `$${left} left to choose`;
+    $('left').classList.toggle('is-short', !done);
+    for (const d of D) {
+      const r = rows[d], no = blocked(d);
+      r.count.textContent = have[d];
+      r.count.setAttribute('aria-valuenow', have[d]); r.count.setAttribute('aria-valuemax', stock[d]);
+      r.count.setAttribute('aria-valuetext', `${have[d]}, $${have[d] * d}`);
+      r.sub.textContent = !stock[d] ? 'None left' : stock[d] < 6 ? `Only ${stock[d]} here` : have[d] ? `$${have[d] * d}` : '';
+      r.el.classList.toggle('is-out', !stock[d]);
+      r.less.setAttribute('aria-disabled', !have[d]); r.more.setAttribute('aria-disabled', !!no);
+    }
+    const isBest = done && D.every((d) => have[d] === best[d]);
+    $('fill').textContent = done ? 'Fewest notes' : 'Fill the rest';
+    $('fill').classList.toggle('is-wanted', !done); $('fill').setAttribute('aria-disabled', isBest);
+    $('take').textContent = done ? `Take $${total}` : `$${left} to go`;
+    $('take').classList.toggle('bmp-primary', done); $('take').setAttribute('aria-disabled', !done);
+    paintBar(from);
+  }
+
+  let filledAt = 0;
+  function fill() {
+    if (phase !== 'pick' || view !== 'mix') return;
+    const was = { ...have };
+    if (short()) {
+      const c = holding(total, have);
+      if (c) { have = c; touched = true; filledAt = performance.now(); paint(); say(); return tellLater(); }
+      const to = least(mixes(total), moved(have)); // boxed in by stock or the 40 note limit
+      return say('These notes cannot reach the total here.', 'Use the closest mix', () => { have = to; paint(); say(); tellLater(); });
+    }
+    if (performance.now() - filledAt < 700) return; // a nervous second tap on Fill the rest must not undo the mix
+    const c = fewest(total);
+    if (D.every((d) => c[d] === have[d])) return;
+    have = { ...c }; const old = touched; touched = false; paint();
+    say('Now the fewest notes.', 'Undo', () => { have = was; touched = old; paint(); say(); });
+  }
+  $('fill').addEventListener('click', fill);
+
+  /* ---- paying out ---- */
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function status(big, small = '') { const [a, b] = $('status').children; a.textContent = big; b.textContent = small; }
+  function dispense() {
+    if (phase !== 'pick') return;
+    if (short()) { shake(bar); return say(`$${short()} still to choose.`, 'Fill the rest', fill); }
+    phase = 'counting'; bar.classList.add('is-paying'); timers.forEach(clearTimeout); timers = [];
+    $('pick').hidden = true; $('out').hidden = false; $('back').hidden = true; $('brand').hidden = false; $('cash').innerHTML = ''; $('cash').disabled = true;
+    $('status').classList.remove('is-ready');
+    Object.values(splits).forEach((b) => { b.hidden = true; });
+    const n = pieces.length, each = 1400 / n;
+    status('Counting your notes', '\u00a0'); hf.announce('Counting your notes.');
+    pieces.forEach((p, i) => later(() => {
+      status('Counting your notes', `${i + 1} of ${n}`);
+      if (still()) { p.el.style.opacity = .25; return; }
+      p.el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-10px)', opacity: 1, offset: .3 }, { transform: 'translateY(150px) scaleY(.4)', opacity: 0 }], { duration: 280, easing: 'cubic-bezier(.5,0,.7,.6)', fill: 'forwards' });
+    }, 120 + i * each));
+    later(ready, 1700);
+  }
+  function ready() {
+    phase = 'ready';
+    const all = pieces.map((p) => p.d), n = all.length, spread = Math.min(56, n * 9);
+    $('cash').innerHTML = all.map((d) => note(d)).join(''); $('cash').disabled = false;
+    [...$('cash').children].forEach((el, i) => {
+      const a = n > 1 ? (i / (n - 1) - .5) * spread : 0, end = `translateY(${46 + (i % 3) * 5}px) rotate(${-a}deg)`;
+      el.style.transform = end;
+      if (!still()) el.animate([{ transform: `translateY(-130px) rotate(0deg)` }, { transform: `translateY(36px) rotate(0deg)`, offset: .45 }, { transform: end }], { duration: 620, delay: i * Math.min(14, 200 / n), fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    status('Take your cash', '\u00a0'); $('status').classList.add('is-ready');
+    hf.announce('Take your cash.');
+    if (!hf.preview) $('cash').focus({ preventScroll: true });
+    for (let s = 10; s > 0; s--) later(() => { status('Take your cash', `Going back in ${s}`); if (s === 10) hf.announce('Ten seconds left to take your cash.'); }, (20 - s) * 1000);
+    later(() => finish(false), 20000);
+  }
+  function finish(taken) {
+    timers.forEach(clearTimeout); timers = [];
+    phase = 'done';
+    const end = () => {
+      if (taken) { balance -= total; D.forEach((d) => { stock[d] -= have[d]; }); }
+      $('endh').textContent = taken ? 'All done' : 'Cash returned';
+      $('endp').textContent = taken ? `$${total} in ${notes(have) === 1 ? 'one note' : notes(have) + ' notes'}.` : 'It was left in the slot, so we took it back in. Nothing was charged.';
+      $('endl').hidden = !taken;
+      $('endl').innerHTML = D.filter((d) => have[d]).map((d) => `<li>${note(d)}<span>${have[d]} \u00d7 $${d}</span><span>$${have[d] * d}</span></li>`).join('');
+      $('again').textContent = taken ? 'Another withdrawal' : 'Try again';
+      total = 0; touched = false; pieces.forEach((p) => p.el.remove()); pieces = []; bar.classList.remove('is-paying');
+      $('pick').hidden = false; $('out').hidden = true;
+      go('end');
+      if (!hf.preview) { $('endh').focus({ preventScroll: true }); hf.announce(`${$('endh').textContent}. ${$('endp').textContent}`); }
+    };
+    if (still()) return end();
+    $('status').classList.remove('is-ready');
+    [...$('cash').children].forEach((el) => el.animate([{ transform: el.style.transform }, { transform: taken ? 'translateY(620px) rotate(0deg)' : 'translateY(-140px) rotate(0deg)' }], { duration: 340, easing: 'cubic-bezier(.5,0,.8,.5)', fill: 'forwards' }));
+    setTimeout(end, 330);
+  }
+  $('take').addEventListener('click', () => { if (performance.now() - changedAt > 450) dispense(); }); // not the second half of a double tap on an amount
+  $('cash').addEventListener('click', () => { if (phase === 'ready') finish(true); });
+  $('again').addEventListener('click', () => { phase = 'pick'; go('amount'); if (!hf.preview) $('fast').focus({ preventScroll: true }); });
+  function back() {
+    if (view === 'other') { go('amount'); $('grid').lastChild.focus({ preventScroll: true }); }
+    else if (view === 'mix' && phase === 'pick') { go('amount'); $('fast').focus({ preventScroll: true }); }
+    else if (view === 'amount' && total) { go('mix'); paint(); rows[50].count.focus({ preventScroll: true }); }
+  }
+  $('back').addEventListener('click', back);
+
+  /* ---- keyboard ---- */
+  let row = 0;
+  $('rows').addEventListener('focusin', (e) => { const i = D.findIndex((d) => rows[d].count === e.target); if (i >= 0) row = i; });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); return back(); }
+    const button = e.target.closest?.('button');
+    if (view === 'other') {
+      if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('Delete');
+      else if (e.key === 'Enter' && !button && can(Number(typed))) choose(Number(typed));
+      return;
+    }
+    if (view === 'amount' || view === 'end') { // arrows walk the big buttons
+      const all = [...$(view).querySelectorAll('button:not([hidden])')], at = all.indexOf(document.activeElement), i = Math.max(at, 0);
+      const to = at < 0 ? 0 : view === 'end' ? i : e.key === 'ArrowDown' ? (i === 0 ? 1 : i + 2) : e.key === 'ArrowUp' ? (i < 3 ? 0 : i - 2) : e.key === 'ArrowRight' ? i + 1 : i - 1;
+      if (e.key.startsWith('Arrow')) { e.preventDefault(); all[Math.min(all.length - 1, Math.max(0, to))].focus(); }
+      return;
+    }
+    if (phase !== 'pick') { if (e.key === 'Enter' && phase === 'ready' && !button && !e.repeat) finish(true); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); if (document.activeElement === rows[D[row]].count) row = Math.min(2, Math.max(0, row + (e.key === 'ArrowDown' ? 1 : -1))); rows[D[row]].count.focus(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === '+' || e.key === '-') { e.preventDefault(); change(D[row], e.key === 'ArrowRight' || e.key === '+' ? 1 : -1, e.repeat); }
+    else if (e.key.toLowerCase() === 'f' && !e.repeat) { if (short()) fill(); }
+    else if (e.key === 'Enter' && !button && !e.repeat) { e.preventDefault(); if (offer && $('say').lastElementChild.textContent !== 'Undo') offer(); else dispense(); }
+  });
+
+  /* ---- start ---- */
+  addEventListener('resize', () => { if (view === 'mix' && phase === 'pick') paint(); });
+  go('amount');
+
+  /* Gallery card: 180, broken down by hand and filled up again. */
+  if (hf.preview) {
+    choose(180);
+    have = { 50: 1, 20: 4, 5: 6 }; touched = true; paint(); say();
+    const script = [[1600, fill], [1500, () => breakNote(20)], [1600, () => change(50, -1)], ...Array.from({ length: 4 }, (_, i) => [i ? 230 : 900, () => change(5, 1)]), [1300, fill], [2200, () => { have = fewest(total); touched = false; paint(); say(); }], [1700, () => breakNote(50)], [1500, () => change(20, -1)]];
+    let i = 0, timer;
+    const play = () => { timer = setTimeout(() => { script[i++ % script.length][1](); play(); }, script[i % script.length][0]); };
+    if (!hf.reducedMotion) { hf.on('pause', () => clearTimeout(timer)); hf.on('resume', () => { clearTimeout(timer); play(); }); if (!hf.paused) play(); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

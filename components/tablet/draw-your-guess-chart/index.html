@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw Your Guess Chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dyg {
+    display: grid; grid-template: auto auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr); height: 100%; padding: 0 40px 14px;
+    background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none;
+  }
+  .dyg [hidden] { display: none !important; }
+
+  .dyg-mast { display: flex; align-items: center; gap: 14px; height: 56px; border-bottom: 3px double var(--text); font-size: 14px; color: var(--text-muted); }
+  .dyg-mast b { font: 700 20px/1 var(--font-display); color: var(--text); margin-right: auto; }
+  .dyg-tabs { display: flex; }
+  .dyg-tabs button { width: 44px; height: 44px; border: 0; background: none; color: var(--text-muted); font: 600 17px/1 var(--font-display); cursor: pointer; }
+  .dyg-tabs button span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; }
+  .dyg-tabs button[aria-current] span { background: var(--text); color: var(--bg); }
+
+  .dyg-q { margin: 18px 0 0; max-width: 32em; font: 600 31px/1.18 var(--font-display); text-wrap: balance; }
+  .dyg-q em { font-style: normal; color: var(--accent-2); }
+
+  .dyg-key { display: flex; align-items: center; gap: 22px; height: 34px; margin-top: 6px; font-size: 14px; color: var(--text-muted); }
+  .dyg-key > span:first-child { margin-right: auto; }
+  .dyg-key svg { width: 30px; height: 10px; margin-right: 7px; vertical-align: 0; overflow: visible; }
+
+  /* The paper. Touch never scrolls here: every movement is ink. */
+  .dyg-plot { position: relative; min-height: 0; touch-action: none; cursor: crosshair; outline-offset: 4px; border-radius: 4px; }
+  .dyg-plot.is-done { cursor: ew-resize; }
+  .dyg-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dyg-plot text { font-size: 14px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .dyg-rule { stroke: var(--border); stroke-width: 1; }
+  .dyg-rule.is-base { stroke: var(--text); }
+  .dyg-guess { fill: none; stroke: var(--accent-2); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: opacity .3s; }
+  .is-shown .dyg-guess { opacity: .62; }
+  .dyg-ghost { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+  .dyg-gap { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 5 7; }
+  .dyg-gapbg { fill: var(--accent-2); opacity: .08; }
+  .dyg-nag .dyg-gapbg { animation: dyg-nag .7s var(--ease-out); }
+  @keyframes dyg-nag { 30% { opacity: .34; } }
+  .dyg-truth { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+  .dyg-miss { fill: var(--accent); opacity: .13; }
+  .dyg-dot { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+  .dyg-plot .dyg-known { fill: var(--text); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .dyg-plot .dyg-cue { fill: var(--accent-2); font-weight: 600; font-size: 16px; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+  .dyg-pulse { fill: none; stroke: var(--accent-2); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: dyg-pulse 2s ease-out infinite; }
+  @keyframes dyg-pulse { from { transform: scale(.5); opacity: 1; } 70%, to { transform: scale(1.7); opacity: 0; } }
+  .dyg-nib { fill: var(--accent-2); stroke: var(--bg); stroke-width: 2; }
+  .dyg-tip { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  .dyg-bracket { fill: none; stroke: var(--text); stroke-width: 2; }
+  .dyg-hair { stroke: var(--text); stroke-width: 1; opacity: .5; }
+
+  .dyg-tag {
+    position: absolute; left: 0; top: 0; padding: 5px 11px 6px; border-radius: 6px; background: var(--text); color: var(--bg); pointer-events: none;
+    font-size: 15px; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; will-change: transform;
+  }
+  .dyg-tag b { font-weight: 650; }
+  .dyg-tag.is-miss { background: var(--bg); color: var(--text); border: 2px solid var(--text); padding: 3px 9px 4px; font-weight: 600; animation: dyg-pop .38s var(--ease-spring); }
+  @keyframes dyg-pop { from { scale: .6; opacity: 0; } }
+
+  .dyg-foot { display: flex; align-items: flex-start; gap: 24px; min-height: 104px; padding-top: 12px; }
+  .dyg-say { flex: 1; min-width: 0; font-size: 16px; line-height: 1.4; color: var(--text-muted); }
+  .dyg-say strong { display: block; margin-bottom: 3px; font: 600 25px/1.2 var(--font-display); color: var(--text); }
+  .dyg-say.is-new { animation: dyg-in .35s var(--ease-out); }
+  @keyframes dyg-in { from { opacity: 0; translate: 0 6px; } }
+  .dyg-btns { display: flex; gap: 8px; padding-top: 2px; }
+  .dyg-btns button {
+    height: 48px; padding: 0 18px; border: 1px solid var(--border); border-radius: 24px; background: transparent; color: var(--text); font-size: 16px; font-weight: 600;
+    white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: scale var(--dur-1) var(--ease-out), background var(--dur-2), color var(--dur-2);
+  }
+  .dyg-btns button:active { scale: .96; }
+  .dyg-btns button[aria-disabled=true] { color: var(--text-muted); border-style: dashed; cursor: default; }
+  .dyg-btns .dyg-go { min-width: 236px; }
+  .dyg-btns .dyg-go:not([aria-disabled=true]) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .dyg-go.is-ready { animation: dyg-ready .45s var(--ease-spring); }
+  @keyframes dyg-ready { from { scale: .92; } }
+  .dyg-small { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+  @media (max-width: 700px) {
+    .dyg { padding: 0 18px 14px; }
+    .dyg-mast > span { display: none; }
+    .dyg-q { font-size: 24px; margin-top: 14px; }
+    .dyg-key { gap: 12px; font-size: 13px; } .dyg-key svg { width: 20px; margin-right: 5px; }
+    .dyg-foot { flex-direction: column; gap: 10px; min-height: 214px; }
+    .dyg-say { flex: 1 0 auto; font-size: 15px; } .dyg-say strong { font-size: 22px; }
+    .dyg-btns { width: 100%; flex-wrap: wrap; } .dyg-btns button { flex: 1; padding: 0 14px; } .dyg-btns .dyg-go { flex: 1 0 100%; } .dyg-small { padding-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dyg *, .dyg *::before { animation-duration: 1ms !important; transition: none !important; }
+    .dyg-pulse { animation: none; }
+  }
+</style>
+
+<main class="dyg" id="dyg">
+  <header class="dyg-mast">
+    <b>The Plain Ledger</b><span>Guess first</span>
+    <nav class="dyg-tabs" aria-label="Questions"><button type="button" aria-label="Question 1"><span>1</span></button><button type="button" aria-label="Question 2"><span>2</span></button></nav>
+  </header>
+  <h1 class="dyg-q" id="dyg-q"></h1>
+  <div class="dyg-key"><span id="dyg-unit"></span><span id="dyg-k1" hidden></span><span id="dyg-k2" hidden></span><span id="dyg-k3" hidden></span></div>
+  <div class="dyg-plot" id="dyg-plot" role="slider" tabindex="0" aria-orientation="horizontal">
+    <svg aria-hidden="true">
+      <defs><clipPath id="dyg-clip"><rect x="0" y="-20" width="0" height="4000"/></clipPath></defs>
+      <g id="dyg-axes"></g>
+      <g id="dyg-gaps"></g>
+      <g id="dyg-ghosts"></g>
+      <g clip-path="url(#dyg-clip)"><path class="dyg-miss" id="dyg-miss"/></g>
+      <path class="dyg-guess" id="dyg-guess"/>
+      <g clip-path="url(#dyg-clip)"><path class="dyg-truth" id="dyg-truth"/></g>
+      <path class="dyg-bracket" id="dyg-bracket"/>
+      <line class="dyg-hair" id="dyg-hair"/>
+      <circle class="dyg-pulse" id="dyg-pulse" r="15"/><circle class="dyg-dot" id="dyg-dot" r="7"/>
+      <text class="dyg-known" id="dyg-known"></text><text class="dyg-cue" id="dyg-cue">Draw from here</text>
+      <circle class="dyg-nib" id="dyg-nib" r="7"/><circle class="dyg-tip" id="dyg-tip" r="6"/>
+    </svg>
+    <div class="dyg-tag" id="dyg-tag" hidden></div>
+    <div class="dyg-tag is-miss" id="dyg-off" hidden></div>
+  </div>
+  <div class="dyg-foot">
+    <div class="dyg-say" id="dyg-say"></div>
+    <div class="dyg-btns">
+      <button type="button" id="dyg-undo">Undo</button>
+      <button type="button" id="dyg-clear">Start again</button>
+      <button type="button" id="dyg-again" hidden>Try again</button>
+      <button type="button" id="dyg-go" class="dyg-go"></button>
+    </div>
+  </div>
+  <p class="dyg-small" id="dyg-small"></p>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dyg-' + id);
+  const root = document.getElementById('dyg'), plot = $('plot'), svg = plot.querySelector('svg'), clip = $('clip').firstElementChild;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const full = (v) => '$' + (Math.round(v / 1000) * 1000).toLocaleString('en-US');
+  const short = (v) => v < 500 ? '$0' : '$' + Math.round(v / 1000) + 'k';
+
+  /* The truth is arithmetic, not survey data. */
+  const R = 0.06 / 12, grow = (m) => (1 + R) ** m;
+  const saved = (m) => 200 * (grow(m) - 1) / R;
+  const owed = (m) => 400000 * (grow(360) - grow(m)) / (grow(360) - 1);
+  const payment = 400000 * R / (1 - 1 / grow(360));
+  let half = 0; while (owed(half) > 200000) half++;
+
+  const QS = [
+    {
+      q: 'You put away $200 a month from age 25, earning 6% a year. <em>Draw your balance up to age 65.</em>', unit: 'Balance',
+      steps: 40, per: 4, from: 25, max: 500000, truth: saved, at: (k) => `Age ${k}`, say: (k) => `At ${k}`, upto: 'age 65', span: 'ages', real: 'Real balance',
+      fact: `Over 40 years you pay in ${full(200 * 480)} yourself. The rest of the line is interest.`,
+      learn: `${full(saved(360))} at 55, ${full(saved(480))} at 65: about half of the money arrives in the last ten years.`,
+      small: 'Assumes a steady 6% a year, added monthly, with no fees, tax or inflation.',
+    },
+    {
+      q: 'You borrow $400,000 for a home, at 6% over 30 years. <em>Draw what you still owe each year.</em>', unit: 'Still owed',
+      steps: 30, per: 5, from: 0, max: 450000, truth: owed, at: (k) => `Year ${k}`, say: (k) => `In year ${k}`, upto: 'year 30', span: 'years', real: 'Really owed',
+      fact: `The payment is the same every month: $${Math.round(payment).toLocaleString('en-US')}.`,
+      learn: `Early payments are mostly interest. It takes ${Math.round(half / 12)} of the 30 years to clear the first half.`,
+      small: 'Assumes a fixed rate, equal monthly payments and no fees or early repayments.',
+    },
+  ];
+  /* A guess is one value per quarter-year or so, never raw points: undo, scoring and resizing are then trivial. */
+  for (const q of QS) {
+    q.n = q.steps * q.per;
+    q.real_ = Float64Array.from({ length: q.n + 1 }, (_, i) => q.truth(i / q.per * 12));
+    q.blank = () => { const v = new Float64Array(q.n + 1).fill(NaN); v[0] = q.real_[0]; return v; };
+    q.vals = q.blank(); q.undo = []; q.ghosts = []; q.shown = false; q.cur = 0; q.scores = [];
+  }
+
+  let q = QS[0], W = 0, H = 0;
+  let reveal = 0;            // 0..1, how much of the truth has been drawn
+  let running = 0;           // rAF id of the reveal
+  let stroke = null, probe = -1, usingKeys = false, tagTimer;
+
+  /* ---- geometry ---- */
+  const box = { l: 58, r: 16, t: 16, b: 32 };
+  const X = (i) => box.l + i / q.n * (W - box.l - box.r);
+  const Y = (v) => box.t + (1 - v / q.max) * (H - box.t - box.b);
+  const path = (vals, a = 0, b = q.n) => { let d = ''; for (let i = a; i <= b; i++) d += (i > a ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(vals[i]).toFixed(1); return d; };
+  const attr = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+  const show = (el, on) => { el.style.display = on ? '' : 'none'; };
+  const real = (i) => { const a = Math.floor(i); return a >= q.n ? q.real_[q.n] : lerp(q.real_[a], q.real_[a + 1], i - a); };
+
+  function axes() {
+    W = plot.clientWidth; H = plot.clientHeight;
+    box.l = W < 500 ? 50 : 62;
+    let s = '';
+    for (let v = 0; v <= q.max; v += 100000) s += `<line class="dyg-rule${v ? '' : ' is-base'}" x1="${box.l}" x2="${W - box.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${box.l - 14}" y="${Y(v) + 5}" text-anchor="end">${short(v)}</text>`;
+    const every = W < 500 ? 10 : 5;
+    for (let k = 0; k <= q.steps; k += every) {
+      const x = X(k * q.per);
+      s += `<line class="dyg-rule" x1="${x}" x2="${x}" y1="${Y(0)}" y2="${Y(0) + 6}"/><text x="${x}" y="${H - 5}" text-anchor="${k === q.steps ? 'end' : 'middle'}" ${k === q.steps ? 'dx="10"' : ''}>${k ? k + q.from : q.at(q.from)}</text>`;
+    }
+    $('axes').innerHTML = s;
+    attr(svg, { viewBox: `0 0 ${W} ${H}` });
+    const y0 = Y(q.real_[0]), low = y0 > H / 2;
+    for (const id of ['pulse', 'dot']) attr($(id), { cx: X(0), cy: y0 });
+    attr($('known'), { x: X(0) + 14, y: low ? y0 - 14 : y0 - 8 });
+    $('known').textContent = `${q.at(q.from)}, $${q.real_[0].toLocaleString('en-US')}`;
+    attr($('cue'), { x: X(0) + 14, y: low ? y0 - 36 : y0 + 30 });
+    attr($('truth'), { d: path(q.real_) });
+  }
+
+  /* Runs of missing years: [first missing, last missing]. */
+  function holes() {
+    const out = []; let a = -1;
+    for (let i = 0; i <= q.n; i++) {
+      if (isNaN(q.vals[i])) { if (a < 0) a = i; } else if (a >= 0) { out.push([a, i - 1]); a = -1; }
+    }
+    if (a >= 0) out.push([a, q.n]);
+    return out;
+  }
+  const whole = () => !holes().length;
+
+  function draw() {
+    const { vals } = q, gaps = holes(), empty = gaps.length === 1 && gaps[0][0] === 1 && gaps[0][1] === q.n;
+    let d = '', a = -1;
+    for (let i = 0; i <= q.n + 1; i++) {
+      const on = i <= q.n && !isNaN(vals[i]);
+      if (on && a < 0) a = i;
+      if (!on && a >= 0) { if (a || i > 1) d += path(vals, a, i - 1) + (a === i - 1 ? 'l0 0' : ''); a = -1; }
+    }
+    // Ink reaches the very tip of the pen, not just the last stored value.
+    if (stroke && stroke.i < q.n && isNaN(vals[stroke.i + 1]) && stroke.x > X(stroke.i)) d += `M${X(stroke.i)} ${Y(vals[stroke.i])}L${stroke.x} ${stroke.y}`;
+    attr($('guess'), { d });
+
+    let g = '';
+    for (const [s, e] of gaps) {
+      if (empty) break;
+      const x1 = X(s - 1), x2 = X(Math.min(q.n, e + 1));
+      if (e < q.n) g += `<rect class="dyg-gapbg" x="${x1}" width="${x2 - x1}" y="${box.t}" height="${Y(0) - box.t}"/><path class="dyg-gap" d="M${x1} ${Y(vals[s - 1])}L${x2} ${Y(vals[e + 1])}"/>`;
+      else g += `<rect class="dyg-gapbg" x="${x1}" width="${x2 - x1}" y="${box.t}" height="${Y(0) - box.t}" ${stroke || !root.matches('.dyg-nag') ? 'style="opacity:0"' : ''}/>`;
+    }
+    $('gaps').innerHTML = g;
+    $('ghosts').innerHTML = q.ghosts.slice(-2).map((v) => `<path class="dyg-ghost" d="${path(v)}"/>`).join('');
+
+    show($('pulse'), empty && !stroke); show($('cue'), empty && !stroke);
+    attr(clip, { width: reveal ? X(reveal * q.n) : 0 });
+    root.classList.toggle('is-shown', reveal > 0);
+    plot.classList.toggle('is-done', q.shown);
+    if (reveal) { let back = ''; for (let i = q.n; i >= 0; i--) back += `L${X(i).toFixed(1)} ${Y(vals[i]).toFixed(1)}`; attr($('miss'), { d: path(q.real_) + back + 'Z' }); }
+
+    const tip = reveal > 0 && reveal < 1;
+    show($('tip'), tip || probe >= 0); show($('nib'), !!stroke || (usingKeys && !q.shown && !reveal) || probe >= 0); show($('hair'), probe >= 0);
+    if (tip) { const i = reveal * q.n; attr($('tip'), { cx: X(i), cy: Y(real(i)) }); }
+    if (stroke) attr($('nib'), { cx: stroke.x, cy: stroke.y });
+    else if (usingKeys && !q.shown) attr($('nib'), { cx: X(q.cur * q.per), cy: Y(value(q.cur)) });
+    if (probe >= 0) {
+      attr($('nib'), { cx: X(probe), cy: Y(vals[probe]) }); attr($('tip'), { cx: X(probe), cy: Y(q.real_[probe]) });
+      attr($('hair'), { x1: X(probe), x2: X(probe), y1: box.t, y2: Y(0) });
+    }
+
+    /* The biggest miss */
+    const m = q.shown && !stroke ? score() : null, far = m && !m.close;
+    show($('bracket'), !!far);
+    $('off').hidden = !far || probe >= 0;
+    if (far) {
+      const i = m.k * q.per, x = X(i), y1 = Y(vals[i]), y2 = Y(q.real_[i]), s = x > W / 2 ? -1 : 1;
+      attr($('bracket'), { d: `M${x + s * 14} ${y1}h${-s * 8}V${y2}h${s * 8}` });
+      const off = $('off'); off.textContent = `${short(m.gap)} too ${m.low ? 'low' : 'high'}`;
+      off.style.transform = `translate(${x + s * 18}px, ${(y1 + y2) / 2}px) translate(${s < 0 ? -100 : 0}%, -50%)`;
+    }
+  }
+
+  function tag(html, x, y, lift = 34) {
+    const el = $('tag'); clearTimeout(tagTimer);
+    el.hidden = !html; if (!html) return;
+    el.innerHTML = html;
+    const w = el.offsetWidth, h = el.offsetHeight, over = y - lift - h;
+    // Above the finger. With no room above, beside it.
+    const left = over < -8 ? (x > W / 2 ? x - w - 30 : x + 30) : x - w / 2;
+    el.style.transform = `translate(${clamp(left, 0, W - w).toFixed(1)}px, ${Math.max(-8, over).toFixed(1)}px)`;
+  }
+
+  /* ---- words and buttons ---- */
+  function score() {
+    let k = 0, gap = 0, sum = 0;
+    for (let j = 1; j <= q.steps; j++) { const d = Math.abs(q.vals[j * q.per] - q.real_[j * q.per]); sum += d; if (d > gap) { gap = d; k = j; } }
+    const avg = sum / q.steps;
+    return { k, gap, avg, low: q.vals[k * q.per] < q.real_[k * q.per], close: avg < q.max * 0.05 };
+  }
+  function verdict() {
+    const m = score(), was = q.scores.at(-2);
+    const head = m.close ? `That is close: never more than ${full(m.gap)} out.` : `${q.say(m.k + q.from)} you were ${full(m.gap)} too ${m.low ? 'low' : 'high'}.`;
+    const vs = was == null ? '' : m.avg < was - 1000 ? ` Your last try was ${full(was)} off.` : m.avg > was + 1000 ? ` Your last try was closer, ${full(was)} off.` : ' The same as your last try.';
+    return [head, `${m.close ? '' : `${full(m.avg)} off on average.${vs} `}${m.close && vs ? vs.trim() + ' ' : ''}${q.learn}`];
+  }
+  let ready = false;
+  function words(fresh) {
+    const gaps = holes(), go = $('go'), [a, b] = gaps[0] ?? [];
+    const year = (i) => q.from + i / q.per;
+    const done = !gaps.length;
+    go.textContent = q.shown ? (q === QS[0] ? 'Next question' : 'Back to question 1') : done || reveal ? 'Show me'
+      : b === q.n ? (a === 1 ? `Draw a line to ${q.upto}` : `Finish your line to ${q.upto}`) : `Fill the gap, ${q.span} ${Math.floor(year(a - 1))} to ${Math.ceil(year(b + 1))}`;
+    go.setAttribute('aria-disabled', !done);
+    if (done && !ready && !q.shown) { go.classList.remove('is-ready'); void go.offsetWidth; go.classList.add('is-ready'); }
+    ready = done;
+    $('undo').hidden = $('clear').hidden = q.shown || reveal > 0;
+    $('again').hidden = !q.shown;
+    $('undo').setAttribute('aria-disabled', !q.undo.length);
+    $('clear').setAttribute('aria-disabled', gaps.length === 1 && a === 1 && b === q.n);
+    const say = $('say');
+    if (q.shown) { const [h, p] = verdict(); say.innerHTML = `<strong>${h}</strong>${p}`; } else say.textContent = q.fact;
+    say.classList.toggle('is-new', !!fresh);
+    $('k1').hidden = $('k2').hidden = !(q.shown || reveal); $('k3').hidden = !q.ghosts.length;
+    $('k1').innerHTML = '<svg viewBox="0 0 30 10"><path d="M3 6q6-5 12-1t12-2" class="dyg-guess"/></svg>Your guess';
+    $('k2').innerHTML = `<svg viewBox="0 0 30 10"><path d="M0 5h30" class="dyg-truth"/></svg>${q.real}`;
+    $('k3').innerHTML = `<svg viewBox="0 0 30 10"><path d="M1 5h30" class="dyg-ghost"/></svg>Earlier ${q.ghosts.length > 1 ? 'tries' : 'try'}`;
+    aria();
+  }
+  const value = (k) => { let i = k * q.per; while (isNaN(q.vals[i])) i--; return q.vals[i]; };
+  function aria() {
+    const k = q.cur, i = k * q.per, name = q.at(k + q.from);
+    attr(plot, {
+      'aria-label': q.shown ? `${q.unit}: your guess and the real line` : `Your guess, ${q.unit.toLowerCase()}`, 'aria-valuemin': q.from, 'aria-valuemax': q.from + q.steps, 'aria-valuenow': q.from + k,
+      'aria-valuetext': q.shown ? `${name}: you said ${full(q.vals[i])}, it is ${full(q.real_[i])}` : `${name}: ${isNaN(q.vals[i]) ? 'not drawn yet' : full(q.vals[i])}${k ? '' : ', given'}`,
+    });
+  }
+  function open(next) {
+    stop(); q = next; probe = -1; usingKeys = false; ready = whole();
+    reveal = q.shown ? 1 : 0;
+    $('q').innerHTML = q.q; $('unit').textContent = q.unit; $('small').textContent = q.small;
+    root.querySelectorAll('.dyg-tabs button').forEach((b, i) => QS[i] === q ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    tag(''); axes(); draw(); words();
+  }
+
+  /* ---- drawing ---- */
+  const save = () => { q.undo.push(q.vals.slice()); if (q.undo.length > 60) q.undo.shift(); };
+  const fill = (a, va, b, vb) => { const s = Math.sign(b - a) || 1; for (let i = a; i !== b + s; i += s) if (i > 0) q.vals[i] = a === b ? vb : lerp(va, vb, (i - a) / (b - a)); };
+
+  function point(e) {
+    const r = plot.getBoundingClientRect(), right = W - box.r;
+    let x = e.clientX - r.left; const y = clamp(e.clientY - r.top, Y(q.max), Y(0));
+    x = x > right - 12 ? right : Math.max(X(0), x); // the last few pixels snap, or finishing a line is fiddly
+    return { x, y, i: clamp(Math.round((x - box.l) / (right - box.l) * q.n), 0, q.n), v: clamp((1 - (y - box.t) / (H - box.t - box.b)) * q.max, 0, q.max) };
+  }
+  function move(p) {
+    fill(stroke.i, q.vals[stroke.i], p.i, p.i ? p.v : q.vals[0]);
+    stroke.lo = Math.min(stroke.lo, p.i); stroke.hi = Math.max(stroke.hi, p.i);
+    Object.assign(stroke, p.i ? p : { i: 0, x: X(0), y: Y(q.vals[0]) });
+  }
+  plot.addEventListener('pointerdown', (e) => {
+    if (e.button || hf.preview) return;
+    if (stroke && !(e.pointerType === 'pen' && stroke.type === 'touch')) return;
+    if (stroke) q.vals = q.undo.pop();          // the palm landed first: forget it, the pencil wins
+    if (running) return;
+    plot.setPointerCapture(e.pointerId);
+    usingKeys = false;
+    const p = point(e);
+    if (q.shown) { stroke = null; plot.dataset.probe = e.pointerId; return look(p.i); }
+    save();
+    stroke = { id: e.pointerId, type: e.pointerType, x0: e.clientX, y0: e.clientY, t: e.timeStamp, far: 0, lo: p.i, hi: p.i, ...p };
+    // Starting close to the end of the line means carrying on from it.
+    let near = p.i; while (near > 0 && p.i - near < 6 && isNaN(q.vals[near])) near--;
+    const joined = isNaN(q.vals[p.i]) && !isNaN(q.vals[near]);
+    if (p.i === 0) Object.assign(stroke, { x: X(0), y: Y(q.vals[0]) });
+    else if (joined) { stroke.lo = near + 1; fill(near, q.vals[near], p.i, p.v); } else q.vals[p.i] = p.v;
+    tell(e); draw();
+  });
+  const tell = (e) => tag(`${q.at(q.from + Math.round(stroke.i / q.per))}: <b>${short(q.vals[stroke.i])}</b>`, stroke.x, stroke.y, e.pointerType === 'mouse' ? 22 : 52);
+  plot.addEventListener('pointermove', (e) => {
+    if (stroke?.id === e.pointerId) {
+      const all = e.getCoalescedEvents?.() ?? [];
+      for (const c of all.length ? all : [e]) move(point(c));
+      stroke.far = Math.max(stroke.far, Math.hypot(e.clientX - stroke.x0, e.clientY - stroke.y0));
+      tell(e); draw();
+    } else if (q.shown && !hf.preview) {
+      const p = point(e);
+      if (plot.dataset.probe || e.pointerType === 'mouse') look(p.i);
+    }
+  });
+  function lift(e) {
+    delete plot.dataset.probe;
+    if (stroke?.id !== e.pointerId) { if (q.shown && e.pointerType !== 'mouse') look(-1); return; }
+    const s = stroke; stroke = null;
+    if (s.far < 5 && s.i > 0) { q.vals = q.undo.at(-1).slice(); tap(s); } else if (s.hi > 0) settle(s, q.undo.at(-1));
+    q.cur = Math.round(s.i / q.per);
+    if (e.type === 'pointercancel' || s.hi === 0) tag(''); else tagTimer = setTimeout(() => tag(''), 900);
+    draw(); words();
+    hf.announce(`${q.at(q.from + q.cur)}, ${full(value(q.cur))}. ${whole() ? 'Your line is complete.' : $('go').textContent + '.'}`);
+  }
+  plot.addEventListener('pointerup', lift);
+  plot.addEventListener('pointercancel', lift);
+  plot.addEventListener('pointerleave', () => { if (!plot.dataset.probe) look(-1); });
+
+  /* Pen up: take the tremble out, never by more than 3 px, and join a correction to the old line. */
+  function settle(s, old) {
+    const v = q.vals, raw = v.slice(), most = 3 / (H - box.t - box.b) * q.max;
+    for (let pass = 0; pass < 4; pass++) for (let i = Math.max(1, s.lo + 1); i < s.hi; i++) v[i] = clamp((v[i - 1] + 2 * v[i] + v[i + 1]) / 4, raw[i] - most, raw[i] + most);
+    for (const [end, dir] of [[s.lo, -1], [s.hi, 1]]) for (let j = 1; j < 6; j++) {
+      const i = end + dir * j;
+      if (i < 1 || i > q.n || isNaN(old[i]) || isNaN(old[end])) break;
+      const t = j / 6; v[i] = lerp(v[end], old[i], t * t * (3 - 2 * t));
+    }
+  }
+  /* A tap needs no drag: past the end it runs a straight line there, on the line it bends it. */
+  function tap(s) {
+    let a = s.i; while (isNaN(q.vals[a])) a--;
+    if (a < s.i) {
+      let b = s.i; while (b <= q.n && isNaN(q.vals[b])) b++;
+      fill(a, q.vals[a], s.i, s.v);
+      if (b <= q.n) fill(s.i, s.v, b, q.vals[b]);
+    } else {
+      const d = s.v - q.vals[s.i], r = q.per * 3;
+      for (let i = Math.max(1, s.i - r); i <= Math.min(q.n, s.i + r); i++) if (!isNaN(q.vals[i])) { const t = 1 - Math.abs(i - s.i) / r; q.vals[i] = clamp(q.vals[i] + d * t * t * (3 - 2 * t), 0, q.max); }
+    }
+  }
+
+  /* After the reveal the same gesture reads both lines. */
+  function look(i) {
+    if (!q.shown) return;
+    if (i < 0) { probe = -1; tag(''); return draw(); }
+    const k = Math.round(i / q.per); probe = k * q.per; q.cur = k;
+    draw(); aria();
+    tag(`${q.at(q.from + k)}<br>You said <b>${short(q.vals[probe])}</b><br>It is <b>${short(q.real_[probe])}</b>`, X(probe), Math.min(Y(q.vals[probe]), Y(q.real_[probe])), 18);
+  }
+
+  /* ---- keyboard ---- */
+  let keyAt = -1e9;
+  plot.addEventListener('keydown', (e) => {
+    if (e.altKey || hf.preview || running) return;
+    if (e.ctrlKey || e.metaKey) return;
+    const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key], up = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+    if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (!q.shown) $('go').click(); return; }
+    if (!side && !up && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    if (q.shown) { if (side || !up) look(clamp(side ? q.cur + side : e.key === 'Home' ? 0 : q.steps, 0, q.steps) * q.per); return; }
+    if (!usingKeys) { // pick up at the end of the unbroken line
+      usingKeys = true; const g = holes()[0];
+      if (isNaN(q.vals[q.cur * q.per]) || (g && q.cur === 0)) q.cur = g ? Math.floor((g[0] - 1) / q.per) : q.cur;
+    }
+    if (performance.now() - keyAt > 900) save(); // one burst of keys is one undo step
+    keyAt = performance.now();
+    if (side) {
+      const from = value(q.cur); q.cur = clamp(q.cur + side, 0, q.steps);
+      if (isNaN(q.vals[q.cur * q.per])) set(q.cur, from);
+    } else if (up && q.cur) {
+      const step = (e.shiftKey ? 5 : 1) * 10000 * Math.abs(up), v = value(q.cur);
+      set(q.cur, clamp(Math.abs(up) === 1 && !e.shiftKey ? (up > 0 ? Math.floor(v / step + 1e-6) + 1 : Math.ceil(v / step - 1e-6) - 1) * step : v + Math.sign(up) * step, 0, q.max));
+    } else if (e.key === 'Home') q.cur = 0;
+    else if (e.key === 'End') { const g = holes()[0]; q.cur = g ? Math.floor((g[0] - 1) / q.per) : q.steps; }
+    const last = q.undo.at(-1); if (last && last.every((v, i) => Object.is(v, q.vals[i])) ) { q.undo.pop(); keyAt = -1e9; }
+    draw(); words(); tag(`${q.at(q.from + q.cur)}: <b>${short(value(q.cur))}</b>`, X(q.cur * q.per), Y(value(q.cur)), 18);
+  });
+  function set(k, v) {
+    const c = k * q.per; let a = c - 1; while (a > 0 && isNaN(q.vals[a])) a--;
+    a = Math.max(a, 0); if (c - a < q.per) a = c - q.per;
+    fill(a, q.vals[a], c, v);
+    if (c + q.per <= q.n && !isNaN(q.vals[c + q.per])) fill(c, v, c + q.per, q.vals[c + q.per]);
+  }
+  plot.addEventListener('blur', () => { usingKeys = false; probe = -1; tag(''); draw(); });
+
+  /* ---- the reveal ---- */
+  const DRAW_MS = 1500, ease = (t) => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;
+  function stop() { cancelAnimationFrame(running); running = 0; }
+  let asked = -1e9; // Show me and Next share a place: a nervous second click must not skip the answer
+  function finish() {
+    stop(); reveal = 1; q.shown = true; q.scores.push(score().avg);
+    tag(''); draw(); words(true);
+    hf.announce(verdict().join(' '));
+  }
+  function run() {
+    asked = performance.now();
+    if (hf.reducedMotion) { reveal = 1; finish(); if (svg.animate) $('truth').animate([{ opacity: 0 }, { opacity: 1 }], 200); return; }
+    const t0 = performance.now(); usingKeys = false;
+    const frame = (now) => {
+      const t = (now - t0) / DRAW_MS;
+      if (t >= 1) return finish();
+      reveal = Math.max(1e-4, ease(Math.max(0, t))); draw();
+      const i = reveal * q.n; tag(`${q.at(q.from + Math.round(i / q.per))}: <b>${short(real(i))}</b>`, X(i), Y(real(i)), 22);
+      running = requestAnimationFrame(frame);
+    };
+    running = requestAnimationFrame(frame); reveal = 1e-4; words();
+  }
+
+  $('go').addEventListener('click', () => {
+    if (running || performance.now() - asked < 600) return;
+    if (q.shown) { open(q === QS[0] ? QS[1] : QS[0]); return; }
+    if (whole()) return run();
+    root.classList.remove('dyg-nag'); void root.offsetWidth; root.classList.add('dyg-nag'); draw();
+    hf.announce($('go').textContent);
+    setTimeout(() => { root.classList.remove('dyg-nag'); draw(); }, 700);
+  });
+  const undo = () => { if (stroke || running || q.shown || !q.undo.length) return; q.vals = q.undo.pop(); keyAt = -1e9; q.cur = Math.min(q.cur, Math.floor(((holes()[0]?.[0] ?? q.n + 1) - 1) / q.per)); tag(''); draw(); words(); hf.announce('Undone. ' + $('go').textContent); };
+  $('undo').addEventListener('click', undo);
+  $('clear').addEventListener('click', () => { if ($('clear').getAttribute('aria-disabled') === 'true') return; save(); q.vals = q.blank(); q.cur = 0; draw(); words(); hf.announce('Cleared.'); });
+  $('again').addEventListener('click', () => {
+    q.ghosts.push(q.vals); q.vals = q.blank(); q.undo = []; q.shown = false; q.cur = 0; reveal = 0; probe = -1; tag(''); draw(); words();
+    plot.focus({ preventScroll: true }); hf.announce('Your earlier guess stays as a dotted line.');
+  });
+  root.querySelectorAll('.dyg-tabs button').forEach((b, i) => b.addEventListener('click', () => { if (q !== QS[i]) open(QS[i]); }));
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); } });
+
+  open(QS[0]);
+  new ResizeObserver(() => { axes(); draw(); }).observe(plot);
+
+  /* Gallery card: a hand draws a hopeful straight line, then the arithmetic sweeps past it. */
+  if (hf.preview) {
+    const hand = Float64Array.from({ length: q.n + 1 }, (_, i) => { const t = i / q.n; return i ? 168000 * t ** 1.12 + 5200 * Math.sin(t * 19) * t + 3400 * Math.sin(t * 47 + 1) * Math.min(1, t * 5) : 0; });
+    const all = (n) => { q.vals = q.blank(); for (let i = 1; i <= n; i++) q.vals[i] = hand[i]; };
+    const ends = () => { q.shown = true; reveal = 1; tag(''); draw(); words(); };
+    if (hf.reducedMotion) { all(q.n); ends(); } else {
+      let clock = 3150, before = 0, raf = 0, phase = '';
+      const DRAWN = 2200, GO = 2600, END = 4000, LOOP = 8200;
+      const frame = (now) => {
+        clock = (clock + Math.min(50, now - before)) % LOOP; before = now;
+        const p = clock < DRAWN ? 'draw' : clock < GO ? 'wait' : clock < END ? 'show' : 'end', fresh = p !== phase; phase = p;
+        if (p === 'draw') {
+          q.shown = false; reveal = 0; const n = Math.round(ease(clock / DRAWN) * q.n); all(n);
+          stroke = { i: n, x: X(n), y: Y(q.vals[n]) }; draw(); tag(`${q.at(25 + Math.round(n / q.per))}: <b>${short(q.vals[n])}</b>`, stroke.x, stroke.y);
+          if (fresh) words();
+        } else if (p !== 'end') {
+          stroke = null; if (fresh) { all(q.n); words(); tag(''); }
+          if (p === 'show') { reveal = Math.max(1e-4, ease((clock - GO) / (END - GO))); const i = reveal * q.n; tag(`${q.at(25 + Math.round(i / q.per))}: <b>${short(real(i))}</b>`, X(i), Y(real(i)), 22); }
+          draw(); if (fresh) words();
+        } else if (fresh) ends();
+        raf = requestAnimationFrame(frame);
+      };
+      const play = () => { before = performance.now(); raf = requestAnimationFrame(frame); };
+      hf.on('pause', () => cancelAnimationFrame(raf)); hf.on('resume', play);
+      if (!hf.paused) play(); else { all(q.n); ends(); }
+    }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>
