@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Accordion (`questions-that-open`)
 
-A stack of headings. Press one to open its text below it; several can be open. Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help. Avoid when: People need most of the text, there is only one item, or the text is short enough to show. In the test: No surprises: headings tell you where to press, the text opens right below, and the heading stays under the pointer.
+A stack of headings. Press one to open its text below it; several can be open. Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help. Avoid when: People need most of the text, there is only one item, or the text is short enough to show. Take faq-pages/faq-accordion when the questions are a page of their own; this one when you only need the folding part, or a few questions at the end of a page. In the test: No surprises: headings tell you where to press, the text opens right below, and the heading stays under the pointer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html)
 
 ### 2. Show details link (`details-link`)

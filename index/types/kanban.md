@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Kanban board (`columns-and-cards`)
 
-One column per status, one card per task. Drag a card to move it on. Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck. Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards. In the test: The whole project on one screen, and a drag is the update. It shows what is late, but not what has stopped moving.
+One column per status, one card per task. Drag a card to move it on. Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck. Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards. Take projects-screen/team-board-with-task-panel when you need the whole project page with the open task beside the board; this one when you only need the board. In the test: The whole project on one screen, and a drag is the update. It shows what is late, but not what has stopped moving.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/columns-and-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/previews/columns-and-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/kanban/columns-and-cards.html)
 
 ### 2. Mobile board, one column at a time (`one-column-at-a-time`)

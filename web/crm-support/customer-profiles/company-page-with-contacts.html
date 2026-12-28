@@ -99,7 +99,7 @@
   const JOBS = ['Receptionist', 'Dental nurse', 'Dentist', 'Hygienist', 'Dental assistant'];
   const FIRST = 'Elspeth Nadia Callum Priyanka Ruth Bao Imani Declan Yusra Tess Marcus Anh Freya Owen Salma Pietro Greta Kofi Lucia Rafe Hana Bridget Emil Noor Theo Asha Colm Vera Idris Maeve Joel Pilar Sorcha Dmitri Wren Astrid'.split(' '), LAST = 'Moray Ferrante Doyle Nair Ashdown Tran Osman Byrne Karim Holloway Reeve Nguyen Lindgren Pryce Aziz Conti Weiss Mensah Marin Tolland Sato Quill Brandt Haddow Vance Menon Keane Sokol Farah Lynch Archer Vega Dunne Orlov Hale Berg'.split(' ');
   const WHEN = ['4 Dec', '19 Nov', '2 Oct', '11 Aug', 'Never', 'Never', '6 May'];
-  const BASE = [...Object.keys(P).map((k, i) => ({ k, n: P[k][0], j: P[k][3], p: P[k][4], o: ['Up to $2,000', 'Any amount', 'No', 'Up to $2,000', 'Up to $2,000', 'Up to $2,000'][i], w: ['22 Dec', '30 Nov', '9 Dec', '15 Dec', '18 Dec', '26 Oct'][i] })),
+  const BASE = [...Object.keys(P).map((k, i) => ({ k, n: P[k][0], j: P[k][3], p: P[k][4], o: ['Up to $2,000', 'Any amount', 'No', 'Up to $2,000', 'Up to $2,000', 'Up to $2,000'][i], w: ['Today', '30 Nov', '9 Dec', '15 Dec', '18 Dec', '26 Oct'][i] })),
     ...FIRST.map((f, i) => ({ n: `${f} ${LAST[i]}`, j: JOBS[i % 5], p: ['Fitzroy', 'Brunswick', 'Geelong'][i % 3], o: i % 9 === 0 ? 'Up to $300' : 'No', w: WHEN[i % 7] }))];
   const LEFT = [['Carys Penhallow', 'Finance manager', 'Head office', 'Left March 2026'], ['Dominic Farrugia', 'Dentist', 'Geelong', 'Left July 2025'], ['Ingrid Solberg', 'Receptionist', 'Fitzroy', 'Left January 2025']].map(([n, j, p, w]) => ({ n, j, p, o: 'No', w, gone: true }));
   const ROLES = ['Orders', 'Invoices and payment', 'Approves over $2,000', 'Deliveries and keys'];
@@ -128,7 +128,7 @@
     const nl = LEFT.filter((p) => place === 'all' || p.p === place).length; $('#old-n').textContent = nl ? `Show ${nl} who left` : 'Nobody left here'; $('#old').disabled = !nl;
     $('#co-t').textContent = place === 'all' ? `Contacts (${inPlace.length})` : `Contacts in ${place} (${inPlace.length})`;
     $('.ui-tablewrap').hidden = !show.length; $('.tools').hidden = !people.length;
-    $('#rows').innerHTML = show.map((p) => `<tr class="${p.gone ? 'gone' : ''}"><td data-m="title"><span class="ui-person">${dot(p.n)}<span class="ui-two"><span>${ui.mark(p.n, q)}</span><small>${ui.mark(p.j, q)}</small></span></span></td><td data-m="meta">${p.p}</td><td data-m="meta-end">${p.gone ? '<span class="ui-muted">No</span>' : p.o === 'No' ? '<span class="ui-muted">No</span>' : p.o}</td><td data-m="end" class="ui-num">${p.w}</td></tr>`).join('');
+    $('#rows').innerHTML = show.map((p) => `<tr class="${p.gone ? 'gone' : ''}"><td data-m="title"><span class="ui-person">${dot(p.n)}<span class="ui-two"><span><a class="ui-link ui-link--quiet" href="#">${ui.mark(p.n, q)}</a></span><small>${ui.mark(p.j, q)}</small></span></span></td><td data-m="meta">${p.p}</td><td data-m="meta-end">${p.gone ? '<span class="ui-muted">No</span>' : p.o === 'No' ? '<span class="ui-muted">No</span>' : p.o}</td><td data-m="end" class="ui-num">${p.w}</td></tr>`).join('');
     $('#after').innerHTML = !people.length ? `<div class="ui-empty"><i data-ui-art="people"></i><h3>No contacts yet</h3><p>Add the person who orders first. You can say later who pays.</p><div class="ui-empty__actions"><button class="ui-btn" data-add>Add a contact</button></div></div>`
       : !hit.length ? `<p class="ui-muted">Nobody called “${h(q)}”${place === 'all' ? '' : ` in ${place}`}. ${place === 'all' ? '' : `<button class="ui-link" data-place="all">Look in all locations</button>`}</p>`
       : show.length < hit.length ? `<button class="ui-btn" id="more">Show all ${hit.length}</button>` : '';
@@ -137,13 +137,14 @@
     const p = e.target.closest('[data-place]'), w = e.target.closest('[data-write]'), r = e.target.closest('[data-role]'), c = e.target.closest('[data-choose]');
     if (p) { place = p.dataset.place; all = false; draw(); const to = $(`#places [data-place="${place}"]`); to.focus({ preventScroll: true }); ui.say(`${PLACES[place][0]}, ${$('#co-t').textContent}`); }
     if (w) toast(`New email to ${w.dataset.write}`, { kind: 'info' });
-    if (r) { asked = +r.dataset.role; const now = holder(asked); $('#pick-list').innerHTML = [...people].sort((a, b) => (b.p === place) - (a.p === place) || !!b.k - !!a.k).map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.n === now}" data-choose="${h(x.n)}" data-words="${h(x.j)}">${icon('check')}<span>${h(x.n)}</span><span class="ui-menu__end">${x.p}</span></button>`).join(''); }
+    if (r) { asked = +r.dataset.role; const now = holder(asked); $('#pick-list').innerHTML = [...people].sort((a, b) => (b.p === place) - (a.p === place) || !!b.k - !!a.k).map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.n === now}" data-choose="${h(x.n)}" data-words="${h(x.j)}">${icon('check')}<span class="ui-two"><span>${h(x.n)}</span><small>${h(x.j)}</small></span><span class="ui-menu__end">${x.p}</span></button>`).join(''); }
     if (c) { const i = asked, at = place, was = who[at]?.[i]; (who[at] ??= {})[i] = c.dataset.choose; draw(); toast(`${ROLES[i]}${at === 'all' ? '' : `, ${at}`}: ${c.dataset.choose}`, { action: 'Undo', onAction() { who[at][i] = was; draw(); } }); setTimeout(() => $(`[data-role="${i}"]`)?.focus(), 30); }
     if (e.target.closest('#more')) { all = true; rows(); }
     if (e.target.closest('#add, [data-add]')) { $('#new-f').reset(); if (place !== 'all') $('#n3').value = place; ui.open('new', e.target.closest('button')); }
   });
   $('#q').addEventListener('input', () => rows()); $('#old').addEventListener('change', () => rows());
-  $('#new-f').addEventListener('submit', () => { const n = $('#n1').value.trim(); if (!n) return; const had = people.length; people.unshift({ n, j: $('#n2').value.trim() || 'No job given', p: $('#n3').value, o: 'No', w: 'Never' }); if (!had) who.all = { 0: n }; draw(); if (!had) setTimeout(() => $('#add').focus(), 60); toast(`${n} added${had ? '' : ' and set as the contact for orders'}`, { action: 'Undo', onAction() { people.shift(); if (!had) who = {}; draw(); } }); });
+  $('#n1').addEventListener('input', () => $('#n1').setCustomValidity($('#n1').value && !$('#n1').value.trim() ? 'Type a name' : ''));
+  $('#new-f').addEventListener('submit', () => { const n = $('#n1').value.trim(); const had = people.length; people.unshift({ n, j: $('#n2').value.trim() || 'No job given', p: $('#n3').value, o: 'No', w: 'Never' }); if (!had) who.all = { 0: n }; draw(); if (!had) setTimeout(() => $('#add').focus(), 60); toast(`${n} added${had ? '' : ' and set as the contact for orders'}`, { action: 'Undo', onAction() { people.shift(); if (!had) who = {}; draw(); } }); });
   document.addEventListener('ui:state', () => { start(); draw(); });
   start(); draw();
 }

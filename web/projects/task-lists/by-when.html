@@ -29,23 +29,24 @@
   .g__fold b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .g__fold span { color: var(--text-muted); font-size: var(--fs-13); }
   .g__head > .ui-btn { margin-left: auto; }
   .is-late .g__fold b { color: var(--bad); }
-  .t { display: grid; grid-template-columns: 16px minmax(0, 1fr) 160px 124px; gap: 0 var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding-left: 1px; }
+  .t { display: grid; grid-template-columns: 16px minmax(0, 1fr) 144px 124px 32px; gap: 0 var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding-left: 1px; }
   .t:focus-within { background: var(--wash-1); box-shadow: -8px 0 var(--wash-1), 8px 0 var(--wash-1); }
   .t__name { min-height: 32px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; line-height: 20px; cursor: text; border-radius: 3px; overflow-wrap: anywhere; } .t__edit { height: 32px; margin-left: -9px; padding-inline: 8px; }
   .t__part { color: var(--text-muted); font-size: var(--fs-13); }
   .t__due { justify-self: end; display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 28px; padding: 0 6px; margin-right: -6px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
   .t__due:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); color: var(--text); } .t__due .ui-icon { color: var(--text-muted); }
+  @media (hover: hover) and (min-width: 641px) { .t__more { opacity: 0; } .t:is(:hover, :focus-within) .t__more, .t__more[aria-expanded="true"] { opacity: 1; } }
   .t.is-done .t__name { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
   .t.is-new { animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } }
   .add { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; }
-  .add button { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; padding: 0 8px 0 0; margin-left: -1px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 3px; } .add button:hover { color: var(--text); }
+  .add button { flex: 1; display: flex; align-items: center; gap: var(--sp-3); min-height: 40px; padding: 0 8px 0 0; margin-left: -1px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 3px; } .add button:hover { color: var(--text); }
   .add .ui-input { flex: 1; margin-left: -9px; padding-inline: 8px; }
   .quiet { min-height: 44px; display: flex; align-items: center; color: var(--text-muted); border-bottom: 1px solid var(--line); }
   .keys { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); padding-top: var(--sp-2); } .keys span { display: inline-flex; align-items: center; gap: 6px; }
   @media (pointer: coarse), (max-width: 640px) { .keys { display: none; } }
   @media (max-width: 640px) { #scope button { flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; }
-    .t { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 60px; padding-block: 4px; } .t > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
-    .t__name, .t__edit { grid-column: 2 / -1; } .t__name { min-height: 26px; padding: 6px 0 0; } .t__edit { height: 40px; } .t__due { min-height: 44px; margin-block: -6px; } .t__part { grid-column: 2; }
+    .t { grid-template-columns: 20px minmax(0, 1fr) auto 40px; min-height: 60px; padding-block: 4px; } .t > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
+    .t__name, .t__edit { grid-column: 2 / 4; } .t__more { grid-area: 1 / 4 / span 2; margin-right: -8px; } .t__name { min-height: 26px; padding: 6px 0 0; } .t__edit { height: 40px; } .t__due { min-height: 44px; margin-block: -6px; } .t__part { grid-column: 2; }
     .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } .add { min-height: 52px; } .add button { min-height: 44px; }
   }
 </style>
@@ -126,9 +127,10 @@
   const groupOf = (t) => GROUPS.find((g) => g.has(t));
   const dueText = (t) => (gap(t.due) < 0 ? `${many(-gap(t.due), 'day')} late` : when(t.due));
   const row = (t) => `<li class="t${t.done ? ' is-done' : ''}${fresh.includes(t.id) ? ' is-new' : ''}" data-id="${t.id}"><input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="${h(t.title)}"${t.done ? ' checked' : ''}>${edit === t.id ? `<input class="ui-input t__edit" value="${h(t.title)}" aria-label="Task">` : `<button class="t__name" data-act="edit" data-k="n${t.id}">${h(t.title)}</button>`}<span class="t__part">${PROJECT[t.p]}</span>
-    <button class="t__due" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="${t.due ? `Due ${day(t.due)}${t.every ? ', every week' : ''}` : 'No date'}. Change">${t.every ? icon('refresh', 'sm') : ''}${t.due ? dueText(t) : 'Add date'}</button></li>`;
+    <button class="t__due" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="${t.due ? `Due ${day(t.due)}${t.every ? ', every week' : ''}` : 'No date'}. Change">${t.every ? icon('refresh', 'sm') : ''}${t.due ? dueText(t) : 'Add date'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon t__more" data-fill="more" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="m${t.id}" aria-label="More for ${h(t.title)}">${icon('more')}</button></li>`;
   function paint() {
     const list = tasks.filter((t) => !scope || t.p === scope), any = list.some((t) => !t.done);
+    $('.keys').hidden = !tasks.length;
     keep(() => {
       $('#list').innerHTML = !tasks.length && !adding ? `<div class="ui-empty">${ui.art('done')}<h3>No tasks for you</h3><p>Tasks that others give you, and those you write yourself, turn up here under their date.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-act="add" data-v="today">Add a task</button></div></div>`
         : GROUPS.map((g) => {
@@ -163,6 +165,9 @@
     settle();
   }
   MENU.due = (n) => dayItems(find(n).due);
+  MENU.more = (n, m) => `${item('edit', '', 'Change the words', { icon: 'edit' })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}<div class="ui-menu ui-menu--sheet" id="${m}-w" popover aria-label="Give to">${whoItems('', Object.keys(PEOPLE).filter((p) => p !== ME)).replace(/<div class="ui-menu__sep.*$/s, '')}</div>`;
+  /* what is given away or deleted leaves this list, and Undo brings it back */
+  function leave(t, text) { const next = stepOff(t); change(text, () => { tasks = tasks.filter((x) => x !== t); }); $(`[data-k="c${next}"]`)?.focus({ preventScroll: true, focusVisible: true }); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return; const t = find(b.closest('[data-id]')?.dataset.id), v = b.dataset.v;
     if (b.dataset.act === 'fold') { shut.has(v) ? shut.delete(v) : shut.add(v); paint(); }
@@ -170,6 +175,8 @@
     if (b.dataset.act === 'add') { adding = v; paint(); }
     if (b.dataset.act === 'edit') { edit = t.id; adding = null; paint(); }
     if (b.dataset.act === 'due') setDue(t, v);
+    if (b.dataset.act === 'who') leave(t, `Given to ${full(v)}`);
+    if (b.dataset.act === 'delete') leave(t, 'Task deleted');
     if (b.dataset.act === 'pick-day') pickDay($(`[data-k="d${t.id}"]`), t.due, (d) => setDue(t, d));
     if (b.dataset.act === 'all-today') { const l = tasks.filter((x) => GROUPS[0].has(x) && (!scope || x.p === scope)); fresh = l.map((x) => x.id); change(`${many(l.length, 'task')} moved to today`, () => l.forEach((x) => { x.due = NOW; })); $('[data-k="f-today"]').focus({ preventScroll: true }); }
   });
@@ -186,6 +193,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('.add input')) { if (e.key === 'Escape') { const g = adding; adding = null; paint(); $(`[data-k="add-${g}"]`)?.focus(); } return; }
     if (e.target.matches('.t__edit')) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); const n = edit; save(e.target, e.key === 'Enter'); $(`[data-k="n${n}"]`)?.focus(); } return; }
+    if (e.target.matches('.g__fold') && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const l = $$('.g__fold, .t .ui-check'); return l[l.indexOf(e.target) + (e.key === 'ArrowUp' ? -1 : 1)]?.focus(); }
     const li = e.target.closest('.t'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return; const t = find(li.dataset.id), all = $$('.t'), i = all.indexOf(li);
     if (/^Arrow(Up|Down)$/.test(e.key) && !e.target.matches('[data-fill]')) { e.preventDefault(); return all[i + (e.key === 'ArrowUp' ? -1 : 1)]?.querySelector('.ui-check').focus(); }
     const to = { t: NOW, m: plus(1), w: plus(7) }[e.key.toLowerCase()]; if (to) { e.preventDefault(); return setDue(t, to); }

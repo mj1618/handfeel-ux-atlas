@@ -95,7 +95,7 @@ The same list under the field, rows 56 px high. The list may cover the fields be
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md): Your saved addresses are a list. Pick one, edit it in place, or add another.
 - Alternative to [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md): After Continue, the corrected address stands beside yours, with the changes marked.
-- Alternative to [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
+- Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Asking for camera, location or notifications: The way without permission stands next to the button: type it, choose a file, get an email.
 
 ## Tested by agents, not by people
 

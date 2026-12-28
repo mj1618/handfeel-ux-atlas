@@ -3,7 +3,7 @@
 
 A map of which task waits for which, and the one that holds up the most.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Work with a fixed end date, where people hand things on to each other.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Box on top: the open task that most others wait for, who has it, since when, Ask and Mark as done
 2. Map from left to right: a task stands to the right of all it waits for
 3. Card: title, person, date, and Can start, a lock, done, or how many wait
-4. Side panel: Waits for, Others wait for it, Add, date, Mark as done
+4. Side panel: person and date, Waits for with Add, Others wait for it, Mark as done
 
 ## Flow
 
@@ -33,11 +33,12 @@ Rebuild it with the product's own components.
 - The box takes the open task that can be done now and has the most open tasks behind it, near and far
 - It is left out when no task holds up two or more
 - A task can start when everything it waits for is done
+- Mark as done is off while a task still waits, and a line under it says why
 - Choices that would make a circle stay visible in the list, cannot be chosen, and say why
 - A task due before what it waits for shows "Dates clash" and offers a day a week later
 - Lines from done tasks are dotted
 - Every change offers Undo
-- Tasks are made elsewhere: here only links, dates and done change
+- Tasks are made elsewhere: here only links, person, date and done change
 
 ## States
 
@@ -85,9 +86,9 @@ No map. Three groups instead: Can start now, Waiting (with what for), Done. A ta
 
 ## Tested by agents, not by people
 
-- Feel: The best answer to "who holds us up?", with the button to ask that person beside it.
-- Reached 8 of 10 goals, 0.9 presses on average, ease 5 of 7
-- Easy: The blocking task, its person and its age are read without a press; Marking it done says who can start now; A clear list instead of the map on a phone
-- Hard: New tasks have to come from somewhere else; Links need upkeep to be true
-- Still open: No way to add a task from here
+- Feel: The one screen that says whom to ask today, and why, before anything is pressed.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5 of 7
+- Easy: The box on top answers the question; The message to that person is written already; Links that would go in a circle say why they are off
+- Hard: No new tasks; Worth little unless somebody keeps the links up to date
+- Still open: Tasks cannot be added: it needs a list beside it
 - Verdict: ship-with-caveats

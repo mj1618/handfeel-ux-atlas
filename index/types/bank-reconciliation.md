@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Suggested matches side by side (`suggested-matches`)
 
-Each bank line sits beside its likely match, and one press on OK accepts it. Best for: Businesses with bills and invoices, reconciled every few days by one person. Avoid when: Most lines are small card payments without a bill: a grid is much faster. In the test: Calm and clear. The reason beside each match makes OK feel safe, but it is a long scroll and the figures leave the screen.
+Each bank line sits beside its likely match, and one press on OK accepts it. Best for: Businesses with bills and invoices, reconciled every few days by one person. Avoid when: Most lines are small card payments without a bill: a grid is much faster. Take accounting-screen/bank-reconciliation-workspace when a bookkeeper clears a month of lines in one sitting; this one when an owner does a few lines every few days. In the test: Calm and clear. The reason beside each match makes OK feel safe, but it is a long scroll and the figures leave the screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/suggested-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/previews/suggested-matches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-reconciliation/suggested-matches.html)
 
 ### 2. Spreadsheet coding view (`spreadsheet-coding`)

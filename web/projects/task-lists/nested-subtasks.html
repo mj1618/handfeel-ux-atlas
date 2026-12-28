@@ -43,17 +43,17 @@
   .dock { display: none; }
   @media (pointer: coarse), (max-width: 640px) { .keys { display: none; } }
   @media (max-width: 640px) {
-    .r { --in: calc(var(--d) * 18px); grid-template-columns: 32px 20px minmax(0, 1fr) 32px 40px; min-height: 48px; } .grip { display: none; } .r__who, .r:not([aria-expanded]) > .n:not(.n--d), .n--d:empty { display: none; } .r > .n--d { grid-area: 2 / 3 / 3 / 5; justify-self: start; height: 44px; margin: -20px 0 -6px; padding: 0 6px; } .n__who { display: inline; }
+    .r { --in: calc(var(--d) * 18px); grid-template-columns: 32px 20px minmax(0, 1fr) 32px 40px; min-height: 48px; } .grip { display: none; } .r__who, .r:not([aria-expanded]) > .n:not(.n--d), .n--d:empty { display: none; } .r > .n--d { grid-area: 2 / 3 / 3 / 5; justify-self: start; height: 44px; margin: -20px 0 -6px; padding: 0 6px; } .n__who { display: inline; color: var(--text-muted); }
     .n--d:not(.late) .n__who:not(:last-child)::after, .n--d.late .n__who::after { content: ",\00a0"; } [data-act="in"] > kbd, [data-act="out"] > kbd, [data-act="up"] > kbd, [data-act="down"] > kbd { display: none; } .r:not([aria-expanded]) > .r__t { grid-column: 3 / 5; } .r > .ui-check { margin-top: 13px; } .r > * { margin-top: 2px; }
     .fold { width: 32px; height: 44px; } .r__t { font-size: 16px; line-height: 22px; padding-block: 11px; } .n { height: 44px; } .r .ui-btn { --_h: 40px; }
-    .dock:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .dock .ui-btn { flex: 1; } #page { padding-bottom: 80px; } .add { min-height: 48px; }
+    .dock:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .dock .ui-btn { flex: 1; } #page { padding-bottom: 80px; } .add { position: sticky; bottom: 0; z-index: 2; width: 100%; min-height: 52px; background: var(--surface); border-top: 1px solid var(--line-press); border-radius: 0; }
   }
 </style>
 </head>
 <body>
 <main class="ui-page" id="page">
   <div class="path" id="path" hidden></div>
-  <header class="head"><h1 id="name"></h1><span class="ui-muted ui-num" id="sum"></span><button class="ui-btn" id="hide" data-act="hide" data-k="hide" aria-pressed="false">Hide done</button></header>
+  <header class="head"><h1 id="name"></h1><span class="ui-muted ui-num" id="sum"></span><button class="ui-btn" id="hide" data-act="hide" data-k="hide">Hide done</button></header>
   <div><div id="tree" role="treegrid" aria-label="Tasks"></div><button class="add" data-act="add" data-k="add"><i data-ui-icon="plus sm"></i>Add a task</button></div>
   <p class="keys"><span><kbd class="ui-kbd" data-ui-kbd="enter"></kbd>New task</span><span><kbd class="ui-kbd">Tab</kbd>One level in</span><span><kbd class="ui-kbd">Shift Tab</kbd>One level out</span><span><kbd class="ui-kbd" data-ui-kbd="alt+up"></kbd><kbd class="ui-kbd" data-ui-kbd="alt+down"></kbd>Move</span><span><kbd class="ui-kbd">Esc</kbd>Stop writing</span></p>
 </main>
@@ -127,7 +127,7 @@
     roll(); const r = root ? at(root) : -1, base = r < 0 ? 0 : a[r].d + 1, list = shown(), leaves = (r < 0 ? a : a.slice(r + 1, end(r))).filter((t) => t.title && !kids(at(t.id)).length), done = leaves.filter((t) => t.done).length;
     $('#name').textContent = r < 0 ? 'New website' : a[r].title; $('#sum').textContent = leaves.length ? `${done} of ${leaves.length} done` : '';
     $('#path').hidden = r < 0; if (r >= 0) { const up = []; for (let j = parent(r); j >= 0; j = parent(j)) up.unshift(a[j]); $('#path').innerHTML = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><button class="ui-link ui-link--quiet" data-act="zoom" data-v="">New website</button></li>${up.map((t) => `<li><button class="ui-link ui-link--quiet" data-act="zoom" data-v="${t.id}">${h(t.title)}</button></li>`).join('')}<li aria-current="page">${h(a[r].title)}</li></ol></nav>`; }
-    $('#hide').setAttribute('aria-pressed', hide); $('#hide').hidden = !leaves.length;
+    $('#hide').textContent = hide ? 'Show done' : 'Hide done'; $('#hide').hidden = !hide && !a.some((t) => t.done);
     keep(() => {
       $('#tree').innerHTML = list.map((i) => { const t = a[i], k = kids(i), n = k.filter((x) => x.done).length;
         return `<div class="r${t.done ? ' is-done' : ''}" role="row" aria-level="${t.d - base + 1}"${k.length ? ` aria-expanded="${!t.shut}"` : ''} data-id="${t.id}" style="--d:${t.d - base}"><button class="grip" tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>${k.length ? `<button class="fold" data-act="fold" data-k="f${t.id}" aria-label="${t.shut ? 'Open' : 'Fold'} ${h(t.title)}">${icon('chevron-right', 'sm')}</button>` : '<span></span>'}

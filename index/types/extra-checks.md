@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. One-time code input (`one-code-field`)
 
-Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number. Avoid when: People are asked many times a day, or the other device could show what is being approved. In the test: Over before you think about it: six digits and you are in. After a mistake the digits are selected, so you just type again.
+Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number. Avoid when: People are asked many times a day, or the other device could show what is being approved. Take connect-and-verify/email-code when you check that somebody can read a new address; this one when you check who is signing in. In the test: Over before you think about it: six digits and you are in. After a mistake the digits are selected, so you just type again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html)
 
 ### 2. Two-factor setup (`set-it-up`)

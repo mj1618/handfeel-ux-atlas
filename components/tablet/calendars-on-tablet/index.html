@@ -14,7 +14,7 @@
   .ct button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: none; } .ct [hidden] { display: none !important; } .ct svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
   .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
   .ct-tray { display: flex; flex-direction: column; min-height: 0; padding: 20px 10px 14px; background: var(--bg); border-right: 1px solid var(--border); } .ct-tray h2 { margin: 0 6px 12px; font-size: 17px; line-height: 24px; } .ct-tray h2 span { color: var(--text-muted); font-weight: 500; }
-  .ct-tray.over { box-shadow: inset 0 0 0 3px var(--accent); } .ct-list { display: grid; gap: 8px; min-height: 0; margin: -4px; padding: 4px; overflow-y: auto; scrollbar-width: none; }
+  .ct-tray.over { box-shadow: inset 0 0 0 3px var(--accent); } .ct-list { display: grid; gap: 8px; grid-auto-rows: max-content; min-height: 0; margin: -4px; padding: 4px; overflow-y: auto; scrollbar-width: none; }
   .ct .ct-task { width: 100%; min-height: 58px; padding: 9px 12px 9px 16px; border-radius: 12px; background: var(--surface); box-shadow: inset 5px 0 0 var(--k), inset 0 0 0 1px var(--border); text-align: left; overflow: hidden; } .ct-task b { display: block; font-weight: 600; overflow-wrap: anywhere; } .ct-task span { font-size: 14px; color: var(--text-muted); } .ct .ct-task[aria-pressed=true] { box-shadow: inset 0 0 0 2.5px var(--accent); } .ct-task.gone, .ct-ev.gone { opacity: .35; }
   .ct-tip { margin: auto 6px 4px; padding-top: 16px; font-size: 14px; color: var(--text-muted); } .ct-tip b { display: block; font-size: 15px; color: var(--text); } .ct-none { margin: 4px 6px; color: var(--text-muted); }
   .ct-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
@@ -83,7 +83,7 @@
   /* what opens or appears under a finger or key ignores presses for half a second */
   const hush = { pop: -999, toast: -999, ev: -999, arm: -999 }, fresh = (k) => performance.now() - hush[k] < 500;
   root.addEventListener('click', (e) => { const k = e.target.closest('.ct-pop') ? 'pop' : e.target.closest('.ct-toast') ? 'toast' : e.target.closest('[data-id]') ? 'ev' : ''; if (k && fresh(k)) { e.stopPropagation(); e.preventDefault(); } }, true);
-  const ring = (x) => { if (!hf.preview) ((x && root.querySelector(`[data-id="${x.id}"]`)) || $('new')).focus({ preventScroll: true }); }, monday = (d) => d - (date(d).getDay() + 6) % 7;
+  const ring = (x) => { if (hf.preview) return; const el = (x && root.querySelector(`[data-id="${x.id}"]`)) || $('new'); el.focus({ preventScroll: true }); if (el.closest('.ct-list')) el.scrollIntoView({ block: 'nearest' }); }, monday = (d) => d - (date(d).getDay() + 6) % 7;
 
   function draw(slide = 0) {
     const had = document.activeElement?.closest('[data-id]')?.dataset.id;

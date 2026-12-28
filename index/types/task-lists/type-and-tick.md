@@ -3,7 +3,7 @@
 
 Type a task with its date in one line, press Enter, tick it when done.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: One person's tasks or a short list inside a customer, order or project.
@@ -30,8 +30,9 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Recognises today, tomorrow, weekdays, dates such as 14 jan, "every Monday", and @ with a name. The recognised words leave the title
+- Recognises today, tomorrow, weekdays, dates such as 14 jan, "every Monday" or "every fri", and @ with a name. The recognised words leave the title
 - Pressing x at a recognised word keeps it as plain text
+- A weekday after "the", "our" or "last" is part of the title: "the Friday report" gets no date
 - Typing @ opens the list of people; letters narrow it
 - Pasting several lines adds one task per line, with one Undo
 - Ticked rows wait 4 seconds, longer while the pointer is over the list, so nothing moves under the hand
@@ -49,7 +50,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Enter in the field: add
-- Escape in the field: close the people list, then empty the field
+- Escape in the field: close the people list, then empty the field, with Undo
 - Space on a tick: done or open again
 - Arrow up, arrow down: the same control in the next row
 - Alt + arrow up or down: move the task
@@ -89,9 +90,8 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 
 ## Tested by agents, not by people
 
-- Feel: As quick as a paper list: type, Enter, tick. The day in the words is understood and shown before saving.
-- Reached 8 of 10 goals, 1.3 presses on average, ease 4.9 of 7
-- Easy: Adding with a date took one line and Enter; Ticked rows wait a moment, and Undo names the task; Works the same on a phone
-- Hard: What is late does not come to the top; Three presses to move a date on a phone
-- Still open: A weekday in the middle of a sentence is taken as the date until its x is pressed
+- Feel: The fastest way from head to list. It writes down very well and says little about what comes first.
+- Reached 8 of 10 goals, 2 presses on average, ease 4.6 of 7
+- Easy: One line and Enter, and the day is understood; Undo names the task, and the tick itself also takes it back; It shows what it understood before saving
+- Hard: What to do first has to be read out of the list; Giving a task away takes three presses
 - Verdict: ship

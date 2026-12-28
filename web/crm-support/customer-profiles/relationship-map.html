@@ -29,7 +29,7 @@
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .bar > :last-child { margin-left: auto; }
   .main { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6); align-items: start; }
   .left { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); min-width: 0; } .canvas { overflow: auto; padding: 12px 12px 12px 4px; margin: -8px -4px 0; } .map { position: relative; margin-inline: auto; } .map svg { position: absolute; inset: 0; pointer-events: none; } .map path { fill: none; stroke: var(--line-press); stroke-width: 1.5; }
-  .node { position: absolute; box-sizing: border-box; width: var(--w); min-height: 92px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; line-height: 18px; text-align: left; cursor: pointer; touch-action: pan-x pan-y; overflow-wrap: anywhere; } .node:hover { background: var(--wash-1); background-color: color-mix(in oklab, var(--text) 4%, var(--surface)); }
+  .node { position: absolute; box-sizing: border-box; width: var(--w); min-height: 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; line-height: 18px; text-align: left; cursor: pointer; touch-action: pan-x pan-y; overflow-wrap: anywhere; } .node:hover { background: var(--wash-1); background-color: color-mix(in oklab, var(--text) 4%, var(--surface)); }
   .node b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: var(--fw-strong); } .node > small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .node.is-gap > small { white-space: normal; } .node small { font-size: var(--fs-13); color: var(--text-muted); } .node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node.is-over { border-color: var(--accent); background: var(--wash-accent); } .node.is-drag { z-index: 3; box-shadow: var(--shadow); cursor: grabbing; } .node.is-gone, .node.is-gap { border-style: dashed; border-color: var(--line-field); } .node.is-gone b { color: var(--text-muted); text-decoration: line-through; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .node .is-cold { color: var(--warn); } .node.is-out { border-color: var(--line); } .node.is-out b { color: var(--text-muted); font-weight: var(--fw-regular); }
   .num { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); font-weight: var(--fw-strong); } .node .num { position: absolute; right: -8px; top: -8px; }
@@ -94,8 +94,8 @@
   const tags = (p) => p.roles.map((r) => `<span class="ui-badge ${r === 'approves' ? 'ui-badge--accent' : ''}">${ROLES[r]}</span>`).join('');
   const talk = (p) => p.gone ? p.last : p.last ? `Spoke ${p.last === 'Today' ? 'today' : p.last}` : 'Never spoken';
   const num = (p) => { const i = mode === 'path' ? steps().findIndex((s) => s[1]?.id === p.id) : -1; return i < 0 ? '' : `<span class="num" aria-label="Step ${i + 1}">${i + 1}</span>`; };
-  let W = 160; const GX = 16, HGT = 112, GY = 40;
-  function map() {
+  let W = 160; let HGT = 92; const GX = 16, GY = 40;
+  function map(again) {
     const cols = (p) => { const k = kids(p.id); return k.length ? k.reduce((s, c) => s + cols(c), 0) : 1; }, n = all.length === 1 ? 2 : all.filter((p) => !p.up).reduce((s, p) => s + cols(p), 0);
     W = Math.max(132, Math.min(160, Math.floor(($('#stage').clientWidth - 16 - (n - 1) * GX) / n)));
     let x = 0, deep = 0; const at = {};
@@ -107,6 +107,8 @@
     const lines = lone ? line([(W + GX) / 2, 0], [0, 1]) + line([(W + GX) / 2, 0], [W + GX, 1]) : all.filter((p) => p.up).map((p) => line(at[p.up], at[p.id])).join('');
     const was = $('.canvas')?.scrollLeft;
     $('#stage').innerHTML = `<div class="canvas"><div class="map" style="--w:${W}px;width:${w}px;height:${hh}px"><svg width="${w}" height="${hh}" aria-hidden="true">${lines}</svg>${all.map((p) => `<button class="node ${p.gone ? 'is-gone' : ''} ${mode === 'path' && !num(p) ? 'is-out' : ''}" data-id="${p.id}" aria-pressed="${p.id === sel}" aria-label="${h(`${p.n}, ${p.job}. ${p.roles.length ? `${p.roles.map((r) => ROLES[r]).join(', ')}. ` : ''}${talk(p)}${p.up ? `. Answers to ${get(p.up).n}` : ''}`)}" style="left:${at[p.id][0]}px;top:${at[p.id][1] * (HGT + GY)}px;height:${HGT - 8}px">${num(p)}<b>${h(p.n)}</b><small>${h(p.job)}</small>${p.roles.length ? `<span class="tags">${tags(p)}</span>` : `<small class="${p.last ? '' : 'is-cold'}">${talk(p)}</small>`}</button>`).join('')}${gaps}</div></div>`;
+    /* every card is as high as the one that says most */
+    if (!again) { const most = Math.max(80, ...$$('.node').map((n) => { n.style.height = 'auto'; const v = n.offsetHeight; n.style.height = `${HGT - 8}px`; return v; })); if (most + 8 !== HGT) { HGT = most + 8; if (was != null) $('.canvas').scrollLeft = was; return map(true); } }
     const c = $('.canvas'), l = at[sel]?.[0] ?? 0; c.scrollLeft = was ?? 0; if (l < c.scrollLeft || l + W + 16 > c.scrollLeft + c.clientWidth) c.scrollLeft = l - (c.clientWidth - W) / 2;
   }
   function list() {
@@ -127,12 +129,13 @@
     const does = { orders: 'orders', checks: 'checks it', approves: 'approves it', pays: 'pays' };
     $('#path').innerHTML = steps().map(([r, p], i) => `<li>${i ? icon('arrow-right', 'sm') : ''}<span class="num">${i + 1}</span><span>${p ? `<b>${h(p.n.split(' ')[0])}</b> ${does[r]}` : `<b>Nobody</b> ${does[r]}`}</span></li>`).join('');
   }
+  const orderers = () => { const n = all.filter((p) => p.roles.includes('orders') && !p.gone).map((p) => p.n.split(' ')[0]); return n.length > 1 ? `Press ${n.slice(0, -1).join(', ')} or ${n.at(-1)} to see the path of their orders.` : ''; };
   function draw() {
     const gone = all.find((p) => p.gone);
     $('#alert').hidden = !gone; $('#alert').innerHTML = gone ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${gone.n} left. Nobody checks orders over $2,000 now.</p><p>Order 4182 was checked before he left. The next one has nobody.</p></div><button class="ui-btn ui-btn--sm" id="fix">Choose somebody</button></div>` : '';
     narrow.matches || view === 'list' ? list() : map(); card();
     const miss = [['approves', 'Who approves?'], ['pays', 'Who pays?']].filter(([r]) => !gone && !withRole(r)); $('#gaps').hidden = !miss.length || (all.length === 1 && !!$('.map')); $('#gaps').innerHTML = `<span class="ui-muted">Not known yet:</span>${miss.map(([r, t]) => `<button class="ui-btn" data-gap="${r}">${t}</button>`).join('')}`; path();
-    $('#hint').textContent = all.length === 1 ? '' : mode === 'path' ? 'Press Marta, Tobias or Leila to see the path of their orders.' : view === 'map' ? 'Drag a person onto the one they answer to, or choose it at the right.' : ''; $('#hint').hidden = !$('#hint').textContent;
+    $('#hint').textContent = all.length === 1 ? '' : mode === 'path' ? orderers() : view === 'map' ? 'Drag a person onto the one they answer to, or choose it at the right.' : ''; $('#hint').hidden = !$('#hint').textContent;
   }
   function edit(fn, said, focus) { const was = structuredClone(all), ws = sel; fn(); draw(); const back = () => $(focus) ?? $(`[data-id="${sel}"]`); back()?.focus({ preventScroll: true }); setTimeout(() => back()?.focus({ preventScroll: true }), 60); toast(said, { at: $('#sheet').open ? 'top' : undefined, action: 'Undo', onAction() { all = was; sel = ws; draw(); back()?.focus({ preventScroll: true }); } }); }
   const answers = (id, up) => { const p = get(id); edit(() => { p.up = up || null; sel = id; }, up ? `${p.n} answers to ${get(up).n}` : `${p.n} answers to nobody`, $('#sheet').open ? '#sheet [data-up]' : document.activeElement?.matches('[data-up]') ? '#card [data-up]' : `[data-id="${id}"]`); };
@@ -142,6 +145,7 @@
     if (g || e.target.closest('#add')) { $('#new-f').reset(); $('#new-f').dataset.role = g?.dataset.gap ?? ''; $('#new-t').textContent = g ? (g.dataset.gap === 'pays' ? 'Who pays?' : 'Who approves?') : 'Add a person'; $('#n3').innerHTML = `<option value="">Nobody</option>${all.filter((q) => !q.gone).map((q) => `<option value="${q.id}" ${q.id === (g ? '' : sel) ? 'selected' : ''}>${h(q.n)}</option>`).join('')}`; ui.open('new', e.target.closest('button')); }
     if (e.target.closest('#fix')) { sel = all.find((p) => p.gone).id; draw(); if (narrow.matches) ui.open('sheet', $('#fix')); setTimeout(() => $(narrow.matches ? '#card2 [data-take]' : '#card [data-take]').focus(), 40); }
   });
+  $('#n1').addEventListener('input', () => $('#n1').setCustomValidity($('#n1').value && !$('#n1').value.trim() ? 'Type a name' : ''));
   $('#new-f').addEventListener('submit', () => { const n = $('#n1').value.trim(); if (!n) return; const id = `p${all.length}-${n.length}`, r = $('#new-f').dataset.role; edit(() => { all.push(person(id, n, $('#n2').value.trim() || 'Job not known', $('#n3').value || null, r ? [r] : [], null)); if (r === 'approves') all.forEach((p) => { if (p.id !== id && !p.up) p.up = id; }); sel = id; }, `${n} added`, `[data-id="${id}"]`); });
   document.addEventListener('change', (e) => {
     const el = e.target, p = get(sel);

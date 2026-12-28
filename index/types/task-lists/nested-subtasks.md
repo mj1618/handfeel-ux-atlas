@@ -3,7 +3,7 @@
 
 Tasks inside tasks: Tab moves one level in, Enter starts the next.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Breaking a large piece of work into parts, alone or in a meeting.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Title, number done, Hide done
+1. Title, number done, Hide done or Show done
 2. Row: grip, fold arrow, tick, text, done of direct parts, person, date, More
 3. Path of parents while only one branch is shown
 4. Hints for the keys at the end
@@ -61,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-A bar above the keyboard has buttons for level in, level out, up and down. Each level is indented less. Person and date stand under the text; Due and Give to are in the More menu.
+"Add a task" stays at the bottom of the screen. While writing, a bar above the keyboard has buttons for level in, level out, up and down. Each level is indented less. Person and date stand under the text; Due and Give to are in the More menu.
 
 ## Accessibility
 
@@ -91,9 +91,8 @@ A bar above the keyboard has buttons for level in, level out, up and down. Each 
 
 ## Tested by agents, not by people
 
-- Feel: Good for thinking in parts with the keyboard. A new unrelated task has to look for its place.
-- Reached 6 of 10 goals, 1.1 presses on average, ease 4.1 of 7
-- Easy: Enter and Tab build the list without a mouse; Date and person can be changed in the row or its menu
-- Hard: Nothing says what comes next; "Add a task" is below a long list; Deep rows get narrow on a phone
-- Still open: On a phone the way to add a task is far down the page
-- Verdict: ship-with-caveats
+- Feel: Writes like a text editor, and the parts fall into place with Enter and Tab.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4 of 7
+- Easy: Enter, Tab and Alt with the arrows do everything; Dragging shows both the place and the level; On a phone Add stays in reach
+- Hard: Does not say what comes first; A day in the words is not understood
+- Verdict: ship

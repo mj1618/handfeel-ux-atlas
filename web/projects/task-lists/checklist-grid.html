@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  #page { max-width: 1320px; margin-inline: auto; width: 100%; gap: var(--sp-4); height: 100dvh; min-height: 520px; display: flex; flex-direction: column; padding-bottom: var(--sp-6); }
+  #page > * { flex: none; min-width: 0; }
+  .head { display: flex; align-items: center; gap: var(--sp-3); } .head h1 { flex: 1; min-width: 0; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; } .bar .find { width: 260px; flex: 0 1 auto; } .bar .end { margin-left: auto; display: flex; gap: var(--sp-2); }
+  .bar .what { font-size: var(--fs-16); line-height: 24px; } .bar .what + span { color: var(--text-muted); }
+
+  /* the grid */
+  #page > #wrap { flex: 0 1 auto; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); scroll-padding: 108px 8px 8px calc(var(--first) + 8px); --first: 288px; }
+  .m { width: 100%; min-width: calc(var(--first) + var(--n) * 90px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  .m col:first-child { width: var(--first); }
+  .m thead { position: sticky; top: 0; z-index: 3; } .m th { font-weight: var(--fw-regular); text-align: left; padding: 0; } .m thead th { background: var(--surface); }
+  .m .pin { position: sticky; left: 0; z-index: 1; background: var(--surface); border-right: 1px solid var(--line-press); }
+  .m thead tr:first-child th { height: 36px; } .m thead tr:last-child th { height: 68px; vertical-align: top; border-bottom: 1px solid var(--line-press); }
+  .m thead .pin { vertical-align: bottom !important; padding: 0 var(--sp-4) 10px; color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line-press); }
+  .m tbody > tr > * { height: 56px; border-bottom: 1px solid var(--line); } .m tbody > tr:last-child > * { border-bottom: 0; }
+  .m .new { border-left: 1px solid var(--line); } .m .pin + .new, .m thead tr:last-child th:first-child { border-left: 0; }
+  .m tbody tr:hover > td { background: var(--wash-1); } .m tbody tr:hover > .pin { background: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+  .m thead .hot { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); } .m tbody .hot, .m tbody tr:hover > .hot { background: var(--wash-accent); }
+  .m button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: inherit; } .m button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  .grp { display: flex; align-items: center; gap: 4px; width: 100%; height: 36px; padding: 0 6px !important; font-weight: var(--fw-strong) !important; font-size: var(--fs-13) !important; white-space: nowrap; overflow: hidden; } .grp:hover, .stp:hover { background: var(--wash-1) !important; } .grp span { overflow: hidden; text-overflow: ellipsis; }
+  .stp { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; width: 100%; height: 68px; padding: 4px 6px 10px !important; text-align: center !important; font-size: var(--fs-13) !important; line-height: 17px !important; overflow-wrap: anywhere; } .stp small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .stp b { font-weight: var(--fw-medium); }
+  .hot .stp b { color: var(--accent); }
+  .nm { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 56px; padding: 7px var(--sp-4) !important; line-height: 20px !important; } .nm > b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .nm:hover > b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+  .nm small { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .nm .of { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .m td { position: relative; padding: 0; }
+  .c { display: grid; justify-items: center; align-content: center; gap: 3px; width: 100%; height: 100%; min-height: 56px; padding: 0 !important; font-size: var(--fs-12) !important; line-height: 14px !important; color: var(--text-muted) !important; } .c.late { color: var(--bad) !important; } .c.is-warn { color: var(--warn) !important; }
+  .box { position: relative; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--line-field); border-radius: min(var(--r-sm), 5px); background: var(--surface); } .c:hover .box { border-color: var(--text); }
+  .is-done .box { border-color: transparent; background: color-mix(in srgb, var(--accent) 13%, var(--surface)); color: var(--accent); } .late .box { border-color: var(--bad); } .is-wait .box { border-style: dashed; } .is-na .box { border-color: transparent; background: none; } .box .ui-icon { width: 16px; height: 16px; }
+  .noted { position: absolute; right: calc(100% + 5px); top: 1px; color: var(--text-muted); }
+  .sum { font-variant-numeric: tabular-nums; font-size: var(--fs-13); }
+  .dots { position: absolute; right: 2px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 24px; height: 28px; padding: 0 !important; border-radius: var(--r-sm); color: var(--text-muted) !important; opacity: 0; } td:hover .dots, .c:focus + .dots, .dots[aria-expanded="true"], .dots:focus { opacity: 1; } .dots:hover { background: var(--wash-2) !important; color: var(--text) !important; }
+  @media (hover: none) { .dots { opacity: 1; height: 44px; } .c:has(.box + span) + .dots { top: calc(50% - 9px); height: 38px; } [data-k="keys"] { display: none; } }
+  .m tr.is-now > * { animation: lit 2.6s ease-out; } @keyframes lit { 0%, 50% { background-color: color-mix(in srgb, var(--accent) 10%, var(--surface)); } }
+
+  /* one customer or one step: the panel, and the whole job on a phone */
+  #one-b { display: block; outline: 0; } #one .ui-dialog__head { align-items: flex-start; } #one .t { flex: 1; min-width: 0; } #one .t p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .g { padding: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-14); line-height: 20px; border-bottom: 1px solid var(--line); } .g:first-child { padding-top: var(--sp-2); }
+  .r { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); min-height: 60px; border-bottom: 1px solid var(--line); }
+  .r label { display: grid; align-content: center; min-height: 60px; padding: 8px 0; line-height: 20px; overflow-wrap: anywhere; cursor: pointer; } .r small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .r small.late { color: var(--bad); } .r .note { margin-top: 2px; color: var(--text); }
+  .r .ui-check { width: 22px; height: 22px; } .r > .ui-icon { justify-self: center; color: var(--text-muted); }
+  .ix .ui-list__row { width: 100%; text-align: left; min-height: 64px; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: inherit; cursor: pointer; } .ix small.late { color: var(--bad); } .ix .ui-two > span { white-space: normal; overflow-wrap: anywhere; } .ix .ui-two { flex: 1; min-width: 0; } .ix .ui-list__end { flex: none; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ix h2 { font-size: var(--fs-14); line-height: 20px; padding: var(--sp-5) 0 var(--sp-2); border-bottom: 1px solid var(--line); } .ix h2:first-child { padding-top: 0; }
+  @media (hover: none) { .kk { display: none; } }
+  .m-d { max-width: 260px; padding: 0 8px 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; }
+  .float .ui-menu__label { max-width: 260px; }
+  #note-p { width: 300px; } #note-p form { display: grid; gap: var(--sp-3); } #note-p .ui-row { justify-content: flex-end; }
+  .keys { display: grid; grid-template-columns: auto auto; gap: 8px var(--sp-5); align-items: center; margin: 0; } .keys dd { margin: 0; color: var(--text-muted); } .keys dt { white-space: nowrap; }
+  @media (max-width: 1000px) { #page > #wrap { --first: 224px; } .bar .find { width: 200px; } }
+  @media (max-width: 719px) {
+    #page { height: auto; min-height: 0; padding-bottom: 88px; } .m-d, .float .ui-menu__label { max-width: none; } .bar { flex-wrap: wrap; } .bar .find { width: 100%; } .bar .ui-segment { display: flex; width: 100%; order: -1; } .bar .ui-segment > button { flex: 1; } .bar .end:empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><h1>New business customers</h1><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add customer</button></header>
+  <div id="alert" hidden></div>
+  <div class="bar" id="bar">
+    <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a customer" aria-label="Find a customer" data-ui-key="/"></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="seg"></span>
+    <span class="end" id="end"></span>
+  </div>
+  <div class="bar" id="bar2" role="group" aria-label="One step" hidden></div>
+  <div id="wrap" hidden></div>
+  <div class="ix" id="ix" hidden></div>
+  <div id="none" hidden></div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="one"><div class="ui-dialog__head"><div class="t"><h2 class="ui-dialog__title" id="one-t"></h2><p id="one-s"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="-1"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="1"><i data-ui-icon="arrow-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b" tabindex="-1" autofocus></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sm" id="new"><form id="new-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add customer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Customer</label><input class="ui-input" id="nm" autocomplete="off" autofocus aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="st">Starts</label><div class="ui-control" data-ui-date id="st-w"><input class="ui-input" id="st" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <p class="ui-small ui-muted" id="new-h"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add customer</button></div></form></dialog>
+
+<div class="ui-popover" id="note-p" popover role="dialog" aria-label="Note"><form><div class="ui-field"><label class="ui-label" for="note-t">Note</label><textarea class="ui-textarea" id="note-t" rows="3" autofocus></textarea></div><div class="ui-row"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Save note</button></div></form></div>
+<div class="ui-popover" id="keys" popover role="dialog" aria-label="Keys"><dl class="keys"><dt><kbd class="ui-kbd">↑</kbd> <kbd class="ui-kbd">↓</kbd> <kbd class="ui-kbd">←</kbd> <kbd class="ui-kbd">→</kbd></dt><dd>Move</dd><dt><kbd class="ui-kbd">Space</kbd></dt><dd>Tick, or take it off</dd><dt><kbd class="ui-kbd">W</kbd></dt><dd>Waiting for customer</dd><dt><kbd class="ui-kbd">N</kbd></dt><dd>Not needed</dd><dt><kbd class="ui-kbd">Enter</kbd></dt><dd>Note, date, person</dd><dt><kbd class="ui-kbd" data-ui-kbd="mod+z"></kbd></dt><dd>Undo</dd></dl></div>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], byId = (i) => document.getElementById(i);
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => ({ 0: 'today', 1: 'tomorrow', '-1': 'yesterday' }[gap(s)] ?? day(s));
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => PEOPLE[p][0], who = (p) => (p === ME ? 'you' : full(p)), cap = (t) => t[0].toUpperCase() + t.slice(1);
+  const face = (p) => `<span class="ui-avatar ui-avatar--xs ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+  /* ---- the steps, the same for every customer: days are counted from the start ---- */
+  const S = ui.state, BIG = S === 'many';
+  const STEPS = [['Contract', 'Contract signed', 3, 'hannah'], ['Contract', 'Credit check', 5, 'grace'], ['Contract', 'Payment terms', 7, 'grace'],
+    ...(BIG ? [['Delivery', 'Delivery addresses', 8, 'tom'], ['Delivery', 'Access and lift times', 8, 'tom'], ['Delivery', 'Invoice address', 8, 'grace']] : []),
+    ['Set-up', 'Account open', 9, 'marcus'], ['Set-up', 'Price list', 14, 'daniel'], ['Set-up', 'Logins sent', 16, 'marcus'],
+    ...(BIG ? [['Set-up', 'Approval limits', 16, 'marcus'], ['Set-up', 'Favourites list', 18, 'daniel']] : []),
+    ['First weeks', 'Training call', 21, 'aisha'], ['First weeks', 'First order', 28, 'aisha'], ['First weeks', '30-day check', 56, 'hannah']].map(([g, name, days, p], i) => ({ i, g, name, days, p }));
+  const GROUPS = [...new Set(STEPS.map((s) => s.g))], folded = new Set(BIG ? ['Contract', 'Delivery'] : []);
+  const weekday = (s) => { const d = D.fromIso(s).getDay(); return d === 6 ? plus(2, s) : d === 0 ? plus(1, s) : s; };
+  let uid = 0;
+  /* x done, . open, w waiting for the customer, - not needed */
+  const C = (name, start, code) => { const c = { id: ++uid, name, start, cells: [] };
+    STEPS.forEach((s, i) => { const k = code[i] ?? '.', due = weekday(plus(s.days, start)); let on = weekday(plus(-((uid + i) % 4), due)); if (gap(on) >= 0) on = weekday(plus(-4 - (uid % 2))); if (on < start) on = start; c.cells.push({ k, by: s.p, on, since: k === 'w' ? weekday(plus(-5 - uid)) : '' }); }); return c; };
+  let list = [C('Harbour Dental Group', '2026-11-02', 'xxxxxxxx.'), C('Riverside Community Health and Family Centre', '2026-11-09', 'xxxxxxxw.'), C('Marlow College', '2026-11-16', 'x-xxxxxx.'), C('Pell Rowe Architects', '2026-11-23', 'xxxxxx.x.'), C('Fernway Hotels', '2026-11-30', 'xxxxxxx..'), C('Cooper and Vale Accountants', '2026-12-01', 'xxxxxxx..'), C('Lantern Street Books', '2026-12-07', 'xxxx.x...'), C('Bellbird Primary School', '2026-12-07', 'x-xxxx-..'), C('Tidewell Insurance', '2026-12-09', 'xwxxx....'), C('Brightside Childcare', '2026-12-14', 'xxxx.....'), C('Greenacre Property', '2026-12-16', 'xxx......'), C('Northside Physiotherapy', '2026-12-21', 'w........')];
+  if (!BIG) { list[6].cells[4].note = 'They want prices without delivery. Ask Daniel for the short list.'; list[8].cells[1].note = 'We asked for the accounts of the last two years.'; list[11].cells[0].note = 'The director signs when she is back on 6 January.'; list[3].cells[6].who = 'tom'; }
+  if (BIG) { const a = ['Northern', 'Lakeside', 'Hillcrest', 'Central', 'Eastgate', 'Parkview', 'Station Road', 'Westfield', 'Oakdene', 'Kingsway'], b = ['Dental', 'Legal', 'Primary School', 'Veterinary Clinic', 'Accountants', 'Physiotherapy']; list = [];
+    for (let i = 0; i < 60; i++) { const start = weekday(plus(-58 + i)); list.push(C(`${a[i % 10]} ${b[Math.floor(i / 10)]}`, start, STEPS.map((s) => { const g = gap(plus(s.days, start)); return (i + s.i) % 17 === 3 ? '-' : g < 0 ? ((i * 7 + s.i * 3) % 23 === 1 && g > -12 ? '.' : (i * 5 + s.i) % 29 === 4 && g > -20 ? 'w' : 'x') : '.'; }).join(''))); } list.sort((x, y) => (x.start < y.start ? -1 : x.start > y.start ? 1 : 0)); }
+  if (S === 'all-done') list.forEach((c, i) => c.cells.forEach((x, j) => { if (x.k !== '-') { x.k = 'x'; if (gap(x.on) > -1) x.on = plus(-1 - ((i + j) % 5)); } }));
+  if (S === 'empty') list = [];
+  let offline = S === 'not-saved'; if (offline) { Object.assign(list[6].cells[4], { k: 'x', by: ME, on: NOW, lost: true }); Object.assign(list[9].cells[4], { k: 'x', by: ME, on: NOW, lost: true }); }
+
+  /* ---- what a cell says ---- */
+  const dueOf = (c, s) => c.cells[s.i].due ?? weekday(plus(s.days, c.start)), pOf = (c, s) => c.cells[s.i].who ?? s.p;
+  const left = (x) => x.k === '.' || x.k === 'w', isLate = (c, s) => c.cells[s.i].k === '.' && gap(dueOf(c, s)) < 0;
+  const short = (c, s) => { const x = c.cells[s.i], g = gap(dueOf(c, s)); return x.lost ? 'Not saved' : x.k === 'x' ? '' : x.k === '-' ? 'Not needed' : x.k === 'w' ? 'Waiting' : g < 0 ? `${many(-g, 'day')} late` : g === 0 ? 'Today' : g === 1 ? 'Tomorrow' : g < 7 ? WEEK[D.fromIso(dueOf(c, s)).getDay()] : ''; };
+  const long = (c, s, plain) => { const x = c.cells[s.i], d = dueOf(c, s), p = plain && pOf(c, s) === s.p ? '' : `, ${who(pOf(c, s))}`; return x.lost ? 'Ticked by you, not saved yet' : x.k === 'x' ? `Ticked by ${who(x.by)}, ${when(x.on)}` : x.k === '-' ? 'Not needed for this customer' : x.k === 'w' ? `Waiting for the customer since ${when(x.since)}` : isLate(c, s) ? `${many(-gap(d), 'day')} late, was due ${day(d)}${p}` : `Due ${when(d)}${p}`; };
+  /* a late step comes first, also when an earlier one waits for the customer */
+  const next = (c, days) => { const s = STEPS.find((q) => isLate(c, q)) ?? STEPS.find((q) => left(c.cells[q.i])); if (!s) return 'All done'; const x = c.cells[s.i], g = gap(dueOf(c, s)); return x.k === 'w' ? `Waiting for customer: ${h(s.name)}` : `Next: ${h(s.name)}${g < 0 ? `, <span class="late">${days ? short(c, s) : 'late'}</span>` : g === 0 ? ', today' : ''}`; };
+  const doneOf = (c, steps = STEPS) => [steps.filter((s) => c.cells[s.i].k === 'x').length, steps.filter((s) => c.cells[s.i].k !== '-').length];
+  const leftIn = (s) => list.filter((c) => left(c.cells[s.i])), finished = () => list.filter((c) => !c.cells.some(left));
+  const cls = (c, s) => { const x = c.cells[s.i]; return x.lost ? 'is-done is-warn' : x.k === 'x' ? 'is-done' : x.k === '-' ? 'is-na' : x.k === 'w' ? 'is-wait' : isLate(c, s) ? 'late' : ''; };
+
+  /* ---- which rows are shown: worked out when a filter is chosen, so nothing leaves while people tick ---- */
+  let view = { by: 'all', step: null, ids: null }, query = '', phoneBy = 'customers', cur = { r: 0, c: 1 }, lit = null;
+  const small = matchMedia('(max-width: 719px)');
+  const setView = (by, step = null) => { view = { by, step, ids: by === 'all' ? null : new Set(list.filter((c) => (by === 'step' ? left(c.cells[step.i]) : STEPS.some((s) => (by === 'late' ? isLate(c, s) : c.cells[s.i].k === 'w')))).map((c) => c.id)) }; if (step) folded.delete(step.g); };
+  const rowsNow = () => list.filter((c) => (!view.ids || view.ids.has(c.id)) && ui.matches(c.name, query));
+  const colsNow = () => GROUPS.flatMap((g) => (folded.has(g) ? [{ g, fold: true, first: true }] : STEPS.filter((s) => s.g === g).map((s, i) => ({ g, s, first: !i }))));
+
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const a = document.activeElement, k = a?.dataset?.k, seen = k && a.matches(':focus-visible'); if (a?.dataset?.uiTip) a.blur(); draw(); if (k && document.activeElement?.dataset?.k !== k) $$(`[data-k="${CSS.escape(k)}"]`).find((x) => x.getClientRects().length)?.focus({ preventScroll: true, focusVisible: seen });
+    if (k && document.activeElement === document.body) $$('#wrap [tabindex="0"], #ix button').find((x) => x.getClientRects().length)?.focus({ preventScroll: true, focusVisible: seen }); };
+  function paintGrid() {
+    const rows = rowsNow(), cols = colsNow(); cur.c = Math.min(cur.c, cols.length); cur.r = Math.min(cur.r, Math.max(0, rows.length - 1));
+    const tab = (r, c) => `data-r="${r}" data-c="${c}" tabindex="${r === cur.r && c === cur.c ? 0 : -1}"`;
+    let at = 0; const groups = GROUPS.map((g) => { const n = cols.filter((c) => c.g === g).length, from = at + 1; at += n; const shut = folded.has(g); return `<th class="new" scope="colgroup" colspan="${n}"><button class="grp" data-fold="${h(g)}" data-k="g-${h(g)}" ${tab(-2, from)} aria-expanded="${!shut}"${shut ? ` data-ui-tip="${h(g)}: show ${many(STEPS.filter((s) => s.g === g).length, 'step')}"` : ''}>${icon(shut ? 'chevron-right' : 'chevron-down', 'sm')}<span>${h(g)}</span></button></th>`; }).join('');
+    const heads = cols.map((c, i) => { const hot = view.step && c.s === view.step ? ' hot' : '';
+      if (c.fold) { const n = STEPS.filter((s) => s.g === c.g).reduce((t, s) => t + leftIn(s).length, 0); return `<th class="new" scope="col"><button class="stp" data-fold="${h(c.g)}" data-k="gf-${h(c.g)}" ${tab(-1, i + 1)}><b>${many(STEPS.filter((s) => s.g === c.g).length, 'step')}</b><small>${n ? `${n} left` : 'All done'}</small></button></th>`; }
+      const n = leftIn(c.s).length; return `<th class="${c.first ? 'new' : ''}${hot}" scope="col"><button class="stp" data-step="${c.s.i}" data-k="h${c.s.i}" ${tab(-1, i + 1)} aria-pressed="${!!hot}" data-ui-tip="${hot ? 'Show all customers' : n ? `Show the ${n} left` : 'Nothing left'}" aria-label="${h(c.s.name)}, ${n ? `${n} left` : 'all done'}. Show only these"><b>${h(c.s.name)}</b><small>${n ? `${n} left` : 'All done'}</small></button></th>`; }).join('');
+    const body = rows.map((c, r) => { const [n, of] = doneOf(c);
+      return `<tr data-id="${c.id}"${lit === c.id ? ' class="is-now"' : ''}><th class="pin" scope="row"><button class="nm" data-one="${c.id}" data-k="n${c.id}" ${tab(r, 0)}><b>${h(c.name)}</b><span class="of">${n} of ${of}</span><small>${next(c)}</small></button></th>${cols.map((q, i) => {
+        if (q.fold) { const [a, b] = doneOf(c, STEPS.filter((s) => s.g === q.g)); return `<td class="new"><button class="c" data-fold="${h(q.g)}" data-k="f${c.id}-${h(q.g)}" ${tab(r, i + 1)} aria-label="${h(q.g)}, ${h(c.name)}: ${a} of ${b} done. Show the steps"><span class="sum">${a === b ? icon('check', 'sm') : `${a} of ${b}`}</span></button></td>`; }
+        const x = c.cells[q.s.i], t = short(c, q.s), l = long(c, q.s), k = `c${c.id}-${q.s.i}`;
+        return `<td class="${q.first ? 'new' : ''}${q.s === view.step ? ' hot' : ''}"><button class="c ${cls(c, q.s)}" data-cell="${c.id}-${q.s.i}" data-k="${k}" ${tab(r, i + 1)}${x.k === '-' ? ' aria-haspopup="menu"' : ` role="checkbox" aria-checked="${x.k === 'x'}"`} aria-label="${h(`${q.s.name}, ${c.name}. ${l}${x.note ? `. Note: ${x.note}` : ''}`)}" data-ui-tip="${h(l + (x.note ? `. ${x.note}` : ''))}"><span class="box">${x.k === 'x' ? icon('check', 'sm') : x.k === 'w' ? icon('clock', 'sm') : x.k === '-' ? icon('minus', 'sm') : ''}${x.note ? `<span class="noted">${icon('chat', 'sm')}</span>` : ''}</span>${t ? `<span>${t}</span>` : ''}</button><button class="dots" tabindex="-1" data-more="${c.id}-${q.s.i}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${h(q.s.name)}, ${h(c.name)}">${icon('more', 'sm')}</button></td>`; }).join('')}</tr>`; }).join('');
+    $('#wrap').innerHTML = `<table class="m" role="grid" aria-label="Steps for each customer" aria-rowcount="${rows.length + 2}" style="--n:${cols.length}"><colgroup><col>${cols.map(() => '<col>').join('')}</colgroup><thead><tr><th class="pin" rowspan="2" scope="col">Customer</th>${groups}</tr><tr>${heads}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+  function paintIndex() {
+    const row = (kind, id, name, sub, end) => `<li><button class="ui-list__row" data-open="${kind}" data-id="${id}" data-k="${kind}${id}"><span class="ui-two ui-two--wrap"><span>${h(name)}</span><small>${sub}</small></span><span class="ui-list__end">${end}${icon('chevron-right', 'sm')}</span></button></li>`;
+    $('#ix').innerHTML = phoneBy === 'customers' ? `<ul class="ui-list ui-list--flush">${rowsNow().map((c) => row('customer', c.id, c.name, next(c, true), doneOf(c).join(' of '))).join('')}</ul>`
+      : GROUPS.map((g) => `<h2>${h(g)}</h2><ul class="ui-list ui-list--flush">${STEPS.filter((s) => s.g === g).map((s) => { const n = leftIn(s).length, late = list.filter((c) => isLate(c, s)).length, w = list.filter((c) => c.cells[s.i].k === 'w').length; return row('step', s.i, s.name, [late && `<span class="late">${late} late</span>`, w && `${w} waiting for customer`].filter(Boolean).join(', ') || (n ? 'Nothing late' : 'Nothing left to do'), n ? `${n} left` : 'All done'); }).join('')}</ul>`).join('');
+  }
+  function paint() {
+    keep(() => {
+      const phone = small.matches, none = !list.length, rows = rowsNow(), one = view.step && !phone;
+      if (!phone && !none && rows.length) paintGrid(); else $('#wrap').innerHTML = ''; if (phone && !none) paintIndex(); else $('#ix').innerHTML = '';
+      const nothing = none || (!rows.length && !(phone && phoneBy === 'steps')); $('#wrap').hidden = phone || nothing; $('#ix').hidden = !phone || nothing; $('#none').hidden = !nothing; $('#add').hidden = none;
+      if (nothing) $('#none').innerHTML = none ? `<div class="ui-empty">${ui.art('people')}<h3>No new customers yet</h3><p>Add one and it gets its own ${STEPS.length} steps, each with a person and a due date.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>Add customer</button></div></div>`
+        : `<div class="ui-empty">${icon('search')}<h3>${query ? `No customer matches “${h(query)}”` : view.by === 'late' ? 'Nothing is late' : view.by === 'waiting' ? 'Nothing waits for a customer' : `${h(view.step?.name ?? '')} is done for everybody`}</h3><div class="ui-empty__actions"><button class="ui-btn" data-reset>Show all customers</button></div></div>`;
+      const late = list.reduce((n, c) => n + STEPS.some((s) => isLate(c, s)), 0), wait = list.reduce((n, c) => n + c.cells.some((x) => x.k === 'w'), 0);
+      const seg = phone ? [['customers', 'Customers'], ['steps', 'Steps']] : [['all', 'All', list.length], ['late', 'Late', late], ['waiting', 'Waiting', wait]], on = phone ? phoneBy : view.by;
+      $('#seg').innerHTML = seg.map(([v, t, n]) => `<button aria-pressed="${v === on}" data-value="${v}" data-k="s-${v}">${t}${n === undefined ? '' : ` ${n}`}</button>`).join('');
+      $('.find').hidden = phone && phoneBy === 'steps';
+      const f = finished().length; $('#end').innerHTML = `${f ? `<button class="ui-btn" data-clear data-k="clear">Clear ${f} finished</button>` : ''}${phone ? '' : `<button class="ui-btn ui-btn--ghost" data-ui-popover="keys" data-ui-align="end" data-k="keys">${icon('command', 'sm')}Keys</button>`}`;
+      $('#bar').hidden = none || !!one; $('#bar2').hidden = none || !one;
+      if (one) { const s = view.step, all = leftIn(s), w = all.filter((c) => c.cells[s.i].k === 'w').length, n = all.length - w; $('#bar2').innerHTML = `<b class="what">${h(s.name)}</b><span>${all.length ? `${all.length} left${w ? `, ${w} waiting for the customer` : ''}` : 'Done for everybody'}</span><span class="end">${n ? `<button class="ui-btn" data-all="${s.i}" data-k="all">${icon('check', 'sm')}${n === 1 ? 'Tick it' : `Tick all ${n}`}</button>` : ''}<button class="ui-btn" data-reset data-k="reset">Show all customers</button></span>`; }
+      const lost = list.flatMap((c) => c.cells).filter((x) => x.lost).length; $('#alert').hidden = !offline || !lost;
+      if (offline && lost) $('#alert').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">${many(lost, 'change')} not saved yet</p><p>The connection dropped. They are kept in this browser, and you can carry on.</p></div><button class="ui-btn ui-btn--sm" data-retry data-k="retry">Try again</button></div>`;
+      if (byId('one').open) paintOne();
+    });
+  }
+
+  /* ---- changing cells ---- */
+  let undo = null; const find = (key) => { const [c, s] = key.split('-').map(Number); return [list.find((x) => x.id === c), STEPS[s]]; };
+  /* cells: [[customer, step]], make: (cell) => what changes. Keeps the old cells for Undo. */
+  function change(cells, make, text, ms) {
+    const was = cells.map(([c, s]) => [c, s, c.cells[s.i]]); cells.forEach(([c, s]) => { c.cells[s.i] = { ...c.cells[s.i], ...make(c.cells[s.i], c, s), ...(offline ? { lost: true } : {}) }; });
+    const mine = undo = () => { was.forEach(([c, s, x]) => { c.cells[s.i] = x; }); if (undo === mine) undo = null; paint(); ui.say('Undone'); };
+    paint(); if (text) toast(text, { action: 'Undo', onAction: mine, ...(ms ? { ms } : {}) }); else toast.clear();
+  }
+  /* rows that were added or taken out: Undo changes only those rows, and the key does the same as the button */
+  function rows(text, back, after, ms) { const mine = undo = () => { back(); if (undo === mine) undo = null; paint(); ui.say('Undone'); after?.(); }; toast(text, { action: 'Undo', onAction: mine, ...(ms ? { ms } : {}) }); }
+  const putBack = (gone) => { list = [...list, ...gone].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.id - b.id)); };
+  const ticked = (x) => ({ k: 'x', by: ME, on: NOW, was: x, mine: true });
+  function tick(c, s) {
+    const x = c.cells[s.i];
+    if (x.k === 'x') return change([[c, s]], () => (x.was ? { ...x.was, was: undefined, mine: false } : { k: '.' }), x.mine ? '' : `Tick taken off. It was from ${who(x.by)}, ${when(x.on)}`);
+    change([[c, s]], ticked, ''); if (!c.cells.some(left)) toast(`${c.name} has every step done`);
+  }
+  /* in the open panel the row itself shows the change and its menu takes it back, so no message lies on the next rows */
+  const mark = (c, s, make, text) => { const quiet = byId('one').open; change([[c, s]], () => make, quiet ? '' : text); if (quiet) ui.say(text); };
+  const wait = (c, s) => (c.cells[s.i].k === 'w' ? mark(c, s, { k: '.', since: '' }, `${s.name}: no longer waiting`) : mark(c, s, { k: 'w', since: NOW }, `${s.name}: waiting for ${c.name}`));
+  const skip = (c, s) => (c.cells[s.i].k === '-' ? mark(c, s, { k: '.' }, `${s.name} is needed for ${c.name}`) : mark(c, s, { k: '-' }, `${s.name} is not needed for ${c.name}`));
+  function tickAll(s) { const cells = list.filter((c) => c.cells[s.i].k === '.').map((c) => [c, s]); change(cells, ticked, `${s.name} ticked for ${many(cells.length, 'customer')}`, 10000); }
+
+  /* ---- the menu of a cell ---- */
+  let menuN = 0, openKey = '', typed = false;
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : o.key ? `<kbd class="kk">${o.key}</kbd>` : ''}</button>`;
+  const backTo = (key) => $$(`[data-k="c${key}"], #one [data-k="o${key}"]`).filter((x) => x.getClientRects().length).at(-1);
+  /* No tooltip on the cell while its menu, note or calendar is open, nor when the focus comes back from it. */
+  const hush = (key) => { const b = backTo(key), t = b?.getAttribute('data-ui-tip'); if (t) { b.setAttribute('data-tip', t); b.removeAttribute('data-ui-tip'); } return b; };
+  document.addEventListener('toggle', (e) => { if (e.newState === 'closed') setTimeout(() => { if (!$('.ui-menu:popover-open, .ui-popover:popover-open')) $$('[data-tip]').forEach((b) => { b.setAttribute('data-ui-tip', b.getAttribute('data-tip')); b.removeAttribute('data-tip'); }); }, 60); }, true);
+  function cellMenu(key, by, at) {
+    hush(key);
+    const [c, s] = find(key), x = c.cells[s.i], id = `float-${++menuN}`, d = dueOf(c, s); $$('.float').forEach((m) => !m.matches(':popover-open') && m.remove());
+    const m = document.createElement('div'); m.id = id; m.className = 'ui-menu ui-menu--sheet float'; m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', `${s.name}, ${c.name}`);
+    m.innerHTML = `<div class="ui-menu__label">${h(s.name)}, ${h(c.name)}</div><p class="m-d">${h(long(c, s))}</p>`
+      + (x.k === '-' ? item('skip', '', 'Needed after all', { icon: 'undo', key: 'N' }) : x.k === 'x' ? item('tick', '', 'Take the tick off', { icon: 'undo', key: 'Space' }) : item('tick', '', 'Tick', { icon: 'check', key: 'Space' }) + item('wait', '', x.k === 'w' ? 'No longer waiting' : 'Waiting for customer', { icon: 'clock', key: 'W' }) + item('skip', '', 'Not needed', { icon: 'minus', key: 'N' }))
+      + `<div class="ui-menu__sep"></div>${item('note', '', x.note ? 'Change note' : 'Add note', { icon: 'chat' })}`
+      + (left(x) ? item('', '', 'Due date', { icon: 'calendar', sub: `${id}-d` }) + item('', '', 'Assign', { icon: 'user', sub: `${id}-w` })
+        + `<div class="ui-menu ui-menu--sheet" id="${id}-d" popover aria-label="Due date">${[[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'In a week']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === d, end: day(plus(n)) })).join('')}<div class="ui-menu__sep"></div>${item('pick', '', 'Pick a date', { icon: 'calendar' })}</div><div class="ui-menu ui-menu--sheet" id="${id}-w" popover aria-label="Assign">${Object.keys(PEOPLE).map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === pOf(c, s), lead: face(p) })).join('')}</div>` : '');
+    m.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const { act, v } = b.dataset;
+      setTimeout(() => { backTo(key)?.focus({ preventScroll: true, focusVisible: !e.detail }); if (act === 'tick') tick(c, s); if (act === 'wait') wait(c, s); if (act === 'skip') skip(c, s); if (act === 'due') setDue(c, s, v); if (act === 'who') change([[c, s]], () => ({ who: v }), `${s.name} assigned to ${who(v)}`); if (act === 'note') note(key); if (act === 'pick') pick(key); }, 30); });
+    m.addEventListener('toggle', (e) => { if (e.target !== m || e.newState !== 'closed') return; const a = document.activeElement; if (a === document.body || m.contains(a) || a === by) backTo(key)?.focus({ preventScroll: true, focusVisible: false }); setTimeout(() => { if (openKey === key) openKey = ''; }, 250); });
+    document.body.append(m); ui.show(m, by, at ? { at } : { align: 'end' }); openKey = key; $('.ui-menu__item', m)?.focus({ focusVisible: typed });
+  }
+  const setDue = (c, s, v) => change([[c, s]], (x) => ({ due: v, ...(x.k === 'w' ? {} : { k: '.' }) }), `${s.name} is due ${when(v)}`);
+  function pick(key) { const [c, s] = find(key), by = hush(key), p = document.createElement('div'), d = dueOf(c, s); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${d < NOW ? '' : d}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') setTimeout(() => p.remove(), 60); }); p.addEventListener('ui:change', (e) => { ui.hide(p); backTo(key)?.focus({ preventScroll: true }); setDue(c, s, e.detail.value); }); $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false }); }
+  let noting = ''; function note(key) { noting = key; const [c, s] = find(key), p = byId('note-p'); byId('note-t').value = c.cells[s.i].note ?? ''; ui.show(p, hush(key)); byId('note-t').focus(); }
+  $('#note-p form').onsubmit = (e) => { e.preventDefault(); const [c, s] = find(noting), v = byId('note-t').value.trim(); ui.hide(byId('note-p')); const b = backTo(noting); b?.focus({ preventScroll: true }); if (v !== (c.cells[s.i].note ?? '')) change([[c, s]], () => ({ note: v }), v ? 'Note saved' : 'Note removed'); };
+  byId('note-p').addEventListener('toggle', (e) => { if (e.newState === 'closed' && (document.activeElement === document.body || e.target.contains(document.activeElement))) backTo(noting)?.focus({ preventScroll: true }); });
+  $('#note-t').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.target.form.requestSubmit(); } });
+
+  /* ---- presses and keys in the grid ---- */
+  const main = $('#wrap');
+  let pressedKey = ''; addEventListener('keydown', () => { typed = true; }, true); addEventListener('pointerdown', () => { typed = false; pressedKey = $('.float:popover-open') ? openKey : ''; }, true);
+  const more = (key, by, detail, at) => { if (detail && pressedKey === key && !at) { pressedKey = ''; return; } cellMenu(key, by, at); };
+  main.addEventListener('focusin', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; $$('[data-r][tabindex="0"]', main).forEach((x) => { x.tabIndex = -1; }); b.tabIndex = 0; cur = { r: +b.dataset.r, c: +b.dataset.c }; });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-cell], [data-more], [data-step], [data-fold], [data-one], [data-open], [data-reset], [data-all], [data-clear], [data-add], [data-retry], [data-go]'); if (!b) return; const d = b.dataset;
+    if (d.cell) { const [c, s] = find(d.cell); return c.cells[s.i].k === '-' ? more(d.cell, b, e.detail) : tick(c, s); }
+    if (d.more) return more(d.more, b, e.detail);
+    if (d.step) { const s = STEPS[d.step]; if (view.step === s) setView('all'); else setView('step', s); main.scrollTop = 0; return paint(); }
+    if (d.fold) { const g = d.fold, open = folded.has(g); if (open) folded.delete(g); else { folded.add(g); if (view.step?.g === g) setView('all'); } paint(); if (!document.activeElement || document.activeElement === document.body) $(`[data-k="g-${CSS.escape(g)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); return; }
+    if (d.one) return openOne('customer', +d.one, b);
+    if (d.open) return openOne(d.open, +d.id, b);
+    if (d.reset !== undefined) { const s = view.step; setView('all'); query = $('#find').value = ''; paint(); return (s ? $(`[data-k="h${s.i}"]`) : $('#find'))?.focus({ preventScroll: true, focusVisible: !e.detail }); }
+    if (d.all) { tickAll(STEPS[d.all]); (byId('one').open ? byId('one-b') : $('[data-k="reset"]'))?.focus({ focusVisible: !e.detail }); return; }
+    if (d.clear !== undefined) { const gone = finished(); list = list.filter((c) => c.cells.some(left)); setView('all'); paint(); return rows(`${many(gone.length, 'finished customer')} cleared from the grid`, () => putBack(gone)); }
+    if (d.add !== undefined) return addNew(b);
+    if (d.retry !== undefined) { b.setAttribute('aria-busy', 'true'); return setTimeout(() => { offline = false; list.forEach((c) => c.cells.forEach((x) => { x.lost = false; })); paint(); toast('Everything is saved'); }, 900); }
+    if (d.go) return goOne(+d.go);
+  });
+  main.addEventListener('contextmenu', (e) => { const td = e.target.closest('td'), b = td && $('[data-cell]', td); if (!b) return; e.preventDefault(); const at = e.clientX ? { x: e.clientX, y: e.clientY } : null; const go = () => cellMenu(b.dataset.cell, b, at); if (e.buttons & 2) addEventListener('pointerup', () => setTimeout(go), { once: true }); else setTimeout(go); });
+  main.addEventListener('keydown', (e) => {
+    const b = e.target.closest('[data-r]'); if (!b || e.altKey) return; const { r, c } = { r: +b.dataset.r, c: +b.dataset.c }, mod = e.ctrlKey || e.metaKey, R = $$('tbody tr', main).length - 1, W = colsNow().length;
+    const to = { ArrowUp: [r - 1, c], ArrowDown: [r + 1, c], ArrowLeft: r === -2 ? 'prev' : [r, c - 1], ArrowRight: r === -2 ? 'next' : [r, c + 1], Home: mod ? [0, 0] : [r, 0], End: mod ? [R, W] : [r, W], PageUp: [Math.max(0, r - 8), c], PageDown: [Math.min(R, r + 8), c] }[e.key];
+    if (to) { e.preventDefault(); let el; if (typeof to === 'string') { const g = $$('[data-r="-2"]', main); el = g[g.indexOf(b) + (to === 'next' ? 1 : -1)]; } else { const line = $$(`[data-r="${to[0]}"]`, main); el = to[0] === -2 ? line.filter((x) => +x.dataset.c <= to[1]).at(-1) : line.find((x) => +x.dataset.c === to[1]) ?? (to[0] < 0 && e.key === 'Home' ? line[0] : null); } el?.focus(); el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return; }
+    const key = b.dataset.cell; if (!key || mod) return; const [cu, s] = find(key), k = e.key.toLowerCase();
+    if (e.key === 'Enter') { e.preventDefault(); cellMenu(key, b); } else if (k === 'w' && cu.cells[s.i].k !== 'x' && cu.cells[s.i].k !== '-') { e.preventDefault(); wait(cu, s); } else if (k === 'n' && cu.cells[s.i].k !== 'x') { e.preventDefault(); skip(cu, s); }
+  });
+  addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches?.('input:not([type=checkbox]), textarea') && undo) { e.preventDefault(); toast.clear(); undo(); } });
+  $('#seg').addEventListener('ui:change', (e) => { const v = e.detail.value; if (small.matches) phoneBy = v; else setView(v); setTimeout(paint); });
+  $('#find').addEventListener('input', (e) => { query = e.target.value.trim(); paint(); });
+  /* on a computer messages stand at the top, in the empty middle: at the bottom they would lie on the last rows */
+  const spot = () => { if (small.matches) delete document.documentElement.dataset.uiToasts; else document.documentElement.dataset.uiToasts = 'top center'; }; spot();
+  small.addEventListener('change', () => { spot(); if (small.matches) setView('all'); paint(); });
+
+  /* ---- one customer, or one step, as a plain list ---- */
+  let one = null; const dlg = byId('one');
+  const setOne = (kind, id) => { one = { kind, id, left: kind === 'step' ? new Set(leftIn(STEPS[id]).map((c) => c.id)) : null }; };
+  function openOne(kind, id, by) { setOne(kind, id); paintOne(); ui.open(dlg, by); }
+  const around = () => (one.kind === 'step' ? STEPS.map((s) => s.i) : rowsNow().map((c) => c.id));
+  function goOne(n) { const a = around(), to = a[a.indexOf(one.id) + n]; if (to === undefined) return; setOne(one.kind, to); paintOne(); byId('one-b').scrollTop = 0; if (document.activeElement?.disabled || [document.body, dlg].includes(document.activeElement)) byId('one-b').focus(); ui.say(byId('one-t').textContent); }
+  function paintOne() {
+    const step = one.kind === 'step', s = step ? STEPS[one.id] : null, c = step ? null : list.find((x) => x.id === one.id); if (!step && !c) return;
+    const line = (cu, st) => { const x = cu.cells[st.i], k = `${cu.id}-${st.i}`, id = `o${k}`; return `<div class="r">${x.k === '-' ? icon('minus') : `<input class="ui-check" type="checkbox" id="${id}" data-tick="${k}" data-k="o${k}"${x.k === 'x' ? ' checked' : ''} aria-describedby="${id}-d">`}<label${x.k === '-' ? '' : ` for="${id}"`}><span>${h(step ? cu.name : st.name)}</span><small id="${id}-d"${isLate(cu, st) ? ' class="late"' : ''}>${h(long(cu, st, step))}</small>${x.note ? `<small class="note">${h(x.note)}</small>` : ''}</label><button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${k}" data-k="m${k}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${h(st.name)}, ${h(cu.name)}">${icon('more')}</button></div>`; };
+    keep(() => {
+      if (step) { const all = leftIn(s), n = all.filter((x) => x.cells[s.i].k === '.').length, A = list.filter((x) => one.left.has(x.id)), B = list.filter((x) => !one.left.has(x.id));
+        byId('one-t').textContent = s.name; byId('one-s').textContent = `${all.length ? `${all.length} left` : 'Done for everybody'}, usually ${who(s.p)}`;
+        byId('one-b').innerHTML = `${A.length ? `<h3 class="g">${A.some((x) => left(x.cells[s.i])) ? 'Left' : 'Just done'}</h3>${A.map((x) => line(x, s)).join('')}` : ''}${B.length ? `<h3 class="g">Done or not needed</h3>${B.map((x) => line(x, s)).join('')}` : ''}`;
+        byId('one-f').hidden = !n; byId('one-f').innerHTML = n ? `<button class="ui-btn" data-all="${s.i}" data-k="oall">${icon('check', 'sm')}${n === 1 ? 'Tick it' : `Tick all ${n}`}</button>` : '';
+      } else { const [n, of] = doneOf(c); byId('one-t').textContent = c.name; byId('one-s').textContent = `${n} of ${of} done${gap(c.start) < 0 ? ` since ${D.text(D.fromIso(c.start), false)}` : `, starts ${when(c.start)}`}`;
+        byId('one-b').innerHTML = GROUPS.map((g) => `<h3 class="g">${h(g)}</h3>${STEPS.filter((q) => q.g === g).map((q) => line(c, q)).join('')}`).join('');
+        byId('one-f').hidden = false; byId('one-f').innerHTML = `<button class="ui-btn ui-btn--danger-quiet is-start" data-remove data-k="rm">Remove customer</button>`; }
+      const a = around(), i = a.indexOf(one.id), what = step ? 'step' : 'customer'; for (const b of $$('[data-go]', dlg)) { b.setAttribute('aria-label', b.dataset.go === '1' ? `Next ${what}` : `${cap(what)} before`); b.disabled = a[i + +b.dataset.go] === undefined; }
+    });
+  }
+  dlg.addEventListener('change', (e) => { if (e.target.dataset.tick) tick(...find(e.target.dataset.tick)); });
+  dlg.addEventListener('click', (e) => { if (!e.target.closest('[data-remove]')) return; const c = list.find((x) => x.id === one.id); ui.close(dlg); list = list.filter((x) => x !== c); paint(); rows(`${c.name} removed`, () => putBack([c]), () => { setTimeout(() => $(small.matches ? `[data-k="customer${c.id}"]` : `[data-k="n${c.id}"]`)?.focus({ focusVisible: false }), 120); }, 10000); });
+
+  /* ---- a new customer ---- */
+  /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+  const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+    if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+      i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+    i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+  const starts = () => byId('st-w').uiValue ?? NOW;
+  const hint = () => { const d = (s) => day(weekday(plus(s.days, starts()))); byId('new-h').textContent = `Gets the same ${STEPS.length} steps.${starts() ? ` ${STEPS[0].name} is due ${d(STEPS[0])}, the last step ${d(STEPS.at(-1))}.` : ''}`; };
+  function addNew(by) { $('#new-f').reset(); byId('st-w').uiSet(NOW); lacks(byId('st-w')); bad(''); hint(); ui.open('new', by); }
+  const bad = (t) => { byId('nm-e').hidden = !t; $('#nm-e span').textContent = t; if (t) byId('nm').setAttribute('aria-invalid', 'true'); else byId('nm').removeAttribute('aria-invalid'); };
+  $('#add').onclick = (e) => addNew(e.currentTarget); byId('st-w').addEventListener('ui:change', () => setTimeout(hint)); byId('nm').oninput = () => bad('');
+  $('#new-f').onsubmit = (e) => { e.preventDefault(); const v = byId('nm').value.trim(); if (!v) { bad('Type the name of the customer'); return byId('nm').focus(); } const same = list.find((c) => c.name.toLowerCase() === v.toLowerCase()); if (same) { bad(`${same.name} is already in the grid`); return byId('nm').focus(); } if (lacks(byId('st-w'), 'Choose the day they start')) return;
+    const c = C(v, starts(), ''); list = [...list]; const at = list.findIndex((x) => x.start > c.start); list.splice(at < 0 ? list.length : at, 0, c); setView('all'); query = $('#find').value = ''; if (small.matches) phoneBy = 'customers';
+    ui.close('new'); lit = c.id; const first = colsNow().findIndex((q) => q.s); cur = { r: list.indexOf(c), c: first + 1 }; paint(); lit = null;
+    setTimeout(() => { const el = small.matches ? $(`[data-k="customer${c.id}"]`) : $(`[data-id="${c.id}"] [data-c="${first + 1}"]`); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: small.matches ? 'center' : 'nearest' }); }, 120);
+    rows(`Customer added with ${STEPS.length} steps`, () => { list = list.filter((x) => x !== c); }); };
+
+  if (S === 'one-step') { setView('step', STEPS[4]); cur = { r: -1, c: 5 }; }
+  paint();
+  if (S === 'one-step' && small.matches) queueMicrotask(() => { phoneBy = 'steps'; paint(); openOne('step', 4); });
+}
+</script>
+</body>
+</html>

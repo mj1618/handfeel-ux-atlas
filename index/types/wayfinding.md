@@ -40,7 +40,7 @@ One line of links from the top level down to this page. Best for: Products with 
 
 ### 2. Sticky table of contents (`sticky-table-of-contents`)
 
-The page's headings stay beside the text, and the one you are reading is marked. Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings. Avoid when: The page is under about three screens long. In the test: The whole handbook is in sight and the mark keeps up. On a phone it shrinks to one line you have to notice.
+The page's headings stay beside the text, and the one you are reading is marked. Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings. Avoid when: The page is under about three screens long. Take article-pages/article-with-sticky-contents when you need the whole article page; this one when you only add the list of headings to a page you have. In the test: The whole handbook is in sight and the mark keeps up. On a phone it shrinks to one line you have to notice.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html)
 
 ### 3. Back link (`back-link`)

@@ -3,7 +3,7 @@
 
 My tasks under Overdue, Today, This week and Later, moved with one key.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: One person with tasks from many projects, customers or orders.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title "My tasks" and a switch per project
 2. Groups: Overdue, Today, This week, Later, No date, each with its number and a plus
 3. "Move all to today" at the Overdue heading
-4. Row: tick, title, project, due date
+4. Row: tick, title, project, due date, More
 
 ## Flow
 
@@ -28,6 +28,7 @@ Rebuild it with the product's own components.
 3. Move a task with T, M, W or D, or with the date button. It goes to its group and the next row gets the focus
 4. Add in a group: the task has that day already. A day typed at the end wins: "ring the bank thursday" goes to Thursday, and the toast says where it went
 5. Click a title to change the words in place
+6. More gives the task to somebody else or deletes it. It leaves the list, with Undo, and the next row gets the focus
 
 ## Behaviour
 
@@ -48,7 +49,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Arrow up, arrow down: row
+- Arrow up, arrow down: row, also from a heading
 - X: done
 - T: today. M: tomorrow. W: next Monday. D: another day
 - Enter or Escape in a title: save or give up
@@ -56,7 +57,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same groups with two-line rows. The date button opens the choices; the key hints are left out.
+The same groups with two-line rows. The date button opens the choices, More stands at the end of the row; the key hints are left out.
 
 ## Accessibility
 
@@ -77,7 +78,6 @@ The same groups with two-line rows. The date button opens the choices; the key h
 - watch: Up and down walk through the day from now. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
 - phone: Swipe a row to finish it or move it to tomorrow. See [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - home: Ask what is due today and hear the first three. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
-- Equivalent to [My tasks with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md) in Project management pages: Your tasks from every project, next to today’s calendar, with the free hours added up.
 
 ## Also consider
 
@@ -85,13 +85,17 @@ The same groups with two-line rows. The date button opens the choices; the key h
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
+- [My tasks with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md) in Project management pages: Your tasks from every project, next to today’s calendar, with the free hours added up.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - Alternative to [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 - Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+- Alternative to [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md) in Sales pipelines: Deals listed by what to do next and when: overdue, today, nothing planned, later.
 
 ## Tested by agents, not by people
 
-- Feel: Answers "what now?" before anything is pressed. Pushing a task to next week is two presses or one key.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
-- Easy: Overdue and Today are on top; Moving a task is two presses, or W on the keyboard; A typed day puts the task in the right group
-- Hard: Does not show who else is involved or what a task waits for
+- Feel: It answers "what first?" before anything is pressed, and one key pushes a task to next week.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: Late and today come first; A new day is two presses, or W; After every move the next row has the focus
+- Hard: Shows neither who else is involved nor what holds a task up
 - Verdict: ship

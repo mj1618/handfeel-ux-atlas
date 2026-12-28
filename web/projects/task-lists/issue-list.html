@@ -51,7 +51,7 @@
   @media (max-width: 900px) { .r__label { display: none; } .r { grid-template-columns: 16px 24px 60px 24px minmax(0, 1fr) 0 64px 28px; } }
   @media (max-width: 640px) {
     #select { display: inline-flex; } .bar .ui-control { width: 100%; } .bar .ui-segment { flex: 1; } .bar .ui-segment button { flex: 1; } .bar__end { display: none; }
-    .g__head { height: 48px; } .g__fold { height: 44px; }
+    .g__head { height: 48px; } .g__fold { height: 44px; } .r { scroll-margin-block: 56px 88px; }
     .r { grid-template: "st name name who" auto "st id due who" auto / 28px auto minmax(0, 1fr) 36px; gap: 0 10px; padding: 8px 4px; min-height: 64px; }
     .any .r { grid-template: "sel st name name who" auto "sel st id due who" auto / 24px 28px auto minmax(0, 1fr) 36px; }
     .r > .ui-check, .r__pr { display: none; } .any .r > .ui-check { display: block; grid-area: sel; }
@@ -128,7 +128,7 @@
   const T = (n, title, status, who, pr, due, label = '', o = {}) => ({ id: `WEB-${n}`, title, status, who, pr, due, label, ...o });
   let tasks = [
     T(112, 'Product page on small phones', 'review', 'tom', 2, plus(0), 'Design'), T(97, 'Order confirmation email', 'review', 'daniel', 3, plus(2), 'Content'),
-    T(118, 'Set up card payments', 'doing', 'marcus', 1, plus(-3), 'Checkout'), T(121, 'Basket loses items when the tablet is turned', 'doing', 'tom', 2, plus(1), 'Bug'), T(104, 'Write the text for the home page', 'doing', 'daniel', 3, plus(3), 'Content'), T(88, 'Move the photos of all 1,140 products to the new image store, with the right name and a short description', 'doing', 'grace', 3, plus(14), 'Content'),
+    T(118, 'Set up card payments', 'doing', 'marcus', 1, plus(-3), 'Checkout', { text: 'The test account works. Real cards can only be switched on when the payment contract is signed. Alexander has had it since 3 Dec.' }), T(121, 'Basket loses items when the tablet is turned', 'doing', 'tom', 2, plus(1), 'Bug'), T(104, 'Write the text for the home page', 'doing', 'daniel', 3, plus(3), 'Content'), T(88, 'Move the photos of all 1,140 products to the new image store, with the right name and a short description', 'doing', 'grace', 3, plus(14), 'Content'),
     T(123, 'Test ordering with a discount code', 'todo', 'aisha', 2, plus(9), 'Checkout', { waits: 'WEB-118' }), T(119, 'Delivery prices for islands and remote areas', 'todo', '', 2, plus(11), 'Checkout'), T(124, 'Page for a payment that fails', 'todo', 'priya', 3, plus(15), 'Design'), T(109, 'Check the site with a screen reader', 'todo', 'aisha', 3, '', 'Bug'), T(115, 'Load test with 2,000 visitors at once', 'todo', 'alex', 4, '', ''),
     T(76, 'Let customers save a basket as a list', 'later', '', 4, '', ''), T(81, 'Show how many are left in stock', 'later', '', 0, '', ''), T(92, 'Gift cards', 'later', '', 0, '', 'Checkout'),
     ...['Search page', 'Prices with and without tax', 'Save the basket between visits', 'Check colours for contrast', 'Page templates for the blog'].map((t, i) => T(60 + i * 3, t, 'done', ['marcus', 'tom', 'priya'][i % 3], 3, plus(-6 - i * 2), ''))];
@@ -183,8 +183,8 @@
   const val = (t, key, html, extra = '') => `<button class="v${extra}" data-fill="${key}" data-ui-menu="x" data-id="${t.id}" data-k="v-${key}">${html}</button>`;
   const peek = (t) => { open = t.id; fillPeek(); ui.open('peek'); };
   function fillPeek() {
-    const t = find(open), w = t.waits && find(t.waits); $('#peek-t').textContent = t.title;
-    $('#peek-b').innerHTML = `<div class="peek"><dl class="ui-dl ui-dl--rows"><div><dt>Number</dt><dd>${t.id}</dd></div><div><dt>Status</dt><dd>${val(t, 'status', STATUS[t.status][0])}</dd></div><div><dt>Priority</dt><dd>${val(t, 'pr', PRIO[t.pr])}</dd></div><div><dt>Given to</dt><dd>${val(t, 'who', `${face(t.who)}${h(full(t.who))}`)}</dd></div><div><dt>Due</dt><dd>${val(t, 'due', when(t.due), late(t) ? ' late' : '')}</dd></div>${w ? `<div><dt>Waits for</dt><dd><button class="ui-link" data-act="peek" data-v="${w.id}">${w.id}, ${h(w.title)}</button><br><span class="ui-small ui-muted">${h(full(w.who))}, ${STATUS[w.status][0].toLowerCase()}, due ${when(w.due)}</span></dd></div>` : ''}</dl><p class="ui-muted">No description yet.</p></div>`;
+    const t = find(open), w = t.waits && find(t.waits), after = tasks.filter((x) => x.waits === t.id); $('#peek-t').textContent = t.title;
+    $('#peek-b').innerHTML = `<div class="peek"><dl class="ui-dl ui-dl--rows"><div><dt>Number</dt><dd>${t.id}</dd></div><div><dt>Status</dt><dd>${val(t, 'status', STATUS[t.status][0])}</dd></div><div><dt>Priority</dt><dd>${val(t, 'pr', PRIO[t.pr])}</dd></div><div><dt>Given to</dt><dd>${val(t, 'who', `${face(t.who)}${h(full(t.who))}`)}</dd></div><div><dt>Due</dt><dd>${val(t, 'due', when(t.due), late(t) ? ' late' : '')}</dd></div>${w ? `<div><dt>Waits for</dt><dd><button class="ui-link" data-act="peek" data-v="${w.id}">${w.id}, ${h(w.title)}</button><br><span class="ui-small ui-muted">${h(full(w.who))}, ${STATUS[w.status][0].toLowerCase()}, due ${when(w.due)}</span></dd></div>` : ''}${after.length ? `<div><dt>Others wait</dt><dd>${after.map((x) => `<button class="ui-link" data-act="peek" data-v="${x.id}">${x.id}, ${h(x.title)}</button>`).join('<br>')}</dd></div>` : ''}</dl><div class="ui-field"><label class="ui-label" for="peek-w">Description</label><textarea class="ui-textarea" id="peek-w" data-k="v-text" rows="4" placeholder="What should the next person know?">${h(t.text ?? '')}</textarea></div></div>`;
   }
   function range(to) { const all = seen(), a = all.indexOf(anchor ?? here), b = all.indexOf(to); all.slice(Math.min(a, b), Math.max(a, b) + 1).forEach((n) => on.add(n)); }
   const toggle = (n) => { on.has(n) ? on.delete(n) : on.add(n); anchor = n; };
@@ -204,11 +204,16 @@
     if (a === 'delete') { const gone = [...on].map(find), n = gone.length; tasks = tasks.filter((t) => !gone.includes(t)); on.clear(); paint(); toast(`${many(n, 'task')} deleted`, { action: 'Undo', onAction: () => { tasks.push(...gone); paint(); } }); $(`.r[data-id="${here}"]`)?.focus(); }
   });
   $('#by').addEventListener('ui:change', () => { by = $('#by [aria-pressed="true"]').value; adding = null; paint(); });
+  $('#peek-b').addEventListener('input', (e) => { if (e.target.id === 'peek-w') find(open).text = e.target.value; });
   $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); adding = null; paint(); });
   let next = 125;
-  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.new input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const t = T(next++, v[0].toUpperCase() + v.slice(1), 'todo', '', 0, ''); t[by] = adding; tasks.push(t); fresh.push(t.id); i.value = ''; paint(); ui.say(`${t.id} added`); });
+  /* a day at the end of the words becomes the date: "Ring the bank thursday" */
+  const END = /\s+(?:(?:on|by|due)\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)$/i;
+  const dated = (v) => { const m = END.exec(v), w = m?.[1].toLowerCase(), d = !m ? null : w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w); return d ? [v.slice(0, m.index).trim(), D.iso(d)] : [v, '']; };
+  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.new input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const up = (s) => s[0].toUpperCase() + s.slice(1), [words, due] = dated(v), t = T(next++, up(words), 'todo', '', 0, due); t[by] = adding; tasks.push(t); fresh.push(t.id); i.value = ''; paint();
+    if (due) toast(`Due ${when(due).replace(/^To/, "to")}`, { action: 'Keep the words', onAction: () => { t.title = up(v); t.due = ''; paint(); } }); else ui.say(`${t.id} added`); });
   $('#list').addEventListener('keydown', (e) => {
-    if (e.target.matches('.new input')) { if (e.key === 'Escape') { adding = null; paint(); go(here); } return; }
+    if (e.target.matches('.new input')) { if (e.key === 'Escape') { const last = fresh.at(-1); adding = null; paint(); go(last && seen().includes(last) ? last : here); } return; }
     const r = e.target.closest('.r'); if (!r) return; const n = r.dataset.id, all = seen(), i = all.indexOf(n), key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (ui.isKey(e, 'mod+a')) { e.preventDefault(); all.forEach((x) => on.add(x)); return paint(); }
     if (e.metaKey || e.ctrlKey || e.altKey) return;

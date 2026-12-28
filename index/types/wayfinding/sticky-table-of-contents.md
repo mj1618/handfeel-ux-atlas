@@ -7,7 +7,7 @@ One of 8 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings.
-- Avoid when: The page is under about three screens long.
+- Avoid when: The page is under about three screens long. Take article-pages/article-with-sticky-contents when you need the whole article page; this one when you only add the list of headings to a page you have.
 - Gains: Shows the whole page before you read a word; Any heading is one press away; Shows how far you have come; The browser's search finds everything
 - Costs: Takes a column of about 250 px; On a phone the list hides behind one line that some people miss; Lines in the list move up or down when subheadings fold, so a second press in the same place can miss; The marking needs care at jumps and at the end of the page; Says nothing about what the page belongs to: add breadcrumbs above the title
 - Seen in: U.S. Web Design System, GitHub Docs, Preline
@@ -78,7 +78,6 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 - eink: Flip by chapter with the real place pinned, because scrolling is slow there. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
 - watch: Turn the crown through the headings; press one to read that part alone.
 - voice: "What is in it?" reads the parts five at a time. "Go to Time off" starts there.
-- Equivalent to [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - Equivalent to [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
 
 ## Also consider
@@ -87,7 +86,9 @@ Under 860 px the column goes. A line of 52 px sticks to the top edge with the cu
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md): A row of section links stays at the top and marks the section in view.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
+- Alternative to [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
 
 ## Tested by agents, not by people
 

@@ -3,13 +3,13 @@
 
 One page for one task: description, subtasks, files, comments and history.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Tasks that take days, involve several people or need approval.
 - Avoid when: A task is one line that is done in minutes: then edit it in the list.
 - Gains: Everything about the task in one place, with a link; Discussion and decisions stay with the work; Shows what it waits for and who must approve
-- Costs: Leaves the list, so the overview is lost; Many fields invite filling in for its own sake; The most work to build
+- Costs: Leaves the list, so the overview and the next task are gone; Many fields invite filling in for its own sake; The most work to build
 - Seen in: Asana, Linear, GitHub
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/a-page-for-a-task.html (add `?state=waiting`, `?state=given-back`, `?state=review`, `?state=read-only`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/a-page-for-a-task.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/a-page-for-a-task-phone.jpg)
@@ -60,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column. Side fields become buttons under the title. The comment field is fixed at the bottom.
+One column. Side fields become buttons under the title, or plain text for people who may only read. Waits for, others wait and Part of stand after the description. The comment field is fixed at the bottom.
 
 ## Accessibility
 
@@ -71,7 +71,7 @@ One column. Side fields become buttons under the title. The comment field is fix
 
 ## Wording
 
-- Notice: "Waits for: Get the payment contract signed"
+- Notice: "This waits for the bank to open the account", then who has that task and when it is due
 - "Give back" with "What is missing?"
 - History as sentences: "Marcus changed the date to 11 Jan"
 
@@ -86,14 +86,15 @@ One column. Side fields become buttons under the title. The comment field is fix
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
 - Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
 - Alternative to [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md): A map of which task waits for which, and the one that holds up the most.
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete. The notice says why the task is stuck and who has to act.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.6 of 7
-- Easy: The reason for waiting is the first thing under the title; Every field changes in place with Undo; Reopen is where Mark as done was
-- Hard: Not a place for something new; Shows nothing about the other tasks
+- Feel: Everything about one task in a sensible order, and every change is saved with Undo.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 3.8 of 7
+- Easy: The main action stays in one place, also for taking it back; A task marked as waiting says for what, for whom and until when
+- Hard: What holds a task up is only as clear as people make it: a comment is easily missed
 - Verdict: ship

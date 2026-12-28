@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails
-- Avoid when: Nothing is delivered, or most customers have no order under way when they come.
+- Avoid when: Nothing is delivered, or most customers have no order under way when they come. Take order-history-pages/open-orders-then-past when it is the list of all orders; this one when it is the first page of the account.
 - Gains: The most common question costs no press at all; What can still be changed is beside the answer: delivery instructions, receipt, report a problem; A late parcel is explained where the person looks, before they write; Older orders open in the same place, one press away, so there is one page to learn
 - Costs: Everything else is under the order and opens in a drawer; Between orders the page shows old news; A subscription is two presses away, and more than a screen down on a phone
 - Seen in: Shopify customer accounts (orders page first)

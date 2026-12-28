@@ -36,7 +36,7 @@ Scroll through one page: promise, how it works, features, proof, price, question
 
 ### 2. Product screenshot landing page (`product-screenshot-landing-page`)
 
-A large product picture fills the first screen, and each section shows another part. Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes. Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms. In the test: I pressed Ask in the picture and saw what happens next. No text needed.
+A large product picture fills the first screen, and each section shows another part. Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes. Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms. Take heroes/see-it-at-work when you only need the first screen; this one when you need the whole page. In the test: I pressed Ask in the picture and saw what happens next. No text needed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/product-screenshot-landing-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/product-screenshot-landing-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/product-screenshot-landing-page.html)
 
 ### 3. Lead capture page (`lead-capture-page`)
@@ -46,7 +46,7 @@ One offer and one email field, with no menu and nothing else to click. Best for:
 
 ### 4. Audience split home page (`audience-split-home-page`)
 
-Visitors pick their group first, and each group gets its own page and button. Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients. Avoid when: One group makes up most of the visits, or people cannot tell which group they are. In the test: Best for the employee and for payroll: one press, and the page was about them.
+Visitors pick their group first, and each group gets its own page and button. Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients. Avoid when: One group makes up most of the visits, or people cannot tell which group they are. Take heroes/which-one-are-you when only the first screen changes with the choice; this one when each group needs a page of its own with an address. In the test: Best for the employee and for payroll: one press, and the page was about them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/audience-split-home-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/audience-split-home-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/audience-split-home-page.html)
 
 ### 5. Interactive demo landing page (`interactive-demo-landing-page`)

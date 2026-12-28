@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once.
-- Avoid when: Most requests are a single day next week. The form is faster.
+- Avoid when: Most requests are a single day next week. The form is faster. Take calendars/year-planner when everybody looks at one year of projects, terms or seasons; this one when somebody plans their own days off and must see what is left.
 - Gains: Several leaves at once, each with what is left after it; Full days are marked before you choose them; Holidays and weekends in view, so long stretches are easy to find; Dates are pointed at, not typed
 - Costs: 365 days are a lot to look at for one day off; Twelve months of scrolling on a phone; Marked days show that it is full, not who is away
 - Seen in: Timetastic (a person's calendar), Annual Leave (iOS app)

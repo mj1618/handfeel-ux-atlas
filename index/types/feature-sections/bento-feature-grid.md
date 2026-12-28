@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Four to six features of clearly different weight, with a product that looks good in small pieces
-- Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile
+- Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile. Take card-grids/planned-mosaic when the tiles show live content, such as figures and lists; this one when the tiles sell a product on a public page
 - Gains: Shows what matters most before a word is read; Pictures for all features in one or two screens; Lively without any movement
 - Costs: Each tile needs a picture made for its shape; A new feature means a new layout; On a phone it is an ordinary stack, as long as alternating rows
 - Seen in: Common on software home pages, Tabler (recommends it for feature sections)

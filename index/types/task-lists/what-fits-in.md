@@ -3,7 +3,7 @@
 
 Move tasks from the backlog into the next two weeks until the days are full.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A team that plans fixed periods and estimates its tasks.
@@ -81,13 +81,15 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
+- [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - Alternative to [Queue with a stop line](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
 - Alternative to [Reschedule overdue items](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
 
 ## Tested by agents, not by people
 
-- Feel: A planning table: each plus moves the bar, and too much is said in words with a way out.
-- Reached 2 of 10 goals, 0.4 presses on average, ease 2 of 7
-- Easy: Totals per team and per person follow every move; Too much comes with an offer that fixes it; Plus and x do all that dragging does
-- Hard: Says nothing about today; Tasks without an estimate count as nothing
-- Verdict: ship
+- Feel: The bar makes "too much" visible while there is still time, and it offers a way out.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 1.8 of 7
+- Easy: The sum follows every move; It says what to put back so that it fits
+- Hard: Only for the planning day: no ticking, no dates, no today
+- Still open: Works only next to a list or board where the work is done
+- Verdict: ship-with-caveats

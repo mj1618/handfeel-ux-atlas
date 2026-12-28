@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Two to four groups with truly different goals: employers and job seekers, landlords and tenants, clinics and patients
-- Avoid when: One group makes up most of the visits, or people cannot tell which group they are
+- Avoid when: One group makes up most of the visits, or people cannot tell which group they are. Take heroes/which-one-are-you when only the first screen changes with the choice; this one when each group needs a page of its own with an address
 - Gains: Nobody reads text for somebody else; Each group gets its own main action: start a trial, find my shifts, get the hours; Each page has its own address for adverts, letters and search
 - Costs: A step before anything of value; Some fit two groups or none, and some worry that they miss something; As many pages to write and keep up to date as there are groups
 - Seen in: Handshake (job seekers, employers, career centres), Care.com (find care, find jobs, list your business)

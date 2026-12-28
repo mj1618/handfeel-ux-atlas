@@ -46,7 +46,7 @@ The request drawn on the team's calendar, with how many people are in each day. 
 
 ### 4. Year calendar leave planner (`year-calendar-leave-planner`)
 
-The whole year on one page: drag over days, add several leaves, request them together. Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once. Avoid when: Most requests are a single day next week. The form is faster.
+The whole year on one page: drag over days, add several leaves, request them together. Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once. Avoid when: Most requests are a single day next week. The form is faster. Take calendars/year-planner when everybody looks at one year of projects, terms or seasons; this one when somebody plans their own days off and must see what is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/leave/year-calendar-leave-planner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/year-calendar-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/previews/year-calendar-leave-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/leave/year-calendar-leave-planner.html)
 
 ### 5. Leave balance over time (`leave-balance-over-time`)

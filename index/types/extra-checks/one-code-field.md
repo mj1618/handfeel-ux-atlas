@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number
-- Avoid when: People are asked many times a day, or the other device could show what is being approved
+- Avoid when: People are asked many times a day, or the other device could show what is being approved. Take connect-and-verify/email-code when you check that somebody can read a new address; this one when you check who is signing in
 - Gains: Works with every phone and needs no app of yours; Often nothing to type: the phone offers the code; A wrong digit costs one press, not six; One field serves texts, emails and apps
 - Costs: Depends on a text that may be late or never come; A convincing fake page can ask for the same code; The code says nothing about what it approves, unless the text does
 - Seen in: GOV.UK services (security code by text), Base UI and similar kits (OTP field), GitHub (code from an app)
@@ -101,7 +101,6 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - tv: Turn it round: the TV shows a short code, and the person types it on a phone that is signed in.
 - voice: Phone call that reads the code twice, digit by digit, with a pause between the groups.
 - Equivalent to [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
-- Equivalent to [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 
 ## Also consider
 
@@ -110,6 +109,7 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - [Alternative verification methods](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md): A list of every way to sign in, with what you need and how long each takes.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 - Alternative to [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
 
 ## Tested by agents, not by people

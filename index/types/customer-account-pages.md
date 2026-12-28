@@ -34,7 +34,7 @@ A sidebar lists the sections. The overview shows the current order and subscript
 
 ### 2. Latest order first (`latest-order-first`)
 
-Opens on the current order: delivery date, tracking and items. The rest is below. Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails. Avoid when: Nothing is delivered, or most customers have no order under way when they come. In the test: The answer is there before you ask. Everything that is not about an order is a drawer lower down.
+Opens on the current order: delivery date, tracking and items. The rest is below. Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails. Avoid when: Nothing is delivered, or most customers have no order under way when they come. Take order-history-pages/open-orders-then-past when it is the list of all orders; this one when it is the first page of the account. In the test: The answer is there before you ask. Everything that is not about an order is a drawer lower down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/latest-order-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/latest-order-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/latest-order-first.html)
 
 ### 3. Account cards (`account-card-hub`)

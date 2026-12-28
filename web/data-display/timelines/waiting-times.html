@@ -158,7 +158,7 @@
       if (e.act) act = `${e.remind ? `<button class="ui-btn" data-remind ${reminded ? 'aria-disabled="true"' : ''}>${reminded ? 'Reminded today' : 'Remind Nina'}</button>` : ''}<button class="ui-btn ui-btn--primary" data-next>${h(e.act)}</button>`; }
     else if (w.open) text = `<b>Next: ${h(e.wait[2][0].toLowerCase() + e.wait[2].slice(1))}</b>${small(e.plan)}${w.n >= BAND ? inner(w) : ''}`;
     else text = `<b>${days(w.n)}</b>${mine ? `, ${h(words(w))}` : w.who === w.was && w.who !== 'none' ? ` ${h(e.wait[3] || e.wait[2])}` : ''}${inner(w)}`; /* a customer reads only the length when nobody knows the reason */
-    if (mine && w.who !== w.was) text += small(`Set by you. The status said ${NAME[w.was]}.`);
+    if (mine && w.who !== w.was) text += small(`Changed by you. Before: ${NAME[w.was]}.`);
     if (mine && !w.open) act = w.who === 'none' ? `<button class="ui-btn ui-btn--sm" data-fix="${w.id}" data-ui-menu="whom" data-ui-align="end">Who was it waiting for?</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fix="${w.id}" data-ui-menu="whom" data-ui-align="end" aria-label="Change who it was waiting for: ${days(w.n)}, ${h(words(w))}">${icon('edit', 'sm')}</button>`;
     return `<li class="wait${w.open ? ' is-open' : ''}${on ? ' is-marked' : ''}" data-wait="${w.id}" tabindex="-1"><div class="band"><div>${text}</div>${act ? `<span class="do">${act}</span>` : ''}</div></li>`; };
 
@@ -178,12 +178,16 @@
   const step = (e, say) => { const ev = CASES[key].events, mine = key, x = { ...e, id: `${key}-new${++n}`, at: NOW, text: '' }; ev.push(x); draw(); ($(".is-open") || $("#list li")).focus(); 
     toast(say, { action: 'Undo', onAction() { ev.splice(ev.indexOf(x), 1); if (key === mine) { draw(); $('.is-open')?.focus(); } } }); };
 
+  /* before the menu opens, by a press, Enter or an arrow key: which wait it is about, and who stands there now */
+  const about = (ev) => { const b = ev.target.closest?.('[data-fix]'); if (!b) return; fixing = b.dataset.fix; const w = cut().find((x) => x.id === fixing);
+    $$('#whom [data-who]').forEach((i) => i.setAttribute('aria-checked', i.dataset.who === w.who)); };
+  for (const type of ['click', 'keydown']) document.addEventListener(type, about, true);
+
   document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset;
     if (d.part) { marked = marked === d.part ? null : d.part; draw(); $(`[data-part="${d.part}"]`).focus({ preventScroll: true });
       const hits = $$('.is-marked'); if (hits.length && !hits.some(seen)) hits[0].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     if ('next' in d && ev.detail < 2) { const e = cut().at(-1).e; step(e.then, e.then.end ? 'Case closed' : `${e.then.title}`); }
     if ('remind' in d) step({ title: 'Reminder emailed to Nina', yours: 'We sent a reminder', ic: 'bell', reminder: true }, 'Reminder sent to Nina');
-    if (d.fix) { fixing = d.fix; const w = cut().find((x) => x.id === fixing); $$('#whom [data-who]').forEach((i) => i.setAttribute('aria-checked', i.dataset.who === w.who)); }
     if (d.who) { const id = fixing, old = said[id]; if (cut().find((x) => x.id === id).who === d.who) return; said[id] = d.who; draw();
       const back = () => $(`[data-fix="${id}"]`)?.focus(); requestAnimationFrame(back);
       toast('The days are counted again', { action: 'Undo', onAction() { if (old) said[id] = old; else delete said[id]; draw(); back(); } }); }

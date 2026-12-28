@@ -87,6 +87,7 @@ The message moves below its button, 8 px under it, and what is below moves down.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [Blocked permission help](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/blocked-permission-help.md) in Asking for camera, location or notifications: Says it is blocked, shows the steps for this browser, and goes on by itself once allowed.
 
 ## Tested by agents, not by people
 

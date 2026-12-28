@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One sender address, a reply address, a new login email or a billing contact.
-- Avoid when: You need every address of a domain, or must keep invoices out of junk folders: then verify the domain.
+- Avoid when: You need every address of a domain, or must keep invoices out of junk folders: then verify the domain. Take extra-checks/one-code-field when you check who is signing in; this one when you check that somebody can read a new address.
 - Gains: Done in about a minute; No technical knowledge needed; Also works when a colleague reads the mailbox
 - Costs: Proves one address, not the domain; Fails when the email lands in junk; Does not make emails arrive any better
 - Seen in: HighLevel, Mailchimp (link in the email)

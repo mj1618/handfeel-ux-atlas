@@ -3,12 +3,12 @@
 
 Several people tick one list at once; rows never move, each tick shows who.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: A run-through done together: a server move, an opening, a handover, an event.
 - Avoid when: One person works on it, or tasks take days and need dates.
-- Gains: Nobody does a step twice; No row jumps away under the finger; Works on without a connection
+- Gains: Names on steps stop two people doing the same one; No row jumps away under the finger; Works on without a connection
 - Costs: Done rows keep taking space; Needs live updates and rules for two ticks at once; No dates or priorities
 - Seen in: Apple Reminders
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/shared-list-that-holds-still.html (add `?state=added-by-others`, `?state=done-hidden`, `?state=offline`, `?state=finished`)
@@ -19,14 +19,14 @@ Rebuild it with the product's own components.
 1. Title, who is here, Share
 2. Bar that stays on top: done of all, Hide done
 3. Groups in the order of work, each with "Add a task" at its end
-4. Row: large tick, text, and at the right who ticked it and when, or who is on it
+4. Row: large tick, text, and at the right who ticked it and when, or who is on it, or "I’ll do it"
 5. Button at the bottom when others added something
 
 ## Flow
 
 1. Read down to the first open row
 2. Tick it: name and time appear in the row, for everybody
-3. See "Tom is on it" and take the next one
+3. See "Tom is on it" and take the next one with "I’ll do it". The others see your name; "Let go" gives it back
 4. Press "Aisha added 2 things" to put them into the list and go there
 
 ## Behaviour
@@ -34,12 +34,14 @@ Rebuild it with the product's own components.
 - A row never changes place or height because of somebody else
 - Done rows stay where they are
 - A task you add goes to the end of its group, for everybody at once
+- A task you added can be removed until it is ticked, with Undo. Steps from the plan cannot
 - Things others add wait behind a button until it is pressed
 - "Hide done" hides what is done now. What is ticked later stays, and the button says "Hide 3 more"
 - Taking off somebody else's tick asks first and tells that person
 - Two people tick the same row: the first one counts, the second is told
 - Offline: ticks are kept on the device, marked with a clock, and sent later
 - A change by others lights up for about two seconds
+- A step somebody has taken cannot be taken twice. Offline "I’ll do it" is left out, because nobody would see it
 
 ## States
 
@@ -50,14 +52,14 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab: next tick
+- Tab: the tick, then "I’ll do it" in the same row, then the next tick
 - Space: tick or untick
 - Enter in the field: add, and stay in it. Escape: stop adding
 - Escape: close the question and keep the tick
 
 ## On a phone
 
-Rows are at least 64 px high and the whole row is the target. Name and time stand under the text, and their line is always reserved.
+Rows are at least 64 px high and the whole row ticks, except the small button. Name and time, or "I’ll do it", stand under the text, and their line is always reserved.
 
 ## Accessibility
 
@@ -81,14 +83,15 @@ Rows are at least 64 px high and the whole row is the target. Name and time stan
 ## Also consider
 
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
+- [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 
 ## Tested by agents, not by people
 
-- Feel: Steady: names and times appear, and no row moves. It is clear which step is free.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 3.8 of 7
-- Easy: The next free step is plain; Taking off somebody else's tick asks first; Rows hold still while others tick
-- Hard: No dates at all; Done steps keep pushing the open ones down until they are hidden
+- Feel: Calm while others work: names appear, nothing moves, and it is plain what is free.
+- Reached 8 of 18 goals, 0.6 presses on average, ease 3 of 7
+- Easy: It is plain what is free and who has the rest; Taking a step for yourself is one press; Somebody else’s tick cannot be taken off by accident
+- Hard: No dates, and nobody can be asked to do a step; One run at a time: two customers cannot be compared
 - Verdict: ship

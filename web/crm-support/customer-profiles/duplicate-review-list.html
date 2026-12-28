@@ -27,7 +27,7 @@
   }
   .how .ui-link, a.ui-link[style], .pair__more .ui-link, .side dd .ui-link { padding: 3px 0; margin: -1px 0; display: inline-block; }
   .ui-page { max-width: 1080px; margin-inline: auto; width: 100%; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-2) var(--sp-6); } .top p { color: var(--text-muted); } .prog { flex: 0 1 220px; display: grid; gap: 6px; }
-  .sure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .sure p { color: var(--text-muted); } .sure__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .sure ul { grid-column: 1 / -1; border-top: 1px solid var(--line); } .sure li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 2px var(--sp-3); align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sure li:last-child { border: 0; } .sure li span:last-child { color: var(--text-muted); font-size: var(--fs-13); }
+  .sure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .sure p { color: var(--text-muted); } .sure__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .sure ul { grid-column: 1 / -1; border-top: 1px solid var(--line); } .sure li > label { cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.4fr) 104px; gap: 2px var(--sp-3); align-items: center; padding: 7px 0; overflow-wrap: anywhere; } .sure li { border-bottom: 1px solid var(--line); } .sure li:last-child { border: 0; } .sure li span:last-child { color: var(--text-muted); font-size: var(--fs-13); text-align: right; } .sure__hint { grid-column: 1 / -1; font-size: var(--fs-13); }
   .pairs { display: grid; gap: var(--sp-3); } .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .pair:focus-within { border-color: var(--text-muted); } .pair:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .pair h3 { grid-column: 1 / -1; } .recs { display: grid; } .rec { display: grid; grid-template-columns: 20px minmax(0, 1.15fr) minmax(0, 1.6fr) 118px 74px; gap: 2px var(--sp-3); align-items: center; min-height: 40px; cursor: pointer; overflow-wrap: anywhere; } .rec + .rec { border-top: 1px solid var(--line); } .rec b { font-weight: var(--fw-medium); } .rec > span { justify-self: start; } .rec .is-eq { background: var(--wash-accent); border-radius: var(--r-sm); padding: 1px 6px; margin-left: -6px; } .rec > :last-child { justify-self: end; color: var(--text-muted); white-space: nowrap; }
   .pair__do { display: grid; gap: 6px; align-content: center; min-width: 116px; } .pair__more { color: var(--text-muted); font-size: var(--fs-13); grid-column: 1 / -1; }
@@ -35,7 +35,7 @@
   .keys { color: var(--text-muted); font-size: var(--fs-13); display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); }
   @media (max-width: 1000px) { .rec { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) auto; padding: 8px 0; } .rec > :nth-child(3) { grid-area: 2 / 2; } .rec > :nth-child(4) { grid-area: 1 / 3 / 3; } .rec > :last-child { grid-area: 1 / 4 / 3; } }
   @media (max-width: 860px) { .pair, .sure { padding: var(--sp-4); } .pair { grid-template-columns: minmax(0, 1fr); } .pair__do { display: flex; flex-direction: row-reverse; } .pair__do .ui-btn { flex: 1; } .keys { display: none; } .prog { flex: 1 1 100%; }
-    .rec { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px 0; } .rec > :nth-child(3) { grid-area: 2 / 2 / auto / -1; } .rec > :nth-child(4) { grid-area: 3 / 2 / auto / -1; } .rec > :last-child { grid-area: 1 / 3; } .sure { grid-template-columns: minmax(0, 1fr); } .sure li { grid-template-columns: auto minmax(0, 1fr); } .sure li span:nth-child(3), .sure li span:nth-child(4) { grid-column: 2; } }
+    .rec { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px 0; } .rec > :nth-child(3) { grid-area: 2 / 2 / auto / -1; } .rec > :nth-child(4) { grid-area: 3 / 2 / auto / -1; } .rec > :last-child { grid-area: 1 / 3; } .sure { grid-template-columns: minmax(0, 1fr); } .sure li > label { grid-template-columns: auto minmax(0, 1fr); padding: 10px 0; } .sure li span:nth-child(3), .sure li span:nth-child(4) { grid-column: 2; } .sure li span:last-child { text-align: left; } }
 </style>
 </head>
 <body>
@@ -74,52 +74,60 @@
 
   /* ---- this option ---- */
   const rec = (n, e, p, o) => ({ n, e, p, o });
-  const PAIRS = [
+  const FIXED = [
     ['Same mobile and surname', rec('Marta Achterberg', 'marta@lindqvistdental.example', '0491 570 156', 34), rec('M. Achterberg', 'marta.achterberg@mailbox.example', '0491 570 156', 1), 'p'],
     ['Same email, different first name', rec('Tobias Okonkwo', 'brunswick@lindqvistdental.example', '0491 570 159', 19), rec('Nadia Ferrante', 'brunswick@lindqvistdental.example', '', 2), 'e'],
     ['Same name, different company', rec('James Nguyen', 'james@calderaccounting.example', '(03) 5550 0177', 6), rec('James Nguyen', 'j.nguyen@oakridgecollege.example', '(02) 5550 0131', 3), 'n'],
     ['Names spelled almost the same, same phone', rec('Catherine Holloway', 'cath@hollowaydesign.example', '(03) 5550 0164', 11), rec('Katharine Holloway', 'studio@hollowaydesign.example', '(03) 5550 0164', 4), 'p'],
-    ['Same name, one email ends in .con', rec('Pietro Conti', 'pietro@contiandsons.example', '0491 570 313', 8), rec('Pietro Conti', 'pietro@contiandsons.con', '', 0), 'n'],
+    ['Same name, one email ends in .con', rec('Pietro Conti', 'pietro@contiandsons.example', '0491 570 313', 8), rec('Pietro Conti', 'pietro@contiandsons.con', '', 0), 'n', 'The email that ends in .con is dropped.'],
     ['Same mobile, different names', rec('Ruth Ashdown', 'ruth@ashdownlegal.example', '0491 570 737', 15), rec('Declan Ashdown', 'declan@ashdownlegal.example', '0491 570 737', 5), 'p'],
     ['Similar name, same delivery address', rec('Greta Weiss', 'greta.weiss@mailbox.example', '', 2), rec('Greta Weiss-Lang', 'g.weisslang@northsidephysio.example', '(03) 5550 0119', 7), '']];
   const SURE = [['Sunita Rao', 'accounts@lindqvistdental.example', 21, 1], ['Owen Pryce', 'owen@pryceplumbing.example', 9, 1], ['Bridget Quill', 'bridget@quillbooks.example', 14, 2], ['Kofi Mensah', 'kofi@mensahphoto.example', 3, 1], ['Lucia Marin', 'lucia@marinpilates.example', 6, 0], ['Emil Brandt', 'emil@brandtoptics.example', 12, 1], ['Hana Sato', 'hana@satoceramics.example', 5, 1], ['Colm Keane', 'colm@keanebuilders.example', 27, 3], ['Vera Sokol', 'vera@sokoldance.example', 4, 0], ['Idris Farah', 'idris@farahtutoring.example', 8, 1], ['Maeve Lynch', 'maeve@lynchvets.example', 16, 2]];
-  let did, keep, sure, look;
-  const start = () => { did = {}; keep = PAIRS.map(() => 0); keep[6] = 1; sure = 'ask'; look = ui.state === 'certain-open'; if (ui.state === 'part-done') { did = { 0: 'm', 1: 'd' }; sure = 'done'; } if (ui.state === 'all-done') { PAIRS.forEach((_, i) => { did[i] = [1, 2, 5].includes(i) ? 'd' : 'm'; }); sure = 'done'; } };
-  const count = () => Object.keys(did).length + (sure === 'done' ? 11 : 0), who = (i) => PAIRS[i][1 + keep[i]].n;
+  let PAIRS, did, keep, sure, look, out = new Set(), quiet = 0;
+  const start = () => { PAIRS = [...FIXED]; out = new Set(); did = {}; keep = PAIRS.map(() => 0); keep[6] = 1; sure = 'ask'; look = ui.state === 'certain-open'; if (ui.state === 'part-done') { did = { 0: 'm', 1: 'd' }; sure = 'done'; } if (ui.state === 'all-done') { PAIRS.forEach((_, i) => { did[i] = [1, 2, 5].includes(i) ? 'd' : 'm'; }); sure = 'done'; } };
+  const count = () => Object.keys(did).length + (sure === 'done' ? 11 - out.size : 0), who = (i) => PAIRS[i][1 + keep[i]].n;
   const orders = (n) => n === 1 ? '1 order' : n ? `${n} orders` : 'No orders';
+  const kept = (i) => { const [, a, b, , note] = PAIRS[i], r = PAIRS[i][1 + keep[i]]; return `Keeps ${r.n}${a.n === b.n ? `, ${orders(r.o)}` : ''}.${note ? ` ${note}` : a.e !== b.e ? ' Both emails stay on it.' : ''}`; };
   function pair(i) {
     const [why, a, b, eq] = PAIRS[i], d = did[i];
     if (d) return `<article class="pair is-done" data-i="${i}" tabindex="-1">${icon('check')}<p>${d === 'm' ? `Merged into <b>${who(i)}</b>, ${orders(a.o + b.o)}` : a.n === b.n ? `Kept as two people called <b>${a.n}</b>` : `<b>${a.n}</b> and <b>${b.n}</b> are two people`}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${i}">Undo</button></article>`;
     const one = (r, k) => `<label class="rec"><input class="ui-radio" type="radio" name="k${i}" value="${k}" ${keep[i] === k ? 'checked' : ''} aria-label="Keep ${r.n}, ${r.e}"><b><span class="${eq === 'n' ? 'is-eq' : ''}">${r.n}</span></b><span class="${eq === 'e' ? 'is-eq' : ''}">${r.e}</span><span class="ui-num ${eq === 'p' ? 'is-eq' : ''} ${r.p ? '' : 'ui-muted'}">${r.p || 'No phone'}</span><span>${orders(r.o)}</span></label>`;
-    return `<article class="pair" data-i="${i}" tabindex="-1" aria-labelledby="h${i}"><h3 id="h${i}">${why}</h3><div class="recs" role="radiogroup" aria-label="Which one to keep">${one(a, 0)}${one(b, 1)}</div><div class="pair__do"><button class="ui-btn" data-merge="${i}">Merge</button><button class="ui-btn ui-btn--ghost" data-two="${i}">Two people</button></div><p class="pair__more"><span data-kept>Keeps ${who(i)}.</span> <button class="ui-link" data-demo>Compare all details</button></p></article>`;
+    return `<article class="pair" data-i="${i}" tabindex="-1" aria-labelledby="h${i}"><h3 id="h${i}">${why}</h3><div class="recs" role="radiogroup" aria-label="Which one to keep">${one(a, 0)}${one(b, 1)}</div><div class="pair__do"><button class="ui-btn" data-merge="${i}">Merge</button><button class="ui-btn ui-btn--ghost" data-two="${i}">Two people</button></div><p class="pair__more"><span data-kept>${kept(i)}</span> <button class="ui-link" data-demo>Compare all details</button></p></article>`;
+  }
+  const label = () => out.size ? `Merge ${11 - out.size}` : 'Merge all 11';
+  function words() {
+    const n = count(), open = PAIRS.length - Object.keys(did).length;
+    $('#bar').value = n; $('.keys').hidden = !open;
+    $('#lead').textContent = 18 - n ? `${18 - n} ${18 - n === 1 ? 'pair' : 'pairs'} to look at, ${n} done` : 'All 18 pairs are done';
+    $('#chk-t').textContent = open ? `Check ${open === 1 ? 'this one' : `these ${open}`} yourself` : `You checked all ${PAIRS.length}`;
   }
   function draw() {
-    const none = ui.state === 'none-found', n = count(), left = 18 - n, open = PAIRS.length - Object.keys(did).length;
-    $('#prog').hidden = none; $('#bar').value = n; $('#sure').hidden = $('#check').hidden = none;
-    $('#lead').textContent = none ? 'We look every night.' : left ? `${left} pairs to look at, ${n} done` : 'All 18 pairs are done';
-    $('#sure').innerHTML = sure === 'done' ? `<div class="sure"><div><h2>11 certain pairs merged</h2><p>Same name and same email. The older contact was kept each time.</p></div><div class="sure__do"><button class="ui-btn" id="un-all">Undo all 11</button></div></div>`
-      : `<div class="sure"><div><h2>11 pairs are almost certainly the same</h2><p>Same name and same email. Each merge keeps the older contact.</p></div><div class="sure__do"><button class="ui-btn ui-btn--ghost" id="look" aria-expanded="${look}">${look ? 'Hide them' : 'Look at them'}</button><button class="ui-btn ui-btn--primary" id="all">Merge all 11</button></div>${look ? `<ul>${SURE.map(([a, e, o, p]) => `<li>${icon('user', 'sm')}<span>${a}</span><span>${e}</span><span>${o + p} orders in all</span></li>`).join('')}</ul>` : ''}</div>`;
-    $('#chk-t').textContent = open ? `Check ${open === 1 ? 'this one' : `these ${open}`} yourself` : 'You checked all 7';
+    const none = ui.state === 'none-found';
+    $('#prog').hidden = none; $('#sure').hidden = $('#check').hidden = none;
+    $('#lead').textContent = none ? 'We look every night.' : ''; if (!none) words();
+    $('#sure').innerHTML = sure === 'done' ? `<div class="sure"><div><h2>${11 - out.size} certain pairs merged</h2><p>Same name and same email. The older contact was kept each time.</p></div><div class="sure__do"><button class="ui-btn" id="un-all">Undo all ${11 - out.size}</button></div></div>`
+      : `<div class="sure"><div><h2>11 pairs are almost certainly the same</h2><p>Same name and same email. Each merge keeps the older contact.</p></div><div class="sure__do"><button class="ui-btn ui-btn--ghost" id="look" aria-expanded="${look}">${look ? 'Hide them' : 'Look at them'}</button><button class="ui-btn ui-btn--primary" id="all" ${out.size === 11 ? 'disabled' : ''}>${label()}</button></div>${look ? `<p class="sure__hint">Untick a pair to check it yourself.</p><ul>${SURE.map(([a, e, o, p], i) => `<li><label><input class="ui-check" type="checkbox" data-sure="${i}" ${out.has(i) ? '' : 'checked'} aria-label="Merge ${a}, ${e}"><span>${a}</span><span>${e}</span><span>${orders(o + p)} in all</span></label></li>`).join('')}</ul>` : ''}</div>`;
     $('#pairs').innerHTML = PAIRS.map((_, i) => pair(i)).join('');
     $('#empty').hidden = !none; if (none) $('#empty').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>No duplicates</h3><p>We compared 2,418 customers last night at 2:00 am. New pairs turn up here.</p><div class="ui-empty__actions"><button class="ui-btn" data-demo>Merge two contacts yourself</button></div></div>`;
   }
-  const redraw = (i) => { $(`.pair[data-i="${i}"]`).outerHTML = pair(i); const n = count(), open = PAIRS.length - Object.keys(did).length; $('#bar').value = n; $('#lead').textContent = 18 - n ? `${18 - n} pairs to look at, ${n} done` : 'All 18 pairs are done'; $('#chk-t').textContent = open ? `Check ${open === 1 ? 'this one' : `these ${open}`} yourself` : 'You checked all 7'; };
+  const redraw = (i) => { $(`.pair[data-i="${i}"]`).outerHTML = pair(i); words(); };
   const at = (i) => $(`.pair[data-i="${i}"]`);
-  function settle(i, how) { did[i] = how; redraw(i); ui.say(at(i).querySelector('p').textContent); const next = PAIRS.map((_, k) => k).filter((k) => !did[k]); const to = next.find((k) => k > i) ?? next[0]; (to === undefined ? $('h1') : at(to)).focus({ preventScroll: true }); if (to !== undefined) at(to).scrollIntoView({ block: 'nearest' }); }
+  /* a second press of a double-click must not decide the pair that has just moved under the pointer */
+  function settle(i, how) { quiet = performance.now() + 500; did[i] = how; redraw(i); ui.say(at(i).querySelector('p').textContent); const next = PAIRS.map((_, k) => k).filter((k) => !did[k]); const to = next.find((k) => k > i) ?? next[0]; (to === undefined ? $('h1') : at(to)).focus({ preventScroll: true }); if (to !== undefined) at(to).scrollIntoView({ block: 'nearest' }); }
   $('h1').tabIndex = -1;
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
+    const b = e.target.closest('button'); if (e.detail && performance.now() < quiet && e.target.closest('.pair')) { e.preventDefault(); return; } if (!b) return;
     if (b.dataset.merge) settle(+b.dataset.merge, 'm'); if (b.dataset.two) settle(+b.dataset.two, 'd');
     if (b.dataset.undo) { const i = +b.dataset.undo; delete did[i]; redraw(i); at(i).focus({ preventScroll: true }); ui.say('Undone'); }
     if (b.id === 'look') { look = !look; draw(); $('#look').focus(); }
-    if (b.id === 'all') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { sure = 'done'; look = false; draw(); $('#un-all').focus(); ui.say('11 pairs merged'); }, 700); }
-    if (b.id === 'un-all') { sure = 'ask'; draw(); $('#all').focus(); ui.say('Undone. 11 pairs are back.'); }
+    if (b.id === 'all') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { sure = 'done'; look = false; PAIRS = [...FIXED, ...[...out].sort((a, z) => a - z).map((k) => { const [n, m, o, p] = SURE[k]; return ['Same name and same email', rec(n, m, '', o), rec(n, m, '', p), 'e']; })]; keep = PAIRS.map((_, k) => keep[k] ?? 0); draw(); $('#un-all').focus(); ui.say(`${11 - out.size} pairs merged`); }, 700); }
+    if (b.id === 'un-all') { sure = 'ask'; PAIRS = [...FIXED]; keep.length = 7; for (const k of Object.keys(did)) if (k > 6) delete did[k]; draw(); $('#all').focus(); ui.say(`Undone. ${11 - out.size} pairs are back.`); }
   });
-  document.addEventListener('change', (e) => { const p = e.target.closest('.pair'); if (p && e.target.type === 'radio') { const i = +p.dataset.i; keep[i] = +e.target.value; p.querySelector('[data-kept]').textContent = `Keeps ${who(i)}${PAIRS[i][1].n === PAIRS[i][2].n ? `, ${PAIRS[i][1 + keep[i]].e}` : ''}.`; } });
+  document.addEventListener('change', (e) => { if (e.target.dataset.sure) { e.target.checked ? out.delete(+e.target.dataset.sure) : out.add(+e.target.dataset.sure); $('#all').textContent = label(); $('#all').disabled = out.size === 11; return; } const p = e.target.closest('.pair'); if (p && e.target.type === 'radio') { const i = +p.dataset.i; keep[i] = +e.target.value; p.querySelector('[data-kept]').textContent = kept(i); } });
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input:not([type=radio]), textarea') || ui.state === 'none-found') return;
     const cur = document.activeElement.closest?.('.pair'), i = cur ? +cur.dataset.i : -1, k = e.key.toLowerCase();
-    if (k === 'j' || k === 'k') { const to = Math.max(0, Math.min(PAIRS.length - 1, k === 'j' ? i + 1 : i - 1)); at(to).focus({ preventScroll: true }); at(to).scrollIntoView({ block: 'nearest' }); e.preventDefault(); }
+    if (k === 'j' || k === 'k') { const open = PAIRS.map((_, n) => n).filter((n) => !did[n]), to = k === 'j' ? open.find((n) => n > i) : open.findLast((n) => n < i); if (to !== undefined) { at(to).focus({ preventScroll: true }); at(to).scrollIntoView({ block: 'nearest' }); } e.preventDefault(); }
     if (cur && !did[i] && (k === 'm' || k === 'd')) { e.preventDefault(); settle(i, k); }
   });
   document.addEventListener('ui:state', () => { start(); draw(); });

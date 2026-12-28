@@ -33,7 +33,7 @@
   .val { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 40px; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; min-width: 0; } .val:hover { background: var(--wash-1); } .val:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .val > span { min-width: 0; } .val .ui-radio { flex: none; margin-top: 1px; }
   .val--fixed { cursor: default; border-color: var(--line); display: block; } .val--fixed:hover { background: none; } .val--fixed.is-kept { background: var(--wash-1); } .val small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .both { grid-column: 2 / -1; } .rule { grid-column: 2 / -1; color: var(--text-muted); font-size: var(--fs-13); }
   .same summary { cursor: pointer; padding: var(--sp-3) 0; border-top: 1px solid var(--line); font-weight: var(--fw-medium); } .same .ui-dl { padding-bottom: var(--sp-3); }
-  .result { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-4); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .result h2 { font-size: var(--fs-14); line-height: 20px; } .result ul { display: grid; gap: 6px; } .result li { overflow-wrap: anywhere; } .result .ui-two > :first-child { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); white-space: normal; } .result small { color: var(--text-muted); font-size: var(--fs-13); }
+  .result { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-4); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .result h2 { font-size: var(--fs-14); line-height: 20px; } .result ul { display: grid; gap: 6px; } .result li { overflow-wrap: anywhere; } .result .ui-two > :first-child { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); white-space: normal; } .result small, .lost { color: var(--text-muted); font-size: var(--fs-13); } .lost { overflow-wrap: anywhere; } .lost b { font-weight: var(--fw-medium); }
   .moves li { display: flex; justify-content: space-between; gap: var(--sp-3); } .moves span:last-child { font-variant-numeric: tabular-nums; } .result__do { display: grid; gap: var(--sp-2); }
   .done { display: grid; gap: var(--sp-4); max-width: 640px; } .done ul { display: grid; gap: 8px; } .done li { display: flex; gap: var(--sp-2); } .done li .ui-icon { flex: none; color: var(--good); }
   @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .result { position: static; } }
@@ -85,10 +85,11 @@
   const blocked = () => ui.state === 'cannot-merge';
   function result() {
     const line = (r) => `<li>${h(chosen(r))}${both[r.id] ? `<br><small>also ${h(rest(r))}</small>` : ''}</li>`;
-    $('#result').innerHTML = `<h2>After merging</h2><span class="ui-person">${face('marta', 'lg')}<span class="ui-two"><span>${chosen(ROWS[0])}</span><small>${chosen(ROWS[2])}</small></span></span><ul>${line(ROWS[1])}${line(ROWS[3])}<li>${P.marta[6]}</li><li>No offers or news by email</li></ul>`;
+    const lost = ROWS.filter((r) => r.id !== 'name' && !both[r.id]);
+    $('#result').innerHTML = `<h2>After merging</h2><span class="ui-person">${face('marta', 'lg')}<span class="ui-two"><span>${chosen(ROWS[0])}</span><small>${chosen(ROWS[2])}</small></span></span><ul>${line(ROWS[1])}${line(ROWS[3])}<li>${P.marta[6]}</li><li>No offers or news by email</li></ul>${lost.length ? `<p class="lost"><b>Not kept:</b> ${lost.map((r) => h(rest(r))).join(', ')}</p>` : ''}`;
   }
   function ask() {
-    $('#view').innerHTML = `<header class="top"><h1>Are these the same person?</h1><p>They have the same mobile number and surname, and both work at Lindqvist Dental Group.</p></header>
+    $('#view').innerHTML = `<header class="top"><h1 tabindex="-1">Are these the same person?</h1><p>They have the same mobile number and surname, and both work at Lindqvist Dental Group.</p></header>
       ${blocked() ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">These two cannot be merged yet</p><p>${B} has a card payment in progress for order 4188. This usually clears within an hour. Your choices below are kept.</p></div></div>` : ''}
       <div class="split"><form id="form" aria-label="Details that differ">
         <div class="row row--head"><span class="row__name ui-sr">Contact</span><span class="ui-person">${face('marta', 'md')}<span class="ui-two"><span>${A}</span><small>34 orders since March 2021</small></span></span><span class="ui-person"><span class="ui-avatar ui-avatar--4" aria-hidden="true">MA</span><span class="ui-two"><span>${B}</span><small>1 order, added online on 3 December</small></span></span></div>
@@ -103,9 +104,9 @@
   }
   function finish(kind) {
     const merged = kind === 'merged';
-    $('#view').innerHTML = `<section class="done"><div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${merged ? `${A} is one contact again` : 'Kept as two people'}</h1><p class="ui-muted">${merged ? 'Merged just now by you. You can undo it until Wed 27 January.' : 'We will not suggest this pair again, unless one of them changes.'}</p></div>
+    $('#view').innerHTML = `<section class="done"><div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${merged ? `${chosen(ROWS[0])} is now one contact` : 'Kept as two people'}</h1><p class="ui-muted">${merged ? 'Merged just now by you. You can undo it until Wed 27 January.' : 'We will not suggest this pair again, unless one of them changes.'}</p></div>
       <ul>${(merged ? ['35 orders, 9 notes and 2 cases are in one history', both.email ? `Both email addresses reach ${chosen(ROWS[0])}` : `Email goes to ${chosen(ROWS[1])}`, `A search for “${rest(ROWS[0])}” still finds this contact`] : [`${A} keeps 34 orders`, `${B} keeps 1 order`, 'Each one shows a note: not the same as the other']).map((t) => `<li>${icon('check')}<span>${h(t)}</span></li>`).join('')}</ul>
-      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-demo>Next pair</button><button class="ui-btn" id="undo">${merged ? 'Undo the merge' : 'Undo'}</button></div></section>`;
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-demo>Next pair</button>${merged ? '<button class="ui-btn" data-demo>Open the contact</button>' : ''}<button class="ui-btn" id="undo">${merged ? 'Undo the merge' : 'Undo'}</button></div></section>`;
   }
   const go = (kind) => { finish(kind); scrollTo(0, 0); $('.done h1').focus({ preventScroll: true }); };
   document.addEventListener('change', (e) => { const el = e.target; if (el.type === 'radio' && el.name in pick) { pick[el.name] = el.value; result(); ui.say(`${ROWS.find((r) => r.id === el.name).t}: ${chosen(ROWS.find((r) => r.id === el.name))}`); } if (el.dataset?.both) { both[el.dataset.both] = el.checked; result(); } });
@@ -113,7 +114,7 @@
     const b = e.target.closest('button'); if (!b || busy) return;
     if (b.id === 'merge') { busy = true; b.setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; go('merged'); }, 600); }
     if (b.id === 'two') go('two');
-    if (b.id === 'undo') { ask(); $('#merge').focus({ preventScroll: true }); toast('Undone. They are two contacts again, and your choices are still here.'); }
+    if (b.id === 'undo') { ask(); scrollTo(0, 0); $('.top h1').focus({ preventScroll: true }); toast('Undone. They are two contacts again, and your choices are still here.'); }
   });
   const show = () => { start(); ui.state === 'merged' ? finish('merged') : ui.state === 'two-people' ? finish('two') : ask(); };
   document.addEventListener('ui:state', show); show();

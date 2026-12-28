@@ -48,7 +48,7 @@ Three columns say what comes first, without promising dates. Customers see the s
 
 ### 4. Workload heatmap (`who-has-too-much`)
 
-People down, weeks across, hours in each square. Press a red one and give work to somebody with room. Best for: A lead who shares out work between five to fifty people over the next weeks and wants to stop overload before it happens. Avoid when: Tasks have no hours and nobody will guess them, or people pick their own work from one list.
+People down, weeks across, hours in each square. Press a red one and give work to somebody with room. Best for: A lead who shares out work between five to fifty people over the next weeks and wants to stop overload before it happens. Avoid when: Tasks have no hours and nobody will guess them, or people pick their own work from one list. Take projects-screen/team-workload-by-week when a lead hands out single tasks over the next four weeks, and team-schedulers/week-capacity when new work needs a person and a day in the next week or two; this one when you look for overload about ten weeks ahead, over several teams.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/who-has-too-much.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/previews/who-has-too-much-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/gantt/who-has-too-much.html)
 
 ### 5. Goals and OKR tracker (`goals-and-how-they-go`)

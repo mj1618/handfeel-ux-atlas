@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch in settings: turn on notifications when you want them</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option: a drawn browser window with a page of Northside Physio in it ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 10px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; width: min(1120px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 260px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(1120px, 100%); margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .web { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .web__box { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 0 12px 0 4px; border-radius: 18px; background: var(--surface); font-size: var(--fs-13); } .web__box > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .web__site { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 15px; background: var(--surface-2); color: var(--text); cursor: pointer; } .web__site:hover { background: var(--wash-3); }
+  .web__no { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-left: auto; color: var(--text-muted); font-size: var(--fs-12); } .web__no[hidden] { display: none; }
+  .view { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .site { display: flex; align-items: center; gap: 10px; flex: none; min-height: 52px; padding: 8px 32px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .duo { flex: 1; display: grid; grid-template-columns: minmax(0, 364px) minmax(0, 1fr); } .duo > aside { padding: 32px; border-right: 1px solid var(--line); min-width: 0; } .duo > section { padding: 32px 40px 40px; min-width: 0; }
+  .appt h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .appt p { margin: 0; } .appt ul { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; } .appt li { display: flex; gap: 10px; min-width: 0; } .appt li .ui-icon { flex: none; color: var(--text-muted); }
+  h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } section p { margin: 0; }
+  /* the browser's own question and its settings: drawn, never real */
+  .ask { position: absolute; z-index: 6; top: 46px; left: 14px; width: min(340px, calc(100% - 28px)); padding: 16px; border-radius: 14px; background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); outline: 0; } .ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ask__top { display: flex; gap: 8px; align-items: flex-start; } .ask__top p { flex: 1; min-width: 0; margin: 4px 0 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .ask ul { display: grid; gap: 8px; margin: 8px 0 16px; padding: 0; list-style: none; } .ask li { display: flex; gap: 10px; align-items: center; } .ask__btns { display: grid; gap: 8px; } .ask__btns.is-two { grid-template-columns: 1fr 1fr; } .ask__btns .ui-btn { width: 100%; background: var(--wash-accent); border-color: transparent; color: var(--text); white-space: normal; }
+  .shade { position: absolute; z-index: 5; inset: 48px 0 0; background: var(--scrim); } .shade[hidden] { display: none; }
+  .note { position: fixed; z-index: 30; bottom: 32px; right: 32px; display: flex; gap: 12px; align-items: flex-start; width: min(340px, calc(100vw - 32px)); padding: 14px; border-radius: 14px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); } .note > div { flex: 1; min-width: 0; } .note p { margin: 0; } .note small { color: var(--text-muted); font-size: var(--fs-12); }
+  .perms { display: grid; gap: 4px; width: 280px; max-width: 100%; } .perms > p { margin: 0 0 4px; font-weight: var(--fw-strong); } .perms label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; } .perms label > .ui-two { flex: 1; } .perms .ui-icon { color: var(--text-muted); }
+  .tune { width: 18px; height: 18px; } .is-word { display: inline-block; vertical-align: -4px; margin: 0 2px; }
+  @media (max-width: 860px) {
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 40px; height: 40px; border-radius: 20px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 2px; }
+    .note { top: 12px; right: 16px; bottom: auto; } .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
+    .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; } .perms { width: 100%; }
+  }
+  @media (min-width: 861px) { .shade:not(.is-wanted) { display: none; } }
+  /* ---- this option ---- */
+  .side { padding: 24px 20px !important; } .side ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .big { display: grid; gap: 10px; margin-top: 20px; padding: 20px; border: 1px solid var(--line-press); border-radius: 14px; } .big > label { display: flex; align-items: center; gap: 16px; cursor: pointer; } .big > label > span { flex: 1; min-width: 0; } .big b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .big small { display: block; color: var(--text-muted); font-size: var(--fs-14); line-height: var(--lh-14); }
+  .big__more { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); } .big__more:empty { display: none; } .big__more .ui-choices { margin: 0; } .how { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .others { margin-top: 32px; } .others ul { margin: 8px 0 0; padding: 0; list-style: none; } .others li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--line); } .others li > .ui-two { flex: 1; min-width: 0; } .others li .ui-icon { flex: none; color: var(--text-muted); }
+  .back { display: none; } @media (max-width: 860px) { .side { display: none; } .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: -12px; } }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p><button class="ui-btn ui-btn--sm" id="again">Start again</button></div>
+<div class="win" id="win">
+  <div class="web"><div class="web__box"><button class="web__site" id="site" data-ui-popover="perms" aria-label="Browser: settings for this site"><svg class="ui-icon tune" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h7M15 6.5h2M3 13.5h2M10 13.5h7"/><circle cx="12.5" cy="6.5" r="2.2"/><circle cx="7.5" cy="13.5" r="2.2"/></svg></button><span>northsidephysio.example</span><span class="web__no" id="no" hidden></span></div></div>
+  <div class="shade" id="shade" hidden></div>
+  <div class="view" id="view">
+    <div class="site"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">N</span>Northside Physio</div>
+    <div class="duo">
+      <aside class="side"><nav aria-label="Your account"><ul class="ui-nav"><li><a class="ui-nav__item" href="#appointments"><i data-ui-icon="calendar"></i><span>Appointments</span></a></li><li><a class="ui-nav__item" href="#details"><i data-ui-icon="user"></i><span>Your details</span></a></li><li><a class="ui-nav__item" href="#notifications" aria-current="page"><i data-ui-icon="bell"></i><span>Notifications</span></a></li></ul></nav></aside>
+      <section style="max-width:680px"><a class="ui-link back" href="#account">Your account</a><h1 class="ui-title" style="margin:0">Notifications</h1><p class="ui-muted" style="margin-top:4px">Changes to your appointments always come by email to jo.albright@mail.example.</p>
+        <div class="big"><label><span><b>Also notify me on this device</b><small id="line"></small></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="sw" aria-describedby="line"></label><div class="big__more" id="more"></div></div>
+        <div class="others" id="others"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="ui-popover ui-popover--sheet" id="perms" popover aria-label="Browser settings for this site"><div class="perms" id="permlist"></div></div>
+<script>
+  // ---- the same in every option ----
+  // Nothing here touches navigator.permissions, getUserMedia, geolocation or Notification. `web` is a drawn stand-in for the browser.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const TUNE = '<svg class="ui-icon tune" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h7M15 6.5h2M3 13.5h2M10 13.5h7"/><circle cx="12.5" cy="6.5" r="2.2"/><circle cx="7.5" cy="13.5" r="2.2"/></svg>';
+  const KIND = { location: ['Location', 'Know your location', 'map-pin'], camera: ['Camera', 'Use your camera', 'video'], microphone: ['Microphone', 'Use your microphone', 'mic'], notifications: ['Notifications', 'Show notifications', 'bell'] };
+  const web = {
+    kinds: [], perm: {}, open: null, changed() {},
+    start(kinds, perm = {}) { this.close(); ui.toast.clear(); this.kinds = kinds; this.perm = Object.fromEntries(kinds.map((k) => [k, perm[k] || 'ask'])); this.draw(); if (by('perms').matches(':popover-open')) by('perms').hidePopover(); document.querySelectorAll('.note').forEach((n) => n.remove()); },
+    // 'allowed', 'blocked', or 'closed' when somebody closes the question without an answer
+    ask(kinds, focus = true) {
+      if (kinds.some((k) => this.perm[k] === 'blocked')) return Promise.resolve('blocked');
+      const need = kinds.filter((k) => this.perm[k] === 'ask'); if (!need.length) return Promise.resolve('allowed');
+      this.close();
+      return new Promise((done) => {
+        const box = document.createElement('div'), two = need[0] === 'notifications'; box.className = 'ask'; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ask-t');
+        box.innerHTML = `<div class="ask__top"><p id="ask-t">northsidephysio.example wants to</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="closed" aria-label="Close without answering">${icon('x', 'sm')}</button></div><ul>${need.map((k) => `<li>${icon(KIND[k][2])}<span>${KIND[k][1]}</span></li>`).join('')}</ul>
+          <div class="ask__btns ${two ? 'is-two' : ''}">${two ? '<button class="ui-btn" data-a="blocked">Block</button><button class="ui-btn" data-a="allowed">Allow</button>' : '<button class="ui-btn" data-a="allowed">Allow while on this site</button><button class="ui-btn" data-a="allowed">Allow this time</button><button class="ui-btn" data-a="blocked">Never allow</button>'}</div>`;
+        by('win').querySelector('.web').after(box); by('shade').hidden = false; if (focus) box.focus();
+        this.open = { box, done: (a) => { this.close(); if (a !== 'closed') need.forEach((k) => { this.perm[k] = a; }); this.draw(); done(a); } };
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) this.open.done(b.dataset.a); });
+      });
+    },
+    close() { if (this.open) { this.open.box.remove(); this.open = null; } by('shade').hidden = true; },
+    draw() {
+      const off = this.kinds.filter((k) => this.perm[k] === 'blocked'), no = by('no'); no.hidden = !off.length; no.innerHTML = off.length ? `${icon(off[0] === 'notifications' ? 'bell-off' : KIND[off[0]][2], 'sm')}Blocked` : '';
+      by('permlist').innerHTML = `<p>northsidephysio.example</p>${this.kinds.map((k) => `<label>${icon(KIND[k][2])}<span class="ui-two"><span>${KIND[k][0]}</span><small>${{ ask: 'Not asked yet', allowed: 'Allowed', blocked: 'Blocked' }[this.perm[k]]}</small></span><input class="ui-switch" type="checkbox" role="switch" data-perm="${k}" ${this.perm[k] === 'allowed' ? 'checked' : ''}></label>`).join('')}<p class="ui-small ui-muted">Your browser’s settings for this site</p>`;
+    },
+    // what the computer shows when a notification arrives
+    notify(title, text) {
+      document.querySelectorAll('.note').forEach((n) => n.remove()); const n = document.createElement('div'); n.className = 'note'; n.setAttribute('role', 'status');
+      n.innerHTML = `<span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span><div><b>${esc(title)}</b><p>${esc(text)}</p><small>northsidephysio.example</small></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="Close notification">${icon('x', 'sm')}</button>`;
+      n.querySelector('button').onclick = () => n.remove(); document.body.append(n); setTimeout(() => n.remove(), 8000);
+    }
+  };
+  by('permlist').addEventListener('change', (e) => { const k = e.target.dataset.perm; if (!k) return; web.perm[k] = e.target.checked ? 'allowed' : 'blocked'; e.target.closest('label').querySelector('small').textContent = e.target.checked ? 'Allowed' : 'Blocked'; const off = web.kinds.filter((x) => web.perm[x] === 'blocked'); by('no').hidden = !off.length; by('no').innerHTML = off.length ? `${icon(off[0] === 'notifications' ? 'bell-off' : KIND[off[0]][2], 'sm')}Blocked` : ''; web.changed(k, web.perm[k]); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && web.open && !by('perms').matches(':popover-open')) { e.preventDefault(); web.open.done('closed'); } });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const scene = (t) => { by('scene').textContent = t; };
+  // where to press, in the words of this browser
+  const howTo = (what) => `Press ${TUNE.replace('ui-icon tune', 'ui-icon tune is-word')} beside the web address and switch on ${what}. This page notices by itself.`;
+
+  // ---- this option ----
+  const NOTE = 'The browser around this page is drawn. Your real browser is not asked for anything.', sw = by('sw');
+  let on, waiting, phone, kinds, run = 0;
+  function draw() {
+    const no = web.perm.notifications === 'blocked'; if (no) on = false;
+    sw.checked = on; sw.disabled = no;
+    by('line').textContent = no ? 'Your browser blocks notifications for this site.' : waiting ? 'Waiting for your answer to the browser' : on ? 'On, also when this page is closed' : 'Off';
+    by('more').innerHTML = no ? `<p class="how">${howTo('Notifications')}</p>` : on ? `<fieldset class="ui-choices"><legend class="ui-sr">Notify me about</legend>${[['late', 'Priya is running late, or your time changed'], ['message', 'A message from the clinic'], ['day', 'A reminder the day before']].map(([k, t]) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-kind="${k}" ${kinds[k] ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><div><button class="ui-btn ui-btn--sm" id="test">Send a test</button></div>` : '';
+    by('others').innerHTML = `<h2 style="font-size:var(--fs-16);line-height:var(--lh-16)">Your other devices</h2><ul>${phone ? `<li>${icon('tablet')}<span class="ui-two ui-two--wrap"><span>Jo’s tablet</span><small>On since 3 November</small></span><button class="ui-btn ui-btn--sm" id="drop">Turn off</button></li>` : '<li class="ui-muted">None. Open this page on another device to switch it on there.</li>'}</ul>`;
+  }
+  async function flip(focus = true) {
+    const mine = run;
+    document.querySelectorAll('.note').forEach((n) => n.remove());
+    if (on) { on = false; draw(); ui.toast('Off on this device', { action: 'Undo', onAction() { if (web.perm.notifications === 'allowed') { on = true; draw(); } } }); return; }
+    sw.checked = false; if (waiting) return; // stays off until the browser has said yes
+    waiting = web.perm.notifications === 'ask'; draw(); if (waiting) scene('You just pressed the switch. The question is a drawing of the browser’s own. Your real browser is not asked.');
+    const a = await web.ask(['notifications'], focus); if (mine !== run) return; waiting = false; scene(NOTE); on = a === 'allowed'; draw();
+    if (a === 'blocked') { by('site').focus(); ui.say('Your browser blocks notifications for this site. Email still works.'); } else { sw.focus(); if (on) ui.say('Notifications are on for this device'); }
+  }
+  sw.addEventListener('change', () => flip());
+  by('more').addEventListener('change', (e) => { if (e.target.dataset.kind) kinds[e.target.dataset.kind] = e.target.checked; });
+  by('more').addEventListener('click', (e) => { if (e.target.closest('#test')) web.notify('This is a test', 'Notifications from Northside Physio look like this.'); });
+  by('others').addEventListener('click', (e) => { if (!e.target.closest('#drop')) return; phone = false; draw(); ui.toast('Off on Jo’s tablet', { action: 'Undo', onAction() { phone = true; draw(); } }); });
+  web.changed = (k, v) => { waiting = false; if (web.open) web.close(); if (v === 'allowed') on = true; draw(); ui.say(v === 'allowed' ? 'Notifications are on for this device' : 'Your browser blocks notifications for this site'); };
+  function begin(s) { run++; web.start(['notifications'], { on: { notifications: 'allowed' }, blocked: { notifications: 'blocked' } }[s]); on = s === 'on'; waiting = false; phone = true; kinds = { late: true, message: true, day: false }; scene(NOTE); draw(); if (s === 'browser-asks') flip(false); }
+  by('again').addEventListener('click', () => { begin('default'); sw.focus(); });
+  document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

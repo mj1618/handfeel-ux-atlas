@@ -7,7 +7,7 @@ One of 4 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help.
-- Avoid when: People need most of the text, there is only one item, or the text is short enough to show.
+- Avoid when: People need most of the text, there is only one item, or the text is short enough to show. Take faq-pages/faq-accordion when the questions are a page of their own; this one when you only need the folding part, or a few questions at the end of a page.
 - Gains: All topics in sight on one screen; Several answers open at once, so they can be compared; Works the same at every width
 - Costs: One press for every answer; Hidden text gets read less; The page below moves with every press
 - Seen in: GOV.UK Design System, Material UI, HyperUI
@@ -91,7 +91,6 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 - watch: No opening in place: a list of headings, and each opens its own short screen.
 - tv: Headings at the left; moving the focus onto one shows its text at the right, without pressing.
 - voice: People ask the question itself. Read the first sentence of the answer, then offer the rest.
-- Equivalent to [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
 
 ## Also consider
 
@@ -100,8 +99,10 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
 - [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md) in FAQ pages: Every answer is open on one page, with a list of links to jump from on top.
+- [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
 - Alternative to [Show more text](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
 - Alternative to [Footer with quick answers](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md) in Footers: Shows delivery cost, return time and phone as answers. Press one for the details.
+- Alternative to [Hero with common questions](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 
 ## Tested by agents, not by people
 

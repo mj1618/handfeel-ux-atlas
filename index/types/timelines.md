@@ -96,7 +96,7 @@ agent-driven browser session, same goals on every option; scrolling is not count
 - Best for A team that leaves remarks on a record: **Activity timeline with notes**. The only one where word could be left for a colleague: 2 presses and the typing, at both widths.
 - Best for Finding one kind of thing in a long history: **Timeline with type tabs**. The bill from July took 1 press and no scrolling. The lists needed 1 or 2 presses and 2 to 5 screens of scrolling.
 - Best for Histories full of automatic updates: **Timeline with collapsed repeats**. 64 events took 17 lines, and the one delay stayed on the first screen at both widths.
-- Best for Explaining why something took so long: **Timeline with waiting times**. The only one that answered the hard goal: 7 days, waiting for us, without a press. In all others the dates had to be compared, and nobody was named.
+- Best for Explaining why something took so long: **Timeline with waiting times**. The only one that answered the hard goal: 7 days, waiting for us, without a press. It also gave our share, 12 of 24 days. In the others the dates had to be compared, and nobody was named.
 - Best for Seeing dates, gaps and plans on a wide screen: **Horizontal timeline**. At 1280 px the next delivery took 0 presses and the July payment 2. At 390 px the same payment took 7.
 - Best for One event that belongs to several records: **Shared event across timelines**. One press went from the delivery to its order, where the delay was, and one press back to the same event.
 
@@ -108,16 +108,18 @@ Goals:
 5. Hard: which pause between two steps was the longest, and who was everybody held up by?
 6. Go back to the middle of the year: did they settle that bill in time?
 7. Leave word for a colleague about what the buyer just told you.
+8. The buyer is cross about how long it took: how much of that was our own doing?
+9. One of the holdups is put down to the wrong side: set it right.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Basic vertical timeline | 4/7 | 0.3 | 4/7 | 4.6 | 4/7 | 0.3 | 4/7 | 4.6 | 0 |
+| Basic vertical timeline | 4/9 | 0.2 | 4/9 | 3.9 | 4/9 | 0.2 | 4/9 | 3.9 | 0 |
 | Activity timeline with notes | 6/7 | 0.6 | 6/7 | 5.7 | 6/7 | 0.6 | 6/7 | 5.4 | 0 |
 | Timeline with upcoming events | 5/7 | 0.4 | 5/7 | 5.1 | 5/7 | 0.4 | 5/7 | 4.3 | 2 |
 | Timeline with collapsed repeats | 5/7 | 0.1 | 5/7 | 4.7 | 5/7 | 0.1 | 5/7 | 4.3 | 0 |
 | Timeline with type tabs | 5/7 | 0.1 | 5/7 | 5.1 | 5/7 | 0.1 | 5/7 | 5 | 0 |
-| Horizontal timeline | 5/7 | 0.4 | 5/7 | 5.3 | 5/7 | 1.3 | 5/7 | 4.3 | 1 |
-| Timeline with waiting times | 5/7 | 0.7 | 5/7 | 4.7 | 5/7 | 0.7 | 5/7 | 4.4 | 2 |
+| Horizontal timeline | 5/9 | 0.3 | 5/9 | 4.4 | 5/9 | 1 | 5/9 | 3.7 | 1 |
+| Timeline with waiting times | 7/9 | 0.8 | 7/9 | 5.1 | 7/9 | 0.8 | 7/9 | 4.9 | 2 |
 | Shared event across timelines | 5/7 | 0.3 | 5/7 | 4.6 | 5/7 | 0.3 | 5/7 | 4.1 | 0 |
 
 ## Often used with it

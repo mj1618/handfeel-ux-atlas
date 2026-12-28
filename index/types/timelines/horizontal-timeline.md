@@ -90,7 +90,7 @@ Labels go away: a scale with dots of 44 px, and the card with Previous and Next 
 ## Tested by agents, not by people
 
 - Feel: Shows the rhythm of a customer in one picture. Good for dates and gaps, poor for detail.
-- Reached 10 of 14 goals, 0.9 presses on average, ease 4.8 of 7
+- Reached 10 of 18 goals, 0.7 presses on average, ease 4.1 of 7
 - Easy: The next delivery and its date are seen at once at 1280 px; The July payment took two presses: Year, then its label
 - Hard: The gap over Christmas can be seen, but not why it is there; At 390 px the July payment took 7 presses, through joined dots
 - Still open: At 390 px the vertical timeline is the better choice; Labels near Today cover parts of the Today line in the quarter view

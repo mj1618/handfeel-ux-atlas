@@ -35,7 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. KPI overview dashboard (`figures-then-detail`)
 
-Four key figures on top, one chart under them, one table at the end. Best for: Owners and managers who look once a day and want to know if things are normal. Avoid when: People open it to get work done: they need the tasks, not the totals. In the test: Calm. Figure, chart and table move together, so one press explains a number.
+Four key figures on top, one chart under them, one table at the end. Best for: Owners and managers who look once a day and want to know if things are normal. Avoid when: People open it to get work done: they need the tasks, not the totals. Take analytics-report-pages/one-page-overview when people ask why a figure moved and filter by source, page or device; this one when they only check that things are normal. In the test: Calm. Figure, chart and table move together, so one press explains a number.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html)
 
 ### 2. Task-first dashboard (`what-needs-you`)

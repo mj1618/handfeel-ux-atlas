@@ -3,7 +3,7 @@
 
 One line per task, grouped by status, with every field changed in the row.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams that sort and hand out many tasks every day.
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Group heading with the number and a plus that adds inside the group
 3. Row: select box, priority, number, status mark, title, what it waits for, label, date, person
 4. Bar at the bottom while something is selected: number, Status, Give to, Priority, Due, Delete, close
-5. Side panel that shows one task beside the list. Status, priority, person and date change there too; "Waits for" names the other task, who has it and when it is due
+5. Side panel that shows one task beside the list. Status, priority, person, date and description change there too; "Waits for" names the other task, who has it and when it is due, and "Others wait" names who is held up
 
 ## Flow
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Inside a group: priority first, then due date
 - The Done group starts folded
 - Search narrows all groups and hides empty ones
-- A new task takes the value of the group it was added in, appears right under the field and is lit for a moment. A day in the words stays plain text
+- A new task takes the value of the group it was added in, appears right under the field and is lit for a moment. A day at the end of the words becomes the date; the message offers "Keep the words"
 - Grouping and folds are remembered per person
 - Every change offers Undo; a change to many has one Undo
 - Large groups show 60 rows, then "Show more"
@@ -55,6 +55,7 @@ Rebuild it with the product's own components.
 - X: select. Shift + arrows: select a range. Cmd or Ctrl + A: all
 - S, P, A, D: status, priority, person, due date
 - C: new task. /: search
+- Escape in the field for a new task: stop, and go to the task added last
 - Escape: close, then clear the selection
 
 ## On a phone
@@ -88,15 +89,16 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- [Checklist grid](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/checklist-grid.md): Customers down the side, the same steps across the top. Tick where they meet.
+- [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
 - Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
 - Alternative to [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md): Move tasks from the backlog into the next two weeks until the days are full.
 
 ## Tested by agents, not by people
 
-- Feel: Dense and fast. Everything in the row can be pressed, and a letter does the same.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5 of 7
-- Easy: Status, priority, person and date change in the row, for one or many; Opening a waiting task says who has the other one
-- Hard: The small marks have to be learned; A typed day is not understood, so a dated task takes two more presses
-- Still open: A day written in a new task stays plain text
+- Feel: Everything changes where it stands. Calm for a list this dense, once the small marks are known.
+- Reached 14 of 18 goals, 1.8 presses on average, ease 4.3 of 7
+- Easy: Date, person and status change in the row; The open task says who else is waiting; After adding, the focus is on the new task
+- Hard: The marks for status and priority have to be learned; No order by day, so "what now" is a search; The same steps for a second customer have to be written again
 - Verdict: ship

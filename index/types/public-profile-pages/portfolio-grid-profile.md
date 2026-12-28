@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye.
-- Avoid when: The work is text, code or service, or visitors need proof of reliability first.
+- Avoid when: The work is text, code or service, or visitors need proof of reliability first. Take portfolio-pages/project-thumbnail-grid when it is your own website; this one when it is one person's page inside a community.
 - Gains: The work can be judged at first sight; One press opens a picture large, and previous and next keep people looking; Uses any width, from two columns to six; Little to write
 - Costs: Says nothing about how it is to work with this person: every proof is at the bottom of the About panel; The grid has no dates, so whether somebody is still active shows only in an opened picture; Weak with fewer than about six pictures; Needs good pictures of one shape, or it looks untidy
 - Seen in: Glass

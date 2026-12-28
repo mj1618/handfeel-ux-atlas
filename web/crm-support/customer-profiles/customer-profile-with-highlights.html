@@ -32,7 +32,7 @@
   .now ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
   .now li { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; min-width: 0; padding: var(--sp-4); box-shadow: 1px 1px 0 var(--line); }
   .now h3 { font-size: var(--fs-16); line-height: 22px; letter-spacing: -.006em; } .now p { color: var(--text-muted); } .now .ui-btn { justify-self: start; margin-top: var(--sp-2); } .now .is-late { color: var(--bad); font-weight: var(--fw-medium); }
-  .now__done { display: flex; align-items: center; gap: 6px; min-height: 32px; margin-top: var(--sp-2); color: var(--good); font-weight: var(--fw-medium); }
+  .now__done { display: flex; align-items: center; gap: 6px; min-height: var(--h-sm); margin-top: var(--sp-2); color: var(--good); font-weight: var(--fw-medium); }
   .hist { display: grid; gap: var(--sp-4); } .jot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); }
   .ev { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .ev:last-child { border: 0; }
   .ev > .ui-icon { margin: 0 2px; color: var(--text-muted); } .ev time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .ev p { grid-column: 2 / -1; color: var(--text-muted); overflow-wrap: anywhere; } .ev b { font-weight: var(--fw-medium); }
@@ -88,6 +88,7 @@
   document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"], [data-demo]')) { e.preventDefault(); toast('That page is not part of this demo', { kind: 'info' }); } });
 
   /* ---- this option ---- */
+  const TODAY = ['talk', 'talk', 'Marta', 'wrote by email', 'Do you know when the new armrest will be here? I am at the clinic until Wednesday and then away until 11 January.', 'Today', 'mail'];
   const HISTORY = [
     ['note', 'note', 'Malik Osei', 'added a note', 'Sent a new left armrest. She keeps the chair, no pick-up needed.', '22 Dec', 'edit'],
     ['order', 'order', '', '<b>Order 4182</b> placed online, $2,370.00', '6 task chairs, black. For the new treatment rooms. Henrik Lindqvist approved it.', '21 Dec', 'cart'],
@@ -101,7 +102,7 @@
   let mode = ui.state, notes = [], kind = 'all', done = {};
   const fresh = () => mode === 'new', hold = () => mode === 'on-hold', left = () => mode === 'left-company';
   const NOW = () => fresh() ? [['order', 'Order 4190 is waiting to be packed', '2 monitor arms, $318.00. Placed today at 11:20 am.', 'Open the order']]
-    : left() ? [['order', 'Order 4182 still has her name on it', '6 task chairs, to be delivered on Tue 5 January.', 'Change to Tobias', 'Tobias is now the contact for order 4182']]
+    : left() ? [['invoice', 'Invoice INV-2046 is overdue', '<span class="is-late">$1,284.50, was due Tue 22 December.</span> Sunita Rao pays the invoices.', 'Send a reminder', 'Reminder sent to Sunita'], ['order', 'Order 4182 still has her name on it', '6 task chairs, to be delivered on Tue 5 January.', 'Change to Tobias', 'Tobias is now the contact for order 4182']]
     : [['invoice', hold() ? 'Invoice INV-1988 is 48 days overdue' : 'Invoice INV-2046 is overdue', hold() ? '<span class="is-late">$1,284.50, was due Tue 10 November.</span> 3 reminders sent.' : '<span class="is-late">$1,284.50, was due Tue 22 December.</span> She usually pays in 19 days.', hold() ? 'Call finance' : 'Send a reminder', hold() ? '' : 'Reminder sent to Marta and Sunita'],
        ['case', 'New armrest arrives tomorrow', 'Case 812: a chair came with a broken armrest on 17 December.', 'Open the case'],
        ['order', hold() ? 'Order 4182 is waiting for the payment' : 'Order 4182 comes on Tue 5 January', '6 task chairs, $2,370.00, to the Fitzroy clinic.', 'Open the order']];
@@ -123,7 +124,8 @@
   const row = ([, , by, what, text, when, ic]) => `<article class="ev">${icon(ic)}<div>${by ? `<b>${h(by)}</b> ` : ''}${what}</div><time>${when}</time>${text ? `<p>${h(text)}</p>` : ''}</article>`;
   function drawList() {
     if (mode === 'history-failed') { $('#list').innerHTML = `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The history did not load</p><p>Her details and open matters on this page are up to date.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; return; }
-    const base = fresh() ? [['order', 'order', '', '<b>Order 4190</b> placed online, $318.00', '2 monitor arms. Paid by card.', 'Today', 'cart']] : hold() ? HISTORY.map((e) => e[3].includes('INV-2046') ? ['order', 'order', '', '<b>Invoice INV-1988</b> sent, $1,284.50', 'For order 4009. Due 10 November.', '11 Oct', 'receipt'] : e[3].includes('4127') ? ['order', 'order', '', '<b>Order 4009</b> delivered', 'Paper, gloves and 2 filing cabinets.', '9 Oct', 'truck'] : e) : HISTORY;
+    const base = fresh() ? [['order', 'order', '', '<b>Order 4190</b> placed online, $318.00', '2 monitor arms. Paid by card.', 'Today', 'cart']] : hold() ? HISTORY.map((e) => e[3].includes('INV-2046') ? ['order', 'order', '', '<b>Invoice INV-1988</b> sent, $1,284.50', 'For order 4009. Due 10 November.', '11 Oct', 'receipt'] : e[3].includes('4127') ? ['order', 'order', '', '<b>Order 4009</b> delivered', 'Paper, gloves and 2 filing cabinets.', '9 Oct', 'truck'] : e) : [...HISTORY];
+    if (!fresh() && !left()) base.unshift(TODAY);
     const rows = [...notes, ...base].filter((e) => kind === 'all' || e[0] === kind);
     $('#list').innerHTML = rows.map(row).join('') || `<p class="ui-muted">${kind === 'note' ? 'No notes yet. The first one goes in the box above.' : 'Nothing here yet.'}</p>`;
   }
@@ -134,7 +136,7 @@
       <section><div class="ui-heading"><h2>Contact</h2></div><dl class="ui-dl"><dt>Email</dt><dd><a class="ui-link" href="mailto:${fresh() ? 'nadia.ferreira@mailbox.example' : m[5]}">${fresh() ? 'nadia.ferreira@mailbox.example' : m[5]}</a></dd><dt>Mobile</dt><dd class="ui-num">${fresh() ? '<span class="ui-muted">Not given</span>' : m[6]}</dd>${fresh() ? '' : '<dt>Delivers to</dt><dd>214 Harrow Street, Fitzroy</dd><dt>Looked after by</dt><dd>Priya Raghunathan</dd>'}</dl></section>
       <section><div class="ui-heading"><h2>Money</h2></div><dl class="ui-dl"><dt>Owes now</dt><dd class="ui-num">${fresh() ? '$0.00' : '$1,284.50'}</dd><dt>Bought this year</dt><dd class="ui-num">${fresh() ? '$318.00' : '$12,640.00'}</dd>${fresh() ? '' : '<dt>Orders</dt><dd>34 since 2021</dd><dt>Pays in</dt><dd>19 days on average</dd>'}</dl></section>
       <section><div class="ui-heading"><h2>May we write to her?</h2></div><ul>${ok(true, 'About orders and deliveries', 'Always, by email')}${fresh() ? ok(false, 'Offers and news', 'She left the box empty today') : ok(true, 'Offers and news', 'She said yes on 3 February 2024, on our website')}${ok(false, 'Text messages', fresh() ? 'No mobile number' : 'She said no on 12 June 2025')}</ul></section>`;
-    $('#callcard').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p>It is 2:10 pm. She is with patients until 4 pm.</p></div></div><div><span class="ui-muted">Mobile</span><br><strong class="ui-num">${m[6]}</strong></div><div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary" href="tel:0491570156" id="dial">Call anyway</a><button class="ui-btn" id="later">Remind me at 4 pm</button></div>`;
+    $('#callcard').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p>It is 2:10 pm. She asked for calls before 8:30 am or after 4 pm.</p></div></div><div><span class="ui-muted">Mobile</span><br><strong class="ui-num">${m[6]}</strong></div><div class="ui-row ui-row--wrap"><a class="ui-btn ui-btn--primary" href="tel:0491570156" id="dial">Call anyway</a><button class="ui-btn" id="later">Remind me at 4 pm</button></div>`;
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-act]'), b = e.target.closest('button, a');

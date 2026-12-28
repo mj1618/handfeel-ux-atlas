@@ -154,7 +154,9 @@ document.addEventListener('click', (e) => {
   else if (e.target.closest('#talk')) e.target.closest('#talk').outerHTML = '<span class="ui-muted" role="status">Chloe gets a message</span>';
   else if (e.target.closest('#take')) { taken = true; draw(); ui.toast(`Dates taken. Launch ${wdm(launch(plan()))}.`, { action: 'Undo', ms: 10000, onAction() { taken = false; draw(); } }); }
 });
-document.addEventListener('ui:change', (e) => { if (e.target.closest('#side')) { side = e.detail.value; draw(); focusOn(`#side [data-value="${side}"]`); } else if (e.target.closest('[data-ui-date]') && e.detail.value) { pick = workOn(N(e.detail.value)); draw(); focusOn('#other'); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#side')) { side = e.detail.value; draw(); focusOn(`#side [data-value="${side}"]`); } else if (e.target.closest('[data-ui-date]')) { const { value, bad, text } = e.detail; pick = value ? workOn(N(value)) : null; draw(); focusOn('#other'); if (bad) unread(text); } });
+/* text that is not a day chooses nothing: it stays in the box, with what is wrong, and there is nothing to send until it is a day */
+function unread(text) { ui.enhance(by('body')); const i = $('#other'), p = document.createElement('p'); i.value = text; i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', 'other-e'); p.className = 'ui-error'; p.id = 'other-e'; p.innerHTML = `${ui.icon('alert', 'sm')}<span>Write it like 8 Jan 2027</span>`; i.closest('.pick').after(p); }
 document.addEventListener('ui:state', () => { const s = ui.state; base = structuredClone(PLANNED); said = {}; open = pick = why = null; side = 'me'; taken = false; others = { 'd-pay': {}, 'd-mail': {}, login: {} }; if (s === 'later') { open = 'b-orders'; pick = addWork(get(base, open).b, 3); } if (s === 'all-answered') said = { 'b-orders': {}, search: {}, 'b-pay': {} }; if (s === 'lead-view') { side = 'lead'; said = { 'b-orders': { to: addWork(get(base, 'b-orders').b, 3), why: WHY[0] }, search: {}, 'b-pay': {} }; } draw(); });
 </script>
 </body>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission on click: asked when the feature is used</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option: a drawn browser window with a page of Northside Physio in it ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 10px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; width: min(1120px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 260px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(1120px, 100%); margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .web { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .web__box { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 0 12px 0 4px; border-radius: 18px; background: var(--surface); font-size: var(--fs-13); } .web__box > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .web__site { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 15px; background: var(--surface-2); color: var(--text); cursor: pointer; } .web__site:hover { background: var(--wash-3); }
+  .web__no { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-left: auto; color: var(--text-muted); font-size: var(--fs-12); } .web__no[hidden] { display: none; }
+  .view { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .site { display: flex; align-items: center; gap: 10px; flex: none; min-height: 52px; padding: 8px 32px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .duo { flex: 1; display: grid; grid-template-columns: minmax(0, 364px) minmax(0, 1fr); } .duo > aside { padding: 32px; border-right: 1px solid var(--line); min-width: 0; } .duo > section { padding: 32px 40px 40px; min-width: 0; }
+  .appt h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .appt p { margin: 0; } .appt ul { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; } .appt li { display: flex; gap: 10px; min-width: 0; } .appt li .ui-icon { flex: none; color: var(--text-muted); }
+  h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } section p { margin: 0; }
+  /* the browser's own question and its settings: drawn, never real */
+  .ask { position: absolute; z-index: 6; top: 46px; left: 14px; width: min(340px, calc(100% - 28px)); padding: 16px; border-radius: 14px; background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); outline: 0; } .ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ask__top { display: flex; gap: 8px; align-items: flex-start; } .ask__top p { flex: 1; min-width: 0; margin: 4px 0 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .ask ul { display: grid; gap: 8px; margin: 8px 0 16px; padding: 0; list-style: none; } .ask li { display: flex; gap: 10px; align-items: center; } .ask__btns { display: grid; gap: 8px; } .ask__btns.is-two { grid-template-columns: 1fr 1fr; } .ask__btns .ui-btn { width: 100%; background: var(--wash-accent); border-color: transparent; color: var(--text); white-space: normal; }
+  .shade { position: absolute; z-index: 5; inset: 48px 0 0; background: var(--scrim); } .shade[hidden] { display: none; }
+  .note { position: fixed; z-index: 30; bottom: 32px; right: 32px; display: flex; gap: 12px; align-items: flex-start; width: min(340px, calc(100vw - 32px)); padding: 14px; border-radius: 14px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); } .note > div { flex: 1; min-width: 0; } .note p { margin: 0; } .note small { color: var(--text-muted); font-size: var(--fs-12); }
+  .perms { display: grid; gap: 4px; width: 280px; max-width: 100%; } .perms > p { margin: 0 0 4px; font-weight: var(--fw-strong); } .perms label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; } .perms label > .ui-two { flex: 1; } .perms .ui-icon { color: var(--text-muted); }
+  .tune { width: 18px; height: 18px; } .is-word { display: inline-block; vertical-align: -4px; margin: 0 2px; }
+  @media (max-width: 860px) {
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 40px; height: 40px; border-radius: 20px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 2px; }
+    .note { top: 12px; right: 16px; bottom: auto; } .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
+    .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; } .perms { width: 100%; }
+  }
+  @media (min-width: 861px) { .shade:not(.is-wanted) { display: none; } }
+  /* ---- this option ---- */
+  .rows { display: grid; } .row { display: grid; gap: 4px; padding: 22px 0; border-bottom: 1px solid var(--line); } .row:last-child { border-bottom: 0; } .row:first-child { padding-top: 0; }
+  .row__line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; } .row__line > div:first-child { min-width: 0; } .row p { color: var(--text-muted); } .row p.is-answer { color: var(--text); outline: 0; } .row p.is-answer b { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .row__acts { display: flex; flex-wrap: wrap; gap: 8px; } .how { margin-top: 8px !important; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text) !important; } .how[hidden] { display: none; }
+  .cam { position: relative; margin-top: 12px; border-radius: 12px; overflow: hidden; background: var(--strong); color: var(--on-strong); } .cam svg.letter { display: block; width: 100%; height: 230px; } .cam__bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px; }
+  .shot { display: flex; align-items: center; gap: 12px; } .shot svg { flex: none; width: 44px; height: 56px; border: 1px solid var(--line-press); border-radius: 4px; background: var(--surface); }
+  @media (max-width: 640px) { .row__line { grid-template-columns: minmax(0, 1fr); } .row__acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div class="scene"><p id="scene"></p><button class="ui-btn ui-btn--sm" id="again">Start again</button></div>
+<div class="win" id="win">
+  <div class="web"><div class="web__box"><button class="web__site" id="site" data-ui-popover="perms" aria-label="Browser: settings for this site"><svg class="ui-icon tune" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h7M15 6.5h2M3 13.5h2M10 13.5h7"/><circle cx="12.5" cy="6.5" r="2.2"/><circle cx="7.5" cy="13.5" r="2.2"/></svg></button><span>northsidephysio.example</span><span class="web__no" id="no" hidden></span></div></div>
+  <div class="shade" id="shade" hidden></div>
+  <div class="view" id="view">
+    <div class="site"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--sm" aria-hidden="true">N</span>Northside Physio</div>
+    <div class="duo">
+      <aside class="appt"><h1>Today, 2:30 pm</h1><p>Physiotherapy with Priya Raman</p><ul><li><i data-ui-icon="clock"></i><span>45 minutes</span></li><li><i data-ui-icon="map-pin"></i><span>212 Smith Street, Fitzroy</span></li></ul></aside>
+      <section><h2 class="ui-sr">Before you come</h2><div class="rows"><article class="row" id="r-location"></article><article class="row" id="r-camera"></article><article class="row" id="r-notifications"></article></div></section>
+    </div>
+  </div>
+</div>
+<div class="ui-popover ui-popover--sheet" id="perms" popover aria-label="Browser settings for this site"><div class="perms" id="permlist"></div></div>
+<script>
+  // ---- the same in every option ----
+  // Nothing here touches navigator.permissions, getUserMedia, geolocation or Notification. `web` is a drawn stand-in for the browser.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const TUNE = '<svg class="ui-icon tune" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h7M15 6.5h2M3 13.5h2M10 13.5h7"/><circle cx="12.5" cy="6.5" r="2.2"/><circle cx="7.5" cy="13.5" r="2.2"/></svg>';
+  const KIND = { location: ['Location', 'Know your location', 'map-pin'], camera: ['Camera', 'Use your camera', 'video'], microphone: ['Microphone', 'Use your microphone', 'mic'], notifications: ['Notifications', 'Show notifications', 'bell'] };
+  const web = {
+    kinds: [], perm: {}, open: null, changed() {},
+    start(kinds, perm = {}) { this.close(); ui.toast.clear(); this.kinds = kinds; this.perm = Object.fromEntries(kinds.map((k) => [k, perm[k] || 'ask'])); this.draw(); if (by('perms').matches(':popover-open')) by('perms').hidePopover(); document.querySelectorAll('.note').forEach((n) => n.remove()); },
+    // 'allowed', 'blocked', or 'closed' when somebody closes the question without an answer
+    ask(kinds, focus = true) {
+      if (kinds.some((k) => this.perm[k] === 'blocked')) return Promise.resolve('blocked');
+      const need = kinds.filter((k) => this.perm[k] === 'ask'); if (!need.length) return Promise.resolve('allowed');
+      this.close();
+      return new Promise((done) => {
+        const box = document.createElement('div'), two = need[0] === 'notifications'; box.className = 'ask'; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ask-t');
+        box.innerHTML = `<div class="ask__top"><p id="ask-t">northsidephysio.example wants to</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="closed" aria-label="Close without answering">${icon('x', 'sm')}</button></div><ul>${need.map((k) => `<li>${icon(KIND[k][2])}<span>${KIND[k][1]}</span></li>`).join('')}</ul>
+          <div class="ask__btns ${two ? 'is-two' : ''}">${two ? '<button class="ui-btn" data-a="blocked">Block</button><button class="ui-btn" data-a="allowed">Allow</button>' : '<button class="ui-btn" data-a="allowed">Allow while on this site</button><button class="ui-btn" data-a="allowed">Allow this time</button><button class="ui-btn" data-a="blocked">Never allow</button>'}</div>`;
+        by('win').querySelector('.web').after(box); by('shade').hidden = false; if (focus) box.focus();
+        this.open = { box, done: (a) => { this.close(); if (a !== 'closed') need.forEach((k) => { this.perm[k] = a; }); this.draw(); done(a); } };
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) this.open.done(b.dataset.a); });
+      });
+    },
+    close() { if (this.open) { this.open.box.remove(); this.open = null; } by('shade').hidden = true; },
+    draw() {
+      const off = this.kinds.filter((k) => this.perm[k] === 'blocked'), no = by('no'); no.hidden = !off.length; no.innerHTML = off.length ? `${icon(off[0] === 'notifications' ? 'bell-off' : KIND[off[0]][2], 'sm')}Blocked` : '';
+      by('permlist').innerHTML = `<p>northsidephysio.example</p>${this.kinds.map((k) => `<label>${icon(KIND[k][2])}<span class="ui-two"><span>${KIND[k][0]}</span><small>${{ ask: 'Not asked yet', allowed: 'Allowed', blocked: 'Blocked' }[this.perm[k]]}</small></span><input class="ui-switch" type="checkbox" role="switch" data-perm="${k}" ${this.perm[k] === 'allowed' ? 'checked' : ''}></label>`).join('')}<p class="ui-small ui-muted">Your browser’s settings for this site</p>`;
+    },
+    // what the computer shows when a notification arrives
+    notify(title, text) {
+      document.querySelectorAll('.note').forEach((n) => n.remove()); const n = document.createElement('div'); n.className = 'note'; n.setAttribute('role', 'status');
+      n.innerHTML = `<span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span><div><b>${esc(title)}</b><p>${esc(text)}</p><small>northsidephysio.example</small></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="Close notification">${icon('x', 'sm')}</button>`;
+      n.querySelector('button').onclick = () => n.remove(); document.body.append(n); setTimeout(() => n.remove(), 8000);
+    }
+  };
+  by('permlist').addEventListener('change', (e) => { const k = e.target.dataset.perm; if (!k) return; web.perm[k] = e.target.checked ? 'allowed' : 'blocked'; e.target.closest('label').querySelector('small').textContent = e.target.checked ? 'Allowed' : 'Blocked'; const off = web.kinds.filter((x) => web.perm[x] === 'blocked'); by('no').hidden = !off.length; by('no').innerHTML = off.length ? `${icon(off[0] === 'notifications' ? 'bell-off' : KIND[off[0]][2], 'sm')}Blocked` : ''; web.changed(k, web.perm[k]); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && web.open && !by('perms').matches(':popover-open')) { e.preventDefault(); web.open.done('closed'); } });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const scene = (t) => { by('scene').textContent = t; };
+  // where to press, in the words of this browser
+  const howTo = (what) => `Press ${TUNE.replace('ui-icon tune', 'ui-icon tune is-word')} beside the web address and switch on ${what}. This page notices by itself.`;
+
+  // ---- this option ----
+  const PAPER = (x, y, w, h) => `<g transform="translate(${x} ${y}) scale(${w / 100} ${h / 130})"><rect width="100" height="130" rx="2" fill="var(--surface)" stroke="var(--line-press)"/><g fill="var(--text-muted)"><rect x="12" y="12" width="34" height="5"/><rect x="12" y="30" width="70" height="3"/><rect x="12" y="38" width="76" height="3"/><rect x="12" y="46" width="64" height="3"/><rect x="12" y="60" width="72" height="3"/><rect x="12" y="68" width="76" height="3"/><rect x="12" y="76" width="40" height="3"/></g><path d="M14 108c8-14 10 6 16-4s8 6 18-4" fill="none" stroke="var(--text)" stroke-width="2"/></g>`;
+  const LETTER = `<svg class="letter" viewBox="0 0 560 230" role="img" aria-label="Camera picture: your referral letter">${PAPER(205, 14, 150, 196)}<path d="M180 30v-20h24M380 30v-20h-24M180 200v20h24M380 200v20h-24" fill="none" stroke="var(--on-strong)" stroke-width="3"/></svg>`;
+  const ROW = {
+    location: { title: 'Travel time from where you are', why: 'See when to leave.', go: 'Use my location', name: 'location' },
+    camera: { title: 'Photo of your referral', why: 'Hold the letter up to the camera.', go: 'Open camera', name: 'the camera' },
+    notifications: { title: 'If Priya is running late', why: 'We tell you on this device, for today only.', go: 'Notify me', name: 'notifications' }
+  };
+  // What still works after a no
+  const REST = { location: ['Location is blocked, so we cannot work out the time.', 'Tram 86 stops at the door: stop 17, Smith Street.'], camera: ['The camera is blocked.', 'Bring the letter with you. Priya copies it at the desk.'], notifications: ['Notifications are blocked.', 'We send a text to 04•• ••• 118 instead.'] };
+  let is = {}, run = 0;
+  // idle, asking, working, done, blocked, camera (open), lost (allowed, but no position)
+  function draw(k, focus) {
+    const r = ROW[k], s = is[k], el = by(`r-${k}`), btn = (a, t, kind = '') => `<button class="ui-btn ${kind}" data-k="${k}" data-act="${a}">${t}</button>`;
+    let text = `<p>${r.why}</p>`, acts = btn('ask', r.go), more = '';
+    if (s === 'asking') acts = `<button class="ui-btn ui-btn--spin" aria-busy="true" data-k="${k}">Waiting for your answer</button>`;
+    if (s === 'working') acts = `<button class="ui-btn ui-btn--spin" aria-busy="true" data-k="${k}">${k === 'location' ? 'Finding you' : 'Opening'}</button>`;
+    if (s === 'blocked') { text = `<p class="is-answer" tabindex="-1">${REST[k][0]}</p><p>${REST[k][1]}</p>`; acts = `<button class="ui-btn" data-ui-toggle="how-${k}" aria-expanded="false">How to allow it</button>`; more = `<p class="how" id="how-${k}" hidden>${howTo(r.name)}</p>`; }
+    if (s === 'lost') { text = '<p class="is-answer" tabindex="-1">Your device could not tell us where it is.</p><p>Tram 86 stops at the door: stop 17, Smith Street.</p>'; acts = btn('ask', 'Try again'); }
+    if (s === 'done' && k === 'location') { text = '<p class="is-answer" tabindex="-1"><b>18 minutes by tram</b></p><p>Leave by 2:05 pm. Route 86 from Bourke Street.</p>'; acts = btn('ask', 'Update'); }
+    if (s === 'done' && k === 'notifications') { text = '<p class="is-answer" tabindex="-1">On for today. It ends after your appointment.</p>'; acts = btn('test', 'Send a test') + btn('off', 'Turn off'); }
+    if (s === 'camera') { acts = btn('shut', 'Close camera'); more = `<div class="cam">${LETTER}<div class="cam__bar">${btn('snap', 'Take photo', 'ui-btn--primary')}</div></div>`; }
+    if (s === 'done' && k === 'camera') { text = `<div class="shot"><svg viewBox="0 0 100 130" aria-hidden="true">${PAPER(0, 0, 100, 130)}</svg><div><p class="is-answer" tabindex="-1">Referral added</p><p>Priya sees it before you come.</p></div></div>`; acts = btn('ask', 'Take another') + btn('drop', 'Remove'); }
+    el.innerHTML = `<div class="row__line"><div><h3>${r.title}</h3>${text}</div><div class="row__acts">${acts}</div></div>${more}`;
+    if (focus) (el.querySelector(focus === true ? '.is-answer, [data-act]' : focus) || el.querySelector('button')).focus();
+  }
+  function put(k, s, focus) { is[k] = s; draw(k, focus); }
+  async function go(k, focus = true) {
+    const mine = run; if (web.open) web.open.done('closed'); put(k, 'asking'); scene(web.perm[k] === 'ask' ? `You just pressed “${ROW[k].go}”. The question is a drawing of the browser’s own. Your real browser is not asked.` : NOTE);
+    const a = await web.ask([k], focus); if (mine !== run) return; scene(NOTE);
+    if (a === 'closed') { put(k, 'idle', '[data-act]'); return; }
+    if (a === 'blocked') { put(k, 'blocked', true); ui.say(REST[k][0]); return; }
+    if (k !== 'notifications') { put(k, 'working'); await wait(k === 'location' ? 1100 : 500); if (mine !== run) return; }
+    put(k, k === 'camera' ? 'camera' : 'done', k === 'camera' ? '[data-act="snap"]' : true); if (k === 'location') ui.say('18 minutes by tram. Leave by 2:05 pm.');
+  }
+  const NOTE = 'The browser around this page is drawn. Your real browser is not asked for anything.';
+  by('view').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const k = b.dataset.k;
+    ({ ask: () => go(k), test: () => web.notify('Priya is running 10 minutes late', 'Come at 2:40 pm instead.'), off: () => put(k, 'idle', '[data-act]'), shut: () => put(k, 'idle', '[data-act]'), snap: () => put(k, 'done', true), drop: () => put(k, 'idle', '[data-act]') })[b.dataset.act]();
+  });
+  // Changed in the browser's own settings while the page is open
+  web.changed = (k, v) => { if (web.open) web.close(); if (v === 'blocked' && is[k] !== 'idle') put(k, 'blocked'); if (v === 'allowed' && is[k] === 'blocked') { put(k, 'idle'); ui.say(`${KIND[k][0]}: allowed again`); } };
+  function begin(s) {
+    run++; const all = ['location', 'camera', 'notifications'], seed = { allowed: { location: 'allowed', notifications: 'allowed' }, 'camera-open': { camera: 'allowed' }, blocked: { location: 'blocked', camera: 'blocked', notifications: 'blocked' }, 'no-position': { location: 'allowed' } }[s] || {};
+    web.start(all, seed); is = { location: 'idle', camera: 'idle', notifications: 'idle' };
+    if (s === 'allowed') is = { location: 'done', camera: 'idle', notifications: 'done' }; if (s === 'camera-open') is.camera = 'camera'; if (s === 'blocked') all.forEach((k) => { is[k] = 'blocked'; }); if (s === 'no-position') is.location = 'lost';
+    all.forEach((k) => draw(k)); scene(NOTE); if (s === 'default') go('location', false);
+  }
+  by('again').addEventListener('click', () => { begin('before-pressing'); by('r-location').querySelector('button').focus(); });
+  document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

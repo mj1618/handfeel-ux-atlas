@@ -53,7 +53,7 @@ Press a feature on the left and the large picture on the right changes. Best for
 
 ### 5. Bento feature grid (`bento-feature-grid`)
 
-Tiles of different sizes, each with a cropped picture; the biggest matters most. Best for: Four to six features of clearly different weight, with a product that looks good in small pieces. Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile. In the test: Lively, and you see at once what matters most. On a phone it is just a long stack.
+Tiles of different sizes, each with a cropped picture; the biggest matters most. Best for: Four to six features of clearly different weight, with a product that looks good in small pieces. Avoid when: All features matter the same, texts are long, or nobody has time to make a picture for each tile. Take card-grids/planned-mosaic when the tiles show live content, such as figures and lists; this one when the tiles sell a product on a public page. In the test: Lively, and you see at once what matters most. On a phone it is just a long stack.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/previews/bento-feature-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/feature-sections/bento-feature-grid.html)
 
 ### 6. Grouped feature list (`grouped-feature-list`)

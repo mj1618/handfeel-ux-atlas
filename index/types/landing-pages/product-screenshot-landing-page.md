@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Software with a screen that explains itself: planners, editors, dashboards, inboxes
-- Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms
+- Avoid when: Services, things that are not built yet, or a screen that is mostly empty forms. Take heroes/see-it-at-work when you only need the first screen; this one when you need the whole page
 - Gains: No guessing: visitors judge the thing, not the adjectives; Little text to write, and little to translate; Three moments explain a process that one picture cannot
 - Costs: Pictures get old with every release, somebody has to redo them; A wide screen cannot be read on a phone, so you need a second picture; Weak at "why should I trust you" and at terms; A picture this real makes people press its buttons, so the main one has to answer
 - Seen in: Linear (product screen under the headline, one piece per part), Navattic (screens of the product between short lines)

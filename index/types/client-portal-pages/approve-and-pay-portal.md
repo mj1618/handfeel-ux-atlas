@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice.
-- Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till.
+- Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till. Take pay-invoice-pages/invoice-with-pay-panel when an email leads to a single invoice; this one when a client has quotes and invoices in one place.
 - Gains: Approve and pay without opening a PDF; The whole price is in view: agreed, extras, paid, still to pay; Fewest presses for the firm to get its money
 - Costs: Says little about the work: one line, and the steps are a page away; Other requests are pushed to the side; Three or more open documents make a long page
 - Seen in: Jobber, YourTradebase
@@ -93,9 +93,10 @@ The two figures stand side by side, then the boxes, the table as cards, and the 
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get an invoice, or leave.
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
-- Alternative to [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
+- [Invoice with payment panel](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
 - Alternative to [Quote with e-signature](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
 - Alternative to [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Tested by agents, not by people
 

@@ -32,7 +32,7 @@ A new idea of this library, not seen in a product yet. Histories list what happe
 2. Read down: each band explains the gap between two events
 3. Press "10 days with Nina": her waits are marked and the line says "10 days with Nina: 2 waits, marked below". If none is in view, the page scrolls to the first. Press again: marks off
 4. Press Screws sent: the event is added at the top, the 5 days become a closed band, and the box says "Waiting for the courier since today". Undo is offered
-5. Press the pencil on a band and choose somebody else: the band and the sum change, and the band keeps "Set by you. The status said us."
+5. Press the pencil on a band and choose somebody else: the band and the sum change, and the band keeps "Changed by you. Before: us."
 6. Switch to Nina's view to see what the customer gets
 
 ## Behaviour
@@ -63,7 +63,7 @@ A new idea of this library, not seen in a product yet. Histories list what happe
 
 - Tab: case, view, the parts of the sum, the action in the box, then the pencil of each band
 - Enter or Space on a part: marks its waits, again takes the marks off
-- Enter on the pencil: opens the menu. Arrows move, Enter chooses, Escape closes, and the focus goes back to the pencil
+- Enter or an arrow key on the pencil: opens the menu on the present answer. Arrows move, Enter chooses, Escape closes, and the focus goes back to the pencil
 - After an action the focus goes to the new open wait
 
 ## On a phone
@@ -104,8 +104,8 @@ The total stands on its own line with the parts in columns under it, four parts 
 ## Tested by agents, not by people
 
 - Feel: Answers "why did it take so long?" straight away. The idea held up: no other option could name the longest wait and who it was for.
-- Reached 10 of 14 goals, 0.7 presses on average, ease 4.6 of 7
-- Easy: 7 days, waiting for us: read without a press at both widths; Whose turn it is stands on top with the button for it; A wrong wait is corrected in two presses, and the sum follows
-- Hard: One case at a time: the deposit and the trip needed the list of cases first, and an older order is not in it; It says since when we are awaited, not by when it must be done
+- Reached 14 of 18 goals, 0.8 presses on average, ease 5 of 7
+- Easy: 7 days, waiting for us: read without a press at both widths; "12 days with us" of 24 stands in the sum, on the first screen at both widths; Whose turn it is stands on top with the button for it; A wrong wait is corrected in two presses, and the sum follows
+- Hard: One case at a time: the deposit and the trip needed the list of cases first, and an older order is not in it; It says since when we are awaited, not by when it must be done; At 390 px pressing a part scrolls down to its waits, so for a second part you scroll back up
 - Still open: It is only as true as the statuses behind it; The demo opens on a complaint. The order the other options show is in the list of cases
 - Verdict: ship-with-caveats

@@ -71,7 +71,7 @@
   const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
   const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
   /* Draw again without losing the focus: every control has a data-k that stays the same. */
-  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $$(`[data-k="${CSS.escape(k)}"]`).find((x) => x.offsetParent)?.focus({ preventScroll: true }); };
   /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
   const MENU = {};
   const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
@@ -85,7 +85,7 @@
   addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
   addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
   /* a choice draws the list again, so give the focus back to the new copy of the button */
-  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $$(`[data-k="${CSS.escape(k)}"]`).find((x) => x.offsetParent)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
   /* a calendar under a button */
   function pickDay(by, value, done) {
     const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
@@ -109,7 +109,7 @@
   if (S === 'dates-clash') get('contract').due = plus(18);
   if (S === 'nothing-linked') tasks.forEach((t) => { t.after = []; });
   if (S === 'finished') tasks.forEach((t) => { t.done = true; });
-  let on = S === 'passed-on' ? 'pay' : S === 'finished' ? 'open' : S === 'another-task' ? 'test' : 'contract';
+  let on = S === 'passed-on' ? 'pay' : S === 'finished' ? 'open' : S === 'another-task' ? 'test' : S === 'dates-clash' ? 'pay' : 'contract';
 
   const next = (id) => tasks.filter((t) => t.after.includes(id));
   const walk = (id, step, seen = new Set()) => { step(id).forEach((x) => { if (!seen.has(x)) { seen.add(x); walk(x, step, seen); } }); return seen; };
@@ -144,12 +144,12 @@
   const line = (t, cut) => `<li>${t.done ? icon('check', 'sm') : ''}<button class="t${t.done ? ' is-done' : ''}" data-act="pick" data-v="${t.id}" data-k="${cut ? 'a' : 'b'}-${t.id}">${h(t.title)}</button>${cut ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="cut" data-v="${t.id}" aria-label="Do not wait for ${h(t.title)}">${icon('x', 'sm')}</button>` : face(t.who, 'xs', true)}</li>`;
   function panel() {
     const t = get(on), c = clash(t), b = next(on);
-    return `<div><h2 tabindex="-1">${h(t.title)}</h2><p class="meta">${face(t.who)}${h(full(t.who))}</p></div>
-      <p class="meta"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-fill="due" data-ui-menu="x" data-k="due" aria-label="Due ${when(t.due)}. Change">${icon('calendar', 'sm')}${when(t.due)}</button>${t.done ? '<span>Done</span>' : ready(t) ? '<span class="go">Can start now</span>' : `<span>Waits for ${many(waits(t).length, 'task')}</span>`}</p>
+    return `<div><h2 tabindex="-1">${h(t.title)}</h2></div>
+      <p class="meta"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-fill="who" data-ui-menu="x" data-k="who" aria-label="Given to ${h(full(t.who))}. Change">${face(t.who)}${h(full(t.who))}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-fill="due" data-ui-menu="x" data-k="due" aria-label="Due ${when(t.due)}. Change">${icon('calendar', 'sm')}${when(t.due)}</button>${t.done ? '<span>Done</span>' : ready(t) ? '<span class="go">Can start now</span>' : `<span>Waits for ${many(waits(t).length, 'task')}</span>`}</p>
       ${c ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The dates clash</p><p>It waits for “${h(c.title)}”, which is due ${day(c.due)}.</p></div><button class="ui-btn ui-btn--sm" data-act="later">Move to ${D.text(D.fromIso(plus(7, c.due)), false)}</button></div>` : ''}
       <section><h3>Waits for</h3>${t.after.length ? `<ul>${t.after.map((x) => line(get(x), true)).join('')}</ul>` : '<p>Nothing</p>'}${t.done ? '' : `<button class="ui-btn ui-btn--sm" data-fill="after" data-ui-menu="x" data-k="after">${icon('plus', 'sm')}Add</button>`}</section>
       <section><h3>Others wait for it</h3>${b.length ? `<ul>${b.map((x) => line(x)).join('')}</ul>` : '<p>Nobody</p>'}</section>
-      ${t.done ? `<button class="ui-btn" data-act="reopen" data-k="fin">Not done after all</button>` : `<button class="ui-btn" data-act="done" data-k="fin"${ready(t) ? '' : ' disabled'}>${icon('check')}Mark as done</button>`}`;
+      ${t.done ? `<button class="ui-btn" data-act="reopen" data-k="fin">Not done after all</button>` : `<button class="ui-btn" data-act="done" data-k="fin"${ready(t) ? '' : ' disabled'}>${icon('check')}Mark as done</button>${ready(t) ? '' : '<p class="ui-small ui-muted">First finish what it waits for, or take it off.</p>'}`}`;
   }
   function paint() {
     const w = worst(), all = tasks.every((t) => t.done), linked = tasks.some((t) => t.after.length), startable = tasks.filter(ready);
@@ -164,6 +164,7 @@
   }
   function change(text, fn) { const was = JSON.stringify(tasks), at = on; fn(); paint(); toast(text, { action: 'Undo', onAction: () => { tasks = JSON.parse(was); on = at; paint(); }, ms: 8000 }); }
   function finish(id) { const t = get(id), free = next(id).filter((x) => !x.done && waits(x).length === 1); change(free.length ? `Done. ${free.map((x) => `${first(x.who)} ${x.who === ME ? 'are' : 'is'} told: ${x.title}`).join('. ')}` : 'Done', () => { t.done = true; free.forEach((x) => { x.told = true; }); }); if (free.length) { on = free[0].id; paint(); } }
+  MENU.who = () => whoItems(get(on).who).replace(/<div class="ui-menu__sep.*$/s, '');
   MENU.due = () => dayItems(get(on).due).replace(/<button[^>]*data-act="due" data-v="">.*?<\/button>/s, '');
   /* a task that already waits for this one cannot be added: that would go in a circle */
   MENU.after = () => { const t = get(on), later = behind(on); const l = tasks.filter((x) => x.id !== on && !t.after.includes(x.id)); return `<div class="ui-menu__label">It waits for</div>${l.map((x) => (later.has(x.id) ? `<button class="ui-menu__item" aria-disabled="true"><span class="ui-two"><span>${h(x.title)}</span><small>Would go in a circle: it already waits for this one</small></span></button>` : `<button class="ui-menu__item" data-act="after" data-v="${x.id}"><span>${h(x.title)}</span></button>`)).join('')}`; };
@@ -175,6 +176,7 @@
     if (a === 'reopen') change('Open again', () => { t.done = false; });
     if (a === 'after') change(`It now waits for “${get(v).title}”`, () => { t.after.push(v); });
     if (a === 'cut') change(`It no longer waits for “${get(v).title}”`, () => { t.after = t.after.filter((x) => x !== v); });
+    if (a === 'who' && v !== t.who) change(`Given to ${full(v)}`, () => { t.who = v; delete t.since; });
     if (a === 'due') change(`Due ${when(v).replace(/^To/, 'to')}`, () => { t.due = v; });
     if (a === 'pick-day') pickDay($$('[data-k="due"]').find((x) => x.offsetParent), t.due, (d) => change(`Due ${when(d)}`, () => { t.due = d; }));
     if (a === 'later') { const d = plus(7, clash(t).due); change(`Moved to ${day(d)}`, () => { t.due = d; }); }

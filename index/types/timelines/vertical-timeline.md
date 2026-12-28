@@ -93,7 +93,7 @@ The same, from edge to edge with 16 px padding. A left time column of 64 px stil
 ## Tested by agents, not by people
 
 - Feel: Plain and quick. It says what happened and nothing about what comes next.
-- Reached 8 of 14 goals, 0.3 presses on average, ease 4.6 of 7
+- Reached 8 of 18 goals, 0.2 presses on average, ease 3.9 of 7
 - Easy: Delivery, deposit and the delay are all on the first screen at both widths; Looks and works the same at 390 px
 - Hard: The next step cannot be found: only a due date in the text of an invoice; A bill from July takes two presses on "Show 8 earlier" and more than two screens of scrolling
 - Verdict: ship

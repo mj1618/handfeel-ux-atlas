@@ -25,18 +25,21 @@
   .count { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 52px; background: var(--surface); border-bottom: 1px solid var(--line-press); } .count b { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .g { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding: var(--sp-5) 0 var(--sp-2); border-bottom: 1px solid var(--line); display: flex; gap: 8px; } section:first-child .g { padding-top: var(--sp-2); } .g span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
   .r { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .r__name { cursor: pointer; } .r__name::after { content: ""; position: absolute; inset: 0; }
+  .r__by .ui-btn { position: relative; z-index: 1; --_h: 28px; margin-right: -8px; color: var(--text-muted); font-weight: var(--fw-regular); } .r__by .ui-btn:is(:hover, :focus-visible) { color: var(--text); }
   .r:hover::before { content: ""; position: absolute; inset: 0 -8px; background: var(--wash-1); border-radius: var(--r-md); z-index: -1; } #list { isolation: isolate; }
   .r .ui-check { width: 20px; height: 20px; } .r .ui-check::after { inset: -6px; }
   .r__name { line-height: 20px; overflow-wrap: anywhere; } .r.is-done .r__name { color: var(--text-muted); }
   .r__by { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 132px; min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .r.is-now::after { content: ""; position: absolute; inset: 0 -8px; border-radius: var(--r-md); background: var(--wash-accent); z-index: -1; animation: gone 2.4s ease-out forwards; } @keyframes gone { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
-  .busy { display: inline-flex; gap: 3px; } .busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); }
+  .r__say { display: inline-flex; align-items: center; gap: 6px; } .r__say:empty { display: none; }
+  @media (hover: hover) and (min-width: 641px) { .r__by .take { opacity: 0; } .r:is(:hover, :focus-within) .take { opacity: 1; } }
   .add { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; } .add > button { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; padding: 0 8px 0 2px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 3px; } .add > button:hover { color: var(--text); } .add > .ui-icon { margin-left: 2px; } .add .ui-input { flex: 1; margin-left: -9px; padding-inline: 8px; scroll-margin-block: 72px; }
   #news { position: fixed; z-index: 4; left: 50%; bottom: var(--sp-6); translate: -50% 0; box-shadow: var(--shadow); border-color: transparent; }
   .end { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; } .end h2 { font-size: var(--fs-16); line-height: 24px; } .end .ui-btn { justify-self: start; margin-top: var(--sp-3); }
   #ask { display: grid; gap: var(--sp-3); max-width: 300px; } #ask:not(:popover-open) { display: none; } #ask .ui-row { justify-content: flex-end; }
   @media (max-width: 640px) {
-    .r { grid-template-columns: 24px minmax(0, 1fr); min-height: 64px; padding: 8px 0; gap: 0 var(--sp-3); } .r .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 2px; width: 24px; height: 24px; } .r .ui-check::after { inset: -10px; } .r__name { align-self: center; padding-top: 4px; } .r__by { grid-column: 2; justify-content: flex-start; min-width: 0; } .r__by .ui-avatar { display: none; }
+    .r { grid-template-columns: 24px minmax(0, 1fr); min-height: 64px; padding: 8px 0; gap: 0 var(--sp-3); } .r .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 2px; width: 24px; height: 24px; } .r .ui-check::after { inset: -10px; } .r__name { align-self: center; padding-top: 4px; } .r__by { grid-column: 2; justify-content: flex-start; min-width: 0; } .r__by .ui-avatar { display: none; } .r__by .ui-btn { margin: -8px 0 -8px -10px; --_h: 40px; } .r__say:not(:empty) + .ui-btn { margin-left: 0; }
     .add > button { min-height: 44px; }
     .count { grid-template-columns: auto minmax(0, 1fr) auto; } #news { min-height: 48px; }
   }
@@ -82,8 +85,11 @@
   if (S === 'finished') { const p = ['tom', 'aisha', 'hannah', 'alex']; list.forEach((r, i) => { if (!r.on) { r.who = p[(i * 3) % 4]; r.on = clock(640 + i * 2); } }); }
   if (S === 'offline') { Object.assign(list[7], { who: ME, on: '10:33', late: true }); Object.assign(list[8], { who: ME, on: '10:34', late: true }); min = 10 * 60 + 41; }
   const done = () => list.filter((r) => r.on).length;
-  const byText = (r) => (r.on ? `${face(r.who)}${first(r.who)}, ${r.on}${r.late ? `${icon('clock', 'sm')}<span class="ui-sr">, not sent yet</span>` : ''}` : r.busy ? `${face(r.busy)}${first(r.busy)} is on it` : '');
-  const row = (r) => `<label class="r${r.on ? ' is-done' : ''}${fresh.has(r.id) ? ' is-now' : ''}" data-id="${r.id}"><input class="ui-check" type="checkbox" data-k="c${r.id}" aria-describedby="by${r.id}"${r.on ? ' checked' : ''}><span class="r__name">${h(r.title)}</span><span class="r__by" id="by${r.id}">${byText(r)}</span></label>`;
+  const byText = (r) => (r.on ? `${face(r.who)}${first(r.who)}, ${r.on}${r.late ? `${icon('clock', 'sm')}<span class="ui-sr">, not sent yet</span>` : ''}` : r.busy ? `${face(r.busy)}${first(r.busy)} ${r.busy === ME ? 'are' : 'is'} on it` : '');
+  /* a step somebody has taken is not taken twice; offline nobody would see it, so it is not offered */
+  const take = (r) => (r.on || offline || (r.busy && r.busy !== ME) ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm${r.busy ? '' : ' take'}" data-take data-k="t${r.id}" aria-label="${r.busy ? 'Let go of' : 'I will do'}: ${h(r.title)}">${r.busy ? 'Let go' : 'I’ll do it'}</button>`) + (r.mine && !r.on && r.busy !== ME ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-drop data-k="x${r.id}" aria-label="Remove: ${h(r.title)}">${icon('x', 'sm')}</button>` : '');
+  const byHtml = (r) => `<span class="r__say" id="by${r.id}">${byText(r)}</span>${take(r)}`;
+  const row = (r) => `<div class="r${r.on ? ' is-done' : ''}${fresh.has(r.id) ? ' is-now' : ''}" data-id="${r.id}"><input class="ui-check" type="checkbox" id="c${r.id}" data-k="c${r.id}" aria-describedby="by${r.id}"${r.on ? ' checked' : ''}><label class="r__name" for="c${r.id}">${h(r.title)}</label><span class="r__by">${byHtml(r)}</span></div>`;
   /* The whole list is drawn only when the person here asks for it. What others do changes one row in place. */
   function paint() {
     keep(() => { $('#list').innerHTML = (done() === list.length ? `<div class="end"><h2>All ${list.length} done at ${S === 'finished' ? '11:26' : clock(min)}</h2><p class="ui-muted">Tom, Aisha, Alexander and you</p><button class="ui-btn" id="again">Use this list again</button></div>` : '') + GROUPS.map((g, i) => { const rows = list.filter((r) => r.g === i && !gone.has(r.id)); return `<section aria-label="${g}"><h2 class="g">${g}</h2>${rows.map(row).join('')}${adding === i ? `<form class="add">${icon('plus', 'sm')}<input class="ui-input" aria-label="New task, ${g}" placeholder="What has to be done?"></form>` : `<div class="add"><button data-add="${i}" data-k="add-${i}">${icon('plus', 'sm')}Add a task</button></div>`}</section>`; }).join(''); });
@@ -96,13 +102,13 @@
     $('#note').hidden = !offline; if (offline) $('#note').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">${many(list.filter((r) => r.late).length, 'tick')} not sent yet</p><p>Carry on. Ticks are kept on this device and sent when you are back online.</p></div><button class="ui-btn ui-btn--sm" id="online">Try now</button></div>`;
     $('#news').hidden = !waiting.length; if (waiting.length) $('#news').innerHTML = `${icon('arrow-down', 'sm')}${first(waiting[0].from)} added ${many(waiting.length, 'thing')}`;
   }
-  function redraw(r, flash) { const el = $(`.r[data-id="${r.id}"]`); if (el) { el.classList.toggle('is-done', !!r.on); el.querySelector('input').checked = !!r.on; el.querySelector('.r__by').innerHTML = byText(r); el.classList.remove('is-now'); if (flash) { void el.offsetWidth; el.classList.add('is-now'); } } head(); }
+  function redraw(r, flash) { const el = $(`.r[data-id="${r.id}"]`); if (el) { el.classList.toggle('is-done', !!r.on); el.querySelector('input').checked = !!r.on; const had = el.contains(document.activeElement); el.querySelector('.r__by').innerHTML = byHtml(r); if (had && !el.contains(document.activeElement)) (el.querySelector('[data-take]') ?? el.querySelector('input')).focus({ preventScroll: true }); el.classList.remove('is-now'); if (flash) { void el.offsetWidth; el.classList.add('is-now'); } } head(); }
   const find = (n) => list.find((r) => r.id === +n);
   let asked = null;
   $('#list').addEventListener('change', (e) => {
     if (!e.target.matches('.r .ui-check')) return; const r = find(e.target.closest('.r').dataset.id);
     if (r.on && r.who !== ME && !e.target.checked) { e.target.checked = true; asked = r; $('#ask-t').textContent = `${full(r.who)} ticked this at ${r.on}. Not done after all?`; ui.show($('#ask'), e.target); $('#ask-no').focus({ focusVisible: false }); return; }
-    if (r.on) { r.on = r.who = ''; r.late = false; } else { if (r.busy) toast(`${first(r.busy)} was on this and sees that you did it`, { kind: 'info' }); Object.assign(r, { who: ME, on: clock(min), busy: '', late: offline }); }
+    if (r.on) { r.on = r.who = ''; r.late = false; } else { if (r.busy && r.busy !== ME) toast(`${first(r.busy)} was on this and sees that you did it`, { kind: 'info' }); Object.assign(r, { who: ME, on: clock(min), busy: '', late: offline }); }
     redraw(r); if (done() === list.length) finish();
   });
   $('#ask-yes').onclick = () => { const r = asked; ui.hide($('#ask')); const was = { who: r.who, on: r.on }; r.who = r.on = ''; redraw(r); $(`[data-k="c${r.id}"]`).focus({ preventScroll: true }); toast(`Tick taken off. ${first(was.who)} is told`, { action: 'Undo', onAction: () => { Object.assign(r, was); redraw(r); } }); };
@@ -111,7 +117,11 @@
   $('#hide').onclick = () => { const more = list.filter((r) => r.on && !gone.has(r.id)); if (gone.size && !more.length) gone.clear(); else more.forEach((r) => gone.add(r.id)); paint(); };
   $('#news').onclick = () => { const n = waiting.map(({ after, title }) => { const i = list.findIndex((r) => r.title.startsWith(after)), r = R(list[i].g, title); list.splice(i + 1, 0, r); return r.id; }); waiting = []; fresh = new Set(n); paint(); fresh.clear(); const el = $(`[data-k="c${n[0]}"]`); el.closest('.r').scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); };
   /* What you add goes to the end of its part, so nothing above it moves. */
-  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { adding = +b.dataset.add; paint(); } });
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { adding = +b.dataset.add; return paint(); }
+    const own = e.target.closest('[data-take], [data-drop]'), r = own && find(own.closest('.r').dataset.id); if (!r) return;
+    if ('take' in own.dataset) { r.busy = r.busy ? '' : ME; redraw(r); return ui.say(r.busy ? 'You are on it. The others see it' : 'You let go of it'); }
+    const i = list.indexOf(r), near = $$('.r .ui-check'), k = near.findIndex((x) => x.id === `c${r.id}`), next = (near[k + 1] ?? near[k - 1])?.dataset.k; list.splice(i, 1); paint(); $(`[data-k="${next}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail });
+    toast('Removed for everyone', { action: 'Undo', onAction: () => { list.splice(i, 0, r); paint(); } }); });
   $('#list').addEventListener('submit', (e) => { e.preventDefault(); const i = $('.add input'), v = i.value.trim(), k = adding; if (!v) { adding = null; paint(); return $(`[data-k="add-${k}"]`).focus(); }
     const r = R(k, v[0].toUpperCase() + v.slice(1)), last = (r.mine = true) && list.findLastIndex((x) => x.g <= k); list.splice(last + 1, 0, r); fresh = new Set([r.id]); i.value = ''; paint(); fresh.clear(); ui.say(offline ? `Added: ${r.title}. Sent when you are online` : `Added: ${r.title}. The others see it`); });
   $('#list').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.matches('.add input')) { const k = adding; adding = null; paint(); $(`[data-k="add-${k}"]`).focus(); } });
@@ -128,7 +138,7 @@
   let beat = 0;
   function other() {
     if (hf.paused || !LIVE) return; beat++; min += beat % 2;
-    const busy = list.filter((r) => r.busy), free = list.filter((r) => !r.on && !r.busy && !r.mine);
+    const busy = list.filter((r) => r.busy && r.busy !== ME), free = list.filter((r) => !r.on && !r.busy && !r.mine);
     if (beat === 5) { waiting = EXTRA; ui.say('Aisha added 2 things'); return head(); }
     if (busy.length && beat % 2 === 0) { const r = busy[0]; Object.assign(r, { who: r.busy, on: clock(min), busy: '' }); redraw(r, true); if (done() === list.length) finish(); return; }
     if (free.length > 6 && busy.length < 2) { const r = free[beat % 3 === 0 ? 2 : 1]; r.busy = beat % 4 < 2 ? 'tom' : 'aisha'; redraw(r); }

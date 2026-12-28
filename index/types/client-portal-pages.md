@@ -41,7 +41,7 @@ An overview lists what is waiting. Each kind of thing has its own tab with a cou
 
 ### 3. Quotes and invoices to approve and pay (`approve-and-pay-portal`)
 
-Open quotes and invoices with their lines, total and button on one page. Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice. Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till. In the test: Reads like a good invoice: the sum, the lines, the button. Everything else comes second.
+Open quotes and invoices with their lines, total and button on one page. Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice. Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till. Take pay-invoice-pages/invoice-with-pay-panel when an email leads to a single invoice; this one when a client has quotes and invoices in one place. In the test: Reads like a good invoice: the sum, the lines, the button. Everything else comes second.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/approve-and-pay-portal.html)
 
 ### 4. Project timeline (`project-timeline-portal`)

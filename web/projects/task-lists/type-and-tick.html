@@ -124,14 +124,15 @@
   /* ---- reading the words ---- */
   const DAYS = 'monday|tuesday|wednesday|thursday|friday|saturday|sunday', MON = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december';
   const DATE = new RegExp(`(?:^|\\s)((?:(?:on|by|due)\\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:${DAYS}|mon|tues?|wed|thur?s?|fri)|in \\d+ (?:days?|weeks?|months?)|\\d{1,2}(?:st|nd|rd|th)? (?:${MON})))(?=$|[\\s,.])`, 'gi');
-  const EVERY = new RegExp(`(?:^|\\s)(every (day|week|month|${DAYS}))(?=$|[\\s,.])`, 'gi');
+  const EVERY = new RegExp(`(?:^|\\s)(every (day|week|month|${DAYS}|mon|tues?|wed|thur?s?|fri|sat|sun))(?=$|[\\s,.])`, 'gi');
+  const NAMED = /\b(?:the|a|our|my|last|this)$/i; // "the Friday report" is a name, not a date
   let plain = new Set(); // words the person wants to keep as words
   const nextDay = (name) => { const w = DAYS.split('|').indexOf(name); return w < 0 ? NOW : D.iso(D.parse(name)); };
   function understand(text) {
     const bits = [], free = (a, b) => !bits.some((x) => a < x.to && b > x.from);
     const add = (m, kind, o) => { const from = m.index + m[0].length - m[1].length, to = from + m[1].length; if (!plain.has(m[1].toLowerCase()) && free(from, to)) bits.push({ from, to, kind, word: m[1], ...o }); };
-    const e = [...text.matchAll(EVERY)].at(-1); if (e) { const u = e[2].toLowerCase(), n = u[0].toUpperCase() + u.slice(1); add(e, 'every', { every: n, due: nextDay(u), says: `Every ${u.length > 5 ? n : u}, from ${when(nextDay(u))}` }); }
-    if (!bits.length) { const d = [...text.matchAll(DATE)].at(-1); if (d) { const w = d[2].toLowerCase(), v = w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w.replace(/^(\d+)(st|nd|rd|th)/, '$1')); if (v) add(d, 'due', { due: D.iso(v), says: when(D.iso(v)) }); } }
+    const e = [...text.matchAll(EVERY)].at(-1); if (e) { const said = e[2].toLowerCase(), u = DAYS.split('|').find((d) => said.length > 2 && d.startsWith(said)) ?? said, n = u[0].toUpperCase() + u.slice(1); add(e, 'every', { every: n, due: nextDay(u), says: `Every ${u.length > 5 ? n : u}, from ${when(nextDay(u)).replace(/^To/, "to")}` }); }
+    if (!bits.length) { const d = [...text.matchAll(DATE)].filter((m) => !(m[1].toLowerCase().split(' ').length === 1 && DAYS.split('|').some((x) => x.startsWith(m[2].toLowerCase())) && NAMED.test(text.slice(0, m.index)))).at(-1); if (d) { const w = d[2].toLowerCase(), v = w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w.replace(/^(\d+)(st|nd|rd|th)/, '$1')); if (v) add(d, 'due', { due: D.iso(v), says: when(D.iso(v)) }); } }
     const p = [...text.matchAll(/(?:^|\s)(@([\p{L}-]{2,}))(?=$|[\s,.])/giu)].at(-1); if (p) { const who = Object.keys(PEOPLE).find((k) => k === p[2].toLowerCase()); if (who) add(p, 'who', { who, says: full(who) }); }
     bits.sort((a, b) => a.from - b.from);
     let title = '', at = 0; for (const b of bits) { title += text.slice(at, b.from); at = b.to; } title = (title + text.slice(at)).replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim();
@@ -160,7 +161,7 @@
   box.addEventListener('input', () => { if (!box.value) plain = new Set(); read(); suggest(); });
   box.addEventListener('scroll', () => { $('#hi').style.translate = `${-box.scrollLeft}px 0`; });
   box.addEventListener('blur', close);
-  box.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pop.matches(':popover-open')) close(); else { box.value = ''; plain = new Set(); read(); } });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pop.matches(':popover-open')) close(); else if (box.value) { const was = box.value; box.value = ''; plain = new Set(); read(); if (was.trim().includes(' ')) toast('The words are cleared', { action: 'Undo', onAction: () => { box.value = was; read(); box.focus(); } }); } });
   $('#read').addEventListener('click', (e) => { const b = e.target.closest('[data-plain]'); if (b) { plain.add(b.dataset.plain); read(); box.focus(); } });
   /* several lines become several tasks */
   box.addEventListener('paste', (e) => {

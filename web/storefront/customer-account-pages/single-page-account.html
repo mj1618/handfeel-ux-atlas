@@ -358,7 +358,10 @@
     const [k, ...r] = b.dataset.act.split(':'); if (b.tagName === 'A') e.preventDefault(); ACT[k]?.(r.join(':'), b);
   });
   document.addEventListener('change', (e) => { if (e.target.name === 'code') { const s = $('[name="state"]', e.target.form), to = stateOf(e.target.value.trim()); if (s && to) s.value = to; } const m = e.target.dataset?.mail; if (m) { A.mail[m] = e.target.checked; ui.say(e.target.checked ? 'On' : 'Off'); afterMail?.(); } const f = e.target.closest?.('[data-form]'); if (f) live(f); });
-  document.addEventListener('input', (e) => { if (e.target.name === 'num') { const d = e.target.value.replace(/\D/g, '').slice(0, 19); e.target.value = d.replace(/(.{4})(?=.)/g, '$1 '); } if (e.target.name === 'exp' && /^\d{3,}$/.test(e.target.value)) e.target.value = e.target.value.slice(0, 2) + '/' + e.target.value.slice(2, 4); });
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+  document.addEventListener('input', (e) => { if (tidying || undoing(e)) return; if (e.target.name === 'num') { const d = e.target.value.replace(/\D/g, '').slice(0, 19); retype(e.target, d.replace(/(.{4})(?=.)/g, '$1 ')); } if (e.target.name === 'exp' && /^\d{3,}$/.test(e.target.value)) retype(e.target, e.target.value.slice(0, 2) + '/' + e.target.value.slice(2, 4)); });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-form]'); if (!f || !ed) return; e.preventDefault();
     $$('[data-e]', f).forEach((x) => x.remove()); $$('[aria-invalid]', f).forEach((x) => x.removeAttribute('aria-invalid')); $('[data-err]', f).hidden = true;

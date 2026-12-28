@@ -7,7 +7,7 @@ One of 8 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Owners and managers who look once a day and want to know if things are normal
-- Avoid when: People open it to get work done: they need the tasks, not the totals.
+- Avoid when: People open it to get work done: they need the tasks, not the totals. Take analytics-report-pages/one-page-overview when people ask why a figure moved and filter by source, page or device; this one when they only check that things are normal.
 - Gains: Answers "is it normal?" in one look; The same three layers for every measure, so nothing new to learn; One period and one filter for the whole page; One press on a figure shows which rows caused it
 - Costs: Says nothing about what is wrong today: tonight’s gap was not on it; Locations are compared one at a time, through a select; Four figures have to be chosen well: the fifth never gets seen
 - Seen in: Shopify, Power BI
@@ -85,9 +85,10 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 - [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
-- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - Alternative to [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- Alternative to [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
 
 ## Tested by agents, not by people
 

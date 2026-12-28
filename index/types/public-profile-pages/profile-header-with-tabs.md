@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Communities and social products where people share three or more kinds of things.
-- Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other.
+- Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other. Take seller-shop-pages/seller-page-with-tabs when people come to buy, so that goods come first; this one when they come to see a person and what this person shares.
 - Gains: Everybody knows how it works; Each kind has room for hundreds of things, with its own search and order; The counts say what this person is about before a press; A tab has its own address to share
 - Costs: Whatever is not in the first tab is seen by few; Reviews and checks are in two different tabs, away from the decision; On a phone the last tabs are out of sight, and Follow and Message scroll away with the header
 - Seen in: Mastodon
@@ -96,7 +96,7 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
-- Alternative to [Seller page with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
+- [Seller page with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
 - Alternative to [Link in bio page](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
 
 ## Tested by agents, not by people

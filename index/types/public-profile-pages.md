@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Profile header with tabs (`profile-header-with-tabs`)
 
-Name and picture on top; projects, services, reviews and more in tabs below. Best for: Communities and social products where people share three or more kinds of things. Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other. In the test: Known at once. The number in each tab says where to press, and the tabs stay while you read.
+Name and picture on top; projects, services, reviews and more in tabs below. Best for: Communities and social products where people share three or more kinds of things. Avoid when: Most people have shared next to nothing, or visitors have to weigh several parts against each other. Take seller-shop-pages/seller-page-with-tabs when people come to buy, so that goods come first; this one when they come to see a person and what this person shares. In the test: Known at once. The number in each tab says where to press, and the tabs stay while you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-header-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/profile-header-with-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/profile-header-with-tabs.html)
 
 ### 2. One-page profile with sections (`one-page-profile-with-sections`)
@@ -46,7 +46,7 @@ Who they are in a left column, what they did lately beside it, month by month. B
 
 ### 4. Portfolio grid profile (`portfolio-grid-profile`)
 
-A page full of work pictures, with the person in one slim line on top. Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye. Avoid when: The work is text, code or service, or visitors need proof of reliability first. In the test: The work speaks at once. Prices and reviews share one long panel, one press away.
+A page full of work pictures, with the person in one slim line on top. Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye. Avoid when: The work is text, code or service, or visitors need proof of reliability first. Take portfolio-pages/project-thumbnail-grid when it is your own website; this one when it is one person's page inside a community. In the test: The work speaks at once. Prices and reviews share one long panel, one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/portfolio-grid-profile-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/portfolio-grid-profile.html)
 
 ### 5. Trust profile (`trust-profile`)

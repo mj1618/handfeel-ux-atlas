@@ -36,7 +36,7 @@ Press Continue, sign in at your bank, tick the accounts to share, and come back 
 
 ### 2. Email code verification (`email-code`)
 
-We email a 6-digit code to the address, and you type it here. Best for: One sender address, a reply address, a new login email or a billing contact. Avoid when: You need every address of a domain, or must keep invoices out of junk folders: then verify the domain.
+We email a 6-digit code to the address, and you type it here. Best for: One sender address, a reply address, a new login email or a billing contact. Avoid when: You need every address of a domain, or must keep invoices out of junk folders: then verify the domain. Take extra-checks/one-code-field when you check who is signing in; this one when you check that somebody can read a new address.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/email-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/previews/email-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/connect-and-verify/email-code.html)
 
 ### 3. DNS record verification (`copy-and-check`)

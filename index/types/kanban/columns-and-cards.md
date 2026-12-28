@@ -7,7 +7,7 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Work that passes through three to six clear steps, where people ask what is in hand and what is stuck.
-- Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards.
+- Avoid when: Dates or dependencies decide the order, people compare many fields, or a column would usually hold more than about fifty cards. Take projects-screen/team-board-with-task-panel when you need the whole project page with the open task beside the board; this one when you only need the board.
 - Gains: Shows the state of everything at once; Moving a card is the update: no form; Known to almost everybody
 - Costs: Shows due dates, not how long a card has sat still; Long columns hide most of their cards; Four columns need about 1,100 px
 - Seen in: GitHub Projects, Linear, Trello, Jira
@@ -110,9 +110,10 @@ Columns are 84% of the width and snap, so the edge of the next one shows. A swip
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
 - Alternative to [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 - Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
-- Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- Alternative to [Live order board](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md) in Orders and dispatch: Orders move across four columns as the team packs them, live on every screen.
 
 ## Tested by agents, not by people
 

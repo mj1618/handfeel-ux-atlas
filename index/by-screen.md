@@ -59,7 +59,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Projects
 
-- task-lists (to-do list; my tasks): list-and-detail, kanban, gantt, bulk-actions, comments, date-time-fields
+- task-lists (to-do list; my tasks): list-and-detail, kanban, gantt, bulk-actions, comments, date-time-fields, calendars
 - project-home-pages (workspace page; team page): page-headers, tabs, status-labels, kanban, gantt, stat-tiles
 - approvals (approval workflow; sign-off): status-trackers, bulk-actions, triage-queues, rule-builders, permissions, change-history, status-labels
 - projects-screen (Project management; team workspace): list-and-detail, kanban, task-lists, gantt, project-home-pages, comments, avatars, saved-views

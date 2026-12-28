@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A lead who shares out work between five to fifty people over the next weeks and wants to stop overload before it happens.
-- Avoid when: Tasks have no hours and nobody will guess them, or people pick their own work from one list.
+- Avoid when: Tasks have no hours and nobody will guess them, or people pick their own work from one list. Take projects-screen/team-workload-by-week when a lead hands out single tasks over the next four weeks, and team-schedulers/week-capacity when new work needs a person and a day in the next week or two; this one when you look for overload about ten weeks ahead, over several teams.
 - Gains: Overload is seen weeks before it hurts; Each choice shows its result before you take it; Part-time and days off count by themselves
 - Costs: Only as true as the hours people wrote down; Can feel like being watched: show it to everybody; Says how much, not whether the work is right for the person
 - Seen in: Resource Guru, Microsoft Project, Asana
