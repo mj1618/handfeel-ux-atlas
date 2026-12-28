@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A time with its place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 480px)); padding: 32px 24px; }
+  .card { margin: 0; }
+  .card > header { padding: 20px 24px 0; }
+  .card > header > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .card > header > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .fields { display: grid; gap: 20px; padding: 20px 24px 24px; }
+  .foot { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-top: 1px solid var(--line); }
+  .foot > p { flex: 1; margin: 0; min-width: 0; display: flex; gap: 8px; text-wrap: pretty; }
+  .foot > p > .ui-icon { color: var(--good); } .foot > p.is-bad, .foot > p.is-bad > .ui-icon { color: var(--bad); }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .back b { color: var(--text); font-weight: var(--fw-strong); }
+  .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card > header { padding: 16px 16px 0; } .fields { padding: 16px; } .foot { padding: 12px 16px; flex-wrap: wrap; } .foot > p:not(:empty) { flex-basis: 100%; } .foot > p:empty { flex: 0 0 0; margin-right: -16px; } .foot > .ui-btn { flex: 1; } }
+
+  .wrap { --w: 600px; }
+  .fields { gap: 16px; }
+  .day { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .day .ui-btn-group > span { display: grid; place-items: center; min-width: 176px; height: var(--h-md); margin-left: -1px; padding: 0 12px; border: 1px solid var(--line-press); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .day .ui-choice { align-items: center; } .day .ui-check { margin-top: 0; }
+  .places { margin: 0 -24px; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+  .places > li { display: grid; grid-template-columns: auto minmax(0, 1fr) 124px; gap: 4px 12px; align-items: center; padding: 14px 24px; } .places > li + li { border-top: 1px solid var(--line); }
+  .who { min-width: 0; } .who > b { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who > .ui-btn { height: 24px; margin-left: -6px; padding: 0 6px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); max-width: calc(100% + 6px); }
+  .places .ui-input { text-align: right; font-variant-numeric: tabular-nums; }
+  .then { grid-column: 2 / -1; display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .then b { font-weight: var(--fw-medium); color: var(--text); }
+  .then .is-odd { color: var(--warn); font-weight: var(--fw-medium); } .then .is-bad { color: var(--bad); }
+  .say { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; min-height: 32px; } .say > p { margin: 0; flex: 1 1 240px; text-wrap: pretty; }
+  #say:empty { display: none; } .keep { display: grid; gap: 10px; margin-top: 10px; }
+  .pop { width: 320px; } .pop small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .places { margin: 0 -16px; } .places > li { padding: 12px 16px; grid-template-columns: auto minmax(0, 1fr) 112px; } .who > .ui-btn { height: 32px; } .day .ui-btn-group { width: 100%; } .day .ui-btn-group > span { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="ui-card card" novalidate>
+    <header><h1>Planning call</h1><p>With Ishiko Tanabe, who will speak at the visit. 45 minutes.</p></header>
+    <div class="fields">
+      <div class="day">
+        <div class="ui-btn-group" role="group" aria-label="Day, in Oakhollow"><button type="button" class="ui-btn ui-btn--icon" data-day="-1" aria-label="Day before"><i data-ui-icon="chevron-left sm"></i></button><span id="day" aria-live="polite"></span><button type="button" class="ui-btn ui-btn--icon" data-day="1" aria-label="Next day"><i data-ui-icon="chevron-right sm"></i></button></div>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="weekly"><span>Every week</span></label>
+      </div>
+      <ul class="places" id="places"></ul>
+      <div id="say" role="status"></div>
+    </div>
+    <div class="foot"><p></p><button class="ui-btn ui-btn--primary">Send the invitation</button></div>
+  </form>
+</main>
+<div class="ui-menu pop" id="cities" popover></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const make = (y, m, d) => new Date(y, m, d, 12), iso = D.iso, from = D.fromIso;
+  const gap = (a, b) => Math.round((b - a) / 864e5), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
+  /* How far away: exact for two weeks, then in weeks, then in months */
+  function away(d) {
+    const n = gap(today, d), a = Math.abs(n);
+    if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
+    const w = Math.round(a / 7), m = Math.round(a / 30.4);
+    const t = a < 14 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    return n > 0 ? `in ${t}` : `${t} ago`;
+  }
+  /* The line under the form that says what happened, where the button was pressed */
+  function footer(form, { check, said, label, done }) {
+    const p = $('.foot > p', form), b = $('.foot > button', form); let over = false;
+    p.setAttribute('role', 'status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); if (over) return; const bad = check?.();
+      if (bad) { p.className = ''; p.textContent = ''; bad.focus(); return; }
+      over = true; p.className = ''; p.innerHTML = `${icon('check-circle')}<span>${said()}</span>`; b.setAttribute('aria-disabled', true); b.textContent = done;
+    });
+    return () => { if (!over) return; over = false; p.textContent = ''; b.removeAttribute('aria-disabled'); b.textContent = label; };
+  }
+
+  const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const length = (m) => { const h = Math.floor(m / 60), r = m % 60; return [h && `${h} h`, (r || !h) && `${r} min`].filter(Boolean).join(' '); };
+  /* 9, 930, 9.10pm, 21:10, noon. Without am or pm it takes the one that fits(): opening hours decide what "9" means. */
+  function readTime(text, fits = (m) => m >= 420 && m < 1140) {
+    const s = text.trim().toLowerCase().replace(/\s+/g, ' '); if (s === 'noon' || s === 'midday') return 720; if (s === 'midnight') return 0;
+    const m = /^(\d{1,2})(?:[:.h ]?([0-5]\d))? ?(?:([ap])\.?(?:m\.?)?)?$/.exec(s); if (!m) return null;
+    let h = +m[1]; const min = +(m[2] ?? 0), p = m[3]; if (h > 23 || (p && (h > 12 || h < 1))) return null;
+    if (p) return ((h % 12) + (p === 'p' ? 12 : 0)) * 60 + min;
+    if (h > 12 || h === 0 || /^0\d/.test(s)) return h * 60 + min;
+    const am = (h % 12) * 60 + min, pm = am + 720; return fits(am) === fits(pm) ? (h === 12 || h < 7 ? pm : am) : fits(am) ? am : pm;
+  }
+
+  /* The zones are real, so clock changes are worked out and not typed in. Oakhollow is where the observatory is. */
+  const CITIES = [['Oakhollow', 'Europe/London', 'observatory gmt bst'], ['Osaka', 'Asia/Tokyo', 'japan tokyo jst'], ['Auckland', 'Pacific/Auckland', 'new zealand nzst'], ['Cape Town', 'Africa/Johannesburg', 'south africa sast'], ['Fernbrook', 'Europe/London', 'gmt bst'], ['Kolkata', 'Asia/Kolkata', 'india ist mumbai delhi'], ['Lisbon', 'Europe/Lisbon', 'portugal wet'], ['New York', 'America/New_York', 'usa est edt eastern'], ['Perth', 'Australia/Perth', 'australia awst'], ['Santiago', 'America/Santiago', 'chile clt'], ['Seattle', 'America/Los_Angeles', 'usa pst pdt pacific'], ['Toronto', 'America/Toronto', 'canada est edt']].map(([name, zone, also]) => ({ name, zone, also }));
+  const city = (n) => CITIES.find((c) => c.name === n), WAKE = 480, REST = 1320, HOUR = 36e5; // awake from 8 am to 10 pm
+  const people = [{ who: 'You', mark: 'ME', city: city('Oakhollow') }, { who: 'Ishiko Tanabe', mark: 'IT', city: city('Osaka') }];
+  let date = make(YEAR, 4, 13), typed = { row: 0, min: 540 }, weekly = false, keep = 0, wrong = null;
+  const S = new URLSearchParams(location.search).get('state') ?? 'two-zones';
+
+  /* Minutes a zone is ahead of UTC at one moment */
+  const ahead = (ms, zone) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(ms).map((x) => [x.type, +x.value])); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - ms) / 6e4); };
+  /* The moment a clock in this zone shows that day and time. skipped: the clocks jump over it */
+  function moment(d, min, zone) { const wall = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 0, min); let ms = wall - ahead(wall, zone) * 6e4; ms = wall - ahead(ms, zone) * 6e4; return { ms, skipped: ms + ahead(ms, zone) * 6e4 !== wall }; }
+  const local = (ms, zone) => { const w = new Date(ms + ahead(ms, zone) * 6e4); return { d: make(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate()), min: w.getUTCHours() * 60 + w.getUTCMinutes() }; };
+  /* date is always the day in Oakhollow. A time typed for somebody else is put on that day, whichever date it is for them. */
+  function at() {
+    const p = people[typed.row]; if (typed.row === 0) return moment(date, typed.min, p.city.zone);
+    for (const n of [0, -1, 1]) { const m = moment(D.addDays(date, n), typed.min, p.city.zone); if (iso(local(m.ms, people[0].city.zone).d) === iso(date)) return m; } return moment(date, typed.min, p.city.zone);
+  }
+  const odd = (m) => (m < 360 ? 'Asleep' : m < WAKE ? 'Early' : m >= REST ? 'Late' : '');
+  const part = (n) => { const h = Math.floor(Math.abs(n) / 60), r = Math.abs(n) % 60; return `${h ? `${h} h` : ''}${r ? ` ${r} min` : ''}`.trim(); };
+
+  /* Every time in this day that suits everybody, in quarter hours: the first run of them */
+  function fair() {
+    const good = Array.from({ length: 96 }, (_, i) => i * 15).filter((m) => { const t = moment(date, m, people[0].city.zone).ms; return people.every((p) => { const x = local(t, p.city.zone).min; return x >= WAKE && x + 45 <= REST; }); });
+    if (!good.length) return null; let b = 0; while (good[b + 1] === good[b] + 15) b++; return { from: good[0], to: good[b] };
+  }
+  /* The next clock change that alters the difference between the two, within the coming half year */
+  function change(ms) {
+    const diff = (t) => ahead(t, people[1].city.zone) - ahead(t, people[0].city.zone), first = diff(ms);
+    for (let n = 1; n < 183; n++) { const t = ms + n * 24 * HOUR; if (diff(t) === first) continue; const p = people.find((x) => ahead(t, x.city.zone) !== ahead(t - 24 * HOUR, x.city.zone)); const day = local(t, p.city.zone).d; return { p, day: day.getDay() === 1 ? D.addDays(day, -1) : day, back: ahead(t, p.city.zone) < ahead(ms, p.city.zone), first: D.addDays(date, Math.ceil(n / 7) * 7), days: n }; }
+    return null;
+  }
+
+  const list = $('#places');
+  list.innerHTML = people.map((p, i) => `<li><span class="ui-avatar ui-avatar--${i ? 5 : 1}" aria-hidden="true">${p.mark}</span><div class="who"><b>${p.who}</b><button type="button" class="ui-btn ui-btn--ghost" data-city="${i}" aria-haspopup="dialog" aria-expanded="false"></button></div><input class="ui-input" id="t${i}" data-row="${i}" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="n${i}"><p class="then" id="n${i}"></p></li>`).join('');
+  const reset = footer($('form'), { label: 'Send the invitation', done: 'Sent', said: () => { const t = at().ms; return `Sent. Each of you sees your own time: ${people.map((p) => clock(local(t, p.city.zone).min)).join(' and ')}.`; }, check: () => (wrong !== null ? $(`#t${wrong}`) : null) });
+
+  function draw(skip) {
+    const { ms, skipped } = at(), mine = local(ms, people[0].city.zone), same = ahead(ms, people[0].city.zone) === ahead(ms, people[1].city.zone);
+    $('#day').textContent = short(date);
+    people.forEach((p, i) => {
+      const l = local(ms, p.city.zone), b = $(`[data-city="${i}"]`), box = $(`#t${i}`), n = gap(mine.d, l.d), more = ahead(ms, p.city.zone) - ahead(ms, people[0].city.zone), bad = odd(l.min);
+      b.innerHTML = `<span class="ui-truncate">${p.city.name}</span>${icon('chevron-down', 'sm')}`; b.setAttribute('aria-label', `Place for ${p.who}: ${p.city.name}`);
+      box.setAttribute('aria-label', `Time for ${p.who}, in ${p.city.name}`); if (i !== skip) { box.value = clock(l.min); box.removeAttribute('aria-invalid'); }
+      const when = n ? `<b>${n > 0 ? 'The next day' : 'The day before'}</b>, ${short(l.d)}` : i ? 'Same day' : short(l.d);
+      $(`#n${i}`).innerHTML = `<span>${i && same ? 'Same time as you' : `${when}${i ? `, ${part(more)} ${more > 0 ? 'ahead' : 'behind'}` : ''}`}</span>${bad ? `<span class="is-odd">${bad}</span>` : ''}`;
+    });
+    tell(ms, skipped, mine);
+  }
+  function tell(ms, skipped, mine) {
+    const say1 = $('#say'), f = fair(), c = change(ms), bad = people.filter((p) => odd(local(ms, p.city.zone).min)), other = people[1].who.split(' ')[0]; let h = '';
+    if (skipped) h = `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p>The clocks jump over ${clock(typed.min)} that night in ${people[typed.row].city.name}. We used ${clock(local(ms, people[typed.row].city.zone).min)}.</p></div></div>`;
+    else if (bad.length) h = `<div class="say"><p>${f ? `Good for both: ${f.from === f.to ? clock(f.from) : `${clock(f.from)} to ${clock(f.to)}`} your time.` : 'No time that day falls between 8 am and 10 pm for both of you.'}</p>${f ? `<button type="button" class="ui-btn" data-use="${clamp(540, f.from, f.to)}">Use ${clock(clamp(540, f.from, f.to))}</button>` : ''}</div>`;
+    if (c && !skipped && (weekly || c.days <= 7)) {
+      const head = `Clocks go ${c.back ? 'back' : 'forward'} in ${c.p.city.name} on ${long(c.day)}.`;
+      if (!weekly) h += `<p class="back">${head} This call is not affected.</p>`;
+      else {
+        const w = keep === 0 ? { hold: 0, moves: 1 } : { hold: 1, moves: 0 }, now = local(ms, people[w.hold].city.zone), t = moment(D.addDays(now.d, gap(date, c.first)), now.min, people[w.hold].city.zone).ms, then = local(t, people[w.moves].city.zone).min, before = local(ms, people[w.moves].city.zone).min;
+        h += `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${head}</p><p>From ${long(c.first)} the call is at <b class="ui-num">${clock(then)}</b> for ${w.moves ? other : 'you'}, not ${clock(before)}.</p>
+          <div class="keep" role="radiogroup" aria-label="Which clock the weekly call keeps">${people.map((p, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="keep" value="${i}"${keep === i ? ' checked' : ''}><span>Keep ${clock(local(ms, p.city.zone).min)} in ${p.city.name}</span></label>`).join('')}</div></div></div>`;
+      }
+    }
+    if (say1.innerHTML !== h) { const k = document.activeElement?.name === 'keep'; say1.innerHTML = h; if (k) $(`[name="keep"][value="${keep}"]`)?.focus(); }
+  }
+
+  /* Any box can be typed in. The other follows while it is written, and the date stays the one in Oakhollow. */
+  list.addEventListener('input', (e) => { const i = +e.target.dataset.row, m = readTime(e.target.value); reset(); wrong = null; e.target.removeAttribute('aria-invalid'); if (m === null) return; typed = { row: i, min: m }; draw(i); });
+  const settle = (box) => { const i = +box.dataset.row; if (!box.value.trim() || readTime(box.value) !== null) { wrong = null; draw(); } else { wrong = i; box.setAttribute('aria-invalid', true); $(`#n${i}`).innerHTML = '<span class="is-bad">That does not read as a time. Try 9, 930 or 5pm.</span>'; } };
+  list.addEventListener('focusin', (e) => e.target.matches('input') && e.target.select()); list.addEventListener('focusout', (e) => e.target.matches('input') && settle(e.target));
+  list.addEventListener('keydown', (e) => {
+    if (!e.target.matches('input')) return; const step = { ArrowUp: 15, ArrowDown: -15 }[e.key], i = +e.target.dataset.row;
+    if (step) { e.preventDefault(); const m = readTime(e.target.value); if (m === null) return; typed = { row: i, min: (m + step + 1440) % 1440 }; reset(); draw(); e.target.select(); const t = at().ms; say(people.map((p) => `${clock(local(t, p.city.zone).min)} in ${p.city.name}`).join(', ')); }
+    if (e.key === 'Enter') { e.preventDefault(); settle(e.target); e.target.select(); }
+  });
+  $('.day').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (!b) return; const d = D.addDays(date, +b.dataset.day); if (d < today) return; date = d; mark(); reset(); draw(); });
+  const mark = () => $('[data-day="-1"]').setAttribute('aria-disabled', iso(date) === iso(today));
+  $('#weekly').addEventListener('change', (e) => { weekly = e.target.checked; reset(); draw(); });
+  $('#say').addEventListener('change', (e) => { keep = +e.target.value; reset(); draw(); });
+  $('#say').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) { typed = { row: 0, min: +b.dataset.use }; reset(); draw(); $('#t0').focus(); } });
+
+  /* Places are found by city, country or the name of the zone, and each shows its clock at the time of the call. */
+  const pop = $('#cities'); let row = 0;
+  function openCities(i) {
+    row = i; const ms = at().ms, b = $(`[data-city="${i}"]`);
+    pop.innerHTML = `<div class="ui-menu__search">${icon('search', 'sm')}<input type="search" placeholder="City or country" aria-label="Find a place" autocomplete="off"></div>${CITIES.map((c) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${people[i].city === c}" data-name="${c.name}">${icon('check', 'sm')}<span>${c.name}<span hidden> ${c.also}</span></span><small>${clock(local(ms, c.zone).min)}</small></button>`).join('')}<p class="ui-menu__none" hidden>No place like that. Try the nearest big city.</p>`;
+    pop.setAttribute('aria-label', `Place for ${people[i].who}`); ui.show(pop, b, {}); b.setAttribute('aria-expanded', true); $('input', pop).focus();
+  }
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (b) openCities(+b.dataset.city); });
+  pop.addEventListener('click', (e) => { const it = e.target.closest('[data-name]'); if (!it) return; people[row].city = city(it.dataset.name); reset(); draw(); pop.hidePopover(); $(`[data-city="${row}"]`).focus(); });
+  pop.addEventListener('toggle', (e) => { if (e.newState === 'closed') $$('[data-city]').forEach((b) => b.setAttribute('aria-expanded', false)); });
+
+  if (S === 'same-zone') people[1].city = city('Fernbrook');
+  if (S === 'asleep') typed.min = 1200;
+  if (S === 'clock-change') { date = make(YEAR, 9, 28); weekly = true; $('#weekly').checked = true; }
+  mark(); draw();
+  if (S === 'places') openCities(1);
+});
+</script>
+</body>
+</html>

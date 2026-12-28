@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under headings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .back { justify-self: start; margin-left: -10px; }
+  .record { gap: var(--sp-5); }
+  .record .ui-pagehead { display: grid; gap: 4px; }
+  .record h1:focus { outline: 0; }
+  .record .ui-card__body { padding-block: 4px; }
+  @media (max-width: 640px) { .ui-page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-4); } }
+  html { scroll-padding-top: 40px; }
+  #list-page { max-width: 936px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-6); align-items: start; }
+  .split.by-name { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--sp-2); }
+  #groups { grid-row: 1; grid-column: 1; overflow: clip; } /* clip, not hidden: hidden would stop the headings from sticking */
+  #index { grid-row: 1; grid-column: 2; position: sticky; top: var(--sp-4); z-index: 3; }
+
+  .group h2 { position: sticky; top: 0; z-index: 2; min-height: 36px; scroll-margin-top: 0; }
+  .group h2:focus { outline: 0; }
+  .group h2:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .group h2 .date { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .group + .group h2 { border-top: 1px solid var(--line); margin-top: -1px; }
+  .group h2.is-asked { animation: asked 1.6s ease-out; } /* the last groups cannot reach the top, so show where the jump landed */
+  @keyframes asked { 0%, 50% { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } }
+  .closed { margin: 0; padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); color: var(--text-muted); }
+  .group .name { font-weight: var(--fw-medium); line-height: 20px; }
+  .group .when { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .is-done .name, .is-done .when { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .is-done .when { display: inline-flex; align-items: center; gap: 4px; }
+
+  .days { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+  .days button { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; color: var(--text-muted); }
+  .days button .ui-num { font-size: var(--fs-13); }
+  .days button[aria-current] { color: var(--text); }
+
+  .strip { position: relative; display: flex; flex-direction: column; height: min(100dvh - 200px, 624px); min-height: 364px; padding: 0; border-radius: var(--r-md); font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: 1; text-align: center; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .strip span { flex: 1; display: grid; place-items: center; }
+  .strip span.none { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .strip span.now { color: var(--accent); font-weight: 700; }
+  .strip output { position: absolute; right: calc(100% + 8px); top: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); font-size: var(--fs-24); font-weight: var(--fw-strong); translate: 0 -50%; pointer-events: none; z-index: 4; }
+
+  .today { position: fixed; z-index: 4; left: 50%; bottom: var(--sp-6); translate: -50% 0; box-shadow: var(--shadow); border-color: transparent; }
+  @media (max-width: 760px) {
+    .split, .split.by-name { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .split:not(.by-name) #index { display: none; }
+    .split.by-name { grid-template-columns: minmax(0, 1fr) 44px; }
+    #groups { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+    .by-name #groups { margin-right: 0; border-right: 1px solid var(--line); }
+    .by-name #index { margin-right: calc(var(--sp-4) * -1); width: calc(44px + var(--sp-4)); top: var(--sp-2); }
+    #sort { width: 100%; } #sort button { flex: 1; }
+  }
+  @media (min-width: 761px) { .today { display: none; } }
+  @media (min-width: 641px) and (max-width: 760px) { #groups { margin-inline: calc(var(--sp-8) * -1); } .by-name #groups { margin-right: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" id="list-page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Collections</h1></div>
+    <div class="ui-segment" id="sort" role="group" aria-label="Group the list">
+      <button type="button" value="day" aria-pressed="true">By day</button>
+      <button type="button" value="name" aria-pressed="false">By name</button>
+    </div>
+  </header>
+  <div class="split" id="split">
+    <div id="index"></div>
+    <div class="ui-card" id="groups"></div>
+  </div>
+  <button class="ui-btn today" id="today" hidden><i data-ui-icon="arrow-up"></i>Today</button>
+</main>
+<main class="ui-page ui-page--narrow record" id="record" hidden></main>
+<script>
+/* Partridge Street Food Bank. The same 61 households in every option of this type.
+   name | people | food to avoid | day | time | already collected */
+const DAYS = [
+  { word: 'Today', short: 'Today', date: 'Monday 28 December' },
+  { word: 'Tomorrow', short: 'Tomorrow', date: 'Tuesday 29 December' },
+  { word: 'Wednesday', short: 'Wed 30 Dec', date: '30 December', closed: true },
+  { word: 'Thursday', short: 'Thu 31 Dec', date: '31 December' },
+  { word: 'Saturday', short: 'Sat 2 Jan', date: '2 January' },
+  { word: 'Monday', short: 'Mon 4 Jan', date: '4 January' },
+];
+const HOUSEHOLDS = `
+Bellamy, Ruth|1|Low salt|0|9:00 am|y
+Haddad family|6|Halal|0|9:15 am|y
+Kowalczyk family|3||0|9:45 am|y
+Adeyemi family|5|No nuts|0|10:30 am
+Mbeki-Lindgren family|4|No milk, baby formula stage 2|0|10:45 am
+Prasad family|7|Vegetarian, no egg|0|11:00 am
+Tierney, Colm|1||0|11:30 am
+Zhang family|4||0|11:45 am
+Nakamura, Aiko|2|No gluten|0|12:15 pm
+Abara family|4||1|9:00 am
+Castellanos family|5|No fish|1|9:15 am
+Doyle, Bernadette|1|Soft food|1|9:30 am
+Eriksen family|3||1|9:45 am
+Farah family|8|Halal, no nuts|1|10:00 am
+Gallagher family|4||1|10:15 am
+Ismail family|5|Halal|1|10:30 am
+Jovanovic, Mila|2|Baby food|1|10:45 am
+Lombardi family|3|No gluten|1|11:00 am
+Morrow, Desmond|1|No sugar|1|11:15 am
+Nguyen family|6||1|11:30 am
+Okonkwo family|4|No shellfish|1|11:45 am
+Rasmussen, Birgit|1||1|12:00 pm
+Vasquez family|5|No milk|1|12:15 pm
+Abdullahi family|7|Halal|3|9:00 am
+Bianchi, Teodoro|1||3|9:10 am
+Chaudhry family|5|Halal, no egg|3|9:20 am
+Demir family|4|Halal|3|9:30 am
+Fitzwilliam, Peggy|1|Low salt, soft food|3|9:40 am
+Greene family|3||3|9:50 am
+Hollis family|6|No nuts|3|10:00 am
+Kaplan family|4|Kosher|3|10:20 am
+Lindqvist, Sven|2||3|10:40 am
+Mutasa family|5||3|11:00 am
+O'Halloran family|7|No gluten|3|11:20 am
+Petrov family|3|No milk|3|11:40 am
+Rahman family|6|Halal|3|12:00 pm
+Silva family|4||3|12:20 pm
+Tamihana family|5|No fish|3|12:40 pm
+Whitlock, Edna|1|No sugar|3|1:00 pm
+Achterberg family|3||4|9:00 am
+Barrow, Joan|1||4|9:15 am
+Coelho family|4|No egg|4|9:30 am
+Dimitriou family|5||4|9:45 am
+Georgiou, Eleni|2|Vegetarian|4|10:00 am
+Hussain family|6|Halal|4|10:15 am
+Kelleher family|4||4|10:30 am
+Lau family|3|No peanuts|4|10:45 am
+Moreau family|5||4|11:00 am
+Pereira family|4|No gluten|4|11:15 am
+Sorensen, Axel|1||4|11:30 am
+Yilmaz family|5|Halal|4|11:45 am
+Beaumont family|3||5|9:00 am
+Clarke, Winifred|1|Soft food|5|9:15 am
+Faletau family|9||5|9:30 am
+Hartigan family|4|No milk|5|9:45 am
+Jankowski family|5||5|10:00 am
+Mensah family|6|No shellfish|5|10:15 am
+Novak, Petra|2||5|10:30 am
+Rossi family|3|No nuts|5|10:45 am
+Sandhu family|7|Vegetarian|5|11:00 am
+Walsh family|4||5|11:15 am`.trim().split('\n').map((line, i) => {
+  const [name, people, avoid, day, time, done] = line.split('|');
+  return { id: i + 1, name, people: +people, avoid, day: +day, time, done: !!done };
+});
+const people = (n) => (n === 1 ? '1 person' : `${n} people`);
+/* People first in every row, so the same fact is always in the same place. The line wraps and is never cut: it holds allergies. */
+const support = (h) => [people(h.people), h.avoid && h.avoid[0].toLowerCase() + h.avoid.slice(1)].filter(Boolean).join(', ');
+const initials = (h) => h.name.replace(/[^A-Za-z]/g, '').slice(0, 2);
+const crates = (n) => (n < 3 ? '1 crate' : n < 6 ? '2 crates' : '3 crates');
+
+const $ = (id) => document.getElementById(id);
+const everyone = () => HOUSEHOLDS;
+const ABC = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+let by = ui.state === 'by-letter' ? 'name' : 'day', groups = [];
+
+/* The end of a row holds what the heading does not already say. */
+function row(h) {
+  const end = h.done ? `${ui.icon('check', 'sm')}${by === 'day' ? 'Collected' : 'Today'}` : by === 'day' ? h.time : DAYS[h.day].short;
+  return `<li><a class="ui-list__row${h.done ? ' is-done' : ''}" href="#family-${h.id}">
+    <span class="ui-two ui-two--wrap"><span class="name">${ui.escape(h.name)}</span><small>${ui.escape(support(h))}</small></span>
+    <span class="when">${end}</span></a></li>`;
+}
+function paint() {
+  groups = by === 'day'
+    ? DAYS.map((d, i) => ({ id: `day-${i}`, title: d.word, note: d.date, short: d.short, closed: d.closed, rows: HOUSEHOLDS.filter((h) => h.day === i) }))
+    : ABC.map((l) => ({ id: `letter-${l}`, title: l, note: '', rows: HOUSEHOLDS.filter((h) => h.name[0] === l).sort((a, b) => a.name.localeCompare(b.name, 'en')) })).filter((g) => g.rows.length);
+  $('split').classList.toggle('by-name', by === 'name');
+  $('groups').innerHTML = groups.map((g) => `<section class="group" aria-labelledby="${g.id}">
+    <h2 class="ui-list__group" id="${g.id}" tabindex="-1"><b>${g.title}</b> <span class="date">${g.note}</span><span class="ui-num">${g.closed ? '' : by === 'day' ? `${g.rows.length} parcels` : g.rows.length}</span></h2>
+    ${g.closed ? '<p class="closed">Closed, no collections</p>' : `<ul class="ui-list">${g.rows.map(row).join('')}</ul>`}</section>`).join('');
+  if (by === 'day') {
+    $('index').innerHTML = `<nav aria-label="Jump to a day"><ul class="days">${groups.map((g) => `<li><button type="button" class="ui-nav__item" data-to="${g.id}"><span>${g.short}</span><span class="ui-num">${g.closed ? 'Closed' : g.rows.length}</span></button></li>`).join('')}</ul></nav>`;
+  } else {
+    $('index').innerHTML = `<div class="strip" id="strip" role="slider" tabindex="0" aria-label="Jump to a letter" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="${groups.length}">${ABC.map((l) => `<span aria-hidden="true" data-l="${l}"${groups.some((g) => g.title === l) ? '' : ' class="none"'}>${l}</span>`).join('')}<output id="bubble" hidden></output></div>`;
+    strip($('strip'));
+  }
+  mark();
+}
+
+/* Which group is at the top of the screen */
+let now = -1;
+function mark() {
+  if ($('list-page').hidden || !groups.length) return;
+  const tops = [...document.querySelectorAll('.group')].map((s) => s.getBoundingClientRect().top);
+  let i = tops.findLastIndex((t) => t <= 8);
+  if (i < 0) i = 0;
+  if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1 && asked >= i) i = asked;
+  now = i;
+  if (by === 'day') {
+    $('index').querySelectorAll('button').forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    $('today').hidden = i < 1;
+  } else {
+    const g = groups[i], s = $('strip');
+    s.querySelectorAll('span').forEach((x) => x.classList.toggle('now', x.dataset.l === g.title));
+    s.setAttribute('aria-valuenow', i + 1);
+    s.setAttribute('aria-valuetext', `${g.title}, ${g.rows.length} ${g.rows.length === 1 ? 'family' : 'families'}`);
+    $('today').hidden = true;
+  }
+}
+let asked = -1;
+/* Jumps are instant. Gliding past forty rows makes people wait to read the one they asked for. */
+function jump(i) {
+  asked = i;
+  const top = document.querySelectorAll('.group')[i].getBoundingClientRect().top + scrollY;
+  scrollTo({ top, behavior: 'instant' }); mark();
+  const h = $(groups[i].id); document.querySelector('.is-asked')?.classList.remove('is-asked'); void h.offsetWidth; h.classList.add('is-asked');
+}
+addEventListener('scroll', mark, { passive: true });
+for (const t of ['wheel', 'touchmove']) addEventListener(t, () => { asked = -1; }, { passive: true });
+addEventListener('resize', mark);
+
+$('index').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-to]'); if (!b) return;
+  jump(groups.findIndex((g) => g.id === b.dataset.to));
+  $(b.dataset.to).focus({ preventScroll: true, focusVisible: e.detail === 0 });
+});
+$('today').onclick = (e) => { scrollTo({ top: 0, behavior: 'instant' }); $('day-0').focus({ preventScroll: true, focusVisible: e.detail === 0 }); };
+$('sort').addEventListener('ui:change', (e) => { by = e.detail.value; asked = -1; scrollTo(0, 0); paint(); });
+
+/* The strip is one control: press a letter, or slide along it. A letter nobody has goes on to the next one. */
+function strip(s) {
+  const bubble = $('bubble');
+  const to = (letter) => { const i = groups.findIndex((g) => g.title >= letter); return i < 0 ? groups.length - 1 : i; };
+  const follow = (e) => {
+    const r = s.getBoundingClientRect(), k = Math.max(0, Math.min(25, Math.floor((e.clientY - r.top) / r.height * 26))), i = to(ABC[k]);
+    bubble.hidden = false; bubble.textContent = groups[i].title; bubble.style.top = `${(k + .5) / 26 * r.height}px`;
+    if (i !== now) jump(i);
+  };
+  let held = false;
+  s.onpointerdown = (e) => { held = true; s.setPointerCapture(e.pointerId); follow(e); };
+  s.onpointermove = (e) => held && follow(e);
+  s.onpointerup = s.onpointercancel = () => { held = false; bubble.hidden = true; };
+  s.onkeydown = (e) => {
+    const i = { ArrowDown: now + 1, ArrowRight: now + 1, ArrowUp: now - 1, ArrowLeft: now - 1, Home: 0, End: groups.length - 1 }[e.key]
+      ?? (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey ? to(e.key.toUpperCase()) : undefined);
+    if (e.key === 'Enter') { e.preventDefault(); return document.querySelectorAll('.group')[now].querySelector('a').focus(); }
+    if (i === undefined) return;
+    e.preventDefault(); jump(Math.max(0, Math.min(groups.length - 1, i)));
+  };
+}
+
+/* A row is a real link (#family-4), so Back, a new tab and a shared address all work.
+   Coming back puts the list where it was, with the focus on the row that was opened. */
+const listPage = document.getElementById('list-page'), record = document.getElementById('record');
+let place = 0, lastRow = 0;
+history.scrollRestoration = 'manual';
+function route() {
+  const id = +(/^#family-(\d+)$/.exec(location.hash)?.[1] ?? 0), h = everyone().find((x) => x.id === id);
+  if (h) {
+    if (record.hidden) place = scrollY;
+    lastRow = id;
+    const when = h.done ? `Collected today at ${h.time}.` : `Collects ${h.day < 2 ? DAYS[h.day].word.toLowerCase() : `${DAYS[h.day].word} ${DAYS[h.day].date}`} at ${h.time}.`;
+    record.innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#list">${ui.icon('arrow-left')}${listPage.querySelector('h1').textContent}</a>
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${ui.escape(h.name)}</h1></div><p class="ui-pagehead__lead">${when}</p></header>
+      <div class="ui-card"><div class="ui-card__body"><dl class="ui-dl ui-dl--rows">
+        <div><dt>Household</dt><dd>${people(h.people)}</dd></div>
+        <div><dt>Food to avoid</dt><dd>${ui.escape(h.avoid || 'Nothing')}</dd></div>
+        <div><dt>Parcel</dt><dd>${crates(h.people)}</dd></div>
+        <div><dt>Before that</dt><dd>${h.id % 9 === 4 ? 'Missed Monday 21 December' : 'Monday 21 December, picked up'}</dd></div>
+      </dl></div></div>`;
+    listPage.hidden = true; record.hidden = false; scrollTo(0, 0);
+    record.querySelector('h1').focus({ preventScroll: true });
+  } else if (!record.hidden) {
+    record.hidden = true; listPage.hidden = false; scrollTo(0, place);
+    listPage.querySelector(`a[href="#family-${lastRow}"]`)?.focus({ preventScroll: true });
+  }
+}
+addEventListener('hashchange', route);
+
+document.querySelectorAll('#sort button').forEach((b) => b.setAttribute('aria-pressed', b.value === by));
+paint(); route();
+if (ui.state === 'sticky') addEventListener('load', () => scrollTo({ top: document.querySelectorAll('.group')[1].getBoundingClientRect().top + scrollY + 232, behavior: 'instant' }));
+</script>
+</body>
+</html>

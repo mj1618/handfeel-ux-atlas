@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Kingfisher Rowing Club</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+
+  /* The form side */
+  .form { width: min(344px, calc(100% - 40px)); display: grid; gap: var(--sp-6); align-content: center; }
+  .form form { display: grid; gap: var(--sp-5); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .providers { display: grid; gap: var(--sp-2); }
+  .foot { display: grid; gap: var(--sp-2); padding-top: var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .who { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 6px 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+  .who > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+  /* Strength: three parts, and words that say why */
+  .meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .meter > i { height: 4px; border-radius: 2px; background: var(--surface-2); transition: background-color var(--dur-2); }
+  .meter[data-level="1"] > i:nth-child(1) { background: var(--bad); }
+  .meter[data-level="2"] > i:nth-child(-n+2), .meter[data-level="3"] > i { background: var(--good); }
+  #pw-say { min-height: 36px; }
+  #pw-say b { color: var(--text); font-weight: var(--fw-medium); }
+  #pw-say.is-bad, #pw-say.is-bad b { color: var(--bad); }
+
+  .ui-signin__pic { background: color-mix(in oklab, var(--c1) 24%, var(--surface)); }
+  .crew { transform-origin: 320px 450px; transform: rotate(14deg); }
+  @media (max-width: 860px) {
+    .ui-signin__pic { height: 104px; }
+    .crew { transform: rotate(90deg) scale(.82); }
+    .form { gap: var(--sp-5); padding: var(--sp-6) 0 var(--sp-8); align-content: start; }
+  }
+
+  /* The first screen after joining */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .inside { min-height: 100dvh; background: var(--surface); }
+  .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 10px 8px 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .confirm > .ui-icon { color: var(--text-muted); }
+  .confirm > p { flex: 1 1 300px; overflow-wrap: anywhere; text-wrap: pretty; }
+  .sessions { border-top: 1px solid var(--line); }
+  .session { display: grid; grid-template-columns: 104px minmax(0, 1fr) 76px 116px; gap: 2px var(--sp-4); align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .session small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .session b { font-weight: var(--fw-medium); }
+  .session .price { text-align: right; }
+  .session .act { display: grid; justify-items: end; }
+  @media (max-width: 640px) {
+    .top { padding: 0 var(--sp-4); }
+    .confirm { padding: 12px 14px 8px; align-items: start; } .confirm > p { flex: 1 1 0; } .confirm > .ui-row { flex-basis: 100%; padding-left: 32px; gap: var(--sp-5); }
+    .session { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; }
+    .session .when { grid-column: 1 / -1; display: flex; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+    .session .price { grid-column: 1; grid-row: 3; text-align: left; font-size: var(--fs-13); } .session .act { grid-column: 2; grid-row: 2 / span 2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ui-signin" id="outside">
+  <main class="ui-signin__form form">
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M5 12.600 17.200 10.200A6.400 6.400 0 1 1 21 22.300c-3.900 0-6.700-2.400-7.300-6.200z"/><circle cx="22" cy="14.400" r="1.500" fill="var(--primary)"/></svg>Kingfisher Rowing Club</div>
+
+    <!-- Join -->
+    <section id="v-join" class="ui-stack ui-stack--lg">
+      <div><h1 tabindex="-1">Join the club online</h1><p class="lead">Book sessions and boats, and see who you row with. Joining is free. You pay when you book.</p></div>
+      <form id="join" novalidate>
+        <div class="ui-field"><label class="ui-label" for="email">Email</label>
+          <input class="ui-input" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="email-e">
+          <p class="ui-error" id="email-e" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="pw">Create a password</label>
+          <div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="new-password" aria-describedby="pw-say"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div>
+          <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="ui-help" id="pw-say"></p></div>
+        <div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"><span>Join</span></button>
+          <p class="fine">By joining you agree to the <button class="ui-link" type="button" data-ui-dialog="rules" style="border:0;background:none;padding:2px 0;cursor:pointer">club rules</button>.</p></div>
+      </form>
+      <div class="ui-divider ui-divider--label">or</div>
+      <div class="providers"><button class="ui-btn ui-btn--lg ui-btn--block" data-provider="Lumen"><i data-ui-icon="sun"></i><span>Continue with Lumen</span></button><button class="ui-btn ui-btn--lg ui-btn--block" data-provider="Waypost"><i data-ui-icon="flag"></i><span>Continue with Waypost</span></button></div>
+      <div class="foot"><p>Joined before? <a class="ui-link" href="#signin" id="to-signin">Sign in</a></p><p>Joining for a child? Use your own email. You add your child next.</p></div>
+    </section>
+
+    <!-- The email has an account already: the same page turns into sign-in -->
+    <section id="v-exists" class="ui-stack ui-stack--lg" hidden>
+      <div><h1 tabindex="-1">You already have an account</h1><p class="lead">So there is nothing to fill in. Your password gets you in.</p></div>
+      <form id="signin" novalidate>
+        <div class="who"><i data-ui-icon="mail"></i><span id="ex-mail"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back>Change</button></div>
+        <div class="ui-field"><label class="ui-label" for="old">Your password</label>
+          <div class="ui-control"><input class="ui-input" id="old" type="password" autocomplete="current-password" aria-describedby="old-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="old" aria-label="Show password"><i data-ui-icon="eye"></i></button></div>
+          <p class="ui-error" id="old-e" hidden></p></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block"><span>Sign in</span></button>
+        <button class="ui-btn ui-btn--lg ui-btn--block" type="button" id="send-link"><span>Email me a link instead</span></button>
+        <p class="fine" id="link-sent" role="status" hidden></p>
+      </form>
+    </section>
+
+    <!-- A provider that did not share an email -->
+    <section id="v-mail" class="ui-stack ui-stack--lg" hidden>
+      <div><h1 tabindex="-1">Where do we write to you?</h1><p class="lead">You are signed in with Waypost, but it did not share an email. We need one to tell you when a session is cancelled.</p></div>
+      <form id="addmail" novalidate>
+        <div class="ui-field"><label class="ui-label" for="mail2">Email</label><input class="ui-input" id="mail2" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="mail2-e"><p class="ui-error" id="mail2-e" hidden></p></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block"><span>Join</span></button>
+        <button class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" type="button" data-back>Join another way</button>
+      </form>
+    </section>
+  </main>
+  <div class="ui-signin__pic" aria-hidden="true"><svg class="ui-art" id="river" viewBox="0 0 640 900" preserveAspectRatio="xMidYMid slice"></svg></div>
+</div>
+
+<div class="inside" id="inside" hidden>
+  <header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M5 12.600 17.200 10.200A6.400 6.400 0 1 1 21 22.300c-3.900 0-6.700-2.400-7.300-6.200z"/><circle cx="22" cy="14.400" r="1.500" fill="var(--primary)"/></svg>Kingfisher</div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="me" data-ui-align="end" aria-label="Your account"><i data-ui-icon="user"></i></button></header>
+  <main class="ui-page ui-page--narrow">
+    <div class="confirm" id="confirm"><i data-ui-icon="mail"></i><p>We sent a link to <b id="sent-to"></b>. Open it by Monday 4 January to keep your account.</p><span class="ui-row"><button class="ui-btn ui-btn--link ui-btn--sm" id="again">Send again</button><button class="ui-btn ui-btn--link ui-btn--sm" data-ui-popover="fixmail" data-ui-align="end">Change</button></span></div>
+    <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="in-title">You are in. Book your first session</h1></div></div>
+    <div class="sessions" id="list"></div>
+  </main>
+</div>
+
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="out"><i data-ui-icon="logout"></i><span>Sign out</span></button></div>
+<div class="ui-popover" id="fixmail" popover aria-label="Change your email"><form class="ui-stack" id="fix" style="width:264px" novalidate><div class="ui-field"><label class="ui-label" for="mail3">Send it to</label><input class="ui-input" id="mail3" type="email" autocapitalize="none" spellcheck="false" aria-describedby="mail3-e"><p class="ui-error" id="mail3-e" hidden></p></div><button class="ui-btn ui-btn--primary">Send the link here</button></form></div>
+
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="named" aria-labelledby="named-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="named-t">What name goes on the list?</h2></div>
+  <form id="nameform" novalidate><div class="ui-dialog__body"><p>The coach reads it out at the boathouse. We only ask once.</p><div class="ui-field"><label class="ui-label" for="name">Your name</label><input class="ui-input" id="name" autocomplete="name" aria-describedby="name-e"><p class="ui-error" id="name-e" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="book-it">Book</button></div></form></dialog>
+<dialog class="ui-dialog" id="rules" aria-labelledby="rules-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rules-t">Club rules, in short</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Everybody in a boat can swim 100 metres. Nobody rows alone in the dark. You can cancel a session until 6 pm the day before and pay nothing.</p><p>We keep your email and your bookings, and give them to nobody outside the club. Leave whenever you like and both are deleted.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Back to joining</button></div></dialog>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
+  const KNOWN = ['rosalind@achterberg.example', 'leopold@kingfisher.example'];
+  const me = { email: '', name: '', known: false };
+
+  /* ---- the river: an eight and a single, seen from the bridge ---- */
+  (() => {
+    let s = '';
+    for (const x of [96, 544]) for (let y = -20; y < 940; y += 52) s += `<circle cx="${x}" cy="${y}" r="5" fill="var(--a-warm)"/>`;
+    const eight = [];
+    for (let k = 0; k < 8; k++) {
+      const y = 232 + k * 54, side = k % 2 ? 1 : -1, tip = 320 + side * 158;
+      eight.push(`<path d="M${320 + side * 12} ${y + 4}L${tip} ${y + 40}" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/><path d="M${tip - side * 4} ${y + 33}l${side * 34} ${9}l${side * -3} ${14}l${side * -34} ${-9}z" fill="var(--a-warm)"/>`);
+      for (const [d, r] of [[78, 15], [132, 9]]) eight.push(`<ellipse cx="${tip + side * 14}" cy="${y + 40 + d}" rx="${r}" ry="${r * .5}" fill="none" stroke="var(--a-paper)" stroke-width="2.500" opacity=".75"/>`);
+    }
+    const hull = '<path d="M320 86C338 176 342 260 342 450S338 724 320 814C302 724 298 640 298 450S302 176 320 86z" fill="var(--a-paper)"/><path d="M320 176C330 230 332 300 332 450S330 676 320 730C310 676 308 600 308 450S310 230 320 176z" fill="var(--a-line)"/>';
+    let people = ''; for (let k = 0; k < 8; k++) people += `<ellipse cx="320" cy="${238 + k * 54}" rx="19" ry="12" fill="var(--a-main)"/><circle cx="320" cy="${232 + k * 54}" r="8.500" fill="var(--a-ink)"/>`;
+    people += '<ellipse cx="320" cy="684" rx="15" ry="10" fill="var(--a-sun)"/><circle cx="320" cy="686" r="8" fill="var(--a-ink)"/>';
+    id('river').innerHTML = `${s}<g class="crew" fill="none">${eight.join('')}${hull}${people}</g>`;
+  })();
+
+  /* ---- views ---- */
+  const views = ['v-join', 'v-exists', 'v-mail'];
+  function view(v, focus = true) {
+    const inside = v === 'inside'; id('outside').hidden = inside; id('inside').hidden = !inside;
+    views.forEach((k) => { id(k).hidden = k !== v; });
+    scrollTo(0, 0);
+    if (focus) (inside ? id('in-title') : $('h1', id(v))).focus();
+  }
+  const fail = (input, e, text) => { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(text)}</span>`; e.hidden = false; };
+  const clear = (input, e) => { input.removeAttribute('aria-invalid'); e.hidden = true; };
+  const mailWrong = (v) => !v ? 'Type your email.' : !v.includes('@') ? 'An email has an @ in it.' : !/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
+  const mailHtml = (m) => ui.escape(m).replace('@', '<wbr>@');
+  const busy = (b, ms, then) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, ms); };
+  const checkMail = (input, e) => { const w = mailWrong(input.value.trim()); if (w) fail(input, e, w); else clear(input, e); return !w; };
+  for (const [i, e] of [['email', 'email-e'], ['mail2', 'mail2-e'], ['mail3', 'mail3-e'], ['old', 'old-e'], ['name', 'name-e']]) {
+    id(i).addEventListener('input', () => { if (id(i).getAttribute('aria-invalid')) clear(id(i), id(e)); });
+    if (i === 'email') id(i).addEventListener('change', () => id(i).value.trim() && checkMail(id(i), id(e)));
+  }
+
+  /* ---- the password, judged by what somebody would try first ---- */
+  function judge(pw, mail) {
+    if (!pw) return { level: 0 };
+    let rest = pw.toLowerCase(); const found = [];
+    const take = (re, label) => { const next = rest.replace(re, ' '); if (next !== rest) { rest = next; found.push(label); } };
+    take(/king\s?fisher|rowing/g, 'the club’s name');
+    for (const part of mail.toLowerCase().split(/[^a-z]+/).filter((p) => p.length > 3 && p !== 'example')) take(new RegExp(part, 'g'), 'your email address');
+    take(/passw[o0]rd|qwerty|letmein|welcome|iloveyou|abc123|12345\d*/g, 'a password everybody knows');
+    take(/(19|20)\d\d/g, 'a year');
+    const why = [...new Set(found)], left = rest.replace(/\s/g, '').length + why.length;
+    if (pw.length < 10) return { level: 1, short: 10 - pw.length };
+    if (new Set(rest.replace(/\s/g, '')).size < 4 && !why.length) return { level: 1, why: ['the same key over and over'] };
+    if (left < 8) return { level: 1, why };
+    return { level: left < 15 ? 2 : 3 };
+  }
+  const RULE = 'At least 10 characters. Three or four words in a row are easy to remember and hard to guess.';
+  let sayTimer;
+  function paintPw(insist) {
+    const j = judge(id('pw').value, id('email').value), p = id('pw-say');
+    id('meter').dataset.level = j.level;
+    const list = (w) => w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0];
+    const text = !j.level ? RULE : j.short ? `<b>${j.short} more ${j.short === 1 ? 'character' : 'characters'}.</b> Another word would do it.`
+      : j.level === 1 ? `<b>Easy to guess.</b> Somebody trying to get in would start with ${list(j.why)}.` : j.level === 2 ? '<b>Good.</b> Hard to guess.' : '<b>Very good.</b> This would take years to guess.';
+    p.innerHTML = insist && !j.level ? 'Choose a password with at least 10 characters.' : text;
+    const bad = j.level === 1 && !j.short || !!insist && j.level < 2; p.classList.toggle('is-bad', bad);
+    if (insist && bad) id('pw').setAttribute('aria-invalid', 'true'); else id('pw').removeAttribute('aria-invalid');
+    clearTimeout(sayTimer); if (id('pw').value) sayTimer = setTimeout(() => hf.announce(p.textContent), 900);
+    return j.level >= 2;
+  }
+  id('pw').addEventListener('input', () => paintPw()); id('email').addEventListener('input', () => id('pw').value && paintPw());
+
+  /* ---- join ---- */
+  id('join').addEventListener('submit', (e) => {
+    e.preventDefault(); if (id('go').getAttribute('aria-busy')) return;
+    const okMail = checkMail(id('email'), id('email-e')), mail = id('email').value.trim().toLowerCase();
+    if (okMail && KNOWN.includes(mail)) return busy(id('go'), 500, () => exists(mail));
+    const okPw = paintPw(true);
+    if (!okMail) return id('email').focus(); if (!okPw) return id('pw').focus();
+    busy(id('go'), 700, () => enter(mail));
+  });
+  function exists(mail, focus = true, asked = false) { me.email = mail; id('ex-mail').innerHTML = mailHtml(mail); $('h1', id('v-exists')).textContent = asked ? 'Welcome back' : 'You already have an account'; $('.lead', id('v-exists')).textContent = asked ? 'Sign in to see your sessions.' : 'So there is nothing to fill in. Your password gets you in.'; id('old').value = ''; clear(id('old'), id('old-e')); id('link-sent').hidden = true; view('v-exists', false); if (focus) { id('old').focus(); if (!asked) hf.announce('You already have an account. Type your password to sign in.'); } }
+  id('to-signin').addEventListener('click', (e) => { e.preventDefault(); const m = id('email').value.trim(); exists(mailWrong(m) ? KNOWN[0] : m, true, true); });
+  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => { view('v-join', false); id('email').focus(); id('email').select(); }));
+  id('signin').addEventListener('submit', (e) => { e.preventDefault(); const v = id('old').value; if (v.length < 8) { fail(id('old'), id('old-e'), v ? 'That is not the password for this account.' : 'Type your password.'); return id('old').focus(); } busy(e.submitter ?? $('button.ui-btn--primary', e.target), 600, () => { me.known = true; me.name = 'Rosalind Achterberg'; enter(me.email); }); });
+  id('send-link').addEventListener('click', (e) => busy(e.currentTarget, 600, () => { const p = id('link-sent'); p.textContent = `Sent to ${me.email}. The link works once, for 30 minutes.`; p.hidden = false; id('send-link').firstElementChild.textContent = 'Send it again'; }));
+  document.querySelectorAll('[data-provider]').forEach((b) => b.addEventListener('click', () => busy(b, 900, () => { if (b.dataset.provider === 'Lumen') { me.name = 'Rosalind Achterberg'; me.known = true; enter('rosalind.achterberg@lumen.example'); } else { view('v-mail', false); id('mail2').focus(); hf.announce('Waypost did not share an email. Type one to join.'); } })));
+  id('addmail').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail2'), id('mail2-e'))) return id('mail2').focus(); busy(e.submitter ?? $('button.ui-btn--primary', e.target), 700, () => enter(id('mail2').value.trim())); });
+
+  /* ---- inside ---- */
+  const SESSIONS = [
+    { on: 'Sat 2 Jan', at: '7:30 am', name: 'Learn to row, first morning', sub: 'Coach Leopold Ashworth, 2 places left', price: 'Free' },
+    { on: 'Tue 5 Jan', at: '6:00 pm', name: 'Novice evening on the river', sub: 'Coach Winnie Delacroix, 6 places left', price: '$18.00' },
+    { on: 'Thu 7 Jan', at: '6:00 am', name: 'Masters technique and indoor machines, all levels welcome', sub: 'Coach Leopold Ashworth', price: '$18.00', full: true },
+    { on: 'Sun 10 Jan', at: '8:00 am', name: 'Social row and breakfast', sub: 'Harrow Bend boathouse, 11 places left', price: '$12.00' }];
+  const draw = () => { id('list').innerHTML = SESSIONS.map((s, i) => `<div class="session"><div class="when"><span>${s.on}</span><small>${s.at}</small></div><div><b>${s.name}</b><small>${s.sub}</small></div><div class="price ui-num">${s.price}</div><div class="act">${s.booked ? '<span class="ui-status ui-status--done ui-status--good">Booked</span>' : s.full ? '<span class="ui-muted">Full</span>' : `<button class="ui-btn" data-book="${i}" aria-label="Book ${s.name}, ${s.on}">Book</button>`}</div></div>`).join(''); };
+  function enter(mail, focus) {
+    me.email = mail; id('sent-to').innerHTML = mailHtml(mail); id('me-mail').textContent = mail; id('mail3').value = mail; id('confirm').hidden = me.known;
+    id('in-title').textContent = me.known ? `${me.name ? `Hello ${me.name.split(' ')[0]}. ` : ''}Book a session` : 'You are in. Book your first session';
+    draw(); view('inside', focus); }
+  let want;
+  id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (!b) return; want = +b.dataset.book; if (me.name) return book(); id('book-it').textContent = `Book ${SESSIONS[want].on}`; ui.open('named', b); });
+  id('nameform').addEventListener('submit', (e) => { e.preventDefault(); const v = id('name').value.trim(); if (!v) { fail(id('name'), id('name-e'), 'Type the name you go by.'); return id('name').focus(); } me.name = v; ui.close(id('named')); book(); });
+  function book() { const s = SESSIONS[want]; s.booked = true; draw(); ui.toast(`Booked ${s.on}, ${s.at}, for ${me.name}`, { action: 'Undo', onAction: () => { s.booked = false; draw(); $(`[data-book="${SESSIONS.indexOf(s)}"]`)?.focus(); } }); }
+  id('again').addEventListener('click', () => ui.toast(`Sent again to ${me.email}`));
+  id('fix').addEventListener('submit', (e) => { e.preventDefault(); if (!checkMail(id('mail3'), id('mail3-e'))) return id('mail3').focus(); me.email = id('mail3').value.trim(); id('sent-to').innerHTML = mailHtml(me.email); id('me-mail').textContent = me.email; ui.close(id('fixmail')); ui.toast(`Link sent to ${me.email}`); });
+  id('out').addEventListener('click', () => { me.name = ''; me.known = false; id('join').reset(); clear(id('email'), id('email-e')); paintPw(); SESSIONS.forEach((s) => { s.booked = false; }); view('v-join'); });
+
+  /* ---- states ---- */
+  paintPw();
+  const MAIL = 'rosalind.achterberg@quaysidehospital.example';
+  document.addEventListener('DOMContentLoaded', () => {
+    const s = new URLSearchParams(location.search).get('state');
+    if (s === 'weak-password') { id('email').value = MAIL; id('pw').value = 'kingfisher2026'; paintPw(); setTimeout(() => $('[data-ui-reveal="pw"]').click()); }
+    if (s === 'exists') exists(KNOWN[0], false);
+    if (s === 'no-email') view('v-mail', false);
+    if (s === 'done') enter(MAIL, false);
+  });
+</script>
+</body>
+</html>

@@ -108,7 +108,7 @@ One column, message under its field at full width, suggestion button 36 px high 
 
 **The same job elsewhere**
 
-- phone: The same, but check on Next on the keyboard too, and keep the message above the keyboard. See Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
+- phone: The same, but check on Next on the keyboard too, and keep the message above the keyboard.
 - phone: Card details check each part as it is completed and move on by themselves. See Single-Line Card Field (`single-line-card-field`): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/), [notes](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/component.json), [picture](https://mj1618.github.io/handfeel/components/phone/single-line-card-field/preview.jpg)
 - voice: Read the value back at once and offer the likely one: I heard 200 metres. Did you mean 20?.
 
@@ -117,6 +117,7 @@ One column, message under its field at full width, suggestion button 36 px high 
 - List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
 - Rules that tick off as you type (`form-validation/rules-that-tick-off`): All limits are readable before you start, and each ticks itself off or says how far out you are. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-that-tick-off.html)
 - Checks as you type (`text-fields/checks-while-you-type`): The field asks the server whenever you pause and answers under the box: free, or taken with free names to press. [Page](https://mj1618.github.io/handfeel/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/text-fields/checks-while-you-type.html)
+- Warn, but let it through (`form-validation/warn-but-allow`): Something unusual is pointed out with its reason, and going on takes one deliberate press: change it or keep it. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/warn-but-allow.html)
 
 ### 2. List of problems that jumps (`form-validation/list-that-jumps`)
 
@@ -198,7 +199,7 @@ The list fills the width and each line is at least 44 px high with a rule betwee
 
 **The same job elsewhere**
 
-- phone: Same list at the top; the bar with Next one does most of the work, above the keyboard. See List of problems that jumps (`form-validation/list-that-jumps`): Nothing is said until you send; then one list names every problem and each line takes you to its field. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/list-that-jumps.html)
+- phone: Same list at the top; the bar with Next one does most of the work, above the keyboard.
 - kiosk: No list: show the screens with a problem one after the other, with 1 of 3 at the top.
 - terminal: Print all problems with their field names at once, then ask only those questions again.
 
@@ -277,7 +278,7 @@ The rules move above the fields in a tinted box, the fields stay two in a row, s
 
 **The same job elsewhere**
 
-- phone: Rules above the fields, close enough to stay in view with the keyboard open. See Rules that tick off as you type (`form-validation/rules-that-tick-off`): All limits are readable before you start, and each ticks itself off or says how far out you are. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-that-tick-off.html)
+- phone: Rules above the fields, close enough to stay in view with the keyboard open.
 - car: Readiness lines before a trip: belts, doors, charge; each goes out when it is met.
 - tv: Rules beside the on-screen keyboard, ticked while letters are chosen with the remote.
 
@@ -285,7 +286,7 @@ The rules move above the fields in a tinted box, the fields stay two in a row, s
 
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
 - Rules between fields (`form-validation/rules-between-fields`): When two answers disagree, the message hangs between them and offers a way out on either side. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-between-fields.html)
-- sign-up (not in the index yet)
+- Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 
 ### 4. Warn, but let it through (`form-validation/warn-but-allow`)
 
@@ -369,7 +370,8 @@ The facts come above the form. The box is as wide as the field and its two butto
 
 - Hold only the doubtful one (`form-validation/hold-only-the-doubtful`): In a batch the good ones go through, and each one in doubt steps aside with a question. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/hold-only-the-doubtful.html)
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
-- confirmations (not in the index yet)
+- Rules between fields (`form-validation/rules-between-fields`): When two answers disagree, the message hangs between them and offers a way out on either side. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-between-fields.html)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 
 ### 5. Rules between fields (`form-validation/rules-between-fields`)
 
@@ -492,7 +494,7 @@ In a batch the good ones go through, and each one in doubt steps aside with a qu
 - Held ones can be answered while the rest is still going.
 - An answered row stays in its place and keeps its height, so the next row's button does not slide under the pointer.
 - Undo works for 6 seconds, before it is really sent. Leave out can be put back at any time.
-- Stop ends after the current ones; what is sent stays sent, and Send the other 82 goes on from there.
+- Stop ends after the current ones; what is sent stays sent, and Send the other 80 goes on from there.
 - Searching for somebody who is held says so and points up.
 - Nothing is sent twice: every item is sent, held, left out or not sent yet, and the four add up to the total.
 
@@ -571,7 +573,7 @@ Not separate options. Vary these yourself.
 
 - form-layouts (not in the index yet)
 - multi-step-forms (not in the index yet)
-- sign-up (not in the index yet)
+- Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 - checkouts (not in the index yet)
 - invoice-editors (not in the index yet)
 - settings-pages (not in the index yet)
@@ -585,17 +587,18 @@ Not separate options. Vary these yourself.
 - date-ranges (not in the index yet)
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - saving-changes (not in the index yet)
-- confirmations (not in the index yet)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - long-jobs (not in the index yet)
 
 ## Sources
 
 - [Validation](https://cloudscape.design/patterns/general/errors/validation/), Cloudscape Design System, AWS. Check on leaving a field, then on each key while it is wrong; keep the send button active; focus the first error; a separate warning level per field.
-- [Usability testing of inline form validation](https://baymard.com/blog/inline-form-validation), Baymard Institute. Avoid checking too early, remove a message as soon as it is right, and confirm right answers.
+- [Usability Testing of Inline Form Validation](https://baymard.com/blog/inline-form-validation), Baymard Institute. Avoid checking too early, remove a message as soon as it is right, and confirm right answers.
 - [Improve Validation Errors with Adaptive Messages](https://baymard.com/research-articles/adaptive-validation-error-messages), Baymard Institute. 98% of the shops they reviewed do not name the exact fault, although the system knows it; vague messages make people give up.
 - [Error summary](https://design-system.service.gov.uk/components/error-summary/), GOV.UK Design System. A linked list at the top, focus moves to it, the same words as beside the field, shown even for one error.
 - [Recover from validation errors](https://design-system.service.gov.uk/patterns/validation/), GOV.UK Design System. Keep what was typed, ignore stray spaces and punctuation, and add the problem to the page title.
 - [Providing user notifications in forms](https://www.w3.org/WAI/tutorials/forms/notifications/), W3C Web Accessibility Initiative. A list of errors before the form, each naming the label, saying how to correct it and linking to the control.
+- [React Spectrum: InlineAlert](https://react-spectrum.adobe.com/InlineAlert), Adobe. An alert that can take the focus and gathers feedback on several fields of a form.
 - [10 Design Guidelines for Reporting Errors in Forms](https://www.nngroup.com/articles/errors-forms-design-guidelines/), Nielsen Norman Group. Message next to the field, not before the input is complete, and a summary never as the only sign.
 - [Password Creation: 3 Ways To Make It Easier](https://www.nngroup.com/articles/password-creation/), Nielsen Norman Group. Show all rules before typing starts; examples of sites that reveal them in advance or on focus.
 - [Validation component](https://designsystem.digital.gov/components/validation/), U.S. Web Design System. A checklist of requirements with live feedback, now being withdrawn after testing found accessibility problems. The reason our version speaks only after a pause.

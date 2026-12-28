@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-05-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A length of time in your own words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 480px)); padding: 32px 24px; }
+  .card { margin: 0; }
+  .card > header { padding: 20px 24px 0; }
+  .card > header > h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .card > header > p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .fields { display: grid; gap: 20px; padding: 20px 24px 24px; }
+  .foot { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; padding: 10px 24px; border-top: 1px solid var(--line); }
+  .foot > p { flex: 1; margin: 0; min-width: 0; display: flex; gap: 8px; text-wrap: pretty; }
+  .foot > p > .ui-icon { color: var(--good); } .foot > p.is-bad, .foot > p.is-bad > .ui-icon { color: var(--bad); }
+  .back { margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .back b { color: var(--text); font-weight: var(--fw-strong); }
+  .back.is-bad { color: var(--bad); display: flex; gap: 6px; } .back.is-bad > .ui-icon { margin-top: 2px; }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card > header { padding: 16px 16px 0; } .fields { padding: 16px; } .foot { padding: 12px 16px; flex-wrap: wrap; } .foot > p:not(:empty) { flex-basis: 100%; } .foot > p:empty { flex: 0 0 0; margin-right: -16px; } .foot > .ui-btn { flex: 1; } }
+
+  .wrap { --w: 520px; }
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 0 16px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row label { display: block; font-weight: var(--fw-medium); } .row .ui-input { text-align: right; font-variant-numeric: tabular-nums; }
+  .row .back:empty { display: none; }
+  .row .ui-btn--link { height: auto; font-size: var(--fs-13); }
+  .add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .add > p { flex: 1 1 120px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; margin: 0; padding: 0 12px 0 0; font-variant-numeric: tabular-nums; }
+  .total dt { font-weight: var(--fw-strong); } .total dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-align: right; } .total small { font-size: var(--fs-13); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); margin-right: 8px; }
+  .fields { gap: 16px; padding-top: 8px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="ui-card card" novalidate>
+    <header><h1>Log your time</h1><p>Ferncliff Walking Club, Friday 7 May. Write 1h 30, 90m or 1.5.</p></header>
+    <div class="fields">
+      <div class="rows" id="rows"></div>
+      <div class="add" role="group" aria-labelledby="adding"><p id="adding"></p><button type="button" class="ui-btn ui-btn--sm" data-add="5">+5 min</button><button type="button" class="ui-btn ui-btn--sm" data-add="15">+15 min</button><button type="button" class="ui-btn ui-btn--sm" data-add="60">+1 h</button></div>
+      <dl class="total"><dt>Total</dt><dd id="total"></dd></dl>
+    </div>
+    <div class="foot"><p></p><button class="ui-btn ui-btn--primary">Save the log</button></div>
+  </form>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say } = ui, D = ui.date, today = D.today(), YEAR = today.getFullYear();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const make = (y, m, d) => new Date(y, m, d, 12), iso = D.iso, from = D.fromIso;
+  const gap = (a, b) => Math.round((b - a) / 864e5), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const year = (d) => (d.getFullYear() === YEAR ? '' : ` ${d.getFullYear()}`);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${year(d)}`;
+  const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${year(d)}`;
+  /* How far away: exact for two weeks, then in weeks, then in months */
+  function away(d) {
+    const n = gap(today, d), a = Math.abs(n);
+    if (a < 2) return ['today', n > 0 ? 'tomorrow' : 'yesterday'][a];
+    const w = Math.round(a / 7), m = Math.round(a / 30.4);
+    const t = a < 14 ? `${a} days` : a < 60 ? `${a % 7 ? 'about ' : ''}${w} weeks` : a < 700 ? `about ${m} months` : `about ${Math.round(a / 365.25)} years`;
+    return n > 0 ? `in ${t}` : `${t} ago`;
+  }
+  /* The line under the form that says what happened, where the button was pressed */
+  function footer(form, { check, said, label, done }) {
+    const p = $('.foot > p', form), b = $('.foot > button', form); let over = false;
+    p.setAttribute('role', 'status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); if (over) return; const bad = check?.();
+      if (bad) { p.className = ''; p.textContent = ''; bad.focus(); return; }
+      over = true; p.className = ''; p.innerHTML = `${icon('check-circle')}<span>${said()}</span>`; b.setAttribute('aria-disabled', true); b.textContent = done;
+    });
+    return () => { if (!over) return; over = false; p.textContent = ''; b.removeAttribute('aria-disabled'); b.textContent = label; };
+  }
+
+  const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const length = (m) => { const h = Math.floor(m / 60), r = m % 60; return [h && `${h} h`, (r || !h) && `${r} min`].filter(Boolean).join(' '); };
+  /* 9, 930, 9.10pm, 21:10, noon. Without am or pm it takes the one that fits(): opening hours decide what "9" means. */
+  function readTime(text, fits = (m) => m >= 420 && m < 1140) {
+    const s = text.trim().toLowerCase().replace(/\s+/g, ' '); if (s === 'noon' || s === 'midday') return 720; if (s === 'midnight') return 0;
+    const m = /^(\d{1,2})(?:[:.h ]?([0-5]\d))? ?(?:([ap])\.?(?:m\.?)?)?$/.exec(s); if (!m) return null;
+    let h = +m[1]; const min = +(m[2] ?? 0), p = m[3]; if (h > 23 || (p && (h > 12 || h < 1))) return null;
+    if (p) return ((h % 12) + (p === 'p' ? 12 : 0)) * 60 + min;
+    if (h > 12 || h === 0 || /^0\d/.test(s)) return h * 60 + min;
+    const am = (h % 12) * 60 + min, pm = am + 720; return fits(am) === fits(pm) ? (h === 12 || h < 7 ? pm : am) : fits(am) ? am : pm;
+  }
+
+  const DAY = 1440, rows = [{ id: 'up', name: 'Setting up', min: 45 }, { id: 'guide', name: 'Guiding the visit', min: 150 }, { id: 'pack', name: 'Packing up', min: null }];
+  let now = rows[2];
+  /* 1h 30, 1h30m, 90m, 1:30, 1.5, 1,5h, 45 min. A bare whole number is hours up to 12 and minutes above: { min, other } keeps the second reading. */
+  function readLength(text) {
+    const s = text.trim().toLowerCase().replace(/,/g, '.').replace(/\s+/g, ' ').replace(/½/g, '.5').replace(/ and /g, ' '); let m; if (!s) return { min: null };
+    if ((m = /^(\d+):([0-5]\d)$/.exec(s))) return { min: m[1] * 60 + +m[2] };
+    if ((m = /^(\d+(?:\.\d+)?|\.\d+) ?(?:h|hr|hrs|hours?)(?: ?(\d+) ?(?:m|min|mins|minutes?)?)?$/.exec(s))) return { min: Math.round(m[1] * 60) + +(m[2] ?? 0), typed: +m[1] };
+    if ((m = /^(\d+(?:\.\d+)?) ?(?:m|min|mins|minutes?)$/.exec(s))) return { min: Math.round(+m[1]) };
+    if ((m = /^\d*\.\d+$/.exec(s))) return { min: Math.round(s * 60) };
+    if ((m = /^\d+$/.exec(s))) { const n = +s; return n === 0 ? { min: 0 } : n <= 12 ? { min: n * 60, other: n } : { min: n }; }
+    return { bad: true };
+  }
+  $('#rows').innerHTML = rows.map((r) => `<div class="row"><div><label for="${r.id}">${r.name}</label><p class="back" id="${r.id}-back"></p></div><input class="ui-input" id="${r.id}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-describedby="${r.id}-back"></div>`).join('');
+  rows.forEach((r) => { r.input = $(`#${r.id}`); r.back = $(`#${r.id}-back`); });
+  const reset = footer($('form'), { label: 'Save the log', done: 'Saved', said: () => `${length(sum())} saved.`, check() { rows.forEach((r) => settle(r)); const b = rows.find((r) => r.wrong); if (b) return b.input; if (!sum()) { fail(rows[0], 'Write how long at least one part took.'); return rows[0].input; } } });
+  const sum = () => rows.reduce((n, r) => n + (r.min ?? 0), 0);
+  const swap = (r, n) => `<button type="button" class="ui-btn ui-btn--link" data-row="${r.id}" data-min="${n}">${length(n)}</button>`;
+  function fail(r, html) { r.wrong = true; r.input.setAttribute('aria-invalid', true); r.back.className = 'back is-bad'; r.back.innerHTML = `${icon('alert', 'sm')}<span>${html}</span>`; }
+  const quiet = (r, html = '') => { r.wrong = false; r.input.removeAttribute('aria-invalid'); r.back.className = 'back'; r.back.innerHTML = html; };
+  function total() { const t = sum(); $('#total').innerHTML = `${t % 60 ? `<small>${+(t / 60).toFixed(2)} h</small>` : ''}${length(t)}`; }
+  const tooLong = (r, v) => fail(r, `A day has 24 hours.${v.typed && v.typed <= 720 ? ` Did you mean ${swap(r, Math.round(v.typed))}?` : ''}`);
+  function live(r) {
+    const v = readLength(r.input.value); reset(); r.touched = true;
+    if (v.bad) { r.min = null; quiet(r); } else if (v.min > DAY) { r.min = null; tooLong(r, v); }
+    else { r.min = v.min; quiet(r, v.min === null ? '' : `<b>${length(v.min)}</b>${v.other ? `, or ${swap(r, v.other)}` : ''}`); }
+    total();
+  }
+  /* On leaving: write it back in one clear form. The second reading of a bare number stays on offer until the next change. */
+  function settle(r) {
+    if (!r.touched) return; const v = readLength(r.input.value); r.touched = false;
+    if (v.bad) return fail(r, `“${ui.escape(r.input.value.trim())}” does not read as a length. Try 1h 30 or 90m.`); if (v.min > DAY) return;
+    put(r, v.min); if (v.other) quiet(r, `From “${v.other}”. Did you mean ${swap(r, v.other)}?`);
+  }
+  function put(r, min) { r.min = min; r.input.value = min === null ? '' : length(min); quiet(r); total(); }
+  const aim = (r) => { now = r; $('#adding').textContent = `Add to ${r.name.toLowerCase()}`; };
+  rows.forEach((r) => {
+    r.input.addEventListener('focus', () => { aim(r); r.input.select(); });
+    r.input.addEventListener('input', () => live(r));
+    r.input.addEventListener('blur', () => settle(r));
+    r.input.addEventListener('keydown', (e) => {
+      const step = { ArrowUp: 15, ArrowDown: -15 }[e.key]; if (step) { e.preventDefault(); settle(r); if (r.wrong) return; const m = r.min ?? 0; reset(); put(r, clamp(e.shiftKey ? m + step * 4 : step > 0 ? (Math.floor(m / 15) + 1) * 15 : (Math.ceil(m / 15) - 1) * 15, 0, DAY)); r.input.select(); say(length(r.min)); }
+      if (e.key === 'Enter') { const n = rows[rows.indexOf(r) + 1]; if (n) { e.preventDefault(); n.input.focus(); } }
+    });
+  });
+  $('form').addEventListener('pointerdown', (e) => { if (e.target.closest('[data-add], [data-row]')) e.preventDefault(); }); // the box keeps the focus
+  $('form').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-add]'), b = e.target.closest('[data-row]');
+    if (a) { settle(now); if (now.wrong) return; reset(); put(now, Math.min(DAY, (now.min ?? 0) + +a.dataset.add)); say(`${now.name}, ${length(now.min)}`); }
+    if (b) { const r = rows.find((x) => x.id === b.dataset.row); r.touched = false; reset(); put(r, +b.dataset.min); r.input.focus(); }
+  });
+
+  rows.forEach((r) => put(r, r.min)); aim(rows[2]);
+  const type = (r, t) => { r.input.value = t; live(r); };
+  const S = new URLSearchParams(location.search).get('state') ?? (hf.preview ? 'typed' : 'part-filled');
+  if (S === 'typed') { if (!hf.preview) rows[2].input.focus(); type(rows[2], '1h 30'); }
+  if (S === 'read-back') { type(rows[2], '8'); settle(rows[2]); }
+  if (S === 'too-long') type(rows[2], '30h');
+  if (S === 'not-a-length') { type(rows[2], 'a while'); settle(rows[2]); }
+});
+</script>
+</body>
+</html>

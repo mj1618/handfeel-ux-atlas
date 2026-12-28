@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say what will happen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .station { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .station__name { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-5); color: var(--text-muted); }
+  .station h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .station__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .shows { table-layout: fixed; }
+  .shows .c-check { width: 40px; } .shows .c-air { width: 25%; } .shows .c-rec { width: 116px; } .shows .c-act { width: 56px; }
+  .shows td:last-child { text-align: right; padding-right: 8px; }
+  .shows td[data-m="title"] { padding-block: 7px; }
+  .shows .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .shows td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .shows .also { display: inline; } .ui-table--reflow.shows td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.shows tbody tr { padding-inline: 0; min-height: 68px; }
+    .shows:not([data-ui-select]) tbody tr { column-gap: 0; } .shows:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .station { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .station__name { margin-bottom: var(--sp-3); } }
+  /* The bar takes the place of the table's head. On a phone it floats above the thumb. */
+  .list { position: relative; }
+  .list > .ui-bulk { position: absolute; inset: -6px 0 auto; z-index: 3; }
+  .list > .ui-bulk p { margin: 0; flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .list > .ui-bulk { position: fixed; inset: auto 12px 12px; height: auto; min-height: 56px; padding-block: 6px; box-shadow: var(--shadow); } .station { padding-bottom: 88px; } }
+  /* What goes: one fact a line, the number first because that is what people check. */
+  .loss { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+  .loss li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 10px 0; }
+  .loss li + li { border-top: 1px solid var(--line); }
+  .loss .ui-icon { color: var(--text-muted); } .loss b { font-weight: var(--fw-medium); } .loss small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .stays { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); color: var(--text-muted); } .stays use[href="#i-check"] { color: var(--good); }
+  .ui-dialog__body > .stays { margin: 0; }
+  .names summary { width: fit-content; cursor: pointer; color: var(--accent); min-height: 24px; } .names ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; max-height: 143px; overflow: auto; }
+  .names li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 3px 0; font-size: var(--fs-13); } .names li .ui-num { color: var(--text-muted); }
+  .loss .ui-skel { margin-block: 5px; }
+</style>
+</head>
+<body>
+<main class="station">
+  <p class="station__name"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">E</span>Ember Lane Radio</p>
+  <div class="station__head"><h1 tabindex="-1">Shows</h1></div>
+  <div class="list">
+  <div class="ui-bulk" id="bulk" data-ui-cover hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every show"><b data-ui-count></b><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" id="deletePicked">Delete</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow shows" data-ui-select="bulk">
+    <thead><tr><th class="c-check is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every show"></th><th class="c-show">Show</th><th class="c-air">On air</th><th class="c-rec is-num">Recordings</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+</main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Northlight Network can delete this show.</p><p>They share it with 14 stations.</p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"></dialog>
+<script>
+  /* ---- The station's shows. The same list and the same job in every option of this type: delete a show. ---- */
+  const SHOWS = [
+    { id: 'plumber', name: 'Ask a Plumber', by: 'Dougal Petrie', air: 'Wednesdays, 12:30 pm', recs: 67, hours: 34, fans: 240, notes: 3, mail: 118, next: { day: '30 December', guests: [] } },
+    { id: 'dust', name: 'Dust and Vinyl', by: 'Ignatius Fairweather', air: 'Not on air yet', recs: 0, hours: 0, fans: 0, notes: 0, mail: 0 },
+    { id: 'archive', name: 'Ember Lane 2009 to 2019', by: 'Station archive', air: 'Off air since 2019', recs: 1204, hours: 1310, fans: 0, notes: 0, mail: 0 },
+    { id: 'harbour', name: 'Harbour Breakfast', by: 'Bettina Okonkwo', air: 'Weekdays, 6:00 am', recs: 312, hours: 780, fans: 1940, notes: 6, mail: 402, next: { day: '29 December', guests: [] } },
+    { id: 'kettle', name: 'The Late Kettle', by: 'Ignatius Fairweather', air: 'Fridays, 9:00 pm', recs: 41, hours: 38, fans: 186, notes: 12, mail: 64, next: { day: '1 January', guests: ['Odette Varga', 'Samir Haddad'] } },
+    { id: 'ferry', name: 'Letters from the Night Ferry, Read Aloud by the People Who Wrote Them', code: 'night-ferry', by: 'Philippa Vandersteen-Achebe', air: 'Sundays, 10:00 pm', recs: 19, hours: 9, fans: 88, notes: 2, mail: 31, next: { day: '3 January', guests: [] } },
+    { id: 'news', name: 'News on the Hour', by: 'Northlight Network', air: 'Every hour', recs: 2208, locked: true },
+    { id: 'soul', name: 'Soul Cellar', by: 'Marisol Quintero', air: 'Saturdays, 7:00 pm', recs: 128, hours: 250, fans: 655, notes: 4, mail: 97, next: { day: '2 January', guests: ['Tomasz Wren'] } },
+  ];
+  const show = (id) => SHOWS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  /* A row. A show that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, air, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+    <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
+    <td data-m="meta">${air ?? `${s.air}<span class="also">, ${count(s.recs, 'recording')}</span>`}</td><td class="is-num">${s.recs.toLocaleString('en-AU')}</td>
+    <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
+
+  /* ---- Say what will happen ---- */
+  $('#rows').innerHTML = SHOWS.map((s) => `<tr data-id="${s.id}">${cells(s, { pick: true })}</tr>`).join('');
+  let failNext = state === 'failed', going = [];
+  /* ---- One dialog, filled for the show in hand ---- */
+  const box = $('#ask'); let openedAt = 0, working = false;
+  function openAsk(html, by) {
+    box.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button>${html}`;
+    box.dataset.uiStrict = ''; ui.open(box, by); openedAt = performance.now();
+    setTimeout(() => { if (!working) delete box.dataset.uiStrict; }, 500); // the second half of a double-click must not close it or press a button
+  }
+  const settled = () => performance.now() - openedAt > 400;
+  box.addEventListener('mousedown', (e) => { if (!settled()) e.preventDefault(); }); // nor take the focus or select a word
+  /* While it works nothing can close it, and the pressed button turns so a second press does nothing. */
+  function setWorking(is) {
+    working = is; box.toggleAttribute('data-ui-strict', is);
+    $$('.ui-dialog__foot .ui-btn, .ui-sheet__grip', box).forEach((b) => { if (b.id === 'go') { if (is) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } else b.disabled = is; });
+  }
+  box.addEventListener('cancel', (e) => { if (working) e.preventDefault(); });
+  document.addEventListener('keydown', (e) => { if (working && ['Escape', 'Enter', ' '].includes(e.key)) e.preventDefault(); }, true);
+  /* The row leaves, and focus goes to the row that took its place. */
+  function dropRow(id) {
+    const tr = $(`tr[data-id="${id}"]`), next = tr.nextElementSibling ?? tr.previousElementSibling; tr.remove();
+    ($('.act .ui-btn', next) ?? $('h1')).focus({ focusVisible: false });
+  }
+  const failure = (title, text) => `<div class="ui-alert ui-alert--bad" role="alert" id="failure">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+
+  const line = (icon, title, note) => `<li>${ui.icon(icon)}<span><b>${title}</b>${note ? `<small>${note}</small>` : ''}</span></li>`;
+  const sum = (list, key) => list.reduce((n, s) => n + (s[key] || 0), 0);
+  /* Only what is really there gets a line: an empty show has none. */
+  function losses(list) {
+    const one = list.length === 1 && list[0], recs = sum(list, 'recs'), eps = list.filter((s) => s.next), guests = eps.flatMap((s) => s.next.guests), fans = sum(list, 'fans');
+    return [
+      recs && line('mic', count(recs, 'recording'), `${count(sum(list, 'hours'), 'hour')} of radio, gone from the website too.`),
+      eps.length && line('calendar', one ? `The episode on ${one.next.day}` : `${count(eps.length, 'episode')} this week`, guests.length ? `${guests.join(' and ')} ${guests.length > 1 ? 'are' : 'is'} booked. We email them that it is off.` : 'Its place in the schedule falls free.'),
+      fans && line('users', count(fans, 'follower'), 'They stop getting new episodes. We do not write to them.'),
+    ].filter(Boolean).join('');
+  }
+  const foot = (label) => `<div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>${going.length > 1 ? 'Keep them' : 'Keep the show'}</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>${label}</span></button></div>`;
+  function ask(ids, by) {
+    const list = ids.map(show), stays = list.filter((s) => s.locked), mail = sum(list, 'mail'); going = list.filter((s) => !s.locked);
+    if (!going.length) return ui.toast('News on the Hour stays. Only Northlight Network can delete it.', { kind: 'info' });
+    const many = going.length > 1, s = going[0], lost = losses(going);
+    openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">${many ? `Delete ${going.length} shows?` : `Delete ${esc(s.name)}?`}</h2></div>
+      <div class="ui-dialog__body"><p>${lost ? `This goes with ${many ? 'them' : 'it'}, and nobody can bring it back.` : 'It has no recordings, episodes or followers, so nothing goes with it. You cannot get it back.'}</p>
+      ${lost ? `<ul class="loss">${lost}</ul>` : ''}
+      ${many ? `<details class="names"><summary>Which ${going.length} shows</summary><ul tabindex="0" aria-label="Shows to delete">${going.map((x) => `<li><span>${esc(x.name)}</span><span class="ui-num">${x.recs.toLocaleString('en-AU')}</span></li>`).join('')}</ul></details>` : ''}
+      ${mail ? `<p class="stays">${ui.icon('check')}<span>${count(mail, 'message')} from listeners ${mail === 1 ? 'stays' : 'stay'} in the inbox.</span></p>` : ''}
+      ${stays.length ? `<p class="stays">${ui.icon('lock')}<span>News on the Hour is not deleted. Only Northlight Network can do that.</span></p>` : ''}</div>${foot(many ? `Delete ${going.length} shows` : 'Delete show')}`, by);
+  }
+  async function go() {
+    if (working || !settled()) return;
+    $('#failure')?.remove(); setWorking(true); ui.say('Deleting');
+    await wait(1300);
+    setWorking(false);
+    if (failNext) {
+      failNext = false; $('.ui-dialog__body', box).insertAdjacentHTML('beforeend', failure('Nothing was deleted', 'We could not reach the server. Everything is still there.'));
+      $('#go span').textContent = 'Try again'; $('#go').focus({ focusVisible: false }); $('#failure').scrollIntoView({ block: 'nearest' }); return;
+    }
+    const text = going.length > 1 ? `${going.length} shows deleted` : `${going[0].name} deleted`;
+    ui.close(box); going.forEach((s) => dropRow(s.id)); $('#bulk').hidden = true; $('thead').style.visibility = ''; $$('[data-ui-all]').forEach((c) => { c.checked = c.indeterminate = false; }); $$('#rows .ui-check:checked').forEach((c) => { c.checked = false; c.closest('tr').removeAttribute('aria-selected'); });
+    ui.toast(text);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.delete) ask([b.dataset.delete], b);
+    else if (b.id === 'deletePicked') ask($$('#rows .ui-check:checked').map((c) => c.value), b);
+    else if (b.id === 'go') go();
+  });
+
+  /* ---- States ---- */
+  const start = () => $('[data-delete="kettle"]');
+  if (['default', 'open', 'working', 'failed'].includes(state)) ask(['kettle'], start());
+  if (state === 'many') ask(SHOWS.map((s) => s.id), start());
+  if (state === 'empty') ask(['dust'], $('[data-delete="dust"]'));
+  if (state === 'working') setWorking(true); // stays, so it can be looked at
+  if (state === 'failed') { openedAt = -1e4; go(); }
+  if (state === 'counting') {
+    going = [show('kettle')];
+    openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete The Late Kettle?</h2></div><div class="ui-dialog__body"><p>Looking up what goes with it.</p><ul class="loss" aria-hidden="true">${[44, 58, 36].map((w) => `<li><span class="ui-skel ui-skel--circle" style="width:20px;height:20px"></span><span><span class="ui-skel" style="width:${w}%"></span><span class="ui-skel" style="width:${w + 24}%"></span></span></li>`).join('')}</ul></div>${foot('Delete show')}`, start());
+    $('#go').disabled = true; wait(3500).then(() => { if (box.open) { box.close(); ask(['kettle'], start()); } });
+  }
+</script>
+</body>
+</html>

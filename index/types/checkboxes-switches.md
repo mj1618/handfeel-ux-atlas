@@ -38,6 +38,7 @@ Each switch takes effect at once, says so beside itself, and slides back with a 
 - Costs: Every row needs its own saving and failed state; No moment to look over several changes together; A stray press takes effect too
 - Seen in: GitHub (Primer ToggleSwitch)
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html (add `?state=loading`, `?state=saving`, `?state=failed`, `?state=view-only`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg)
 
 **Anatomy**
 
@@ -106,9 +107,9 @@ One column with the group text above its rows. The save message shrinks to its i
 
 **Also consider**
 
-- Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html)
-- Switch that opens its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html)
-- On for a while (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html)
+- Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Switch that opens its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
+- On for a while (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
 - segmented-controls/many-on-at-once (not in the index yet)
 - saving-changes/saves-itself (not in the index yet)
 - saving-changes/bar-when-changed (not in the index yet)
@@ -124,6 +125,7 @@ A parent tick shows none, some or all, takes everything in one press, and gives 
 - Costs: Three states are harder to explain than two; Unsaved picks are lost if the page is left; Long groups push the button off the screen
 - Seen in: Carbon Design System (parent checkbox)
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html (add `?state=all`, `?state=back`, `?state=none`, `?state=saved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg)
 
 **Anatomy**
 
@@ -194,8 +196,8 @@ Groups stack with full-width rows of at least 44 px. The foot sticks to the bott
 
 **Also consider**
 
-- None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html)
-- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html)
+- None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
+- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 - multi-selects/ticks-with-a-count (not in the index yet)
 - multi-selects/two-lists (not in the index yet)
 - bulk-actions/bar-over-the-list (not in the index yet)
@@ -212,6 +214,7 @@ Turning it on works at once with sensible answers and unfolds them to adjust. Tu
 - Costs: The page grows and moves what is below; Settings are out of sight until it is on; Needs defaults that are right for most people
 - Seen in: GOV.UK Design System (conditionally revealed questions, with a tick)
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html (add `?state=on`, `?state=off-again`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg)
 
 **Anatomy**
 
@@ -276,8 +279,8 @@ The panel is as wide as the card. Short fields stay in pairs, the longest gets i
 
 **Also consider**
 
-- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html)
-- On for a while (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html)
+- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- On for a while (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
 - Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html)
 - form-layouts/quick-then-more (not in the index yet)
 - settings-pages/rows-that-show-the-value (not in the index yet)
@@ -293,6 +296,7 @@ Switching on asks until when, so it goes back by itself and nobody has to rememb
 - Costs: Two presses instead of one; Needs a clock on the server, not in the page; The choices have to suit the time of day
 - Seen in: Slack (pause notifications)
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html (add `?state=choosing`, `?state=on-until`, `?state=ended`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg)
 
 **Anatomy**
 
@@ -364,8 +368,8 @@ The choices come up as a sheet from the bottom edge with rows of 48 px. The cale
 
 **Also consider**
 
-- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html)
-- Switch that opens its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html)
+- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Switch that opens its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
 - notification-preferences/quiet-times (not in the index yet)
 - banners/ahead-of-time (not in the index yet)
 
@@ -380,6 +384,7 @@ A last option set apart says no on purpose, so an empty answer is never mistaken
 - Costs: One more option to read; It must untick the others, which can surprise; Tempts people to press it without reading the list
 - Seen in: GOV.UK Design System (checkboxes with a none option)
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/none-of-these.html (add `?state=some`, `?state=none`, `?state=error`, `?state=answered`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg)
 
 **Anatomy**
 
@@ -450,7 +455,7 @@ One column, with whole rows as targets of at least 44 px. The line about the ans
 
 **Also consider**
 
-- Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html)
+- Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
 - Plain list (`choice-lists/plain-list`): Short labels under one question, read from top to bottom, with nothing to open and nothing chosen for you. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/plain-list.html)
 - Opens its own questions (`choice-lists/opens-its-own-questions`): Choosing an answer unfolds only the questions that belong to it, right under it, and keeps them if you switch. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel/web/inputs/choice-lists/opens-its-own-questions.html)
 - multi-step-forms/one-question-at-a-time (not in the index yet)

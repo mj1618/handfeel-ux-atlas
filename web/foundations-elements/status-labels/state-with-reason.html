@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting on something</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+  .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 0 var(--sp-4); min-height: 60px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  /* The label: state first, then the reason in a quieter voice. The whole thing is one button. */
+  .why { display: grid; grid-template-columns: 124px minmax(0, 1fr) 16px; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 44px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
+  .why:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  .why > .ui-icon { color: var(--text-muted); }
+  .why .ui-badge { justify-self: start; margin-left: -6px; }
+  .reason { color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: pretty; }
+  .late { color: var(--warn); font-weight: var(--fw-medium); }
+  .pop { width: min(340px, calc(100vw - 32px)); }
+  .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; }
+  .pop p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; }
+  .pop .ui-dl { margin-top: var(--sp-3); }
+  .pop .ui-dl dd { text-align: left; }
+  .pop form { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .pop form .acts { margin-top: 0; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-5) 0; }
+    .ui-pagehead { padding-inline: var(--sp-4); }
+    .ui-card { border-radius: 0; border-inline: 0; }
+    .row { grid-template-columns: minmax(0, 1fr); padding: 10px var(--sp-4) 4px; }
+    .row > .ui-two { display: flex; gap: 6px; } .row > .ui-two > small { line-height: 18px; }
+    .why { grid-template-columns: minmax(0, 1fr) 16px; gap: 2px var(--sp-3); margin: 0 -10px; width: calc(100% + 20px); min-height: 52px; }
+    .why > :first-child { grid-area: 1 / 1; justify-self: start; } .reason { grid-area: 2 / 1; } .why > .ui-icon { grid-area: 1 / 2 / span 2; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="ui-pagehead"><h1>Waiting on something</h1></div>
+  <div class="ui-card" id="rows"></div>
+</main>
+<div id="pops"></div>
+
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape, NOW = '2:40 pm';
+  // since: today is a time, this week a day, older a date. late: the promised date has gone by.
+  let bikes = [
+    { n: 44, model: 'Cargo, two seats', state: 'overdue', reason: 'no answer to 2 calls', since: '1:55 pm', more: 'Mei-Ling Castellanos hired it for the morning. Last call 2:20 pm.', facts: [['Due back', 'Today, 1:55 pm']], calls: 2,
+      acts: [['Log another call', (b) => { b.calls += 1; b.reason = `no answer to ${b.calls} calls`; b.more = `Mei-Ling Castellanos hired it for the morning. Last call ${NOW}.`; }], ['It is back', (b) => set(b, 'back', 'waiting for a brake check', 'Returned by Mei-Ling Castellanos.')]] },
+    { n: 52, model: 'Step-through, large', state: 'missing', reason: 'waiting for a police report number', since: 'Sunday', more: 'Last seen locked outside the ferry terminal. The insurer needs the number before it will pay.', facts: [['Looking after it', 'Imogen Kerr']], ask: { label: 'Police report number', button: 'Save number', done: (b, v) => { b.reason = 'waiting for the insurer'; b.since = NOW; b.more = `Police report ${v}. The insurer answers within 10 working days.`; b.facts = [['Looking after it', 'Imogen Kerr'], ['Expected', 'Tuesday 28 July']]; b.ask = null; b.acts = [found]; } }, acts: [] },
+    { n: 26, model: 'Electric, large', state: 'back', reason: 'waiting for a brake check', since: '1:10 pm', more: 'Returned by Hana Takahashi. She said the back brake squeals.', facts: [['Next hire', 'Tomorrow, 9:00 am']],
+      acts: [['Brakes are fine', (b) => set(b, 'ready', 'for the hire at 9 am tomorrow', 'Brakes checked at ' + NOW + '.')], ['Send to repair', (b) => set(b, 'repair', 'waiting for a mechanic', 'Back brake squeals.')]] },
+    { n: 12, model: 'Trail, large', state: 'repair', reason: 'waiting for a tyre', since: 'Friday', more: '29 inch tyre, ordered from Dalgety Cycle Parts.', facts: [['Expected', 'Thursday 16 July'], ['Looking after it', 'Malik Osei']],
+      acts: [['The tyre has come', (b) => { set(b, 'repair', 'Malik is fitting a tyre', '29 inch tyre from Dalgety Cycle Parts.'); b.facts = [['Expected', 'Today']]; b.acts = [ready]; }]] },
+    { n: 9, model: 'Electric, small', state: 'repair', reason: 'waiting for a new display from the maker under warranty', since: '18 June', late: 'promised by 10 July', more: 'The maker has not written since 26 June.', facts: [['Promised', 'Friday 10 July'], ['Looking after it', 'Malik Osei']],
+      acts: [['Mark as chased', (b) => { b.late = null; b.reason = 'chased the maker for a new display'; b.since = NOW; b.more = 'Waiting for an answer. Look again on Friday.'; b.facts = [['Look again', 'Friday 17 July']]; b.acts = [ready]; }]] },
+    { n: 33, model: 'Trail, small', state: 'repair', reason: '', since: '2 July', more: 'Moved to repair by Tobias Lindqvist without a note.', facts: [], acts: [],
+      pick: ['Waiting for a part', 'Waiting for a mechanic', 'Waiting for a decision'] },
+  ];
+  const ready = ['It is ready', (b) => set(b, 'ready', 'on the front rack', 'Repair finished.')], found = ['It is found', (b) => set(b, 'back', 'waiting for a brake check', 'Found after it was reported missing.')];
+  function set(b, state, reason, more) { Object.assign(b, { state, reason, more, since: NOW, late: null, facts: [], ask: null, pick: null, acts: state === 'ready' ? [] : [ready] }); }
+
+  const STATE = { ready: ['Ready', ''], back: ['Back', 'ui-status--done'], repair: ['In repair', 'ui-status--stopped'] };
+  const word = { ...Object.fromEntries(Object.entries(STATE).map(([k, v]) => [k, v[0]])), overdue: 'Overdue', missing: 'Missing' };
+  const mark = (b) => (STATE[b.state] ? `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>` : `<span class="ui-badge ui-badge--bad">${ui.icon(b.state === 'missing' ? 'alert' : 'clock')}${word[b.state]}</span>`);
+  const sentence = (b) => (b.reason ? `${b.reason}, since ${b.since}` : '');
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  function draw(focus) {
+    $('rows').innerHTML = bikes.map((b) => `<div class="row"><span class="ui-two"><span>Bike ${b.n}</span><small>${b.model}</small></span>
+      <button type="button" class="why" id="why-${b.n}" data-ui-popover="pop-${b.n}" aria-label="Bike ${b.n}: ${e(word[b.state])}, ${e(b.reason ? sentence(b) : `no reason given, since ${b.since}`)}${b.late ? `, ${b.late}` : ''}">${mark(b)}
+      <span class="reason">${b.reason ? e(cap(sentence(b))) : `<span class="late">No reason given</span>, since ${b.since}`}${b.late ? `. <span class="late">${cap(b.late)}</span>` : ''}</span>${ui.icon('chevron-down', 'sm')}</button></div>`).join('');
+    $('pops').innerHTML = bikes.map((b) => `<div class="ui-popover pop" id="pop-${b.n}" popover aria-label="Bike ${b.n}">
+      <h2>${b.reason ? e(cap(b.reason)) : 'Why is it off the road?'}</h2><p>${e(b.more)}</p>
+      <dl class="ui-dl"><dt>Since</dt><dd>${/\d/.test(b.since) ? b.since : `${b.since}`}</dd>${b.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      ${b.ask ? `<form data-n="${b.n}" novalidate><div class="ui-field"><label class="ui-label" for="ask-${b.n}">${b.ask.label}</label><input class="ui-input" id="ask-${b.n}" autocomplete="off"><p class="ui-error" id="err-${b.n}" hidden>Type the number from the police email.</p></div><div class="acts"><button class="ui-btn ui-btn--primary">${b.ask.button}</button></div></form>` : ''}
+      ${b.pick ? `<div class="acts">${b.pick.map((p) => `<button type="button" class="ui-btn ui-btn--block" data-n="${b.n}" data-pick="${p}">${p}</button>`).join('')}</div>` : ''}
+      ${b.acts.length ? `<div class="acts">${b.acts.map(([t], i) => `<button type="button" class="ui-btn${i ? '' : ' ui-btn--primary'}" data-n="${b.n}" data-act="${i}">${t}</button>`).join('')}</div>` : ''}</div>`).join('');
+    if (focus) $(`why-${focus}`).focus();
+  }
+  function change(n, run) {
+    const b = bikes.find((x) => x.n === n), was = { ...b };
+    run(b); draw(n);
+    document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
+    ui.toast(`Bike ${n}: ${word[b.state]}, ${b.reason}`, { action: 'Undo', onAction: () => { Object.keys(b).forEach((k) => delete b[k]); Object.assign(b, was); draw(n); } });
+  }
+  $('pops').onclick = (ev) => {
+    const t = ev.target.closest('[data-n]:not(form)'); if (!t) return;
+    const n = Number(t.dataset.n), b = bikes.find((x) => x.n === n);
+    if (t.dataset.act) change(n, b.acts[t.dataset.act][1]);
+    if (t.dataset.pick) change(n, (x) => { x.reason = t.dataset.pick.toLowerCase(); x.pick = null; x.more = `Reason added at ${NOW}.`; x.acts = [ready]; });
+  };
+  $('pops').onsubmit = (ev) => {
+    ev.preventDefault(); const n = Number(ev.target.dataset.n), i = $(`ask-${n}`), v = i.value.trim();
+    if (!v) { i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', `err-${n}`); $(`err-${n}`).hidden = false; return i.focus(); }
+    change(n, (b) => b.ask.done(b, v));
+  };
+
+  if (ui.state === 'long-text') {
+    Object.assign(bikes[3], { reason: 'waiting for a left-hand crank arm and bottom bracket that Dalgety Cycle Parts has on back order from its own supplier until the end of the month', more: '29 inch model, 175 mm crank. Two other suppliers were asked on Monday and neither has the part.' });
+    Object.assign(bikes[0], { reason: 'the customer’s sister answered and says it was left with the campsite office at Point Winnaretta', more: 'She gave the campsite number. Nobody has rung it yet.' });
+  }
+  draw();
+  if (ui.state === 'no-reason') { bikes = [bikes[5], ...bikes.slice(0, 5)]; draw(); }
+  const first = { open: 12, 'no-reason': 33 }[ui.state];
+  if (first) addEventListener('load', () => $(`why-${first}`).click());
+</script>
+</body>
+</html>

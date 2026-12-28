@@ -109,7 +109,7 @@ The answer takes the full width of the row, icon first and text left-aligned. A 
 
 - toasts/done-with-undo (not in the index yet)
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
-- confirmations/do-it-and-offer-undo (not in the index yet)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
 - Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/note-in-the-section.html)
 
 ### 2. Note in the section (`inline-messages/note-in-the-section`)
@@ -197,7 +197,7 @@ Full width inside the section, 12 px from the edges. Actions stay under the text
 
 - banners/ahead-of-time (not in the index yet)
 - banners/several-in-one (not in the index yet)
-- error-pages/one-part-failed (not in the index yet)
+- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed.jpg)
 - At the control (`inline-messages/at-the-control`): The answer to a press appears right under the button that was pressed, with the way back or the way forward beside it. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/at-the-control.html)
 - On the thing itself (`inline-messages/on-the-thing-itself`): Each affected item carries its own message and fix, and a line above counts them and takes you from one to the next. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/inline-messages/on-the-thing-itself.html)
 
@@ -415,9 +415,9 @@ Not separate options. Vary these yourself.
 - toasts (not in the index yet)
 - banners (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- confirmations (not in the index yet)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - long-jobs (not in the index yet)
-- error-pages (not in the index yet)
+- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md)
 - Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel/index/types/buttons.md)
 
 ## Sources

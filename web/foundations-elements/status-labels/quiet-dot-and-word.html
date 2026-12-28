@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikes at Hill Road</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 944px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); }
+  .bar .ui-small { margin-left: auto; }
+  .ui-status--unknown::before { border-style: dashed; background: none; }
+  td .ui-badge { vertical-align: middle; }
+  col.c-bike { width: 27%; } col.c-with { width: 29%; } col.c-due { width: 16%; }
+  td.act { text-align: right; padding-right: 8px; }
+  .foot { justify-content: space-between; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-5) 0; }
+    .head, .bar { padding-inline: var(--sp-4); }
+    .ui-card { border-radius: 0; border-inline: 0; }
+    .ui-table--reflow tbody [data-m="act"] { grid-column: 3; grid-row: 2; align-self: end; }
+    .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; min-height: 64px; }
+    .ui-table--reflow tbody :is([data-m="end"], [data-m="act"]) { padding-left: 8px; }
+    .ui-table--reflow tbody tr [data-m="act"]:empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="ui-pagehead head"><h1 id="title">Bikes at Hill Road</h1></div>
+  <div class="bar">
+    <div class="ui-segment" role="group" aria-label="Which bikes">
+      <button type="button" aria-pressed="true" value="all">All <span class="ui-num" id="nAll"></span></button>
+      <button type="button" aria-pressed="false" value="loud">Needs you <span class="ui-num" id="nLoud"></span></button>
+    </div>
+    <span class="ui-small ui-muted ui-num" id="as"></span>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="refresh" data-ui-tip="Refresh"><i data-ui-icon="refresh"></i></button>
+  </div>
+  <div id="offline" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No word from the bike trackers since 1:05 pm</p><p>Bikes that were out then are shown as not known, not as fine.</p></div></div>
+  <div class="ui-card">
+    <div class="ui-tablewrap">
+      <table class="ui-table ui-table--card ui-table--reflow">
+        <colgroup><col class="c-bike"><col class="c-with"><col class="c-due"><col><col></colgroup>
+        <thead><tr><th>Bike</th><th>Who has it</th><th>Due back</th><th>Status</th><th><span class="ui-sr">Action</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="ui-empty" id="none" hidden><i data-ui-icon="check-circle"></i><h3>Nothing needs you</h3><p id="noneText"></p></div>
+    <div class="ui-card__foot foot" id="foot"><span class="ui-small ui-muted" id="footText"></span><button type="button" class="ui-btn ui-btn--sm" id="more"></button></div>
+  </div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id), DAY = 1440;
+  const START = 14 * 60 + 40; // Tuesday 14 July, 2:40 pm, in minutes
+  const DAYS = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'];
+  const mod = (n, m) => ((n % m) + m) % m;
+  const clock = (t) => { const m = mod(t, DAY), h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const date = (t) => { const d = Math.floor(t / DAY); return d === 0 ? clock(t) : `${DAYS[mod(d, 7)]} ${clock(t)}`; };
+  const at = (day, h, m = 0) => day * DAY + h * 60 + m;
+
+  // what: ready, out, back, repair, unknown, missing. "Overdue" is not stored: it follows from out, the due time and the clock.
+  const near = [
+    { n: 4, model: 'Step-through, small', what: 'ready', where: 'Front rack' },
+    { n: 7, model: 'Step-through, medium', what: 'out', who: 'Aroha Ngata', due: at(0, 17) },
+    { n: 12, model: 'Trail, large', what: 'repair', where: 'Workshop' },
+    { n: 18, model: 'Trail, medium', what: 'out', who: 'Bartholomew Fitzgerald-Nakamura', due: at(-3, 17) },
+    { n: 23, model: 'Electric, medium', what: 'out', who: 'Tomasz Wieczorek', due: at(0, 14, 45) },
+    { n: 26, model: 'Electric, large', what: 'back', where: 'Return bay' },
+    { n: 31, model: 'Child, 24 inch', what: 'out', who: 'Priya Raghunathan', due: at(0, 17) },
+    { n: 35, model: 'Trail, small', what: 'ready', where: 'Front rack' },
+    { n: 41, model: 'Trail, large', what: 'ready', where: 'Front rack' },
+    { n: 44, model: 'Cargo, two seats', what: 'out', who: 'Mei-Ling Castellanos', due: at(0, 13, 55) },
+    { n: 52, model: 'Step-through, large', what: 'missing', where: 'Reported Sunday' },
+    { n: 58, model: 'Child, 20 inch', what: 'unknown', where: 'Not scanned since Sunday' },
+  ];
+  const kinds = ['Trail, medium', 'Step-through, medium', 'Electric, medium', 'Trail, small', 'Child, 24 inch', 'Trail, large'];
+  const people = ['Oskar Lindgren', 'Hana Takahashi', 'Samuel Okonkwo', 'Lucía Fernández', 'Noor Haddad', 'Wren Abernathy'];
+  const far = Array.from({ length: 60 }, (_, i) => i + 1).filter((n) => !near.some((b) => b.n === n)).map((n, i) => {
+    const what = ['ready', 'out', 'ready', 'out', 'back', 'out', 'ready'][i % 7];
+    return { n, model: kinds[i % 6], what, ...(what === 'out' ? { who: people[(i * 5) % 6], due: at(i % 3 ? 1 : 0, i % 3 ? 10 : 18) } : { where: what === 'back' ? 'Return bay' : i % 2 ? 'Lakeside rack' : 'Front rack' }) };
+  });
+
+  let now = START, everyone = false, only = 'all', stay = new Set(), offline = false;
+  const LATE = 15; // minutes of grace before a late bike speaks up
+  const late = (b) => (b.what === 'out' ? now - b.due : 0);
+  const loud = (b) => b.what === 'missing' || late(b) >= LATE;
+  const ago = (m) => (m < 60 ? `${m} min` : m < DAY ? `${Math.floor(m / 60)} h` : `${Math.round(m / DAY)} ${Math.round(m / DAY) === 1 ? 'day' : 'days'}`);
+
+  function label(b) {
+    if (b.what === 'missing') return `<span class="ui-badge ui-badge--bad">${ui.icon('alert')}Missing</span>`;
+    if (late(b) >= LATE) return `<span class="ui-badge ui-badge--bad">${ui.icon('clock')}Overdue ${ago(late(b))}</span>`;
+    const [word, mark] = { ready: ['Ready', ''], out: ['Out', 'ui-status--part'], back: ['Back', 'ui-status--done'], repair: ['In repair', 'ui-status--stopped'], unknown: ['Not known', 'ui-status--unknown'] }[b.what];
+    return `<span class="ui-status ${mark}">${word}</span>`;
+  }
+  const fleet = () => (everyone ? [...near, ...far].sort((a, b) => a.n - b.n) : near);
+
+  function draw(focus) {
+    const all = fleet(), shown = all.filter((b) => only === 'all' || loud(b) || stay.has(b.n));
+    $('title').textContent = everyone ? 'All bikes' : 'Bikes at Hill Road';
+    $('nAll').textContent = all.length; $('nLoud').textContent = all.filter(loud).length;
+    $('as').textContent = offline ? 'As of 1:05 pm' : `As of ${clock(now)}`;
+    $('offline').hidden = !offline;
+    $('rows').innerHTML = shown.map((b) => `<tr>
+      <td data-m="title"><span class="ui-two"><span>Bike ${b.n}</span><small>${b.model}</small></span></td>
+      <td data-m="meta">${b.who ? ui.escape(b.who) : `<span class="ui-muted">${b.where}</span>`}</td>
+      <td class="ui-num">${b.due !== undefined && b.what === 'out' ? date(b.due) : ''}</td>
+      <td data-m="end">${label(b)}</td>
+      <td class="act" data-m="act">${loud(b) ? `<button type="button" class="ui-btn ui-btn--sm" data-back="${b.n}" aria-label="${b.what === 'missing' ? 'Found' : 'It is back'}, bike ${b.n}">${b.what === 'missing' ? 'Found' : 'It is back'}</button>` : ''}</td></tr>`).join('');
+    document.querySelector('table').hidden = !shown.length;
+    $('none').hidden = shown.length > 0;
+    $('noneText').textContent = `${all.filter((b) => b.what === 'out').length} bikes are out and none of them is late.`;
+    $('foot').hidden = only !== 'all';
+    $('footText').textContent = everyone ? 'All 60 bikes, both shops' : '12 of 60 bikes';
+    $('more').textContent = everyone ? 'Hill Road only' : 'Show all 60';
+    if (focus) (document.querySelector(focus) ?? $('title')).focus?.();
+  }
+
+  document.addEventListener('ui:change', (e) => { only = e.detail.value; stay.clear(); draw(); });
+  $('more').onclick = () => { everyone = !everyone; draw('#more'); };
+  $('refresh').onclick = () => {
+    if (offline) { offline = false; near.forEach((b) => { if (b.was) { b.what = b.was; delete b.was; } }); now = START; draw(); return ui.say('Trackers are back. Up to date.'); }
+    const before = new Set(fleet().filter(loud).map((b) => b.n));
+    now += 20; draw(); // the demo has no server, so each refresh is 20 minutes later
+    const fresh = fleet().filter((b) => loud(b) && !before.has(b.n));
+    ui.say(fresh.length ? `Bike ${fresh.map((b) => b.n).join(', ')} is now overdue` : `As of ${clock(now)}. No change.`);
+  };
+  $('rows').onclick = (e) => {
+    const n = Number(e.target.closest('[data-back]')?.dataset.back); if (!n) return;
+    const b = fleet().find((x) => x.n === n), was = { ...b };
+    b.what = 'back'; b.where = 'Return bay'; delete b.who; stay.add(n);
+    const left = fleet().filter(loud), next = left.find((x) => x.n > n) ?? left[0]; draw(next ? `[data-back="${next.n}"]` : '#refresh');
+    document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
+    ui.toast(`Bike ${n} is back`, { action: 'Undo', onAction: () => { Object.assign(b, was); draw(`[data-back="${n}"]`); } });
+  };
+
+  if (ui.state === 'all-quiet') { near.forEach((b) => { if (loud(b)) { b.what = b.what === 'missing' ? 'ready' : 'back'; b.where = 'Return bay'; delete b.who; } if (b.what === 'unknown') { b.what = 'ready'; b.where = 'Front rack'; } }); only = 'loud'; document.querySelectorAll('.ui-segment button').forEach((x) => x.setAttribute('aria-pressed', x.value === 'loud')); }
+  if (ui.state === 'unknown') { offline = true; now = at(0, 13, 5); near.forEach((b) => { if (b.what === 'out' && !loud(b)) { b.was = b.what; b.what = 'unknown'; } }); }
+  if (ui.state === 'many') everyone = true;
+  draw();
+</script>
+</body>
+</html>

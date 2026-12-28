@@ -429,7 +429,7 @@ Same row and same button, 36 px high with a 44 px touch area. No "Stop", because
 
 **Also consider**
 
-- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html)
+- Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 - segmented-controls/many-on-at-once (not in the index yet)
 - notification-preferences/three-levels (not in the index yet)
 
@@ -508,8 +508,8 @@ The same. The button is 36 px high with a 44 px touch area, and both presses lan
 
 **Also consider**
 
-- confirmations/ask-beside-the-button (not in the index yet)
-- confirmations/do-it-and-offer-undo (not in the index yet)
+- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/ask-beside-the-button.html)
+- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel/web/overlays/confirmations/do-it-and-offer-undo.html)
 - bulk-actions/bar-over-the-list (not in the index yet)
 
 ## Pitfalls
@@ -549,7 +549,7 @@ Not separate options. Vary these yourself.
 
 - menus (not in the index yet)
 - dialogs (not in the index yet)
-- confirmations (not in the index yet)
+- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - toasts (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - segmented-controls (not in the index yet)

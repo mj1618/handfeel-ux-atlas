@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wait, then gone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .station { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .station__name { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-5); color: var(--text-muted); }
+  .station h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .station__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .shows { table-layout: fixed; }
+  .shows .c-check { width: 40px; } .shows .c-air { width: 25%; } .shows .c-rec { width: 116px; } .shows .c-act { width: 56px; }
+  .shows td:last-child { text-align: right; padding-right: 8px; }
+  .shows td[data-m="title"] { padding-block: 7px; }
+  .shows .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .shows td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .shows .also { display: inline; } .ui-table--reflow.shows td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.shows tbody tr { padding-inline: 0; min-height: 68px; }
+    .shows:not([data-ui-select]) tbody tr { column-gap: 0; } .shows:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .station { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .station__name { margin-bottom: var(--sp-3); } }
+  .going { margin-bottom: var(--sp-4); } .going:empty { display: none; }
+  .going .ui-alert { flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 12px 12px 12px 14px; } .going .ui-alert > .ui-icon { align-self: flex-start; }
+  .going .ui-alert + .ui-alert { margin-top: var(--sp-2); }
+  .going .ui-alert__body { flex: 1 1 300px; } .going .ui-alert__body p + p { color: var(--text-muted); }
+  .going__do { display: flex; gap: var(--sp-2); } .going__sent { display: flex; align-items: center; gap: 6px; padding: 0 8px; color: var(--text-muted); }
+  .shows tr.is-going .ui-two > span { color: var(--text-muted); }
+  .day { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); align-items: end; } .day output { display: grid; min-height: var(--h-lg); align-content: center; font-weight: var(--fw-medium); }
+  .plan { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .plan li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; } .plan li + li { border-top: 1px solid var(--line); } .plan b { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .going .ui-alert > .ui-icon { display: none; } .going__do { flex: 1 1 100%; } .going__do .ui-btn { flex: 1; } .plan li { grid-template-columns: 96px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="station">
+  <p class="station__name"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">E</span>Ember Lane Radio</p>
+  <div class="station__head"><h1 tabindex="-1">Shows</h1></div>
+  <section class="going" id="going" aria-label="Shows waiting to be erased"></section>
+  <div class="list">
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow shows">
+    <thead><tr><th class="c-show">Show</th><th class="c-air">On air</th><th class="c-rec is-num">Recordings</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+</main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Northlight Network can delete this show.</p><p>They share it with 14 stations.</p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"></dialog>
+<script>
+  /* ---- The station's shows. The same list and the same job in every option of this type: delete a show. ---- */
+  const SHOWS = [
+    { id: 'plumber', name: 'Ask a Plumber', by: 'Dougal Petrie', air: 'Wednesdays, 12:30 pm', recs: 67, hours: 34, fans: 240, notes: 3, mail: 118, next: { day: '30 December', guests: [] } },
+    { id: 'dust', name: 'Dust and Vinyl', by: 'Ignatius Fairweather', air: 'Not on air yet', recs: 0, hours: 0, fans: 0, notes: 0, mail: 0 },
+    { id: 'archive', name: 'Ember Lane 2009 to 2019', by: 'Station archive', air: 'Off air since 2019', recs: 1204, hours: 1310, fans: 0, notes: 0, mail: 0 },
+    { id: 'harbour', name: 'Harbour Breakfast', by: 'Bettina Okonkwo', air: 'Weekdays, 6:00 am', recs: 312, hours: 780, fans: 1940, notes: 6, mail: 402, next: { day: '29 December', guests: [] } },
+    { id: 'kettle', name: 'The Late Kettle', by: 'Ignatius Fairweather', air: 'Fridays, 9:00 pm', recs: 41, hours: 38, fans: 186, notes: 12, mail: 64, next: { day: '1 January', guests: ['Odette Varga', 'Samir Haddad'] } },
+    { id: 'ferry', name: 'Letters from the Night Ferry, Read Aloud by the People Who Wrote Them', code: 'night-ferry', by: 'Philippa Vandersteen-Achebe', air: 'Sundays, 10:00 pm', recs: 19, hours: 9, fans: 88, notes: 2, mail: 31, next: { day: '3 January', guests: [] } },
+    { id: 'news', name: 'News on the Hour', by: 'Northlight Network', air: 'Every hour', recs: 2208, locked: true },
+    { id: 'soul', name: 'Soul Cellar', by: 'Marisol Quintero', air: 'Saturdays, 7:00 pm', recs: 128, hours: 250, fans: 655, notes: 4, mail: 97, next: { day: '2 January', guests: ['Tomasz Wren'] } },
+  ];
+  const show = (id) => SHOWS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  /* A row. A show that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, air, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+    <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
+    <td data-m="meta">${air ?? `${s.air}<span class="also">, ${count(s.recs, 'recording')}</span>`}</td><td class="is-num">${s.recs.toLocaleString('en-AU')}</td>
+    <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
+
+  /* ---- Wait, then gone ---- */
+  const D = ui.date, NAMED = { weekday: 'long', day: 'numeric', month: 'long' };
+  const today = D.fromIso({ 'last-day': '2027-01-26', final: '2027-01-28' }[state] ?? '2026-12-28');
+  const long = (d) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', NAMED).formatToParts(d).map((x) => [x.type, x.value])); return `${p.weekday} ${p.day} ${p.month}`; };
+  const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, left = (d) => Math.round((d - today) / 864e5);
+  const inDays = (d) => ({ 0: 'today', 1: 'tomorrow' }[left(d)] ?? `in ${left(d)} days`);
+  let waiting = [], gone = [], failNext = state === 'failed', now = null, acted = 0; // waiting: { s, day, sent }
+  /* ---- One dialog, filled for the show in hand ---- */
+  const box = $('#ask'); let openedAt = 0, working = false;
+  function openAsk(html, by) {
+    box.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button>${html}`;
+    box.dataset.uiStrict = ''; ui.open(box, by); openedAt = performance.now();
+    setTimeout(() => { if (!working) delete box.dataset.uiStrict; }, 500); // the second half of a double-click must not close it or press a button
+  }
+  const settled = () => performance.now() - openedAt > 400;
+  box.addEventListener('mousedown', (e) => { if (!settled()) e.preventDefault(); }); // nor take the focus or select a word
+  /* While it works nothing can close it, and the pressed button turns so a second press does nothing. */
+  function setWorking(is) {
+    working = is; box.toggleAttribute('data-ui-strict', is);
+    $$('.ui-dialog__foot .ui-btn, .ui-sheet__grip', box).forEach((b) => { if (b.id === 'go') { if (is) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } else b.disabled = is; });
+  }
+  box.addEventListener('cancel', (e) => { if (working) e.preventDefault(); });
+  document.addEventListener('keydown', (e) => { if (working && ['Escape', 'Enter', ' '].includes(e.key)) e.preventDefault(); }, true);
+  /* The row leaves, and focus goes to the row that took its place. */
+  function dropRow(id) {
+    const tr = $(`tr[data-id="${id}"]`), next = tr.nextElementSibling ?? tr.previousElementSibling; tr.remove();
+    ($('.act .ui-btn', next) ?? $('h1')).focus({ focusVisible: false });
+  }
+  const failure = (title, text) => `<div class="ui-alert ui-alert--bad" role="alert" id="failure">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+
+  function paint() {
+    waiting.sort((a, b) => a.day - b.day);
+    $('#rows').innerHTML = SHOWS.filter((s) => !gone.some((g) => g.s === s)).map((s) => {
+      const w = waiting.find((x) => x.s === s);
+      return `<tr data-id="${s.id}" ${w ? 'class="is-going"' : ''}>${w ? cells(s, { air: `<span class="ui-badge${left(w.day) < 3 ? ' ui-badge--warn' : ''}">Goes ${left(w.day) < 2 ? inDays(w.day) : `on ${short(w.day)}`}</span>`, act: `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-keep="${s.id}" data-ui-tip="Keep the show" aria-label="Keep ${esc(s.name)}">${ui.icon('undo')}</button>` }) : cells(s)}</tr>`;
+    }).join('');
+    $('#going').innerHTML = gone.map((g) => `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(g.s.name)} was erased on ${short(g.day)}, as planned</p><p>Its ${count(g.s.recs, 'recording')} cannot be brought back.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`).join('')
+      + waiting.map((w) => { const soon = left(w.day) < 3, s = w.s; return `<div class="ui-alert ui-alert--${soon ? 'warn' : 'info'}" data-w="${s.id}">${ui.icon(soon ? 'alert' : 'clock')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} will be erased ${soon ? inDays(w.day) : `on ${long(w.day)}`}</p><p>${soon ? `On ${long(w.day)} at 9:00 am. ` : `That is ${inDays(w.day)}. `}It is off the air${s.recs ? `, and its ${count(s.recs, 'recording')} ${s.recs === 1 ? 'is' : 'are'} safe until then` : ''}.</p></div>
+        <div class="going__do">${s.recs ? (w.sent ? `<span class="going__sent">${ui.icon('check', 'sm')}Copy emailed</span>` : `<button type="button" class="ui-btn" data-copy="${s.id}"><span>Email me a copy</span></button>`) : ''}<button type="button" class="ui-btn ui-btn--primary" data-keep="${s.id}">Keep the show</button></div></div>`; }).join('');
+  }
+  function ask(id, by) {
+    const s = now = show(id);
+    openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete ${esc(s.name)}?</h2></div>
+      <div class="ui-dialog__body"><p>Nothing is erased yet. Anyone on the team can still keep it until the day you choose.</p>
+      <div class="day"><div class="ui-field"><label class="ui-label" for="days">Erase it in</label><span class="ui-select"><select id="days"><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></span></div><output for="days" id="on"></output></div>
+      <ul class="plan" id="plan"></ul></div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>Keep the show</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span></span></button></div>`, by);
+    paintDay(); $('#days').onchange = paintDay;
+  }
+  const dayOf = () => D.addDays(today, +$('#days').value);
+  function paintDay() {
+    const d = dayOf(), warn = D.addDays(d, +$('#days').value > 7 ? -7 : -1), s = now;
+    $('#on').textContent = long(d); $('#go span').textContent = `Erase on ${short(d)}`;
+    $('#plan').innerHTML = [['Today', s.next ? `It goes off the air.${s.next.guests.length ? ` ${s.next.guests.join(' and ')} ${s.next.guests.length > 1 ? 'get' : 'gets'} an email.` : ''} The team is told.` : 'The team is told.'], [short(warn), 'The team gets a reminder.'], [short(d), s.recs ? `The show and its ${count(s.recs, 'recording')} are erased for good.` : 'The show is erased for good.']].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+  }
+  async function go() {
+    if (working || !settled()) return;
+    const day = dayOf(); $('#failure')?.remove(); setWorking(true); $('#days').disabled = true; await wait(900); setWorking(false); $('#days').disabled = false;
+    if (failNext) { failNext = false; $('.ui-dialog__body', box).insertAdjacentHTML('beforeend', failure('Nothing has changed', 'We could not reach the server. The show is still on the air.')); $('#go').focus({ focusVisible: false }); $('#failure').scrollIntoView({ block: 'nearest' }); return; }
+    waiting.push({ s: now, day }); ui.close(box); paint(); acted = performance.now();
+    $(`[data-w="${now.id}"] [data-keep]`).focus({ focusVisible: false }); $('#going').scrollIntoView({ block: 'nearest' }); ui.say(`${now.name} will be erased on ${long(day)}. Anyone on the team can keep it until then.`);
+  }
+  function keep(id) {
+    if (performance.now() - acted < 400) return;
+    waiting = waiting.filter((w) => w.s.id !== id); const s = show(id); paint();
+    $('#going').insertAdjacentHTML('afterbegin', kept(s)); $('#going [data-ui-dismiss]').focus({ focusVisible: false }); ui.say(`${s.name} stays.`); acted = performance.now();
+  }
+  /* The second half of a double-click must not close the news it just brought. */
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-ui-dismiss]') && performance.now() - acted < 400) e.stopPropagation(); }, true);
+  const kept = (s) => `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(s.name)} stays</p><p>${s.next ? `It is back on the air: ${s.air}. ` : ''}The team has been told.</p></div><button type="button" class="ui-btn" data-ui-dismiss>Close</button></div>`;
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.delete) ask(b.dataset.delete, b); else if (b.id === 'go') go(); else if (b.dataset.keep) keep(b.dataset.keep);
+    else if (b.dataset.copy) { b.setAttribute('aria-busy', 'true'); await wait(800); const w = waiting.find((x) => x.s.id === b.dataset.copy); if (w) { w.sent = true; if (b.isConnected) { b.outerHTML = `<span class="going__sent">${ui.icon('check', 'sm')}Copy emailed</span>`; } ui.say('A link to the recordings is on its way to your email.'); } }
+  });
+
+  /* ---- States ---- */
+  const kettle = show('kettle'), end = D.fromIso('2027-01-27');
+  if (['default', 'scheduled', 'last-day', 'several'].includes(state)) waiting = [{ s: kettle, day: end }];
+  if (state === 'several') waiting.push({ s: show('archive'), day: D.fromIso('2027-01-04') });
+  if (state === 'final') gone = [{ s: kettle, day: end }];
+  paint();
+  if (state === 'cancelled') $('#going').innerHTML = kept(kettle);
+  if (['asking', 'failed'].includes(state)) { ask('kettle', $('[data-delete="kettle"]')); if (state === 'failed') { openedAt = -1e4; go(); } }
+</script>
+</body>
+</html>

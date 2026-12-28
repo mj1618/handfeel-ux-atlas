@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type its name</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .station { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .station__name { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-5); color: var(--text-muted); }
+  .station h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .station__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .shows { table-layout: fixed; }
+  .shows .c-check { width: 40px; } .shows .c-air { width: 25%; } .shows .c-rec { width: 116px; } .shows .c-act { width: 56px; }
+  .shows td:last-child { text-align: right; padding-right: 8px; }
+  .shows td[data-m="title"] { padding-block: 7px; }
+  .shows .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .shows td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .shows .also { display: inline; } .ui-table--reflow.shows td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.shows tbody tr { padding-inline: 0; min-height: 68px; }
+    .shows:not([data-ui-select]) tbody tr { column-gap: 0; } .shows:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .station { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .station__name { margin-bottom: var(--sp-3); } }
+  .copy { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 10px 0; border-block: 1px solid var(--line); }
+  .copy > span:first-child { flex: 1; text-wrap: pretty; } .copy__done { display: flex; align-items: center; gap: var(--sp-2); } .copy__done .ui-icon { color: var(--good); }
+  .typed .ui-label { display: block; font-weight: var(--fw-regular); text-wrap: pretty; } .typed .ui-label b { font-weight: var(--fw-strong); user-select: text; }
+  .typed .ui-help { min-height: 18px; }
+</style>
+</head>
+<body>
+<main class="station">
+  <p class="station__name"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">E</span>Ember Lane Radio</p>
+  <div class="station__head"><h1 tabindex="-1">Shows</h1></div>
+  <div class="list">
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow shows">
+    <thead><tr><th class="c-show">Show</th><th class="c-air">On air</th><th class="c-rec is-num">Recordings</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+</main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Northlight Network can delete this show.</p><p>They share it with 14 stations.</p></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"></dialog>
+<script>
+  /* ---- The station's shows. The same list and the same job in every option of this type: delete a show. ---- */
+  const SHOWS = [
+    { id: 'plumber', name: 'Ask a Plumber', by: 'Dougal Petrie', air: 'Wednesdays, 12:30 pm', recs: 67, hours: 34, fans: 240, notes: 3, mail: 118, next: { day: '30 December', guests: [] } },
+    { id: 'dust', name: 'Dust and Vinyl', by: 'Ignatius Fairweather', air: 'Not on air yet', recs: 0, hours: 0, fans: 0, notes: 0, mail: 0 },
+    { id: 'archive', name: 'Ember Lane 2009 to 2019', by: 'Station archive', air: 'Off air since 2019', recs: 1204, hours: 1310, fans: 0, notes: 0, mail: 0 },
+    { id: 'harbour', name: 'Harbour Breakfast', by: 'Bettina Okonkwo', air: 'Weekdays, 6:00 am', recs: 312, hours: 780, fans: 1940, notes: 6, mail: 402, next: { day: '29 December', guests: [] } },
+    { id: 'kettle', name: 'The Late Kettle', by: 'Ignatius Fairweather', air: 'Fridays, 9:00 pm', recs: 41, hours: 38, fans: 186, notes: 12, mail: 64, next: { day: '1 January', guests: ['Odette Varga', 'Samir Haddad'] } },
+    { id: 'ferry', name: 'Letters from the Night Ferry, Read Aloud by the People Who Wrote Them', code: 'night-ferry', by: 'Philippa Vandersteen-Achebe', air: 'Sundays, 10:00 pm', recs: 19, hours: 9, fans: 88, notes: 2, mail: 31, next: { day: '3 January', guests: [] } },
+    { id: 'news', name: 'News on the Hour', by: 'Northlight Network', air: 'Every hour', recs: 2208, locked: true },
+    { id: 'soul', name: 'Soul Cellar', by: 'Marisol Quintero', air: 'Saturdays, 7:00 pm', recs: 128, hours: 250, fans: 655, notes: 4, mail: 97, next: { day: '2 January', guests: ['Tomasz Wren'] } },
+  ];
+  const show = (id) => SHOWS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  /* A row. A show that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, air, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+    <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
+    <td data-m="meta">${air ?? `${s.air}<span class="also">, ${count(s.recs, 'recording')}</span>`}</td><td class="is-num">${s.recs.toLocaleString('en-AU')}</td>
+    <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
+
+  /* ---- Type its name ---- */
+  $('#rows').innerHTML = SHOWS.map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join('');
+  let failNext = state === 'failed', now = null;
+  /* ---- One dialog, filled for the show in hand ---- */
+  const box = $('#ask'); let openedAt = 0, working = false;
+  function openAsk(html, by) {
+    box.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button>${html}`;
+    box.dataset.uiStrict = ''; ui.open(box, by); openedAt = performance.now();
+    setTimeout(() => { if (!working) delete box.dataset.uiStrict; }, 500); // the second half of a double-click must not close it or press a button
+  }
+  const settled = () => performance.now() - openedAt > 400;
+  box.addEventListener('mousedown', (e) => { if (!settled()) e.preventDefault(); }); // nor take the focus or select a word
+  /* While it works nothing can close it, and the pressed button turns so a second press does nothing. */
+  function setWorking(is) {
+    working = is; box.toggleAttribute('data-ui-strict', is);
+    $$('.ui-dialog__foot .ui-btn, .ui-sheet__grip', box).forEach((b) => { if (b.id === 'go') { if (is) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); } else b.disabled = is; });
+  }
+  box.addEventListener('cancel', (e) => { if (working) e.preventDefault(); });
+  document.addEventListener('keydown', (e) => { if (working && ['Escape', 'Enter', ' '].includes(e.key)) e.preventDefault(); }, true);
+  /* The row leaves, and focus goes to the row that took its place. */
+  function dropRow(id) {
+    const tr = $(`tr[data-id="${id}"]`), next = tr.nextElementSibling ?? tr.previousElementSibling; tr.remove();
+    ($('.act .ui-btn', next) ?? $('h1')).focus({ focusVisible: false });
+  }
+  const failure = (title, text) => `<div class="ui-alert ui-alert--bad" role="alert" id="failure">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+
+  /* What to type: the name, or for a name over 30 characters the short word from its web address. */
+  const word = (s) => (s.name.length > 30 ? s.code : s.name);
+  const same = (a, b) => a.trim().replace(/\s+/g, ' ').toLowerCase() === b.toLowerCase();
+  const starts = (a, b) => b.toLowerCase().startsWith(a.trimStart().replace(/\s+/g, ' ').toLowerCase());
+  function ask(id, by) {
+    const s = now = show(id), short = word(s) !== s.name, touch = matchMedia('(max-width: 640px), (pointer: coarse)').matches;
+    const goes = [s.recs && `its ${count(s.recs, 'recording')}`, s.fans && `its ${count(s.fans, 'follower')}`].filter(Boolean).join(' and ');
+    openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete ${esc(s.name)} for good?</h2></div>
+      <div class="ui-dialog__body"><p>${goes ? `The show, ${goes} are erased at once.` : 'The show is erased at once.'} Nobody can bring it back, not even us.</p>
+      ${s.recs ? `<div class="copy"><span>Want to keep the recordings?</span><button type="button" class="ui-btn" id="copy"><span>Email me a copy</span></button></div>` : ''}
+      <div class="ui-field typed"><label class="ui-label" for="name">Type <b>${esc(word(s))}</b>${short ? ', the end of its web address,' : ''} to delete it</label>
+        <input class="ui-input" id="name" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint" ${touch ? '' : 'autofocus'}><p class="ui-help" id="hint">Capitals do not matter.</p></div></div>
+      <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close ${touch ? 'autofocus' : ''}>Keep the show</button><button type="button" class="ui-btn ui-btn--danger" id="go" aria-disabled="true" aria-describedby="hint"><span>Delete for good</span></button></div>`, by);
+    $('#name').addEventListener('input', () => check()); $('#name').addEventListener('change', () => check(true));
+    $('#name').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); go(); } });
+  }
+  /* Quiet while the letters are right so far. Only a real difference, a finished entry or a press on the button gets a remark. */
+  function check(done) {
+    const f = $('#name'), ok = same(f.value, word(now)), was = $('#go').getAttribute('aria-disabled') !== 'true', bad = !ok && f.value.trim() && (done || !starts(f.value, word(now)));
+    if (ok) $('#go').removeAttribute('aria-disabled'); else $('#go').setAttribute('aria-disabled', 'true');
+    if (ok && !was) ui.say('The name matches. Delete for good is ready.');
+    hint(bad ? 'This is not the same as the name above yet.' : ok ? 'That is the name.' : 'Capitals do not matter.', bad);
+    return ok;
+  }
+  function hint(text, bad) { const h = $('#hint'); h.className = bad ? 'ui-error' : 'ui-help'; if (h.textContent !== text) h.textContent = text; if (bad) $('#name').setAttribute('aria-invalid', 'true'); else $('#name').removeAttribute('aria-invalid'); }
+  async function go() {
+    if (working || !settled()) return;
+    if (!same($('#name').value, word(now))) { $('#name').focus(); hint(`Type ${word(now)} first.`, true); ui.say(`Type ${word(now)} first.`); return; }
+    $('#failure')?.remove(); setWorking(true); $('#name').readOnly = true; if ($('#copy')) $('#copy').disabled = true; ui.say('Deleting');
+    await wait(1300); setWorking(false);
+    if (failNext) {
+      failNext = false; $('.ui-dialog__body', box).insertAdjacentHTML('beforeend', failure('Nothing was deleted', 'We could not reach the server. The show and its recordings are still there.'));
+      $('#go span').textContent = 'Try again'; if ($('#copy')) $('#copy').disabled = false; $('#name').readOnly = false; $('#go').focus({ focusVisible: false }); $('#failure').scrollIntoView({ block: 'nearest' }); return;
+    }
+    ui.close(box); dropRow(now.id); ui.toast(`${now.name} deleted for good`);
+  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.delete) ask(b.dataset.delete, b);
+    else if (b.id === 'go') go();
+    else if (b.id === 'copy' && settled() && !b.hasAttribute('aria-busy')) {
+      b.setAttribute('aria-busy', 'true'); await wait(800); if (!b.isConnected) return;
+      const row = b.closest('.copy'); row.innerHTML = `<span class="copy__done">${ui.icon('check')}<span>A link to all ${now.recs.toLocaleString('en-AU')} recordings is on its way to your email.</span></span>`; ui.say('A link is on its way to your email.'); $('#name').focus({ focusVisible: false });
+    }
+  });
+
+  /* ---- States ---- */
+  const put = (text) => { $('#name').value = text; check(); };
+  const id = state === 'long-name' ? 'ferry' : 'kettle'; ask(id, $(`[data-delete="${id}"]`));
+  if (state === 'typing') put('The Late Ket'); if (state === 'wrong') put('The Late Cattle'); if (['unlocked', 'working', 'failed'].includes(state)) put('The Late Kettle');
+  if (state === 'working') { setWorking(true); $('#name').readOnly = true; }
+  if (state === 'failed') { openedAt = -1e4; go(); }
+</script>
+</body>
+</html>

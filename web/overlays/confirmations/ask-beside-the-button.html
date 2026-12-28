@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask beside the button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .station { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .station__name { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-5); color: var(--text-muted); }
+  .station h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .station__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .shows { table-layout: fixed; }
+  .shows .c-check { width: 40px; } .shows .c-air { width: 25%; } .shows .c-rec { width: 116px; } .shows .c-act { width: 56px; }
+  .shows td:last-child { text-align: right; padding-right: 8px; }
+  .shows td[data-m="title"] { padding-block: 7px; }
+  .shows .also { display: none; }
+  .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
+  @container ui-table (max-width: 640px) {
+    .shows td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .shows .also { display: inline; } .ui-table--reflow.shows td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.shows tbody tr { padding-inline: 0; min-height: 68px; }
+    .shows:not([data-ui-select]) tbody tr { column-gap: 0; } .shows:not([data-ui-select]) td.act { padding-left: 14px; }
+  }
+  @media (max-width: 640px) { .station { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .station__name { margin-bottom: var(--sp-3); } }
+  .ask { width: 300px; padding: var(--sp-4); }
+  .ask h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; }
+  .ask p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .ask p.ui-error { margin-top: 6px; color: var(--bad); }
+  .ask__do { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-4); }
+  /* The row the question is about stays marked while it is open. */
+  .ui-table.shows tr.is-asked { background: var(--wash-2); }
+  .shows tr.is-gone > td { height: 0; padding: 0; }
+  .gone { display: flex; align-items: center; height: var(--was, 52px); padding: 0 var(--sp-3); overflow: hidden; background: var(--bg); color: var(--text-muted); transition: height var(--dur-2) var(--ease-out); } .gone p { margin: 0; min-width: 0; } .gone b { color: var(--text); font-weight: var(--fw-medium); } .gone.is-closing { height: 0; }
+  @container ui-table (max-width: 640px) { .ui-table--reflow.shows tr.is-gone { display: block; padding: 0; min-height: 0; } .ui-table--reflow.shows tr.is-gone > td { display: block; height: auto; } }
+</style>
+</head>
+<body>
+<main class="station">
+  <p class="station__name"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">E</span>Ember Lane Radio</p>
+  <div class="station__head"><h1 tabindex="-1">Shows</h1></div>
+  <div class="list">
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow shows">
+    <thead><tr><th class="c-show">Show</th><th class="c-air">On air</th><th class="c-rec is-num">Recordings</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></div>
+</main>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Northlight Network can delete this show.</p><p>They share it with 14 stations.</p></div>
+<div class="ui-popover ask" id="ask" popover role="dialog" aria-labelledby="askTitle" aria-describedby="askText"></div>
+<script>
+  /* ---- The station's shows. The same list and the same job in every option of this type: delete a show. ---- */
+  const SHOWS = [
+    { id: 'plumber', name: 'Ask a Plumber', by: 'Dougal Petrie', air: 'Wednesdays, 12:30 pm', recs: 67, hours: 34, fans: 240, notes: 3, mail: 118, next: { day: '30 December', guests: [] } },
+    { id: 'dust', name: 'Dust and Vinyl', by: 'Ignatius Fairweather', air: 'Not on air yet', recs: 0, hours: 0, fans: 0, notes: 0, mail: 0 },
+    { id: 'archive', name: 'Ember Lane 2009 to 2019', by: 'Station archive', air: 'Off air since 2019', recs: 1204, hours: 1310, fans: 0, notes: 0, mail: 0 },
+    { id: 'harbour', name: 'Harbour Breakfast', by: 'Bettina Okonkwo', air: 'Weekdays, 6:00 am', recs: 312, hours: 780, fans: 1940, notes: 6, mail: 402, next: { day: '29 December', guests: [] } },
+    { id: 'kettle', name: 'The Late Kettle', by: 'Ignatius Fairweather', air: 'Fridays, 9:00 pm', recs: 41, hours: 38, fans: 186, notes: 12, mail: 64, next: { day: '1 January', guests: ['Odette Varga', 'Samir Haddad'] } },
+    { id: 'ferry', name: 'Letters from the Night Ferry, Read Aloud by the People Who Wrote Them', code: 'night-ferry', by: 'Philippa Vandersteen-Achebe', air: 'Sundays, 10:00 pm', recs: 19, hours: 9, fans: 88, notes: 2, mail: 31, next: { day: '3 January', guests: [] } },
+    { id: 'news', name: 'News on the Hour', by: 'Northlight Network', air: 'Every hour', recs: 2208, locked: true },
+    { id: 'soul', name: 'Soul Cellar', by: 'Marisol Quintero', air: 'Saturdays, 7:00 pm', recs: 128, hours: 250, fans: 655, notes: 4, mail: 97, next: { day: '2 January', guests: ['Tomasz Wren'] } },
+  ];
+  const show = (id) => SHOWS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const state = ui.state;
+
+  /* A row. A show that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, air, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+    <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
+    <td data-m="meta">${air ?? `${s.air}<span class="also">, ${count(s.recs, 'recording')}</span>`}</td><td class="is-num">${s.recs.toLocaleString('en-AU')}</td>
+    <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
+
+  /* ---- Ask beside the button ---- */
+  const rows = $('#rows'), box = $('#ask'), rowOf = (id) => $(`tr[data-id="${id}"]`, rows);
+  rows.innerHTML = SHOWS.map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join('');
+  let failNext = state === 'failed', now = null, by = null, openedAt = 0, working = false, wasOpen = null;
+
+  /* Opens under the button with its right edge on the button's, or above when there is no room.
+     Both answers sit clear of the pointer, so the second half of a double-click hits nothing. */
+  function ask(id, button) {
+    const s = now = show(id); by = button;
+    box.innerHTML = `<h2 id="askTitle">Delete ${esc(s.name)}?</h2><p id="askText">${s.recs ? `Its ${count(s.recs, 'recording')} ${s.recs === 1 ? 'goes' : 'go'} with it, for good.` : 'It is empty.'}</p>
+      <div class="ask__do"><button type="button" class="ui-btn" id="keep" autofocus>Keep</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>Delete</span></button></div>`;
+    unmark(); ui.show(box, button, { align: 'end' }); button.setAttribute('aria-expanded', 'true'); rowOf(id).classList.add('is-asked');
+    openedAt = performance.now(); $('#keep').focus({ focusVisible: false });
+  }
+  const unmark = () => { $$('.is-asked', rows).forEach((r) => r.classList.remove('is-asked')); $$('[data-delete][aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false')); };
+  box.addEventListener('toggle', (e) => {
+    if (e.newState === 'open') return;
+    unmark();
+    if (by?.isConnected && (document.activeElement === document.body || box.contains(document.activeElement))) by.focus({ preventScroll: true, focusVisible: false });
+  });
+  async function go() {
+    if (working) return;
+    const s = now; working = true; $('#askText').nextElementSibling.matches('.ui-error') && $('.ui-error', box).remove();
+    $('#go').setAttribute('aria-busy', 'true'); $('#keep').disabled = true; box.setAttribute('popover', 'manual'); if (!box.matches(':popover-open')) box.showPopover(); ui.place(box, by, { align: 'end' });
+    ui.say('Deleting'); await wait(700); working = false;
+    if (failNext) {
+      failNext = false; $('#go').removeAttribute('aria-busy'); $('#keep').disabled = false; $('#go span').textContent = 'Try again';
+      $('#askText').insertAdjacentHTML('afterend', `<p class="ui-error" role="alert">${ui.icon('alert', 'sm')}<span>Not deleted. We could not reach the server.</span></p>`);
+      box.setAttribute('popover', 'auto'); box.showPopover(); rowOf(s.id).classList.add('is-asked'); by.setAttribute('aria-expanded', 'true'); ui.place(box, by, { align: 'end' }); $('#go').focus({ focusVisible: false }); return;
+    }
+    by = null; box.hidePopover(); box.setAttribute('popover', 'auto'); leave(s);
+  }
+  /* The row says it is gone and keeps its place for a moment: no other bin moves under the pointer. */
+  async function leave(s) {
+    const tr = rowOf(s.id), next = $('.act .ui-btn', tr.nextElementSibling ?? tr.previousElementSibling), was = tr.offsetHeight;
+    tr.className = 'is-gone'; tr.innerHTML = `<td colspan="4"><div class="gone" style="--was:${was}px"><p class="ui-truncate"><b>${esc(s.name)}</b> deleted</p></div></td>`;
+    next?.focus({ focusVisible: false }); ui.say(`${s.name} deleted.`);
+    if (state === 'done' && s.id === 'kettle') return;
+    await wait(4000); while (rows.matches(':hover') || $('.ui-popover:popover-open')) await wait(400);
+    $('.gone', tr).classList.add('is-closing'); await wait(200); tr.remove();
+  }
+  /* A press outside closes the question before the click arrives. The same bin then only closes it. */
+  document.addEventListener('pointerdown', (e) => { wasOpen = box.matches(':popover-open') ? now?.id : null; if (e.detail > 1) wasOpen = null; }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.delete) { const twice = e.detail > 1 && now?.id === b.dataset.delete; if (wasOpen !== b.dataset.delete || twice) ask(b.dataset.delete, b); wasOpen = null; }
+    else if (b.id === 'keep') box.hidePopover();
+    else if (b.id === 'go' && performance.now() - openedAt > 400) go();
+  });
+
+  /* ---- States ---- */
+  const start = () => $('[data-delete="kettle"]');
+  if (['default', 'open', 'failed'].includes(state)) { ask('kettle', start()); if (state === 'failed') go(); }
+  if (state === 'done') leave(show('kettle'));
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikes at Hill Road</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 944px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > p { margin: 0; }
+  .ui-table td { height: 52px; }
+  .set-cell { width: 216px; }
+  /* A label you can press: same words and marks as a plain label, plus the arrow. The arrow is always there. */
+  .set { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 176px; height: 32px; margin-left: -10px; padding: 0 8px 0 10px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
+  .set:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  .set > .ui-icon { color: var(--text-muted); }
+  .set .ui-badge, .plain .ui-badge { margin-left: -6px; }
+  .set[aria-busy="true"] { cursor: progress; background: none; }
+  .set .ui-spinner { width: 14px; height: 14px; margin-right: 1px; }
+  .failed { display: flex; align-items: center; gap: 4px; color: var(--bad); font-size: var(--fs-13); line-height: 18px; padding-bottom: 6px; }
+  .failed .ui-btn { --_h: 24px; }
+  .ui-menu { width: 272px; }
+  .ui-menu .ui-two small { white-space: normal; }
+  .ui-menu__item[aria-disabled="true"] { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu__item > .slot { flex: none; }
+  .slot { display: grid; place-items: center; width: 16px; color: var(--text-muted); } .slot .ui-status { gap: 0; }
+  dialog form { display: contents; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-5) 0; }
+    .ui-pagehead, .demo > p { padding-inline: var(--sp-4); }
+    .ui-card { border-radius: 0; border-inline: 0; }
+    .set { width: auto; height: 44px; margin: -10px -8px -10px 0; }
+    .set-cell { width: auto; }
+    .ui-table--reflow tbody td { height: auto; }
+    .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; min-height: 64px; }
+    .ui-menu { width: 100vw; }
+    .ui-table--reflow tbody [data-m="end"] { grid-row: 1 / span 2; padding-left: 8px; text-align: right; }
+    .failed { justify-content: flex-end; padding: 10px 0 0; } .plain { font-size: var(--fs-14); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="ui-pagehead"><h1>Bikes at Hill Road</h1></div>
+  <p class="ui-muted" id="readonly" hidden>You can see every status. Only shop staff can change one, ask Imogen Kerr.</p>
+  <div class="ui-card"><div class="ui-tablewrap">
+    <table class="ui-table ui-table--card ui-table--reflow">
+      <thead><tr><th>Bike</th><th>Where it is</th><th>Due back</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div></div>
+</main>
+<div id="menus"></div>
+
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="report"><form method="dialog" id="reportForm" novalidate>
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reportTitle">Report missing</h2></div>
+  <div class="ui-dialog__body"><p id="reportText"></p>
+    <div class="ui-field"><label class="ui-label" for="seen">Where was it last seen?</label><input class="ui-input" id="seen" autocomplete="off" autofocus aria-describedby="seenErr"><p class="ui-error" id="seenErr" hidden>Say where, even roughly. The insurer asks for it.</p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" id="reportGo">Report missing</button></div>
+</form></dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const bikes = [
+    { n: 4, model: 'Step-through, small', what: 'ready', where: 'Front rack' },
+    { n: 7, model: 'Step-through, medium', what: 'out', who: 'Aroha Ngata', due: '5:00 pm' },
+    { n: 12, model: 'Trail, large', what: 'repair', where: 'Workshop', stop: 'Brake test is not signed yet' },
+    { n: 18, model: 'Trail, medium', what: 'overdue', who: 'Bartholomew Fitzgerald-Nakamura', due: 'Sat 5:00 pm', late: '3 days' },
+    { n: 26, model: 'Electric, large', what: 'back', where: 'Return bay' },
+    { n: 33, model: 'Trail, small', what: 'repair', where: 'Workshop' },
+    { n: 41, model: 'Trail, large', what: 'ready', where: 'Front rack' },
+    { n: 52, model: 'Step-through, large', what: 'missing', where: 'Last seen at the ferry terminal' },
+  ];
+  const WORD = { ready: 'Ready', out: 'Out', overdue: 'Overdue', back: 'Back', repair: 'In repair', missing: 'Missing' };
+  const MARK = { ready: '', out: 'ui-status--part', back: 'ui-status--done', repair: 'ui-status--stopped' };
+  /* Only the moves that make sense from here. A blocked one is shown when somebody would look for it, with what stops it. */
+  const moves = (b) => ({
+    ready: [['repair', 'Takes it off the front rack'], ['out', '', 'Start a hire to send it out'], ['missing', 'Asks where it was last seen']],
+    out: [['back', `Ends the hire for ${b.who}`], ['ready', '', 'Check it back in first'], ['missing', 'Asks where it was last seen']],
+    back: [['ready', 'Can be hired again'], ['repair', 'Sends it to the workshop']],
+    repair: [b.stop ? ['ready', '', b.stop] : ['ready', 'Can be hired again'], ['back', 'Stops the repair']],
+    missing: [['back', 'Found, closes the report']],
+  }[b.what === 'overdue' ? 'out' : b.what]);
+  const icon = (what) => `<span class="slot">${what === 'missing' ? ui.icon('alert', 'sm') : `<span class="ui-status ${MARK[what]}"></span>`}</span>`;
+  const label = (b) => (b.what === 'overdue' || b.what === 'missing' ? `<span class="ui-badge ui-badge--bad">${ui.icon(b.what === 'missing' ? 'alert' : 'clock')}${WORD[b.what]}${b.late && b.what === 'overdue' ? ` ${b.late}` : ''}</span>` : `<span class="ui-status ${MARK[b.what]}">${WORD[b.what]}</span>`);
+  const readonly = ui.state === 'read-only';
+  let wait = 700, breaks = ui.state === 'not-saved';
+
+  function row(b) {
+    const control = readonly ? `<span class="plain">${label(b)}</span>`
+      : `<button type="button" class="set" id="set-${b.n}" ${b.saving ? 'aria-busy="true"' : `data-ui-menu="menu-${b.n}"`} aria-label="Bike ${b.n}, ${WORD[b.what]}${b.saving ? ', saving' : ', change status'}">${label(b)}${b.saving ? '<span class="ui-spinner"></span>' : ui.icon('chevron-down', 'sm')}</button>`;
+    return `<td data-m="title"><span class="ui-two"><span>Bike ${b.n}</span><small>${b.model}</small></span></td>
+      <td data-m="meta">${b.who ? e(b.who) : `<span class="ui-muted">${e(b.where)}</span>`}</td><td class="ui-num">${b.due ?? ''}</td>
+      <td class="set-cell" data-m="end">${control}${b.failed ? `<div class="failed"><span>Not saved as ${WORD[b.failed].toLowerCase()}</span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-retry="${b.n}">Try again</button></div>` : ''}</td>`;
+  }
+  const menu = (b) => `<div class="ui-menu ui-menu--sheet" id="menu-${b.n}" popover aria-label="Change status of bike ${b.n}"><div class="ui-menu__label">Bike ${b.n} is ${WORD[b.what].toLowerCase()}. Change to</div>
+    ${moves(b).map(([to, does, stop]) => `<button type="button" class="ui-menu__item" ${stop ? 'aria-disabled="true"' : ''} data-n="${b.n}" data-to="${to}">${icon(to)}<span class="ui-two"><span>${WORD[to]}${to === 'missing' ? '...' : ''}</span><small>${e(stop || does)}</small></span></button>`).join('')}</div>`;
+  function draw(b, focus) {
+    $(`row-${b.n}`).innerHTML = row(b);
+    const old = $(`menu-${b.n}`); if (old) old.outerHTML = menu(b);
+    if (focus) $(`set-${b.n}`).focus({ preventScroll: true });
+  }
+
+  const pick = (b) => { const { what, where, who, due, late, stop } = b; return { what, where, who, due, late, stop }; };
+  function change(b, to, extra = {}) {
+    const was = pick(b);
+    Object.assign(b, { what: to, who: undefined, due: undefined, late: undefined, stop: undefined, failed: null, saving: true, where: { ready: 'Front rack', back: 'Return bay', repair: 'Workshop' }[to] }, extra);
+    draw(b, true); // the new word shows at once, the spinner says it is not saved yet
+    setTimeout(() => {
+      const had = document.activeElement?.id === `set-${b.n}` || document.activeElement === document.body;
+      b.saving = false;
+      if (breaks) { breaks = false; Object.assign(b, was, { failed: to }); draw(b, had); return ui.say(`Bike ${b.n} was not saved. It is still ${WORD[was.what].toLowerCase()}.`); }
+      draw(b, had);
+      document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
+      ui.toast(`Bike ${b.n} is ${WORD[to].toLowerCase()}`, { kind: to === 'missing' ? 'info' : 'good', action: 'Undo', onAction: () => { Object.assign(b, was); draw(b, true); } });
+    }, wait);
+  }
+  $('menus').onclick = (ev) => {
+    const it = ev.target.closest('[data-to]'); if (!it || it.getAttribute('aria-disabled') === 'true') return;
+    const b = bikes.find((x) => x.n === Number(it.dataset.n));
+    if (it.dataset.to !== 'missing') return setTimeout(() => change(b, it.dataset.to)); // after the menu has closed itself
+    $('report').bike = b; $('reportTitle').textContent = `Report bike ${b.n} missing`; $('reportGo').textContent = `Report bike ${b.n} missing`;
+    $('reportText').textContent = b.who ? `${b.who} is the last person who had it.` : 'It was on the front rack at the last scan.';
+    $('seen').value = ''; bad(false); ui.open('report', $(`set-${b.n}`));
+  };
+  const bad = (is) => { $('seenErr').hidden = !is; $('seen').setAttribute('aria-invalid', is); };
+  $('reportForm').onsubmit = (ev) => {
+    ev.preventDefault(); const v = $('seen').value.trim(); if (!v) { bad(true); return $('seen').focus(); }
+    ui.close('report'); change($('report').bike, 'missing', { where: `Last seen at ${v}` });
+  };
+  $('rows').onclick = (ev) => { const n = Number(ev.target.closest('[data-retry]')?.dataset.retry); if (n) { const b = bikes.find((x) => x.n === n); change(b, b.failed); } };
+
+  $('rows').innerHTML = bikes.map((b) => `<tr id="row-${b.n}"></tr>`).join(''); $('readonly').hidden = !readonly;
+  if (!readonly) $('menus').innerHTML = bikes.map(menu).join('');
+  bikes.forEach((b) => draw(b));
+  const by = (n) => bikes.find((b) => b.n === n);
+  if (ui.state === 'open') addEventListener('load', () => $('set-7').click());
+  if (ui.state === 'blocked-move') addEventListener('load', () => $('set-12').click());
+  if (ui.state === 'saving') { wait = 60000; change(by(7), 'back'); wait = 700; }
+  if (ui.state === 'not-saved') { wait = 0; change(by(7), 'back'); wait = 700; }
+</script>
+</body>
+</html>

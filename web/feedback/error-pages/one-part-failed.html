@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your co-op today</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  h1:focus { outline: 0; }
+  h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { margin: 0; text-wrap: pretty; }
+  .mark { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .err { width: min(640px, 100% - 64px); margin: 0 auto; padding: 72px 0 var(--sp-16); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .flat { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .flat .ui-list__row { padding-inline: 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .err { width: calc(100% - 32px); padding: var(--sp-8) 0 var(--sp-12); gap: var(--sp-6); } }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn { flex: 1 1 100%; } .foot .ui-btn { min-height: 44px; } }
+  body { background: var(--bg); }
+  .home { max-width: 1080px; margin-inline: auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+  .strip { background: var(--surface); }
+  .ui-stat dd small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: 0; }
+  .ui-stat dd .needs { display: block; min-height: 32px; font-size: var(--fs-14); line-height: 32px; font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: 0; }
+  .ui-card__head { min-height: 52px; padding-right: 12px; }
+  .ui-card__head .fine { white-space: nowrap; }
+  #prices-body { min-height: 244px; display: grid; align-content: start; }
+  .failed { display: grid; justify-items: start; align-content: center; gap: var(--sp-1); padding: var(--sp-5) var(--sp-4); }
+  #prices-body .failed { min-height: 244px; }
+  .failed > .ui-icon { margin-bottom: var(--sp-1); color: var(--text-muted); }
+  .failed h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .failed p { color: var(--text-muted); max-width: 44ch; }
+  .failed .acts { margin-top: var(--sp-3); gap: var(--sp-2); }
+  .old { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-3); padding: 10px 12px 10px var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; }
+  .lines { display: grid; gap: 26px; padding: 20px var(--sp-4); }
+  .prow { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px var(--sp-4); min-height: 41px; line-height: 20px; border-bottom: 1px solid var(--line); } .prow:last-child { border: 0; }
+  .orders .ui-list__row { min-height: 64px; }
+  .wide { grid-column: 1 / -1; }
+  .weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weights > a { display: grid; gap: 2px; padding: 14px var(--sp-4); color: inherit; text-decoration: none; border-left: 1px solid var(--line); } .weights > a:first-child { border-left: 0; } .weights > a:hover { background: var(--wash-1); }
+  .weights b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } .weights { grid-template-columns: minmax(0, 1fr); } .weights > a { border-left: 0; border-top: 1px solid var(--line); } .weights > a:first-child { border-top: 0; } .failed .acts { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page home" id="error">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Your co-op today</h1></div><p class="ui-pagehead__lead">Monday 28 December, Orla Fennimore</p></header>
+  <div id="top" hidden></div>
+  <dl class="ui-stats strip"><div class="ui-stat"><dt>Honey you have in store</dt><dd id="s-store">142.5 kg</dd></div><div class="ui-stat"><dt>Worth at today's prices</dt><dd id="s-worth"></dd></div><div class="ui-stat"><dt>Next collection day</dt><dd id="s-next">Sat 9 Jan</dd></div></dl>
+  <div class="grid">
+    <section class="ui-card" aria-labelledby="p-t" id="prices"><div class="ui-card__head"><h2 class="ui-card__title" id="p-t">Prices today</h2><span class="fine" id="p-when"></span></div><div id="prices-body"></div></section>
+    <section class="ui-card orders" aria-labelledby="o-t"><div class="ui-card__head"><h2 class="ui-card__title" id="o-t">Orders to collect</h2><span class="fine" id="o-n"></span></div><div id="orders-body"></div></section>
+    <section class="ui-card wide" aria-labelledby="h-t"><div class="ui-card__head"><h2 class="ui-card__title" id="h-t">Your hives</h2><span class="fine">Weighed at 6:00 am</span></div><div class="weights" id="hives-body"></div></section>
+  </div>
+</main>
+<main class="ui-page ui-page--narrow" id="there" hidden></main>
+<script>
+  /* ---- The rest of the members' site: small, but every link goes somewhere. The browser's Back returns here. ---- */
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], id = (s) => document.getElementById(s);
+  const NAV = [['hives', 'My hives', 'box'], ['harvest-notes', 'Harvest notes', 'edit'], ['orders', 'Orders', 'cart'], ['prices', 'Prices', 'tag'], ['members', 'Members', 'users']];
+  const HIVES = [
+    { n: 14, slug: 'orchard-edge', name: 'Orchard edge', who: 'Orla Fennimore', mine: true, last: '18.5 kg on 12 December' },
+    { n: 17, slug: 'behind-the-glasshouse', name: 'Behind the glasshouse', who: 'Orla Fennimore', mine: true, last: '11.0 kg on 9 December' },
+    { n: 22, slug: 'long-meadow', name: 'Long meadow, by the second gate and the water tank', who: 'Orla Fennimore', mine: true, last: 'Nothing yet, settled in November' },
+    { n: 31, slug: 'orchard-end', name: 'Orchard end', who: 'Ignatius Bellamy', last: '14.2 kg on 5 December' },
+    { n: 44, slug: 'creek-bend', name: 'Creek bend', who: 'Teodora Vantongeren', last: '9.6 kg on 19 December' }];
+  const NOTES = [
+    { id: 3120, hive: 14, date: '12 December', kg: '18.5', text: 'Four full frames, capped to the edges. Pale, tastes of plum blossom.' },
+    { id: 3098, hive: 17, date: '9 December', kg: '11.0', text: 'Left two frames for the colony. Queen seen, marked blue.' },
+    { id: 2987, hive: 14, date: '21 November', kg: '15.2', text: 'First take of the season. One frame crystallised already.' },
+    { id: 2931, hive: 17, date: '14 November', kg: '8.4', text: 'Small take, wet fortnight.' }];
+  const PRICES = [['Yellow box', 16.8, 16.4], ['Red gum', 15.1, 15.1], ['Orchard blossom', 14.2, 13.9], ['Wildflower', 12.6, 12.85], ['Canola', 9.4, 9.4]];
+  const ORDERS = [['512', '200 jars, 500 g, with lids', 'Ready to collect'], ['509', '40 sheets of wax foundation', 'Ready to collect'], ['498', 'Smoker fuel, 5 kg', 'Collected 11 December']];
+  const hiveName = (n) => HIVES.find((h) => h.n === n)?.name ?? `Hive ${n}`;
+  const row = (href, a, b, end = '') => `<li><a class="ui-list__row" href="${href}"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}${ui.icon('chevron-right', 'sm')}</span></a></li>`;
+  const plain = (a, b, end = '') => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><span class="ui-list__end">${end}</span></li>`;
+  const noteRow = (n) => row(`#/harvest-notes/${n.id}`, `${hiveName(n.hive)}, ${n.date}`, n.text, `<span class="ui-num">${n.kg} kg</span>`);
+  const priceTable = (rows, k = 1) => `<table class="ui-table"><thead><tr><th>Honey</th><th class="is-num">Paid per kg</th></tr></thead><tbody>${rows.map((p) => `<tr><td>${p[0]}</td><td class="is-num">${ui.money(p[k])}</td></tr>`).join('')}</tbody></table>`;
+  const list = (rows) => `<ul class="flat">${rows}</ul>`;
+  function pageFor(path) {
+    const [a, b] = path.split('/');
+    if (a === 'hives' && b) { const h = HIVES.find((x) => x.slug === b); return h && { nav: 'hives', up: ['#/hives', 'My hives'], title: h.name, lead: `Hive ${h.n}, kept by ${h.who}. Last harvest: ${h.last}.`, html: `<h2>Harvest notes</h2>${list(NOTES.filter((n) => n.hive === h.n).map(noteRow).join('') || plain('No notes yet', 'They turn up here after the first harvest.'))}` }; }
+    if (a === 'harvest-notes' && b) { const n = NOTES.find((x) => String(x.id) === b); return n && { nav: a, up: ['#/harvest-notes', 'Harvest notes'], title: `${hiveName(n.hive)}, ${n.date}`, lead: `${n.kg} kg from hive ${n.hive}.`, html: `<p>${ui.escape(n.text)}</p>` }; }
+    if (a === 'hives') return { nav: a, title: 'My hives', html: list(HIVES.filter((h) => h.mine).map((h) => row(`#/hives/${h.slug}`, h.name, `Hive ${h.n}. ${h.last}`)).join('')) };
+    if (a === 'harvest-notes') return { nav: a, title: 'Harvest notes', html: list(NOTES.map(noteRow).join('')) };
+    if (a === 'orders') return { nav: a, title: 'Orders', html: list(ORDERS.map((o) => plain(o[1], `Order ${o[0]}`, o[2])).join('')) };
+    if (a === 'prices') return { nav: a, title: 'Prices', lead: 'What the co-op pays members, from Monday 28 December.', html: priceTable(PRICES) };
+    if (a === 'members') return { nav: a, title: 'Members', lead: '90 beekeepers. The ones near you first.', html: list([['Philippa Aske', 'Looks after this site'], ['Gwendolen Achterhof', 'Treasurer, on the board'], ['Ignatius Bellamy', 'Swarms and sick hives'], ['Teodora Vantongeren', 'Creek bend']].map((m) => plain(...m)).join('')) };
+    return extraPage?.(path);
+  }
+  const draw = (p) => `<header class="ui-pagehead">${p.up ? `<nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="${p.up[0]}">${p.up[1]}</a></li></ol></nav>` : ''}<div class="ui-pagehead__title"><h1 tabindex="-1">${p.title}</h1></div>${p.lead ? `<p class="ui-pagehead__lead">${p.lead}</p>` : ''}</header>${p.top ?? ''}<div class="ui-stack">${p.html}</div>`;
+  const errorTitle = document.title;
+  function route(first) {
+    const p = pageFor(location.hash.replace(/^#\/?/, '')), nav = p?.nav;
+    id('error').hidden = !!p; id('there').hidden = !p;
+    if (p) { id('there').innerHTML = draw(p); document.title = `${p.title}, Hedgerow Honey Co-op`; p.after?.(); } else document.title = errorTitle;
+    $$('[data-nav]').forEach((el) => { el.innerHTML = NAV.map(([k, t]) => `<a class="ui-tab" href="#/${k}"${k === nav ? ' aria-current="page"' : ''}>${t}</a>`).join(''); });
+    $$('[data-nav-phone]').forEach((el) => { el.innerHTML = NAV.map(([k, t, i]) => `<li><a class="ui-nav__item" href="#/${k}"${k === nav ? ' aria-current="page"' : ''}>${ui.icon(i)}<span>${t}</span></a></li>`).join(''); });
+    if (first !== true) { if (id('nav')?.open) ui.close('nav'); if (id('me')?.matches(':popover-open')) id('me').hidePopover(); scrollTo(0, 0); $('h1', p ? id('there') : id('error'))?.focus(); }
+  }
+  addEventListener('hashchange', route);
+  /* The clock starts at the same minute every time, then runs. */
+  const T0 = Date.now(), clock = (start) => { const m = Math.floor(start + (Date.now() - T0) / 6e4); return `${(m / 60 | 0) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  const now = () => clock(14 * 60 + 41);
+  const start = { stale: 'stale', 'still-failing': 'failed', many: 'many', loaded: 'ok' }[ui.state] ?? 'failed';
+  const STORE = [['Orchard blossom', 84], ['Red gum', 40], ['Wildflower', 18.5]];
+  const worth = (k) => STORE.reduce((n, [h, kg]) => n + kg * PRICES.find((p) => p[0] === h)[k], 0);
+  const s = { prices: start === 'many' ? 'failed' : start, orders: start === 'many' ? 'failed' : 'ok', hives: start === 'many' ? 'failed' : 'ok', tries: ui.state === 'still-failing' ? 2 : 1, busy: {}, many: start === 'many', got: [false, false] };
+  function extraPage() {}
+  const listPage = pageFor;
+  pageFor = (path) => { const p = listPage(path); return p && { ...p, up: p.up ?? ['#', 'Your co-op today'] }; };
+
+  const failed = (what, title, text, extra = '') => `<div class="failed" role="group" aria-label="${title}">${ui.icon('alert')}<h3>${title}</h3><p>${text}</p><div class="acts"><button class="ui-btn" data-retry="${what}"${s.busy[what] ? ' aria-busy="true"' : ''}><span>Try again</span></button>${extra}</div></div>`;
+  const priceRows = (k) => PRICES.map((p) => `<div class="prow"><span>${p[0]}</span><span class="ui-num">${ui.money(p[k])}</span></div>`).join('');
+  function paint() {
+    /* Three or more parts down at once is one problem: say it once, on top. */
+    const down = [['prices', 'prices'], ['orders', 'orders'], ['hives', 'hive weights']].filter(([k]) => s[k] !== 'ok');
+    id('top').hidden = !(s.many && down.length > 1);
+    if (!id('top').hidden) id('top').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Some of this page did not load</p><p>${down.map((d) => d[1]).join(', ').replace(/, ([^,]*)$/, ' and $1').replace(/^./, (c) => c.toUpperCase())} are missing. Nothing is lost: it is still in the co-op's records.</p></div><button class="ui-btn ui-btn--sm" data-retry="all"${s.busy.all ? ' aria-busy="true"' : ''}><span>Try all again</span></button></div>`;
+    const short = !id('top').hidden, still = s.tries > 1;
+    id('p-when').textContent = s.prices === 'ok' ? 'Per kg, from 9:00 am' : s.prices === 'stale' ? 'Per kg' : '';
+    id('prices-body').innerHTML = s.prices === 'ok' ? `<div>${priceRows(1)}</div>`
+      : s.prices === 'stale' ? `<div class="old"><span><b>From Sunday 27 December.</b> Today's did not load.</span><button class="ui-btn ui-btn--sm" data-retry="prices"${s.busy.prices ? ' aria-busy="true"' : ''}><span>Try again</span></button></div><div>${priceRows(2)}</div>`
+        : failed('prices', still ? 'Prices still do not load' : 'Prices did not load', short ? 'Yesterday\'s are kept on this device.' : still ? `Last try at ${s.last ?? now()}. We know about it, and this part keeps trying every minute.` : 'The rest of this page is up to date.', '<button class="ui-btn ui-btn--ghost" data-stale>Show yesterday\'s prices</button>');
+    id('s-worth').innerHTML = s.prices === 'ok' ? ui.money(worth(1)) : s.prices === 'stale' ? `${ui.money(worth(2))}<small>At Sunday's prices</small>` : '<span class="needs">Needs the prices</span>';
+    id('o-n').textContent = s.orders === 'ok' ? `${s.got.filter((x) => !x).length || 'None'} waiting` : '';
+    id('orders-body').innerHTML = s.orders === 'ok' ? `<ul class="ui-list">${ORDERS.slice(0, 2).map((o, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${o[1]}</span><small>Order ${o[0]}, ${s.got[i] ? 'collected today' : 'shed 2, until 16 January'}</small></span><span class="ui-list__end">${s.got[i] ? `<span class="ui-status ui-status--done">Collected</span>` : `<button class="ui-btn ui-btn--sm" data-got="${i}">I have it</button>`}</span></li>`).join('')}</ul>` : failed('orders', 'Orders did not load', 'They are still in shed 2.');
+    id('hives-body').innerHTML = s.hives === 'ok' ? HIVES.filter((h) => h.mine).map((h, i) => `<a href="#/hives/${h.slug}"><span class="ui-truncate">${h.name}</span><b>${['38.2', '41.6', '29.4'][i]} kg</b><span class="fine">${['0.4 kg more than yesterday', 'Same as yesterday', '0.1 kg less than yesterday'][i]}</span></a>`).join('') : `<div style="grid-column:1/-1">${failed('hives', 'Hive weights did not load', 'The scales go on measuring.')}</div>`;
+  }
+  const loading = `<div class="lines">${'<span class="ui-skel" style="width:70%"></span>'.repeat(5)}</div>`;
+  function retry(what, byHand = true) {
+    if (s.busy[what]) return; s.busy[what] = true;
+    $$(`[data-retry="${what}"]`).forEach((b) => b.setAttribute('aria-busy', 'true'));
+    if (byHand) ui.say('Trying again');
+    setTimeout(() => {
+      s.busy[what] = false; s.last = now();
+      const focus = document.activeElement?.closest?.(`[data-retry="${what}"]`);
+      const which = what === 'all' ? ['prices', 'orders', 'hives'] : [what];
+      if (what === 'prices' && !s.many && s.tries < 2) { s.tries++; paint(); if (byHand) ui.say('Prices still do not load. The rest of the page works.'); if (s.prices === 'stale') ui.toast('Today\'s prices still do not load', { kind: 'bad' }); }
+      else { which.forEach((k) => { s[k] = 'ok'; }); paint(); ui.say(what === 'all' ? 'Everything is loaded' : 'Loaded'); if (focus) { const h = id({ prices: 'p-t', orders: 'o-t', hives: 'h-t', all: 'p-t' }[what]); h.tabIndex = -1; h.style.outline = '0'; h.focus({ preventScroll: true }); } return; }
+      if (focus) $(`[data-retry="${what}"]`)?.focus();
+    }, 900);
+  }
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-retry]'), g = e.target.closest('[data-got]');
+    if (r) retry(r.dataset.retry);
+    if (e.target.closest('[data-stale]')) { s.prices = 'stale'; paint(); ui.say('Prices from Sunday 27 December'); $('#prices-body [data-retry]').focus(); }
+    if (g) { const i = +g.dataset.got; s.got[i] = true; paint(); ui.toast(`Order ${ORDERS[i][0]} collected`, { action: 'Undo', onAction() { s.got[i] = false; paint(); } }); ($('[data-got]') ?? id('o-t')).focus?.(); }
+  });
+  setInterval(() => { if (s.prices !== 'ok' && !s.many && !id('error').hidden) retry('prices', false); }, 60000);
+  paint(); route(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your rowing week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); }
+  .mark { width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .linkish { border: 0; background: none; padding: 0; cursor: pointer; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  @media (max-width: 640px) { .top { padding: 0 var(--sp-4); } }
+  body { background: var(--surface); min-height: 100dvh; display: flex; flex-direction: column; }
+  .wrap { flex: 1; width: 100%; align-content: start; max-width: 1160px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-6); }
+  .ask { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .day { display: flex; flex-direction: column; gap: 6px; min-height: 268px; padding: 12px 8px 8px; min-width: 0; }
+  .day + .day { border-left: 1px solid var(--line); }
+  .day__name { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 4px; font-weight: var(--fw-medium); } .day__name span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .day__none { padding: 0 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .day > .ui-btn { margin-top: auto; justify-content: flex-start; color: var(--text-muted); }
+  .sess { --_e: 10%; display: grid; align-content: start; gap: 1px; width: 100%; min-height: calc(28px + var(--min) * .9px); padding: 8px 10px; border: 1px solid color-mix(in oklab, var(--c1) 30%, var(--surface)); border-radius: var(--r-md); background: color-mix(in oklab, var(--c1) var(--_e), var(--surface)); color: var(--text); text-align: left; cursor: pointer; }
+  .sess[data-e="2"] { --_e: 18%; } .sess[data-e="3"] { --_e: 30%; }
+  .sess:hover, .sess[aria-expanded="true"] { border-color: var(--c1); }
+  .sess b { font-weight: var(--fw-medium); line-height: 18px; } .sess span { font-size: var(--fs-13); line-height: 18px; color: var(--text); }
+  .sumrow { display: flex; align-items: flex-start; gap: var(--sp-4); min-height: var(--h-md); } .sum { flex: 1; display: flex; flex-wrap: wrap; gap: 4px var(--sp-6); align-items: baseline; padding-top: 6px; }
+  .sum b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .keepbar { position: sticky; bottom: 0; z-index: 4; border-top: 1px solid var(--line-press); background: var(--surface); }
+  .keepbar > div { max-width: 1160px; margin: 0 auto; padding: 12px var(--sp-8); min-height: 64px; display: flex; align-items: center; gap: var(--sp-4); }
+  .keepbar p { flex: 1; overflow-wrap: anywhere; text-wrap: pretty; }
+  .recap { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 12px; border-radius: var(--r-md); background: var(--bg); }
+  .recap > .ui-icon { color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); }
+    .week { grid-template-columns: minmax(0, 1fr); }
+    .day { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; align-items: start; min-height: 0; padding: 8px 6px 8px 12px; gap: 0 8px; } .sess + .sess { margin-top: 6px; } .day + .day { border-left: 0; border-top: 1px solid var(--line); }
+    .day__name { grid-column: 1; grid-row: 1 / span 9; display: grid; padding: 4px 0 0; line-height: 18px; } .day__none { grid-column: 2; padding: 12px 0; } .sess { grid-column: 2; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 8px; } .sess span:last-child { margin-left: auto; }
+    .day > .ui-btn { grid-column: 3; grid-row: 1; margin: 0; width: 44px; height: 44px; padding: 0; justify-content: center; } .day > .ui-btn > span { display: none; } .day > .ui-btn > .ui-icon { margin: 0 !important; }
+    .keepbar > div { padding: 12px var(--sp-4); }
+  }
+  @media (max-width: 640px) { .ask { display: grid; } .ask .ui-segment > button { flex: 1; } .keepbar > div { flex-wrap: wrap; gap: 10px 8px; } .keepbar p { flex-basis: 100%; } .keepbar .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M5 12.600 17.200 10.200A6.400 6.400 0 1 1 21 22.300c-3.900 0-6.700-2.400-7.300-6.200z"/><circle cx="22" cy="14.400" r="1.500" fill="var(--primary)"/></svg> Kingfisher</div><button class="ui-btn ui-btn--ghost" id="signin">Sign in</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="acct" data-ui-menu="me" data-ui-align="end" aria-label="Your account" hidden><i data-ui-icon="user"></i></button></header>
+<main class="wrap">
+  <div><h1>Plan your rowing week</h1><p class="lead" id="lead"></p></div>
+  <div class="ask"><span id="ask-l">Suggest a week with</span><span class="ui-segment" role="group" aria-labelledby="ask-l" id="days"><button type="button" aria-pressed="false" value="2">2 days</button><button type="button" aria-pressed="true" value="3">3 days</button><button type="button" aria-pressed="false" value="4">4 days</button><button type="button" aria-pressed="false" value="5">5 days</button></span></div>
+  <ol class="week" id="week" aria-label="Week of 4 January"></ol>
+  <div class="sumrow"><div class="sum" id="sum"></div><button class="ui-btn ui-btn--ghost" id="again" hidden>Start again</button></div>
+</main>
+<div class="keepbar" role="region" aria-label="Keep this plan"><div><p id="bar-text"></p><button class="ui-btn ui-btn--lg" id="send">Send to Coach Leopold</button><button class="ui-btn ui-btn--lg" id="keep-btn">Keep this plan</button></div></div>
+
+<div class="ui-menu ui-menu--sheet" id="m-add" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-sess" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-move" popover></div>
+<div class="ui-menu" id="me" popover><div class="ui-menu__label" id="me-mail"></div><button class="ui-menu__item" id="resend"><i data-ui-icon="mail"></i><span>Send the link again</span></button><button class="ui-menu__item" id="fix"><i data-ui-icon="edit"></i><span>Change the address</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="keep" aria-labelledby="keep-t"><button class="ui-sheet__grip" type="button"></button>
+  <form id="keep-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="keep-t">Keep this plan</h2></div>
+    <div class="ui-dialog__body"><div class="recap"><i data-ui-icon="calendar"></i><span id="recap"></span></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h"></p><p class="ui-error" id="mail-e" hidden></p></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="keep-go"><span>Keep my plan</span></button></div></form>
+  <div id="keep-known" hidden><div class="ui-dialog__head"><h2 class="ui-dialog__title" tabindex="-1" id="known-t" style="outline:0">You have a plan here already</h2></div>
+    <div class="ui-dialog__body"><p>We sent a sign-in link to <b id="known-mail" style="color:var(--text);font-weight:500"></b>. Open it and this week is added next to your plan from 14 December. Nothing is replaced.</p></div>
+    <div class="ui-dialog__foot"><button class="ui-btn is-start" id="known-other" type="button">Use another email</button><button class="ui-btn ui-btn--primary" data-ui-close>Back to the plan</button></div></div></dialog>
+
+<script>
+  const $ = (s, at = document) => at.querySelector(s), id = (s) => document.getElementById(s);
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const KINDS = { technique: ['Technique', 45, 1], steady: ['Steady row', 60, 2], intervals: ['Hard intervals', 45, 3], erg: ['Indoor machine', 30, 2], strength: ['Strength', 45, 3] }, EFFORT = ['', 'Easy', 'Medium', 'Hard'];
+  const WEEKS = { 2: ['1 technique', '5 steady'], 3: ['1 technique', '3 erg', '5 steady'], 4: ['0 strength', '1 technique', '3 intervals', '5 steady'], 5: ['0 strength', '1 technique', '3 intervals', '4 erg', '5 steady'] };
+  const KNOWN = 'rosalind@achterberg.example', STORE = 'kingfisher-plan', asked = new URLSearchParams(location.search).get('state');
+  const suggest = (n) => WEEKS[n].map((t) => { const [d, k] = t.split(' '); return { d: +d, k, m: KINDS[k][1] }; });
+  let s = { n: 3, plan: suggest(3), touched: false, mail: '', waiting: '' }, mode = 'keep', cur = null, addTo = 0;
+  if (!asked) try { s = JSON.parse(sessionStorage.getItem(STORE)) ?? s; } catch { /* first visit */ }
+  const store = () => { if (!asked) try { sessionStorage.setItem(STORE, JSON.stringify(s)); } catch { /* private window */ } };
+  const time = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const total = () => s.plan.reduce((a, x) => a + x.m, 0);
+
+  function draw(focus) {
+    id('week').innerHTML = DAYS.map((d, i) => { const list = s.plan.map((x, j) => [x, j]).filter(([x]) => x.d === i);
+      return `<li class="day"><div class="day__name">${d}<span>${4 + i} Jan</span></div>${list.map(([x, j]) => `<button class="sess" data-ui-menu="m-sess" data-i="${j}" data-e="${KINDS[x.k][2]}" style="--min:${x.m}" aria-label="${KINDS[x.k][0]}, ${FULL[i]}, ${time(x.m)}, ${EFFORT[KINDS[x.k][2]].toLowerCase()}. Change"><b>${KINDS[x.k][0]}</b><span>${EFFORT[KINDS[x.k][2]]}</span><span>${time(x.m)}</span></button>`).join('') || '<div class="day__none">Rest</div>'}<button class="ui-btn ui-btn--ghost" data-ui-menu="m-add" data-add="${i}" aria-label="Add to ${FULL[i]}"><i data-ui-icon="plus"></i><span>Add</span></button></li>`; }).join('');
+    const hard = [...Array(7).keys()].filter((d) => s.plan.some((x) => x.d === d && KINDS[x.k][2] === 3)), pair = hard.find((d) => hard.includes(d + 1)), rest = 7 - new Set(s.plan.map((x) => x.d)).size;
+    id('sum').innerHTML = s.plan.length ? `<span><b>${s.plan.length}</b> ${s.plan.length === 1 ? 'session' : 'sessions'}</span><span><b>${time(total())}</b> in all</span><span><b>${rest}</b> ${rest === 1 ? 'rest day' : 'rest days'}</span>${pair !== undefined ? `<span class="ui-muted">${FULL[pair]} and ${FULL[pair + 1]} are both hard. Move one if you can.</span>` : ''}` : '<span class="ui-muted">Nothing planned. Add a session to any day, or pick how many days you want.</span>';
+    document.querySelectorAll('#days button').forEach((b) => b.setAttribute('aria-pressed', +b.value === s.n));
+    id('again').hidden = !s.touched || !s.n; id('signin').hidden = !!s.mail; id('acct').hidden = !s.mail; id('me-mail').textContent = s.mail;
+    const b = id('keep-btn'), left = !s.plan.length; b.hidden = !!s.mail || left; id('send').hidden = left; id('lead').textContent = s.mail ? 'Change it whenever your week changes.' : 'Start from this one and change what does not suit you. You do not need an account.'; b.classList.toggle('ui-btn--primary', s.touched && !s.waiting);
+    id('bar-text').innerHTML = s.mail ? `<b class="ui-strong">Kept.</b> Every change is saved. We sent a link to ${ui.escape(s.mail).replace('@', '<wbr>@')}. Open it by Monday 4 January, so you can get back in from anywhere.` : s.waiting ? `Open the link we sent to ${ui.escape(s.waiting).replace('@', '<wbr>@')} to keep this plan. Until then it is only in this browser.` : left ? 'There is nothing to keep yet.' : s.touched ? '<b class="ui-strong">Your plan is only in this browser.</b> Clear your history and it is gone.' : 'Change anything. Nothing is kept until you say so.';
+    store(); if (focus) $(focus)?.focus();
+  }
+  const change = (fn, focus) => { fn(); s.touched = true; draw(focus); };
+
+  /* Fill the shared menus just before the kit opens them */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('[data-add]'), t = e.target.closest?.('.sess');
+    if (a) { addTo = +a.dataset.add; id('m-add').innerHTML = `<div class="ui-menu__label">Add to ${FULL[addTo]}</div>${Object.entries(KINDS).map(([k, [n, m, f]]) => `<button class="ui-menu__item" data-kind="${k}"><span>${n}</span><kbd>${EFFORT[f]}, ${m} min</kbd></button>`).join('')}`; }
+    if (t) { cur = +t.dataset.i; const x = s.plan[cur];
+      id('m-sess').innerHTML = `<div class="ui-menu__label">${KINDS[x.k][0]}, ${FULL[x.d]}</div>${[30, 45, 60, 90].map((m) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${m === x.m}" data-len="${m}">${ui.icon('check')}<span>${time(m)}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-ui-menu="m-move">${ui.icon('calendar')}<span>Move to</span></button><button class="ui-menu__item ui-menu__item--danger" data-drop>${ui.icon('trash')}<span>Remove</span></button>`;
+      id('m-move').innerHTML = FULL.map((d, i) => i === x.d ? '' : `<button class="ui-menu__item" data-to="${i}"><span>${d}</span></button>`).join(''); }
+  }, true);
+  id('m-add').addEventListener('click', (e) => { const k = e.target.closest('[data-kind]')?.dataset.kind; if (!k) return; change(() => s.plan.push({ d: addTo, k, m: KINDS[k][1] }), `[data-add="${addTo}"]`); ui.say(`${KINDS[k][0]} added to ${FULL[addTo]}`); });
+  id('m-sess').addEventListener('click', (e) => {
+    const len = e.target.closest('[data-len]'), x = s.plan[cur];
+    if (len) change(() => { x.m = +len.dataset.len; }, `[data-i="${cur}"]`);
+    if (e.target.closest('[data-drop]')) { change(() => s.plan.splice(cur, 1), `[data-add="${x.d}"]`); ui.toast(`${KINDS[x.k][0]} removed from ${FULL[x.d]}`, { action: 'Undo', onAction: () => { s.plan.push(x); draw(`[data-i="${s.plan.length - 1}"]`); } }); }
+  });
+  id('m-move').addEventListener('click', (e) => { const to = e.target.closest('[data-to]'); if (to) { change(() => { s.plan[cur].d = +to.dataset.to; }, `[data-i="${cur}"]`); ui.say(`Moved to ${FULL[+to.dataset.to]}`); } });
+  const replace = (n) => { const before = JSON.stringify(s); s.n = n; s.plan = suggest(n); draw(); if (JSON.parse(before).touched) ui.toast(`Swapped for a week with ${n} days`, { action: 'Undo', onAction: () => { const b = JSON.parse(before); s.n = b.n; s.plan = b.plan; draw(); } }); };
+  id('days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && +b.value !== s.n) { replace(+b.value); } });
+  id('again').addEventListener('click', () => { replace(s.n); });
+
+  /* Keep it */
+  const TEXT = { keep: ['Keep this plan', 'Keep my plan', 'We send a link that opens the plan on any device. No password to think of.'], send: ['Keep it first, then Leopold gets it', 'Keep and send', 'Leopold answers to this address. We send you a link to the plan as well.'], signin: ['Sign in', 'Email me a link', 'This plan comes with you.'], fix: ['Send the link somewhere else', 'Send the link', 'The plan stays as it is.'] };
+  function offer(m, by) { mode = m; const [t, b, h] = TEXT[m]; id('keep-t').textContent = t; $('#keep-go span').textContent = b; id('mail-h').textContent = h; id('keep-f').hidden = false; id('keep-known').hidden = true; bad('');
+    id('recap').textContent = `Week of 4 January, ${count(s.plan.length, 'session')}, ${time(total())}`; $('.recap').hidden = !s.plan.length || m === 'fix'; if (m === 'fix') id('mail').value = s.mail; ui.open('keep', by); id('mail').focus(); }
+  const bad = (t) => { id('mail-e').hidden = !t; id('mail-h').hidden = !!t; if (t) { id('mail').setAttribute('aria-invalid', 'true'); id('mail-e').innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; id('mail').focus(); } else id('mail').removeAttribute('aria-invalid'); };
+  id('mail').addEventListener('input', () => id('mail').getAttribute('aria-invalid') && bad(''));
+  id('keep-btn').addEventListener('click', (e) => offer('keep', e.currentTarget)); id('signin').addEventListener('click', (e) => offer('signin', e.currentTarget)); id('fix').addEventListener('click', () => setTimeout(() => offer('fix', id('acct'))));
+  const sent = () => { ui.toast(`Sent to Coach Leopold: ${count(s.plan.length, 'session')}, ${time(total())}`); };
+  id('send').addEventListener('click', (e) => { if (s.mail) sent(); else offer('send', e.currentTarget); });
+  id('resend').addEventListener('click', () => ui.toast(`Sent again to ${s.mail}`));
+  id('keep-f').addEventListener('submit', (e) => { e.preventDefault(); const go = id('keep-go'), m = id('mail').value.trim(); if (go.getAttribute('aria-busy')) return;
+    if (!/^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(m)) return bad(m ? 'Type a whole address, such as name@company.example' : 'Type your email.');
+    go.setAttribute('aria-busy', 'true'); setTimeout(() => { go.removeAttribute('aria-busy'); if (m.toLowerCase() === KNOWN || mode === 'signin') return known(m); s.mail = m; s.waiting = ''; ui.close(id('keep')); draw(); if (mode === 'send') sent(); else ui.toast(mode === 'fix' ? `Link sent to ${m}` : 'Plan kept'); id('acct').focus(); }, 700); });
+  function known(m) { s.waiting = m; draw(); id('known-mail').textContent = m; id('known-t').textContent = m.toLowerCase() === KNOWN ? 'You have a plan here already' : 'Check your email'; id('keep-f').hidden = true; id('keep-known').hidden = false; id('known-t').focus(); }
+  id('known-other').addEventListener('click', () => { offer('keep'); id('mail').select(); });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (asked === 'save-prompt' || asked === 'exists' || asked === 'kept') { s = { n: 4, plan: [...suggest(4), { d: 6, k: 'steady', m: 90 }], touched: true, mail: '', waiting: '' }; if (asked === 'kept') s.mail = 'rosalind.achterberg@quaysidehospital.example'; }
+    if (asked === 'nothing-yet') s = { ...s, n: 0, plan: [] };
+    draw();
+    if (asked === 'save-prompt') offer('keep', id('keep-btn')); if (asked === 'exists') { offer('keep', id('keep-btn')); known(KNOWN); }
+  });
+</script>
+</body>
+</html>

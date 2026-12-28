@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group hires</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-4); }
+  .group + .group { border-top: 1px solid var(--line); }
+  .sum { display: grid; grid-template-columns: 16px minmax(0, 1fr) 340px; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 60px; padding: 8px var(--sp-4); border: 0; background: none; text-align: left; cursor: pointer; }
+  .group:first-child > .sum { border-radius: var(--r-lg) var(--r-lg) 0 0; } .group:last-child > .sum[aria-expanded="false"] { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .sum:hover { background: var(--wash-1); } .sum:focus-visible { outline-offset: -2px; }
+  .sum > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .sum[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+  .roll { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-2); min-width: 0; }
+  .roll .ui-badge { margin-left: -6px; }
+  .roll small { font-size: var(--fs-13); color: var(--text-muted); }
+  .ui-status--unknown::before { border-style: dashed; background: none; }
+  /* The parts. Same columns as the line above, so the states sit under the state. */
+  .parts { margin: 0; padding: 0 0 var(--sp-2); list-style: none; }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: center; gap: 0 var(--sp-3); min-height: 44px; padding: 4px var(--sp-4) 4px 44px; }
+  .part > .end { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  .part .ui-badge { margin-left: -6px; }
+  .part--rest { align-items: baseline; padding-block: 10px; color: var(--text-muted); }
+  .part--rest .ui-status { color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-5) 0; }
+    .ui-pagehead { padding-inline: var(--sp-4); }
+    .ui-card { border-radius: 0; border-inline: 0; } .group > .sum { border-radius: 0 !important; }
+    .sum { grid-template-columns: 16px minmax(0, 1fr); gap: 6px var(--sp-3); padding-block: 12px; }
+    .sum > .roll { grid-column: 2; }
+    .part { grid-template-columns: minmax(0, 1fr); padding-block: 6px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="ui-pagehead"><h1>Group hires</h1></div>
+  <div class="ui-card" id="rows"></div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  // Worst first. The first of these that any bike is in speaks for the whole group.
+  const RANK = ['missing', 'late', 'unknown', 'repair', 'out', 'back'];
+  const WORD = { missing: 'missing', late: 'overdue', unknown: 'not known', repair: 'in repair', out: 'out', back: 'back' };
+  const MARK = { unknown: 'ui-status--unknown', repair: 'ui-status--stopped', out: 'ui-status--part', back: 'ui-status--done' };
+  const LOUD = ['missing', 'late'], ODD = ['missing', 'late', 'unknown', 'repair'];
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const make = (list, what) => list.map((n) => ({ n, what }));
+  let groups = [
+    { id: 'wedding', name: 'Ngata wedding', due: 'due back Saturday, 5:00 pm', bikes: [{ n: 52, what: 'missing', note: 'Last seen at the ferry terminal' }, { n: 18, what: 'late', note: 'Bartholomew Fitzgerald-Nakamura', by: '3 days' }, { n: 40, what: 'late', note: 'Wren Abernathy', by: '3 days' }, ...make(range(53, 60), 'back')] },
+    { id: 'school', name: 'Thornbury School, year 9 outdoor education', due: 'due back today, 1:55 pm', bikes: [{ n: 44, what: 'late', note: 'With the teacher, Mei-Ling Castellanos', by: '45 min' }, { n: 47, what: 'unknown', note: 'Tracker last heard at 11:20 am' }, ...make(range(1, 12), 'back')] },
+    { id: 'club', name: 'Ferrymead Walking Club', due: 'due back today, 5:00 pm', bikes: [{ n: 12, what: 'repair', note: 'Flat tyre, swapped for bike 13' }, ...make([13, 14, 15, 16, 17, 19, 20], 'out')] },
+    { id: 'office', name: 'Harbour Street Architects', due: 'due back today, 6:00 pm', bikes: make([...range(21, 39), 41, 42, 43], 'out') },
+    { id: 'family', name: 'Lindgren family', due: 'came back Monday, 4:15 pm', bikes: make([45, 46, 48, 49, 50], 'back') },
+  ];
+  if (ui.state === 'all-fine') groups.forEach((g) => g.bikes.forEach((b) => { if (ODD.includes(b.what)) b.what = g.id === 'club' ? 'out' : 'back'; }));
+  if (ui.state === 'not-known') groups.forEach((g) => { g.bikes.forEach((b) => { if (['late', 'missing', 'repair'].includes(b.what)) b.what = 'back'; }); if (g.id !== 'family' && g.id !== 'wedding') g.bikes.forEach((b, i) => { if (b.what === 'out' || i < 2) { b.what = 'unknown'; b.note = 'Tracker last heard at 1:05 pm'; } }); });
+  const open = new Set(ui.state === 'open' ? ['wedding'] : []);
+
+  const tally = (g) => RANK.map((what) => [what, g.bikes.filter((b) => b.what === what).length]).filter(([, n]) => n);
+  function say(g) {
+    const [[what, n], ...rest] = tally(g), all = g.bikes.length;
+    const words = n === all ? `All ${all} ${WORD[what]}` : `${n} of ${all} ${WORD[what]}`;
+    const also = rest.filter(([w]) => ODD.includes(w)).map(([w, k]) => `${k} ${WORD[w]}`).join(', ');
+    return { what, words, also: also && `and ${also}` };
+  }
+  const paint = (what, words) => (LOUD.includes(what) ? `<span class="ui-badge ui-badge--bad">${ui.icon(what === 'missing' ? 'alert' : 'clock')}${words}</span>` : `<span class="ui-status ${MARK[what]}">${words}</span>`);
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  function group(g) {
+    const s = say(g), is = open.has(g.id);
+    // A bike that was put right while the group is open keeps its line, so nothing jumps.
+    const odd = g.bikes.filter((b) => ODD.includes(b.what) || b.kept).sort((a, b) => RANK.indexOf(a.first ?? a.what) - RANK.indexOf(b.first ?? b.what));
+    const rest = ['out', 'back'].map((w) => [w, g.bikes.filter((b) => b.what === w && !b.kept)]).filter(([, l]) => l.length);
+    return `<div class="group"><button type="button" class="sum" id="sum-${g.id}" aria-expanded="${is}" aria-controls="parts-${g.id}">${ui.icon('chevron-right', 'sm')}
+      <span class="ui-two"><span>${e(g.name)}</span><small>${g.bikes.length} bikes, ${g.due}</small></span><span class="roll">${paint(s.what, s.words)}${s.also ? `<small>${s.also}</small>` : ''}</span></button>
+      <ul class="parts" id="parts-${g.id}" aria-label="Bikes of ${e(g.name)}" ${is ? '' : 'hidden'}>${odd.map((b) => `<li class="part"><span class="ui-two"><span>Bike ${b.n}</span><small>${e(b.note)}</small></span>
+        <span class="end">${paint(b.what, cap(WORD[b.what]) + (b.what === 'late' ? ` ${b.by}` : ''))}${b.what === 'back' ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-g="${g.id}" data-n="${b.n}" aria-label="Bike ${b.n} is back">It is back</button>`}</span></li>`).join('')}
+        ${rest.map(([w, l]) => `<li class="part part--rest"><span>${l.length === 1 ? 'Bike' : 'Bikes'} ${runs(l.map((b) => b.n))}</span><span class="end">${paint(w, `${odd.length && rest.length === 1 ? 'The other ' : ''}${l.length} ${WORD[w]}`)}</span></li>`).join('')}</ul></div>`;
+  }
+  const runs = (list) => { const out = []; for (const n of list) { const last = out.at(-1); if (last && last[1] === n - 1) last[1] = n; else out.push([n, n]); } return out.map(([a, b]) => (a === b ? a : b === a + 1 ? `${a}, ${b}` : `${a} to ${b}`)).join(', '); };
+  function draw(focus) { $('rows').innerHTML = groups.map(group).join(''); if (focus) document.querySelector(focus)?.focus(); }
+
+  $('rows').onclick = (ev) => {
+    const sum = ev.target.closest('.sum'), done = ev.target.closest('[data-n]');
+    if (sum) {
+      const id = sum.id.slice(4), g = groups.find((x) => x.id === id);
+      if (open.delete(id)) g.bikes.forEach((b) => { b.kept = false; }); else open.add(id);
+      return draw(`#${sum.id}`);
+    }
+    if (!done) return;
+    const g = groups.find((x) => x.id === done.dataset.g), b = g.bikes.find((x) => x.n === Number(done.dataset.n)), was = { ...b };
+    b.first ??= b.what; b.what = 'back'; b.kept = true;
+    const next = g.bikes.find((x) => ODD.includes(x.what));
+    draw(next ? `[data-n="${next.n}"]` : `#sum-${g.id}`);
+    const s = say(g); // the group speaks again, now with its next worst
+    document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
+    ui.toast(`Bike ${b.n} is back. ${g.name.split(',')[0]}: ${s.words.toLowerCase()}`, { action: 'Undo', onAction: () => { b.kept = false; Object.assign(b, was); draw(`[data-n="${b.n}"]`); } });
+  };
+  draw();
+</script>
+</body>
+</html>
