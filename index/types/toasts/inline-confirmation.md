@@ -4,11 +4,11 @@
 No toast: the row or button you pressed says it worked, with Undo beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press.
 - Avoid when: The thing must leave at once, the result comes after people have gone to another page, or finished rows would push the work out of sight.
-- Gains: No clock: Undo does not run out while you look at the list; Eyes and hand stay where they are, and nothing is covered; Any row can be undone, in any order; An error appears on the thing that failed
+- Gains: No clock: Undo does not run out while you look at the list; Eyes and hand stay where they are, and nothing is covered; Any row can be undone with one press, in any order; An error appears on the thing that failed
 - Costs: Finished rows stay between the open ones until they are hidden; Leave the list and the quick Undo is gone; Every kind of row and button needs its own answer
 - Seen in: GitHub Primer, which advises to show the result in the page instead of a toast
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html (add `?state=several`, `?state=not-saved`)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. At its end: Undo first, then a tick with "Paid" exactly where "Mark paid" was
 3. From three finished rows on, a line at the bottom of the list, where it moves no row: "3 just marked as paid", "Hide them"
 4. A button without a row changes its own words at the same width: "Copy link" to a tick and "Copied"
-5. The tab: its count changes at once; "1 not saved" in red when a row failed
+5. The tab: its count changes at once; "1 not saved" in red when a row failed, on a phone the red number alone
 
 ## Flow
 
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - There is no clock. Rows leave only when the person leaves the list or presses "Hide them".
-- Undo stands to the left of the place that was pressed. The second press of a double-click lands on the tick, which does nothing. On a phone, where the tick is narrower, Undo ignores presses for the first 0.6 seconds.
+- Undo stands to the left of the place that was pressed. The second press of a double-click lands on the tick, which does nothing. On a phone, where the tick is narrower and Undo is partly under the thumb, Undo ignores presses for the first 0.6 seconds.
 - A save that fails (here 1.6 seconds later) turns the row back: "Not saved. The connection dropped." in red, with "Try again" where the button was.
 - "Copied" turns back into "Copy link" after 2.5 seconds; pressed again it starts anew.
 - "Mark unpaid" in the Paid tab moves the row at once; the counts are the answer.
@@ -84,3 +84,12 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 - [Stacked toasts](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
+
+## Tested by agents, not by people
+
+- Feel: The calmest one: the answer is where you pressed and nothing runs out.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.7 of 7
+- Easy: The only option that did all five goals at both widths; Fewest presses for the hard goal and after the break; Nothing is covered on a phone
+- Hard: Finished rows stay in the way until they are hidden, so the list needs scrolling; A failed row that is out of sight is only a red number on the tab
+- Still open: A late error is easy to miss when the person has left the list
+- Verdict: ship

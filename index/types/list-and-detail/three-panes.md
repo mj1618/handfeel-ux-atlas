@@ -37,6 +37,8 @@ Rebuild it with the product's own components.
 - Counts change at once
 - Escape stops a drag
 - The address names folder and item, for example #waiting/SW-4182
+- The reply is saved as you type. Come back to the item: the text is there with the cursor after its last word, and the row says Draft
+- Clearing the search scrolls the list back to the chosen row
 
 ## States
 
@@ -58,7 +60,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Three screens: folders, list, item. It opens on the list of New. Each has one way back that names the place, and the item has previous and next. The phone's own Back goes from the item to the list. Moving is done with the stage menu, not by dragging.
+Three screens: folders, list, item. It opens on the list of New. Each has one way back that names the place, and the item has previous and next. The phone's own Back goes from the item to the list, and from a list you chose in Folders back to Folders. Moving is done with the stage menu, not by dragging.
 
 ## Accessibility
 
@@ -89,9 +91,9 @@ Three screens: folders, list, item. It opens on the list of New. Each has one wa
 
 ## Tested by agents, not by people
 
-- Feel: Fast once you know the folders, but you have to know which folder you are in.
-- Reached 10 of 10 goals, 3.9 presses on average, ease 5.9 of 7
-- Easy: One press on a folder does what menu and choice do elsewhere: the narrowing goal took 2 presses, the fewest; Counts show where the work is before you open anything; Read alone gives the message the whole window
-- Hard: The first search looked only in New and found nothing. It takes one press more to search everything; Read alone is an icon without a word; the name appears on hover
-- Still open: The first five in New are not the first five of all: answered ones are in another folder.
+- Feel: Fast once you know the folders, but you have to remember which one you are in.
+- Reached 10 of 10 goals, 4.1 presses on average, ease 5.3 of 7
+- Easy: A folder brings back the item and the half-written reply you left in it; Counts show where the work is before anything is opened; M, an arrow and Enter move an item, and the next one opens
+- Hard: It opens on New, so anything about all items starts with one more press, on a phone two; After changing folder the right side is empty until you choose
+- Still open: The four latest in New are not the four latest of all: one of them was answered and is in Waiting for guest. Nothing on the screen warns about it.
 - Verdict: ship

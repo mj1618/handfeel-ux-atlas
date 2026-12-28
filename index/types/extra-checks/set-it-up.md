@@ -4,7 +4,7 @@
 Scan a QR code with your app, type one code to test it, save ten recovery codes.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Turning the second step on, and moving it to another phone
 - Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Each recovery code works once. New ones end all old ones, and the page says so before.
 - The key is shown only during set-up and never again.
 - An answer that is still being checked does not count once the person has stopped.
+- Only the clock is redrawn every second, never the buttons around it, or a press gets lost.
 
 ## States
 
@@ -93,3 +94,12 @@ Nobody can scan their own screen. Step 1 is a full-width button "Open my authent
 ## Also consider
 
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+
+## Tested by agents, not by people
+
+- Feel: Slow but steady. One step open at a time, and it does not say it is on until a code was checked and the ten codes were saved.
+- Reached 10 of 10 goals, 4.9 presses on average, ease 4.5 of 7
+- Easy: Each finished step shrinks to one line that says what was achieved; Pressing the last button too early says what is missing and goes to Download; Stopping ends on a page that says two-step sign-in is off
+- Hard: Five actions on a computer and four on a phone, across two devices; On a phone with the app elsewhere, typing the key took seven actions; What to do when phone and codes are both gone is only said at the end
+- Still open: Printing opens the print window of the browser and was not tested on paper.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Verdict: ship

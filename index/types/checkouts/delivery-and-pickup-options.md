@@ -84,4 +84,5 @@ Each row stacks: day, hour, name, fact, with the price at the right. Slots stay 
 ## Also consider
 
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.

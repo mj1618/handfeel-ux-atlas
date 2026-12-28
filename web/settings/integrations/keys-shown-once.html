@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API key manager</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.mark { background: var(--surface-2); color: var(--text); }
+.page { max-width: 1000px; }
+.tb .c-can { width: 230px; } .tb .c-used { width: 170px; } .tb .c-ends { width: 160px; } .tb .c-more { width: 52px; padding-inline: 0 6px; text-align: right; }
+.tb { table-layout: fixed; } .tb td { padding-block: 10px !important; } .tb .ui-two > :first-child { font-weight: var(--fw-medium); } .tb small.ui-mono { font-size: 12px; } .tb .c-can .ui-two > :first-child, .tb .c-used .ui-two > :first-child, .tb .c-ends .ui-two > :first-child { font-weight: var(--fw-regular); }
+.tb .swap td { padding: 0 12px 16px !important; height: auto; } .tb tr.has-swap > td { border-bottom: 0; } .tb tbody tr:is(.has-swap, .swap):hover { background: none; }
+.swap__box { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .swap__box > span { flex: 1 1 260px; }
+.tb .was td { color: var(--text-muted); } .warnish { color: var(--warn); }
+.grant { width: 100%; border-collapse: collapse; } .grant :is(td, th) { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: inherit; } .grant thead th { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); } .grant :is(td, th):not(:first-child) { width: 72px; text-align: center; } .grant .ui-radio { margin: 0; vertical-align: middle; } .grant label { display: grid; place-items: center; min-height: 28px; }
+.secret { display: flex; gap: 8px; } .secret .ui-input { font-family: var(--font-mono); font-size: 13px; }
+.facts { margin: 0; } .legend { font-weight: var(--fw-medium); margin: 0 0 4px; }
+@container ui-table (max-width: 640px) {
+  .tb tbody td { width: auto !important; } .tb tbody tr { grid-template-columns: minmax(0, 1fr) auto !important; } .tb tbody td[data-m] { padding: 0 !important; }
+  .tb tbody .ui-table__group td { display: block !important; padding: 0 14px !important; grid-column: 1 / -1; } .tb tbody tr.ui-table__group { padding: 8px 0 !important; }
+  .tb [data-m="title"] { grid-column: 1 !important; } .tb [data-m="end"] { grid-column: 2 !important; } .tb [data-m="status"], .tb [data-m="meta"] { grid-column: 1 / -1 !important; } .tb [data-m="status"] { grid-row: 2 !important; margin-top: 4px !important; } .tb [data-m="meta"] { grid-row: 3 !important; } .tb [data-m="meta-end"] { grid-column: 1 / -1 !important; grid-row: 4 !important; text-align: left !important; }
+  .tb [data-m="meta-end"]::before { content: attr(data-l) " "; } .tb [data-m="meta"]::before { content: attr(data-l) " "; }
+  .tb .has-swap { border-bottom: 0 !important; padding-bottom: 8px !important; } .tb .swap { padding-top: 0 !important; } .tb .swap td { display: block !important; grid-column: 1 / -1; padding: 0 0 6px !important; }
+}
+@media (max-width: 640px) { .ui-pagehead__actions { justify-content: flex-end; } .tb :is([data-m="meta"], [data-m="meta-end"]) .ui-two { display: inline !important; } .tb :is([data-m="meta"], [data-m="meta-end"]) .ui-two > * { display: inline; white-space: normal; overflow: visible; } .tb :is([data-m="meta"], [data-m="meta-end"]) small::before { content: ", "; } .grant label { min-height: 44px; } .grant :is(td, th) { padding: 0; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>API keys</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Create key</button></div>
+    <p class="ui-pagehead__lead">A key lets a script or another system use Larkfield’s data without anybody signing in. Give each one its own key.</p>
+  </header>
+  <div class="ui-tablewrap" id="list"><table class="ui-table ui-table--reflow tb"><caption class="ui-sr">API keys</caption>
+    <thead><tr><th scope="col">Used by</th><th scope="col" class="c-can">May</th><th scope="col" class="c-used">Last used</th><th scope="col" class="c-ends">Ends</th><th class="c-more"><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><h3>No keys yet</h3><p>You only need one when a script or a system of your own talks to Larkfield Orders. Apps from the directory do not need a key.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="new2">Create key</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="Actions"></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-new" data-ui-strict>
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="f-new" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="n-title">Create key</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="k-name">What will use it?</label><input class="ui-input" id="k-name" placeholder="Warehouse script" autocomplete="off" aria-describedby="k-name-e" autofocus><p class="ui-error" id="k-name-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name you will know in a year</span></p></div>
+      <div><p class="legend" id="gl">What may it do?</p><table class="grant" aria-labelledby="gl"><thead><tr><th scope="col"></th><th scope="col">Nothing</th><th scope="col">Read</th><th scope="col">Change</th></tr></thead><tbody id="grant"></tbody></table><p class="ui-help" style="margin:8px 0 0">Change includes reading.</p><p class="ui-error" id="grant-e" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Let it read at least one thing</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="k-end">Ends</label><span class="ui-select"><select id="k-end"><option value="90">In 90 days, on 28 Mar 2027</option><option value="365" selected>In one year, on 28 Dec 2027</option><option value="30">In 30 days, on 27 Jan 2027</option><option value="0">Never</option></select></span><p class="ui-help">You get an email 14 days before.</p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Create key</button></div>
+  </form>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-shown" data-ui-strict>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-title"></h2></div>
+  <div class="ui-dialog__body ui-stack">
+    <p style="margin:0"><b>Copy it now.</b> This is the only time it is shown. If it gets lost, make a new one.</p>
+    <div class="ui-field"><label class="ui-label" for="s-key">Secret key</label><div class="secret"><input class="ui-input" id="s-key" readonly><button class="ui-btn ui-btn--primary" id="s-copy" type="button" autofocus>Copy</button></div></div>
+    <div class="ui-code"><div class="ui-code__head">Try it<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#snip">Copy</button></div><pre id="snip" tabindex="0"><code>curl https://api.larkfield.example/v1/stock \
+  -H "Authorization: Bearer $LARKFIELD_KEY"</code></pre></div>
+    <p class="ui-small ui-muted" style="margin:0" id="s-note"></p>
+    <div class="ui-alert ui-alert--warn" id="s-warn" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>You have not copied the key. Once this closes, nobody can show it again.</p></div></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="s-done" type="button">Done</button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-swap"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="w-title"></h2></div>
+  <div class="ui-dialog__body ui-stack"><p style="margin:0">You get a new key with the same rights. Put it where the old one is now.</p>
+    <fieldset class="ui-choices"><legend>The old key keeps working</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="grace" value="24 hours" checked><span class="ui-choice__text"><span>For 24 hours</span><span class="ui-small ui-muted">Until Tuesday 29 December, 2:40 pm</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="grace" value="7 days"><span class="ui-choice__text"><span>For 7 days</span><span class="ui-small ui-muted">Until Monday 4 January, 2:40 pm</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="grace" value="now"><span class="ui-choice__text"><span>Not at all</span><span class="ui-small ui-muted">Somebody else has it. What uses it now stops at once</span></span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="w-go">Make the new key</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-off"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-title"></h2></div><div class="ui-dialog__body"><p id="o-text" style="margin:0"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Switch off now</button></div>
+</dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier. It is Monday 28 December, 2:40 pm.
+   Its online shop (Shelfright), its accounting (Bramble Books) and its courier (Northline) are connected to it. All names are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (name, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${esc(name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase())}</span>`;
+</script>
+<script>
+const THINGS = ['Orders', 'Customers', 'Stock', 'Invoices', 'Shipments'];
+const BASE = () => [
+  { id: 1, name: 'Warehouse script', tail: '7Q2d', can: { Stock: 1 }, used: '9 minutes ago', from: 'the warehouse office', ends: '30 Jun 2027', by: 'Dylan Foster' },
+  { id: 2, name: 'Website stock feed', tail: 'mX41', can: { Stock: 1, Orders: 1 }, used: '1 minute ago', from: 'the web server', ends: 'Never', by: 'Isobel Tan' },
+  { id: 3, name: 'Courier labels', tail: 'c9Rk', can: { Orders: 1, Shipments: 2 }, used: 'Yesterday, 4:12 pm', from: 'the packing bench', ends: '4 Jan 2027', soon: 'In 7 days', by: 'Dylan Foster' },
+  { id: 4, name: 'Old sales report', tail: 'Zt08', can: 'all', used: '14 Feb 2026', idle: true, from: 'an unknown computer', ends: 'Never', by: 'Oscar Reyes' },
+];
+let keys = [], gone = [], target, copied, made = 0, making;
+const secret = () => { const abc = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = '', n = 7 + made++ * 13; for (let i = 0; i < 28; i++) { n = (n * 1103 + 12345) % 65521; s += abc[n % abc.length]; } return 'lk_' + 'demo_' + s; };
+function start(state) {
+  ['d-new', 'd-shown', 'd-swap', 'd-off'].forEach((d) => $(d).open && ui.close(d)); made = 0; gone = []; keys = state === 'no-keys' ? [] : BASE();
+  if (state === 'replacing') keys[0].old = { tail: '7Q2d', until: 'tomorrow, 2:40 pm', used: '1 minute ago' }, keys[0].tail = 'Hw5e', keys[0].used = 'Not yet', keys[0].ends = '28 Dec 2027';
+  draw();
+  if (state === 'new-key') setTimeout(() => ui.state === state && openNew(), 60);
+  if (state === 'shown-once') setTimeout(() => ui.state === state && reveal({ name: 'Christmas stock count', fresh: true }), 60);
+}
+const may = (can) => can === 'all' ? '<span class="ui-two"><span>Read and change everything</span></span>' : `<span class="ui-two ui-two--wrap">${Object.values(can).includes(2) ? `<span>Change ${THINGS.filter((t) => can[t] === 2).join(', ').toLowerCase()}</span>` : ''}${Object.values(can).includes(1) ? `<span>Read ${THINGS.filter((t) => can[t] === 1).join(', ').toLowerCase()}</span>` : ''}</span>`;
+function draw() {
+  const row = (k) => `<tr class="${k.old ? 'has-swap' : ''}"><td data-m="title"><span class="ui-two"><span>${esc(k.name)}</span><small class="ui-mono">lk_demo_…${k.tail}</small></span></td><td class="c-can" data-m="status">${may(k.can)}</td>
+    <td class="c-used" data-m="meta" data-l="Used:">${k.idle ? `<span class="ui-two"><span>${k.used}</span><small>Unused for 10 months</small></span>` : k.used}</td><td class="c-ends" data-m="meta-end" data-l="Ends:">${k.soon ? `<span class="ui-two"><span class="warnish">${k.soon}</span><small>${k.ends}</small></span>` : k.ends}</td>
+    <td class="c-more" data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${k.id}" aria-label="More for ${esc(k.name)}">${ui.icon('more')}</button></td></tr>${k.old ? `<tr class="swap"><td colspan="5"><div class="swap__box"><span>The old key …${k.old.tail} works until ${k.old.until}. ${k.old.used === 'no' ? 'It has not been used since.' : `It was used ${k.old.used}, so something still has it.`}</span><button class="ui-btn ui-btn--sm" data-cutold="${k.id}">Switch off the old key</button></div></td></tr>` : ''}`;
+  $('rows').innerHTML = keys.map(row).join('') + (gone.length ? `<tr class="ui-table__group"><td colspan="5"><b>Switched off</b> ${gone.length}</td></tr>${gone.map((k) => `<tr class="was"><td data-m="title"><span class="ui-two"><span>${esc(k.name)}</span><small class="ui-mono">lk_demo_…${k.tail}</small></span></td><td class="c-can"></td><td class="c-used">${k.used}</td><td class="c-ends" data-m="meta">Switched off just now</td><td></td></tr>`).join('')}` : '');
+  $('list').hidden = !keys.length && !gone.length; $('none').hidden = !$('list').hidden; $('new').hidden = !$('none').hidden;
+}
+function openNew() {
+  $('f-new').reset(); $('k-name').removeAttribute('aria-invalid'); $('k-name-e').hidden = $('grant-e').hidden = true;
+  $('grant').innerHTML = THINGS.map((t) => `<tr><th scope="row">${t}</th>${['nothing', 'read', 'change'].map((w, i) => `<td><label><input class="ui-radio" type="radio" name="g-${t}" value="${i}" ${i ? '' : 'checked'} aria-label="${t}: ${w}"></label></td>`).join('')}</tr>`).join('');
+  ui.open('d-new', $('new'));
+}
+$('new').onclick = $('new2').onclick = openNew;
+$('f-new').onsubmit = (e) => {
+  e.preventDefault(); const name = $('k-name').value.trim(), can = {}; THINGS.forEach((t) => { const v = +document.querySelector(`[name="g-${t}"]:checked`).value; if (v) can[t] = v; });
+  const noName = !name, noCan = !Object.keys(can).length; $('k-name-e').hidden = !noName; noName ? $('k-name').setAttribute('aria-invalid', 'true') : $('k-name').removeAttribute('aria-invalid'); $('grant-e').hidden = !noCan;
+  if (noName) return $('k-name').focus(); if (noCan) return document.querySelector('#grant input').focus();
+  const ends = { 0: 'Never', 30: '27 Jan 2027', 90: '28 Mar 2027', 365: '28 Dec 2027' }[$('k-end').value];
+  ui.close('d-new'); const k = { id: Date.now(), name, can, used: 'Not yet', ends, by: 'You' }; reveal(k); k.tail = $('s-key').value.slice(-4); keys.unshift(k); draw();
+};
+$('grant').addEventListener('change', () => { $('grant-e').hidden = true; });
+function reveal(k, note) { copied = false; making = k; $('s-title').textContent = `Key for ${k.name}`; $('s-key').value = secret(); $('s-copy').textContent = 'Copy'; $('s-warn').hidden = true; $('s-done').textContent = 'Done'; $('s-note').textContent = note ?? 'Keep it in a password manager or in the settings of your server, not in the code.'; ui.open('d-shown'); }
+$('s-copy').onclick = async () => { try { await navigator.clipboard.writeText($('s-key').value); } catch { $('s-key').select(); try { document.execCommand('copy'); } catch {} } copied = true; $('s-copy').textContent = 'Copied'; $('s-warn').hidden = true; $('s-done').textContent = 'Done'; ui.say('Copied'); };
+$('s-key').onfocus = () => $('s-key').select(); $('s-key').addEventListener('copy', () => { copied = true; $('s-warn').hidden = true; $('s-done').textContent = 'Done'; });
+$('s-done').onclick = () => { if (!copied && $('s-warn').hidden) { $('s-warn').hidden = false; $('s-done').textContent = 'Close without it'; return $('s-copy').focus(); } ui.close('d-shown'); (making.id && document.querySelector(`[data-more="${making.id}"]`) || $('new')).focus(); };
+$('d-shown').addEventListener('cancel', (e) => { if (!copied) { e.preventDefault(); $('s-warn').hidden = false; $('s-done').textContent = 'Close without it'; } });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.more) { target = keys.find((k) => k.id === +t.dataset.more); $('m-more').innerHTML = `<div class="ui-menu__label">Made by ${esc(target.by)}</div><button class="ui-menu__item" data-act="swap">${ui.icon('refresh')}<span>Replace the key</span></button><button class="ui-menu__item" data-act="log">${ui.icon('list')}<span>See what it was used for</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="off">${ui.icon('trash')}<span>Switch off</span></button>`; ui.show($('m-more'), t, { align: 'end' }); }
+  if (t.dataset.cutold) { target = keys.find((k) => k.id === +t.dataset.cutold); ask(true); }
+  const act = t.dataset.act; if (act) ui.hide($('m-more'));
+  if (act === 'swap') { $('w-title').textContent = `Replace the key of ${target.name}`; document.querySelector('[name=grace]').checked = true; ui.open('d-swap'); }
+  if (act === 'log') ui.toast(`This opens the request log for ${target.name}`);
+  if (act === 'off') ask(false);
+});
+let old = false;
+function ask(isOld) { old = isOld; const used = isOld ? target.old.used : target.used; $('o-title').textContent = isOld ? `Switch off the old key of ${target.name}?` : `Switch off ${target.name}?`; $('o-text').textContent = target.idle ? 'It was last used on 14 February. Nothing seems to need it. A switched-off key cannot be switched on again.' : used === 'Not yet' || used === 'no' ? 'Nothing has used it so far. A switched-off key cannot be switched on again.' : `It was used ${used.replace('Yesterday', 'yesterday')}, from ${target.from ?? 'the warehouse office'}. That stops working at once, and the key cannot be switched on again.`; ui.open('d-off'); }
+$('d-off').addEventListener('close', () => { if ($('d-off').returnValue !== 'yes') return; if (old) { delete target.old; draw(); ui.toast('The old key is switched off'); } else { keys = keys.filter((k) => k !== target); gone.unshift(target); draw(); ui.toast(`${target.name} is switched off`); } });
+$('w-go').onclick = () => { const g = document.querySelector('[name=grace]:checked').value, k = target; ui.close('d-swap'); const was = k.tail, used = k.used; reveal(k, g === 'now' ? 'The old key is already off.' : `The old key works for ${g} more. We show here whether something still uses it.`); k.tail = $('s-key').value.slice(-4); k.old = g === 'now' ? undefined : { tail: was, until: g === '7 days' ? 'Mon 4 Jan, 2:40 pm' : 'tomorrow, 2:40 pm', used }; if (k.idle) k.old && (k.old.used = 'no'); Object.assign(k, { used: 'Not yet', idle: false, soon: '', ends: k.ends === 'Never' ? 'Never' : '28 Dec 2027' }); draw(); };
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

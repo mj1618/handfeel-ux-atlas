@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Stays a small window in the middle with 16 px on each side. Two buttons share the footer. Three are stacked, the main one on top and Decide later last. There is no Escape on a phone, so if people may put it off, give them a Decide later button.
+Stays a small window in the middle with 16 px on each side. Two buttons share the footer. Three are stacked, the main one on top and Decide later last. There is no Escape on a phone, so if people may put it off, give them a Decide later button. The demo with a question has one; the plain message has not, because Got it has no consequence.
 
 ## Accessibility
 
@@ -85,8 +85,8 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 ## Tested by agents, not by people
 
 - Feel: Impossible to miss, and one press ends it. The line left on the page makes a hasty press harmless.
-- Reached 7 of 8 goals, 1.8 presses on average, ease 6 of 7
+- Reached 9 of 9 goals, 2.9 presses on average, ease 6.8 of 7
 - Easy: The title is the news itself; Old and new value side by side; An answer can be changed later from the page
-- Hard: Without a question there is no "later" on a phone
-- Still open: On touch the plain message cannot be put off without counting as read.; That it never opens while someone is typing is a rule in the spec. The demo opens at once and cannot show it.
+- Hard: It covers part of what it talks about; Without a question there is no "later" on a phone
+- Still open: That it never opens while someone is typing is a rule in the spec. The demo opens at once and cannot show it.; There is no demo of an answer that fails to send.
 - Verdict: ship

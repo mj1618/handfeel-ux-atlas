@@ -82,6 +82,7 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 
 - [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 - [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 
 ## Tested by agents, not by people
 

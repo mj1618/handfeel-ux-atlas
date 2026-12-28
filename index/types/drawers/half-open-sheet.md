@@ -4,12 +4,12 @@
 Drag it to one of three heights, so a list and a map share the screen.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Maps, plans and photos on a phone, with a list or details that belong to them
 - Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top
 - Gains: Map and list at once on a phone; People choose how much they see, with one thumb; The first line is always there, even at the lowest stop; Tap a pin or a row, both open the same details
-- Costs: Dragging the sheet and scrolling the list are the same finger movement: hard to build well; Three heights need three good layouts; Not obvious without the buttons that do the same; Little room for forms
+- Costs: Dragging the sheet and scrolling the list are the same finger movement: hard to build well; Three heights need three good layouts; Not obvious without the buttons that do the same; Little room for forms; No way straight from one stop to the next: back to the list first, unless the pin is in view
 - Seen in: Google Maps (details over a map you can still move), Apple Podcasts (small player that opens fully), Base UI (snap points)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html (add `?state=peek`, `?state=full`, `?state=one-stop`, `?state=all-delivered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet-phone.jpg)
@@ -43,7 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - At full height on a phone the map is dimmed; a tap on it lowers the sheet
 - Delivered stops keep their place in the list and turn grey
 - On a screen under 520 px high there are only two heights
-- Toasts sit just above the sheet
+- Toasts sit just above the sheet, and at the bottom edge when it is fully open
+- Street names on the map match the addresses, and a name that would be cut at the edge is left out
 
 ## States
 
@@ -90,3 +91,12 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 - [Bottom action sheet](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md) in Menus: On a phone the actions slide up from the bottom, as large rows near the thumb.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md): Slides over the dimmed page. Finish or close it to go back.
 - [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
+
+## Tested by agents, not by people
+
+- Feel: Natural on a phone: the map stays alive above the list, and the sheet follows the finger to the next height. Good for one-tap jobs, not for forms.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.2 of 7
+- Easy: Who, where and when can be read without a press; Flicks and slow drags both end at a clear height, and the map fits itself to the space that is left; The arrow button and the keys do everything the handle does
+- Hard: From one stop to the next always leads through the list, or a pin that may be out of view; At half height the last lines of a stop are cut off until the sheet is raised; Only one kind of change fits here
+- Still open: No previous and next between stops.
+- Verdict: ship

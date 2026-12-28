@@ -4,12 +4,12 @@
 Says what happened and gives you a few seconds to take it back.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Quick, reversible actions: archive, move, delete to a bin, send, mark as paid.
 - Avoid when: It cannot be reversed, or people often need to undo an earlier action than the last.
 - Gains: Replaces "Are you sure?" for everything that can be undone; Always in the same place, also after a change of page; Little to build and widely understood
-- Costs: The way back runs out while you look away; Only the last action has a button; Far from the press on a large screen
+- Costs: After 8 seconds the way back is on another tab; Only the last action has a button; On a phone it covers the buttons of the last rows; Says nothing when a save fails later
 - Seen in: Gmail, after sending a message, Base UI, the undo example
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html (add `?state=many`, `?state=undone`, `?state=slow-undo`, `?state=expired`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The card, 400 px wide, bottom left: the side without row buttons
 2. In order: icon, text, Undo, close
 3. Line 1: what happened, with the number: "INV-2046 marked as paid"
-4. Line 2: what helps to check it was the right one: "Harbour Bakery, $420.00"
+4. Line 2: what helps to check it was the right one: "Harbour Bakery $420.00". A long name is cut short, the amount never
 5. Undo is a real button with a border, not coloured text
 6. A slower way back on the page: the Paid tab, newest first, each row with "Mark unpaid"
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - 8 seconds with Undo, 5 seconds without.
 - The clock stands still while the toast is pointed at, focused from the keyboard or held with a finger, and while the browser tab is hidden. Afterwards at least 3 seconds are left.
-- One press is one toast: "Mark all paid" gives "13 invoices marked as paid" and one Undo for all of them.
+- One press is one toast: "Mark all paid" gives "13 invoices marked as paid" and one Undo for all of them. The button goes while there is nothing left to mark.
 - A second press on Undo does nothing: the button goes with the first press and its space stays empty.
 - If undoing takes longer than 0.3 seconds, the toast says "Marking INV-2046 as unpaid" with a spinner, has no clock and cannot be closed.
 - The finished row first shows a tick and "Paid" where the button was, and closes up 1.2 seconds after the last press in the list. So a double-click never lands on the next row's button.
@@ -90,3 +90,11 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
 - [Stacked toasts](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md): Several toasts pile up; open the pile to undo any one of them.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
+
+## Tested by agents, not by people
+
+- Feel: Quick and reassuring for the last thing done, no help for the one before.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 4.1 of 7
+- Easy: Undo sits still and says what became of it; The row comes back to its old place, tinted; A double press marked one invoice, never two; Enter three times, F6, Enter works without a mouse
+- Hard: Reversing the third of five took a change of tab; On a phone the toast covers the buttons of the last rows
+- Verdict: ship

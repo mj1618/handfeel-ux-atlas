@@ -28,10 +28,12 @@ Rebuild it with the product's own components.
 2. Type: suggestions change with each letter
 3. Pick a search, a category or a product, or press Enter for all results
 4. Your words stay in the field afterwards. When Enter used a corrected spelling, the results say so
+5. From a product, "All 44 results for “white a4”" leads to the rest; the browser's Back returns to the page or panel before
 
 ## Behaviour
 
 - Every whole word must match and the last one may be unfinished
+- Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.
 - In suggested searches, bold everything except the letters typed, because that is what differs. Product names are plain
 - Show three different products, not one product in three colours
 - The products and the number belong to the words as typed, not to the highlighted suggestion
@@ -40,6 +42,9 @@ Rebuild it with the product's own components.
 - Remember the last 5 searches on this device. Each can be forgotten, or all at once
 - Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.
 - Close on a press outside, on Tab and after a choice
+- When the words name one size, the row shows that size, its price and whether it is in stock
+- The results page starts with 12 products and adds 12 with "Show 12 more"
+- Every page is a step in the browser history, and the words come back with it
 
 ## States
 

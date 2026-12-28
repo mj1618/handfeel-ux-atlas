@@ -25,7 +25,7 @@ Rebuild it with the product's own components.
 
 1. Click Review terms. The dialog opens at the top, and the arrow keys scroll it straight away.
 2. Scroll, or click "4 more below" to move down by one screen, less two lines.
-3. The number counts down. At the end it says "That is everything".
+3. The number counts down. At the end it says "End of terms".
 4. Fill in name and job title and click Accept terms. The dialog closes and the page says Terms accepted.
 
 ## Behaviour
@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 
 - Top: shadow at the footer only.
 - In the middle: shadows at both ends.
-- End: "That is everything".
+- End: "End of terms".
 - Something missing: scrolled to the field with its message.
 - Accepting: spinner in the button, all locked.
 - Short content: no shadows, no count.
@@ -87,7 +87,8 @@ Fills the screen. Text is 16 px. The footer has the "more below" line above one 
 ## Tested by agents, not by people
 
 - Feel: A long text that never feels like a trap: the way out and the way on are always there.
-- Reached 9 of 9 goals, 2.1 presses on average, ease 6.6 of 7
+- Reached 9 of 9 goals, 3.6 presses on average, ease 6.6 of 7
 - Easy: The line at the bottom says how much is left; Pressing the main button early leads to what is missing; Closing keeps the place and the text
 - Hard: It is easy to accept without reading; The page behind is mostly covered
+- Still open: There is no demo of an accept that fails to reach the server.
 - Verdict: ship

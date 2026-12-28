@@ -89,5 +89,6 @@ One column. The card keeps its parts and order, controls grow to 44 px, and the 
 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
+- [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.

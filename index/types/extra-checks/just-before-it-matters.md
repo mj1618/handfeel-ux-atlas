@@ -4,7 +4,7 @@
 A dialog asks you to confirm it is you, only when you do something risky.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Limits, payout accounts, exports, deleting, and changing how somebody signs in
 - Avoid when: Everything on the page is sensitive: then check at the door and sign people out sooner
@@ -94,3 +94,12 @@ The dialog is a sheet from below with full-width buttons, near the thumb and the
 - [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md): The screen shows a number; press the same number in the app on your phone.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+
+## Tested by agents, not by people
+
+- Feel: The lightest of the five. The question shows the exact change, and two presses later it is done.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: Two presses, and the change is made without pressing Save again; Closing changes nothing and keeps what was typed; A text code can be sent again or swapped for the passkey in the same dialog
+- Hard: Help for somebody with no passkey and no phone only shows after choosing the text; For 10 minutes other risky rows go through without a question
+- Still open: The passkey window is drawn by the demo. A real one belongs to the system and looks different.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Verdict: ship

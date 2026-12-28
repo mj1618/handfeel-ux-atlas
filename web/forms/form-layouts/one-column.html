@@ -82,6 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
   const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
   document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  /* Leaving a field can add or remove a line above the button. So the field is left only once the press on the button is complete, and the press always counts. */
+  document.addEventListener('mousedown', (e) => { if (e.target.closest('button')?.type === 'submit') e.preventDefault(); });
+  document.addEventListener('click', (e) => { if (e.detail && e.target.closest('button')?.type === 'submit') document.activeElement?.blur(); }, true);
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
 
   const IDS = ['who', 'name', 'type', 'hours', 'note', 'start', 'due', 'price', 'owner'];

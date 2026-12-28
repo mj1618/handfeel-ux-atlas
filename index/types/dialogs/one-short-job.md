@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Fields are checked when Add task is pressed. Only a date that cannot be read is reported earlier, on leaving the field. All errors show at once and the cursor goes to the first one. Each message goes as soon as its field is right. One field never shows two messages.
+- A name over 80 characters is kept and reported: "Use at most 80 characters. This is 96." It is never cut off while typing.
 - Cancel, the cross, Escape and a click outside all follow one rule: nothing typed, it closes; something typed, it asks once.
 - The question replaces the buttons in the footer: "Discard what you typed?" with Keep editing and Discard. No second dialog, and the text stays visible.
 - Keep editing stands where Cancel was, and Discard ignores clicks for the first 400 ms. So a double-click on Cancel loses nothing.
@@ -62,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves up above the keyboard. No handle to drag it down with, because that would lose the text. Estimate opens the number keyboard.
+A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves up above the keyboard. No handle to drag it down with, because that would lose the text. Estimate opens the number keyboard. The list above the sheet stays readable, but it cannot be scrolled.
 
 ## Accessibility
 
@@ -91,8 +92,8 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 ## Tested by agents, not by people
 
 - Feel: Quick and calm. Three fields, one button, and the new row shows up tinted in the right place.
-- Reached 7 of 8 goals, 3.3 presses on average, ease 6.1 of 7
-- Easy: Enter in any field saves; The question before discarding takes the place of the buttons, so the text stays in sight; Errors sit under their field and the cursor goes there
-- Hard: Looking something up on the page means losing what was typed
+- Reached 8 of 9 goals, 3.4 presses on average, ease 6.1 of 7
+- Easy: Enter in any field saves; The question before discarding takes the place of the buttons, so the text stays in sight; A failed save keeps everything and turns the button into Try again
+- Hard: On a wide screen, looking something up on the page means losing what was typed
 - Still open: The lift above a real phone keyboard was not tested. The test browser has no on-screen keyboard.
 - Verdict: ship

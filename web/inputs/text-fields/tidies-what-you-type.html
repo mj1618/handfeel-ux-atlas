@@ -19,11 +19,12 @@
   .rows { display: grid; gap: 28px; }
   .pair { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 0 16px; min-height: 44px; }
   .ui-input { font-variant-numeric: tabular-nums; }
-  .read { min-width: 0; font-size: var(--fs-13); line-height: 20px; }
+  .read.is-old { visibility: hidden; } .read { min-width: 0; font-size: var(--fs-13); line-height: 20px; }
   .read p { margin: 0; display: flex; gap: 6px; } .read .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .read.is-unsure .ui-icon { color: var(--warn); }
   .read p > span { min-width: 0; } .was { display: flex; align-items: center; gap: 6px; color: var(--text-muted); } .was > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .was .ui-btn { flex: none; }
   .read .ui-btn { position: relative; height: 20px; font-size: var(--fs-13); } .read .ui-btn::before { content: ""; position: absolute; inset: -4px 0; }
-  @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 8px; } .read:empty { display: none; } .read .ui-btn { height: 24px; } .read .ui-btn::before { inset: -10px -4px; } }
+  @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 6px; } .read:empty, .read.is-old { display: none; } .pair:has(> .read:not(:empty, .is-old)) + .ui-help { display: none; } /* the result takes the line of the hint, so the fields below stay put */
+    .read p, .read p > span { align-items: center; line-height: 24px; } .read .ui-icon { margin: 0; } .read p { min-width: 0; } .read p > span { display: flex; gap: 6px; flex: 1; } .as { flex: none; } .was { flex: 1; min-width: 0; } .as + .was .you { font-size: 0; } .as + .was .you::before { content: "from "; font-size: var(--fs-13); } .ui-help, .ui-error { min-height: 24px; align-items: center; line-height: 24px; } .read .ui-btn { height: 24px; } .read .ui-btn::before { inset: -10px -4px; } }
 </style>
 </head>
 <body>
@@ -46,7 +47,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const chunk = (d, sizes) => { const out = []; let i = 0; for (const n of sizes) { if (i < d.length) out.push(d.slice(i, i + n)); i += n; } if (i < d.length) out.push(d.slice(i)); return out.join(' '); };
 const COUNTRIES = { // code: name, digits after it, how they are grouped
   64: ['New Zealand', 8, 10, [2, 3, 4]], 44: ['the United Kingdom', 10, 10, [4, 6]], 353: ['Ireland', 7, 9, [2, 3, 4]], 33: ['France', 9, 9, [1, 2, 2, 2, 2]], 49: ['Germany', 6, 11, [3, 4, 4]], 65: ['Singapore', 8, 8, [4, 4]], 1: ['the United States or Canada', 10, 10, [3, 3, 4]] };
-const missing = (n) => (n > 0 ? `${n === 1 ? 'one is' : `${n} are`} missing` : `${n === -1 ? 'one is' : `${-n} are`} too many`);
 
 function readPhone(raw) {
   let s = raw.normalize('NFKC').trim().replace(/^tel:/i, ''), ext = '', note = '';
@@ -67,13 +67,13 @@ function readPhone(raw) {
   if (/^13[1-9]\d{3}$/.test(d)) return { text: chunk(d, [2, 2, 2]) + ext, as: 'Australian service number' };
   const kind = /^04|^05/.test(d) ? ['Australian mobile', [4, 3, 3]] : /^1[38]00/.test(d) ? ['Australian service number', [4, 3, 3]] : /^0[2378]/.test(d) ? ['Australian landline', null] : null;
   if (!kind) return { error: 'Start with the area code, or with + and the country code.' };
-  if (d.length !== 10) return { error: `This number has ${d.length} digits and needs 10, so ${missing(10 - d.length)}.` };
+  if (d.length !== 10) return { error: `This number has ${d.length} digits. It needs 10.` };
   return { text: (kind[1] ? chunk(d, kind[1]) : `(${d.slice(0, 2)}) ${chunk(d.slice(2), [4, 4])}`) + ext, as: kind[0] + note };
 }
 function readInvoice(raw) {
   const s = raw.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''), d = s.replace(/^(INVOICE|INV)?(NO|NR)?/, '');
   if (!d || /\D/.test(d)) return { error: 'An invoice number is INV and 4 digits, such as INV-2046.' };
-  if (d.length !== 4) return { error: `An invoice number has 4 digits. This has ${d.length}, so ${missing(4 - d.length)}.` };
+  if (d.length !== 4) return { error: `An invoice number has 4 digits. This has ${d.length}.` };
   return { text: `INV-${d}` };
 }
 function readWeb(raw) {
@@ -96,14 +96,14 @@ function tidy(id, hint, read) {
   const say = (error) => { msg.className = error ? 'ui-error' : 'ui-help'; if (error) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; el.setAttribute('aria-invalid', 'true'); } else { msg.textContent = hint; el.removeAttribute('aria-invalid'); } };
   /* On leaving the box, or straight after pasting into an empty one */
   function leave(quiet) {
-    const raw = el.value.trim(); line.style.visibility = ''; if (!raw) { el.value = ''; line.replaceChildren(); return say(); }
+    const raw = el.value.trim(); line.classList.remove('is-old'); if (!raw) { el.value = ''; line.replaceChildren(); return say(); }
     const same = asTyped && raw === asTyped.text; if (raw === kept || (same && line.firstChild)) return;
     const r = read(raw);
     if (r.error) { line.replaceChildren(); say(r.error); if (!quiet) ui.say(r.error); return; }
     const before = same ? asTyped.raw : raw; el.value = r.text; asTyped = { raw: before, text: r.text }; say(); // coming back and leaving again keeps the first text
     line.className = `read${r.unsure ? ' is-unsure' : ''}`;
-    const mark = ui.icon(r.unsure ? 'info' : 'check', 'sm'), was = before === r.text ? '' : `<span class="was"><span title="${ui.escape(before)}">You typed ${ui.escape(before)}</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo, put back ${ui.escape(before)}">Undo</button></span>`;
-    line.innerHTML = r.as || was ? `<p>${mark}<span>${r.as ?? ''}${was}</span></p>` : '';
+    const mark = ui.icon(r.unsure ? 'info' : 'check', 'sm'), was = before === r.text ? '' : `<span class="was"><span title="${ui.escape(before)}"><span class="you">You typed </span>${ui.escape(before)}</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo, put back ${ui.escape(before)}">Undo</button></span>`;
+    line.innerHTML = r.as || was ? `<p>${mark}<span>${r.as ? `<span class="as">${r.as}</span>` : ''}${was}</span></p>` : '';
     $('.ui-btn', line)?.addEventListener('click', () => { kept = el.value = before; asTyped = null; line.className = 'read is-unsure'; line.innerHTML = `<p>${ui.icon('info', 'sm')}<span>Kept as you typed it</span></p>`; ui.say('Put back. It stays as you typed it.'); el.focus(); });
     if (!quiet && !same) ui.say(`${r.text}. ${r.as ?? ''}`);
   }
@@ -111,7 +111,7 @@ function tidy(id, hint, read) {
   el.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) leave(); };
   el.onpaste = () => { if (!el.value || el.selectionEnd - el.selectionStart === el.value.length) setTimeout(leave); };
   // While typing nothing moves: what was said is hidden and keeps its place. An error goes as soon as the text can be read.
-  el.oninput = () => { const v = el.value.trim(); if (v !== kept) kept = null; if (!asTyped || v !== asTyped.text) line.style.visibility = 'hidden'; if (el.hasAttribute('aria-invalid') && (!v || !read(v).error)) say(); };
+  el.oninput = () => { const v = el.value.trim(); if (v !== kept) kept = null; if (!asTyped || v !== asTyped.text) line.classList.add('is-old'); if (el.hasAttribute('aria-invalid') && (!v || !read(v).error)) say(); };
   el.onchange = () => { if (document.activeElement !== el) leave(); }; // the browser filled it in
   say(); return (v, go) => { el.value = v; if (go) leave(true); };
 }
@@ -120,7 +120,7 @@ const inv = tidy('inv', 'With or without INV.', readInvoice);
 const web = tidy('web', 'Paste the whole address if you like.', readWeb);
 
 /* Demo states */
-if (ui.state === 'default') { phone('+61 (0)491-570.006', true); inv('inv2046', true); web('www.Bellbird.example/', true); }
+if (['default', 'tidied'].includes(ui.state)) { phone('+61 (0)491-570.006', true); inv('inv2046', true); web('www.Bellbird.example/', true); }
 if (ui.state === 'as-typed') { phone('+61 (0)491-570.006'); inv('inv2046'); web('www.Bellbird.example/'); }
 if (ui.state === 'cannot-be-read') { phone('0491 570 06', true); inv('INV-20466', true); web('bellbird', true); }
 </script>

@@ -4,12 +4,12 @@
 One toast counts up while the job runs, then shows the result.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sending, exporting, importing or uploading for about 1 second to 1 minute, while people do something else.
 - Avoid when: The job takes minutes or people run several: give it a page or a tray. Under half a second say only the result.
 - Gains: Work can go on during the job, on any page; The result has its button in the toast: View; Partly done and stopped are told apart, each with its next step
-- Costs: Covers a corner for as long as the job runs; Needs a second place for the result once it is closed; Every ending needs its own words
+- Costs: Covers a corner for the whole job; a second toast on a phone hides half the list; Needs a second place for the result once it is closed; Every ending needs its own words
 - Seen in: Base UI, toasts that follow a promise, Microsoft Fluent 2, progress toasts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html (add `?state=done`, `?state=partly`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The toast that stays is nearest to the screen edge. Short ones appear above it, so its buttons never move.
 - The clock stands still while the toast is pointed at, focused from the keyboard or held with a finger, and while the browser tab is hidden. Afterwards at least 3 seconds are left. This counts for the short ones.
 - The result is also kept on the page: the button now says "View reminders".
+- The list has empty space at its end, as high as two toasts, so the last row can scroll clear of them.
 
 ## States
 
@@ -87,3 +88,12 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 - [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
 - [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md): An error stays until you retry or close it, and is kept in a Messages list.
+
+## Tested by agents, not by people
+
+- Feel: You always know how far it is and what became of it.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 4.8 of 7
+- Easy: Working, done, partly and stopped cannot be mixed up; The part that had gone out was not sent twice; A double press on Cancel only cancels; Closing the result list returns to the button that started it
+- Hard: With a second toast on a phone, half of the short list is covered; A job toast adds nothing for single quick actions
+- Still open: On a phone, two toasts at once cover much of a short list
+- Verdict: ship

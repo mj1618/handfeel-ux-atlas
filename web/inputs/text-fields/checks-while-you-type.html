@@ -61,17 +61,17 @@ function checker(at, id) {
   at.className = 'ui-field';
   at.innerHTML = `<label class="ui-label" for="${id}">Username</label><input class="ui-input" id="${id}" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="${id}-a"><div class="answer" id="${id}-a"></div>`;
   const el = at.querySelector('input'), box = at.querySelector('.answer');
-  let ticket = 0, timer, slow, now = 'idle', owned = '', reach = at.dataset.stay !== 'offline', last = '';
+  let ticket = 0, timer, slow, now = 'idle', owned = '', spaced = false, reach = at.dataset.stay !== 'offline', last = '';
   const trim = () => { el.value = el.value.replace(/[.-]$/, ''); return el.value; };
   function answer(kind, name = '', more = {}) {
-    if (kind === 'idle' && now === 'idle' && box.firstChild) return; // drawing it again on every key would cut undo into single letters
+    if (kind === 'idle' && now === 'idle' && box.textContent === (more.text ?? HINT)) return; // drawing it again on every key would cut undo into single letters
     now = kind; box.className = `answer is-${kind}`; clearTimeout(slow);
     if (kind === 'taken' || kind === 'rule') el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     const line = (icon, text) => `<p>${icon}<span>${text}</span></p>`, b = `<b>${ui.escape(name)}</b>`;
-    if (kind === 'idle') box.innerHTML = line('', HINT);
+    if (kind === 'idle') box.innerHTML = line('', more.text ?? HINT);
     if (kind === 'rule') { box.className = 'answer is-taken'; box.innerHTML = line(ui.icon('alert', 'sm'), more.text); }
     if (kind === 'checking') { box.innerHTML = line('<span class="ui-spinner"></span>', 'Checking'); if (!at.dataset.stay) slow = setTimeout(() => { box.innerHTML = line('<span class="ui-spinner"></span>', 'Still checking. Carry on, we check again when you save.'); }, 5000); }
-    if (kind === 'free') box.innerHTML = line(ui.icon('check', 'sm'), `${b} is ${name === owned ? 'yours' : 'free'}`);
+    if (kind === 'free') box.innerHTML = line(ui.icon('check', 'sm'), `${b} is ${name === owned ? 'yours' : `free${spaced ? '<span class="ui-muted">. Spaces become dots.</span>' : ''}`}`);
     if (kind === 'taken') box.innerHTML = line(ui.icon('x', 'sm'), more.late ? `Somebody just took ${b}` : `${b} is taken`)
       + (more.ideas.length ? `<div class="offers"><span class="ui-muted">Free:</span>${more.ideas.map((n) => `<button type="button" class="ui-btn ui-btn--sm" data-name="${n}" aria-label="Use ${n}">${n}</button>`).join('')}</div>` : '');
     if (kind === 'offline') box.innerHTML = line(ui.icon('alert', 'sm'), 'No connection. Carry on, we check it when you save.') + '<div class="offers"><button type="button" class="ui-btn ui-btn--sm">Check again</button></div>';
@@ -90,8 +90,8 @@ function checker(at, id) {
   }
   const tooLong = () => answer('rule', '', { text: `Up to ${MAX} characters. Take out ${el.value.length - MAX}.` });
   el.oninput = () => {
-    delete at.dataset.stay; const pos = clean(el.value.slice(0, el.selectionStart)).length, v = clean(el.value); if (v !== el.value) { el.value = v; el.setSelectionRange(pos, pos); }
-    ++ticket; clearTimeout(timer); if (v.length > MAX) return tooLong(); answer('idle');
+    delete at.dataset.stay; spaced = /\s/.test(el.value) || (spaced && !!el.value); const pos = clean(el.value.slice(0, el.selectionStart)).length, v = clean(el.value); if (v !== el.value) { el.value = v; el.setSelectionRange(pos, pos); }
+    ++ticket; clearTimeout(timer); if (v.length > MAX) return tooLong(); answer('idle', '', spaced && v.includes('.') ? { text: 'Spaces become dots.' } : {});
     const name = v.replace(/[.-]$/, ''); if (name.length >= MIN) timer = setTimeout(() => check(name), PAUSE);
   };
   el.onblur = () => { if (trim() && el.value.length < MIN) answer('rule', '', { text: `Use at least ${MIN} characters.` }); };

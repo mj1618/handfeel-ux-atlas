@@ -90,3 +90,4 @@ Check in and Check out stand on top, then one month with 44 px days, then the an
 
 - [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md): Two date fields side by side, typed or filled one after the other from one calendar.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.

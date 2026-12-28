@@ -15,7 +15,12 @@
   "inspector",
   "detail panel",
   "split panel",
-  "peek"
+  "peek",
+  "drawer",
+  "modal drawer",
+  "push drawer",
+  "sheet",
+  "nested drawers"
  ],
  "tags": [
   "overlay",
@@ -77,7 +82,7 @@
    ],
    "half-open-sheet": [
     "Usable until fully open",
-    "One tap on map or list",
+    "Back, then tap; or a pin",
     "One-tap actions",
     "One line up to full screen",
     "Made for it"
@@ -114,6 +119,7 @@
   "Focus lands on the top of the page after closing. Give it back to the row that opened the drawer, and leave the scroll alone.",
   "Save scrolls away with a long form. The footer stays put and only the middle scrolls.",
   "No address. Someone sends the link and their colleague sees the list, not the record. Put the record in the address, and let the browser's Back close the drawer.",
+  "A double click on a row opens the drawer and shuts it again, because the second click lands on the dimmed page. Ignore that second click.",
   "A panel beside the page that traps focus or dims, or a drawer over the page that does neither. Decide which it is.",
   "A handle as the only way to move or close a sheet. Many never see it, and a keyboard cannot drag.",
   "A drawer that opens a drawer that opens a drawer. Two is the limit; the third is a page.",
@@ -208,7 +214,7 @@
     ],
     "costs": [
      "The page behind cannot be used, so looking something up means closing",
-     "Going through ten records costs twenty presses",
+     "Going through ten records costs twenty presses, and nothing in the list marks where you were",
      "Needs a proper answer for unsaved changes"
     ]
    },
@@ -221,7 +227,7 @@
      "Dimmed page behind: cannot be clicked or scrolled",
      "Drawer on the right edge, full height, 480 px wide",
      "Head, fixed: \"Order #4192\", under it \"Today, 2:14 pm\", then copy link and close buttons",
-     "Body, the only part that scrolls: a warning if the order is on hold, status and delivery side by side, name, email and phone side by side, address, items with a quantity stepper each, delivery and total, note",
+     "Body, the only part that scrolls: a warning if the order is on hold, status and delivery side by side, name, email (two thirds) and phone (one third) on one line, address, items with a quantity stepper each, delivery and total, note",
      "Footer, fixed: number of unsaved changes on the left, Cancel and Save changes on the right"
     ],
     "flow": [
@@ -232,6 +238,7 @@
     ],
     "behaviour": [
      "Without changes every way out closes at once",
+     "A double click on a row opens it once. The second click does not count as a press on the dimmed page",
      "Setting a field back to its old value no longer counts as a change",
      "The question appears in the footer, never as a dialog on top. Typing in a field takes it away again",
      "Keep editing has the focus and sits where Cancel was, so a double click loses nothing. Discard is at the far left",
@@ -253,7 +260,7 @@
      "Tab and Shift+Tab: stay inside the drawer",
      "Escape: closes it, or asks when there are changes. Escape again goes back to editing",
      "Cmd or Ctrl+Enter: saves from any field",
-     "After closing, focus returns to the row"
+     "After closing, focus returns to the row, with a ring around the whole row"
     ],
     "phone": "Fills the screen. Head and footer stay fixed. Status and delivery still share a line, every other field takes the full width. The phone Back button closes it.",
     "a11y": [
@@ -333,7 +340,8 @@
      "The list loses width, so some columns must go",
      "Every field has to save itself, with Undo",
      "Two places can have the focus, which needs clear keyboard rules",
-     "Has to turn into a page on small screens"
+     "Has to turn into a page on small screens",
+     "A toast lies on the last rows of the list for some seconds after each change"
     ]
    },
    "seenIn": [
@@ -383,7 +391,7 @@
      "Escape in the panel: back to the row. Escape in the list: closes the panel",
      "Left and Right on the handle: 20 px wider or narrower. Home and End: narrowest and widest"
     ],
-    "phone": "Under 860 px the panel covers the list like a page, with \"Orders\" and a back arrow, previous and next. No pin and no handle. Going back returns to the same row and scroll position.",
+    "phone": "Under 860 px the panel covers the list like a page, with \"Orders\" and a back arrow, previous and next. No pin and no handle. Going back returns to the same row, scrolled clear of the toast. Undo leaves the order open.",
     "a11y": [
      "A complementary region named after the order, not a dialog: no focus trap",
      "Moving through rows announces \"Order #4191, James Chen, 2 of 13\"",
@@ -465,7 +473,8 @@
      "Dragging the sheet and scrolling the list are the same finger movement: hard to build well",
      "Three heights need three good layouts",
      "Not obvious without the buttons that do the same",
-     "Little room for forms"
+     "Little room for forms",
+     "No way straight from one stop to the next: back to the list first, unless the pin is in view"
     ]
    },
    "seenIn": [
@@ -500,7 +509,8 @@
      "At full height on a phone the map is dimmed; a tap on it lowers the sheet",
      "Delivered stops keep their place in the list and turn grey",
      "On a screen under 520 px high there are only two heights",
-     "Toasts sit just above the sheet"
+     "Toasts sit just above the sheet, and at the bottom edge when it is fully open",
+     "Street names on the map match the addresses, and a name that would be cut at the edge is left out"
     ],
     "states": [
      "Lowest: title and next stop",
@@ -600,7 +610,8 @@
      "Only six or seven rows of the list stay in view",
      "Long, narrow content looks lost in it",
      "Eyes travel up and down between row and detail",
-     "Needs a different form on a phone"
+     "Needs a different form on a phone",
+     "Address, status and note sit behind a second tab"
     ]
    },
    "seenIn": [
@@ -608,11 +619,11 @@
    ],
    "spec": {
     "anatomy": [
-     "Table on top with its own scroll and all ten columns",
+     "Table on top with its own scroll, all ten columns and a header row that stays in view. The customer name opens the order",
      "Edge between the two with a short drag handle in the middle",
-     "Panel bar, 48 px: \"Order #4192\", customer and time, tabs Items and Customer, previous, next, fold, close",
+     "Panel bar, 48 px: \"Order #4192\", customer and time, tabs Items and Details, previous, next, fold, close",
      "Items tab, a table: packed tick box, product, SKU, shelf, supplier, in stock, quantity stepper, price, total. The order total is below",
-     "Customer tab in three columns: status, contact and address, note"
+     "Details tab in three columns: status, contact and address, note"
     ],
     "flow": [
      "Click a row. The panel opens below at 44% of the window, and the table scrolls just enough to keep that row visible",
@@ -633,7 +644,7 @@
     ],
     "states": [
      "Nothing chosen: \"Choose an order above\"",
-     "Items tab, Customer tab",
+     "Items tab, Details tab",
      "Folded: only the bar with the name",
      "Long order: the items scroll under a fixed header row",
      "Closed: the table has the whole window"
@@ -645,7 +656,7 @@
      "Up and Down on the edge: 24 px higher or lower. Home and End: lowest and highest",
      "Escape in the panel: back to the row. Escape in the table: closes the panel"
     ],
-    "phone": "Under 860 px it covers the table like a page: \"Orders\" with a back arrow, previous and next, title, the two tabs. Each item becomes a card with tick box, name, shelf, quantity and total.",
+    "phone": "Under 860 px it covers the table like a page: \"Orders\" with a back arrow, previous and next, title, the two tabs. Each item becomes a card with tick box, name, shelf, quantity and total. Rows become cards with name, order number and date.",
     "a11y": [
      "A complementary region named after the order, no focus trap",
      "The edge is a horizontal separator with a value and works with arrow keys",
@@ -654,7 +665,8 @@
     ],
     "copy": [
      "Bar: \"Order #4192\", then \"Emma Wilson, today 2:14 pm\"",
-     "\"Only 1 left\" says more than a red number"
+     "\"Only 1 left\" says more than a red number",
+     "The second tab is \"Details\", not \"Customer\": it also holds the status"
     ]
    },
    "equivalents": [
@@ -722,7 +734,8 @@
      "Two saves with different reach have to be explained",
      "Two levels of dimming and little of the page left",
      "On a phone the first drawer is out of sight",
-     "Invites a third level"
+     "Invites a third level",
+     "Two layers to close before the list can be used again"
     ]
    },
    "seenIn": [
@@ -745,7 +758,7 @@
      "Click Save order to save the quantity and the new item together"
     ],
     "behaviour": [
-     "One click, one level: back button, Cancel, Escape and a click outside close only the top drawer",
+     "One click, one level, also for a double click: back button, Cancel, Escape and a click outside close only the top drawer",
      "Each drawer saves its own record. The product is saved at once; the changed order waits for Save order",
      "The second drawer says how far a change reaches: \"Changes here apply to every order with this product that has not been sent.\"",
      "Each drawer asks about its own unsaved changes, in its own footer",
@@ -824,5 +837,329 @@
  "path": "web/overlays/drawers",
  "doc": "index/types/drawers.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. Every goal starts from the demo as it opens, with one record already open, except the sheet, which opens on its list. A press is a click, tap, key, scroll or typed value; choosing from a drop-down counts as two, and it was set from the keyboard because its native menu cannot be seen in this browser. Pictures and presses came first, the source was read before the last fixes. The numbers are from the last run on the final version, by the same agent, who knew the screens by then.",
+  "date": "2026-12-28",
+  "tester": "A fresh agent, not the builder",
+  "goals": [
+   "Where does Grace Kim live?",
+   "Sofia's parcel has just moved on a step. Put that in and make sure it stuck.",
+   "What did Daniel, Sofia and Liam each buy? One after the other.",
+   "Begin a change to Ahmed's, think better of it, and get out with nothing altered.",
+   "Halfway through a change to Emma's, correct what a mug costs, then finish Emma's."
+  ],
+  "options": {
+   "over-the-page": {
+    "feel": "Calm and safe. One thing on the screen, one Save button, and it asks before anything is lost. Slow as soon as there is a second record.",
+    "easy": [
+     "Save turns on after the first change and says how many there are",
+     "Leaving with a change asks in the footer, and a double press on Close loses nothing",
+     "The list is where it was afterwards, with the changed row in focus and Undo beside it"
+    ],
+    "hard": [
+     "Three records took six presses, twice as many as in the panel beside the page",
+     "While it is open the list cannot be read, only seen through the dimming",
+     "Undo from one save is covered as soon as the next drawer opens"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Setting every quantity to 0 saves an order without items. Undo brings it back, but nothing warns."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 4.2,
+     "wrongTurns": 2,
+     "firstPressRight": 10,
+     "ease": 4.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 4.4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.6
+      }
+     }
+    }
+   },
+   "beside-the-page": {
+    "feel": "Fast and light. Rows and panel move together, and nothing has to be closed. A change counts at once, which takes a moment to trust.",
+    "easy": [
+     "The first press already lands on the record: nothing to close first",
+     "Arrow keys run through the list and the panel follows, up to a clear stop at the end",
+     "On a phone Previous and Next save the way back to the list"
+    ],
+    "hard": [
+     "There is no way to try a change without saving it. Undo disappears after some seconds",
+     "After a change the toast covers the last rows of the list, where a press then missed the row",
+     "With two panels at 1280 px the list is reduced to cards"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The toast still covers the bottom of the list on a wide screen until it goes away or is closed.",
+     "Escape in the search box closes the panel instead of clearing the search."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 3,
+     "wrongTurns": 2,
+     "firstPressRight": 8,
+     "ease": 5.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3.6,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.4,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 5.4
+      }
+     }
+    }
+   },
+   "half-open-sheet": {
+    "feel": "Natural on a phone: the map stays alive above the list, and the sheet follows the finger to the next height. Good for one-tap jobs, not for forms.",
+    "easy": [
+     "Who, where and when can be read without a press",
+     "Flicks and slow drags both end at a clear height, and the map fits itself to the space that is left",
+     "The arrow button and the keys do everything the handle does"
+    ],
+    "hard": [
+     "From one stop to the next always leads through the list, or a pin that may be out of view",
+     "At half height the last lines of a stop are cut off until the sheet is raised",
+     "Only one kind of change fits here"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "No previous and next between stops."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "docked-below": {
+    "feel": "A workbench. All columns stay, and the lines of the order get a proper table. Short orders leave a lot of empty white below.",
+    "easy": [
+     "Ten columns above and eight below, all readable at 1280 px",
+     "The tab stays the same from order to order, so comparing is quick",
+     "Folding it shows the whole list and keeps the order"
+    ],
+    "hard": [
+     "About eight rows of the list are in view, so later ones need a scroll first",
+     "Status, address and note are one tab away",
+     "On a phone it is just a page with tabs: the idea is gone there"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "A quantity of 0 stays as a line with 0, while the modal drawer removes it."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 3.6,
+     "wrongTurns": 2,
+     "firstPressRight": 10,
+     "ease": 4.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 3.2,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.6
+      }
+     }
+    }
+   },
+   "drawer-over-drawer": {
+    "feel": "Clear about where you are: the first drawer waits at the edge with your half-done work. Two different Save buttons ask for some care.",
+    "easy": [
+     "The half-done change was still there after the detour",
+     "The corrected product is highlighted and has the focus on return",
+     "Escape, Cancel, the back button and a press outside each go back one level only"
+    ],
+    "hard": [
+     "Getting all the way out takes two steps, three when something is unsaved",
+     "Save product counts at once and for every open order, Save order does not. One sentence at the top is the only warning",
+     "On a phone only the name on the back button says that a first drawer exists"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "On a phone the first drawer is completely hidden, so the two levels have to be remembered."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 4.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 6.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 5.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "Editing one record with several fields, then back to the list",
+    "option": "over-the-page",
+    "why": "Five presses with one Save at 1280 and 390 px, and the only one-layer option where a change can be dropped before it is saved: it asks first."
+   },
+   {
+    "for": "Working through many records",
+    "option": "beside-the-page",
+    "why": "Three records in 3 presses, against 6 in the modal drawer and 7 with stacked drawers. A single look-up took 1."
+   },
+   {
+    "for": "A list that belongs to a map, on a phone",
+    "option": "half-open-sheet",
+    "why": "The address was found without a press and a delivery was ticked off in 2, with the map in view all the time."
+   },
+   {
+    "for": "Records with a table of their own under a wide table",
+    "option": "docked-below",
+    "why": "All ten columns stayed while eight more showed the lines of the order. Next record as fast as beside the page, but status and address cost one press more."
+   },
+   {
+    "for": "Correcting a related record in the middle of a form",
+    "option": "drawer-over-drawer",
+    "why": "The only option that reached the price of a product from a half-changed order, and the change was still there afterwards. Slowest for everything else."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "over-the-page",
+    "severity": "major",
+    "what": "A double click on a row opened the drawer and closed it again: the second click landed on the dimmed page",
+    "fix": "The second click of a double click no longer counts as a press outside"
+   },
+   {
+    "option": "drawer-over-drawer",
+    "severity": "major",
+    "what": "The same double click on a row opened and closed the first drawer",
+    "fix": "Same fix, also for a double click beside the second drawer"
+   },
+   {
+    "option": "drawer-over-drawer",
+    "severity": "major",
+    "what": "It opened with a change nobody had made, so closing it asked about \"1 change\"",
+    "fix": "It opens clean; a change is there only after somebody makes one"
+   },
+   {
+    "option": "docked-below",
+    "severity": "major",
+    "what": "On a phone the button that opens a row was in a hidden column: rows could not be opened by keyboard or screen reader, and focus was lost on the way back",
+    "fix": "The customer name is the button at every width. Focus returns to it"
+   },
+   {
+    "option": "docked-below",
+    "severity": "minor",
+    "what": "The status was on a tab called Customer",
+    "fix": "The tab is called Details"
+   },
+   {
+    "option": "docked-below",
+    "severity": "minor",
+    "what": "Column names scrolled away, \"sat 26 dec\" was written in lower case, and phone cards had no order number",
+    "fix": "Header row stays, dates keep their capitals, the number is on the card"
+   },
+   {
+    "option": "beside-the-page",
+    "severity": "minor",
+    "what": "On a phone the row one came back to lay under the toast, and after Undo the focus was lost",
+    "fix": "The row is scrolled clear of the toast, and Undo puts the focus on the title of the open order"
+   },
+   {
+    "option": "half-open-sheet",
+    "severity": "minor",
+    "what": "With the sheet fully open the toast covered its title",
+    "fix": "The toast sits at the bottom edge there"
+   },
+   {
+    "option": "half-open-sheet",
+    "severity": "minor",
+    "what": "Pins were not on the streets named in the addresses, and street names were cut at the edge",
+    "fix": "Streets, pins and routes match the addresses; names that do not fit are left out"
+   },
+   {
+    "option": "over-the-page",
+    "severity": "minor",
+    "what": "Longer email addresses were cut off, and any order put on hold said that the suburb was missing",
+    "fix": "Email takes two thirds of the line; the sentence shows only where the address really is incomplete"
+   },
+   {
+    "option": "over-the-page",
+    "severity": "minor",
+    "what": "The focus ring ran through the second line of a row, in all four options with a table",
+    "fix": "The ring goes around the whole row"
+   }
+  ]
+ }
 }

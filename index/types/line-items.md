@@ -3,60 +3,60 @@
 
 Let someone add several lines to a quote, invoice or order, with correct totals.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line item editor, editable line items, expandable rows, quick add products, paste from spreadsheet, barcode entry, quote sections, invoice lines, repeater, repeating field group, field array, add another, order lines, quote builder, product picker, bulk add, quick order.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the same people enter lines every day at a desk: **Line item grid** (`keyboard-grid`). An item is three letters, Enter, a number, Enter. Nothing opens or closes, so the hands stay on the keys.
-- If people enter two to five things, and each one has several fields to fill: **Repeating field group** (`add-another-block`). It is an ordinary form repeated. Nobody has to learn it, and every field has its label in view.
-- If lines carry optional details such as a note, a supplier or a delivery place, or the work is done on a phone: **Expandable line items** (`line-opens-in-full`). The list stays short enough to read, and the rare fields appear only on the line that needs them.
-- If people do not know codes or exact names, and choose most lines from your own catalogue: **Product picker** (`pick-from-price-list`). They recognise the item instead of recalling it, and see what is already on the list while they choose.
+- If the same people enter lines every day at a desk: **Line item grid** (`keyboard-grid`). An item is a few letters, Enter, a number, Enter, and pasted rows become lines. Ten emailed codes took 4 presses at a desk.
+- If people enter two to five things, and each one has several fields to fill: **Repeating field group** (`add-another-block`). It is an ordinary form repeated, with every label in view. Changing or removing an item took 2 presses.
+- If lines carry optional details such as a note, a supplier or a delivery place, or the work is done on a phone: **Expandable line items** (`line-opens-in-full`). The list stays short enough to read, and rare fields appear only on the line that needs them. Not for speed: ten codes took 24 presses.
+- If people do not know codes or exact names, and choose most lines from your own catalogue: **Product picker** (`pick-from-price-list`). They recognise the item instead of recalling it. “3 whiteboard” and Enter adds three, and repeats are added together.
 - If the document has more than about 12 lines and somebody else has to understand it: **Line items with sections and subtotals** (`sections-and-extras`). Named sections with subtotals explain a large sum, and extras can be offered without adding to it.
-- If the list already exists somewhere else: a spreadsheet, an email, a shelf with barcodes: **Bulk add line items** (`paste-or-scan-many`). Forty rows go in at once, and only the few that could not be read ask for attention.
+- If the list already exists somewhere else: a spreadsheet, an email, a shelf with barcodes: **Bulk add line items** (`paste-or-scan-many`). Forty rows go in at once, and only the few that could not be read ask for attention. Ten codes with one mistake took 4 presses.
 
 ## Compare
 
 | Option | Speed for 10 lines | First use | Fields per line | Good up to | Phone |
 |---|---|---|---|---|---|
-| Line item grid | Fastest | Fair, keys are learned | 5, all visible | 200 lines | Needs a different layout |
-| Expandable line items | Medium | Good | 8 to 12, rare ones hidden | 40 lines | Same layout |
-| Repeating field group | Slow | Best, a plain form | 4 to 8, all visible | 5 items | Same layout, long page |
-| Product picker | Fast, prices take longer | Very good, press Add | Quantity, rest in a dialog | 60 lines | Picker on its own screen |
-| Line items with sections and subtotals | Fast, plus choosing a section | Fair, more to read | 4, in sections | 200 lines, folded | Needs a different layout |
-| Bulk add line items | Fastest above 10, clumsy below | Fair, needs codes | Item and quantity | 200 rows at once | Scan instead of paste |
+| Line item grid | Fast, and rows can be pasted | Fair, keys are learned | 5, all visible | 200 lines | Needs a different layout |
+| Expandable line items | Slow, one at a time | Good | 8 to 12, rare ones hidden | 40 lines | Same layout |
+| Repeating field group | Slow, and much scrolling | Best, a plain form | 4 to 8, all visible | 5 items | Same layout, long page |
+| Product picker | Good, about one press each | Very good, press Add | Quantity, rest in a dialog | 60 lines | Picker on its own screen |
+| Line items with sections and subtotals | Slow, no pasting | Fair, more to read | 4, in sections | 200 lines, folded | Needs a different layout |
+| Bulk add line items | Fastest, with codes | Fair, needs codes | Item and quantity | 200 rows at once | Scan instead of paste |
 
 ## Options
 
 ### 1. Line item grid (`keyboard-grid`)
 
-A table you type straight into; Enter starts the next line. Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines. Avoid when: People come once a month, work on a phone, or need more than about six fields for each line.
+A table you type straight into; Enter starts the next line. Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines. Avoid when: People come once a month, work on a phone, or need more than about six fields for each line. In the test: Quick and calm once the hands are on the keys; on a phone it turns into a list with a sheet and loses its speed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html)
 
 ### 2. Expandable line items (`line-opens-in-full`)
 
-Each line is one short row; press it to open all its fields. Best for: Lines with many optional details, and products used on a phone as much as at a desk. Avoid when: Every line needs most of its fields, or people enter twenty lines in a row.
+Each line is one short row; press it to open all its fields. Best for: Lines with many optional details, and products used on a phone as much as at a desk. Avoid when: Every line needs most of its fields, or people enter twenty lines in a row. In the test: Reads like the finished quote and changing one line is the easiest of all six, but a long list goes in one form at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html)
 
 ### 3. Repeating field group (`add-another-block`)
 
-The same small form repeats for each item; “Add another” adds the next. Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once. Avoid when: More than about six things, or lines with only a name and a number.
+The same small form repeats for each item; “Add another” adds the next. Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once. Avoid when: More than about six things, or lines with only a name and a number. In the test: Needs no explaining, but by the tenth item the page is very long and the start is out of sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/add-another-block.html)
 
 ### 4. Product picker (`pick-from-price-list`)
 
-Products on the left, the quote on the right; press Add to put one on it. Best for: Orders and quotes made mostly from your own products, by people who do not know the codes. Counters and tablets. Avoid when: Most lines are free text, or every price is negotiated line by line.
+Products on the left, the quote on the right; press Add to put one on it. Best for: Orders and quotes made mostly from your own products, by people who do not know the codes. Counters and tablets. Avoid when: Most lines are free text, or every price is negotiated line by line. In the test: The most forgiving way to add: you see the item, its price and whether it is on the quote already.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/pick-from-price-list.html)
 
 ### 5. Line items with sections and subtotals (`sections-and-extras`)
 
-Lines are grouped under headings with subtotals; some can be optional extras. Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras. Avoid when: Short invoices, and documents where every line must be paid.
+Lines are grouped under headings with subtotals; some can be optional extras. Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras. Avoid when: Short invoices, and documents where every line must be paid. In the test: Clear to read as a proposal; entering lines is an ordinary grid with more to look at.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/sections-and-extras.html)
 
 ### 6. Bulk add line items (`paste-or-scan-many`)
 
-Paste or scan many codes at once, then fix only the rows it could not match. Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner. Avoid when: Fewer than about eight lines, or items without codes.
+Paste or scan many codes at once, then fix only the rows it could not match. Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner. Avoid when: Fewer than about eight lines, or items without codes. In the test: Impressive for a list you already have, and slightly in the way for a single line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ Paste or scan many codes at once, then fix only the rows it could not match. Bes
 - Treating the empty last row as a mistake. It is ignored when saving.
 - Squeezing six columns onto a phone. Show a readable list and edit one line at a time.
 - Changing a line when the price list changes later. A line keeps the price it was added with.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A list that already exists in an email or a spreadsheet: **Bulk add line items**. Ten codes with one mistake took 4 presses at both widths, and it offered the right item for the bad code.
+- Best for People who enter invoices all day at a desk: **Line item grid**. Every small change took 3 presses, and ten pasted codes took 4, without leaving the list.
+- Best for Staff who do not know the codes: **Product picker**. Three whiteboards took 2 presses, repeats were added together, and the unknown code was refused before it was added.
+- Best for Changing lines on a phone, or lines with notes and other details: **Expandable line items**. A new quantity and discount took 2 presses at 390 px, on the same form as at 1280. Not for long lists: 24 presses for ten codes.
+- Best for A form that asks for two to five things: **Repeating field group**. Adding, changing and removing took 2 presses each with every label in view. Ten items took 22 to 24 and much scrolling.
+- Best for A long quote that a customer has to understand: **Line items with sections and subtotals**. The only one with subtotals and extras that are not counted. It is no faster to fill in: 21 presses for ten codes.
+
+Goals:
+1. The customer also wants three whiteboards. Put them in.
+2. Make it 20 chairs instead of 12, and knock 15 percent off them.
+3. Drop the desks, then change your mind.
+4. Hard: put in a job that is in no catalogue, “Cable tidy under desks”, two at 185.50, tax free.
+5. Hard: the customer emailed ten codes with amounts, one of them mistyped. Get them all in.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Line item grid | 5/5 | 3.8 | 5/5 | 5.8 | 5/5 | 4.2 | 5/5 | 5.4 | 0 |
+| Expandable line items | 5/5 | 7.4 | 5/5 | 5.6 | 5/5 | 7.2 | 5/5 | 5.4 | 2 |
+| Repeating field group | 5/5 | 7.2 | 5/5 | 5.4 | 5/5 | 6.6 | 5/5 | 5.4 | 1 |
+| Product picker | 5/5 | 4.8 | 5/5 | 6 | 5/5 | 5.4 | 5/5 | 5.6 | 0 |
+| Line items with sections and subtotals | 5/5 | 7.2 | 5/5 | 5 | 5/5 | 7.2 | 5/5 | 5.2 | 0 |
+| Bulk add line items | 5/5 | 3.8 | 5/5 | 5.8 | 5/5 | 3.8 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

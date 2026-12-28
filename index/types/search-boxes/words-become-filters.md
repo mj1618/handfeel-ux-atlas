@@ -37,12 +37,14 @@ Rebuild it with the product's own components.
 - The same filter twice means either value; different filters must all be true; a minus in front means not
 - A space ends a value from a fixed list. Names, dates and items may contain spaces and end with Enter or Tab
 - Plain text filters the table while you type; half a filter such as "cust" does not
+- Payment words also work as plain text, so "harlow unpaid" finds the right orders before anybody learns a filter name. When the whole text is a value, the filter is suggested first
 - Words followed by a filter name split by themselves: "bellbird status:unpaid" becomes two tokens
-- Leave out a text suggestion that would find nothing, so the message under the field stays visible
+- Leave out a plain text suggestion when it would stand alone or find nothing: the table already shows the answer, and the list would cover the count
 - Counts beside suggestions include the tokens already there
 - Pasting "status:unpaid over:200" makes tokens. Copy search gives the same text
 - A token that cannot be used stays, marked, and is left out of the search
 - The search is kept in the address
+- Adding a filter that is already there changes nothing and says so
 
 ## States
 

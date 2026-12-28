@@ -18,7 +18,7 @@
   .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
   .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
   @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
-  .page { max-width: 1064px; }
+  .page { max-width: 1064px; min-height: calc(100dvh - 61px); }
   .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: 28px; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
   .views { display: none; }
@@ -58,7 +58,7 @@
   .bar .ui-savebar { position: static; border: 0; max-width: 1064px; margin-inline: auto; padding: 10px 32px; min-height: 60px; } .bar p { display: flex; align-items: center; gap: 8px; } .bar .is-good { color: var(--good); }
   @media (max-width: 980px) { .cols { gap: 40px; grid-template-columns: minmax(0, 1fr) 320px; } .stage { padding: 20px 16px; } }
   @media (max-width: 860px) {
-    .page { min-height: calc(100dvh - 61px); } .bar .ui-savebar { padding-inline: 16px; }
+    .bar .ui-savebar { padding-inline: 16px; }
     .views { display: inline-flex; } .cols { grid-template-columns: minmax(0, 1fr); } .see { position: static; }
     [data-view="edit"] .see, [data-view="preview"] .form { display: none; }
     .see__title { display: none; } .see .ui-segment { width: 100%; } .see .ui-segment > button { flex: 1; }
@@ -69,7 +69,7 @@
 <body>
 <main class="page" data-view="edit" id="page">
   <header class="top"><div><h1>Your profile</h1><p class="lead">How your team and your customers see you.</p></div>
-    <span class="ui-segment views" role="group" aria-label="Show" id="views"><button type="button" aria-pressed="true" data-value="edit">Edit</button><button type="button" aria-pressed="false" data-value="preview">Preview</button></span></header>
+    <span class="ui-segment views" role="group" aria-label="Show" id="views"><button type="button" aria-pressed="true" value="edit">Edit</button><button type="button" aria-pressed="false" value="preview">Preview</button></span></header>
   <div class="cols">
     <form class="form" id="form" novalidate>
       <div id="photo"></div>
@@ -83,7 +83,7 @@
       </div>
     </form>
     <section class="see" aria-label="Preview">
-      <div class="see__head"><h2 class="see__title">Preview</h2><span class="ui-segment" role="group" aria-label="Seen by" id="by"><button type="button" aria-pressed="true" data-value="team">Your team</button><button type="button" aria-pressed="false" data-value="customers">Customers</button></span></div>
+      <div class="see__head"><h2 class="see__title">Preview</h2><span class="ui-segment" role="group" aria-label="Seen by" id="by"><button type="button" aria-pressed="true" value="team">Your team</button><button type="button" aria-pressed="false" value="customers">Customers</button></span></div>
       <div class="stage" id="stage"></div>
       <ul class="notes" id="notes"></ul>
     </section>
@@ -166,6 +166,8 @@
     at.onkeydown = (e) => { if (e.key === 'Escape' && crop) { e.stopPropagation(); id('no').click(); } };
     if (focus) frame.focus();
   }
+  /* The preview turns to the people who will see what is being typed. */
+  const seenBy = (who) => { by = who; $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.value === who)); };
   const changed = () => Object.keys(NAMES).filter((k) => draft[k] !== saved[k]);
   function bar(done) {
     const c = changed(); if (c.length) was = null;
@@ -176,17 +178,18 @@
   }
   function draw(focus) { FIELDS.forEach((k) => { if (id(k).value !== draft[k]) id(k).value = draft[k]; }); count(); photo(focus); preview(); bar(); }
   const count = () => { const n = MAX - draft.about.length; id('about-n').textContent = n < 0 ? `${-n} too many` : n <= 40 ? `${n} left` : `Up to ${MAX} characters`; };
-  FIELDS.forEach((k) => id(k).addEventListener('input', () => { draft[k] = id(k).value; if (id(k).hasAttribute('aria-invalid')) wrongQuiet(k); if (k === 'about') count(); if (k === 'full' && !draft.photo && !crop) photo(); preview(); bar(); }));
+  FIELDS.forEach((k) => id(k).addEventListener('input', () => { draft[k] = id(k).value; if (id(k).hasAttribute('aria-invalid')) wrongQuiet(k); if (k === 'about') count(); seenBy(k === 'shown' ? 'customers' : 'team'); if (k === 'full' && !draft.photo && !crop) photo(); preview(); bar(); }));
   const wrongQuiet = (k) => { id(k).removeAttribute('aria-invalid'); id(k + '-e').hidden = true; };
   id('form').onsubmit = async (e) => {
     e.preventDefault(); if (crop || !changed().length) return;
     const long = draft.about.length - MAX; let bad = false;
+    if (long > 0 || !draft.full.trim()) view('edit');
     if (long > 0) bad = wrong(id('about'), `Take out ${long} ${long === 1 ? 'character' : 'characters'}. There is room for ${MAX}.`);
     if (!draft.full.trim()) bad = wrong(id('full'), 'Type your name, so your team knows who you are.');
-    if (bad) { view('edit'); return; }
-    await busy(id('save')); was = saved; saved = { ...draft }; bar(true);
+    if (bad) return;
+    await busy(id('save')); was = saved; saved = { ...draft }; bar(true); id('undo').focus({ preventScroll: true });
   };
-  id('undo').onclick = () => { if (was && !changed().length) { saved = was; was = null; draft = { ...saved }; draw(); ui.say('Your old profile is back.'); } else { draft = { ...saved }; wrongQuiet('full'); wrongQuiet('about'); draw(); ui.say('Changes discarded.'); } id('full').focus({ preventScroll: true }); };
+  id('undo').onclick = () => { if (was && !changed().length) { saved = was; was = null; draft = { ...saved }; draw(); ui.say('Your old profile is back.'); } else { draft = { ...saved }; wrongQuiet('full'); wrongQuiet('about'); draw(); ui.say('Changes discarded.'); } (id('full').offsetParent ? id('full') : $('#views [aria-pressed="true"]')).focus({ preventScroll: true }); };
 
   const start = (p) => { crop = { ...p }; photo(true); preview(); bar(); };
   const refuse = (t) => { const e = id('photo-e'); id('photo-h').hidden = true; e.hidden = false; e.innerHTML = I('alert', 'sm') + `<span>${esc(t)}</span>`; };
@@ -203,7 +206,7 @@
     img.onload = () => img.naturalWidth < 200 || img.naturalHeight < 200 ? refuse('That photo is too small and would look blurred. Choose one of at least 200 by 200 pixels.') : start(centred(url, img.naturalWidth / img.naturalHeight));
     img.onerror = () => refuse('That file could not be opened. Try another photo.'); img.src = url;
   };
-  const view = (v) => { id('page').dataset.view = v; $$('#views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  const view = (v) => { id('page').dataset.view = v; $$('#views button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
   id('views').addEventListener('ui:change', (e) => view(e.detail.value));
   id('by').addEventListener('ui:change', (e) => { by = e.detail.value; preview(); });
 
@@ -211,7 +214,7 @@
   if (ui.state === 'editing') { draft = { ...draft, role: 'Head of customer support', vis: 'team' }; draw(); }
   if (ui.state === 'crop') start(STAFF);
   if (ui.state === 'saved') { was = { ...saved, role: 'Customer support' }; bar(); }
-  if (ui.state === 'customers') { $('#by [data-value=customers]').click(); view('preview'); by = 'customers'; preview(); $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); }
+  if (ui.state === 'customers') { $('#by [value=customers]').click(); view('preview'); }
   if (ui.state === 'wrong') { draft = { ...draft, full: '' }; draw(); wrong(id('full'), 'Type your name, so your team knows who you are.'); }
 })();
 </script>

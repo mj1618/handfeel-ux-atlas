@@ -43,7 +43,7 @@
   .step__body .ui-art { width: 176px; height: 124px; margin-top: -12px; }
   .step__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
   @media (prefers-reduced-motion: no-preference) { .step.is-just .step__body { animation: open var(--dur-2) var(--ease-out); } @keyframes open { from { opacity: 0; translate: 0 -4px; } } }
-  .slim { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 10px 10px var(--sp-5); } .slim p { flex: 1; min-width: 0; margin: 0; }
+  .slim { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 10px 10px var(--sp-5); } .slim p { flex: 1; min-width: 0; margin: 0; } .slim__bad { color: var(--bad); }
   .end { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-6); align-items: center; padding: var(--sp-5) var(--sp-6); }
   .end h2 { margin: 0 0 4px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .end h2:focus { outline: 0; } .end p { margin: 0 0 var(--sp-3); max-width: 52ch; text-wrap: pretty; } .end .ui-art { width: 176px; height: 132px; }
   @media (max-width: 640px) {
@@ -51,7 +51,7 @@
     .guide__head { padding: var(--sp-4) var(--sp-2) var(--sp-3) var(--sp-4); } .guide__count { padding-right: 8px; }
     .steps { padding: 0 4px 4px; }
     .step__head { min-height: 52px; } .step__body { grid-template-columns: minmax(0, 1fr); padding: 0 12px 16px; } .step__body .ui-art { display: none; } .step__go .ui-btn { flex: 1 1 100%; min-height: 44px; }
-    .step__head { flex-wrap: wrap; row-gap: 0; } .step__name { flex: 1 1 calc(100% - 40px); } .step__meta { padding-left: 32px; flex: 1 1 100%; white-space: normal; } .is-open .step__meta { display: none; }
+    .step__head { flex-wrap: wrap; row-gap: 0; } .step__name { flex: 1 1 calc(100% - 40px); } .step__meta { padding-left: 32px; flex: 1 1 100%; white-space: normal; } .is-open .step__meta, .step__meta:empty { display: none; }
     .slim { flex-wrap: wrap; padding: 12px 8px 12px 16px; }
     .end { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4); } .end .ui-art { order: -1; width: 144px; height: 108px; margin-bottom: -12px; }
   }
@@ -80,20 +80,22 @@
   const customers = [];
   const text = (id, label, value = '', more = '', err = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" name="${id}" value="${E(value)}" autocomplete="off" ${more}>${err ? `<p class="ui-error" id="${id}-e" hidden>${I('alert', 'sm')}<span>${err}</span></p>` : ''}</div>`;
   const pick = (id, label, options, err = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}" name="${id}">${options.map((o) => Array.isArray(o) ? `<option value="${E(o[0])}">${E(o[1])}</option>` : `<option>${E(o)}</option>`).join('')}</select></span>${err ? `<p class="ui-error" id="${id}-e" hidden>${I('alert', 'sm')}<span>${err}</span></p>` : ''}</div>`;
-  const radios = (name, legend, rows) => `<fieldset class="ui-choices ui-choices--list" style="margin:0"><legend>${legend}</legend>${rows.map(([v, a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</fieldset>`;
+  const radios = (name, legend, rows) => `<div role="radiogroup" aria-labelledby="${name}-l"><p class="ui-label" id="${name}-l" style="margin:0 0 8px">${legend}</p><div class="ui-choices ui-choices--list">${rows.map(([v, a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div></div>`;
   const mail = (v) => /^\S+@\S+\.\S+$/.test(v), filled = (v) => v.trim() !== '';
   const FORMS = {
     business: { title: 'Add your business details', go: 'Save details', body: () => `<div class="ui-fields">${text('bname', 'Business name', 'Brightwater Electrical', 'data-check="filled" aria-describedby="bname-e"', 'Enter the business name')}${text('street', 'Address', '18 Foundry Lane, Preston 3072')}${text('phone', 'Phone for customers', '', 'inputmode="tel"')}</div>` },
     customers: { title: 'Add a customer', go: 'Add customer', body: () => `<div class="ui-fields">${text('cname', 'Customer name', '', 'autofocus data-check="filled" aria-describedby="cname-e"', 'Enter a name')}${text('cmail', 'Email for invoices', '', 'type="email" data-check="mail" aria-describedby="cmail-e"', 'Enter an email address, such as office@acme.example')}</div>` },
-    bank: { title: 'Connect your bank account', go: 'Connect account', body: () => `<div class="ui-fields">${pick('bankname', 'Bank', [['', 'Choose your bank'], 'Harbour Bank', 'Southern Mutual', 'Union Street Credit'], 'Choose your bank')}${text('holder', 'Account holder', 'Brightwater Electrical', 'data-check="filled" aria-describedby="holder-e"', 'Enter the name on the account')}</div><p class="ui-help" style="margin:16px 0 0">Your bank confirms the account, usually within 1 business day.</p>` },
+    bank: { title: 'Connect your bank account', go: 'Connect account', body: () => `<div class="ui-fields">${pick('bankname', 'Bank', [['', 'Choose your bank'], 'Harbour Bank', 'Southern Mutual', 'Union Street Credit'], 'Choose your bank')}${text('holder', 'Account holder', 'Brightwater Electrical', 'data-check="holder" aria-describedby="holder-e"', 'Enter the name on the account')}</div><p class="ui-help" style="margin:16px 0 0">Your bank confirms the account, usually within 1 business day.</p>` },
     cards: { title: 'Turn on card payments', go: 'Turn on', body: () => `<p style="margin:0 0 16px">Customers get a Pay now button on every invoice. Each payment costs 1.7% plus 30 cents.</p>${radios('fee', 'Who pays the fee?', [['us', 'We pay it', 'The customer pays the invoice total'], ['them', 'The customer pays it', 'Added to the total when they pay by card']])}` },
     invoice: { title: 'Send your first invoice', go: 'Send invoice', body: () => `<div class="ui-fields">${pick('icust', 'Customer', customers)}${text('ifor', 'What is it for?', '', 'autofocus data-check="filled" placeholder="Switchboard repair" aria-describedby="ifor-e"', 'Say what the invoice is for')}<div class="ui-field"><label class="ui-label" for="iamt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="iamt" name="iamt" inputmode="decimal" placeholder="0.00" data-check="amount" aria-describedby="iamt-e"></div><p class="ui-error" id="iamt-e" hidden>${I('alert', 'sm')}<span>Enter an amount above 0</span></p></div></div>` },
     team: { title: 'Invite a colleague', go: 'Send invitation', body: () => `<div class="ui-fields">${text('tmail', 'Email', '', 'type="email" autofocus data-check="mail" aria-describedby="tmail-e"', 'Enter an email address, such as sam@brightwater.example')}${pick('role', 'Can', ['Create and send invoices', 'Do everything', 'Only look'])}</div>` },
   };
-  const CHECKS = { filled, mail, amount: (v) => +v.replace(/[,$\s]/g, '') > 0 };
+  const CHECKS = { filled, mail, amount: (v) => +v.replace(/[,$\s]/g, '') > 0, holder: (v) => filled(v) && !(refused && v.trim() === refused.holder && $('#bankname').value === refused.bank) };
+  let refused = null;   // what the bank turned down: the form opens with it, says what is wrong, and does not take it again
+  function showRefused(a) { refused = a; $('#bankname').value = a.bank; const h = $('#holder'); h.value = a.holder; $('#holder-e span').textContent = `${a.bank} could not match this name. Enter it exactly as it is on your bank statement.`; bad(h, true); h.focus(); h.select(); }
   let doing = null, after = null;
   function openStep(id, by, then) {
-    const f = FORMS[id]; doing = id; after = then;
+    const f = FORMS[id]; doing = id; after = then; refused = null;
     $('#do-t').textContent = f.title; $('#do-b').innerHTML = f.body(); $('#do-go').textContent = f.go;
     const sel = $('#bankname'); if (sel) { sel.dataset.check = 'filled'; sel.setAttribute('aria-describedby', 'bankname-e'); }
     ui.open('do', by); ($('#do-b [autofocus]') ?? $('#do-b input, #do-b select'))?.focus();
@@ -150,7 +152,7 @@
     const g = $('#guide'), n = STEPS.filter((s) => state(s) === 'done').length, all = STEPS.every(settled), nx = next();
     g.hidden = gone;
     if (all) g.innerHTML = `<div class="end"><div><h2 id="g-t" tabindex="-1">Your account is set up</h2><p>${sent ? `Your first invoice is on its way to ${E(sent.to)}. We email you when it has been opened, and again when it is paid.` : 'You can send invoices and take payments.'}</p>${STEPS.filter((s) => state(s) === 'skipped').map((s) => `<p class="ui-muted">Skipped: “${s.name}”. You can still do it in Settings.</p>`).join('')}<div class="step__go" style="margin-top:16px"><button class="ui-btn ui-btn--primary" id="shut">Close the guide</button></div></div>${ui.art('done')}</div>`;
-    else if (hidden) g.innerHTML = `<div class="slim"><p><b id="g-t">Set up your account</b> <span class="ui-muted">${n} of ${STEPS.length} done${nx ? `. Next: ${nx.name.toLowerCase()}` : ''}</span></p><button class="ui-btn ui-btn--sm" id="toggle" aria-expanded="false">Show steps</button></div>`;
+    else if (hidden) g.innerHTML = `<div class="slim"><p><b id="g-t">Set up your account</b> <span class="ui-muted">${n} of ${STEPS.length} done${!nx ? '. Waiting for your bank' : state(nx) === 'problem' ? '.' : `. Next: ${nx.name.toLowerCase()}`}</span>${nx && state(nx) === 'problem' ? ` <span class="slim__bad">Needs a fix: ${nx.name.toLowerCase()}</span>` : ''}</p><button class="ui-btn ui-btn--sm" id="toggle" aria-expanded="false">Show steps</button></div>`;
     else g.innerHTML = `<header class="guide__head"><h2 id="g-t" tabindex="-1">Set up your account</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="toggle" aria-expanded="true">Hide steps</button><div class="guide__count"><span class="ui-num">${n} of ${STEPS.length} done</span><progress class="ui-progress" max="${STEPS.length}" value="${n}" aria-label="Steps done"></progress></div></header>
       <ol class="steps">${STEPS.map((s) => { const st = state(s), on = open === s.id; return `<li class="step is-${st}${on ? ' is-open' : ''}${just === s.id ? ' is-new' : ''}${on && just ? ' is-just' : ''}"><h3><button class="step__head" id="h-${s.id}" data-open="${s.id}" aria-expanded="${on}" aria-controls="b-${s.id}">${mark(st)}<span class="step__name">${s.name}</span><span class="step__meta">${E(meta(s))}</span></button></h3><div class="step__body" id="b-${s.id}" ${on ? '' : 'hidden'}><div>${on ? inside(s) : ''}</div>${on ? PICS[s.id] : ''}</div></li>`; }).join('')}</ol>`;
     $('#figs').innerHTML = [['Waiting to be paid', sent ? ui.money(sent.sum) : '$0.00', sent ? '1 invoice' : 'No invoices yet'], ['Overdue', '$0.00', ''], ['Paid this month', '$0.00', '']].map(([a, b, c]) => `<div class="ui-stat"><dt>${a}</dt><dd>${b}${c ? ` <span class="ui-delta">${c}</span>` : ''}</dd></div>`).join('');
@@ -180,7 +182,7 @@
     else if (b.id === 'shut') { gone = true; draw(); const h = $('h1'); h.tabIndex = -1; h.style.outline = 'none'; h.focus(); note('Setup guide closed', { action: 'Undo', onAction() { gone = false; draw('g-t'); } }); }
     else if (b.dataset.open) { setOpen(open === b.dataset.open ? null : b.dataset.open); draw(b.id); }
     else if (b.dataset.show) { setOpen(b.dataset.show); draw('h-' + b.dataset.show); }
-    else if (b.dataset.do) { openStep(b.dataset.do, b, finished); const a = at[b.dataset.do]; if (a?.holder) { $('#bankname').value = a.bank; $('#holder').value = a.holder; $('#holder').select(); } }
+    else if (b.dataset.do) { openStep(b.dataset.do, b, finished); const a = at[b.dataset.do]; if (a?.state === 'problem') showRefused(a); }
     else if (b.dataset.skip) { const id = b.dataset.skip, before = open; at[id] = { state: 'skipped' }; setOpen(next()?.id ?? STEPS.find((x) => !settled(x))?.id ?? null); draw(STEPS.every(settled) ? 'g-t' : 'h-' + (open ?? id)); note(`Skipped “${step(id).name}”`, { action: 'Undo', onAction() { delete at[id]; gone = false; setOpen(before); draw('h-' + id); } }); }
   };
   function start(name) {
@@ -191,7 +193,7 @@
     if (name === 'problem') { cust(); at.bank = { state: 'problem', bank: 'Harbour Bank', holder: 'Brightwater Electric' }; at.team = { state: 'done', text: 'Marcus Lee has joined.' }; }
     if (name === 'hidden') { hidden = true; cust(); }
     if (name === 'done') { cust(); at.bank = { state: 'done' }; at.cards = { state: 'done' }; at.invoice = { state: 'done' }; at.team = { state: 'skipped' }; sent = { to: 'Bellbird Primary School', sum: 480 }; }
-    open = name === 'waiting' ? 'cards' : next()?.id ?? null; draw();
+    open = next()?.id ?? STEPS.find((x) => !settled(x))?.id ?? null; draw();
   }
   document.addEventListener('ui:state', (e) => start(e.detail.state)); start(ui.state);
 </script>

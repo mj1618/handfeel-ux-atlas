@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'plan', part: 'Your account', name: 'Choose a plan', short: 'your plan', f: ['plan'] },
     { id: 'call', part: 'Your account', name: 'Book your ID check', short: 'your ID check', hint: 'A video call of about 10 minutes.', f: ['call', 'note'], wait: () => a.others !== 'no' && !yes('owner') ? 'Opens when the other owner has confirmed.' : '' },
   ];
-  const a = {}, papers = { owner: {}, reg: {} }; let at = '', timer, news = '', had = 0;
+  const a = {}, papers = { owner: {}, reg: {} }; let at = '', timer, news = '', had = 0, told = null;
   const TOUCH = matchMedia('(pointer: coarse)').matches;
   const T = (id) => TASKS.find((t) => t.id === id), tasks = () => TASKS.filter((t) => !t.when || t.when());
   const yes = (id) => !!(papers[id].files || papers[id].agreed);
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const l = tasks(), n = l.filter(done).length, nx = nextTask(), parts = [...new Set(l.map((t) => t.part))], all = n === l.length, rest = l.length - n;
     const stuck = !nx && !all;
     by('col').innerHTML = '<div class="hub__top"><div><h1 tabindex="-1">Open a business account</h1><p class="lead">' + (all ? 'Everything is here. Read it once more, then send it.' : stuck ? 'There is nothing for you to do right now. We email you when somebody answers.' : 'Any order, any day. Your answers are kept until ' + KEPT + '.') + '</p></div>' + (nx ? '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="' + nx.id + '">' + (n || l.some(begun) ? 'Carry on with ' : 'Start with ') + nx.short + '</button>' : '') +
-      '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (news && !all && l.some((t) => t.id === news) && yes(news) ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
+      '<div class="hub__bar"><div class="ui-spread ui-small" style="margin-bottom:6px"><b>' + n + ' of ' + l.length + ' done</b></div><progress class="ui-progress" max="' + l.length + '" value="' + n + '" aria-label="' + n + ' of ' + l.length + ' done"></progress></div></div>' + (told ? '<div class="ui-alert ui-alert--info news">' + ui.icon('info') + '<div class="ui-alert__body"><p class="ui-alert__title">' + told[0] + '</p><p>' + told[1] + '</p></div></div>' : '') + (news && !all && !told && l.some((t) => t.id === news) && yes(news) ? '<div class="ui-alert ui-alert--good news">' + ui.icon('check-circle') + '<div class="ui-alert__body"><p class="ui-alert__title">' + PAPER[news].news + '</p><p>' + PAPER[news].then + '</p></div></div>' : '') +
       parts.map((p) => '<section class="part"><h2>' + p + '</h2><ul class="tasks">' + l.filter((t) => t.part === p).map((t) => { const b = blocked(t), ln = line(t); return '<li><span class="task__name">' + (b ? '<span>' + t.name + '</span>' : '<button type="button" data-to="' + t.id + '" aria-describedby="s-' + t.id + '">' + t.name + '</button>') + (ln ? '<small>' + ln + '</small>' : '') + '</span><span id="s-' + t.id + '">' + state(t) + '</span></li>'; }).join('') + '</ul></section>').join('') +
       '<div class="hub__end">' + (all ? '<p>By sending it you confirm that these answers are true and that you may open an account for this business.</p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">Send application</button>' : '<p class="ui-muted">You can send it when ' + (rest === 1 ? 'the last one is' : 'the other ' + rest + ' are') + ' done.</p>') + '</div>';
     if (focusOn) { const b = $('.tasks [data-to="' + focusOn + '"]'); if (b) { b.focus({ preventScroll: true, focusVisible: false }); b.closest('li').scrollIntoView({ block: 'nearest' }); } }
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function files(id) { const box = $('#p-' + id + ' [data-file]'), v = papers[id]; if (!box) return; box.innerHTML = v.files ? '<div class="filed">' + ui.icon('file') + '<span class="ui-two"><span>' + esc(v.files) + '</span><small>Added today</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-unfile="' + id + '">Remove</button></div>' : '<label class="ui-drop">' + ui.icon('upload') + '<b>' + PAPER[id].drop[+TOUCH] + '</b><span>' + (TOUCH ? 'Take a photo or choose a PDF' : 'or choose a photo or a PDF') + ', up to 20 MB</span><input type="file" accept="image/*,.pdf" aria-label="Choose the file"></label>'; }
   const wrongPaper = (id, msg) => { const p = by('pe-' + id); p.hidden = !msg; $('span', p).textContent = msg; };
   function open(id, push = true) {
-    at = id; had = tasks().length; clearTimeout(timer); if (push) past.go({ at }); const t = T(id), nx = tasks().find((x) => x.id !== id && !blocked(x) && !done(x) && !waits(x)); by('leave').hidden = false;
+    at = id; had = tasks().length; told = null; clearTimeout(timer); if (push) past.go({ at }); const t = T(id), nx = tasks().find((x) => x.id !== id && !blocked(x) && !done(x) && !waits(x)); by('leave').hidden = false;
     const body = t.paper ? paper(id) : t.f.map((f) => field(f, a)).join('');
     by('col').innerHTML = '<form class="page" id="form" novalidate><div class="top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="list">' + ICON('arrow-left') + 'All tasks</button></div><h1 tabindex="-1">' + t.name + '</h1>' + (t.hint ? '<p class="lead">' + t.hint + '</p>' : '') + '<div class="qs">' + body + '</div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Save and go back</button></div></form>';
     if (t.paper) files(id), words(); if (id === 'plan' && clash(a)) mark('plan', clash(a)); land($('h1'));
@@ -249,10 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (v.mode === 'ask') { if (m && !mailOk(m)) { wrongPaper(id, mailSays(m)); return by('pm-' + id).focus(); } v.mail = m; v.asked = !!m; v.files = ''; if (!m) v.agreed = false; } else { v.asked = false; v.agreed = false; }
     }
     if (at === 'biz' && a.others === 'no') papers.owner = {};
-    const [n, all] = count(t), was = t; back();
-    if (tasks().length > before) ui.toast('This adds a task: confirm the other owner.', { kind: 'info', action: 'Open it', onAction: () => open('owner') });
-    else if (tasks().length < before) ui.toast('You are the only owner, so confirming the other one is off the list.', { kind: 'info' });
-    else ui.say(was.name + ', ' + (n === all ? 'done' : n + ' of ' + all + ' done'));
+    const [n, all] = count(t), was = t, now = tasks().length;
+    /* In the list and not in a toast: on a phone a toast would cover the button of the next task. */
+    told = now > before ? ['This adds a task', 'Confirm the other owner is on the list now.'] : now < before ? ['One task less', 'You are the only owner, so nobody else has to confirm.'] : null;
+    back(); if (told) ui.say(told.join('. ')); else ui.say(was.name + ', ' + (n === all ? 'done' : n + ' of ' + all + ' done'));
   });
   by('col').addEventListener('change', (e) => { const m = /^m-(owner|reg)$/.exec(e.target.name); if (m) { papers[m[1]].mode = e.target.value; $$('#p-' + m[1] + ' [data-way]').forEach((w) => { w.hidden = w.dataset.way !== e.target.value; }); wrongPaper(m[1], ''); words(); } });
   by('col').addEventListener('ui:files', (e) => { const id = e.target.closest('[id^="p-"]').id.slice(2), f = e.detail.files[0]; if (f) { papers[id].files = f.name; files(id); ui.say(f.name + ' added'); $('[data-unfile]').focus({ focusVisible: false }); } });

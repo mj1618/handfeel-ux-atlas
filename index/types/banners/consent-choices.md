@@ -4,7 +4,7 @@
 A panel at the bottom asks about cookies, with equal buttons for yes and no.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Public sites and shops that count visits, personalise or advertise.
 - Avoid when: You only use what the site needs to work. Then do not ask; explain it on the privacy page.
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The page keeps free room below, as high as the panel, so the last lines and the footer can always be reached
 - No cross before the first answer. When it is opened again, the cross leaves everything as it was
 - If all switches are off, saving is the same as "Only necessary"
+- When the panel changes, presses are ignored for half a second. On a phone "Save my choices" comes where "Choose" was, and a double press would save an answer nobody gave
 
 ## States
 
@@ -81,3 +82,12 @@ The two equal buttons share one row, Choose is below them. With the choices open
 
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+
+## Tested by agents, not by people
+
+- Feel: A fair question: no is as easy as yes, and the shop works before you answer.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Easy: The two answers have the same size and style; The basket works before anything is answered; All switches start off
+- Hard: It cannot be put away without an answer; With the choices open it covers more than half of a phone
+- Still open: In the demo the answer is forgotten after a reload; the product has to keep it
+- Verdict: ship

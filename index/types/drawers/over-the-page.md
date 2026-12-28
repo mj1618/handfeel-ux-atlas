@@ -4,12 +4,12 @@
 Slides over the dimmed page. Finish or close it to go back.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Editing or creating one record from a list, filters with an Apply button, a quick look at details
 - Avoid when: People need the page behind while they work, go through many records in a row, or only have to answer yes or no
 - Gains: One clear task: nothing else can be pressed by mistake; Long forms fit, with Save always in view; Same behaviour from phone to wide screen; The list, its scroll and its filters are untouched underneath
-- Costs: The page behind cannot be used, so looking something up means closing; Going through ten records costs twenty presses; Needs a proper answer for unsaved changes
+- Costs: The page behind cannot be used, so looking something up means closing; Going through ten records costs twenty presses, and nothing in the list marks where you were; Needs a proper answer for unsaved changes
 - Seen in: Fluent 2 (overlay drawer), Base UI (drawer)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Dimmed page behind: cannot be clicked or scrolled
 2. Drawer on the right edge, full height, 480 px wide
 3. Head, fixed: "Order #4192", under it "Today, 2:14 pm", then copy link and close buttons
-4. Body, the only part that scrolls: a warning if the order is on hold, status and delivery side by side, name, email and phone side by side, address, items with a quantity stepper each, delivery and total, note
+4. Body, the only part that scrolls: a warning if the order is on hold, status and delivery side by side, name, email (two thirds) and phone (one third) on one line, address, items with a quantity stepper each, delivery and total, note
 5. Footer, fixed: number of unsaved changes on the left, Cancel and Save changes on the right
 
 ## Flow
@@ -32,6 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Without changes every way out closes at once
+- A double click on a row opens it once. The second click does not count as a press on the dimmed page
 - Setting a field back to its old value no longer counts as a change
 - The question appears in the footer, never as a dialog on top. Typing in a field takes it away again
 - Keep editing has the focus and sits where Cancel was, so a double click loses nothing. Discard is at the far left
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab and Shift+Tab: stay inside the drawer
 - Escape: closes it, or asks when there are changes. Escape again goes back to editing
 - Cmd or Ctrl+Enter: saves from any field
-- After closing, focus returns to the row
+- After closing, focus returns to the row, with a ring around the whole row
 
 ## On a phone
 
@@ -88,3 +89,12 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 - [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+
+## Tested by agents, not by people
+
+- Feel: Calm and safe. One thing on the screen, one Save button, and it asks before anything is lost. Slow as soon as there is a second record.
+- Reached 8 of 10 goals, 4.2 presses on average, ease 4.6 of 7
+- Easy: Save turns on after the first change and says how many there are; Leaving with a change asks in the footer, and a double press on Close loses nothing; The list is where it was afterwards, with the changed row in focus and Undo beside it
+- Hard: Three records took six presses, twice as many as in the panel beside the page; While it is open the list cannot be read, only seen through the dimming; Undo from one save is covered as soon as the next drawer opens
+- Still open: Setting every quantity to 0 saves an order without items. Undo brings it back, but nothing warns.
+- Verdict: ship

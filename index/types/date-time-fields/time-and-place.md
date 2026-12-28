@@ -85,6 +85,7 @@ The same two rows with the time at the right edge. The day takes the full width,
 ## Also consider
 
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 
 ## Tested by agents, not by people
 

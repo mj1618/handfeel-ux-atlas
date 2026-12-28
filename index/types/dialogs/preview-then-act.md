@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Creating an invoice, export, label or template from a page.
 - Avoid when: It takes longer than about five minutes or people do it all day. Give it a page of its own.
 - Gains: People see the result before they send it; Good defaults: three clicks from start to finish; Room to work without leaving the page
-- Costs: Needs a fast and true preview, which is most of the work; Covers the page; Tight on a phone; A kept draft also needs a way to start again
+- Costs: Needs a fast and true preview, which is most of the work; Covers the page; On a phone the preview must be enlarged to be read; A kept draft needs a way to throw it away
 - Seen in: IBM Carbon (progress modal), Adobe Spectrum (full-screen dialog)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/preview-then-act.html (add `?state=details`, `?state=send`, `?state=done`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg)
@@ -36,6 +36,8 @@ Rebuild it with the product's own components.
 - Changes show at once. If drawing takes longer than 200 ms, keep the old picture until the new one is ready. Never show a blank page.
 - Next and Back ignore clicks for 350 ms after a step changes, so a double-click cannot send the invoice.
 - Closing keeps the draft. The button on the page then says Finish invoice and opens the same step. Once it is sent the button says Open invoice and opens the "Invoice sent" view, so nobody sends it twice by accident.
+- While there is a draft, a bin stands beside Finish invoice. It discards at once, with Undo in a toast. If the invoice was already sent, discarding goes back to the sent version.
+- The heading takes 40 characters and the message 160. In the last 15 the field says how many are left.
 - Choosing PDF hides the address and changes the button to Download PDF.
 - The email address is checked when sending.
 - If sending fails, the message offers a PDF download, and the button says Try again.
@@ -59,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Fills the screen. The preview takes the top 38 percent and the fields scroll below it. The steps shrink to three lines with the name of the current one, and cannot be tapped: use Back. The main button fills the footer, with Back beside it.
+Fills the screen. The preview takes the top 38 percent and the fields scroll below it. It is too small to read there, so a tap on it, or on the button in its corner, opens it at 560 px wide over the fields. It scrolls both ways and a cross makes it small again. The steps shrink to three lines with the name of the current one, and cannot be tapped: use Back. The main button fills the footer, with Back beside it.
 
 ## Accessibility
 
@@ -89,8 +91,8 @@ Fills the screen. The preview takes the top 38 percent and the fields scroll bel
 ## Tested by agents, not by people
 
 - Feel: Reassuring: the invoice is there from the first second and every change shows at once.
-- Reached 9 of 9 goals, 3.2 presses on average, ease 6.1 of 7
-- Easy: Good defaults: Next, Next, Send; Each button says what comes next; A second press on Next does not send by accident
-- Hard: The preview is too small to read on a phone; Most keys of all options
-- Still open: No way to discard the draft and start again.; The heading stops at 40 characters without saying so.; No way to enlarge the preview on a phone.
-- Verdict: ship-with-caveats
+- Reached 9 of 9 goals, 5.3 presses on average, ease 6.2 of 7
+- Easy: Good defaults: Next, Next, Send; Each button says what comes next; If sending fails, a PDF is one press away
+- Hard: On a phone the preview has to be enlarged to be read, and then scrolled sideways; It covers the page completely
+- Still open: The PDF download only says that it happened. The demo makes no file.
+- Verdict: ship

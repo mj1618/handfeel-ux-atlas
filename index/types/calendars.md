@@ -79,6 +79,6 @@ A month that marks the days nobody filled in; save one and the next opens. Best 
 
 ## Often used with it
 
-[Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
+[Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=calendars. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.json

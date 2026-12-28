@@ -67,6 +67,8 @@ Nothing is hidden: every match is marked, and arrows jump from one to the next. 
 
 ## Pitfalls
 
+- Matching a number inside another number: "stapler 100" must not bring back every item whose code starts with 100
+- Saying nothing matches "harlow unpaid" while the word Unpaid is printed on the row; search the words people can see
 - Clearing the words after a search, so people must type them again to fix one letter
 - An empty page for no results, with no word on what was searched or what to try
 - Saying a phrase is not there when the same words stand in another order
@@ -79,6 +81,7 @@ Nothing is hidden: every match is marked, and arrows jump from one to the next. 
 - Hiding why something matched when the name does not contain the word
 - An icon alone on a wide screen, where a field would fit
 - Listing records the person may not open, which gives away that they exist
+- A long pasted word in the message for no results that pushes the page sideways on a phone
 
 ## Test results
 

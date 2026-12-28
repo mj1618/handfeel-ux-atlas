@@ -4,7 +4,7 @@
 Paste or scan many codes at once, then fix only the rows it could not match.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner
 - Avoid when: Fewer than about eight lines, or items without codes
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Paste, right: how many rows are ready and how many need the person; the rows to fix; “Add 37 rows”; Clear the list; a fold with the rows that are ready.
 4. A row to fix: its number, the text as it was pasted, what is wrong in red, and the ways out: the likely item, a search box, or Leave out.
 5. Scan, left: one box. Right: the last item in large letters, how many are on the quote now, One fewer, One more.
-6. Below: the lines on the quote, marked “new” or “was 12”, the totals and the save bar.
+6. Below: the lines on the quote, marked “new” or “was 12”, Add one line for a single item, the totals and the save bar.
 
 ## Flow
 
@@ -41,16 +41,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Scanning the same code again adds one more. “12*CH-BLK” adds twelve.
 - An unknown code while scanning adds nothing, says so in large letters, and leaves the box ready. A number typed before it (12*) is kept. With a real scanner add a short low sound.
 - “new” and “was 12” stay until the next change to that line.
+- One press on a number box selects what is in it, so typing replaces the old number.
+- In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
 
 ## States
 
-- Start: an empty box, what will happen, and an example with 40 rows.
+- Start: an empty box, what will happen, and “Try a sample list”, which fills in 40 rows.
 - Pasted: “37 of 40 rows are ready, 3 need fixing”.
 - All ready: only the button.
 - Added: marked lines and Undo.
 - Scanning: the last item in large letters.
 - Unknown code while scanning: “Nothing was added”, with the likely item and a one-off.
-- More than 200 rows: read the first 200 and say that the rest is still in the box.
+- Long lists: 230 rows were read at once. Above a size you choose, say how many were read and keep the rest in the box.
 
 ## Keyboard
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The box is short and the result stands under it. Scanning comes first in practice: the camera reads codes, each one gives a small buzz, and the last item stays at the bottom of the picture.
+The box is short and the result stands under it. In a real product put scanning first there: let the camera read codes, give a small buzz for each, and keep the last item in view. The demo only has the box for a scanner.
 
 ## Accessibility
 
@@ -87,3 +89,12 @@ The box is short and the result stands under it. Scanning comes first in practic
 - [Product picker](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md): Products on the left, the quote on the right; press Add to put one on it.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+
+## Tested by agents, not by people
+
+- Feel: Impressive for a list you already have, and slightly in the way for a single line.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 5.8 of 7
+- Easy: Ten codes with one mistake took 4 presses at both widths; Each doubtful row shows its text, the reason and the likely item; Undo takes the whole batch back and returns the list to the box
+- Hard: Adding a single line needs a scroll past the panel; Useless when the customer writes descriptions instead of codes
+- Still open: Scanning was tested by typing codes, not with a scanner or a camera.
+- Verdict: ship

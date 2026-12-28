@@ -3,7 +3,7 @@
 
 Prove it is really you, with something besides a password.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: 2FA, MFA, two-factor authentication, two-step verification, OTP, one-time password, verification code, authenticator app, TOTP, step-up authentication, sudo mode, recovery codes, backup codes, number matching, set up authenticator app, try another way, confirm it is you.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. One-time code input (`one-code-field`)
 
-Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number. Avoid when: People are asked many times a day, or the other device could show what is being approved.
+Type or paste the 6 digits we texted you, and you are signed in. Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number. Avoid when: People are asked many times a day, or the other device could show what is being approved. In the test: Quick and forgiving. A wrong digit costs one press to select and one key to replace, and the phone form needs a single press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html)
 
 ### 2. Two-factor setup (`set-it-up`)
 
-Scan a QR code with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up.
+Scan a QR code with your app, type one code to test it, save ten recovery codes. Best for: Turning the second step on, and moving it to another phone. Avoid when: An administrator hands out keys, or a passkey can do the job without any set-up. In the test: Slow but steady. One step open at a time, and it does not say it is on until a code was checked and the ten codes were saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/set-it-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/set-it-up.html)
 
 ### 3. Alternative verification methods (`choose-another-way`)
 
-A list of every way to sign in, with what you need and how long each takes. Best for: Everybody with more than one method, and the day the phone is gone. Avoid when: Only one method exists. Then add a second before you build this.
+A list of every way to sign in, with what you need and how long each takes. Best for: Everybody with more than one method, and the day the phone is gone. Avoid when: Only one method exists. Then add a second before you build this. In the test: Clear on a bad day. Every row says what it needs and how long it takes, and the slow way gives dates.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html)
 
 ### 4. Step-up authentication (`just-before-it-matters`)
 
-A dialog asks you to confirm it is you, only when you do something risky. Best for: Limits, payout accounts, exports, deleting, and changing how somebody signs in. Avoid when: Everything on the page is sensitive: then check at the door and sign people out sooner.
+A dialog asks you to confirm it is you, only when you do something risky. Best for: Limits, payout accounts, exports, deleting, and changing how somebody signs in. Avoid when: Everything on the page is sensitive: then check at the door and sign people out sooner. In the test: The lightest of the five. The question shows the exact change, and two presses later it is done.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html)
 
 ### 5. Push approval with number matching (`approve-on-your-phone`)
 
-The screen shows a number; press the same number in the app on your phone. Best for: People who have your app and approve often: banks, company sign-in, health records. Avoid when: Few people have the app, or they work where there is no signal.
+The screen shows a number; press the same number in the app on your phone. Best for: People who have your app and approve often: banks, company sign-in, health records. Avoid when: Few people have the app, or they work where there is no signal. In the test: Reassuring: the phone repeats amount and payee, and matching a number takes one look. A wrong number means starting over.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html)
 
 ## Pitfalls
@@ -67,6 +67,31 @@ The screen shows a number; press the same number in the app on your phone. Best 
 - Losing what was typed because the check had run out.
 - Support staff who can skip the check for a caller with a good story. Say plainly that they cannot.
 - Letting a check finish after "Cancel". Somebody cancels while the code is being checked, and the payment goes out anyway.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The second step at every sign-in: **One-time code input**. One entry on a computer and one press on a phone, and a wrong digit was put right in four actions.
+- Best for A few risky changes in a long session: **Step-up authentication**. Two presses, the change is shown before it is made, and closing left everything as it was.
+- Best for Payments, when people have your app: **Push approval with number matching**. Two presses and nothing typed, and the phone shows the amount and the payee.
+- Best for The usual method is gone: **Alternative verification methods**. The way back in after losing everything took one press. The others needed more, or only name a branch.
+- Best for Turning it on, or moving to a new phone: **Two-factor setup**. The only one that checks a code and has the recovery codes saved before anything changes.
+
+Goals:
+1. Get past the check and finish what I was doing.
+2. I put in a wrong answer: correct it and still finish.
+3. Hard case: my usual method is not working right now, so finish by a different route.
+4. I did not mean to do this: get out, and be sure nothing happened.
+5. Hard case: I have lost everything I could use. Find out how I ever get back in.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| One-time code input | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 6.4 | 0 |
+| Two-factor setup | 5/5 | 4.8 | 5/5 | 4.6 | 5/5 | 5 | 5/5 | 4.4 | 0 |
+| Alternative verification methods | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 5.6 | 0 |
+| Step-up authentication | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Push approval with number matching | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 

@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 1. Click Add people. The most likely ones are at the top, so often no search is needed.
 2. Click a row to tick it. The whole row works.
 3. Or type: "anna" leaves two Annas with the match marked. Enter ticks the highlighted row and selects the search text, so you can type the next name straight away.
-4. Show them lists only the ticked people. Show all goes back.
+4. Show them lists only the ticked people. There, Clear all removes every tick, and Show all goes back to the full list.
 5. Add 3 people: a short spinner, the dialog closes, and they stand at the top of the list, tinted. A toast offers Undo, which also brings the ticks back.
 
 ## Behaviour
@@ -63,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Fills the screen. The count stands above a full-width button. Cancel is left out because there is a cross. The cross keeps the ticks, so taking them off means Show them and a tap on each. The keyboard opens only when the search box is tapped, so the list is visible first. Rows are 60 px high.
+Fills the screen. The count stands above a full-width button. Cancel is left out because there is a cross. The cross keeps the ticks. To drop them, use Show them and then Clear all. The keyboard opens only when the search box is tapped, so the list is visible first. Rows are 60 px high.
 
 ## Accessibility
 
@@ -93,8 +93,8 @@ Fills the screen. The count stands above a full-width button. Cancel is left out
 ## Tested by agents, not by people
 
 - Feel: Fast. The likely people are on top, the count never leaves the screen, and closing costs nothing.
-- Reached 9 of 9 goals, 2.1 presses on average, ease 6.4 of 7
+- Reached 9 of 9 goals, 4.2 presses on average, ease 6.4 of 7
 - Easy: The number in the button says what will happen; Typing the next name replaces the last one; People already added are grey and say why
 - Hard: Nothing on screen says that Ctrl and Enter adds everyone; Cancel forgets the ticks and the cross keeps them, and only trying it shows that
-- Still open: A phone has no single press that clears all ticks.
+- Still open: There is no demo of adding that fails. Only loading the list can fail.
 - Verdict: ship

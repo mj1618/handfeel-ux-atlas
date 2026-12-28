@@ -3,8 +3,8 @@
 
 View or edit one record without leaving the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: side panel, slide-over, side sheet, bottom sheet, offcanvas, flyout panel, inspector, detail panel, split panel, peek.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: side panel, slide-over, side sheet, bottom sheet, offcanvas, flyout panel, inspector, detail panel, split panel, peek, drawer, modal drawer, push drawer, sheet, nested drawers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Modal drawer | Dimmed, cannot be used | Close, then open | One Save button | Narrow column, any length | Fills the screen |
 | Push side panel | Usable, gets narrower | One click or arrow key | Each field saves itself | Narrow column, any length | Becomes a full page |
-| Bottom sheet with snap points | Usable until fully open | One tap on map or list | One-tap actions | One line up to full screen | Made for it |
+| Bottom sheet with snap points | Usable until fully open | Back, then tap; or a pin | One-tap actions | One line up to full screen | Made for it |
 | Docked bottom panel | Usable, gets shorter | One click or arrow key | Each field saves itself | Full width, limited height | Becomes a full page |
 | Stacked drawers | Dimmed, cannot be used | Back, then open | One Save per drawer | Narrow column, any length | Top drawer covers the first |
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Modal drawer (`over-the-page`)
 
-Slides over the dimmed page. Finish or close it to go back. Best for: Editing or creating one record from a list, filters with an Apply button, a quick look at details. Avoid when: People need the page behind while they work, go through many records in a row, or only have to answer yes or no.
+Slides over the dimmed page. Finish or close it to go back. Best for: Editing or creating one record from a list, filters with an Apply button, a quick look at details. Avoid when: People need the page behind while they work, go through many records in a row, or only have to answer yes or no. In the test: Calm and safe. One thing on the screen, one Save button, and it asks before anything is lost. Slow as soon as there is a second record.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html)
 
 ### 2. Push side panel (`beside-the-page`)
 
-Pushes the page aside. The list stays usable and the panel follows your clicks. Best for: Going through a list of records, checking details while working in the list, comparing two records. Avoid when: Windows under about 1100 px are common, or the record needs a long form with one Save.
+Pushes the page aside. The list stays usable and the panel follows your clicks. Best for: Going through a list of records, checking details while working in the list, comparing two records. Avoid when: Windows under about 1100 px are common, or the record needs a long form with one Save. In the test: Fast and light. Rows and panel move together, and nothing has to be closed. A change counts at once, which takes a moment to trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html)
 
 ### 3. Bottom sheet with snap points (`half-open-sheet`)
 
-Drag it to one of three heights, so a list and a map share the screen. Best for: Maps, plans and photos on a phone, with a list or details that belong to them. Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top.
+Drag it to one of three heights, so a list and a map share the screen. Best for: Maps, plans and photos on a phone, with a list or details that belong to them. Avoid when: There is nothing useful to see behind it, people type long text, or a second sheet would have to open on top. In the test: Natural on a phone: the map stays alive above the list, and the sheet follows the finger to the next height. Good for one-tap jobs, not for forms.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html)
 
 ### 4. Docked bottom panel (`docked-below`)
 
-Opens under the table at full width. Drag the edge to change its height. Best for: Wide tables whose rows have lines of their own: orders, invoices, runs, bank lines, logs. Avoid when: Most people work on small laptops, or the detail is a short list of facts that fits a narrow panel.
+Opens under the table at full width. Drag the edge to change its height. Best for: Wide tables whose rows have lines of their own: orders, invoices, runs, bank lines, logs. Avoid when: Most people work on small laptops, or the detail is a short list of facts that fits a narrow panel. In the test: A workbench. All columns stay, and the lines of the order get a proper table. Short orders leave a lot of empty white below.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/docked-below.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/docked-below.html)
 
 ### 5. Stacked drawers (`drawer-over-drawer`)
 
-A second drawer opens on top. The first one waits at its edge, unchanged. Best for: Short side tasks in a form: add a missing product, fix a price, check a contact. Avoid when: One detour leads to another, the first drawer has little to lose, or most use is on phones.
+A second drawer opens on top. The first one waits at its edge, unchanged. Best for: Short side tasks in a form: add a missing product, fix a price, check a contact. Avoid when: One detour leads to another, the first drawer has little to lose, or most use is on phones. In the test: Clear about where you are: the first drawer waits at the edge with your half-done work. Two different Save buttons ask for some care.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/drawer-over-drawer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/drawer-over-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/drawer-over-drawer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/drawer-over-drawer.html)
 
 ## Pitfalls
@@ -58,11 +58,37 @@ A second drawer opens on top. The first one waits at its edge, unchanged. Best f
 - Focus lands on the top of the page after closing. Give it back to the row that opened the drawer, and leave the scroll alone.
 - Save scrolls away with a long form. The footer stays put and only the middle scrolls.
 - No address. Someone sends the link and their colleague sees the list, not the record. Put the record in the address, and let the browser's Back close the drawer.
+- A double click on a row opens the drawer and shuts it again, because the second click lands on the dimmed page. Ignore that second click.
 - A panel beside the page that traps focus or dims, or a drawer over the page that does neither. Decide which it is.
 - A handle as the only way to move or close a sheet. Many never see it, and a keyboard cannot drag.
 - A drawer that opens a drawer that opens a drawer. Two is the limit; the third is a page.
 - Toasts in the bottom right corner cover the drawer's Save button. Put them on the other side, or above the footer.
 - Used for a yes-or-no question. That is a confirmation, which belongs in the middle or at the button.
+
+## Test results
+
+Agent-driven browser session (Chromium, headless), same goals on every option, at 1280 px with a mouse and at 390 px with touch. Every goal starts from the demo as it opens, with one record already open, except the sheet, which opens on its list. A press is a click, tap, key, scroll or typed value; choosing from a drop-down counts as two, and it was set from the keyboard because its native menu cannot be seen in this browser. Pictures and presses came first, the source was read before the last fixes. The numbers are from the last run on the final version, by the same agent, who knew the screens by then., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Editing one record with several fields, then back to the list: **Modal drawer**. Five presses with one Save at 1280 and 390 px, and the only one-layer option where a change can be dropped before it is saved: it asks first.
+- Best for Working through many records: **Push side panel**. Three records in 3 presses, against 6 in the modal drawer and 7 with stacked drawers. A single look-up took 1.
+- Best for A list that belongs to a map, on a phone: **Bottom sheet with snap points**. The address was found without a press and a delivery was ticked off in 2, with the map in view all the time.
+- Best for Records with a table of their own under a wide table: **Docked bottom panel**. All ten columns stayed while eight more showed the lines of the order. Next record as fast as beside the page, but status and address cost one press more.
+- Best for Correcting a related record in the middle of a form: **Stacked drawers**. The only option that reached the price of a product from a half-changed order, and the change was still there afterwards. Slowest for everything else.
+
+Goals:
+1. Where does Grace Kim live?
+2. Sofia's parcel has just moved on a step. Put that in and make sure it stuck.
+3. What did Daniel, Sofia and Liam each buy? One after the other.
+4. Begin a change to Ahmed's, think better of it, and get out with nothing altered.
+5. Halfway through a change to Emma's, correct what a mug costs, then finish Emma's.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Modal drawer | 4/5 | 4 | 5/5 | 4.6 | 4/5 | 4.4 | 5/5 | 4.6 | 2 |
+| Push side panel | 4/5 | 2.4 | 4/5 | 5.4 | 4/5 | 3.6 | 4/5 | 4.8 | 2 |
+| Bottom sheet with snap points | 4/5 | 2 | 4/5 | 5.2 | 4/5 | 2 | 4/5 | 5.2 | 0 |
+| Docked bottom panel | 4/5 | 3.2 | 5/5 | 4.6 | 4/5 | 4 | 5/5 | 4.4 | 2 |
+| Stacked drawers | 5/5 | 5.8 | 5/5 | 4.8 | 5/5 | 6.2 | 5/5 | 4.8 | 0 |
 
 ## Often used with it
 

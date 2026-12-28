@@ -4,7 +4,7 @@
 A small card slides in at the bottom, says one thing and leaves by itself.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small good news that the page does not show by itself: sent, copied, created, saved in the background.
 - Avoid when: The page already shows the result, or people must act on the message. Use the page itself, a banner or a dialog.
@@ -87,3 +87,11 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+
+## Tested by agents, not by people
+
+- Feel: Clear and quiet. It tells, and that is all it does.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 2.9 of 7
+- Easy: All eight kinds can be compared in one look; An error waits for you; good news leaves by itself; Try again changes into the answer in the same place
+- Hard: On a wide screen the toast is far from what was pressed; After 6.5 seconds there is no trace of good news; No way back, so it fits only what needs none
+- Verdict: ship

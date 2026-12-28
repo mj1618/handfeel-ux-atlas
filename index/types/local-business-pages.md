@@ -75,6 +75,6 @@ Shows the wait at each branch now, and lets you join the queue from home. Best f
 
 ## Often used with it
 
-[Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md)
+[Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=local-business-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.json

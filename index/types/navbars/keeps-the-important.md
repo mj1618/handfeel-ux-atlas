@@ -85,6 +85,6 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 - Feel: A simple navbar that copes with any width. The current page is always there.
 - Reached 10 of 10 goals, 1.4 presses on average, ease 6.5 of 7
-- Easy: Dragged from 1200 to 340 px, links left one by one and none was cut off; The current page is marked on a phone too; The account is one tap away at every width
+- Easy: At 1200, 780 and 340 px the bar held what fitted, and no link was cut off; The current page is marked on a phone too; The account is one tap away at every width
 - Hard: On a phone Products moves under More when another page is open; Seven links wait under More on a phone
 - Verdict: ship

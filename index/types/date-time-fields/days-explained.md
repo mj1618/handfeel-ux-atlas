@@ -75,7 +75,7 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 
 ## The same job elsewhere
 
-- phone: The same month with the answer stuck to the bottom, or the next possible days as a list when fewer than eight exist.
+- phone: The same month with the answer stuck to the bottom, or the next possible days as a list when fewer than eight exist. See [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: No calendar: the next few free times as large buttons, and more on request.
 - kiosk: The next seven days as large tiles with the same words.
 - desktop: Paint the times that suit you and see where everybody overlaps. See [Availability Paint Heatmap](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/component.json): Drag across a week grid to paint when you are free and watch the group's overlap darken beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/availability-paint-heatmap/)
 - voice: Offer the two nearest possible days, never a whole month.
@@ -83,6 +83,7 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 ## Also consider
 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 
 ## Tested by agents, not by people
 

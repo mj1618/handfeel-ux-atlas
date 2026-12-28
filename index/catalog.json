@@ -23753,7 +23753,7 @@
    "origin": "sourced",
    "equivalentOf": "date-time-fields",
    "summary": "Look at a day and pinch, then pinch and drag along the hours; both people's local times move together.",
-   "description": "A wide view has room for the month, the meeting and a ruler of 24 hours side by side. Days sit 64 by 60 points apart so that eyes can hit them, and light up when looked at. The ruler has a row for each person with working hours tinted: pinch anywhere on it and move the hand, and the marker follows the hand, not the eyes.",
+   "description": "A wide view has room for the month, the meeting and a ruler of 24 hours side by side. Days sit 64 by 60 points apart so that eyes can hit them, and light up when looked at. The ruler has a row for each person with working hours tinted, none at the weekend: pinch anywhere on it and move the hand, and the marker, as wide as the meeting is long, follows the hand, not the eyes. After sending, Undo sits in a place of its own, and a changed plan still shows what the other person was told.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 14,
@@ -23817,7 +23817,7 @@
     "More than four people: use a view of everybody's free hours",
     "A date of birth: ask on the phone"
    ],
-   "a11y": "Days are a grid with full names, arrow keys and one tab stop. The ruler is a slider that says both local times, and voice sets day and time in one go. Night, outside work and next day are written as words, not only tinted. Known gaps: rooms with little contrast are not simulated, and the voice reading of an unclear phrase is a guess that is shown, not asked.",
+   "a11y": "Days are a grid with full names, arrow keys and one tab stop. The ruler is a slider that says both local times and whether each is in working hours, and voice sets day and time in one go. Night, weekend, outside work, ends after work and next day are written as words, not only tinted. Rounded, unclear and unused words of a spoken phrase are said back. Known gaps: rooms with little contrast are not simulated, and an unclear phrase is guessed and shown, not asked.",
    "controls": [
     {
      "input": "Hover (gaze)",
@@ -23825,11 +23825,11 @@
     },
     {
      "input": "Click a day (look and pinch)",
-     "does": "Sets the day"
+     "does": "Sets the day; a day that has passed says so"
     },
     {
      "input": "Drag on the ruler (pinch and drag)",
-     "does": "Moves the time in steps of 30 minutes, relative to where the drag began"
+     "does": "Moves the time in steps of 30 minutes, relative to where the drag began. A drag the system interrupts goes back"
     },
     {
      "input": "Click on the ruler",
@@ -23840,19 +23840,23 @@
      "does": "30 minutes, one hour; on a day they walk through the month"
     },
     {
+     "input": "Page Up / Page Down, Home / End",
+     "does": "On the ruler three hours, first and last start; on a day one month, first and last day of the week"
+    },
+    {
      "input": "Microphone or voice",
-     "does": "Friday at eleven"
+     "does": "Friday at eleven. Press again or Escape to stop listening"
     },
     {
      "input": "Drag far right",
      "does": "Shows night and next day for the other person"
     },
     {
-     "input": "Send invite, then Undo",
-     "does": "Sends and takes it back"
+     "input": "Send invite, then Undo invite",
+     "does": "Sends and takes it back. Change the time after sending to send a new one"
     }
    ],
-   "simulates": "Gaze is pointer hover, a pinch is a press and pinch and drag is a drag. Voice arrives through hf.on('voice'); the button plays a phrase after two seconds.",
+   "simulates": "Gaze is pointer hover, a pinch is a press and pinch and drag is a drag. Voice arrives through hf.on('voice'); the button plays a phrase after two seconds. The five hours between the two cities are fixed in the demo.",
    "portingNotes": "visionOS: DatePicker with .graphical style in a window, and the ruler as an ornament with DragGesture and hoverEffect. Eye positions are never given to the app, so keep all highlights in the system's hover effects. Compute the other person's time from a zone name, not a fixed offset.",
    "tasks": [
     "Move the meeting to 20 May",
@@ -23873,8 +23877,50 @@
    "demo": "components/spatial/date-time-fields-on-spatial/index.html",
    "preview": "components/spatial/date-time-fields-on-spatial/preview.jpg",
    "meta": "components/spatial/date-time-fields-on-spatial/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/spatial/date-time-fields-on-spatial/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "Sliding one marker over both people's days answers the time zone question before I do any sums; only the narrow hours ask for care.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "A day takes one press; it lights up under the pointer first, and the heading follows at once",
+     "Both local times change during the drag, and night, next day, weekend and ends after work are written under them",
+     "A double press on Send invite sent it once and left Undo invite in reach",
+     "Phrases that are past, unclear or rounded are answered in words, and the past and unclear ones changed nothing"
+    ],
+    "hard": [
+     "After sending, a time set by voice replaces the line that says what Ines was told with the quoted phrase",
+     "An hour on the ruler is only 37 px wide, so jumping to one by looking is less sure than dragging",
+     "A press on the ruler that moves 6 px or less counts as a jump to the hour under it: a 4 px drag from 9:30 set 10:00",
+     "When a phrase needs two corrections only one is said: next Friday at quarter past eleven named the day but not the rounding to 11:30"
+    ],
+    "openIssues": [
+     "Minor: after an invite is sent, changing the plan by voice hides Sent for Fri 14 May, 11:00 am. Undo invite and Send new time stay, but the description says the sent time is still shown",
+     "Minor: a spoken phrase that is both ambiguous and rounded reports only the ambiguous day",
+     "Minor: after Send new time, Undo invite takes back the whole invite, not just the change",
+     "Gaze accuracy on the 37 px hours, arm fatigue and the steadiness of a pinch and drag cannot be judged in a browser",
+     "The five hours between the cities are fixed in the demo; a product must work them out for each date"
+    ],
+    "measured": {
+     "minTargetPx": 60,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "consultant in a headset between calls, moving a project review with a colleague abroad",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 17,
+    "fixed": 17
+   }
   },
   {
    "id": "two-finger-hold-pen-eraser",

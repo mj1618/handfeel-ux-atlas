@@ -35,9 +35,10 @@ Rebuild it with the product's own components.
 - The table does not get narrower. Columns under the panel can be scrolled out from under it
 - Previous and next follow the sorting and filter on screen and stop at the ends
 - Dates and amounts sort newest or largest first, names from A to Z. A second press turns it round
-- The reply is saved as you type. Leave the item and come back: the text is there, and the row says Draft in place of the subject. It goes along to the full page
+- The reply is saved as you type. Leave the item and come back: the text is there with the cursor after its last word, and the row says Draft in place of the subject. It goes along to the full page
 - Changing the stage in the panel changes the row at once
 - The address names the item, and says whether it is the peek or the full page
+- Clearing the search scrolls the list back to the chosen row
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The table becomes a list with three lines a row: name and time, cottage and dates with the stage, then the subject. Pressing a row opens a sheet from the bottom with a handle, previous and next, and the name on its own line above the stage. It closes with the cross, by dragging it down or with the phone's Back.
+The table becomes a list with three lines a row: name and time, cottage and dates with the stage, then the subject. The column heads are gone, so a menu beside the title sorts: Newest first, Arriving soonest, Largest quote. Pressing a row opens a sheet from the bottom with a handle, previous and next, and the name on its own line above the stage. It closes with the cross, by dragging it down or with the phone's Back.
 
 ## Accessibility
 
@@ -90,9 +91,9 @@ The table becomes a list with three lines a row: name and time, cottage and date
 
 ## Tested by agents, not by people
 
-- Feel: A real table that lets you look closer. With the panel closed, many questions need no opening at all.
-- Reached 10 of 10 goals, 4 presses on average, ease 6 of 7
-- Easy: With the panel closed the price stands in the table: the search alone answers the phone call; Open full page is written out and gives the message more room in one press; Closing leaves row, scroll and filter as they were
-- Hard: The open panel covers the price column, so with it open the row has to be pressed to see the price; At 768 px the panel also covers part of the search and the stage filter
+- Feel: A real table that lets you look closer. Closed, the columns answer a lot without opening anything.
+- Reached 10 of 10 goals, 3.3 presses on average, ease 6 of 7
+- Easy: With the panel closed the sums stand under each other, and pressing Quote sorts them; Previous and next with "2 of 80" work through rows without closing; Closing the panel leaves scroll and row as they were
+- Hard: The panel covers Quote, so finding the largest began with closing it; At 768 px the panel also covers part of the search and the stage filter
 - Still open: Under about 1000 px little of the table is left while the panel is open.
 - Verdict: ship

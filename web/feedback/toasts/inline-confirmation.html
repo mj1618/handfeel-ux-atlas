@@ -28,7 +28,7 @@
   /* The tick stands where "Mark paid" was, Undo beside it, so a double-click does not undo. */
   .tidy[hidden] { display: none; } .tidy { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 var(--sp-2) 0 var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
   .scroll { padding-bottom: var(--sp-4); } .stage { --tall: 331px; } #copy { width: 104px; padding: 0; }
-  @media (max-width: 480px) { .row .is-said.slot { width: 28px; font-size: 0; gap: 0; } .bar .ui-badge { display: none; } }
+  @media (max-width: 480px) { .row .is-said.slot { width: 28px; font-size: 0; gap: 0; } .bar .ui-badge span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 </style>
 </head>
 <body>
@@ -112,7 +112,7 @@ const button = (o, text) => `<button class="ui-btn slot" data-do="pay" data-n="$
 rowEnd = (o) => o.bad ? button(o, 'Try again') : o.hold ? `<button class="ui-btn ui-btn--ghost" data-undo="${o.n}" data-key="u${o.n}" aria-label="Undo, ${code(o.n)}">Undo</button><span class="slot is-said">${ui.icon('check', 'sm')}Paid</span>` : button(o, 'Mark paid');
 $('.stage').insertAdjacentHTML('beforeend', '<div class="tidy" hidden></div>'); const foot = $('.tidy');
 extra = () => { const n = invoices.filter((o) => o.hold).length; foot.hidden = n < 3 || !$('#paid').hidden; foot.innerHTML = `<span>${n} just marked as paid</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-hide data-key="hide">Hide them</button>`; return ''; };
-const badge = () => { const n = invoices.filter((o) => o.bad).length, tab = $('#tab-todo'); $('.ui-badge', tab)?.remove(); if (n) tab.insertAdjacentHTML('beforeend', `<span class="ui-badge ui-badge--bad">${n} not saved</span>`); };
+const badge = () => { const n = invoices.filter((o) => o.bad).length, tab = $('#tab-todo'); $('.ui-badge', tab)?.remove(); if (n) tab.insertAdjacentHTML('beforeend', `<span class="ui-badge ui-badge--bad">${n}<span> not saved</span></span>`); };
 answer = (a, silent) => {
   if (!silent) a.at = performance.now(); badge(); const lost = a.ns.filter((n) => fails.has(n)); if (!lost.length || silent) return;
   setTimeout(() => { lost.forEach((n) => { fails.delete(n); if (inv(n).paid) Object.assign(inv(n), { paid: false, hold: false, bad: 'The connection dropped.' }); }); a.ns = a.ns.filter((n) => !lost.includes(n)); draw(); badge(); ui.say(`${lost.map(code).join(', ')} was not saved. The connection dropped. Try again is in the row.`); }, 1600);

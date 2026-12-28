@@ -67,7 +67,9 @@ const BLANK = new RegExp(`\\[(${LABELS.join('|')})\\]`, 'g'); // brackets that s
 const HINT = 'Write it yourself, or pick a template and fill in the blanks.';
 
 const area = $('#note'), copy = $('.grow > div'), box = $('.grow'), below = $('#below'), msg = $('#note-msg');
-let fresh = null, refused = false, used = false; // fresh: the text as a template left it, so that another one may replace it
+let fresh = null, refused = false, before = null; // fresh: the text as a template left it, so that another one may replace it
+const leads = TEMPLATES.map(([, , t]) => t.replace(/^Hi .*\n\n/, '').replace(SIGN, '').split(/\[[^\]]+\]/).sort((a, b) => b.length - a.length)[0]);
+const used = () => leads.some((t) => area.value.includes(t)); // a template is in the box
 const blanks = () => [...area.value.matchAll(BLANK)].map((m) => ({ from: m.index, to: m.index + m[0].length, label: m[1] }));
 const current = () => (document.activeElement === area || below.contains(document.activeElement) ? blanks().find((b) => area.selectionStart >= b.from && area.selectionEnd <= b.to) : null);
 /** Through the browser's own typing, so that undo takes it back step by step. */
@@ -95,12 +97,12 @@ function paint() {
 /* One line under the box: the answers for the blank you are in, otherwise how many are left */
 let shownFor = null;
 function foot() {
-  const all = blanks(), b = current(), options = b && CHOICES[b.label], key = `${all.length}|${options ? b.from : ''}|${b?.label ?? ''}|${used && !!area.value.trim()}`;
+  const all = blanks(), b = current(), options = b && CHOICES[b.label], key = `${all.length}|${options ? b.from : ''}|${b?.label ?? ''}|${used()}`;
   if (key === shownFor) return; shownFor = key;
   $('#note-left').textContent = all.length ? `${all.length} blanks left. Tab goes to the next one.` : '';
   if (options) below.innerHTML = `<span>${b.label[0].toUpperCase()}${b.label.slice(1)}</span>${options.map((o) => `<button type="button" class="ui-btn ui-btn--sm" data-say="${o}">${o}</button>`).join('')}`;
   else if (all.length) below.innerHTML = `<span>${all.length} ${all.length === 1 ? 'blank' : 'blanks'} left</span><button type="button" class="ui-btn ui-btn--sm" data-next>Next blank<kbd class="ui-kbd">Tab</kbd></button>`;
-  else below.innerHTML = used && area.value.trim() ? `${ui.icon('check', 'sm')}<span>No blanks left</span>` : '';
+  else below.innerHTML = used() ? `${ui.icon('check', 'sm')}<span>No blanks left</span>` : '';
   if (options) ui.say(`${b.label}: ${options.join(', ')}. Arrow down to choose, or type your own.`);
 }
 function insert(text) {
@@ -109,7 +111,7 @@ function insert(text) {
   else { // among other words: only the middle part, as a paragraph of its own after the line the caret is in
     const end = v.indexOf('\n', to); from = to = end < 0 ? v.length : end; add = `\n\n${text.replace(/^Hi .*\n\n/, '').replace(SIGN, '')}`;
   }
-  used = true; write(add, from, to); if (from === 0 && to === v.length) fresh = area.value; say(); paint();
+  write(add, from, to); before = { text: v === fresh && before ? before.text : v, after: area.value }; if (from === 0 && to === v.length) fresh = area.value; say(); paint();
   const first = blanks().find((b) => b.from >= from); if (first) go(first);
 }
 area.oninput = () => { $('#done').textContent = ''; paint(); };
@@ -134,17 +136,20 @@ below.onclick = (e) => {
   if ('next' in t.dataset) return go(all.find((b) => b.from >= area.selectionEnd && document.activeElement === area) ?? all[0]);
   const b = current(); if (!b) return; write(t.dataset.say, b.from, b.to); const after = blanks().find((x) => x.from >= b.from); if (after) go(after); else foot();
 };
-$('#tpl').innerHTML = TEMPLATES.map(([name, what], i) => `<button type="button" class="ui-menu__item" data-i="${i}"><span>${name}<small>${what}</small></span></button>`).join('');
-$('#tpl').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui.hide($('#tpl')); setTimeout(() => insert(TEMPLATES[b.dataset.i][2])); } };
+const items = TEMPLATES.map(([name, what], i) => `<button type="button" class="ui-menu__item" data-i="${i}"><span>${name}<small>${what}</small></span></button>`).join('');
+$('#tpl').innerHTML = items;
+/* The wrong one was picked: the way out is where it came from. Only until something is changed, so no typing can be lost. */
+$('#tpl').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#tpl').innerHTML = (before && area.value === before.after ? '<button type="button" class="ui-menu__item" data-out><span>Take out this template<small>Back to what was here before</small></span></button><div class="ui-menu__sep" role="separator"></div>' : '') + items; });
+$('#tpl').onclick = (e) => { if (e.target.closest('[data-out]')) { ui.hide($('#tpl')); return setTimeout(() => { const { text } = before; before = fresh = null; write(text, 0, area.value.length); say(); paint(); ui.say('Template taken out.'); }); } const b = e.target.closest('[data-i]'); if (b) { ui.hide($('#tpl')); setTimeout(() => insert(TEMPLATES[b.dataset.i][2])); } };
 function refuse() { const all = blanks(); say(all.length ? list(all) : 'Write something first, or pick a template.'); if (all.length) go(all[0]); else area.focus(); }
 $('form').onsubmit = (e) => {
   e.preventDefault(); if (blanks().length || !area.value.trim()) return refuse();
-  area.value = ''; fresh = null; used = false; say(); paint(); $('#done').innerHTML = `${ui.icon('check-circle')}<span>Sent to Priya.</span>`; ui.say('Sent to Priya.');
+  area.value = ''; fresh = before = null; say(); paint(); $('#done').innerHTML = `${ui.icon('check-circle')}<span>Sent to Priya.</span>`; ui.say('Sent to Priya.');
 };
 
 /* Demo states */
-say(); const first = TEMPLATES[0][2], state = ui.state; used = state !== 'empty'; const partly = first.replace('[reason]', 'a delay at our supplier').replace('[new date]', 'Monday 4 January');
-if (state === 'default') area.value = fresh = first;
+say(); const first = TEMPLATES[0][2], state = ui.state; const partly = first.replace('[reason]', 'a delay at our supplier').replace('[new date]', 'Monday 4 January');
+if (['default', 'inserted'].includes(state)) { area.value = fresh = first; before = { text: '', after: first }; }
 if (state === 'blank-left') { area.value = partly; say(list(blanks())); }
 if (state === 'finished') area.value = partly.replace('[what we offer]', 'we can cancel it for free');
 paint();

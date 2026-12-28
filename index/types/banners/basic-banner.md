@@ -4,12 +4,12 @@
 One line across the top of every page, with a colour, a message and at most one button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Something that is true for the whole product or account right now: an outage, a mode, a trial that ends, being offline.
 - Avoid when: It concerns one page, one record or the last press. Then put the message there.
 - Gains: Seen on every page; One part covers every kind of message; Leaves by itself when it is no longer true
-- Costs: Takes height from every page; People stop reading it if it is always there
+- Costs: Takes height from every page; People stop reading it if it is always there; Once closed, there is nowhere to read it again
 - Seen in: Atlassian, Shopify, GitLab
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/basic-banner.html (add `?state=at-the-top`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Full-width row above the header, at least 52 px high: icon, bold title of a few words, one short sentence, one button, close cross
 2. Kinds: information (blue tint), success (green), warning (amber), error (red), mode (dark, such as viewing as a customer), offline
-3. The cross is only there when nothing is lost by closing it. Warning, error, mode and offline have none
+3. The cross is only there when nothing is lost by closing it. Information and success have one; warning, error, mode and offline have none
 
 ## Flow
 
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Mode stays until somebody leaves the mode
 - Text wraps and is never cut off with dots
 - Only one banner at a time. For more, see the combined banner
+- For half a second after the page has moved, a press is ignored, so a double press cannot hit what has come under the pointer
 
 ## States
 
@@ -76,3 +77,11 @@ Text wraps to 2 or 3 lines with the button below it, at the left. The cross stay
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - [Basic toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/basic-toast.md) in Toasts and undo messages: A small card slides in at the bottom, says one thing and leaves by itself.
 - [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.
+
+## Tested by agents, not by people
+
+- Feel: One line, read in a second. The answer to a press appears in the same place.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.4 of 7
+- Easy: What it means and what to do fit in one line, two or three on a phone; Seven kinds can be told apart by icon, colour and words
+- Hard: After closing there is no place to read it again
+- Verdict: ship

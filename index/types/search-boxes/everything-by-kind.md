@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Business tools with several kinds of records
 - Avoid when: The app has one main list
 - Gains: No need to know where something is stored; Shows how a name appears across the business; An exact number goes straight to its record
-- Costs: No filters: a long group needs another word; Ranking across kinds is hard to get right; Permissions must be checked per record
+- Costs: No filters: a long group needs another word, such as unpaid; Ranking across kinds is hard to get right; Permissions must be checked per record
 - Seen in: Slack, Figma, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html (add `?state=one-kind`, `?state=exact`, `?state=none`, `?state=empty`, `?state=slow`, `?state=failed`, `?state=no-access`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg)
@@ -32,6 +32,8 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.
+- Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.
+- Payment words count as text: "harlow unpaid" finds the unpaid orders. Match them from the start of the word, so "paid" does not find unpaid ones
 - Within a group: records with the words in the name first, then the usual order (newest orders, busiest customers, best selling items)
 - Groups with a match in the name come before groups without one; otherwise the order never changes
 - When the name does not contain the words, the second line shows what does: "Contact: Priya Harlow"

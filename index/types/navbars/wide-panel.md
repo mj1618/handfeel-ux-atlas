@@ -86,6 +86,7 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 
 - [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md): A wide search field fills the middle, with only a few links beside it.
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Nested submenus](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
 
 ## Tested by agents, not by people

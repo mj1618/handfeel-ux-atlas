@@ -4,7 +4,7 @@
 The same small form repeats for each item; “Add another” adds the next.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once
 - Avoid when: More than about six things, or lines with only a name and a number
@@ -36,6 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Remove keeps its place at the top right of each block, and the page does not jump.
 - A block is checked when the person leaves it, and again on saving. Empty blocks are ignored.
 - No order to change: where order matters, use rows.
+- One press on a number box selects what is in it, so typing replaces the old number.
+- One item at a time: a pasted list is not split into blocks.
+- A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”
 
 ## States
 
@@ -79,3 +82,12 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 - [Expandable line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md): Each line is one short row; press it to open all its fields.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+
+## Tested by agents, not by people
+
+- Feel: Needs no explaining, but by the tenth item the page is very long and the start is out of sight.
+- Reached 10 of 10 goals, 6.9 presses on average, ease 5.4 of 7
+- Easy: Every field has its label in view; Remove and Undo stand in the same place, 2 presses together
+- Hard: Ten codes took 22 to 24 presses and a lot of scrolling; At 1280 the mistake was found only through Save, and the first try to correct it went into Price instead of Item
+- Still open: A pasted list becomes one long item name.; The demo starts with 3 items and the others with 7, so totals differ between options.
+- Verdict: ship

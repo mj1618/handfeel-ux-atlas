@@ -3,7 +3,7 @@
 
 Tell everyone about something that concerns the whole product or account.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 77 of 100, which is how likely a normal product needs this. Also called: announcement bar, system banner, alert bar, notice bar, cookie banner, cookie consent, maintenance banner, payment failed banner, site message, broadcast message, site alert, notification bar, top bar message, GDPR banner, trial banner, offline banner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -18,51 +18,52 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Can be closed | Leaves when | Asks people to | Stays while scrolling | Height on a phone |
-|---|---|---|---|---|---|
-| Basic banner | Only if nothing is lost | It is no longer true | Know, sometimes act | Only warnings and errors | 2 to 3 lines and button |
-| Required action banner | No | The problem is solved | Act before a date | Yes, short line on phone | 2 to 4 lines and button |
-| Planned maintenance banner | Until an hour before | The event is over | Plan around a time | From the last hour on | 4 lines and button |
-| Dismissible announcement bar | Yes, for good | Closed, used, or 7 days | Nothing | No | 1 line |
-| Cookie consent banner | Only by answering | Answered | Say yes or no | Yes, at the bottom | About a quarter of the screen |
-| Combined banner with count | Notice by notice | All are dealt with | Handle the most urgent first | No | As the first notice |
+| Option | Can be closed | Leaves when | Asks people to | Stays while scrolling | Height on a phone | Read it again later |
+|---|---|---|---|---|---|---|
+| Basic banner | Only if nothing is lost | It is no longer true | Know, sometimes act | Only warnings and errors | 2 to 3 lines and button | No, once closed |
+| Required action banner | No | The problem is solved | Act before a date | Yes, short line on phone | 2 to 4 lines and button | It never goes away |
+| Planned maintenance banner | Until an hour before | The event is over | Plan around a time | From the last hour on | 4 lines and button | Undo, then the last hour |
+| Dismissible announcement bar | Yes, for good | Closed, used, or 7 days | Nothing | No | 1 line | Yes, under What is new |
+| Cookie consent banner | Only by answering | Answered | Say yes or no | Yes, at the bottom | About a quarter of the screen | Yes, at the page bottom |
+| Combined banner with count | Notice by notice | All are dealt with | Handle the most urgent first | No | As the first notice | Until the next page |
 
 ## Options
 
 ### 1. Basic banner (`basic-banner`)
 
-One line across the top of every page, with a colour, a message and at most one button. Best for: Something that is true for the whole product or account right now: an outage, a mode, a trial that ends, being offline. Avoid when: It concerns one page, one record or the last press. Then put the message there.
+One line across the top of every page, with a colour, a message and at most one button. Best for: Something that is true for the whole product or account right now: an outage, a mode, a trial that ends, being offline. Avoid when: It concerns one page, one record or the last press. Then put the message there. In the test: One line, read in a second. The answer to a press appears in the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/basic-banner.html)
 
 ### 2. Required action banner (`must-act`)
 
-Cannot be closed: names the deadline and stays on every page until it is solved. Best for: Failed payments, missing papers, an address to confirm, access that runs out. Avoid when: Nothing stops if people ignore it. Offers and news dressed up as this teach people to ignore the real one.
+Cannot be closed: names the deadline and stays on every page until it is solved. Best for: Failed payments, missing papers, an address to confirm, access that runs out. Avoid when: Nothing stops if people ignore it. Offers and news dressed up as this teach people to ignore the real one. In the test: Firm but fair: it stays, tells you the last day, and is solved in two presses from any page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/must-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/must-act-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/must-act.html)
 
 ### 3. Planned maintenance banner (`ahead-of-time`)
 
-Announces a date and time, then changes its words before, during and after the event. Best for: Maintenance, a move to a new version, closing days and other changes with a start and an end. Avoid when: There is no time to name yet, or nobody needs to do anything differently.
+Announces a date and time, then changes its words before, during and after the event. Best for: Maintenance, a move to a new version, closing days and other changes with a start and an end. Avoid when: There is no time to name yet, or nobody needs to do anything differently. In the test: The date is the first thing you see, and Details answers the next three questions.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/ahead-of-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/ahead-of-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/ahead-of-time.html)
 
 ### 4. Dismissible announcement bar (`news-you-can-skip`)
 
-A slim dark strip with one piece of news and a link. Close it once and it never returns. Best for: A new feature, an offer with an end date, an event. Avoid when: It changes how people work today, or they must do something.
+A slim dark strip with one piece of news and a link. Close it once and it never returns. Best for: A new feature, an offer with an end date, an event. Avoid when: It changes how people work today, or they must do something. In the test: Easy to ignore and easy to close, and the only one with a lasting place to find it again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/news-you-can-skip.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/news-you-can-skip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/news-you-can-skip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/news-you-can-skip.html)
 
 ### 5. Cookie consent banner (`consent-choices`)
 
-A panel at the bottom asks about cookies, with equal buttons for yes and no. Best for: Public sites and shops that count visits, personalise or advertise. Avoid when: You only use what the site needs to work. Then do not ask; explain it on the privacy page.
+A panel at the bottom asks about cookies, with equal buttons for yes and no. Best for: Public sites and shops that count visits, personalise or advertise. Avoid when: You only use what the site needs to work. Then do not ask; explain it on the privacy page. In the test: A fair question: no is as easy as yes, and the shop works before you answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/consent-choices.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/consent-choices-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/consent-choices.html)
 
 ### 6. Combined banner with count (`several-in-one`)
 
-Shows only the most urgent notice. "2 more" opens the rest underneath. Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news. Avoid when: There is hardly ever more than one. Then a basic banner is enough.
+Shows only the most urgent notice. "2 more" opens the rest underneath. Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news. Avoid when: There is hardly ever more than one. Then a basic banner is enough. In the test: Calm on top, complete underneath. Seven notices cost the page one line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/banners/several-in-one.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/several-in-one.html)
 
 ## Pitfalls
 
 - Using it for the result of the last press. That belongs next to the button or in a toast.
 - A banner that comes in under the pointer and makes people press the wrong thing. Push the page once, and never while they have scrolled.
+- Saying "works again" because somebody closed the explanation. Only the button that does it may change the banner.
 - A cross on something that must be done. People press it, and then their work stops.
 - A closed banner that is back on the next page or on another device.
 - A timer that takes a banner away and makes the page jump.
@@ -71,6 +72,33 @@ Shows only the most urgent notice. "2 more" opens the rest underneath. Best for:
 - Telling everybody to pay when only the owner can.
 - A maintenance notice with a time but no time zone, or one that is still there a day later.
 - Text cut off with dots, with no way to read the rest.
+
+## Test results
+
+agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px. Presses count clicks, taps and command keys, a double press counts as one, scrolling does not count. 0 presses means the answer was already on the screen. The numbers are for the final version., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An outage, a mode or a trial that ends: **Basic banner**. Understood with 0 presses and dealt with in 1, in the same line. Its weak spot is that a closed banner cannot be read again.
+- Best for Work stops on a date unless somebody pays or confirms: **Required action banner**. Solved in 2 presses from any page, and the only one that nobody can lose. It fails "get it out of my sight", as it should.
+- Best for Planned downtime: **Planned maintenance banner**. The hours are the title (0 presses), and 1 press shows what stops, what goes on and what happens to the work.
+- Best for A new feature or an offer: **Dismissible announcement bar**. 1 press to close, and the only top banner with a lasting place to read it again (2 presses).
+- Best for Permission for cookies: **Cookie consent banner**. Yes and no take 1 press each, the shop works before the answer, and 1 press opens the settings again.
+- Best for Three or more notices at once: **Combined banner with count**. Three or seven notices take one line. Reading all costs 1 press, clearing them one press each.
+
+Goals:
+1. What is the matter, and does it touch me?
+2. Deal with it, or give me the full story.
+3. I have other things to do. Get this out of my sight.
+4. I was too quick. Where can I read it again?
+5. Hard: I pressed twice in a hurry, then backed out. It must not say or do anything I did not ask for.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic banner | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5.4 | 0 |
+| Required action banner | 4/5 | 1 | 4/5 | 5.6 | 4/5 | 1 | 4/5 | 5.6 | 0 |
+| Planned maintenance banner | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 6.2 | 0 |
+| Dismissible announcement bar | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.2 | 5/5 | 6.6 | 0 |
+| Cookie consent banner | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
+| Combined banner with count | 4/5 | 2 | 5/5 | 5.2 | 4/5 | 2 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

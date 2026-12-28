@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection status list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.mark { background: var(--surface-2); color: var(--text); }
+.tb .c-state { width: 168px; } .tb .c-last { width: 176px; } .tb .c-next { width: 176px; } .tb .c-wait { width: 116px; } .tb .c-more { width: 52px; padding-inline: 0 6px; text-align: right; }
+.tb { table-layout: fixed; }
+.name { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); }
+.name:hover .ui-two > :first-child { text-decoration: underline; text-underline-offset: 3px; } .name .ui-two > :first-child { font-weight: var(--fw-medium); }
+.tb .fix td { height: auto; padding: 0 12px 20px 56px; } .tb tbody tr.has-fix > td { border-bottom: 0; } .tb tbody tr:is(.has-fix, .fix):hover { background: none; }
+.fix p { margin: 0 0 12px; max-width: 82ch; text-wrap: pretty; } .fix__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.held { margin: 14px 0 0; max-width: 620px; border-top: 1px solid var(--line); } .held li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .held { list-style: none; padding: 0; } .held li > :nth-child(2) { flex: 1; min-width: 0; } .held li > :first-child { width: 76px; }
+.soft { color: var(--text-muted); }
+.prog { display: grid; gap: 8px; max-width: 420px; }
+.fine { display: flex; align-items: center; gap: 8px; margin: 0; } .fine .ui-icon { color: var(--good); }
+.runs { list-style: none; margin: 0; padding: 0; } .runs li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .runs li:last-child { border: 0; }
+.does { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.provider { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 14px; }
+#d-info .ui-dialog__body { display: grid; gap: 24px; align-content: start; } #d-info h3 { margin: 0 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+@container ui-table (max-width: 640px) {
+  .tb tbody .ui-table__group td { display: block !important; grid-column: 1 / -1; padding-left: 14px; } .tb tbody tr.ui-table__group { padding: 8px 0 !important; }
+  .tb tbody td { width: auto !important; } .tb tbody tr { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .tb [data-m="title"] { grid-column: 1 !important; } .tb [data-m="end"] { grid-column: 2 !important; }
+  .tb [data-m="status"] { grid-column: 1 !important; grid-row: 2 !important; padding-left: 44px !important; margin: 0 !important; } .tb [data-m="meta-end"] { grid-column: 2 !important; }
+  .tb .has-fix { padding-bottom: 6px !important; border-bottom: 0 !important; } .tb .fix { padding-top: 6px !important; } .tb .fix td { display: block !important; grid-column: 1 / -1; padding: 0 0 6px; }
+}
+@media (max-width: 640px) { .fix__row .ui-btn--primary { flex: 1; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Connections</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a connection</button></div>
+    <p class="ui-pagehead__lead" id="lead" role="status"></p>
+  </header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can repair connections. Isobel Tan and Marcus Webb were told about Bramble Books on Tuesday.</p></div></div>
+  <div class="ui-tablewrap" id="list"><table class="ui-table ui-table--reflow tb">
+    <caption class="ui-sr">Connections and whether they work</caption>
+    <thead><tr><th scope="col">Connection</th><th scope="col" class="c-state">State</th><th scope="col" class="c-last">Last worked</th><th scope="col" class="c-next">Next run</th><th scope="col" class="c-wait">Waiting</th><th class="c-more"><span class="ui-sr">Actions</span></th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Nothing is connected yet</h3><p>Connect your shop, your accounting or your courier, and orders, invoices and labels move by themselves.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add2">Add a connection</button></div></div>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="Actions"></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-fix" data-ui-strict>
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Reconnect Bramble Books</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="fix-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="fix-go"><span></span></button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="d-info"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="i-name"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="i-body"></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-cut">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="c-title"></h2></div>
+  <div class="ui-dialog__body ui-stack--sm ui-stack" id="c-body"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Disconnect</button></div>
+</dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier. It is Monday 28 December, 2:40 pm.
+   Its online shop (Shelfright), its accounting (Bramble Books) and its courier (Northline) are connected to it. All names are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (name, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${esc(name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase())}</span>`;
+</script>
+<script>
+const HELD = [['INV-3051', 'Harbour Café', 412.5], ['INV-3052', 'Bellbird Primary School', 1290], ['INV-3054', 'Okafor and Daughters', 86.4], ['INV-3057', 'Kestrel Fitout and Interior Joinery Pty Ltd', 740.3], ['INV-3058', 'Tran Dental', 168], ['INV-3060', 'Northcote Library', 233.75], ['INV-3061', 'Harbour Café', 95.2], ['INV-3063', 'Marlow Physio', 310], ['INV-3064', 'Penrose Architects', 455.9], ['INV-3066', 'Bellbird Primary School', 128.6], ['INV-3067', 'Quince Catering', 372.15], ['INV-3070', 'Aldous and Finch', 64], ['INV-3071', 'Tran Dental', 219.4], ['INV-3072', 'Penrose Architects', 240]];
+const TOTAL = HELD.reduce((a, r) => a + r[2], 0);
+const BASE = () => [
+  { id: 'books', name: 'Bramble Books', account: 'Accounting, Larkfield Supplies', state: 'stopped', last: 'Tue 22 Dec, 9:14 am', next: 'After you reconnect', held: 14, unit: 'invoice', by: 'Amira Haddad, 3 Mar 2025', does: ['Reads customers, invoices and payments here', 'Creates invoices and customers in Bramble Books', 'Marks invoices here as paid'], runs: [['Tue 22 Dec, 9:29 am', 'Signed out by Bramble Books'], ['Tue 22 Dec, 9:14 am', '3 invoices sent'], ['Tue 22 Dec, 8:59 am', 'Nothing new'], ['Tue 22 Dec, 8:44 am', '1 invoice sent, 2 payments received']] },
+  { id: 'courier', name: 'Northline Couriers', account: 'Shipping, account 88120', state: 'retry', last: 'Today, 1:52 pm', next: 'Trying at 2:55 pm', held: 3, unit: 'label', by: 'Dylan Foster, 11 Aug 2025', does: ['Reads orders that are packed', 'Writes labels and tracking numbers on orders'], runs: [['Today, 2:25 pm', 'No answer from Northline'], ['Today, 2:10 pm', 'No answer from Northline'], ['Today, 1:52 pm', '6 labels made'], ['Today, 1:20 pm', '2 labels made']] },
+  { id: 'shop', name: 'Shelfright', account: 'Online shop, larkfield.example', state: 'ok', last: '4 minutes ago', next: 'In 11 minutes', held: 0, by: 'Isobel Tan, 3 Mar 2025', does: ['Reads orders and customers in Shelfright', 'Writes stock levels and tracking numbers there'], runs: [['Today, 2:36 pm', '2 orders received'], ['Today, 2:21 pm', 'Nothing new'], ['Today, 2:06 pm', '1 order received'], ['Today, 1:51 pm', '40 stock levels sent']] },
+  { id: 'shop2', name: 'Shelfright', account: 'Online shop, trade.larkfield.example', state: 'ok', last: '9 minutes ago', next: 'In 6 minutes', held: 0, by: 'Priya Raghunathan, 14 Sep 2026', does: ['Reads orders and customers in the trade shop', 'Writes stock levels there'], runs: [['Today, 2:31 pm', 'Nothing new'], ['Today, 2:16 pm', '1 order received']] },
+  { id: 'pay', name: 'Cashwell', account: 'Card payments, Larkfield Supplies', state: 'ok', last: 'Today, 2:02 pm', next: 'At the next payment', held: 0, by: 'Marcus Webb, 20 Jan 2026', does: ['Reads payments and refunds in Cashwell', 'Marks orders here as paid'], runs: [['Today, 2:02 pm', '1 payment received'], ['Today, 11:40 am', '1 refund received']] },
+  { id: 'mail', name: 'Postbox Mail', account: 'Newsletters, Larkfield list', state: 'paused', last: 'Fri 18 Dec, 4:00 pm', next: 'Not planned', held: 0, by: 'Chloe Nguyen, 2 Jun 2026', pausedBy: 'Paused by Chloe Nguyen', does: ['Reads names and emails of customers who said yes to news'], runs: [['Fri 18 Dec, 4:00 pm', '12 contacts sent']] },
+];
+const STATE = { stopped: ['Stopped', 'ui-status--stopped ui-status--bad'], retry: ['No answer', 'ui-status--part ui-status--warn'], ok: ['Working', 'ui-status--done'], paused: ['Paused', 'ui-status--stopped'], sending: ['Sending', 'ui-status--part ui-status--info'], running: ['Running', 'ui-status--part ui-status--info'] };
+let list = [], canFix = true, open = false, done = 0, step = 0, target, run = 0;
+
+function start(state) {
+  run++; canFix = state !== 'no-permission'; open = false; done = 0; list = state === 'empty' ? [] : BASE();
+  const at = (id) => list.find((c) => c.id === id);
+  if (state === 'all-working') { Object.assign(at('books'), { state: 'ok', last: '2 minutes ago', next: 'In 13 minutes', held: 0 }); Object.assign(at('courier'), { state: 'ok', last: '15 minutes ago', next: 'When an order is packed', held: 0 }); }
+  if (state === 'sending') { Object.assign(at('books'), { state: 'sending', last: 'Just now', next: 'After these', held: 9 }); done = 5; }
+  draw();
+}
+const row = (c) => {
+  const [word, cls] = STATE[c.state];
+  const fix = c.state === 'stopped' || c.state === 'sending' || ((c.fresh || (c.id === 'books' && c.held)) && c.state === 'ok');
+  return `<tr class="${fix ? 'has-fix' : ''}">
+    <td data-m="title"><button class="name" data-info="${c.id}">${mark(c.name)}<span class="ui-two"><span>${esc(c.name)}</span><small>${esc(c.account)}</small></span></button></td>
+    <td class="c-state" data-m="status"><span class="ui-status ${cls}">${word}</span></td>
+    <td class="c-last"${c.held ? "" : ' data-m="meta-end"'}>${c.last}</td><td class="c-next soft">${c.next}</td>
+    <td class="c-wait"${c.held ? ' data-m="meta-end"' : ""}>${c.held ? many(c.held, c.unit) : '<span class="soft">None</span>'}</td>
+    <td class="c-more" data-m="end">${canFix ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${c.id}" aria-label="More for ${esc(c.name)}, ${esc(c.account)}"><i data-ui-icon="more"></i></button>` : ''}</td></tr>${fix ? `<tr class="fix"><td colspan="6">${fixText(c)}</td></tr>` : ''}`;
+};
+function fixText(c) {
+  if (c.state === 'sending') return `<div class="prog"><span>Signed in again. ${done} of 14 invoices sent.</span><progress class="ui-progress" max="14" value="${done}" aria-label="Sending invoices"></progress></div>`;
+  if (c.state === 'ok' && c.held) return `<p>Connected again. The 14 invoices from before, ${ui.money(TOTAL)}, still wait here.</p><div class="fix__row"><button class="ui-btn" data-send>Send the 14 invoices</button></div>`;
+  if (c.state === 'ok') return `<p class="fine">${ui.icon('check')}<span>Working again. All 14 invoices, ${ui.money(TOTAL)}, are in Bramble Books.</span></p>`;
+  return `<p>Bramble Books signed us out on Tuesday, because its password was changed. Since then 14 invoices, ${ui.money(TOTAL)}, are waiting here. None are lost, and they go through once you sign in again.</p>
+    <div class="fix__row">${canFix ? '<button class="ui-btn ui-btn--primary" data-reconnect>Reconnect</button>' : ''}<button class="ui-btn" data-held aria-expanded="${open}" aria-controls="held">${open ? 'Hide' : 'Show'} the 14 invoices</button></div>
+    <ul class="held" id="held" ${open ? '' : 'hidden'}>${HELD.map(([n, who, sum]) => `<li><span>${n}</span><span class="ui-truncate">${esc(who)}</span><span class="ui-num">${ui.money(sum)}</span></li>`).join('')}</ul>`;
+}
+function draw() {
+  const need = list.filter((c) => c.state === 'stopped'), rest = list.filter((c) => c.state !== 'stopped' && c.state !== 'paused').sort((a, b) => (a.state === 'retry' ? -1 : 0) - (b.state === 'retry' ? -1 : 0)), off = list.filter((c) => c.state === 'paused');
+  const group = (title, l) => l.length ? `<tr class="ui-table__group"><td colspan="6"><b>${title}</b> ${l.length}</td></tr>${l.map(row).join('')}` : '';
+  $('rows').innerHTML = group(canFix ? 'Needs you' : 'Stopped', need) + group('Runs by itself', rest) + group('Paused', off);
+  $('list').hidden = !list.length; $('none').hidden = !!list.length; $('locked').hidden = canFix; $('add').hidden = !canFix || !list.length;
+  const working = list.filter((c) => c.state === 'ok').length;
+  $('lead').textContent = !list.length ? '' : need.length ? `${many(need.length, 'connection')} stopped, ${working} of ${list.length} work.` : `Nothing needs you. ${working} of ${list.length} work${off.length ? `, ${off.length} is paused` : ''}.`;
+}
+const by = (id) => list.find((c) => c.id === id);
+
+/* Reconnect: what happens, then the provider's own question, then the check that it is the same company */
+function fixStep(n, wrong) {
+  step = n; const go = $('fix-go'); go.removeAttribute('aria-busy');
+  go.firstElementChild.textContent = n === 0 ? 'Go to Bramble Books' : 'Allow';
+  $('fix-body').innerHTML = n === 0 ? `<p>You sign in at Bramble Books. We never see the password.</p>
+    <fieldset class="ui-choices"><legend>When you are back</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="send" checked><span class="ui-choice__text"><span>Send the 14 waiting invoices</span><span class="ui-small ui-muted">Dated as they were written, ${ui.money(TOTAL)}</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="hold"><span class="ui-choice__text"><span>Only reconnect</span><span class="ui-small ui-muted">They stay here until you send them. New ones go through</span></span></label></fieldset>`
+    : `${wrong ? `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">That is another company</p><p>This connection writes to Larkfield Supplies. Choose that one, or add a second connection for Larkfield Trade.</p></div></div>` : ''}
+    <div class="provider"><p class="ui-small ui-muted" style="margin:0">Bramble Books, signed in as Amira Haddad</p>
+      <fieldset class="ui-choices"><legend>Which company may Larkfield Orders use?</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="org" value="trade"><span>Larkfield Trade</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="org" value="supplies" checked><span>Larkfield Supplies</span></label></fieldset></div>`;
+}
+let hold = false;
+$('fix-go').onclick = async () => {
+  const go = $('fix-go'); if (go.getAttribute('aria-busy')) return;
+  const mine = run; go.setAttribute('aria-busy', 'true');
+  if (step === 0) { hold = document.querySelector('[name=then]:checked').value === 'hold'; await wait(800); if (mine === run) { fixStep(1); document.querySelector('[name=org]').focus(); } return; }
+  const org = document.querySelector('[name=org]:checked').value; await wait(700); if (mine !== run) return;
+  if (org === 'trade') return fixStep(1, true);
+  ui.close('d-fix'); const c = by('books');
+  if (hold) { Object.assign(c, { state: 'ok', last: 'Just now', next: 'In 15 minutes' }); draw(); document.querySelector('[data-info="books"]').focus(); return ui.toast('Bramble Books is connected again'); }
+  send();
+};
+async function send() {
+  const mine = run, c = by('books'); Object.assign(c, { state: 'sending', last: 'Just now', next: 'After these', held: 14, fresh: true }); done = 0; draw();
+  document.querySelector('[data-info="books"]').focus(); ui.say('Signed in again. Sending 14 invoices.');
+  while (done < 14) { await wait(240); if (mine !== run) return; done++; c.held = 14 - done; if (done < 14) { const p = document.querySelector('.prog'); if (p) { p.firstElementChild.textContent = `Signed in again. ${done} of 14 invoices sent.`; p.lastElementChild.value = done; } } }
+  Object.assign(c, { state: 'ok', next: 'In 15 minutes', held: 0 }); const had = document.activeElement?.dataset.info; draw(); if (had) document.querySelector(`[data-info="${had}"]`)?.focus(); ui.say('Bramble Books works again. All 14 invoices were sent.');
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.matches('[data-reconnect]')) { fixStep(0); ui.open('d-fix', t); }
+  if (t.matches('[data-send]')) send();
+  if (t.matches('[data-held]')) { open = !open; draw(); document.querySelector('[data-held]').focus(); }
+  if (t.dataset.info) info(by(t.dataset.info), t);
+  if (t.dataset.more) menu(by(t.dataset.more), t);
+  if (t.id === 'add' || t.id === 'add2') ui.toast('This opens the integration directory');
+});
+function menu(c, btn) {
+  target = c; const item = (act, icon, text, cls = '') => `<button class="ui-menu__item ${cls}" data-act="${act}">${ui.icon(icon)}<span>${text}</span></button>`;
+  $('m-more').innerHTML = `<div class="ui-menu__label">${esc(c.name)}</div>${item('info', 'history', 'Details and last runs')}${c.state === 'ok' || c.state === 'retry' ? item('run', 'refresh', c.state === 'retry' ? 'Try again now' : 'Run now') + item('pause', 'pause', 'Pause') : ''}${c.state === 'paused' ? item('resume', 'play', 'Resume') : ''}<div class="ui-menu__sep"></div>${item('cut', 'plug', 'Disconnect', 'ui-menu__item--danger')}`;
+  ui.show($('m-more'), btn, { align: 'end' });
+}
+$('m-more').addEventListener('click', async (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act, c = target, mine = run; if (!act) return; ui.hide($('m-more'));
+  if (act === 'info') info(c);
+  if (act === 'run') { const was = c.state, ans = c.next; c.state = 'running'; c.next = 'Now'; draw(); await wait(1100); if (mine !== run) return; if (was === 'retry') { Object.assign(c, { state: 'retry', next: ans }); draw(); ui.toast('Northline still does not answer. We keep trying', { kind: 'warn' }); } else { Object.assign(c, { state: 'ok', last: 'Just now', next: 'In 15 minutes' }); draw(); ui.toast(`${c.name} ran. Nothing new`); } }
+  if (act === 'pause') { const was = { ...c }; Object.assign(c, { state: 'paused', next: 'Not planned' }); draw(); ui.toast(`${c.name} is paused. New records wait here`, { action: 'Undo', onAction() { Object.assign(c, was); draw(); } }); }
+  if (act === 'resume') { Object.assign(c, { state: 'ok', next: 'In 1 minute' }); draw(); ui.toast(`${c.name} runs again`); }
+  if (act === 'cut') { $('c-title').textContent = `Disconnect ${c.name}?`; $('c-body').innerHTML = `<p style="margin:0">Everything already in ${esc(c.name)} and here stays. Nothing new moves between them.</p>${c.held ? `<p style="margin:0"><b>${many(c.held, c.unit)} ${c.held === 1 ? 'is' : 'are'} still waiting</b> and will not be sent.</p>` : ''}`; ui.open('d-cut'); }
+});
+$('d-cut').addEventListener('close', () => { if ($('d-cut').returnValue !== 'yes') return; list = list.filter((c) => c !== target); draw(); ($('add').hidden ? $('add2') : $('add')).focus(); ui.toast(`${target.name} is disconnected`); });
+function info(c, btn) {
+  $('i-name').textContent = c.name;
+  $('i-body').innerHTML = `<section><p class="ui-muted" style="margin:0 0 8px">${esc(c.account)}</p><span class="ui-status ${STATE[c.state][1]}">${STATE[c.state][0]}</span>${c.pausedBy ? ` <span class="soft">${c.pausedBy}</span>` : ''}</section><section><h3>What it does</h3><ul class="does">${c.does.map((d) => `<li>${d}</li>`).join('')}</ul></section><section><h3>Last runs</h3><ul class="runs">${c.runs.map(([a, b]) => `<li><span class="soft">${a}</span><span>${b}</span></li>`).join('')}</ul></section><section><h3>Connected by</h3><span>${c.by}</span></section>`;
+  ui.open('d-info', btn);
+}
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

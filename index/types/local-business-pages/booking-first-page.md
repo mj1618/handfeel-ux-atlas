@@ -76,7 +76,7 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 
 ## The same job elsewhere
 
-- phone: Days in a row, times below, name and mobile filled by the phone.
+- phone: Days in a row, times below, name and mobile filled by the phone. See [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - watch: "Same again, Thursday 9:30 am?" with Yes and Other times.
 - voice: "The next free time is tomorrow at nine. Shall I take it?".
 - tablet: At reception: the same columns turned towards the customer. See [Date and time on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/date-time-fields-on-tablet/component.json): Drag the booking up and down the day beside the form; the start and end fields follow, and you can type in them too. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/date-time-fields-on-tablet/)
@@ -84,5 +84,6 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 
 ## Also consider
 
+- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.

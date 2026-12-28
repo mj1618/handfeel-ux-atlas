@@ -4,12 +4,12 @@
 A table you type straight into; Enter starts the next line.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines
 - Avoid when: People come once a month, work on a phone, or need more than about six fields for each line
-- Gains: Fewest keys per line; All lines and all figures compare at a glance; Rows copied from a spreadsheet can be pasted straight in
-- Costs: The keys have to be learned; No room for notes or rare fields; Needs a different form on a phone
+- Gains: Few keys per line, and the hands stay on them; All lines and all figures compare at a glance; Rows copied from a spreadsheet can be pasted straight in
+- Costs: The keys have to be learned; No room for notes or rare fields; Needs a different form on a phone, where pasting is not announced
 - Seen in: PandaDoc, HubSpot, Ramp
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html (add `?state=typing`, `?state=many`, `?state=line-error`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. One row for each line: number (turns into a drag handle under the pointer), Item, Quantity, Price, Discount, GST (10% or None), Amount (calculated, not editable), menu button.
 3. What the item is sold by (“box of 5”, “hour”) stands quietly at the right of the Item cell and hides while that cell is edited.
 4. A last empty row with the hint “Type an item or code”.
-5. Below at the left: Add line, and the four most useful keys written out.
+5. Below at the left: Add line, and the four most useful keys written out, and a line that says rows from a spreadsheet can be pasted in.
 6. Below at the right, lined up under Amount: Subtotal with the discounts already off, tax with the sum it is taken from, sums without tax, Total with a double rule.
 7. A bar at the bottom of the window: saved or not, lines to fix, Save. It also shows the total while the sums are out of sight.
 
@@ -43,8 +43,11 @@ Rebuild it with the product's own components. Not tested yet.
 - A line is checked a moment (180 ms) after the person leaves it, so nothing moves under a press.
 - The row menu holds: add a line above, duplicate, move up, move down, remove. Removing happens at once, with Undo for 6 seconds, back in the old place.
 - Dragging the number moves the line; a line in the accent colour shows where it will land, and the page scrolls near its edges.
-- Several rows pasted into an Item cell become lines: item, quantity, price, discount, with Undo.
+- Several rows pasted into an Item cell, or into Item in the phone sheet, become lines: item, quantity, price, discount, with Undo. A heading row such as “Code, Qty” is left out.
+- A pasted code that matches nothing still becomes a line, marked “Nothing has the code MN-24X. Pick the item, or add a price.”
+- An item that is on the list already becomes a second line. Quantities are not added together.
 - Empty lines are ignored by the count, the check and the save.
+- In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
 
 ## States
 
@@ -68,7 +71,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, amount. Pressing a line opens a sheet from the bottom with Item, Quantity, Price, Discount, GST, the line total, and Remove, Next line, Done. Two arrows in the head of the sheet move the line up or down. Next line moves on, or starts a new line after the last, without closing the sheet.
+Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, amount. Pressing a line opens a sheet from the bottom with Item, Quantity, Price, Discount, GST, the line total, and Remove, Next line, Done. The phone form does not say that rows can be pasted. Two arrows in the head of the sheet move the line up or down. Next line moves on, or starts a new line after the last, without closing the sheet.
 
 ## Accessibility
 
@@ -95,3 +98,12 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 - [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md): Lines are grouped under headings with subtotals; some can be optional extras.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm once the hands are on the keys; on a phone it turns into a list with a sheet and loses its speed.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.6 of 7
+- Easy: Item, Enter, number, Enter, and the next line is ready; Ten pasted codes became ten lines, and the mistyped one said which code is unknown; Escape puts back what a cell held
+- Hard: On a phone nothing says that rows can be pasted, and the Item box takes them only through a paste; An item pasted twice stays as two lines
+- Still open: A price as wide as 999,999,999.00 is cut off in its cell.; The phone form does not announce pasting.
+- Verdict: ship

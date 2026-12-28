@@ -4,12 +4,12 @@
 Shows only the most urgent notice. "2 more" opens the rest underneath.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news.
 - Avoid when: There is hardly ever more than one. Then a basic banner is enough.
 - Gains: The page loses one line, however many notices there are; The one that costs most to ignore is always in front; A clear place to go through them all
-- Costs: What is behind the count is seen by fewer people; Somebody has to agree on one order for all teams
+- Costs: What is behind the count is seen by fewer people; Somebody has to agree on one order for all teams; To clear it all takes one press to open and one for each notice
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/several-in-one.html (add `?state=open`, `?state=one`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one-phone.jpg)
 
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the first one and act on it as usual
 2. Press "2 more": the rest fold out over the page, most urgent first. Nothing in the page moves
-3. Deal with one: its row says what happened, in place
+3. Deal with one: a dialog explains it and has the button that does it, such as "Sign in to your bank". Then the row says what happened, in place
 4. Hide one: its row says Hidden, with "Show again"
 5. With the next page everything dealt with is gone and the next one moves to the front
 
@@ -36,6 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Hiding counts for that notice and that person. Required ones have no cross
 - The list is at most 420 px or 60% of the window high, then it scrolls
 - The count tells how many are behind the first, including those just dealt with until the next page
+- Cancel, the cross and Escape in that dialog leave the notice exactly as it was
+- A double press on the count opens the list once
 
 ## States
 
@@ -80,3 +82,11 @@ The count is at the right of the button, under the text. The list covers the pag
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
 - [Stacked toasts](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md) in Toasts and undo messages: Several toasts pile up; open the pile to undo any one of them.
+
+## Tested by agents, not by people
+
+- Feel: Calm on top, complete underneath. Seven notices cost the page one line.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.1 of 7
+- Easy: The most urgent of seven is in front, and the next moves up on the next page; Rows keep their place while you work through them
+- Hard: What is behind the count is easy to leave unread; No button to hide all of them at once
+- Verdict: ship

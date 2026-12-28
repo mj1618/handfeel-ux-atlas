@@ -170,6 +170,7 @@ body { background: var(--surface); }
 .mapbox { scroll-margin-top: 76px; } .done, .tick { scroll-margin: 84px 0 96px; }
 @media (max-width: 640px) { .view.ui-dialog { width: 100vw; max-width: none; } }
 @media (max-width: 480px) { #see .ui-dialog__foot { flex-wrap: wrap; } #see .ui-dialog__foot .ui-btn { flex: 1 1 100%; } }
+@media (max-width: 640px) { .notice { flex-wrap: wrap; } .notice .ui-alert__body { flex: 1 1 220px; } .notice .ui-btn { margin-left: 28px; } }
 
 /* only this layout: Location first listing */
 
@@ -415,7 +416,7 @@ document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s
   if ((b = on('[data-request], [data-dates]'))) return openBook(b);
   if (on('[data-send]')) { const p = problem(); if (p) { const f = document.getElementById(S.from && !p.none ? 'd-out' : !S.from ? 'd-in' : 'd-out'); f.focus(); if (p.none) ui.toast('Choose both dates first', { kind: 'warn' }); return; } S.request = { from: S.from, to: S.to }; ui.close('book'); draw(); return focusDone('request'); }
   if (on('[data-unrequest]')) { const old = S.request; S.request = null; draw(); return ui.toast('Request taken back', { action: 'Undo', onAction() { S.request = old; draw(); } }); }
-  if ((b = on('[data-viewing]'))) return openViewing(b);
+  if ((b = on('[data-viewing]'))) { const own = $('#o-day'); if (!SLOTS.person.length && own) { own.scrollIntoView({ block: 'center' }); own.focus({ preventScroll: true }); return; } return openViewing(b); }
   if ((b = on('[data-slot]'))) return setSlot(b.dataset.slot === slot ? null : b.dataset.slot);
   if (on('[data-bookslot]')) return bookSlot();
   if (on('[data-unview]')) { const old = S.viewing; S.viewing = null; ui.close('see'); setSlot(null); draw(); return ui.toast(old?.asked ? 'Taken back' : 'Viewing cancelled. Marta has been told.', { action: 'Undo', onAction() { S.viewing = old; draw(); } }); }

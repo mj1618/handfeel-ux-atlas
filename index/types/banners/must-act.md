@@ -4,7 +4,7 @@
 Cannot be closed: names the deadline and stays on every page until it is solved.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Failed payments, missing papers, an address to confirm, access that runs out.
 - Avoid when: Nothing stops if people ignore it. Offers and news dressed up as this teach people to ignore the real one.
@@ -38,6 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Solving it turns everything on again at once, without a reload
 - Each person sees their own version: who can pay gets the button, everybody else gets a name
 - It never leaves on a timer, because then the page would jump
+- A double press on the button opens the dialog once and does not close it again
+- Closing the dialog does not stop a payment that has left. The result is told anyway: the green banner, or a short message that nothing was charged
 
 ## States
 
@@ -84,3 +86,11 @@ Text wraps, the button fills the width below it. Once it has scrolled away, a 56
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md) in Billing, payment methods and cancelling: Says what failed and until when all works, with a box beside it to pay right there.
 - [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
 - [Actionable notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+
+## Tested by agents, not by people
+
+- Feel: Firm but fair: it stays, tells you the last day, and is solved in two presses from any page.
+- Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
+- Easy: The date and the consequence are in the first sentence; On a phone the short line keeps the button in reach while scrolling; A grey Send button explains itself and offers to pay
+- Hard: Nothing removes it except solving it; On a phone it takes about 110 px above the header
+- Verdict: ship

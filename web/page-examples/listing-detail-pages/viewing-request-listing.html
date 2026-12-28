@@ -170,6 +170,7 @@ body { background: var(--surface); }
 .mapbox { scroll-margin-top: 76px; } .done, .tick { scroll-margin: 84px 0 96px; }
 @media (max-width: 640px) { .view.ui-dialog { width: 100vw; max-width: none; } }
 @media (max-width: 480px) { #see .ui-dialog__foot { flex-wrap: wrap; } #see .ui-dialog__foot .ui-btn { flex: 1 1 100%; } }
+@media (max-width: 640px) { .notice { flex-wrap: wrap; } .notice .ui-alert__body { flex: 1 1 220px; } .notice .ui-btn { margin-left: 28px; } }
 
 /* only this layout: Viewing request listing */
 
@@ -411,7 +412,7 @@ document.addEventListener('click', (e) => { const on = (s) => e.target.closest(s
   if ((b = on('[data-request], [data-dates]'))) return openBook(b);
   if (on('[data-send]')) { const p = problem(); if (p) { const f = document.getElementById(S.from && !p.none ? 'd-out' : !S.from ? 'd-in' : 'd-out'); f.focus(); if (p.none) ui.toast('Choose both dates first', { kind: 'warn' }); return; } S.request = { from: S.from, to: S.to }; ui.close('book'); draw(); return focusDone('request'); }
   if (on('[data-unrequest]')) { const old = S.request; S.request = null; draw(); return ui.toast('Request taken back', { action: 'Undo', onAction() { S.request = old; draw(); } }); }
-  if ((b = on('[data-viewing]'))) return openViewing(b);
+  if ((b = on('[data-viewing]'))) { const own = $('#o-day'); if (!SLOTS.person.length && own) { own.scrollIntoView({ block: 'center' }); own.focus({ preventScroll: true }); return; } return openViewing(b); }
   if ((b = on('[data-slot]'))) return setSlot(b.dataset.slot === slot ? null : b.dataset.slot);
   if (on('[data-bookslot]')) return bookSlot();
   if (on('[data-unview]')) { const old = S.viewing; S.viewing = null; ui.close('see'); setSlot(null); draw(); return ui.toast(old?.asked ? 'Taken back' : 'Viewing cancelled. Marta has been told.', { action: 'Undo', onAction() { S.viewing = old; draw(); } }); }
@@ -429,7 +430,7 @@ document.addEventListener('keydown', (e) => { const cal = e.target.closest?.('.u
 
 /* ---------- This layout: Viewing request listing ---------- */
 
-const V = { own: ui.state === 'none', told: false }; if (ui.state === 'none') { SLOTS.person = []; SLOTS.video = []; }
+const V = { own: ui.state === 'none' || S.isLet, told: false }; if (V.own) { SLOTS.person = []; SLOTS.video = []; }
 const LOOK = [['Open the window in bedroom one', 'The trams are the loudest thing here'], ['Climb the 34 steps with your bag', 'There is no lift'], ['Stand in bedroom two', '2.4 m wide, with a double bed'], ['Come before 3 pm on a weekday', 'Then you hear the building work next door']];
 const list = (l, icon) => `<ul class="bring">${l.map(([a, b]) => `<li>${ic(icon)}<span>${a}<small>${b}</small></span></li>`).join('')}</ul>`;
 const panel = document.createElement('section'); panel.className = 'box'; panel.setAttribute('aria-label', 'Come and see it');
@@ -437,7 +438,7 @@ const ownForm = () => `<div class="vw__own"><div class="vw__two"><div class="ui-
 function drawPanel() {
   const w = S.viewing, wait = w?.asked;
   if (w) panel.innerHTML = `<div class="tick" tabindex="-1" data-done="viewing"><p class="tick__st">${wait ? ic('clock', '').replace('class="ui-icon', 'class="wait ui-icon') : ic('check-circle', '')}${wait ? 'Waiting for Marta' : w.kind === 'video' ? 'Video viewing booked' : 'Viewing booked'}</p><div class="tick__when"><b>${wait ? esc(w.asked) : `${dayName(w.day)}, ${w.time}`}</b><span class="ui-muted">${wait ? 'It is not booked yet. Marta answers within a day.' : '20 minutes with Marta Ilić'}</span></div><dl>${wait ? '' : w.kind === 'video' ? '<dt>How</dt><dd>Marta calls you. The link is in your email.</dd>' : '<dt>Where</dt><dd>Street door, 27 Rowan Street, Elmfield. Ring the bell for flat 4.</dd><dt>Getting there</dt><dd>Tram 14 to Linden Road, then 3 minutes on foot</dd>'}<dt>Reminder</dt><dd>${wait ? 'You get an email as soon as she answers' : 'By email the evening before'}</dd></dl><div class="acts--row">${wait ? '<button class="ui-btn" type="button" data-unview>Take it back</button>' : '<button class="ui-btn ui-btn--primary" type="button" data-toast="Added to your calendar, with the address">Add to calendar</button><button class="ui-btn" type="button" data-viewing>Change time</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-unview>Cancel</button>'}</div></div>`;
-  else if (!SLOTS.person.length) panel.innerHTML = `<div class="vw__h"><div><h2>No viewings planned right now</h2><p class="ui-muted">Suggest a time. Marta usually answers within 3 hours.</p></div></div>${ownForm().replace('class="vw__own"', 'class="vw__own" style="border:0;padding:0"')}<div class="vw__foot"><span class="ui-muted">Or wait for new times.</span><button class="ask" type="button" data-times aria-pressed="${V.told}">${V.told ? 'You get an email about new times' : 'Tell me about new times'}</button></div>`;
+  else if (!SLOTS.person.length) panel.innerHTML = `<div class="vw__h"><div><h2>No viewings planned right now</h2><p class="ui-muted">${S.isLet ? 'Somebody lives here until 31 August 2027, so Marta has to ask first.' : 'Suggest a time. Marta usually answers within 3 hours.'}</p></div></div>${ownForm().replace('class="vw__own"', 'class="vw__own" style="border:0;padding:0"')}<div class="vw__foot"><span class="ui-muted">Or wait for new times.</span><button class="ask" type="button" data-times aria-pressed="${V.told}">${V.told ? 'You get an email about new times' : 'Tell me about new times'}</button></div>`;
   else { panel.innerHTML = `<div class="vw__h"><div><h2>Come and see it</h2><p class="ui-muted">20 minutes. Marta shows you round.</p></div>${kindSwitch(kind)}</div><div data-slots>${slotGrid(kind)}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-bookslot aria-disabled="true">Choose a time</button><div class="vw__foot"><button class="ask" type="button" data-own aria-expanded="${V.own}">None of these suit</button>${S.request ? '' : '<button class="ask" type="button" data-request>Request to book without a viewing</button>'}</div>${V.own ? ownForm() : ''}${S.request ? requestDone() : ''}`; setSlot(slot); }
 }
 let last = null; window.after = () => { const key = JSON.stringify([S.viewing, S.request, V]); if (key !== last) { last = key; drawPanel(); watchBar(); } };

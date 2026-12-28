@@ -9,23 +9,23 @@ Rebuild it with the product's own components.
 - Best for: Writing a message, notes, find and replace, or a chat while looking at the page.
 - Avoid when: The page is full to the edges, or most people use a phone. Use a side panel.
 - Gains: The page can be scrolled, read and clicked; A click on the page can fill the window; People put it where it suits them
-- Costs: It always covers something; Two places to be, which is harder with a keyboard or screen reader; More to build: moving, edges, minimising
+- Costs: It always covers something; Two places to be, and F6 between them has to be known; More to build: moving, edges, minimising
 - Seen in: Google Mail (writing a message), Microsoft Fluent (non-modal dialog)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/floats-beside-the-work.html (add `?state=moved`, `?state=minimised`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg)
 
 ## Anatomy
 
-1. Title bar, 44 px, to drag it by: New message, then three buttons: Move to a corner, Make it small, Close.
-2. To, with a removable token per person.
+1. Title bar, 44 px, to drag it by: New message, then three buttons: a "..." menu with four corners to move to, Make it small, Close.
+2. To: one removable token per person, then a text box to type the next name.
 3. Subject and message, without boxes, separated by lines.
 4. Footer: Send, and on the far right a bin that discards the message.
 5. On the page: the rows of the people in To are tinted.
 
 ## Flow
 
-1. Click New message. The window opens at the bottom right, or where it was last time. The page is not dimmed.
-2. Click a name in the list to add that person to To. Click again to remove. The focus stays on the page.
+1. Click New message. The window opens at the bottom right, or where it was last time, with the cursor in To. If there are people already, the cursor is in the message. The page is not dimmed.
+2. Type a name in To and pick one of up to six suggestions with Enter or a click. Or click a name in the list on the page: that adds the person, and a second click removes them. The focus stays where it was.
 3. Write while scrolling and reading the page.
 4. Drag the title bar to move it, or pick a corner from the menu.
 5. Make it small leaves only the title bar: "Home page design to 4 people". Clicking names still works.
@@ -35,19 +35,21 @@ Rebuild it with the product's own components.
 
 - Clicking a name while it is closed opens it with that person in To.
 - It remembers its distance to the nearest corner, so it stays there when the browser window changes size.
+- Suggestions look in name and role. Names that start with the typed letters come first, and people already in To are left out. With no match it says "Nobody found". The list opens above To when there is no room below.
 - It cannot leave the screen. Dropped within 32 px of an edge, it lines up 24 px from it.
 - If the keyboard focus on the page would be hidden under the window, the window moves to the other side.
 - A click on the page never closes it. The cross, or Escape inside it, does. The draft stays, and the button on the page then says Open draft.
-- Send without people: "Add at least one person". Without text: "The message is empty".
+- Send without people: "Add at least one person". With a half typed name in To: "Pick a person from the list". Without text: "The message is empty". The cursor goes to the place that needs work.
 - A double-click on the title bar minimises or opens it.
 - Only one such window at a time. Real dialogs open above it.
 - Clicking New message while the window is open puts the cursor in it. It never closes it.
 - The bin clears and closes at once. A toast offers Undo, so nothing is asked.
 - Toasts that would cover the window stand above it.
+- Closing puts the focus back where you were on the page, or on the button when that place is gone.
 
 ## States
 
-- Empty: "Click a name on the page" in To.
+- Empty: "Type a name, or click one on the page" in To.
 - Open: people, subject and text.
 - Moved: stays there until the browser tab is closed.
 - Minimised: one bar with the subject and the number of people.
@@ -56,10 +58,11 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - F6: from the page to the window and back to where you were
+- In To: Up and Down move through the suggestions, Enter picks, Backspace in the empty box removes the last person, Escape closes the suggestions
 - Tab: through the window and on through the page. It is not held inside
 - Ctrl or Cmd and Enter in the message: send
 - Escape in the window: close and go back to the page
-- Move to a corner: a menu with four places, for people who do not drag
+- The "..." menu: four corners, for people who do not drag
 
 ## On a phone
 
@@ -68,15 +71,16 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 ## Accessibility
 
 - A dialog with a name that is not modal: the page stays reachable.
+- To is a combobox. The highlighted suggestion is read out, and adding or removing a person is announced.
 - Adding a person from the page is announced: "Anna Kowal added to the message".
-- Dragging is never the only way: there is the corner menu.
+- Dragging is never the only way: there is the menu with four corners.
 - The focused control is never hidden under the window.
 
 ## Wording
 
 - Name it after what it does: New message.
 - Keep the subject in the title when it is minimised.
-- Say what clicking does: "Click a name on the page".
+- Say both ways to fill To: "Type a name, or click one on the page". On a phone it says tap.
 
 ## The same job elsewhere
 
@@ -93,8 +97,8 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 ## Tested by agents, not by people
 
 - Feel: Free. You keep reading and clicking the page while the message waits, but it always sits on something.
-- Reached 9 of 9 goals, 1.4 presses on average, ease 6.3 of 7
-- Easy: A click on a name in the page fills the window; The draft survives closing, and the button then says Open draft; Moves by dragging or by a menu of corners
-- Hard: It covers the last rows until it is moved; F6 has to be known; People can only be added by clicking the page. To takes no typing
-- Still open: To cannot be typed in. A real message window needs that as well.; The icon for Move to a corner is only clear with its tooltip.
-- Verdict: ship-with-caveats
+- Reached 9 of 9 goals, 3.9 presses on average, ease 6.7 of 7
+- Easy: A name can be typed or clicked on the page; The draft survives closing, and the button then says Open draft; Moves by dragging or by a menu of corners
+- Hard: It covers the last rows until it is moved; F6, to go between page and window, has to be known
+- Still open: There is no demo of a message that fails to send.
+- Verdict: ship

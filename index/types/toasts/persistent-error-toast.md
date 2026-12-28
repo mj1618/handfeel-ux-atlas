@@ -4,7 +4,7 @@
 An error stays until you retry or close it, and is kept in a Messages list.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Apps that save in the background, so an error can come after the person has moved on.
 - Avoid when: The mistake is in a form: put it at the field. The whole app is offline: use a banner. Messages from other people belong in a notification centre.
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - "Show invoice" opens Unpaid, scrolls to the row and puts the focus on its button.
 - The error is nearest to the screen edge and good news comes above it, so "Try again" never moves.
 - All clocks wait while the list is open.
+- The list has empty space at its end, as high as both toasts, so the last row can scroll clear of them.
 
 ## States
 
@@ -89,3 +90,11 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
+
+## Tested by agents, not by people
+
+- Feel: Nothing gets lost: what failed waits for you, the rest is in the list.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.6 of 7
+- Easy: The failed invoice is named in the toast, in the row and in the list; Trying again and failing again says how many tries; The list doubles as a way back for older actions
+- Hard: The error covers three rows on a phone until it is dealt with; You have to know that Messages also holds Undo
+- Verdict: ship

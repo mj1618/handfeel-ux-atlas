@@ -4,12 +4,12 @@
 Each line is one short row; press it to open all its fields.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lines with many optional details, and products used on a phone as much as at a desk
 - Avoid when: Every line needs most of its fields, or people enter twenty lines in a row
 - Gains: The list reads like the finished document; Room for notes, suppliers and rare fields; One design for desk and phone
-- Costs: One extra press for each line; Two lines cannot be compared field by field; The page moves as lines open and close
+- Costs: One extra press for each line, and no pasting of a list; Two lines cannot be compared field by field; The page moves as lines open and close
 - Seen in: Jobber, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html (add `?state=closed`, `?state=error-inside`, `?state=many`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full-phone.jpg)
@@ -37,6 +37,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A closed row only mentions what is out of the ordinary: a discount, no tax, a place, a note.
 - A new line left empty disappears when it closes.
 - Remove happens at once, with Undo that brings the line back in its place and open if it was open.
+- One press on a number box selects what is in it, so typing replaces the old number.
+- One line at a time: a pasted list is not split into lines.
+- A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”
 
 ## States
 
@@ -56,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same. Fields stand two by two, the row runs from edge to edge, and the tools wrap to a second row.
+The same. Fields stand two by two, the row runs from edge to edge, and “Done, add another” has its own full-width row under the tools.
 
 ## Accessibility
 
@@ -80,3 +83,12 @@ The same. Fields stand two by two, the row runs from edge to edge, and the tools
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [Repeating field group](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md): The same small form repeats for each item; “Add another” adds the next.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+
+## Tested by agents, not by people
+
+- Feel: Reads like the finished quote and changing one line is the easiest of all six, but a long list goes in one form at a time.
+- Reached 10 of 10 goals, 7.3 presses on average, ease 5.5 of 7
+- Easy: A changed quantity and discount took 2 presses; All details of a line in one place, with room for a note; The same form at 1280 and 390 px
+- Hard: Ten codes took 24 presses; “Done, add another” is refused on an unknown code, so that line has to be put right before going on
+- Still open: A pasted list becomes one long item name.
+- Verdict: ship

@@ -123,7 +123,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     if (!l.name.trim()) return { field: 'name', say: 'Say what this line is for.' };
     if (l.qty === '') return { field: 'qty', say: 'Add a quantity.' };
     if (isNaN(q)) return { field: 'qty', say: `“${l.qty}” is not a number. Type the quantity in figures, such as 12.` };
-    if (l.price === '') return { field: 'price', say: 'Add a price, or 0 if it is free.' };
+    if (l.price === '') return { field: 'price', say: /^[a-z]{2,3}-[\w-]+$/i.test(l.name.trim()) ? `Nothing has the code ${l.name.trim()}. Pick the item, or add a price.` : 'Add a price, or 0 if it is free.' };
     if (isNaN(p)) return { field: 'price', say: `“${l.price}” is not a price. Type it like 46.50.` };
     if (isNaN(d) || d < 0 || d > 100) return { field: 'disc', say: 'Use a discount from 0 to 100.' };
     return null;
@@ -216,8 +216,11 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     const paint = () => { const a = amount(l), f = l.seen && fault(l), p = by('s-err'); by('s-sum').textContent = a === null ? '' : cash(a); by('s-how').textContent = l.unit && l.unit !== 'each' ? `Priced per ${l.unit}` : 'Line total';
       p.hidden = !f; if (f) p.innerHTML = errHtml(f.say); $$('[data-f]', d).forEach((x) => f && f.field === x.dataset.f ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid')); };
     const load = (line, title) => { l = line; by('sheet-t').textContent = title; $$('[data-f]', d).forEach((x) => { if (x.type === 'checkbox') x.checked = !!l[x.dataset.f]; else x.value = l[x.dataset.f] ?? ''; }); fill?.(l); paint(); };
-    d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (e.target.type === 'checkbox') l[f] = e.target.checked; else if (f === 'name') typedName(l, e.target.value); else l[f] = e.target.value; paint(); changed(l, f); });
-    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (f === 'qty' || f === 'price' || f === 'disc') { tidy(l, f); e.target.value = l[f]; } });
+    d.addEventListener('input', (e) => { const f = e.target.dataset.f; if (!f) return; if (e.target.type === 'checkbox') l[f] = e.target.checked; else { l[f] = e.target.value; if (f === 'name') loose = true; } paint(); changed(l, f); });
+    /* A typed name is looked up when the box is left, not on each key: “MN-24X” passes through “MN-24” and must not take its price. */
+    let loose = false; const settle = () => { if (!loose) return; loose = false; typedName(l, l.name); ['name', 'qty', 'price', 'tax'].forEach((k) => { by('s-' + k).value = l[k]; }); paint(); changed(l, 'name'); };
+    d.addEventListener('close', settle);
+    d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (f === 'name') settle(); else if (f === 'qty' || f === 'price' || f === 'disc') { tidy(l, f); e.target.value = l[f]; } });
     const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
     d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.dataset.f && e.target.dataset.f !== 'tax') { e.preventDefault(); if (e.target.dataset.f === 'name') by('s-qty').select(); else by('s-next').click(); } });
     $$('[data-move]', d).forEach((b) => { b.onclick = () => { const t = move(l, +b.dataset.move); if (t) by('sheet-t').textContent = t; }; });
@@ -226,7 +229,7 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
     d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
     return { open(line, title) { load(line, title); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : line.name ? 's-qty' : 's-name').focus(); },
-      picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = l.unit = ''; l.qty ||= '1'; } load(l, by('sheet-t').textContent); changed(l, 'name'); by('s-qty').focus(); by('s-qty').select(); } };
+      picked(x, text) { loose = false; if (x) take(l, x); else { l.name = text; l.code = l.unit = ''; l.qty ||= '1'; } load(l, by('sheet-t').textContent); changed(l, 'name'); by('s-qty').focus(); by('s-qty').select(); } };
   }
   /* ---- this option: a whole list goes in, and only the rows nobody could read come back ---- */
   const list = by('list'), out = by('out'), rows = by('rows'), code = by('code'), last = by('last');

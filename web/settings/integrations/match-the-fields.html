@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field mapping</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.mark { background: var(--surface-2); color: var(--text); }
+.maps { display: grid; } .maps__head, .map { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 210px); align-items: start; }
+.maps__head { padding: 0 0 8px; border-bottom: 1px solid var(--line-press); font-weight: var(--fw-medium); } .maps__head span:last-child { grid-column: 3; }
+.map { padding: 12px 0; border-bottom: 1px solid var(--line); } .map > .to { grid-column: 3; padding-top: 7px; } .map > .arr { display: grid; place-items: center; height: 36px; color: var(--text-muted); }
+.to b { font-weight: var(--fw-medium); } .to small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.smp { margin: 5px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .from .ui-error { margin-top: 5px; }
+.map .note { margin: 5px 0 0; font-size: var(--fs-13); line-height: 18px; }
+.vals { grid-column: 1 / -1; margin-top: 12px; padding: 4px 14px; border: 1px solid var(--line); border-radius: var(--r-md); } .vals > div { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 196px); align-items: center; padding: 6px 0; } .vals > div + div { border-top: 1px solid var(--line); } .vals .ui-icon { justify-self: center; color: var(--text-muted); }
+.bill { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .bill__pick { display: flex; align-items: center; padding: 6px; border-bottom: 1px solid var(--line); background: var(--bg); } .bill__pick span { flex: 1; text-align: center; font-size: var(--fs-13); }
+.bill dl { margin: 0; padding: 6px 16px 10px; } .bill dl > div { padding: 8px 0; border-bottom: 1px solid var(--line); } .bill dl > div:last-child { border: 0; } .bill dt { font-size: var(--fs-13); color: var(--text-muted); } .bill dd { margin: 0; overflow-wrap: anywhere; } .bill .is-lit { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); clip-path: inset(0 -8px); } .bill .miss { color: var(--bad); display: flex; gap: 6px; align-items: center; }
+.side { position: sticky; top: 24px; } .side h2 { margin: 0; font-size: var(--fs-16); }
+.rest { margin: 0; color: var(--text-muted); } .test { list-style: none; margin: 0; padding: 0; } .test li { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .test li span { flex: 1; }
+.bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; } .bar p { flex: 1; margin: 0; min-width: 160px; }
+@media (max-width: 860px) { .side { position: static; } }
+@media (max-width: 640px) { .maps__head { display: none; } .map { grid-template-columns: minmax(0, 1fr); gap: 8px; } .map > .to { grid-column: 1; grid-row: 1; padding: 0; } .to small { display: inline; margin-left: 8px; } .map > .arr { display: none; } .vals > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } .vals .ui-icon:not(.ui-select .ui-icon) { display: none; } .vals { margin-top: 0; } .bar .ui-btn { flex: 1; } .bar p { flex-basis: 100%; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Match fields: orders to invoices</h1></div><p class="ui-pagehead__lead">Each order from Shelfright becomes an invoice in Bramble Books. Say what goes where.</p></header>
+  <div class="ui-with-aside">
+    <div class="ui-stack ui-stack--lg">
+      <div class="maps"><div class="maps__head"><span>From the order in Shelfright</span><span>To the invoice in Bramble Books</span></div><div id="maps"></div></div>
+      <p class="rest" id="rest"></p>
+      <fieldset class="ui-choices"><legend>If a customer’s name or email is changed on both sides</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="wins" checked><span>Keep the one from Bramble Books</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wins"><span>Keep the one from Shelfright</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wins"><span>Keep the newest</span></label></fieldset>
+      <section id="test" hidden aria-live="polite"></section>
+    </div>
+    <aside class="ui-aside side"><div class="ui-stack ui-stack--sm"><h2>What Bramble Books will get</h2>
+      <div class="bill"><div class="bill__pick"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="prev" aria-label="Order before"><i data-ui-icon="chevron-left sm"></i></button><span id="which" role="status"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="next" aria-label="Next order"><i data-ui-icon="chevron-right sm"></i></button></div><dl id="bill"></dl></div></div></aside>
+  </div>
+  <div class="bar"><p id="sum" role="status"></p><button class="ui-btn" id="try"><span>Test with 8 orders</span></button><button class="ui-btn ui-btn--primary" id="save">Save matching</button></div>
+</main>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier. It is Monday 28 December, 2:40 pm.
+   Its online shop (Shelfright), its accounting (Bramble Books) and its courier (Northline) are connected to it. All names are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape;
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const mark = (name, size = '') => `<span class="ui-avatar ui-avatar--square mark${size ? ` ui-avatar--${size}` : ''}" aria-hidden="true">${esc(name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase())}</span>`;
+</script>
+<script>
+const ORDERS = [
+  { no: '4311', ship: 'Harbour Café', bill: 'Harbour Hospitality Group Pty Ltd', email: 'accounts@harbourcafe.example', date: '2026-12-28', total: 412.5, tax: 'GST 10%', note: 'Leave with the kitchen' },
+  { no: '4306', ship: 'Okafor and Daughters', bill: 'Okafor and Daughters', email: 'hello@okafor.example', date: '2026-12-27', total: 86.4, tax: 'GST 10%', note: '' },
+  { no: '4304', ship: 'Aroha Stationery, Auckland', bill: 'Aroha Stationery', email: 'orders@aroha.example', date: '2026-12-23', total: 1260, tax: 'Export', note: 'Customs papers inside, please' },
+  { no: '4302', ship: 'Penrose Architects', bill: 'Penrose Architects', email: 'studio@penrose.example', date: '2026-12-23', total: 455.9, tax: 'GST 10%', note: '' },
+  { no: '4298', ship: 'Kestrel Fitout and Interior Joinery Pty Ltd, Site Office 4', bill: 'Kestrel Fitout and Interior Joinery Pty Ltd', email: '', date: '2026-12-22', total: 740.3, tax: 'GST 10%', note: '' },
+  { no: '4291', ship: 'Tran Dental', bill: 'Tran Dental', email: 'desk@trandental.example', date: '2026-12-21', total: 168, tax: 'No GST', note: '' },
+  { no: '4287', ship: 'Quince Catering', bill: 'Quince Catering', email: 'jobs@quince.example', date: '2026-12-21', total: 372.15, tax: 'GST 10%', note: '' },
+  { no: '4280', ship: 'Marlow Physio', bill: 'Marlow Physio', email: 'marlow@physio.example', date: '2026-12-18', total: 310, tax: 'GST 10%', note: '' }];
+const nice = (iso, add = 0) => { const d = ui.date.addDays(ui.date.fromIso(iso), add); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+const FROM = { no: ['Order number', 'text', (o) => o.no], ship: ['Ship to name', 'text', (o) => o.ship], bill: ['Billing name', 'text', (o) => o.bill], email: ['Customer email', 'text', (o) => o.email], date: ['Order date', 'date', (o) => nice(o.date)], total: ['Order total', 'money', (o) => ui.money(o.total)], tax: ['Tax name', 'tax', (o) => o.tax], note: ['Customer note', 'text', (o) => o.note], disc: ['Discount code', 'text', () => ''],
+  d0: ['Same day as the order', 'date', (o) => nice(o.date)], d14: ['14 days after the order', 'date', (o) => nice(o.date, 14)], d30: ['30 days after the order', 'date', (o) => nice(o.date, 30)] };
+const TO = [['no', 'Invoice number', 'text', 1], ['who', 'Customer', 'text', 1], ['email', 'Email', 'text', 0], ['date', 'Invoice date', 'date', 1], ['due', 'Due date', 'date', 1], ['total', 'Amount', 'money', 1], ['tax', 'Tax code', 'tax', 1], ['note', 'Note on the invoice', 'text', 0]];
+const KIND = { date: 'a date', money: 'an amount', tax: 'a tax name' };
+const TAXES = ['GST on income', 'GST free', 'Export, no GST'];
+let map, vals, at, tried, checked, busy, saved, opened;
+function start(state) {
+  map = { no: 'no', who: 'ship', email: 'email', date: 'date', due: '', total: 'total', tax: 'tax', note: '' }; vals = { 'GST 10%': 'GST on income', 'No GST': 'GST free', Export: '' }; at = 0; tried = null; checked = state === 'wrong-kind'; busy = saved = false; opened = true;
+  if (state === 'wrong-kind') map.total = 'email';
+  if (state === 'all-matched') { map.due = 'd14'; map.who = 'bill'; vals.Export = 'Export, no GST'; opened = false; }
+  if (state === 'tested') { map.due = 'd14'; tried = test(); }
+  draw();
+}
+/* What is wrong with one field, for one order or in general */
+const wrong = ([id, name, kind, must]) => !map[id] ? (must ? `${name} is needed. Choose where it comes from` : '') : kind !== 'text' && FROM[map[id]][1] !== kind ? `${FROM[map[id]][0]} is not ${KIND[kind]}` : '';
+const value = (t, o) => { if (!map[t[0]] || wrong(t)) return { bad: !!wrong(t) }; const v = FROM[map[t[0]]][2](o); if (t[0] === 'tax') return vals[v] ? { v: vals[v] } : { bad: true, why: `“${v}” has no tax code` }; return !v && t[3] ? { bad: true, why: 'Empty in this order' } : { v }; };
+const test = () => ORDERS.map((o) => ({ o, why: TO.map((t) => { const r = value(t, o); return r.bad ? r.why ?? wrong(t) : ''; }).filter(Boolean) }));
+const open = () => TO.filter(wrong).length + (map.tax === 'tax' && Object.values(vals).some((v) => !v) ? 1 : 0);
+function draw(keep) {
+  const o = ORDERS[at], opt = (t) => `<option value="">${t[3] ? 'Choose' : 'Do not send'}</option><optgroup label="From the order">${Object.entries(FROM).filter(([k]) => !/^d\d/.test(k)).map(([k, f]) => `<option value="${k}" ${map[t[0]] === k ? 'selected' : ''}>${f[0]}</option>`).join('')}</optgroup>${t[2] === 'date' ? `<optgroup label="Worked out">${['d0', 'd14', 'd30'].map((k) => `<option value="${k}" ${map[t[0]] === k ? 'selected' : ''}>${FROM[k][0]}</option>`).join('')}</optgroup>` : ''}`;
+  $('maps').innerHTML = TO.map((t) => { const [id, name, , must] = t, w = wrong(t), show = w && (map[id] || checked), smp = map[id] && FROM[map[id]][2](o); const missing = Object.values(vals).filter((v) => !v).length;
+    return `<div class="map" data-row="${id}"><div class="from"><span class="ui-select"><select id="s-${id}" data-map="${id}" aria-label="${name} comes from" aria-describedby="n-${id}" ${show ? 'aria-invalid="true"' : ''}>${opt(t)}</select></span><div id="n-${id}">${show ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${w}</span></p>` : map[id] ? `<p class="smp">${smp ? esc(smp) : 'Empty in this order'}</p>` : must ? '<p class="note">Nothing in the order fits. Choose a rule.</p>' : ''}${id === 'who' && map.who === 'ship' && o.ship !== o.bill ? '<p class="note"><b>Check this one.</b> The billing name is different.</p>' : ''}</div></div><span class="arr">${map[id] ? ui.icon('arrow-right') : ''}</span><div class="to"><b>${name}</b><small>${must ? 'Needed' : 'Optional'}</small></div>
+      ${id === 'tax' && map.tax === 'tax' ? `<div class="vals" role="group" aria-label="Tax names and codes">${opened ? Object.keys(vals).map((v) => `<div><span>${v}</span>${ui.icon('arrow-right', 'sm')}<span class="ui-select ui-select--sm"><select data-val="${v}" aria-label="${v} becomes" ${!vals[v] && checked ? 'aria-invalid="true"' : ''}><option value="">Choose a code</option>${TAXES.map((x) => `<option ${vals[v] === x ? 'selected' : ''}>${x}</option>`).join('')}</select></span></div>`).join('') : `<div style="display:flex"><span style="flex:1">All 3 tax names have a code</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-openvals>Show</button></div>`}</div>` : ''}</div>`; }).join('');
+  const used = Object.values(map), un = Object.entries(FROM).filter(([k]) => !/^d\d/.test(k) && !used.includes(k)).map(([, f]) => f[0]);
+  $('rest').textContent = un.length ? `Not sent: ${un.join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())}.` : 'Everything in the order is used.';
+  $('which').textContent = `Order ${o.no}, ${at + 1} of ${ORDERS.length}`; $('prev').disabled = at === 0; $('next').disabled = at === ORDERS.length - 1;
+  $('bill').innerHTML = TO.map((t) => { const r = value(t, o); return `<div data-out="${t[0]}"><dt>${t[1]}</dt><dd>${r.bad ? `<span class="miss">${ui.icon('alert', 'sm')}${r.why ?? 'Missing'}</span>` : r.v ? esc(r.v) : '<span class="ui-muted">Empty</span>'}</dd></div>`; }).join('');
+  const n = open(); $('sum').textContent = saved ? 'Saved. Used from the next order on.' : n ? `${many(n, 'field')} still ${n === 1 ? 'needs' : 'need'} you` : 'Everything needed is matched';
+  $('test').hidden = !tried;
+  if (tried) { const bad = tried.filter((r) => r.why.length); $('test').innerHTML = `<div class="ui-alert ${bad.length ? 'ui-alert--warn' : 'ui-alert--good'}"><i data-ui-icon="${bad.length ? 'alert' : 'check-circle'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${tried.length - bad.length} of ${tried.length} orders would go through</p><p>This was a test. Nothing was sent.</p>${bad.length ? `<ul class="test" style="margin-top:8px">${bad.map((r) => `<li><span>Order ${r.o.no}: ${esc(r.why.join('. '))}</span><button class="ui-link" style="border:0;background:none;padding:0;font:inherit;cursor:pointer" data-see="${r.o.no}">Show it</button></li>`).join('')}</ul>` : ''}</div></div>`; ui.enhance($('test')); }
+  if (keep) document.querySelector(keep)?.focus({ preventScroll: true });
+}
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.map) { map[t.dataset.map] = t.value; tried = null; saved = false; draw('#s-' + t.dataset.map); light(t.dataset.map); } if (t.dataset.val) { vals[t.dataset.val] = t.value; tried = null; saved = false; draw(`[data-val="${t.dataset.val}"]`); } if (t.name === 'wins') { saved = false; draw(); } });
+const light = (id) => document.querySelectorAll('[data-out]').forEach((d) => d.classList.toggle('is-lit', d.dataset.out === id));
+['pointerover', 'focusin'].forEach((ev) => $('maps').addEventListener(ev, (e) => light(e.target.closest('[data-row]')?.dataset.row)));
+$('maps').addEventListener('pointerleave', () => light(document.activeElement?.dataset?.map));
+$('prev').onclick = () => { at--; draw(); }; $('next').onclick = () => { at++; draw(); };
+$('try').onclick = async () => { if (busy) return; busy = true; const b = $('try'); b.setAttribute('aria-busy', 'true'); await wait(900); busy = false; b.removeAttribute('aria-busy'); tried = test(); draw(); $('test').scrollIntoView({ block: 'center' }); };
+$('save').onclick = () => { checked = true; const t = TO.find(wrong), v = map.tax === 'tax' && Object.keys(vals).find((k) => !vals[k]); if (t || v) { if (!t) opened = true; draw(t ? '#s-' + t[0] : `[data-val="${v}"]`); document.activeElement.scrollIntoView({ block: 'center' }); return ui.say('Not saved. This field still needs you.'); } saved = true; draw(); };
+document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (t?.dataset.see) { at = ORDERS.findIndex((o) => o.no === t.dataset.see); draw(); $('bill').scrollIntoView({ block: 'center' }); } if (t?.matches('[data-openvals]')) { opened = true; draw('[data-val]'); } });
+document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

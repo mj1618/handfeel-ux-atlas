@@ -13,12 +13,12 @@
   /* The messages. Bottom left, because the row buttons are on the right. */
   .toasts { position: absolute; z-index: 50; left: 16px; bottom: 16px; width: 400px; }
   .toasts ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
-  .toast { width: 100%; max-width: none; min-height: 60px; padding: 10px 10px 10px 14px; touch-action: pan-y; }
+  .toast { width: 100%; max-width: none; min-height: 60px; padding: 10px 10px 10px 14px; border: 1px solid var(--line); touch-action: pan-y; }
   .toast:focus { outline: 0; } .toast:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .toast > :is(.ui-icon, .ui-spinner) { flex: none; } .toast.ui-toast--warn > .ui-icon { color: var(--warn); } .toast.ui-toast--info > .ui-icon { color: var(--info); }
   .toast__text { flex: 1; min-width: 0; } .toast__text p { margin: 0; font-weight: var(--fw-medium); text-wrap: pretty; }
   .toast__text small { display: block; overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); text-overflow: ellipsis; }
-  .toast__pair { display: flex; } .toast__pair > :first-child { overflow: hidden; text-overflow: ellipsis; } .toast__pair > :last-child { flex: none; white-space: pre; }
+  .toast__pair { display: flex; gap: var(--sp-2); } .toast__pair > :first-child { overflow: hidden; text-overflow: ellipsis; } .toast__pair > :last-child { flex: none; }
   .toast__text .ui-progress { margin-top: 7px; }
   .toast__acts { display: flex; gap: var(--sp-2); flex: none; }
   .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
@@ -27,7 +27,7 @@
   body { background: var(--surface); } main { max-width: 920px; margin: 0 auto; padding: 32px 24px 104px; }
   .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 32px; margin: 0; padding: 0; list-style: none; }
   .kind { display: grid; grid-template-rows: auto 1fr; gap: 6px; } .kind__name { display: flex; align-items: center; justify-content: space-between; } .kind__name h2 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
-  .kind .toast { align-self: start; animation: none; border: 1px solid var(--line); }
+  .kind .toast { align-self: start; animation: none; }
   .toasts { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; } @media (max-width: 640px) { main { padding: 20px 16px 112px; } .toasts { left: 12px; right: 12px; bottom: 12px; translate: none; } }
 </style>
 </head>
@@ -46,7 +46,7 @@ let held = false, finger = false, cameFrom = null, onLayout = () => {}, onLeave 
 const shout = (text) => { $('#urgent').textContent = ''; setTimeout(() => { $('#urgent').textContent = text; }, 60); setTimeout(() => { if ($('#urgent').textContent === text) $('#urgent').textContent = ''; }, 6000); };
 
 /* A long name gives way, an amount never does: "$1,28..." would be a wrong amount. */
-const subHtml = (text) => { const m = /^(.*)(, \$[\d,.]+)$/.exec(text); return m ? `<span class="toast__pair"><span>${ui.escape(m[1])}</span><span>${m[2]}</span></span>` : ui.escape(text); };
+const subHtml = (text) => { const m = /^(.*), (\$[\d,.]+)$/.exec(text); return m ? `<span class="toast__pair"><span>${ui.escape(m[1])}</span><span>${m[2]}</span></span>` : ui.escape(text); };
 const iconOf = (name) => name ? ui.icon(name) : '';
 /** slot: a new message takes the place of the old one in the same slot. ms: 0 stays. */
 function toast(o) {

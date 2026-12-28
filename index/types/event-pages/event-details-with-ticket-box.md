@@ -105,5 +105,6 @@ One column: a lower picture, title and lead, then the box at full width, then th
 
 - [Dates list for a repeating event](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/dates-list-for-a-repeating-event.md): One description and a row for every date, each with places left and its own button.
 - [Schedule-first event page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/schedule-first-event-page.md): The programme by time and room fills the page; mark the talks you want.
+- [Seat map picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.

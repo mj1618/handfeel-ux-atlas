@@ -78,6 +78,7 @@ One column, with the times on the right of each step.
 ## Also consider
 
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
+- [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md): Fills the page with marked sample data until the first real data arrives.
 
 ## Tested by agents, not by people

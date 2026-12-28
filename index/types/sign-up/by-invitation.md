@@ -95,5 +95,5 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 - Feel: Personal and short. You know who asked, why, and what you may do before you type a single letter.
 - Reached 10 of 10 goals, 2.9 presses on average, ease 6.3 of 7
 - Easy: One field is all that is missing; Expired, wrong account and already in each have one clear way on; A no can be taken back
-- Hard: On a phone you scroll past the letter to reach the button; It needs somebody who sent it
+- Hard: On a phone the letter comes first, and the button ends 6 px below an 844 px screen; It needs somebody who sent it
 - Verdict: ship

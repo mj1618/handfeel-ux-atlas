@@ -97,6 +97,6 @@ The steps become a bar with only the current name. The box on the right moves un
 - Feel: Long but calm. Each part asks one kind of thing, and you always see who reads it and by which day.
 - Reached 8 of 10 goals, 6 presses on average, ease 4.5 of 7
 - Easy: Stop, reload or go back without losing an answer; No photo ID is an answer too, not a dead end; When something is missing it shows the old photo and asks for one thing
-- Hard: About ten answers before anything happens; The check page is two phone screens long
+- Hard: About ten answers before anything happens; The check page is one and a half phone screens long
 - Still open: Going from review to approved can only be seen through the demo states; An email with a typo can be seen on the check page, but not corrected after sending without withdrawing
 - Verdict: ship-with-caveats

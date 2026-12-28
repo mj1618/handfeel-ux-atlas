@@ -4,23 +4,23 @@
 Opens under the table at full width. Drag the edge to change its height.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Wide tables whose rows have lines of their own: orders, invoices, runs, bank lines, logs
 - Avoid when: Most people work on small laptops, or the detail is a short list of facts that fits a narrow panel
 - Gains: No column is lost in the list; A detail table can have eight columns of its own; Height can be shared out as the work needs it; Folds to one line without losing the choice
-- Costs: Only six or seven rows of the list stay in view; Long, narrow content looks lost in it; Eyes travel up and down between row and detail; Needs a different form on a phone
+- Costs: Only six or seven rows of the list stay in view; Long, narrow content looks lost in it; Eyes travel up and down between row and detail; Needs a different form on a phone; Address, status and note sit behind a second tab
 - Seen in: Cloudscape (split panel at the bottom)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/docked-below.html (add `?state=customer`, `?state=folded`, `?state=nothing-chosen`, `?state=long-order`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below-phone.jpg)
 
 ## Anatomy
 
-1. Table on top with its own scroll and all ten columns
+1. Table on top with its own scroll, all ten columns and a header row that stays in view. The customer name opens the order
 2. Edge between the two with a short drag handle in the middle
-3. Panel bar, 48 px: "Order #4192", customer and time, tabs Items and Customer, previous, next, fold, close
+3. Panel bar, 48 px: "Order #4192", customer and time, tabs Items and Details, previous, next, fold, close
 4. Items tab, a table: packed tick box, product, SKU, shelf, supplier, in stock, quantity stepper, price, total. The order total is below
-5. Customer tab in three columns: status, contact and address, note
+5. Details tab in three columns: status, contact and address, note
 
 ## Flow
 
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Nothing chosen: "Choose an order above"
-- Items tab, Customer tab
+- Items tab, Details tab
 - Folded: only the bar with the name
 - Long order: the items scroll under a fixed header row
 - Closed: the table has the whole window
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 860 px it covers the table like a page: "Orders" with a back arrow, previous and next, title, the two tabs. Each item becomes a card with tick box, name, shelf, quantity and total.
+Under 860 px it covers the table like a page: "Orders" with a back arrow, previous and next, title, the two tabs. Each item becomes a card with tick box, name, shelf, quantity and total. Rows become cards with name, order number and date.
 
 ## Accessibility
 
@@ -72,6 +72,7 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 
 - Bar: "Order #4192", then "Emma Wilson, today 2:14 pm"
 - "Only 1 left" says more than a red number
+- The second tab is "Details", not "Customer": it also holds the status
 
 ## The same job elsewhere
 
@@ -84,3 +85,12 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md): Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
+
+## Tested by agents, not by people
+
+- Feel: A workbench. All columns stay, and the lines of the order get a proper table. Short orders leave a lot of empty white below.
+- Reached 8 of 10 goals, 3.6 presses on average, ease 4.5 of 7
+- Easy: Ten columns above and eight below, all readable at 1280 px; The tab stays the same from order to order, so comparing is quick; Folding it shows the whole list and keeps the order
+- Hard: About eight rows of the list are in view, so later ones need a scroll first; Status, address and note are one tab away; On a phone it is just a page with tabs: the idea is gone there
+- Still open: A quantity of 0 stays as a line with 0, while the modal drawer removes it.
+- Verdict: ship

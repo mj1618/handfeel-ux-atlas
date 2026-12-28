@@ -37,6 +37,7 @@
   .acts { position: absolute; right: 4px; top: 4px; display: flex; gap: 4px; } .acts .ui-btn { --_h: 30px; border-radius: var(--r-sm); }
   /* An error or a hint floats under the box: nothing below is pushed down, so the next press still lands */
   .float { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; margin: 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); }
+  @media (min-width: 641px) { .float { right: 0; display: flex; align-items: center; min-height: 48px; } .float[hidden] { display: none; } } /* covers the whole value below, never half a line of it */
   @media (max-width: 640px) {
     .row { grid-template-columns: minmax(0, 1fr); padding: 8px 0 4px; } .k { padding: 0; }
     .side { flex-direction: row; justify-content: space-between; align-items: center; min-height: 24px; margin-bottom: 2px; }
@@ -130,7 +131,7 @@ function wire(f, row) {
 
 /* Demo states. The first shows one row of each kind: read, being edited, just saved, empty, locked. */
 const [, contact, mail] = FACTS;
-if (ui.state === 'default') { contact.edit(contact.value, false); mail.saved('priya@bellbird-trading.example', true); }
+if (['default', 'one-open'].includes(ui.state)) { contact.edit(contact.value, false); mail.saved('priya@bellbird-trading.example', true); }
 if (ui.state === 'error') { mail.edit('priya@bellbird', false); mail.refuse(); }
 if (ui.state === 'not-saved') { contact.value = 'Priya R. Raghunathan'; contact.read(); contact.failed('Priya Raghunathan'); }
 </script>

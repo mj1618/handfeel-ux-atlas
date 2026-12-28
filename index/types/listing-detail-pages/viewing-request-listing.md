@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No times (?state=none): "No viewings planned right now", the form to suggest one, and "Tell me about new times"
 - Asked (?state=asked): "Waiting for Marta", the wish, "It is not booked yet"
 - Confirmed (?state=confirmed): the ticket
-- Let already (?state=let): the note on top, viewings only for the time after
+- Let already (?state=let): the note on top, no fixed times, and a wish goes to the owner, who has to ask the people living there
 - Dates that do not work: one line under the dates says why ("Somebody else lives here from 1 July to 31 August 2027.") and one or two buttons with dates that do. Pressing one fills them in and the total appears
 - Requested: the button turns into "Requested: 18 Jan to 30 Jun 2027", with who answers by when, and "Take the request back". Undo is offered after that
 - Fact not stated: the row stays, says "Not stated", and offers to ask the owner. It is never left out
@@ -72,12 +72,13 @@ Picture, title, rent, then the times: days in two columns, buttons 44 px high. T
 ## The same job elsewhere
 
 - phone: Days in two columns under the picture, the ticket fills the screen at the door. See [Date and time on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/component.json): Tap a date or time in the form and it opens in place: a month for the day, wheels for the time. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/date-time-fields-on-phone/)
-- tablet: Picture and times side by side as on a desktop.
+- tablet: Picture and times side by side as on a desktop. See [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - tv: Not a place to arrange visits. Show a code that opens the times on the phone.
 - watch: On the day: time, address and a button for directions.
 - voice: "When can I see it?" reads the next three times, and one word books.
 
 ## Also consider
 
+- [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.

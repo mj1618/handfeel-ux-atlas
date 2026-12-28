@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If anyone can join and needs an account to start: **Single-page sign-up** (`one-short-form`). Three presses to the first screen. Everybody knows it. Build this first.
+- If anyone can join and needs an account to start: **Single-page sign-up** (`one-short-form`). Two or three presses to the first screen. Everybody knows it. Build this first.
 - If A colleague already invited this person: **Invitation sign-up** (`by-invitation`). Two presses, and they land in the team. Only a password is missing.
 - If visitors can make something useful within a minute: **Try first, sign up later** (`after-the-first-use`). You ask when there is something to save, so the reason is obvious.
 - If colleagues sign up alone and create duplicate workspaces: **Sign-up with team discovery** (`finds-your-team`). In the tests only this and an invitation led people to their colleagues.

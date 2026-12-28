@@ -9,7 +9,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If people add or edit something with one to six fields: **Small form dialog** (`one-short-job`). The list stays in view, and one button finishes the job.
+- If people add or edit something with one to six fields: **Small form dialog** (`one-short-job`). Few fields, one button, and the new row shows up in the list.
 - If something changed and people must answer before going on: **Alert dialog** (`one-thing-to-know`). It cannot be missed. If it can wait, put a line on the page instead.
 - If people pick from things that already exist: people, products, files: **Picker dialog** (`choose-from-a-list`). Search, tick boxes and a count let them add many at once.
 - If the content is longer than a screen but ends in one yes or no: **Scrollable dialog with sticky footer** (`long-with-fixed-ends`). The buttons stay in reach while the text scrolls.
@@ -20,12 +20,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | What people do | Time inside | Page behind | Closing half way | On a phone |
 |---|---|---|---|---|---|
-| Small form dialog | Fill in one to six fields | Under a minute | Locked, still visible | Asks once, then text is gone | Sheet from the bottom |
-| Alert dialog | Read and answer | A few seconds | Locked, still visible | Counts as not answered | Small window in the middle |
+| Small form dialog | Fill in one to six fields | Under a minute | Locked, partly covered | Asks once, then text is gone | Sheet from the bottom |
+| Alert dialog | Read and answer | A few seconds | Locked, partly covered | Counts as not answered | Small window in the middle |
 | Picker dialog | Search and tick | About half a minute | Locked, half covered | Cancel clears, the cross keeps | Fills the screen |
 | Scrollable dialog with sticky footer | Read, then accept | One to three minutes | Locked, half covered | Keeps place and text | Fills the screen |
-| Wizard dialog with live preview | Choose in two to four steps | One to five minutes | Locked, mostly covered | Keeps a draft | Fills the screen, preview on top |
-| Floating window (non-modal) | Switch between page and window | As long as needed | Fully usable | Keeps a draft | Panel docked to the bottom |
+| Wizard dialog with live preview | Choose in two to four steps | One to five minutes | Locked, mostly covered | Keeps a draft, bin discards | Fills the screen, preview on top |
+| Floating window (non-modal) | Switch between page and window | As long as needed | Fully usable | Keeps a draft, bin discards | Panel docked to the bottom |
 
 ## Options
 
@@ -69,33 +69,34 @@ A small window you can move and minimise while you keep using the page. Best for
 - Focus that stays on the page behind, or is lost after closing.
 - A long form in a small window. More than about eight fields belong on a page.
 - Buttons that scroll away, or hide under the phone keyboard.
+- Text that stops at a hidden limit. Say how much is left, or let people type and tell them what is too long.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Adding or editing one thing with a few fields: **Small form dialog**. 4 presses at both widths and 5 keys without a mouse. A wrong date took one correction, with the cursor already in the field.
-- Best for People must check the page while they write: **Floating window (non-modal)**. The only option where looking at the page took no press and cost nothing. The small form lost its text on the same goal.
-- Best for Adding several people, products or files: **Picker dialog**. 3 presses for two people without searching, and the ticks were still there after closing and opening again.
-- Best for Long terms or details that end in a yes: **Scrollable dialog with sticky footer**. Accept worked from the top of the text and led straight to the two missing fields. Closing and opening kept the place and the text.
-- Best for Making something people want to see before it goes out: **Wizard dialog with live preview**. 4 presses from start to sent, with the result in view all the time. It needed the most keys without a mouse: 11.
-- Best for News that must be answered now: **Alert dialog**. One press at both widths, and a wrong answer could be changed from the page. Give it a "later" button on phones: the version without one could not be put off.
+- Best for People must check the page while they write: **Floating window (non-modal)**. The only one where looking at the page took no press on a wide screen and cost nothing. The small form failed the same goal there.
+- Best for Adding several people, products or files: **Picker dialog**. 4 presses for two people without searching, or 4 keys. The ticks were still there after closing and opening again.
+- Best for Long terms or details that end in a yes: **Scrollable dialog with sticky footer**. The main button worked from the top of the text and led straight to the two missing fields. Closing and opening kept the place and the text.
+- Best for Making something people want to see before it goes out: **Wizard dialog with live preview**. 5 presses from the page to sent and back, with the result in view all the time. It took the most keys without a mouse: 9.
+- Best for News that must be answered now: **Alert dialog**. One press ends it, and a wrong answer could be changed from the page. With a question it could also be put off, at both widths.
 
 Goals:
-1. Do the usual thing and be back where I was.
-2. Change my mind halfway and get out with nothing done.
-3. Look something up behind it, then carry on with what I had put in. (Hard case)
-4. Do it all without a mouse.
-5. Put a slip right without starting over.
+1. Get it done and see on the page that it worked.
+2. Halfway in, drop it with nothing done and nothing left behind.
+3. Halfway in, check a detail that is hidden behind it, then carry on with what I had. (Hard case)
+4. Do all of it without a mouse and end up where I began.
+5. Put a mistake right without starting over.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Small form dialog | 4/5 | 3.4 | 4/5 | 5.8 | 3/3 | 3 | 3/3 | 6.7 | 1 |
-| Alert dialog | 4/4 | 1.8 | 4/4 | 6.5 | 3/4 | 1.8 | 3/4 | 5.5 | 1 |
-| Picker dialog | 5/5 | 2.2 | 5/5 | 6.6 | 4/4 | 2 | 4/4 | 6.3 | 0 |
-| Scrollable dialog with sticky footer | 5/5 | 2.2 | 5/5 | 6.6 | 4/4 | 2 | 4/4 | 6.5 | 0 |
-| Wizard dialog with live preview | 5/5 | 4 | 5/5 | 6.2 | 4/4 | 2.3 | 4/4 | 6 | 0 |
-| Floating window (non-modal) | 5/5 | 2 | 4/5 | 6.2 | 4/4 | 0.8 | 4/4 | 6.5 | 0 |
+| Small form dialog | 4/5 | 3.6 | 4/5 | 5.8 | 4/4 | 3.3 | 4/4 | 6.5 | 1 |
+| Alert dialog | 5/5 | 3 | 5/5 | 6.8 | 4/4 | 2.8 | 4/4 | 6.8 | 0 |
+| Picker dialog | 5/5 | 4 | 5/5 | 6.6 | 4/4 | 4.5 | 4/4 | 6.3 | 0 |
+| Scrollable dialog with sticky footer | 5/5 | 3.6 | 5/5 | 6.6 | 4/4 | 3.5 | 4/4 | 6.5 | 0 |
+| Wizard dialog with live preview | 5/5 | 5.6 | 5/5 | 6.4 | 4/4 | 5 | 4/4 | 6 | 0 |
+| Floating window (non-modal) | 5/5 | 4 | 5/5 | 6.8 | 4/4 | 3.8 | 4/4 | 6.5 | 0 |
 
 ## Often used with it
 

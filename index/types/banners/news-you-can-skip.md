@@ -4,7 +4,7 @@
 A slim dark strip with one piece of news and a link. Close it once and it never returns.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A new feature, an offer with an end date, an event.
 - Avoid when: It changes how people work today, or they must do something.
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Only one announcement at a time. A newer one waits until the first is closed or over
 - For half a second after closing, presses are ignored: the page has moved up and a double press would hit the header
 - Never shown together with a warning or an error: that one goes first
+- A double press on the link opens the explanation once and leaves it open
 
 ## States
 
@@ -75,3 +76,12 @@ Left aligned. The bold words and the link fit on one line, and the longer senten
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+
+## Tested by agents, not by people
+
+- Feel: Easy to ignore and easy to close, and the only one with a lasting place to find it again.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.6 of 7
+- Easy: One line, also on a phone; Everything closed is under What is new
+- Hard: You have to guess that the gift button keeps the closed news; The longer sentence is left out on a phone
+- Still open: In the demo the strip is back after a reload; the product has to remember the closing
+- Verdict: ship

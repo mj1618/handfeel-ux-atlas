@@ -126,7 +126,7 @@ function onPaid() { finish(list.find((n) => n.id === 'card'), 'done'); }
 let reading = null;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'), act = b?.dataset.act; if (open && !b && !e.target.closest('#slot, dialog')) { open = false; draw(); return; } if (!act) return; const n = get(e);
-  if (act === 'count') { open = !open; draw('[data-act=count]'); }
+  if (act === 'count' && e.detail < 2) { /* a double press opens it once */ open = !open; draw('[data-act=count]'); }
   if (act === 'pay') ui.open('pay', b);
   if (act === 'read' || act === 'do') { reading = act === 'do' ? n : null; $('#info-t').textContent = n.title.replace(/\.$/, ''); $('#info-p').textContent = n.about; $('#info-no').hidden = act === 'read'; $('#info-yes').textContent = act === 'read' ? 'Done' : n.go; ui.open('info', b); }
   if (act === 'close') finish(n, 'hid'); if (act === 'back') { n.gone = ''; draw(`[data-note="${n.id}"]`); }

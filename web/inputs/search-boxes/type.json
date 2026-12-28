@@ -131,6 +131,8 @@
     "Marking the matched words with bold, underline or colour"
   ],
   "pitfalls": [
+    "Matching a number inside another number: \"stapler 100\" must not bring back every item whose code starts with 100",
+    "Saying nothing matches \"harlow unpaid\" while the word Unpaid is printed on the row; search the words people can see",
     "Clearing the words after a search, so people must type them again to fix one letter",
     "An empty page for no results, with no word on what was searched or what to try",
     "Saying a phrase is not there when the same words stand in another order",
@@ -142,7 +144,8 @@
     "Filter boxes that change places after each tick, so the next press lands on the wrong one",
     "Hiding why something matched when the name does not contain the word",
     "An icon alone on a wide screen, where a field would fit",
-    "Listing records the person may not open, which gives away that they exist"
+    "Listing records the person may not open, which gives away that they exist",
+    "A long pasted word in the message for no results that pushes the page sideways on a phone"
   ],
   "usedIn": [
     "page-examples/shop-orders-screen",
@@ -298,6 +301,7 @@
           "At least 27 characters wide where space allows; long text scrolls inside the field and is never cut off",
           "The icon form opens into a full field with the focus inside, and closes when it is left empty",
           "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.",
+          "Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.",
           "When nothing is found, look for the nearest spelling that does find something and offer it as a button. Do not search for it unasked"
         ],
         "states": [
@@ -412,6 +416,7 @@
         ],
         "behaviour": [
           "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.",
+          "Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.",
           "Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.",
           "Search name, code, category and supplier. An exact code comes first whatever the sorting is",
           "Press anywhere in a row to open it; the name is the link for the keyboard",
@@ -534,18 +539,19 @@
         ],
         "behaviour": [
           "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.",
+          "Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.",
           "Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.",
           "Order for Best match: all words in the name first, then names that start with them, then in stock, then best selling",
           "Values in one filter mean either; different filters must all be true",
           "Each count shows what you would get if you ticked it. The order of the boxes is set by the search and stays the same while you tick. Hide a filter that has only one value",
-          "Several pack sizes of one product are one result, priced \"from\"",
+          "Several sizes of one product are one result, priced \"from\". When the words name one size (\"stapler 200\"), that size, its price and its stock are shown, and filters and sorting use them",
           "Words, filters, sorting and page are all in the address. New words drop the filters; a new filter or sorting goes to page 1",
           "Offer the exact spelling as a link whenever a word was corrected"
         ],
         "states": [
           "Many: page 1 with all filters",
           "Filtered: chips above the list and a new count in the heading",
-          "Nothing found: which words do find something, with counts, and the main categories",
+          "Nothing found: up to 5 of the typed words that do find something, with counts, and the main categories",
           "Corrected: \"Nothing matches white papr, so this is for the closest spelling\" and a link for the exact words",
           "Slow: grey rows in the shape of results; the heading and field stay",
           "Out of stock: still listed, below the rest, and labelled"
@@ -553,6 +559,7 @@
         "keyboard": [
           "/: focus the search field",
           "Enter: search, or open the focused result",
+          "Escape: clear the field; the results stay until the next search",
           "Tab: field, sorting, filters, chips, results, pages",
           "Space: tick a filter"
         ],
@@ -644,10 +651,12 @@
           "Focus the empty field: your last searches and what is popular now",
           "Type: suggestions change with each letter",
           "Pick a search, a category or a product, or press Enter for all results",
-          "Your words stay in the field afterwards. When Enter used a corrected spelling, the results say so"
+          "Your words stay in the field afterwards. When Enter used a corrected spelling, the results say so",
+          "From a product, \"All 44 results for “white a4”\" leads to the rest; the browser's Back returns to the page or panel before"
         ],
         "behaviour": [
           "Every whole word must match and the last one may be unfinished",
+          "Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.",
           "In suggested searches, bold everything except the letters typed, because that is what differs. Product names are plain",
           "Show three different products, not one product in three colours",
           "The products and the number belong to the words as typed, not to the highlighted suggestion",
@@ -655,7 +664,10 @@
           "Down fills the field with the suggestion. Going past either end gives back your own words",
           "Remember the last 5 searches on this device. Each can be forgotten, or all at once",
           "Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.",
-          "Close on a press outside, on Tab and after a choice"
+          "Close on a press outside, on Tab and after a choice",
+          "When the words name one size, the row shows that size, its price and whether it is in stock",
+          "The results page starts with 12 products and adds 12 with \"Show 12 more\"",
+          "Every page is a step in the browser history, and the words come back with it"
         ],
         "states": [
           "Empty with a history: last searches at the left, popular at the right",
@@ -742,7 +754,7 @@
           "An exact number goes straight to its record"
         ],
         "costs": [
-          "No filters: a long group needs another word",
+          "No filters: a long group needs another word, such as unpaid",
           "Ranking across kinds is hard to get right",
           "Permissions must be checked per record"
         ]
@@ -768,6 +780,8 @@
         ],
         "behaviour": [
           "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.",
+          "Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.",
+          "Payment words count as text: \"harlow unpaid\" finds the unpaid orders. Match them from the start of the word, so \"paid\" does not find unpaid ones",
           "Within a group: records with the words in the name first, then the usual order (newest orders, busiest customers, best selling items)",
           "Groups with a match in the name come before groups without one; otherwise the order never changes",
           "When the name does not contain the words, the second line shows what does: \"Contact: Priya Harlow\"",
@@ -892,12 +906,14 @@
           "The same filter twice means either value; different filters must all be true; a minus in front means not",
           "A space ends a value from a fixed list. Names, dates and items may contain spaces and end with Enter or Tab",
           "Plain text filters the table while you type; half a filter such as \"cust\" does not",
+          "Payment words also work as plain text, so \"harlow unpaid\" finds the right orders before anybody learns a filter name. When the whole text is a value, the filter is suggested first",
           "Words followed by a filter name split by themselves: \"bellbird status:unpaid\" becomes two tokens",
-          "Leave out a text suggestion that would find nothing, so the message under the field stays visible",
+          "Leave out a plain text suggestion when it would stand alone or find nothing: the table already shows the answer, and the list would cover the count",
           "Counts beside suggestions include the tokens already there",
           "Pasting \"status:unpaid over:200\" makes tokens. Copy search gives the same text",
           "A token that cannot be used stays, marked, and is left out of the search",
-          "The search is kept in the address"
+          "The search is kept in the address",
+          "Adding a filter that is already there changes nothing and says so"
         ],
         "states": [
           "Tokens: count, total and rows",
@@ -992,7 +1008,7 @@
       "spec": {
         "anatomy": [
           "Fixed header with the document title and the find field",
-          "Inside the field: \"3 of 21\", previous, next, close",
+          "Inside the field: \"3 of 21\", previous, next, and a cross",
           "Contents at the left, with the number of matches per section",
           "The document, every match marked and the current one much stronger",
           "Marks along the scroll bar, one per match"
@@ -1002,7 +1018,7 @@
           "The view moves to the first match below where you are reading",
           "Enter or the arrows go to the next one",
           "Press a section in the contents to go to its first match",
-          "Close: the page stays at the match and its row lights up for a moment"
+          "Press Escape: the page stays at the match and its row lights up for a moment"
         ],
         "behaviour": [
           "Finds the exact letters first, spaces included, ignoring case and accents. If that finds nothing, takes the lines that hold all the words in any order, marks each word, and counts a line once",
@@ -1011,7 +1027,8 @@
           "Scroll only when the match is out of view, and place it a third of the way down",
           "A closed section is counted, and opens when its match is reached",
           "Take over Ctrl F only when the document is not fully loaded or has closed sections. A second Ctrl F opens the browser's own find",
-          "Opening it again brings back the last words, selected"
+          "Opening it again brings back the last words, selected",
+          "The cross clears the words and keeps the focus in the field, like every other search field. On a phone a second press closes the bar"
         ],
         "states": [
           "Closed: an empty field, no marks",
@@ -1027,7 +1044,7 @@
           "Ctrl G: next match, from anywhere in the page",
           "Escape: close and stay at the match"
         ],
-        "phone": "A magnifier in the header opens a bar over it: field, count, two arrows and a cross. The contents are hidden; marks at the right edge show where matches are.",
+        "phone": "A magnifier in the header opens a bar over it: field, count, two arrows and a cross that clears first and then closes. The contents are hidden; marks at the right edge show where matches are.",
         "a11y": [
           "Announce the position and the line: \"3 of 21. Recycled copy paper, white, A4\"",
           "On closing, focus goes to the matched row so reading goes on from there; without a match it stays in the field",

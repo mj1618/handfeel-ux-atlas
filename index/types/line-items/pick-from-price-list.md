@@ -4,7 +4,7 @@
 Products on the left, the quote on the right; press Add to put one on it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders and quotes made mostly from your own products, by people who do not know the codes. Counters and tablets
 - Avoid when: Most lines are free text, or every price is negotiated line by line
@@ -39,13 +39,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Choosing a group keeps the search text if that group has matches, otherwise it clears it.
 - The list is grouped when nothing is searched, and flat with the number of matches when something is.
 - The line at the right keeps the order in which items were added and scrolls to the one that changed.
+- One press on a number box selects what is in it, so typing replaces the old number.
+- A code that is not in the product list says so before anything is added.
+- In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
 
 ## States
 
 - Lines present: steppers show what is already on the quote.
 - Search: marked words, the first match chosen, “3 matches”.
 - Not listed: “Nothing called “gift wrap”” and the one-off row.
-- Empty quote: “Nothing yet. Press Add beside an item.”
+- Empty quote: “Nothing yet. Add items from the product list.”
 - Error on a one-off line: the message stands in the line at the right.
 - Out of stock (if you know it): keep the item in place and say when it is back; do not hide it.
 
@@ -59,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two screens. The quote comes first with its lines, totals and “Add from the product list”. That opens the product list on the whole screen, groups as a strip that scrolls sideways, and a bar at the bottom with “9 lines, $18,204.50” and Back to the quote.
+Two screens. The quote comes first with its lines, totals and “Add from the product list”. That opens the product list on the whole screen, groups as a strip that scrolls sideways, and a bar at the bottom with “9 lines, $18,204.50” and Back to the quote. “12 chair” works there too, but no hint says so.
 
 ## Accessibility
 
@@ -85,3 +88,12 @@ Two screens. The quote comes first with its lines, totals and “Add from the pr
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md): Paste or scan many codes at once, then fix only the rows it could not match.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
+
+## Tested by agents, not by people
+
+- Feel: The most forgiving way to add: you see the item, its price and whether it is on the quote already.
+- Reached 10 of 10 goals, 5.1 presses on average, ease 5.8 of 7
+- Easy: “3 whiteboard” and Enter added three in 2 presses; An unknown code says so before anything is added; A repeated item raises the quantity instead of making a second line
+- Hard: Discount and tax are in a dialog, one press away; On a phone the picker is a second screen, and the hint about “12 chair” is not shown there
+- Still open: No way to paste a list.
+- Verdict: ship

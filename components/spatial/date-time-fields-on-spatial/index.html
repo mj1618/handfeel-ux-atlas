@@ -30,14 +30,18 @@
 
   .dts-read { padding: 34px 36px 32px; display: flex; flex-direction: column; }
   .dts h1 { margin: 0; font-size: 20px; font-weight: 600; color: var(--text-muted); }
-  .dts-read h2 { margin: 6px 0 24px; font-size: 38px; line-height: 44px; letter-spacing: -.02em; }
+  .dts-read h2 { margin: 6px 0 24px; white-space: nowrap; font-size: 38px; line-height: 44px; letter-spacing: -.02em; }
   .dts-who { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); font-size: 20px; }
   .dts-who small { display: block; font-size: 16px; color: var(--text-muted); } .dts-who strong { font-size: 32px; text-align: right; } .dts-who strong small { font-weight: 500; }
   .dts-who strong small.is-bad { color: var(--warn); font-weight: 650; }
   .dts-foot { margin-top: auto; display: grid; grid-template-columns: 1fr 64px; gap: 16px; }
   .dts .dts-go { height: 64px; border-radius: 32px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 650; }
+  .dts .dts-go[aria-disabled=true] { background: var(--surface-2) !important; color: var(--text-muted); box-shadow: none !important; cursor: default; }
   .dts .dts-mic { height: 64px; border-radius: 50%; background: var(--surface-2); }
-  .dts-said { margin: 0 0 10px; min-height: 24px; font-size: 17px; color: var(--text-muted); }
+  .dts .dts-mic[aria-pressed=true] { background: var(--accent) !important; color: var(--on-accent); box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 40%, transparent); }
+  .dts-news { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 60px; margin-bottom: -8px; }
+  .dts-said { flex: 1; margin: 0; font-size: 17px; line-height: 23px; text-wrap: balance; color: var(--text); overflow-wrap: anywhere; }
+  .dts .dts-undo { height: 60px; padding: 0 20px; border-radius: 30px; background: var(--surface-2); font-size: 18px; font-weight: 650; white-space: nowrap; }
 
   .dts-ruler { grid-column: 1 / -1; padding: 18px 13px 14px; }
   .dts-bar { position: relative; height: 148px; margin-left: 72px; width: 888px; cursor: ew-resize; touch-action: none; border-radius: 22px; }
@@ -45,22 +49,23 @@
   .dts-row:nth-child(1) { top: 14px; } .dts-row:nth-child(2) { top: 82px; }
   .dts-row i { display: grid; place-items: center; font-style: normal; font-size: 16px; color: var(--text-muted); }
   .dts-row i.is-work { background: color-mix(in oklab, var(--good) 20%, var(--surface)); color: var(--text); font-weight: 600; }
+  .dts-row i.is-on { color: var(--text); }
   .dts-tag { position: absolute; left: -62px; font-size: 17px; line-height: 28px; font-weight: 650; pointer-events: none; }
-  .dts-hand { position: absolute; top: 0; bottom: 0; left: 0; width: 37px; border-radius: 16px; background: color-mix(in oklab, var(--accent) 26%, transparent); box-shadow: inset 0 0 0 3px var(--accent); }
+  .dts-hand { position: absolute; top: 0; bottom: 0; left: 0; width: 37px; border-radius: 16px; background: color-mix(in oklab, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 3px var(--accent); }
   .dts-hand::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 28px; height: 16px; margin-left: -14px; border-radius: 8px; background: var(--accent); }
-  .dts-bar:hover .dts-hand, .is-drag .dts-hand { background: color-mix(in oklab, var(--accent) 38%, transparent); box-shadow: inset 0 0 0 4px var(--accent); }
+  .dts-bar:hover .dts-hand, .is-drag .dts-hand { box-shadow: inset 0 0 0 4px var(--accent); }
   .dts [hidden] { display: none; }
 </style>
 
 <main class="dts">
   <section class="dts-month" id="dts-month" aria-label="Day"></section>
   <section class="dts-read" aria-label="The meeting">
-    <h1>Project review</h1><h2 id="dts-day"></h2>
+    <h1>Project review, 1 hour</h1><h2 id="dts-day"></h2>
     <div class="dts-who"><span>You<small>New York</small></span><strong id="dts-t0"></strong></div>
     <div class="dts-who"><span>Ines Duarte<small>London, 5 hours ahead</small></span><strong id="dts-t1"></strong></div>
-    <div class="dts-foot"><p class="dts-said" id="dts-said" style="grid-column:1/-1" role="status"></p>
+    <div class="dts-foot"><div class="dts-news"><p class="dts-said" id="dts-said" role="status"></p><button type="button" class="dts-undo" id="dts-undo" hidden>Undo invite</button></div>
       <button type="button" class="dts-go" id="dts-go">Send invite</button>
-      <button type="button" class="dts-mic" id="dts-mic" aria-label="Say a day and time"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
+      <button type="button" class="dts-mic" id="dts-mic" aria-label="Say a day and time" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
   </section>
   <section class="dts-ruler">
     <div class="dts-bar" id="dts-bar" role="slider" tabindex="0" aria-label="Start time" aria-valuemin="0" aria-valuemax="1410"><div class="dts-row"></div><div class="dts-row"></div><span class="dts-tag" style="top:26px">You</span><span class="dts-tag" style="top:94px">Ines</span><div class="dts-hand" id="dts-hand"></div></div>
@@ -82,12 +87,6 @@
   const shortDay = (d) => WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MO[d.getMonth()].slice(0, 3) + year(d);
   const longDay = (d) => WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + year(d);
   const nearDay = (d) => ({ 0: 'Today', 1: 'Tomorrow' })[dayGap(d)] || '';
-  const span = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && h + ' h', (m || !h) && m + ' min'].filter(Boolean).join(' '); };
-  const away = (d, timed) => {
-    const min = Math.round((d - NOW) / 6e4), n = dayGap(d);
-    if (timed && min < 1440) return 'in ' + span(min);
-    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
-  };
   /* Dates and times in words. Returns { date, timed, loose, choices, error, left }.
      loose: an hour without am or pm. choices: more than one day fits. left: words that were not used. */
   const NUMBER = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 };
@@ -129,7 +128,7 @@
     else if (take(/\bmidnight\b/)) mins = 0;
     else {
       const about = /\b(half past|quarter past|quarter to) (\d{1,2})\b(?: ?(am|pm))?/.exec(s);
-      m = about || /\b(?:at )?(\d{1,2})(?:[:.](\d\d))? ?(am|pm)\b/.exec(s) || /\b(\d{1,2}):(\d\d)\b/.exec(s) || /\bat (\d{1,2})(?: (\d\d))?\b/.exec(s) || (day || half ? /\b(\d{1,2})\b/.exec(s) : null);
+      m = about || /\b(?:at )?(\d{1,2})(?:[:.](\d\d))? ?(am|pm)\b/.exec(s) || /\b(\d{1,2}):(\d\d)\b/.exec(s) || /\bat (\d{1,2})(?: (\d\d))?\b/.exec(s) || (day || half ? /\b(\d{1,2})(?: (\d\d))?\b/.exec(s) : null);
       if (m) {
         s = s.replace(m[0], ' ');
         let h = +(about ? m[2] : m[1]), min = about ? ({ h: 30, p: 15, t: 45 })[m[1][0] === 'h' ? 'h' : m[1][8]] : +(m[2] || 0);
@@ -162,21 +161,37 @@
     hf.on('pause', () => clearInterval(t)); hf.on('resume', play); if (!hf.paused) play();
   }
   const $ = (id) => document.getElementById('dts-' + id), AHEAD = 300, HOUR = 37, bar = $('bar'), TODAY = midnight(NOW);
-  let day = new Date(2027, 4, 13), min = 600, month = new Date(2027, 4, 1), sent = false, timer, example = 0;
+  let day = new Date(2027, 4, 13), min = 600, month = new Date(2027, 4, 1), sent = null, timer, example = 0; // sent: the start Ines was told, or null
   const at = (m) => { const d = new Date(day); d.setMinutes(m); return d; };
+  const LENGTH = 60, weekend = (d) => d.getDay() % 6 === 0, minutes = (d) => d.getHours() * 60 + d.getMinutes();
   const work = (h) => h >= 9 && h < 17;
-  [...bar.querySelectorAll('.dts-row')].forEach((row, k) => { row.setAttribute('aria-hidden', 'true'); row.innerHTML = Array.from({ length: 24 }, (_, i) => { const h = (i + k * AHEAD / 60) % 24; return `<i class="${work(h) ? 'is-work' : ''}">${h % 12 || 12}${h === 0 || h === 12 ? (h ? 'p' : 'a') : ''}</i>`; }).join(''); });
+  [...bar.querySelectorAll('.dts-row')].forEach((row, k) => { row.setAttribute('aria-hidden', 'true'); row.innerHTML = Array.from({ length: 24 }, (_, i) => { const h = (i + k * AHEAD / 60) % 24; return `<i data-h="${h}">${h % 12 || 12}${h === 0 || h === 12 ? (h ? 'p' : 'a') : ''}</i>`; }).join(''); });
 
-  function drawTime() {
-    const a = at(min), b = at(min + AHEAD), ha = Math.floor(min / 60), hb = (ha + 5) % 24, past = a <= NOW;
-    $('day').textContent = (nearDay(day) ? nearDay(day) + ', ' : '') + (nearDay(day) ? shortDay(day) : longDay(day));
-    const note = (h, d) => (+midnight(d) !== +day ? '<small class="is-bad">next day</small>' : '') || (work(h) ? '<small>working hours</small>' : h < 7 || h >= 22 ? '<small class="is-bad">night</small>' : '<small class="is-bad">outside work</small>');
-    $('t0').innerHTML = clock(a) + note(ha, a); $('t1').innerHTML = clock(b) + note(hb, b);
-    $('hand').style.transform = `translateX(${min / 60 * HOUR}px)`;
-    bar.setAttribute('aria-valuenow', min); bar.setAttribute('aria-valuetext', `${clock(a)} for you, ${clock(b)}${+midnight(b) !== +day ? ' the next day' : ''} for Ines`);
-    $('go').textContent = sent ? 'Undo' : past ? 'That time has passed' : 'Send invite'; $('go').setAttribute('aria-disabled', past && !sent);
+  // The whole meeting has to fit, on a working day: a start at 4:30 pm ends after work.
+  function note(d) {
+    const m = minutes(d), h = m / 60, next = +midnight(d) !== +day ? 'next day, ' : '';
+    const word = h < 7 || h >= 22 ? 'night' : weekend(d) ? 'weekend' : !work(h) ? 'outside work' : m + LENGTH > 17 * 60 ? 'ends after work' : '';
+    return word || next ? `<small class="is-bad">${next}${word || 'working hours'}</small>` : '<small>working hours</small>';
   }
-  const change = () => { if (sent) { sent = false; } $('said').textContent = ''; };
+  function drawTime() {
+    const a = at(min), b = at(min + AHEAD), past = a <= NOW, same = sent && +sent === +a, h2 = $('day');
+    h2.textContent = nearDay(day) ? nearDay(day) + ', ' + day.getDate() + ' ' + MO[day.getMonth()] : longDay(day);
+    if (h2.scrollWidth > h2.clientWidth) h2.textContent = shortDay(day);
+    $('t0').innerHTML = clock(a) + note(a); $('t1').innerHTML = clock(b) + note(b);
+    bar.querySelectorAll('.dts-row').forEach((row, k) => [...row.children].forEach((c, i) => {
+      c.classList.toggle('is-work', work(+c.dataset.h) && !weekend(at(i * 60 + k * AHEAD)));
+      c.classList.toggle('is-on', i * 60 < min + LENGTH && i * 60 + 60 > min);
+    }));
+    $('hand').style.transform = `translateX(${min / 60 * HOUR}px)`; $('hand').style.width = Math.min(HOUR, (1440 - min) / 60 * HOUR) + 'px';
+    const words = (d) => clock(d) + ', ' + note(d).replace(/<[^>]*>/g, '');
+    bar.setAttribute('aria-valuenow', min); bar.setAttribute('aria-valuetext', `${words(a)}, for you. ${words(b)}, for Ines`);
+    $('go').textContent = same ? 'Invite sent' : past ? 'That time has passed' : sent ? 'Send new time' : 'Send invite'; $('go').setAttribute('aria-disabled', !!(same || past));
+    $('undo').hidden = !sent;
+  }
+  const say = (text) => { if ($('said').textContent !== text) $('said').textContent = text; };
+  // A change of plan never hides what Ines was already told.
+  const change = () => { hush(); say(sent ? `Sent for ${shortDay(sent)}, ${clock(sent)}` : ''); };
+  const hush = () => { clearTimeout(timer); $('mic').setAttribute('aria-pressed', 'false'); };
   function drawMonth(focus) {
     const y = month.getFullYear(), m = month.getMonth(), lead = (month.getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate();
     let html = `<header><b id="dts-name">${MO[m]} ${y}</b><button type="button" data-m="-1" aria-label="Month before" ${new Date(y, m, 0) < TODAY ? 'disabled' : ''}><svg width="26" height="26" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-m="1" aria-label="Month after"><svg width="26" height="26" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></header><div class="dts-grid" role="grid" aria-labelledby="dts-name"><div role="row" style="display:contents">` + ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((w) => `<span role="columnheader">${w}</span>`).join('') + '</div>';
@@ -186,35 +201,52 @@
       html += (i % 7 ? '' : '<div role="row" style="display:contents">') + (n < 1 || n > count ? '<span aria-hidden="true"></span>' : `<button type="button" role="gridcell" data-d="${+d}" tabindex="${+d === +stop ? 0 : -1}" aria-label="${longDay(d)}" aria-selected="${+d === +day}" class="${+d === +TODAY ? 'is-today' : ''}" ${d < TODAY ? 'aria-disabled="true"' : ''}>${n}</button>`) + (i % 7 === 6 ? '</div>' : '');
     }
     $('month').innerHTML = html + '</div>';
-    if (focus) $('month').querySelector(focus)?.focus();
+    if (focus) ($('month').querySelector(focus) || $('month').querySelector('[data-m="1"]')).focus();
   }
-  function pick(d, focus) { if (d < TODAY) return hf.announce('That day has passed'); change(); day = d; month = new Date(d.getFullYear(), d.getMonth(), 1); drawMonth(focus ? `[data-d="${+d}"]` : ''); drawTime(); }
+  function pick(d, focus) { if (d < TODAY) { hush(); return say('That day has passed.'); } focus ||= $('month').contains(document.activeElement); day = d; change(); month = new Date(d.getFullYear(), d.getMonth(), 1); drawMonth(focus ? `[data-d="${+d}"]` : ''); drawTime(); }
   $('month').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { month = new Date(month.getFullYear(), month.getMonth() + +b.dataset.m, 1); drawMonth(`[data-m="${b.dataset.m}"]:not(:disabled)`); } else pick(new Date(+b.dataset.d), true); });
 
-  const setMin = (m) => { const n = Math.min(1410, Math.max(0, Math.round(m / 30) * 30)); if (n === min) return; change(); min = n; drawTime(); };
+  const setMin = (m) => { const n = Math.min(1410, Math.max(0, Math.round(m / 30) * 30)); if (n === min) return; min = n; change(); drawTime(); };
   let grab = null; // pinch anywhere on the ruler and move the hand sideways: the time follows the movement, not the spot looked at
   bar.addEventListener('pointerdown', (e) => { if (e.button) return; bar.setPointerCapture(e.pointerId); grab = { id: e.pointerId, x: e.clientX, from: min, moved: false }; bar.classList.add('is-drag'); });
   bar.addEventListener('pointermove', (e) => { if (e.pointerId !== grab?.id) return; const dx = e.clientX - grab.x; if (Math.abs(dx) > 6) grab.moved = true; if (grab.moved) setMin(grab.from + dx / HOUR * 60); });
-  const drop = (e) => { if (e.pointerId !== grab?.id) return; const g = grab; grab = null; bar.classList.remove('is-drag'); if (e.type === 'pointerup' && !g.moved) setMin(Math.floor((e.clientX - bar.getBoundingClientRect().left) / HOUR) * 60); };
+  const drop = (e) => { if (e.pointerId !== grab?.id) return; const g = grab; grab = null; bar.classList.remove('is-drag'); if (e.type === 'pointercancel') setMin(g.from); else if (!g.moved) setMin(Math.floor((e.clientX - bar.getBoundingClientRect().left) / HOUR) * 60); };
   bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop);
 
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], d = e.target.closest?.('[data-d]');
-    if (n && d) { e.preventDefault(); const to = addDays(new Date(+d.dataset.d), n); if (to >= TODAY) pick(to, true); }
+    if (e.key === 'Escape' && $('mic').getAttribute('aria-pressed') === 'true') { hush(); return say(''); }
+    const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], d = e.target.closest?.('[data-d]'), from = d && new Date(+d.dataset.d), week = d && (from.getDay() + 6) % 7;
+    const page = { PageUp: -1, PageDown: 1 }[e.key], end = { Home: 0, End: 1 }[e.key];
+    if (d && page) { e.preventDefault(); const y = from.getFullYear(), m = from.getMonth() + page, to = new Date(y, m, Math.min(from.getDate(), new Date(y, m + 1, 0).getDate())); return pick(to < TODAY && +from > +TODAY ? TODAY : to, true); }
+    if (d && end !== undefined) { e.preventDefault(); const to = addDays(from, end ? 6 - week : -week); return pick(to < TODAY && +from >= +TODAY ? TODAY : to, true); }
+    if (e.target === bar && (page || end !== undefined)) { e.preventDefault(); return setMin(page ? min - page * 180 : end * 1410); }
+    if (n && d) { e.preventDefault(); pick(addDays(from, n), true); }
     else if (n && !e.target.closest?.('button')) { e.preventDefault(); setMin(min + (Math.abs(n) === 7 ? -n / 7 * 60 : n * 30)); }
   });
-  $('go').onclick = () => { if (at(min) <= NOW && !sent) return hf.announce('That time has passed'); sent = !sent; drawTime(); $('said').textContent = sent ? 'Invite sent to Ines' : 'Invite taken back'; };
-  function heard(text) {
-    clearTimeout(timer);
-    const r = understand(text);
-    if (r.error) { $('said').textContent = `I heard “${text}”. Try “Friday at ten”.`; return; }
-    let m = r.date.getHours() * 60 + r.date.getMinutes(); if (r.loose && m < 420) m += 720;
-    if (r.dayGiven) pick(midnight(r.date)); if (r.timed) setMin(m);
-    $('said').textContent = `“${text}”`;
+  // Undo has its own place: a second pinch on Send lands on a button that does nothing.
+  $('go').onclick = () => {
+    const a = at(min); if (a <= NOW || +a === +sent) return;
+    hush(); const again = sent; sent = a; drawTime(); say(again ? 'New time sent to Ines' : 'Invite sent to Ines');
+  };
+  $('undo').onclick = () => { hush(); sent = null; drawTime(); say('Invite taken back'); $('go').focus(); };
+  function heard(raw) {
+    hush();
+    const text = raw.trim(), quote = '“' + (text.length > 40 ? text.slice(0, 39) + '…' : text) + '”';
+    if (/\b(yesterday|last|ago)\b/i.test(text)) return say(`${quote} has passed.`);
+    let r = understand(text); if (r.error) { const bare = understand('at ' + text); if (!bare.error) r = bare; }
+    if (r.error) return say(`I heard ${quote}. ` + (/not read/.test(r.error) ? 'Try “Friday at ten”.' : r.error));
+    if (r.dayGiven && dayGap(r.date) > 270 && !/\d{4}/.test(text)) return say(`${r.date.getDate()} ${MO[r.date.getMonth()]} has passed. Add the year for ${r.date.getFullYear()}.`);
+    let m = minutes(r.date); if (r.loose && m < 420) m += 720;
+    if (r.dayGiven || +midnight(r.date) !== +TODAY && /^\s*in\b/i.test(text)) pick(midnight(r.date)); if (r.timed) setMin(m);
+    // Say what was guessed, rounded or left out. The quote alone means: exactly that.
+    say(r.choices ? `Set to ${shortDay(day)}, not ${shortDay(r.choices[1])}.` : r.left ? `Set, but I did not use “${r.left.slice(0, 40)}”.` : r.timed && m !== min ? `Set to ${clock(at(min))}, the nearest half hour.` : quote);
   }
   // The demo has no microphone: after a moment it "hears" the next of these.
-  $('mic').onclick = () => { $('said').textContent = 'Listening'; clearTimeout(timer); timer = setTimeout(() => heard(['Friday at eleven', 'next Tuesday at nine', 'whenever suits her'][example++ % 3]), 1800); };
+  $('mic').onclick = () => {
+    if ($('mic').getAttribute('aria-pressed') === 'true') { hush(); return say(''); }
+    hush(); $('mic').setAttribute('aria-pressed', 'true'); say('Listening'); timer = setTimeout(() => heard(['Friday at eleven', 'Tuesday at nine', 'whenever suits her'][example++ % 3]), 1800);
+  };
   hf.on('voice', heard);
   drawMonth(); drawTime();
   idleLoop([30, 30, -30, -30, -30, 30], 1700, (n) => setMin(min + n));

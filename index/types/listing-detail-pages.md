@@ -80,6 +80,6 @@ Starts with your own list: what fits, what does not, and what is not stated. Bes
 
 ## Often used with it
 
-[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md)
+[Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=listing-detail-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.json

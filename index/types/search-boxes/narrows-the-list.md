@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.
+- Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.
 - Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.
 - Search name, code, category and supplier. An exact code comes first whatever the sorting is
 - Press anywhere in a row to open it; the name is the link for the keyboard

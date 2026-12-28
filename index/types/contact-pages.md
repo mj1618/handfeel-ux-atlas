@@ -67,6 +67,6 @@ Pick a free time with a named person, and they call you. Best for: Sales, advice
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=contact-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.json

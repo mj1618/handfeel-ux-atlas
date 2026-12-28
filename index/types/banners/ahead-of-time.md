@@ -4,12 +4,12 @@
 Announces a date and time, then changes its words before, during and after the event.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/banners.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Maintenance, a move to a new version, closing days and other changes with a start and an end.
 - Avoid when: There is no time to name yet, or nobody needs to do anything differently.
 - Gains: The date is read before anything else; People can plan around it; The same place tells them when it is over
-- Costs: Somebody must keep the times right, above all when it runs late; Shown to many people who will be asleep at that hour
+- Costs: Somebody must keep the times right, above all when it runs late; Shown to many people who will be asleep at that hour; Once hidden, it cannot be read again until the last hour
 - Seen in: GitLab
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/ahead-of-time.html (add `?state=soon`, `?state=now`, `?state=late`, `?state=over`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/ahead-of-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/ahead-of-time-phone.jpg)
@@ -33,11 +33,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Times are in the reader's own time zone, and Details names the zone
-- Closing hides it until an hour before. A short message offers Undo
+- Closing hides it until an hour before. A short message says so and offers Undo for a few seconds
 - The minutes count down once a minute. At zero the banner changes by itself, without a reload
 - During the work people can go on: what they send is saved as "Goes out later" and the banner counts it
 - The new end time is given before the old one has passed
 - Details push the page down, because the reader asked for them
+- A double press on Details opens it once
 
 ## States
 
@@ -84,3 +85,12 @@ The date tile stays at the left and the text wraps next to it, with Details belo
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - [Planned maintenance calendar](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.
+
+## Tested by agents, not by people
+
+- Feel: The date is the first thing you see, and Details answers the next three questions.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.2 of 7
+- Easy: What stops, what goes on and what happens to your work, one press away; During the work an invoice can still be sent; it says Goes out later
+- Hard: Once hidden and the message is gone, the hours cannot be looked up; On a phone the open details fill most of the first screen
+- Still open: The minutes count down in real time; the change from one phase to the next was looked at through the demo states, not waited for
+- Verdict: ship

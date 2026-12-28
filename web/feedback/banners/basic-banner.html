@@ -42,7 +42,7 @@ const note = (n) => `<div class="ui-alert ui-alert--banner ui-alert--${n.kind} n
   <p class="note__text"><b>${n.title}</b> ${n.text || ''}</p>${n.actions?.length ? `<div class="note__acts">${n.actions.map(btn).join('')}</div>` : ''}${n.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm note__x" data-act="close" aria-label="${n.close}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
 /* ---------- This option: the ordinary banner, every kind ---------- */
 const KINDS = [
-  ['Information', { kind: 'info', title: 'New prices from 1 February.', text: 'Your plan stays at $49.00 until June.', actions: [{ label: 'Details', act: 'details' }] }],
+  ['Information', { kind: 'info', title: 'New prices from 1 February.', text: 'Your plan stays at $49.00 until June.', actions: [{ label: 'Details', act: 'details' }], close: 'Close' }],
   ['Success', { kind: 'good', title: 'Your account is approved.', text: 'You can now take card payments.', close: 'Close' }],
   ['Warning', { kind: 'warn', title: 'Your trial ends in 3 days.', text: 'Choose a plan to keep your invoices.', actions: [{ label: 'Choose a plan', act: 'plan' }] }],
   ['Error', { kind: 'bad', title: 'Email is not going out.', text: 'We are working on it. 4 invoices are waiting and will be sent by themselves.', actions: [{ label: 'Check again', act: 'retry' }] }],
@@ -63,8 +63,8 @@ function top_(n) {
   slot.classList.toggle('is-stuck', !!n && (['warn', 'bad', 'mode'].includes(n.kind) || (y > 0 && slot.classList.contains('is-stuck')))); if (y > before) scrollTo(0, y + slot.offsetHeight - before);
   if (n) ui.say(`${n.title} ${n.text}`);
 }
-/* The page has just moved: for half a second a second press cannot hit the banner that came under the pointer */
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - movedAt < 500 && e.target.closest('#slot')) { e.stopPropagation(); e.preventDefault(); } }, true);
+/* The page has just moved: for half a second a second press cannot hit what came under the pointer */
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - movedAt < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-top]'), b = e.target.closest('[data-act]'); if (t) { top_(KINDS[t.dataset.top][1]); return; } if (!b) return;
   const i = b.closest('.kind')?.dataset.i, act = b.dataset.act, put = (n) => { if (i === undefined) { top_(n); if (n) $('#slot .note').focus(); else $('#kinds button').focus({ preventScroll: true }); } else { after[i] = n; draw(); $(`.kind[data-i="${i}"] .note`).focus({ preventScroll: true }); } };

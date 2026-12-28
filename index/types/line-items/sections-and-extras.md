@@ -4,19 +4,19 @@
 Lines are grouped under headings with subtotals; some can be optional extras.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras
 - Avoid when: Short invoices, and documents where every line must be paid
 - Gains: A large sum explains itself; Extras are offered without raising the price; Folded sections make 200 lines readable
-- Costs: More to look at and more to decide for each line; Subtotals, extras and total have to be explained; The hardest of these to build: moving, folding and two kinds of sum
+- Costs: More to look at, and tax sits in a menu; Subtotals, extras and total have to be explained; The hardest of these to build: moving, folding and two kinds of sum
 - Seen in: Odoo, PandaDoc, Jobber
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/sections-and-extras.html (add `?state=folded`, `?state=moved`, `?state=new-section`, `?state=line-error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras-phone.jpg)
 
 ## Anatomy
 
-1. Column names once at the top: Item, Quantity, Price, Disc. %, Amount.
+1. Column names once, in a row that sticks to the top: Item, Quantity, Price, Disc. %, Amount.
 2. A section head on a quiet background: fold arrow, name (edited where it stands), subtotal in the Amount column, menu.
 3. Its lines: handle, Item with unit, “no GST” and the Optional badge at its right, Quantity, Price, Discount, Amount, menu.
 4. “Add line to Supplies” as the last row of each section.
@@ -41,6 +41,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Removing a section takes its lines with it, says how many, and offers Undo for all of them.
 - A section menu holds: make every line optional, move up, move down, remove.
 - A line left empty disappears. An empty section stays and says “Nothing here yet”.
+- One press on a number box selects what is in it, so typing replaces the old number.
+- Tax is changed in the row menu: “Take GST off”. On a phone it is a field in the sheet.
+- A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”
+- In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
 
 ## States
 
@@ -85,3 +89,12 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md): A table you type straight into; Enter starts the next line.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+
+## Tested by agents, not by people
+
+- Feel: Clear to read as a proposal; entering lines is an ordinary grid with more to look at.
+- Reached 10 of 10 goals, 7.2 presses on average, ease 5.1 of 7
+- Easy: Subtotals and folding make the sum easy to follow; A line dragged to another section can be undone; “Not counted” keeps extras out of the total without doubt
+- Hard: Taking the tax off a line is hidden in its menu at 1280, 7 presses for the one-off job; Ten codes took 21 presses, because lists cannot be pasted
+- Still open: A pasted list is not split into lines.; No tax column at 1280; only “no GST” beside the item.
+- Verdict: ship

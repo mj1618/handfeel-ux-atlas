@@ -88,3 +88,4 @@ Picture at the left. Name and price, then how often, then quantity and Buy again
 
 - [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md): One card per order, newest first, with pictures, arrival day and its next action.
 - [Personalised home with Buy again](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/personal-home-for-returning-customers.md) in Shop home pages: Signed-in customers see what is running low, their order and past buys.
+- [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.

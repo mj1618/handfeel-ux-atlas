@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - At least 27 characters wide where space allows; long text scrolls inside the field and is never cut off
 - The icon form opens into a full field with the focus inside, and closes when it is left empty
 - Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.
+- Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.
 - When nothing is found, look for the nearest spelling that does find something and offer it as a button. Do not search for it unasked
 
 ## States

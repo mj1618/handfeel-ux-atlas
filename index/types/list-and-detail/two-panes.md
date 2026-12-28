@@ -34,13 +34,14 @@ Rebuild it with the product's own components.
 
 - Up and Down move through the list and the detail follows after 90 ms, so holding the key does not load every item
 - An item counts as read after 1 second on screen
-- The reply is saved as you type. Leave the item and come back: the text is there, and the row says Draft in place of the subject
+- The reply is saved as you type. Leave the item and come back: the text is there with the cursor after its last word, and the row says Draft in place of the subject
 - Each item remembers how far it was scrolled
 - Undo after sending works for 10 seconds and brings the text back
 - A new item becomes Waiting for guest when a reply is sent. It stays in the list until the filter changes
 - If the open item is not in the filtered list it stays open, with a line that offers Show all enquiries
 - The address names the open item, for example #SW-4188. On a computer choosing another row replaces it, so Back leaves the page and does not walk through every item
 - Two panes from 720 px. Below that there is one at a time
+- Clearing the search scrolls the list back to the chosen row
 
 ## States
 
@@ -64,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Under 720 px the list and the item are two screens. Pressing a row opens the item with the focus on its name. The head has a way back, previous and next. The browser's Back works, and returns to the same row and scroll.
+Under 720 px the list and the item are two screens. Pressing a row opens the item with the focus on its name. The head has a way back, previous and next, greyed out at the ends of the list. The browser's Back works, and returns to the same row and scroll.
 
 ## Accessibility
 
@@ -99,9 +100,9 @@ Under 720 px the list and the item are two screens. Pressing a row opens the ite
 
 ## Tested by agents, not by people
 
-- Feel: Calm and obvious. The list never moves, and going to the next item costs one press.
-- Reached 9 of 10 goals, 3.8 presses on average, ease 6 of 7
-- Easy: Four presses to read the four after the first, or the same with the down arrow; A half-written reply waits in its item, and its row says Draft; Filter, scroll and place are untouched, because the list never leaves the screen
-- Hard: No way to give the item the whole window on a computer; On a phone, checking another item in the middle of a reply means going back twice
+- Feel: Calm and obvious. The list never moves, and the next item is always one press away.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.3 of 7
+- Easy: Three presses for the next three messages, or the down arrow; Far down the pile one press opens an item and the list stays exactly there; A half-written reply waits in its item, and its row says Draft
+- Hard: Sums are not in the rows: the order menu finds the largest, but you cannot compare them side by side; On a phone the reply box starts typing where the finger lands in the text
 - Still open: On a computer the browser Back leaves the page and does not step through opened items. This is on purpose and in the spec.
 - Verdict: ship

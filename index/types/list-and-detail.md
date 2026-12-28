@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Master-detail (`two-panes`)
 
-List on the left, the chosen item on the right. Best for: Reading and answering items one after another: enquiries, messages, tickets, applications. Avoid when: The list needs more than three facts per row, or the item is a page of its own with tabs. In the test: Calm and obvious. The list never moves, and going to the next item costs one press.
+List on the left, the chosen item on the right. Best for: Reading and answering items one after another: enquiries, messages, tickets, applications. Avoid when: The list needs more than three facts per row, or the item is a page of its own with tabs. In the test: Calm and obvious. The list never moves, and the next item is always one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html)
 
 ### 2. Table with side peek (`peek-from-a-table`)
 
-A wide table; press a row and a panel slides over its right side. Best for: Scanning and sorting a wide table and checking a few rows: orders, invoices, customers, bookings. Avoid when: People read nearly every item, or the most important columns are the last ones. In the test: A real table that lets you look closer. With the panel closed, many questions need no opening at all.
+A wide table; press a row and a panel slides over its right side. Best for: Scanning and sorting a wide table and checking a few rows: orders, invoices, customers, bookings. Avoid when: People read nearly every item, or the most important columns are the last ones. In the test: A real table that lets you look closer. Closed, the columns answer a lot without opening anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html)
 
 ### 3. Three-pane layout (`three-panes`)
 
-Folders, then the list, then the item, all side by side. Best for: Shared inboxes, mail and any work where items move from folder to folder. Avoid when: There are only two or three folders, or most people have a small laptop. In the test: Fast once you know the folders, but you have to know which folder you are in.
+Folders, then the list, then the item, all side by side. Best for: Shared inboxes, mail and any work where items move from folder to folder. Avoid when: There are only two or three folders, or most people have a small laptop. In the test: Fast once you know the folders, but you have to remember which one you are in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html)
 
 ### 4. Resizable split panes (`dividers-you-can-move`)
 
-Drag the line between two panes to make one wider; hide what you do not need. Best for: Tools people use for hours, where the list, the text and a calendar or preview each need space in turn. Avoid when: People visit for a minute, or the panes always need the same width. In the test: Rich and busy at first sight, then very accommodating: each pane gets the room it is worth.
+Drag the line between two panes to make one wider; hide what you do not need. Best for: Tools people use for hours, where the list, the text and a calendar or preview each need space in turn. Avoid when: People visit for a minute, or the panes always need the same width. In the test: Busy at first sight, then accommodating: each pane gets the room it is worth.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/dividers-you-can-move-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/dividers-you-can-move.html)
 
 ### 5. Docked windows (`docked-side-work`)
 
-Small windows at the bottom edge stay open while you go from page to page. Best for: Call notes and replies written while looking things up on other pages. Avoid when: The side job is the main job, people read many items in a row, or most work on phones. In the test: The reply simply stays there while you look at anything else. Going through a pile is a chore.
+Small windows at the bottom edge stay open while you go from page to page. Best for: Call notes and replies written while looking things up on other pages. Avoid when: The side job is the main job, people read many items in a row, or most work on phones. In the test: The reply simply stays while you look at anything else. Going through a pile is a chore.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/docked-side-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/docked-side-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/docked-side-work.html)
 
 ## Pitfalls
@@ -66,32 +66,34 @@ Small windows at the bottom edge stay open while you go from page to page. Best 
 - Somebody else closed or merged the open item and nothing says so.
 - A search inside one folder or stage says "nothing found" although the item is in another one. Say where you looked and offer to look everywhere.
 - On a phone the browser's Back leaves the app instead of closing the open item. Make opening an item a step in the history.
+- Coming back to a half-written reply puts the cursor before the first word, and the next words land in the wrong place. Put it after the last word.
+- A table loses its sorting on a phone together with its column heads. Offer the order as a menu.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Reading and answering a pile, one after another: **Master-detail**. Four presses for the next four messages, no wrong turn on that goal, and the list never moved.
-- Best for Looking things up in a table with many columns, opening only a few rows: **Table with side peek**. With the panel closed the price was in the row after the search, and Open full page took one press.
-- Best for Work sorted into stages, queues or folders: **Three-pane layout**. Narrowing down and opening one took 2 presses, against 3 or 4 elsewhere. Finding a person by name took one more.
-- Best for Long sessions where the need for space keeps changing: **Resizable split panes**. The only one where any pane can be the big one: the message went from 640 to 1200 px in two presses.
+- Best for Reading and answering a pile, one after another: **Master-detail**. Three presses for the next three messages and one press for an item far down. No option needed fewer, and the list never moved.
+- Best for Comparing figures in a wide table and opening only a few rows: **Table with side peek**. The only one where the sums could be read under each other. One press on the column head sorted them.
+- Best for Work sorted into stages, queues or folders: **Three-pane layout**. Each folder gave back the item and the draft left in it. It costs a press whenever the question is about all items: 4 instead of 3 for the largest sum.
+- Best for Long sessions where a calendar or preview has to stand beside the text: **Resizable split panes**. The nights were answered beside the message without a press, and every pane could be the wide one, by mouse, keys or menu.
 - Best for A reply or call note that must go on while you check something else: **Docked windows**. On a computer the hard case ended with the reply and the other message on screen together. The others hide one to show the other.
-- Best for Mostly phones: **Master-detail**. Two plain screens with previous and next: five messages in five presses, against nine with resizable panes or docked windows.
+- Best for Mostly phones: **Master-detail**. Two plain screens with previous and next: four messages in 4 presses, against 6 with folders and 7 with docked windows.
 
 Goals:
-1. Read what the first five people wrote, one after the other.
-2. Elowen is on the phone: how much would her stay cost?
-3. Hard case: start writing back to the mother of two small girls, look at what somebody else wrote halfway, then carry on where you stopped.
-4. Keep only those where the other side has to act, look closely at one far down, then be back at the same place.
-5. Give the one you are reading as much room as possible.
+1. Read what the four latest people wrote, one after the other.
+2. Find the family with somebody who cannot walk far, and see whether they can have the days they want. (Typed: wheelchair)
+3. Which request would bring in the most money? Open it.
+4. Hard case: begin writing back to the parents of two little girls, check something with somebody else halfway, then come back, finish it and get it out.
+5. Go far down the pile, look closely at one, and carry on from the same spot.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Master-detail | 4/5 | 3.4 | 4/5 | 5.8 | 5/5 | 4.2 | 5/5 | 6.2 | 1 |
-| Table with side peek | 5/5 | 3.6 | 5/5 | 6.2 | 5/5 | 4.4 | 5/5 | 5.8 | 0 |
-| Three-pane layout | 5/5 | 3.4 | 5/5 | 6 | 5/5 | 4.4 | 5/5 | 5.8 | 2 |
-| Resizable split panes | 5/5 | 3.6 | 5/5 | 6 | 5/5 | 5 | 5/5 | 5.6 | 0 |
-| Docked windows | 5/5 | 4.6 | 5/5 | 5.6 | 5/5 | 4.8 | 5/5 | 5.4 | 0 |
+| Master-detail | 5/5 | 3 | 5/5 | 6.4 | 5/5 | 3.4 | 5/5 | 6.2 | 0 |
+| Table with side peek | 5/5 | 3.2 | 5/5 | 6 | 5/5 | 3.4 | 5/5 | 6 | 0 |
+| Three-pane layout | 5/5 | 3.6 | 5/5 | 5.6 | 5/5 | 4.6 | 5/5 | 5 | 0 |
+| Resizable split panes | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 3.4 | 5/5 | 6 | 0 |
+| Docked windows | 5/5 | 4 | 5/5 | 5.2 | 5/5 | 4.2 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

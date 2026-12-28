@@ -4,7 +4,7 @@
 Type or paste the 6 digits we texted you, and you are signed in.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Codes from a text, an email or an authenticator app, at sign-in or to confirm a number
 - Avoid when: People are asked many times a day, or the other device could show what is being approved
@@ -106,3 +106,12 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - [Alternative verification methods](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md): A list of every way to sign in, with what you need and how long each takes.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+
+## Tested by agents, not by people
+
+- Feel: Quick and forgiving. A wrong digit costs one press to select and one key to replace, and the phone form needs a single press.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.3 of 7
+- Easy: One entry signs in on a computer, one press on Fill it in on a phone; After a mistake the digits stay, so one of them can be replaced; A whole sentence with the code in it gives the right six digits, also with 400 more digits behind it; 5 wrong codes give a clock time and a number to call
+- Hard: A corrected code waits for Sign in, while a first one is sent by itself. The hint has to say so; The other ways sit in a menu and are not seen until it is opened
+- Still open: Paste was tested with a made-up paste event and with inserted text, because the test browser has an empty clipboard.; Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Verdict: ship

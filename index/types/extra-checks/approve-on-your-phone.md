@@ -4,7 +4,7 @@
 The screen shows a number; press the same number in the app on your phone.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who have your app and approve often: banks, company sign-in, health records
 - Avoid when: Few people have the app, or they work where there is no signal
@@ -93,3 +93,12 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring: the phone repeats amount and payee, and matching a number takes one look. A wrong number means starting over.
+- Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
+- Easy: Two presses on both widths, and nothing to type; This was not me stops the payment, signs out and locks online payments; The code from the app works without signal and has the same field as a sign-in code
+- Hard: After a wrong number the whole request starts again: five presses in all; Eyes go back and forth between two screens while time runs
+- Still open: Typing a whole code counts as one press. The counts come from a last run by an agent that already knew the page, so they show the shortest way.
+- Verdict: ship

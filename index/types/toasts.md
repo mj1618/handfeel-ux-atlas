@@ -3,7 +3,7 @@
 
 Tell someone that an action worked or failed, and let them undo it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: snackbar, toast notification, undo bar, flash message, toaster, promise toast, loading toast, sticky toast, persistent notification, inline undo, copied message, notification popup, undo send, activity log.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If something small worked and the page does not show it by itself: **Basic toast** (`basic-toast`). One line in a corner says it and leaves again. Nobody has to press anything.
 - If the action can be reversed and its row leaves the screen: archive, delete, send, mark as paid: **Toast with undo** (`toast-with-undo`). It replaces "Are you sure?". The way back stays in one place, even after a change of page.
-- If what was pressed stays on the screen: a row, a copy button: **Inline confirmation** (`inline-confirmation`). The answer is where the eyes already are, nothing is covered and no clock runs.
+- If what was pressed stays on the screen: a row, a copy button: **Inline confirmation** (`inline-confirmation`). The answer is where the eyes already are, nothing is covered, no clock runs, and any row is undone with one press.
 - If the job takes about 1 second to 1 minute: **Progress toast** (`progress-toast`). One toast goes from working to the result, and people carry on meanwhile. Longer jobs need a page.
 - If the app saves in the background, so an error can come late: **Persistent error toast** (`persistent-error-toast`). An error that leaves by itself is an error nobody knows about.
 - If people press fast down a list and may need to undo one in the middle: **Stacked toasts** (`stacked-toasts`). Every action keeps its own Undo. A single toast only has the last one.
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Basic toast (`basic-toast`)
 
-A small card slides in at the bottom, says one thing and leaves by itself. Best for: Small good news that the page does not show by itself: sent, copied, created, saved in the background. Avoid when: The page already shows the result, or people must act on the message. Use the page itself, a banner or a dialog.
+A small card slides in at the bottom, says one thing and leaves by itself. Best for: Small good news that the page does not show by itself: sent, copied, created, saved in the background. Avoid when: The page already shows the result, or people must act on the message. Use the page itself, a banner or a dialog. In the test: Clear and quiet. It tells, and that is all it does.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/basic-toast.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html)
 
 ### 2. Toast with undo (`toast-with-undo`)
 
-Says what happened and gives you a few seconds to take it back. Best for: Quick, reversible actions: archive, move, delete to a bin, send, mark as paid. Avoid when: It cannot be reversed, or people often need to undo an earlier action than the last.
+Says what happened and gives you a few seconds to take it back. Best for: Quick, reversible actions: archive, move, delete to a bin, send, mark as paid. Avoid when: It cannot be reversed, or people often need to undo an earlier action than the last. In the test: Quick and reassuring for the last thing done, no help for the one before.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html)
 
 ### 3. Inline confirmation (`inline-confirmation`)
 
-No toast: the row or button you pressed says it worked, with Undo beside it. Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press. Avoid when: The thing must leave at once, the result comes after people have gone to another page, or finished rows would push the work out of sight.
+No toast: the row or button you pressed says it worked, with Undo beside it. Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press. Avoid when: The thing must leave at once, the result comes after people have gone to another page, or finished rows would push the work out of sight. In the test: The calmest one: the answer is where you pressed and nothing runs out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html)
 
 ### 4. Progress toast (`progress-toast`)
 
-One toast counts up while the job runs, then shows the result. Best for: Sending, exporting, importing or uploading for about 1 second to 1 minute, while people do something else. Avoid when: The job takes minutes or people run several: give it a page or a tray. Under half a second say only the result.
+One toast counts up while the job runs, then shows the result. Best for: Sending, exporting, importing or uploading for about 1 second to 1 minute, while people do something else. Avoid when: The job takes minutes or people run several: give it a page or a tray. Under half a second say only the result. In the test: You always know how far it is and what became of it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html)
 
 ### 5. Persistent error toast (`persistent-error-toast`)
 
-An error stays until you retry or close it, and is kept in a Messages list. Best for: Apps that save in the background, so an error can come after the person has moved on. Avoid when: The mistake is in a form: put it at the field. The whole app is offline: use a banner. Messages from other people belong in a notification centre.
+An error stays until you retry or close it, and is kept in a Messages list. Best for: Apps that save in the background, so an error can come after the person has moved on. Avoid when: The mistake is in a form: put it at the field. The whole app is offline: use a banner. Messages from other people belong in a notification centre. In the test: Nothing gets lost: what failed waits for you, the rest is in the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/persistent-error-toast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/persistent-error-toast.html)
 
 ### 6. Stacked toasts (`stacked-toasts`)
 
-Several toasts pile up; open the pile to undo any one of them. Best for: Clearing a list fast, where the wrong one is noticed two or three presses later. Avoid when: Toasts come one at a time: a single toast with undo is calmer. The finished rows can stay in the list: confirm inline.
+Several toasts pile up; open the pile to undo any one of them. Best for: Clearing a list fast, where the wrong one is noticed two or three presses later. Avoid when: Toasts come one at a time: a single toast with undo is calmer. The finished rows can stay in the list: confirm inline. In the test: Handy when you notice the wrong one late, busy for everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/stacked-toasts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html)
 
 ## Pitfalls
@@ -70,6 +70,34 @@ Several toasts pile up; open the pile to undo any one of them. Best for: Clearin
 - Undo in the toast as the only way back: keep a slower one too, such as a Paid tab or a bin
 - A toast for what the page already shows, such as a switch that has visibly moved
 - Three toasts for one job: started, working, finished
+- An amount cut off by a long name: "$1,28..." reads as another amount
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Working down a list that stays on the screen: **Inline confirmation**. The only one that did all five goals. Reversing the third of five took 6 presses in all, and 1 press after 20 seconds.
+- Best for Reversible actions whose item leaves the screen: **Toast with undo**. 1 press to do it and 1 to take it back, in the same place every time. After 8 seconds it took 2 presses through the Paid tab.
+- Best for Saves that can fail after the person has moved on: **Persistent error toast**. The failed invoice was named and saved with 1 press, and the error was still there after 20 seconds.
+- Best for Noticing late that an earlier one was wrong, when rows cannot stay: **Stacked toasts**. 6 presses at 1280 px against 7 with a single toast, and no change of tab. On a phone it was 7 and 7.
+- Best for Sending or exporting many things while work goes on: **Progress toast**. A job that stopped at 34 of 80 was finished with 1 press, without sending any twice.
+- Best for Small news that needs no answer: **Basic toast**. 1 press and a clear answer. It could not take anything back, so it did 2 of the 5 goals.
+
+Goals:
+1. The money from the customer at the top has arrived. Put that on record and be sure it went through.
+2. Wrong customer. Put it back the way it was.
+3. Get through five customers quickly, then reverse only the third.
+4. One of them did not go through. Find out which and get it fixed.
+5. The phone rang for 20 seconds. Reverse what you did before it (presses counted after the call).
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic toast | 2/5 | 0.4 | 2/5 | 2.8 | 2/5 | 0.4 | 2/5 | 3 | 0 |
+| Toast with undo | 4/5 | 2.2 | 4/5 | 4.2 | 4/5 | 2.2 | 4/5 | 4 | 1 |
+| Inline confirmation | 5/5 | 2.2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Progress toast | 5/5 | 2.4 | 5/5 | 5.2 | 5/5 | 2.4 | 5/5 | 4.4 | 1 |
+| Persistent error toast | 5/5 | 2.4 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
+| Stacked toasts | 4/5 | 2 | 4/5 | 4.6 | 4/5 | 2.2 | 4/5 | 4.4 | 0 |
 
 ## Often used with it
 

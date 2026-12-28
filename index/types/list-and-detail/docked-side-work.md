@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Press Reply on an item. A window opens and you can type at once
-2. Go to another page. The window stays as it is, with the text and the cursor's place
+2. Go to another page. The window stays as it is, with the text. Open it again from its head and the cursor is where you stopped, or after the last word
 3. Press Note a call. A second window opens at the right edge and the first moves over
 4. Press Send or Save note. The window shrinks to "Sent at 3:10 pm" with Undo and leaves after 8 seconds
 5. Open a third. The one used longest ago is minimised, never closed
@@ -94,9 +94,9 @@ A window fills the screen, and the phone's own Back minimises it. Minimised, all
 
 ## Tested by agents, not by people
 
-- Feel: The reply simply stays there while you look at anything else. Going through a pile is a chore.
-- Reached 10 of 10 goals, 4.7 presses on average, ease 5.5 of 7
-- Easy: The only option where the text being written stays in sight next to another message; Works on Bookings and Cottages too, not only on the enquiries; Escape puts a window away and the focus goes back to the page
-- Hard: Reading five in a row means back and open each time: nine presses; Windows cover the right end of the rows until they are minimised
-- Still open: Not a way to go through a pile by itself. Combine it with one of the other layouts.; Tested from the state with no window open, so that every option started the reply from nothing.
+- Feel: The reply simply stays while you look at anything else. Going through a pile is a chore.
+- Reached 10 of 10 goals, 4.1 presses on average, ease 5.1 of 7
+- Easy: On a computer the other message and the reply are on screen together, so finishing needs no way back; Works on Bookings and Cottages too; F6 jumps into the window and Escape puts it away
+- Hard: Four messages took seven presses: back and open each time; Windows cover the right end of the rows until they are minimised
+- Still open: Not a way to go through a pile by itself. Combine it with one of the other layouts.; The hard case was tested from the state with no window open, so that every option started from nothing.
 - Verdict: ship-with-caveats

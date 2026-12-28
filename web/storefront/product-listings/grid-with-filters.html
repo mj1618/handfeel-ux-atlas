@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product grid with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: the shop's frame, basket, product page, drawings ==== */
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1312px; margin-inline: auto; padding-inline: 32px; }
+.skip { position: fixed; left: 8px; top: -60px; z-index: 30; } .skip:focus { top: 8px; }
+main:focus, h1:focus, h2:focus { outline: none; }
+.bar { display: flex; align-items: center; gap: 28px; height: 64px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar__brand { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: var(--fw-strong) 18px/24px var(--font-ui); letter-spacing: -.01em; } .bar__brand svg { width: 22px; height: 22px; }
+.bar nav { flex: 1; min-width: 0; } .bar nav ul { display: flex; gap: 2px; }
+.bar__link { display: block; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; cursor: pointer; white-space: nowrap; } .bar__link:hover { background: var(--wash-1); } .bar__link[aria-current] { font-weight: var(--fw-strong); }
+.bar__end { display: flex; align-items: center; gap: 4px; margin-left: auto; } .bar__basket { gap: 8px; } .bar__menu { display: none; }
+.head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; } .head h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; font-weight: var(--fw-strong); }
+.tile { position: relative; display: block; aspect-ratio: 1; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; }
+.flag { position: absolute; left: 10px; top: 10px; z-index: 1; background: var(--surface); }
+.price { font-variant-numeric: tabular-nums; } .price b { font-weight: var(--fw-strong); } .price s { margin-left: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+.linkish { min-height: 24px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; cursor: pointer; } .linkish:hover { text-decoration-color: currentColor; }
+.fins { display: flex; flex-wrap: wrap; gap: 8px; } .fin { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .fin input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; } .fin:has(:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); } .fin:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the basket */
+.lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .tile { width: 56px; border-radius: var(--r-md); } .lines__n { grid-column: 2 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .step b { min-width: 28px; text-align: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .step .ui-btn { border: 0; }
+.sum { display: grid; gap: 12px; width: 100%; } .sum .ui-spread b { font-size: var(--fs-16); }
+/* one product */
+.thing { display: grid; gap: 16px; padding-block: 20px 64px; } .thing__two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; } .thing__two .tile { max-height: 600px; aspect-ratio: 1 / .92; width: 100%; } .thing__side { display: grid; gap: 20px; max-width: 440px; padding-top: 8px; } .thing h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .thing .price { font-size: var(--fs-20); line-height: var(--lh-20); }
+.back { justify-self: start; margin-left: -8px; }
+@media (max-width: 960px) { .bar { gap: 4px; height: 56px; padding: 0 8px 0 16px; } .bar.has-nav { padding-left: 8px; } .bar nav { display: none; } .bar__menu { display: inline-flex; } }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .head h1, .thing h1 { font-size: 22px; line-height: 28px; } .thing { padding-block: 8px 40px; } .thing__two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .linkish { min-height: 44px; } .fin { min-height: 44px; } }
+
+/* ---- Pictures: flat drawings in centimetres, coloured from the theme. --ink stays dark and --paper light in every theme. ---- */
+:root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 8%, var(--surface-2)); --warm: color-mix(in oklab, var(--c4) 60%, var(--c2)); }
+:root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 90%, var(--bg)); --tile: color-mix(in oklab, color-mix(in oklab, var(--warm) 14%, var(--paper)) 42%, var(--bg)); }
+:root {
+  --f-brass: color-mix(in oklab, color-mix(in oklab, var(--c4) 82%, var(--c2)) 74%, color-mix(in oklab, var(--paper) 50%, var(--ink)));
+  --f-black: color-mix(in oklab, var(--ink) 84%, var(--paper)); --f-white: color-mix(in oklab, var(--paper) 94%, var(--ink));
+  --f-nickel: color-mix(in oklab, var(--paper) 62%, var(--ink)); --f-oak: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 56%, color-mix(in oklab, var(--paper) 76%, var(--ink)));
+  --f-green: color-mix(in oklab, color-mix(in oklab, var(--c6) 60%, var(--c4)) 56%, var(--ink)); --f-blue: color-mix(in oklab, var(--c1) 54%, color-mix(in oklab, var(--paper) 30%, var(--ink)));
+  --f-terracotta: color-mix(in oklab, var(--c2) 70%, color-mix(in oklab, var(--paper) 55%, var(--ink)));
+  --f-linen: color-mix(in oklab, color-mix(in oklab, var(--c4) 22%, var(--paper)) 97%, var(--ink)); --glow: color-mix(in oklab, var(--c4) 30%, var(--paper));
+}
+.art { display: block; width: 100%; height: 100%; overflow: visible; }
+.lamp { --pd: color-mix(in oklab, var(--p) 76%, var(--ink)); --pl: color-mix(in oklab, var(--p) 72%, var(--paper)); --sd: color-mix(in oklab, var(--s) 84%, var(--ink)); --sl: color-mix(in oklab, var(--s) 62%, var(--paper)); }
+.lamp .p { fill: var(--p); } .lamp .pd { fill: var(--pd); } .lamp .pl { fill: var(--pl); } .lamp .s { fill: var(--s); } .lamp .sd { fill: var(--sd); } .lamp .sl { fill: var(--sl); } .lamp .gl { fill: var(--glow); } .lamp .ik { fill: var(--f-black); } .lamp .sh { fill: color-mix(in oklab, var(--ink) 13%, var(--tile)); }
+.lamp [data-l] { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke: var(--p); } .lamp [data-l="pd"] { stroke: var(--pd); } .lamp [data-l="sd"] { stroke: var(--sd); } .lamp [data-l="ik"] { stroke: var(--f-black); } .lamp [data-l="gl"] { stroke: var(--f-brass); } .lamp [data-l="sl"] { stroke: var(--sl); }
+.dot { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--p); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 32%, transparent); }
+
+/* ==== This option ==== */
+.top { display: grid; gap: 12px; padding-block: 24px 20px; }
+.cols { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 40px; padding-bottom: 72px; align-items: start; } .cols.is-few { grid-template-columns: minmax(0, 1fr); }
+.facets { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 4px 8px 24px 4px; margin: -4px 0 0 -4px; scrollbar-width: thin; }
+.facet { padding: 16px 0; border-top: 1px solid var(--line); } .facet:first-child { border-top: 0; padding-top: 0; } .facet legend, .facet h3 { float: left; width: 100%; margin-bottom: 8px; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); } .facet legend + * { clear: both; }
+.opt { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; } .opt span:nth-of-type(1) { flex: 1; } .opt:has(:disabled) { cursor: default; color: var(--text-muted); } .opt .dot + span { flex: 1; } .opt .dot { flex: none !important; }
+.cash { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 10px; } .stockrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; }
+.over { display: flex; align-items: center; gap: 16px; min-height: 36px; margin-bottom: 16px; } .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 0; } .sort { display: flex; align-items: center; gap: 8px; margin-left: auto; white-space: nowrap; } .sort select { min-width: 150px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; } .is-few .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { position: relative; display: grid; grid-template-rows: auto auto auto auto; align-content: start; gap: 2px; min-width: 0; } .card .tile { margin-bottom: 10px; } .card .art { transition: transform var(--dur-3) var(--ease-out); } @media (hover: hover) { .card:hover .art { transform: scale(1.03); } }
+.card__name { justify-self: start; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .card__name::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .card__name:hover { text-decoration: underline; text-underline-offset: 3px; } .card__name:focus-visible { outline: none; } .card__name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sw { position: relative; z-index: 1; display: flex; justify-self: start; margin: 4px 0 0 -5px; } .sw button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .sw [aria-pressed="true"] .dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.500px var(--text); } .many { display: none; }
+.more { display: grid; justify-items: center; gap: 10px; padding-top: 40px; } .more progress { width: 200px; }
+.none { display: grid; gap: 16px; max-width: 560px; padding: 24px 0; } .none li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+.phonebar, .facets__foot, .facets__head { display: none; }
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1040px) { .cols { gap: 28px; grid-template-columns: 208px minmax(0, 1fr); } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .is-few .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .top { padding-block: 16px 12px; } .cols, .cols.is-few { display: block; padding-bottom: 40px; } .grid, .is-few .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .sw { display: none; } .many { display: block; } .card .price s { display: inline-block; }
+  .phonebar { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 -16px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .sort { display: none; } .over { min-height: 0; margin: 12px 0; } .over:has(.chips:empty) { margin: 6px 0; } .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .chips > * { flex: none; } .chips .ui-chip button { min-height: 44px; }
+  .cols > .facets { display: none; } .facets { position: static; max-height: none; overflow: visible; } .opt, .stockrow { min-height: 44px; } #sheet { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="top"><div class="head"><h1 id="h1" tabindex="-1"></h1><span class="ui-muted ui-num" id="n" role="status"></span></div></div>
+  <div class="phonebar" id="phonebar"><button class="ui-btn" data-ui-dialog="sheet" id="fbtn"><i data-ui-icon="filter"></i><span></span></button><span class="ui-select"><select data-sort aria-label="Sort"></select></span></div>
+  <div class="cols" id="cols">
+    <form class="facets" id="facets" aria-label="Filters"></form>
+    <section aria-label="Products">
+      <div class="over"><div class="chips" id="chips"></div><label class="sort"><span class="ui-muted">Sort</span><span class="ui-select ui-select--sm"><select data-sort></select></span></label></div>
+      <div id="out"></div>
+    </section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="sheet" aria-labelledby="st"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st">Filters</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sheet-body"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-clear>Clear all</button><button class="ui-btn ui-btn--primary" data-ui-close id="showbtn"></button></div></dialog>
+<script>
+/* The drawings need to know whether the theme is dark, so that dark metal stays dark. */
+const toneOf = () => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim(); c.fillRect(0, 0, 1, 1); const p = c.getImageData(0, 0, 1, 1).data; document.documentElement.toggleAttribute('data-dark', p[0] + p[1] + p[2] > 420); };
+toneOf(); window.hf?.on?.('theme', () => requestAnimationFrame(toneOf));
+
+/* ==== Drawings. Every lamp is drawn in centimetres: x from its middle, y up from what it stands on. ==== */
+const FIN = { brass: 'Brass', black: 'Black', white: 'White', nickel: 'Nickel', oak: 'Oak', green: 'Green', blue: 'Blue', terracotta: 'Terracotta' };
+const n1 = v => Math.round(v * 100) / 100;
+const el = {
+  r: (x, y, w, h, c, q = 0) => `<rect class="${c}" x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(q)}"/>`,
+  p: (c, d) => `<path class="${c}" d="${d.replace(/-?\d*\.?\d+(e-?\d+)?/g, v => n1(+v))}"/>`,
+  l: (c, w, d) => `<path data-l="${c}" stroke-width="${n1(w)}" d="${d.replace(/-?\d*\.?\d+(e-?\d+)?/g, v => n1(+v))}"/>`,
+  c: (x, y, r, c) => `<circle class="${c}" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>`,
+  e: (x, y, a, b, c) => `<ellipse class="${c}" cx="${n1(x)}" cy="${n1(y)}" rx="${n1(a)}" ry="${n1(b)}"/>`
+};
+function shade(top, y, w, h, t = .82) { // y = top edge
+  const a = w * t / 2, b = w / 2, k = w * .045;
+  return el.p('s', `M${-a} ${y} L${a} ${y} L${b} ${y + h} Q0 ${y + h + k * 2} ${-b} ${y + h}Z`) + el.p('sl', `M${-a} ${y} L${-a * .45} ${y} L${-b * .45} ${y + h + k * .9} Q${-b * .8} ${y + h + k * .5} ${-b} ${y + h}Z`) + el.p('sd', `M${a * .62} ${y} L${a} ${y} L${b} ${y + h} Q${b * .85} ${y + h + k * .5} ${b * .62} ${y + h + k * .8}Z`);
+}
+const KIND = {
+  drum(h, w) { const s = Math.min(h * .44, w * .74), b = Math.min(w * .3, 14); return el.r(-w * .025 - .3 - (h > 100 ? .5 : 0), -h + s * .5, w * .05 + .6 + (h > 100 ? 1 : 0), h - s * .5 - 1, 'p') + el.p('pd', `M${-b} 0 L${-b} -1 Q${-b} -2 ${-b + 1} -2 L${b - 1} -2 Q${b} -2 ${b} -1 L${b} 0Z`) + shade(0, -h, w, s, .86); },
+  cone(h, w) { const s = Math.min(h * .42, w * .7), y = -h + s * .92, b = w * .27; return el.p('p', `M${-b * .5} 0 C${-b * 1.5} ${y * .28} ${-b * 1.35} ${y * .68} ${-b * .28} ${y * .86} L${-b * .24} ${y} L${b * .24} ${y} L${b * .28} ${y * .86} C${b * 1.35} ${y * .68} ${b * 1.5} ${y * .28} ${b * .5} 0Z`) + el.p('pl', `M${-b * .55} ${y * .2} C${-b * 1.05} ${y * .34} ${-b * .95} ${y * .62} ${-b * .5} ${y * .74} C${-b * .72} ${y * .6} ${-b * .8} ${y * .36} ${-b * .55} ${y * .2}Z`) + el.r(-b * .62, -1, b * 1.24, 1, 'pd') + shade(0, -h, w, s, .6); },
+  globe(h, w) { const r = w / 2, b = w * .3; return el.p('p', `M${-b} 0 L${-b * .8} ${-(h - w * .93)} L${b * .8} ${-(h - w * .93)} L${b} 0Z`) + el.p('pd', `M${b * .4} 0 L${b * .32} ${-(h - w * .93)} L${b * .8} ${-(h - w * .93)} L${b} 0Z`) + el.c(0, -h + r, r, 'gl') + el.p('sl', `M${-r * .72} ${-h + r * .9} A${r * .74} ${r * .74} 0 0 1 ${-r * .1} ${-h + r * .28} A${r * 1.1} ${r * 1.1} 0 0 0 ${-r * .72} ${-h + r * .9}Z`); },
+  mush(h, w) { const d = Math.min(w * .5, h * .5), y = -h + d, a = w * .13, b = w * .3; return el.p('p', `M${-b} 0 Q${-a} ${-h * .1} ${-a} ${y} L${a} ${y} Q${a} ${-h * .1} ${b} 0Z`) + el.p('pd', `M${a * .3} ${y} L${a} ${y} Q${a} ${-h * .1} ${b} 0 L${b * .4} 0 Q${a * .3} ${-h * .1} ${a * .3} ${y}Z`) + el.e(0, y, w * .42, w * .05, 'gl') + el.p('p', `M${-w / 2} ${y} C${-w / 2} ${y - d * 1.32} ${w / 2} ${y - d * 1.32} ${w / 2} ${y}Z`) + el.p('pl', `M${-w * .4} ${y - d * .22} C${-w * .36} ${y - d * .72} ${-w * .2} ${y - d * .86} ${-w * .06} ${y - d * .88} C${-w * .22} ${y - d * .7} ${-w * .3} ${y - d * .5} ${-w * .32} ${y - d * .22}Z`); },
+  arm(h, w) { const b = Math.min(w * .26, 11), x0 = -w / 2 + b, ex = x0 - w * .02, ey = -h * .56, hx = w / 2 - w * .22, hy = -h + h * .05, t = Math.max(1.1, w * .03, h * .015), q = Math.min(w * .28, 14); return el.p('pd', `M${x0 - b} 0 L${x0 - b} -1.4 Q${x0 - b} -2.4 ${x0 - b + 1} -2.4 L${x0 + b - 1} -2.4 Q${x0 + b} -2.4 ${x0 + b} -1.4 L${x0 + b} 0Z`) + el.l('p', t, `M${x0} -2 L${ex} ${ey} L${hx} ${hy}`) + el.c(ex, ey, t * 1.25, 'pd') + `<g transform="translate(${n1(hx)} ${n1(hy)}) rotate(-22)">` + el.p('gl', `M${-q * .7} ${q * 1.05} L${q * .7} ${q * 1.05} L${q * .55} ${q * 1.3} L${-q * .55} ${q * 1.3}Z`) + el.p('p', `M${-q * .3} ${-q * .3} L${q * .3} ${-q * .3} L${q * .85} ${q * 1.1} L${-q * .85} ${q * 1.1}Z`) + el.p('pd', `M${q * .08} ${-q * .3} L${q * .3} ${-q * .3} L${q * .85} ${q * 1.1} L${q * .3} ${q * 1.1}Z`) + '</g>'; },
+  tube(h, w) { const a = w / 2; let s = el.r(-a * .8, -2.4, a * .16, 2.4, 'p') + el.r(a * .64, -2.4, a * .16, 2.4, 'p') + el.r(-a, -h, w, h - 2, 's', w * .07) + el.r(-a, -h, w * .28, h - 2, 'sl', w * .07); for (let y = -h + h * .12; y < -h * .1; y += h * .11) s += el.l('sd', .35, `M${-a} ${y} L${a} ${y}`); return s + el.r(-a, -h, w, 1.3, 'p', .6) + el.r(-a, -3.2, w, 1.3, 'p', .6); },
+  disc(h, w) { const a = w / 2, b = w * .36; return el.r(-w * .03, -h + 3, w * .06, h - 4, 'p') + el.p('pd', `M${-b} 0 L${-b} -1.4 Q${-b} -2.6 ${-b + 1.2} -2.6 L${b - 1.2} -2.6 Q${b} -2.6 ${b} -1.4 L${b} 0Z`) + el.e(0, -h + w * .24, w * .3, w * .035, 'gl') + el.p('p', `M${-a} ${-h + w * .24} Q${-a * .9} ${-h} 0 ${-h} Q${a * .9} ${-h} ${a} ${-h + w * .24}Z`) + el.p('pl', `M${-a * .84} ${-h + w * .17} Q${-a * .6} ${-h + w * .04} ${-a * .05} ${-h + w * .035} Q${-a * .5} ${-h + w * .09} ${-a * .6} ${-h + w * .17}Z`); },
+  bell(h, w) { const b = w * .28, x = -w / 2 + b, s = w * .3, hx = w / 2 - s; return el.p('pd', `M${x - b} 0 L${x - b} -1.4 Q${x - b} -2.4 ${x - b + 1} -2.4 L${x + b - 1} -2.4 Q${x + b} -2.4 ${x + b} -1.4 L${x + b} 0Z`) + el.l('p', Math.max(1.1, w * .04, h * .015), `M${x} -2 L${x} ${-h + (hx - x) / 2 + .6} A${(hx - x) / 2} ${(hx - x) / 2} 0 0 1 ${hx} ${-h + (hx - x) / 2 + .6} L${hx} ${-h + h * .3}`) + el.e(hx, -h + h * .28 + s * 1.15, s * .8, s * .13, 'gl') + el.p('p', `M${hx - s * .22} ${-h + h * .26} Q${hx - s * .3} ${-h + h * .3 + s * .35} ${hx - s} ${-h + h * .28 + s * 1.15} L${hx + s} ${-h + h * .28 + s * 1.15} Q${hx + s * .3} ${-h + h * .3 + s * .35} ${hx + s * .22} ${-h + h * .26}Z`) + el.p('pd', `M${hx + s * .05} ${-h + h * .26} L${hx + s * .22} ${-h + h * .26} Q${hx + s * .3} ${-h + h * .3 + s * .35} ${hx + s} ${-h + h * .28 + s * 1.15} L${hx + s * .45} ${-h + h * .28 + s * 1.15} Q${hx + s * .1} ${-h + h * .3 + s * .4} ${hx + s * .05} ${-h + h * .26}Z`); },
+  tri(h, w) { const s = Math.min(h * .4, w * .68), y = -h + s * .7, b = w * .42, t = Math.max(1.3, w * .045, h * .018); return el.l('pd', t, `M0 ${y} L${b * .18} -.6`) + el.l('p', t, `M0 ${y} L${-b} -.6 M0 ${y} L${b} -.6`) + shade(0, -h, w, s, .84); },
+  arc(h, w) { const b = 15, x = -w / 2 + b, q = Math.min(w * .17, 17), hx = w / 2 - q; return el.r(x - b, -5, b * 2, 5, 'pd', 1) + el.l('p', 3.2, `M${x} -5 L${x} ${-h * .62} C${x} ${-h * 1.02} ${hx * .5} ${-h * 1.06} ${hx} ${-h + h * .14}`) + el.e(hx, -h + h * .13 + q * 1.02, q * .84, q * .13, 'gl') + el.p('p', `M${hx - q} ${-h + h * .13 + q} C${hx - q} ${-h + h * .13 - q * .3} ${hx + q} ${-h + h * .13 - q * .3} ${hx + q} ${-h + h * .13 + q}Z`) + el.p('pl', `M${hx - q * .78} ${-h + h * .13 + q * .7} Q${hx - q * .66} ${-h + h * .13 + q * .2} ${hx - q * .12} ${-h + h * .13 + q * .13} Q${hx - q * .5} ${-h + h * .13 + q * .36} ${hx - q * .56} ${-h + h * .13 + q * .7}Z`); },
+  clip(h, w) { const q = w * .3, hx = w / 2 - q * .8; return el.r(-w / 2, -h * .3, w * .3, h * .1, 'p', 1) + el.r(-w / 2, -h * .12, w * .34, h * .1, 'pd', 1) + el.l('pd', 1.4, `M${-w / 2 + w * .27} ${-h * .25} L${-w / 2 + w * .27} ${-h * .07}`) + el.l('p', 1.3, `M${-w * .34} ${-h * .3} C${-w * .4} ${-h * .8} ${-w * .1} ${-h * 1.02} ${hx} ${-h * .84}`) + `<g transform="translate(${n1(hx)} ${n1(-h * .84)}) rotate(-20)">` + el.p('p', `M${-q * .4} 0 L${q * .4} 0 L${q * .85} ${q * 1.15} L${-q * .85} ${q * 1.15}Z`) + el.p('pd', `M${q * .1} 0 L${q * .4} 0 L${q * .85} ${q * 1.15} L${q * .3} ${q * 1.15}Z`) + '</g>'; },
+  pdome(h, w) { const a = w / 2; return el.e(0, 0, a * .84, w * .05, 'gl') + el.p('p', `M${-a} 0 C${-a} ${-h * 1.05} ${-a * .3} ${-h * .98} ${-a * .14} ${-h} L${a * .14} ${-h} C${a * .3} ${-h * .98} ${a} ${-h * 1.05} ${a} 0Z`) + el.p('pl', `M${-a * .8} ${-h * .2} C${-a * .76} ${-h * .62} ${-a * .5} ${-h * .76} ${-a * .22} ${-h * .84} C${-a * .5} ${-h * .6} ${-a * .58} ${-h * .42} ${-a * .6} ${-h * .2}Z`); },
+  pglobe(h, w) { const r = w / 2; return el.r(-r * .24, -h, r * .48, h - w * .96, 'p') + el.c(0, -r, r, 'gl') + el.p('sl', `M${-r * .72} ${-r * 1.1} A${r * .74} ${r * .74} 0 0 1 ${-r * .1} ${-r * 1.72} A${r * 1.1} ${r * 1.1} 0 0 0 ${-r * .72} ${-r * 1.1}Z`); },
+  pcone(h, w) { const a = w / 2; return el.e(0, 0, a * .86, w * .05, 'gl') + el.p('p', `M${-a} 0 L${-a * .16} ${-h} L${a * .16} ${-h} L${a} 0Z`) + el.p('pd', `M${a * .5} 0 L${a * .07} ${-h} L${a * .16} ${-h} L${a} 0Z`); },
+  pdrum(h, w) { return el.l('p', .8, `M0 ${-h - 6} L${-w * .3} ${-h} M0 ${-h - 6} L${w * .3} ${-h}`) + shade(0, -h, w, h, .94); },
+  wglobe(h, w) { const r = w / 2; return el.r(-r * .5, -h * .42, r, h * .42, 'p', r * .16) + el.r(r * .1, -h * .42, r * .4, h * .42, 'pd', r * .16) + el.c(0, -h + r, r, 'gl') + el.p('sl', `M${-r * .72} ${-h + r * .9} A${r * .74} ${r * .74} 0 0 1 ${-r * .1} ${-h + r * .28} A${r * 1.1} ${r * 1.1} 0 0 0 ${-r * .72} ${-h + r * .9}Z`); },
+  wup(h, w) { const a = w / 2; return el.e(0, -h, a * .8, w * .06, 'gl') + el.p('p', `M${-a} ${-h} L${a} ${-h} L${a * .6} 0 L${-a * .6} 0Z`) + el.p('pd', `M${a * .5} ${-h} L${a} ${-h} L${a * .6} 0 L${a * .3} 0Z`); },
+  warm(h, w) { const q = h * .42, hx = w / 2 - q * .7; return el.r(-w / 2, -h, 3, h * .8, 'pd', 1) + el.l('p', 1.4, `M${-w / 2 + 2} ${-h * .45} L${-w * .08} ${-h * .28} L${hx} ${-h * .62}`) + el.c(-w * .08, -h * .28, 1.5, 'pd') + el.p('p', `M${hx - q * .32} ${-h * .72} L${hx + q * .32} ${-h * .72} L${hx + q * .75} ${-h * .72 + q * 1.1} L${hx - q * .75} ${-h * .72 + q * 1.1}Z`) + el.p('pd', `M${hx + q * .08} ${-h * .72} L${hx + q * .32} ${-h * .72} L${hx + q * .75} ${-h * .72 + q * 1.1} L${hx + q * .25} ${-h * .72 + q * 1.1}Z`); },
+  /* bulbs and parts */
+  pear(h, w) { const r = w / 2; return el.p('gl', `M${-r * .42} ${-h * .28} C${-r * .5} ${-h * .42} ${-r} ${-h * .46} ${-r} ${-h + r} A${r} ${r} 0 0 1 ${r} ${-h + r} C${r} ${-h * .46} ${r * .5} ${-h * .42} ${r * .42} ${-h * .28}Z`) + el.p('sl', `M${-r * .74} ${-h + r} A${r * .75} ${r * .75} 0 0 1 ${-r * .1} ${-h + r * .28} A${r} ${r} 0 0 0 ${-r * .74} ${-h + r}Z`) + cap(h * .28, r * .42); },
+  round(h, w) { const r = w / 2; return el.c(0, -h + r, r, 'gl') + el.p('sl', `M${-r * .72} ${-h + r * .95} A${r * .74} ${r * .74} 0 0 1 ${-r * .1} ${-h + r * .28} A${r * 1.1} ${r * 1.1} 0 0 0 ${-r * .72} ${-h + r * .95}Z`) + cap(h - w * .95, Math.min(r * .5, 1.7)); },
+  candle(h, w) { const r = w / 2; return el.p('gl', `M${-r * .5} ${-h * .27} C${-r * 1.3} ${-h * .42} ${-r * 1.05} ${-h * .66} 0 ${-h} C${r * 1.05} ${-h * .66} ${r * 1.3} ${-h * .42} ${r * .5} ${-h * .27}Z`) + el.p('sl', `M${-r * .55} ${-h * .4} C${-r * .8} ${-h * .55} ${-r * .5} ${-h * .68} ${-r * .12} ${-h * .82} C${-r * .4} ${-h * .64} ${-r * .4} ${-h * .54} ${-r * .55} ${-h * .4}Z`) + cap(h * .27, r * .5); },
+  filament(h, w) { const r = w / 2; return KIND.pear(h, w) + el.l('gl', w * .035, `M${-r * .3} ${-h * .4} L${-r * .42} ${-h * .8} L${-r * .1} ${-h * .44} L0 ${-h * .84} L${r * .1} ${-h * .44} L${r * .42} ${-h * .8} L${r * .3} ${-h * .4}`); },
+  spot(h, w) { const r = w / 2; return el.p('sd', `M${-r * .45} ${-h * .3} L${r * .45} ${-h * .3} L${r} ${-h * .86} L${-r} ${-h * .86}Z`) + el.p('s', `M${-r * .45} ${-h * .3} L${r * .1} ${-h * .3} L${r * .4} ${-h * .86} L${-r} ${-h * .86}Z`) + el.r(-r, -h, w, h * .15, 'gl', w * .05) + el.r(-r * .42, -h * .3, r * .84, h * .2, 'ik', .1) + el.r(-r * .32, -h * .12, r * .16, h * .12, 'pd') + el.r(r * .16, -h * .12, r * .16, h * .12, 'pd'); },
+  capsule(h, w) { const r = w / 2; return el.r(-r, -h, w, h * .7, 'gl', r * .8) + el.r(-r * .62, -h * .9, r * .3, h * .5, 'sl', r * .15) + el.r(-r * .8, -h * .34, r * 1.6, h * .16, 'pd', .1) + el.l('pd', w * .06, `M${-r * .4} ${-h * .2} L${-r * .4} 0 M${r * .4} ${-h * .2} L${r * .4} 0`); },
+  sdrum(h, w) { return shade(0, -h, w, h, .9); }, scone(h, w) { return shade(0, -h, w, h, .52); },
+  cable(h, w) { const r = w / 2, t = w * .07; return el.l('p', t, `M${-r * .82} ${-h * .5} A${r * .8} ${h * .42} 0 1 1 ${r * .82} ${-h * .5} A${r * .8} ${h * .42} 0 1 1 ${-r * .82} ${-h * .5}Z`) + el.l('pd', t, `M${-r * .62} ${-h * .5} A${r * .6} ${h * .32} 0 1 1 ${r * .62} ${-h * .5} A${r * .6} ${h * .32} 0 1 1 ${-r * .62} ${-h * .5}Z`) + el.l('p', t, `M${r * .4} ${-h * .22} Q${r * .7} ${-h * .06} ${r * .95} ${-h * .1}`) + el.r(r * .82, -h * .2, w * .16, h * .17, 'ik', w * .02); },
+  dimmer(h, w) { return el.r(-w / 2, -h, w, h, 's', w * .1) + el.r(-w / 2, -h, w * .16, h, 'sl', w * .08) + el.c(0, -h / 2, w * .27, 'pd') + el.c(-w * .02, -h / 2 - w * .02, w * .23, 'p') + el.l('ik', w * .035, `M${-w * .02} ${-h / 2 - w * .06} L${-w * .02} ${-h / 2 - w * .2}`); },
+  holder(h, w) { return el.l('ik', w * .12, `M0 ${-h} L0 ${-h * .78}`) + el.p('p', `M${-w * .28} ${-h * .8} L${w * .28} ${-h * .8} L${w * .5} ${-h * .55} L${w * .5} 0 L${-w * .5} 0 L${-w * .5} ${-h * .55}Z`) + el.p('pl', `M${-w * .34} ${-h * .52} L${-w * .2} ${-h * .52} L${-w * .2} ${-h * .06} L${-w * .34} ${-h * .06}Z`) + el.r(-w * .5, -h * .16, w, h * .05, 'pd'); }
+};
+function cap(h, r) { return el.p('pd', `M${-r} ${-h} L${r} ${-h} L${r * .9} ${-h * .22} L${r * .3} 0 L${-r * .3} 0 L${-r * .9} ${-h * .22}Z`) + el.l('sl', h * .06, `M${-r} ${-h * .78} L${r} ${-h * .68} M${-r} ${-h * .52} L${r} ${-h * .42}`); }
+const SOLID = new Set(['mush', 'arm', 'disc', 'bell', 'arc', 'clip', 'pdome', 'pcone', 'wup', 'warm']);
+/* One lamp as a <g>, in centimetres. f = finish, s = colour of the shade. */
+function lampG(p, f = p.f[0], more = '') { return `<g class="lamp" style="--p:var(--f-${f});--s:var(--f-${p.s || (['sdrum', 'scone'].includes(p.k) ? f : 'linen')})" ${more}>${KIND[p.k](p.h, p.w)}</g>`; }
+/* A picture in a square tile. */
+function pic(p, f) {
+  const hang = p.k[0] === 'p' && ['pdome', 'pglobe', 'pcone', 'pdrum'].includes(p.k), H = p.h, W = p.w;
+  const side = hang ? Math.max(W * 1.45, H * 2) : Math.max(H * 1.3, W * 1.62), y = hang ? -H - side * .34 : -side + side * .13, wall = ['wglobe', 'wup', 'warm', 'clip'].includes(p.k);
+  const extra = hang ? `<g class="lamp" style="--p:var(--f-black)">${el.l('p', side * .008, `M0 ${n1(y)} L0 ${-H - (p.k === 'pdrum' ? 6 : 0)}`)}</g>` : wall ? '' : `<g class="lamp">${el.e(0, 0, W * .42, side * .016, 'sh')}</g>`;
+  const top = wall ? -H / 2 - side / 2 : y;
+  return `<svg class="art" viewBox="${n1(-side / 2)} ${n1(top)} ${n1(side)} ${n1(side)}" aria-hidden="true" focusable="false">${extra}${lampG(p, f)}</svg>`;
+}
+const dot = f => `<span class="dot" style="--p:var(--f-${f})"></span>`;
+
+/* ==== The range. One line per product: code, name, drawing, height, width, price, price before, finishes, lumens, cable in metres, for, extras, stock ====
+   For: b bedside, k desk, l living room, t over a table, h hall. Extras: d dims, c no cable, u USB port, t head turns. Stock: a number, or the day it is back. */
+const RAW = {
+table: `204|Alder table lamp|drum|46|28|129||brass black nickel|806|1.8|bl|d|34
+231|Fern reading lamp|arm|42|34|149||black brass white green|640|1.9|bk|dt|21
+118|Pebble lamp|mush|28|24|89|119|white terracotta green blue|470|1.6|bl||40
+262|Lark cordless lamp|disc|31|14|95||white black brass green|220|0|bl|dcu|26
+207|Harbour ceramic lamp|cone|52|34|165||blue green white terracotta|806|2.0|l||12
+240|Moon globe lamp|globe|26|20|79||brass black white|470|1.6|bl||55
+219|Foundry desk lamp|arm|58|46|189||black nickel green|800|2.0|k|dt|18
+152|Willow paper lantern|tube|36|20|69||oak black|470|1.5|bl||31
+226|Swan bedside lamp|bell|40|27|119||brass black white|470|1.8|b|d|9
+211|Tripod table lamp|tri|50|30|139||oak black|806|1.8|l||16
+245|Dune mushroom lamp|mush|38|32|159|199|terracotta white black|640|1.8|l|d|7
+205|Alder small lamp|drum|34|22|99||brass black nickel|470|1.8|b|d|28
+266|Wren rechargeable lamp|disc|25|12|75||black white terracotta|180|0|b|dc|2027-01-14
+233|Draft architect lamp|arm|64|52|229||nickel black white|900|2.2|k|dtu|11
+209|Orchard gourd lamp|cone|44|29|145||green terracotta white|806|2.0|bl||14
+241|Double moon lamp|globe|34|26|109||brass nickel|640|1.6|l|d|19
+154|Tall paper lantern|tube|58|24|99||oak black|640|1.5|l||13
+228|Heron desk lamp|bell|52|34|155||black green brass|700|2.0|k|d|8
+213|Birch tripod lamp|tri|38|24|109||oak|470|1.8|b||22
+121|Button night light|mush|18|16|49||white blue terracotta|150|1.5|b|d|60
+206|Alder tall lamp|drum|64|38|179||brass black|1055|1.8|l|d|10
+235|Fern low reading lamp|arm|36|28|129|155|white green|540|1.9|bk|dt|15
+270|Lark mini|disc|22|11|65||white brass blue|160|0|b|dc|37
+214|Quarry stone lamp|cone|58|38|215||black white|1055|2.2|l|d|5
+248|Opal globe lamp|globe|42|30|145||brass black|806|1.8|l|d|2027-01-20
+158|Ribbed lantern|tube|30|17|59||oak|300|1.5|b||24
+229|Swan tall lamp|bell|60|38|169||brass black|806|2.0|l|d|6
+217|Column lamp|drum|55|24|135||white black nickel|806|1.8|l||17
+251|Cap desk lamp|mush|44|30|175||black green white|800|2.0|k|du|12
+238|Pivot desk lamp|arm|48|38|119||white black|640|1.9|k|t|20
+216|Marlow linen lamp|drum|60|40|199|249|brass nickel|1055|2.0|l|d|4
+215|Hazel bottle lamp|cone|38|24|115||green blue|640|1.8|b||25
+268|Lark tall cordless|disc|38|16|125||black brass|300|0|l|dcu|14
+243|Satellite globe lamp|globe|22|16|69||white terracotta|300|1.6|b||33
+220|Foundry small desk lamp|arm|44|36|159||black nickel|640|2.0|k|dt|9
+218|Studio drum lamp|drum|40|30|119||black white oak|806|1.8|bl||27
+212|Oak stand lamp|tri|58|34|169||oak|1055|1.8|l||8
+124|Pebble large lamp|mush|46|40|185||white green|806|1.8|l|d|2027-01-14
+227|Swan charging lamp|bell|36|24|105||brass white|400|1.8|b|du|16
+210|Harbour tall lamp|cone|66|42|245||blue white|1055|2.2|l|d|6
+156|Square lantern|tube|40|26|85||oak black|600|1.5|l||12
+203|Alder slim lamp|drum|48|20|119||brass black|470|1.8|bk|d|23
+234|Bench work lamp|arm|56|44|135||green black|800|2.0|k|t|13
+246|Dune small lamp|mush|26|22|99||terracotta white|400|1.6|b|d|18
+242|Moon cordless globe|globe|24|18|115||white brass|250|0|bl|dcu|11
+208|Canopy lamp|cone|62|40|225||terracotta green|1055|2.0|l|d|7
+269|Dock charging lamp|disc|34|15|109||black white nickel|350|1.5|bk|du|19
+230|Swan pull-cord lamp|bell|46|30|139||black brass green|600|1.8|b||10`,
+floor: `301|Alder floor lamp|drum|152|42|249||brass black nickel|1055|2.2|l|d|15
+312|Fern reading floor lamp|arm|142|48|229||black brass white|800|2.2|lb|dt|18
+320|Grand arc lamp|arc|196|120|449||black brass nickel|1055|2.5|lt|d|6
+306|Birch tripod floor lamp|tri|148|50|279|329|oak black|1055|2.2|l||9
+315|Heron floor lamp|bell|150|42|259||black green brass|800|2.2|l|d|11
+322|Reach arc lamp|arc|178|104|369||black white|806|2.5|lt||8
+309|Tall paper column|tube|120|30|159||oak black|806|2.0|l||14
+303|Marlow floor lamp|drum|164|50|329||brass nickel|1521|2.5|l|d|2027-01-20
+314|Foundry floor lamp|arm|156|56|289||black nickel green|900|2.2|lk|dt|7
+307|Oak stand floor lamp|tri|132|44|239||oak|1055|2.2|l||12
+317|Swan floor lamp|bell|138|36|219||brass white|600|2.0|b|d|16
+310|Square paper column|tube|96|34|129||oak black|806|2.0|l||20
+304|Studio floor lamp|drum|144|38|199||black white oak|1055|2.2|l||22
+313|Fern slim reader|arm|128|38|189|219|white green|640|2.0|b|dt|10`,
+pendant: `402|Dome pendant|pdome|24|40|189||green black white terracotta|1055|1.5|t|d|17
+405|Moon pendant|pglobe|32|28|149||brass black|806|1.5|th|d|21
+409|Cone pendant|pcone|28|34|135||black white blue|806|1.5|tk||26
+412|Linen drum pendant|pdrum|26|50|175||oak black|1521|1.5|tl|d|13
+403|Small dome pendant|pdome|17|26|129||green black white terracotta|640|1.5|tk|d|30
+406|Large moon pendant|pglobe|46|40|229||brass black|1055|1.8|tl|d|8
+410|Tall cone pendant|pcone|40|24|145||black brass|640|1.8|t||15
+413|Wide drum pendant|pdrum|22|70|239|279|oak black|2000|1.8|tl|d|5
+404|Wide dome pendant|pdome|30|60|289||black white|1521|1.8|t|d|2027-01-14
+407|Mini moon pendant|pglobe|20|16|99||brass white|470|1.5|h||34
+411|Workshop cone pendant|pcone|34|46|199||green black|1521|1.8|t||9
+414|Small drum pendant|pdrum|20|34|125||oak|806|1.5|h||19`,
+wall: `501|Swing wall lamp|warm|26|38|139||brass black white|540|1.8|b|dt|24
+504|Moon wall light|wglobe|24|15|89||brass black nickel|470|0.3|bh||40
+507|Uplight wall lamp|wup|22|16|99||white black brass|640|0.3|lh|d|18
+502|Long swing wall lamp|warm|30|62|179||brass black|640|2.0|bk|dt|9
+505|Bathroom moon light|wglobe|28|18|119||nickel white|600|0.3|h||15
+508|Slim uplight|wup|32|12|115||black brass|640|0.3|h|d|12`,
+clip: `601|Clip reading lamp|clip|24|26|45||black white green|320|1.6|bk|dt|38
+602|Clip lamp, rechargeable|clip|22|22|59||white black|250|0|b|dcu|17
+603|Large clip desk lamp|clip|34|36|79||black nickel|640|1.8|k|dt|11`,
+shade: `701|Linen drum shade, 30 cm|sdrum|21|30|45||white oak black|||||26
+702|Linen drum shade, 40 cm|sdrum|26|40|65||white oak black|||||14
+703|Tapered shade, 28 cm|scone|20|28|39||white blue terracotta|||||31
+704|Tapered shade, 38 cm|scone|26|38|59||white blue terracotta|||||2027-01-20`
+};
+const FEAT = { d: 'Dimmable', c: 'Cordless', u: 'USB port', t: 'Turnable head' }, FOR = { b: 'Bedside', k: 'Desk', l: 'Living room', t: 'Over a table', h: 'Hall and bathroom' };
+const CAT = {
+  table: { name: 'Table lamps', one: 'table lamp', by: 'h', size: 'Height', steps: [30, 45, 60] }, floor: { name: 'Floor lamps', one: 'floor lamp', by: 'h', size: 'Height', steps: [130, 150] },
+  pendant: { name: 'Pendants', one: 'pendant', by: 'w', size: 'Width', steps: [30, 45] }, wall: { name: 'Wall lights', one: 'wall light', by: 'h', size: 'Height', steps: [] }, clip: { name: 'Clip-on lamps', one: 'clip-on lamp', by: 'h', size: 'Height', steps: [] }, shade: { name: 'Shades', one: 'shade' }
+};
+const ALL = [], BY = new Map();
+for (const [cat, text] of Object.entries(RAW)) text.split('\n').forEach((line, rank) => {
+  const [n, name, k, h, w, price, was, f, lm, cable, use, x, stock] = line.split('|'), back = /-/.test(stock) ? stock : '';
+  const p = { id: 'BL-' + n, cat, rank, name, k, h: +h, w: +w, price: +price, was: +was || 0, f: f.split(' '), lm: +lm || 0, cable: +cable || 0, use: use || '', x: x || '', stock: back ? 0 : +stock, back };
+  ALL.push(p); BY.set(p.id, p);
+});
+const LAMPS = ALL.filter(p => p.cat !== 'shade');
+const day = iso => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()]; };
+const $m = n => ui.money(n).replace(/\.00$/, '');
+const count = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+/* Bulbs and parts, which come in light colours and packs. code | name | drawing | height | width | fitting | what it is | light colours | pack: price | stock */
+const GOODS = `801|LED bulb, 60 W equal|pear|11|6|E27|806 lumens|ewn|1:7,3:18,10:49|120
+802|LED bulb, 40 W equal|pear|10|6|E27|470 lumens|ewn|1:6,3:15,10:42|85
+803|Candle bulb|candle|10|3.5|E14|470 lumens|ewn|1:6.5,3:17,10:49|64
+804|Golf ball bulb|round|8|4.5|E14|470 lumens|wn|1:6.5,3:17|40
+805|Large globe bulb|round|13.5|9.5|E27|1,055 lumens|ew|1:16,2:29|4
+806|Filament bulb, long|filament|14|6.4|E27|470 lumens, amber glass||1:19|22
+807|Spotlight bulb|spot|5.4|5|GU10|345 lumens, 36 degrees|wnd|1:7,5:29,10:52|150
+808|Spotlight bulb, wide|spot|5.4|5|GU10|345 lumens, 100 degrees|wn|1:8,5:34|36
+809|Capsule bulb|capsule|5|1.6|G9|300 lumens|wn|2:12,5:26|48
+810|Dimming candle bulb|candle|10|3.5|E14|470 lumens, dims to 5%|ew|1:9,3:24|2027-01-14
+811|Dimmer for the wall|dimmer|8|8|Parts|LED, up to 150 W, white||1:39|18
+812|Fabric cable with plug|cable|12|12|Parts|2 m, black, with switch||1:24|30
+813|Lamp holder, brass|holder|6|4|Parts|E27, with cord grip||1:14|3`.split('\n').map(l => { const [n, name, k, h, w, cap, what, col, packs, st] = l.split('|'), back = /-/.test(st) ? st : ''; return { id: 'BL-' + n, name, k, h: +h, w: +w, cap, what, col: [...col], packs: packs.split(',').map(x => x.split(':').map(Number)), stock: back ? 0 : +st, back, f: [k === 'cable' ? 'black' : k === 'spot' ? 'nickel' : k === 'dimmer' ? 'white' : 'brass'], s: k === 'spot' ? 'nickel' : 'white' }; });
+const G = new Map(GOODS.map(g => [g.id, g])), COL = { e: ['Extra warm', '2,200 K'], w: ['Warm', '2,700 K'], n: ['Neutral', '4,000 K'], d: ['Daylight', '6,500 K'] };
+
+/* ==== The shop's frame, the basket and the product page. The same in every option. ==== */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, narrow = matchMedia('(max-width: 720px)');
+const basket = new Map(); /* 'BL-204|brass' -> { id, v, n, name, sub, price, max, pic } */
+const tellBasket = () => { const n = basketCount(); $('#bn').textContent = n || ''; $('#bbtn').setAttribute('aria-label', n ? `Basket, ${count(n, 'item')}` : 'Basket, empty'); if ($('#basket')?.open) drawBasket(); document.dispatchEvent(new CustomEvent('basket')); };
+const basketCount = () => [...basket.values()].reduce((a, l) => a + l.n, 0), basketSum = () => [...basket.values()].reduce((a, l) => a + l.n * l.price, 0);
+function lineOf(p, f = p.f[0]) { return { key: p.id + '|' + f, name: p.name, sub: FIN[f], price: p.price, max: p.stock, pic: pic(p, f) }; }
+function setLine(line, n) { n = Math.max(0, Math.min(n, line.max)); if (n) basket.set(line.key, { ...line, n }); else basket.delete(line.key); tellBasket(); return n; }
+function addLine(line, n = 1, quiet) { const had = basket.get(line.key)?.n || 0, now = setLine(line, had + n); if (!quiet) ui.toast(now === had ? `That is all we have of ${line.name}` : `${line.name}${line.sub ? ', ' + line.sub.toLowerCase() : ''}: in your basket`, { action: now === had ? '' : 'See basket', onAction: () => ui.open('basket') }); return now; }
+const stepper = (key, n, max, name) => `<span class="step" role="group" aria-label="Quantity of ${esc(name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-less="${key}" aria-label="${n === 1 ? 'Take out' : 'One fewer'} ${esc(name)}">${ui.icon(n === 1 ? 'trash' : 'minus', 'sm')}</button><b>${n}</b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${key}" ${n >= max ? 'disabled' : ''} aria-label="One more ${esc(name)}">${ui.icon('plus', 'sm')}</button></span>`;
+const lineRows = () => [...basket].map(([k, l]) => `<li><span class="tile">${l.pic}</span><span class="ui-two ui-two--wrap"><span>${esc(l.name)}</span><small>${esc(l.sub || '')}</small></span><span class="ui-num">${$m(l.n * l.price)}</span><span class="lines__n">${stepper(k, l.n, l.max, l.name)}${l.n >= l.max ? '<small class="ui-small ui-muted">All we have</small>' : ''}</span></li>`).join('');
+function drawBasket() {
+  const n = basketCount(), sum = basketSum();
+  $('#basket-body').innerHTML = n ? `<ul class="lines">${lineRows()}</ul>` : `<div class="ui-empty"><h3>Your basket is empty</h3><p>What you add stays here while you look around.</p></div>`;
+  $('#basket-foot').hidden = !n; $('#basket-foot').innerHTML = `<div class="sum"><div class="ui-spread"><span>Total</span><b class="ui-num">${ui.money(sum)}</b></div><p class="ui-small ui-muted">${sum >= 150 ? 'Delivery is free.' : `Delivery is $12. Free from $150.`}</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-checkout>Go to checkout</button></div>`;
+}
+function frame({ nav = false, now = '', label = '' } = {}) {
+  const links = Object.entries(CAT).filter(([k]) => !['shade'].includes(k)).map(([k, c]) => `<li><button class="bar__link" data-cat="${k}">${c.name}</button></li>`).join('');
+  document.body.insertAdjacentHTML('afterbegin', `<a class="ui-btn skip" href="#main">Skip to products</a><header class="bar ${nav ? 'has-nav' : ''}">${nav ? '<button class="ui-btn ui-btn--ghost ui-btn--icon bar__menu" data-ui-dialog="cats" aria-label="Menu"><i data-ui-icon="menu"></i></button>' : ''}<span class="bar__brand"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 2h10l4 10H2z" fill="currentColor"/><path d="M11 12v7M6.500 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Beechnut</span>${nav ? `<nav aria-label="Categories"><ul>${links}</ul></nav>` : ''}<div class="bar__end">${label}<button class="ui-btn ui-btn--ghost bar__basket" id="bbtn" data-ui-dialog="basket"><i data-ui-icon="cart"></i><span class="ui-num" id="bn"></span></button></div></header>`);
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer" id="basket" aria-labelledby="bt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt">Basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-body"></div><div class="ui-dialog__foot" id="basket-foot"></div></dialog>${nav ? `<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="cats" aria-label="Categories"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Lighting</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav">${links.replaceAll('bar__link', 'ui-nav__item')}</ul></div></dialog>` : ''}`);
+  $('#basket').addEventListener('ui:open', drawBasket); markCat(now); tellBasket();
+}
+const markCat = c => $$('[data-cat]').forEach(b => b.dataset.cat === c ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-less], [data-more], [data-checkout]'); if (!b) return;
+  if ('checkout' in b.dataset) { ui.close('basket'); return ui.toast(`Checkout opens here, with ${count(basketCount(), 'item')} for ${ui.money(basketSum())}`); }
+  const key = b.dataset.less || b.dataset.more, l = basket.get(key); if (!l) return; const home = b.closest('#basket, .side, [data-home]'), which = b.dataset.less ? 'less' : 'more';
+  setLine(l, l.n + (which === 'more' ? 1 : -1)); if (!basket.has(key)) ui.toast(`${l.name} taken out`, { action: 'Undo', onAction: () => setLine(l, l.n) });
+  requestAnimationFrame(() => { if (document.activeElement && document.activeElement !== document.body) return; const sel = `[data-${which}="${CSS.escape(key)}"]:not(:disabled)`, t = (home?.isConnected && $(sel, home)) || $(sel) || $(`[data-less="${CSS.escape(key)}"]`) || $('#basket[open] [data-ui-close]'); t?.focus({ preventScroll: true }); });
+});
+/* A product opens in place of the list. Back, or the browser's Back, returns to the same place in the list. */
+let came = null; try { history.scrollRestoration = 'manual'; } catch { }
+function openThing(id, f, backText) {
+  const p = BY.get(id); f = f && p.f.includes(f) ? f : p.f[0]; came = { y: scrollY, id }; const L = $('#main'); L.hidden = true; $('#thing')?.remove();
+  const facts = [['Height', p.h + ' cm'], ['Width', p.w + ' cm'], p.lm && ['Light', p.lm + ' lumens'], p.cable && ['Cable', p.cable.toFixed(1) + ' m'], p.x && ['Also', [...p.x].map(x => FEAT[x]).join(', ')], ['Code', p.id]].filter(Boolean);
+  L.insertAdjacentHTML('afterend', `<main class="wrap thing" id="thing"><button class="ui-btn ui-btn--ghost back" data-back>${ui.icon('arrow-left')}${esc(backText)}</button><div class="thing__two"><span class="tile" id="tp">${pic(p, f)}</span><div class="thing__side"><div><h1 tabindex="-1">${esc(p.name)}</h1><p class="price"><b>${$m(p.price)}</b>${p.was ? `<s><span class="ui-sr">was </span>${$m(p.was)}</s>` : ''}</p></div><fieldset><legend class="ui-label" style="margin-bottom:8px">Finish</legend><div class="fins">${p.f.map(x => `<label class="fin"><input type="radio" name="tf" value="${x}" ${x === f ? 'checked' : ''}>${dot(x)}${FIN[x]}</label>`).join('')}</div></fieldset><div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-buy ${p.stock ? '' : 'disabled'}>${p.stock ? 'Add to basket' : 'Sold out'}</button><p class="ui-small ui-muted">${p.stock ? (p.stock < 8 ? `${p.stock} left. ` : '') + 'Leaves tomorrow, Tuesday 29 December.' : `Back on ${day(p.back)}.`}</p></div><dl class="ui-dl ui-dl--rows">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div></main>`);
+  const T = $('#thing'); T.addEventListener('change', e => { f = e.target.value; $('#tp').innerHTML = pic(p, f); }); $('[data-buy]', T).onclick = () => addLine(lineOf(p, f)); $('[data-back]', T).onclick = () => history.state?.thing ? history.back() : closeThing();
+  scrollTo(0, 0); $('h1', T).focus({ preventScroll: true }); try { history.pushState({ thing: id }, ''); } catch { }
+}
+function closeThing() { if (!$('#thing')) return; $('#thing').remove(); $('#main').hidden = false; scrollTo(0, came.y); $(`[data-open="${came.id}"]`)?.focus({ preventScroll: true }); }
+addEventListener('popstate', closeThing);
+const soldText = p => p.stock ? '' : `Back ${day(p.back)}`;
+
+/* ==== This option ==== */
+frame({ nav: true, now: 'table' });
+const SORTS = { best: 'Best sellers', low: 'Lowest price', high: 'Highest price', small: 'Smallest first', bright: 'Brightest first' };
+$$('[data-sort]').forEach(s => { s.innerHTML = Object.entries(SORTS).map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); });
+const PAGE = 24, blank = () => ({ size: new Set(), f: new Set(), use: new Set(), x: new Set(), lo: null, hi: null, stock: false });
+let cat = 'table', q = blank(), sort = 'best', shown = PAGE; const picked = new Map();
+const of = () => ALL.filter(p => p.cat === cat);
+const sizes = c => c.steps.length ? [...c.steps.map((s, i) => ({ id: 's' + i, name: i ? `${c.steps[i - 1] + (i > 1 ? 1 : 0)} to ${s} cm` : `Under ${s} cm`, lo: i ? c.steps[i - 1] + (i > 1 ? 1 : 0) : 0, hi: s })), { id: 's9', name: `Over ${c.steps.at(-1)} cm`, lo: c.steps.at(-1), hi: 1e9 }] : [];
+const inSize = (p, s) => { const v = p[CAT[cat].by]; return s.id === 's0' ? v < s.hi : s.id === 's9' ? v > s.lo : v >= s.lo && v <= s.hi; };
+/* Inside a group the ticks widen (brass or black); between groups they narrow (brass and under 30 cm). Extras must all be there. */
+function fits(p, q, skip) {
+  if (skip !== 'size' && q.size.size && !sizes(CAT[cat]).some(s => q.size.has(s.id) && inSize(p, s))) return false;
+  if (skip !== 'f' && q.f.size && !p.f.some(f => q.f.has(f))) return false;
+  if (skip !== 'use' && q.use.size && ![...p.use].some(u => q.use.has(u))) return false;
+  if ([...q.x].some(x => !p.x.includes(x))) return false;
+  if (skip !== 'cash' && ((q.lo !== null && p.price < q.lo) || (q.hi !== null && p.price > q.hi))) return false;
+  return !(q.stock && !p.stock);
+}
+const ORDER = { best: (a, b) => a.rank - b.rank, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, small: (a, b) => a[CAT[cat].by] - b[CAT[cat].by], bright: (a, b) => b.lm - a.lm };
+/* What is sold out comes last, whatever the order. */
+const list = () => of().filter(p => fits(p, q)).sort((a, b) => (a.stock ? 0 : 1) - (b.stock ? 0 : 1) || ORDER[sort](a, b) || a.rank - b.rank);
+const range = () => { const v = of().map(p => p.price); return [Math.floor(Math.min(...v) / 10) * 10, Math.ceil(Math.max(...v) / 10) * 10]; };
+function applied() {
+  const a = [], c = CAT[cat];
+  sizes(c).forEach(s => q.size.has(s.id) && a.push({ t: s.name, k: 'size', v: s.id })); Object.keys(FIN).forEach(f => q.f.has(f) && a.push({ t: FIN[f], k: 'f', v: f })); Object.keys(FOR).forEach(u => q.use.has(u) && a.push({ t: FOR[u], k: 'use', v: u })); Object.keys(FEAT).forEach(x => q.x.has(x) && a.push({ t: FEAT[x], k: 'x', v: x }));
+  if (q.lo !== null || q.hi !== null) a.push({ t: q.lo === null ? `Up to $${q.hi}` : q.hi === null ? `From $${q.lo}` : `$${q.lo} to $${q.hi}`, k: 'cash' }); if (q.stock) a.push({ t: 'In stock', k: 'stock' }); return a;
+}
+const without = a => { const c = { ...q, size: new Set(q.size), f: new Set(q.f), use: new Set(q.use), x: new Set(q.x) }; if (a.k === 'cash') c.lo = c.hi = null; else if (a.k === 'stock') c.stock = false; else c[a.k].delete(a.v); return c; };
+function drawFacets() {
+  const c = CAT[cat], all = of(), [lo, hi] = range(), group = (k, title, opts, test) => {
+    const rows = opts.filter(o => all.some(p => test(p, o))); if (rows.length < 2) return '';
+    return `<fieldset class="facet"><legend>${title}</legend><div>${rows.map(o => `<label class="opt"><input class="ui-check" type="checkbox" data-k="${k}" value="${o.id}">${k === 'f' ? dot(o.id) : ''}<span>${o.name}</span><span class="ui-small ui-muted ui-num" data-n="${k}:${o.id}"></span></label>`).join('')}</div></fieldset>`; };
+  const pairs = o => Object.entries(o).map(([id, name]) => ({ id, name }));
+  $('#facets').innerHTML = group('size', c.size, sizes(c), inSize) + group('f', 'Finish', pairs(FIN), (p, o) => p.f.includes(o.id)) + group('use', 'For', pairs(FOR), (p, o) => p.use.includes(o.id))
+    + `<fieldset class="facet"><legend>Price</legend><div><div class="ui-range2" data-ui-range2><input class="ui-range" type="range" data-lo aria-label="Lowest price" min="${lo}" max="${hi}" step="10" value="${lo}"><input class="ui-range" type="range" data-hi aria-label="Highest price" min="${lo}" max="${hi}" step="10" value="${hi}"></div><div class="ui-spread ui-small ui-num" style="margin-top:6px"><span data-lot></span><span data-hit></span></div></div></fieldset>`
+    + group('x', 'Must have', pairs(FEAT), (p, o) => p.x.includes(o.id)) + `<div class="facet"><label class="stockrow"><span>Only what is in stock</span><input class="ui-switch" type="checkbox" role="switch" data-stock></label></div>`;
+}
+function draw(keep) {
+  const c = CAT[cat], all = of(), hits = list(), few = all.length < 10, a = applied(), [lo, hi] = range();
+  $('#h1').textContent = c.name; $('#n').textContent = a.length ? `${hits.length} of ${all.length}` : count(all.length, 'product'); markCat(cat);
+  $('#cols').classList.toggle('is-few', few); $('#facets').hidden = few; $('#phonebar').hidden = few; $('.sort').hidden = few; $('.over').hidden = few;
+  $$('[data-sort]').forEach(s => { s.value = sort; });
+  /* counts: what you would get if you ticked it as well */
+  $$('[data-n]').forEach(s => { const [k, id] = s.dataset.n.split(':'), t = $(`input[data-k="${k}"][value="${id}"]`); const n = all.filter(p => fits(p, q, k === 'x' ? '' : k) && (k === 'size' ? inSize(p, sizes(c).find(z => z.id === id)) : k === 'f' ? p.f.includes(id) : k === 'use' ? p.use.includes(id) : p.x.includes(id))).length; s.textContent = n; t.checked = q[k].has(id); t.disabled = !n && !t.checked; });
+  const L = $('[data-lo]'), H = $('[data-hi]'); if (L) { L.value = q.lo ?? lo; H.value = q.hi ?? hi; $('[data-lot]').textContent = '$' + L.value; $('[data-hit]').textContent = '$' + H.value; const at = v => ((v - lo) / (hi - lo)) * 100 + '%'; $('.ui-range2').style.setProperty('--a', at(L.value)); $('.ui-range2').style.setProperty('--b', at(H.value)); } $('[data-stock]') && ($('[data-stock]').checked = q.stock);
+  $('#chips').innerHTML = a.map((x, i) => `<span class="ui-chip"><button type="button" data-drop="${i}" aria-label="Remove filter ${x.t}"><b>${x.t}</b>${ui.icon('x', 'sm')}</button></span>`).join('') + (a.length > 1 ? '<button class="linkish" data-clear>Clear all</button>' : '');
+  $('#fbtn span').textContent = a.length ? `Filters (${a.length})` : 'Filters'; $('#showbtn').textContent = hits.length ? `Show ${count(hits.length, 'product')}` : 'Nothing fits';
+  if (!hits.length) { $('#out').innerHTML = `<div class="none"><div><h2 class="ui-title">No ${c.one} has all of that</h2><p class="ui-muted">Take one filter away:</p></div><ul>${a.map((x, i) => ({ x, i, n: all.filter(p => fits(p, without(x))).length })).sort((p, r) => r.n - p.n).map(({ x, i, n }) => `<li><span>Without <b>${x.t}</b></span>${n ? `<button class="ui-btn" data-drop="${i}">Show ${count(n, 'product')}</button>` : '<span class="ui-muted">Still nothing</span>'}</li>`).join('')}</ul><div><button class="ui-btn" data-clear>Clear all filters</button></div></div>`; return address(); }
+  const part = hits.slice(0, shown);
+  $('#out').innerHTML = `<ul class="grid">${part.map(card).join('')}</ul>` + (hits.length > PAGE ? `<div class="more"><p class="ui-small ui-muted ui-num">${part.length} of ${hits.length}</p><progress class="ui-progress" max="${hits.length}" value="${part.length}" aria-label="Products shown"></progress>${part.length < hits.length ? `<button class="ui-btn ui-btn--lg" data-more-items>Show ${Math.min(PAGE, hits.length - part.length)} more</button>` : ''}</div>` : '');
+  address();
+}
+/* The picture follows the finish that was filtered for, or the dot that was pressed. */
+const finOf = p => picked.get(p.id) || p.f.find(f => q.f.has(f)) || p.f[0];
+function card(p) { const f = finOf(p); return `<li class="card"><span class="tile">${p.stock ? (p.was ? '<span class="ui-badge flag">Sale</span>' : '') : `<span class="ui-badge flag">Sold out</span>`}${pic(p, f)}</span><button class="card__name" data-open="${p.id}">${esc(p.name)}</button><span class="ui-small ui-muted">${p.stock ? `${p.h} cm high${p.x.includes('c') ? ', cordless' : ''}` : soldText(p)}</span><span class="price"><b>${$m(p.price)}</b>${p.was ? `<s><span class="ui-sr">was </span>${$m(p.was)}</s>` : ''}</span><span class="sw" role="group" aria-label="Finish">${p.f.map(x => `<button aria-label="${FIN[x]}" data-ui-tip="${FIN[x]}" aria-pressed="${x === f}" data-fin="${p.id}:${x}">${dot(x)}</button>`).join('')}</span><span class="many ui-small ui-muted">${count(p.f.length, 'finish', 'finishes')}</span></li>`; }
+/* The filters are written into the address, so a filtered list can be sent, saved and gone back to. */
+function address() { const a = [cat, ...applied().map(x => x.k === 'cash' ? `price-${q.lo ?? ''}-${q.hi ?? ''}` : x.v || 'stock'), sort !== 'best' && sort].filter(Boolean); try { history.replaceState(history.state, '', '#' + a.join('+')); } catch { } }
+function change() { shown = PAGE; draw(); const top = $('#cols').getBoundingClientRect().top; if (top < -40 && !$('#sheet').open) scrollBy(0, top - 8); }
+function go(c) { cat = c; q = blank(); sort = 'best'; shown = PAGE; drawFacets(); draw(); }
+document.addEventListener('input', e => { const t = e.target; if (!('lo' in t.dataset || 'hi' in t.dataset)) return; const [lo, hi] = range(), a = +$('[data-lo]').value, b = +$('[data-hi]').value; q.lo = a > lo ? a : null; q.hi = b < hi ? b : null; change(); });
+document.addEventListener('change', e => { const t = e.target; if ('sort' in t.dataset) { sort = t.value; return change(); } if ('stock' in t.dataset) { q.stock = t.checked; return change(); } if (t.dataset.k) { t.checked ? q[t.dataset.k].add(t.value) : q[t.dataset.k].delete(t.value); change(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cat], [data-drop], [data-clear], [data-more-items], [data-fin], [data-open]'); if (!b) return; const d = b.dataset;
+  if (d.cat) { if ($('#thing')) { $('#thing').remove(); $('#main').hidden = false; } ui.close('cats'); go(d.cat); scrollTo(0, 0); $('#h1').focus({ preventScroll: true }); }
+  else if (d.drop) { q = without(applied()[+d.drop]); change(); ($('#chips button') || $('#h1')).focus({ preventScroll: true }); }
+  else if ('clear' in d) { q = blank(); change(); if (!$('#sheet').open) $('#h1').focus({ preventScroll: true }); }
+  else if ('moreItems' in d) { const n = shown; shown += PAGE; draw(); $$('.card__name')[n]?.focus({ preventScroll: true }); ui.say(`${count(Math.min(shown, list().length), 'product')} shown`); }
+  else if (d.fin) { const [id, f] = d.fin.split(':'); picked.set(id, f); const li = b.closest('.card'), old = $('.tile svg', li); old.outerHTML = pic(BY.get(id), f); $$('.sw button', li).forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  else openThing(d.open, finOf(BY.get(d.open)), `Back to ${CAT[cat].name.toLowerCase()}`);
+});
+/* On a phone the same filters move into a full-screen sheet. */
+$('#sheet').addEventListener('ui:open', () => $('#sheet-body').append($('#facets'))); $('#sheet').addEventListener('close', () => { $('#cols').prepend($('#facets')); change(); });
+const st = ui.state; go(st === 'few' ? 'clip' : 'table');
+if (st === 'filtered') { q.f.add('brass'); q.size.add('s0').add('s1'); q.x.add('d'); draw(); }
+if (st === 'none') { q.f.add('blue'); q.use.add('k'); q.x.add('c'); q.hi = 90; draw(); }
+if (st === 'loading') { $('#n').textContent = ''; $('#out').innerHTML = `<ul class="grid" aria-busy="true" aria-label="Loading products">${'<li class="card"><span class="ui-skel tile"></span><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:45%"></span></li>'.repeat(6)}</ul>`; }
+</script>
+</body>
+</html>

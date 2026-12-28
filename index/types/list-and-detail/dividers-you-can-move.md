@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Tools people use for hours, where the list, the text and a calendar or preview each need space in turn
 - Avoid when: People visit for a minute, or the panes always need the same width
 - Gains: Everyone gets the split they need; A wider pane shows more: columns in the list, a second month; Hiding gives the whole window to one pane; Widths are remembered
-- Costs: Every pane has to work at every width; A line without a visible handle is easy to overlook; A hidden pane can be forgotten; Nothing to drag on a phone, and no previous or next there
+- Costs: Every pane has to work at every width; A line without a visible handle is easy to overlook; A hidden pane can be forgotten; Nothing to drag on a phone, where it is only a list and an item with two tabs
 - Seen in: SAP UI5 (flexible column layout), W3C (window splitter pattern)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/dividers-you-can-move.html (add `?state=list-wide`, `?state=folded`, `?state=dates-wide`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/dividers-you-can-move.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/dividers-you-can-move-phone.jpg)
@@ -41,6 +41,8 @@ Rebuild it with the product's own components.
 - From 580 px the list turns into columns. From 540 px the calendar shows two months
 - Widths and hidden panes are kept on this computer
 - When nights are taken, the nearest free dates can be put into the reply with one press
+- The reply is saved as you type. Come back to the item: the text is there with the cursor after its last word, and the row says Draft
+- Clearing the search scrolls the list back to the chosen row
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-No lines to drag. The list is one screen. The item is the next, with two tabs, Message and Dates, and a way back; the phone's own Back does the same. There is no previous or next: the way to another item is through the list. Putting free dates into the reply switches to Message.
+No lines to drag. The list is one screen. The item is the next, with two tabs, Message and Dates, and a way back; the phone's own Back does the same. Previous and next stand beside the stage on the Message tab, not on Dates. Putting free dates into the reply switches to Message.
 
 ## Accessibility
 
@@ -70,6 +72,7 @@ No lines to drag. The list is one screen. The item is the next, with two tabs, M
 - Every drag has a button, a key or a menu item that does the same
 - Hiding moves the focus to the strip, showing moves it into the pane
 - The area to grab lies beside the scrollbar, not on it
+- On a phone the screen that is out of view cannot be reached with Tab
 
 ## Wording
 
@@ -93,9 +96,9 @@ No lines to drag. The list is one screen. The item is the next, with two tabs, M
 
 ## Tested by agents, not by people
 
-- Feel: Rich and busy at first sight, then very accommodating: each pane gets the room it is worth.
-- Reached 10 of 10 goals, 4.3 presses on average, ease 5.8 of 7
-- Easy: Both sides can be hidden, by button, by dragging or from a menu that says Only the message; A list dragged wide turns into columns; Pressing the line twice brings the usual width back
-- Hard: Three panes at once are a lot to take in for a quick visit; On a phone there is no next or previous: five items took nine presses
-- Still open: No previous and next on a phone.
+- Feel: Busy at first sight, then accommodating: each pane gets the room it is worth.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
+- Easy: The free nights are answered by a calendar beside the message, without asking for it; The line can be grabbed along its whole height, and two presses bring the usual width back; Everything a drag does also works with the arrow keys, Home, End and Enter
+- Hard: Three full panes are a lot to take in for a quick visit; On a phone the calendar is behind a tab and nothing can be resized
+- Still open: Previous and next on a phone are on the Message tab only.
 - Verdict: ship

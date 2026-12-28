@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Fixed header with the document title and the find field
-2. Inside the field: "3 of 21", previous, next, close
+2. Inside the field: "3 of 21", previous, next, and a cross
 3. Contents at the left, with the number of matches per section
 4. The document, every match marked and the current one much stronger
 5. Marks along the scroll bar, one per match
@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 2. The view moves to the first match below where you are reading
 3. Enter or the arrows go to the next one
 4. Press a section in the contents to go to its first match
-5. Close: the page stays at the match and its row lights up for a moment
+5. Press Escape: the page stays at the match and its row lights up for a moment
 
 ## Behaviour
 
@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - A closed section is counted, and opens when its match is reached
 - Take over Ctrl F only when the document is not fully loaded or has closed sections. A second Ctrl F opens the browser's own find
 - Opening it again brings back the last words, selected
+- The cross clears the words and keeps the focus in the field, like every other search field. On a phone a second press closes the bar
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-A magnifier in the header opens a bar over it: field, count, two arrows and a cross. The contents are hidden; marks at the right edge show where matches are.
+A magnifier in the header opens a bar over it: field, count, two arrows and a cross that clears first and then closes. The contents are hidden; marks at the right edge show where matches are.
 
 ## Accessibility
 

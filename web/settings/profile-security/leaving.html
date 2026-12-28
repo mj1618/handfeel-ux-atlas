@@ -25,6 +25,8 @@
   .rows { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line-press); } .rows > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; padding: 14px 0; min-height: 68px; } .rows > li + li { border-top: 1px solid var(--line); } .rows > li > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 2px; } .rows > li > .ui-icon.is-good { color: var(--good); } .rows b { font-weight: var(--fw-medium); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .rows progress { margin-top: 8px; max-width: 280px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: 28px; }
   .ask { display: grid; gap: var(--sp-5); max-width: 400px; margin-top: 24px; }
+  .linkish { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-13); line-height: 20px; cursor: pointer; }
+  .copy { margin-top: 20px; }
   .days { margin: 24px 0 0; } .days b { font-weight: var(--fw-medium); }
   .owner { margin-top: 24px; } .owner .ui-field { margin-top: 12px; max-width: 320px; } .owner .acts { margin-top: 12px; }
   .big { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); margin-bottom: 14px; } .big.is-good { color: var(--good); }
@@ -45,7 +47,7 @@
   let at = 'options', data = 'no', done = 0, quiet = false, owner = ui.state === 'only-owner', timer = 0;
   const show = (html, focus = true) => { id('page').innerHTML = html; scrollTo(0, 0); if (focus) $('h1').focus({ preventScroll: true }); };
   const file = () => data === 'no' ? `<li>${I('download')}<div><b>Take a copy of your data</b><small>Your profile, notes and messages in one ZIP file. Takes about a minute.</small></div><button class="ui-btn" type="button" id="get">Prepare copy</button></li>`
-    : data === 'making' ? `<li>${I('download')}<div><b>Preparing your copy</b><small id="far">You can carry on. We also email it to you.</small><progress class="ui-progress" max="100" value="${done}" aria-label="Preparing your copy" id="prog"></progress></div><span></span></li>`
+    : data === 'making' ? `<li>${I('download')}<div><b>Preparing your copy</b><small id="far">You can carry on. We also email it to you.</small><progress class="ui-progress" max="100" value="${done}" aria-label="Preparing your copy" id="prog" tabindex="-1" style="outline:0"></progress></div><span></span></li>`
     : `<li>${I('check-circle').replace('class="ui-icon', 'class="is-good ui-icon')}<div><b>Your copy is ready</b><small>olivia-bennett.zip, 24 MB. Also sent to ${MAIL}.</small></div><button class="ui-btn" type="button" id="load">Download</button></li>`;
   function options(focus) {
     at = 'options';
@@ -60,19 +62,23 @@
   }
   function rows() {
     id('rows').innerHTML = file() + `<li>${I(quiet ? 'check-circle' : 'bell').replace('class="ui-icon', quiet ? 'class="is-good ui-icon' : 'class="ui-icon')}<div><b>${quiet ? 'All emails are off' : 'Too many emails?'}</b><small>${quiet ? 'You keep your account and hear from us only about sign-in.' : 'Turn them all off and keep your account.'}</small></div><button class="ui-btn" type="button" id="mute">${quiet ? 'Turn back on' : 'Turn off emails'}</button></li>`;
-    if (id('get')) id('get').onclick = () => { data = 'making'; done = 0; rows(); ui.say('Preparing your copy'); go(); };
+    if (id('get')) id('get').onclick = () => { data = 'making'; done = 0; rows(); id('prog').focus(); ui.say('Preparing your copy'); go(); };
     if (id('load')) id('load').onclick = () => ui.toast('olivia-bennett.zip is downloading');
     id('mute').onclick = () => { quiet = !quiet; rows(); id('mute').focus(); ui.say(quiet ? 'All emails are off' : 'Emails are back on'); };
   }
-  function go() { clearInterval(timer); timer = setInterval(() => { done += 4; if (id('prog')) id('prog').value = done; if (done >= 100) { clearInterval(timer); data = 'ready'; if (at === 'options') { const had = document.activeElement?.id; rows(); if (had) id(had)?.focus(); } ui.say('Your copy is ready to download'); } }, 160); }
+  function go() { clearInterval(timer); timer = setInterval(() => { done += 4; if (id('prog')) id('prog').value = done; if (done >= 100) { clearInterval(timer); data = 'ready'; if (at === 'options') { const had = document.activeElement?.id; rows(); if (had) id(had === 'prog' ? 'load' : had)?.focus(); } ui.say('Your copy is ready to download'); } }, 160); }
+  function copy() {
+    id('copy').innerHTML = data === 'making' ? `<div class="ui-alert ui-alert--info copy">${I('info')}<div class="ui-alert__body"><p tabindex="-1" id="copying">Your copy is being prepared. It arrives by email, even if you go on now.</p></div></div>` : data === 'no' ? `<div class="ui-alert ui-alert--info copy">${I('info')}<div class="ui-alert__body"><p>You have not taken a copy of your data.</p></div><button class="ui-btn ui-btn--sm" type="button" id="get">Prepare copy</button></div>` : '';
+    if (id('get')) id('get').onclick = () => { data = 'making'; done = 0; copy(); id('copying').focus(); ui.say('Preparing your copy'); go(); };
+  }
   function confirm() {
     at = 'confirm';
     show(`<button class="ui-btn ui-btn--ghost back" type="button" id="back">${I('arrow-left')}Back</button><h1 tabindex="-1">Confirm with your password</h1><p class="lead">Your account closes today and is deleted on <b class="ui-strong">${END}</b>.</p>
-      ${data === 'making' ? `<div class="ui-alert ui-alert--info" style="margin-top:20px">${I('info')}<div class="ui-alert__body"><p>Your copy is still being prepared. It arrives by email, even if you go on now.</p></div></div>` : data === 'no' ? `<div class="ui-alert ui-alert--info" style="margin-top:20px">${I('info')}<div class="ui-alert__body"><p>You have not taken a copy of your data. You can go back and do it now.</p></div></div>` : ''}
-      <form class="ask" id="f" novalidate><div class="ui-field"><label class="ui-label" for="pw">Your password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${I('eye')}</button></div><p class="ui-error" id="pw-e" hidden></p></div>
+      <div id="copy"></div>
+      <form class="ask" id="f" novalidate><div class="ui-field"><label class="ui-label" for="pw">Your password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${I('eye')}</button></div><p class="ui-error" id="pw-e" hidden></p><button class="ui-link linkish" type="button" data-forgot>Forgot your password?</button></div>
       <div class="ui-field"><label class="ui-label" for="why">Why are you leaving? <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="why"><option value="">Choose a reason</option><option>I no longer work here</option><option>I use another account</option><option>I am worried about my data</option><option>Something else</option></select></span></div>
       <div class="acts" style="margin-top:4px"><button class="ui-btn ui-btn--danger" id="del"><span>Delete my account</span></button><button class="ui-btn" type="button" id="keep">Keep my account</button></div></form>`);
-    id('pw').focus({ preventScroll: true });
+    copy(); id('pw').focus({ preventScroll: true });
     id('back').onclick = () => options(); id('keep').onclick = () => { options(); ui.toast('Nothing was deleted'); };
     id('f').onsubmit = async (e) => { e.preventDefault(); const p = id('pw'); if (wrong(p, !p.value ? 'Type your password to go on.' : p.value.length < 8 ? 'That is not your password. Try again.' : '')) return; await busy(id('del'), 900); waiting(); };
   }
@@ -89,6 +95,8 @@
       <section class="part"><ul class="rows"><li>${I('check')}<div><b>Everything is as it was</b><small>Profile, 46 notes, saved views and 2 drafts</small></div></li><li>${I('laptop')}<div><b>Your other devices are still signed out</b><small>Sign in again on your phone and tablet.</small></div></li></ul></section><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="on">Go to your account</button></div>`, focus);
     id('on').onclick = () => { data = 'no'; options(); };
   }
+  /* Signed in, but the password is long forgotten: without this the page is a dead end. */
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-forgot]'); if (!b) return; const p = document.createElement('p'); p.className = 'ui-help'; p.tabIndex = -1; p.style.outline = '0'; p.textContent = `We sent a link to ${MAIL}. Open it to choose a new password.`; b.replaceWith(p); p.focus(); ui.say(p.textContent); });
   if (ui.state === 'copy-ready') data = 'ready';
   if (ui.state === 'confirm') confirm(); else if (ui.state === 'waiting') waiting(false); else if (ui.state === 'back') back(false); else options(false);
 })();

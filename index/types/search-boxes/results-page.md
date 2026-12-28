@@ -35,11 +35,12 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.
+- Numbers are whole: 100 does not match 1008 or 2100. Only when no record holds the number whole does it match the start of one, so a half-typed order number works.
 - Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.
 - Order for Best match: all words in the name first, then names that start with them, then in stock, then best selling
 - Values in one filter mean either; different filters must all be true
 - Each count shows what you would get if you ticked it. The order of the boxes is set by the search and stays the same while you tick. Hide a filter that has only one value
-- Several pack sizes of one product are one result, priced "from"
+- Several sizes of one product are one result, priced "from". When the words name one size ("stapler 200"), that size, its price and its stock are shown, and filters and sorting use them
 - Words, filters, sorting and page are all in the address. New words drop the filters; a new filter or sorting goes to page 1
 - Offer the exact spelling as a link whenever a word was corrected
 
@@ -47,7 +48,7 @@ Rebuild it with the product's own components.
 
 - Many: page 1 with all filters
 - Filtered: chips above the list and a new count in the heading
-- Nothing found: which words do find something, with counts, and the main categories
+- Nothing found: up to 5 of the typed words that do find something, with counts, and the main categories
 - Corrected: "Nothing matches white papr, so this is for the closest spelling" and a link for the exact words
 - Slow: grey rows in the shape of results; the heading and field stay
 - Out of stock: still listed, below the rest, and labelled
@@ -56,6 +57,7 @@ Rebuild it with the product's own components.
 
 - /: focus the search field
 - Enter: search, or open the focused result
+- Escape: clear the field; the results stay until the next search
 - Tab: field, sorting, filters, chips, results, pages
 - Space: tick a filter
 
@@ -86,6 +88,7 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 
 ## Also consider
 
+- [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
 

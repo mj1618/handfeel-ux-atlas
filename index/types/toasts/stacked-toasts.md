@@ -4,22 +4,22 @@
 Several toasts pile up; open the pile to undo any one of them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clearing a list fast, where the wrong one is noticed two or three presses later.
 - Avoid when: Toasts come one at a time: a single toast with undo is calmer. The finished rows can stay in the list: confirm inline.
 - Gains: Any of the last six can be undone alone; Folded it needs little more room than one toast; Opening it stops the time for all of them
-- Costs: The older ones are hidden until somebody opens the pile; Open, it covers one side of the page, or most of a phone; The most work to build well: heights, focus, clocks, swipes
+- Costs: The older ones are hidden until somebody opens the pile; Open, it covers one side of the page, or all but the first row on a phone; The most work to build well: heights, focus, clocks, swipes
 - Seen in: Sonner, Base UI, stacked toasts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html (add `?state=folded`, `?state=one-undone`, `?state=single`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts-phone.jpg)
 
 ## Anatomy
 
-1. Folded: the newest toast in full; above it the edges of up to two older ones, 12 px apart, each 4.5% smaller, without text
+1. Folded, on a pale tray that hides the page behind it: the newest toast in full; above it the edges of up to two older ones, 12 px apart, each 4.5% smaller, without text
 2. Below, from two toasts on: "Show all 5"
-3. Open: a pale tray with all toasts, the newest at the bottom, 8 px apart, each with its own Undo and close
-4. Below: "Show less" on the left, "Close all" on the right
+3. Open: the tray grows and shows all toasts, the newest at the bottom, 8 px apart, each with its own Undo and close
+4. Below: "Show less" on the left, "Close all" on the right. When pointing opened the pile, the left button says "Keep open"
 
 ## Flow
 
@@ -33,8 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Each has 10 seconds. While the pile is open, or a toast is pointed at, touched or focused, all clocks stand still.
 - When it folds, every toast has at least 3 seconds left, and they leave 0.8 seconds apart, the oldest first.
 - While the pile is open nothing closes up. An undone toast loses its button and stays; a closed one leaves an empty place. So no other Undo slides under the pointer.
-- Six at most. The seventh pushes out the oldest; that invoice can still be changed in the Paid tab.
-- Pointing opens it, and it folds 0.3 seconds after the pointer has left. "Show all" keeps it open until "Show less" or a press elsewhere. Pointing at "Show all" alone does not open it, so the press never does the opposite.
+- Six at most, fewer when six do not fit the height of the screen, so the top one is never cut off. One more pushes out the oldest; that invoice can still be changed in the Paid tab.
+- Pointing opens it, and it folds 0.3 seconds after the pointer has left. "Show all" or "Keep open" holds it open until "Show less" or a press elsewhere. Pointing at "Show all" alone does not open it, so the press never does the opposite.
 - One press is one toast: "Mark all paid" adds one with one Undo.
 - The finished row first shows a tick and "Paid" where the button was, and closes up 1.2 seconds after the last press in the list. So a double-click never lands on the next row's button.
 
@@ -70,6 +70,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 - The same words as a single toast, with the number first, so five similar ones can be told apart
 - "Show all 5" counts all toasts, including the front one
+- Line 2 is the customer and the amount. A long name is cut short, the amount never
 
 ## The same job elsewhere
 
@@ -84,3 +85,12 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
 - [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+
+## Tested by agents, not by people
+
+- Feel: Handy when you notice the wrong one late, busy for everything else.
+- Reached 8 of 10 goals, 2.1 presses on average, ease 4.5 of 7
+- Easy: Each action keeps its own Undo; Nothing moves while the pile is open; Tapping a row button folds an open pile and still counts
+- Hard: Older toasts are three card edges until the pile is opened; After 10 seconds without a look they are all gone; Five or six similar cards have to be read to find the right one
+- Still open: The whole pile goes about 10 seconds after the last press unless somebody opens it
+- Verdict: ship

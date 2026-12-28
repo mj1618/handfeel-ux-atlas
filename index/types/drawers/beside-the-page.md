@@ -4,12 +4,12 @@
 Pushes the page aside. The list stays usable and the panel follows your clicks.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Going through a list of records, checking details while working in the list, comparing two records
 - Avoid when: Windows under about 1100 px are common, or the record needs a long form with one Save
 - Gains: The next record is one press or one arrow key away; The list stays readable, searchable and in place; Pin one record and hold it against another; Nothing to save or lose when the panel changes
-- Costs: The list loses width, so some columns must go; Every field has to save itself, with Undo; Two places can have the focus, which needs clear keyboard rules; Has to turn into a page on small screens
+- Costs: The list loses width, so some columns must go; Every field has to save itself, with Undo; Two places can have the focus, which needs clear keyboard rules; Has to turn into a page on small screens; A toast lies on the last rows of the list for some seconds after each change
 - Seen in: Notion (side peek), Fluent 2 (inline drawer), Cloudscape (split panel)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html (add `?state=closed`, `?state=pinned`, `?state=not-in-list`, `?state=on-hold`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page-phone.jpg)
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 860 px the panel covers the list like a page, with "Orders" and a back arrow, previous and next. No pin and no handle. Going back returns to the same row and scroll position.
+Under 860 px the panel covers the list like a page, with "Orders" and a back arrow, previous and next. No pin and no handle. Going back returns to the same row, scrolled clear of the toast. Undo leaves the order open.
 
 ## Accessibility
 
@@ -91,3 +91,12 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+
+## Tested by agents, not by people
+
+- Feel: Fast and light. Rows and panel move together, and nothing has to be closed. A change counts at once, which takes a moment to trust.
+- Reached 8 of 10 goals, 3 presses on average, ease 5.1 of 7
+- Easy: The first press already lands on the record: nothing to close first; Arrow keys run through the list and the panel follows, up to a clear stop at the end; On a phone Previous and Next save the way back to the list
+- Hard: There is no way to try a change without saving it. Undo disappears after some seconds; After a change the toast covers the last rows of the list, where a press then missed the row; With two panels at 1280 px the list is reduced to cards
+- Still open: The toast still covers the bottom of the list on a wide screen until it goes away or is closed.; Escape in the search box closes the panel instead of clearing the search.
+- Verdict: ship

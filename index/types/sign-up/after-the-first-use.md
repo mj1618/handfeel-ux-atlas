@@ -93,6 +93,6 @@ Each line becomes two rows: the item, then quantity, price, amount and remove. T
 - Feel: You are working before you notice there was no form. The email question comes when you ask to save, so it feels fair.
 - Reached 8 of 10 goals, 2 presses on average, ease 5.2 of 7
 - Easy: Nothing to fill in before the first result; The bar always says whether the work is saved; A reload loses nothing
-- Hard: No way to colleagues; A known address ends in a trip to the mailbox; On a phone the bar takes about a sixth of the screen
+- Hard: No way to colleagues; A known address ends in a trip to the mailbox; On a phone the bar takes 99 px of the 844, and more when it says where the link went
 - Still open: Work without an account is kept for one browser tab in the demo. A product should keep it longer
 - Verdict: ship
