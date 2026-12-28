@@ -411,7 +411,7 @@ One button shows the present value, and each press goes on to the next and round
 1. Title and time of the readings on the left, one button per unit on the right
 2. The button: what it sets in grey (“Wind in”), the present value in full strength (“kn”), then one small dot per value with the present one filled
 3. On hover or focus, a tooltip with the next value: “Press for km/h”
-4. The table: the unit is repeated in each column head, and the figures carry no unit
+4. The table: the unit is repeated in each column head (“Wind, km/h”; on a phone the unit goes on a second line), and the figures carry no unit
 
 **Flow**
 

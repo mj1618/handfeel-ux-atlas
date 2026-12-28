@@ -475,7 +475,7 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 
 - list-and-detail/docked-side-work (not in the index yet)
 - sidebars/your-own-order (not in the index yet)
-- launchers/jump-box (not in the index yet)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
 
 ## Pitfalls
 

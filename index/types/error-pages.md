@@ -131,7 +131,7 @@ It admits the fault, shows that the work is kept, and goes on trying by itself, 
 - Avoid when: The person can fix it: a wrong field belongs next to that field, not on an error page
 - Gains: Nothing typed is lost, and people can see that; They may leave: the save finishes without them; A short reference makes a call to support quick
 - Costs: Needs a copy on the device and saves that cannot double; Retries must be spread out, or they keep the server down; More to build than a static page, which you still need as a last resort
-- Seen in: GOV.UK (says what happened to the answers), SAP Fiori and Carbon (general full-page error)
+- Seen in: GOV.UK (says what happened to the answers), Carbon for IBM Products (general full-page error)
 - Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/broken-try-again.html (add `?state=still-failing`, `?state=page-only`, `?state=offline`, `?state=saved`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again-phone.jpg)
 
@@ -169,7 +169,7 @@ It admits the fault, shows that the work is kept, and goes on trying by itself, 
 
 - Failed: 1 try, counting down
 - Trying: spinner in the button, the words stay
-- Still failing: number of tries, time of the last, somebody named is looking at it
+- Still failing: number of tries, time of the last, and that they need not stay
 - Page would not open: no box, second button leads on
 - Offline: watches for the connection, button Check the connection
 - Left for later: badge in the list, line above it
@@ -196,7 +196,7 @@ One column. Try again and Leave it for later take the full width, one under the 
 **Wording**
 
 - "The fault is on our side. Your note is kept on this device, and trying again never saves it twice."
-- "3 tries, the last at 2:43 pm. Philippa Aske is looking at it now."
+- "3 tries, the last at 2:43 pm. You do not need to stay: the note waits on this device and saves by itself."
 - Never "Something went wrong" alone, never "Please try again later" without saying when
 - Reference: a letter and 4 digits that can be read out on the phone
 
@@ -271,7 +271,7 @@ It names who can open the door, shows the account you are using, and lets you as
 **Keyboard**
 
 - Tab: account, note, Ask, what you can open now
-- Enter in the note makes a new line; Ctrl or Cmd Enter may send
+- Enter in the note makes a new line, it does not send
 - After sending, the focus goes to the new heading
 
 **On a phone**
@@ -398,7 +398,7 @@ It gives a time to come back, lets people read and write on their device meanwhi
 - Avoid when: It lasts a few seconds: retry in silence. Or only one part is down: say it there
 - Gains: People can plan, because there is a time; Nobody sits pressing reload; Reading and noting go on during the work
 - Costs: Has to run apart from the thing that is down; Somebody must keep the time and the updates true; The copy on the device has to be prepared before the work begins
-- Seen in: GOV.UK (service unavailable pattern), Carbon for IBM Products
+- Seen in: GOV.UK (service unavailable pattern)
 - Live demo: https://mj1618.github.io/handfeel/web/feedback/error-pages/down-for-work.html (add `?state=longer`, `?state=back`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/down-for-work.jpg), [phone](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/down-for-work-phone.jpg)
 
@@ -428,7 +428,7 @@ It gives a time to come back, lets people read and write on their device meanwhi
 - When the promised time passes and nothing is open, the heading changes by itself to "It takes longer than we said"
 - Checks once a minute, spread at random; Retry-After from the server sets the pace
 - Never move somebody who is writing or reading the copy. Then a message with Open Orders waits until they press it
-- Notes written here are saved after opening, each only once, and the first page says that they are
+- Notes written here are saved after opening, each only once, and the first page says so with a way to see them
 - The page, its text and its check run on another server than the service
 - Announce planned work days before, in a banner with the same words and the same time
 
@@ -446,7 +446,7 @@ It gives a time to come back, lets people read and write on their device meanwhi
 
 - Tab: Check now, the things you can do, Email me
 - When it opens, the focus goes to Open Orders; Tab to Stay here stops the clock when pressed
-- Escape closes the note dialog and keeps nothing without asking for it
+- Escape closes the note dialog; what was typed is still there when it is opened again
 
 **On a phone**
 
@@ -477,7 +477,6 @@ One column, the status box directly under the text with its button at full width
 
 - banners/ahead-of-time (not in the index yet)
 - 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/broken-try-again.jpg)
-- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel/web/feedback/error-pages/previews/one-part-failed.jpg)
 
 ## Pitfalls
 
@@ -521,7 +520,7 @@ Not separate options. Vary these yourself.
 - Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel/index/types/inline-messages.md)
 - banners (not in the index yet)
 - share-dialogs (not in the index yet)
-- account-recovery (not in the index yet)
+- Password reset and ended sessions (`account-recovery`): Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
 - saving-changes (not in the index yet)
 
 ## Sources
@@ -533,6 +532,7 @@ Not separate options. Vary these yourself.
 - [Degraded experiences](https://primer.style/product/ui-patterns/degraded-experiences/), GitHub Primer. Full error page only when the main content is gone; otherwise keep the page, put the message in place, and never make missing data look deleted.
 - [Component: catching rendering errors with an error boundary](https://react.dev/reference/react/Component), React. A fallback for only the part that crashed, and advice to put boundaries where a message makes sense.
 - [Get permission to open a file or folder](https://support.google.com/docs/answer/6211862?hl=en), Google Docs Editors Help. Request access with an optional note, the owner decides, the answer comes by email; check that you use the right account.
+- [Use a canvas in Slack](https://slack.com/intl/en-gb/help/articles/203950418-Use-a-canvas-in-Slack), Slack. People who can only view may ask for edit or comment access, and send a reminder later. Opened in the survey.
 - [403 Forbidden](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403), MDN Web Docs. A server may answer 404 instead of 403 when the existence of a page should not be confirmed.
 - [Troubleshooting the REST API](https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api), GitHub Docs. A product that answers 404 for private things so that it does not confirm they exist.
 - [Retry-After header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After), MDN Web Docs. How a 503 answer says when to come back, as a date or in seconds.

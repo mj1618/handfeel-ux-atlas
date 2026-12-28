@@ -310,7 +310,7 @@ The same rows across the full width, at least 68 px high, with the field under t
 **Also consider**
 
 - One-time code field (`extra-checks/one-code-field`): One real input drawn as six places: paste, autofill and fixing a single digit work, and it signs you in when complete. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg)
-- account-recovery (not in the index yet)
+- Password reset and ended sessions (`account-recovery`): Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
 - sign-in/pick-your-account (not in the index yet)
 
 ### 4. Step-up check before a sensitive action (`extra-checks/just-before-it-matters`)
@@ -402,7 +402,7 @@ The dialog is a sheet from below with full-width buttons, near the thumb and the
 
 - Push approval with number matching (`extra-checks/approve-on-your-phone`): The screen shows a number. The phone shows what is being asked, and you press the same number there. Nothing is typed. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/approve-on-your-phone.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/approve-on-your-phone.jpg)
 - One-time code field (`extra-checks/one-code-field`): One real input drawn as six places: paste, autofill and fixing a single digit work, and it signs you in when complete. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel/web/auth/extra-checks/previews/one-code-field.jpg)
-- account-recovery/quick-lock (not in the index yet)
+- PIN lock screen with staff switching (`account-recovery/quick-lock`): Lock hides the screen without closing anything. Four digits bring it back, or a colleague takes over with work of their own. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel/web/auth/account-recovery/quick-lock.html), [picture](https://mj1618.github.io/handfeel/web/auth/account-recovery/previews/quick-lock.jpg)
 
 ### 5. Push approval with number matching (`extra-checks/approve-on-your-phone`)
 
@@ -528,14 +528,14 @@ Not separate options. Vary these yourself.
 
 - sign-in (not in the index yet)
 - settings-pages (not in the index yet)
-- account-recovery (not in the index yet)
+- Password reset and ended sessions (`account-recovery`): Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
 - profile-security (not in the index yet)
 - team-members (not in the index yet)
 
 ## Goes with
 
 - sign-in (not in the index yet)
-- account-recovery (not in the index yet)
+- Password reset and ended sessions (`account-recovery`): Get back in after forgetting a password, or carry on after being signed out, without losing what you were doing. [Page](https://mj1618.github.io/handfeel/index/types/account-recovery.md)
 - profile-security (not in the index yet)
 - Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 - settings-pages (not in the index yet)

@@ -466,7 +466,7 @@ Above the title stands one button, 44 px high, with the last two levels above th
 
 - switchers (not in the index yet)
 - Breadcrumbs with a collapsed middle (`wayfinding/collapsed-breadcrumbs`): The path from the top to this page in one line. Whatever does not fit folds into a menu in the middle, never at the end. [Page](https://mj1618.github.io/handfeel/index/types/wayfinding.md), [demo](https://mj1618.github.io/handfeel/web/navigation/wayfinding/collapsed-breadcrumbs.html), [picture](https://mj1618.github.io/handfeel/web/navigation/wayfinding/previews/collapsed-breadcrumbs.jpg)
-- launchers (not in the index yet)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md)
 
 ### 6. Guide split into pages (`wayfinding/chapter-pages`)
@@ -598,7 +598,7 @@ Not separate options. Vary these yourself.
 - sidebars (not in the index yet)
 - Tabs (`tabs`): Switch between the parts of one thing without losing your place. [Page](https://mj1618.github.io/handfeel/index/types/tabs.md)
 - app-shells (not in the index yet)
-- launchers (not in the index yet)
+- Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md)
 - pagination (not in the index yet)
 
 ## Sources

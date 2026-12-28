@@ -20,7 +20,7 @@
   .cycle .pips { display: flex; gap: 4px; margin-left: 4px; } .cycle .pips i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--text-muted); } .cycle .pips .is-on { background: var(--text); border-color: var(--text); }
   .cycle .what { color: var(--text-muted); font-weight: 400; }
   .ui-table td { height: 48px; } .ui-table small { color: var(--text-muted); } .gap { color: var(--text-muted); } .ui-table th.is-num, .ui-table td.is-num { width: 108px; }
-  @container desk (max-width: 520px) { .units { width: 100%; } .units .ui-btn { flex: 1; height: 44px; } .ui-table th.is-num, .ui-table td.is-num { width: 62px; padding-inline: 6px 0; } .ui-table :is(th, td):first-child { padding-left: 0; } .ui-table :is(th, td).is-num:last-child { padding-right: 0; } }
+  @container desk (max-width: 520px) { th > span { display: block; } .ui-table thead tr { vertical-align: bottom; } .units { width: 100%; } .units .ui-btn { flex: 1; height: 44px; } .ui-table th.is-num, .ui-table td.is-num { width: 62px; padding-inline: 6px 0; } .ui-table :is(th, td):first-child { padding-left: 0; } .ui-table :is(th, td).is-num:last-child { padding-right: 0; } }
   @media (max-width: 640px) { .desk { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
 </style>
 </head>
@@ -55,7 +55,7 @@ const at_ = { wind: 0, tide: 0 };
 $('units').innerHTML = Object.entries(UNITS).map(([k, [name, list]]) => `<button type="button" class="ui-btn cycle" data-cycle="${k}"><span class="what">${name} in</span><span class="word">${list.map((u) => `<span>${u[0]}</span>`).join('')}</span><span class="pips" aria-hidden="true">${list.map(() => '<i></i>').join('')}</span></button>`).join('');
 function paint() {
   for (const [k, [name, list]] of Object.entries(UNITS)) { const b = $('units').querySelector(`[data-cycle="${k}"]`), i = at_[k], then = list[(i + 1) % list.length]; b.querySelectorAll('.word > span').forEach((x, n) => x.classList.toggle('is-on', n === i)); b.querySelectorAll('.pips i').forEach((x, n) => x.classList.toggle('is-on', n === i)); b.setAttribute('aria-label', `${name} in ${list[i][0]}. Press for ${then[0]}`); b.dataset.uiTip = `Press for ${then[0]}`; }
-  document.querySelectorAll('th[data-h]').forEach((th) => { th.innerHTML = `${th.textContent.split(',')[0]}, ${UNITS[th.dataset.h][1][at_[th.dataset.h]][0]}`; });
+  document.querySelectorAll('th[data-h]').forEach((th) => { th.innerHTML = `${th.textContent.split(',')[0]}, <span>${UNITS[th.dataset.h][1][at_[th.dataset.h]][0]}</span>`; });
   const show = (k, v) => { const u = UNITS[k][1][at_[k]]; return (v * u[2]).toFixed(u[3]); };
   $('rows').innerHTML = HARBOURS.map((h) => `<tr><td>${h.name}${h.offline ? '<br><small>Tide gauge offline since 6:20 am</small>' : ''}</td><td class="is-num">${h.offline ? '<span class="gap" aria-label="No reading">–</span>' : show('tide', height(h, NOW))}</td><td class="is-num">${show('wind', h.wind)}</td><td class="is-num">${show('wind', h.gust)}</td></tr>`).join('');
 }

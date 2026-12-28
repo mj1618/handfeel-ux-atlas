@@ -127,7 +127,7 @@ The field opens a full screen: back arrow, the text box with the keyboard up, th
 - Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/table-lookup.jpg)
 - Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
 - search-boxes/suggests-as-you-type (not in the index yet)
-- launchers/jump-box (not in the index yet)
+- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/jump-box.jpg)
 
 ### 2. Add it if it is missing (`comboboxes/create-if-missing`)
 

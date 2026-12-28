@@ -18,7 +18,7 @@
   .mark { width: 24px; height: 24px; flex: none; color: var(--accent); }
   .lead { margin-top: var(--sp-2); font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
   .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
-  .err { width: min(640px, 100% - 64px); margin: 0 auto; padding: 72px 0 var(--sp-16); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); }
+  .err { width: min(696px, 100% - 64px); margin: 0 auto; padding: 72px 0 var(--sp-16); display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
   .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .flat { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -33,7 +33,7 @@
   .kept__foot > span { display: inline-flex; align-items: center; gap: 6px; }
   .go { display: grid; gap: var(--sp-3); }
   .foot b { color: var(--text); font-weight: var(--fw-medium); }
-  @media (max-width: 640px) { .foot > .ui-btn { margin-left: -10px; } .foot > span { flex-basis: auto; } }
+  @media (max-width: 640px) { #told { flex-basis: 100%; } #add { padding-inline: 0; } }
 </style>
 </head>
 <body>
@@ -79,7 +79,7 @@
   const list = (rows) => `<ul class="flat">${rows}</ul>`;
   function pageFor(path) {
     const [a, b] = path.split('/');
-    if (a === 'hives' && b) { const h = HIVES.find((x) => x.slug === b); return h && { nav: 'hives', up: ['#/hives', 'My hives'], title: h.name, lead: `Hive ${h.n}, kept by ${h.who}. Last harvest: ${h.last}.`, html: `<h2>Harvest notes</h2>${list(NOTES.filter((n) => n.hive === h.n).map(noteRow).join('') || plain('No notes yet', 'They turn up here after the first harvest.'))}` }; }
+    if (a === 'hives' && b) { const h = HIVES.find((x) => x.slug === b); return h && { nav: 'hives', up: ['#/hives', 'My hives'], title: h.name, lead: `Hive ${h.n}, kept by ${h.who}. Last harvest: ${h.last}.`, html: `<h2>Harvest notes</h2>${list(NOTES.filter((n) => n.hive === h.n).map(noteRow).join('') || (h.mine ? plain('No notes yet', 'They turn up here after the first harvest.') : plain('Notes are private', `Only ${h.who} reads the notes of this hive.`)))}` }; }
     if (a === 'harvest-notes' && b) { const n = NOTES.find((x) => String(x.id) === b); return n && { nav: a, up: ['#/harvest-notes', 'Harvest notes'], title: `${hiveName(n.hive)}, ${n.date}`, lead: `${n.kg} kg from hive ${n.hive}.`, html: `<p>${ui.escape(n.text)}</p>` }; }
     if (a === 'hives') return { nav: a, title: 'My hives', html: list(HIVES.filter((h) => h.mine).map((h) => row(`#/hives/${h.slug}`, h.name, `Hive ${h.n}. ${h.last}`)).join('')) };
     if (a === 'harvest-notes') return { nav: a, title: 'Harvest notes', html: list(NOTES.map(noteRow).join('')) };
@@ -124,7 +124,7 @@
 
   const HEAD = {
     failed: () => s.tries === 1 ? ['We could not save your harvest note', 'The fault is on our side. Your note is kept on this device, and trying again never saves it twice.']
-      : ['We still cannot save your note', `${s.tries} tries, the last at ${s.last}. Philippa Aske is looking at it now. You do not need to stay: the note waits on this device.`],
+      : ['We still cannot save your note', `${s.tries} tries, the last at ${s.last}. You do not need to stay: the note waits on this device and saves by itself.`],
     page: () => ['We could not open your orders', s.tries === 1 ? 'The fault is on our side. The rest of the site works.' : `${s.tries} tries, the last at ${s.last}. The rest of the site works, and your orders are not lost.`],
     offline: () => ['You are offline', 'Your harvest note is kept on this device. It saves by itself as soon as you are connected.']
   };
@@ -164,7 +164,7 @@
   }
   id('again').addEventListener('click', () => attempt());
   id('later').addEventListener('click', () => { location.hash = s.kind === 'page' ? '#/hives' : '#/harvest-notes'; });
-  id('more-f').addEventListener('submit', (e) => { e.preventDefault(); const ok = id('what').value.trim(); id('what-e').hidden = !!ok; id('what').setAttribute('aria-invalid', !ok); if (!ok) return id('what').focus(); s.told = true; ui.close('more'); paint(); id('add').hidden = true; ui.toast('Sent to Philippa Aske'); });
+  id('more-f').addEventListener('submit', (e) => { e.preventDefault(); const ok = id('what').value.trim(); id('what-e').hidden = !!ok; id('what').setAttribute('aria-invalid', !ok); if (!ok) return id('what').focus(); s.told = true; ui.close('more'); paint(); id('add').hidden = true; id('told').tabIndex = -1; id('told').focus(); ui.toast('Sent to Philippa Aske'); });
 
   paint(); wait(); timer = setInterval(tick, 1000);
   if (s.kind === 'offline') setTimeout(() => { if (!s.saved) { s.net = 1; ui.say('Connected again'); id('next').textContent = 'Connected again. Saving your note.'; s.due = 0; attempt(); } }, 15000);

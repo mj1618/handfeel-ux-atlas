@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slash menu, Mistral Street Clinic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every launcher option: the clinic's own screens behind the launcher */
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; margin-bottom: 8px; font-weight: var(--fw-strong); }
+  .ui-sidebar .ui-nav { margin-top: 12px; }
+  .launch { width: 100%; justify-content: flex-start; font-weight: var(--fw-regular); color: var(--text-muted); border-color: var(--line-field); }
+  .launch kbd { margin-left: auto; }
+  .page h1:focus { outline: 0; }
+  .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
+  .page .is-new td { background: var(--wash-accent); }
+  .page .ui-table td:first-child { white-space: nowrap; }
+  .only-phone { display: none; }
+  @media (max-width: 860px) { .only-phone { display: inline-flex; } .not-phone { display: none !important; } }
+
+/* This option */
+  .paper { position: relative; width: 100%; max-width: 720px; margin-inline: auto; padding-left: 40px; }
+  .letter { min-height: 360px; outline: 0; font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; }
+  .letter > * { margin: 0 0 12px; } .letter h2 { font-size: var(--fs-20); line-height: 28px; } .letter ul { padding-left: 22px; } .letter > .ui-dl { margin-block: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: var(--fs-14); line-height: 20px; } .letter > .ui-dl dd { text-align: left; }
+  .letter > hr { height: 1px; border: 0; background: var(--line-press); margin-block: 20px; }
+  .letter p:empty::before { content: ""; display: inline-block; } .letter > p.is-blank::before { content: attr(data-hint); float: left; height: 0; color: var(--text-muted); pointer-events: none; }
+  .plus { position: absolute; left: 0; top: 0; }
+  .slash { width: 320px; max-height: 320px; overflow: auto; }
+  .slash .ui-option { min-height: 44px; } .slash .ui-option__end { font-family: var(--font-mono); font-size: var(--fs-12); }
+  @media (max-width: 860px) { .paper { padding-left: 0; padding-bottom: 72px; } .plus { position: fixed; left: 0; right: 0; top: auto !important; bottom: 0; z-index: 6; width: 100%; height: 56px !important; justify-content: flex-start; padding-inline: 16px; border-width: 1px 0 0; border-radius: 0; background: var(--surface); } .slash { width: calc(100vw - 16px); } .slash .ui-option { min-height: 48px; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar">
+    <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span><span>Mistral Street Clinic</span></div>
+    <nav aria-label="Main"><ul class="ui-nav" data-nav></ul></nav>
+    <div class="ui-sidebar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--3">BT</span><span class="ui-two"><span>Bea Toomey</span><small>Front desk</small></span></span></div>
+  </aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="place">Today</span></div>
+    <div class="ui-page page" id="page"></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="drawer" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Mistral Street Clinic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main, in the drawer"><ul class="ui-nav" data-nav></ul></nav></div></dialog>
+<div class="ui-popover ui-popover--flush" id="menu" popover="manual"><div class="ui-listbox slash" id="hits" role="listbox" aria-label="Put here"></div></div>
+
+<script>
+/* ---- The clinic. The same people, days and screens in every launcher option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money, date: D } = ui;
+const TODAY = D.today(), NOW = 10 * 60 + 25;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const dayName = (iso) => { const d = D.fromIso(iso), n = Math.round((d - TODAY) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const PATIENTS = [
+  ['ondine', 'Ondine Marchetti', '14 Mar 1984', '0491 570 006'], ['theo', 'Theo Marsh', '2 Sep 1971', '0491 570 156'], ['marisol', 'Marisol Quintero', '30 Jan 1990', '0491 570 157'],
+  ['sam58', 'Sam Okoye', '8 Jun 1958', '0491 570 158'], ['sam91', 'Sam Okoye', '19 Nov 1991', '0491 570 159'], ['anneliese', 'Anneliese Vandersloot-Papadimitriou', '5 May 1949', '0491 570 110'],
+  ['martin', 'Martin Abara', '21 Oct 1966', '0491 570 313'], ['iris', 'Iris Delacourt', '11 Feb 2003', '0491 570 737'], ['kofi', 'Kofi Lindgren', '27 Jul 1979', '0491 571 266'],
+  ['wren', 'Wren Halloran', '3 Dec 1995', '0491 571 491'], ['dev', 'Dev Castellan', '16 Apr 1988', '0491 571 804'], ['noor', 'Noor Whitlock', '9 Aug 1962', '0491 572 549'], ['marnie', 'Marnie Folau', '24 Mar 1974', '0491 572 665'],
+].map(([id, name, born, phone]) => ({ kind: 'patient', id, name, born, phone, sub: `Born ${born}`, icon: 'user', words: `patient ${phone}` }));
+const patient = (id) => PATIENTS.find((p) => p.id === id);
+let serial = 0;
+const APPTS = [
+  ['2026-12-28', 540, 'kofi', 'Hana Field', 1, 'Follow-up', 'Finished'], ['2026-12-28', 585, 'iris', 'Jonas Reeve', 2, 'First visit', 'Finished'], ['2026-12-28', 600, 'wren', 'Hana Field', 1, 'Follow-up', 'Booked'],
+  ['2026-12-28', 630, 'theo', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2026-12-28', 675, 'ondine', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2026-12-28', 780, 'anneliese', 'Hana Field', 1, 'First visit', 'Booked'], ['2026-12-28', 840, 'martin', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+  ['2026-12-29', 540, 'marisol', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2026-12-31', 630, 'sam91', 'Jonas Reeve', 2, 'First visit', 'Booked'],
+  ['2027-01-01', 540, 'dev', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 570, 'noor', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 600, 'sam58', 'Hana Field', 1, 'First visit', 'Booked'], ['2027-01-01', 660, 'marnie', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2027-01-01', 690, 'kofi', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2027-01-01', 780, 'iris', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 840, 'marisol', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+  ['2027-01-04', 570, 'martin', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-04', 720, 'theo', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+].map(([iso, at, who, with_, room, what, state]) => ({ id: `a${++serial}`, iso, at, who, with: with_, room, what, state }));
+const next = (id) => APPTS.filter((a) => a.who === id && a.state !== 'Finished' && (a.iso > D.iso(TODAY) || a.iso === D.iso(TODAY))).sort((a, b) => (a.iso + String(a.at).padStart(4, 0)).localeCompare(b.iso + String(b.at).padStart(4, 0)))[0];
+const when = (a) => `${dayName(a.iso)}, ${clock(a.at)}`;
+const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdue 6 days'], ['2039', 'marisol', 184, 'Overdue 19 days'], ['2038', 'martin', 92, 'Paid'], ['2032', 'sam58', 236.5, 'Overdue 31 days'], ['2030', 'kofi', 92, 'Paid']]
+  .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
+const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
+  .map(([id, name, who, text]) => ({ kind: 'letter', id, name, who, text, sub: `About ${patient(who).name}`, icon: 'file', words: `letter ${patient(who).name} ${text}` }));
+const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
+  .map(([id, name, ic, words]) => ({ kind: 'place', id, name, icon: ic, words, sub: 'Page' }));
+const place = (id) => PLACES.find((p) => p.id === id);
+
+/* ---- finding: the start of a name beats the start of a word, that beats skipped letters (ninv = New invoice), that beats the small print ---- */
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function skips(q, words) {
+  if (!q) return true; if (!words.length) return false; const [w, ...rest] = words;
+  for (let n = Math.min(q.length, w.length); n > 0; n--) if (q.startsWith(w.slice(0, n)) && skips(q.slice(n), rest)) return true;
+  return skips(q, rest);
+}
+function score(t, query) {
+  const q = fold(query.trim()), name = fold(t.name), parts = name.split(/[\s-]+/), ws = q.split(/\s+/), rest = fold(`${t.sub ?? ''} ${t.words ?? ''}`).split(/[\s,-]+/);
+  if (name === q) return 100; if (name.startsWith(q)) return 90; if (ws.every((w) => parts.some((p) => p.startsWith(w)))) return 80;
+  if (q.length > 2 && !/\s/.test(q) && skips(q, parts)) return 70; if (ws.every((w) => [...parts, ...rest].some((p) => p.startsWith(w)))) return 50;
+  return q.replace(/\s/g, '').length > 3 && /^\d/.test(q) && fold(t.phone ?? '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) ? 45 : 0;
+}
+const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
+
+/* ---- the screens: go(thing) opens any patient, invoice, letter or page ---- */
+let view = place('today'), fresh = null; const trail = [];
+const rowsFor = (list, day) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>${day ? 'When' : 'Time'}</th><th>Patient</th><th>With</th><th>Progress</th></tr></thead><tbody>${list.map((a) => `<tr class="${a.id === fresh ? 'is-new' : ''}"><td data-m="end" class="ui-num">${day ? when(a) : clock(a.at)}</td><td data-m="title"><a class="ui-link ui-link--quiet" href="#${a.who}" data-go="patient:${a.who}">${esc(patient(a.who).name)}</a></td><td data-m="meta">${a.with}, room ${a.room}</td><td data-m="status"><span class="ui-status${{ Finished: ' ui-status--done', Arrived: ' ui-status--part', Cancelled: ' ui-status--stopped' }[a.state] ?? ''}">${a.state}</span></td></tr>`).join('')}</tbody></table></div>`;
+const head = (title, extra = '', lead = '') => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(title)}</h1></div><div class="ui-pagehead__actions">${extra}</div>${lead ? `<p class="ui-pagehead__lead">${esc(lead)}</p>` : ''}</header>`;
+const listOf = (list) => `<ul class="ui-list ui-list--flush">${list.map((t) => `<li><a class="ui-list__row" href="#${t.id}" data-go="${t.kind}:${t.id}">${t.kind === 'patient' ? face(t) : icon(t.icon)}<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.sub)}</small></span>${t.state ? `<span class="ui-list__end">${t.state}</span>` : ''}</a></li>`).join('')}</ul>`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${(PATIENTS.indexOf(p) % 6) + 1}" aria-hidden="true">${esc(p.name.split(/[\s-]/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
+const onDay = (iso) => APPTS.filter((a) => a.iso === iso).sort((a, b) => a.at - b.at);
+const SCREENS = {
+  today: () => head('Today', '', 'Monday 28 December, 10:25 am') + rowsFor(onDay(D.iso(TODAY))),
+  calendar: () => head('Calendar') + [...new Set(APPTS.map((a) => a.iso))].sort().map((iso) => `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>${dayName(iso)}</h2></div>${rowsFor(onDay(iso))}</section>`).join(''),
+  patients: () => head('Patients') + listOf(PATIENTS), letters: () => head('Letters') + listOf(LETTERS), invoices: () => head('Invoices') + listOf(INVOICES),
+  reports: () => head('Reports') + '<dl class="ui-stats"><div class="ui-stat"><dt>Appointments this week</dt><dd>16</dd></div><div class="ui-stat"><dt>Invoices overdue</dt><dd>3</dd></div><div class="ui-stat"><dt>Free today</dt><dd>4 hours</dd></div></dl>',
+  team: () => head('Team') + '<dl class="ui-dl ui-dl--rows"><div><dt>Hana Field</dt><dd>Room 1, until 4:00 pm</dd></div><div><dt>Jonas Reeve</dt><dd>Room 2, until 5:30 pm</dd></div><div><dt>Bea Toomey</dt><dd>Front desk</dd></div></dl>',
+  settings: () => head('Settings') + '<dl class="ui-dl ui-dl--rows"><div><dt>Clinic</dt><dd>Mistral Street Clinic</dd></div><div><dt>Opening hours</dt><dd>Monday to Friday, 8:30 am to 5:30 pm</dd></div></dl>',
+};
+const RECORDS = {
+  place: (v) => SCREENS[v.id](),
+  patient: (p) => head(p.name, '', `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
+  invoice: (v) => head(v.name, '', v.sub) + `<dl class="ui-dl ui-dl--rows"><div><dt>Patient</dt><dd><a class="ui-link" href="#${v.who}" data-go="patient:${v.who}">${esc(patient(v.who).name)}</a></dd></div><div><dt>Amount</dt><dd class="ui-num">${money(v.sum)}</dd></div><div><dt>Progress</dt><dd>${v.state}</dd></div></dl>`,
+  letter: (v) => head(v.name, '', v.sub) + `<p>${esc(v.text)}</p>`,
+  form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
+};
+function draw(focus) {
+  $('#page').innerHTML = (view.screen ?? RECORDS[view.kind])(view); const title = $('#place'); if (title) title.textContent = view.name;
+  $$('[data-nav] a').forEach((a) => (a.dataset.go === `${view.kind}:${view.id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (focus) { scrollTo(0, 0); $('#page h1')?.focus({ focusVisible: false }); }
+}
+function go(thing) { if (view !== thing && view.kind !== 'form') { trail.unshift(view); } view = thing; fresh = null; draw(true); }
+const thing = (ref) => { const [kind, id] = ref.split(':'); return { place: PLACES, patient: PATIENTS, invoice: INVOICES, letter: LETTERS }[kind].find((t) => t.id === id); };
+$$('[data-nav]').forEach((n) => { n.innerHTML = PLACES.map((p) => `<li><a class="ui-nav__item" href="#${p.id}" data-go="place:${p.id}">${icon(p.icon)}<span>${p.name}</span></a></li>`).join(''); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
+document.addEventListener('submit', (e) => { if (!e.target.matches('[data-form]')) return; e.preventDefault(); const said = view.done; go(place('today')); ui.toast(said); });
+
+/* ---- This option ---- */
+const about = patient('ondine'), menu = $('#menu'), hits = $('#hits');
+/* Everything the menu can put in. `words` are the other names people type. */
+const BLOCKS = [
+  { cmd: 'heading', name: 'Heading', sub: 'A line that starts a new part', icon: 'heading', words: 'title h2 section', put: () => block('h2') },
+  { cmd: 'list', name: 'List', sub: 'One point on each line', icon: 'list', words: 'bullets points ul', put: () => block('ul', '<li><br></li>') },
+  { cmd: 'line', name: 'Line', sub: 'Separates two parts', icon: 'minus', words: 'divider rule hr', put: () => after('<hr>') },
+  { group: 'About Ondine', cmd: 'details', name: 'Patient details', sub: 'Name, date of birth and phone', icon: 'user', words: 'born dob phone name', put: () => after(`<dl class="ui-dl" contenteditable="false"><dt>Patient</dt><dd>${about.name}</dd><dt>Born</dt><dd>${about.born}</dd><dt>Phone</dt><dd>${about.phone}</dd></dl>`) },
+  { cmd: 'next', name: 'Next appointment', sub: () => when(next('ondine')), icon: 'calendar', words: 'visit booking date', put: () => text(`${when(next('ondine')).replace('Today', '28 December')} with ${next('ondine').with}`) },
+  { cmd: 'visits', name: 'Visits so far', sub: '6 since 2 November', icon: 'history', words: 'history sessions appointments', put: () => text('6 visits since 2 November 2026') },
+  { group: 'Wording we use often', cmd: 'scan', name: 'Ask for a scan', sub: 'Please arrange an MRI of the ...', icon: 'image', words: 'mri xray imaging request', put: () => text('Please arrange an MRI of the right knee and send the report to this clinic.') },
+  { cmd: 'sign', name: 'Sign off', sub: 'Kind regards, and your name', icon: 'edit', words: 'signature regards bye end', put: () => after('<p>Kind regards,<br>Hana Field<br>Physiotherapist, Mistral Street Clinic</p>') },
+];
+view = { kind: 'draft', id: 'draft', name: 'Referral to Dr Amara Voss', screen: () => `<div class="paper" id="paper">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Referral to Dr Amara Voss</h1></div></header><p class="ui-small ui-muted" id="saved">About ${about.name}. Type / to put something in.</p>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon plus" id="plus" type="button" aria-label="Put something in" aria-haspopup="listbox"><i data-ui-icon="plus"></i><span class="only-phone">Put something in</span></button>
+  <div class="letter" id="letter" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Letter" aria-haspopup="listbox" aria-expanded="false" aria-controls="hits" spellcheck="false"><p>Dear Dr Voss,</p><p>Thank you for seeing Ondine, who has had pain in her right knee since a fall on 24 October. Stairs and/or kneeling make it worse.</p><p><br></p></div></div>` };
+draw();
+const letter = $('#letter'), plus = $('#plus');
+
+/* ---- where the cursor is ---- */
+const range = () => { const s = getSelection(); return s.rangeCount && letter.contains(s.anchorNode) ? s.getRangeAt(0) : null; };
+const line = () => { let n = range()?.startContainer; while (n && n.parentNode !== letter) n = n.parentNode; return n?.nodeType === 1 ? n : null; };
+const caret = (node, at = 0) => { const r = document.createRange(); r.setStart(node, at); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+const spot = () => { const r = range()?.cloneRange(); if (!r) return null; let b = r.getClientRects()[0]; if (!b) b = line()?.getBoundingClientRect(); return b && { x: b.left, y: b.top, bottom: b.bottom || b.top + 26 }; };
+/* "/hea" just before the cursor, at the start of a line or after a space. "and/or" and dates never open the menu. */
+function typed() { const r = range(); if (!r?.collapsed || r.startContainer.nodeType !== 3) return null; const m = /(?:^|\s)\/([\p{L}\d]{0,14})$/u.exec(r.startContainer.data.slice(0, r.startOffset)); return m && { node: r.startContainer, from: r.startOffset - m[1].length - 1, to: r.startOffset, query: m[1] }; }
+
+/* ---- the menu ---- */
+let shown = [], refused = null, byPlus = false;
+const nav = ui.listbox(letter, hits, { pick: (o) => put(shown[o.dataset.i]) });
+const isOpen = () => menu.matches(':popover-open');
+function open(query) {
+  shown = query ? find(BLOCKS.map((b) => ({ ...b, words: `${b.cmd} ${b.words}`, sub: b.sub.call?.() ?? b.sub })), query) : BLOCKS;
+  if (!shown.length && query.length > 3) return shut(); // clearly not a command: get out of the way
+  hits.innerHTML = shown.map((b, i) => `${b.group && !query ? `<div class="ui-listbox__label">${b.group}</div>` : ''}<div class="ui-option" role="option" data-i="${i}">${icon(b.icon)}<span class="ui-two"><span>${ui.mark(b.name, query)}</span><small>${esc(b.sub.call?.() ?? b.sub)}</small></span><span class="ui-option__end">/${b.cmd}</span></div>`).join('') || `<p class="ui-listbox__none">Nothing called “${esc(query)}”</p>`;
+  const at = spot(); if (!isOpen()) { ui.show(menu, letter, { manual: true, at: { x: at?.x ?? 0, y: at?.bottom ?? 0 } }); letter.setAttribute('aria-expanded', true); }
+  // above the line when there is no room below, and never on top of the words being typed
+  if (at) { const h = menu.offsetHeight; menu.style.top = `${at.bottom + h + 12 > innerHeight ? Math.max(8, at.y - h - 6) : at.bottom + 6}px`; menu.style.left = `${Math.max(8, Math.min(at.x - 8, innerWidth - menu.offsetWidth - 8))}px`; }
+  nav.refresh();
+}
+function shut() { byPlus = false; if (isOpen()) ui.hide(menu); letter.setAttribute('aria-expanded', false); nav.set(null); }
+function look() { hint(); const t = typed(); if (!t) { refused = null; return byPlus ? null : shut(); } if (refused === t.node) return; open(t.query); }
+
+/* ---- putting it in ---- */
+let undo = [];
+const keep = () => { undo.push(letter.innerHTML); };
+function put(b) {
+  if (!b) return; letter.focus(); keep(); const t = typed(); if (t) { t.node.deleteData(t.from, t.to - t.from); caret(t.node, t.from); } else if (!range()) caret(letter.lastElementChild);
+  shut(); (BLOCKS.find((x) => x.cmd === b.cmd)).put(); hint(); $('#saved').textContent = 'Draft saved'; ui.say(`${b.name} added`);
+}
+const bare = (n) => n && !n.textContent.trim() && !n.querySelector('hr, dl');
+function block(tag, inner = '<br>') { const l = line(), el = document.createElement(tag); el.innerHTML = inner; if (bare(l)) l.replaceWith(el); else l.after(el); caret(el.querySelector('li') ?? el); }
+function after(markup) { const l = line(), box = document.createElement('div'); box.innerHTML = markup; const el = box.firstChild, p = document.createElement('p'); p.innerHTML = '<br>'; if (bare(l)) l.replaceWith(el); else l.after(el); el.after(p); caret(p); }
+function text(words) { const r = range(); r.deleteContents(); const n = document.createTextNode(words); r.insertNode(n); n.parentNode.querySelector('br')?.remove(); caret(n, words.length); }
+function hint() {
+  $$('.is-blank', letter).forEach((p) => p.classList.remove('is-blank')); const l = line(); if (l?.matches('p') && !l.textContent) { l.classList.add('is-blank'); l.dataset.hint = matchMedia('(pointer: coarse)').matches ? 'Write, or type /' : 'Write, or type / to put something in'; }
+  if (l && !matchMedia('(max-width: 860px)').matches) plus.style.top = `${l.getBoundingClientRect().top - $('#paper').getBoundingClientRect().top + Math.min(26, l.offsetHeight) / 2 - plus.offsetHeight / 2}px`;
+}
+letter.addEventListener('input', look); document.addEventListener('selectionchange', () => { if (!range()) return; if (isOpen() && !typed() && !byPlus) shut(); hint(); });
+letter.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isOpen()) { e.preventDefault(); refused = typed()?.node; shut(); } // the slash stays, as the plain character it is
+  else if (e.key === 'Tab' && isOpen() && nav.active) { e.preventDefault(); put(shown[nav.active.dataset.i]); }
+  else if (ui.isKey(e, 'mod+z') && undo.length) { e.preventDefault(); letter.innerHTML = undo.pop(); caret(letter.lastElementChild); shut(); hint(); }
+}, true);
+letter.addEventListener('beforeinput', (e) => { if (e.inputType !== 'historyUndo' && e.inputType.startsWith('insert') && e.data !== null) { if (!byPlus) return; shut(); } });
+letter.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== letter) shut(); }, 0));
+plus.addEventListener('pointerdown', (e) => e.preventDefault());
+plus.addEventListener('click', () => { if (isOpen()) return shut(); letter.focus(); if (!range()) caret(letter.lastElementChild); byPlus = true; open(''); });
+addEventListener('load', () => {
+  letter.focus(); caret(letter.lastElementChild); hint(); if (ui.state === 'writing') return;
+  const type = { default: '/', filtering: '/ap', 'nothing-found': '/zzz' }[ui.state]; letter.lastElementChild.textContent = type; caret(letter.lastElementChild.firstChild, type.length); look();
+});
+</script>
+</body>
+</html>
