@@ -84,6 +84,7 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 - email: Reason, date and one button that opens the pay box without the usual sign-in, for this invoice only.
 - phone: A notification that opens the pay sheet with the backup card or the wallet on the device.
 - tv: A line on the home screen and a square code: the payment happens on the phone.
+- Equivalent to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.
 
 ## Also consider
 
@@ -91,7 +92,6 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
 - Alternative to [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - Alternative to [Single-line card field](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
-- Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
 ## Tested by agents, not by people
 

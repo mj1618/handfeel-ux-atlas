@@ -36,8 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Left on Friday = bank balance, less bills due by Friday, less pay. Money that customers owe is never counted, and the page says so
 - Bills in order of due date. The running balance turns red on the first day below zero
 - Late customers: longest late first. If a payment of the same amount is in the bank, the row asks "Is that this invoice?" instead of offering a reminder
-- Approving does not pay at once: each bill leaves on its due date, and until then it can be taken back
-- A reminder waits 10 seconds with Undo
+- Approving does not pay at once: each bill leaves on its due date. Until then its row says "Approved" with "Take back" beside it
+- A reminder waits 10 seconds with Undo. The row says "Reminder goes out in a few seconds", and "Reminder sent today" only when it has gone. An empty message is refused
 - If the week is short, up to two ways to cover it stand above the sum: pay a bill later, move money from savings. Each changes the sum at once and can be undone
 - Profit lines open what they are made of
 

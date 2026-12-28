@@ -38,6 +38,7 @@ Rebuild it with the product's own components.
 - A place can be removed with a cross, with Undo
 - Over 90 minutes the time is written in hours
 - The map does not zoom with the wheel while people scroll past. It has buttons, and it can be dragged
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
 
 ## States
 
@@ -51,12 +52,13 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- First Tab stop: "Go to booking", a button that shows only when it has the focus. It lands on the dates or the first booking button
 - Your places, the marks on the map and the list are all buttons
 - The box for a new place: type, arrow keys, Enter
 
 ## On a phone
 
-The map, 280 px high, comes right after the title, and the travel times below it. One finger scrolls the page, the buttons zoom. The box with price and both buttons comes after the travel times, then the places nearby, then the pictures. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
+The map, 280 px high, comes right after the title, and the travel times below it. One finger scrolls the page, the buttons zoom. The box with price and both buttons comes after the travel times, then the places nearby, then the pictures. The bar at the bottom holds the rent and the total for the dates on one line, with "Book a viewing" and "Request to book" side by side under it. The total is a button that opens dates and costs. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
@@ -84,8 +86,8 @@ The map, 280 px high, comes right after the title, and the travel times below it
 
 ## Tested by agents, not by people
 
-- Feel: Very good at "how do I get to work from there", slow at "what does it look like".
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5 of 7
-- Easy: Adding a place gave its time and the way on the map in one go; Noise is named together with the room it reaches; Removing a place can be undone
-- Hard: The first picture is two scrolls down on a desktop and further on a phone; The booking box starts at the lower edge of the first screen
+- Feel: Very good at "how do I get there every day", slow at everything about the flat itself.
+- Reached 14 of 14 goals, 1.9 presses on average, ease 5.3 of 7
+- Easy: The ride took one press, with the way drawn on the map; A new place gets its time and its way in one go
+- Hard: The box with dates needs a small scroll in a window 800 px high; Facts about the flat are three to five screens down
 - Verdict: ship

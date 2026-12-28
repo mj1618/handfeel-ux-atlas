@@ -9,14 +9,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Products used by different trades, teams or roles, where a few answers decide the menu and the words
 - Avoid when: Everybody gets the same product, or the answers only interest your sales team
 - Gains: Every question shows its worth at once; People see the product before they are in it; Works without writing a template for each trade
-- Costs: Stands between the person and the product, even when short; The preview has to be kept true to the real thing; Too few answers to fill in prices or names
+- Costs: Stands between the person and the product, even when short; The preview has to be kept true to the real thing; Prices, names and services are still to be entered afterwards
 - Seen in: Notion, monday.com, Odoo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/questions-that-change-it.html (add `?state=several`, `?state=own-word`, `?state=finished`, `?state=skipped`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/questions-that-change-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/questions-that-change-it-phone.jpg)
 
 ## Anatomy
 
-1. Left: business name and “Skip all” at the top
+1. Left: business name and “Skip all” at the top. After the first question it reads “Skip the rest”
 2. “Question 1 of 3”, the question as the title, and one line on what it decides
 3. Four or five answers as rows with a name and a short second line
 4. Foot: Back, “Skip question” and one filled button, “Continue”
@@ -37,9 +37,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Marked are only the parts that belong to the question on the screen: a tinted ground and a thin outline
 - The first question decides words: Jobs, Appointments, Projects or Classes. The second adds a page per answer. The third adds people
 - Where several can be true the answers are check boxes, not radio buttons
-- “Something else” asks for one word and uses it in the menu while it is being typed
-- “Skip question” keeps the usual setting for that question. “Skip all” opens the plain workspace
+- “Something else” asks for one word and uses it in the menu while it is being typed. Pressed with a finger or a mouse, the field for it is ready to type in and scrolls into view
+- “Skip question” leaves that part plain. “Skip all” opens the plain workspace; “Skip the rest” keeps the answers given so far
 - Answers are kept when going back. They can be changed later without losing work: pages with content in them are never taken away
+- A second press within 0.4 seconds is ignored, so a double press never skips a question
+- In the finished workspace the examples are only on Today. The other pages open empty and say so
 - Names and jobs in the preview are examples. They go with the first real entry
 - People who come by invitation never see this
 
@@ -48,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - First question, with an answer guessed from the name
 - Several answers: each one adds a line and a page
 - Own word: a field under “Something else”
-- Finished: the workspace, with “Change answers”
+- Finished: the workspace, with how many answers it was made from and “Change answers”
 - Skipped: the plain workspace, with “Answer them”
 
 ## Keyboard

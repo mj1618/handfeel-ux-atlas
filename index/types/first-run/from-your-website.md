@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. First screen: one field for the address, “Read my site”, and “I do not have a website”
+1. First screen: one field for the address, “Read my site”, “I do not have a website” and “Skip for now”
 2. While reading: the pages as a list, with what each one gave
 3. “Is this right?” with the facts as rows: what it is, the value, the page it came from, Change
 4. Beside it the booking page as clients will see it, in the colour that was found
@@ -37,10 +37,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Two different values are both shown with their pages. We never choose silently
 - What was not found is said, with “Add”. What is needed holds the button back; what is not needed is only mentioned
 - Up to three colours are offered, as many as were found. The first one is chosen
+- Services are changed as one list, with an empty line at the end for a new one
 - Colours are used for lines and marks, not under text, so any colour stays readable
 - A changed value says “You typed this”
-- Pressing the button with something open leads to that row
-- “Use another address” reads again. Nothing is saved before the button
+- Pressing the button with something open leads to that row and says there what is missing
+- “Use another address” reads again. What the person typed stays, also when they go on without a site. Nothing is saved before the button
 - Reading can be cancelled, and stops by itself after 30 seconds with what was found so far
 
 ## States
@@ -49,8 +50,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Reading: pages with ticks
 - Found: seven facts, one question, one missing
 - Not readable: the reason under the field, and the way by hand
-- No website: the same rows, empty
+- No website: the same rows, empty; name and email are needed, services can be added
+- A small site: name and email found, the rest marked “Not on your site”
 - Done: what is used and what is still missing
+- Skipped: the account is open, with “Fill in my details”
 
 ## Keyboard
 

@@ -91,3 +91,4 @@ The line stands upright at the left, one stop below the other. The editor follow
 - [Reminder check before sending](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid/reminder-check-before-sending.md): Today's reminders in one list. Those to people who seem to have paid are held back, with the proof.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- Alternative to [Payment failed or expiry warning](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/deadline-warning-email.md) in Transactional emails: Says what stops and on which day, what keeps working, and the one way to fix it.

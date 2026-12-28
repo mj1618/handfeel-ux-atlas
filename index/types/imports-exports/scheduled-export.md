@@ -87,7 +87,7 @@ One column with the days as seven equal buttons. Save stays at the bottom with o
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
 - [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - Alternative to [Download your data](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/download-your-data.md) in Privacy settings and data requests: Tick what you want, see the size and the time, and get an email when the file is ready.
-- Alternative to [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email on set days, or only when a figure crosses a limit.
+- Alternative to [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email every week or month, or only when a figure crosses a limit.
 
 ## Tested by agents, not by people
 

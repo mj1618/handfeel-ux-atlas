@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content fields with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same on every content page */
+body { margin: 0; background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 42px; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+.pic svg { width: 82%; height: 82%; } .pic--1 { background: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .pic--2 { background: color-mix(in oklab, var(--c2) 16%, var(--surface)); } .pic--3 { background: color-mix(in oklab, var(--c3) 16%, var(--surface)); } .pic--4 { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); }
+.pic--none { border: 1px dashed var(--line-field); background: none; color: var(--text-muted); }
+.miss { display: inline-flex; align-items: flex-start; gap: 4px; color: var(--warn); font-size: var(--fs-13); line-height: 18px; } .miss .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .with-bar { padding-bottom: 88px; } }
+
+/* this page */
+html, body { height: 100%; } .app { height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.bar { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px 0 12px; border-bottom: 1px solid var(--line); } .where { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; } .where > * { min-width: 0; } .bar .saved { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.desk { display: grid; grid-template-columns: 440px minmax(0, 1fr); min-height: 0; } .desk > * { min-width: 0; min-height: 0; }
+.form { overflow-y: auto; padding: 20px 24px 48px; border-right: 1px solid var(--line); display: grid; gap: 28px; align-content: start; } .form section { display: grid; gap: 16px; min-width: 0; } .form h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .form .ui-label__hint.over { color: var(--bad); } .ui-textarea { min-height: 72px; field-sizing: content; }
+.fig { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 8px; } .figs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .fighead { display: grid; grid-template-columns: 104px minmax(0, 1fr) var(--h-lg); gap: 8px; margin-bottom: -10px; color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; } .picks label { position: relative; cursor: pointer; } .picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .picks .pic { width: 72px; height: 54px; } .picks input:checked + .pic { outline: 2px solid var(--accent); outline-offset: 2px; } .picks input:focus-visible + .pic { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrong { padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--bad) 8%, var(--surface)); } .wrong p { margin: 0; }
+.view { display: flex; flex-direction: column; background: var(--bg); } .view__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.stage { flex: 1; overflow-y: auto; padding: 20px; } .site { container: site / inline-size; margin: 0 auto; max-width: 860px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; transition: max-width var(--dur-3) var(--ease-out); } .is-phone .site { max-width: 375px; }
+.site__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .site__top b { color: var(--text); }
+.pg { padding: 40px 40px 48px; display: grid; gap: 32px; } .pg > * { min-width: 0; } .pg p, .pg h1, .pg h3, .pg blockquote { margin: 0; } .pg .small { color: var(--text-muted); } .pg h1 { margin-top: 6px; font-size: 38px; line-height: 44px; letter-spacing: -.025em; font-weight: var(--fw-strong); text-wrap: balance; } .pg h3 { font-size: 20px; line-height: 28px; margin-bottom: 6px; } .pg .body { font-size: 16px; line-height: 26px; white-space: pre-line; }
+.pg .top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; } .pg .top .pic { width: 100%; height: 210px; border-radius: var(--r-lg); } .pg .top .pic svg { width: 190px; height: 150px; }
+.nums { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; padding: 20px 0; border-block: 1px solid var(--line); } .nums b { display: block; font-size: 30px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); } .nums span { color: var(--text-muted); }
+.pg blockquote { font-size: 22px; line-height: 32px; letter-spacing: -.01em; text-wrap: pretty; } .pg cite { display: block; margin-top: 10px; font-size: var(--fs-14); line-height: 20px; letter-spacing: 0; font-style: normal; color: var(--text-muted); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .cta { justify-self: start; display: inline-block; padding: 10px 18px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); }
+@container site (max-width: 560px) { .pg { padding: 24px 20px 32px; gap: 24px; } .pg .top, .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pg .top .pic { height: 170px; } .pg h1 { font-size: 28px; line-height: 34px; } .nums { grid-auto-flow: row; gap: 14px; } .pg blockquote { font-size: 19px; line-height: 28px; } }
+[data-f] { position: relative; border-radius: 3px; overflow-wrap: anywhere; } .can [data-f] { cursor: pointer; } .can [data-f]:hover { outline: 2px solid color-mix(in oklab, var(--accent) 50%, var(--surface)); outline-offset: 4px; } .can [data-f].is-at { outline: 2px solid var(--accent); outline-offset: 4px; } .can [data-f].is-gone { outline: 1.5px dashed var(--warn); outline-offset: 4px; color: var(--text-muted); } .now { color: var(--text-muted); font-size: var(--fs-13); margin: 0 auto 12px; max-width: 860px; }
+.goog { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 19px; } .goog b { color: var(--accent); font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-regular); }
+.diffs { list-style: none; margin: 0; padding: 0; display: grid; width: 380px; max-width: 100%; } .diffs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .diffs li:first-child { padding-top: 0; } .diffs li:last-child { border: 0; padding-bottom: 0; } .diffs h3 { margin: 0; grid-column: 1; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .diffs del { grid-column: 1; color: var(--text-muted); } .diffs ins { grid-column: 1; text-decoration: none; font-weight: var(--fw-medium); } .diffs .ui-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.switch { display: none; }
+@media (max-width: 1100px) and (min-width: 861px) { .desk { grid-template-columns: 360px minmax(0, 1fr); } .form { padding-inline: 16px; } .bar .saved { display: none; } .stage { padding: 12px; } }
+@media (max-width: 860px) { .desk { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .form { border: 0; padding: 20px 16px 32px; grid-area: 1 / 1; } .view { grid-area: 1 / 1; } .desk[data-show="form"] .view, .desk[data-show="view"] .form { display: none; } .switch { display: grid; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--surface); } .switch .ui-segment { display: grid; grid-template-columns: 1fr 1fr; } .bar { padding: 0 12px 0 4px; gap: 8px; } .bar .saved { display: none; } .where { flex-direction: column; align-items: flex-start; gap: 0; font-size: var(--fs-13); line-height: 18px; } .where > * { max-width: 100%; } #size { display: none; } .stage { padding: 12px; } .view__bar { padding: 8px 12px; } .diffs { width: auto; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to all articles"><i data-ui-icon="arrow-left"></i></button>
+    <div class="where"><span class="ui-truncate" id="tname"></span><span class="ui-status ui-status--done ui-status--good">Live</span></div><span class="saved" id="saved" role="status">Draft saved 10:38 am</span>
+    <button class="ui-btn" id="see" data-ui-popover="changes" data-ui-align="end"></button><button class="ui-btn ui-btn--primary" id="go">Publish</button></header>
+  <main class="desk" id="desk" data-show="form">
+    <form class="form" id="form" aria-label="Customer story" novalidate><div class="wrong" id="wrong" role="alert" hidden></div>
+      <section><h2>Top of the page</h2>
+        <div class="ui-field"><label class="ui-label" for="title">Title <span class="ui-label__hint" data-n="title" data-max="60"></span></label><textarea class="ui-textarea" id="title" rows="2"></textarea><p class="ui-error" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="line">Customer</label><input class="ui-input" id="line"><p class="ui-error" hidden></p></div>
+        <fieldset class="ui-choices"><legend>Picture</legend><div class="picks" id="pic"></div></fieldset>
+        <div class="ui-field"><label class="ui-label" for="alt">Picture description</label><input class="ui-input" id="alt" aria-describedby="alt-h"><p class="ui-help" id="alt-h">Read out to people who cannot see it.</p></div></section>
+      <section><h2>Results</h2><div class="fighead" aria-hidden="true"><span>Figure</span><span>What it means</span></div><ul class="figs" id="figs"></ul><div><button class="ui-btn ui-btn--sm" type="button" id="addfig"><i data-ui-icon="plus"></i>Add a figure</button> <span class="ui-small ui-muted" id="figfull">The page has room for three.</span></div></section>
+      <section><h2>Quote</h2><div class="ui-field"><label class="ui-label" for="quote">What they said</label><textarea class="ui-textarea" id="quote" rows="3"></textarea><p class="ui-error" hidden></p></div><div class="ui-field"><label class="ui-label" for="cite">Name and role</label><input class="ui-input" id="cite"></div></section>
+      <section><h2>The story</h2><div class="ui-field"><label class="ui-label" for="before">Before</label><textarea class="ui-textarea" id="before" rows="3"></textarea></div><div class="ui-field"><label class="ui-label" for="after">After</label><textarea class="ui-textarea" id="after" rows="3"></textarea></div><div class="ui-field"><label class="ui-label" for="cta">Button</label><input class="ui-input" id="cta"></div></section>
+      <section><h2>In search results</h2><div class="ui-field"><label class="ui-label" for="sum">Summary <span class="ui-label__hint" data-n="sum" data-max="155"></span></label><textarea class="ui-textarea" id="sum" rows="3"></textarea></div><div class="goog"><span class="ui-muted">larkfield.example/guides/hartley-plumbing</span><b id="g-t"></b><span id="g-s"></span></div></section>
+    </form>
+    <section class="view" id="view" aria-label="Preview"><div class="view__bar"><span class="ui-segment" role="group" aria-label="Version" id="ver"><button aria-pressed="true" data-value="new">With your changes</button><button aria-pressed="false" data-value="live">Live now</button></span><span class="ui-segment" role="group" aria-label="Size" id="size"><button aria-pressed="true" data-value="wide">Computer</button><button aria-pressed="false" data-value="phone">Phone</button></span></div>
+      <div class="stage can" id="stage" tabindex="0" role="region" aria-label="The page"><p class="now" id="now" hidden>This is what readers see now. Press “With your changes” to edit.</p><div class="site"><div class="site__top"><b>Larkfield</b><span>Guides</span></div><div class="pg" id="pg"></div></div></div></section>
+    <div class="switch"><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="form">Fields</button><button aria-pressed="false" data-value="view">Preview</button></span></div>
+  </main>
+</div>
+<div class="ui-popover ui-popover--sheet" id="changes" popover aria-label="Changes that are not live yet"><ul class="diffs" id="diffs"></ul></div>
+<script>
+// Larkfield makes invoicing software for small businesses. Five people write its blog, Guides. It is Monday 28 December 2026, 10:40 am.
+  // A new article goes live every Monday, Wednesday and Friday at 6:00 am. Every content page uses the same articles and people.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, TODAY = '2026-12-28';
+  const TEAM = { nora: ['Nora Eklund', 'NE', 1], sam: ['Sam Okoro', 'SO', 2], lucy: ['Lucy Tran', 'LT', 3], ben: ['Ben Ashworth', 'BA', 4], marta: ['Marta Silva', 'MS', 5] };
+  const TOPICS = { pay: 'Getting paid', tax: 'Tax', run: 'Running a business', story: 'Customer stories', news: 'Product news' };
+  const STATES = { idea: 'Idea', writing: 'Writing', review: 'In review', ready: 'Ready', live: 'Live' };
+  const first = (k) => TEAM[k][0].split(' ')[0];
+  const face = (k, size = 'xs') => k ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>` : `<span class="nobody" aria-hidden="true">${icon('user', 'sm')}</span>`;
+  const day = (iso, year) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}${year || d.getFullYear() < 2026 ? ` ${d.getFullYear()}` : ''}`; };
+  const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n));
+  const pic = (a) => a.art ? `<span class="pic pic--${a.tone}" aria-hidden="true">${ui.art(a.art)}</span>` : `<span class="pic pic--none" aria-hidden="true">${icon('image', 'sm')}</span>`;
+  const miss = (text) => `<span class="miss">${icon('alert', 'sm')}<span>${esc(text)}</span></span>`;
+  // [id, title, writer, topic, state, goes or went live, what is missing, picture, tone, readers in 30 days, last change]
+  const ARTICLES = [
+    ['terms', 'Payment terms explained: 7, 14 or 30 days?', 'nora', 'pay', 'review', '2026-12-30', ['Picture description', 'Working link'], 'calendar', 1, 0, '2026-12-28'],
+    ['templates', '10 invoice templates for tradespeople', 'lucy', 'pay', 'ready', '2027-01-01', [], 'files', 2, 0, '2026-12-23'],
+    ['rate', 'How to set your hourly rate', 'sam', 'run', 'review', '2027-01-04', [], 'money', 3, 0, '2026-12-27'],
+    ['bas', 'December quarter BAS: a step-by-step checklist', 'ben', 'tax', 'writing', '2027-01-06', ['Picture'], '', 0, 0, '2026-12-22'],
+    ['cards', 'New: accept card payments on your invoices', 'marta', 'news', 'ready', '2027-01-11', [], 'done', 4, 0, '2026-12-21'],
+    ['quote', 'Quote or estimate: which one should you send?', 'lucy', 'run', 'writing', '2027-01-13', ['Picture'], '', 0, 0, '2026-12-27'],
+    ['cleaning', 'How a two-person cleaning company gets paid in 5 days', 'marta', 'story', 'review', '2027-01-15', ['Customer’s approval'], 'people', 2, 0, '2026-12-18'],
+    ['letter', 'How to write a late payment letter that a customer will actually answer', '', 'pay', 'idea', '2027-01-18', ['Writer'], '', 0, 0, '2026-12-14'],
+    ['cashflow', 'Cash flow for beginners', 'sam', 'run', 'writing', '2027-01-20', [], 'money', 1, 0, '2026-12-24'],
+    ['deposits', 'Deposits: how much to ask for, and when', 'sam', 'pay', 'ready', '', [], 'money', 2, 0, '2026-12-16'],
+    ['overseas', 'What to write on an invoice for a customer overseas', 'lucy', 'pay', 'writing', '', ['Picture'], '', 0, 0, '2026-12-11'],
+    ['phone', 'Can you run a business from your phone?', '', 'run', 'idea', '', ['Writer'], '', 0, 0, '2026-12-09'],
+    ['reminders', '5 polite reminders for a late invoice', 'sam', 'pay', 'live', '2026-12-28', [], 'chat', 3, 212, '2026-12-28'],
+    ['first', 'How to write your first invoice', 'lucy', 'pay', 'live', '2024-03-12', [], 'files', 1, 8420, '2025-02-04'],
+    ['gst', 'When do you have to register for GST?', 'ben', 'tax', 'live', '2024-08-20', [], 'search', 3, 5260, '2025-07-08'],
+    ['numbers', 'Invoice numbers: how to choose a system', 'ben', 'pay', 'live', '2024-09-03', [], 'files', 4, 3910, '2025-11-12'],
+    ['orders', 'Purchase orders for small businesses', 'sam', 'run', 'live', '2025-06-17', [], 'box', 2, 2650, '2026-05-19'],
+    ['sole', 'Sole trader or company: what changes?', 'ben', 'run', 'live', '2024-05-21', [], 'people', 1, 2240, '2025-10-01'],
+    ['receipts', 'Which receipts do you have to keep, and for how long?', 'ben', 'tax', 'live', '2025-07-01', [], 'files', 3, 1870, '2026-06-30'],
+    ['po', 'What is a purchase order?', 'lucy', 'run', 'live', '2023-11-08', [], 'box', 4, 1480, '2024-01-15'],
+    ['accountant', 'What to ask an accountant before you hire one', 'marta', 'run', 'live', '2025-10-07', [], 'chat', 2, 1120, '2026-10-07'],
+    ['hartley', 'How Hartley Plumbing stopped chasing invoices', 'marta', 'story', 'live', '2026-10-14', [], 'people', 1, 940, '2026-12-28'],
+    ['tablet', 'Larkfield for tablets is here', 'marta', 'news', 'live', '2023-08-02', [], 'done', 2, 36, '2023-08-02'],
+    ['hours', 'Our support hours over the 2024 holidays', 'lucy', 'news', 'live', '2024-12-16', [], 'calendar', 4, 14, '2024-12-16'],
+  ].map(([id, t, by, topic, st, on, need, art, tone, readers, changed]) => ({ id, t, by, topic, st, on, at: '6:00 am', need, art, tone, readers, changed }));
+  const get = (id) => ARTICLES.find((a) => a.id === id);
+  const ready = (fn) => { const go = () => setTimeout(fn, 0); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
+
+/* the content: what is live, and the draft on top of it */
+  const S = ui.state, KEYS = { title: 'Title', line: 'Customer', pic: 'Picture', alt: 'Picture description', quote: 'Quote', cite: 'Name and role', before: 'Before', after: 'After', cta: 'Button', sum: 'Search summary' }, REQ = ['title', 'line', 'quote'];
+  const PICS = [['people', 1, 'Two people'], ['done', 4, 'A cup with a tick'], ['money', 2, 'An invoice with coins'], ['calendar', 3, 'A calendar']];
+  let live = { title: 'How Hartley Plumbing stopped chasing invoices', line: 'Hartley Plumbing, 4 people, Geelong', pic: 'people', alt: 'The Hartley team', figs: [['12 days', 'sooner paid'], ['6 hours', 'saved each month'], ['2 of 48', 'invoices late']], quote: 'I used to spend Sunday night writing reminders. Now they go out on their own, and people pay from their phone.', cite: 'Dana Hartley, owner', before: 'Hartley Plumbing sent invoices at the end of the month, all in one go. Half were paid late, and Dana wrote every reminder by hand.', after: 'Each invoice now leaves from the van when the job is done. A reminder follows after 7 days, and another after 14.', cta: 'Try Larkfield', sum: 'A plumbing company of four sends invoices from the van, lets reminders go out on their own, and gets paid sooner.' };
+  const copy = (o) => JSON.parse(JSON.stringify(o)); let v = copy(live), at = '', showLive = false;
+  if (S !== 'published') { v.figs[0][0] = '19 days'; v.cta = 'Try Larkfield free for 30 days'; }
+  if (S === 'quote-missing') v.quote = '';
+  const figText = (f) => f ? `${f[0]} ${f[1]}` : '';
+  const diffs = () => { const d = Object.keys(KEYS).filter((k) => v[k] !== live[k]).map((k) => [k, KEYS[k], k === 'pic' ? PICS.find((p) => p[0] === live.pic)[2] : live[k], k === 'pic' ? PICS.find((p) => p[0] === v.pic)[2] : v[k]]); for (let i = 0; i < 3; i++) if (figText(v.figs[i]) !== figText(live.figs[i])) d.push(['fig' + i, `Figure ${i + 1}`, figText(live.figs[i]), figText(v.figs[i])]); return d; };
+  /* the page itself */
+  const box = (tag, k, c, html, hint) => `<${tag} data-f="${k}" class="${c} ${html ? '' : 'is-gone'}">${html || hint}</${tag}>`;
+  function page() {
+    const d = showLive ? live : v, p = PICS.find((x) => x[0] === d.pic), e = esc;
+    $('#pg').innerHTML = `<div class="top"><div>${box('p', 'line', 'small', e(d.line), 'Customer')}${box('h1', 'title', '', e(d.title), 'Title')}</div><div data-f="pic" class="pic pic--${p[1]}" role="img" aria-label="${e(d.alt)}">${ui.art(p[0])}</div></div>
+      ${d.figs.length ? `<div class="nums">${d.figs.map((f, i) => `<div data-f="fig${i}"><b>${e(f[0]) || '0'}</b><span>${e(f[1])}</span></div>`).join('')}</div>` : ''}
+      <blockquote>${box('p', 'quote', '', d.quote && '“' + e(d.quote) + '”', 'The quote is missing')}${d.cite ? box('cite', 'cite', '', e(d.cite)) : ''}</blockquote>
+      <div class="two"><div><h3>Before</h3>${box('p', 'before', 'body', e(d.before), 'How it was before')}</div><div><h3>After</h3>${box('p', 'after', 'body', e(d.after), 'What is better now')}</div></div>${d.cta ? box('span', 'cta', 'cta', e(d.cta)) : ''}`;
+    $('#stage').classList.toggle('can', !showLive); $('#now').hidden = !showLive; mark();
+    $('#g-t').textContent = v.title || 'Title'; $('#g-s').textContent = v.sum || 'Without a summary, the first lines of the story are shown.';
+  }
+  const mark = () => $$('#pg [data-f]').forEach((x) => x.classList.toggle('is-at', x.dataset.f === at));
+  function head() { const d = diffs(); $('#tname').textContent = v.title || 'Untitled'; $('#see').hidden = !d.length; $('#see').textContent = `${d.length} change${d.length === 1 ? '' : 's'}`; $('#go').setAttribute('aria-disabled', !d.length); $('#go').textContent = d.length ? 'Publish' : 'All live';
+    $('#diffs').innerHTML = d.map(([k, n, a, b]) => `<li><h3>${n}</h3>${a ? `<del>${esc(a)}</del>` : ''}<ins>${esc(b) || 'Empty'}</ins><button class="ui-btn ui-btn--sm" data-back="${k}" aria-label="Put back: ${n}">Put back</button></li>`).join('');
+    $$('[data-n]').forEach((s) => { const n = v[s.dataset.n].length, m = +s.dataset.max; s.textContent = n > m ? `${n - m} too long for search results` : `${n} of ${m}`; s.classList.toggle('over', n > m); }); }
+  /* fields: written once, never drawn again while somebody types */
+  const fill = () => { for (const k of Object.keys(KEYS)) if (k !== 'pic') document.getElementById(k).value = v[k]; $$('#pic input').forEach((i) => { i.checked = i.value === v.pic; }); figs(); };
+  $('#pic').innerHTML = PICS.map(([k, t, n]) => `<label><input type="radio" name="pic" value="${k}" aria-label="${n}"><span class="pic pic--${t}">${ui.art(k)}</span></label>`).join('');
+  function figs() { $('#figs').innerHTML = v.figs.map((f, i) => `<li class="fig"><input class="ui-input" data-fig="${i}" data-p="0" aria-label="Figure ${i + 1}" value="${esc(f[0])}"><input class="ui-input" data-fig="${i}" data-p="1" aria-label="What figure ${i + 1} means" value="${esc(f[1])}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" data-rm="${i}" aria-label="Remove figure ${i + 1}">${icon('x')}</button></li>`).join(''); $('#addfig').hidden = v.figs.length > 2; $('#figfull').hidden = v.figs.length < 3; }
+  let timer; const changed = () => { page(); head(); $('#saved').textContent = 'Saving the draft'; clearTimeout(timer); timer = setTimeout(() => { $('#saved').textContent = 'Draft saved 10:40 am'; }, 700); };
+  const bad = (k, on) => { const el = document.getElementById(k), p = $('.ui-error', el.parentNode); el.toggleAttribute('aria-invalid', false); if (on) el.setAttribute('aria-invalid', 'true'); p.hidden = !on; p.id = k + '-e'; el.setAttribute('aria-describedby', p.id); p.innerHTML = `${icon('alert', 'sm')}<span>${k === 'quote' ? 'Add what the customer said. The page is built around it.' : k === 'title' ? 'Give the story a title.' : 'Say who this is about.'}</span>`; };
+  $('#form').addEventListener('input', (e) => { const t = e.target; if (t.name === 'pic') v.pic = t.value; else if (t.dataset.fig) v.figs[+t.dataset.fig][+t.dataset.p] = t.value; else if (t.id in KEYS) v[t.id] = t.value; if (REQ.includes(t.id) && t.value.trim()) { bad(t.id, false); if (!REQ.some((k) => !v[k].trim())) $('#wrong').hidden = true; } if (showLive) $('#ver [data-value="new"]').click(); changed(); });
+  $('#form').addEventListener('submit', (e) => e.preventDefault());
+  $('#form').addEventListener('click', (e) => { const r = e.target.closest('[data-rm]'); if (r) { const i = +r.dataset.rm, old = copy(v.figs); v.figs.splice(i, 1); figs(); changed(); ($$('#figs [data-rm]')[Math.min(i, v.figs.length - 1)] || $('#addfig')).focus(); ui.toast('Figure removed', { action: 'Undo', onAction() { v.figs = old; figs(); changed(); } }); } if (e.target.closest('#addfig')) { v.figs.push(['', '']); figs(); changed(); $(`#figs [data-fig="${v.figs.length - 1}"]`).focus(); } });
+  /* a field and its place on the page point at each other */
+  const place = (k) => $(`#pg [data-f="${k}"]`); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  $('#form').addEventListener('focusin', (e) => { const t = e.target; at = t.dataset.fig ? 'fig' + t.dataset.fig : t.name === 'pic' || t.id === 'alt' ? 'pic' : t.id; mark(); place(at)?.scrollIntoView({ block: 'nearest', behavior: calm }); });
+  function field(k) { return k.startsWith('fig') ? $(`#figs [data-fig="${k.slice(3)}"]`) : k === 'pic' ? $('#pic input:checked') : document.getElementById(k); }
+  function goField(k) { if (matchMedia('(max-width: 860px)').matches) $('#show [data-value="form"]').click(); const f = field(k); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: calm }); }
+  $('#pg').addEventListener('click', (e) => { const f = e.target.closest('[data-f]'); if (f && !showLive) goField(f.dataset.f); });
+  $('#ver').addEventListener('ui:change', (e) => { showLive = e.detail.value === 'live'; page(); }); $('#size').addEventListener('ui:change', (e) => $('#stage').classList.toggle('is-phone', e.detail.value === 'phone')); $('#show').addEventListener('ui:change', (e) => { $('#desk').dataset.show = e.detail.value; });
+  $('#diffs').addEventListener('click', (e) => { const k = e.target.closest('[data-back]')?.dataset.back; if (!k) return; const old = copy(v); if (k.startsWith('fig')) { const i = +k.slice(3); if (live.figs[i]) v.figs[i] = copy(live.figs[i]); else v.figs.splice(i, 1); } else v[k] = live[k]; fill(); changed(); if (REQ.includes(k)) bad(k, false); if (!diffs().length) ui.hide($('#changes')); ui.toast('Back to what is live', { action: 'Undo', onAction() { v = old; fill(); changed(); } }); });
+  function publish() { const gone = REQ.filter((k) => !v[k].trim()); REQ.forEach((k) => bad(k, gone.includes(k))); $('#wrong').hidden = !gone.length; if (gone.length) { $('#wrong').innerHTML = `<p><b>Not published.</b> ${gone.map((k) => KEYS[k]).join(' and ')} ${gone.length > 1 ? 'are' : 'is'} empty.</p>`; return goField(gone[0]); }
+    const n = diffs().length; if (!n) return; const was = live; live = copy(v); head(); page(); $('#saved').textContent = 'Published 10:40 am'; ui.toast(`${n} change${n > 1 ? 's are' : ' is'} live`, { kind: 'good', action: 'Undo', onAction() { live = was; head(); page(); $('#saved').textContent = 'The earlier version is live again'; } }); }
+  $('#go').addEventListener('click', publish); $('#back').onclick = () => ui.toast('Back to all articles. The draft is saved');
+  fill(); page(); head(); if (S === 'published') $('#saved').textContent = 'Published Wed 14 Oct';
+  ready(() => { if (S === 'field-chosen') goField('fig0'); if (S === 'phone-preview') { $('#size [data-value="phone"]').click(); $('#show [data-value="view"]').click(); } if (S === 'quote-missing') publish(); if (S === 'what-changed') $('#see').click(); });
+</script>
+</body>
+</html>

@@ -91,6 +91,7 @@ One column: request first, answer card last. Approve, Ask and Reject stay at the
 - email: What, how much, why and by when, with one button that opens the page. No yes from a forwarded mail.
 - terminal: Shows what will be done and asks for yes, no or a comment on a line. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
 - voice: Reads who, what and how much, takes “ask Marcus if it can wait”. A yes to money needs a second confirmation.
+- Equivalent to [Approve or decline by email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 
 ## Also consider
 
@@ -100,4 +101,3 @@ One column: request first, answer card last. Approve, Ask and Reject stay at the
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
 - Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
-- Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.

@@ -154,7 +154,10 @@
     $('#pin').classList.remove('is-bad'); void $('#pin').offsetWidth; $('#pin').classList.add('is-bad'); i.value = ''; dots(); word('Wrong PIN. ' + (p.tries === 1 ? 'One try left, then your password.' : p.tries + ' tries left.'), true);
   };
   const press = (k) => { const i = id('digits'); if (k === 'back') i.value = i.value.slice(0, -1); else if (i.value.length < 4) i.value += k; typedPin(); };
-  const typedPin = () => { const i = id('digits'), v = i.value.replace(/\D/g, ''); if (v !== i.value) i.value = v; dots(); if (v.length) { $('#pin').classList.remove('is-bad'); if (id('word').classList.contains('is-bad')) word(''); } if (v.length === 4) setTimeout(tryPin, 90); };
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+  const typedPin = (e) => { if (tidying) return; const i = id('digits'), v = i.value.replace(/\D/g, ''); if (!undoing(e)) retype(i, v); dots(); if (v.length) { $('#pin').classList.remove('is-bad'); if (id('word').classList.contains('is-bad')) word(''); } if (v.length === 4) setTimeout(tryPin, 90); };
   const lock = (auto) => {
     if (locked) return; keep(); PEOPLE[owner].spot = document.activeElement?.closest('#work') ? document.activeElement.id : PEOPLE[owner].spot; PEOPLE[owner].caret = id(PEOPLE[owner].spot ?? '')?.selectionStart;
     locked = true; since = clock.now(); $$('[popover]:popover-open').forEach((m) => { if (m !== id('demo')) m.hidePopover(); }); id('desk').hidden = true; id('kids').innerHTML = id('work').innerHTML = ''; id('lock').hidden = false; askPin(owner); scrollTo(0, 0); ui.say(auto ? 'Locked after 2 quiet minutes' : 'Locked');

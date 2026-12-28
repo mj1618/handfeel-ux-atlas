@@ -25,7 +25,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. The page opens on Coming up, soonest first. The first row is the next booking.
-2. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).
+2. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).
 3. More opens Details, Change the time, Directions, Add to calendar, and below a line Cancel booking.
 4. Any title opens the booking in a drawer from the right, 480 px wide: number, title and day, what needs attention, when, where, for whom, what to bring, price, then "If plans change" with the cost of changing and of cancelling. Foot: Add to calendar at the left, the thing to show at the door at the right.
 5. Something moved or overlapping is answered in the row itself.
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - A booking moves to Past when it ends, not when it starts. A stay that is running is still coming up.
 - The day is written once, on the first row of that day. A line separates days, not rows.
 - Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.
-- Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.
+- Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long ("Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min"). Rooms and hired cars never count.
 - On the last day with free cancellation, or with money back, the row says until what hour.
 - Search looks at places, titles, people, booking numbers, months and weekdays, in all three tabs at once. The tabs step aside while there is text in it.
 - Change opens a dialog with the other times, each with its full price difference ("+$24.00", "$18.00 back", "No extra cost") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: "Move it and pay $24.00".
@@ -45,10 +45,12 @@ Rebuild it with the product's own components.
 - After cancelling the row leaves Coming up, and both counts follow.
 - A bill after the end, such as road tolls, stays in Past with "Pay $14.80" in place of Book again.
 - After a move the hour to be there and the second time zone are worked out again from the new time.
+- If nothing comes back but the time can still be changed, the cancel dialog says until when and offers "Change the time instead".
+- The search field stays where it is while the tabs step aside.
 
 ## States
 
-- Default: nine coming up, one moved, two overlapping, one with money open
+- Default: nine coming up, one moved, two that clash, one with money open
 - Past: grouped by month, each with Book again
 - Cancelled: who cancelled, how much went back, to which card, on what day
 - None: picture, one sentence, "Find something". No tabs and no search
@@ -95,8 +97,8 @@ Search above the tabs. The day stays in a narrow column at the left; title, hour
 
 ## Tested by agents, not by people
 
-- Feel: Plain and dependable: every question has an obvious first press, none has a spectacular answer.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
-- Easy: Every goal took 2 to 4 presses; Overlaps and moved times are answered in the row; Search found somebody else's booking by first name
-- Hard: The next booking looks like the others; 2,432 px long on a phone with nine bookings
+- Feel: No surprises: the first place you look is right every time, but the next booking has no more weight than the one in February.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.9 of 7
+- Easy: Every goal took 2 or 3 presses; The clash is answered in the row, with the button beside it; Searching "bend" found one coming and one past train at once
+- Hard: The way there needs the booking or the menu opened first; 2,452 px long on a phone with nine bookings
 - Verdict: ship

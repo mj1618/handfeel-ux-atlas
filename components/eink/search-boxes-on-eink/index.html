@@ -15,7 +15,7 @@
   .sbe-page { flex: 1; min-height: 0; padding: 34px 52px 0; font: 24px/1.5 Georgia, "Iowan Old Style", "Noto Serif", serif; } .sbe-page h2 { margin: 0 0 18px; font-size: 29px; line-height: 1.25; } .sbe-page p { margin: 0 0 14px; }
   .sbe mark { background: none; color: inherit; font-weight: 700; box-shadow: inset 0 -3px 0 var(--text); } .sbe-page mark { background: var(--text); color: var(--bg); box-shadow: 0 3px 0 var(--text), 0 -3px 0 var(--text); font-weight: inherit; } .sbe-page mark.is-other { background: none; color: inherit; box-shadow: inset 0 -3px 0 var(--text); }
   .sbe-foot { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 0 14px; border-top: 1px solid var(--text); font-size: 18px; } .sbe-foot button { height: 60px; min-width: 60px; padding: 0 16px; font-weight: 650; } .sbe-foot svg { vertical-align: -4px; margin: 0 5px; } .sbe-foot button:disabled { visibility: hidden; }
-  .sbe-field { flex: none; display: flex; align-items: center; height: 70px; margin: 16px 18px 0; padding-left: 18px; border: 3px solid var(--text); border-radius: 10px; font-size: 27px; font-weight: 600; background: var(--bg); } .sbe-field output { flex: 1; min-width: 0; white-space: pre; overflow: hidden; } .sbe-field output em { font-style: normal; font-weight: 400; font-size: 21px; color: var(--text-muted); } .sbe-field button { height: 64px; padding: 0 22px; font-size: 21px; font-weight: 700; } .sbe-field button + button { background: var(--text); color: var(--bg); } .sbe-field button:disabled { background: var(--surface-2); color: var(--text-muted); }
+  .sbe-field { flex: none; display: flex; align-items: center; height: 70px; margin: 16px 18px 0; padding-left: 18px; border: 3px solid var(--text); border-radius: 10px; font-size: 27px; font-weight: 600; background: var(--bg); } .sbe-field > div { flex: 1; min-width: 0; white-space: pre; overflow: hidden; } .sbe-field > div em { font-style: normal; font-weight: 400; font-size: 21px; color: var(--text-muted); } .sbe-field button { height: 64px; padding: 0 22px; font-size: 21px; font-weight: 700; } .sbe-field button + button { background: var(--text); color: var(--bg); } .sbe-field button:disabled { background: var(--surface-2); color: var(--text-muted); }
   .sbe-list { flex: 1; min-height: 0; padding: 6px 18px 0; } .sbe-list > p { margin: 14px 4px; } .sbe-hit { display: block; width: 100%; padding: 11px 4px 12px !important; border-bottom: 1px solid var(--text) !important; } .sbe-hit small { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 16px; font-weight: 600; } .sbe-hit span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 20px/1.35 Georgia, "Iowan Old Style", "Noto Serif", serif; }
   .sbe-word { display: flex !important; align-items: center; justify-content: space-between; width: 100%; min-height: 58px; padding: 0 4px !important; border-bottom: 1px solid var(--text) !important; font-size: 21px !important; font-weight: 600 !important; } .sbe-word small { font-size: 17px; font-weight: 500; }
   .sbe-kb { flex: none; padding: 8px 10px 12px; border-top: 2px solid var(--text); display: grid; gap: 6px; } .sbe-kb div { display: flex; gap: 5px; justify-content: center; } .sbe-kb button { flex: 0 0 53px; height: 58px; border: 1.5px solid var(--text); border-radius: 8px; text-align: center; font-size: 24px; } .sbe-kb .w { flex: 1; font-size: 19px; font-weight: 600; }
@@ -39,13 +39,13 @@
     const r = a.slice(i), s = b.slice(i);
     return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
   };
-  function finder(list, text) {
-    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+  function finder(list, text, around) {
+    const hay = list.map((r) => split(text(r))), by = list.map((r) => split(around(r))), vocab = [...new Set(hay.flat())];
     const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
     return (q) => {
       const typed = split(q);
       const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
-      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w) || has(by[i], w)) && words.some((w) => has(hay[i], w))) : [] };
     };
   }
   const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
@@ -65,51 +65,67 @@
     ['Winter', 'Cover empty beds with leaves or compost. Bare soil washes away in the rain.|Clean the tools, oil the wood, and write down what grew where. Next year, plant it somewhere else.'],
   ].reduce((l, [ch, t]) => { if (l.at(-1)?.ch === ch) l.at(-1).t.push(...t.split('|')); else l.push({ ch, p: 41 + l.length, t: t.split('|') }); return l; }, []);
   // One result for each sentence, because on paper-like screens jumping from word to word is slow.
-  const S = B.flatMap((b, page) => b.t.flatMap((para) => para.match(/[^.?:]+[.?:]/g).map((s) => ({ page, s: s.trim() })))), look = finder(S, (x) => x.s);
-  let at = 3, home = 3, view = 'read', q = '', asked = '', found = null, sheet = 0, hit = -1, before = ['compost'], swapped = -999;
-  const busy = () => performance.now() - swapped < 600, PER = 5;
+  // The title of a chapter is printed on the page too, so it is a result of its own, before the sentences of that chapter.
+  const S = B.flatMap((b, page) => [{ page, s: b.ch, title: true }, ...b.t.flatMap((para) => para.match(/[^.?:]+[.?:]/g).map((s) => ({ page, s: s.trim() })))]), look = finder(S, (x) => x.s, (x) => (x.title ? '' : B[x.page].ch));
+  const many = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  const count = (l) => { const t = l.filter((x) => x.title).length, n = l.length - t; return [t && many(t, 'chapter title'), n && many(n, 'sentence')].filter(Boolean).join(' and '); };
+  let at = 3, home = 3, view = 'read', q = '', asked = '', found = null, sheet = 0, hit = -1, before = ['compost'], wiped = '', swapped = -999;
+  const busy = () => performance.now() - swapped < 600, PER = 5, MAX = 40;
   const chev = (l) => `<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="${l ? 'M10 2 2 10l8 8' : 'm2 2 8 8-8 8'}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
   const lens = '<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>';
 
-  function draw(focus) {
+  // focus: what to put the ring on, the first of these that is there.
+  function draw(...focus) {
     swapped = performance.now(); let h = '';
     if (view === 'read') {
       const b = B[at], h1 = hit >= 0 ? found.hits[hit] : null;
-      const para = (t) => { if (!h1) return esc(t); return t.match(/[^.?:]+[.?:]/g).map((s) => { const x = mark(s.trim(), found.words); return h1.page === at && s.trim() === h1.s ? x : x.replace(/<mark>/g, '<mark class="is-other">'); }).join(' '); };
-      h = `<div class="sbe-bar">${h1 ? `<button type="button" data-do="results">${chev(1)}Results</button><span>“${esc(found.fixed || asked)}”</span><button type="button" data-do="home">Back to page ${B[home].p}</button>` : `<span style="text-align:left;padding-left:12px">The First Vegetable Garden</span><button type="button" data-do="search">${lens}Search</button>`}</div><article class="sbe-page" tabindex="-1">${!at || B[at - 1].ch !== b.ch ? `<h2>${b.ch}</h2>` : ''}${b.t.map((t) => `<p>${para(t)}</p>`).join('')}</article><div class="sbe-foot">${h1 ? `<button type="button" data-do="hit-" ${hit ? '' : 'disabled'}>${chev(1)} Before</button><span>${hit + 1} of ${found.hits.length}, page ${b.p}</span><button type="button" data-do="hit+" ${hit < found.hits.length - 1 ? '' : 'disabled'}>Next ${chev()}</button>` : `<button type="button" data-do="page-" aria-label="Page before" ${at ? '' : 'disabled'}>${chev(1)}</button><span>Page ${b.p}</span><button type="button" data-do="page+" aria-label="Next page" ${at < B.length - 1 ? '' : 'disabled'}>${chev()}</button>`}</div>`;
+      const other = (x) => x.replace(/<mark>/g, '<mark class="is-other">'), title = h1 ? (h1.title ? mark(b.ch, found.words) : other(mark(b.ch, found.words))) : b.ch;
+      const para = (t) => { if (!h1) return esc(t); return t.match(/[^.?:]+[.?:]/g).map((s) => { const x = mark(s.trim(), found.words); return h1.page === at && s.trim() === h1.s ? x : other(x); }).join(' '); };
+      h = `<div class="sbe-bar">${h1 ? `<button type="button" data-do="results">${chev(1)}Results</button><span>“${esc(found.fixed || asked)}”</span><button type="button" data-do="home">Back to page ${B[home].p}</button>` : `<span style="text-align:left;padding-left:12px">The First Vegetable Garden</span><button type="button" data-do="search">${lens}Search</button>`}</div><article class="sbe-page" tabindex="-1">${!at || B[at - 1].ch !== b.ch ? `<h2>${title}</h2>` : ''}${b.t.map((t) => `<p>${para(t)}</p>`).join('')}</article><div class="sbe-foot">${h1 ? `<button type="button" data-do="hit-" ${hit ? '' : 'disabled'}>${chev(1)} Before</button><span>${hit + 1} of ${found.hits.length}, page ${b.p}</span><button type="button" data-do="hit+" ${hit < found.hits.length - 1 ? '' : 'disabled'}>Next ${chev()}</button>` : `<button type="button" data-do="page-" aria-label="Page before" ${at ? '' : 'disabled'}>${chev(1)}</button><span>Page ${b.p}</span><button type="button" data-do="page+" aria-label="Next page" ${at < B.length - 1 ? '' : 'disabled'}>${chev()}</button>`}</div>`;
     } else {
       const list = view === 'list', n = found?.hits.length ?? 0, last = Math.max(0, Math.ceil(n / PER) - 1);
-      h = `<div class="sbe-bar"><button type="button" data-do="home">${chev(1)}Page ${B[home].p}</button><span></span></div><div class="sbe-field"><output aria-label="Your words">${q ? esc(q) + (list ? '' : '<b style="font-weight:400">|</b>') : '<em>Words in this book</em>'}</output>${q ? `<button type="button" data-do="${list ? 'change' : 'wipe'}">${list ? 'Change' : 'Clear'}</button>` : ''}${list ? '' : `<button type="button" data-do="go" ${q.trim() ? '' : 'disabled'}>Search</button>`}</div><div class="sbe-list">${list
-        ? n ? `<p>${found.fixed ? `Nothing has “${esc(asked)}”. Showing <b>${esc(found.fixed)}</b>: ` : ''}${n} ${n === 1 ? 'sentence' : 'sentences'}</p>${found.hits.slice(sheet * PER, sheet * PER + PER).map((x, i) => `<button type="button" class="sbe-hit" data-hit="${sheet * PER + i}"><small><span style="all:unset">${B[x.page].ch}</span><span style="all:unset">Page ${B[x.page].p}</span></small><span>${mark(x.s, found.words)}</span></button>`).join('')}` : `<p><b>“${esc(asked)}” is not in this book.</b><br>${found.each.length > 1 ? `${found.each.map(([w, c]) => `“${esc(w)}” alone: ${c}`).join('. ')}.` : 'Try a shorter word, or another one for the same thing.'}</p>${found.each.filter(([, c]) => c).map(([w, c]) => `<button type="button" class="sbe-word" data-word="${esc(w)}"><span>${esc(w)}</span><small>${c} ${c === 1 ? 'sentence' : 'sentences'}</small></button>`).join('')}`
-        : before.length ? `<p>Searched before</p>${before.map((w) => `<button type="button" class="sbe-word" data-word="${esc(w)}"><span>${esc(w)}</span></button>`).join('')}` : ''}</div>${list ? `<div class="sbe-foot">${n > PER ? `<button type="button" data-do="sheet-" aria-label="Results before" ${sheet ? '' : 'disabled'}>${chev(1)}</button><span>${sheet + 1} of ${last + 1}</span><button type="button" data-do="sheet+" aria-label="More results" ${sheet < last ? '' : 'disabled'}>${chev()}</button>` : ''}</div>` : `<div class="sbe-kb" role="group" aria-label="Keyboard">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${[...r].map((k) => `<button type="button" data-key="${k}">${k}</button>`).join('')}${i === 2 ? '<button type="button" class="w" data-key="del">Delete</button>' : ''}</div>`).join('')}<div><button type="button" class="w" data-key=" ">Space</button></div></div>`}`;
+      h = `<div class="sbe-bar"><button type="button" data-do="home">${chev(1)}Page ${B[home].p}</button><span></span></div><div class="sbe-field"><div id="words" ${list ? 'style="text-overflow:ellipsis"' : 'role="textbox" tabindex="0" aria-label="Words to find"'}>${q ? esc(q) + (list ? '' : '<b style="font-weight:400" aria-hidden="true">|</b>') : '<em>Words in this book</em>'}</div>${!q && !list && wiped ? '<button type="button" data-do="unwipe">Undo</button>' : ''}${q ? `<button type="button" data-do="${list ? 'change' : 'wipe'}">${list ? 'Change' : 'Clear'}</button>` : ''}${list ? '' : `<button type="button" data-do="go" ${q.trim() ? '' : 'disabled'}>Search</button>`}</div><div class="sbe-list">${list
+        ? n ? `<p>${found.fixed ? `${found.small ? 'Small words left out.' : `Nothing has “${esc(asked)}”.`} Showing <b>${esc(found.fixed)}</b>: ` : ''}${count(found.hits)}</p>${found.hits.slice(sheet * PER, sheet * PER + PER).map((x, i) => `<button type="button" class="sbe-hit" data-hit="${sheet * PER + i}"><small><span style="all:unset">${x.title ? 'Chapter title' : mark(B[x.page].ch, found.words.filter((w) => mark(x.s, [w]) === esc(x.s)))}</span><span style="all:unset">Page ${B[x.page].p}</span></small><span>${x.title ? `<b>${mark(x.s, found.words)}</b>` : mark(x.s, found.words)}</span></button>`).join('')}` : `<p><b>“${esc(asked)}” is not in this book.</b><br>${found.each.length > 1 ? `${found.each.map(([w, l]) => `“${esc(w)}” alone: ${count(l) || 'nothing'}`).join('. ')}.` : 'Try a shorter word, or another one for the same thing.'}</p>${found.each.filter(([, l]) => l.length).map(([w, l]) => `<button type="button" class="sbe-word" data-word="${esc(w)}"><span>${esc(w)}</span><small>${count(l)}</small></button>`).join('')}`
+        : (q.length >= MAX ? `<p><b>No room for more than ${MAX} letters.</b> One or two words find the most.</p>` : '') + (before.length ? `<p>Searched before</p>${before.map((w) => `<button type="button" class="sbe-word" data-word="${esc(w)}"><span>${esc(w)}</span></button>`).join('')}` : '')}</div>${list ? `<div class="sbe-foot">${n > PER ? `<button type="button" data-do="sheet-" aria-label="Results before" ${sheet ? '' : 'disabled'}>${chev(1)}</button><span>${sheet + 1} of ${last + 1}</span><button type="button" data-do="sheet+" aria-label="More results" ${sheet < last ? '' : 'disabled'}>${chev()}</button>` : ''}</div>` : `<div class="sbe-kb" role="group" aria-label="Keyboard">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${[...r].map((k) => `<button type="button" data-key="${k}">${k}</button>`).join('')}${i === 2 ? '<button type="button" class="w" data-key="del">Delete</button>' : ''}</div>`).join('')}<div><button type="button" class="w" data-key=" ">Space</button></div></div>`}`;
     }
-    root.innerHTML = h; if (focus && !hf.preview) root.querySelector(focus)?.focus({ preventScroll: true });
+    root.innerHTML = h; const f = document.getElementById('words'); if (f && view === 'type') f.scrollLeft = f.scrollWidth;
+    if (!hf.preview) focus.map((x) => root.querySelector(x)).find(Boolean)?.focus({ preventScroll: true });
   }
-  // People ask a book "when to water". The little words are left out when the whole is not there.
-  const LITTLE = /^(a|an|the|to|of|in|on|at|is|are|it|and|or|for|from|with|do|does|i|my|you|when|how|what|where|why|which|should|can)$/;
+  // People ask a book "when to water". Small words never count: "the" would begin then, them and these, and hide most of what "soil" finds.
+  const LITTLE = /^(a|an|the|to|of|in|on|at|by|as|is|are|be|was|were|it|its|and|or|if|for|from|with|about|do|does|did|has|have|had|i|me|my|we|our|you|your|there|this|that|these|those|when|how|what|where|why|which|who|should|can|could|will|would)$/;
+  // These only count while something has them.
+  const ASKING = /^(often|much|many|long|soon|best|right|way|need|needs|want|get|tell|chapter|page)$/;
+  // picking -> pick, digging -> dig: only when the book has exactly that word.
+  const whole = new Set(S.flatMap((x) => split(x.s)));
+  const root1 = (w) => { if (look(w).hits.length && !look(w).fixed) return w; const m = /^(.{3,})(?:ing|ed)$/.exec(w); return m ? [m[1], m[1].replace(/(.)\1$/, '$1'), `${m[1]}e`].find((v) => whole.has(v)) ?? w : w; };
+  // watering tomatoes -> water tomatoes, when the words as typed never meet.
+  const root2 = (w) => { const m = /^(.{3,})ing$/.exec(w); return m && whole.has(m[1]) ? m[1] : root1(w); };
   function go(text) {
-    q = asked = text.trim(); if (!q) return; found = look(q); let words = split(q); const big = words.filter((w) => !LITTLE.test(w));
-    if (!found.hits.length && big.length && big.length < words.length) { words = big; found = look(big.join(' ')); if (found.hits.length) found.fixed ||= big.join(' '); }
-    found.each = words.map((w) => { const f = look(w); return [f.fixed || w, f.hits.length]; });
-    if (found.hits.length) { const w = found.fixed || q; before = [w, ...before.filter((x) => x !== w)].slice(0, 3); } sheet = 0; view = 'list'; draw('.sbe-hit, .sbe-word, [data-do=change]');
-    hf.announce(found.hits.length ? `${found.hits.length} sentences with ${found.fixed || q}` : `${q} is not in this book`);
+    q = asked = text.trim(); if (!split(q).length) return; const typed = split(q), big = typed.filter((w) => !LITTLE.test(w)), use = big.length ? big : typed, core = use.filter((w) => !ASKING.test(w)), base = core.length ? core : use;
+    found = null; for (const l of [use.map(root1), use.map(root2), base.map(root1), base.map(root2)]) { const f = look(l.join(' ')); if (!found || f.hits.length) found = f; if (f.hits.length) break; }
+    const shown = found.words.join(' '); found.fixed = found.hits.length && shown !== typed.join(' ') ? shown : ''; found.small = shown === use.join(' ');
+    found.each = [...new Set(base.map(root1))].map((w) => { const f = look(w); return [f.fixed || w, f.hits]; });
+    if (found.hits.length) { const w = found.fixed || q; before = [w, ...before.filter((x) => x !== w)].slice(0, 3); } wiped = ''; sheet = 0; view = 'list'; draw('.sbe-hit', '.sbe-word', '[data-do=change]');
+    hf.announce(found.hits.length ? `${count(found.hits)} with ${found.fixed || q}` : `${q} is not in this book`);
   }
-  const openHit = (i) => { hit = i; at = found.hits[i].page; view = 'read'; draw('[data-do="hit+"]:not(:disabled), [data-do="hit-"]'); hf.announce(`Page ${B[at].p}. ${found.hits[i].s}`); };
-  const type = (k) => { q = k === 'del' ? q.slice(0, -1) : (q + k).slice(0, 24).replace(/^ /, ''); view = 'type'; draw(`[data-key="${k}"]`); };
-  function act(d) {
-    if (d === 'search') { home = at; hit = -1; q = ''; view = 'type'; draw('[data-key=q]'); }
+  const openHit = (i) => { hit = i; at = found.hits[i].page; view = 'read'; draw('[data-do="hit+"]:not(:disabled)', '[data-do="hit-"]:not(:disabled)', '[data-do=results]'); hf.announce(`Page ${B[at].p}. ${found.hits[i].title ? 'Chapter title: ' : ''}${found.hits[i].s}`); };
+  // Typing draws the page again, but no new screen: a quick Search after the last letter must count. Real keys keep the ring on the field, where Enter searches.
+  const type = (k, real) => { const t = swapped; q = k === 'del' ? q.slice(0, -1) : (q + k).slice(0, MAX).replace(/^ /, ''); if (q) wiped = ''; view = 'type'; draw(real ? '#words' : `[data-key="${k}"]`); swapped = t; };
+  function act(d, dpad) {
+    const start = dpad ? '[data-key=q]' : '#words';
+    if (d === 'search') { if (view === 'read' && hit < 0) { home = at; wiped = ''; } else { wiped = q || wiped; at = home; } hit = -1; q = ''; view = 'type'; draw(start); }
     else if (d === 'home') { at = home; hit = -1; view = 'read'; draw('[data-do=search]'); }
     else if (d === 'results') { const h = hit; hit = -1; at = home; sheet = Math.floor(h / PER); view = 'list'; draw(`[data-hit="${h}"]`); }
-    else if (d === 'change') { view = 'type'; draw('[data-key=q]'); } else if (d === 'wipe') { q = ''; draw('[data-key=q]'); } else if (d === 'go') go(q);
+    else if (d === 'change') { view = 'type'; draw(start); } else if (d === 'wipe') { wiped = q; q = ''; draw(start); } else if (d === 'unwipe') { q = wiped; wiped = ''; draw(start); } else if (d === 'go') go(q);
     else if (d === 'hit+' && hit < found.hits.length - 1) { openHit(hit + 1); } else if (d === 'hit-' && hit > 0) { openHit(hit - 1); root.querySelector('[data-do="hit-"]:not(:disabled)')?.focus(); }
-    else if (d === 'page+' && at < B.length - 1) { at++; draw('[data-do="page+"]:not(:disabled), [data-do="page-"]'); } else if (d === 'page-' && at) { at--; draw('[data-do="page-"]:not(:disabled), [data-do="page+"]'); }
+    else if (d === 'page+' && at < B.length - 1) { at++; draw('[data-do="page+"]:not(:disabled)', '[data-do="page-"]'); } else if (d === 'page-' && at) { at--; draw('[data-do="page-"]:not(:disabled)', '[data-do="page+"]'); }
     else if (d === 'sheet+' && (sheet + 1) * PER < found.hits.length) { sheet++; draw('.sbe-hit'); } else if (d === 'sheet-' && sheet) { sheet--; draw('.sbe-hit'); }
   }
   // A slow screen invites a second tap, so taps that would land on a new screen are dropped. Turning pages and typing are not.
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
     if (d.key) return type(d.key); if (busy() && !/[+-]$/.test(d.do ?? '')) return;
-    if (d.word) go(d.word); else if (d.hit) openHit(+d.hit); else act(d.do);
+    if (d.word) go(d.word); else if (d.hit) openHit(+d.hit); else act(d.do, !e.detail);
   });
   let x0 = null; root.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); root.addEventListener('pointercancel', () => { x0 = null; });
   root.style.touchAction = 'none';
@@ -119,14 +135,13 @@
     if (e.key === 'Escape') { if (hit >= 0) act('results'); else if (view === 'list') act('change'); else if (view === 'type') act('home'); return; }
     if (e.metaKey || e.ctrlKey) { if (e.key === 'f') { e.preventDefault(); act('search'); } return; }
     if (view === 'type') {
-      if (/^[a-z0-9 ]$/i.test(e.key) && !(e.key === ' ' && e.target.closest?.('button') && !q)) { e.preventDefault(); type(e.key.toLowerCase()); } else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
-      else if (e.key === 'Enter' && (e.target === document.body || typedByKeys)) { e.preventDefault(); return go(q); }
-      typedByKeys = /^[a-z0-9 ]$/i.test(e.key) || e.key === 'Backspace';
-    } else if (e.key === '/') { e.preventDefault(); typedByKeys = true; return act('search'); }
+      const on = e.target.closest?.('button');
+      if (/^[a-z0-9 ]$/i.test(e.key) && !(e.key === ' ' && on)) { e.preventDefault(); return type(e.key.toLowerCase(), true); } if (e.key === 'Backspace') { e.preventDefault(); return type('del', true); }
+      if (e.key === 'Enter' && !on) { e.preventDefault(); return go(q); }
+    } else if (e.key === '/') { e.preventDefault(); return act('search'); }
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (view !== 'type') { e.preventDefault(); return flip(e.key === 'ArrowRight' ? 1 : -1); } }
-    if (/^Arrow/.test(e.key)) { e.preventDefault(); const l = [...root.querySelectorAll('button:not(:disabled)')], i = l.indexOf(document.activeElement), n = /Right|Down/.test(e.key) ? 1 : -1; l[Math.max(0, Math.min(l.length - 1, i + n))].focus({ preventScroll: true }); }
+    if (/^Arrow/.test(e.key)) { e.preventDefault(); const l = [...root.querySelectorAll('button:not(:disabled), [role=textbox]')], i = l.indexOf(document.activeElement), n = /Right|Down/.test(e.key) ? 1 : -1; l[Math.max(0, Math.min(l.length - 1, i + n))].focus({ preventScroll: true }); }
   });
-  let typedByKeys = false;
 
   draw();
   if (hf.preview) { home = 0; go('tomatoes'); let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = (k + 1) % 4; if (k === 0) { hit = -1; view = 'list'; draw(); } else openHit(k + 1); }, 2600); }

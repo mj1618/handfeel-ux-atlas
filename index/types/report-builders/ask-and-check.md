@@ -4,7 +4,7 @@
 Ask in your own words; next to the answer you see how each word was understood.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with many fields and people who come with a question, not with a field name.
 - Avoid when: The figures go to the tax office or an auditor, or most questions need data you do not have.
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Question field over the full width with Ask
 3. Answer: one sentence, period and limits in words, chart or table, definition, and a small field "Change it: only Carlton, or by month"
 4. Panel at the right, "How I understood it": one row for each part with the words it came from, a menu with what they were taken for, and a mark where it is a guess
-5. Last line of the panel: words that were not used
+5. Right under the answer, with a warning sign: words that were not used
 
 ## Flow
 
@@ -29,18 +29,21 @@ Rebuild it with the product's own components. Not tested yet.
 3. Put it right in the menu. The answer follows, and the mark becomes "You chose this"
 4. Tick "Always read “Christmas” like this" to have it kept for the next question
 5. Go on in the small field: "only Carlton by category" changes those parts and keeps the rest
-6. Save. The reading is saved, not the sentence
+6. Press a figure for the orders it is made of
+7. Save. The reading is saved, not the sentence
 
 ## Behaviour
 
 - A guess is everything the question left open or that has more than one meaning, with one short reason
 - Nothing named to count: net sales. No split: category. No dates: this quarter. All three marked as guesses
-- Words without a match are listed as not used. They never disappear silently
+- Words without a match stand next to the answer as not used. They never disappear silently
+- Everyday words count too: "earned", "money", "kind of goods" and "website" are read as net sales, category and online store
 - No data for it: no figure at all, but what is missing and the closest thing that can be shown
 - "Other dates" in the period menu opens a field for the first and last day
 - Parts with fewer than 5 pieces are left out of rates, and the page says so
 - A limit can be changed to another value or removed with its cross
 - The question stays in the field and can be edited
+- A question with nothing to count shows the example questions at once
 
 ## States
 
@@ -59,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The reading stands above the answer, because it decides whether the answer is right. Save sticks to the bottom. The microphone on the keyboard fills in the question.
+The answer comes first as one sentence, then the reading, then the chart, so a wrong reading is seen before the figures are used. Save sticks to the bottom. The microphone on the keyboard fills in the question.
 
 ## Accessibility
 
@@ -87,3 +90,12 @@ The reading stands above the answer, because it decides whether the answer is ri
 - [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md) in Prompt boxes: While you type, it lists what it will use, marks what it assumed, and lets you change it.
 - Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+
+## Tested by agents, not by people
+
+- Feel: Feels like asking a colleague who repeats the question before answering. Two-part questions are half heard.
+- Reached 10 of 12 goals, 1.5 presses on average, ease 5.8 of 7
+- Easy: Your own words are enough: "kind of goods", "earned", "website"; Each part shows the words it came from, and a guess is marked; Words it did not use stand right under the answer; A follow-up changes one part and keeps the rest
+- Hard: You cannot know what will be understood before you try; A question with two conditions gets only one of them; Somebody in a hurry can still take a guess for the answer
+- Still open: The demo understands a fixed word list. A product needs a language model, and tests with real questions.; Questions with two conditions are not answered. Send those to a step-by-step builder.
+- Verdict: ship-with-caveats

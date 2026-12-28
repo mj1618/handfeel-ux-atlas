@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing who to call in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cbc { position: fixed; inset: 0; display: grid; grid-template-columns: 292px minmax(0, 1fr); background: var(--bg); color: var(--text); font: 24px/1.2 var(--font-ui); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .cbc button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; } .cbc [hidden] { display: none !important; }
+  .cbc :focus { outline: none; } .cbc :focus-visible, .cbc.is-knob :focus { outline: 6px solid var(--accent); outline-offset: 4px; }
+  .cbc svg { flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cbc-side { display: grid; grid-template-rows: 1fr 116px; gap: 16px; padding: 20px 0 20px 20px; }
+  .cbc .cbc-mic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 30px; font-weight: 700; } .cbc .cbc-mic small { font-size: 20px; font-weight: 500; max-width: 230px; text-align: center; }
+  .cbc-mic.is-on .cbc-dot { animation: cbc-beat 1s infinite alternate ease-in-out; } @keyframes cbc-beat { to { transform: scale(1.18); } } .cbc-mic.is-on:focus-visible, .cbc.is-knob .cbc-mic:focus, .cbc .cbc-mic:focus-visible { outline-color: var(--text); }
+  .cbc .cbc-abc { border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-weight: 650; font-size: 26px; }
+  .cbc-main { min-width: 0; display: flex; flex-direction: column; padding: 20px; } .cbc-head { flex: none; display: flex; align-items: center; gap: 12px; min-height: 64px; margin-bottom: 12px; padding-left: 8px; } .cbc-head h1 { flex: 1; min-width: 0; margin: 0; font-size: 32px; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; } .cbc-head h1 small { display: block; margin-top: 4px; font-size: 22px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+  .cbc .cbc-pg { width: 84px; height: 64px; display: grid; place-items: center; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .cbc .cbc-pg[aria-disabled=true] { opacity: .35; }
+  .cbc-list { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px; } .cbc-list.is-few { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; } .cbc-list.is-two { grid-template-rows: 1fr 1fr; }
+  .cbc .cbc-r { min-width: 0; display: flex; align-items: center; gap: 20px; padding: 0 24px 0 16px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; } .cbc-r i { flex: none; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); font: 700 24px/1 var(--font-ui); } .cbc-r span { flex: 1; min-width: 0; } .cbc-r b { display: block; font-size: 28px; line-height: 1.1; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cbc-r small { display: block; margin-top: 4px; font-size: 21px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cbc-r svg { color: var(--good); }
+  .cbc .cbc-r.is-which small { font-size: 25px; font-weight: 650; color: var(--text); }
+  .cbc-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; } .cbc-tiles button { border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 34px; font-weight: 700; letter-spacing: .04em; }
+  .cbc-two { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; } .cbc .cbc-two button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 38px; font-weight: 700; } .cbc-two small { font-size: 21px; font-weight: 400; color: var(--text-muted); }
+  .cbc-call { grid-column: 1 / 3; display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 44px; padding: 20px 60px; } .cbc-ring { position: relative; width: 300px; height: 300px; } .cbc-ring svg { width: 300px; height: 300px; transform: rotate(-90deg); stroke-width: 14; } .cbc-ring circle:first-child { stroke: var(--surface-2); } .cbc-ring circle:last-child { stroke: var(--accent); stroke-dasharray: 100; } .cbc-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 110px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .cbc-call h1 { margin: 0; font-size: 46px; line-height: 1.08; letter-spacing: -.025em; overflow-wrap: anywhere; } .cbc-call p { margin: 12px 0 28px; font-size: 27px; color: var(--text-muted); } .cbc-acts { display: flex; gap: 16px; } .cbc .cbc-acts button { height: 96px; padding: 0 38px; border-radius: 48px; font-size: 29px; font-weight: 700; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .cbc .cbc-acts .is-stop { background: var(--bad); color: var(--bg); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .cbc-mic.is-on .cbc-dot { animation: none; } }
+</style>
+
+<main class="cbc" id="cbc">
+  <nav class="cbc-side" id="cbc-side" aria-label="Find somebody">
+    <button type="button" class="cbc-mic" id="cbc-mic"><svg class="cbc-dot" width="92" height="92" viewBox="0 0 24 24" stroke-width="1.600" aria-hidden="true"><rect x="8.500" y="2.500" width="7" height="11.500" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg><span id="cbc-mt"></span><small id="cbc-ms"></small></button>
+    <button type="button" class="cbc-abc" id="cbc-abc"></button>
+  </nav>
+  <section class="cbc-main" id="cbc-main"></section>
+  <section class="cbc-call" id="cbc-call" hidden></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cbc-' + id), root = document.getElementById('cbc'), main = $('main');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ''), split = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const TEL = '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h4l1.800 4.700-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300 4.700 1.800v4a1.800 1.800 0 0 1-2 1.800A16.500 16.500 0 0 1 3.200 5.500 1.800 1.800 0 0 1 5 3.500z"/></svg>', UP = '<svg width="30" height="30" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>', DOWN = '<svg width="30" height="30" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
+  /* name, where they belong, numbers, the number used last time */
+  const P = [['Sarah Mitchell', 'Bright Dental', 'mobile work'], ['Sarah Mitchell', 'Mitchell Plumbing', 'mobile', 'mobile'], ['Daniel Cartner', 'Cartner Electrical', 'mobile work', 'work'], ['Danielle Carter', 'Northside Physio', 'mobile', 'mobile'], ['John Stevens', 'Stevens Catering', 'mobile', 'mobile'], ['Joan Stephens', 'Parkside Books', 'work', 'work'], ['Rachel Adams', 'Greenleaf Cafe', 'mobile work', 'mobile'], ['David Lee', 'Lee and Partners', 'work', 'work'], ['Alexandra Papadopoulos-Fitzgerald', 'Office Interiors', 'mobile', 'mobile'], ['Zoë Martin', 'Studio Martin', 'mobile', 'mobile'], ['Linda Tran', 'Citywide Health', 'mobile work'], ['Mum', '', 'mobile home', 'home'],
+    ['Aaron Hall', 'Hillside Books', 'mobile'], ['Alice Young', 'Metro Design', 'mobile'], ['Ben Foster', 'Station Garage', 'mobile'], ['Beth King', 'Village Bakery', 'mobile'], ['Carlos Lopez', 'Central Printing', 'mobile'], ['Chloe Evans', 'Sunrise Florist', 'mobile'], ['Claire Brown', 'Lakeside Clinic', 'work'], ['Elena Garcia', 'City Legal', 'work'], ['Eric Wilson', 'Bayside Builders', 'mobile'], ['Fatima Khan', 'Westgate Pharmacy', 'work'], ['George Hill', 'Hill Roofing', 'mobile'], ['Hannah Scott', 'Riverside School', 'work'], ['Ian Moore', 'Moore Painting', 'mobile'], ['Julia Green', 'Metro Kitchens', 'mobile'], ['Karen Davis', 'Coastal Hotel', 'work'], ['Leo Nguyen', 'Eastside Coffee', 'mobile'], ['Mark Taylor', 'Central Fitness', 'mobile'], ['Megan Murphy', 'Murphy Gardens', 'mobile'], ['Nadia Collins', 'Parkside Clinic', 'work'], ['Oliver White', 'Northern Logistics', 'work'], ['Paul Baker', 'Station Security', 'mobile'], ['Rosa Clark', 'Sunrise Catering', 'mobile'], ['Sam Turner', 'Turner Flooring', 'mobile'], ['Thomas Parker', 'Westgate Studio', 'mobile'], ['Victor Walker', 'City Photography', 'mobile']]
+    .map(([name, firm, kinds, used]) => { kinds = kinds.split(' '); return { name, firm, kinds, used: used || (kinds.length === 1 ? kinds[0] : ''), n: split(name), f: split(firm) }; }).sort((a, b) => fold(a.name).localeCompare(fold(b.name)));
+  const by = (n) => P.find((p) => p.name === n), GROUPS = ['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'];
+  let recent = [by('Rachel Adams'), by('Daniel Cartner'), by('Mum'), by('David Lee')], S = { v: 'home' }, past = [], hearing = false, t1, tick, left = 0, swapped = -999, line = '';
+  const busy = () => performance.now() - swapped < 500, focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true }); }, cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  const row = (p, which) => `<button type="button" class="cbc-r ${which ? 'is-which' : ''}" data-i="${P.indexOf(p)}"><i aria-hidden="true">${esc(p.name.split(/[\s-]/).map((x) => x[0]).slice(0, 2).join(''))}</i><span><b>${esc(p.name)}</b><small>${esc(which ? p.firm || cap(p.used) : [p.used && cap(p.used), p.firm].filter(Boolean).join(', '))}</small></span>${TEL}</button>`;
+  function draw() {
+    const calling = S.v === 'call' || S.v === 'ring'; main.hidden = $('side').hidden = calling; $('call').hidden = !calling;
+    $('mic').classList.toggle('is-on', hearing); $('mt').textContent = hearing ? 'Listening' : 'Say a name'; $('ms').textContent = hearing ? (S.v === 'which' ? 'The company, or “the second one”' : S.v === 'kind' ? '“Mobile” or “work”' : 'First name, last name or company') : S.v === 'home' ? '“Call Sarah Mitchell”' : ''; $('ms').hidden = !$('ms').textContent;
+    $('abc').textContent = S.v === 'home' ? 'By letter' : 'Back'; if (calling) return;
+    if (S.v === 'home') main.innerHTML = `<div class="cbc-head"><h1>${line ? line : 'Call again'}</h1></div><div class="cbc-list">${recent.slice(0, 4).map((p) => row(p)).join('')}</div>`;
+    if (S.v === 'abc') main.innerHTML = `<div class="cbc-head"><h1>First letter of the first name</h1></div><div class="cbc-tiles">${GROUPS.map((g) => `<button type="button" data-g="${g}">${g}</button>`).join('')}</div>`;
+    if (S.v === 'group' || S.v === 'which') { const per = S.v === 'which' && S.l.length < 4 ? 3 : 4, pages = Math.ceil(S.l.length / per), at = S.page || 0;
+      main.innerHTML = `<div class="cbc-head"><h1>${S.title}${pages > 1 ? `<small>${at * per + 1} to ${Math.min(S.l.length, at * per + per)} of ${S.l.length}</small>` : ''}</h1>${pages > 1 ? `<button type="button" class="cbc-pg" data-pg="-1" aria-label="Names before" aria-disabled="${!at}">${UP}</button><button type="button" class="cbc-pg" data-pg="1" aria-label="More names" aria-disabled="${at === pages - 1}">${DOWN}</button>` : ''}</div><div class="cbc-list ${per === 3 ? 'is-few' : ''} ${S.v === 'which' && S.l.length === 2 ? 'is-two' : ''}">${S.l.slice(at * per, at * per + per).map((p) => row(p, S.v === 'which')).join('')}</div>`; }
+    if (S.v === 'kind') main.innerHTML = `<div class="cbc-head"><h1>${esc(S.p.name)}<small>${esc(S.p.firm)}. The one you choose is used next time.</small></h1></div><div class="cbc-two">${S.p.kinds.map((k) => `<button type="button" data-kind="${k}">${cap(k)}</button>`).join('')}</div>`;
+  }
+  /* The first thing worth pressing gets the ring, and the ring is always the focus. */
+  const first = () => (S.v === 'call' || S.v === 'ring' ? $('call').querySelector('button') : main.querySelector('[data-i], [data-g], [data-kind]'));
+  function go(next, back) { if (!back && next.v !== 'home' && S.v !== 'call' && S.v !== 'ring') past.push(S); if (next.v === 'home') past = []; S = next; if (S.v !== 'home') line = ''; swapped = performance.now(); draw(); focus(first()); }
+  function back() { quiet(); if (S.v === 'home') { line = ''; return draw(); } go(past.pop() || { v: 'home' }, true); }
+
+  /* Before anything rings there are three seconds in which a wrong name costs nothing. */
+  function call(p, kind) {
+    quiet(); kind = kind || p.used; if (!kind) { go({ v: 'kind', p }); return hf.announce(`${p.name}. ${p.kinds.map(cap).join(' or ')}?`); }
+    if (S.v !== 'home') past.push(S); S = { v: 'call', p, kind }; left = 3; swapped = performance.now(); draw();
+    $('call').innerHTML = `<div class="cbc-ring" aria-hidden="true"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="138"/><circle cx="150" cy="150" r="138" pathLength="100" id="cbc-arc"/></svg><b id="cbc-n">3</b></div><div><h1>${esc(p.name)}</h1><p id="cbc-w">${[cap(kind), p.firm].filter(Boolean).map(esc).join(', ')}</p><div class="cbc-acts" id="cbc-acts"><button type="button" class="is-stop" data-c="stop">Not this one</button><button type="button" data-c="now">Call now</button></div></div>`;
+    focus(first()); hf.announce(`Calling ${p.name}, ${[kind, p.firm].filter(Boolean).join(', ')}, in 3 seconds. Say no to stop.`); clearInterval(tick); let at = performance.now(), gone = 0;
+    tick = setInterval(() => { const n = performance.now(); if (!hf.paused) gone += n - at; at = n; left = Math.max(0, 3 - gone / 1000); $('n').textContent = Math.ceil(left) || ''; $('arc').style.strokeDashoffset = 100 - (left / 3) * 100; if (!left) ring(); }, 80);
+  }
+  function ring() { clearInterval(tick); const { p, kind } = S; S = { v: 'ring', p, kind }; past = []; p.used = kind; recent = [p, ...recent.filter((x) => x !== p)].slice(0, 4); swapped = performance.now(); $('n').innerHTML = TEL.replace(/34/g, '110'); $('n').firstChild.style.cssText = 'transform:none;width:110px;height:110px;stroke-width:1.5'; $('arc').style.strokeDashoffset = 0; $('w').textContent = `Ringing, ${[kind, p.firm].filter(Boolean).join(', ')}`; $('acts').innerHTML = '<button type="button" class="is-stop" data-c="end">Hang up</button>'; focus(first()); hf.announce(`Ringing ${p.name}`); }
+  function stop() { clearInterval(tick); const was = S; line = ''; if (was.v === 'ring') { line = `Hung up`; go({ v: 'home' }); return hf.announce('Hung up'); } go(past.pop() || { v: 'home' }, true); hf.announce('Not called'); }
+
+  /* ---- What was said ---- */
+  function apart(a, b) { let row = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } } return row[b.length]; }
+  /* Daniel and Danielle, Stevens and Stephens sound alike in a moving car, so both are offered. */
+  const sounds = (w, v) => w === v || (w.length > 3 && v.length > 3 && w[0] === v[0] && (v.startsWith(w) || w.startsWith(v) || apart(w, v) <= (w.length > 5 ? 2 : 1))) || (/^(jon|john)$/.test(w) && v === 'john');
+  function who(words, list = P) { return list.filter((p) => words.every((w) => [...p.n, ...p.f].some((v) => sounds(w, v)))); }
+  const NTH = [/^(the |number )?(first|one|1)( one)?$/, /^(the |number )?(second|two|2)( one)?$/, /^(the |number )?(third|three|3)( one)?$/, /^(the |number )?(fourth|four|4)( one)?$/];
+  const NO = /^(no|nope|stop|cancel|wrong|not (this|that) one|not (him|her)|don t call|do not call|no stop|wrong (one|person)|never mind)$/;
+  const miss = (html, say) => { if (S.v === 'home') { line = html; swapped = performance.now(); draw(); focus(first()); } else { main.querySelector('h1').innerHTML = html; } hf.announce(say); };
+  function heard(raw) {
+    quiet(); let t = fold(raw.replace(/[’']s\b/g, '')).replace(/[^a-z0-9]+/g, ' ').trim(); if (!t) return;
+    if (S.v === 'ring') { if (/^(hang up|end( the)? call|stop|cancel)$/.test(t)) stop(); return; }
+    if (S.v === 'call') { if (NO.test(t)) return stop(); if (/^(yes|now|call now|go|ok|okay)$/.test(t)) return ring(); return; }
+    if (/^(back|go back)$/.test(t) || (NO.test(t) && S.v !== 'home')) return back(); if (NO.test(t)) { line = ''; return draw(); }
+    if (/^(by letter|letters|contacts|all contacts)$/.test(t)) return go({ v: 'abc' });
+    const seen = S.v === 'which' || S.v === 'group' ? S.l.slice((S.page || 0) * 4) : S.v === 'home' ? recent : [], n = NTH.findIndex((r) => r.test(t)); if (n >= 0 && S.v !== 'kind') return seen[n] ? call(seen[n]) : miss(`There is no number ${n + 1}`, `There is no number ${n + 1}`);
+    const cmd = /^(please )?(can you |could you )?(call|phone|ring|dial)( up)? /; const asked = cmd.test(t); t = t.replace(cmd, '').replace(/ (please|now)$/, '');
+    let kind = ''; t = t.replace(/ ?\b(s )?(on |at )?(the |his |her |their )?(mobile|cell|work|office|home)( number| phone)?$/, (m, a, b, c, k) => { kind = { cell: 'mobile', office: 'work' }[k] || k; return ''; }).replace(/ s$/, '').trim(); if (t === 'mom' || t === 'my mum' || t === 'mother') t = 'mum';
+    if (S.v === 'kind' && !t && S.p.kinds.includes(kind)) return call(S.p, kind); if (S.v === 'kind' && !t) return miss(`${esc(S.p.name)} has no ${kind} number`, `No ${kind} number`);
+    const words = t.split(' ').filter((w) => !/^(from|at|the|of|and|one)$/.test(w)); let hits = words.length ? (S.v === 'which' ? who(words, S.l) : []) : []; if (!hits.length) hits = words.length && words.length < 6 ? who(words) : [];
+    /* Said exactly: no need to offer the ones that only sound alike, unless there are several. */
+    const exact = hits.filter((p) => words.every((w) => [...p.n, ...p.f].includes(w))); if (exact.length && words.length > 1) hits = exact;
+    if (!hits.length) return asked || words.length < 3 ? miss(`Nobody called “${esc(cap(t || kind || raw))}”<small>${S.v === 'home' ? 'These are the people you called last.' : 'Say it again, or go back.'}</small>`, `Nobody called ${t || kind}. Say another name, or choose by letter.`) : miss('Say only a name<small>Such as “Call Rachel Adams”</small>', 'Say only a name.');
+    if (hits.length === 1) { const p = hits[0]; if (kind && !p.kinds.includes(kind)) { go({ v: 'kind', p }); const h = main.querySelector('h1'); h.innerHTML = `No ${kind} number for ${esc(p.name)}`; return hf.announce(h.textContent); } return call(p, kind); }
+    const same = hits.every((p) => p.name === hits[0].name), l = hits.slice(0, 8); go({ v: 'which', l, title: same ? `Which ${esc(hits[0].name)}?` : 'Which one?' }); hf.announce(`${same ? 'Which ' + hits[0].name : 'Which one'}? ${l.slice(0, 3).map((p) => (same ? p.firm : `${p.name}, ${p.firm}`)).join('. Or ')}`);
+  }
+  const SAY = ['Call Sarah', 'Call Daniel', 'Call Rachel Adams at work', 'Call Fiona']; let said = 0;
+  function quiet() { clearTimeout(t1); if (hearing) { hearing = false; draw(); } }
+  function listen() { if (hearing) return quiet(); hearing = true; const f = document.activeElement === $('mic'); draw(); if (f) focus($('mic')); hf.announce('Listening'); t1 = setTimeout(() => heard(S.v === 'which' ? (S.l[1].firm || 'the second one') : S.v === 'kind' ? S.p.kinds[0] : SAY[said++ % SAY.length]), 1900); }
+  hf.on('voice', heard);
+
+  $('mic').onclick = () => { if (!busy()) listen(); }; $('abc').onclick = () => { if (busy()) return; quiet(); S.v === 'home' ? go({ v: 'abc' }) : back(); };
+  main.onclick = (e) => { const b = e.target.closest('button'); if (!b || busy()) return; const d = b.dataset; quiet();
+    if (d.i) call(P[d.i]); else if (d.kind) call(S.p, d.kind); else if (d.g) { const l = P.filter((p) => d.g.toLowerCase().includes(p.n[0][0])); go({ v: 'group', l, page: 0, title: l.length ? d.g.split('').join(' ') : `Nobody under ${d.g}` }); if (!l.length) focus($('abc')); }
+    else if (d.pg && b.getAttribute('aria-disabled') !== 'true') { S.page += +d.pg; draw(); swapped = performance.now(); focus(main.querySelector(`[data-pg="${d.pg}"]`)); hf.announce(main.querySelector('h1 small').textContent); } };
+  $('call').onclick = (e) => { const c = e.target.closest('button')?.dataset.c; if (!c || busy()) return; c === 'now' ? ring() : stop(); };
+
+  const stops = () => [...root.querySelectorAll('button')].filter((b) => b.offsetParent && b.getAttribute('aria-disabled') !== 'true');
+  function turn(d) { root.classList.add('is-knob'); const list = stops(), l = [...list.filter((b) => !$('side').contains(b)), ...list.filter((b) => $('side').contains(b))], at = l.indexOf(document.activeElement); (at < 0 ? first() || l[0] : l[Math.max(0, Math.min(l.length - 1, at + d))]).focus({ preventScroll: true }); }
+  let acc = 0; addEventListener('wheel', (e) => { e.preventDefault(); acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; turn(d); } }, { passive: false });
+  addEventListener('pointerdown', () => root.classList.remove('is-knob'));
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Escape') { e.preventDefault(); S.v === 'call' || S.v === 'ring' ? stop() : back(); } else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); turn(0); } });
+
+  draw();
+  if (hf.preview) { const which = { v: 'which', l: who(['sarah', 'mitchell']), title: 'Which Sarah Mitchell?' }; S = which; draw(); let k = 0; const steps = [() => { hearing = true; draw(); }, () => { hearing = false; S = { v: 'home' }; draw(); }, () => { hearing = true; draw(); }, () => { hearing = false; S = which; draw(); }]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) steps[k++ % 4](); }, 1800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

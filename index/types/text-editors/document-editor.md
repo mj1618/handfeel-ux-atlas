@@ -91,7 +91,7 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 - Alternative to [Comments beside the text](https://mj1618.github.io/handfeel-ui-library/index/types/comments/margin-comments.md) in Comments and mentions: Select words and comment. The comment stands beside them in the margin.
 - Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
-- Alternative to [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- Alternative to [Article editor with comments](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-editor-with-comments.md) in Content management pages: The text in the middle, comments and checks beside it, and Schedule at the top.
 
 ## Tested by agents, not by people
 

@@ -88,6 +88,7 @@ One column. The picture becomes a strip on top, and goes away once the email is 
 - phone: In an app a code beats a link: no browser opens and no deep link can miss. The system offers the code above the keyboard. See [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md): Type a six-digit code and a new password without leaving the page.
 - tv: No reset on the TV. Show a short web address and a code, and let the phone do the typing.
 - email: The email is half of the flow: sender people recognise, one button, the end time, and what to do if it was not you.
+- Equivalent to [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 
 ## Also consider
 

@@ -91,6 +91,7 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 - tablet: At a counter: the sheet with Email and Print as two large buttons and a new-sale button, as in point-of-sale.
 - watch: One line with the shop, the amount and "Paid", nothing else.
 - voice: "Order 4471 is placed, 183 dollars 50. The receipt is in your email." Then stop.
+- Equivalent to [Receipt email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/receipt-email.md) in Transactional emails: The whole receipt is in the email: items, total, tax and address. No click needed.
 
 ## Also consider
 

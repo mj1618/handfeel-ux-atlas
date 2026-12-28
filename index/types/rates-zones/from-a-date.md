@@ -4,7 +4,7 @@
 Every rate is a line in time: plan the next one now, and old orders keep theirs.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tax, delivery prices, card fees and pay rates that change on a known day.
 - Avoid when: A rate can simply be replaced today and nobody looks back, such as in a new shop.
@@ -37,7 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The date that counts is the order date, not the date of payment or invoice
 - A start in the past is allowed, with a warning that says how many orders were already charged the old rate. They are not charged again
 - Two rates cannot start on the same day; the form says which one is there
-- Periods that orders have used are locked. Planned ones can be edited or removed, with Undo
+- Periods that orders have used are locked. Planned ones can be edited or removed, with Undo for ten seconds
+- A rate that starts today is “Now. No orders yet” until the first order
 - Blocks in the bar are wider for longer periods, but never too narrow for their figure
 - Open quotes keep the rate until they run out. Repeat orders take the new one on their next run
 
@@ -53,16 +54,17 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: date, list, then the chosen rate
 - Enter on a rate: show it, focus stays in the list
-- Date field: type “1 feb” or “+30”, or open the calendar
+- Enter in New rate: save
+- Date field: type “1 feb”, “today” or “+30”, or open the calendar. A day without a year is the next one, never last year's
 - Escape: close the form without a change
 
 ## On a phone
 
-The list fills the screen; a press opens the rate with “All rates” to go back. Under 480 px the bar in time turns into rows, one per period.
+The list fills the screen; a press opens the rate with “All rates” to go back. Under 480 px the bar in time is left out, because the list below it says the same.
 
 ## Accessibility
 
-- The chosen rate has aria-current in the list
+- The chosen rate has aria-current in the list, and choosing one is announced in one sentence: name, rate now, since when
 - The bar is an ordered list with rate and date in each item; the today line is hidden from screen readers because the periods say “Now”
 - “What this changes” is a live region
 - Locked periods say why in words
@@ -85,3 +87,12 @@ The list fills the screen; a press opens the rate with “All rates” to go bac
 - [Automatic rates with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
 - [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 - [Rate change preview on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
+
+## Tested by agents, not by people
+
+- Feel: Past, present and next price are one picture, and the form says who is affected before anything is planned.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.4 of 7
+- Easy: The only one that did the hard goal: a rise from 1 February, with older orders left alone; The gap after 31 December is in the list, with a one-press fix; Older orders are named with their number and are locked
+- Hard: For a change that starts today it takes twice the presses of the zone page; Places with no rate at all are not shown, only days with none
+- Still open: With seven periods some dates under the bar break over two lines
+- Verdict: ship

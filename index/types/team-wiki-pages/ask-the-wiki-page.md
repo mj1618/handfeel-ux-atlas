@@ -94,6 +94,7 @@ Only the answer. A number or a source row opens the page over the full width at 
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
 - [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.
+- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
 - Alternative to [Who to ask, by topic](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/who-to-ask-by-topic.md) in Staff directories and org charts: A list of everyday questions; each shows the one person to ask today and how.
 
 ## Tested by agents, not by people

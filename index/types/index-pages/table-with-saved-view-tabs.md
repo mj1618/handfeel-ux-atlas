@@ -107,6 +107,7 @@ Tabs stay in one line that scrolls and fades at the right edge; a button beside 
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
 - [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md): Totals over the list. Click one to see the rows behind it.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [Article list with quick edit](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
 
 ## Tested by agents, not by people
 

@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Long lets, used cars, machines and offices, where people compare figures over days
 - Avoid when: People buy on mood, such as holiday homes, or you only have five facts
-- Gains: Thirteen to sixteen facts before any scrolling; Shows who says so: agreement, certificate, or the owner; Gaps are counted, and one message asks for all of them; Saved ones stand beside it, and "Only what differs" shortens the table
+- Gains: Thirteen to sixteen facts before any scrolling; Shows who says so: agreement, certificate, or the owner; Gaps are counted, and one message asks for all of them; Saved ones stand beside it with their total for the same dates, and "Only what differs" shortens the table
 - Costs: Cold: does nothing to make somebody want it; Looks careless if half the rows say "Not stated"; Every listing needs the same fields filled in
 - Seen in: Rightmove (the facts a listing has to state)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/key-facts-first-listing.html (add `?state=compare`, `?state=paper-open`, `?state=missing-fact`, `?state=let`)
@@ -35,10 +35,13 @@ Rebuild it with the product's own components.
 
 - Same facts, same order, same words on every listing. That is what makes them comparable
 - While comparing, the value of this home is bold and values equal to it are grey. The source column gives way
+- While comparing, the row "Your stay" gives the total of every home for the same dates, or the reason it cannot be had: "Not free until 1 February 2027", "No, 4 months at most"
+- When the dates do not work, the row "Your stay" stays and says "Not free 18 Jan to 15 Jul 2027". Without dates it says "No dates yet"
 - A missing fact keeps its row with a small open circle and "Not stated". With two or more missing, "Ask about all 5" writes the question. Asking about one marks only that row. After sending, the rows say "Asked just now"
 - A date of checking stands above the table. Facts from the calendar say "Calendar, live"
 - "Only what differs" is off each time comparing starts
 - Pictures open large over the page: room and size, 1 of 10, previous and next, a row of small ones, the floor plan last. On a phone they swipe
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
 
 ## States
 
@@ -51,12 +54,13 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- First Tab stop: "Go to booking", a button that shows only when it has the focus. It lands on the dates or the first booking button
 - Tab: compare button, then the sources row by row
 - Enter on a source opens the paper, Escape closes it and returns to that row
 
 ## On a phone
 
-The title has a small picture at its right that opens all of them. The table loses the source column: "Ask Marta" and "Change dates" move behind the value, and the papers are reached further down. When comparing, there is one other home at a time, chosen with two buttons above the table. The box with price and both buttons comes after the table. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
+The title has a small picture at its right that opens all of them. The table loses the source column: "Ask Marta" and "Change dates" move behind the value, and the papers are reached further down. When comparing, there is one other home at a time, chosen with two buttons above the table. The box with price and both buttons comes after the table. The bar at the bottom holds the rent and the total for the dates on one line, with "Book a viewing" and "Request to book" side by side under it. The total is a button that opens dates and costs. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
@@ -88,8 +92,8 @@ The title has a small picture at its right that opens all of them. The table los
 
 ## Tested by agents, not by people
 
-- Feel: Like reading a good specification sheet: quick to check, little to fall in love with.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.3 of 7
-- Easy: 13 facts stood on the first screen in a window 800 px high, 16 at 900 px; The missing fact is counted at the top and asked about from its own row; Two saved homes stand beside it, and equal rows can be hidden
-- Hard: Noise is not in the table but in a part below it, two scrolls down, three on a phone; "+5" on the pictures opens the seventh, so the small bedroom takes one more step back
+- Feel: A specification sheet: the answer is usually a row you can point at. Little to fall in love with.
+- Reached 14 of 14 goals, 1.7 presses on average, ease 5.7 of 7
+- Easy: Notice and first months stood on the first screen, at both widths; Compared homes show their total for the same dates, or why they cannot be had; Every value says who it comes from
+- Hard: Noise is not in the table but in the part below it; Travel times come late
 - Verdict: ship

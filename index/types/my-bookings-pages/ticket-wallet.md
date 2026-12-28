@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door
 - Avoid when: Nothing is checked at the door, such as salons, clinics and home visits
 - Gains: The code is on the screen as soon as the page opens; Next person with one press or swipe; Works without a signal; Door codes and names for tables sit in the same place
-- Costs: Built for five minutes at the door, poor for planning; Changing and cancelling are one press further away than in a list; Overlaps show only on the ticket concerned; On a desktop computer the code is of little use
+- Costs: Built for five minutes at the door, poor for planning; Changing and cancelling are one press further away than in a list; A clash is a line on two small tickets, never a picture of the day; On a desktop computer the code is of little use
 - Seen in: Google Wallet, Apple Wallet
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/ticket-wallet.html (add `?state=used`, `?state=no-signal`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg)
@@ -17,8 +17,8 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Title "My tickets", and at the right "Saved on this device, they work without a signal".
-2. Left, 320 px: small tickets with icon, title, day and hour. The next day first, then Later, and closed at the end Used, past and cancelled.
-3. Right, 460 px: the open ticket. Head with title, day, place; three figures: Leaves, Be there by, Arrives.
+2. Left, 320 px: small tickets with icon, title, day and hour, and one line if it was moved, clashes or is for somebody else. The next day first, then Later, and closed at the end Used, past and cancelled.
+3. Right, 460 px: the open ticket. Head with title, day, place; three figures: Leaves, Be there by, Arrives. It stays in view while the list at the left scrolls.
 4. A torn line with two notches.
 5. Names as a switch with arrows at both sides. Name and seat of that person, the code 232 px wide on white, the code in letters under it.
 6. Buttons: Show full screen (filled), Details and changes.
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. The page opens on the next ticket that is not used, for the first person who has not been scanned.
-2. Show full screen: white from edge to edge, the code as large as fits, name, seat, and a wide button "Next: Tom".
+2. Show full screen: white from edge to edge, title, hour and "ticket 1 of 4", the code as large as fits, name, seat, Previous and a wide button "Next: Tom".
 3. At each scan the ticket is marked and the next person who has not been scanned comes up.
 4. When all are scanned the ticket goes to Used and the next booking opens.
 5. Pick another ticket at the left.
@@ -36,13 +36,14 @@ Rebuild it with the product's own components.
 
 - Sorted by start. A ticket goes to Used when everybody was scanned, or when the booking ends.
 - Code tickets: one per person. A stay shows its door code and from when to when it works. A car or hotel desk shows the booking number. A table shows the name to say.
-- The code always stands on white with a quiet margin, in dark themes too. Full screen asks for full brightness and keeps the screen awake where the browser allows it.
+- The code always stands on white with a quiet margin, in dark themes too. Full screen keeps the screen awake where the browser allows it. A web page cannot raise the brightness, an app can.
 - Swipe, arrows and names all turn to the next person.
 - Everything is saved after booking and after each visit. The page says when it was saved.
 - Without a signal the tickets stay. Changing, cancelling and paying step aside, and one sentence says why.
 - A change makes new codes. The old ones stop working, and the dialog says so before.
 - A cancelled or used ticket keeps its place but has no code.
 - After a move the hour to be there and the second time zone are worked out again from the new time.
+- If nothing comes back but the time can still be changed, the cancel dialog says until when and offers "Change the time instead".
 
 ## States
 
@@ -91,9 +92,8 @@ The open ticket is the page, the others follow under it. A press on one brings i
 
 ## Tested by agents, not by people
 
-- Feel: At the gate nothing is faster. For anything else you go through the ticket to get to the booking.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 5.1 of 7
-- Easy: The code is up when the page opens; Full screen, arrows, names and Escape all worked by keyboard; Works in the state without a signal
-- Hard: Changing took 5 presses against 4 in the list; No overview of a day
-- Still open: Brightness and staying awake are described but cannot be seen in a demo
+- Feel: Made for the queue: code up, name, next. Everything else goes through Details and changes.
+- Reached 10 of 10 goals, 3 presses on average, ease 5 of 7
+- Easy: One press to the right code, none for the first person; Arrows, names and Escape all worked by keyboard in full screen
+- Hard: Calling something off took 4 presses, against 3 in the list; A clash is only a small line in a list of tickets
 - Verdict: ship

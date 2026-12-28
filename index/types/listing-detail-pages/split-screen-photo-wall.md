@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list
 - Avoid when: You often have one or two pictures, or most visitors use a phone
 - Gains: Words and pictures at the same time, with no opening and closing; The plan says where a picture was taken, and takes you there; Price and both buttons never move
-- Costs: Two areas that scroll by themselves: some people miss one; The panel is narrow, so facts and map get a single column; On a phone the idea is lost and it becomes an ordinary page
+- Costs: Two areas that scroll by themselves: some people miss one; The panel is narrow, so facts and map get a single column; On a phone the idea is lost and it becomes an ordinary page; By keyboard the whole wall of pictures comes before the details, so it needs a shortcut to the booking buttons
 - Seen in: Reebok
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/split-screen-photo-wall.html (add `?state=room`, `?state=one-photo`, `?state=let`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall-phone.jpg)
@@ -35,6 +35,7 @@ Rebuild it with the product's own components.
 - Every picture keeps its full shape. A press opens it large
 - The next picture always shows a little at the lower edge, which says that there is more
 - Scrolling to the end of one side does not start the other
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
 
 ## States
 
@@ -47,12 +48,13 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- First Tab stop: "Go to booking", a button that shows only when it has the focus. It lands on the dates or the first booking button
 - Tab: the wall of pictures is one stop that scrolls with the arrow keys, then each picture
 - Rooms on the plan are buttons: Enter or Space goes there
 
 ## On a phone
 
-No split. Pictures swipe sideways on top, then title, plan, facts and the rest. A press on a room opens its picture large. The box with price and both buttons comes after the plan. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
+No split. Pictures swipe sideways on top, then title, plan, facts and the rest. A press on a room opens its picture large. The box with price and both buttons comes after the plan. The bar at the bottom holds the rent and the total for the dates on one line, with "Book a viewing" and "Request to book" side by side under it. The total is a button that opens dates and costs. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
@@ -80,9 +82,9 @@ No split. Pictures swipe sideways on top, then title, plan, facts and the rest. 
 
 ## Tested by agents, not by people
 
-- Feel: Lively on a desktop: press a room on the plan and its picture is there while the text stays.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
-- Easy: The small bedroom was one press away on the plan, at both widths; Total and both buttons never leave the foot of the right side
-- Hard: Two areas scroll by themselves, and the wheel moves only the one under the pointer; After a request and a viewing the foot takes about a third of the right side; Room names on the plan are only 9 to 10 px high on a phone
+- Feel: Lively on a desktop: words on one side, rooms on the other, and the buttons never leave.
+- Reached 14 of 14 goals, 1.7 presses on average, ease 5 of 7
+- Easy: A press on a room of the plan brings its picture; Total and both buttons stay at the foot of the right side
+- Hard: The panel is narrow, so travel times and facts are three to four screens down in it; By keyboard all pictures come before the details unless the shortcut is used; Room names on the plan are only 9 to 10 px high on a phone
 - Still open: Room names on the floor plan are about 9 to 10 px high at 390 px. The same rooms are named in the pictures.
 - Verdict: ship-with-caveats

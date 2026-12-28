@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health status board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1160px; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head h1, .head p { margin: 0; }
+  .board { display: grid; gap: 20px; }
+  .area { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; } .area h2 { margin: 10px 0 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .area h2 + p { margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .t { display: grid; align-content: space-between; gap: 6px; min-width: 0; min-height: 76px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .t:hover { border-color: var(--line-field); } .t[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .t span { font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .t b { display: flex; align-items: center; gap: 5px; font-weight: var(--fw-medium); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .t .ui-icon { flex: none; }
+  .t.bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); border-color: var(--bad); } .t.warn { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); border-color: var(--warn); }
+  .t.bad span, .t.warn span { font-weight: var(--fw-strong); } .t.bad b, .t.warn b { color: var(--text); } .t.bad .ui-icon { color: var(--bad); } .t.warn .ui-icon { color: var(--warn); }
+  .t.gone { border-style: dashed; border-color: var(--line-field); background: var(--bg); }
+  .fine { display: none; }
+  .only .t.ok, .only .area.ok { display: none; }
+  .ui-popover { width: min(340px, calc(100vw - 24px)); } .pop { display: grid; gap: 14px; } .pop h3, .pop p { margin: 0; } .pop h3 { font-size: var(--fs-16); line-height: 24px; }
+  .hist { display: flex; gap: 2px; height: 28px; } .hist i { flex: 1; border-radius: 1px; background: var(--line-press); } .hist .bad { background: var(--bad); } .hist .warn { background: var(--warn); } .hist .gone { background: none; border: 1px dashed var(--line-field); }
+  .ends { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); margin-top: 4px !important; }
+  @media (max-width: 860px) { .tiles { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); } .area { grid-template-columns: minmax(0, 1fr); gap: 8px; } .area h2 { margin: 0; } }
+  @media (max-width: 640px) {
+    .board { gap: 0; border-top: 1px solid var(--line); } .area { padding: 14px 0; border-bottom: 1px solid var(--line); } .tiles { grid-template-columns: minmax(0, 1fr); }
+    .t { min-height: 48px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; } .t b { text-align: right; }
+    .area:not(.is-open) .t.ok { display: none; } .fine { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; }
+    .is-open .fine .ui-icon { rotate: 180deg; } .only .fine { display: none; } .head > .ui-segment { width: 100%; } .head > .ui-segment button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title" id="title"></h1><p class="ui-muted" id="lead"></p></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All checks</button><button aria-pressed="false" data-value="only">Only problems</button></span></header>
+  <div class="board" id="board"></div>
+  <p class="ui-muted" id="none" hidden>There are no problems to show. Choose All checks to see the board.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Check"><div class="pop" id="pop-b"></div></div>
+
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  // name, reading now, usual reading, then for a problem: kind, since, what it means
+  let B = [
+    ['Website', [['Home page', '1.1 s', '1.2 s'], ['Product pages', '1.3 s', '1.2 s'], ['Search', '0.4 s', '0.4 s'], ['Checkout page', '4.8 s', '1.2 s', 'warn', '10:09 am', 'Shoppers wait four times as long as usual.'], ['Sign-in', 'Works', 'Works'], ['Certificate', '71 days left', 'over 30']]],
+    ['Payments', [['Card payments', '30% fail', '2% fail', 'bad', '10:21 am', '6 of the last 20 payments failed, $842.50 in all.'], ['PayPal', '1% fail', '1% fail'], ['Bank transfer', 'Works', 'Works'], ['Gift cards', 'Works', 'Works'], ['Refunds', '2 waiting', 'under 5'], ['Payouts', 'On time', 'On time']]],
+    ['Warehouse', [['Stock sync', 'Stopped', 'every 5 min', 'bad', '9:40 am', '214 products may show the wrong stock.'], ['Orders to pack', '31', '20 to 50'], ['Courier labels', 'Works', 'Works'], ['Label printer', 'On', 'On'], ['Hand scanners', '4 of 4', '4 of 4'], ['Returns desk', '6 open', 'under 10']]],
+    ['Messages', [['Order emails', '1 min', 'under 5 min'], ['Text messages', '180 left', 'over 200', 'warn', '8:00 am', 'At 90 a day the credit runs out on Wednesday.'], ['Support inbox', '9 open', 'under 20'], ['Newsletter', 'Sent', 'Mondays'], ['Live chat', 'Works', 'Works'], ['Review requests', 'Sent', 'daily']]],
+    ['Finance', [['Bank feed', 'Signed out', 'hourly', 'warn', 'yesterday, 6:00 pm', 'No transactions since then. It needs a new sign-in.'], ['Accounting sync', '10:30 am', 'hourly'], ['Daily report', '7:02 am', 'by 7:30 am'], ['Sales tax rates', 'Current', 'Current'], ['Nightly backup', '3:14 am', 'by 4:00 am'], ['Price list import', '6:00 am', 'by 6:30 am']]]]
+    .map(([area, l]) => ({ area, l: l.map(([n, now, usual, kind = 'ok', since, sub], k) => ({ id: `${area}${k}`, n, now, usual, kind, since, sub, was: kind })) }));
+  const every = () => B.flatMap((a) => a.l);
+  if (state === 'all-good') every().forEach((c) => { if (c.kind !== 'ok') { c.kind = c.was = 'ok'; c.now = { 'Stock sync': '10:40 am', 'Text messages': '840 left', 'Bank feed': '10:15 am' }[c.n] ?? c.usual; } });
+  if (state === 'no-data') B[2].l.concat(B[3].l.slice(0, 1)).forEach((c) => { c.kind = c.was = 'gone'; c.now = 'No reading'; c.since = '10:12 am'; c.sub = 'The check itself has stopped, so we do not know whether this works.'; });
+  const WORD = { bad: 'Problem', warn: 'Watch', gone: 'Unknown', ok: 'Fine', muted: 'Muted' }, ICON = { bad: 'x-circle', warn: 'alert', gone: 'help' };
+  let open = null;
+  const tile = (c) => `<button class="t ${c.kind}" data-id="${c.id}" aria-haspopup="dialog" aria-expanded="false"><span>${esc(c.n)}</span><b>${ICON[c.kind] ? ui.icon(ICON[c.kind], 'sm') : c.muted ? ui.icon('pause', 'sm') : ''}<span class="ui-sr">${c.muted ? 'Muted' : WORD[c.kind]}: </span>${esc(c.now)}</b></button>`;
+  function draw(focus) {
+    const n = every().filter((c) => c.kind === 'bad' || c.kind === 'warn').length, gone = every().filter((c) => c.kind === 'gone').length;
+    $('title').textContent = n ? `${n} of 30 checks need a look` : gone ? 'Part of the board is unknown' : 'Everything works'; $('lead').textContent = `Last run at 10:41 am.${gone ? ` ${gone} checks have not reported since 10:12 am.` : ''}`;
+    const was = [...document.querySelectorAll('.area.is-open')].map((a) => a.dataset.area);
+    $('board').innerHTML = B.map((a) => { const ok = a.l.filter((c) => c.kind === 'ok').length; return `<section class="area${ok === a.l.length ? ' ok' : ''}${was.includes(a.area) ? ' is-open' : ''}" data-area="${a.area}"><h2>${a.area}</h2><div class="tiles">${a.l.map(tile).join('')}${ok ? `<button class="fine" aria-expanded="${was.includes(a.area)}"><span>${ok === a.l.length ? `All ${ok}` : `${ok} others`} fine</span>${ui.icon('chevron-down', 'sm')}</button>` : ''}</div></section>`; }).join('');
+    $('none').hidden = !($('board').classList.contains('only') && !n && !gone);
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  function show(c, b) {
+    open = c; const start = { '10:09 am': 45, '10:21 am': 46, '9:40 am': 44, '8:00 am': 40, 'yesterday, 6:00 pm': 15, '10:12 am': 46 }[c.since] ?? 48;
+    $('pop-b').innerHTML = `<div><h3>${esc(c.n)}</h3><p class="ui-small ui-muted">${c.kind === 'ok' && !c.muted ? 'Fine for the last 24 hours' : `${c.muted ? 'Muted until tomorrow, 8:00 am' : WORD[c.kind]}. Since ${c.since}`}</p></div>${c.sub ? `<p>${esc(c.sub)}</p>` : ''}
+      <dl class="ui-dl"><dt>Now</dt><dd class="ui-num">${esc(c.now)}</dd><dt>Usually</dt><dd class="ui-num">${esc(c.usual)}</dd></dl>
+      <div role="img" aria-label="Last 24 hours: ${c.was === 'ok' ? 'fine all the time' : `fine until ${c.since}`}"><div class="hist">${Array.from({ length: 48 }, (_, k) => `<i class="${k >= start ? c.was : ''}"></i>`).join('')}</div><p class="ends"><span>24 hours ago</span><span>Now</span></p></div>
+      <div class="ui-row ui-row--wrap">${c.kind === 'ok' && !c.muted ? '' : `<button class="ui-btn" id="mute">${c.muted ? 'Unmute' : 'Mute until tomorrow'}</button>`}<button class="ui-btn" id="run">Check now</button></div><p class="ui-small ui-muted" id="ran" role="status"></p>`;
+    b.setAttribute('aria-expanded', 'true'); ui.show($('pop'), b, { side: 'bottom' }); $('pop-b').querySelector('button').focus({ focusVisible: false });
+  }
+  $('board').addEventListener('click', (e) => { const t = e.target.closest('.t'); if (t) return show(every().find((c) => c.id === t.dataset.id), t); const f = e.target.closest('.fine'); if (f) f.setAttribute('aria-expanded', f.closest('.area').classList.toggle('is-open')); });
+  $('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed') document.querySelectorAll('.t[aria-expanded=true]').forEach((t) => t.setAttribute('aria-expanded', 'false')); });
+  $('pop-b').addEventListener('click', (e) => {
+    if (e.target.closest('#run')) { const b = $('run'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('ran').textContent = `Checked at 10:42 am: ${open.was === 'ok' ? 'still fine' : 'no change'}.`; }, 900); }
+    if (e.target.closest('#mute')) { const c = open; c.muted = !c.muted; c.kind = c.muted ? 'ok' : c.was; ui.hide($('pop')); draw(`[data-id="${c.id}"]`); ui.say(c.muted ? `${c.n} is muted until tomorrow` : `${c.n} is no longer muted`); }
+  });
+  $('show').addEventListener('ui:change', (e) => { $('board').classList.toggle('only', e.detail.value === 'only'); draw(); });
+  draw();
+  if (state === 'detail') queueMicrotask(() => { const t = document.querySelector('[data-id=Payments0]'); show(every().find((c) => c.id === 'Payments0'), t); });
+</script>
+</body>
+</html>

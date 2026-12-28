@@ -55,6 +55,7 @@
   /* A new screen opens under the finger. For half a second no button answers, Finish and Cancel included: a second touch of a double tap was meant for the screen before. */
   const wait = () => { ready = performance.now() + 500; };
   document.querySelector('.nfk').addEventListener('click', (e) => { if ((e.detail ? down : performance.now()) < ready) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  document.querySelector('.nfk').addEventListener('mousedown', (e) => { if (down < ready) e.preventDefault(); }, true); // and focus stays where it is
   /* With an amount typed, focus is on Add. On a key, Enter would type one more figure. */
   function home() { if (!hf.preview) (step === 'type' && typed ? $('go') : body.querySelector('button') || $('stop')).focus({ preventScroll: true }); }
   /* A line under the title for five seconds. */
@@ -116,7 +117,7 @@
   $('back').onclick = () => go(step === 'pay' ? from : 'pick');
   $('stop').onclick = () => {
     const added = step === 'done' && amount; over();
-    tell(added ? `Finished. $${added} was added to your card.` : paid() ? `Cancelled. Nothing more was charged. You paid $${paid()} before.` : 'Cancelled. Nothing was charged.');
+    tell(added ? `Finished. $${added} was added to your card.` : paid() ? `Nothing more was charged. You paid $${paid()}.` : 'Cancelled. Nothing was charged.');
   };
   addEventListener('keydown', (e) => {
     if (e.repeat && (e.key === 'Enter' || e.key === 'Escape')) return e.preventDefault(); // a held key must not choose an amount and then pay it, or go back and then cancel

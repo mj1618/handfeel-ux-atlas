@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a customer at a tablet till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cbt { height: 100%; min-height: 660px; display: grid; grid-template-columns: 372px minmax(0, 1fr); background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cbt button, .cbt input { font: inherit; color: inherit; border: 0; background: none; margin: 0; padding: 0; } .cbt button { cursor: pointer; touch-action: manipulation; text-align: left; } .cbt [hidden] { display: none !important; }
+  .cbt svg { flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .cbt h1, .cbt h2 { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -.02em; }
+  .cbt-sale { display: flex; flex-direction: column; min-height: 0; padding: 24px 20px 20px; background: var(--surface); border-right: 1px solid var(--border); }
+  .cbt-who { flex: none; margin-top: 16px; }
+  .cbt .cbt-ask { width: 100%; min-height: 64px; padding: 0 18px; display: flex; align-items: center; gap: 12px; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-size: 18px; font-weight: 700; } .cbt .is-asking .cbt-ask { box-shadow: inset 0 0 0 2px var(--border); color: var(--text-muted); }
+  .cbt-has { display: flex; align-items: stretch; min-height: 64px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 11%, var(--surface)); } .cbt .cbt-has button:first-child { flex: 1; min-width: 0; padding: 11px 4px 11px 16px; } .cbt-has b { display: block; font-size: 18px; overflow-wrap: anywhere; } .cbt-has small { display: block; font-size: 15px; line-height: 20px; overflow-wrap: anywhere; } .cbt .cbt-has .x { flex: none; width: 56px; display: grid; place-items: center; }
+  .cbt-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: 2px 0 0 4px; font-size: 15px; color: var(--text-muted); } .cbt .cbt-note button { min-height: 44px; padding: 0 12px; color: var(--accent); font-weight: 700; }
+  .cbt-lines { flex: 1; min-height: 0; overflow-y: auto; margin: 10px 0; } .cbt-line { display: flex; justify-content: space-between; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); } .cbt-line span:first-child { min-width: 0; overflow-wrap: anywhere; } .cbt-line small { color: var(--text-muted); font-size: 15px; }
+  .cbt-sum { flex: none; padding: 4px 4px 16px; } .cbt-sum p { margin: 0; display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; } .cbt-sum .is-off { color: var(--good); font-weight: 650; } .cbt-sum .is-tot { font-size: 26px; line-height: 34px; font-weight: 750; }
+  .cbt .cbt-pay { flex: none; height: 64px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 19px; font-weight: 700; text-align: center; } .cbt .cbt-pay:disabled, .cbt .is-asking .cbt-pay { background: var(--surface-2); color: var(--text); }
+  .cbt-main { min-width: 0; min-height: 0; padding: 24px; display: flex; flex-direction: column; }
+  .cbt-tiles { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); grid-auto-rows: 112px; gap: 12px; overflow-y: auto; padding: 3px; } .cbt .cbt-tiles button { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-weight: 600; } .cbt-tiles span { font-weight: 400; color: var(--text-muted); } .cbt-tiles button:active { background: var(--surface-2); }
+  .cbt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; } .cbt-top h2 { min-width: 0; overflow-wrap: anywhere; } .cbt .cbt-top button { flex: none; min-height: 48px; padding: 0 18px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); background: var(--surface); font-weight: 650; }
+  .cbt-field { flex: none; display: flex; gap: 12px; margin-top: 16px; } .cbt-box { flex: 1; min-width: 0; display: flex; align-items: center; height: 72px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); } .cbt .cbt-box input { flex: 1; min-width: 0; height: 72px; padding: 0 0 0 20px; font-size: 32px; font-weight: 650; letter-spacing: .01em; outline: 0; user-select: text; -webkit-user-select: text; } .cbt-box input::placeholder { color: var(--text-muted); opacity: 1; font-size: 20px; font-weight: 400; letter-spacing: 0; } .cbt .cbt-box button { width: 60px; height: 72px; display: grid; place-items: center; color: var(--text-muted); }
+  .cbt-by { flex: none; display: flex; padding: 5px; border-radius: 12px; background: var(--surface-2); } .cbt .cbt-by button { width: 88px; height: 62px; border-radius: 9px; text-align: center; font-weight: 650; } .cbt-by [aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
+  .cbt-hits { flex: 1; min-height: 0; overflow-y: auto; margin: 10px 0; padding: 3px; display: flex; flex-direction: column; } .cbt-say { margin: 0; padding: 10px 4px; color: var(--text-muted); } .cbt-say b { color: var(--text); }
+  .cbt .cbt-r { flex: none; min-height: 66px; padding: 9px 16px; display: flex; align-items: center; gap: 14px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); margin-bottom: 8px; } .cbt-r:active { background: var(--surface-2); } .cbt-r > span:first-child { flex: 1; min-width: 0; } .cbt-r b { display: block; font-size: 18px; overflow-wrap: anywhere; } .cbt-r small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .cbt-r > span:last-child { flex: none; text-align: right; } .cbt-r mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; }
+  .cbt .cbt-go { flex: none; min-height: 60px; margin: 6px 0; padding: 8px 20px; border-radius: 12px; font-weight: 700; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); overflow-wrap: anywhere; } .cbt .cbt-go.is-main { background: var(--accent); color: var(--on-accent); }
+  .cbt-pad { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .cbt-pad button { height: 64px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 27px; font-weight: 550; text-align: center !important; } .cbt-pad button:active, .cbt-abc button:active span { background: var(--accent); color: var(--on-accent); } .cbt-pad svg, .cbt-abc svg { margin: auto; }
+  .cbt-abc { flex: none; display: grid; gap: 8px; } .cbt-abc div { display: flex; justify-content: center; } .cbt-abc button { flex: 0 0 10%; height: 64px; padding: 0 3px !important; } .cbt-abc span { display: grid; place-items: center; height: 100%; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-size: 23px; }
+  .cbt-card { margin: auto; display: grid; justify-items: center; gap: 14px; text-align: center; } .cbt-card strong { font-size: 52px; line-height: 60px; letter-spacing: -.03em; } .cbt .cbt-card button { min-height: 56px; padding: 0 26px; border-radius: 12px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--border); background: var(--surface); }
+  @media (max-width: 900px) { .cbt { grid-template-columns: 300px minmax(0, 1fr); } .cbt-main { padding: 24px 16px; } .cbt-field { flex-direction: column; } .cbt-box { flex: none; } .cbt .cbt-by button { flex: 1; height: 48px; } .cbt .cbt-box input { font-size: 27px; } .cbt-box input::placeholder { font-size: 18px; } }
+  @media (max-height: 720px) { .cbt-pad button, .cbt-abc button { height: 54px; } }
+</style>
+
+<main class="cbt">
+  <section class="cbt-sale" id="cbt-sale" aria-label="Sale">
+    <h1>This sale</h1>
+    <div class="cbt-who" id="cbt-who"></div>
+    <div class="cbt-lines" id="cbt-lines"></div>
+    <div class="cbt-sum" id="cbt-sum"></div>
+    <button type="button" class="cbt-pay" id="cbt-pay"></button>
+  </section>
+  <section class="cbt-main" id="cbt-main" aria-live="off"></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cbt-' + id), main = $('main');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ''), split = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean), digits = (s) => s.replace(/\D/g, ''), money = (n) => '$' + n.toFixed(2);
+  const X = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 4.500 11 11M15.500 4.500l-11 11"/></svg>', DEL = '<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M10 3h16v18H10l-7-9zM14.500 8.500l7 7M21.500 8.500l-7 7"/></svg>', PLUS = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 4v14M4 11h14"/></svg>';
+  const P = [['Sourdough loaf', 9], ['Olive oil, 1 litre', 24], ['Coffee beans, 1 kg', 38], ['Butter, 500 g', 8.5], ['Eggs, 30', 16], ['Oat milk, 6 pack', 21], ['Cheddar, 1 kg', 19.5], ['Honey, 1 kg', 18], ['Flour, 5 kg', 11], ['Sea salt, 1 kg', 6], ['Dark chocolate', 5.5], ['Paper bags, 100', 12]];
+  /* name, company, phone, last here, pays the trade price */
+  const C = [['Rachel Adams', 'Greenleaf Cafe', '0491570313', 'yesterday', 1], ['Sarah Mitchell', 'Bright Dental', '0491570156', '18 Dec'], ['Sarah Mitchell', 'Mitchell Plumbing', '0491570157', '14 Nov'], ['Sarah Mitchell-Hughes', 'Harbour View Hotel', '0491570158', '2 Sep', 1], ['Megan Murphy', '', '0491572156', '21 Dec'], ['Daniel Cartner', 'Cartner Electrical', '0491570159', '22 Dec'], ['Danielle Carter', 'Northside Physio', '0491570110', 'today'], ['John Stevens', 'Stevens Catering', '0491570111', '20 Dec', 1], ['Joan Stephens', 'Parkside Books', '0491570112', '5 Oct'], ['David Lee', 'Lee and Partners Accounting', '0491570737', '27 Dec'], ['Seán O’Connor', 'O’Connor Joinery', '0491571266', '23 Dec'], ['Alexandra Papadopoulos-Fitzgerald', 'International Office Furniture and Interiors', '0491571491', '11 Dec'], ['Zoë Martin', 'Studio Martin', '0491572665', '17 Aug']];
+  { let s = 23; const n = (m) => (s = (s * 16807) % 2147483647) % m, any = (l) => l[n(l.length)], F = 'Aaron Alice Amanda Anna Ben Beth Carlos Chloe Claire Deepa Elena Eric Fatima George Hannah Ian Jack Jason Julia Karen Laura Leo Lucy Mark Nadia Oliver Paul Rosa Sam Thomas'.split(' '), L = 'Allen Baker Bennett Brown Clark Collins Cooper Davis Evans Foster Green Hall Harris Hill Jackson Johnson Jones King Lewis Moore Nelson Nguyen Parker Scott Taylor Turner Walker White Wilson Young'.split(' '), M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+    while (C.length < 640) { const t = '04915' + String(73000 + n(7000)), end = t.slice(-3); if (/^(313|156|999)$/.test(end)) continue; C.push([any(F) + ' ' + any(L), '', t, `${1 + n(28)} ${any(M)}`]); } }
+  const ALL = C.map(([name, firm, phone, last, trade]) => ({ name, firm, phone, last, trade, w: split(`${name} ${firm}`) }));
+  const full = (d) => d.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3').replace(/^(\d{4})(\d{1,3})$/, '$1 $2');
+
+  let sale = [P[2], P[1], P[7], ['Muffin tray', 4]].map((p) => ({ p, n: 1 })), who = null, note = null, noteT, view = 'items', by = 'num', text = '', draft = null, swapped = -999, tell;
+  const busy = () => performance.now() - swapped < 400, go = (v) => { view = v; swapped = performance.now(); draw(); };
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true }); };
+  const sub = () => sale.reduce((a, l) => a + l.p[1] * l.n, 0), off = () => (who?.trade ? Math.round(sub() * 10) / 100 : 0);
+
+  function left() {
+    const f = $('who').contains(document.activeElement) && document.activeElement.id;
+    $('sale').classList.toggle('is-asking', view === 'find');
+    $('who').innerHTML = (who ? `<div class="cbt-has"><button type="button" id="cbt-add" aria-label="${esc(who.name)}. Change the customer"><b>${esc(who.name)}</b><small>${esc([who.firm, who.trade ? 'Trade price' : who.isNew ? 'New customer' : ''].filter(Boolean).join(' · ') || 'Last here ' + who.last)}</small></button><button type="button" class="x" id="cbt-off" aria-label="Take ${esc(who.name)} off this sale">${X}</button></div>`
+      : `<button type="button" class="cbt-ask" id="cbt-add">${PLUS}Add customer</button>`) + (note ? `<div class="cbt-note"><span>${esc(note.text)}</span><button type="button" id="cbt-undo">Undo</button></div>` : '');
+    $('lines').innerHTML = sale.map((l) => `<div class="cbt-line"><span>${esc(l.p[0])}${l.n > 1 ? ` <small>× ${l.n}</small>` : ''}</span><span>${money(l.p[1] * l.n)}</span></div>`).join('');
+    const o = off(); $('sum').innerHTML = (o ? `<p><span>Items</span><span>${money(sub())}</span></p><p class="is-off"><span>Trade price, 10% off</span><span>−${money(o)}</span></p>` : '') + `<p class="is-tot"><span>Total</span><span>${money(sub() - o)}</span></p>`;
+    $('pay').textContent = view === 'pay' ? 'Waiting for the card' : 'Take payment'; $('pay').disabled = view === 'pay'; $('add').onclick = () => { if (!busy()) find(); };
+    if ($('off')) $('off').onclick = () => { if (!busy()) set(null, `${who.name} taken off`); };
+    if ($('undo')) $('undo').onclick = () => { who = note.old; const t = who ? `${who.name} is back on the sale` : 'No customer on the sale'; note = null; left(); hf.announce(t); focus($('add')); };
+    if (f) focus($(f.slice(4)) || $('add'));
+  }
+  function set(r, text) { const old = who; swapped = performance.now(); who = r; note = text ? { text, old } : null; clearTimeout(noteT); if (note) noteT = setTimeout(() => { note = null; left(); }, 9000); left(); hf.announce(`${text || r.name + ' added'}. Total ${money(sub() - off())}`); focus($('add')); }
+  function find() { by = 'num'; text = ''; draft = null; go('find'); }
+
+  function match() {
+    if (by === 'num') { const d = digits(text); return d.length < 2 ? [] : ALL.filter((r) => r.phone.endsWith(d) || (d.length > 3 && r.phone.startsWith(d))); }
+    const w = split(text); return w.length ? ALL.filter((r) => w.every((x) => r.w.some((v) => v.startsWith(x)))).sort((a, b) => (b.firm ? 1 : 0) - (a.firm ? 1 : 0)) : [];
+  }
+  /* One or two wrong letters: somebody hears Jon and the customer is John. */
+  function apart(a, b) { let row = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } } return row[b.length]; }
+  const alike = () => { const w = split(text); return ALL.filter((r) => w.every((x) => r.w.some((v) => v.startsWith(x) || (x.length > 2 && apart(x, v) <= (x.length > 5 ? 2 : 1))))).slice(0, 4); };
+  /* The customer can see this screen too, so a number shows only its ends. */
+  function phone(r) { const d = by === 'num' ? digits(text) : '', a = r.phone.slice(0, 4), z = r.phone.slice(-3); return d.length > 3 ? (r.phone.endsWith(d) ? `${esc('•'.repeat(10 - d.length))}<mark>${esc(d)}</mark>` : `<mark>${esc(d)}</mark>${'•'.repeat(10 - d.length)}`) : `${a} ••• ${d && z.endsWith(d) ? `${z.slice(0, 3 - d.length)}<mark>${d}</mark>` : z}`; }
+  const word = (n) => `${n} ${n === 1 ? 'customer' : 'customers'}`, tidy = (s) => s.trim().replace(/\s+/g, ' ').replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  function hits() {
+    const h = match(), d = digits(text), t = text.trim(); let html = '', say = '';
+    const rows = (l) => l.map((r) => `<button type="button" class="cbt-r" data-i="${ALL.indexOf(r)}"><span><b>${esc(r.name)}</b><small>${r.firm ? esc(r.firm) + ' · ' : ''}${phone(r)}</small></span><span>${r.trade ? 'Trade price' : ''}<small>${r.isNew ? 'New' : 'Last here ' + r.last}</small></span></button>`).join('');
+    if (draft) {
+      if (by === 'name') { html = `<p class="cbt-say">The number is kept: <b>${full(draft.phone)}</b></p>${t.length > 1 ? `<button type="button" class="cbt-go is-main" data-a="save">Add ${esc(tidy(t))} to the sale</button>` : ''}`; }
+      else { const own = d.length > 7 && h.length; html = own ? `<p class="cbt-say"><b>This number already belongs to</b></p>${rows(h)}` : d.length > 7 ? `<button type="button" class="cbt-go is-main" data-a="save">Add ${esc(draft.name)} to the sale</button>` : `<p class="cbt-say">With a number you find ${esc(draft.name.split(' ')[0])} faster next time.</p><button type="button" class="cbt-go" data-a="bare">Add without a number</button>`; }
+    } else if (by === 'num' && d.length < 2) html = '<p class="cbt-say">Ask for the last 3 digits of their mobile number.</p>';
+    else if (by === 'name' && !t) html = '<p class="cbt-say">A few letters of the first name, last name or company.</p>';
+    else if (by === 'num' && d.length === 2 && h.length > 4) { say = `${word(h.length)} with a number that ends in ${d}. One more digit.`; html = `<p class="cbt-say">${say}</p>`; }
+    else if (h.length) { say = h.length > 20 ? `The first 20 of ${word(h.length)}. ${by === 'num' ? 'One more digit.' : 'Type more to narrow it.'}` : h.length > 1 ? `${word(h.length)}. Ask for the name.` : ''; if (by === 'name' && h.length > 1 && h.length <= 20) say = `${word(h.length)}`; html = (say ? `<p class="cbt-say">${say}</p>` : '') + rows(h.slice(0, 20)); if (by === 'name' && split(t).length > 1) html += `<button type="button" class="cbt-go" data-a="new">Not here. New customer, ${esc(tidy(t))}</button>`; say = say || h[0].name; }
+    else if (by === 'num') { say = d.length > 7 ? `Nobody has the number ${full(d)}.` : `No number ends in ${d}.`; html = `<p class="cbt-say"><b>${say}</b>${d.length > 7 ? '' : ' Try their name, or type the whole number to add them.'}</p>${d.length > 7 ? '<button type="button" class="cbt-go" data-a="new">New customer with this number</button>' : '<button type="button" class="cbt-go" data-a="name">Search by name</button>'}`; }
+    else { say = `No customer called “${esc(t)}”.`; const near = alike(); if (near.length) say += ' Similar:'; html = `<p class="cbt-say"><b>${say}</b></p>${rows(near)}${t.length > 1 ? `<button type="button" class="cbt-go" data-a="new">New customer, ${esc(tidy(t))}</button>` : ''}`; }
+    $('hits').innerHTML = html; $('hits').scrollTop = 0; $('clr').hidden = !text; clearTimeout(tell); if (say) tell = setTimeout(() => hf.announce(say), 600);
+  }
+  function pad() {
+    const k = (v, t, l) => `<button type="button" tabindex="-1" data-k="${v}"${l ? ` aria-label="${l}"` : ''}>${t}</button>`;
+    return by === 'num' ? `<div class="cbt-pad" role="group" aria-label="Number keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => k(n, n)).join('')}<i></i>${k(0, 0)}${k('del', DEL, 'Delete')}</div>`
+      : `<div class="cbt-abc" role="group" aria-label="Letter keys">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map((c) => k(c, `<span>${c}</span>`)).join('')}${i === 2 ? k('del', `<span>${DEL}</span>`, 'Delete') : ''}</div>`).join('')}<div>${k('-', '<span>-</span>')}<button type="button" tabindex="-1" data-k=" " aria-label="Space" style="flex-basis:60%"><span style="font-size:18px">space</span></button></div></div>`;
+  }
+  function draw() {
+    left();
+    if (view === 'items') { main.innerHTML = `<h2>Items</h2><div class="cbt-tiles">${P.map((p, i) => `<button type="button" data-p="${i}">${esc(p[0])}<span>${money(p[1])}</span></button>`).join('')}</div>`; return; }
+    if (view === 'pay') { main.innerHTML = `<div class="cbt-card"><span>Hold the card to the reader</span><strong>${money(sub() - off())}</strong><button type="button" data-a="items">Cancel the payment</button></div>`; hf.announce(`Waiting for the card, ${money(sub() - off())}`); return focus(main.querySelector('button')); }
+    main.innerHTML = `<div class="cbt-top"><h2 id="cbt-h">${draft ? (by === 'name' ? 'Name of the new customer' : `Mobile number of ${esc(draft.name)}`) : 'Find the customer'}</h2><button type="button" data-a="items">Cancel</button></div>
+      <div class="cbt-field"><div class="cbt-box"><input id="cbt-in" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="cbt-h" placeholder="${by === 'num' ? (draft ? 'Mobile number' : 'Last 3 digits') : draft ? 'First and last name' : 'Name or company'}"><button type="button" id="cbt-clr" aria-label="Clear" hidden>${X}</button></div>
+      ${draft ? '' : `<div class="cbt-by" role="group" aria-label="Search by"><button type="button" data-by="num" aria-pressed="${by === 'num'}">Number</button><button type="button" data-by="name" aria-pressed="${by === 'name'}">Name</button></div>`}</div>
+      <div class="cbt-hits" id="cbt-hits"></div>${pad()}`;
+    const i = $('in'); i.value = text; focus(i);
+    i.oninput = () => type(i.value); $('clr').onclick = () => { type(''); focus(i); }; hits();
+  }
+  /* Letters on a connected keyboard switch to names, figures to numbers. */
+  function type(v) {
+    const L = /\p{L}/u.test(v), N = /\d/.test(v);
+    if (!draft && by === 'num' && L) { by = 'name'; text = v.replace(/\d/g, ''); return draw(); } if (!draft && by === 'name' && N) { by = 'num'; text = digits(v); return draw(); }
+    text = by === 'num' ? digits(v).slice(0, 10) : v.replace(/\d/g, '').replace(/^\s+/, ''); const i = $('in'), at = i.selectionStart; const shown = by === 'num' && text.length > 6 ? full(text) : text; if (i.value !== shown) { i.value = shown; if (at != null) i.setSelectionRange(shown.length, shown.length); } hits();
+  }
+  function add(r) { const old = who; view = 'items'; draw(); set(r, old && old !== r ? `Changed from ${old.name}` : ''); }
+  function act(a) {
+    if (a === 'items') { view = 'items'; swapped = performance.now(); draw(); return focus($('add')); }
+    if (a === 'name') { by = 'name'; text = ''; return go('find'); }
+    if (a === 'new') { draft = by === 'num' ? { phone: digits(text) } : { name: tidy(text) }; by = by === 'num' ? 'name' : 'num'; text = ''; return go('find'); }
+    const r = { name: draft.name || tidy(text), phone: draft.phone || (a === 'save' ? digits(text) : ''), firm: '', last: 'today', isNew: 1 }; r.w = split(r.name); ALL.push(r); add(r);
+  }
+  main.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-k]')) e.preventDefault(); });
+  main.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+    if (s.k !== undefined) { const i = $('in'), a = i.selectionStart ?? i.value.length, z = i.selectionEnd ?? a; i.setRangeText(s.k === 'del' ? '' : s.k, s.k === 'del' && a === z ? Math.max(0, a - 1) : a, z, 'end'); return type(i.value); }
+    if (busy()) return;
+    if (s.p) { const p = P[s.p], l = sale.find((x) => x.p === p); l ? l.n++ : sale.push({ p, n: 1 }); left(); $('lines').scrollTop = 1e4; hf.announce(`${p[0]} added. Total ${money(sub() - off())}`); }
+    else if (s.by) { if (s.by !== by) { by = s.by; text = ''; draw(); } }
+    else if (s.i) add(ALL[s.i]); else if (s.a) act(s.a);
+  };
+  $('pay').onclick = () => { if (!busy()) go('pay'); };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && view !== 'items') { e.preventDefault(); if (view === 'find' && text) { type(''); focus($('in')); } else if (view === 'find' && draft) { draft = null; by = 'num'; go('find'); } else act('items'); return; }
+    if (view !== 'find') return; const l = [...$('hits').querySelectorAll('button')], at = l.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); focus(l[Math.min(l.length - 1, at + 1)]); l[at + 1]?.scrollIntoView({ block: 'nearest' }); } else if (e.key === 'ArrowUp') { e.preventDefault(); focus(at > 0 ? l[at - 1] : $('in')); }
+    else if (e.key === 'Enter' && document.activeElement === $('in') && l[0]) { e.preventDefault(); if (l.length === 1 && l[0].dataset.i && !busy()) l[0].click(); else focus(l[0]); }
+  });
+  draw();
+  if (hf.preview) { view = 'find'; const seq = ['', '1', '15', '156', '156', '156']; let k = 3; text = '156'; draw(); setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = (k + 1) % seq.length; text = seq[k]; $('in').value = text; hits(); }, 1000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

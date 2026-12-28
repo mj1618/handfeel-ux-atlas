@@ -61,7 +61,7 @@
     .ask__p .mini__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; } .ask__p .mini__nav li { flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; font-size: var(--fs-12); line-height: 16px; text-align: center; min-height: 44px; }
     .ask__p .mini__nav li.is-over { display: none; } .ask__p .mini__more { display: flex !important; }
     .ask__p .mini__main .is-new { outline: 0; } .ask__p .mini__main .is-new::before { display: none; } .ask__p .mini__main:has(> .is-new) { gap: 0; } .cap { min-height: 40px; }
-    .ask__foot { flex-wrap: wrap; position: sticky; bottom: 0; z-index: 2; margin: auto calc(var(--sp-4) * -1) calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); }
+    html { --bar-bottom: 72px; } .own { scroll-margin-bottom: 84px; } .ask__foot { flex-wrap: wrap; position: sticky; bottom: 0; z-index: 2; margin: auto calc(var(--sp-4) * -1) calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); }
     .ready__in { padding: var(--sp-5) var(--sp-4) var(--sp-10); } #note { flex-wrap: wrap; } #note .ui-btn { flex: 1 1 100%; }
   }
 </style>
@@ -114,7 +114,7 @@
     other: { page: ['briefcase', 'Work'], who: 'Clients', rows: [['9:00', 'Karen Doyle', 'First visit'], ['11:30', 'Harbour Dental', 'Monthly visit'], ['2:00', 'Hugh Pemberton', 'Follow-up']] } };
   const PEOPLE = [['SM', 1], ['TB', 3], ['PN', 5]];
   const usual = () => ({ work: 'clean', way: [], team: '', word: '' });
-  let a = usual(), step = 0, touched = false, skipped = [];
+  let a = usual(), step = 0, touched = false;
 
   function model() {
     const w = WORK[a.work || 'none'], word = a.work === 'other' && a.word.trim() ? a.word.trim() : w.page[1], N = [];
@@ -161,38 +161,45 @@
     $('opts').setAttribute('role', q.kind === 'radio' ? 'radiogroup' : 'group'); $('opts').setAttribute('aria-labelledby', 'title');
     $('opts').innerHTML = q.opts.map(([v, icon, t, s]) => `<label class="ui-choice ui-choice--card"><input class="${q.kind === 'radio' ? 'ui-radio' : 'ui-check'}" type="${q.kind}" name="${q.key}" value="${v}" ${[].concat(a[q.key]).includes(v) ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join('')
       + (step === 0 ? `<div class="ui-field own" id="own" ${a.work === 'other' ? '' : 'hidden'}><label class="ui-label" for="word">What do you call one piece of work, in the plural?</label><input class="ui-input" id="word" maxlength="20" placeholder="Visits, shoots, repairs" value="${E(a.word)}" autocomplete="off"></div>` : '');
-    $('back').hidden = step === 0; $('next').textContent = step === Q.length - 1 ? 'Open workspace' : 'Continue';
+    $('back').hidden = step === 0; $('skipall').textContent = step ? 'Skip the rest' : 'Skip all'; $('next').textContent = step === Q.length - 1 ? 'Open workspace' : 'Continue';
     preview(false); if (focus) { $('title').focus(); scrollTo(0, 0); }
   }
   $('opts').addEventListener('change', (e) => {
-    const q = Q[step]; if (e.target.name !== q.key) return; touched = true; skipped = skipped.filter((k) => k !== q.key);
+    const q = Q[step]; if (e.target.name !== q.key) return; touched = true;
     if (q.kind === 'radio') a[q.key] = e.target.value; else a[q.key] = [...$('opts').querySelectorAll(':checked')].map((x) => x.value);
     if (step === 0) { $('own').hidden = a.work !== 'other'; $('why').textContent = q.why; }
     preview(true);
   });
+  /* Pressed with a finger or a mouse, the field for the own word is next; with the arrow keys the focus stays on the answers. */
+  let pointer = false; addEventListener('pointerdown', () => (pointer = true), true); addEventListener('keydown', () => (pointer = false), true);
+  $('opts').addEventListener('click', (e) => { if (e.target.value !== 'other' || e.target.name !== 'work') return; if (pointer) setTimeout(() => $('word').focus()); else $('own').scrollIntoView({ block: 'nearest' }); });
   $('opts').addEventListener('input', (e) => { if (e.target.id === 'word') { a.word = e.target.value; preview(false); } });
-  const go = () => { if (step < Q.length - 1) { step++; question(true); } else enter('done'); };
-  $('q').onsubmit = (e) => { e.preventDefault(); go(); };
-  $('skip').onclick = () => { const q = Q[step]; a[q.key] = q.kind === 'radio' ? '' : []; if (!skipped.includes(q.key)) skipped.push(q.key); go(); };
-  $('back').onclick = () => { step--; question(true); };
-  $('skipall').onclick = () => { a = { work: '', way: [], team: '', word: '' }; enter('skipped'); };
-  function enter(how) {
+  /* The second press of a double press must not answer the next question. */
+  let moved = 0; const twice = () => { const soon = performance.now() - moved < 400; if (!soon) moved = performance.now(); return soon; };
+  const go = () => { if (step < Q.length - 1) { step++; question(true); } else enter(); };
+  $('q').onsubmit = (e) => { e.preventDefault(); if (!twice()) go(); };
+  $('skip').onclick = () => { if (twice()) return; const q = Q[step]; a[q.key] = q.kind === 'radio' ? '' : []; go(); };
+  $('back').onclick = () => { if (twice()) return; step--; question(true); };
+  $('skipall').onclick = () => { if (!step && !touched) a.work = ''; enter(); };
+  function enter() {
     $('ask').hidden = true; $('ready').hidden = false;
     const { N } = model(), items = N.map((n, i) => `<li><a class="ui-nav__item" href="#x" ${i ? '' : 'aria-current="page"'}>${I(n.icon)}<span>${E(n.label)}</span></a></li>`).join(''); $('rnav').innerHTML = $('rnav2').innerHTML = items;
-    $('rmain').innerHTML = body(false);
-    const left = Q.length - skipped.length, all = how === 'skipped' || left === 0;
+    $('rmain').innerHTML = body(false); $('rh').textContent = 'Today'; $('note').hidden = false;
+    const left = Q.filter((q) => a[q.key].length).length, all = !left;
     $('note-t').textContent = all ? 'This is the plain workspace' : 'Your workspace is ready';
     $('note-p').textContent = all ? 'Three short questions fit it to your work. The names and jobs below are examples.' : `Set up from ${left} answer${left > 1 ? 's' : ''}. The names and jobs below are examples and go when you add your own.`;
     $('again').textContent = all ? 'Answer them' : 'Change answers'; $('rh').focus(); scrollTo(0, 0);
   }
-  $('again').onclick = () => { if (!a.work && !a.way.length && !a.team) a = { ...usual(), work: '' }; $('ready').hidden = true; $('ask').hidden = false; step = 0; skipped = []; question(true); };
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  $('again').onclick = () => { if (!a.work && !a.way.length && !a.team) { a = { ...usual(), work: '' }; touched = true; } $('ready').hidden = true; $('ask').hidden = false; step = 0; question(true); };
+  document.addEventListener('click', (e) => { const l = e.target.closest('a[href="#x"]'); if (!l) return; e.preventDefault(); if ($('nav').open) ui.close('nav');
+    const i = [...l.closest('ul').children].indexOf(l.parentElement), name = l.textContent; for (const u of [$('rnav'), $('rnav2')]) [...u.children].forEach((x, k) => (k === i ? x.firstElementChild.setAttribute('aria-current', 'page') : x.firstElementChild.removeAttribute('aria-current')));
+    $('rh').textContent = name; $('note').hidden = i > 0; $('rmain').innerHTML = i ? `<div class="ui-empty"><h3>Nothing here yet</h3><p>This page fills up as you work. The examples are only on Today.</p></div>` : body(false); $('rh').focus(); scrollTo(0, 0); });
   function start(s) {
-    a = usual(); step = 0; skipped = []; touched = false; $('ready').hidden = true; $('ask').hidden = false;
+    a = usual(); step = 0; touched = false; $('ready').hidden = true; $('ask').hidden = false;
     if (s === 'several') { a.way = ['book', 'quote', 'repeat']; step = 1; }
     if (s === 'own-word') { a.work = 'other'; a.word = 'Repairs'; touched = true; }
-    if (s === 'finished') { a.way = ['quote', 'repeat']; a.team = 'few'; return enter('done'); }
-    if (s === 'skipped') { a.work = ''; return enter('skipped'); }
+    if (s === 'finished') { a.way = ['quote', 'repeat']; a.team = 'few'; return enter(); }
+    if (s === 'skipped') { a.work = ''; return enter(); }
     question(false);
   }
   document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);

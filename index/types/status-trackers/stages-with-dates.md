@@ -87,6 +87,7 @@ The stages run down the page, name above date, with the line at the left. This h
 - watch: One glance: the current stage in words, a ring of five parts and the expected day.
 - voice: "Your order is on the way. It arrives on Wednesday between 9 and 1." The date, never the list of stages.
 - email: The heading and a still picture of the stages as a table, with one button to the live page.
+- Equivalent to [Order status email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
 
 ## Also consider
 
@@ -98,7 +99,6 @@ The stages run down the page, name above date, with the line at the left. This h
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - Alternative to [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
 - Alternative to [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
-- Alternative to [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 
 ## Tested by agents, not by people
 

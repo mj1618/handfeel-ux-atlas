@@ -105,7 +105,10 @@
     }
     if (wait && id('code')) {
       const c = id('code');
-      c.oninput = () => { c.value = c.value.replace(/\D/g, ''); if (c.hasAttribute('aria-invalid')) { c.removeAttribute('aria-invalid'); id('code-e').hidden = true; } if (c.value.length === 6) check(); };
+      /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+      let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+      const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+      c.oninput = (e) => { if (tidying) return; if (!undoing(e)) retype(c, c.value.replace(/\D/g, '')); if (c.hasAttribute('aria-invalid')) { c.removeAttribute('aria-invalid'); id('code-e').hidden = true; } if (c.value.length === 6) check(); };
       id('again').onclick = () => { send(); c.value = ''; c.focus(); };
       id('fix').onclick = () => { const w = wait; wait = null; hush(); edit('email'); id('in').value = w; id('in').select(); };
       id('stop').onclick = () => { wait = null; hush(); draw(); back('email'); ui.say('Nothing changed. You still sign in with ' + A.email); };

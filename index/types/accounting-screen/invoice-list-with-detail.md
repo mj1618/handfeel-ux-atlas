@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Businesses that send invoices every week and have to follow them up
 - Avoid when: Customers pay at once, as in a shop, or hundreds of invoices are handled in bulk: use a full-width table
 - Gains: List, paper and payment history without leaving the page; Going through the late ones takes one arrow key each; Writing and sending happen in the same place
-- Costs: The list shows only name, amount and state; Needs about 1,100 px for list, paper and history; Nothing for many invoices at once
+- Costs: The list shows only name, amount and state; Needs about 1,100 px for list, paper and history; Nothing for many invoices at once; The list does not show who was reminded today: open the invoice
 - Seen in: Zoho Books
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/invoice-list-with-detail.html (add `?state=late`, `?state=payment-found`, `?state=writing`, `?state=paid`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/invoice-list-with-detail-phone.jpg)
@@ -36,10 +36,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Late: oldest due date first. Not due yet: next due date first. Paid and drafts: newest number first, 12 rows, then 20 more
 - Search looks in all tabs: customer, number, amount
-- One filled button, by status: draft "Send invoice", late "Send reminder", sent "Record payment", payment found "Match it", paid none
+- One filled button, by status: draft "Send invoice", late "Send reminder", sent "Record payment", payment found "Match it", paid none. After a reminder nothing is filled and the button says "Remind again"
 - Drafts save while you type. They get their number at once
-- Sending and reminders wait 10 seconds with Undo
+- Sending and reminders wait 10 seconds with Undo. The history says "goes out in 10 seconds" until it has gone. An empty message is refused
 - More than is owed is refused with the difference. Less leaves the invoice in Unpaid as part paid
+- "Not this one" at a payment found in the bank turns the invoice back to late, with Undo
 - The history holds: sent, opened, payments, reminders with the answer, and what comes next
 - "Opened by the customer" is shown only when it is known
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list fills the screen. Pressing a row opens the invoice as its own page with a back arrow, what is owed and the history first, the paper under it. The actions stay at the bottom.
+The list fills the screen. Pressing a row opens the invoice as its own page with a back arrow, the customer over the number, what is owed and the history first, the paper under it. A payment found in the bank stands above all that. The actions stay at the bottom.
 
 ## Accessibility
 
@@ -82,7 +83,7 @@ The list fills the screen. Pressing a row opens the invoice as its own page with
 
 ## The same job elsewhere
 
-- phone: List, then invoice as a full page. Writing an invoice is a page of fields with the paper behind a "Preview" button.
+- phone: List, then invoice as a full page. Writing an invoice is a page of fields with the paper under them.
 - tablet: The same two panes in landscape. In portrait the history goes above the paper.
 - watch: A notice "Ashgrove Dental paid $6,930.00", nothing to do.
 

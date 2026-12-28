@@ -96,6 +96,7 @@ One column. The side column becomes one row under the box, "14 files and instruc
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
 - Alternative to [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
 - Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
+- Alternative to [Chat with your documents](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/chat-with-your-documents.md) in AI product pages: Ask your own files; each answer opens the exact sentence it comes from, on its page, beside it.
 
 ## Tested by agents, not by people
 

@@ -33,22 +33,23 @@
   .look details { border-top: 1px solid var(--line); } .look summary { padding: 9px 0; cursor: pointer; } .look details p, .look details ol { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .look details ol { padding-left: 20px; }
   .facts { margin: 0; padding: 0; list-style: none; } .facts li { padding: 9px 0; border-top: 1px solid var(--line); }
 
-  .used { width: min(880px, 100%); }
+  .used { width: min(880px, 100%); } .used h1:has(+ .lead[hidden]) { margin-bottom: var(--sp-5); }
   .used .ui-pagehead { margin-bottom: var(--sp-5); } .used .ui-alert { margin-bottom: var(--sp-5); }
-  .svc { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .svc li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 116px; gap: var(--sp-4); align-items: center; padding: 8px 0; border-top: 1px solid var(--line); min-height: 52px; }
+  .svc { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .svc li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 116px 32px; gap: var(--sp-2) var(--sp-3); align-items: center; padding: 8px 0; border-top: 1px solid var(--line); min-height: 52px; }
+  .svc .ui-error { grid-column: 1 / -1; margin: 0; } .more { margin-top: var(--sp-4); }
   .svc .ok { justify-self: end; display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); white-space: nowrap; }
   @media (max-width: 640px) {
     .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top { margin-bottom: var(--sp-5); }
     .bar .ui-control { flex: 1 1 100%; margin: 0; } .bar .ui-segment { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; }
     .grid { gap: var(--sp-3); } .tpl { min-height: 0; } .tpl--empty { flex-direction: row; justify-content: flex-start; text-align: left; flex-wrap: wrap; column-gap: var(--sp-3); } .tpl--empty .ui-icon { margin: 0; } .tpl--empty .tpl__n { flex: 1 1 100%; max-width: none; padding-left: 36px; }
     .look { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pick label { min-height: 48px; } .look summary { padding: 13px 0; }
-    .svc li { grid-template-columns: minmax(0, 1fr) 108px; row-gap: 6px; } .svc li > :first-child { grid-column: 1 / -1; } .svc .ok { justify-self: start; order: 3; min-height: 40px; }
+    .svc li { grid-template-columns: minmax(0, 1fr) 68px 44px; padding: 12px 0; } .svc li > :first-child { grid-column: 1 / 3; } .svc .ok { justify-self: start; min-height: 44px; grid-column: 2 / 4; } .svc .rm { grid-row: 1; grid-column: 3; } .svc .rm, .svc .ok .ui-btn, .more { min-height: 44px; } .svc .rm { min-width: 44px; }
   }
 </style>
 </head>
 <body>
 <main class="wrap" id="choose">
-  <div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b></div>
+  <div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b><button class="ui-btn" id="keep" hidden>Back to my services</button></div>
   <h1 id="h" tabindex="-1">Start with a set-up for your trade</h1>
   <p class="lead">Each one brings services with example prices, checklists and messages. You can change all of it later.</p>
   <div class="bar"><span class="ui-segment" role="group" aria-label="Whose set-ups" id="whose"><button aria-pressed="true" data-value="all">All trades</button><button aria-pressed="false" data-value="mine">Yours (2)</button></span>
@@ -60,7 +61,7 @@
   <div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b><button class="ui-btn" id="change">Change set-up</button></div>
   <h1 id="uh" tabindex="-1">Services</h1><p class="lead" id="ulead"></p>
   <div class="ui-alert ui-alert--info" id="ual"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="ual-t"></p><p>Clients see a service once you have confirmed its price.</p></div><button class="ui-btn ui-btn--sm" id="okall">Confirm all</button></div>
-  <ul class="svc" id="svc"></ul>
+  <ul class="svc" id="svc" aria-label="Services"></ul><button class="ui-btn more" id="uadd2"><i data-ui-icon="plus"></i>Add a service</button>
   <div class="ui-empty" id="uempty" hidden><i data-ui-art="files"></i><h3>No services yet</h3><p>Add the first thing you sell, or take a set-up for your trade after all.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="uadd">Add a service</button><button class="ui-btn" id="uback">See the set-ups</button></div></div>
 </main>
 <dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="look" aria-labelledby="look-t">
@@ -87,19 +88,20 @@
     { id: 'm1', name: 'Oakline Windows', own: true, note: 'Your other business, with its own prices', s: S('Windows, single storey, 1 h 30 min, 175; Windows, two storeys, 2 h 30 min, 285; Shopfront, 30 min, 48; Gutter clean, 2 h, 235'), c: [['Before you start', ['Check ladder and ground', 'Move pot plants and furniture']]] },
     { id: 'm2', name: 'Oakline Cleaning, old account', own: true, note: 'Saved by Tom Becker on 14 November', s: S('Weekly home clean, 2 h, 135; End of lease clean, 5 h, 410; Office clean, 2 h, 170'), c: [['Weekly home clean', ['Kitchen', 'Bathrooms', 'Floors']]] }];
   const all = [...SETS, ...MINE], n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
-  let whose = 'all', mine = [], from = null, cur = null;
+  let whose = 'all', mine = [], from = null, cur = null, lone = '';
 
   const card = (t) => `<li><button class="tpl" data-id="${t.id}"><b>${t.name}</b>${t.fit ? `<span class="tpl__fit">${t.fit}</span>` : t.note ? `<span class="tpl__n" style="margin:0">${t.note}</span>` : ''}<ul>${t.s.slice(0, 3).map((s) => `<li><span>${s.name}</span><span>${D(s.price)}</span></li>`).join('')}</ul><span class="tpl__n">${n(t.s.length, 'service')}, ${n(t.c.length, 'checklist')}, 3 messages</span></button></li>`;
-  const empty = '<li><button class="tpl tpl--empty" data-id="empty">' + I('plus') + '<b>Start empty</b><span class="tpl__n">Add your own services, one by one</span></button></li>';
+  const first = (q) => q[0].toUpperCase() + q.slice(1, 40);
+  const empty = (q) => `<li><button class="tpl tpl--empty" data-id="empty">${I('plus')}<b>Start empty</b><span class="tpl__n">${q ? `With “${E(first(q))}” as your first service` : 'Add your own services, one by one'}</span></button></li>`;
   function draw() {
     const q = $('find').value.trim(), pool = whose === 'mine' ? MINE : SETS, hit = pool.filter((t) => ui.matches(`${t.name} ${t.more ?? ''} ${t.s.map((s) => s.name).join(' ')}`, q));
-    $('grid').innerHTML = empty + hit.map(card).join('');
+    lone = hit.length ? '' : q; $('grid').innerHTML = empty(lone) + hit.map(card).join(''); $('keep').hidden = !mine.length;
     $('none').hidden = hit.length > 0 || !q;
-    $('none').textContent = `No set-up for “${q}”. Start empty, or clear the search and take the closest trade: you can rename everything in it.`;
+    $('none').textContent = $('none').hidden ? '' : `No set-up for “${q}”. Start empty, or clear the search and take the closest trade: you can rename its services.`;
   }
   $('find').addEventListener('input', draw);
   $('whose').addEventListener('ui:change', (e) => { whose = e.detail.value; draw(); });
-  $('grid').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (!b) return; if (b.dataset.id === 'empty') return take(null, []); lookInside(b.dataset.id, b); });
+  $('grid').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (!b) return; if (b.dataset.id === 'empty') { take(null, []); if (lone) { add(first(lone)); } return; } lookInside(b.dataset.id, b); });
 
   function lookInside(id, by) {
     const t = cur = all.find((x) => x.id === id); $('look-t').textContent = t.name;
@@ -124,19 +126,30 @@
   function page() {
     const open = mine.filter((x) => !x.ok).length;
     $('ulead').textContent = from ? `From “${from.name}”, with ${n(from.c.length, 'checklist')} and 3 messages.` : '';
-    $('ulead').hidden = !from; $('uempty').hidden = mine.length > 0; $('ual').hidden = !open; $('ual-t').textContent = `${n(open, 'example price')} to confirm`;
-    $('svc').hidden = !mine.length;
-    $('svc').innerHTML = mine.map((s, i) => `<li><span class="ui-two"><span>${E(s.name)}</span><small>${s.len}</small></span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" value="${s.price || ''}" data-i="${i}" aria-label="Price of ${E(s.name)}"></span><span class="ok">${state(s, i)}</span></li>`).join('');
+    $('ulead').hidden = !from; $('uempty').hidden = mine.length > 0; $('ual').hidden = !open; $('ual-t').textContent = `${n(open, 'price')} to confirm`;
+    $('svc').hidden = $('uadd2').hidden = !mine.length;
+    $('svc').innerHTML = mine.map(li).join('');
   }
-  const state = (s, i) => (s.ok ? `${I('check', 'sm')}Confirmed` : `<button class="ui-btn ui-btn--sm" data-ok="${i}" aria-label="Confirm the price of ${E(s.name)}">Confirm price</button>`);
-  function mark(i) { mine[i].ok = true; const li = $('svc').children[i], had = li.contains(document.activeElement); li.lastElementChild.innerHTML = state(mine[i], i); const open = mine.filter((x) => !x.ok).length; $('ual').hidden = !open; $('ual-t').textContent = `${n(open, 'example price')} to confirm`; if (had) ($('svc').querySelector('[data-ok]') ?? $('uh')).focus(); if (!open) ui.toast('All prices are confirmed. Clients can book now.', { kind: 'good' }); }
-  $('svc').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (!b) return; const f = b.closest('li').querySelector('input'); if (!mine[b.dataset.ok].price) { f.setAttribute('aria-invalid', 'true'); ui.say('Enter a price first'); return f.focus(); } mark(+b.dataset.ok); });
-  $('svc').addEventListener('change', (e) => { const i = e.target.dataset.i, v = parseFloat(e.target.value.replace(/[,$\s]/g, '')); if (v > 0) { mine[i].price = v; e.target.removeAttribute('aria-invalid'); if (!mine[i].ok) mark(+i); } else { e.target.setAttribute('aria-invalid', 'true'); ui.say('Enter a price above 0'); } });
-  $('svc').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('.ui-input')) return; const f = e.target, i = +f.dataset.i; e.preventDefault(); if (!(parseFloat(f.value.replace(/[,$\s]/g, '')) > 0)) { f.setAttribute('aria-invalid', 'true'); return ui.say('Enter a price above 0'); } const next = $('svc').children[i + 1]?.querySelector('input') ?? $('uh'); if (!mine[i].ok && +f.value === mine[i].price) mark(i); next.focus(); next.select?.(); });
-  $('okall').onclick = () => { mine.forEach((s) => (s.ok = s.price > 0)); page(); $('uh').focus(); if (mine.every((s) => s.ok)) ui.toast('All prices are confirmed. Clients can book now.', { kind: 'good' }); };
+  const li = (s, i) => `<li data-i="${i}"><span class="ui-control"><input class="ui-input" data-f="name" value="${E(s.name)}" placeholder="What you sell" aria-label="Name of service ${i + 1}" aria-describedby="e${i}">${s.len ? `<span class="ui-control__affix">${s.len}</span>` : ''}</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-f="price" inputmode="decimal" value="${s.price || ''}" aria-label="Price of ${E(s.name || 'service ' + (i + 1))}" aria-describedby="e${i}"></span><span class="ok">${state(s)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon rm" data-rm aria-label="Remove ${E(s.name || 'service ' + (i + 1))}">${I('x', 'sm')}</button><p class="ui-error" id="e${i}" hidden>${I('alert', 'sm')}<span></span></p></li>`;
+  const state = (s) => (s.ok ? `${I('check', 'sm')}Confirmed` : `<button class="ui-btn ui-btn--sm" data-ok aria-label="Confirm the price of ${E(s.name || 'this service')}">Confirm price</button>`);
+  const put = (row, f) => row.querySelector(`[data-f=${f}]`), money = (v) => parseFloat(v.replace(/[,$\s]/g, ''));
+  function wrong(row, f, t) { for (const x of ['name', 'price']) if (x === f && t) put(row, x).setAttribute('aria-invalid', 'true'); else put(row, x).removeAttribute('aria-invalid'); const p = row.querySelector('.ui-error'); p.hidden = !t; p.lastElementChild.textContent = t || ''; if (t) ui.say(t); return !t; }
+  /* A service is confirmed with a name and a price above 0. Says what is missing, in the row. */
+  function good(row) { const s = mine[row.dataset.i]; if (!s.name) { wrong(row, 'name', 'Give this service a name'); put(row, 'name').focus(); return false; } if (!(money(put(row, 'price').value) > 0)) { wrong(row, 'price', 'Enter a price above 0'); put(row, 'price').focus(); return false; } return wrong(row); }
+  function tell() { const open = mine.filter((x) => !x.ok).length; $('ual').hidden = !open; $('ual-t').textContent = `${n(open, 'price')} to confirm`; return open; }
+  function mark(row) { const s = mine[row.dataset.i]; if (s.ok) return; s.ok = true; const o = row.querySelector('.ok'), had = o.contains(document.activeElement); o.innerHTML = state(s); const open = tell(); if (had) ($('svc').querySelector('[data-ok]') ?? $('uh')).focus(); if (!open) ui.toast('All prices are confirmed. Clients can book now.', { kind: 'good' }); }
+  function add(name = '') { mine.push({ name, len: '', price: 0, ok: false }); page(); const row = $('svc').lastElementChild; put(row, name ? 'price' : 'name').focus(); }
+  $('svc').addEventListener('click', (e) => { const row = e.target.closest('li'), i = row && +row.dataset.i; if (e.target.closest('[data-ok]') && good(row)) mark(row);
+    if (e.target.closest('[data-rm]')) { const was = [...mine], gone = mine.splice(i, 1)[0]; page(); ($('svc').children[i] ?? $('svc').lastElementChild)?.querySelector('[data-rm]').focus(); if (!mine.length) $('uh').focus(); ui.toast(`${gone.name || 'The service'} is removed`, { action: 'Undo', onAction() { mine = was; page(); } }); } });
+  $('svc').addEventListener('change', (e) => { const row = e.target.closest('li'), s = mine[row.dataset.i]; if (e.target.dataset.f === 'name') { s.name = e.target.value.trim(); if (s.name) wrong(row); else wrong(row, 'name', 'Give this service a name'); return; }
+    const v = money(e.target.value); if (!(v > 0)) return wrong(row, 'price', 'Enter a price above 0'); s.price = v; wrong(row); if (s.name) mark(row); });
+  $('svc').addEventListener('keydown', (e) => { const f = e.target.dataset.f; if (e.key !== 'Enter' || !f) return; e.preventDefault(); const row = e.target.closest('li'), s = mine[row.dataset.i]; if (f === 'name') { s.name = e.target.value.trim(); if (s.name) wrong(row); put(row, 'price').focus(); return put(row, 'price').select(); }
+    if (!good(row)) return; s.price = money(e.target.value); mark(row); const next = row.nextElementSibling; if (next) { put(next, 'price').focus(); put(next, 'price').select(); } else $('uadd2').focus(); });
+  $('okall').onclick = () => { mine.forEach((s) => (s.ok = s.price > 0 && !!s.name)); page(); const left = [...$('svc').children].find((x) => !mine[x.dataset.i].ok); if (left) return good(left); $('uh').focus(); if (mine.every((s) => s.ok)) ui.toast('All prices are confirmed. Clients can book now.', { kind: 'good' }); };
   const back = () => { $('used').hidden = true; $('choose').hidden = false; draw(); $('h').focus(); scrollTo(0, 0); };
   $('change').onclick = back; $('uback').onclick = back;
-  $('uadd').onclick = () => { mine.push({ name: 'New service', len: '1 h', price: 0, ok: false }); page(); $('svc').querySelector('input').focus(); };
+  $('uadd').onclick = $('uadd2').onclick = () => add();
+  $('keep').onclick = () => { $('choose').hidden = true; $('used').hidden = false; page(); $('uh').focus(); scrollTo(0, 0); };
 
   function start(s) {
     mine = []; from = null; whose = 'all'; $('find').value = ''; $('used').hidden = true; $('choose').hidden = false; if ($('look').open) ui.close('look');

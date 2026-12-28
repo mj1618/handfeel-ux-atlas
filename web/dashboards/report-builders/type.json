@@ -15,7 +15,10 @@
     "analytics explorer",
     "scheduled reports",
     "report templates",
-    "ask your data"
+    "ask your data",
+    "self-service reporting",
+    "report writer",
+    "cross tab"
   ],
   "tags": [
     "reports",
@@ -30,7 +33,7 @@
     {
       "if": "People know which figure they want and how to split it",
       "use": "choose-the-parts",
-      "because": "Measure, split, filter and period answer most questions, and the chart follows each choice."
+      "because": "Measure, split, filter and period answer most questions, and every figure opens its orders."
     },
     {
       "if": "Most people build a report twice a year or less",
@@ -40,22 +43,22 @@
     {
       "if": "The result is a list of records with subtotals, to check, print or export",
       "use": "column-report-builder",
-      "because": "It is the only one that keeps every order, employee or invoice as its own row."
+      "because": "It is the only one that shows every order, employee or invoice in the report itself."
     },
     {
-      "if": "The same readers need the same figures each week, or only when something is wrong",
+      "if": "The same readers need the same figures each week or month, or only when something is wrong",
       "use": "sent-by-itself",
       "because": "They never sign in. Add it to any of the others."
     },
     {
       "if": "Two splits have to be read against each other, by people who know spreadsheets",
       "use": "pivot-table-builder",
-      "because": "Moving one field turns the whole table round, and every cell opens its orders."
+      "because": "Moving one field turns the whole table round, and months stand beside each other."
     },
     {
       "if": "People know the question but not your field names, and mistakes are cheap",
       "use": "ask-and-check",
-      "because": "The reading stands beside the answer, so a wrong guess is seen and put right."
+      "because": "The reading stands beside the answer and unused words are named, so a wrong guess is seen."
     },
     {
       "if": "Questions limit a total, such as products that sell well and come back often",
@@ -82,7 +85,7 @@
         "One measure and one split",
         "What fields are called",
         "Totals split one or two ways",
-        "Definition under the chart",
+        "Press a figure for orders",
         "Good: parts in a sheet",
         "Medium"
       ],
@@ -90,7 +93,7 @@
         "A ready question",
         "Nothing",
         "About ten common questions",
-        "Answer written as a sentence",
+        "A sentence, then the orders",
         "Very good",
         "Low: one page, many settings"
       ],
@@ -99,12 +102,12 @@
         "Which columns you want",
         "Lists with groups and subtotals",
         "Every row is there",
-        "Fair: table scrolls sideways",
+        "Fair: totals fit, rows scroll",
         "Medium"
       ],
       "sent-by-itself": [
         "A finished report",
-        "Days, or a limit",
+        "A day, or a limit",
         "The same question, again",
         "Preview, test, past weeks",
         "Very good",
@@ -115,14 +118,14 @@
         "How rows and columns work",
         "Two splits against each other",
         "Press a figure for orders",
-        "Poor: wide table, no dragging",
+        "Fair: more than 3 columns scroll",
         "High"
       ],
       "ask-and-check": [
         "Your own words",
         "Only your question",
         "What the data has words for",
-        "The reading beside the answer",
+        "The reading, then the orders",
         "Good, also by dictation",
         "High: language model and checks"
       ],
@@ -155,6 +158,7 @@
   ],
   "pitfalls": [
     "A figure without its definition. \"Sales\" can be before or after discounts, refunds and GST: say which, under the chart.",
+    "A total nobody can open. When a figure looks odd, people need the records behind it, one press away.",
     "Averaging averages. Work out the total of a rate or an average again from all records, never from the rows above it.",
     "Emptying the screen while somebody changes something. Keep the last good result until the new one is there.",
     "Colours that move to another series when a filter changes. Tie a colour to its value.",
@@ -163,7 +167,8 @@
     "Saving the dates instead of the rule. Next month everybody opens November again.",
     "A preview that looks like everything. Write \"the first 20 of 1,204\", and count the total over all rows.",
     "A report that breaks when a field is deleted. Leave that column out, name who removed it, and keep the rest.",
-    "Alerts that go off nearly every week. Show how often the limit would have been crossed before it is switched on."
+    "Alerts that go off nearly every week. Show how often the limit would have been crossed before it is switched on.",
+    "Enter in any field that starts the sending. Only the button may send something to other people."
   ],
   "usedIn": [
     "report-library-pages",
@@ -309,12 +314,12 @@
       "usefulness": 62,
       "idea": "Pick a measure, a split and filters in a side panel; the chart follows at once.",
       "bestFor": "People who make their own reports every month and know the words of the business: shop owners, team leads, analysts.",
-      "avoidWhen": "People come twice a year, or need single records in the result.",
+      "avoidWhen": "People come twice a year, or need single records in the result. Take analytics-report-pages/metric-explorer when people explore and keep nothing; this one when people build reports to save and open again.",
       "tradeoffs": {
         "gains": [
           "Each choice shows its effect at once",
           "Four kinds of choices cover most questions",
-          "Easy to save, copy and change later"
+          "Every figure opens the orders behind it"
         ],
         "costs": [
           "The person has to know what to measure",
@@ -341,13 +346,14 @@
           "Choose. The menu closes, title, chart and table change at once, and the focus goes to the new box",
           "\"Add a filter\" asks for the field, then opens a list of values to tick. The chart follows every tick",
           "Press a measure in the table head to put it in the chart",
-          "Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
+          "Press any figure, in the chart or the table, for the orders it is made of, largest first",
+          "Save asks for a name, filled in from the title and the filters, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
         ],
         "behaviour": [
           "Up to 4 measures, 2 splits and any number of filters. An add button disappears when its limit is reached",
           "The chart shows one measure, the table all of them. One axis, never two",
           "Bars are sorted by the measure, months and weekdays by their own order. Choosing Month as first split changes bars to a line",
-          "More than 11 parts: the 10 largest, and the rest together in one grey bar. For rates no such bar, only the note \"The 10 highest of 19\"",
+          "More than 11 parts: the 10 largest as bars, and the rest together as one grey line with its amount, without a bar when it would be longer than the scale. For rates no such line, only the note \"The 10 highest of 19\"",
           "A second split divides the bars into at most 4 colours, or 3 and \"Everything else\". A rate cannot be stacked: one bar for each part, and the second split only in the table",
           "A colour stays with its value when filters change",
           "The table shows 20 rows and a button for all",
@@ -359,7 +365,7 @@
         "states": [
           "Default: net sales by category",
           "Empty: \"Choose something to measure\" and three starts. Save is off",
-          "Too many: 289 customers become 10 bars, one grey bar and a table of 20 rows",
+          "Too many: 289 customers become 10 bars, one line for all others and a table of 20 rows",
           "Nothing: \"No orders match\", the filters in words, one button to remove each, and \"Look at this year\"",
           "Restricted: \"Without Wholesale. You may not see those orders, so no figure here includes them.\" and who can give access"
         ],
@@ -367,7 +373,7 @@
           "Tab: through the panel from top to bottom, then the result",
           "Enter on a box: open its menu; type to search it",
           "Arrow keys: move in the menu. Escape: close it",
-          "Cmd or Ctrl + Z: undo. With Shift: redo"
+          "Cmd or Ctrl + Z: undo. With Shift: redo. While typing in a field it belongs to that field"
         ],
         "phone": "Only the result is on the page. A bar at the bottom has \"Change parts\", which opens the panel as a sheet, and Save. \"Show the result\" closes the sheet.",
         "a11y": [
@@ -465,16 +471,19 @@
           "Change a menu. Sentence, chart and title follow: \"Which categories are returned most?\"",
           "\"Back to the template\" appears as soon as something differs from it",
           "Press a question under \"People often ask next\" to go on, or \"All questions\" to go back",
+          "Press a figure for the orders it is made of. The Back button of the browser leads from a report to the questions",
           "Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
         ],
         "behaviour": [
           "About ten questions, the most asked first. The pictures use real figures of the usual period",
+          "A share names what it is a share of: \"33.6% of all net sales in the online store\"",
           "The menus hold only measures and splits that still answer the question. \"None of these\" opens the same page with everything in the menus",
-          "Search covers the question, measure, split and synonyms: \"refunds\" finds \"returned most\"",
+          "Search covers the question, measure, split and synonyms: \"refunds\" finds \"returned most\", \"money\" finds \"sell best\"",
           "A rate needs at least 10 pieces sold; products below that are left out, and the page says how many",
-          "The current month is named as unfinished: \"December has $78,796 after 27 days\"",
+          "The current month is named as unfinished: \"$78,796 after only 27 days\"",
           "A template that lacks data stays visible, says what is missing and links to it",
-          "Going back returns to the card that was opened, with search and topic as they were"
+          "Going back returns to the card that was opened, with search and topic as they were",
+          "Each question opens as a chart, also after another one was shown as a table"
         ],
         "states": [
           "Default: the gallery",
@@ -561,7 +570,7 @@
         "costs": [
           "Long and wide, no picture of the result",
           "Says little about change over time",
-          "Hard to use on a phone"
+          "On a phone the rows scroll sideways"
         ]
       },
       "seenIn": [
@@ -581,15 +590,15 @@
           "Drag the grip to another place, or press a column name and choose Move left",
           "Choose Group by. The rows gather under headings, the largest group first",
           "Press a column name for all that can be done to it: sort, group by, filter, sum or average in the totals, move, take out",
-          "Switch on \"Only totals\" to fold away the rows",
+          "Switch on \"Only totals\": the rows and the text columns go, and names and totals stand side by side",
           "Download makes a spreadsheet file with every row and the same columns; the groups become its first columns",
-          "Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
+          "Save asks for a name, filled in from the title and the filters, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
         ],
         "behaviour": [
           "One row is one product on one order. The page says what a row is",
-          "The preview shows 4 rows for each group, or 20 without groups, and \"Show 20 more of 190\". Totals always count all rows",
+          "The preview shows 4 rows for each group, or 20 without groups, then \"Show 20 more of 190\" or \"Show the last 14\". Totals always count all rows",
           "Two levels of groups. Choosing \"Group by\" in a column menu makes that the first level",
-          "Groups are sorted by net sales, months and weekdays by their own order",
+          "Groups are sorted by net sales, and in \"Only totals\" by the column that was sorted. Months and weekdays keep their own order",
           "Number columns are added up unless the column menu says average or nothing. An average is marked \"avg\"",
           "Filters: tick values, or \"more than\" an amount, applied while typing",
           "The last column cannot be taken out",
@@ -609,7 +618,7 @@
           "Enter on a column name: its menu. Enter on a group: fold or unfold",
           "Escape: close a menu, or the filter box"
         ],
-        "phone": "The table keeps its columns and scrolls sideways. \"Columns\" at the bottom opens groups and columns as a sheet, with the same grips to drag. Lists for a phone should have three or four columns.",
+        "phone": "Each group carries its main total next to its name, so it can be read without scrolling. The rows scroll sideways. \"Only totals\" fits the screen. \"Columns\" at the bottom opens groups and columns as a sheet, with the same grips to drag.",
         "a11y": [
           "A real table: aria-sort on the column heads, aria-expanded on the group buttons",
           "A moved column is announced: \"Product, column 2 of 6\"",
@@ -667,9 +676,9 @@
       "id": "sent-by-itself",
       "name": "Scheduled reports and alerts",
       "usefulness": 52,
-      "idea": "A saved report goes out by email on set days, or only when a figure crosses a limit.",
+      "idea": "A saved report goes out by email every week or month, or only when a figure crosses a limit.",
       "bestFor": "Managers, owners and outside bookkeepers who read the same figures and rarely sign in.",
-      "avoidWhen": "People must act within minutes, or need to ask further: send them to the live report.",
+      "avoidWhen": "People must act within minutes, or need to ask further: send them to the live report. Take imports-exports/scheduled-export when another system or a bookkeeper needs the rows as a file; this one when people read the figures in the email.",
       "tradeoffs": {
         "gains": [
           "Readers need no account and no habit",
@@ -691,21 +700,22 @@
       "spec": {
         "anatomy": [
           "Left: Report, When (On fixed days, or Only when something happens), To, Attach, Start sending, Send me a test",
-          "Fixed days: seven day buttons, a time, and the next date in words",
+          "Fixed days: every week on one or more days, or every month on the 1st, 5th or 15th; a time, and the next date in words",
           "Only when: figure, below or above, limit, and the last 12 weeks as bars with the limit as a dashed line",
-          "Right: the message as it will arrive, with subject, sentence, bars, files and a way to stop it",
+          "Right: the message as it will arrive, with subject, sentence, bars, what the measure counts, files and a way to stop it",
           "After starting: rule, readers and next date, Pause, Change, and a list of what was sent"
         ],
         "flow": [
-          "Choose days and time. \"Next one: Monday 4 January, 7:00 am\" follows",
+          "Choose every week or every month, day and time. \"Next one: Monday 4 January, 7:00 am\" follows",
           "Or set a limit. The bars that would have caused a message turn dark: \"It would have been sent 3 times in the last 12 weeks\"",
           "Add people by name, or type any email address",
           "Press \"Send me a test\". Only the maker gets it, and the page says when it was sent",
           "Press \"Start sending\". The page turns into the overview with the next date"
         ],
         "behaviour": [
-          "The preview uses real figures: last week for fixed days, the last week that crossed the limit for an alert",
-          "The subject carries the figure: \"Net sales by category: $19,488 last week\"",
+          "Only the button \"Start sending\" starts it. Enter in a field never does, because other people get the message",
+          "The preview uses real figures: last week or last month for fixed days, the last week that crossed the limit for an alert",
+          "The subject carries the figure: \"Net sales by category: $75,670 in November\"",
           "A new figure or direction sets a limit that would have been crossed about twice in 12 weeks",
           "More than 8 of 12 weeks: a warning that such a message is soon ignored. None: the lowest or highest week is named",
           "A reader with fewer rights gets a copy without those rows, and it says so. The maker sees this beside the names",
@@ -720,7 +730,7 @@
           "Never: \"It would not have been sent once\"",
           "Test: \"Test sent to hana@larkfield.example at 9:41 am\"",
           "Sent: overview with past messages, one not delivered",
-          "No day or no reader: the message stands at that field, and nothing starts"
+          "No day, no limit or no reader: the message stands at that field, and nothing starts"
         ],
         "keyboard": [
           "Tab through the form in reading order. Space: a day on or off",
@@ -790,7 +800,7 @@
       "usefulness": 48,
       "idea": "Drag fields into rows, columns, values and filters; the table turns as you move them.",
       "bestFor": "Finance, operations and anybody who already uses pivot tables in a spreadsheet.",
-      "avoidWhen": "People have never seen a pivot table, or mostly work on a phone.",
+      "avoidWhen": "People have never seen a pivot table, or mostly work on a phone. Take tree-tables/two-directions when a few ready choices for rows and columns are enough; this one when people build their own report from many fields.",
       "tradeoffs": {
         "gains": [
           "Two splits side by side in one table",
@@ -822,7 +832,7 @@
           "Drag a field from one box to another to move it, or out of the boxes to remove it",
           "Press a row to open its second level",
           "Press any figure for the orders behind it, largest first, with a sum that equals the figure",
-          "Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
+          "Save asks for a name, filled in from the title and the filters, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
         ],
         "behaviour": [
           "A drag starts after 5 px, so a press still opens the menu. Escape stops it",
@@ -847,9 +857,9 @@
           "Enter on a field: menu with \"Add to rows\", \"Move before category\", \"Take out\"",
           "Enter on the plus of a box: list of fields",
           "Enter on a figure: its orders. Escape: back to the figure",
-          "Cmd or Ctrl + Z: undo"
+          "Cmd or Ctrl + Z: undo. While typing in a field it belongs to that field"
         ],
-        "phone": "The list of fields and dragging go away. The four boxes stand two by two, and the plus in each opens the fields as a sheet. The table scrolls sideways with its first column in place.",
+        "phone": "The list of fields and dragging go away. The four boxes stand two by two, and the plus in each opens the fields as a sheet. Names and three months fit; more columns scroll sideways with the names in place.",
         "a11y": [
           "Everything a drag does is also in a menu",
           "A move is announced: \"Channel is now in columns\"",
@@ -882,7 +892,8 @@
         "choose-the-parts",
         "column-report-builder",
         "step-by-step-query-builder",
-        "data-tables"
+        "data-tables",
+        "tree-tables/two-directions"
       ],
       "states": [
         "default",
@@ -931,7 +942,7 @@
           "Question field over the full width with Ask",
           "Answer: one sentence, period and limits in words, chart or table, definition, and a small field \"Change it: only Carlton, or by month\"",
           "Panel at the right, \"How I understood it\": one row for each part with the words it came from, a menu with what they were taken for, and a mark where it is a guess",
-          "Last line of the panel: words that were not used"
+          "Right under the answer, with a warning sign: words that were not used"
         ],
         "flow": [
           "Type a question and press Enter. The reading appears at once, the figures after it",
@@ -939,17 +950,20 @@
           "Put it right in the menu. The answer follows, and the mark becomes \"You chose this\"",
           "Tick \"Always read “Christmas” like this\" to have it kept for the next question",
           "Go on in the small field: \"only Carlton by category\" changes those parts and keeps the rest",
+          "Press a figure for the orders it is made of",
           "Save. The reading is saved, not the sentence"
         ],
         "behaviour": [
           "A guess is everything the question left open or that has more than one meaning, with one short reason",
           "Nothing named to count: net sales. No split: category. No dates: this quarter. All three marked as guesses",
-          "Words without a match are listed as not used. They never disappear silently",
+          "Words without a match stand next to the answer as not used. They never disappear silently",
+          "Everyday words count too: \"earned\", \"money\", \"kind of goods\" and \"website\" are read as net sales, category and online store",
           "No data for it: no figure at all, but what is missing and the closest thing that can be shown",
           "\"Other dates\" in the period menu opens a field for the first and last day",
           "Parts with fewer than 5 pieces are left out of rates, and the page says so",
           "A limit can be changed to another value or removed with its cross",
-          "The question stays in the field and can be edited"
+          "The question stays in the field and can be edited",
+          "A question with nothing to count shows the example questions at once"
         ],
         "states": [
           "Default: answer with two guesses",
@@ -964,7 +978,7 @@
           "Tab: from the answer to the small field, then the parts of the reading in order",
           "Up and Down in a menu: another meaning"
         ],
-        "phone": "The reading stands above the answer, because it decides whether the answer is right. Save sticks to the bottom. The microphone on the keyboard fills in the question.",
+        "phone": "The answer comes first as one sentence, then the reading, then the chart, so a wrong reading is seen before the figures are used. Save sticks to the bottom. The microphone on the keyboard fills in the question.",
         "a11y": [
           "The answer sentence is announced when the figures arrive and after each correction",
           "Each menu has the name of its part: What to count, For each, Period",
@@ -1035,8 +1049,8 @@
         ],
         "costs": [
           "The order of steps has to be understood",
-          "Takes a lot of height",
-          "More choices for each question than any other form"
+          "The longest way to a simple total",
+          "Takes a lot of height"
         ]
       },
       "seenIn": [
@@ -1047,7 +1061,7 @@
         "anatomy": [
           "Left, a little more than half: numbered steps, joined by a line with a plus between them",
           "Step: number, name (Start with, Keep only, Summarise, Sort, Keep the first), rows left after it, menu; under it its settings on one or more lines",
-          "Under the last step: four buttons for the next one",
+          "Under the last step: \"Add a step\" with four buttons",
           "Right: the first 14 rows after the last step, or after the step that was chosen"
         ],
         "flow": [
@@ -1057,7 +1071,8 @@
           "Keep only: net sales more than $2,000 and refund rate more than 5%. 6 rows are left: products that sell and come back",
           "Press the number of rows of any step to see the table as it is at that point",
           "Press a plus between two steps to put one in between",
-          "Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule (\"this quarter\"), so the report moves on by itself"
+          "Press a figure in a summary for the orders it is made of",
+          "Save asks for a name, filled in from the title and the filters, and who can open it. All steps are kept and run again on new orders"
         ],
         "behaviour": [
           "Every step takes a table and gives a table, so each kind may come anywhere and more than once",
@@ -1067,7 +1082,8 @@
           "A step can be switched off to see what it does, moved, or deleted with Undo",
           "Changing a step below the one on show goes back to the final result",
           "The lines inside Keep only are joined with \"and\"",
-          "A second Summarise can count rows, or take the average or highest of a column"
+          "A second Summarise can count rows, or take the average or highest of a column",
+          "Measures and fields are added from a menu that opens on a press, never by moving through a closed list"
         ],
         "states": [
           "Default: products that sell well and come back",
@@ -1080,9 +1096,9 @@
           "Tab: through a step from left to right, then to the plus",
           "Enter on a row count: show that point",
           "Enter on the menu of a step: move up, move down, switch off, delete",
-          "Cmd or Ctrl + Z: undo"
+          "Cmd or Ctrl + Z: undo the last change of a step. While typing in a field it belongs to that field"
         ],
-        "phone": "Steps over the full width. The result opens as a sheet from \"See 6 rows\" at the bottom, or from the count in a step.",
+        "phone": "Steps over the full width. The end result opens as a sheet from \"See 6 rows\" at the bottom, one step from its own count. When a step needs a look, the same button leads to that step.",
         "a11y": [
           "Steps are an ordered list with headings",
           "Each count is a toggle button: \"Step 2, 474 rows: show them\"",
@@ -1166,19 +1182,22 @@
         "flow": [
           "Copy the table with its headings and paste it. The search starts at once",
           "Read the verdict and the names: \"Kitchenware\" is Kitchen",
-          "Press a marked figure to see why it differs: by how much, over how many orders, and whether another definition or a single order explains it",
+          "Press a marked figure to see why it differs: by how much, over how many orders, and whether another definition or a single order explains it. \"See the orders\" lists them",
           "Choose \"Use the live figure\" to settle it, or another measure in the menu if the match is wrong",
+          "Press any other figure for the orders it is made of",
           "Save. From then on it counts from the orders, with a new column every month"
         ],
         "behaviour": [
           "All measures are tried, for all channels together and for each channel alone. The one with the most equal figures wins, then the one with the smallest difference",
+          "The table may come with tabs, as from a spreadsheet, or with commas, as from a CSV file",
           "Equal means within $1 or 0.05%, because spreadsheets round",
           "Over 60% equal is a match. Below that the page says \"No measure agrees\", names the closest and how far away it is, and the button becomes \"Save with the closest\"",
           "Names count as equal when they are the same, or one begins with or contains the other. The page shows every translation",
           "Months are read in the usual short and long forms. Without a year it is this year",
           "A total row in the pasted table is left out and worked out again",
           "Other explanations are tried in this order: another measure, the amount of one order, a round difference that looks like a typing mistake, a later refund",
-          "The pasted table is not kept after saving"
+          "The pasted table is not kept after saving",
+          "A match says how many figures it rests on. With only a few small figures it can be chance"
         ],
         "states": [
           "Default: match with one difference",

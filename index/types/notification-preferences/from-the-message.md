@@ -85,6 +85,7 @@ Most people open it here. One column, both buttons full width and at least 44 px
 - [Notification volume review](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/volume-review.md): See which kinds sent the most last week, how many you opened, and turn those down.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
 
 ## Tested by agents, not by people
 

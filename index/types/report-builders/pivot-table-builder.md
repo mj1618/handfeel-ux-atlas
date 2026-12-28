@@ -4,10 +4,10 @@
 Drag fields into rows, columns, values and filters; the table turns as you move them.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Finance, operations and anybody who already uses pivot tables in a spreadsheet.
-- Avoid when: People have never seen a pivot table, or mostly work on a phone.
+- Avoid when: People have never seen a pivot table, or mostly work on a phone. Take tree-tables/two-directions when a few ready choices for rows and columns are enough; this one when people build their own report from many fields.
 - Gains: Two splits side by side in one table; One move gives a completely different view; Every figure opens the orders it is made of
 - Costs: The four boxes need learning; Wide tables on small screens; Shows everything and points at nothing
 - Seen in: Google Sheets, Splunk, Google Analytics
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Drag a field from one box to another to move it, or out of the boxes to remove it
 4. Press a row to open its second level
 5. Press any figure for the orders behind it, largest first, with a sum that equals the figure
-6. Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
+6. Save asks for a name, filled in from the title and the filters, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
 
 ## Behaviour
 
@@ -56,11 +56,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter on a field: menu with "Add to rows", "Move before category", "Take out"
 - Enter on the plus of a box: list of fields
 - Enter on a figure: its orders. Escape: back to the figure
-- Cmd or Ctrl + Z: undo
+- Cmd or Ctrl + Z: undo. While typing in a field it belongs to that field
 
 ## On a phone
 
-The list of fields and dragging go away. The four boxes stand two by two, and the plus in each opens the fields as a sheet. The table scrolls sideways with its first column in place.
+The list of fields and dragging go away. The four boxes stand two by two, and the plus in each opens the fields as a sheet. Names and three months fit; more columns scroll sideways with the names in place.
 
 ## Accessibility
 
@@ -86,4 +86,12 @@ The list of fields and dragging go away. The four boxes stand two by two, and th
 - [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
 - [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
-- Alternative to [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+- [Pivot table](https://mj1618.github.io/handfeel-ui-library/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
+
+## Tested by agents, not by people
+
+- Feel: Powerful once the four boxes make sense. Several answers stand side by side in one table.
+- Reached 12 of 12 goals, 1.5 presses on average, ease 5.7 of 7
+- Easy: Last month, this month and the total are in one view; A drag has a lit-up target, and the same is in a menu; Replacing a full column can be undone; A figure opens its orders in one press
+- Hard: Rows, columns, values and filters have to be learned first; Nothing points at the largest figure until shading is on; On a phone the four boxes push the table below the middle of the screen
+- Verdict: ship

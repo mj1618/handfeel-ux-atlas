@@ -4,7 +4,7 @@
   "origin": "sourced",
   "equivalentOf": "trend-charts",
   "summary": "See the last 24 hours at home against a comfortable band, and turn the dial back to any time.",
-  "description": "A thick line shows how warm, damp or stale the living room was in the last 24 hours. A green band marks what is comfortable, and the line changes colour where it leaves the band. Bars below show when the heating, the fan or an open window was at work, so the reason is next to the change. The dial moves back in half hours and the large number becomes the value at that time, and so do the three small ones. A question by voice moves the line there as well.",
+  "description": "A thick line shows how warm, damp or stale the living room was in the last 24 hours. A green band marks what is comfortable, and the line changes colour where it leaves the band. Bars below show when the heating, the fan or an open window was at work, so the reason is next to the change. The dial moves back in half hours and the large number becomes the value at that time, and so do the three small ones. A question by voice moves the line there as well, and when an hour could be morning or afternoon it asks which.",
   "level": "component",
   "tier": "specialist",
   "usefulness": 29,
@@ -71,7 +71,7 @@
     "A display smaller than about 5 inches: show the value and one word",
     "Exact figures for a landlord or a doctor: use a table"
   ],
-  "a11y": "The chart is a slider that reads the time, the value, the word and whether the heating was on. Too cold and too warm are words as well as colours. Text is 18 px or larger, buttons are 56 to 68 px. Answers to questions are read out. Gap: the axis has only times, so exact values need the dial.",
+  "a11y": "The chart is a slider that reads the time, the value, the word and whether the heating was on. Too cold and too warm are words as well as colours. Text is 18 px or larger, buttons are 56 to 68 px. Answers to questions are read out. While an answer covers the three tiles they cannot be focused, and focus that was there moves to the chart. Gap: the axis has only times, so exact values need the dial.",
   "controls": [
     {
       "input": "Dial (wheel) or Left / Right",
@@ -94,12 +94,32 @@
       "does": "The sensor gave no reading"
     },
     {
-      "input": "Voice: how cold did it get last night, when was the heating on, humidity at 7 am",
-      "does": "Goes to that time and answers in a sentence"
+      "input": "Voice: how cold did it get last night, was the heating on at 5:30 am, humidity at 7 am",
+      "does": "Goes to that time and answers in a sentence that names the time"
+    },
+    {
+      "input": "Voice: when was the air bad, when was it too cold, when was the heating on",
+      "does": "Says from when to when. The line goes to the worst moment, or to the start of the last run"
+    },
+    {
+      "input": "Voice: an hour without am or pm",
+      "does": "While an earlier time is shown, it means the same half of the day. From now, it asks which one, with two buttons, or say am or pm"
+    },
+    {
+      "input": "Voice: undo, or go back",
+      "does": "Returns to what was shown before the last question"
+    },
+    {
+      "input": "Voice: anything else",
+      "does": "Says what can be asked. The screen stays as it is"
+    },
+    {
+      "input": "Touch on the answer, or Escape",
+      "does": "Closes it. Presses in its first half second are ignored"
     }
   ],
   "simulates": "The dial is the mouse wheel or the arrow keys. The voice button sends the recognised words, and the microphone on the screen says what can be asked.",
-  "portingNotes": "Android with Compose: Canvas in a full-screen activity, rotary input through onRotaryScrollEvent. ESP32 or LVGL thermostats: lv_chart with 145 points, redrawn once every ten minutes. Store the readings on the device, so that the chart works without the internet.",
+  "portingNotes": "Android with Compose: Canvas in a full-screen activity, rotary input through onRotaryScrollEvent. ESP32 or LVGL thermostats: lv_chart with 145 points, redrawn once every ten minutes. Store the readings on the device, so that the chart works without the internet. Voice: match the whole sentence against a short list of questions, not single words, and keep the hour open until am or pm is known.",
   "tasks": [
     "Say how cold it got last night and when",
     "Find out whether the heating was on at that time",

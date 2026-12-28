@@ -135,6 +135,8 @@
   });
   /* the redraw every second would take the button from under a slow finger, so it waits */
   addEventListener('pointerdown', () => { held = performance.now(); }); ['pointerup', 'pointercancel'].forEach((x) => addEventListener(x, () => setTimeout(() => { held = -1e9; })));
+  /* a press beside the buttons leaves the focus where it was */
+  addEventListener('mousedown', (e) => { if (!e.target.closest('button')) e.preventDefault(); });
   addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 40) { const d = Math.sign(turn); turn -= d * 40; step(d); } }, { passive: false });
   addEventListener('keydown', (e) => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); return step(d); }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial content calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same on every content page */
+body { margin: 0; background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 42px; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+.pic svg { width: 82%; height: 82%; } .pic--1 { background: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .pic--2 { background: color-mix(in oklab, var(--c2) 16%, var(--surface)); } .pic--3 { background: color-mix(in oklab, var(--c3) 16%, var(--surface)); } .pic--4 { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); }
+.pic--none { border: 1px dashed var(--line-field); background: none; color: var(--text-muted); }
+.miss { display: inline-flex; align-items: flex-start; gap: 4px; color: var(--warn); font-size: var(--fs-13); line-height: 18px; } .miss .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .with-bar { padding-bottom: 88px; } }
+
+/* this page */
+.page { padding: 24px 32px 40px; max-width: 1440px; margin: 0 auto; display: grid; gap: 16px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .head > div { flex: 1 1 320px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.015em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .tools .span { margin: 0 8px 0 4px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .tools .gap { flex: 1; } .faces { display: flex; } .face { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .face:hover { background: var(--wash-2); } .face[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 24px; align-items: start; }
+.cal { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 52px 52px; } .week + .week { border-top: 1px solid var(--line); } .names { background: var(--bg); border-bottom: 1px solid var(--line); } .names span { padding: 6px 10px; color: var(--text-muted); font-size: var(--fs-13); } .names span + span { border-left: 1px solid var(--line); }
+.day { min-height: 142px; padding: 6px; display: flex; flex-direction: column; gap: 6px; min-width: 0; } .day + .day { border-left: 1px solid var(--line); } .day__n { margin: 0; padding: 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .day__n i { display: none; font-style: normal; } .day.is-today .day__n { color: var(--accent); font-weight: var(--fw-strong); } .day.is-past, .day.is-off { background: var(--bg); } .day.is-over { background: color-mix(in oklab, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+.card { position: relative; display: grid; gap: 6px; width: 100%; padding: 8px 9px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; user-select: none; } .card:hover { background: var(--bg); } .card[data-drag] { cursor: grab; } .card.is-at { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .card b { font-weight: var(--fw-medium); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .card .foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; } .card .ui-status { font-size: var(--fs-13); } .card.is-live { border-color: transparent; background: none; } .card.is-live b { color: var(--text-muted); font-weight: var(--fw-regular); } .card .miss { font-size: var(--fs-12); } .late { color: var(--bad); font-size: var(--fs-12); font-weight: var(--fw-medium); } .card.is-lifted { visibility: hidden; }
+.free { flex: 1; display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 72px; width: 100%; padding: 8px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .free b { font-weight: var(--fw-medium); color: var(--text); } .free:hover, .free[aria-expanded="true"] { background: var(--wash-accent); border-color: var(--accent); }
+.tray { display: grid; gap: 8px; padding: 0; position: sticky; top: 16px; } .tray h2 { margin: 0; font-size: var(--fs-14); line-height: 32px; font-weight: var(--fw-strong); } .tray h2 span { margin-left: 4px; color: var(--text-muted); font-weight: var(--fw-regular); } .tray p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .tray.is-over { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 2px; }
+.ghost.ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; } .is-dragging * { cursor: grabbing !important; }
+#rhythm .ui-help { margin: 12px 0 0; } #pop { width: 340px; max-width: calc(100vw - 24px); } .pop { display: grid; gap: 14px; } .pop h3 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .pop h3:focus { outline: 0; } .pop p { margin: 0; } .pop .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .pop .meta > span { display: inline-flex; align-items: center; gap: 6px; } .pop .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fits { list-style: none; margin: 0 -8px; padding: 0; } .fits button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fits button:hover { background: var(--wash-1); } .fits .ui-status { font-size: var(--fs-13); align-self: start; } .fits .miss { grid-column: 1 / -1; } .none { padding: 0 8px; color: var(--text-muted); }
+@media (max-width: 1080px) and (min-width: 861px) { .page { padding: 20px 16px 32px; } .desk { grid-template-columns: minmax(0, 1fr) 200px; gap: 16px; } .week { grid-template-columns: repeat(5, minmax(0, 1fr)) 34px 34px; } .names span { padding: 6px; } }
+@media (max-width: 860px) {
+  .page { padding: 16px 16px 24px; } .desk { grid-template-columns: minmax(0, 1fr); } .tray { position: static; } .week.names { display: none; } .cal { border: 0; border-radius: 0; display: grid; gap: 20px; } .week { display: block; border: 0 !important; } .week::before { content: attr(data-t); display: block; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .day { min-height: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0; padding: 10px 0; border: 0 !important; border-bottom: 1px solid var(--line) !important; background: none !important; } .day.is-bare { display: none; } .day__n { padding: 8px 0 0; white-space: normal; } .day__n i { display: block; } .day > :not(.day__n) { grid-column: 2; margin: 3px 0; } .day > .day__n { grid-row: 1 / span 4; } .free { min-height: 52px; } .card { padding: 10px 12px; font-size: var(--fs-14); line-height: 20px; } .face { width: 44px; height: 44px; } .tools .gap { display: none; } .tools .faces { flex: 1; } #only span { display: none; } .tools .faces { margin-left: -6px; } .hint { display: none; } #pop { width: auto; max-width: none; }
+}
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Larkfield Guides</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#articles">Articles</a><a class="ui-tab" href="#calendar" aria-current="page">Calendar</a><a class="ui-tab" href="#board">Board</a><a class="ui-tab" href="#audit">Audit</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Nora Eklund, you">NE</span></div></header>
+<main class="page with-bar">
+  <header class="head"><div><h1>Content calendar</h1><p id="lead" role="status"></p></div><button class="ui-btn" data-ui-popover="rhythm"><i data-ui-icon="refresh"></i><span id="rh"></span></button><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New article</button></header>
+  <div class="tools"><button class="ui-btn ui-btn--icon" id="prev" aria-label="A week earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="A week later"><i data-ui-icon="chevron-right"></i></button><span class="span" id="span"></span><button class="ui-btn ui-btn--ghost" id="today" hidden>This week</button><span class="gap"></span>
+    <div class="faces" role="group" aria-label="Only one writer" id="faces"></div><button class="ui-btn ui-btn--toggle" id="only" aria-label="Something missing" title="Only articles with something missing" aria-pressed="false"><i data-ui-icon="alert"></i><span>Something missing</span></button></div>
+  <div class="desk"><div class="cal" id="cal"></div><aside class="tray" id="tray" aria-label="Articles without a date"></aside></div>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#articles"><i data-ui-icon="file"></i><span>Articles</span></a><a href="#calendar" aria-current="page"><i data-ui-icon="calendar"></i><span>Calendar</span></a><a href="#board"><i data-ui-icon="board"></i><span>Board</span></a><a href="#audit"><i data-ui-icon="list-check"></i><span>Audit</span></a></nav>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Article"><div class="pop" id="pop-in"></div></div>
+<div class="ui-popover ui-popover--sheet" id="rhythm" popover><fieldset class="ui-choices"><legend>New articles go live on</legend><div id="rdays" class="ui-choices"></div></fieldset><p class="ui-help">At 6:00 am, Sydney time. Empty days show up on the calendar.</p></div>
+<script>
+// Larkfield makes invoicing software for small businesses. Five people write its blog, Guides. It is Monday 28 December 2026, 10:40 am.
+  // A new article goes live every Monday, Wednesday and Friday at 6:00 am. Every content page uses the same articles and people.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, TODAY = '2026-12-28';
+  const TEAM = { nora: ['Nora Eklund', 'NE', 1], sam: ['Sam Okoro', 'SO', 2], lucy: ['Lucy Tran', 'LT', 3], ben: ['Ben Ashworth', 'BA', 4], marta: ['Marta Silva', 'MS', 5] };
+  const TOPICS = { pay: 'Getting paid', tax: 'Tax', run: 'Running a business', story: 'Customer stories', news: 'Product news' };
+  const STATES = { idea: 'Idea', writing: 'Writing', review: 'In review', ready: 'Ready', live: 'Live' };
+  const first = (k) => TEAM[k][0].split(' ')[0];
+  const face = (k, size = 'xs') => k ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>` : `<span class="nobody" aria-hidden="true">${icon('user', 'sm')}</span>`;
+  const day = (iso, year) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}${year || d.getFullYear() < 2026 ? ` ${d.getFullYear()}` : ''}`; };
+  const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n));
+  const pic = (a) => a.art ? `<span class="pic pic--${a.tone}" aria-hidden="true">${ui.art(a.art)}</span>` : `<span class="pic pic--none" aria-hidden="true">${icon('image', 'sm')}</span>`;
+  const miss = (text) => `<span class="miss">${icon('alert', 'sm')}<span>${esc(text)}</span></span>`;
+  // [id, title, writer, topic, state, goes or went live, what is missing, picture, tone, readers in 30 days, last change]
+  const ARTICLES = [
+    ['terms', 'Payment terms explained: 7, 14 or 30 days?', 'nora', 'pay', 'review', '2026-12-30', ['Picture description', 'Working link'], 'calendar', 1, 0, '2026-12-28'],
+    ['templates', '10 invoice templates for tradespeople', 'lucy', 'pay', 'ready', '2027-01-01', [], 'files', 2, 0, '2026-12-23'],
+    ['rate', 'How to set your hourly rate', 'sam', 'run', 'review', '2027-01-04', [], 'money', 3, 0, '2026-12-27'],
+    ['bas', 'December quarter BAS: a step-by-step checklist', 'ben', 'tax', 'writing', '2027-01-06', ['Picture'], '', 0, 0, '2026-12-22'],
+    ['cards', 'New: accept card payments on your invoices', 'marta', 'news', 'ready', '2027-01-11', [], 'done', 4, 0, '2026-12-21'],
+    ['quote', 'Quote or estimate: which one should you send?', 'lucy', 'run', 'writing', '2027-01-13', ['Picture'], '', 0, 0, '2026-12-27'],
+    ['cleaning', 'How a two-person cleaning company gets paid in 5 days', 'marta', 'story', 'review', '2027-01-15', ['Customer’s approval'], 'people', 2, 0, '2026-12-18'],
+    ['letter', 'How to write a late payment letter that a customer will actually answer', '', 'pay', 'idea', '2027-01-18', ['Writer'], '', 0, 0, '2026-12-14'],
+    ['cashflow', 'Cash flow for beginners', 'sam', 'run', 'writing', '2027-01-20', [], 'money', 1, 0, '2026-12-24'],
+    ['deposits', 'Deposits: how much to ask for, and when', 'sam', 'pay', 'ready', '', [], 'money', 2, 0, '2026-12-16'],
+    ['overseas', 'What to write on an invoice for a customer overseas', 'lucy', 'pay', 'writing', '', ['Picture'], '', 0, 0, '2026-12-11'],
+    ['phone', 'Can you run a business from your phone?', '', 'run', 'idea', '', ['Writer'], '', 0, 0, '2026-12-09'],
+    ['reminders', '5 polite reminders for a late invoice', 'sam', 'pay', 'live', '2026-12-28', [], 'chat', 3, 212, '2026-12-28'],
+    ['first', 'How to write your first invoice', 'lucy', 'pay', 'live', '2024-03-12', [], 'files', 1, 8420, '2025-02-04'],
+    ['gst', 'When do you have to register for GST?', 'ben', 'tax', 'live', '2024-08-20', [], 'search', 3, 5260, '2025-07-08'],
+    ['numbers', 'Invoice numbers: how to choose a system', 'ben', 'pay', 'live', '2024-09-03', [], 'files', 4, 3910, '2025-11-12'],
+    ['orders', 'Purchase orders for small businesses', 'sam', 'run', 'live', '2025-06-17', [], 'box', 2, 2650, '2026-05-19'],
+    ['sole', 'Sole trader or company: what changes?', 'ben', 'run', 'live', '2024-05-21', [], 'people', 1, 2240, '2025-10-01'],
+    ['receipts', 'Which receipts do you have to keep, and for how long?', 'ben', 'tax', 'live', '2025-07-01', [], 'files', 3, 1870, '2026-06-30'],
+    ['po', 'What is a purchase order?', 'lucy', 'run', 'live', '2023-11-08', [], 'box', 4, 1480, '2024-01-15'],
+    ['accountant', 'What to ask an accountant before you hire one', 'marta', 'run', 'live', '2025-10-07', [], 'chat', 2, 1120, '2026-10-07'],
+    ['hartley', 'How Hartley Plumbing stopped chasing invoices', 'marta', 'story', 'live', '2026-10-14', [], 'people', 1, 940, '2026-12-28'],
+    ['tablet', 'Larkfield for tablets is here', 'marta', 'news', 'live', '2023-08-02', [], 'done', 2, 36, '2023-08-02'],
+    ['hours', 'Our support hours over the 2024 holidays', 'lucy', 'news', 'live', '2024-12-16', [], 'calendar', 4, 14, '2024-12-16'],
+  ].map(([id, t, by, topic, st, on, need, art, tone, readers, changed]) => ({ id, t, by, topic, st, on, at: '6:00 am', need, art, tone, readers, changed }));
+  const get = (id) => ARTICLES.find((a) => a.id === id);
+  const ready = (fn) => { const go = () => setTimeout(fn, 0); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
+
+/* the plan */
+  const S = ui.state; let list = ARTICLES.map((a) => ({ ...a })); if (S === 'empty') list = [];
+  let from = TODAY, who = '', only = false, days = [1, 3, 5], at = '';
+  const WEEKS = 4, dow = (iso) => ui.date.fromIso(iso).getDay(), DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const KIND = { idea: '', writing: 'ui-status--part', review: 'ui-status--part', ready: 'ui-status--done ui-status--info', live: 'ui-status--done' };
+  const pass = (a) => (!who || a.by === who) && (!only || a.need.length), filtered = () => who || only;
+  const away = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.fromIso(TODAY)) / 864e5);
+  const late = (a) => a.on && a.st !== 'live' && a.st !== 'ready' && away(a.on) <= 2 ? `Not ready, ${away(a.on) === 1 ? '1 day' : away(a.on) + ' days'} left` : '';
+  const missing = (a) => a.need.length ? miss(a.need.map((n, i) => i ? n.toLowerCase() : n).join(', ') + ' missing') : '';
+  const card = (a) => `<button class="card ${a.st === 'live' ? 'is-live' : ''} ${at === a.id ? 'is-at' : ''}" data-id="${a.id}" ${a.st === 'live' ? '' : 'data-drag'} aria-haspopup="dialog"><b>${esc(a.t)}</b>${late(a) ? `<span class="late">${late(a)}</span>` : ''}${missing(a)}<span class="foot"><span class="ui-status ${KIND[a.st]}">${STATES[a.st]}</span>${face(a.by)}<span class="ui-sr">${a.by ? TEAM[a.by][0] : 'Nobody writes it yet'}</span></span></button>`;
+  const free = () => { const out = []; for (let i = 1; i < WEEKS * 7; i++) { const d = plus(from, i); if (d > TODAY && days.includes(dow(d)) && !list.some((a) => a.on === d)) out.push(d); } return out; };
+  function draw() {
+    let h = `<div class="week names">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((n) => `<span>${n}</span>`).join('')}</div>`; const empty = free();
+    for (let w = 0; w < WEEKS; w++) { const m = plus(from, w * 7); h += `<div class="week" data-t="${m === TODAY ? 'This week' : m === plus(TODAY, 7) ? 'Next week' : 'Week of ' + day(m)}">`;
+      for (let i = 0; i < 7; i++) { const d = plus(m, i), l = list.filter((a) => a.on === d && pass(a)), n = ui.date.fromIso(d), gap = empty.includes(d) && !filtered(); const lbl = n.getDate() === 1 || (!w && !i) ? ui.date.text(n, false) : n.getDate();
+        h += `<section class="day ${d === TODAY ? 'is-today' : ''} ${d < TODAY ? 'is-past' : ''} ${i > 4 ? 'is-off' : ''} ${!l.length && !gap ? 'is-bare' : ''}" data-day="${d}" aria-label="${day(d)}"><h3 class="day__n"><i>${ui.date.DAYS[n.getDay()].slice(0, 3)}</i>${lbl}</h3>${l.map(card).join('')}${gap ? `<button class="free" data-free="${d}" aria-haspopup="dialog" aria-label="${day(d)} is empty. Choose an article"><b>Empty</b><span>Choose an article</span></button>` : ''}</section>`; } h += '</div>'; }
+    $('#cal').innerHTML = h;
+    const un = list.filter((a) => !a.on && pass(a)).sort((a, b) => 'ready review writing idea'.indexOf(a.st) - 'ready review writing idea'.indexOf(b.st));
+    $('#tray').innerHTML = `<h2>No date yet <span>${un.length}</span></h2>${un.map(card).join('') || `<p>${filtered() ? 'None for this filter.' : 'Articles without a date wait here.'}</p>`}${un.length ? '<p class="hint">Drag one to a day.</p>' : ''}`;
+    const l = list.filter((a) => late(a)).length;
+    $('#lead').textContent = filtered() ? `${((n) => n === 1 ? '1 article' : n + ' articles')(list.filter((a) => pass(a) && a.on >= from && a.on < plus(from, 28)).length)} in these four weeks${who ? ` by ${first(who)}` : ''}${only ? ' with something missing' : ''}` : (empty.length > 2 ? `${empty.length} days are empty` : empty.length ? `${empty.map((d) => day(d)).join(' and ')} ${empty.length > 1 ? 'are' : 'is'} empty` : 'Every day has an article') + (l ? `. ${l === 1 ? 'One article goes' : l + ' articles go'} live soon and ${l === 1 ? 'is' : 'are'} not ready.` : '.');
+    $('#span').textContent = `${ui.date.text(ui.date.fromIso(from), false)} to ${ui.date.text(ui.date.fromIso(plus(from, 27)))}`; $('#today').hidden = from === TODAY;
+    $('#rh').textContent = days.length ? `${days.map((d) => DN[d].slice(0, 3)).join(', ')}` : 'No fixed days'; $('#only').setAttribute('aria-pressed', only);
+    $('#faces').innerHTML = Object.keys(TEAM).map((k) => `<button class="face" data-who="${k}" aria-pressed="${who === k}" aria-label="Only ${TEAM[k][0]}" title="${TEAM[k][0]}">${face(k, 'sm')}</button>`).join('');
+  }
+  function put(id, d, quietly) { const a = list.find((x) => x.id === id), old = a.on; if (old === d) return; a.on = d; ui.hide($('#pop')); at = ''; draw(); $(`[data-id="${id}"]`)?.focus({ preventScroll: true }); const same = d && list.find((x) => x !== a && x.on === d);
+    ui.toast(!d ? 'Taken off the calendar. It waits under “No date yet”' : `Goes live ${day(d)}, 6:00 am${same ? '. That day now has two articles' : ''}`, { action: 'Undo', onAction() { a.on = old; draw(); } }); }
+  /* one floating panel: an article, or what could fill an empty day */
+  function show(by, html) { ui.hide($('#pop')); $('#pop-in').innerHTML = html; ui.enhance($('#pop-in')); ui.show($('#pop'), by, { side: innerWidth > 860 ? 'right' : undefined }); }
+  function openCard(b) { const a = list.find((x) => x.id === b.dataset.id); at = a.id; $$('.card').forEach((c) => c.classList.toggle('is-at', c.dataset.id === at));
+    show(b, `<h3 tabindex="-1" autofocus>${esc(a.t)}</h3><div class="meta"><span class="ui-status ${KIND[a.st]}">${STATES[a.st]}</span><span>${face(a.by)}${a.by ? TEAM[a.by][0] : 'Nobody yet'}</span><span>${TOPICS[a.topic]}</span></div>${late(a) ? `<p class="late">${late(a)}</p>` : ''}${a.need.length ? `<div class="ui-stack ui-stack--sm">${a.need.map((n) => miss(n + ' missing')).join('')}</div>` : a.st === 'ready' ? '<p>Nothing is missing.</p>' : ''}
+      ${a.st === 'live' ? `<p>Went live ${a.on === TODAY ? 'today' : day(a.on)}, 6:00 am. ${a.readers.toLocaleString('en-AU')} readers so far.</p>` : `<div class="ui-field"><label class="ui-label" for="p-d">Goes live</label><div class="ui-control" data-ui-date id="p-box"><input class="ui-input" id="p-d" data-value="${a.on}" data-min="${plus(TODAY, 1)}" placeholder="Choose a day"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`}
+      <div class="acts"><button class="ui-btn" data-open>${a.st === 'live' ? 'See the article' : 'Open in the editor'}</button>${a.st !== 'live' && a.on ? '<button class="ui-btn ui-btn--ghost" data-off>Take off the calendar</button>' : ''}</div>`); }
+  function openFree(b) { const d = b.dataset.free, l = list.filter((a) => !a.on).sort((a, b) => 'ready review writing idea'.indexOf(a.st) - 'ready review writing idea'.indexOf(b.st)); at = '';
+    show(b, `<h3 tabindex="-1" autofocus>Article for ${day(d)}</h3>${l.length ? `<ul class="fits">${l.map((a) => `<li><button data-put="${a.id}" data-day="${d}"><span>${esc(a.t)}</span><span class="ui-status ${KIND[a.st]}">${STATES[a.st]}</span>${missing(a)}</button></li>`).join('')}</ul>` : '<p class="ui-muted">No article is waiting for a date.</p>'}<div class="acts"><button class="ui-btn" data-new="${d}">${icon('plus')}New article for this day</button></div>`); }
+  $('.desk').addEventListener('click', (e) => { if (moved) return; const f = e.target.closest('[data-free]'), c = e.target.closest('.card'); if (f) openFree(f); else if (c) openCard(c); });
+  $('#pop').addEventListener('toggle', (e) => { if (e.newState === 'closed') { at = ''; $$('.card.is-at').forEach((c) => c.classList.remove('is-at')); } });
+  $('#pop').addEventListener('ui:change', (e) => { if (e.target.id === 'p-box' && e.detail.value && at) put(at, e.detail.value); });
+  $('#pop').addEventListener('click', (e) => { const p = e.target.closest('[data-put]'); if (p) return put(p.dataset.put, p.dataset.day); if (e.target.closest('[data-off]')) return put(at, ''); const n = e.target.closest('[data-new]'); if (n) return add(n.dataset.new); if (e.target.closest('[data-open]')) { ui.toast(`Opens “${list.find((a) => a.id === at).t}”`); ui.hide($('#pop')); } });
+  function add(d) { const id = 'new' + list.length; list.push({ id, t: 'Untitled article', by: 'nora', topic: 'pay', st: 'idea', on: d, at: '6:00 am', need: ['Title'], art: '', tone: 0, readers: 0 }); ui.hide($('#pop')); draw(); const c = $(`[data-id="${id}"]`); c?.focus(); ui.toast(d ? `Added on ${day(d)}` : 'Added without a date', { action: 'Undo', onAction() { list = list.filter((a) => a.id !== id); draw(); } }); }
+  $('#new').addEventListener('click', () => add('')); 
+  /* drag with a mouse; with a finger or keys the day is changed in the panel */
+  let moved = false;
+  $('.desk').addEventListener('pointerdown', (e) => { const c = e.target.closest('[data-drag]'); if (!c || e.button || e.pointerType !== 'mouse') return; const x = e.clientX, y = e.clientY, r = c.getBoundingClientRect(); let g = null, over = null; moved = false;
+    const move = (ev) => { if (!g) { if (Math.hypot(ev.clientX - x, ev.clientY - y) < 5) return; moved = true; ui.hide($('#pop')); g = c.cloneNode(true); g.classList.add('ghost'); g.style.width = r.width + 'px'; document.body.append(g); c.classList.add('is-lifted'); document.body.classList.add('is-dragging'); }
+      g.style.transform = `translate(${r.left + ev.clientX - x}px, ${r.top + ev.clientY - y}px) rotate(1deg)`; const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.day, .tray'), ok = t && (t.id === 'tray' || t.dataset.day > TODAY) ? t : null; if (ok !== over) { over?.classList.remove('is-over'); ok?.classList.add('is-over'); over = ok; } };
+    const stop = (drop) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('keydown', esc1); g?.remove(); c.classList.remove('is-lifted'); over?.classList.remove('is-over'); document.body.classList.remove('is-dragging'); if (g && drop && over) put(c.dataset.id, over.dataset.day || ''); setTimeout(() => { moved = false; }, 0); };
+    const up = () => stop(true), esc1 = (ev) => { if (ev.key === 'Escape') stop(false); }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('keydown', esc1); });
+  $('.desk').addEventListener('dragstart', (e) => e.preventDefault());
+  /* what is shown */
+  $('#faces').addEventListener('click', (e) => { const k = e.target.closest('[data-who]')?.dataset.who; if (!k) return; who = who === k ? '' : k; draw(); $(`[data-who="${k}"]`).focus(); }); $('#only').addEventListener('click', () => { only = !only; draw(); });
+  $('#prev').onclick = () => { from = plus(from, -7); draw(); }; $('#next').onclick = () => { from = plus(from, 7); draw(); }; $('#today').onclick = () => { from = TODAY; draw(); $('#next').focus(); };
+  $('#rdays').innerHTML = [1, 2, 3, 4, 5].map((d) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${d}" ${days.includes(d) ? 'checked' : ''}><span>${DN[d]}</span></label>`).join(''); $('#rdays').addEventListener('change', () => { days = $$('#rdays input:checked').map((i) => +i.value); draw(); });
+  if (S === 'one-writer') who = 'lucy'; draw();
+  ready(() => { if (S === 'filling-friday') openFree($('[data-free="2027-01-08"]')); if (S === 'article-open') openCard($('[data-id="cleaning"]')); if (S === 'all-filled') { for (const [a, d] of [['deposits', '2027-01-08'], ['overseas', '2027-01-22']]) list.find((x) => x.id === a).on = d; draw(); } });
+</script>
+</body>
+</html>

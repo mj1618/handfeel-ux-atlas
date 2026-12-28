@@ -88,8 +88,8 @@
       if (k === 'country') { data.country = e.target.value; const c = COUNTRIES[data.country]; draw('country'); if (data.code.trim() && c.code) tidy(); ui.say(`Fields now follow ${c.name}`); }
       if (k === 'region') show('region', problem('region'));
     });
-    const tidy = () => { const c = COUNTRIES[data.country]; if (!c.code || !data.code.trim()) return; const t = c.code[3](data.code); if (t && c.code[1].test(t)) data.code = $('code').value = t; show('code', problem('code')); };
-    form.addEventListener('focusout', (e) => { const k = keyOf(e.target); if (!['line1', 'town', 'code'].includes(k) || !data[k].trim()) return; if (k === 'code') tidy(); else { data[k] = e.target.value = data[k].trim(); show(k, problem(k)); } if (k === 'line1') soft(); });
+    const tidy = () => { const c = COUNTRIES[data.country]; if (!c.code || !data.code.trim()) return; const t = c.code[3](data.code); if (t && c.code[1].test(t)) { data.code = t; ui.write($('code'), t); } show('code', problem('code')); };
+    form.addEventListener('focusout', (e) => { const k = keyOf(e.target); if (!['line1', 'town', 'code'].includes(k) || !data[k].trim()) return; if (k === 'code') tidy(); else { data[k] = data[k].trim(); ui.write(e.target, data[k]); show(k, problem(k)); } if (k === 'line1') soft(); });
     form.addEventListener('click', (e) => {
       if (e.target.closest('[data-more]')) { open = true; draw('line2'); soft(); }
       if (e.target.closest('[data-change]')) { draw('line1'); cap.textContent = 'Changing it'; }

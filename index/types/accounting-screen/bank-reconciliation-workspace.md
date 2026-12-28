@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Bookkeepers who clear a month of bank lines in one sitting
 - Avoid when: An owner does it now and then: use suggested pairs, or ask one plain question at a time
 - Gains: About twelve lines in view, one key for most of them; Sure matches go in one press, the rest are apart; What is left and the difference never leave the screen
-- Costs: Assumes the person knows the accounts; Reasons are short, and long ones are cut on narrow screens; Sixty lines are a long scroll on a phone
+- Costs: Assumes the person knows the accounts; Reasons are short, and long ones are cut on narrow screens; Sixty lines are a long scroll on a phone; No search: one payment among sixty is found by its date
 - Seen in: Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/bank-reconciliation-workspace.html (add `?state=two-fit`, `?state=split-line`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A bar that stays on top: bank balance, balance of the books, difference, "63 left" and progress
 3. Tabs with counts: To do, Need a look, Asked Ruth, Done. At the right the filled button "OK all 41 sure matches"
 4. One table: date, payee, out, in, then a firm line, then what it is in the books with the reason in grey, and one button: OK, Choose or Undo
-5. The current line is tinted. A line that needs a choice opens under itself: bank text at the left, answers at the right, with Split and Ask Ruth
+5. The current line is tinted. A line that needs a choice opens under itself, each half under its own side of the table: bank text at the left, answers at the right, with Split and Ask Ruth
 6. At the bottom of the window: the keys
 
 ## Flow
@@ -38,10 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 - A first payment to somebody new is a guess and says "Guess". It can be accepted, but the bulk button leaves it out
 - When two invoices fit, or the amount is short, nothing is chosen. OK appears after a choice
 - An accepted line stays in its place, grey, with Undo, until you change the tab
-- A second press within 400 ms does nothing, so a double-click never accepts two lines
+- A second press within 400 ms does nothing, so a double-click never accepts two lines. Holding Enter down accepts one line, not a row of them
 - A split can be accepted only when it adds up. The rest is shown while you type
-- Difference = the sum of all lines that are not done. Asked lines still count
+- Difference = the sum of all lines that are not done. Asked lines still count. It can grow while you work, and is zero only at the end
 - Undo takes back the last step, also the bulk one
+- Accepting and asking show no message over the table, the line itself changes. Only the bulk step has a toast
 
 ## States
 
@@ -56,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Up, Down: line before, next line
-- Enter: OK and go to the next line that is not done
+- Enter: OK and go to the next line that is not done. Works from the first moment, without a click
 - 1 to 4: choose an answer
 - S: split
 - A: ask the owner

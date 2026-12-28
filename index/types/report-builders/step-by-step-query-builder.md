@@ -4,12 +4,12 @@
 Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Analysts and operations people with questions in two stages, who would otherwise write SQL.
 - Avoid when: One measure and one split are enough: then this is the longest way there.
 - Gains: Can filter on totals, and summarise a summary; The row counts show where something got lost; Reads from top to bottom like instructions
-- Costs: The order of steps has to be understood; Takes a lot of height; More choices for each question than any other form
+- Costs: The order of steps has to be understood; The longest way to a simple total; Takes a lot of height
 - Seen in: Metabase
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/step-by-step-query-builder.html (add `?state=one-step`, `?state=broken`, `?state=nothing-left`, `?state=summary-of-a-summary`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/step-by-step-query-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/step-by-step-query-builder-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Left, a little more than half: numbered steps, joined by a line with a plus between them
 2. Step: number, name (Start with, Keep only, Summarise, Sort, Keep the first), rows left after it, menu; under it its settings on one or more lines
-3. Under the last step: four buttons for the next one
+3. Under the last step: "Add a step" with four buttons
 4. Right: the first 14 rows after the last step, or after the step that was chosen
 
 ## Flow
@@ -29,7 +29,8 @@ Rebuild it with the product's own components. Not tested yet.
 4. Keep only: net sales more than $2,000 and refund rate more than 5%. 6 rows are left: products that sell and come back
 5. Press the number of rows of any step to see the table as it is at that point
 6. Press a plus between two steps to put one in between
-7. Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
+7. Press a figure in a summary for the orders it is made of
+8. Save asks for a name, filled in from the title and the filters, and who can open it. All steps are kept and run again on new orders
 
 ## Behaviour
 
@@ -41,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing a step below the one on show goes back to the final result
 - The lines inside Keep only are joined with "and"
 - A second Summarise can count rows, or take the average or highest of a column
+- Measures and fields are added from a menu that opens on a press, never by moving through a closed list
 
 ## States
 
@@ -55,11 +57,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: through a step from left to right, then to the plus
 - Enter on a row count: show that point
 - Enter on the menu of a step: move up, move down, switch off, delete
-- Cmd or Ctrl + Z: undo
+- Cmd or Ctrl + Z: undo the last change of a step. While typing in a field it belongs to that field
 
 ## On a phone
 
-Steps over the full width. The result opens as a sheet from "See 6 rows" at the bottom, or from the count in a step.
+Steps over the full width. The end result opens as a sheet from "See 6 rows" at the bottom, one step from its own count. When a step needs a look, the same button leads to that step.
 
 ## Accessibility
 
@@ -85,3 +87,12 @@ Steps over the full width. The result opens as a sheet from "See 6 rows" at the 
 - [Pivot table builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/pivot-table-builder.md): Drag fields into rows, columns, values and filters; the table turns as you move them.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - [Analysis notebook](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/analysis-notebook.md) in Analytics report pages: A document of text and live charts that explains one question from top to bottom.
+
+## Tested by agents, not by people
+
+- Feel: Exact and honest, but work. You always know why a row is missing, and you pay in presses.
+- Reached 12 of 12 goals, 3.2 presses on average, ease 5 of 7
+- Easy: The only one that can say: sold more than $2,000 and came back more than 5%; The number of rows after each step shows where something got lost; A broken step says what is wrong and offers to move; Any step can be looked at by itself
+- Hard: Eight presses for a total that others give in two or three; You must know that a filter before Summarise is not the same as one after it; On a phone the steps and their result are never seen together
+- Still open: Too much for people who only want a total: put a simpler builder in front of it.
+- Verdict: ship-with-caveats

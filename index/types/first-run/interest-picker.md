@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands
 - Avoid when: Work tools with nothing to recommend, or so little content that every pick looks the same
 - Gains: Quick and pleasant: only presses, no typing; The first page is worth looking at from the first visit; Easy to change later
-- Costs: People pick what sounds good, not what they use; Needs plenty of tagged content; Says nothing about how somebody works
+- Costs: People pick what sounds good, not what they use; Needs plenty of tagged content; Sets up nothing: no services, prices, people or hours
 - Seen in: Pinterest, LinkedIn Learning
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/interest-picker.html (add `?state=start`, `?state=enough`, `?state=home`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/interest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/interest-picker-phone.jpg)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Taking a topic away also takes away its narrower ones, unless another picked topic has them too
 - Without a pick the button says “Start with popular guides”
 - On the home page every guide says why it is there, and “Fewer guides on …” works at once, with undo
+- When the picks give fewer than five guides, popular ones fill the page and say “popular”
 - “Change topics” leads back with the picks as they were
 - What people really read counts more than the picks after about two weeks
 

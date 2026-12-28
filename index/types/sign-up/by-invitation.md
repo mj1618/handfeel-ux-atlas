@@ -89,6 +89,7 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- Alternative to [Email with one button](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/email-with-one-button.md) in Transactional emails: One sentence says what happened, and one button does the next step.
 - Alternative to [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
 
 ## Tested by agents, not by people

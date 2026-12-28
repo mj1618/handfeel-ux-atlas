@@ -204,11 +204,11 @@ let saying;
 function change(part) { size = { ...size, ...part }; draw(); clearTimeout(saying); saying = setTimeout(() => { const p = best(size); ui.say(p ? `${p.name}, ${money(priceOf(p, period, size.members))} ${per(period)}` : 'Above our largest plan'); }, 600); }
 $('#slide').addEventListener('input', (e) => change({ members: +e.target.value }));
 $('#members').addEventListener('input', (e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n) { typing = true; change({ members: Math.min(n, 5000) }); typing = false; } });
-$('#members').addEventListener('blur', (e) => { e.target.value = size.members; });
+$('#members').addEventListener('blur', (e) => { ui.write(e.target, size.members); });
 $('#members').addEventListener('focus', (e) => e.target.select());
 for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('focus', (e) => e.target.select());
 for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('input', (e) => { const n = Math.round(+e.target.value); if (n > 0) change({ [k]: n }); });
-for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('change', (e) => { const n = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)); if (n !== size[k]) change({ [k]: n }); e.target.value = n; });
+for (const k of ['projects', 'workspaces']) $(`#${k}`).addEventListener('change', (e) => { const n = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)); ui.write(e.target, n); if (n !== size[k]) change({ [k]: n }); });
 $('#band').addEventListener('click', (e) => { const b = e.target.closest('[data-from]'); if (b) { change({ members: +b.dataset.from }); $(`.band__part[data-from="${b.dataset.from}"]`)?.focus(); } });
 $('#period').addEventListener('ui:change', (e) => { period = e.detail.value; change({}); });
 document.addEventListener('click', (e) => {

@@ -3,18 +3,18 @@
 
 Get the figures you need from your data, trust them, and use them again next month.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: custom reports, report builder, chart builder, pivot table, query builder, ad hoc reports, analytics explorer, scheduled reports, report templates, ask your data.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+8 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: custom reports, report builder, chart builder, pivot table, query builder, ad hoc reports, analytics explorer, scheduled reports, report templates, ask your data, self-service reporting, report writer, cross tab.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people know which figure they want and how to split it: **Metric and dimension report builder** (`choose-the-parts`). Measure, split, filter and period answer most questions, and the chart follows each choice.
+- If people know which figure they want and how to split it: **Metric and dimension report builder** (`choose-the-parts`). Measure, split, filter and period answer most questions, and every figure opens its orders.
 - If most people build a report twice a year or less: **Report templates by question** (`start-from-a-question`). Nobody has to know a field name. Make this the front door and put a builder behind it.
-- If the result is a list of records with subtotals, to check, print or export: **Column and grouping report builder** (`column-report-builder`). It is the only one that keeps every order, employee or invoice as its own row.
-- If the same readers need the same figures each week, or only when something is wrong: **Scheduled reports and alerts** (`sent-by-itself`). They never sign in. Add it to any of the others.
-- If two splits have to be read against each other, by people who know spreadsheets: **Pivot table builder** (`pivot-table-builder`). Moving one field turns the whole table round, and every cell opens its orders.
-- If people know the question but not your field names, and mistakes are cheap: **Natural-language report builder** (`ask-and-check`). The reading stands beside the answer, so a wrong guess is seen and put right.
+- If the result is a list of records with subtotals, to check, print or export: **Column and grouping report builder** (`column-report-builder`). It is the only one that shows every order, employee or invoice in the report itself.
+- If the same readers need the same figures each week or month, or only when something is wrong: **Scheduled reports and alerts** (`sent-by-itself`). They never sign in. Add it to any of the others.
+- If two splits have to be read against each other, by people who know spreadsheets: **Pivot table builder** (`pivot-table-builder`). Moving one field turns the whole table round, and months stand beside each other.
+- If people know the question but not your field names, and mistakes are cheap: **Natural-language report builder** (`ask-and-check`). The reading stands beside the answer and unused words are named, so a wrong guess is seen.
 - If questions limit a total, such as products that sell well and come back often: **Step-by-step query builder** (`step-by-step-query-builder`). A filter can come after a summary. None of the other forms can do that.
 - If people already make this report by hand in a spreadsheet: **Report rebuilt from your spreadsheet** (`rebuild-from-a-spreadsheet`). Their own figures show which definition they use, and nothing has to be explained.
 
@@ -22,12 +22,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | You begin with | You must know | Can answer | How you check it | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Metric and dimension report builder | One measure and one split | What fields are called | Totals split one or two ways | Definition under the chart | Good: parts in a sheet | Medium |
-| Report templates by question | A ready question | Nothing | About ten common questions | Answer written as a sentence | Very good | Low: one page, many settings |
-| Column and grouping report builder | A list of records | Which columns you want | Lists with groups and subtotals | Every row is there | Fair: table scrolls sideways | Medium |
-| Scheduled reports and alerts | A finished report | Days, or a limit | The same question, again | Preview, test, past weeks | Very good | Medium, plus sending |
-| Pivot table builder | Fields and four boxes | How rows and columns work | Two splits against each other | Press a figure for orders | Poor: wide table, no dragging | High |
-| Natural-language report builder | Your own words | Only your question | What the data has words for | The reading beside the answer | Good, also by dictation | High: language model and checks |
+| Metric and dimension report builder | One measure and one split | What fields are called | Totals split one or two ways | Press a figure for orders | Good: parts in a sheet | Medium |
+| Report templates by question | A ready question | Nothing | About ten common questions | A sentence, then the orders | Very good | Low: one page, many settings |
+| Column and grouping report builder | A list of records | Which columns you want | Lists with groups and subtotals | Every row is there | Fair: totals fit, rows scroll | Medium |
+| Scheduled reports and alerts | A finished report | A day, or a limit | The same question, again | Preview, test, past weeks | Very good | Medium, plus sending |
+| Pivot table builder | Fields and four boxes | How rows and columns work | Two splits against each other | Press a figure for orders | Fair: more than 3 columns scroll | High |
+| Natural-language report builder | Your own words | Only your question | What the data has words for | The reading, then the orders | Good, also by dictation | High: language model and checks |
 | Step-by-step query builder | All rows, then steps | Order of filter and summary | Nearly anything, also limits on totals | Row count after every step | Fair: long list of steps | High |
 | Report rebuilt from your spreadsheet | A table you already have | Nothing about fields | What your spreadsheet shows | Your figures against live ones | Poor: needs a copied table | High: tries every definition |
 
@@ -35,47 +35,48 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Metric and dimension report builder (`choose-the-parts`)
 
-Pick a measure, a split and filters in a side panel; the chart follows at once. Best for: People who make their own reports every month and know the words of the business: shop owners, team leads, analysts. Avoid when: People come twice a year, or need single records in the result.
+Pick a measure, a split and filters in a side panel; the chart follows at once. Best for: People who make their own reports every month and know the words of the business: shop owners, team leads, analysts. Avoid when: People come twice a year, or need single records in the result. Take analytics-report-pages/metric-explorer when people explore and keep nothing; this one when people build reports to save and open again. In the test: Quick and calm. Every press shows its effect, and a wrong choice is one Undo away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/choose-the-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/choose-the-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/choose-the-parts.html)
 
 ### 2. Report templates by question (`start-from-a-question`)
 
-A gallery of ready questions, each with a picture of your own data; pick one and adjust it. Best for: Owners and staff who want an answer and do not think in fields. The front door for everybody else. Avoid when: The questions are special each time: then the gallery is only a detour.
+A gallery of ready questions, each with a picture of your own data; pick one and adjust it. Best for: Owners and staff who want an answer and do not think in fields. The front door for everybody else. Avoid when: The questions are special each time: then the gallery is only a detour. In the test: The easiest start. You recognise your question, and the answer is a sentence you could read out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/start-from-a-question.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/start-from-a-question.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/start-from-a-question-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/start-from-a-question.html)
 
 ### 3. Column and grouping report builder (`column-report-builder`)
 
-Tick the columns you want and group the rows; every record stays visible with subtotals. Best for: Payroll, orders, invoices, bookings and stock: lists that get checked, printed or sent to the bookkeeper. Avoid when: Only the totals matter, or the answer should be a chart.
+Tick the columns you want and group the rows; every record stays visible with subtotals. Best for: Payroll, orders, invoices, bookings and stock: lists that get checked, printed or sent to the bookkeeper. Avoid when: Only the totals matter, or the answer should be a chart. In the test: Like a tidy spreadsheet. Nothing is hidden, so you trust the total, but you read more to find it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/column-report-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/column-report-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/column-report-builder.html)
 
 ### 4. Scheduled reports and alerts (`sent-by-itself`)
 
-A saved report goes out by email on set days, or only when a figure crosses a limit. Best for: Managers, owners and outside bookkeepers who read the same figures and rarely sign in. Avoid when: People must act within minutes, or need to ask further: send them to the live report.
+A saved report goes out by email every week or month, or only when a figure crosses a limit. Best for: Managers, owners and outside bookkeepers who read the same figures and rarely sign in. Avoid when: People must act within minutes, or need to ask further: send them to the live report. Take imports-exports/scheduled-export when another system or a bookkeeper needs the rows as a file; this one when people read the figures in the email. In the test: Reassuring. You see the exact message before anybody else does, and the next date in words.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/sent-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/sent-by-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/sent-by-itself.html)
 
 ### 5. Pivot table builder (`pivot-table-builder`)
 
-Drag fields into rows, columns, values and filters; the table turns as you move them. Best for: Finance, operations and anybody who already uses pivot tables in a spreadsheet. Avoid when: People have never seen a pivot table, or mostly work on a phone.
+Drag fields into rows, columns, values and filters; the table turns as you move them. Best for: Finance, operations and anybody who already uses pivot tables in a spreadsheet. Avoid when: People have never seen a pivot table, or mostly work on a phone. Take tree-tables/two-directions when a few ready choices for rows and columns are enough; this one when people build their own report from many fields. In the test: Powerful once the four boxes make sense. Several answers stand side by side in one table.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/pivot-table-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/pivot-table-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/pivot-table-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/pivot-table-builder.html)
 
 ### 6. Natural-language report builder (`ask-and-check`)
 
-Ask in your own words; next to the answer you see how each word was understood. Best for: Products with many fields and people who come with a question, not with a field name. Avoid when: The figures go to the tax office or an auditor, or most questions need data you do not have.
+Ask in your own words; next to the answer you see how each word was understood. Best for: Products with many fields and people who come with a question, not with a field name. Avoid when: The figures go to the tax office or an auditor, or most questions need data you do not have. In the test: Feels like asking a colleague who repeats the question before answering. Two-part questions are half heard.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/ask-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/ask-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/ask-and-check.html)
 
 ### 7. Step-by-step query builder (`step-by-step-query-builder`)
 
-Stack steps such as keep, summarise and sort; each one shows how many rows are left. Best for: Analysts and operations people with questions in two stages, who would otherwise write SQL. Avoid when: One measure and one split are enough: then this is the longest way there.
+Stack steps such as keep, summarise and sort; each one shows how many rows are left. Best for: Analysts and operations people with questions in two stages, who would otherwise write SQL. Avoid when: One measure and one split are enough: then this is the longest way there. In the test: Exact and honest, but work. You always know why a row is missing, and you pay in presses.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/step-by-step-query-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/step-by-step-query-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/step-by-step-query-builder.html)
 
 ### 8. Report rebuilt from your spreadsheet (`rebuild-from-a-spreadsheet`)
 
-New idea, not seen in a product yet. Paste the table you make by hand; its figures show which live report it is. Best for: Moving people off monthly spreadsheets, in accounting, shops and operations. Avoid when: There is no old report, or it mixes in figures your product does not have.
+New idea, not seen in a product yet. Paste the table you make by hand; its figures show which live report it is. Best for: Moving people off monthly spreadsheets, in accounting, shops and operations. Avoid when: There is no old report, or it mixes in figures your product does not have. In the test: A small relief: it recognises your own figures and says which one does not agree.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/rebuild-from-a-spreadsheet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/rebuild-from-a-spreadsheet.html)
 
 ## Pitfalls
 
 - A figure without its definition. "Sales" can be before or after discounts, refunds and GST: say which, under the chart.
+- A total nobody can open. When a figure looks odd, people need the records behind it, one press away.
 - Averaging averages. Work out the total of a rate or an average again from all records, never from the rows above it.
 - Emptying the screen while somebody changes something. Keep the last good result until the new one is there.
 - Colours that move to another series when a filter changes. Tie a colour to its value.
@@ -85,6 +86,41 @@ New idea, not seen in a product yet. Paste the table you make by hand; its figur
 - A preview that looks like everything. Write "the first 20 of 1,204", and count the total over all rows.
 - A report that breaks when a field is deleted. Leave that column out, name who removed it, and keep the rest.
 - Alerts that go off nearly every week. Show how often the limit would have been crossed before it is switched on.
+- Enter in any field that starts the sending. Only the button may send something to other people.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An answer in under a minute, for people who build reports rarely: **Report templates by question**. Three presses at both widths to a sentence with the answer, two more for the web shop alone. Nothing to learn first.
+- Best for People who make their own reports every month: **Metric and dimension report builder**. Two presses to last month and four to the web shop alone, with every change visible and undoable. It covers more questions than the ready-made ones.
+- Best for A list that is checked, printed or handed to the bookkeeper: **Column and grouping report builder**. The purchases stand under their totals, so an odd number is explained on the same page.
+- Best for Managers who never sign in: **Scheduled reports and alerts**. The only one that delivers: three presses to a monthly mail, seen beforehand exactly as it will arrive.
+- Best for Comparing months or shops side by side: **Pivot table builder**. The month before was on screen without a press, next to the others, and each figure opened its orders.
+- Best for Questions in people's own words: **Natural-language report builder**. "What kind of goods earned the most last month" and then "just the website" both worked, and unused words are named. Questions with two conditions do not work.
+- Best for Goods that sell well and still come back: **Step-by-step query builder**. The only one that can put a limit on two totals. For a simple total it took eight presses, so never make it the only way.
+- Best for Replacing a spreadsheet somebody keeps by hand: **Report rebuilt from your spreadsheet**. It named the measure from the pasted figures and found the one that was typed wrong.
+
+Goals:
+1. Which kind of goods earned us the most in the month before this one?
+2. And the same, but only what was bought through the web shop?
+3. Is tax in that number or not?
+4. I need this again in four weeks. Keep it so nobody has to build it a second time.
+5. Hard: one number looks odd. Find the purchases it is made of.
+6. The managers should get it by mail on a fixed day, without signing in.
+7. Which goods sell well and yet are often sent back? In one list.
+8. I fill in this table by hand every month. Make it fill itself.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Metric and dimension report builder | 6/7 | 2.1 | 6/7 | 5.3 | 6/7 | 3 | 6/7 | 4.7 | 2 |
+| Report templates by question | 5/5 | 1.6 | 5/5 | 7 | 5/5 | 1.6 | 5/5 | 6.8 | 0 |
+| Column and grouping report builder | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.4 | 0 |
+| Scheduled reports and alerts | 4/6 | 1.8 | 3/6 | 4 | 4/6 | 1.8 | 3/6 | 3.7 | 4 |
+| Pivot table builder | 6/6 | 1.5 | 6/6 | 5.8 | 6/6 | 1.5 | 6/6 | 5.5 | 0 |
+| Natural-language report builder | 5/6 | 1.5 | 6/6 | 6 | 5/6 | 1.5 | 6/6 | 5.7 | 2 |
+| Step-by-step query builder | 6/6 | 2.8 | 6/6 | 5.5 | 6/6 | 3.5 | 6/6 | 4.5 | 0 |
+| Report rebuilt from your spreadsheet | 5/6 | 1.3 | 5/6 | 6 | 5/6 | 1.3 | 5/6 | 4.8 | 2 |
 
 ## Often used with it
 

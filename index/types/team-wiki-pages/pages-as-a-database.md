@@ -92,6 +92,7 @@ Each row becomes two lines: title and state, the owner under it. Filters stand i
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [Article list with quick edit](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/article-list-with-quick-edit.md) in Content management pages: All articles in one table by state; change title, day or writer right in the row.
 
 ## Tested by agents, not by people
 

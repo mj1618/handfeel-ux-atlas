@@ -93,8 +93,8 @@ Same order. The button fills the width and sits right after the choices. Free da
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - Alternative to [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
+- Alternative to [Order status email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
 - Alternative to [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md) in Activity and timelines: Between events it says how long nothing happened, and who it was waiting for.
-- Alternative to [Client status report](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
 
 ## Tested by agents, not by people
 

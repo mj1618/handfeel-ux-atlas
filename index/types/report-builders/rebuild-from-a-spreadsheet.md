@@ -4,7 +4,7 @@
 Paste the table you make by hand; its figures show which live report it is.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Builders ask which measure you mean. People cannot say: is their "sales" before or after refunds, with GST? This finds the definition that gives their figures. Closest: tools that turn a spreadsheet into a dashboard. They show the pasted figures, not where they come from. A search in December 2026 found no product that does this. It fails when the old table has corrections by hand: then nothing agrees, and the page must say so.
 
@@ -27,13 +27,15 @@ A new idea of this library, not seen in a product yet. Builders ask which measur
 
 1. Copy the table with its headings and paste it. The search starts at once
 2. Read the verdict and the names: "Kitchenware" is Kitchen
-3. Press a marked figure to see why it differs: by how much, over how many orders, and whether another definition or a single order explains it
+3. Press a marked figure to see why it differs: by how much, over how many orders, and whether another definition or a single order explains it. "See the orders" lists them
 4. Choose "Use the live figure" to settle it, or another measure in the menu if the match is wrong
-5. Save. From then on it counts from the orders, with a new column every month
+5. Press any other figure for the orders it is made of
+6. Save. From then on it counts from the orders, with a new column every month
 
 ## Behaviour
 
 - All measures are tried, for all channels together and for each channel alone. The one with the most equal figures wins, then the one with the smallest difference
+- The table may come with tabs, as from a spreadsheet, or with commas, as from a CSV file
 - Equal means within $1 or 0.05%, because spreadsheets round
 - Over 60% equal is a match. Below that the page says "No measure agrees", names the closest and how far away it is, and the button becomes "Save with the closest"
 - Names count as equal when they are the same, or one begins with or contains the other. The page shows every translation
@@ -41,6 +43,7 @@ A new idea of this library, not seen in a product yet. Builders ask which measur
 - A total row in the pasted table is left out and worked out again
 - Other explanations are tried in this order: another measure, the amount of one order, a round difference that looks like a typing mistake, a later refund
 - The pasted table is not kept after saving
+- A match says how many figures it rests on. With only a few small figures it can be chance
 
 ## States
 
@@ -83,3 +86,12 @@ Pasting works, but few people have a table there. The result reads well: verdict
 - [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md): Ask in your own words; next to the answer you see how each word was understood.
 - [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md) in Imports and exports: Copy cells, paste them into a box, and see them as rows right below.
 - [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
+
+## Tested by agents, not by people
+
+- Feel: A small relief: it recognises your own figures and says which one does not agree.
+- Reached 10 of 12 goals, 1.3 presses on average, ease 5.4 of 7
+- Easy: The new idea held up: it won the goal it was made for, a hand-made table that fills itself; Nobody has to know what the measure is called; The verdict is one sentence: 23 of your 24 figures agree; A figure that differs explains itself and lists its orders; A table of the web shop alone was recognised as such
+- Hard: Useless without a table that was right in the first place; No filter can be added afterwards; Hard to feed on a phone
+- Still open: With only a few small figures the match can be chance. Four invented figures were taken for a count of customers.; Only categories, products, channels, states or customers down the side, and months across, are read.
+- Verdict: ship-with-caveats

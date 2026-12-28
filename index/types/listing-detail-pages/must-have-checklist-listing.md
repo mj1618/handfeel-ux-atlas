@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - Every row repeats the fact, not only the verdict: "26 minutes, tram 14 and bus 301"
 - "Not stated" is never counted as a yes or a no
 - The list belongs to the account and is used on every listing
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
 
 ## States
 
@@ -51,12 +52,13 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- First Tab stop: "Go to booking", a button that shows only when it has the focus. It lands on the dates or the first booking button
 - Tab: "Change what matters", then the proof links row by row
 - In the dialog each need is a menu: first letter or arrow keys choose the level
 
 ## On a phone
 
-A lower strip of pictures, the title, then the heading and the groups. In each row the need and its link share a line, and the fact goes under them. The box with price and both buttons comes after the list. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
+A lower strip of pictures, the title, then the heading and the groups. In each row the need and its link share a line, and the fact goes under them. The box with price and both buttons comes after the list. The bar at the bottom holds the rent and the total for the dates on one line, with "Book a viewing" and "Request to book" side by side under it. The total is a button that opens dates and costs. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
@@ -86,8 +88,9 @@ A lower strip of pictures, the title, then the heading and the groups. In each r
 
 ## Tested by agents, not by people
 
-- Feel: Says at once what is wrong with it. The night trams were readable before any scrolling.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
-- Easy: Noise and stairs stand first, with the fact and a link to the proof; Making the lift a must-have changed the heading and the order at once; The gap is asked about from its row with the question already written
-- Hard: Only useful once people have said what matters, and the list has ten or more settings; The first picture is cropped to a low strip on a phone
+- Feel: Says at once what is wrong with it: the night trams stand on the first screen, before the praise.
+- Reached 14 of 14 goals, 1.7 presses on average, ease 5.7 of 7
+- Easy: Noise with the quieter room was readable without scrolling, at both widths; The way by bike and the cat are answered on the list itself
+- Hard: A need left at "Does not matter" is missing from the list: washing at home was found only among the facts; The list is a fixed set of needs, and the price limit cannot be changed in the demo
+- Still open: The price limit from the search cannot be edited in "Change what matters".
 - Verdict: ship

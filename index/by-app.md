@@ -20,12 +20,12 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Help desk: inbox, tickets, help centre
 
-- Screens: list-and-detail, help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, discussion-pages, forum-home-pages
+- Screens: list-and-detail, help-centres, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, discussion-pages, forum-home-pages
 - Parts: kanban, triage-queues, message-threads, returns-refunds, working-hours, agent-work, automation-builders, shared-lists
 
 ## Projects: tasks, boards, plans
 
-- Screens: task-lists, project-home-pages, approvals, public-profile-pages, quotes, projects-screen, template-gallery-pages, discussion-pages
+- Screens: task-lists, project-home-pages, approvals, quotes, projects-screen, content-screen, template-gallery-pages, discussion-pages
 - Parts: line-items, kanban, toolbars, text-editors, comments, automation-builders, budgets-forecasts, gantt
 
 ## Booking: appointments, reservations, calendars
@@ -50,7 +50,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: public-profile-pages, directory-pages, social-feeds, media-library-pages, page-builders, video-pages, discussion-pages, event-discovery-pages
+- Screens: public-profile-pages, social-feeds, media-library-pages, content-screen, page-builders, video-pages, discussion-pages, event-discovery-pages
 - Parts: card-grids, text-editors, toolbars, trees-reordering, comments, comparisons, versions-suggestions, gantt
 
 ## Health: patients, records, appointments

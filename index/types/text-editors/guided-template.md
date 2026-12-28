@@ -91,6 +91,7 @@ The list becomes one line under the top bar: "4 of 7 parts written", which opens
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
+- Alternative to [Content fields with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/fields-beside-live-preview.md) in Content management pages: Fill in fields at the left and see the real page change at the right; click the page to find a field.
 
 ## Tested by agents, not by people
 

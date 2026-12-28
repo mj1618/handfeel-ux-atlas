@@ -38,22 +38,24 @@ Rebuild it with the product's own components.
 - Pressing a name changes the address without adding a step to Back. An address with a part opens there
 - 6 to 8 names of one or two words. Parts without content are not in the bar
 - Similar homes and the small print come after the last part and are not in the bar
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
 
 ## States
 
 - Jumped (?state=jumped): Costs right under the bar, marked
 - Let already (?state=let): a note above the page says until when, with "Tell me if it is free sooner". The dates are cleared, booking is offered from the first free day, and homes like it stay at the end. The page is never replaced by "not found"
-- Dates that do not work: one line under the dates says why ("Somebody else lives here from 1 July to 31 August 2027.") and one or two buttons with dates that do. Pressing one fills them in and the total appears
+- Not free (?state=not-free), shown at Costs: one line under the dates says why ("Somebody else lives here from 1 July to 31 August 2027.") and one or two buttons with dates that do. Pressing one fills them in and the total appears
 - Requested: the button turns into "Requested: 18 Jan to 30 Jun 2027", with who answers by when, and "Take the request back". Undo is offered after that
 - Fact not stated: the row stays, says "Not stated", and offers to ask the owner. It is never left out
 
 ## Keyboard
 
+- First Tab stop: "Go to booking", a button that shows only when it has the focus. It lands on the dates or the first booking button
 - Tab through the names, Enter jumps. The focus goes to the title of the part, so the next Tab is inside it
 
 ## On a phone
 
-The bar sits under the top bar and slides sideways. The last name fades out to show that there is more, and the marked one moves to the middle. Rent and both buttons leave the bar for the bottom edge. Pictures one below the other.
+The bar sits under the top bar and slides sideways. The last name fades out to show that there is more, and the marked one moves to the middle. Rent and both buttons leave the bar for the bottom edge, joined by the total for the dates, a button that opens dates and costs. Pictures one below the other.
 
 ## Accessibility
 
@@ -82,8 +84,8 @@ The bar sits under the top bar and slides sideways. The last name fades out to s
 
 ## Tested by agents, not by people
 
-- Feel: Calm and complete. The names in the bar tell you where to go, and nothing has to be opened.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.6 of 7
-- Easy: Every room shows its size and one honest sentence under a large picture, with no press; One press on Costs or Good to know lands on the title of that part; Both buttons stay in the bar
-- Hard: More than seven screens long, about ten on a phone; The bar slides sideways on a phone and hides three of the eight names
+- Feel: Calm and complete. The bar names the part you need, and one press lands on it.
+- Reached 14 of 14 goals, 2.3 presses on average, ease 5.9 of 7
+- Easy: Noise, notice and the way by bike were one press each, at both widths; Rent and both buttons stay in the bar on a desktop
+- Hard: Without the bar the same answers are three to seven screens down; On a phone only five of the eight names are visible at first
 - Verdict: ship

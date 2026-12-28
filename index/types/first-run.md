@@ -9,25 +9,25 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If you serve different trades or teams, and 2 or 3 answers decide what they need: **Onboarding questions with live preview** (`questions-that-change-it`). The preview shows what each answer does, so the questions feel worth it. Start here.
-- If accounts of one kind look alike, and somebody can write a good set-up for each: **Template picker** (`choose-a-template`). One choice brings a whole working set-up, and people can look inside first.
-- If people do not know yet if the product suits them: **Sample workspace** (`sample-workspace`). They can try real work before they type anything. Also good beside any other option.
+- If you serve different trades or teams, and 2 or 3 answers decide what they need: **Onboarding questions with live preview** (`questions-that-change-it`). The preview shows what each answer does, and one press skips it all. Start here.
+- If accounts of one kind look alike, and somebody can write a good set-up for each: **Template picker** (`choose-a-template`). Three presses gave a priced list of services, the most for the least work.
+- If people do not know yet if the product suits them: **Sample workspace** (`sample-workspace`). They can try real work before they type anything. Their own account still starts nearly empty, so add another option after it.
 - If your customers have a website, and their name, logo and prices appear in what you make: **Set up from your website** (`from-your-website`). They check facts instead of typing them. Keep a way in for those without a site.
-- If every business differs, and a wrong guess is easy to put right: **Describe it, get a draft** (`describe-it`). A sentence covers cases no template has. Mark every guess in the draft.
-- If new customers already have work in hand: jobs, bookings, orders or tasks: **Set up from your first entries** (`set-up-from-first-entries`). They end with real work in the product and no set-up questions.
-- If the first page is a choice out of thousands: things to read, watch, learn or buy: **Interest picker** (`interest-picker`). A few presses fill it with things people like, and nothing is typed. It needs plenty of tagged content.
+- If every business differs, and a wrong guess is easy to put right: **Describe it, get a draft** (`describe-it`). An odd trade came out with its own service, price and hours from one sentence. Mark every guess.
+- If new customers already have work in hand: jobs, bookings, orders or tasks: **Set up from your first entries** (`set-up-from-first-entries`). They end with real work in the schedule, whatever the trade, and no set-up questions.
+- If the first page is a choice out of thousands: things to read, watch, learn or buy: **Interest picker** (`interest-picker`). A few presses fill it and nothing is typed. It sets up no account: use another option for work tools.
 
 ## Compare
 
-| Option | What the person does | Time to a useful start | When nothing fits | Risk of a wrong start | On a phone | Work to build |
+| Option | What the person does | Presses in our cleaning test | What you end with | An unusual trade | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Onboarding questions with live preview | Answers 3 questions | Under a minute | Own word, or skip | Low, answers can be changed | Good, small preview on top | Medium |
-| Template picker | Picks one of about ten | One or two minutes | Start empty | Medium: example prices stay | Good, long list | Small, plus writing the set-ups |
-| Sample workspace | Looks around, tries things | At once, own work later | Does not matter | None, nothing is real | Good | Medium, plus keeping it fresh |
-| Describe it, get a draft | Writes a sentence, corrects a draft | One or two minutes | Always makes something | Medium: guesses to check | Fair: long draft under text | Large, plus an AI service |
-| Set up from your website | Checks facts we found | About a minute | No site: fill in by hand | Low, each fact has its page | Good | Large |
-| Set up from your first entries | Types real jobs, line by line | Two or three minutes | No fixed kinds to fit | Low, only what was typed | Fair: much typing | Large: reading the lines |
-| Interest picker | Presses topics they like | Half a minute | Start with popular | Low, topics can be changed | Good, preview below | Small, plus tagged content |
+| Onboarding questions with live preview | Answers 3 questions | 5 | Fitting menu, example jobs | Own word, the rest is general | Good, small preview on top | Medium |
+| Template picker | Picks one of about ten | 3 | Services with prices | Start empty, type your own | Good, long list | Small, plus writing the set-ups |
+| Sample workspace | Looks around, tries things | 2 | Empty account, some services | Example is another trade | Good | Medium, plus keeping it fresh |
+| Describe it, get a draft | Writes a sentence, corrects a draft | 3, plus a sentence | Services, team, hours, payment terms | Takes your words as service | Fair: long draft under text | Large, plus an AI service |
+| Set up from your website | Checks facts we found | 3, plus the address | Name, contacts, services, booking page | Works, if the site says it | Good, preview far below | Large |
+| Set up from your first entries | Types real jobs, line by line | 3, plus two lines | Real jobs in the schedule | Same as any other | Fair: much typing | Large: reading the lines |
+| Interest picker | Presses topics they like | 4 | Things to read, nothing set up | Topics only, no set-up | Good, preview below | Small, plus tagged content |
 
 ## Options
 
@@ -76,6 +76,7 @@ Press the topics you like; your home page fills with more of the same. Best for:
 - Sample data that looks real, or gets mixed with real data.
 - Example prices or wording that reach a customer because nobody confirmed them.
 - A set-up made by a machine that does not say what it guessed.
+- A way forward that throws away what was typed: going back, skipping the rest or trying another way must keep it.
 - A tour, a checklist and a questionnaire one after the other. Pick one, then let people work.
 
 ## Often used with it

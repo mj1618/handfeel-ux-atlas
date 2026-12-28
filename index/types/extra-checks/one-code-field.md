@@ -100,6 +100,7 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - watch: Shows the text with the code in large digits to read off. No typing there.
 - tv: Turn it round: the TV shows a short code, and the person types it on a phone that is signed in.
 - voice: Phone call that reads the code twice, digit by digit, with a pause between the groups.
+- Equivalent to [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
 - Equivalent to [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 
 ## Also consider

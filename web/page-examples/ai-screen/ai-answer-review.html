@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI answer review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every page of this product ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p { text-wrap: pretty; overflow-wrap: anywhere; }
+.app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; } .app > main { flex: 1; min-height: 0; min-width: 0; } .app > .ui-navbar { flex: none; }
+:is(h1, h2, h3):focus { outline: none; } .plain { margin: 0; padding: 0; list-style: none; } .mute { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 20px; }
+.ask { position: relative; display: grid; gap: 6px; padding: 10px 10px 8px 14px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .ask:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ask textarea { display: block; width: 100%; min-height: 24px; max-height: 168px; padding: 0; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; line-height: 22px; field-sizing: content; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.ask__foot { display: flex; align-items: center; gap: 8px; min-width: 0; } .ask__foot > :last-child { margin-left: auto; flex: none; }
+.said { justify-self: end; max-width: 88%; padding: 8px 12px; border-radius: var(--r-lg); background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-line; } .busy { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 640px) { .ask textarea { font-size: 16px; } }
+
+/* ---- this page: what the chatbot could not answer at the left, the chosen one at the right with the place to answer it ---- */
+.app > main { display: grid; grid-template: "sum sum" auto "list one" minmax(0, 1fr) / 360px minmax(0, 1fr); } main > * { min-width: 0; min-height: 0; }
+.sum { grid-area: sum; display: grid; grid-template-columns: minmax(200px, 1fr) auto; align-items: center; gap: 0 32px; padding: 14px 32px 14px 20px; border-bottom: 1px solid var(--line); } .sum h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .sum p { margin: 0; } .sum dl { display: flex; margin: 0; } .sum dl > div { padding: 0 24px; border-left: 1px solid var(--line); } .sum dl > div:last-child { padding-right: 0; } .sum dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .sum dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum dd small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.list { grid-area: list; overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg); padding-bottom: 24px; } .list h2 { display: flex; gap: 6px; margin: 0; padding: 16px 20px 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .list h2 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 10px 20px; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; } .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); } .row i { font-style: normal; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--fs-13); }
+.one { grid-area: one; overflow-y: auto; } .in { max-width: 780px; margin: 0 auto; padding: 28px 32px 48px; display: grid; gap: 28px; } .in > * { min-width: 0; } .in header h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .in header p { margin: 2px 0 0; color: var(--text-muted); } .sec { display: grid; gap: 10px; } .sec h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .sec p { margin: 0; line-height: 22px; }
+.asks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .asks li:first-child { border-top: 1px solid var(--line); } .asks small { color: var(--text-muted); font-size: var(--fs-13); }
+.said2 { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); line-height: 22px; } .said2 small { font-size: var(--fs-13); color: var(--warn); }
+.answer { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .answer h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .answer p { margin: 0; line-height: 21px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .answer .ui-textarea { width: 100%; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > div { display: grid; align-content: start; gap: 8px; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .two .ui-btn { justify-self: start; margin-top: 4px; } .two mark { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); color: inherit; }
+.res li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 20px; } .res .ui-icon { margin-top: 2px; color: var(--good); } .res .no .ui-icon { color: var(--warn); } .res small { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+.happened { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .happened > .ui-icon { color: var(--good); } .happened p { flex: 1 1 220px; margin: 0; line-height: 21px; }
+.back { display: none; } .none { grid-area: 2 / 1 / -1 / -1; display: grid; place-content: center; padding: 24px; } #conv .ui-bubble.is-odd { outline: 2px solid var(--warn); outline-offset: 2px; } #conv .ui-chat { gap: 8px; } #conv .ui-bubble { max-width: 85%; }
+@media (max-width: 1040px) { .app > main { grid-template-columns: 288px minmax(0, 1fr); } .sum { grid-template-columns: minmax(0, 1fr); gap: 10px; } .sum dl > div:first-child { padding-left: 0; border: 0; } .in { padding: 24px 20px 40px; } }
+@media (max-width: 860px) {
+  .row[aria-current="true"] { background: none; box-shadow: none; }
+  .app > main { display: block; overflow-y: auto; padding-bottom: 57px; } .list { border: 0; background: none; overflow: visible; } .one { overflow: visible; } .sum { padding: 14px 16px; } .sum dl { display: grid; grid-template-columns: 1fr 1fr 1fr; } .sum dl > div { padding: 0 12px; } .sum dl > div:nth-child(1) { padding-left: 0; } .sum dt { line-height: 17px; } .sum dd small { display: block; line-height: 16px; } .sum .long { display: none; } .list h2, .row { padding-inline: 16px; } .row { padding-block: 12px; } main[data-show="list"] .one, main[data-show="one"] :is(.list, .sum) { display: none; } .back { display: flex; height: 52px; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; background: var(--surface); } .in { padding: 20px 16px 32px; } .in header h2 { font-size: var(--fs-20); line-height: 28px; } .answer { padding: 16px; } .answer > .acts .ui-btn { flex: 1 1 auto; } .two { grid-template-columns: minmax(0, 1fr); } .none { min-height: 60vh; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Calder AI</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#write">Write</a><a class="ui-tab" href="#files">Files</a><a class="ui-tab" href="#tasks">Tasks</a><a class="ui-tab" href="#chatbot" aria-current="page">Chatbot</a><a class="ui-tab" href="#images">Images</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Leah Marsden, you">LM</span></div>
+</header>
+<main id="main" data-show="list">
+  <header class="sum"><div><h1>Chatbot answers</h1><p class="sm mute">Website chatbot, 21 to 27 December</p></div><dl id="figs"></dl></header>
+  <section class="list" id="list" aria-label="To answer"></section>
+  <section class="one" id="one" aria-label="The chosen topic" tabindex="-1"><div class="back"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="chevron-left"></i>All topics</button></div><div class="in" id="in"></div></section>
+  <section class="none" id="none" hidden><div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title">Every topic has an answer</h2><p>New ones come in when visitors ask something it does not know. You get an email on Monday if there are any.</p></div></section>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#write"><i data-ui-icon="edit"></i><span>Write</span></a><a href="#files"><i data-ui-icon="folder"></i><span>Files</span></a><a href="#tasks"><i data-ui-icon="list-check"></i><span>Tasks</span></a><a href="#chatbot" aria-current="page"><i data-ui-icon="chat"></i><span>Chatbot</span></a><a href="#images"><i data-ui-icon="image"></i><span>Images</span></a></nav>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer" id="conv" aria-labelledby="conv-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="conv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="conv-b"></div></dialog>
+<script>
+/* Calder Office Furniture, 24 people, on Monday 28 December 2026. Leah Marsden sells; Tom Aldridge runs the warehouse, Nina Kowalski answers customers, Sam Okoye keeps the books.
+   Every page of its AI product uses the same customer (Whitlock Legal moves to a new office in February), the same products and the same prices. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+const { icon, escape: esc, money } = ui, wait = (ms) => new Promise((r) => setTimeout(r, ms)), calm = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.dataset.uiToasts = 'left';
+
+/* A topic: how many people, why it failed, what they asked (question, who and when, said by the visitor afterwards), what it said, and a draft with the place it comes from. */
+const TOPICS = () => [
+  { id: 1, name: 'Taking old furniture away', n: 11, why: 'It has no information', kind: 'none', asks: [['Do you take our old desks with you when you deliver?', 'Sun 27 Dec, 4:12 pm'], ['Can your fitters carry the old chairs down?', 'Wed 23 Dec, 9:40 am'], ['What does it cost to get rid of 12 old desks?', 'Tue 22 Dec, 2:05 pm'], ['Do you also take a safe? It weighs 300 kg', 'Mon 21 Dec, 11:31 am', 1]], said: 'I am sorry, I do not know that. Nina can help you on weekdays from 8 to 5.',
+    draft: 'We do not take old furniture away. The council collects it for free if you book a week ahead, and our fitters can carry it to the kerb for $15 a piece.', from: 'Written from Nina’s reply to Joan at Ashby Dental, 22 December' },
+  { id: 2, name: 'Are prices with or without GST?', n: 8, why: 'Two pages disagree', kind: 'differ', asks: [['Is the $890 with GST?', 'Sun 27 Dec, 7:20 pm'], ['Why is the desk more expensive in the basket?', 'Thu 24 Dec, 10:02 am'], ['GST included?', 'Mon 21 Dec, 3:48 pm']], said: 'All our prices include GST.', odd: 'It read this on the page “Delivery and prices”',
+    pages: [['Delivery and prices', 'Website, changed 3 March 2025', 'All our prices <mark>include GST</mark>.', 'Prices on our website include GST.'], ['Price list 2027', 'Changed 4 December 2026', 'All prices in Australian dollars, <mark>before GST</mark>.', 'Prices on our website are before GST. The basket adds the 10%, so the $890 desk is $979.']] },
+  { id: 3, name: 'Delivery outside the city', n: 7, why: 'It has no information', kind: 'none', asks: [['Do you deliver to Ballarat?', 'Sat 26 Dec, 12:15 pm'], ['How much is delivery to the coast?', 'Wed 23 Dec, 5:30 pm'], ['Can we pick up ourselves?', 'Tue 22 Dec, 8:55 am', 1]], said: 'I am sorry, I do not know that. Nina can help you on weekdays from 8 to 5.', draft: 'Yes, we deliver up to 300 km from Melbourne. It costs $180 and takes one or two days more. Further away, we ask a carrier for a price.', from: 'Written from Tom’s replies to three customers in November' },
+  { id: 4, name: 'New wheels for the Linton chair', n: 5, why: 'Visitors marked it wrong', kind: 'wrong', asks: [['Where can I get new wheels for my Linton chair?', 'Sat 26 Dec, 6:44 pm', 0, 'This link is for another chair'], ['Wheels for wooden floors?', 'Tue 22 Dec, 1:19 pm', 0, 'Not what I asked']], said: 'You can order the wheel set for the Morley chair in our shop.', odd: '5 visitors pressed “This is wrong”', draft: 'Wheels for the Linton chair are $24 for a set of five. There is a hard set for carpet and a soft set for wooden floors. Tell us which one you need.', from: 'Written from the product page “Linton wheel set”' },
+  { id: 5, name: 'Paying in parts', n: 4, why: 'It has no information', kind: 'none', asks: [['Can we pay in three parts?', 'Wed 23 Dec, 11:11 am'], ['Do you lease desks?', 'Mon 21 Dec, 4:02 pm', 1]], said: 'I am sorry, I do not know that. Nina can help you on weekdays from 8 to 5.', draft: '', from: 'Nobody in the team has answered this yet. Sam decides about payment.' } ];
+const EARLIER = [['Showroom hours over Christmas', 'Answered on 14 December. Asked 19 times since, answered 19 times.'], ['Colours of the desk top', 'Answered on 9 December. Asked 12 times since, answered 11 times.']];
+let list, cur, drafts, answered;
+const G = (id) => list.find((g) => g.id === +id), left = () => list.filter((g) => !g.done), people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+function drawList() {
+  const l = left(), d = list.filter((g) => g.done), un = l.reduce((s, g) => s + g.n, 0), row = (g) => `<li><button class="row" data-id="${g.id}" aria-current="${g.id === cur}"><b>${g.name}</b><i>${people(g.n)}</i><small>${g.done ?? g.why}</small></button></li>`;
+  el('figs').innerHTML = [['Conversations', '418', ''], ['Settled<span class="long"> by the chatbot</span>', '331', answered ? ` of 418, ${Math.round((331 + answered) / 4.18)}% with your answers` : ' of 418, 79%'], ['Still to answer', String(un), un ? ` in ${l.length} topic${l.length > 1 ? 's' : ''}` : '']].map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('');
+  el('list').innerHTML = `${l.length ? `<h2>To answer <span>${l.length}</span></h2><ul class="plain">${l.map(row).join('')}</ul>` : ''}${d.length ? `<h2>Just now <span>${d.length}</span></h2><ul class="plain">${d.map(row).join('')}</ul>` : ''}<h2>Answered earlier</h2><ul class="plain">${EARLIER.map(([a, b]) => `<li class="row" style="cursor:default;background:none"><b>${a}</b><small>${b}</small></li>`).join('')}</ul>`;
+}
+const nextBtn = () => { const n = left().find((g) => g.id !== cur); return n ? `<button class="ui-btn" data-id="${n.id}">Next: ${n.name}</button>` : ''; };
+function answerBox(g) {
+  if (g.done) return `<section class="happened">${icon('check-circle', 'sm')}<p>${g.doneLong}</p>${nextBtn()}</section>${g.text ? `<section class="sec"><h3>It now says</h3><p>${esc(g.text)}</p><div class="acts"><button class="ui-btn ui-btn--sm" data-do="again">Change it</button></div></section>` : ''}`;
+  if (g.tried) { const ok = g.n - g.miss.length; return `<section class="answer"><h3>With your answer, ${ok} of ${g.n} get an answer</h3><p>${esc(g.text)}</p><ul class="plain res">${g.miss.map((q) => `<li class="no">${icon('alert', 'sm')}<span>“${esc(q)}”<small>Your answer does not cover this. It still goes to Nina.</small></span></li>`).join('')}${g.asks.filter(([q]) => !g.miss.includes(q)).map(([q]) => `<li>${icon('check', 'sm')}<span>“${esc(q)}”<small>Gets your answer</small></span></li>`).join('')}${ok > g.asks.length - g.miss.length ? `<li>${icon('check', 'sm')}<span>And ${ok - (g.asks.length - g.miss.length)} more that ask the same</span></li>` : ''}</ul><div class="acts"><button class="ui-btn ui-btn--primary" data-do="live">Put it live</button><button class="ui-btn" data-do="again">Change the answer</button></div></section>`; }
+  if (g.kind === 'differ' && !g.text) return `<section class="answer"><h3>Which page is right?</h3><div class="two">${g.pages.map(([n, d, t], i) => `<div><span class="ui-two"><b>${n}</b><small>${d}</small></span><p>${t}</p><button class="ui-btn" data-right="${i}">This one is right</button></div>`).join('')}</div><p class="sm mute">The chatbot stops using the other page until somebody has corrected it.</p></section>`;
+  return `<section class="answer"><h3>What should it say from now on?</h3><textarea class="ui-textarea" id="ans" rows="4" aria-label="The answer" placeholder="Write the answer as you would to a customer">${esc(drafts[g.id] ?? g.text ?? g.draft ?? '')}</textarea><p class="sm mute">${g.from ?? 'Written from the page you chose'}</p><p class="ui-error" id="ans-e" hidden>${icon('alert', 'sm')}<span>Write the answer first.</span></p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="try">Try it on the ${g.n} questions</button><button class="ui-btn" data-do="person">Leave it to a person</button></div></section>`;
+}
+function draw(focus) {
+  const g = G(cur); if (!g) return; if (g.kind === 'differ' && g.text) g.from = `From the page “${g.pages[g.right][0]}”`;
+  el('in').innerHTML = `<header><h2 id="name" tabindex="-1">${g.name}</h2><p>${people(g.n)} asked and got no good answer. ${{ none: 'The chatbot has no information on this', differ: 'Two of its pages disagree', wrong: 'Visitors marked the answer as wrong' }[g.kind]}.</p></header>${answerBox(g)}<section class="sec"><h3>What they asked</h3><ul class="plain asks">${g.asks.map(([q, when, , note], i) => `<li><span>“${esc(q)}”<br><small>${when}${note ? `. They wrote: “${note}”` : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-conv="${i}" aria-label="Read the conversation: ${esc(q)}">Read</button></li>`).join('')}</ul></section><section class="sec"><h3>What it said</h3><div class="said2"><span>${g.said}</span>${g.odd ? `<small>${g.odd}</small>` : ''}</div></section>`;
+  drawList(); if (focus) { el('name').focus({ preventScroll: true }); }
+}
+const go = (id) => { const a = el('ans'); if (a) drafts[cur] = a.value; cur = +id; el('main').dataset.show = 'one'; draw(true); el('one').scrollTop = 0; el('main').scrollTop = 0; };
+/* The words of a question that the answer does not touch: those people still go to a person. */
+const misses = (g) => g.asks.filter(([q, , hard]) => hard && !q.toLowerCase().match(/[a-z]{4,}/g).filter((w) => !/^(also|take|weighs|ourselves|does)$/.test(w)).some((w) => g.text.toLowerCase().includes(w))).map(([q]) => q);
+function undoable(g, text, fn) { const was = clone(g), a = answered; fn(); draw(true); ui.toast(text, { action: 'Undo', ms: 8000, onAction: () => { Object.keys(g).forEach((k) => delete g[k]); Object.assign(g, was); answered = a; el('none').hidden = true; el('list').hidden = el('one').hidden = false; cur = g.id; draw(true); } }); } const clone = (o) => JSON.parse(JSON.stringify(o));
+const DO = {
+  try: async (g, b) => { const v = el('ans').value.trim(); el('ans-e').hidden = !!v; if (!v) return el('ans').focus(); drafts[g.id] = v; b.setAttribute('aria-busy', 'true'); await wait(900); if (cur !== g.id) return; g.text = v; g.tried = 1; g.miss = misses(g); draw(true); ui.say(`${g.n - g.miss.length} of ${g.n} get an answer`); },
+  again: (g) => { g.tried = 0; if (g.done) { g.done = null; answered -= g.got ?? 0; g.got = 0; } drafts[g.id] = g.text; draw(); el('ans').focus(); },
+  live: (g) => undoable(g, 'The chatbot uses your answer now', () => { g.got = g.n - g.miss.length; answered += g.got; g.done = `Live, answers ${g.got} of ${g.n}`; g.doneLong = `<b>Live since just now.</b> The next person who asks gets your answer.${g.kind === 'differ' ? ` Leah gets a task to correct the page “${g.pages[1 - g.right][0]}”.` : ''}`; g.tried = 0; if (!left().length) setTimeout(finish, 1200); }),
+  person: (g) => undoable(g, 'These questions go straight to Nina', () => { g.done = 'Goes to a person'; g.doneLong = '<b>Goes to a person.</b> It no longer tries to answer this. It asks for an email address, and Nina writes back.'; g.text = ''; if (!left().length) setTimeout(finish, 1200); }) };
+function finish() { if (left().length) return; el('list').hidden = el('one').hidden = true; el('none').hidden = false; el('main').dataset.show = 'list'; }
+function conv(g, i) { const [q, when, , note] = g.asks[i]; el('conv-t').textContent = when; el('conv-b').innerHTML = `<div class="ui-chat"><div class="ui-bubble">Hello, I am the assistant of Calder Office Furniture. What can I do for you?</div><div class="ui-bubble ui-bubble--me">Hi, we are a team of ${12 + i * 3} and need new desks in March.</div><div class="ui-bubble">Desks take three weeks, because we make them to order. You are in good time for March.</div><div class="ui-bubble ui-bubble--me">${esc(q)}</div><div class="ui-bubble is-odd">${g.said}</div><span class="ui-chat__meta" style="color:var(--warn)">${g.why}</span>${note ? `<div class="ui-bubble ui-bubble--me">${note}</div>` : `<div class="ui-bubble ui-bubble--me">ok, thanks</div>`}</div>`; ui.open('conv'); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const s = b.dataset, g = G(cur);
+  if (s.id) go(s.id); if (s.do) DO[s.do](g, b); if (s.conv) conv(g, +s.conv); if (s.right) { g.right = +s.right; g.text = g.pages[g.right][3]; draw(); el('ans').focus(); }
+  if (b.id === 'back') { const a = el('ans'); if (a) drafts[cur] = a.value; el('main').dataset.show = 'list'; $('.row[aria-current="true"]')?.focus(); }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'ans') el('ans-e').hidden = true; });
+el('list').addEventListener('keydown', (e) => { const l = $$('button.row'), i = l.indexOf(document.activeElement); if (i < 0 || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); });
+function begin(name) {
+  list = TOPICS(); drafts = {}; answered = 0; cur = { 'pages-disagree': 2, 'marked-wrong': 4, 'no-draft': 5 }[name] ?? 1; const g = G(cur); if (name === 'tried' || name === 'live') { g.text = g.draft; g.tried = 1; g.miss = misses(g); }
+  if (name === 'live') { g.tried = 0; g.got = 10; answered = 10; g.done = 'Live, answers 10 of 11'; g.doneLong = '<b>Live since just now.</b> The next person who asks gets your answer.'; }
+  if (name === 'all-answered') { list.forEach((x) => { x.done = 'Live'; }); answered = 31; drawList(); finish(); return; } draw(); el('main').dataset.show = name === 'default' ? 'list' : 'one'; if (name === 'conversation') queueMicrotask(() => conv(g, 0));
+}
+begin(ui.state);
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts grouped by owner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1040px; gap: var(--sp-8); }
+  .grp h2 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .grp h2 span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  #mine h1 { margin: 0 0 12px; }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .a { padding: 14px 0; border-bottom: 1px solid var(--line); } .a:focus { outline: 0; }
+  .a b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: balance; } .a p { margin: 2px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  #mine .a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 18px 0; } #mine .a b { font-size: var(--fs-16); line-height: 24px; } #mine .a p { font-size: var(--fs-14); }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .next { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 8px; font-size: var(--fs-13); line-height: 20px; } .next .ui-icon { color: var(--text-muted); } .next .ui-btn { margin-left: auto; }
+  .a .late { color: var(--bad); font-weight: var(--fw-medium); }
+  .none { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+  #empty { gap: 12px; } .fine { display: flex; align-items: center; gap: 8px; margin: 0; padding: 20px 0; border-block: 1px solid var(--line); } .fine .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 860px) { .rest { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { #mine .a { grid-template-columns: minmax(0, 1fr); gap: 12px; } #mine .do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <section class="grp" id="mine"></section>
+  <div class="rest"><section class="grp" id="other"></section><section class="grp" id="self"></section><section class="grp" id="soon"></section></div>
+</main>
+<section class="ui-page ui-empty" id="empty" hidden><i data-ui-art="done"></i><h1 class="ui-title">Nothing is wrong</h1><p>All 30 checks ran at 10:41 am. Nobody is working on a problem, and nothing runs out this week.</p></section>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Pass on to"><div class="ui-menu__label">Pass on to</div><div id="who-l"></div></div>
+
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const PEOPLE = [['Tomas Lindgren', 'Warehouse', 'TL', 2], ['Joel Abara', 'Website', 'JA', 4], ['Mei Okonkwo', 'Finance', 'MO', 5]];
+  // at: whose move it is. do: the button that solves it, in one press. by: when we ask again.
+  let A = [
+    { id: 'pay', at: 'mine', t: 'Card payments are failing', d: '6 of the last 20 since 10:21 am. $842.50 not paid.', do: 'Switch to the second provider', did: 'Payments now go through the second provider. We watch the next 20.', next: '10:52 am' },
+    { id: 'bank', at: 'mine', t: 'The bank feed needs a new sign-in', d: 'No transactions since Sunday 6:00 pm.', do: 'Sign in to the bank', did: 'Signed in. The missing transactions are being fetched.', next: '10:45 am' },
+    { id: 'stock', at: 'other', who: 0, by: '11:30 am', t: 'Stock sync with the warehouse has stopped', d: '214 products may show the wrong stock.' },
+    { id: 'slow', at: 'other', who: 1, by: '12:00 pm', t: 'The website is slow', d: 'Pages take 4.8 seconds. Usually 1.2.' },
+    { id: 'mail', at: 'self', t: 'Order emails are going out late', d: '38 are waiting. The fourth try is next.', next: '10:43 am' },
+    { id: 'sms', at: 'soon', t: 'Text message credit', d: '180 left, about 90 are sent a day.', when: 'Runs out Wednesday' },
+    { id: 'cert', at: 'soon', t: 'Card reader rental', d: 'The contract for the market stall ends.', when: 'Ends Friday 8 January' }];
+  if (state === 'nothing-yours') { A[0].at = 'self'; A[0].d = A[0].did; A[1].at = 'other'; A[1].who = 2; A[1].by = '11:00 am'; }
+  if (state === 'returned') { const s = A.find((a) => a.id === 'stock'); Object.assign(s, { at: 'mine', back: 'Tomas has not finished by 10:30 am, so it is yours again.', do: 'Call Tomas', did: 'You called Tomas. He is looking at it now.', call: true }); A = [s, ...A.filter((a) => a !== s)]; }
+  if (state === 'empty') A = [];
+  let cur = null;
+  const of = (g) => A.filter((a) => a.at === g), row = (a) => `<li class="a" data-id="${a.id}" tabindex="-1">`;
+  function draw(focus) {
+    $('page').hidden = !A.length; $('empty').hidden = A.length > 0;
+    const m = of('mine');
+    $('mine').innerHTML = `<h1 class="ui-title" tabindex="-1">${m.length ? `${m.length} ${m.length === 1 ? 'problem needs' : 'problems need'} you` : 'Nothing needs you now'}</h1>` + (m.length ? `<ul class="list">${m.map((a, k) => `${row(a)}<div><b>${esc(a.t)}</b>${a.back ? `<p class="late">${esc(a.back)}</p>` : ''}<p>${esc(a.d)}</p></div><div class="do"><button class="ui-btn${k ? '' : ' ui-btn--primary'}" data-do>${esc(a.do ?? 'Mark as solved')}</button><button class="ui-btn" data-pass aria-haspopup="menu" aria-label="Pass on: ${esc(a.t)}">Pass on${ui.icon('chevron-down', 'sm')}</button></div></li>`).join('')}</ul>` : `<p class="fine">${ui.icon('check-circle')}<span>The problems below are in hand. We tell you when one comes back to you.</span></p>`);
+    const sec = (id, name, none, f) => { const l = of(id); $(id).innerHTML = `<h2>${name} <span>${l.length}</span></h2><ul class="list" style="${l.length ? '' : 'border-bottom:0'}">${l.map(f).join('')}</ul>${l.length ? '' : `<p class="none">${none}</p>`}`; };
+    sec('other', 'Somebody is on it', 'Nobody has a problem in hand.', (a) => { const p = PEOPLE[a.who]; return `${row(a)}<b>${esc(a.t)}</b><p>${esc(a.d)}</p><div class="next"><span class="ui-avatar ui-avatar--xs ui-avatar--${p[3]}" aria-hidden="true">${p[2]}</span><span>${p[0].split(' ')[0]}, until ${a.by}</span><button class="ui-btn ui-btn--sm" data-take aria-label="Take over: ${esc(a.t)}">Take over</button></div></li>`; });
+    sec('self', 'Recovering by itself', 'Nothing is being tried again.', (a) => `${row(a)}<b>${esc(a.t)}</b><p>${esc(a.d)}</p><div class="next">${ui.icon('refresh', 'sm')}<span>We look again at ${a.next}</span><button class="ui-btn ui-btn--sm" data-take aria-label="Take over: ${esc(a.t)}">Take over</button></div></li>`);
+    sec('soon', 'Coming up', 'Nothing runs out in the next two weeks.', (a) => `${row(a)}<b>${esc(a.t)}</b><p>${esc(a.d)}</p><div class="next">${ui.icon('calendar', 'sm')}<span>${esc(a.when)}</span><button class="ui-btn ui-btn--sm" data-take aria-label="Do it now: ${esc(a.t)}">Do it now</button></div></li>`);
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  function move(a, to, words) { const old = { ...a }, order = A; Object.assign(a, to); A = [...A.filter((x) => x !== a)]; if (to.at === 'mine') A.unshift(a); else A.push(a); draw(`[data-id="${a.id}"]`); ui.toast(words, { action: 'Undo', onAction() { for (const k in a) delete a[k]; Object.assign(a, old); A = order; draw(`[data-id="${a.id}"]`); } }); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), a = A.find((x) => x.id === b?.closest('[data-id]')?.dataset.id); if (!a) return;
+    if ('do' in b.dataset) { if (a.call) move(a, { at: 'other', back: '', by: '11:15 am' }, a.did); else if (a.did) move(a, { at: 'self', d: a.did, back: '' }, 'Done. We check whether it worked.'); else { const old = A; A = A.filter((x) => x !== a); draw('#mine h1'); ui.toast('Solved.', { action: 'Undo', onAction() { A = old; draw(`[data-id="${a.id}"]`); } }); } }
+    if ('take' in b.dataset) move(a, { at: 'mine', next: a.next ?? 'noon' }, a.at === 'other' ? `Yours now. ${PEOPLE[a.who][0].split(' ')[0]} is told.` : 'Yours now.');
+    if ('pass' in b.dataset) { cur = a; $('who-l').innerHTML = PEOPLE.map((p, k) => `<button class="ui-menu__item" data-who="${k}"><span class="ui-avatar ui-avatar--sm ui-avatar--${p[3]}" aria-hidden="true">${p[2]}</span><span class="ui-two"><span>${p[0]}</span><small>${p[1]}</small></span></button>`).join(''); ui.show($('who'), b, { align: 'end' }); $('who-l').querySelector('button').focus({ focusVisible: false }); }
+  });
+  $('who').addEventListener('click', (e) => { const w = e.target.closest('[data-who]'); if (!w) return; ui.hide($('who')); const n = PEOPLE[w.dataset.who][0].split(' ')[0]; move(cur, { at: 'other', who: +w.dataset.who, by: '11:12 am', back: '' }, `Passed on to ${n}. It comes back to you at 11:12 am if it is not solved.`); });
+  // The second press of a double-click never lands on what has just moved under the pointer.
+  document.addEventListener('click', (e) => { if (e.detail > 1 && e.target.closest('button')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  draw();
+</script>
+</body>
+</html>

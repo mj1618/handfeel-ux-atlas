@@ -84,27 +84,44 @@
   const C = [['Harlow & Webb Architects', '12 Mill Lane', 300], ['Northgate Primary School', '40 Church Street', 450], ['Quill & Co Accountants', '88 High Street', 600], ['Harlow Dental Practice', '3 Station Road', 700], ['Marlow Community Library', '2 Market Square', 800], ['St Anne’s School', '9 Priory Road', 900], ['Bramley Vets', '7 Orchard Row', 1200], ['Hillside Primary School', '71 Hill Road', 1400], ['Fenwick Street Surgery', '21 Fenwick Street', 1700], ['Orchard House Nursery', '15 Orchard Row', 1900], ['Tilbury Print Studio', '60 Canal Street', 2100], ['Riverside School of Music', '4 Quay Street', 2400], ['Hartley Bakery', '33 High Street', 2600], ['Westfield High School', '120 Park Avenue', 3100], ['Upper Wensley and District Volunteer Bookkeepers Association', '9 Chapel Hill', 3800], ['Castle Hill School', '1 Castle Hill', 4200], ['Park Avenue Flowers', '12 Park Avenue', 4400], ['Brightwater Swim School', '8 Lido Road', 5200]]
     .map(([name, street, m]) => ({ name, street, far: m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1)} km` }));
   const look = finder(C, (c) => `${c.name} ${c.street}`);
-  let view = 'home', q = '', found = null, recent = [C[2], C[6], C[8]], typed = '', at = 0, picks = [], swapped = -999, from = 'home', wider = null, adding = false, timers = [];
-  const busy = () => performance.now() - swapped < 400, focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
+  let view = 'home', q = '', found = null, recent = [C[2], C[6], C[8]], typed = '', at = 0, picks = [], swapped = -999, from = 'home', undo = null, added = false, adding = false, before = null, cur = null, timers = [];
+  const busy = () => performance.now() - swapped < 500, focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
   const row = (c, w = []) => `<button type="button" class="sbw-row" data-c="${C.indexOf(c)}"><b>${esc(c.name)}</b><small>${esc(c.street)}, ${c.far}</small></button>`;
   const backBtn = (s) => `<button type="button" class="sbw-q" data-back><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${s}</span></button>`;
   function show(id, move = true) { timers.forEach(clearTimeout); timers = []; for (const v of ['home', 'hear', 'letters', 'results', 'one']) $(v).hidden = v !== id; view = id; swapped = performance.now(); if (move && !hf.reducedMotion && !hf.preview) $(id).animate([{ opacity: .2, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
-  const home = () => { $('recent').innerHTML = recent.map((c) => row(c)).join(''); show('home'); $('home').scrollTop = 0; };
+  const home = () => { q = ''; found = undo = null; added = false; $('recent').innerHTML = recent.map((c) => row(c)).join(''); show('home'); $('home').scrollTop = 0; };
 
   /* ---- say it ---- */
   const SAY = ['harlow', 'school', 'nursery', 'cloudberry']; let said = 0;
   function listen(more) {
-    adding = !!more;
+    before = snap(!!more); adding = !!more;
     show('hear'); $('heard').innerHTML = `<small>${more ? `${esc(q)}, and?` : 'Say a name or a street'}</small>`; focus($('stop'));
     const phrase = more ? 'church street' : SAY[said++ % SAY.length];
     timers.push(setTimeout(() => { $('heard').textContent = phrase; }, 1500), setTimeout(() => hear(phrase), 2300));
   }
-  const LITTLE = /^(the|a|an|my|me|to|for|in|on|at|i|we|please|nearest|closest|near|nearby|next|here|find|get|go|take|drive|want|need|would|like|is|there|where|somewhere|some|any|now)$/;
+  // Small words say nothing about which customer, and "a" would begin Accountants and Avenue. So they never count, not only when the whole phrase fails.
+  const LITTLE = /^(the|a|an|and|or|of|my|me|us|our|to|for|from|in|on|at|by|with|near|nearby|nearest|closest|close|next|around|here|there|where|wheres|whats|what|which|i|im|id|we|you|can|could|would|will|please|find|search|look|looking|show|give|get|go|take|drive|call|ring|navigate|directions|want|need|like|is|are|this|that|some|somewhere|any|another|one|ones|now|customer|customers)$/;
+  const key = (w) => split(w).join('');
+  const BACK = /^(go )?back$|^(stop|cancel|undo)$/;
   function hear(t) {
-    const was = adding ? { q, found, from, wider } : null; adding = false;
-    let w = t.trim().replace(/^(find|search for|search|look for)\s+/i, '').replace(/[.?!]$/, '');
-    const bare = split(w).filter((x) => !LITTLE.test(x)).join(' '); if (!look(w).hits.length && look(bare).hits.length) w = bare;
-    q = was ? `${was.q} ${w}` : w; found = look(q); results(); wider = was;
+    const all = t.trim().replace(/[.,?!]+(?=\s|$)/g, ''), whole = split(all).join(' ');
+    if (!whole) return;
+    // A command is the whole phrase or it is a search.
+    if (BACK.test(whole)) return goBack();
+    if (view === 'one' && /^(call|directions)$/.test(whole)) return hand(whole);
+    const big = all.split(/\s+/).filter((x) => !LITTLE.test(key(x))).join(' '), w = big || all, was = view === 'hear' ? before : snap(false), more = adding;
+    q = more ? `${q} ${w}` : w; found = big ? look(q) : { words: [], fixed: '', hits: [] };
+    results(); undo = was; added = more; adding = false; before = null;
+  }
+  // What Back returns to after something was said: the longer list, the last list, the customer or the letters. A list with nothing in it is skipped.
+  function snap(more) {
+    if (view === 'letters') { const w = [typed, at]; return () => { [typed, at] = w; show('letters'); letters(); focus($('wheel')); }; }
+    if (view === 'one') { const c = cur, l = back === 'results' ? list(false, top) : home; return () => { l(); openOne(c); }; }
+    return view !== 'results' ? null : found.hits.length ? list(more, $('results').scrollTop) : undo;
+  }
+  function list(more, y) {
+    const w = { q, found, from, added, undo: more || added ? undo : null };
+    return () => { ({ q, found, from } = w); results(from === 'letters'); ({ undo, added } = w); $('results').scrollTop = y; };
   }
 
   /* ---- letters: only those that still lead to somebody ---- */
@@ -122,7 +139,7 @@
     $('del').disabled = !typed; $('see').disabled = !typed; $('see').textContent = typed ? `Show ${list.length}` : 'Show'; $('see').style.cssText = typed ? 'background:var(--accent);color:var(--on-accent)' : '';
   }
   function add() { if (!picks.length) return; typed += picks[at]; at = 0; const l = starts(typed); if (l.length === 1) return see(); letters(); hf.announce(`${typed.split('').join(' ')}, ${l.length} customers`); }
-  function see() { q = typed; found = { hits: starts(typed), fixed: '', words: [typed] }; from = 'letters'; wider = null; results(true); }
+  function see() { q = typed; found = { hits: starts(typed), fixed: '', words: [typed] }; from = 'letters'; undo = null; added = false; results(true); }
   const turn = (d) => { const n = Math.max(0, Math.min(picks.length - 1, at + d)); if (n !== at) { at = n; letters(); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(5); } };
 
   function results(spelt) {
@@ -133,27 +150,28 @@
   }
   let back = 'home', top = 0;
   function openOne(c) {
-    back = view; top = $(view).scrollTop; recent = [c, ...recent.filter((x) => x !== c)].slice(0, 3);
+    back = view; top = $(view).scrollTop; cur = c; recent = [c, ...recent.filter((x) => x !== c)].slice(0, 3);
     $('one').innerHTML = `${backBtn(back === 'home' ? 'Find' : esc(from === 'letters' ? q.toUpperCase() : q))}<h1 tabindex="-1">${esc(c.name)}</h1><p class="sbw-note">${esc(c.street)}, ${c.far} away</p><button type="button" class="sbw-wide is-main" data-do="call">Call</button><button type="button" class="sbw-wide" data-do="way">Directions</button><p class="sbw-note" id="did" role="status" style="margin-top:8px"></p>`;
     show('one'); $('one').scrollTop = 0; focus($('one').querySelector('.is-main'));
   }
   function goBack() {
-    if (view === 'one') { if (back === 'home') home(); else { show('results'); $('results').scrollTop = top; focus($('results').querySelector('.sbw-row')); } }
-    else if (view === 'hear' && adding) { adding = false; show('results'); focus($('results').querySelector('.sbw-row')); }
-    else if (view === 'results' && wider) { const w = wider; ({ q, found, from } = w); results(from === 'letters'); wider = w.wider; }
-    else if (view === 'results' && from === 'letters') { show('letters'); letters(); focus($('wheel')); }
+    if (view === 'one') { if (back === 'home') home(); else { show('results'); $('results').scrollTop = top; focus($('results').querySelector(`[data-c="${C.indexOf(cur)}"]`)); } }
+    else if (view === 'hear' && before) { const u = before; before = null; adding = false; u(); }
+    else if (view === 'results' && undo) undo();
+    else if (view === 'results' && from === 'letters') { typed = q; at = 0; show('letters'); letters(); focus($('wheel')); }
     else if (view !== 'home') { home(); focus($('say')); }
   }
+  function hand(what) { $('did').textContent = what === 'call' ? `Calling ${cur.name} on your phone.` : `The way to ${cur.name} is on your phone too.`; $('did').scrollIntoView({ block: 'nearest' }); }
   document.querySelector('.sbw').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || busy()) return;
     if (b.id === 'say') listen(); else if (b.id === 'spell') { typed = ''; at = 0; show('letters'); letters(); focus($('wheel')); }
     else if (b.id === 'stop' || 'back' in b.dataset) goBack();
     else if (b.id === 'del') { typed = typed.slice(0, -1); at = 0; letters(); focus($('wheel')); } else if (b.id === 'see') see();
     else if (b.dataset.c) openOne(C[b.dataset.c]);
-    else if (b.dataset.do === 'more') listen(true); else if (b.dataset.do === 'again') listen(); else if (b.dataset.do === 'spell') { typed = ''; at = 0; show('letters'); letters(); focus($('wheel')); }
-    else if (b.dataset.do) { $('did').textContent = b.dataset.do === 'call' ? 'Calling on your phone.' : 'The way is on your phone too.'; $('did').scrollIntoView({ block: 'nearest' }); }
+    else if (b.dataset.do === 'more') listen(true); else if (b.dataset.do === 'again') { const more = added && undo; if (more) undo(); listen(more); } else if (b.dataset.do === 'spell') { typed = ''; at = 0; show('letters'); letters(); focus($('wheel')); }
+    else if (b.dataset.do) hand(b.dataset.do === 'call' ? 'call' : 'directions');
   });
-  hf.on('voice', (t) => { if (view !== 'hear') adding = false; hear(t); });
+  hf.on('voice', hear);
   let acc = 0;
   addEventListener('wheel', (e) => { e.preventDefault(); if (view !== 'letters') { $(view).scrollTop += e.deltaY; return; } acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; turn(d); } }, { passive: false });
   let x0 = null, moved = false;

@@ -170,7 +170,7 @@
   let seen = true; const bar = () => { byId('bar').hidden = seen || S.mode !== 'open' || !!S.wait; };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; bar(); }).observe(box);
   byId('bar-go').onclick = () => { box.scrollIntoView({ block: 'start' }); (box.querySelector('input:checked') || box).focus({ preventScroll: true }); };
-  box.addEventListener('change', (e) => { if (e.target.name === 'kind') S.kind = e.target.value; if (e.target.id === 'qty') S.qty = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)), e.target.value = S.qty; if (e.target.closest('.kinds, .many')) part(); });
+  box.addEventListener('change', (e) => { if (e.target.name === 'kind') S.kind = e.target.value; if (e.target.id === 'qty') S.qty = Math.max(1, Math.min(+e.target.max, Math.round(+e.target.value) || 1)), ui.write(e.target, S.qty); if (e.target.closest('.kinds, .many')) part(); });
   box.addEventListener('input', (e) => { if (e.target.id === 'qty' && +e.target.value >= 1 && +e.target.value <= +e.target.max) { S.qty = Math.round(+e.target.value); part(); } });
   const settle = () => { draw(); const h = byId('mine') || byId('wait-t'); h?.focus({ preventScroll: true }); if (innerWidth <= 860) box.scrollIntoView({ block: 'start' }); };
   /* Several tickets of one kind, paid in one way: the person says how many to give back. Mixed orders go back as a whole. */
@@ -178,7 +178,7 @@
   const cancelText = (v) => { const live = online(), n = back = v, part = n / (got() || 1), card = cost(false) * part, inv = cost(true) * part; byId('off-t').textContent = live ? 'Cancel the live stream?' : n > 1 ? 'Cancel ' + n + ' tickets?' : got() > 1 ? 'Cancel 1 ticket?' : 'Cancel your ticket?'; byId('off-b').textContent = live ? 'Your link stops working. You can sign up again at any time.' : (card ? '$' + card + ' goes back to your card ending 4471 within 5 working days. ' : '') + (inv ? part < 1 ? 'The invoice goes down by $' + inv + '. ' : 'The invoice for $' + inv + ' is cancelled' + (card ? '. ' : ' too. ') : '') + (n < got() ? 'You keep ' + (got() - n) + '.' : (n > 1 ? 'Your places go' : 'Your place goes') + ' to somebody else.'); byId('off-go').textContent = card ? 'Cancel and refund $' + card : 'Cancel it'; };
   const cancelAsk = () => { byId('off-many').hidden = !some(); byId('off-q').max = got(); byId('off-q').value = got(); cancelText(got()); ui.open('off'); };
   byId('off-q').addEventListener('input', (e) => { const v = +e.target.value; if (Number.isInteger(v) && v >= 1 && v <= got()) cancelText(v); });
-  byId('off-q').addEventListener('change', (e) => { const v = Math.max(1, Math.min(got(), Math.round(+e.target.value) || 1)); e.target.value = v; cancelText(v); });
+  byId('off-q').addEventListener('change', (e) => { const v = Math.max(1, Math.min(got(), Math.round(+e.target.value) || 1)); ui.write(e.target, v); cancelText(v); });
   document.addEventListener('click', (e) => {
     const id = e.target.closest('button')?.id;
     if (id === 'go') { const k = KINDS[S.kind], n = S.kind === 'stream' ? 1 : S.qty, l = S.left[S.kind];

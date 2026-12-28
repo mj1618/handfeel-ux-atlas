@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert list with severity</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; } .head h1, .head p { margin: 0; }
+  .ui-table td { vertical-align: middle; } .open { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .ui-table tbody tr:hover { background: var(--wash-1); }
+  .who { white-space: nowrap; }
+  .facts { margin: 0; } .d { display: grid; gap: var(--sp-5); } .d p { margin: 0; } .d h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .none { padding: 40px 16px; text-align: center; color: var(--text-muted); border-top: 1px solid var(--line); margin: 0; }
+  #more { justify-self: center; }
+  @container (max-width: 639.98px) { #table [data-m="status"] { grid-row: 1; margin: 0 0 4px; } #table [data-m="title"] { grid-column: 2 / 4; grid-row: 2; } #table [data-m="meta"] { grid-row: 3; align-self: center; margin-top: 6px; } #table [data-m="end"] { grid-row: 3; margin-top: 6px; } #table [data-m="meta-end"] { grid-row: 1; } }
+  @media (max-width: 640px) { .head .ui-btn { display: none; } .ui-table td[data-m="end"] .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title">Alerts</h1><p class="ui-small ui-muted" id="lead"></p></div>
+    <button class="ui-btn" data-ui-menu="sev"><span data-ui-label>Any severity</span><i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-alert ui-alert--warn" id="stale" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The checks stopped at 10:12 am</p><p>This list is 30 minutes old. New problems since then are not in it.</p></div><button class="ui-btn ui-btn--sm" id="again">Start the checks again</button></div>
+  <div id="full">
+    <div class="ui-figs" role="tablist" aria-label="Alerts by state" id="tabs">
+      <button class="ui-fig" role="tab" data-value="open" aria-controls="panel"><b id="n-open"></b><span>Open</span></button>
+      <button class="ui-fig" role="tab" data-value="ack" aria-controls="panel"><b id="n-ack"></b><span>Acknowledged</span></button>
+      <button class="ui-fig" role="tab" data-value="done" aria-controls="panel"><b id="n-done"></b><span>Resolved today</span></button></div>
+    <div id="panel" class="ui-stack" style="margin-top:16px">
+      <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow" id="table"><thead><tr><th>Severity</th><th>Problem</th><th>Since</th><th>Handled by</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="none" id="none" hidden></p>
+      <button class="ui-btn" id="more" hidden></button>
+    </div>
+  </div>
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">Nothing is wrong</h2><p>All 30 checks ran at 10:41 am. The last alert was on Saturday, and it was resolved in 12 minutes.</p></section>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="sev" popover aria-label="Severity">
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-sev=""><i data-ui-icon="check"></i><span>Any severity</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sev="1"><i data-ui-icon="check"></i><span>Critical only</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sev="2"><i data-ui-icon="check"></i><span>High and up</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="How did it end?"><div class="ui-menu__label">How did it end?</div>
+  <button class="ui-menu__item" data-why="Fixed"><i data-ui-icon="check"></i><span>Fixed</span></button>
+  <button class="ui-menu__item" data-why="Expected"><i data-ui-icon="calendar"></i><span>Expected, planned work</span></button>
+  <button class="ui-menu__item" data-why="False alarm"><i data-ui-icon="x"></i><span>False alarm</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="detail" aria-labelledby="d-title">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body d" id="d-body"></div>
+  <div class="ui-dialog__foot" id="d-foot"></div>
+</dialog>
+
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. The same business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const SEV = { 1: ['Critical', 'bad'], 2: ['High', 'warn'], 3: ['Medium', ''], 4: ['Low', ''] };
+  const make = (id, sev, title, sub, since, order, x = {}) => ({ id, sev, title, sub, since, order, st: 'open', who: '', affects: '', first: '', vals: null, log: [], ...x });
+  let A = [
+    make('pay', 1, 'Card payments are failing', '6 of the last 20 failed. Usually 1 in 50.', '10:21 am', 21, { affects: '6 customers could not pay, $842.50 in all', first: 'Ask the payment provider whether they have a problem. PayPal and bank transfer still work.', unit: 'Failed payments, %', vals: [2, 3, 2, 12, 20, 26, 28, 30], usual: 2 }),
+    make('stock', 2, 'Stock sync with the warehouse has stopped', '214 products may show the wrong stock.', '9:40 am', 62, { affects: '214 products, 9 of them nearly sold out', first: 'Restart the sync. If it stops again, call the warehouse.', unit: 'Minutes since the last sync', vals: [27, 32, 37, 42, 47, 52, 57, 62], usual: 5 }),
+    make('slow', 3, 'The website is slow', 'Pages take 4.8 seconds. Usually 1.2.', '10:05 am', 37, { affects: 'Everyone in the shop, about 140 people now', first: 'Look at what was changed this morning.', unit: 'Seconds to load a page', vals: [2.9, 3.8, 4.3, 4.6, 4.5, 4.7, 4.6, 4.8], usual: 1.2 }),
+    make('bank', 3, 'The bank feed needs a new sign-in', 'No transactions since Sunday 6:00 pm.', 'Yesterday, 6:00 pm', 1002, { affects: 'Bank reconciliation, 11 payments not matched', first: 'Sign in to the bank again. It takes a minute.' }),
+    make('sms', 4, 'Text message credit runs out on Wednesday', '180 left, about 90 are sent a day.', '8:00 am', 162, { affects: 'Delivery notices by text message', first: 'Buy more credit, or switch delivery notices to email.' }),
+    make('mail', 3, 'Order emails are going out late', '38 are waiting. The oldest is from 10:20 am.', '10:22 am', 20, { st: 'ack', who: 'Joel Abara', at: '10:26 am', affects: '38 customers without a confirmation', first: 'Joel has asked the email provider.' }),
+    make('labels', 2, 'Courier labels do not print', 'Fixed by Tomas Lindgren at 9:31 am.', '9:12 am', 90, { st: 'done', who: 'Tomas Lindgren', end: 'Fixed' }),
+    make('disk', 4, 'Product photo storage is 90% full', 'Fixed by Joel Abara at 8:50 am.', '7:00 am', 220, { st: 'done', who: 'Joel Abara', end: 'Fixed' }),
+    make('spike', 3, 'Unusually many orders', 'Expected: the summer sale started at 8:00 am.', '8:20 am', 140, { st: 'done', who: 'You', end: 'Expected' })];
+  if (state === 'empty') A = [];
+  if (state === 'many') { const P = ['Ceramic vase, tall', 'Linen cushion cover', 'Oak side table with a very long name and two drawers', 'Table lamp, brass', 'Wool throw', 'Storage basket, set of three', 'Wall mirror, round', 'Serving bowl']; for (let k = 0; k < 57; k++) A.push(make(`m${k}`, k % 9 === 0 ? 2 : k % 3 ? 4 : 3, `Stock count differs: ${P[k % 8]}`, `Shop says ${12 + k % 7}, warehouse says ${3 + k % 5}.`, `9:${String(41 + k % 19)} am`, 61 - k % 19, { affects: '1 product', first: 'Count the shelf and correct the stock.' })); }
+  let kept = new Set(), tab = 'open', sev = '', shown = 12, cur = null, back = null;
+  const badge = (a) => `<span class="ui-badge${SEV[a.sev][1] ? ` ui-badge--${SEV[a.sev][1]}` : ''}">${SEV[a.sev][0]}</span>`;
+  const list = () => A.filter((a) => (a.st === tab || kept.has(a.id)) && (!sev || a.sev <= +sev)).sort((a, b) => a.sev - b.sev || a.order - b.order);
+  function draw(focus) {
+    for (const s of ['open', 'ack', 'done']) $(`n-${s}`).textContent = A.filter((a) => a.st === s).length;
+    $('full').hidden = !A.length; $('empty').hidden = A.length > 0; document.querySelector('.head .ui-btn').hidden = !A.length;
+    const l = list();
+    $('rows').innerHTML = l.slice(0, shown).map((a) => `<tr data-id="${a.id}"><td data-m="status">${badge(a)}</td><td class="what" data-m="title"><button class="open" data-open>${esc(a.title)}</button><small>${esc(a.sub)}</small></td><td data-m="meta"><span class="ui-num">${a.since}</span></td><td class="who" data-m="meta-end">${a.who ? esc(a.who) : '<span class="ui-muted">Nobody yet</span>'}</td><td class="is-num" data-m="end">${kept.has(a.id) ? `<span class="ui-status ui-status--${a.st === 'ack' ? 'part' : 'done'}">${{ ack: 'Acknowledged', done: 'Resolved', open: 'Open again' }[a.st]}</span>` : a.st === 'open' ? `<button class="ui-btn ui-btn--sm" data-ack aria-label="Acknowledge: ${esc(a.title)}">Acknowledge</button>` : a.st === 'ack' ? `<button class="ui-btn ui-btn--sm" data-res aria-haspopup="menu" aria-label="Resolve: ${esc(a.title)}">Resolve</button>` : `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-reopen aria-label="Open again: ${esc(a.title)}">Open again</button>`}</td></tr>`).join('');
+    $('table').hidden = !l.length; $('none').hidden = l.length > 0;
+    $('none').textContent = sev ? 'No alerts of this severity here.' : { open: 'Nothing is open. Somebody has every problem in hand.', ack: 'No alert is waiting to be resolved.', done: 'Nothing was resolved today.' }[tab];
+    $('more').hidden = l.length <= shown; $('more').textContent = `Show ${l.length - shown} more`;
+    if (focus) (document.querySelector(focus) ?? $('rows').querySelector('[data-open]') ?? document.querySelector('[role=tab][aria-selected=true]'))?.focus({ preventScroll: true, focusVisible: false });
+  }
+  function detail(a) {
+    $('d-title').textContent = a.title;
+    $('d-body').innerHTML = `<p>${badge(a)} <span class="ui-muted">since ${a.since}</span></p><p>${esc(a.sub)}</p>
+      ${a.vals ? `<figure class="ui-chart" id="d-chart"></figure>` : ''}
+      <dl class="ui-dl ui-dl--start"><dt>Affects</dt><dd>${esc(a.affects || 'Nothing any more')}</dd><dt>Handled by</dt><dd>${a.who ? esc(a.who) : 'Nobody yet'}</dd></dl>
+      ${a.first ? `<div><h3>Do this first</h3><p>${esc(a.first)}</p></div>` : ''}
+      <div><h3>What happened</h3><ol class="ui-timeline"><li class="is-done"><span>Alert opened, ${SEV[a.sev][0].toLowerCase()}</span><time>${a.since}</time></li>${a.st !== 'open' ? `<li class="is-done"><span>${esc(a.who)} acknowledged it</span><time>${a.at ?? 'Today'}</time></li>` : ''}${a.st === 'done' ? `<li class="is-done"><span>Resolved: ${esc(a.end)}</span><time>Today</time></li>` : ''}</ol></div>`;
+    if (a.vals) ui.chart($('d-chart'), { type: 'line', height: 160, labels: ['10:07', '10:12', '10:17', '10:22', '10:27', '10:32', '10:37', '10:42'], series: [{ name: a.unit, values: a.vals }, { name: 'Usually', values: a.vals.map(() => a.usual) }] });
+    $('d-foot').innerHTML = a.st === 'open' ? `<button class="ui-btn" data-res aria-haspopup="menu">Resolve</button><button class="ui-btn ui-btn--primary" data-ack>Acknowledge</button>` : a.st === 'ack' ? `<button class="ui-btn ui-btn--primary" data-res aria-haspopup="menu">Resolve</button>` : `<button class="ui-btn" data-reopen>Open again</button>`;
+  }
+  function change(a, to, words) {
+    const old = { ...a }; Object.assign(a, to); kept.add(a.id); // the row stays where it is until the tab changes, so no other button slides under the pointer
+    if ($('detail').open) ui.close('detail');
+    draw(`[data-id="${a.id}"] [data-open]`); ui.toast(words, { action: 'Undo', onAction() { Object.assign(a, old); kept.delete(a.id); draw(`[data-id="${a.id}"] [data-open]`); } });
+  }
+  function act(e) {
+    const b = e.target.closest('button'); if (!b) return; const id = b.closest('[data-id]')?.dataset.id; if (id) cur = A.find((a) => a.id === id); if (!cur) return;
+    if ('open' in b.dataset) { detail(cur); ui.open('detail', b); }
+    if ('ack' in b.dataset) change(cur, { st: 'ack', who: 'You', at: '10:42 am' }, 'Acknowledged. We remind you at 11:12 am if it is still open.');
+    if ('res' in b.dataset) { ui.show($('why'), b, { align: 'end' }); $('why').querySelector('.ui-menu__item').focus({ focusVisible: false }); }
+    if ('reopen' in b.dataset) change(cur, { st: 'open', who: '' }, 'Open again.');
+  }
+  $('rows').addEventListener('click', act); $('d-foot').addEventListener('click', act);
+  $('why').addEventListener('click', (e) => { const w = e.target.closest('[data-why]')?.dataset.why; if (!w) return; ui.hide($('why')); change(cur, { st: 'done', who: cur.who || 'You', end: w }, `Resolved: ${w.toLowerCase()}.`); });
+  $('sev').addEventListener('click', (e) => { const x = e.target.closest('[data-sev]'); if (!x) return; sev = x.dataset.sev; kept.clear(); shown = 12; draw(); });
+  $('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; kept.clear(); shown = 12; draw(); });
+  $('more').addEventListener('click', () => { const n = shown; shown = 999; draw(`#rows tr:nth-child(${n + 1}) [data-open]`); });
+  $('again').addEventListener('click', () => { $('again').setAttribute('aria-busy', 'true'); setTimeout(() => { $('stale').hidden = true; $('lead').textContent = lead; ui.say('The checks run again'); ui.toast('The checks run again. Nothing new was found.'); $('tabs').querySelector('[aria-selected=true]').focus({ focusVisible: false }); }, 1200); });
+  // The second press of a double-click never lands on what has just moved under the pointer.
+  document.addEventListener('click', (e) => { if (e.detail > 1 && e.target.closest('button')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  const lead = '30 checks, last run at 10:41 am';
+  $('stale').hidden = state !== 'stale'; $('lead').textContent = state === 'stale' ? '30 checks, last run at 10:12 am' : lead;
+  draw();
+  if (state === 'detail') queueMicrotask(() => { cur = A[0]; detail(cur); ui.open('detail', document.querySelector('[data-open]')); });
+</script>
+</body>
+</html>

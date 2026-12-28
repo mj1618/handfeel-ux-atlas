@@ -88,3 +88,4 @@ One column. The button is full width under the title, figures are two by two, th
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
 - [Team workload by week](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md) in Project management pages: People down, weeks across: planned hours against the hours each person has.
+- Alternative to [AI answer review](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.

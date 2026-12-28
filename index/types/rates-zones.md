@@ -3,7 +3,7 @@
 
 Set what delivery, tax or a fee costs in each place, and leave no place without a rate.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: shipping zones, shipping rates, delivery rates, delivery settings, tax rates, tax settings, VAT rates, GST settings, sales tax, table rate shipping, rate card, price rules by region, fee settings, shipping profiles, free shipping threshold.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -13,7 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the rates are tax set by governments: **Automatic rates with overrides** (`automatic-with-overrides`). People say where they are registered and correct exceptions, instead of typing rates that go out of date.
 - If price depends on weight and place, with more than two weights: **Rate table by weight and zone** (`weight-by-zone-grid`). Forty prices fit on one screen and can be pasted from the carrier's sheet.
 - If rates change on a known day and old orders must keep theirs: **Effective-dated rates** (`from-a-date`). The next rate is set early, and a gap between two rates shows.
-- If several rules can fit one order and people ask why it cost that: **Rate tester** (`try-one-case`). It names the rule that won and why the others did not. Add it to any option above.
+- If several rules can fit one order and people ask why it cost that: **Rate tester** (`try-one-case`). It names the rule that won and why the others did not, and lets you correct it there. Add it to any option above.
 - If a price change could cost real money and there are orders to learn from: **Rate change preview on past orders** (`preview-on-past-orders`). It shows the effect in dollars before any customer sees it.
 
 ## Compare
@@ -24,39 +24,39 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Automatic rates with overrides | Where you are registered | Any number, filled in | Yes, with sales there | High | Good, one column | High: needs a rate service |
 | Rate table by weight and zone | A table of prices | 60 or more at once | Only empty cells | Medium: reads like a spreadsheet | Fair, one zone at a time | Medium: keys, paste, checks |
 | Effective-dated rates | One rate over time | About 30, one by one | Shows missing dates, not places | Medium: dates need thought | Good, list then detail | Medium: date rules |
-| Rate tester | One order | Any, one answer | For the place you type | High | Good, short form | Low: rules already exist |
+| Rate tester | One order | Any, one answer | For the place you type | High | Good, short form | Medium: reasons, corrections in place |
 | Rate change preview on past orders | A price you may change | One price at a time | No | Medium: needs a moment | Good, long page | High: must recalculate orders |
 
 ## Options
 
 ### 1. Zones with rates (`places-with-rates`)
 
-Countries are grouped into zones, each with its prices; places in no zone are listed last. Best for: Delivery prices of a shop that sends to a few regions, with one to four rates in each. Avoid when: There is one price everywhere, or prices change with every kilogram: then use a single field or a rate table.
+Countries are grouped into zones, each with its prices; places in no zone are listed last. Best for: Delivery prices of a shop that sends to a few regions, with one to four rates in each. Avoid when: There is one price everywhere, or prices change with every kilogram: then use a single field or a rate table. In the test: Reads like a price list. Every place, its prices and the places left out are on one page, and one press opens any price.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/places-with-rates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/places-with-rates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/places-with-rates.html)
 
 ### 2. Automatic rates with overrides (`automatic-with-overrides`)
 
-Say where you are registered; the tax rates fill themselves in, and you add only exceptions. Best for: Sales tax, VAT and GST in shops, invoicing and subscriptions that sell in more than one country. Avoid when: The rates are your own, such as delivery, or no reliable source of rates exists for your countries.
+Say where you are registered; the tax rates fill themselves in, and you add only exceptions. Best for: Sales tax, VAT and GST in shops, invoicing and subscriptions that sell in more than one country. Avoid when: The rates are your own, such as delivery, or no reliable source of rates exists for your countries. In the test: Calm: the rates are already right, and the few that are yours stand out with the automatic one struck through beside them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/automatic-with-overrides.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/automatic-with-overrides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/automatic-with-overrides-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/automatic-with-overrides.html)
 
 ### 3. Rate table by weight and zone (`weight-by-zone-grid`)
 
-Weights down the side, zones across the top; type prices or paste them from a spreadsheet. Best for: Parcel prices by weight, carrier rate cards, and any fee that depends on two things. Avoid when: Each place has only one or two prices: the table would be mostly empty.
+Weights down the side, zones across the top; type prices or paste them from a spreadsheet. Best for: Parcel prices by weight, carrier rate cards, and any fee that depends on two things. Avoid when: Each place has only one or two prices: the table would be mostly empty. In the test: Fast for somebody who thinks in spreadsheets: click, type, next. The save bar keeps many small changes together.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/weight-by-zone-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/weight-by-zone-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/weight-by-zone-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/weight-by-zone-grid.html)
 
 ### 4. Effective-dated rates (`from-a-date`)
 
-Every rate is a line in time: plan the next one now, and old orders keep theirs. Best for: Tax, delivery prices, card fees and pay rates that change on a known day. Avoid when: A rate can simply be replaced today and nobody looks back, such as in a new shop.
+Every rate is a line in time: plan the next one now, and old orders keep theirs. Best for: Tax, delivery prices, card fees and pay rates that change on a known day. Avoid when: A rate can simply be replaced today and nobody looks back, such as in a new shop. In the test: Past, present and next price are one picture, and the form says who is affected before anything is planned.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/from-a-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/from-a-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/from-a-date.html)
 
 ### 5. Rate tester (`try-one-case`)
 
-Type one order and see what it costs, which rule decided, and why the others did not. Best for: Shops with several zones, limits and taxes, and support staff who are asked why delivery cost that much. Avoid when: There are two simple rates that anybody can read off the page.
+Type one order and see what it costs, which rule decided, and why the others did not. Best for: Shops with several zones, limits and taxes, and support staff who are asked why delivery cost that much. Avoid when: There are two simple rates that anybody can read off the page. In the test: A straight answer: the price in large type, then every rule that did or did not count, each with a reason.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/try-one-case.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/try-one-case-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/try-one-case.html)
 
 ### 6. Rate change preview on past orders (`preview-on-past-orders`)
 
-New idea, not seen in a product yet. Type a new price and see what last month's orders would have paid, before anyone else does. Best for: Raising delivery prices or moving the free delivery limit in a shop with 50 or more orders a month. Avoid when: The shop is new, or the rate is set by law: there is nothing to learn or to decide.
+New idea, not seen in a product yet. Type a new price and see what last month's orders would have paid, before anyone else does. Best for: Raising delivery prices or moving the free delivery limit in a shop with 50 or more orders a month. Avoid when: The shop is new, or the rate is set by law: there is nothing to learn or to decide. In the test: The figure in dollars changes how you see a price: $13.50 looks small until it says what it would have brought in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/preview-on-past-orders.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/preview-on-past-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/preview-on-past-orders-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/preview-on-past-orders.html)
 
 ## Pitfalls
@@ -70,6 +70,33 @@ New idea, not seen in a product yet. Type a new price and see what last month's 
 - Moving a country to another zone without saying so. Name the zone it leaves.
 - A list of 200 countries with no search and no grouping.
 - Tax advice in the wording. Show sales and rates, and leave “do I have to register?” to an accountant.
+
+## Test results
+
+agent-driven browser session, same goals on every option. A press is a click, a tap or a key such as Enter, Tab or select all; typing a value and scrolling are not counted. The numbers are from the final version, after the fixes below, so the way was already known., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The delivery page of most shops: **Zones with rates**. A new price took 2 presses and a country with no rate 3, at both widths, and it was the only one that listed the countries left out. It cannot plan a change for a later day.
+- Best for Sales tax, VAT and GST in several countries: **Automatic rates with overrides**. The rates are filled in, and starting in a new country took 2 presses and a number. Changing the tax on one product group took 4.
+- Best for Many prices by weight and place: **Rate table by weight and zone**. 36 prices on one screen, each 2 presses to change, and it points out missing and odd ones. At 390 px it shows one zone at a time.
+- Best for A rise on a known day, with old orders left alone: **Effective-dated rates**. The only option that reached the hard goal, in 5 presses. For a change from today it is slower than the zone page: 4 against 2.
+- Best for Finding out why an order cost that, beside any rate page: **Rate tester**. It gave the price, the rule and the reason for the others from one postcode, and a wrong rule was corrected there in 2 presses.
+- Best for Deciding how much to charge, when there are orders to compare with: **Rate change preview on past orders**. The new idea held up for this one thing: no other option showed that a change was worth $597 more on 183 orders before it was used. For setting rates in general it was the weakest: 3 of 5 goals.
+
+Goals:
+1. What does a buyer in Perth get billed on top of their things?
+2. Make Perth dearer from right now
+3. Somewhere has no amount at all yet: give it one
+4. That was a slip: get the old figure back
+5. Hard: make sending across town dearer on the first of next February, and leave anything bought earlier alone
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Zones with rates | 4/5 | 1.4 | 4/5 | 6 | 4/5 | 1.4 | 4/5 | 6 | 2 |
+| Automatic rates with overrides | 4/5 | 1.8 | 4/5 | 5.4 | 4/5 | 1.8 | 4/5 | 5.2 | 2 |
+| Rate table by weight and zone | 4/5 | 1 | 4/5 | 5.2 | 4/5 | 1.4 | 4/5 | 5.2 | 0 |
+| Effective-dated rates | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 2.6 | 5/5 | 6.4 | 0 |
+| Rate tester | 4/5 | 2 | 4/5 | 5.4 | 4/5 | 2 | 4/5 | 5 | 2 |
+| Rate change preview on past orders | 3/5 | 1 | 3/5 | 4 | 3/5 | 1.4 | 3/5 | 3.8 | 2 |
 
 ## Often used with it
 

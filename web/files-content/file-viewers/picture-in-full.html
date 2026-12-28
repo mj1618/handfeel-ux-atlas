@@ -242,7 +242,7 @@
     if (from) ui.say(`Photo ${i + 1} of ${PHOTOS.length}. ${name}${bad ? '. It did not load' : ''}`);
   }
   let sayT; const hush = () => { $('say').hidden = true; clearTimeout(sayT); };
-  function tell(text, label, fn) { $('say-t').textContent = text; $('say-b').textContent = label; $('say-b').onclick = () => { fn(); lb.querySelector('[data-do="close"]').focus(); }; $('say').hidden = false; ui.say(text); clearTimeout(sayT); sayT = setTimeout(hush, 6000); }
+  function tell(text, label, fn) { $('say-t').textContent = text; $('say-b').hidden = !label; $('say-b').textContent = label || ''; $('say-b').onclick = () => { fn(); lb.querySelector('[data-do="close"]').focus(); }; $('say').hidden = false; ui.say(text); clearTimeout(sayT); sayT = setTimeout(hush, 6000); }
   function step(d) {
     if (at + d > last) return tell('That was the last photo.', 'Back to the first', () => show(0, 1));
     if (at + d < 0) return tell('This is the first photo.', 'Go to the last', () => show(last, -1));
@@ -258,7 +258,7 @@
   }
   const DO = {
     back: () => step(-1), next: () => step(1), close: shut, in: () => zoom(z.s * 1.5, null, null, true), out: () => zoom(z.s / 1.5 < 1.1 ? 1 : z.s / 1.5, null, null, true), fit: () => zoom(1, null, null, true),
-    save: () => ui.toast(`${PHOTOS[at][1]}.jpg downloaded, 4.2 MB`, { kind: 'good', at: 'top center' }),
+    save: () => tell(`${PHOTOS[at][1]}.jpg downloaded, 4.2 MB`),
   };
   $('grid').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
   lb.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && !(b.getAttribute('aria-disabled') === 'true' && !/back|next/.test(b.dataset.do))) DO[b.dataset.do](); });
@@ -294,7 +294,7 @@
     if (!P.delete(e.pointerId) || !g) return; stage.classList.remove('is-drag'); if (P.size) return; const h = g; g = null;
     const dx = e.clientX - h.x, dy = e.clientY - h.y;
     if (e.type === 'pointercancel') return draw(true);
-    if (h.pinch) return z.s < 1.05 ? zoom(1, null, null, true) : undefined;
+    if (h.pinch) return z.s < 1.2 ? zoom(1, null, null, true) : undefined;
     if (h.moved) { if (z.s > 1.01 || !h.touch) return; if (h.way === 'x' && (Math.abs(dx) > 70 || Math.abs(dx) / (e.timeStamp - h.t) > .4)) { draw(true); return step(dx < 0 ? 1 : -1); } if (h.way === 'y' && dy > 90) return shut(); return draw(true); }
     if (broken.has(at)) return;
     if (!h.touch) return zoom(z.s > 1.01 ? 1 : near(), e.clientX, e.clientY, true);

@@ -35,7 +35,7 @@
   [hidden] { display: none !important; }
   @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .aside { position: static; order: -1; padding: 0; border-bottom: 1px solid var(--line); } .aside > summary { display: flex; align-items: center; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; } .aside > summary::-webkit-details-marker { display: none; } .aside > summary svg { margin-left: auto; } .aside[open] > summary svg { rotate: 180deg; } }
   @media (max-width: 700px) {
-    html { scroll-padding-top: 140px; } main { padding: 14px 16px 220px; } .top { flex-wrap: wrap; } .top h1 { font-size: 20px; line-height: 26px; } .top__do { display: none; }
+    html { scroll-padding-top: 140px; } main { padding: 14px 16px 220px; } .top { flex-wrap: nowrap; align-items: flex-start; gap: 8px; } .top > div:first-child { min-width: 0; } .top h1 { font-size: 20px; line-height: 26px; } .top__do { flex-wrap: nowrap; gap: 4px; } .top__do .ui-btn { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; } .top__do .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .deck { display: contents; } .pl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 14px 16px max(8px, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; } .lanes { grid-template-columns: 58px minmax(0, 1fr); row-gap: 4px; } .over { left: 58px; } .lane { height: 16px; } .ctl { justify-content: center; } .ctl .part { display: none; } .ctl .t { margin-right: auto; }
     .tools { position: sticky; top: 0; z-index: 4; margin: 0 -16px; padding: 8px 16px; background: var(--surface); } .find { max-width: none; flex-basis: 100%; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; min-height: 44px; padding-inline: 4px; }
     .turn { scroll-margin: 160px 0 240px; grid-template-columns: 46px minmax(0, 1fr); } .turn p { font-size: 17px; line-height: 29px; } .at { min-height: 44px; margin-top: -12px; } .aside li button { min-height: 44px; align-items: center; } .back { bottom: 176px; }
@@ -45,7 +45,7 @@
 </head>
 <body>
 <main>
-  <header class="top"><div><h1>Call with Daniel Okoro</h1><p>Monday 14 December 2026, 9:12 am. Imogen Hale called back about the hot water.</p></div><div class="ui-row top__do" style="flex:none"><button class="ui-btn" id="b-link"><i data-ui-icon="link"></i>Copy link at <span class="ui-num" id="link-t"></span></button><button class="ui-btn" id="b-get"><i data-ui-icon="download"></i>Download</button></div></header>
+  <header class="top"><div><h1>Call with Daniel Okoro</h1><p>Monday 14 December 2026, 9:12 am. Imogen Hale called back about the hot water.</p></div><div class="ui-row top__do" style="flex:none"><button class="ui-btn" id="b-link"><i data-ui-icon="link"></i><span class="lbl">Copy link at <span class="ui-num" id="link-t"></span></span></button><button class="ui-btn" id="b-get"><i data-ui-icon="download"></i><span class="lbl">Download</span></button></div></header>
   <div class="deck">
     <section class="pl" id="pl" aria-label="Player">
       <div class="lanes"><b>Imogen</b><div class="lane lane--me" id="l0"></div><b>Daniel</b><div class="lane lane--they" id="l1"></div><div class="over" id="over"><u></u><input type="range" id="pos" min="0" step="1" aria-label="Position in the call"></div><div class="marks" id="marks" aria-hidden="true"></div></div>
@@ -148,7 +148,7 @@
 
   /* ---- find ---- */
   const bare = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  function search() { const q = $('q').value.trim().toLowerCase().split(/\s+/).map(bare).filter(Boolean); hits = []; if (q.join('').length > 1) W.forEach((w, i) => { if (inView(w.turn) && q.every((x, j) => W[i + j] && W[i + j].turn === w.turn && (j < q.length - 1 ? bare(W[i + j].say) === x : bare(W[i + j].say).startsWith(x)))) hits.push([i, q.length]); }); hi = Math.max(0, hits.findIndex(([i]) => W[i].from >= at)); mark(true); if (q.length) ui.say(hits.length ? `${hits.length} places` : 'Not said'); }
+  function search() { const q = $('q').value.trim().toLowerCase().split(/\s+/).map(bare).filter(Boolean); hits = []; if (q.join('').length > 1) W.forEach((w, i) => { if (inView(w.turn) && q.every((x, j) => W[i + j] && W[i + j].turn === w.turn && (j < q.length - 1 ? bare(W[i + j].say) === x : bare(W[i + j].say).startsWith(x)))) hits.push([i, q.length]); }); hi = Math.max(0, hits.findIndex(([i]) => W[i].from >= at)); mark(true); if (q.length) ui.say(hits.length ? `${hits.length} ${hits.length === 1 ? 'place' : 'places'}` : 'Not said'); }
   function mark(move) {
     $('words').querySelectorAll('.is-hit').forEach((x) => x.classList.remove('is-hit', 'is-at')); const typed = bare($('q').value).length > 1;
     hits.forEach(([i, n], h) => { for (let j = 0; j < n; j++) { const el = $('words').querySelector(`[data-w="${i + j}"]`); if (!el) continue; el.classList.add('is-hit'); if (h === hi) { el.classList.add('is-at'); if (move && !j) { if (on) free(); keep(el, true); } } } });

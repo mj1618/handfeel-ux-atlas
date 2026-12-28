@@ -24,6 +24,7 @@ body { background: var(--surface); }
 .steps { list-style: none; margin: 0; padding: 0; } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; } .steps svg { color: var(--text-muted); } .steps li.yes svg { color: var(--text); } .steps li.yes b { font-weight: var(--fw-strong); } .steps li:not(.yes) b { font-weight: var(--fw-regular); }
 .steps small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .steps li.yes small { color: var(--text); }
 .steps .ui-btn { margin-block: -2px; }
+.ui-dialog__body.drawer { padding-top: 16px; } .drawer { display: grid; gap: 20px; } .pair--d { align-items: start; } .says { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
 @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -32,7 +33,7 @@ body { background: var(--surface); }
   <header class="ui-pagehead">
     <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#shipping">Shipping and tax</a></li><li aria-current="page">Test</li></ol></nav>
     <div class="ui-pagehead__title"><h1>Test your rates</h1></div>
-    <p class="ui-pagehead__lead">Describe one order and see what the customer pays, and which rule decided it. Nothing is saved or charged.</p>
+    <p class="ui-pagehead__lead">Describe one order and see what the customer pays, and which rule decided it. A test charges nobody. A wrong rule can be corrected here.</p>
   </header>
   <div class="two">
     <form class="form" id="f" autocomplete="off">
@@ -48,6 +49,25 @@ body { background: var(--surface); }
     <div class="ans"><section class="sum" id="ans" aria-live="polite"></section><section class="why" id="why"></section></div>
   </div>
 </main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rd" data-ui-strict aria-labelledby="rd-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body drawer">
+    <div class="pair pair--d"><div class="ui-field"><label class="ui-label" for="rp">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rp" inputmode="decimal" autocomplete="off" autofocus aria-describedby="rp-e"></div></div>
+      <div class="ui-field"><label class="ui-label" for="rm">Up to</label><div class="ui-control"><input class="ui-input ui-input--num" id="rm" inputmode="decimal" autocomplete="off" aria-describedby="rp-e"><span class="ui-control__affix">kg</span></div></div></div>
+    <div class="ui-field" id="rf-w"><label class="ui-label" for="rf">Free from an order total <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rf" inputmode="decimal" placeholder="Never free" autocomplete="off" aria-describedby="rp-e"></div></div>
+    <p class="ui-error" id="rp-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <p class="says" id="says" aria-live="polite"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="rsave">Save rate</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="zd" data-ui-strict aria-labelledby="zd-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="zd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body drawer">
+    <div class="ui-field"><label class="ui-label" for="zr">Postcodes</label><input class="ui-input" id="zr" autocomplete="off" autofocus aria-describedby="zr-h zr-e"><p class="ui-help" id="zr-h">Ranges and single codes, such as 3000-3207, 3350</p><p class="ui-error" id="zr-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="zsave">Save zone</button></div>
+</dialog>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
 <script>
 /* The same shop in every option: an invented Melbourne homewares shop that sends to 14 countries. */
 const $ = (id) => document.getElementById(id), esc = ui.escape, money = ui.money;
@@ -91,27 +111,54 @@ function draw() {
   /* which zone: postcodes first, then the whole country */
   const mineZ = ZONES.filter((z) => z.places.includes(land)), hit = mineZ.find((z) => z.post && inPost(z, post)) ?? mineZ.find((z) => !z.post), where = au ? `postcode ${post}, Australia` : ca ? `${$('prov').value}, Canada` : land;
   const zs = [...mineZ, ...ZONES.filter((z) => !mineZ.includes(z))].map((z) => ({ z, yes: z === hit, text: z === hit ? z.post ? `${post} is in ${z.post.map(([a, b]) => `${a} to ${b}`).join(', ')}` : mineZ.length > 1 ? `Covers every Australian postcode that has no zone of its own` : `${land} is in this zone` : z.places.includes(land) ? z.post ? `${post} is not in ${z.post.map(([a, b]) => `${a} to ${b}`).join(', ')}` : 'Fits too, but a zone with postcodes goes first' : '' }));
-  const far = zs.filter((x) => !x.text), li = (yes, t, s, edit = '') => `<li class="${yes ? 'yes' : ''}">${ui.icon(yes ? 'check' : 'minus')}<span><b>${esc(t)}</b><small>${esc(s)}</small></span>${edit ? `<a class="ui-btn ui-btn--ghost ui-btn--sm act" href="#${edit}" aria-label="Edit ${esc(t)}">Edit</a>` : '<span></span>'}</li>`;
-  const zoneRows = zs.filter((x) => x.text).map((x) => li(x.yes, x.z.name, x.text, x.z.id)).join('') + (far.length ? li(false, hit ? `${many(far.length, 'other zone')}` : `None of your ${far.length} zones`, `${land} is not in ${far.length > 1 ? list(far.map((x) => x.z.name)).replace(/ and (?=[^ ]+( [^ ]+)?$)/, ' or ') : far[0].z.name}`) : '');
+  const far = zs.filter((x) => !x.text), li = (yes, t, s, edit = '') => `<li class="${yes ? 'yes' : ''}">${ui.icon(yes ? 'check' : 'minus')}<span><b>${esc(t)}</b><small>${esc(s)}</small></span>${edit ? `<button class="ui-btn ui-btn--ghost ui-btn--sm act" type="button" data-fix="${edit}" aria-label="Edit ${esc(t)}">Edit</button>` : '<span></span>'}</li>`;
+  const zoneRows = zs.filter((x) => x.text).map((x) => li(x.yes, x.z.name, x.text, x.z.post ? `zone-${x.z.id}` : '')).join('') + (far.length ? li(false, hit ? `${many(far.length, 'other zone')}` : `None of your ${far.length} zones`, `${land} is not in ${far.length > 1 ? list(far.map((x) => x.z.name)).replace(/ and (?=[^ ]+( [^ ]+)?$)/, ' or ') : far[0].z.name}`) : '');
   const block = (t, rows) => `<div class="ui-heading"><h3>${t}</h3></div><ul class="steps">${rows}</ul>`;
-  if (!hit) { $('ans').innerHTML = `<h2>${esc(land)} is not covered</h2><p>The customer sees “We do not deliver to your country yet” and cannot pay.</p><div class="ui-row ui-row--wrap" style="margin-top:16px"><a class="ui-btn act" href="#zones">Add ${esc(land)} to a zone</a></div>`; $('why').innerHTML = block('Which zone', zoneRows); return; }
+  if (!hit) { $('ans').innerHTML = `<h2>${esc(land)} is not covered</h2><p>The customer sees “We do not deliver to your country yet” and cannot pay.</p><div class="ui-row ui-row--wrap" style="margin-top:16px"><button class="ui-btn act" type="button" id="put" data-ui-menu="to">Add ${esc(land)} to a zone<i data-ui-icon="chevron-down sm"></i></button></div>`; $('why').innerHTML = block('Which zone', zoneRows); return; }
   const rates = hit.rates.map((r) => { const fits = w > (r.min ?? 0) && w <= (r.max ?? Infinity), free = r.free && sum >= r.free; return { r, fits, price: free ? 0 : r.price, free }; }), ok = rates.filter((x) => x.fits).sort((a, b) => a.price - b.price);
   const why = ({ r, fits, free }) => !fits ? w > r.max ? `Only for ${cond(r)}. This order is ${kg(w - r.max)} too heavy.` : `Only for ${cond(r)}` : r.free ? free ? `Free from ${money(r.free)}, and this order is ${money(sum)}` : `Free from ${money(r.free)}. This order is ${money(r.free - sum)} short.` : `${r.min || r.max < 20 ? `For ${cond(r)}` : `Any order ${cond(r)}`}`;
   const raw = ca ? TAXES.Canada[$('prov').value] : TAXES[land], ex = $('ex').checked, tax = ex || !raw ? [] : raw, best = ok[0];
   const rateRows = rates.map((x) => li(x.fits, `${x.r.name}${x.fits ? `, ${x.price ? money(x.price) : 'free'}` : ''}`, why(x), `rate-${x.r.id}`)).join('');
-  const taxRows = ex ? li(true, 'No tax', `The customer is exempt, which beats the ${raw ? `${raw.map((t) => t[0]).join(' and ')} for ${land}` : 'country rate'}`) : raw ? raw.map(([n, p]) => li(true, `${n} ${p}%`, n === 'PST' ? 'Added on the same amount, not on top of the GST' : ca ? `You collect tax in Canada, and this goes to ${$('prov').value}` : `You collect tax in ${land}`, `tax-${n}`)).join('') : li(false, 'No tax', `You do not collect tax in ${land}`, 'tax');
+  const taxRows = ex ? li(true, 'No tax', `The customer is exempt, which beats the ${raw ? `${raw.map((t) => t[0]).join(' and ')} for ${land}` : 'country rate'}`) : raw ? raw.map(([n, p]) => li(true, `${n} ${p}%`, n === 'PST' ? 'Added on the same amount, not on top of the GST' : ca ? `You collect tax in Canada, and this goes to ${$('prov').value}` : `You collect tax in ${land}`)).join('') : li(false, 'No tax', `You do not collect tax in ${land}`);
   const why3 = `${block('Which zone', zoneRows)}<div style="height:20px"></div>${block(`Which rate in ${esc(hit.name)}`, rateRows)}<div style="height:20px"></div>${block('Which tax', taxRows)}`;
   $('why').innerHTML = why3;
-  if (!ok.length) { $('ans').innerHTML = `<h2>No rate for ${kg(w)} to ${esc(land)}</h2><p>The zone ${esc(hit.name)} is right, but its heaviest rate stops at ${kg(Math.max(...hit.rates.map((r) => r.max)))}. The customer cannot pay.</p><div class="ui-row ui-row--wrap" style="margin-top:16px"><a class="ui-btn act" href="#rate">Add a rate for heavier orders</a></div>`; return; }
+  if (!ok.length) { $('ans').innerHTML = `<h2>No rate for ${kg(w)} to ${esc(land)}</h2><p>The zone ${esc(hit.name)} is right, but its heaviest rate stops at ${kg(Math.max(...hit.rates.map((r) => r.max)))}. The customer cannot pay.</p><div class="ui-row ui-row--wrap" style="margin-top:16px"><button class="ui-btn act" type="button" id="heavy" data-heavy="${hit.id}">Add a rate for heavier orders</button></div>`; return; }
   $('ans').innerHTML = `<h2>${best.price ? `Delivery costs ${money(best.price)}` : 'Delivery is free'}</h2><p>To ${esc(where)}, by the zone ${esc(hit.name)}.${ok.length > 1 ? ' The customer can choose:' : ''}</p><ul class="offer">${ok.map(({ r, price }) => { const net = sum + price, parts = tax.map(([n, p]) => [n, net * p / 100]), t = parts.reduce((a, x) => a + x[1], 0); return `<li><span>${esc(r.name)}<small>${esc(r.days)}</small></span><span><b class="ui-num">${price ? money(price) : 'Free'}</b></span><small>${money(sum)} goods${price ? ` + ${money(price)} delivery` : ''}${parts.map(([n, v]) => ` + ${money(v)} ${n}`).join('')}</small><small class="ui-num" style="text-align:right">${money(net + t)} in all</small></li>`; }).join('')}</ul>`;
 }
 $('f').onsubmit = (e) => e.preventDefault();
 $('f').addEventListener('input', (e) => { if (e.target.id === 'fill') { if (e.target.value) fill(ORDERS[+e.target.value]); return; } if (e.target.id === 'land') return; $('fill').value = ''; $('post-e').hidden = true; $('post').removeAttribute('aria-invalid'); draw(); });
 $('post').addEventListener('blur', () => { const bad = land === 'Australia' && $('post').value.trim() && !/^\d{4}$/.test($('post').value.trim()); $('post-e').hidden = !bad; if (bad) $('post').setAttribute('aria-invalid', 'true'); });
 $('land-c').addEventListener('ui:change', (e) => { land = e.detail.value ?? ''; $('fill').value = ''; draw(); });
-document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.closest('.ans')) { e.preventDefault(); ui.toast(a.textContent === 'Edit' ? `Opens ${a.getAttribute('aria-label').slice(5)} with this order kept for a second test` : 'Opens the shipping zones with this order kept for a second test'); } });
+/* Correcting a rule where it was found: the rule changes, the order stays, and the test runs again */
+let zone = null, rate = null;
+const snap = () => { const s = structuredClone(ZONES); return () => { ZONES.splice(0, ZONES.length, ...s); draw(); focusOn('[data-fix]', '#put'); }; };
+const said = (t, back) => ui.toast(t, { action: 'Undo', onAction: back, ms: 10000 });
+const focusOn = (...ids) => setTimeout(() => { if (document.activeElement === document.body) (ids.map((q) => document.querySelector(q)).find(Boolean) ?? $('land')).focus({ preventScroll: true }); }, 60);
+const readPost = (t) => { const out = []; for (const p of t.split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean)) { const m = p.match(/^(\d{4})(?:\s*(?:-|–|to)\s*(\d{4}))?$/); if (!m || m[2] && +m[2] < +m[1]) return p; out.push([+m[1], +(m[2] ?? m[1])]); } return out; };
+const heaviest = (z) => Math.max(...z.rates.map((r) => r.max));
+function openRate(z, r) { zone = z; rate = r; $('rd-t').textContent = r ? `Edit ${r.name}, ${z.name}` : `Orders over ${kg(heaviest(z))}, ${z.name}`; $('rp').value = r ? r.price.toFixed(2) : ''; $('rm').value = r ? r.max : Math.max(30, Math.ceil(num($('kg').value) / 10) * 10); $('rf-w').hidden = !r; $('rf').value = r?.free ? r.free.toFixed(2) : ''; $('rp-e').hidden = true; $('rp').removeAttribute('aria-invalid'); say(); ui.open('rd', document.activeElement); $('rp').select(); }
+function say() { const p = num($('rp').value), max = num($('rm').value), free = num($('rf').value), sum = num($('sum').value), w = num($('kg').value); $('says').textContent = p === null ? 'Enter a price to see what this order would pay.' : max !== null && w > max ? `This order weighs ${kg(w)}, so it could not use this rate.` : `This order would pay ${free && sum >= free ? 'nothing' : p ? money(p) : 'nothing'}. New orders pay the same as soon as you save.`; }
+$('rd').addEventListener('input', () => { $('rp-e').hidden = true; for (const x of ['rp', 'rm', 'rf']) $(x).removeAttribute('aria-invalid'); say(); });
+$('rsave').onclick = () => { const p = num($('rp').value), max = num($('rm').value), free = $('rf').value.trim() ? num($('rf').value) : null, min = rate ? rate.min ?? 0 : heaviest(zone);
+  const wrong = p === null ? ['rp', 'Enter a price, or 0 for free delivery'] : max === null || max <= min ? ['rm', `Enter a weight over ${kg(min)}`] : $('rf').value.trim() && free === null ? ['rf', 'Enter an amount, or leave it empty'] : null;
+  if (wrong) { $('rp-e').hidden = false; $('rp-e').lastElementChild.textContent = wrong[1]; $(wrong[0]).setAttribute('aria-invalid', 'true'); $(wrong[0]).focus(); return; }
+  const back = snap(), z = zone, r = rate ?? { id: `r${Date.now()}`, name: 'Standard, heavy parcel', days: z.rates[0].days, min }; Object.assign(r, { price: p, max, free: free || undefined }); if (!rate) z.rates.push(r);
+  ui.close('rd'); draw(); focusOn(`[data-fix="rate-${r.id}"]`); said(`${r.name} for ${z.name} saved. New orders use it now.`, back); };
+$('zr').oninput = () => { $('zr-e').hidden = true; $('zr').removeAttribute('aria-invalid'); };
+$('zsave').onclick = () => { const p = readPost($('zr').value), wrong = typeof p === 'string' ? `“${p}” is not a postcode or a range such as 3000-3207` : p.length ? '' : 'Enter the postcodes, such as 3000-3207'; if (wrong) { $('zr-e').hidden = false; $('zr-e').lastElementChild.textContent = wrong; $('zr').setAttribute('aria-invalid', 'true'); $('zr').focus(); return; }
+  const back = snap(), z = zone; z.post = p; ui.close('zd'); draw(); focusOn(`[data-fix="zone-${z.id}"]`); said(`${z.name} saved. New orders use it now.`, back); };
+/* Enter in a text field saves, as in any form */
+for (const [box, ok] of [['rd', 'rsave'], ['zd', 'zsave']]) $(box).addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input')) { e.preventDefault(); $(ok).click(); } });
+document.addEventListener('click', (e) => { if (e.target.closest('#put')) $('to').innerHTML = `<div class="ui-menu__label">Add ${esc(land)} to</div>${ZONES.filter((z) => z.places.length > 1 || z.places[0] !== z.name && !z.post).map((z) => `<button class="ui-menu__item" data-zone="${z.id}"><span>${esc(z.name)}</span><span class="ui-menu__end">from ${money(Math.min(...z.rates.map((r) => r.price)))}</span></button>`).join('')}`; }, true);
+document.addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset; if (!d) return;
+  if (d.heavy) openRate(ZONES.find((z) => z.id === d.heavy), null);
+  else if (d.zone) { const back = snap(), z = ZONES.find((x) => x.id === d.zone), c = land; z.places = [...z.places, c].sort(); draw(); focusOn('[data-fix]'); said(`${c} added to ${z.name}`, back); }
+  else if (d.fix) { const [kind, id] = [d.fix.slice(0, 4), d.fix.slice(5)]; if (kind === 'rate') { const z = ZONES.find((x) => x.rates.some((r) => r.id === id)); openRate(z, z.rates.find((r) => r.id === id)); } else { zone = ZONES.find((x) => x.id === id); $('zd-t').textContent = `Edit ${zone.name}`; $('zr').value = zone.post.map(([a, b]) => a === b ? a : `${a}-${b}`).join(', '); $('zr').oninput(); ui.open('zd', document.activeElement); } }
+});
 const st = CASE[ui.state] ? ui.state : 'default'; if (ui.state === 'exempt') $('ex').checked = true;
 fill(CASE[st], true); $('fill').value = { default: '0', free: '1', 'two-taxes': '2', exempt: '0' }[ui.state] ?? '';
+/* A double press on Save must not reach what was behind the dialog */
+let pressed; addEventListener('click', (e) => { const d = pressed?.closest('dialog'); pressed = e.target; if (e.detail > 1 && d && !d.open && !e.target.closest('dialog')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 </script>
 </body>
 </html>

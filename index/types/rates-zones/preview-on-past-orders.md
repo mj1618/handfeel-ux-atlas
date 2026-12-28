@@ -4,14 +4,14 @@
 Type a new price and see what last month's orders would have paid, before anyone else does.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Rate settings let you change a price and test one basket, not see what the change is worth. This runs the new price over real past orders first. Closest: Stripe Radar runs a new fraud rule over past payments, and a WooCommerce tester checks typed baskets. We found no shipping settings that use past orders. It fails with few orders, and when people read it as a forecast: a higher price also changes who orders.
 
 - Best for: Raising delivery prices or moving the free delivery limit in a shop with 50 or more orders a month.
 - Avoid when: The shop is new, or the rate is set by law: there is nothing to learn or to decide.
 - Gains: The effect is in dollars, not in guesses; Shows who pays more and who pays less, order by order; Nothing changes until it is used
-- Costs: Needs past orders, and the cost of each parcel for the full picture; Cannot know that fewer people would order; Only one zone's price is tried at a time
+- Costs: Needs past orders, and the cost of each parcel for the full picture; Cannot know that fewer people would order; Only the standard price and free limit of one zone are tried at a time
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/preview-on-past-orders.html (add `?state=no-change`, `?state=lower-threshold`, `?state=few-orders`, `?state=no-orders`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/preview-on-past-orders.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/preview-on-past-orders-phone.jpg)
 
@@ -25,7 +25,7 @@ A new idea of this library, not seen in a product yet. Rate settings let you cha
 
 ## Flow
 
-1. The form opens with today's prices and the result says what they brought in
+1. The form opens with today's prices and the result says what they brought in. The demo starts one step later, with a change typed in
 2. Type a new price or limit. Heading, chart, figures and table follow with each key
 3. Press “Pay more” to see who would be hit
 4. Press “Use these prices”. New orders use them from now on, while the result stays about the past orders and what they really paid. The message has Undo for ten seconds, which also brings the tried prices back
@@ -38,7 +38,7 @@ A new idea of this library, not seen in a product yet. Rate settings let you cha
 - The sentence “This assumes people order as before” is always there when a price differs
 - Fewer than 20 orders: a warning that this is too few to rely on. None: no chart, and a suggestion to look at a longer time
 - A field with an error keeps the last result and switches off “Use these prices”
-- An empty limit means never free
+- An empty limit means never free. Prices stop at $9,999.99
 - The last bar of the chart holds every order of $290 or more
 - The table shows 8 orders, then 20 more at a time
 - Refunds and orders already placed are never changed
@@ -87,3 +87,12 @@ One column: form, result, chart, figures, orders as cards with the change at the
 - [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
+
+## Tested by agents, not by people
+
+- Feel: The figure in dollars changes how you see a price: $13.50 looks small until it says what it would have brought in.
+- Reached 6 of 10 goals, 1.2 presses on average, ease 3.9 of 7
+- Easy: The only one that shows what a new price is worth before it is used, with the orders behind it; Five orders only: it warns that this is too few to rely on; Undo brings the tried prices back, so you can go on trying
+- Hard: The tried price is larger than the real one, so a quick look gives the wrong answer; It changes one standard price and one limit, nothing else; On a phone the effect is off the screen while you type
+- Still open: On a phone the result should stay in view while a price is typed; It adds to a rate page and does not replace one
+- Verdict: ship-with-caveats

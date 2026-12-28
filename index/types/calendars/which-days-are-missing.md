@@ -90,6 +90,7 @@ The month fits the width, with short words: “None”, “4”, a tick with “
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
 - Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
 - Alternative to [Calendar time entry](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
+- Alternative to [Editorial content calendar](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-content-calendar.md) in Content management pages: Four weeks of articles on their go-live days. Empty days are marked and can be filled.
 
 ## Tested by agents, not by people
 

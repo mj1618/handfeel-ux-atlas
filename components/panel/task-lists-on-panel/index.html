@@ -19,7 +19,8 @@
   .tln-step i { width: 36px; height: 36px; border-radius: 6px; border: 2.5px solid var(--text-muted); display: grid; place-items: center; font-style: normal; font-size: 17px; font-weight: 600; color: var(--text-muted); }
   .tln-step.ok i { background: var(--good); border-color: var(--good); color: var(--bg); } .tln-step.ok b { color: var(--text-muted); }
   .tln-step.open i { background: var(--warn); border-color: var(--warn); color: var(--bg); } .tln-step.open em { color: var(--warn); font-weight: 600; } .tln-step.lost i { background: var(--bad); border-color: var(--bad); color: var(--bg); } .tln-step.lost em { color: var(--bad); font-weight: 600; }
-  .tln-step.is-on { background: var(--surface); border-color: var(--accent); } .tln-step.is-on b { font-weight: 700; color: var(--text); } .tln button:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; } .tln .tln-step:focus-visible { outline-offset: -2px; }
+  .tln-step.is-on { background: var(--surface); border-color: var(--accent); } .tln-step.is-on b { font-weight: 700; color: var(--text); } /* The encoder presses what has the focus, so the ring also shows after a touch. */
+  .tln button:focus { outline: 4px solid var(--accent); outline-offset: 2px; } .tln .tln-step:focus { outline-offset: -2px; } .tln:has(.tln-start:focus) .tln-step.is-on { border-color: var(--border); }
   .tln-now { min-height: 0; margin: 14px 16px 14px 4px; padding: 22px 26px 24px; display: flex; flex-direction: column; background: var(--surface); border-radius: 8px; box-shadow: inset 0 0 0 2px var(--border); }
   .tln-now small { font-size: 18px; line-height: 24px; color: var(--text-muted); } .tln-now h2 { margin: 4px 0 8px; font-size: 34px; line-height: 40px; letter-spacing: -.01em; } .tln-now p { margin: 0; font-size: 20px; line-height: 28px; color: var(--text-muted); } .tln-now p.ok, .tln-now p.lost { font-weight: 600; } .tln-now p.ok { color: var(--good); } .tln-now p.lost { color: var(--bad); } .tln-now p.open { color: var(--warn); font-weight: 600; }
   .tln-live { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; } .tln-live > div:first-child { font-size: 84px; line-height: 92px; font-weight: 700; letter-spacing: -.03em; } .tln-live > div:first-child.word { font-size: 52px; line-height: 64px; } .tln-live span { font-size: 28px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
@@ -64,36 +65,40 @@
     { t: 'Tool 4471 bolted down', do: 'All four bolts are tight', help: 'Check the four bolts with the torque wrench, 60 Nm.' },
     { t: 'First part checked', do: 'First part is good', help: 'Compare it with the sample on the shelf. No burr on the edge.' },
   ];
-  let door = true, air = 4.1, estop = 0, on = 2, min = 582, ask = false, running = false, note = '', follow = true, slipped = false, dwell = 0, ajar = 0, pushed = 0;
+  let door = true, air = 4.1, estop = 0, on = 2, min = 582, ask = false, running = false, note = '', follow = true, slipped = false, dwell = 0, ajar = 0, pushed = 0, shown = '', startIs = '', calm = 0, startCalm = 0;
   const clock = () => `${Math.floor(min / 60)}:${String(Math.floor(min) % 60).padStart(2, '0')}`, left = () => S.filter((s) => s.st !== 'ok'), nextOf = (from = -1) => { const l = S.findIndex((s) => s.st === 'lost'); if (l >= 0) return l; const a = S.findIndex((s, i) => i > from && !s.st); const b = S.findIndex((s) => !s.st); return a >= 0 ? a : b >= 0 ? b : S.findIndex((s) => s.st === 'open'); };
   const ICON = (s, i) => s.st === 'ok' ? TICK : s.st ? '!' : i + 1, STATE = { ok: 'done', open: 'left open', lost: 'no longer true' };
 
+  const summary = () => follow && (running || !left().length), atStart = () => document.activeElement === $('start');
   function draw() {
     const key = document.activeElement?.dataset?.k, s = S[on], l = left();
+    /* Whatever changed the keys, a press, a sensor or a door: what is new on them ignores presses for half a second. */
+    const what = [summary() ? 'all' : on, ask, s.st, running].join(), start = [running, !l.length].join(); if (shown && what !== shown) calm = performance.now() + 500; if (startIs && start !== startIs) startCalm = performance.now() + 500; shown = what; startIs = start;
     $('time').textContent = clock(); $('count').textContent = running ? 'Running' : `${S.length - l.length} of ${S.length} done`;
-    $('list').innerHTML = S.map((x, i) => `<li><button class="tln-step ${x.st || ''} ${i === on && !(follow && (running || !l.length)) ? 'is-on' : ''}" data-i="${i}" data-k="s${i}" ${i === on ? 'aria-current="step"' : ''} aria-label="${i + 1}, ${x.t}, ${STATE[x.st] || 'to do'}${x.st === 'lost' ? `, ${x.now}` : ''}"><i>${ICON(x, i)}</i><b>${x.t}</b><em>${x.st === 'lost' ? x.now : x.st === 'open' ? 'Left open' : x.st === 'ok' ? x.val : x.sensed ? 'Automatic' : ''}</em></button></li>`).join('');
+    $('list').innerHTML = S.map((x, i) => `<li><button class="tln-step ${x.st || ''} ${i === on && !summary() ? 'is-on' : ''}" data-i="${i}" data-k="s${i}" ${i === on && !summary() ? 'aria-current="step"' : ''} aria-label="${i + 1}, ${x.t}, ${STATE[x.st] || 'to do'}${x.st === 'lost' ? `, ${x.now}` : ''}"><i>${ICON(x, i)}</i><b>${x.t}</b><em>${x.st === 'lost' ? x.now : x.st === 'open' ? 'Left open' : x.st === 'ok' ? x.val : x.sensed ? 'Automatic' : ''}</em></button></li>`).join('');
     const state = s.st === 'ok' ? `<p class="ok">${s.sensed ? 'Checked by the machine' : `Confirmed at ${s.val}`}</p>` : s.st === 'lost' ? `<p class="lost">${s.why}</p>` : s.st === 'open' ? `<p class="open">${s.why}</p>` : '';
     const live = s.sensed ? `<div class="tln-live"><div class="${on === 3 || on === 1 ? '' : 'word'}" data-live>${s.big()}</div>${on === 3 && !ask ? `<div class="tln-gauge" aria-hidden="true"><u></u><i style="left:${gauge()}%"></i><span style="left:55%">5.5</span><span style="left:80%">6.5</span></div>` : ''}</div>` : `<div class="tln-pic" aria-hidden="true">${s.st === 'ok' ? '' : PIC[on] || ''}</div>${s.st === 'ok' || ask || on === 7 ? '' : '<p class="tln-cap">How it should look</p>'}`;
     const keys = running ? '' : ask ? '<p style="margin-bottom:12px;color:var(--text)">Why not?</p><div class="tln-keys three"><button class="tln-key" data-k="w1" data-why="to do later">I’ll do it later</button><button class="tln-key" data-k="w2" data-why="maintenance called">Something is wrong, call maintenance</button><button class="tln-key" data-k="w3" data-why="">Back</button></div>'
       : s.sensed ? (s.st === 'ok' || s.st === 'lost' ? '' : `<div class="tln-keys" style="grid-template-columns:1fr"><button class="tln-key" data-k="no" data-no>${s.st === 'open' ? 'Still open' : 'Not now'}</button></div>`) : s.st === 'ok' ? '<div class="tln-keys" style="grid-template-columns:1fr"><button class="tln-key" data-k="no" data-un>Take the tick back</button></div>' : `<div class="tln-keys"><button class="tln-key main" data-k="yes" data-yes>${s.do}</button><button class="tln-key" data-k="no" data-no>${s.st === 'open' ? 'Still open' : 'Not now'}</button></div>`;
     $('start').classList.toggle('stop', running);
-    if ((running || !l.length) && follow) $('now').innerHTML = running ? '<small>Tool 4471</small><h2>Production is running</h2><p>If a door opens, the press stops and that step opens again.</p>' : `<small>Start-up</small><h2>All ${S.length} steps are done</h2><p>The press is ready. Start is at the bottom right.</p>`;
+    if (summary()) $('now').innerHTML = running ? '<small>Tool 4471</small><h2>Production is running</h2><p>If a door opens, the press stops and that step opens again.</p>' : `<small>Start-up</small><h2>All ${S.length} steps are done</h2><p>The press is ready. Start is at the bottom right.</p>`;
     else $('now').innerHTML = `<small>Step ${on + 1} of ${S.length}</small><h2>${s.st === 'lost' ? s.lost : s.t}</h2>${state || ''}${s.st === 'ok' ? '' : `<p>${s.help}</p>`}${live}${keys}`;
     const o = l.filter((x) => x.st), ready = !l.length; $('start').classList.toggle('locked', !ready && !running); $('start').textContent = running ? 'Stop' : 'Start production'; $('start').setAttribute('aria-disabled', !ready && !running);
     $('why').innerHTML = running ? '<b>Job 4471 is running.</b>' : ready ? '<b>Everything is checked.</b>' : `<b>${l.length} ${l.length === 1 ? 'step' : 'steps'} before you can start</b>${o.map((x) => x.st === 'lost' ? `${x.now} now` : `Left open: ${x.t.toLowerCase()}`).join('<br>')}`;
     if (note) { $('why').innerHTML = `<b>${note}</b>`; }
-    if (key && !hf.preview) (app.querySelector(`[data-k="${key}"]`) || app.querySelector('[data-yes]') || app.querySelector('.tln-step.is-on') || $('start')).focus({ preventScroll: true });
+    /* The focus stays with the step in front: a focused row moves along when the list goes on by itself. */
+    if (key && !hf.preview) ((/^s\d/.test(key) ? null : app.querySelector(`[data-k="${key}"]`) || app.querySelector('[data-yes]')) || app.querySelector('.tln-step.is-on') || $('start')).focus({ preventScroll: true });
   }
   const gauge = () => Math.max(2, Math.min(98, 55 + (air - LO) * 25)), tell = (t) => { if (!hf.preview) hf.announce(t); };
   function go(i, mine) { on = Math.max(0, Math.min(S.length - 1, i)); ask = false; follow = !mine; dwell = 0; note = ''; }
   function advance() { const n = nextOf(on); if (n >= 0) { go(n); tell(`Step ${n + 1}: ${S[n].t}`); } }
-  function sensed(i, val) { const s = S[i], was = s.st; s.st = 'ok'; s.val = val; if (was !== 'ok') tell(`${s.t}: done`); if (was !== 'ok' && on === i) setTimeout(() => { if (on === i && follow) { advance(); draw(); } }, 1400); draw(); }
+  function sensed(i, val) { const s = S[i], was = s.st; s.st = 'ok'; s.val = val; if (on === i) ask = false; if (was !== 'ok') tell(`${s.t}: done`); if (was !== 'ok' && on === i) setTimeout(() => { if (on === i && follow) { advance(); draw(); } }, 1400); draw(); }
 
   app.addEventListener('click', (e) => {
-    const b = e.target.closest('button'), d = b?.dataset, s = S[on]; if (!b || (app.calm || 0) > performance.now()) return;
-    if (d.i) { go(+d.i, true); if (!S[on].st) follow = true; } else if ('yes' in d) { app.calm = performance.now() + 450; s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
-    else if ('no' in d) { ask = true; draw(); return app.querySelector('[data-why]').focus({ preventScroll: true }); } else if (d.why !== undefined) { ask = false; app.calm = performance.now() + 450; if (d.why) { s.st = 'open'; s.why = `Left open at ${clock()}: ${d.why}`; tell(`${s.t}: left open`); advance(); } }
-    else if (b === $('start')) { app.calm = performance.now() + 450; if (running) { running = false; dwell = 0; note = `Production stopped at ${clock()}.`; tell('Production stopped'); } else if (left().length) { const x = S.findIndex((q) => q.st === 'lost'), y = x >= 0 ? x : S.findIndex((q) => q.st !== 'ok'); go(y, true); follow = true; tell(`Not yet. Do this first: ${S[y].st === 'lost' ? S[y].lost : S[y].t}`); note = `Not yet. Do this first: ${S[y].lost && S[y].st === 'lost' ? S[y].lost : S[y].t}`; } else { running = true; follow = true; note = ''; tell('Production started'); } }
+    const b = e.target.closest('button'), d = b?.dataset, s = S[on]; if (!b || (d.i ? 0 : b === $('start') ? startCalm : calm) > performance.now()) return;
+    if (d.i) { go(+d.i, true); if (!S[on].st) follow = true; } else if ('yes' in d) { s.st = 'ok'; s.val = clock(); s.why = ''; note = ''; tell(`${s.t}: confirmed`); follow = true; advance(); } else if ('un' in d) { s.st = ''; s.val = ''; tell('Tick taken back'); }
+    else if ('no' in d) { ask = true; draw(); return app.querySelector('[data-why]').focus({ preventScroll: true }); } else if (d.why !== undefined) { ask = false; if (d.why) { s.st = 'open'; s.why = `Left open at ${clock()}: ${d.why}`; tell(`${s.t}: left open`); advance(); } }
+    else if (b === $('start')) { if (running) { running = false; dwell = 0; note = `Production stopped at ${clock()}.`; tell('Production stopped'); } else if (left().length) { const x = S.findIndex((q) => q.st === 'lost'), y = x >= 0 ? x : S.findIndex((q) => q.st !== 'ok'); go(y, true); follow = true; tell(`Not yet. Do this first: ${S[y].st === 'lost' ? S[y].lost : S[y].t}`); note = `Not yet. Do this first: ${S[y].lost && S[y].st === 'lost' ? S[y].lost : S[y].t}`; } else { running = true; follow = true; note = ''; tell('Production started'); } }
     draw();
   });
 
@@ -103,23 +108,35 @@
     min += dt / 12; dwell += dt; if (note && dwell > 4) { note = ''; if (!ask) draw(); }
     if (S[3].st !== 'ok' && (on === 3 || air > 4.1)) { air = Math.min(5.9, air + dt * .22); if (air >= LO) return sensed(3, air.toFixed(1) + ' bar'); }
     if (S[3].st === 'ok') { air = Math.min(5.9, air + dt * .1); S[3].val = air.toFixed(1) + ' bar'; }
-    if (on === 5 && S[5].st !== 'ok') { pushed += dt; const n = pushed > 7 ? 2 : pushed > 4 ? 1 : 0; if (n !== estop) { estop = n; if (n === 2) return sensed(5, 'Tested'); tell('Pressed. Pull it out again'); } }
+    if (on === 5 && S[5].st !== 'ok') { pushed += dt; const n = pushed > 7 ? 2 : pushed > 4 ? 1 : 0; if (n !== estop || n === 2) { estop = n; if (n === 2) return sensed(5, 'Tested'); tell('Pressed. Pull it out again'); } }
     if (!slipped && S[6].st === 'ok' && dwell > 1.5) { slipped = true; flip(false); return; }
     if (!door && (ajar += dt) > 9) return flip(true);
     const live = app.querySelector('[data-live]'); if (live) { live.innerHTML = S[on].big(); const n = app.querySelector('.tln-gauge i'); if (n) n.style.left = gauge() + '%'; } $('time').textContent = clock(); const r = app.querySelector('[data-i="3"] em'); if (S[3].st === 'ok' && r) r.textContent = S[3].val;
   }
   function flip(shut) { door = shut; dwell = 0; ajar = 0; if (shut) sensed(0, 'Closed'); else { S[0].st = 'lost'; S[0].why = running ? `Production stopped at ${clock()}: the door opened.` : `The door opened at ${clock()}, so the tick is gone.`; tell(`${running ? 'Production stopped. ' : ''}Door 2 is open. Close it to go on.`); running = false; go(0); draw(); } }
 
-  let turn = 0; const step = (d) => { if (ask) { const k = [...app.querySelectorAll('[data-why]')], i = k.indexOf(document.activeElement); return k[Math.max(0, Math.min(k.length - 1, i + d))].focus({ preventScroll: true }); } go(on + d, true); if (!S[on].st) follow = true; draw(); const a = document.activeElement; if (a?.dataset?.i) app.querySelector(`[data-i="${on}"]`).focus({ preventScroll: true }); tell(`${on + 1}, ${S[on].t}, ${STATE[S[on].st] || 'to do'}`); };
+  /* The encoder goes through the steps and, after the last one, to Start. The focus goes with it, so the press always means the ringed item. */
+  let turn = 0; const row = () => app.querySelector(`[data-i="${on}"]`).focus({ preventScroll: true });
+  const step = (d) => {
+    if (ask) { const k = [...app.querySelectorAll('[data-why]')], i = k.indexOf(document.activeElement); return k[Math.max(0, Math.min(k.length - 1, i + d))].focus({ preventScroll: true }); }
+    const last = S.length - 1, sum = summary(), edge = atStart() || sum;
+    if (d > 0 && (edge || on === last)) { if (!left().length || running) { follow = true; draw(); } return $('start').focus({ preventScroll: true }); }
+    go(edge ? (sum ? last : on) : on + d, true); if (!S[on].st) follow = true; draw(); row(); tell(`${on + 1}, ${S[on].t}, ${STATE[S[on].st] || 'to do'}`);
+  };
+  /* A press on a step confirms it. Where there is nothing to confirm, it says so and changes nothing. */
+  function press() {
+    const y = $('now').querySelector('[data-yes]'), s = S[on]; if (y) return y.click(); if (ask || calm > performance.now() || summary()) return;
+    note = running ? 'Nothing changed. Stop is at the bottom right.' : s.st === 'ok' ? `Nothing changed. ${s.sensed ? 'The machine checked this step.' : `This step was confirmed at ${s.val}.`}` : 'Nothing to confirm. This step ticks itself.'; dwell = 0; draw(); tell(note);
+  }
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn = 0; } }, { passive: false });
   addEventListener('keydown', (e) => {
     /* Holding the encoder down must not confirm the next step, or start the press. */
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault();
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return step(e.key === 'ArrowDown' ? 1 : -1); } if (e.key === 'Escape' && ask) { ask = false; draw(); return app.querySelector('[data-no]')?.focus({ preventScroll: true }); }
-    if (/^Arrow(Left|Right)$/.test(e.key)) { const k = [...$('now').querySelectorAll('button'), $('start')], i = k.indexOf(document.activeElement); e.preventDefault(); return k[Math.max(0, Math.min(k.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))]?.focus(); }
+    if (/^Arrow(Left|Right)$/.test(e.key)) { const k = [...$('now').querySelectorAll('button'), $('start')], i = k.indexOf(document.activeElement); e.preventDefault(); if (i === 0 && e.key === 'ArrowLeft' && !ask && !summary()) return row(); return k[Math.max(0, Math.min(k.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))]?.focus(); }
     if (e.key === 'd') return flip(!door);
     /* Pressing the encoder confirms the step in front, wherever the focus was left in the list. */
-    if (e.key === 'Enter' && (!app.contains(document.activeElement) || document.activeElement.dataset.i)) { e.preventDefault(); $('now').querySelector('[data-yes]')?.click(); }
+    if (e.key === 'Enter' && (!app.contains(document.activeElement) || document.activeElement.dataset.i)) { e.preventDefault(); press(); }
   });
   draw();
   if (hf.preview) { S[2].st = 'ok'; S[2].val = '9:42'; on = 3; air = 4.9; draw(); }

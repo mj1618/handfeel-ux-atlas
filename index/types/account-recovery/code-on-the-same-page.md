@@ -86,6 +86,7 @@ The basket becomes one line on top: the total and how long it is held. The code 
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md): Give your email, open the link, choose a new password, and you are signed in.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
+- Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
 
 ## Tested by agents, not by people
 

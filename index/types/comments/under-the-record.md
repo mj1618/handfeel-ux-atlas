@@ -87,6 +87,7 @@ The same list, edge to edge with 16 px at the sides. Buttons are 44 px high. Thr
 - watch: Only comments that name you: read, a ready answer or speech, Resolve.
 - tv: Not on the TV: a code that opens the comments on the phone.
 - voice: "Malik wrote: we cannot deliver free to Tasmania. Do you want to answer?".
+- Equivalent to [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 
 ## Also consider
 

@@ -91,3 +91,4 @@ The same three groups, edge to edge. Bars and times go away, the count stays in 
 - [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Task assigned to an agent](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/agent-as-assignee.md): Pick the assistant as the assignee of a task. It reports and asks in the task’s comments.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- Alternative to [Agent task dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/ai-screen/agent-task-dashboard.md) in AI product pages: All tasks you handed over in one list, the ones that wait for you on top, with proof beside each question.

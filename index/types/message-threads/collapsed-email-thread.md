@@ -85,3 +85,4 @@ One column to the edges. A folded email has two lines: sender with date, then th
 
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
+- Alternative to [Comment email you can reply to](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/comment-email-with-reply.md) in Transactional emails: Shows the whole comment. Reply from your inbox, and the answer appears in the product.

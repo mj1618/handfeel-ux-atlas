@@ -4,12 +4,12 @@
 Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sales tax, VAT and GST in shops, invoicing and subscriptions that sell in more than one country.
 - Avoid when: The rates are your own, such as delivery, or no reliable source of rates exists for your countries.
 - Gains: Nobody types or updates a tax rate; Exceptions stand out, with the automatic rate beside them; Two taxes on one line need no set-up
-- Costs: You depend on a paid or maintained source of rates; People may read it as advice on whether to register; An old override quietly hides a new automatic rate
+- Costs: You depend on a paid or maintained source of rates, and correct it one product group at a time; People may read it as advice on whether to register; An old override quietly hides a new automatic rate
 - Seen in: Shopify, Stripe Tax
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/automatic-with-overrides.html (add `?state=two-taxes`, `?state=adding`, `?state=start-collecting`, `?state=override-not-needed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/automatic-with-overrides.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/automatic-with-overrides-phone.jpg)
@@ -18,9 +18,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Page head: title and one sentence that explains automatic and override
 2. “You collect tax in 4 countries”: one row per country with tax name, number of overrides and rate, or lowest to highest
-3. An open row: a table of what it applies to, where the rate comes from, and the rate. Automatic lines first, then regions, then your overrides with the automatic rate struck through
+3. An open row: a table of what it applies to, where the rate comes from, and the rate. “Everything not listed below” first, then regions, then your overrides with the automatic rate struck through
 4. Under it: “Add an override”, the registration number and “Stop collecting”
-5. “You do not collect tax in”: the other countries you sell to, highest sales first, each with “Start collecting”
+5. “You do not collect tax in”: the other countries you sell to, highest sales first, each with “Start collecting”, or “No sales tax there”
 6. “Customers who pay no tax”: how many, and a link to them
 
 ## Flow
@@ -54,6 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter or Space on a country: open or close it
 - Tab: into the table's buttons, then the next country
+- Enter in a form: save, except in the date field
 - Escape: close the form, focus returns to the button
 
 ## On a phone
@@ -84,3 +85,12 @@ Rows keep country and rate on one line, with the number of overrides below. The 
 
 - [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
+
+## Tested by agents, not by people
+
+- Feel: Calm: the rates are already right, and the few that are yours stand out with the automatic one struck through beside them.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.3 of 7
+- Easy: A country without tax took two presses and a number; Each exception shows both rates, and the form says what an example order pays instead; Countries without tax are sorted by sales, so the one that matters is first
+- Hard: “Override” is a word for people who know tax; An override starts at once, although a new country can start later
+- Still open: An override has no first day
+- Verdict: ship

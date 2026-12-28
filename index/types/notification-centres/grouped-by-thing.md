@@ -81,7 +81,6 @@ The same list without the icon for the kind. The important update gets two lines
 - phone: The system folds notifications of one app by itself. Give each thread its own group, so that they fold by thing.
 - watch: Only the summary: “Homepage design: 17 updates”. A tap shows the last three.
 - email: One mail per thread that keeps its subject, so the mail program folds it. A link at the end mutes that thread.
-- Equivalent to [Combined banner with count](https://mj1618.github.io/handfeel-ui-library/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
 
 ## Also consider
 
@@ -89,6 +88,7 @@ The same list without the icon for the kind. The important update gets two lines
 - [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
 - [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md) in Notification preferences: A link in the email opens a page to stop that kind, or get it less often.
 - Alternative to [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md) in Inbox pages: Tabs for People, Updates, Receipts and Reading, each shown its own way.
+- Alternative to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
 - Alternative to [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md) in Notification preferences: One level for all projects, and a different one for the few that need it.
 
 ## Tested by agents, not by people

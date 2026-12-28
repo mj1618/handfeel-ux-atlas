@@ -28,9 +28,9 @@ Rebuild it with the product's own components.
 
 1. The page opens on the trip that is next or running.
 2. Press a day at the left: the page moves there.
-3. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).
+3. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).
 4. Add your own plan: what, day, time, where. It takes its place among the bookings and says "Added by you", with Remove.
-5. Moved and overlapping things are answered where they stand.
+5. Moved and clashing things are answered where they stand.
 6. Any title opens the booking in a drawer from the right, 480 px wide: number, title and day, what needs attention, when, where, for whom, what to bring, price, then "If plans change" with the cost of changing and of cancelling. Foot: Add to calendar at the left, the thing to show at the door at the right.
 7. Print leaves out buttons, tabs and the day list, and keeps each day on one sheet.
 
@@ -43,12 +43,13 @@ Rebuild it with the product's own components.
 - Free time is written from 90 minutes up, the way taken off, rounded down to 15 minutes. A day that starts after noon begins with "Free until 5:00 pm".
 - A day without anything stays in the list: "Nothing booked. The day is free."
 - Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.
-- Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.
+- Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long ("Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min"). Rooms and hired cars never count.
 - A delay changes the arrival, the reason stands beside it, and every estimate after it moves.
 - On the day a line with the present time runs through the hours, and what is over turns grey.
 - Times are those of the place. Where the zone changes both are written.
 - A booking that is moved outside the trip adds its day to the trip.
 - After a move the hour to be there and the second time zone are worked out again from the new time.
+- If nothing comes back but the time can still be changed, the cancel dialog says until when and offers "Change the time instead".
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components.
 - Late: train 1 h 10 min late, arrival at the apartment moved to 8:10 pm
 - With an own plan
 - One day only: no day list
-- Past and cancelled: a plain list with Book again
+- Past and cancelled: one list, newest first, with date and year, place, price and Book again
 
 ## Keyboard
 
@@ -101,9 +102,9 @@ The trips are a row to swipe, and the open one is brought into view. The days be
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a plan somebody made for you, and is the only one that shows whether a new time really works.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
-- Easy: The day with a problem is marked in the day list; Ways and free time adjust after a change
-- Hard: Long: 1,784 px on a desktop, 2,705 px on a phone; On a phone the later trips are off the edge
+- Feel: A plan you can follow with a finger. It is the only one where you see that lunch at 1:30 pm leaves time for the 8 minute walk.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.9 of 7
+- Easy: The day that needs a look is marked in the day list; Ways and free time follow after a change
+- Hard: 1,764 px long on a desktop, 2,689 px on a phone; On a phone the past list is off the edge of the trip row
 - Still open: Durations of ways are fixed text in the demo; a product needs a source for them
 - Verdict: ship

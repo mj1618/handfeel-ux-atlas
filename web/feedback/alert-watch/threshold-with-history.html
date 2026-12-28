@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert threshold with history preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; gap: var(--sp-6); }
+  .head h1, .head p { margin: 0; }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px 40px; align-items: start; }
+  .say { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0; font-size: var(--fs-16); line-height: 40px; } .say .ui-control { width: 124px; } .say .ui-select { width: auto; }
+  .plot { position: relative; margin: 0 72px 0 0; touch-action: pan-y; } .plot > svg { display: block; width: 100%; height: 300px; overflow: visible; }
+  .plot .l { fill: none; stroke: var(--text-muted); stroke-width: 1.25; vector-effect: non-scaling-stroke; } .plot .o { fill: none; stroke: var(--bad); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .ax { position: absolute; padding: 0 4px 0 0; background: var(--surface); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; pointer-events: none; } .grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+  .days { margin-right: 72px; display: flex; justify-content: space-between; margin-top: 6px; font-size: var(--fs-12); color: var(--text-muted); }
+  .bar { position: absolute; left: 0; right: 0; height: 44px; margin-top: -22px; cursor: ns-resize; touch-action: none; border: 0; padding: 0; background: none; outline: 0; } .bar::before { content: ""; position: absolute; left: 0; right: -6px; top: 21px; height: 2px; background: var(--accent); }
+  .bar b { position: absolute; left: calc(100% + 4px); top: 8px; display: flex; gap: 4px; align-items: center; height: 28px; padding: 0 10px 0 6px; border-radius: 14px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; } .bar:focus-visible b { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #hits { position: absolute; inset: 0; pointer-events: none; } .hit { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--bad); color: var(--text); font-size: var(--fs-12); line-height: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .res { display: grid; gap: 12px; } .res p { margin: 0; } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; }
+  .times { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .times li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .times small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .times li > span:first-child { font-weight: var(--fw-strong); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  @media (max-width: 860px) { .set { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .plot > svg { height: 220px; } .foot .ui-btn { flex: 1; } .say { line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><h1 class="ui-title">Alert me when the website is slow</h1><p class="ui-muted" id="lead">Seconds to load a page, over the last 14 days</p></header>
+  <div id="edit" class="ui-stack ui-stack--lg">
+    <div class="say"><span>Alert me above</span><span class="ui-control"><input class="ui-input ui-input--num" id="lim" inputmode="decimal" aria-label="Limit in seconds" autocomplete="off"><span class="ui-control__affix">s</span></span><span>for at least</span><span class="ui-select"><select id="dur" aria-label="For at least"><option value="1">10 minutes</option><option value="3">30 minutes</option><option value="6">1 hour</option></select></span></div>
+    <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span>Write a number between 0.5 and 6, such as 3.0</span></p>
+    <div class="set">
+      <div><figure class="plot" id="plot"></figure><div class="days" id="days" aria-hidden="true"></div></div>
+      <section class="res" id="res" aria-label="What this limit would have done"></section>
+    </div>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="save">Save alert</button><button class="ui-btn" id="reset">Use the suggested limit</button></div>
+  </div>
+  <section id="done" class="ui-stack" hidden tabindex="-1"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="done-t"></p><p id="done-p"></p></div><button class="ui-btn ui-btn--sm" id="change">Change</button></div></section>
+</main>
+
+<script>
+  /* Fernhill Homewares, an online shop. Monday 28 December, 10:42 am. One reading every 10 minutes for 14 days. */
+  const $ = (id) => document.getElementById(id), state = ui.state, D = 144, N = 13 * D + 64, TOP = 6, T = ui.date.today();
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const V = Array.from({ length: N }, (_, k) => 1.15 + 0.22 * Math.sin((k % D) / D * Math.PI * 2 - 1.8) + (rnd() - 0.5) * 0.22);
+  // [day, hour, readings, height, name]: the nightly backup is slow every night, the rest happened once
+  const put = (d, h, n, v) => { for (let j = 0; j < n; j++) V[Math.round(d * D + h * 6) + j] = v + (rnd() - 0.5) * 0.3 - (j === 0 || j === n - 1 ? 0.12 : 0); };
+  for (let d = 0; d < 14; d++) put(d, 3, 4, 2.25);
+  put(1, 14, 1, 3.6); put(4, 19.5, 1, 3.9); put(6, 11, 2, 3.4); put(8, 20, 7, 4.9); put(10, 9, 1, 3.5); put(12, 16, 4, 4.2);
+  const NAME = [[8, 'Sale evening. 12 shoppers wrote to support.'], [12, 'Product import']];
+  const thin = state === 'no-history', from = thin ? N - D : 0;
+  let lim = { 'too-many': 2, none: 5.5 }[state] ?? 3, dur = state === 'saved' ? 3 : 1;
+  const y = (v) => 100 - v / TOP * 100, x = (k) => (k - from) / (N - from) * 100;
+  const path = (a, b) => { let p = ''; for (let k = a; k < b; k++) p += `${k === a ? 'M' : 'L'}${x(k).toFixed(2)} ${y(V[k]).toFixed(2)}`; return p; };
+  const runs = () => { const r = []; let s = -1; for (let k = from; k <= N; k++) { if (k < N && V[k] > lim) { if (s < 0) s = k; } else if (s >= 0) { if (k - s >= dur) r.push([s, k]); s = -1; } } return r; };
+  const day = (k) => { const d = ui.date.addDays(T, Math.floor(k / D) - 13); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const clock = (k) => { const m = (k % D) * 10, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const long = (n) => n >= 6 ? `${Math.floor(n / 6)} h ${n % 6 ? `${n % 6 * 10} min` : ''}`.trim() : `${n * 10} min`;
+  // The chart is drawn once. Moving the limit only moves the line and the marks, so the drag keeps its pointer.
+  $('plot').innerHTML = `${[0, 2, 4, 6].map((v) => `<span class="grid" style="top:${y(v)}%"></span><span class="ax" style="top:calc(${y(v)}% + 2px);left:0">${v ? `${v} s` : ''}</span>`).join('')}<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Page load time over 14 days, mostly near 1.2 seconds"><path class="l" d="${path(from, N)}"/><path class="o" id="over"/></svg><span id="hits"></span><div class="bar" id="bar" role="slider" tabindex="0" aria-label="Limit" aria-orientation="vertical" aria-valuemin="0.5" aria-valuemax="6"><b>${ui.icon('up-down', 'sm')}<span id="bar-t"></span></b></div>`;
+  $('days').innerHTML = thin ? '<span>Yesterday, 10:42 am</span><span>Now</span>' : [0, 4, 8, 13].map((d) => `<span>${d === 13 ? 'Today' : day(d * D).slice(4)}</span>`).join('');
+  function draw(typing) {
+    const r = runs(); if (!typing) $('lim').value = lim.toFixed(1);
+    const bar = $('bar'); bar.style.top = `${y(lim)}%`; $('bar-t').textContent = `${lim.toFixed(1)} s`; bar.setAttribute('aria-valuenow', lim); bar.setAttribute('aria-valuetext', `${lim.toFixed(1)} seconds, ${r.length} alerts in 14 days`);
+    $('over').setAttribute('d', r.map(([a, b]) => path(Math.max(from, a - 1), Math.min(N, b + 1))).join(''));
+    $('hits').innerHTML = r.length <= 9 ? r.map(([a, b], k) => `<span class="hit" style="left:${x((a + b) / 2)}%;top:calc(${y(Math.max(...V.slice(a, b)))}% - 14px)">${k + 1}</span>`).join('') : '';
+    const night = r.filter(([a]) => a % D >= 18 && a % D <= 23).length, sale = r.some(([a]) => Math.floor(a / D) === 8);
+    const note = thin ? 'We have one day of readings. Look at this again in a week, we remind you.' : !r.length ? 'It would have missed the slow sale evening on 23 December, when 12 shoppers wrote to support.' : night > 6 ? `${night} of them are the nightly backup at 3:00 am, which nobody notices.` : r.length > 8 ? 'That is a lot for one check. Most people stop reading after a few a week.' : sale ? 'The slow sale evening on 23 December is among them.' : '';
+    $('res').innerHTML = `<p class="big">${thin ? 'Too little history to tell' : r.length ? `${r.length} ${r.length === 1 ? 'alert' : 'alerts'} in 14 days` : 'No alert in 14 days'}</p>${note ? `<p class="${!thin && (r.length > 8 || !sale) ? '' : 'ui-muted'}">${!thin && (r.length > 8 || !sale) ? '<span class="ui-badge ui-badge--warn">' + (r.length ? 'Too many' : 'Too late') + '</span> ' : ''}${note}</p>` : ''}
+      ${r.length ? `<ol class="times">${r.slice(-5).reverse().map(([a, b], k) => { const n = NAME.find(([d]) => d === Math.floor(a / D) && a % D > 23); return `<li><span>${r.length - k}</span><span>${day(a)}, ${clock(a)}${n ? `<small>${n[1]}</small>` : a % D >= 18 && a % D <= 23 ? '<small>Nightly backup</small>' : ''}</span><span class="ui-num">${long(b - a)}</span></li>`; }).join('')}</ol>${r.length > 5 ? `<p class="ui-small ui-muted">and ${r.length - 5} before these</p>` : ''}` : ''}`;
+  }
+  const set = (v) => { lim = Math.min(6, Math.max(0.5, Math.round(v * 10) / 10)); $('err').hidden = true; $('lim').removeAttribute('aria-invalid'); draw(); };
+  const bar = $('bar'); let drag = false, off = 0;
+  bar.addEventListener('pointerdown', (e) => { drag = true; const r = $('plot').querySelector(':scope > svg').getBoundingClientRect(); off = e.clientY - (r.top + r.height * y(lim) / 100); bar.setPointerCapture(e.pointerId); bar.focus({ focusVisible: false }); e.preventDefault(); });
+  bar.addEventListener('pointermove', (e) => { if (!drag) return; const r = $('plot').querySelector(':scope > svg').getBoundingClientRect(); set((1 - (e.clientY - off - r.top) / r.height) * TOP); });
+  for (const t of ['pointerup', 'pointercancel']) bar.addEventListener(t, () => { if (drag) say(); drag = false; });
+  bar.addEventListener('keydown', (e) => { const s = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 0.5, PageDown: -0.5 }[e.key]; if (s) set(lim + s); else if (e.key === 'Home') set(0.5); else if (e.key === 'End') set(6); else return; e.preventDefault(); });
+  const say = () => ui.say(`${lim.toFixed(1)} seconds: ${runs().length} alerts in 14 days`);
+  const read = () => { const v = parseFloat($('lim').value.replace(',', '.')); return v >= 0.5 && v <= 6 ? v : null; };
+  $('lim').addEventListener('input', () => { const v = read(); if (v) { lim = Math.round(v * 10) / 10; draw(true); } });
+  $('lim').addEventListener('change', () => { const v = read(); if (v) { set(v); say(); } else { $('err').hidden = false; $('lim').setAttribute('aria-invalid', 'true'); $('lim').setAttribute('aria-describedby', 'err'); } });
+  $('dur').addEventListener('change', () => { dur = +$('dur').value; draw(); say(); });
+  $('reset').addEventListener('click', () => { dur = 3; $('dur').value = '3'; set(3); say(); });
+  const saved = (focus) => { $('edit').hidden = true; $('done').hidden = false; $('done-t').textContent = `Alert saved: above ${lim.toFixed(1)} seconds for ${$('dur').selectedOptions[0].text}`; $('done-p').textContent = 'You get an email and a phone notification. It ends by itself after 30 minutes below the limit.'; if (focus) $('done').focus({ focusVisible: false }); };
+  $('save').addEventListener('click', () => { if (read() === null) { $('err').hidden = false; $('lim').setAttribute('aria-invalid', 'true'); $('lim').focus(); return; } saved(true); });
+  $('change').addEventListener('click', () => { $('done').hidden = true; $('edit').hidden = false; $('lim').focus({ focusVisible: false }); });
+  $('dur').value = String(dur); if (thin) $('lead').textContent = 'Seconds to load a page, since yesterday'; draw(); if (state === 'saved') saved();
+</script>
+</body>
+</html>

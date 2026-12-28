@@ -91,6 +91,7 @@ One column in this order: title, steps (only the current one keeps its words), l
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+- Alternative to [Alerts grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/grouped-by-cause.md) in Alerts and monitoring: Fourteen alerts become one problem, with its signs listed by time and the first marked.
 
 ## Tested by agents, not by people
 

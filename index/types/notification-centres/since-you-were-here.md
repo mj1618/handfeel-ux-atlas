@@ -83,6 +83,7 @@ One column in the same order: tasks with their button at the right, sentences, t
 - voice: “What did I miss?” Tasks first, then at most three sentences, then “and 10 smaller things”.
 - car: Read aloud on request: only what needs you today.
 - email: The same text as a weekly mail for people who rarely sign in.
+- Equivalent to [Daily or weekly digest](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/digest-email.md) in Transactional emails: Many updates in one email: what waits for you on top, the rest grouped by topic.
 - Equivalent to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
 
 ## Also consider
@@ -92,7 +93,6 @@ One column in the same order: tasks with their button at the right, sentences, t
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - Alternative to [Daily digest](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/daily-digest-feed.md) in Feed pages: Once a day, one finished page: open questions, the best posts, the rest as titles.
-- Alternative to [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 
 ## Tested by agents, not by people
 

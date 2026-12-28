@@ -21,7 +21,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padd
 .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .head h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .head p { color: var(--text-muted); }
 .sec { display: grid; gap: 12px; } .sec > h2, .sec__h h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .sec__h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h1:focus, h2:focus, h3:focus { outline: none; }
-.name { min-height: 24px; padding: 2px 0; margin: -2px 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.name { min-height: 24px; padding: 2px 4px; margin: -2px -4px; border-radius: 4px; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; } .name:focus-visible { outline-offset: -2px; }
 .kind { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); }
 .note { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 8px; align-items: start; font-size: var(--fs-13); line-height: var(--lh-13); } .note > .ui-icon { margin-top: 1px; } .note--warn > .ui-icon { color: var(--warn); } .note--bad > .ui-icon { color: var(--bad); } .note--info > .ui-icon { color: var(--text-muted); } .note p { text-wrap: pretty; } .note b { font-weight: var(--fw-strong); } .note__a { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 2px; }
 /* booking drawer */
@@ -39,16 +39,16 @@ h1:focus, h2:focus, h3:focus { outline: none; }
 .pass__plate { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 180px; width: 100%; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-md); }
 /* choices in dialogs */
 .slot { align-items: center; } .slot .ui-choice__text { flex: 1; } .slot__p { margin-left: auto; white-space: nowrap; }
-.sumline { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+.instead { display: grid; justify-items: start; gap: 8px; } .sumline { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
 #ask .ui-dialog__body { display: grid; gap: 16px; } #ask .ui-segment { justify-self: center; }
 @media (max-width: 720px) {
   .site { gap: 8px; height: 56px; padding: 0 8px 0 16px; } .site nav { display: none; } .site__end span { display: none; }
   .wrap { padding: 20px 16px 48px; gap: 20px; } .head h1 { font-size: 22px; line-height: 28px; }
-  #bk .ui-dialog__foot .ui-btn { flex: 1; } #bk .ui-dialog__foot .ui-btn--icon { flex: none; } .note__a .ui-btn { min-height: 44px; }
+  #bk .ui-dialog__foot .ui-btn { flex: 1; } #bk .ui-dialog__foot .ui-btn--icon { flex: none; } .name { position: relative; } .name::after { content: ""; position: absolute; inset: -8px 0 -12px; } :is(.wrap, .ui-dialog) .ui-btn:not(.ui-control .ui-btn) { min-height: 44px; } :is(.wrap, .ui-dialog) .ui-btn--icon:not(.ui-control .ui-btn) { min-width: 44px; }
 }
 
 /* ==== This layout ==== */
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; border-bottom: 1px solid var(--line); } .bar .ui-tabs { background: none; } .bar .ui-control { flex: 0 1 260px; margin-bottom: 8px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; border-bottom: 1px solid var(--line); } .bar .ui-tabs { background: none; } .bar .ui-control { flex: 0 1 260px; margin: 0 0 8px auto; }
 .group { display: grid; gap: 4px; } .group h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-medium); color: var(--text-muted); }
 .rows > li { display: grid; grid-template-columns: 56px 40px minmax(0, 1fr) 92px 148px 32px; align-items: center; gap: 4px 16px; padding: 12px 0; } .rows > li.is-new { border-top: 1px solid var(--line); }
 .rows time { align-self: start; display: grid; line-height: 1.15; } .rows time b { font-size: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .rows time span { color: var(--text-muted); font-size: var(--fs-13); }
@@ -152,7 +152,8 @@ const nights = (b) => (b.end ? Math.round((D(b.end) - D(b.d)) / 864e5) : 0), due
 const who = (b) => (b.forOther ? `For ${b.who[0]}` : b.who.length > 1 ? many(b.who.length, 'person', 'people') : b.who[0] === ME ? 'You' : `For ${b.who[0]}`);
 const when = (b) => (b.kind === 'stay' ? `${many(nights(b), 'night')}, from ${t12(b.t)}` : b.kind === 'car' ? `${t12(b.t)}, back ${short(b.end)} by ${t12(b.te)}` : `${t12(b.t)} to ${t12(b.te)}`);
 /* two at once: the same day and the same hour. A room or a car does not count */
-const clash = (b, s = b) => (['stay', 'car'].includes(b.kind) ? null : B.find((o) => o !== b && soon(o) && !['stay', 'car'].includes(o.kind) && o.d === s.d && o.t < s.te && s.t < o.te));
+let ONE = false; /* true where only one booking may be known */
+const clash = (b, s = b) => (ONE || ['stay', 'car'].includes(b.kind) ? null : B.find((o) => o !== b && soon(o) && !['stay', 'car'].includes(o.kind) && o.d === s.d && o.t < s.te && s.t < o.te));
 const over = (b, o) => Math.min(mins(b.te), mins(o.te)) - Math.max(mins(b.t), mins(o.t));
 /* what cancelling costs now */
 function cost(b) {
@@ -165,19 +166,20 @@ const canMove = (b) => b.slots && NOWT <= b.chg, moveSay = (b) => (canMove(b) ? 
 
 /* ---- what somebody should know about a booking, most urgent first ---- */
 const btn = (act, b, text, o = {}) => `<button class="ui-btn ${o.cls ?? 'ui-btn--sm'}" data-do="${act}" data-ref="${b.ref}" data-fk="${act}-${b.ref}${o.fk || ''}"${o.more || ''}>${o.icon ? `<i data-ui-icon="${o.icon}"></i>` : ''}${text}</button>`;
+const nameIn = (b) => b.title.replace(/^Table/, 'your table').replace(/^(Dolphin|Train)/, (m) => `the ${m.toLowerCase()}`);
 function notes(b) {
   const n = [], o = soon(b) && clash(b);
   if (b.late) n.push({ k: 'warn', t: `<b>${span(b.lateBy)} late.</b> It now arrives at ${t12(b.te)}, not ${t12(b.late)}. ${b.lateWhy}` });
   if (b.was && soon(b)) n.push({ k: 'warn', t: `<b>Moved by the boat company to ${t12(b.t)}.</b> It was ${t12(b.was)}. ${b.why} Without an answer by ${at(b.answer)} the new time counts.`, a: [btn('keep', b, `Keep ${t12(b.t)}`), btn('move', b, 'Other times', { fk: 'n' })] });
-  if (o) n.push({ k: 'warn', t: `<b>Two at once.</b> ${span(over(b, o))} of it is at the same time as ${o.title.replace(/^Table/, 'your table').replace(/^Dolphin/, 'the dolphin')}, ${t12(o.t)} to ${t12(o.te)}.`, a: b.was ? [] : canMove(b) ? [btn('move', b, 'Change the time', { fk: 'n' })] : [] });
+  if (o) n.push({ k: 'warn', o, t: `<b>Clashes with ${nameIn(o)}</b>, ${t12(o.t)} to ${t12(o.te)}, by ${span(over(b, o))}.`, a: b.was ? [] : canMove(b) ? [btn('move', b, 'Change the time', { fk: 'n' })] : [] });
   if (due(b) > 0) n.push({ k: 'info', t: `<b>${money(due(b))} to pay</b> by ${wd(b.dueBy)} ${date(b.dueBy)}. After that the hotel lets the room go.`, a: [btn('pay', b, `Pay ${money(due(b))}`)] });
-  if (b.bill) n.push({ k: 'warn', t: `<b>${money(b.bill)} still to pay.</b> ${b.billFor}.`, a: [btn('pay', b, `Pay ${money(b.bill)}`)] });
-  if (b.st) n.push({ k: 'info', t: `${b.off} <b>${money(b.back)}${b.back < b.paid ? ` of ${money(b.paid)}` : ''}</b> ${b.backOn ? `went back to ${CARD} on ${date(b.backOn)}` : `goes back to ${CARD} within 5 days`}.` });
+  if (b.bill) n.push({ k: 'warn', t: `<b>${money(b.bill)} still to pay.</b> ${b.billFor}.` }); /* paid with the main button of the booking */
+  if (b.st) n.push({ k: 'info', t: `${b.off} ${!b.paid ? 'There was nothing to pay.' : !b.back ? `No money comes back. You paid ${money(b.paid)}.` : `<b>${money(b.back)}${b.back < b.paid ? ` of ${money(b.paid)}` : ''}</b> ${b.backOn ? `went back to ${CARD} on ${date(b.backOn)}` : `goes back to ${CARD} within 5 days`}.`}` });
   return n;
 }
 const noteHtml = (n, acts = true) => `<div class="note note--${n.k}"><i data-ui-icon="${n.k === 'info' ? 'info' : 'alert'} sm"></i><p>${n.t}</p>${acts && n.a && n.a.length ? `<div class="note__a">${n.a.join('')}</div>` : ''}</div>`;
 const deadline = (b) => { const c = soon(b) && cost(b); return c && c.until && c.until.slice(0, 10) === NOWT.slice(0, 10) ? `<div class="note note--info"><i data-ui-icon="clock sm"></i><p>Last day to ${c.free ? 'cancel for free' : 'cancel with money back'}, until ${t12(c.until.slice(11))}.</p></div>` : ''; };
-const passName = (b) => (b.pass === 'code' ? (b.who.length > 1 ? `Show ${b.who.length} tickets` : 'Show ticket') : b.pass === 'door' ? 'Door code' : b.pass === 'name' ? 'What to say' : 'Booking number');
+const passName = (b) => (b.pass === 'code' ? (b.who.length > 1 ? `Show ${b.who.length} tickets` : 'Show ticket') : b.pass === 'door' ? 'Door code' : b.pass === 'name' ? 'Booking name' : 'Booking number');
 const main = (b, cls) => (soon(b) ? btn('tickets', b, passName(b), { cls }) : b.bill ? btn('pay', b, `Pay ${money(b.bill)}`, { cls }) : btn('again', b, 'Book again', { cls }));
 /* every booking has something to show at the door: a code, a door code, a name or a number */
 function passBody(b, i) {
@@ -211,13 +213,18 @@ function openBooking(ref, by) {
 let from0 = null;
 function ask(title, body, [yes, no = 'Close'], done, by, kindOf = 'primary') {
   const d = $('#ask'); if (by) from0 = by.dataset.fk || (by.dataset.ref ? `open-${by.dataset.ref}` : null); d.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-h">${title}</h2>${shut}</div><div class="ui-dialog__body">${body}</div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close${kindOf === 'danger' ? ' autofocus' : ''}>${no}</button>${yes ? `<button class="ui-btn ui-btn--${kindOf}" id="ask-yes">${yes}</button>` : ''}</div>`;
-  ui.enhance(d); if (yes) $('#ask-yes').onclick = () => { if (done() !== false) { ui.close('ask'); redraw(from0); } }; if (!d.open) ui.open('ask', by);
+  ui.enhance(d); if (yes) $('#ask-yes').onclick = () => { if (done() !== false) { ui.close('ask'); redraw(from0); } }; if (!d.open) ui.open('ask', by); else ($('[autofocus]', d) || $('.ui-dialog__head [data-ui-close]', d)).focus();
 }
 /* Enter in a text field answers the dialog, as in any form */
 $('#ask').addEventListener('keydown', (e) => { const y = $('#ask-yes'); if (e.key === 'Enter' && !e.isComposing && y && !y.disabled && e.target.matches('.ui-input:not([readonly])') && !e.target.closest('[data-ui-date]')) { e.preventDefault(); y.click(); } });
 /* draws the page again and puts the focus back: on the same button, else on the same booking, else on the title */
 function redraw(key) { const a = document.activeElement, fk = key || (a && a.dataset ? a.dataset.fk : null), d = $('#bk'); draw(); ui.enhance(document.body); if (d.open) openBooking(d.dataset.ref); const place = d.open ? d : document, t = (fk && ($(`[data-fk="${fk}"]`, place) || $(`[data-do="open"][data-ref="${fk.split('-')[1].slice(0, 6)}"]`, place))) || (key && (d.open ? $('#bk-h') : $('h1'))); if (t) setTimeout(() => t.focus({ preventScroll: true })); }
 const slotText = (b, s) => (s.end ? `${short(s.d)} to ${short(s.end)}${b.kind === 'stay' ? `, ${many(nights(s), 'night')}` : `, from ${t12(s.t)}`}` : `${short(s.d)}, ${t12(s.t)}`);
+/* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+  if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+    i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+  i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
 const DO = {
   open: (b, el) => openBooking(b.ref, el),
   tickets(b, el, i = Math.max(0, (b.used || []).findIndex((u) => !u))) {
@@ -238,7 +245,7 @@ const DO = {
   },
   cancel(b, el) {
     const c = cost(b), one = b.who.length > 1 ? ` for all ${b.who.length} people` : '';
-    ask(`Cancel ${esc(b.title.replace(/^(Train|Table|Family|Dolphin)/, (m) => 'the ' + m.toLowerCase()))}?`, `<p>${full(b.d)}, ${t12(b.t)}${one}.</p>${b.paid ? `<dl class="ui-totals"><dt>You paid</dt><dd>${money(b.paid)}</dd><dt>We keep</dt><dd>${money(b.paid - c.back)}</dd><div class="ui-totals__sum"><dt>You get back</dt><dd>${money(c.back)}</dd></div></dl><p class="ui-small ui-muted">${c.back ? `On ${CARD}, within 5 days.` : 'Changing the time may still be free. Look there first.'}</p>` : '<p>It costs nothing.</p>'}`, [c.back ? `Cancel and get ${money(c.back)} back` : 'Cancel booking', 'Keep it'], () => {
+    ask(`Cancel ${esc(b.title.replace(/^(Train|Table|Family|Dolphin)/, (m) => 'the ' + m.toLowerCase()))}?`, `<p>${full(b.d)}, ${t12(b.t)}${one}.</p>${b.paid ? `<dl class="ui-totals"><dt>You paid</dt><dd>${money(b.paid)}</dd><dt>We keep</dt><dd>${money(b.paid - c.back)}</dd><div class="ui-totals__sum"><dt>You get back</dt><dd>${money(c.back)}</dd></div></dl>${c.back ? `<p class="ui-small ui-muted">On ${CARD}, within 5 days.</p>` : canMove(b) ? `<div class="instead"><p class="ui-small">Changing the time: ${moveSay(b)[0].toLowerCase() + moveSay(b).slice(1)}</p>${btn('move', b, 'Change the time instead')}</div>` : ''}` : '<p>It costs nothing.</p>'}`, [c.back ? `Cancel and get ${money(c.back)} back` : 'Cancel booking', 'Keep it'], () => {
       const old = { ...b }; Object.assign(b, { st: 'cancelled', off: 'You cancelled it today.', back: c.back, backOn: null, was: null });
       ui.toast(`${b.title} is cancelled.${c.back ? ` ${money(c.back)} goes back to your card.` : ''}`, { action: 'Undo', onAction() { delete b.st; Object.assign(b, old); redraw(`open-${b.ref}`); } });
     }, el, 'danger');
@@ -246,9 +253,8 @@ const DO = {
   keep(b) { const was = b.was; b.was = null; redraw(); ui.toast(`${b.title} stays at ${t12(b.t)}. We told the boat company.`, { action: 'Undo', onAction() { b.was = was; redraw(`open-${b.ref}`); } }); const t = $(`[data-do="open"][data-ref="${b.ref}"]`); if (t && !$('#bk').open) t.focus({ preventScroll: true }); },
   pay(b, el) { const n = b.bill || due(b); ask(`Pay ${money(n)}`, `<p>${b.bill ? b.billFor : `The rest for ${b.title}, ${short(b.d)}`}.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pay with"><label class="ui-choice"><input class="ui-radio" type="radio" name="card" checked><span>Card ending 4471</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="card"><span>Card ending 0932</span></label></div>`, [`Pay ${money(n)}`, 'Not now'], () => { if (b.bill) b.bill = 0; else b.paid = b.price; ui.toast(`${money(n)} paid. The receipt is in the booking.`, { kind: 'good' }); }, el); },
   again(b, el) {
-    const n = b.who.length; let d = plus(iso(NOW), 21);
-    ask('Book again', `<p><b>${esc(b.title)}</b>, ${b.place}. Last time: ${date(b.d)}, ${who(b).toLowerCase()}${b.price ? `, ${money(b.price)}` : ''}.</p><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ad">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="ad" data-value="${d}" data-min="${plus(iso(NOW), 1)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="at-t">${b.kind === 'stay' ? 'Nights' : 'Time'}</label><span class="ui-select"><select id="at-t">${b.kind === 'stay' ? [1, 2, 3, 4, 5].map((x) => `<option${x === nights(b) ? ' selected' : ''}>${x}</option>`).join('') : [...new Set([b.t, '11:00', '15:00'])].sort().map((t) => `<option value="${t}"${t === b.t ? ' selected' : ''}>${t12(t)}</option>`).join('')}</select></span></div></div><p class="ui-small ui-muted">The next page shows today’s price before you pay.</p>`, ['See price and book', 'Not now'], () => { ui.toast(`The booking page opens with ${b.title}, ${short(d)}, filled in.`); }, el);
-    $('#ask').addEventListener('ui:change', (e) => { if (/^\d{4}-/.test(e.detail.value || '')) d = e.detail.value; });
+    const d = plus(iso(NOW), 21), chosen = () => $('#ad').closest('[data-ui-date]');
+    ask('Book again', `<p><b>${esc(b.title)}</b>, ${b.place}. Last time: ${date(b.d)}, ${who(b).toLowerCase()}${b.price ? `, ${money(b.price)}` : ''}.</p><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ad">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="ad" data-value="${d}" data-min="${plus(iso(NOW), 1)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="at-t">${b.kind === 'stay' ? 'Nights' : 'Time'}</label><span class="ui-select"><select id="at-t">${b.kind === 'stay' ? [1, 2, 3, 4, 5].map((x) => `<option${x === nights(b) ? ' selected' : ''}>${x}</option>`).join('') : [...new Set([b.t, '11:00', '15:00'])].sort().map((t) => `<option value="${t}"${t === b.t ? ' selected' : ''}>${t12(t)}</option>`).join('')}</select></span></div></div><p class="ui-small ui-muted">The next page shows today’s price before you pay.</p>`, ['See price and book', 'Not now'], () => { if (lacks(chosen(), 'Choose a day')) return false; ui.toast(`The booking page opens with ${b.title}, ${short(chosen().uiValue)}, filled in.`); }, el);
   },
   map(b) { ui.toast(`Your map app opens with ${b.addr}.`); },
   receipt(b) { ui.toast(`Receipt ${b.ref}.pdf, ${money(b.paid)}, is in your downloads.`); },
@@ -274,7 +280,7 @@ function line(b, before, q) {
   return `<li class="${same ? '' : 'is-new'}"><time datetime="${b.d}"${same ? ' class="ui-sr"' : ''}><b>${d.getDate()}</b><span>${q || !soon(b) ? MON[d.getMonth()].slice(0, 3) : near(b.d) === 'Today' ? 'Today' : wd(b.d).slice(0, 3)}</span></time>${same ? '<span class="same"></span>' : ''}${kind(b)}
   <div class="row__m"><h3><button class="name" data-do="open" data-ref="${b.ref}" data-fk="open-${b.ref}">${title}</button></h3><p>${soon(b) ? `<b>${when(b)}</b>` : ''}<span>${esc(b.place)}${!soon(b) && b.price ? `, ${money(b.price)}` : ''}</span></p></div>
   <span class="row__w">${who(b)}</span><span class="row__a">${main(b, '')}</span><span class="row__x">${menu(b)}</span>
-  ${n.length || deadline(b) ? `<div class="row__n">${n.map((x) => noteHtml(x, !/data-do="pay"/.test((x.a || []).join('')) || soon(b))).join('') + deadline(b)}</div>` : ''}</li>`;
+  ${n.length || deadline(b) ? `<div class="row__n">${n.map((x) => noteHtml(x)).join('') + deadline(b)}</div>` : ''}</li>`;
 }
 function draw() {
   const q = $('#q').value.trim(), P = $('#panel');

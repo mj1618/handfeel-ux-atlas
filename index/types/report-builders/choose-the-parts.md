@@ -4,11 +4,11 @@
 Pick a measure, a split and filters in a side panel; the chart follows at once.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who make their own reports every month and know the words of the business: shop owners, team leads, analysts.
-- Avoid when: People come twice a year, or need single records in the result.
-- Gains: Each choice shows its effect at once; Four kinds of choices cover most questions; Easy to save, copy and change later
+- Avoid when: People come twice a year, or need single records in the result. Take analytics-report-pages/metric-explorer when people explore and keep nothing; this one when people build reports to save and open again.
+- Gains: Each choice shows its effect at once; Four kinds of choices cover most questions; Every figure opens the orders behind it
 - Costs: The person has to know what to measure; A filter on a total is not possible; Two splits are the readable limit
 - Seen in: Shopify, HubSpot, Google Analytics
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/choose-the-parts.html (add `?state=empty`, `?state=too-many`, `?state=nothing`, `?state=restricted`)
@@ -28,14 +28,15 @@ Rebuild it with the product's own components. Not tested yet.
 3. Choose. The menu closes, title, chart and table change at once, and the focus goes to the new box
 4. "Add a filter" asks for the field, then opens a list of values to tick. The chart follows every tick
 5. Press a measure in the table head to put it in the chart
-6. Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
+6. Press any figure, in the chart or the table, for the orders it is made of, largest first
+7. Save asks for a name, filled in from the title and the filters, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
 
 ## Behaviour
 
 - Up to 4 measures, 2 splits and any number of filters. An add button disappears when its limit is reached
 - The chart shows one measure, the table all of them. One axis, never two
 - Bars are sorted by the measure, months and weekdays by their own order. Choosing Month as first split changes bars to a line
-- More than 11 parts: the 10 largest, and the rest together in one grey bar. For rates no such bar, only the note "The 10 highest of 19"
+- More than 11 parts: the 10 largest as bars, and the rest together as one grey line with its amount, without a bar when it would be longer than the scale. For rates no such line, only the note "The 10 highest of 19"
 - A second split divides the bars into at most 4 colours, or 3 and "Everything else". A rate cannot be stacked: one bar for each part, and the second split only in the table
 - A colour stays with its value when filters change
 - The table shows 20 rows and a button for all
@@ -48,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Default: net sales by category
 - Empty: "Choose something to measure" and three starts. Save is off
-- Too many: 289 customers become 10 bars, one grey bar and a table of 20 rows
+- Too many: 289 customers become 10 bars, one line for all others and a table of 20 rows
 - Nothing: "No orders match", the filters in words, one button to remove each, and "Look at this year"
 - Restricted: "Without Wholesale. You may not see those orders, so no figure here includes them." and who can give access
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: through the panel from top to bottom, then the result
 - Enter on a box: open its menu; type to search it
 - Arrow keys: move in the menu. Escape: close it
-- Cmd or Ctrl + Z: undo. With Shift: redo
+- Cmd or Ctrl + Z: undo. With Shift: redo. While typing in a field it belongs to that field
 
 ## On a phone
 
@@ -91,3 +92,11 @@ Only the result is on the page. A bar at the bottom has "Change parts", which op
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - Alternative to [Column and grouping report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/column-report-builder.md): Tick the columns you want and group the rows; every record stays visible with subtotals.
 - Alternative to [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md): Stack steps such as keep, summarise and sort; each one shows how many rows are left.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. Every press shows its effect, and a wrong choice is one Undo away.
+- Reached 12 of 14 goals, 2.6 presses on average, ease 5 of 7
+- Easy: The chart, the table and the title follow each choice at once; The parts read like a sentence: measure, split, filter, period; Undo and Redo cover every change; A figure opens the orders behind it
+- Hard: You have to know that sales are called net sales; A limit on a total, such as more than $2,000 sold, is not possible; On a phone the parts and the result are never on screen together
+- Verdict: ship

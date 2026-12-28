@@ -173,30 +173,33 @@
     if (kind === 'value') return { kind, view: noun === null ? v : noun, now };
     const [k, side] = (kind === 'top' ? TOP : ADJ)[g.a], vague = /^(bad|poor|good|worst|best)$/.test(g.a);
     if (vague && noun !== 2 && !(noun === null && v === 2) || k !== null && noun !== null && noun !== k && !/\bair$/.test(said)) return null;
-    const why = g.k === 'why'; return { kind: kind === 'when' && !why ? 'when' : 'top', view: k !== null ? k : noun !== null ? noun : v, side, why, now: now && kind !== 'top' };
+    const why = g.k === 'why'; return { kind: kind === 'when' && !why ? 'when' : 'top', view: k !== null ? k : noun !== null ? noun : v, side, why, now: now && kind !== 'top', long: new RegExp(LONG).test(g.k) };
   }
   const go = (nv, i) => { last = [v, at]; v = nv; at = i; draw(); };
-  const list = (runs) => runs.map(([a, b], k) => `${k ? 'and ' : ''}${a < 56 && !k ? 'yesterday ' : ''}from ${clock(a)} to ${b === N - 1 ? 'now' : clock(b)}`).join(', ');
+  const list = (runs) => runs.map(([a, b], k) => `${k ? 'and ' : ''}${a < 56 && b < 56 && !k ? 'yesterday ' : ''}from ${a < 56 && b >= 56 ? 'yesterday ' : ''}${clock(a)} to ${b === N - 1 ? 'now' : clock(b)}`).join(', ');
   const meets = (r) => ([a, b]) => !r || a <= r[1] && b >= r[0];
   const best = (x, side, [a, b]) => x.d.map((y, i) => [y, i]).filter(([y, i]) => y !== null && i >= a && i <= b).reduce((p, q) => (side ? q[0] > p[0] : q[0] < p[0]) ? q : p)[1];
   /* Every stretch outside the band. Missing readings do not end one. */
   const outside = (x, side) => { const r = []; let run = null; x.d.forEach((y, i) => { if (y === null) return; if (side ? round(x, y) > x.hi : round(x, y) < x.lo) { if (run) run[1] = i; else r.push(run = [i, i]); } else run = null; }); return r; };
+  const lost = (x, runs) => { const n = x.d.map((y, i) => y === null ? i : -1).filter((i) => runs.some(([a, b]) => i > a && i < b)); return n.length ? ` No reading ${clock(n[0])} to ${clock(n[n.length - 1])}.` : ''; };
   const top = (x, side, i) => `${i === N - 1 ? 'Now is' : `${when(i)} was`} the ${x.peak[side]}: ${val(x, x.d[i])}${x.unit}.`;
   function reply(q, c, i, r) {
     const x = V[c.view], all = r || [0, N - 1]; if (i === undefined && c.now && !r) i = N - 1;
     if (i !== undefined) { go(c.view, i); return answer(q, `${told(c.kind === 'act' || c.why)}.`); }
     if (c.kind === 'act') {
-      const runs = x.on.filter(meets(r)), word = v => v === 2 ? 'open' : 'on';
-      if (!runs.length) { go(c.view, at); return answer(q, `${ACT[c.view][0]} was ${ACT[c.view][2]} all that time. It was ${word(c.view)} ${list(x.on)}.`); }
-      go(c.view, runs[runs.length - 1][0]); return answer(q, `${ACT[c.view][0]} was ${word(c.view)} ${list(runs)}.`);
+      const runs = x.on.filter(meets(r)), word = ACT[c.view][1];
+      if (!runs.length) { go(c.view, at); return answer(q, `${ACT[c.view][0]} was ${ACT[c.view][2]} all that time. It was ${word} ${list(x.on)}.`); }
+      go(c.view, runs[runs.length - 1][0]); return answer(q, `${ACT[c.view][0]} was ${word} ${list(runs)}.`);
     }
     if (c.kind === 'value') {
       if (!r) { go(c.view, at); return answer(q, `${told()}.`); }
       const a = best(x, 0, r), b = best(x, 1, r); go(c.view, c.view ? b : a); return answer(q, `${x.name} from ${val(x, x.d[a])}${x.unit} at ${clock(a)} to ${val(x, x.d[b])}${x.unit} at ${clock(b)}.`);
     }
-    const i2 = best(x, c.side, all), runs = c.kind === 'when' ? outside(x, c.side).filter(meets(r)) : []; go(c.view, i2);
-    if (runs.length) return answer(q, `${c.side ? x.past || x.high : x.low} ${list(runs)}. ${c.side && c.view === 2 ? 'Worst' : `The ${x.peak[c.side]}`} at ${clock(i2)}: ${val(x, x.d[i2])}${x.unit}.`);
-    answer(q, `${c.kind === 'when' && !(c.view === 2 && !c.side) ? `Not ${(c.side ? x.high : x.low).toLowerCase()}${r ? ' then' : ''}. ` : ''}${top(x, c.side, i2)}${c.why ? ` ${ACT[c.view][0]} ${ACT[c.view][isOn(i2) ? 1 : 2]}.` : ''}`);
+    /* Asked whether the air was fresh, say when it was not. */
+    if (c.kind === 'when' && c.view === 2 && !c.side && (r || !c.long)) c = { ...c, side: 1 };
+    const bad = c.side ? x.past || x.high : x.low, runs = c.kind === 'when' ? outside(x, c.side).filter(meets(r)) : [], i2 = best(x, c.side, runs.length ? [runs[0][0], runs[runs.length - 1][1]] : all); go(c.view, i2);
+    if (runs.length) return answer(q, `${bad} ${list(runs)}. ${c.view === 2 ? 'Worst' : x.peak[c.side].replace(/^./, (l) => l.toUpperCase())} at ${clock(i2)}: ${val(x, x.d[i2])}${x.unit}.${lost(x, runs)}`);
+    answer(q, `${c.kind === 'when' && !(c.view === 2 && !c.side) ? `Not ${bad.toLowerCase()}${r ? ' then' : ''}. ` : ''}${top(x, c.side, i2)}${c.why ? ` ${ACT[c.view][0]} ${ACT[c.view][isOn(i2) ? 1 : 2]}.` : ''}`);
   }
   const which = (i) => ({ 0: 'midnight', 720: 'noon' })[(T0 + i * 10) % 1440] || clock(i);
   const askTwo = (p) => { answer(p.q, `Do you mean ${which(p.two[0])} or ${which(p.two[1])}?`, p); };
@@ -204,12 +207,12 @@
     const w = plain(raw), q = `“${raw}”`, open = pend; held = null;
     if (/^(?:ok|okay|thanks|thank you|close|cancel|never mind|stop|got it)$/.test(w)) return hush();
     if (/^(?:undo|undo that|go back|back|previous)$/.test(w)) { if (!last) return answer(q, 'Nothing to go back to yet.'); go(...last); return answer(q, `Back to ${V[v].name.toLowerCase()}. ${told()}.`); }
-    if (open) { const m = w.match(/^(?:the )?(?:(?:at )?(\d{1,2}(?::\d\d)?) ?)?(?:in the )?(am|pm|morning|afternoon|evening|night|noon|midnight|midday)(?: one)?$/), i = m && open.two.find((k) => { const c = (T0 + k * 10) % 1440; return (/am|morning|midnight/.test(m[2]) ? c < 720 : m[2] === 'night' ? inPart.night(c) : c >= 720) && (!m[1] || [open.at, `${open.at}:00`].includes(m[1])); }); if (i !== undefined && i !== null) return reply(open.q, open.c, i); }
+    if (open) { const m = w.match(/^(?:the )?(?:(?:at )?(\d{1,2}(?::\d\d)?) ?)?(?:in the )?(am|pm|morning|afternoon|evening|night|noon|midnight|midday)(?: one)?$/), i = m && open.two.find((k) => { const c = (T0 + k * 10) % 1440; return (/am|morning|midnight/.test(m[2]) ? c < 720 : m[2] === 'night' ? inPart.night(c) : c >= 720) && (!m[1] || open.at === (/:/.test(m[1]) ? m[1] : `${m[1]}:00`)); }); if (i !== undefined && i !== null) return reply(open.q, open.c, i); }
     const o = split(w), c = !o.bad && understand(o.rest, o.t || o.i !== undefined);
     if (!c) return open ? askTwo(open) : answer(q, HELP);
     if (o.far) return answer(q, FAR);
     const p = place(o); if (p.say) return answer(q, p.say);
-    if (p.two) return askTwo({ q, c, two: p.two, at: clock(p.two[0]).split(' ')[0].replace(':00', '') });
+    if (p.two) return askTwo({ q, c, two: p.two, at: `${Math.floor(o.t.m[0] / 60) || 12}:${String(o.t.m[0] % 60).padStart(2, '0')}` });
     if (p.i !== undefined) return reply(q, c, p.i);
     const s2 = span(o); if (s2.say) return answer(q, s2.say); reply(q, c, undefined, s2.r);
   });

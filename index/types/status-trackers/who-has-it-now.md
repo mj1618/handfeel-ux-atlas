@@ -94,6 +94,7 @@ The header comes first with both buttons under it at full width. In the chain, w
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - Alternative to [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md) in Activity and timelines: Between events it says how long nothing happened, and who it was waiting for.
+- Alternative to [Editorial workflow board](https://mj1618.github.io/handfeel-ui-library/index/types/content-screen/editorial-workflow-board.md) in Content management pages: One column per step from idea to live; moving a card asks who has it next, and by when.
 
 ## Tested by agents, not by people
 

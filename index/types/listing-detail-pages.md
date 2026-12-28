@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people choose dates and book without a visit: stays, furnished homes, rooms, equipment and cars by the day: **Photo gallery with booking box** (`photo-gallery-with-booking-box`). Pictures make them want it, and the box beside the text answers "is it free and what does it cost in all" at any point of the page. The safe default.
-- If the decision hangs on figures and conditions: long lets, used vehicles, machines, offices: **Key facts first listing** (`key-facts-first-listing`). Every fact sits in one table with its source, gaps are visible, and saved ones stand beside it in columns.
+- If the decision hangs on figures and conditions: long lets, used vehicles, machines, offices: **Key facts first listing** (`key-facts-first-listing`). Every fact sits in one table with its source, gaps are visible, and saved ones stand beside it with their total for the same dates.
 - If there is a lot to tell, and people come back for one part of it: **Listing with section menu** (`listing-with-section-menu`). One bar names every part and jumps there. Nothing is folded away, and both buttons stay in the bar.
 - If nobody signs without having been there: selling, long lets, used cars: **Viewing request listing** (`viewing-request-listing`). The page asks for one small step, a time to visit, and prepares people for it.
 - If it sells by its looks, and people open many listings one after another: **Split screen with photo wall** (`split-screen-photo-wall`). Pictures and words are on screen at the same time, and a press on the floor plan shows that room.
@@ -33,17 +33,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Photo gallery with booking box (`photo-gallery-with-booking-box`)
 
-Pictures on top, text below, and a box beside it with your dates and the total. Best for: Stays, furnished homes, rooms, cars and equipment that are booked by date without a visit. Avoid when: There are no dates to choose, or nobody decides without a visit, such as when selling a house. In the test: Familiar from the first second. Dates typed in the box changed the total at once, and it stayed beside the text.
+Pictures on top, text below, and a box beside it with your dates and the total. Best for: Stays, furnished homes, rooms, cars and equipment that are booked by date without a visit. Avoid when: There are no dates to choose, or nobody decides without a visit, such as when selling a house. In the test: Familiar at once. Typed dates change the total in the page itself, and the box stays beside the text while you read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/photo-gallery-with-booking-box.html)
 
 ### 2. Key facts first listing (`key-facts-first-listing`)
 
-A table of costs, size, rules and gaps comes first; pictures stand beside it. Best for: Long lets, used cars, machines and offices, where people compare figures over days. Avoid when: People buy on mood, such as holiday homes, or you only have five facts. In the test: Like reading a good specification sheet: quick to check, little to fall in love with.
+A table of costs, size, rules and gaps comes first; pictures stand beside it. Best for: Long lets, used cars, machines and offices, where people compare figures over days. Avoid when: People buy on mood, such as holiday homes, or you only have five facts. In the test: A specification sheet: the answer is usually a row you can point at. Little to fall in love with.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/key-facts-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/key-facts-first-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/key-facts-first-listing.html)
 
 ### 3. Listing with section menu (`listing-with-section-menu`)
 
-One long page; a bar that stays on top jumps to pictures, facts, costs and place. Best for: Homes and vehicles with much to tell: six or more parts, each worth a screen. Avoid when: The whole listing fits on two screens, or parts would hold three lines each. In the test: Calm and complete. The names in the bar tell you where to go, and nothing has to be opened.
+One long page; a bar that stays on top jumps to pictures, facts, costs and place. Best for: Homes and vehicles with much to tell: six or more parts, each worth a screen. Avoid when: The whole listing fits on two screens, or parts would hold three lines each. In the test: Calm and complete. The bar names the part you need, and one press lands on it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/listing-with-section-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/listing-with-section-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/listing-with-section-menu.html)
 
 ### 4. Viewing request listing (`viewing-request-listing`)
@@ -53,17 +53,17 @@ Free viewing times stand beside the picture: pick one, and it is booked. Best fo
 
 ### 5. Split screen with photo wall (`split-screen-photo-wall`)
 
-Pictures scroll on the left, details on the right; press a room on the plan to see it. Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list. Avoid when: You often have one or two pictures, or most visitors use a phone. In the test: Lively on a desktop: press a room on the plan and its picture is there while the text stays.
+Pictures scroll on the left, details on the right; press a room on the plan to see it. Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list. Avoid when: You often have one or two pictures, or most visitors use a phone. In the test: Lively on a desktop: words on one side, rooms on the other, and the buttons never leave.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/split-screen-photo-wall.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/split-screen-photo-wall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/split-screen-photo-wall.html)
 
 ### 6. Location first listing (`location-first-listing`)
 
-Map and travel times to your own places come first, the rooms after. Best for: Homes for living in, offices and student rooms, where the way to work decides. Avoid when: The thing moves or is delivered, or the place must stay secret until booking. In the test: Very good at "how do I get to work from there", slow at "what does it look like".
+Map and travel times to your own places come first, the rooms after. Best for: Homes for living in, offices and student rooms, where the way to work decides. Avoid when: The thing moves or is delivered, or the place must stay secret until booking. In the test: Very good at "how do I get there every day", slow at everything about the flat itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/location-first-listing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/location-first-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/location-first-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/location-first-listing.html)
 
 ### 7. Must-have checklist listing (`must-have-checklist-listing`)
 
-Starts with your own list: what fits, what does not, and what is not stated. Best for: Signed-in people who look at dozens of homes, rooms or cars over weeks. Avoid when: People come once from an advert, or your listings are free text without fields. In the test: Says at once what is wrong with it. The night trams were readable before any scrolling.
+Starts with your own list: what fits, what does not, and what is not stated. Best for: Signed-in people who look at dozens of homes, rooms or cars over weeks. Avoid when: People come once from an advert, or your listings are free text without fields. In the test: Says at once what is wrong with it: the night trams stand on the first screen, before the praise.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/must-have-checklist-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/must-have-checklist-listing.html)
 
 ## Pitfalls
@@ -78,35 +78,38 @@ Starts with your own list: what fits, what does not, and what is not stated. Bes
 - The exact address is held back and the map pretends otherwise. Draw a circle and say when the address comes.
 - Forty pictures in the order they were taken. Sort them by room, name the room, and put the floor plan in the same viewer.
 - On a phone the button is at the end of a very long page. Keep price and button at the bottom edge until the real button is in view.
+- A date is typed, the button below is pressed at once, and nothing happens: the total or an error appeared and moved the button away. Take the date first, then let the press count.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most listings, and anything booked by date: **Photo gallery with booking box**. Dates and total are changed on the page itself and stay beside the text. All five goals took 0 to 5 presses with no wrong turn at both widths.
-- Best for Homes and cars nobody takes without seeing them: **Viewing request listing**. A weekend visit took 2 presses, 3 in every other layout, and the ticket prepares people for it.
-- Best for Comparing figures and conditions over days: **Key facts first listing**. 13 facts on the first screen, gaps counted, and saved homes in columns beside it. Noise is only further down.
-- Best for Listings with a lot to tell: **Listing with section menu**. The small bedroom and its size were found without a press, and each part is one jump away.
-- Best for Choosing by looks on a large screen: **Split screen with photo wall**. One press on the plan showed the small bedroom, 2 presses in most others. On a phone the split is gone.
-- Best for Seeing at once why it does not suit you: **Must-have checklist listing**. The only layout that answered the question about noise on the first screen, at both widths. It needs people's own list first.
-- Best for When the way to work decides: **Location first listing**. Times to your own places come first, and a new one is added in one go. Pictures come late.
+- Best for Most listings, and anything booked by date: **Photo gallery with booking box**. The total for new dates took 3 presses on the page itself, 4 in every other layout, and it stays beside the text.
+- Best for Homes and cars nobody takes without seeing them: **Viewing request listing**. An evening visit took 2 presses, 3 in every other layout, and the ticket prepares people for it.
+- Best for Comparing figures and conditions over days: **Key facts first listing**. Notice was on the first screen, and saved homes stand beside it with their total for the same dates. Noise is further down.
+- Best for Listings with a lot to tell: **Listing with section menu**. Noise, notice and travel times were one press each. In other layouts some of them take three to five screens of scrolling.
+- Best for Seeing at once why it does not suit you: **Must-have checklist listing**. The only layout with the noise on the first screen, at both widths. It needs people's own list first.
+- Best for Choosing by looks on a large screen: **Split screen with photo wall**. Pictures and words side by side, and the plan leads to each room. On a phone the split is gone.
+- Best for When the way to work decides: **Location first listing**. The ride took one press and was drawn on the map. Facts about the flat come late.
 
 Goals:
-1. Get it for yourself from the start of February to the end of April, and know everything you will pay before you commit
-2. Would the street keep you awake at night there?
-3. Go round in person at the weekend
-4. Look at the smaller room to sleep in and find out how large it is
-5. Hard case: you want February until the end of July. Find out whether that works, and take the nearest thing that does
+1. We would arrive on 1 February and leave on 31 May. What will it cost us altogether?
+2. Get round there to look at it, one evening in the first full week of January
+3. I wake at every sound. What would keep me up, and where would I sleep better?
+4. My plans may fall through after three months. Can I get out, and how much warning do they want?
+5. How long is my ride to lectures on two wheels?
+6. I work on video calls, wash at home and have a cat. Does it suit me?
+7. Hard case: we want to stay until mid July. See if that works, and if not take the closest thing and send it off
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Photo gallery with booking box | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
-| Key facts first listing | 5/5 | 2.8 | 5/5 | 5.6 | 5/5 | 2.8 | 5/5 | 5 | 0 |
-| Listing with section menu | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 5.2 | 0 |
-| Viewing request listing | 5/5 | 2.6 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.2 | 0 |
-| Split screen with photo wall | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
-| Location first listing | 5/5 | 2.8 | 5/5 | 5 | 5/5 | 2.8 | 5/5 | 5 | 0 |
-| Must-have checklist listing | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.6 | 0 |
+| Photo gallery with booking box | 7/7 | 1.6 | 7/7 | 5.6 | 7/7 | 1.6 | 7/7 | 5.3 | 0 |
+| Key facts first listing | 7/7 | 1.7 | 7/7 | 5.7 | 7/7 | 1.7 | 7/7 | 5.7 | 0 |
+| Listing with section menu | 7/7 | 2.3 | 7/7 | 5.9 | 7/7 | 2.3 | 7/7 | 5.9 | 0 |
+| Viewing request listing | 7/7 | 1.6 | 7/7 | 5.4 | 7/7 | 1.6 | 7/7 | 4.7 | 0 |
+| Split screen with photo wall | 7/7 | 1.7 | 7/7 | 5.1 | 7/7 | 1.7 | 7/7 | 4.9 | 0 |
+| Location first listing | 7/7 | 1.9 | 7/7 | 5.3 | 7/7 | 1.9 | 7/7 | 5.3 | 0 |
+| Must-have checklist listing | 7/7 | 1.7 | 7/7 | 5.9 | 7/7 | 1.7 | 7/7 | 5.6 | 0 |
 
 ## Often used with it
 

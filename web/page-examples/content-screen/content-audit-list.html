@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content audit list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same on every content page */
+body { margin: 0; background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 42px; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+.pic svg { width: 82%; height: 82%; } .pic--1 { background: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .pic--2 { background: color-mix(in oklab, var(--c2) 16%, var(--surface)); } .pic--3 { background: color-mix(in oklab, var(--c3) 16%, var(--surface)); } .pic--4 { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); }
+.pic--none { border: 1px dashed var(--line-field); background: none; color: var(--text-muted); }
+.miss { display: inline-flex; align-items: flex-start; gap: 4px; color: var(--warn); font-size: var(--fs-13); line-height: 18px; } .miss .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .with-bar { padding-bottom: 88px; } }
+
+/* this page */
+html, body { height: 100%; } .shell { height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .desk { display: grid; grid-template-columns: 392px minmax(0, 1fr); min-height: 0; } .desk > * { min-width: 0; min-height: 0; overflow-y: auto; }
+.left { border-right: 1px solid var(--line); } .left header { padding: 20px 20px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; } .left h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .left header p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+.rows { list-style: none; margin: 0; padding: 0; } .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; } .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row .n { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; line-height: 20px; } .row small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .row.is-done b { color: var(--text-muted); font-weight: var(--fw-regular); } .row .ok { display: inline-flex; gap: 6px; align-items: center; } .row .ok .ui-icon { color: var(--good); }
+.main { padding: 28px 40px 48px; } .piece { max-width: 760px; display: grid; gap: 24px; } .piece > * { min-width: 0; } .piece h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.015em; } .piece h2:focus { outline: 0; } .piece .meta { margin: 4px 0 0; color: var(--text-muted); } .why h3, .ev h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+.why { display: grid; gap: 12px; padding: 16px 18px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .why h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; display: flex; gap: 8px; } .why h3 .ui-icon { flex: none; margin-top: 2px; color: var(--warn); } .why blockquote { margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: 15px; line-height: 24px; } .why p { margin: 0; } .why mark { font-weight: inherit; box-shadow: none; text-decoration: none; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); color: inherit; padding: 1px 2px; border-radius: 2px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .form { display: grid; gap: 16px; padding: 16px 18px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .form h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .form p { margin: 0; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > * { min-width: 0; }
+.said { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .said p { margin: 0; flex: 1 1 240px; } .said > .ui-icon { color: var(--good); flex: none; } .ev { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; } .ev > * { min-width: 0; } .phonebar { display: none; } .rest { padding: 14px 20px 24px; } .rest .ui-link { font: inherit; padding: 4px 0; } @media (max-width: 860px) { .rest summary { min-height: 44px; line-height: 36px; } }
+@media (max-width: 1100px) and (min-width: 861px) { .desk { grid-template-columns: 320px minmax(0, 1fr); } .main { padding: 24px 24px 40px; } .ev { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { :root { --toast-bottom: 84px; } .desk { display: block; overflow-y: auto; } .desk > * { overflow: visible; } .left { border: 0; padding-bottom: 80px; } .left header, .row, .rest { padding-inline: 16px; } .main { padding: 12px 16px 40px; } .desk[data-show="list"] .main, .desk[data-show="one"] .left { display: none; } .shell[data-show="one"] + .ui-tabbar { display: none; } .phonebar { display: flex; margin: 0 0 8px -10px; } .ev { grid-template-columns: minmax(0, 1fr); gap: 24px; } .acts .ui-btn { flex: 1 1 40%; } .form .acts .ui-btn { flex: 0 1 auto; } }
+</style>
+</head>
+<body>
+<div class="shell" id="shell" data-show="list"><header class="ui-navbar"><a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Larkfield Guides</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#articles">Articles</a><a class="ui-tab" href="#calendar">Calendar</a><a class="ui-tab" href="#board">Board</a><a class="ui-tab" href="#audit" aria-current="page">Audit</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Nora Eklund, you">NE</span></div></header>
+<main class="desk" id="desk" data-show="list">
+  <section class="left" aria-label="Articles to look at"><header><h1 id="h"></h1><progress class="ui-progress" id="bar" max="7" value="0" aria-label="Decided"></progress><p id="p" role="status"></p></header><ul class="rows" id="rows"></ul><div class="rest" id="rest"></div></section>
+  <section class="main" aria-label="The article"><div class="phonebar"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="chevron-left"></i>All articles</button></div><div class="piece" id="piece"></div></section>
+</main></div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#articles"><i data-ui-icon="file"></i><span>Articles</span></a><a href="#calendar"><i data-ui-icon="calendar"></i><span>Calendar</span></a><a href="#board"><i data-ui-icon="board"></i><span>Board</span></a><a href="#audit" aria-current="page"><i data-ui-icon="list-check"></i><span>Audit</span></a></nav>
+<script>
+// Larkfield makes invoicing software for small businesses. Five people write its blog, Guides. It is Monday 28 December 2026, 10:40 am.
+  // A new article goes live every Monday, Wednesday and Friday at 6:00 am. Every content page uses the same articles and people.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, TODAY = '2026-12-28';
+  const TEAM = { nora: ['Nora Eklund', 'NE', 1], sam: ['Sam Okoro', 'SO', 2], lucy: ['Lucy Tran', 'LT', 3], ben: ['Ben Ashworth', 'BA', 4], marta: ['Marta Silva', 'MS', 5] };
+  const TOPICS = { pay: 'Getting paid', tax: 'Tax', run: 'Running a business', story: 'Customer stories', news: 'Product news' };
+  const STATES = { idea: 'Idea', writing: 'Writing', review: 'In review', ready: 'Ready', live: 'Live' };
+  const first = (k) => TEAM[k][0].split(' ')[0];
+  const face = (k, size = 'xs') => k ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>` : `<span class="nobody" aria-hidden="true">${icon('user', 'sm')}</span>`;
+  const day = (iso, year) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}${year || d.getFullYear() < 2026 ? ` ${d.getFullYear()}` : ''}`; };
+  const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n));
+  const pic = (a) => a.art ? `<span class="pic pic--${a.tone}" aria-hidden="true">${ui.art(a.art)}</span>` : `<span class="pic pic--none" aria-hidden="true">${icon('image', 'sm')}</span>`;
+  const miss = (text) => `<span class="miss">${icon('alert', 'sm')}<span>${esc(text)}</span></span>`;
+  // [id, title, writer, topic, state, goes or went live, what is missing, picture, tone, readers in 30 days, last change]
+  const ARTICLES = [
+    ['terms', 'Payment terms explained: 7, 14 or 30 days?', 'nora', 'pay', 'review', '2026-12-30', ['Picture description', 'Working link'], 'calendar', 1, 0, '2026-12-28'],
+    ['templates', '10 invoice templates for tradespeople', 'lucy', 'pay', 'ready', '2027-01-01', [], 'files', 2, 0, '2026-12-23'],
+    ['rate', 'How to set your hourly rate', 'sam', 'run', 'review', '2027-01-04', [], 'money', 3, 0, '2026-12-27'],
+    ['bas', 'December quarter BAS: a step-by-step checklist', 'ben', 'tax', 'writing', '2027-01-06', ['Picture'], '', 0, 0, '2026-12-22'],
+    ['cards', 'New: accept card payments on your invoices', 'marta', 'news', 'ready', '2027-01-11', [], 'done', 4, 0, '2026-12-21'],
+    ['quote', 'Quote or estimate: which one should you send?', 'lucy', 'run', 'writing', '2027-01-13', ['Picture'], '', 0, 0, '2026-12-27'],
+    ['cleaning', 'How a two-person cleaning company gets paid in 5 days', 'marta', 'story', 'review', '2027-01-15', ['Customer’s approval'], 'people', 2, 0, '2026-12-18'],
+    ['letter', 'How to write a late payment letter that a customer will actually answer', '', 'pay', 'idea', '2027-01-18', ['Writer'], '', 0, 0, '2026-12-14'],
+    ['cashflow', 'Cash flow for beginners', 'sam', 'run', 'writing', '2027-01-20', [], 'money', 1, 0, '2026-12-24'],
+    ['deposits', 'Deposits: how much to ask for, and when', 'sam', 'pay', 'ready', '', [], 'money', 2, 0, '2026-12-16'],
+    ['overseas', 'What to write on an invoice for a customer overseas', 'lucy', 'pay', 'writing', '', ['Picture'], '', 0, 0, '2026-12-11'],
+    ['phone', 'Can you run a business from your phone?', '', 'run', 'idea', '', ['Writer'], '', 0, 0, '2026-12-09'],
+    ['reminders', '5 polite reminders for a late invoice', 'sam', 'pay', 'live', '2026-12-28', [], 'chat', 3, 212, '2026-12-28'],
+    ['first', 'How to write your first invoice', 'lucy', 'pay', 'live', '2024-03-12', [], 'files', 1, 8420, '2025-02-04'],
+    ['gst', 'When do you have to register for GST?', 'ben', 'tax', 'live', '2024-08-20', [], 'search', 3, 5260, '2025-07-08'],
+    ['numbers', 'Invoice numbers: how to choose a system', 'ben', 'pay', 'live', '2024-09-03', [], 'files', 4, 3910, '2025-11-12'],
+    ['orders', 'Purchase orders for small businesses', 'sam', 'run', 'live', '2025-06-17', [], 'box', 2, 2650, '2026-05-19'],
+    ['sole', 'Sole trader or company: what changes?', 'ben', 'run', 'live', '2024-05-21', [], 'people', 1, 2240, '2025-10-01'],
+    ['receipts', 'Which receipts do you have to keep, and for how long?', 'ben', 'tax', 'live', '2025-07-01', [], 'files', 3, 1870, '2026-06-30'],
+    ['po', 'What is a purchase order?', 'lucy', 'run', 'live', '2023-11-08', [], 'box', 4, 1480, '2024-01-15'],
+    ['accountant', 'What to ask an accountant before you hire one', 'marta', 'run', 'live', '2025-10-07', [], 'chat', 2, 1120, '2026-10-07'],
+    ['hartley', 'How Hartley Plumbing stopped chasing invoices', 'marta', 'story', 'live', '2026-10-14', [], 'people', 1, 940, '2026-12-28'],
+    ['tablet', 'Larkfield for tablets is here', 'marta', 'news', 'live', '2023-08-02', [], 'done', 2, 36, '2023-08-02'],
+    ['hours', 'Our support hours over the 2024 holidays', 'lucy', 'news', 'live', '2024-12-16', [], 'calendar', 4, 14, '2024-12-16'],
+  ].map(([id, t, by, topic, st, on, need, art, tone, readers, changed]) => ({ id, t, by, topic, st, on, at: '6:00 am', need, art, tone, readers, changed }));
+  const get = (id) => ARTICLES.find((a) => a.id === id);
+  const ready = (fn) => { const go = () => setTimeout(fn, 0); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
+
+/* what is wrong with a live article: short, in full, the place in the text, and what usually follows */
+  const S = ui.state, line = (...n) => n;
+  const LOOK = [
+    ['first', 'Says $29 a month. It is $35 now', 'It says Larkfield costs $29 a month. The price is $35 since 1 December.', 'You can write your first invoice by hand, in a spreadsheet or with a tool. Larkfield costs <mark>$29 a month</mark> and numbers your invoices for you.', 'update', 'lucy', line(8110, 8240, 8390, 8310, 8450, 8520, 8480, 8390, 8440, 8510, 8460, 8420), 23, 14],
+    ['gst', 'Not checked for 17 months', 'Nobody has checked this for 17 months, and it names a financial year that is over.', 'For the <mark>2024–25 financial year</mark> you have to register when your turnover reaches the threshold.', 'update', 'ben', line(4980, 5120, 5460, 5510, 5380, 5290, 5900, 6120, 5480, 5320, 5210, 5260), 17, 9],
+    ['numbers', 'Links to a page that is gone', 'One link goes to a page that is gone.', 'If you change your system in the middle of a year, <mark>use our number checker</mark> to find gaps.', 'update', 'ben', line(3720, 3810, 3790, 3850, 3900, 3880, 3930, 3870, 3950, 3920, 3890, 3910), 13, 6],
+    ['sole', 'Readers down 46% in a year', 'Readers are down 46% in a year, from 4,150 to 2,240 a month.', '', 'update', 'ben', line(4150, 4080, 3890, 3720, 3480, 3310, 3090, 2860, 2690, 2510, 2380, 2240), 14, 4],
+    ['po', 'Same topic as another article', 'It covers the same as “Purchase orders for small businesses”, which more people read.', '', 'merge', '', line(2210, 2140, 2080, 1990, 1930, 1860, 1790, 1720, 1660, 1590, 1520, 1480), 35, 3],
+    ['tablet', 'Shows an app that looks different now', 'It shows the tablet app of 2023. The app looks different now.', 'Tap the <mark>orange plus at the bottom</mark> to write an invoice on your tablet.', 'down', '', line(88, 81, 79, 74, 70, 66, 61, 55, 49, 44, 39, 36), 40, 1],
+    ['hours', 'About the 2024 holidays', 'It is about the 2024 holidays, and 14 people read it last month.', 'Our support team is away from <mark>24 December 2024 to 2 January 2025</mark>.', 'down', '', line(92, 41, 12, 8, 6, 5, 6, 7, 5, 8, 11, 14), 24, 0],
+  ].map(([id, short, why, text, best, by, chart, months, links]) => ({ ...get(id), short, why, text, best, by2: by, chart, months, links, done: '' }));
+  const FINE = ['orders', 'receipts', 'accountant', 'hartley', 'reminders'].map(get), num = (n) => n.toLocaleString('en-AU'), P = '/guides/';
+  let at = LOOK[0].id, form = '', phoneOne = false; const cur = () => LOOK.find((a) => a.id === at), left = () => LOOK.filter((a) => !a.done);
+  const ACTS = { update: 'Have it updated', merge: 'Merge', down: 'Take down', ok: 'Still right' };
+  function rows() { const n = left().length; $('#h').textContent = n ? `${n} live article${n === 1 ? ' needs' : 's need'} a look` : 'All 7 decided'; $('#bar').value = LOOK.length - n; $('#p').textContent = n ? `${LOOK.length - n} of ${LOOK.length} decided. Most read first.` : 'Every Monday the live articles are checked again.';
+    $('#rows').innerHTML = LOOK.map((a) => `<li><button class="row ${a.done ? 'is-done' : ''}" data-id="${a.id}" aria-current="${a.id === at}"><b>${esc(a.t)}</b><span class="n">${num(a.readers)}<span class="ui-sr"> readers in 30 days</span></span><small>${a.done ? `<span class="ok">${icon('check', 'sm')}${esc(a.done)}</span>` : a.short}</small></button></li>`).join(''); }
+  const date = (label, v) => `<div class="ui-field"><label class="ui-label" for="f-day">${label}</label><div class="ui-control" data-ui-date id="f-box"><input class="ui-input" id="f-day" data-value="${v}" data-min="${plus(TODAY, 1)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`;
+  const pick = (id, label, o, v) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}">${o.map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></span></div>`;
+  const giveTo = (k) => k === 'nora' ? 'Take it yourself' : `Give it to ${first(k)}`;
+  const others = (a) => ARTICLES.filter((x) => x.st === 'live' && x.id !== a.id && !LOOK.some((l) => l.id === x.id && l.done.startsWith('Taken'))).map((x) => [x.id, x.t]);
+  function formHtml(a) { const end = (go, cls = 'ui-btn--primary') => `<div class="acts"><button class="ui-btn ${cls}">${go}</button><button class="ui-btn" type="button" data-no>Cancel</button></div>`;
+    if (form === 'update') return `<h3>Who updates it?</h3><div class="two">${pick('f-who', 'Person', Object.entries(TEAM).map(([k, t]) => [k, t[0] + (k === 'nora' ? ' (you)' : '')]), a.by2 || a.by)}${date('Done by', a.readers > 5000 ? plus(TODAY, 4) : plus(TODAY, 18))}</div><div class="ui-field"><label class="ui-label" for="f-note">What should change</label><textarea class="ui-textarea" id="f-note">${esc(a.why)}</textarea></div>${end(giveTo(a.by2 || a.by))}`;
+    if (form === 'merge') return `<h3>Which article stays?</h3>${pick('f-to', 'Article that stays', others(a), a.id === 'po' ? 'orders' : 'first')}<p>Readers who open the old address land on the one that stays. ${a.links ? `So do the ${a.links} links to it.` : ''} The old text goes into its notes, so its writer can use the good parts.</p>${end('Merge')}`;
+    if (form === 'down') return `<h3>Take it off the site?</h3>${pick('f-to', 'Send readers to', [['', 'The Guides start page'], ...others(a)], '')}<p>${num(a.readers)} people read it last month. You can bring it back at any time.</p>${end('Take it down', 'ui-btn--danger')}`;
+    return `<h3>Nothing to change?</h3>${pick('f-again', 'Ask again in', [['3', '3 months'], ['6', '6 months'], ['12', '1 year']], '6')}<p class="ui-muted">Readers see “Checked 28 December 2026”.</p>${end('It is still right')}`; }
+  function piece(focus) { const a = cur(); if (!a) return;
+    const nxt = left().find((x) => x.id !== a.id), order = a.best === 'update' ? ['update', 'ok', 'merge', 'down'] : a.best === 'merge' ? ['merge', 'update', 'down', 'ok'] : ['down', 'update', 'merge', 'ok'];
+    $('#piece').innerHTML = `<header><h2 tabindex="-1">${esc(a.t)}</h2><p class="meta">${TOPICS[a.topic]}, by ${TEAM[a.by][0]}. <a class="ui-link" href="#see" data-see>See it on the site</a></p></header>
+      <section class="why"><h3>${icon('alert')}<span>${esc(a.why)}</span></h3>${a.text ? `<blockquote>${a.text}</blockquote>` : ''}</section>
+      ${a.done ? `<div class="said" role="group" aria-label="Decided">${icon('check')}<p><b>${esc(a.done)}</b></p><button class="ui-btn" data-undo>Undo</button>${nxt ? `<button class="ui-btn ui-btn--primary" data-next="${nxt.id}">Next: ${esc(nxt.t.length > 34 ? nxt.t.slice(0, 32).trim() + '...' : nxt.t)}</button>` : ''}</div>` : form ? `<form class="form" id="f" novalidate>${formHtml(a)}</form>` : `<div class="acts" role="group" aria-label="What should happen">${order.map((k, i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-act="${k}">${ACTS[k]}</button>`).join('')}</div>`}
+      <section class="ev"><figure class="ui-chart" id="chart" style="margin:0"><figcaption>Readers a month</figcaption></figure><div><h3>What we know</h3><dl class="ui-dl"><dt>Went live</dt><dd>${ui.date.text(ui.date.fromIso(a.on))}</dd><dt>Last checked</dt><dd>${a.months} months ago</dd><dt>Links to it</dt><dd>${a.links ? `${a.links} of our pages` : 'None'}</dd><dt>Readers, 30 days</dt><dd class="ui-num">${num(a.readers)}</dd></dl></div></section>`;
+    ui.chart($('#chart'), { type: 'line', labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], series: [{ name: 'Readers', values: a.chart }], height: 180 });
+    ui.enhance($('#piece')); if (focus) $(focus)?.focus({ preventScroll: true }); }
+  const show = (m) => { $('#desk').dataset.show = m; $('#shell').dataset.show = m; };
+  function open(id, focus = '#piece h2') { at = id; form = ''; rows(); piece(focus); show('one'); $('.main').scrollTop = 0; $('#desk').scrollTop = 0; }
+  function decide(said) { const a = cur(); a.done = said; form = ''; rows(); piece(left().length ? '[data-next]' : '[data-undo]'); ui.say(said); }
+  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) open(b.dataset.id); }); $('#back').addEventListener('click', () => { show('list'); $(`[data-id="${at}"]`).focus(); });
+  $('#rows').addEventListener('keydown', (e) => { const l = $$('.row'), i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && l[i + d]) { e.preventDefault(); l[i + d].focus(); } });
+  $('#piece').addEventListener('click', (e) => { const t = e.target.closest('button, a'); if (!t) return; if (t.dataset.act) { form = t.dataset.act; piece('#f select, #f input'); } else if ('no' in t.dataset) { const f = form; form = ''; piece(`[data-act="${f}"]`); } else if ('undo' in t.dataset) { cur().done = ''; rows(); piece('.acts .ui-btn'); ui.say('Undone'); } else if (t.dataset.next) open(t.dataset.next); else if ('see' in t.dataset) { e.preventDefault(); ui.toast('Opens the article in a new tab'); } });
+  $('#piece').addEventListener('change', (e) => { if (e.target.id === 'f-who') $('#f .ui-btn--primary').textContent = giveTo(e.target.value); });
+  $('#piece').addEventListener('keydown', (e) => { if (e.key === 'Escape' && form && !e.defaultPrevented && !$('.ui-popover:popover-open')) { const f = form; form = ''; piece(`[data-act="${f}"]`); } });
+  $('#piece').addEventListener('submit', (e) => { e.preventDefault(); const a = cur(), to = $('#f-to')?.value;
+    if (form === 'update') { const d = $('#f-box').uiValue; if (!d) { $('#f-day').setAttribute('aria-invalid', 'true'); return $('#f-day').focus(); } const w = $('#f-who').value; return decide(`${w === 'nora' ? 'You update' : first(w) + ' updates'} it by ${day(d)}`); }
+    if (form === 'merge') return decide(`Merged into “${get(to).t}”`); if (form === 'down') return decide(`Taken down. Readers go to ${to ? `“${get(to).t}”` : 'the start page'}`); decide(`Still right. Ask again in ${{ 3: '3 months', 6: '6 months', 12: 'a year' }[$('#f-again').value]}`); });
+  $('#rest').innerHTML = `<details><summary class="ui-link">5 articles need nothing</summary><ul class="ui-list ui-list--flush">${FINE.map((a) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(a.t)}</span><small>${num(a.readers)} readers in 30 days</small></span></li>`).join('')}</ul></details>`;
+  if (S === 'all-decided') { const said = ['Lucy updates it by Fri 1 Jan', 'Ben updates it by Fri 1 Jan', 'Ben updates it by Fri 15 Jan', 'Still right. Ask again in 6 months', 'Merged into “Purchase orders for small businesses”', 'Taken down. Readers go to the start page', 'Taken down. Readers go to the start page']; LOOK.forEach((a, i) => { a.done = said[i]; }); at = 'hours'; }
+  if (S === 'merging') { at = 'po'; form = 'merge'; } if (S === 'having-it-updated') form = 'update'; if (S === 'taking-down') { at = 'hours'; form = 'down'; } if (S === 'decided') LOOK[0].done = 'Lucy updates it by Fri 1 Jan';
+  if (['merging', 'having-it-updated', 'taking-down', 'decided'].includes(S)) show('one'); rows(); piece();
+</script>
+</body>
+</html>

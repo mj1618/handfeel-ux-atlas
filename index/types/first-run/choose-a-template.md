@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Products where accounts of one kind need the same things: services, stages, checklists, messages
 - Avoid when: One set-up suits everybody, or nobody will write and look after the templates
 - Gains: A full, working account after one choice; People see how others in their trade work; Easy to build: a list and some good content
-- Costs: Needs somebody who knows each trade to write them; What is not needed stays around as clutter; People with two trades have to choose one first
+- Costs: Needs somebody who knows each trade to write them; What is not needed stays around as clutter; Two trades take two rounds: confirm the first set, then take the second
 - Seen in: Housecall Pro, QuoteIQ, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/choose-a-template.html (add `?state=inside`, `?state=mine`, `?state=none`, `?state=used`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/choose-a-template-phone.jpg)
@@ -21,33 +21,37 @@ Rebuild it with the product's own components. Not tested yet.
 3. Cards in a grid. “Start empty” is always the first
 4. A card: name of the trade, three of its services with prices, and how much is inside
 5. Inside: services with length and price, each with a check box, beside checklists, messages and settings that open
+6. After choosing: a list of services, each with its name and price as fields, a confirm button and a cross to remove it, and “Add a service” below
 
 ## Flow
 
 1. The trade that fits the business name comes second, after “Start empty”, with “Fits your business name”
 2. Press a card: it opens and nothing is made yet
-3. Untick services that are not needed. The button counts along: “Use with 4 services”
+3. Untick services that are not needed. The button counts along: “Use with 5 services”
 4. Use this set-up: the page with services opens, and every example price waits for a yes
-5. Confirm prices one by one, type another, or “Confirm all”
+5. Confirm prices one by one, type another, or “Confirm all”. Rename, remove or add services in the same list
 
 ## Behaviour
 
 - About 8 to 15 set-ups. With more, use a gallery page with filters
 - The search looks in trades, other words for them and the names of the services
 - A template never puts an example price in front of a client: a service shows up for clients once its price is confirmed
-- Typing a new price counts as confirming it, and Enter moves on to the next price
+- Typing a new price counts as confirming it, and Enter moves on: from a name to its price, from a price to the next one
 - “Yours” holds set-ups saved from other accounts of the same owner. Their prices are real and need no confirming
-- “Change set-up” takes away what was not confirmed and keeps what was
-- Several fit: take one now, and add services from another set-up later
+- “Change set-up” leads to all set-ups, with “Back to my services”. Taking another one replaces what was not confirmed and keeps what was
+- Several fit: confirm what you need from the first, then take the second
+- A search that finds nothing turns into a start: “Start empty” takes the words over as the first service
+- Removing a service can be undone
 
 ## States
 
 - All trades
 - Inside one set-up
 - Yours: saved by you or a colleague, with who and when
-- Nothing matches: the words that were searched, “Start empty” stays
-- After choosing: “6 example prices to confirm”
+- Nothing matches: the words that were searched, and “Start empty” with them as the first service
+- After choosing: “6 prices to confirm”
 - Started empty: one button to add a service, one back to the set-ups
+- A service without a name or a price: the message stands under its row
 
 ## Keyboard
 

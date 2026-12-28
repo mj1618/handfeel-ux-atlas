@@ -19,7 +19,7 @@
   .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .head .ui-btn { margin-left: auto; }
   .tools { display: flex; gap: 8px; } .tools .ui-control { flex: 1; max-width: 320px; }
   .tablebox { position: relative; } .ui-bulk { position: sticky; top: 0; z-index: 3; margin-bottom: -44px; } .ui-bulk b { font-weight: var(--fw-medium); }
-  tr[data-id] { cursor: pointer; } tr[data-id][aria-selected="true"] > td { background: var(--wash-accent); } tr[data-id][aria-selected="true"] > td:first-child { box-shadow: inset 2px 0 var(--accent); }
+  tr[data-id] { cursor: pointer; } tr[data-id][aria-selected="true"] { background: var(--wash-accent); } .ui-table tr[data-id][aria-selected="true"] > td { background: none; } tr[data-id][aria-selected="true"] > td:first-child { box-shadow: inset 2px 0 var(--accent); }
   .go { display: block; max-width: 100%; margin: -3px -4px; padding: 3px 4px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: var(--r-sm); } .go:focus-visible { outline-offset: -2px; }
   .ui-table { table-layout: fixed; } .cut { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .is-gone > td { color: var(--text-muted); } .ui-table__group .bad { color: var(--bad); } .tablebox .ui-table thead th { height: 44px; } .ask { display: inline-flex; gap: 4px; align-items: center; color: var(--text); font-weight: var(--fw-medium); }
@@ -42,7 +42,7 @@
     .panel { position: fixed; inset: 0; z-index: 8; border: 0; } .panel__bar .x, .panel__bar .count { display: none; } .panel__bar .steps { margin-left: auto; display: flex; } .panel__body { padding: 20px 16px; } .panel__foot { padding: 12px 16px 16px; }
     .head p { order: 3; flex-basis: 100%; } .tools .ui-control { max-width: none; } .ui-bulk { position: fixed; inset: auto 16px 72px; margin: 0; z-index: 6; }
   }
-  @media (max-width: 640px) { .ui-bulk .deskonly { display: none; } .ui-table { table-layout: auto; } .ui-table .items { white-space: normal; } }
+  @media (max-width: 640px) { .ui-table--reflow tbody tr[data-id]:has(.is-check:empty) { padding-left: 2px; } .ui-bulk .deskonly { display: none; } .ui-table { table-layout: auto; } .ui-table .items { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -55,7 +55,7 @@
     <section class="list" id="list" aria-label="Orders">
       <header class="head"><h1>Orders</h1><p id="van"></p><button class="ui-btn" id="lists"><i data-ui-icon="printer"></i><span>Packing lists</span></button></header>
       <div class="ui-tabs" role="tablist" aria-label="Orders by step" id="tabs"><button class="ui-tab" role="tab" aria-controls="body" data-value="pack">To pack <span class="ui-tab__n" id="n-pack"></span></button><button class="ui-tab" role="tab" aria-controls="body" data-value="need">Need you <span class="ui-tab__n" id="n-need"></span></button><button class="ui-tab" role="tab" aria-controls="body" data-value="sent">Sent today <span class="ui-tab__n" id="n-sent"></span></button><button class="ui-tab" role="tab" aria-controls="body" data-value="all">All <span class="ui-tab__n" id="n-all"></span></button></div>
-      <div class="tools" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an order" placeholder="Name, number or product" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="way" aria-label="Delivery"><option value="">Any delivery</option><option value="x">Express</option><option value="s">Standard</option></select></span></div>
+      <div class="tools" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an order" placeholder="Find an order" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="way" aria-label="Delivery"><option value="">Any delivery</option><option value="x">Express</option><option value="s">Standard</option></select></span></div>
       <div class="tablebox" id="body"><div class="ui-bulk" id="bulk" hidden><b id="bulkn"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="bulkgo">Print labels</button><button class="ui-btn ui-btn--sm deskonly" id="bulkhold">Put on hold</button><button class="ui-btn ui-btn--sm ui-btn--icon" id="bulkx" aria-label="Clear the selection" style="margin-left:auto"><i data-ui-icon="x sm"></i></button></div><div id="rows"></div></div>
     </section>
     <aside class="panel" id="panel" aria-label="Order" hidden></aside>
@@ -128,7 +128,7 @@
   };
   let ORDERS = makeOrders();
   const order = (id) => ORDERS.find((o) => o.id === +id), firstOf = (o) => o.name.split(' ')[0];
-  const contents = (o) => o.lines.map((l) => `${l.n > 1 ? `${l.n} × ` : ''}${nameOf(l.code)}`).join(' · ');
+  const contents = (o) => o.lines.map((l) => `${l.n > 1 ? `${l.n} × ` : ''}${nameOf(l.code)}`).join(' · ');
   const kilos = (g) => g < 1000 ? `${g} g` : `${(g / 1000).toFixed(1)} kg`;
   const boxOf = (o) => o.box ?? (o.grams > 5000 ? 'Large' : o.grams > 1500 ? 'Medium' : 'Small'), labelPrice = (o) => (o.express ? 16.4 : 9.8) + { Small: 0, Medium: 3.4, Large: 8.2 }[boxOf(o)];
   const track = (o) => `FW ${3000417 + o.id * 37}`, address = (o) => `${esc(o.street)}<br>${esc(o.suburb)} ${o.st} ${o.post}`;
@@ -143,13 +143,14 @@
     refund: (o) => ({ title: 'Arrived broken', why: 'Serving bowl, Slate. Delivered today, with a photo of the crack.', acts: [{ id: 'refund', label: `Refund ${ui.money(72)}`, to: 'closed', done: `${ui.money(72)} goes back to ${firstOf(o)}’s card in 2 to 5 days` }, { id: 'again', label: 'Send a new one', to: 'pack', done: `A new bowl for ${firstOf(o)} is on the list for today` }] }) };
   const needOf = (o) => NEED[o.need](o), needShort = { address: 'Street number missing', stock: '4 mugs missing', cancel: 'Wants to cancel', unpaid: 'Not paid yet', risk: 'Payment looks risky', refund: 'Arrived broken' };
   const keep = (o) => structuredClone(o), back = (o, was) => Object.assign(o, was);
-  function settle(o, id, number) { const a = needOf(o).acts.find((x) => x.id === id); if (id === 'fix') o.street = `${number} ${o.street}`; if (id === 'part') { const m = o.lines.find((l) => l.code === 'MUG-O'); m.n = 8; o.items -= 4; o.grams -= 4 * 380; } o.state = a.to; if (a.to === 'pack') o.due = Math.min(o.due, 0); o.told = a.done; return a.done; }
+  function settle(o, id, number) { const a = needOf(o).acts.find((x) => x.id === id); if (id === 'fix') o.street = `${number} ${o.street}`; if (id === 'part') { const m = o.lines.find((l) => l.code === 'MUG-O'); m.n = 8; o.items -= 4; o.grams -= 4 * 380; o.note = 'Still to send: 4 × Stoneware mug, Oat, on Thu 31 Dec'; } o.state = a.to; if (a.to === 'pack') o.due = Math.min(o.due, 0); o.told = a.done; return a.done; }
 
-  let tab = 'pack', open = null, ticked = new Set(), stay = new Set(), undo = null, deaf = 0, view = 'list';
+  let draft = {}, tab = 'pack', open = null, ticked = new Set(), stay = new Set(), undo = null, deaf = 0, view = 'list';
   const wide = () => innerWidth > 860, find = by('find'), way = by('way');
   const inTab = (o, t = tab) => o.state !== 'closed' && (t === 'all' || (t === 'need' ? ['need', 'wait'].includes(o.state) : o.state === t));
   const count = (t) => ORDERS.filter((o) => inTab(o, t)).length;
-  const shown = () => ORDERS.filter((o) => (inTab(o) || stay.has(o.id)) && (!way.value || (way.value === 'x') === o.express) && ui.matches(`${o.name} ${o.id} ${contents(o)}`, find.value.replace('#', ''))).sort(tab === 'sent' ? (a, b) => b.sentAt - a.sentAt : byWay);
+  const fits = (o) => (!way.value || (way.value === 'x') === o.express) && ui.matches(`${o.name} ${o.id} ${contents(o)}`, find.value.replace('#', ''));
+  const shown = () => ORDERS.filter((o) => (inTab(o) || stay.has(o.id)) && fits(o)).sort(tab === 'sent' ? (a, b) => b.sentAt - a.sentAt : byWay);
   const group = (o) => tab === 'pack' || tab === 'all' && o.state === 'pack' ? (o.due < 0 ? 'late' : o.due ? 'next' : 'now') : tab;
   const HEADS = { late: 'Late', now: 'Leaves today', next: 'Leaves tomorrow' };
   const stateOf = (o) => o.state === 'sent' ? `Sent ${clock(o.sentAt)}` : o.state === 'closed' ? 'Closed' : o.state === 'wait' ? (o.waits ?? 'Waiting for an answer') : o.state === 'need' ? needShort[o.need] : null;
@@ -170,7 +171,8 @@
     by('rows').innerHTML = list.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><colgroup><col style="width:44px"><col style="width:33%"><col><col style="width:88px"><col style="width:92px"></colgroup><thead><tr><th class="is-check">${can.length ? `<input class="ui-check" type="checkbox" id="every" aria-label="Select all ${can.length}" ${all ? 'checked' : ''}>` : ''}</th><th>Customer</th><th>${tab === 'need' ? 'Why' : 'Contents'}</th><th>Delivery</th><th class="is-num">Total</th></tr></thead><tbody>${parts.join('')}</tbody></table></div>` : none();
     const some_ = can.some((o) => ticked.has(o.id)); if (by('every')) by('every').indeterminate = some_ && !all; bulk(); ui.enhance(by('rows'));
   }
-  const none = () => find.value || way.value ? `<div class="ui-empty"><h3>No order matches${find.value ? ` “${esc(find.value)}”` : ''} here</h3><p>Looked for name, number and product in “${{ pack: 'To pack', need: 'Need you', sent: 'Sent today', all: 'All' }[tab]}”.</p><div class="ui-empty__actions">${tab !== 'all' ? '<button class="ui-btn" id="inall">Look in all orders</button>' : ''}<button class="ui-btn" id="unfind">Clear</button></div></div>`
+  const elsewhere = () => ORDERS.filter((o) => inTab(o, 'all') && fits(o)).length;
+  const none = () => find.value || way.value ? `<div class="ui-empty"><h3>No order matches${find.value ? ` “${esc(find.value)}”` : ''} here</h3><p>Looked for name, number and product in “${{ pack: 'To pack', need: 'Need you', sent: 'Sent today', all: 'All' }[tab]}”.</p><div class="ui-empty__actions">${tab !== 'all' && elsewhere() ? `<button class="ui-btn" id="inall">Show ${elsewhere()} in all orders</button>` : ''}<button class="ui-btn" id="unfind">Clear</button></div></div>`
     : `<div class="ui-empty"><i data-ui-art="done"></i><h3>${tab === 'need' ? 'Nobody is waiting for you' : 'Everything is packed'}</h3><p>${tab === 'need' ? 'Orders with a problem turn up here.' : 'New orders turn up here as soon as they are paid.'}</p></div>`;
   function special() {
     by('tools').hidden = true; by('bulk').hidden = true;
@@ -185,12 +187,12 @@
 
   // The panel: one order, or the batch that is ticked
   const bar = (o) => { const l = shown(), i = l.findIndex((x) => x.id === o.id); return `<div class="panel__bar"><button class="ui-btn ui-btn--ghost backto" data-do="close"><i data-ui-icon="chevron-left"></i>Orders</button><span class="steps"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="prev" aria-label="Order before" ${i < 1 ? 'disabled' : ''}><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="next" aria-label="Next order" ${i < 0 || i === l.length - 1 ? 'disabled' : ''}><i data-ui-icon="chevron-down"></i></button></span><span class="ui-small ui-muted ui-num count">${i < 0 ? '' : `${i + 1} of ${l.length}`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon x" data-do="close" aria-label="Close"><i data-ui-icon="x"></i></button></div>`; };
-  const says = (o) => `<section class="part"><h3>Messages</h3>${o.says.map((m) => `<blockquote class="quote ${m.who === 'You' ? 'quote--me' : ''}">${esc(m.text)}<small>${esc(m.who)}, ${m.at}</small></blockquote>`).join('')}<div class="reply"><label class="ui-sr" for="reply">Write to ${esc(firstOf(o))}</label><textarea class="ui-textarea" id="reply" placeholder="Write to ${esc(firstOf(o))}"></textarea><button class="ui-btn" data-do="reply">Send message</button></div></section>`;
+  const says = (o) => `<section class="part"><h3>Messages</h3>${o.says.map((m) => `<blockquote class="quote ${m.who === 'You' ? 'quote--me' : ''}">${esc(m.text)}<small>${esc(m.who)}, ${m.at}</small></blockquote>`).join('')}<div class="reply"><label class="ui-sr" for="reply">Write to ${esc(firstOf(o))}</label><textarea class="ui-textarea" id="reply" placeholder="Write to ${esc(firstOf(o))}">${esc(draft[`reply${o.id}`] ?? '')}</textarea><button class="ui-btn" data-do="reply">Send message</button></div></section>`;
   function panel(focus) {
     const o = order(open), p = by('panel'), n = o.state === 'need' ? needOf(o) : null, late = o.state === 'pack' && o.due < 0; p.dataset.what = 'order'; p.hidden = false; by('desk').classList.add('is-open'); p.setAttribute('aria-label', `Order ${o.id}`);
     if (!wide()) by('list').inert = true;
-    const body = `<header class="who"><h2 tabindex="-1" id="who">${esc(o.name)}</h2><p>#${o.id}, ordered ${dayOf(o.day)}, ${clock(o.mins)}</p>${late ? '<p class="bad">Late: promised for Thu 24 Dec</p>' : ''}${o.told && o.state !== 'need' ? `<p>${esc(o.told)}.${o.state === 'pack' && undo?.id === o.id ? ' <button class="ui-link" data-do="undo">Undo</button>' : ''}</p>` : ''}</header>
-      ${n ? `<section class="stop"><div><h3>${n.title}</h3><p>${esc(n.why)}</p></div>${n.field ? `<div class="ui-field"><label class="ui-label" for="num">${n.field}</label><input class="ui-input" id="num" inputmode="numeric" autocomplete="off"><p class="ui-error" id="num-e" hidden><i data-ui-icon="alert sm"></i><span>Type the number</span></p></div>` : ''}<div class="acts">${n.acts.map((a, i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-act="${a.id}">${esc(a.label)}</button>`).join('')}</div></section>` : ''}
+    const body = `<header class="who"><h2 tabindex="-1" id="who">${esc(o.name)}</h2><p>#${o.id}, ordered ${dayOf(o.day)}, ${clock(o.mins)}</p>${late ? '<p class="bad">Late: promised for Thu 24 Dec</p>' : o.state === 'pack' ? `<p>${o.due ? 'Leaves tomorrow, Tue 29 Dec' : 'Leaves today, 4:00 pm'}</p>` : ''}${o.told && o.state !== 'need' ? `<p>${esc(o.told)}.${o.state === 'pack' && undo?.id === o.id ? ' <button class="ui-link" data-do="undo">Undo</button>' : ''}</p>` : ''}</header>
+      ${n ? `<section class="stop"><div><h3>${n.title}</h3><p>${esc(n.why)}</p></div>${n.field ? `<div class="ui-field"><label class="ui-label" for="num">${n.field}</label><input class="ui-input" id="num" inputmode="numeric" autocomplete="off" value="${esc(draft[`num${o.id}`] ?? '')}"><p class="ui-error" id="num-e" hidden><i data-ui-icon="alert sm"></i><span>Type the number</span></p></div>` : ''}<div class="acts">${n.acts.map((a, i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-act="${a.id}">${esc(a.label)}</button>`).join('')}</div></section>` : ''}
       ${unread(o) ? says(o) : ''}
       ${o.note ? `<section class="part"><h3>Note</h3><p class="quote">${esc(o.note)}</p></section>` : ''}
       <section class="part"><h3>${some(o.items, 'item')}</h3><ul class="things">${o.lines.map((l) => `<li>${pic(l.code)}<span class="ui-two"><span>${nameOf(l.code)}</span><small>${l.n} × ${ui.money(PRODUCTS[l.code][2])}, shelf ${shelfOf(l.code)}</small></span><span class="ui-num">${ui.money(l.n * PRODUCTS[l.code][2])}</span></li>`).join('')}</ul></section>
@@ -217,26 +219,26 @@
   const step = (d) => { const l = shown(), i = l.findIndex((o) => o.id === open), o = l[i + d]; if (o) show(o.id); };
   // After a press that changes an order the same place takes no press for 0.6 s: the second half of a double-click must not hit the next thing
   const rest = () => { deaf = performance.now() + 600; };
-  function change(o, fn, word) { undo = { id: o.id, was: keep(o) }; stay.add(o.id); fn(o); ticked.delete(o.id); rest(); draw(); panel(); by('who')?.focus({ preventScroll: true }); if (word) ui.say(word); }
+  function change(o, fn, word) { undo = { id: o.id, was: keep(o) }; stay.add(o.id); fn(o); ticked.delete(o.id); rest(); draw(); panel(); by('who')?.focus({ preventScroll: true }); ui.say(word ?? o.told); }
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'), tr = e.target.closest('tr[data-id]');
-    if (tr && !e.target.closest('.is-check')) { const l = [...ticked]; if (l.length && wide()) { ticked.clear(); open = +tr.dataset.id; draw(); } show(+tr.dataset.id, !wide()); return; }
+    if (tr && !e.target.closest('.is-check')) { const l = [...ticked]; if (l.length && wide()) { ticked.clear(); open = +tr.dataset.id; draw(); } show(+tr.dataset.id, !wide()); if (wide()) document.querySelector(`tr[data-id="${open}"] .go`)?.focus({ preventScroll: true }); return; }
     if (!b || performance.now() < deaf && b.closest('.panel')) return;
     const o = open && order(open), d = b.dataset.do;
-    if (b.dataset.act) { const a = b.dataset.act, num = by('num'); if (a === 'fix' && !num.value.trim()) { num.setAttribute('aria-invalid', 'true'); by('num-e').hidden = false; num.focus(); return; } change(o, (x) => { x.told = settle(x, a, num?.value.trim()); if (x.state === 'wait') x.waits = { ask: 'Asked for the number', remind: 'Reminder sent', hold: 'Waits until Thursday' }[a]; }, o.told); }
-    else if (d === 'close') { if (by('panel').dataset.what === 'batch') { by('panel').hidden = true; by('list').inert = false; by('panel').dataset.what = ''; } else shut(); } else if (d === 'prev') step(-1); else if (d === 'next') step(1);
+    if (b.dataset.act) { const a = b.dataset.act, num = by('num'); if (a === 'fix' && !num.value.trim()) { num.setAttribute('aria-invalid', 'true'); by('num-e').hidden = false; num.focus(); return; } change(o, (x) => { x.told = settle(x, a, num?.value.trim()); if (x.state === 'wait') x.waits = { ask: 'Asked for the number', remind: 'Reminder sent', hold: 'Waits until Thursday' }[a]; }); }
+    else if (d === 'close') { if (by('panel').dataset.what === 'batch') { by('panel').hidden = true; by('list').inert = false; by('panel').dataset.what = ''; } else shut(); } else if (d === 'prev' || d === 'next') { const top = b.closest('.panel__bar'); step(d === 'next' ? 1 : -1); (top && by('panel').querySelector(`.panel__bar [data-do=${d}]:not(:disabled)`) || by('who')).focus({ preventScroll: true }); }
     else if (d === 'send') change(o, (x) => { x.state = 'sent'; x.sentAt = NOW; x.told = ''; }, `Label printed. #${o.id} is sent`);
     else if (d === 'undo') { back(order(undo.id), undo.was); undo = null; draw(); panel(true); ui.say('Undone'); }
     else if (d === 'release') change(o, (x) => { x.state = 'pack'; x.due = Math.min(x.due, 0); x.waits = null; x.told = `#${x.id} is on the list for today`; }, 'On the list for today');
     else if (d === 'reprint') ui.toast(`Label for #${o.id} printed again`);
-    else if (d === 'reply') { const t = by('reply'); if (!t.value.trim()) { t.focus(); return; } o.says.push({ who: 'You', at: `today, ${clock(NOW)}`, text: t.value.trim() }); draw(); panel(); ui.toast(`Sent to ${firstOf(o)}`); }
+    else if (d === 'reply') { const t = by('reply'); if (!t.value.trim()) { t.focus(); return; } o.says.push({ who: 'You', at: `today, ${clock(NOW)}`, text: t.value.trim() }); delete draft[`reply${o.id}`]; draw(); panel(true); ui.toast(`Sent to ${firstOf(o)}`); }
     else if (d === 'sendall') { const was = [...ticked].map((id) => keep(order(id))), n = was.length; ticked.forEach((id) => { stay.add(id); Object.assign(order(id), { state: 'sent', sentAt: NOW }); }); ticked.clear(); rest(); if (!wide()) { by('panel').hidden = true; by('list').inert = false; } draw(); ui.toast(`${some(n, 'label')} printed, ${n === 1 ? 'one customer' : `${n} customers`} told`, { action: 'Undo', ms: 10000, onAction() { was.forEach((w) => back(order(w.id), w)); draw(); if (open) panel(); } }); }
     else if (d === 'untick' || b.id === 'bulkx') { ticked.clear(); draw(); if (!open) shut(); }
     else if (b.id === 'bulkgo') { batch(); by('who').focus(); } else if (b.id === 'bulkhold') hold([...ticked]);
     else if (b.dataset.more === 'hold') hold([open]); else if (b.dataset.more === 'list') ui.toast(`Packing list for #${open} printed`); else if (b.dataset.more === 'cancel') change(o, (x) => { x.state = 'closed'; x.told = `Cancelled. ${ui.money(x.total)} goes back to ${firstOf(x)}`; }, 'Cancelled');
     else if (b.id === 'lists') ui.toast(`${some(ORDERS.filter((x) => x.state === 'pack' && x.due < 1).length, 'packing list')} printed`);
-    else if (b.id === 'unfind') { find.value = ''; way.value = ''; draw(); find.focus(); } else if (b.id === 'inall') { document.querySelector('#tabs [data-value="all"]').click(); }
+    else if (b.id === 'unfind') { find.value = ''; way.value = ''; draw(); find.focus(); } else if (b.id === 'inall') { const t = document.querySelector('#tabs [data-value="all"]'); t.click(); t.focus(); }
     else if (b.id === 'again') { view = 'loading'; draw(); setTimeout(() => { view = 'list'; draw(); if (wide()) show(shown()[0].id); }, 900); }
   });
   function hold(ids) { const was = ids.map((id) => keep(order(id))); ids.forEach((id) => { stay.add(id); Object.assign(order(id), { state: 'wait', waits: 'On hold' }); }); ticked.clear(); draw(); if (open) panel(); ui.toast(`${ids.length === 1 ? `#${ids[0]}` : some(ids.length, 'order')} on hold, moved to “Need you”`, { action: 'Undo', onAction() { was.forEach((w) => back(order(w.id), w)); draw(); if (open) panel(); } }); }
@@ -247,12 +249,14 @@
   });
   const tidy = () => { stay.clear(); undo = null; draw(); if (open && by('panel').dataset.what === 'order') panel(); };
   find.addEventListener('input', tidy); by('tabs').addEventListener('ui:change', (e) => { if (e.detail.value === tab) return; tab = e.detail.value; ticked.clear(); stay.clear(); undo = null; draw(); const l = shown(); if (l.length && wide()) show(l[0].id); else if (open) shut(); });
+  document.addEventListener('input', (e) => { if (['reply', 'num'].includes(e.target.id)) draft[e.target.id + open] = e.target.value; });
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.id === 'num') { document.querySelector('[data-act=fix]').click(); return; }
     const go = e.target.closest?.('.go'); if (go && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const l = [...document.querySelectorAll('.go')], n = l[l.indexOf(go) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) { n.focus(); if (wide()) show(+n.closest('tr').dataset.id); } }
     if (e.key === 'Escape' && open && !document.querySelector('.ui-menu:popover-open') && !e.target.closest('input[type=search],select')) { if (ticked.size) { ticked.clear(); draw(); } else shut(); }
   });
   function start() {
-    ORDERS = makeOrders(); tab = 'pack'; open = null; ticked.clear(); stay.clear(); undo = null; view = 'list'; find.value = ''; way.value = ''; by('list').inert = false; by('panel').hidden = true; by('panel').dataset.what = ''; by('desk').classList.remove('is-open');
+    ORDERS = makeOrders(); draft = {}; tab = 'pack'; open = null; ticked.clear(); stay.clear(); undo = null; view = 'list'; find.value = ''; way.value = ''; by('list').inert = false; by('panel').hidden = true; by('panel').dataset.what = ''; by('desk').classList.remove('is-open');
     const s = ui.state; if (s === 'loading' || s === 'not-loaded') view = s; if (s === 'need-you') tab = 'need'; if (s === 'all-packed') ORDERS.forEach((o) => { if (o.state === 'pack') Object.assign(o, { state: 'sent', sentAt: NOW }); });
     if (s === 'selected') ORDERS.filter((o) => o.state === 'pack').sort(byWay).slice(0, 12).forEach((o) => ticked.add(o.id));
     document.querySelectorAll('#tabs [role=tab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.value === tab)); draw();

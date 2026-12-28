@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial workflow board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same on every content page */
+body { margin: 0; background: var(--surface); }
+[hidden] { display: none !important; }
+h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 42px; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+.pic svg { width: 82%; height: 82%; } .pic--1 { background: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .pic--2 { background: color-mix(in oklab, var(--c2) 16%, var(--surface)); } .pic--3 { background: color-mix(in oklab, var(--c3) 16%, var(--surface)); } .pic--4 { background: color-mix(in oklab, var(--c4) 16%, var(--surface)); }
+.pic--none { border: 1px dashed var(--line-field); background: none; color: var(--text-muted); }
+.miss { display: inline-flex; align-items: flex-start; gap: 4px; color: var(--warn); font-size: var(--fs-13); line-height: 18px; } .miss .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .with-bar { padding-bottom: 88px; } }
+
+/* this page */
+html, body { height: 100%; } .shell { height: 100dvh; display: flex; flex-direction: column; } .shell > main { flex: 1; min-height: 0; display: flex; flex-direction: column; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 24px 32px 16px; } .head > div:first-child { flex: 1 1 280px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.015em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+.faces { display: flex; } .face { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .face:hover { background: var(--wash-2); } .face[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.board { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 0 32px 24px; overflow-x: auto; } .col { flex: 1 0 212px; min-width: 0; display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--bg); } .col__head { padding: 12px 12px 8px; } .col__head h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .col__head h2 span { margin-left: 4px; color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .col__head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.col.is-over { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in oklab, var(--accent) 8%, var(--bg)); } .list { flex: 1; min-height: 60px; margin: 0; padding: 0 8px 8px; list-style: none; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: thin; } .none { padding: 16px 8px; color: var(--text-muted); font-size: var(--fs-13); text-align: center; }
+.card { flex: none; display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); user-select: none; } .card[data-drag] { cursor: grab; } .card:hover { border-color: var(--line-press); } .card h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .card__on { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .card__on.late { color: var(--bad); font-weight: var(--fw-medium); }
+.with { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .with b { color: var(--text); font-weight: var(--fw-medium); } .with .slow { color: var(--warn); } .card .ui-btn { justify-self: stretch; margin-top: 4px; } .card.is-lifted { visibility: hidden; } .ghost.ghost { position: fixed; left: 0; top: 0; z-index: 60; list-style: none; pointer-events: none; box-shadow: var(--shadow); } .is-dragging * { cursor: grabbing !important; }
+.tabs { display: none; } .pass { display: grid; gap: 16px; } .pass p { margin: 0; } .needs { display: grid; gap: 4px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > * { min-width: 0; }
+@media (min-width: 861px) and (max-width: 1160px) { .head { padding: 16px 16px 12px; } .board { padding: 0 16px 16px; } }
+@media (max-width: 860px) { html, body { height: auto; } .shell { height: auto; min-height: 100dvh; } .head { padding: 16px 16px 8px; } .face { width: 44px; height: 44px; } .faces { margin-left: -8px; flex: 1; } .tabs { display: flex; margin: 0 16px 8px; } .board { display: block; padding: 0 16px 16px; overflow: visible; } .col { background: none; } .col:not(.is-shown) { display: none; } .col__head { padding: 4px 0 10px; } .col__head h2 { display: none; } .list { padding: 0; overflow: visible; } .card { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="shell"><header class="ui-navbar"><a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Larkfield Guides</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#articles">Articles</a><a class="ui-tab" href="#calendar">Calendar</a><a class="ui-tab" href="#board" aria-current="page">Board</a><a class="ui-tab" href="#audit">Audit</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--1" role="img" aria-label="Nora Eklund, you">NE</span></div></header>
+<main class="with-bar">
+  <header class="head"><div><h1>Board</h1><p id="lead" role="status"></p></div><div class="faces" role="group" aria-label="Only one person" id="faces"></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New idea</button></header>
+  <div class="ui-tabs tabs" role="tablist" aria-label="Step" id="tabs"></div>
+  <div class="board" id="board"></div>
+</main></div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#articles"><i data-ui-icon="file"></i><span>Articles</span></a><a href="#calendar"><i data-ui-icon="calendar"></i><span>Calendar</span></a><a href="#board" aria-current="page"><i data-ui-icon="board"></i><span>Board</span></a><a href="#audit"><i data-ui-icon="list-check"></i><span>Audit</span></a></nav>
+<dialog class="ui-dialog ui-dialog--sheet" id="hand" aria-labelledby="hand-t"><button class="ui-sheet__grip" type="button"></button><form id="hform" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="hand-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body pass" id="hand-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="hand-go"></button></div></form></dialog>
+<script>
+// Larkfield makes invoicing software for small businesses. Five people write its blog, Guides. It is Monday 28 December 2026, 10:40 am.
+  // A new article goes live every Monday, Wednesday and Friday at 6:00 am. Every content page uses the same articles and people.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, TODAY = '2026-12-28';
+  const TEAM = { nora: ['Nora Eklund', 'NE', 1], sam: ['Sam Okoro', 'SO', 2], lucy: ['Lucy Tran', 'LT', 3], ben: ['Ben Ashworth', 'BA', 4], marta: ['Marta Silva', 'MS', 5] };
+  const TOPICS = { pay: 'Getting paid', tax: 'Tax', run: 'Running a business', story: 'Customer stories', news: 'Product news' };
+  const STATES = { idea: 'Idea', writing: 'Writing', review: 'In review', ready: 'Ready', live: 'Live' };
+  const first = (k) => TEAM[k][0].split(' ')[0];
+  const face = (k, size = 'xs') => k ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k][2]}" aria-hidden="true">${TEAM[k][1]}</span>` : `<span class="nobody" aria-hidden="true">${icon('user', 'sm')}</span>`;
+  const day = (iso, year) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}${year || d.getFullYear() < 2026 ? ` ${d.getFullYear()}` : ''}`; };
+  const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n));
+  const pic = (a) => a.art ? `<span class="pic pic--${a.tone}" aria-hidden="true">${ui.art(a.art)}</span>` : `<span class="pic pic--none" aria-hidden="true">${icon('image', 'sm')}</span>`;
+  const miss = (text) => `<span class="miss">${icon('alert', 'sm')}<span>${esc(text)}</span></span>`;
+  // [id, title, writer, topic, state, goes or went live, what is missing, picture, tone, readers in 30 days, last change]
+  const ARTICLES = [
+    ['terms', 'Payment terms explained: 7, 14 or 30 days?', 'nora', 'pay', 'review', '2026-12-30', ['Picture description', 'Working link'], 'calendar', 1, 0, '2026-12-28'],
+    ['templates', '10 invoice templates for tradespeople', 'lucy', 'pay', 'ready', '2027-01-01', [], 'files', 2, 0, '2026-12-23'],
+    ['rate', 'How to set your hourly rate', 'sam', 'run', 'review', '2027-01-04', [], 'money', 3, 0, '2026-12-27'],
+    ['bas', 'December quarter BAS: a step-by-step checklist', 'ben', 'tax', 'writing', '2027-01-06', ['Picture'], '', 0, 0, '2026-12-22'],
+    ['cards', 'New: accept card payments on your invoices', 'marta', 'news', 'ready', '2027-01-11', [], 'done', 4, 0, '2026-12-21'],
+    ['quote', 'Quote or estimate: which one should you send?', 'lucy', 'run', 'writing', '2027-01-13', ['Picture'], '', 0, 0, '2026-12-27'],
+    ['cleaning', 'How a two-person cleaning company gets paid in 5 days', 'marta', 'story', 'review', '2027-01-15', ['Customer’s approval'], 'people', 2, 0, '2026-12-18'],
+    ['letter', 'How to write a late payment letter that a customer will actually answer', '', 'pay', 'idea', '2027-01-18', ['Writer'], '', 0, 0, '2026-12-14'],
+    ['cashflow', 'Cash flow for beginners', 'sam', 'run', 'writing', '2027-01-20', [], 'money', 1, 0, '2026-12-24'],
+    ['deposits', 'Deposits: how much to ask for, and when', 'sam', 'pay', 'ready', '', [], 'money', 2, 0, '2026-12-16'],
+    ['overseas', 'What to write on an invoice for a customer overseas', 'lucy', 'pay', 'writing', '', ['Picture'], '', 0, 0, '2026-12-11'],
+    ['phone', 'Can you run a business from your phone?', '', 'run', 'idea', '', ['Writer'], '', 0, 0, '2026-12-09'],
+    ['reminders', '5 polite reminders for a late invoice', 'sam', 'pay', 'live', '2026-12-28', [], 'chat', 3, 212, '2026-12-28'],
+    ['first', 'How to write your first invoice', 'lucy', 'pay', 'live', '2024-03-12', [], 'files', 1, 8420, '2025-02-04'],
+    ['gst', 'When do you have to register for GST?', 'ben', 'tax', 'live', '2024-08-20', [], 'search', 3, 5260, '2025-07-08'],
+    ['numbers', 'Invoice numbers: how to choose a system', 'ben', 'pay', 'live', '2024-09-03', [], 'files', 4, 3910, '2025-11-12'],
+    ['orders', 'Purchase orders for small businesses', 'sam', 'run', 'live', '2025-06-17', [], 'box', 2, 2650, '2026-05-19'],
+    ['sole', 'Sole trader or company: what changes?', 'ben', 'run', 'live', '2024-05-21', [], 'people', 1, 2240, '2025-10-01'],
+    ['receipts', 'Which receipts do you have to keep, and for how long?', 'ben', 'tax', 'live', '2025-07-01', [], 'files', 3, 1870, '2026-06-30'],
+    ['po', 'What is a purchase order?', 'lucy', 'run', 'live', '2023-11-08', [], 'box', 4, 1480, '2024-01-15'],
+    ['accountant', 'What to ask an accountant before you hire one', 'marta', 'run', 'live', '2025-10-07', [], 'chat', 2, 1120, '2026-10-07'],
+    ['hartley', 'How Hartley Plumbing stopped chasing invoices', 'marta', 'story', 'live', '2026-10-14', [], 'people', 1, 940, '2026-12-28'],
+    ['tablet', 'Larkfield for tablets is here', 'marta', 'news', 'live', '2023-08-02', [], 'done', 2, 36, '2023-08-02'],
+    ['hours', 'Our support hours over the 2024 holidays', 'lucy', 'news', 'live', '2024-12-16', [], 'calendar', 4, 14, '2024-12-16'],
+  ].map(([id, t, by, topic, st, on, need, art, tone, readers, changed]) => ({ id, t, by, topic, st, on, at: '6:00 am', need, art, tone, readers, changed }));
+  const get = (id) => ARTICLES.find((a) => a.id === id);
+  const ready = (fn) => { const go = () => setTimeout(fn, 0); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); };
+
+/* who has each article now, and since how many days */
+  const NOW = { terms: ['nora', 0], templates: ['lucy', 5], rate: ['lucy', 1], bas: ['ben', 6], cards: ['marta', 7], quote: ['lucy', 1], cleaning: ['marta', 10], letter: ['', 14], cashflow: ['sam', 4], deposits: ['nora', 12], overseas: ['lucy', 17], phone: ['', 19], reminders: ['', 0] };
+  const S = ui.state; let list = ARTICLES.filter((a) => a.st !== 'live' || a.id === 'reminders').map((a) => ({ ...a, has: NOW[a.id][0], since: NOW[a.id][1] })); if (S === 'empty') { list = []; setTimeout(() => $('#tabs [data-value=idea]').click()); }
+  const COLS = ['idea', 'writing', 'review', 'ready', 'live'], NAME = { ...STATES, idea: 'Ideas', live: 'Live' }, RULE = { idea: 'One sentence is enough', writing: 'Has a writer and a day', review: 'The text is complete', ready: 'Nothing is missing', live: 'In the last 7 days' };
+  const STEP = { idea: ['Start writing', 'writing'], writing: ['Send to review', 'review'], review: ['Approve', 'ready'], ready: ['Give it a day', 'ready'] };
+  let who = '', col = 'review';
+  const away = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.fromIso(TODAY)) / 864e5), sinceT = (n) => n ? `${n} day${n === 1 ? '' : 's'}` : 'today', slow = (a) => a.since > 7 && ['writing', 'review'].includes(a.st);
+  const next = (a) => a.st === 'ready' && a.on ? null : STEP[a.st];
+  function card(a) { const n = a.on && a.st !== 'live' ? away(a.on) : 99, late = n <= 2 && a.st !== 'ready', s = next(a);
+    return `<li class="card" tabindex="-1" data-id="${a.id}" ${a.st === 'live' ? '' : 'data-drag'}><h3>${esc(a.t)}</h3><span class="card__on ${late ? 'late' : ''}">${a.st === 'live' ? 'Live since today, 6:00 am' : a.on ? `Goes live ${day(a.on)}${late ? `, in ${n} days` : ''}` : 'No day yet'}</span>${a.need.filter((x) => x !== 'Writer').map((x) => miss(x + ' missing')).join('')}
+      ${a.st === 'live' ? '' : `<span class="with">${face(a.has)}<span>${a.has ? `With <b>${first(a.has)}</b>, ` : 'Nobody has it, '}<span class="${slow(a) ? 'slow' : ''}">${a.due ? `by ${day(a.due)}` : sinceT(a.since)}</span></span></span>`}${s ? `<button class="ui-btn ui-btn--sm" data-step aria-haspopup="dialog" aria-label="${s[0]}: ${esc(a.t)}">${s[0]}</button>` : ''}</li>`; }
+  function draw() { const l = list.filter((a) => !who || a.has === who);
+    $('#board').innerHTML = COLS.map((c) => { const m = l.filter((a) => a.st === c).sort((a, b) => (a.on || '9') < (b.on || '9') ? -1 : 1); return `<section class="col ${c === col ? 'is-shown' : ''}" data-col="${c}" id="c-${c}" aria-label="${NAME[c]}"><header class="col__head"><h2>${NAME[c]} <span>${m.length}</span></h2><p>${RULE[c]}</p></header><ul class="list" tabindex="-1">${m.map(card).join('') || `<li class="none">${who ? `Nothing with ${first(who)}` : c === 'idea' && S === 'empty' ? 'Write down the first idea' : 'Nothing here'}</li>`}</ul></section>`; }).join('');
+    const st = list.filter(slow).sort((a, b) => b.since - a.since), mine = list.filter((a) => a.has === 'nora').length;
+    $('#lead').textContent = !list.length ? 'No articles yet. Start with an idea.' : who ? `${l.length} article${l.length === 1 ? ' is' : 's are'} waiting for ${who === 'nora' ? 'you' : first(who)}.` : `${mine} wait${mine === 1 ? 's' : ''} for you. ${st.length ? `Longest without a step: “${st[0].t}”, ${st[0].since} days with ${first(st[0].has)}.` : ''}`;
+    $('#faces').innerHTML = Object.keys(TEAM).map((k) => `<button class="face" data-who="${k}" aria-pressed="${who === k}" aria-label="Only with ${TEAM[k][0]}${k === 'nora' ? ', you' : ''}" title="${TEAM[k][0]}">${face(k, 'sm')}</button>`).join('');
+    for (const c of COLS) { const n = $(`#tabs [data-value="${c}"] .ui-tab__n`); if (n) n.textContent = l.filter((a) => a.st === c).length || ''; } }
+  $('#tabs').innerHTML = COLS.map((c) => `<button class="ui-tab" role="tab" data-value="${c}" aria-controls="board" ${c === col ? 'aria-selected="true"' : ''}>${NAME[c]} <span class="ui-tab__n"></span></button>`).join('');
+  $('#tabs').addEventListener('ui:change', (e) => { col = e.detail.value; $$('.col').forEach((c) => c.classList.toggle('is-shown', c.dataset.col === col)); });
+  /* handing over: every step asks who has it next, and by when */
+  let job = null;
+  const person = (label, v, skip) => `<div class="ui-field"><label class="ui-label" for="h-who">${label}</label><span class="ui-select"><select id="h-who">${Object.keys(TEAM).filter((k) => k !== skip).map((k) => `<option value="${k}" ${k === v ? 'selected' : ''}>${TEAM[k][0]}${k === 'nora' ? ' (you)' : ''}</option>`).join('')}</select></span></div>`;
+  const date = (label, v, min = TODAY) => `<div class="ui-field"><label class="ui-label" for="h-day">${label}</label><div class="ui-control" data-ui-date id="h-box"><input class="ui-input" id="h-day" data-value="${v}" data-min="${min}" placeholder="Choose a day"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`;
+  const openDay = () => { for (let i = 1; i < 90; i++) { const d = plus(TODAY, i); if ([1, 3, 5].includes(ui.date.fromIso(d).getDay()) && !list.some((a) => a.on === d)) return d; } return ''; };
+  const back = (from, to) => COLS.indexOf(to) < COLS.indexOf(from);
+  function hand(a, to, by) {
+    job = { a, to }; let t, b, go; const need = a.need.filter((x) => x !== 'Writer'); const soon = plus(TODAY, 2);
+    const list1 = (ask) => need.length ? `<fieldset class="ui-choices"><legend>${ask}</legend><div class="needs">${need.map((n) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-need="${esc(n)}"><span>${esc(n)} is there now</span></label>`).join('')}</div></fieldset><p class="ui-error" id="h-err" hidden>${icon('alert', 'sm')}<span></span></p>` : '';
+    if (to === a.st && to === 'ready') { t = 'When does it go live?'; b = `<p class="ui-muted">${esc(a.t)}</p>${date('Goes live', a.on || openDay(), plus(TODAY, 1))}<p class="ui-help">${day(openDay())} is the next day without an article.</p>`; go = 'Schedule'; }
+    else if (back(a.st, to)) { t = `Back to ${NAME[to].toLowerCase()}`; b = `<p class="ui-muted">${esc(a.t)}</p>${to === 'idea' ? '' : person(to === 'writing' ? 'Who changes it' : 'Who looks at it', a.by || 'nora')}<div class="ui-field"><label class="ui-label" for="h-note">What should change</label><textarea class="ui-textarea" id="h-note" autofocus></textarea><p class="ui-error" id="h-err" hidden>${icon('alert', 'sm')}<span></span></p></div>`; go = 'Send back'; }
+    else if (to === 'writing') { t = 'Start writing'; b = `<p class="ui-muted">${esc(a.t)}</p><div class="two">${person('Writer', a.by || 'sam')}${date('Goes live', a.on || openDay(), plus(TODAY, 1))}</div>`; go = 'Start writing'; }
+    else if (to === 'review') { const r = a.by === 'lucy' ? 'nora' : 'lucy'; t = 'Send to review'; b = `<p class="ui-muted">${esc(a.t)}</p><div class="two">${person('Who checks it', r, a.by)}${date('By', a.on && a.on < soon ? plus(a.on, -1) : soon)}</div>${need.length ? `<div class="needs">${need.map((n) => miss(n + ' missing')).join('')}<p class="ui-small ui-muted">Review can start without it.</p></div>` : ''}<div class="ui-field"><label class="ui-label" for="h-note">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="h-note"></textarea></div>`; go = 'Send'; }
+    else if (to === 'ready') { t = need.length ? 'Not ready yet' : 'Approve'; b = `<p class="ui-muted">${esc(a.t)}</p>${list1('Tick what has been done since')}${need.length ? '' : `<p>${a.on ? `It goes live on ${day(a.on)}, 6:00 am, without anybody pressing a button.` : ''}</p>`}${a.on ? '' : date('Goes live', openDay(), plus(TODAY, 1))}`; go = 'Approve'; }
+    else { t = 'Publish now'; b = `<p>${esc(a.t)}</p>${list1('Tick what has been done since')}<p class="ui-muted">Everybody can read it at once.${a.on ? ` It was planned for ${day(a.on)}.` : ''}</p>`; go = 'Publish now'; }
+    $('#hand-t').textContent = t; $('#hand-b').innerHTML = b; $('#hand-go').textContent = go; ui.enhance($('#hand-b')); ui.open('hand', by);
+  }
+  $('#hform').addEventListener('submit', (e) => { e.preventDefault(); const { a, to } = job, err = (m, el) => { const p = $('#h-err'); p.hidden = false; $('span', p).textContent = m; el?.focus(); };
+    const left = $$('#hand-b [data-need]').filter((c) => !c.checked); if (left.length) return err(`${left.map((c) => c.dataset.need).join(', ')} is still missing. Leave the article where it is until that is done.`, left[0]);
+    if (back(a.st, to) && !$('#h-note').value.trim()) return err('Say what should change, so nobody has to guess.', $('#h-note'));
+    const box = $('#h-box'), d = box?.uiValue; if (box && !d) { $('#h-day').setAttribute('aria-invalid', 'true'); $('#h-day').focus(); return; }
+    const old = { ...a, need: [...a.need] }, w = $('#h-who')?.value; a.st = to; a.since = 0; a.due = '';
+    if (to === 'writing' && w) { a.by = w; a.has = w; if (!back(old.st, to)) a.on = d; a.need = a.need.filter((n) => n !== 'Writer'); } else if (to === 'review') { a.has = w; a.due = d || ''; } else if (to === 'ready') { a.need = []; if (d) a.on = d; a.has = a.has || 'nora'; } else if (to === 'live') { a.on = TODAY; a.has = ''; a.need = []; } else a.has = '';
+    col = to; ui.close('hand'); draw(); $(`#tabs [data-value="${to}"]`)?.getClientRects().length && $(`#tabs [data-value="${to}"]`).click(); setTimeout(() => ($(`[data-id="${a.id}"] [data-step]`) || $(`[data-id="${a.id}"]`))?.focus({ preventScroll: true }), 60);
+    ui.toast(to === 'review' ? `Sent to ${first(w)}, by ${day(d)}` : to === 'writing' ? `${first(w)} has it now` : to === 'ready' ? `Goes live ${day(a.on)}, 6:00 am` : to === 'live' ? 'The article is live' : 'Back with the ideas', { action: 'Undo', onAction() { Object.assign(a, old); draw(); } }); });
+  $('#board').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (!b) return; const a = list.find((x) => x.id === b.closest('[data-id]').dataset.id); hand(a, next(a)[1], b); });
+  $('#faces').addEventListener('click', (e) => { const k = e.target.closest('[data-who]')?.dataset.who; if (!k) return; who = who === k ? '' : k; draw(); $(`[data-who="${k}"]`).focus(); });
+  $('#new').addEventListener('click', () => { job = null; $('#hand-t').textContent = 'New idea'; $('#hand-b').innerHTML = `<div class="ui-field"><label class="ui-label" for="h-idea">What is it about</label><input class="ui-input" id="h-idea" placeholder="Should I charge for a quote?" autofocus></div>`; $('#hand-go').textContent = 'Add idea'; ui.open('hand', $('#new')); });
+  $('#hform').addEventListener('submit', (e) => { if (job) return; e.stopImmediatePropagation(); e.preventDefault(); const t = $('#h-idea').value.trim(); if (!t) return $('#h-idea').focus(); const id = 'n' + list.length; list.push({ id, t, by: '', st: 'idea', on: '', need: ['Writer'], has: '', since: 0 }); col = 'idea'; ui.close('hand'); draw(); $('#tabs [data-value="idea"]').click(); ui.toast('Idea added', { action: 'Undo', onAction() { list = list.filter((x) => x.id !== id); draw(); } }); }, true);
+  /* drag with a mouse: letting go asks the same question as the button */
+  $('#board').addEventListener('pointerdown', (e) => { const c = e.target.closest('[data-drag]'); if (!c || e.button || e.pointerType !== 'mouse' || e.target.closest('button')) return; const x = e.clientX, y = e.clientY, r = c.getBoundingClientRect(), a = list.find((q) => q.id === c.dataset.id); let g = null, over = null;
+    const move = (ev) => { if (!g) { if (Math.hypot(ev.clientX - x, ev.clientY - y) < 5) return; g = c.cloneNode(true); g.classList.add('ghost'); g.style.width = r.width + 'px'; document.body.append(g); c.classList.add('is-lifted'); document.body.classList.add('is-dragging'); } g.style.transform = `translate(${r.left + ev.clientX - x}px, ${r.top + ev.clientY - y}px) rotate(1deg)`; const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.col'), ok = t && t.dataset.col !== a.st ? t : null; if (ok !== over) { over?.classList.remove('is-over'); ok?.classList.add('is-over'); over = ok; } };
+    const stop = (drop) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('keydown', key); g?.remove(); c.classList.remove('is-lifted'); over?.classList.remove('is-over'); document.body.classList.remove('is-dragging'); if (g && drop && over) hand(a, over.dataset.col, $('[data-step]', c)); }, up = () => stop(true), key = (ev) => ev.key === 'Escape' && stop(false); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('keydown', key); });
+  if (S === 'waiting-for-you') who = 'nora'; draw();
+  ready(() => { const g = (id) => list.find((a) => a.id === id); if (S === 'sending-to-review') hand(g('quote'), 'review', $('[data-id="quote"] [data-step]')); if (S === 'not-ready-yet') hand(g('cleaning'), 'ready', $('[data-id="cleaning"] [data-step]')); if (S === 'sending-back') hand(g('rate'), 'writing', $('[data-id="rate"] [data-step]')); });
+</script>
+</body>
+</html>

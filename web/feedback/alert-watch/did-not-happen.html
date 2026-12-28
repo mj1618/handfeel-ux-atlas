@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing event alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1040px; gap: var(--sp-6); }
+  .head h1, .head p { margin: 0; }
+  .list { margin: 0; padding: 0; list-style: none; } .e { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 4px 32px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .e:focus { outline: 0; } .e b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .e p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .axis { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 32px; border-bottom: 1px solid var(--line-press); padding-bottom: 6px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .axis div { position: relative; height: 16px; } .axis div span { position: absolute; translate: -50% 0; white-space: nowrap; } .axis div span:first-child { translate: 0 0; } .axis .n { color: var(--text); font-weight: var(--fw-strong); }
+  .tr { position: relative; height: 28px; } .tr::before { content: ""; position: absolute; left: 0; right: 0; top: 13.5px; height: 1px; background: var(--line-press); }
+  .win { position: absolute; top: 5px; height: 18px; min-width: 10px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line-field); box-sizing: border-box; } .got { position: absolute; top: 9px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text-muted); } .gap { position: absolute; top: 12px; height: 4px; border-radius: 2px; background: var(--warn); } .e.is-late .win { border-color: var(--warn); border-style: dashed; background: var(--surface); }
+  .nowl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--text); }
+  .act { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 6px; } .act p { flex: 1 1 260px; color: var(--text); font-size: var(--fs-14); } .act .ui-muted { color: var(--text-muted); } .do { display: flex; flex-wrap: wrap; gap: 8px; } .e.is-late { align-items: start; padding: 18px 0; } .e.is-late > div:first-child { padding-top: 3px; } .e.is-late > div:first-child b { font-size: var(--fs-16); line-height: 24px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 8px; } .key .got, .key .win, .key .gap { position: static; margin: 0; } .key .win { width: 18px; height: 14px; } .key .gap { width: 20px; }
+  @media (max-width: 640px) { .axis { display: none; } .list { border-top: 1px solid var(--line-press); } .e { grid-template-columns: minmax(0, 1fr); gap: 4px; } .act { grid-column: 1; } .do { width: 100%; } .do .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 class="ui-title" id="title"></h1><p class="ui-muted" id="lead"></p></header>
+  <ul class="key" aria-hidden="true"><li><span class="win"></span>Usual time</li><li><span class="got"></span>Arrived</li><li><span class="gap"></span>Missing since</li></ul>
+  <div><div class="axis" aria-hidden="true"><span></span><div id="axis"></div></div><ul class="list" id="list"></ul></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ok" popover aria-label="It is fine"><div class="ui-menu__label">Why is it missing?</div>
+  <button class="ui-menu__item" data-ok="today"><i data-ui-icon="calendar"></i><span>Not today</span></button>
+  <button class="ui-menu__item" data-ok="hol"><i data-ui-icon="sun"></i><span>Never on public holidays</span></button>
+  <button class="ui-menu__item" data-ok="stop"><i data-ui-icon="x"></i><span>It does not come any more</span></button></div>
+
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, a public holiday, 10:42 am. Hours as decimals. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state, NOW = 10.7, A = 0, Z = 14;
+  let E = [
+    { id: 'stock', t: 'Stock count from the warehouse', from: 6, to: 6.33, late: 'It has come before 6:20 am on each of the last 60 days. The shop still sells from yesterday’s count.', do: 'Ask Tomas', done: 'Asked Tomas at 10:42 am. We watch for the file.', chase: true },
+    { id: 'market', t: 'Orders from the marketplace', from: 9, to: 9.5, late: 'Usually by 9:30 am. It was this late twice in 60 days, both on a public holiday.', do: 'Fetch them now', done: 'Fetching since 10:42 am.', chase: true },
+    { id: 'backup', t: 'Nightly backup', from: 3, to: 4, got: 3.23 }, { id: 'price', t: 'Price list from the supplier', from: 5.75, to: 6.5, got: 6 }, { id: 'report', t: 'Daily sales report', from: 7, to: 7.5, got: 7.03 }, { id: 'bank', t: 'Bank transactions', from: 8, to: 9, got: 8.6 },
+    { id: 'pick', t: 'Courier collection', from: 12.5, to: 13.5 }];
+  const x = (h) => (h - A) / (Z - A) * 100, clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60); return `${H % 12 || 12}:${String(m % 60).padStart(2, '0')} ${H < 12 ? 'am' : 'pm'}`; };
+  const len = (h) => { const m = Math.round(h * 60); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim() : `${m} min`; };
+  const [stock, market] = E;
+  if (state === 'excused') { stock.ok = 'hol'; }
+  if (state === 'arrived') { stock.got = 10.65; stock.back = true; market.got = 9.3; }
+  if (state === 'all-arrived') { stock.got = 6.1; market.got = 9.3; }
+  const OK = { today: ['Not expected today', 'We expect it again tomorrow.'], hol: ['Not expected on public holidays', 'We expect it again tomorrow, and skip 1 January.'], stop: ['Not watched any more', 'Turn it on again in the list of checks.'] };
+  const missing = (e) => e.to < NOW && !e.got && !e.ok;
+  $('axis').innerHTML = [0, 4, 8, 13].map((h) => `<span style="left:${x(h)}%">${h ? clock(h).replace(':00', '') : 'Midnight'}</span>`).join('') + `<span class="n" style="left:${x(NOW)}%">Now</span>`;
+  function draw(focus) {
+    const n = E.filter(missing).length; $('title').textContent = n ? `${n} ${n === 1 ? 'thing has' : 'things have'} not arrived` : 'Everything arrived that should have'; $('lead').textContent = n ? 'We know when each one usually comes, and tell you when it does not.' : 'The next one is the courier collection, expected from 12:30 pm.';
+    const l = [...E].sort((a, b) => missing(b) - missing(a) || a.from - b.from);
+    $('list').innerHTML = l.map((e) => { const m = missing(e), tr = `<div class="tr" role="img" aria-label="Usually ${clock(e.from)} to ${clock(e.to)}${e.got ? `, arrived ${clock(e.got)}` : m ? `, missing for ${len(NOW - e.to)}` : ''}"><span class="win" style="left:${x(e.from)}%;width:${x(e.to) - x(e.from)}%"></span>${m ? `<span class="gap" style="left:calc(${x(e.to)}% + 3px);right:${100 - x(NOW)}%"></span>` : ''}${e.got ? `<span class="got" style="left:${x(e.got)}%"></span>` : ''}<span class="nowl" style="left:${x(NOW)}%"></span></div>`;
+      const sub = m ? `Missing for ${len(NOW - e.to)}` : e.ok ? OK[e.ok][0] : e.got ? `${clock(e.got)}${e.got > e.to ? `, ${len(e.got - e.to)} late` : ', as usual'}` : `Expected from ${clock(e.from)}`;
+      const act = m ? `<div class="act"><p>${esc(e.sent ? e.done : e.late)}</p><div class="do">${e.sent ? '' : `<button class="ui-btn${e === l[0] ? ' ui-btn--primary' : ''}" data-do>${e.do}</button>`}<button class="ui-btn" data-why aria-haspopup="menu" aria-label="It is fine: ${esc(e.t)}">It is fine${ui.icon('chevron-down', 'sm')}</button></div></div>` : e.ok ? `<div class="act"><p class="ui-muted">${OK[e.ok][1]}</p><button class="ui-btn ui-btn--sm" data-un aria-label="Watch again: ${esc(e.t)}">Watch again</button></div>` : e.back ? '<div class="act"><p class="ui-muted">Tomas: “The scanner was off for the holiday.” The next late one is judged by the usual time again.</p></div>' : '';
+      return `<li class="e${m ? ' is-late' : ''}" data-id="${e.id}" tabindex="-1"><div><b>${esc(e.t)}</b><p>${sub}</p></div>${tr}${act}</li>`; }).join('');
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  let cur = null;
+  $('list').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const e = E.find((k) => k.id === b.closest('[data-id]').dataset.id), at = `[data-id="${e.id}"]`;
+    if ('do' in b.dataset) { e.sent = true; draw(at); ui.say(e.done); if (e === market) setTimeout(() => { if (e.ok) return; const had = document.querySelector(at).contains(document.activeElement); e.got = NOW; draw(had ? at : ''); ui.toast('Orders from the marketplace arrived: 17 new.'); }, 2600); }
+    if ('un' in b.dataset) { e.ok = ''; draw(at); }
+    if ('why' in b.dataset) { cur = e; ui.show($('ok'), b, { align: 'end' }); $('ok').querySelector('.ui-menu__item').focus({ focusVisible: false }); }
+  });
+  $('ok').addEventListener('click', (ev) => { const w = ev.target.closest('[data-ok]')?.dataset.ok; if (!w) return; const e = cur; ui.hide($('ok')); e.ok = w; draw(`[data-id="${e.id}"]`); ui.toast(`${OK[w][0]}.`, { action: 'Undo', onAction() { e.ok = ''; draw(`[data-id="${e.id}"]`); } }); });
+  // The second press of a double-click never lands on what has just moved under the pointer.
+  document.addEventListener('click', (e) => { if (e.detail > 1 && e.target.closest('button')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  draw();
+</script>
+</body>
+</html>

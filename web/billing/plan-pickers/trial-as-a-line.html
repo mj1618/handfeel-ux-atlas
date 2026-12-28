@@ -135,8 +135,11 @@ const CHECKS = {
   cvc: (el) => digits(el).length >= 3,
 };
 const check = (id) => { const el = $(`#${id}`), ok = CHECKS[id](el); el.setAttribute('aria-invalid', String(!ok)); $(`#${id}-e`).hidden = ok; return ok; };
-$('#num').addEventListener('input', (e) => { const d = digits(e.target).slice(0, 16); if (e.target.selectionStart === e.target.value.length) e.target.value = d.replace(/(.{4})(?=.)/g, '$1 '); $('#refused').hidden = true; });
-$('#exp').addEventListener('input', (e) => { if (e.inputType?.startsWith('delete')) return; let d = digits(e.target).slice(0, 4); if (/^[2-9]/.test(d)) d = `0${d}`.slice(0, 4); e.target.value = d.length >= 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d; });
+/* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+$('#num').addEventListener('input', (e) => { if (tidying || undoing(e)) return; const d = digits(e.target).slice(0, 16); if (e.target.selectionStart === e.target.value.length) retype(e.target, d.replace(/(.{4})(?=.)/g, '$1 ')); $('#refused').hidden = true; });
+$('#exp').addEventListener('input', (e) => { if (tidying || undoing(e) || e.inputType?.startsWith('delete')) return; let d = digits(e.target).slice(0, 4); if (/^[2-9]/.test(d)) d = `0${d}`.slice(0, 4); retype(e.target, d.length >= 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d); });
 for (const id of Object.keys(CHECKS)) {
   $(`#${id}`).addEventListener('blur', (e) => { if (e.target.value) check(id); });
   $(`#${id}`).addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') check(id); });

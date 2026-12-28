@@ -4,7 +4,7 @@
 A gallery of ready questions, each with a picture of your own data; pick one and adjust it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and staff who want an answer and do not think in fields. The front door for everybody else.
 - Avoid when: The questions are special each time: then the gallery is only a detour.
@@ -28,17 +28,20 @@ Rebuild it with the product's own components. Not tested yet.
 3. Change a menu. Sentence, chart and title follow: "Which categories are returned most?"
 4. "Back to the template" appears as soon as something differs from it
 5. Press a question under "People often ask next" to go on, or "All questions" to go back
-6. Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
+6. Press a figure for the orders it is made of. The Back button of the browser leads from a report to the questions
+7. Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
 
 ## Behaviour
 
 - About ten questions, the most asked first. The pictures use real figures of the usual period
+- A share names what it is a share of: "33.6% of all net sales in the online store"
 - The menus hold only measures and splits that still answer the question. "None of these" opens the same page with everything in the menus
-- Search covers the question, measure, split and synonyms: "refunds" finds "returned most"
+- Search covers the question, measure, split and synonyms: "refunds" finds "returned most", "money" finds "sell best"
 - A rate needs at least 10 pieces sold; products below that are left out, and the page says how many
-- The current month is named as unfinished: "December has $78,796 after 27 days"
+- The current month is named as unfinished: "$78,796 after only 27 days"
 - A template that lacks data stays visible, says what is missing and links to it
 - Going back returns to the card that was opened, with search and topic as they were
+- Each question opens as a chart, also after another one was shown as a table
 
 ## States
 
@@ -84,3 +87,11 @@ Cards become rows: a small picture at the left, the question at the right. In th
 - [Reports by question](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-question.md) in Report library pages: Reports are listed as questions. Press one and the answer opens under it.
 - [Report gallery with previews](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-gallery-with-previews.md) in Report library pages: Each report is a card with a small picture of its result, from your own data.
 - Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+
+## Tested by agents, not by people
+
+- Feel: The easiest start. You recognise your question, and the answer is a sentence you could read out.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.9 of 7
+- Easy: The question on the card is nearly the question in your head; The answer sentence needs no chart reading; Same number of presses on phone and desktop; "People often ask next" leads on without going back
+- Hard: A question outside the gallery means None of these, and then you choose the parts yourself; Only four settings: no second split and one channel at a time
+- Verdict: ship

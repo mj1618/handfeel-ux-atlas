@@ -42,105 +42,145 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#hn-i-${n}"/></svg>`;
   // What concerns everybody at home. Private things only say for whom they are.
+  // say: the names by which a spoken word can mean this tile. o: its place in the row
   let list = [
-    { id: 'wash', icon: 'wash', h: 'var(--c1)', title: 'Washing is finished', text: '25 minutes ago', aloud: 'The washing finished 25 minutes ago.', do: 'Remind at 11:10', did: 'Reminder at 11:10' },
-    { id: 'parcel', icon: 'truck', h: 'var(--c4)', title: 'Parcel at the front door', text: 'Delivered at 10:12', aloud: 'A parcel was left at the front door at 10:12.', do: 'Got it', did: 'Cleared' },
-    { id: 'smoke', icon: 'battery', h: 'var(--c2)', title: 'Smoke alarm battery is low', text: 'In the hall, 2 weeks left', aloud: 'The smoke alarm in the hall needs a new battery within 2 weeks.', do: 'Add to shopping', did: 'On the shopping list' },
-    { id: 'bins', icon: 'trash', h: 'var(--c6)', title: 'Paper bin goes out tonight', text: 'Collected Tuesday, 7\u00a0am', aloud: 'The paper bin is collected tomorrow at 7. Put it out tonight.', do: 'Remind at 7 pm', did: 'Reminder at 7 pm' },
+    { id: 'wash', say: /^(washing( machine)?|laundry)$/, icon: 'wash', h: 'var(--c1)', title: 'Washing is finished', text: '25 minutes ago', aloud: 'The washing finished 25 minutes ago.', do: 'Remind at 11:10', did: 'Reminder at 11:10' },
+    { id: 'parcel', say: /^parcel( at the (front )?door)?$/, icon: 'truck', h: 'var(--c4)', title: 'Parcel at the front door', text: 'Delivered at 10:12', aloud: 'A parcel was left at the front door at 10:12.', do: 'Got it', did: 'Cleared' },
+    { id: 'smoke', say: /^(smoke alarm( battery)?|battery)$/, icon: 'battery', h: 'var(--c2)', title: 'Smoke alarm battery is low', text: 'In the hall, 2 weeks left', aloud: 'The smoke alarm in the hall needs a new battery within 2 weeks.', do: 'Add to shopping', did: 'On the shopping list' },
+    { id: 'bins', say: /^((paper )?bins?|paper)$/, icon: 'trash', h: 'var(--c6)', title: 'Paper bin goes out tonight', text: 'Collected Tuesday, 7\u00a0am', aloud: 'The paper bin is collected tomorrow at 7. Put it out tonight.', do: 'Remind at 7 pm', did: 'Reminder at 7 pm' },
   ];
-  const extra = { id: 'next', icon: 'box', h: 'var(--c4)', title: 'Parcel for Alexandra Montgomery-Fitzgerald', text: 'Neighbour, no. 14', aloud: 'A parcel for Alexandra Montgomery-Fitzgerald is with the neighbour at number 14.', do: 'Got it', did: 'Cleared' };
-  let view = 'rest', kate = 1, quiet = false, reading = -1, t = 0, r = 0, idle = 0, checks = 0, line = '', wiped = null, answer = null;
-  // pick: the framed tile, the one a spoken word acts on. at: how far the reading got. last: what a spoken undo takes back
-  let pick = null, at = -1, last = null, down = false;
-  const live = () => list.filter((n) => !n.said), left = () => live().length;
+  const extra = { id: 'next', say: /^parcel( for alexandra)?$/, icon: 'box', h: 'var(--c4)', title: 'Parcel for Alexandra Montgomery-Fitzgerald', text: 'Neighbour, no. 14', aloud: 'A parcel for Alexandra Montgomery-Fitzgerald is with the neighbour at number 14.', do: 'Got it', did: 'Cleared' };
+  const every = [...list, extra]; every.forEach((n, i) => { n.o = i; });
+  // pick: the framed tile, the one a spoken word and Enter act on. run: tiles are being read. hist: what undo takes back, last thing first
+  let view = 'rest', kate = 1, quiet = false, run = false, t = 0, r = 0, idle = 0, checks = 0, line = '', answer = null, pick = null, hist = [], down = false, own = false;
+  let calm = 0, moved = 0, turned = 0, aim = { id: '', until: 0 };
+  const live = () => list.filter((n) => !n.said), left = () => live().length, wiped = () => hist.at(-1)?.all, now = () => performance.now();
   const pill = (d, l, i = '', c = '') => `<button class="hn-pill ${c}" data-do="${d}">${i ? ic(i) : ''}${l}</button>`;
   const ball = (i, h = 'var(--c1)', c = '') => `<span class="hn-ball ${c}" style="--h:${h}">${ic(i)}</span>`;
   const mid = (b, h, p, acts) => `<section class="hn-v hn-c">${b}<h1>${h}</h1><p>${line || p}</p><div class="hn-row">${acts}</div></section>`;
 
   function show(v = view, focusOn) {
-    clearTimeout(t); clearTimeout(idle); const had = root.contains(document.activeElement), still = v === view, x = $('.hn-tiles')?.scrollLeft || 0; view = v; const n = live()[0], a = document.activeElement, tile = a?.closest?.('[data-id]')?.dataset.id;
-    const kept = !still || !had ? '' : tile ? `[data-id="${tile}"] .hn-b` : a.matches('.hn-mic') ? '.hn-mic' : `[data-do="${a.dataset.do}"]`;
-    if (v !== 'all') { clearTimeout(r); reading = at = -1; pick = null; if (!still) line = ''; }
+    clearTimeout(t); clearTimeout(idle); const a = document.activeElement, had = root.contains(a), still = v === view, x = $('.hn-tiles')?.scrollLeft || 0; view = v; const n = live()[0], tile = a?.closest?.('[data-id]')?.dataset.id;
+    if (!still) calm = now() + 500; // what opens under a finger ignores it at first
+    if (answer && v !== 'kdone') { hist.push(answer.sent ? { sent: 1 } : { kate: 1 }); answer = null; }
+    if (v !== 'all') { clearTimeout(r); run = false; pick = null; if (!still) line = ''; }
+    /* the focus never stays on another tile than the framed one: while reading it goes to the pause button, else to the framed tile */
+    const kept = !still || !had ? '' : tile ? (run ? '.hn-mic' : `[data-id="${pick ? pick.id : tile}"] .hn-b`) : a.matches('.hn-mic') ? '.hn-mic' : `[data-do="${a.dataset.do}"]`;
     root.innerHTML = {
       rest: () => `<section class="hn-v hn-rest ${still ? 'still' : ''}"><header><div><p class="hn-time">10:40</p><p class="hn-date">Monday 28 December</p></div>${pill('quiet', quiet ? 'Quiet until 7 am' : 'Sound on', quiet ? 'moon' : 'bell')}</header>
         <button class="hn-first" data-do="${n || kate ? 'all' : 'check'}">${n ? ball(n.icon, n.h) : ball(kate ? 'lock' : 'check', 'var(--c6)')}<span><b>${n ? esc(n.title) : kate ? '1 for Kate' : 'Nothing new'}</b><small>${line ? line : n ? `${[left() > 1 ? `and ${left() - 1} more` : '', kate ? 'plus 1 for Kate' : ''].filter(Boolean).join(', ').replace(/^p/, 'P').replace(/$/, left() > 1 || kate ? '. ' : '')}Say “What’s new?”` : kate ? 'Private. Needs her voice' : 'Tap to check again'}</small></span>${n || kate ? '<span class="hn-pill go" aria-hidden="true" style="padding:0 24px">Show</span>' : ic('refresh')}</button>${n || kate ? '<i class="hn-light"></i>' : ''}</section>`,
       all: () => `<section class="hn-v ${still ? 'still' : ''}"><header class="hn-top"><h1>${left() ? `${left()} new at home${kate ? ', 1 for Kate' : ''}` : kate ? 'Nothing else at home' : 'Nothing new at home'}</h1>${left() > 1 ? pill('clear', 'Clear all', 'check') : ''}${pill('rest', 'Close', 'x')}</header>
         <ul class="hn-tiles">${list.map((m, i) => `<li class="hn-tile ${m === pick ? 'now' : ''} ${m.said ? 'did' : ''}" data-id="${m.id}">${ball(m.said ? 'check' : m.icon, m.h)}<h2>${esc(m.said || m.title)}</h2><p>${esc(m.said ? m.title : m.text)}</p><button class="hn-b" data-do="${m.said ? 'undo' : 'act'}">${m.said ? ic('undo') + 'Undo' : esc(m.do)}</button></li>`).join('')}
         ${kate ? `<li class="hn-tile" data-id="kate">${ball('lock', 'var(--text-muted)')}<h2>1 for Kate</h2><p>Private. Needs her voice</p><button class="hn-b" data-do="listen">${ic('mic')}I am Kate</button></li>` : ''}</ul>
-        <footer class="hn-foot">${left() ? `<button class="hn-mic" data-do="${reading >= 0 ? 'stop' : 'play'}" aria-label="${reading >= 0 ? 'Stop reading' : 'Read them aloud'}">${ic(reading >= 0 ? 'pause' : 'play')}</button>` : ''}<p>${line || (pick ? 'Say “next”, “got it” or “remind me”.' : left() ? `Tap to hear ${left() > 1 ? 'them' : 'it'}. Then say “next”, “got it” or “remind me”.` : kate ? 'The light stays on until Kate has seen hers.' : 'That was the last one.')}</p>${wiped ? pill('unclear', 'Undo', 'undo') : ''}</footer></section>`,
+        <footer class="hn-foot">${left() ? `<button class="hn-mic" data-do="${run ? 'stop' : 'play'}" aria-label="${run ? 'Stop reading' : 'Read them aloud'}">${ic(run ? 'pause' : 'play')}</button>` : ''}<p>${line || (pick ? 'Say “next”, “got it” or “remind me”.' : left() ? `Tap to hear ${left() > 1 ? 'them' : 'it'}. Then say “next”, “got it” or “remind me”.` : kate ? 'The light stays on until Kate has seen hers.' : 'That was the last one.')}</p>${wiped() ? pill('unclear', 'Undo', 'undo') : ''}</footer></section>`,
       listen: () => mid(ball('mic', 'var(--accent)', 'hn-ear'), 'Say “I am Kate”', 'Listening. It opens only for her voice.', pill('all', 'Cancel')),
       wrong: () => mid(ball('lock', 'var(--c2)'), 'That did not sound like Kate', 'She can also read it on her phone.', pill('listen', 'Try again', '', 'go') + pill('all', 'Back')),
       kate: () => mid(ball('user', 'var(--c5)'), 'Laura asks for leave, 4 to 8 January', 'Nobody else in your team is away.', pill('approve', 'Approve', 'check', 'go') + pill('phone', 'Decide on my phone') + pill('all', 'Hide')),
       kdone: () => mid(ball('check', 'var(--c6)'), answer[0], answer[1], pill('kundo', 'Undo', 'undo') + pill('all', 'OK', '', 'go')),
-      none: () => mid(ball('check', 'var(--c6)'), 'Nothing new at home', wiped ? 'Everything is cleared.' : 'The light comes on when there is.', (wiped ? pill('unclear', 'Undo', 'undo') : pill('check', 'Check again', 'refresh')) + pill('rest', 'Close', '', 'go')),
+      none: () => mid(ball('check', 'var(--c6)'), 'Nothing new at home', wiped() ? 'Everything is cleared.' : 'The light comes on when there is.', (wiped() ? pill('unclear', 'Undo', 'undo') : pill('check', 'Check again', 'refresh')) + pill('rest', 'Close', '', 'go')),
       wait: () => mid(ball('refresh'), 'Checking', 'Asking the washing machine, the doorbell and the alarms.', pill('rest', 'Cancel')),
       error: () => mid(ball('offline', 'var(--c2)'), 'No internet', 'There may be something new that is not shown.', pill('check', 'Try again', 'refresh', 'go') + pill('rest', 'Close')),
     }[v]();
-    if (v === 'all') $('.hn-tiles').scrollLeft = still ? x : 0;
-    if (had && !hf.preview) [focusOn, kept, 'button.go', '.hn-first', '.hn-mic', '.hn-b', 'button'].map((q) => q && $(q)).find(Boolean)?.focus({ preventScroll: true });
+    if (v === 'all') { $('.hn-tiles').scrollLeft = still ? x : 0; if (still && now() < aim.until) glide(tileOf(aim.id)); }
+    own = true; if (had && !hf.preview) [focusOn, kept, 'button.go', '.hn-first', '.hn-mic', '[data-do="rest"]', 'button'].map((q) => q && $(q)).find(Boolean)?.focus({ preventScroll: true }); own = false;
     nap();
   }
   /* a minute without use, and the clock is back */
-  function nap() { clearTimeout(idle); if (view !== 'rest' && !hf.preview && reading < 0) idle = setTimeout(act.rest, 60000); }
-  const speak = (s) => { line = `“${esc(s)}”`; hf.announce(s); };
-  /* reading: one tile after another, and the tile that is being read stands out */
-  function read(i) {
-    clearTimeout(r); while (list[i]?.said) i++;
-    if (i >= list.length) { reading = at = -1; pick = null; speak(kate ? 'That is all. There is one more, for Kate.' : 'That is all.'); show('all'); return to($('[data-id="kate"]')); }
-    reading = at = i; pick = list[i]; speak(pick.aloud); show('all'); to(root.querySelectorAll('.hn-tile')[i]); then(1400 + pick.aloud.length * 55);
+  function nap() { clearTimeout(idle); if (view !== 'rest' && !hf.preview && !run) idle = setTimeout(act.rest, 60000); }
+  const speak = (s) => { line = `“${esc(s)}”`; hf.announce(s); }, tileOf = (id) => $(`[data-id="${id}"]`);
+  /* reading: one tile after another, and the tile that is being read stands out. heard: already read, so that a tile that was left out for another one still gets its turn */
+  function read(n, first = '') {
+    clearTimeout(r);
+    if (!n) { run = false; pick = null; speak(kate ? 'That is all. There is one more, for Kate.' : 'That is all.'); show('all'); return to(tileOf('kate')); }
+    run = true; pick = n; speak(first + n.aloud); show('all'); to(tileOf(n.id)); then(1400 + (first + n.aloud).length * 55);
   }
+  const unheard = () => live().find((n) => !n.heard), anew = () => { list.forEach((n) => { n.heard = 0; }); return live()[0]; }, onward = () => { if (pick) pick.heard = 1; read(unheard()); };
+  /* the clock keeps finished tiles for undo. They go when the tiles are opened again */
+  const fresh = () => { if (view === 'rest') { list = live(); anew(); } };
   /* on to the next one, but never under a finger that is pressing a button */
-  function then(ms) { clearTimeout(r); r = setTimeout(() => { if (down) return then(200); if (view === 'all') read(at + 1); }, ms); }
-  function to(el) { const box = $('.hn-tiles'); if (el && box) box.scrollTo({ left: el.offsetLeft - 268, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); }
+  function then(ms) { clearTimeout(r); r = setTimeout(() => { if (down) return then(200); if (view === 'all') { turned = now(); onward(); } }, ms); }
+  const glide = (el) => { const box = $('.hn-tiles'); if (el && box) box.scrollTo({ left: el.offsetLeft - 268, behavior: hf.reducedMotion ? 'instant' : 'smooth' }); };
+  function to(el) { const box = $('.hn-tiles'); if (!el || !box) return; const x = box.scrollLeft; aim = { id: el.dataset.id, until: now() + 700 }; if (Math.abs(Math.max(0, Math.min(el.offsetLeft - 268, box.scrollWidth - box.clientWidth)) - x) > 4) moved = now() + 500; glide(el); }
   const act = {
-    all: () => { line = ''; wiped = answer = null; if (!list.length && !kate) return show('none'); show('all', '.hn-mic'); }, rest: () => { list = list.filter((n) => !n.said); line = ''; wiped = answer = last = null; show('rest'); },
-    play: () => read(pick ? at : 0), read: () => { if (left()) return read(0); speak(kate ? 'There is one, for Kate.' : 'Nothing new.'); show(kate ? 'all' : 'none'); }, stop: () => { clearTimeout(r); reading = -1; line = pick ? 'Stopped. Say “next”, “got it” or “remind me”.' : 'Stopped.'; show('all', '.hn-mic'); }, next: () => read(at + 1),
+    all: () => { fresh(); line = ''; if (!list.length && !kate) return show('none'); show('all', '.hn-mic'); }, rest: () => { line = ''; show('rest'); },
+    play: () => read(pick || unheard() || anew()), read: () => { fresh(); if (left()) return read(anew()); speak(kate ? 'There is one, for Kate.' : 'Nothing new.'); show(kate ? 'all' : 'none'); }, stop: () => { clearTimeout(r); run = false; line = pick ? 'Stopped. Say “next”, “got it” or “remind me”.' : 'Stopped.'; show('all'); }, next: () => (pick ? onward() : act.play()),
     /* acting on the tile that is being read moves on to the next one; acting on another tile does not interrupt */
     act: (n, did) => {
-      const mine = n === pick, go = mine && reading >= 0; wiped = null; last = n; n.said = did || n.did; hf.announce(`${n.title}. ${n.said}`);
-      if (mine) { pick = null; reading = -1; clearTimeout(r); } if (reading < 0) line = '';
-      show('all', `[data-id="${n.id}"] .hn-b`); if (go) then(1500);
+      n.said = did || n.did; hist.push({ n }); hf.announce(`${n.title}. ${n.said}`); line = `${esc(n.said)}: ${esc(n.title)}. Say “undo” to take it back.`;
+      const mine = n === pick; if (mine) pick = null; show('all'); if (run) then(mine ? 1500 : 3000);
     },
-    undo: (n) => { n.said = ''; last = null; hf.announce('Undone'); if (reading < 0) { clearTimeout(r); pick = n; at = list.indexOf(n); line = ''; } show('all', `[data-id="${n.id}"] .hn-b`); to($(`[data-id="${n.id}"]`)); },
-    clear: () => { clearTimeout(r); reading = at = -1; pick = last = null; wiped = list; list = []; hf.announce('All cleared'); line = kate ? 'Cleared. The one for Kate stays.' : ''; show(kate ? 'all' : 'none', '[data-do="unclear"]'); }, unclear: () => { list = wiped; wiped = null; line = ''; hf.announce('Undone'); show('all'); },
+    /* the frame goes to the notice that came back. If tiles are being read, it is read again, and then those that were left out */
+    undo: (n) => {
+      hist = hist.filter((h) => h.n !== n); n.said = ''; n.heard = 0; if (!list.includes(n)) list = [...list, n].sort((a, b) => a.o - b.o);
+      if (run) return read(n, 'Back again. '); pick = n; hf.announce(`Back again: ${n.title}`); line = `Back again: ${esc(n.title)}. Say “got it” or “remind me”.`; show('all', view === 'all' ? '' : `[data-id="${n.id}"] .hn-b`); to(tileOf(n.id));
+    },
+    /* the last thing done, whatever it was, and from every screen */
+    back: () => {
+      const h = hist.at(-1); if (!h) return null; hist.pop(); if (h.sent) return 'Laura has been told already. Change it on your phone.';
+      if (h.n) act.undo(h.n); else if (h.all) { list = [...new Set([...h.all, ...list])].sort((a, b) => a.o - b.o); pick = null; run = false; line = 'Back again: everything that was cleared.'; hf.announce(line); show('all'); }
+      else if (h.kate) { kate = 1; line = 'Back again: the one for Kate.'; hf.announce(line); show('all'); to(tileOf('kate')); } else { quiet = !quiet; hf.announce(quiet ? 'Quiet until 7 am again.' : 'Sound on again'); show('rest'); }
+      return '';
+    },
+    clear: () => { const n = left(); clearTimeout(r); run = false; pick = null; hist.push({ all: list }); list = []; hf.announce(`${n} cleared`); show(kate ? 'all' : 'none', '[data-do="unclear"]'); line = kate ? `${n} cleared. The one for Kate stays.` : ''; if (kate) show(); }, unclear: () => act.back(),
     listen: () => { show('listen'); t = setTimeout(act.kate, 2600); }, kate: () => { hf.announce('Hello Kate. Laura asks for leave, 4 to 8 January.'); show('kate'); },
-    approve: () => { kate = 0; answer = ['Leave approved', 'Laura is told when you press OK, or after a minute.']; hf.announce('Leave approved'); show('kdone', '[data-do="kundo"]'); }, phone: () => { kate = 0; answer = ['It waits on your phone', 'Laura asks for leave, 4 to 8 January.']; hf.announce(answer[0]); show('kdone', '[data-do="kundo"]'); }, kundo: () => { kate = 1; answer = null; show('kate'); },
-    quiet: () => { quiet = !quiet; line = ''; hf.announce(quiet ? 'Quiet until 7 am. The light still shows.' : 'Sound on'); show('rest', '[data-do="quiet"]'); },
-    check: () => { wiped = null; show('wait'); const k = ++checks; t = setTimeout(() => { if (k === 1) return show('error'); if (k === 2) { list = [extra]; hf.announce(`1 new. ${extra.aloud}`); return show('all', '.hn-mic'); } show('none'); }, 1300); },
+    approve: () => { kate = 0; answer = ['Leave approved', 'Laura is told once you leave this screen, or after a minute.']; answer.sent = 1; hf.announce('Leave approved'); show('kdone', '[data-do="kundo"]'); }, phone: () => { kate = 0; answer = ['It waits on your phone', 'Laura asks for leave, 4 to 8 January.']; hf.announce(answer[0]); show('kdone', '[data-do="kundo"]'); }, kundo: () => { kate = 1; answer = null; show('kate'); },
+    quiet: () => { quiet = !quiet; hist.push({ quiet: 1 }); line = ''; hf.announce(quiet ? 'Quiet until 7 am. The light still shows.' : 'Sound on'); show('rest', '[data-do="quiet"]'); },
+    check: () => { show('wait'); const k = ++checks; t = setTimeout(() => { if (k === 1) return show('error'); hist = []; if (k === 2) { list = [extra]; line = ''; hf.announce(`1 new. ${extra.aloud}`); return show('all', '.hn-mic'); } show('none'); }, 1300); },
   };
-  let calm = 0;
   addEventListener('pointerdown', () => { down = true; nap(); }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { down = false; nap(); });
-  root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || e.timeStamp < calm) return; calm = e.timeStamp + 350; act[b.dataset.do](list.find((n) => n.id === b.closest('[data-id]')?.dataset.id)); });
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.hn-tile')) e.preventDefault(); }); // a finger presses a tile, it does not put the focus there
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), s = e.timeStamp; if (!b) return; if (s < calm) { calm = Math.max(calm, s + 250); return; } if (e.detail && b.closest('.hn-tile') && s < moved) return; // the row has just moved under the finger
+    calm = s + 500; act[b.dataset.do](list.find((n) => n.id === b.closest('[data-id]')?.dataset.id));
+  });
+  /* dial or Tab onto a tile: the reading waits and the frame comes along, so what is said and what Enter does concern the same tile */
+  root.addEventListener('focusin', (e) => {
+    const id = e.target.closest('.hn-tile')?.dataset.id; if (own || down || !id || view !== 'all') return; const n = live().find((m) => m.id === id) || null; if (n === pick && !run) return;
+    clearTimeout(r); line = run ? `Reading waits. ${n ? 'Say “next”, “got it” or “remind me”.' : 'Say “next” to go on.'}` : ''; run = false; pick = n; show('all');
+  });
   /* dial or arrow keys: from button to button. With the tiles open it goes from play to the first tile, and the top row comes last */
-  function dial(d) { nap(); const all = view === 'all' ? ['.hn-foot', '.hn-tiles', '.hn-top'].flatMap((q) => [...root.querySelectorAll(`${q} button`)]) : [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), b = all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))]; b.focus({ focusVisible: true, preventScroll: true }); if (b.closest('.hn-tile')) to(b.closest('.hn-tile')); }
+  function dial(d) { nap(); const all = view === 'all' ? ['.hn-foot', '.hn-tiles', '.hn-top'].flatMap((q) => [...root.querySelectorAll(`${q} button`)]) : [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))].focus({ focusVisible: true, preventScroll: true }); const el = document.activeElement.closest('.hn-tile'); if (el) to(el); }
   let turn = 0; addEventListener('wheel', (e) => { e.preventDefault(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const b = $('.hn-tiles'); if (b) b.scrollLeft += e.deltaX; return; } turn += e.deltaY; if (Math.abs(turn) >= 40) { dial(Math.sign(turn)); turn = 0; } }, { passive: false });
-  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); dial(1); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); dial(-1); } else if (e.key === 'Escape' && view !== 'rest') (/all|none|error|wait/.test(view) ? act.rest : act.all)(); });
+  addEventListener('keydown', (e) => {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault(); // held down is one press
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); dial(1); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); dial(-1); } else if (e.key === 'Escape' && view !== 'rest') (/all|none|error|wait/.test(view) ? act.rest : act.all)();
+  });
+  /* A spoken word acts only when the whole sentence is a command. Everything else is asked back, or changes nothing */
   hf.on('voice', (x) => {
-    const w = x.toLowerCase().replace(/’/g, "'"), has = (re) => re.test(w), on = view === 'all', me = /(\bi am|\bi'm|\bit's|\bthis is|^) *kate\b/;
-    const back = has(/\b(close|cancel|back|hide)\b/), stop = has(/\b(stop|pause)\b/), no = has(/\b(not|no|never)\b|n't\b/), anew = has(/\b(show|open|new|miss|missed|read|notifications?)\b/);
-    const say = (s) => { speak(s); show(); if (view === 'rest') t = setTimeout(() => { line = ''; show(); }, 6000); };
+    const w = x.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9']+/g, ' ').trim().replace(/^((ok|okay|hey|please|can you|could you) (?=.))+/, '').replace(/( (please|now|thanks|thank you))+$/, '');
+    const is = (re) => re.test(w), on = view === 'all', tile = (re) => { const m = w.match(re); return m && every.find((n) => n.say.test(m[1]) && (list.includes(n) || hist.some((h) => h.n === n))); };
+    const me = /^((hi|hello) )?(i am|i'm|it's|it is|this is) kate$/, back = is(/^((go )?back|cancel|(close|hide)( it| this| them)?)$/), stop = is(/^(stop|pause)( it| reading)?$/), again = is(/^((check|try)( it)? )?again$|^check$/);
+    const news = is(/^(show|open|read)( me)?( it| them| everything| all)?( (the|my) (news|notifications))?( out)?( aloud)?( to me)?$|^(what's|what is|is there anything|anything) new( at home| today)?$|^what (did|have) (i|we) miss(ed)?$|^((show|read)( me)?( my| the)? |what |any )?notifications( do i have| are there)?$/);
+    const say = (s) => { speak(s); show(); if (run) then(3500); if (view === 'rest') t = setTimeout(() => { line = ''; show(); }, 6000); };
     if (view === 'wait') return back || stop ? act.rest() : hf.announce('Still checking.');
-    if (view === 'listen') return back || stop ? act.all() : has(me) ? act.kate() : (hf.announce('That did not sound like Kate'), show('wrong'));
-    if (view === 'kate') return back || stop ? act.all() : anew ? act.read() : has(/\b(approve|yes)\b/) && !no ? act.approve() : has(/\b(phone|later)\b/) ? act.phone() : say('Say approve, on my phone, or hide.');
-    if (has(/\bkate\b/)) return !kate ? say('Nothing is waiting for Kate.') : has(me) ? act.kate() : act.listen();
-    if (view === 'wrong') return has(/try again/) ? act.listen() : anew ? act.read() : back || stop ? act.all() : say('Say I am Kate, or back.');
-    if (view === 'error' && (anew || has(/again|check/))) return act.check();
-    if (has(/\bquiet\b|\bsound on\b/)) { const q = has(/\bquiet\b/); if (view !== 'rest') act.rest(); return q === quiet ? say(q ? 'It is quiet until 7 am.' : 'The sound is on.') : act.quiet(); }
-    if (has(/\bundo\b/)) return answer ? act.kundo() : wiped ? act.unclear() : last?.said ? act.undo(last) : say('Nothing to undo.');
-    if (has(/\bclear (all|everything)\b/)) return left() ? act.clear() : say('Nothing to clear.');
-    if (on && !no) {
-      const got = has(/\b(got it|done)\b/), later = has(/\bremind\b/), shop = has(/\b(add|shopping)\b/), cur = pick || (left() === 1 ? live()[0] : null);
-      if (shop) { const n = live().find((m) => /shopping/.test(m.do)); if (n) { act.act(n); return reading < 0 && to($(`[data-id="${n.id}"]`)); } return say('Nothing here is for the shopping list.'); }
-      if (got || later) return !cur ? say(left() ? 'Which one? Say next to hear them.' : 'Nothing is left.') : act.act(cur, got ? 'Cleared' : /remind/i.test(cur.do) ? cur.did : 'Reminder at 7 pm');
-      if (has(/\bnext\b/)) return act.next();
+    if (view === 'listen') return back || stop ? act.all() : is(me) ? act.kate() : (hf.announce('That did not sound like Kate'), show('wrong'));
+    if (view === 'kate') return back || stop ? act.all() : news ? act.read() : is(/^(yes )?approve( it| the leave| laura's leave)?$/) ? act.approve() : is(/^(decide )?(it )?(later )?on my phone$|^decide later$/) ? act.phone() : say('Say approve, on my phone, or hide.');
+    if (is(/\bkate\b/)) return !kate ? say('Nothing is waiting for Kate.') : is(me) ? act.kate() : is(/^(what|what's|is|show|open|read|anything)\b.* (kate|kate's)( notice| message| one)?$/) ? act.listen() : say('One is for Kate. She says: I am Kate.');
+    if (view === 'wrong') return again ? act.listen() : news ? act.read() : back || stop ? act.all() : say('Say I am Kate, or back.');
+    if (view === 'error' && (news || again) || again && (view === 'none' || view === 'rest' && !left() && !kate)) return act.check();
+    const hush = is(/^((be|make it|keep it|go) )?quiet( (for the night|tonight|until (7|seven)( am)?|until (the )?morning))?$|^(turn )?(the )?sound off$|^turn off the sound$/);
+    if (hush || is(/^(turn )?(the )?sound (back )?on$|^turn on the sound$/)) { if (view !== 'rest') act.rest(); return hush === quiet ? say(hush ? 'It is quiet until 7 am.' : 'The sound is on.') : act.quiet(); }
+    if (is(/^((no|oops|sorry) )?(undo( it| that| the last one)?|(take|bring) (it|that) back)$/)) { if (answer) return act.kundo(); const s = act.back(); return s === null ? say('Nothing to undo.') : s && say(s); }
+    if (!answer) { const n = tile(/^(?:undo|bring back) (?:the )?(.+)$/); if (n) return hist.some((h) => h.n === n) ? act.undo(n) : say(`${n.title}: nothing to undo.`); }
+    if (is(/^(clear|dismiss) (all|everything|them all|all of them)$/)) return left() ? act.clear() : say('Nothing to clear.');
+    if (on) {
+      const got = is(/^(got it|done|(clear|dismiss)( it| this| this one)?)$/), later = is(/^remind me( later| about (it|this))?$/);
+      const gotN = tile(/^(?:got|clear|dismiss) (?:the )?(.+)$/), laterN = tile(/^remind me (?:about|of) (?:the )?(.+)$/), n = gotN || laterN || pick || (!run && left() === 1 ? live()[0] : null), named = gotN || laterN;
+      if (is(/^(add|put) (it |this |that |(the |a )?battery |batteries )?(on|to) (the |my )?(shopping list|shopping|list)$|^add (the |a )?battery$|^shopping list$/) || is(/^add (it|this|that)$/) && /shopping/.test(pick?.do)) { const s = live().find((m) => /shopping/.test(m.do)); if (s) { act.act(s); return !run && to(tileOf(s.id)); } return say('Nothing here is for the shopping list.'); }
+      if (got || later || named) {
+        if (!n) return say(left() ? 'Which one? Say next to hear them.' : 'Nothing is left.'); if (n.said) return say(`${n.title}: ${n.said} already.`);
+        if (!named && run && now() - turned < 700) return say(`This is the next one: ${n.title}. Say it again if you mean this.`); // said while the frame was moving on
+        return act.act(n, got || gotN ? 'Cleared' : /remind/i.test(n.do) ? n.did : 'Reminder at 7 pm');
+      }
+      if (is(/^(the )?next( one)?$|^skip( it| this)?$/)) return act.next(); if (is(/^(play|go on|continue|resume)$/)) return run ? 0 : act.play(); if (pick && is(/^(repeat|(repeat|say) (it|that)( again)?|again)$/)) return read(pick);
     }
-    if (stop) return on ? act.stop() : act.rest(); if (back) return act.rest(); if (view === 'kdone' && has(/\bok(ay)?\b/)) return act.all(); if (anew) return act.read();
-    say(on ? 'Say next, got it, remind me or clear all.' : 'Say what’s new, or quiet.');
+    if (stop) return on ? act.stop() : act.rest(); if (back) return act.rest(); if (view === 'kdone' && is(/^(ok|okay)$/)) return act.all(); if (news) return act.read();
+    say(view === 'kdone' ? 'Say undo, or OK.' : on ? (pick ? `I did not get that. For “${pick.title}” say got it, remind me or next.` : 'Say next, got it, remind me or clear all.') : 'Say what’s new, or quiet.');
   });
 
   show('rest');
   if (hf.preview) {
-    show('all'); const steps = [() => read(0), () => read(1), () => read(2), () => { act.stop(); act.rest(); }, () => act.all()];
+    show('all'); const steps = [() => read(list[0]), () => read(list[1]), () => read(list[2]), () => { act.stop(); act.rest(); }, () => act.all()];
     let i = 0, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { steps[i](); clearTimeout(r); i = (i + 1) % steps.length; }, 2600); };
     hf.on('pause', () => { clearInterval(loop); clearTimeout(r); }); hf.on('resume', run); if (!hf.paused) run();
   }

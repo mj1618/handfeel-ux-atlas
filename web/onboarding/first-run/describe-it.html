@@ -19,7 +19,7 @@
   .say textarea { min-height: 148px; font-size: var(--fs-16); line-height: 24px; resize: vertical; field-sizing: content; }
   .is-empty .cols { display: block; max-width: 640px; margin: var(--sp-16) auto 0; } .is-empty .say { position: static; } .is-empty .draft { display: none; }
   .eg { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .eg button { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; min-height: 40px; } .eg button:hover { background: var(--wash-1); } .eg .ui-icon { margin-top: 2px; color: var(--text-muted); }
-  .is-full .eg { display: none; }
+  .is-full .eg, .is-full #bare { display: none; } .say .go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 
   .draft { border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; }
   .draft__head { padding: var(--sp-4) var(--sp-5); display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .draft__head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; }
@@ -48,12 +48,12 @@
       <h1 id="h" tabindex="-1">Describe your business</h1>
       <p id="hint">What you do, who does it, and how clients pay. A few words are enough.</p>
       <div class="ui-field"><label class="ui-sr" for="txt">Your business in your own words</label><textarea class="ui-textarea" id="txt" maxlength="600" aria-describedby="txt-e hint" placeholder="We clean homes every week, with 5 cleaners"></textarea><p class="ui-error" id="txt-e" hidden><i data-ui-icon="alert sm"></i><span>Say what you sell or do, for example “we clean offices at night”.</span></p></div>
-      <div><button class="ui-btn ui-btn--primary" id="make">Draft my set-up</button></div>
+      <div class="go"><button class="ui-btn ui-btn--primary" id="make">Draft my set-up</button><button class="ui-btn ui-btn--ghost" type="button" id="bare">Start with nothing set up</button></div>
       <ul class="eg" id="eg" aria-label="Examples"></ul>
     </form>
     <section class="draft" aria-labelledby="dh"><div class="draft__head"><h2 id="dh" tabindex="-1">Draft set-up</h2><span id="dstat" class="ui-small ui-muted" role="status"></span><button class="ui-btn ui-btn--sm" id="stop" hidden>Stop</button></div><div id="parts"></div><div class="draft__foot"><p id="fnote"></p><button class="ui-btn ui-btn--primary" id="keep"></button></div></section>
   </div>
-  <section class="kept" id="kept" hidden><h1 id="kh" tabindex="-1">Your account is set up</h1><ul id="klist"></ul><div class="go"><button class="ui-btn ui-btn--primary" id="kgo">Add your first job</button><button class="ui-btn" id="kback">Back to the draft</button></div></section>
+  <section class="kept" id="kept" hidden><h1 id="kh" tabindex="-1">Your account is set up</h1><p id="kp" hidden style="margin:var(--sp-1) 0 var(--sp-5);color:var(--text-muted)">Nothing is set up yet. Services, hours and prices can be added as you need them.</p><ul id="klist"></ul><div class="go"><button class="ui-btn ui-btn--primary" id="kgo">Add your first job</button><button class="ui-btn" id="kback">Back to the draft</button></div></section>
 </main>
 <script>
   const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon;
@@ -61,26 +61,29 @@
   const EG = ['I mow lawns and trim hedges on my own, and get paid on the day', 'Two of us cut hair, clients book online, Tuesday to Saturday', 'We teach piano to children after school, 4 teachers, paid monthly'];
   $('eg').innerHTML = EG.map((t) => `<li><button type="button">${I('arrow-right', 'sm')}<span>${t}</span></button></li>`).join('');
   /* A few plain rules stand in for the language service. Each line remembers the words it came from. */
-  const KNOWN = [[/(home|house)s?[^.,]*?(every week|weekly)|(weekly|every week)[^.,]*?(home|house)s?/i, 'Weekly home clean', 140], [/\bclean (homes|houses)\b/i, 'Home clean', 140], [/offices?( at night| in the evenings?)?/i, 'Office clean', 180], [/(end of lease|bond|move[- ]out)( cleans?)?/i, 'End of lease clean', 420], [/windows?/i, 'Window clean', 160], [/carpets?/i, 'Carpet clean', 120], [/ovens?/i, 'Oven clean', 95], [/(mow\w*|lawns?)( lawns?)?/i, 'Lawn mowing', 65], [/hedges?/i, 'Hedge trimming', 180], [/(cut hair|haircuts?)/i, 'Haircut', 75], [/colou?r/i, 'Hair colour', 190], [/piano/i, 'Piano lesson', 70], [/guitar/i, 'Guitar lesson', 70], [/(tutor\w*|maths?)/i, 'Lesson', 70], [/(photo\w*|weddings?)/i, 'Photo session', 320], [/(paint\w*)/i, 'Painting, per day', 480]];
+  const KNOWN = [[/(home|house)s?[^.,]*?(every week|weekly)|(weekly|every week)[^.,]*?(home|house)s?/i, 'Weekly home clean', 140], [/\bclean (homes|houses)\b/i, 'Home clean', 140], [/offices?( at night| in the evenings?)?/i, 'Office clean', 180], [/(end of lease|bond|move[- ]out)( cleans?)?/i, 'End of lease clean', 420], [/windows?/i, 'Window clean', 160], [/carpets?/i, 'Carpet clean', 120], [/ovens?/i, 'Oven clean', 95], [/(mow\w*|lawns?)( lawns?)?/i, 'Lawn mowing', 65], [/hedges?/i, 'Hedge trimming', 180], [/(cut hair|haircuts?)/i, 'Haircut', 75], [/colou?r/i, 'Hair colour', 190], [/(teach|learn)\w* piano|piano (lessons?|teach\w*)/i, 'Piano lesson', 70], [/(teach|learn)\w* guitar|guitar (lessons?|teach\w*)/i, 'Guitar lesson', 70], [/(tutor\w*|maths?)/i, 'Lesson', 70], [/(photograph\w*|photos?|(shoot|film) weddings?)/i, 'Photo session', 320], [/(paint\w*)/i, 'Painting, per day', 480]];
+  const DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
   const NUM = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }, num = (s) => NUM[s.toLowerCase()] ?? +s;
   function read(t) {
     const m = (re) => t.match(re), P = [], S = [];
     for (const [re, name, price] of KNOWN) { const h = m(re); if (h && !(name === 'Home clean' && S.some((x) => x.name === 'Weekly home clean'))) S.push({ k: 's:' + name, name, price, from: h[0] }); }
     if (!S.length) { const own = t.replace(/^\s*(we|i)( am| are|'m|'re)?\s+(run |do |offer |sell |an? )?/i, '').split(/[.,;]| with | and get /)[0].trim(); if (own.split(/\s+/).length && own.length > 3 && /[a-z]{3}/i.test(own)) S.push({ k: 's:own', name: own[0].toUpperCase() + own.slice(1, 40), price: 0, from: own }); }
     if (!S.length) return null;
+    /* A price in the text belongs to the service named last before it. */
+    for (const h of t.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)) { const s = S.filter((x) => t.indexOf(x.from) <= h.index).sort((x, y) => t.indexOf(y.from) - t.indexOf(x.from))[0] ?? S[0]; if (!s.said) { s.price = +h[1].replace(/,/g, ''); s.said = h[0]; } }
     const q = m(/([^.,]*)\bquotes?\b/i), on = m(/book(ing)?s? online|online booking/i), one = m(/on my own|by myself|just me|alone/i), many = m(/\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)( of us| \w*(ers|staff|people|cleaners|stylists))/i);
-    const due = m(/within (\d+) days|(\d+) days|on the day|straight away|monthly|every month/i), days = m(/(mon|tues|wednes|thurs|fri|satur|sun)day to (mon|tues|wednes|thurs|fri|satur|sun)day/i), late = m(/at night|evenings?|after school/i);
+    const due = m(/within (\d+) days|(\d+) days(?! a week)|on the day|straight away|monthly|every month/i), days = m(/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(?:to|until|till|through|-|–)\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*/i), week = m(/every day|(7|seven) days a week/i), late = m(/at night|evenings?|after school/i);
     const dv = !due ? '14 days' : /day$|straight/.test(due[0]) && !/\d/.test(due[0]) ? 'on the day' : /month/.test(due[0]) ? 'once a month' : (due[1] ?? due[2]) + ' days';
     P.push({ id: 'services', name: 'Services', lines: S.map((s) => ({ ...s, type: 'service' })) });
     P.push({ id: 'booking', name: 'Bookings', lines: [{ k: 'b', type: 'select', label: 'New work starts with', value: q && !/^\s*$/.test(q[0]) ? 'a quote for big jobs' : on ? 'a booking on your page' : 'a call or message', opts: ['a call or message', 'a booking on your page', 'a quote every time', 'a quote for big jobs'], from: q?.[0].trim() ?? on?.[0] }] });
     P.push({ id: 'team', name: 'Team', lines: [{ k: 't', type: 'number', label: 'People who do the work', value: one ? 1 : many ? num(many[1]) : 1, from: one?.[0] ?? many?.[0] }] });
-    P.push({ id: 'hours', name: 'Working hours', lines: [{ k: 'd', type: 'select', label: 'Days', value: days ? days[0][0].toUpperCase() + days[0].slice(1) : 'Monday to Friday', opts: ['Monday to Friday', 'Monday to Saturday', 'Tuesday to Saturday', 'Every day'], from: days?.[0] }, { k: 'h', type: 'select', label: 'Times', value: late ? (/school/i.test(late[0]) ? '3:00 pm to 7:00 pm' : '8:00 am to 10:00 pm') : '8:00 am to 5:00 pm', opts: ['8:00 am to 5:00 pm', '9:00 am to 6:00 pm', '8:00 am to 10:00 pm', '3:00 pm to 7:00 pm'], from: late?.[0] }] });
+    P.push({ id: 'hours', name: 'Working hours', lines: [{ k: 'd', type: 'select', label: 'Days', value: days ? `${DAYS[days[1].toLowerCase()]} to ${DAYS[days[2].toLowerCase()]}` : week ? 'Every day' : 'Monday to Friday', opts: ['Monday to Friday', 'Monday to Saturday', 'Tuesday to Saturday', 'Every day'], from: days?.[0] ?? week?.[0] }, { k: 'h', type: 'select', label: 'Times', value: late ? (/school/i.test(late[0]) ? '3:00 pm to 7:00 pm' : '8:00 am to 10:00 pm') : '8:00 am to 5:00 pm', opts: ['8:00 am to 5:00 pm', '9:00 am to 6:00 pm', '8:00 am to 10:00 pm', '3:00 pm to 7:00 pm'], from: late?.[0] }] });
     P.push({ id: 'invoices', name: 'Invoices', lines: [{ k: 'i', type: 'select', label: 'Clients pay', value: dv, opts: ['on the day', '7 days', '14 days', '30 days', 'once a month'], from: due?.[0] }] });
     P.forEach((p) => p.lines.forEach((l) => { if (l.opts && !l.opts.includes(l.value)) l.opts.unshift(l.value); }));
     return P;
   }
   let parts = [], out = new Set(), mine = new Map(), timer = 0, shown = 0;   // mine: what the person changed, kept when the draft is made again
-  const src = (l) => (mine.has(l.k) ? 'You changed this' : l.type === 'service' && l.from ? `“${E(l.from)}”<br>${l.price ? 'Price is our guess' : 'Add a price'}` : l.from ? `“${E(l.from)}”` : '<span class="ui-badge ui-badge--outline">Our guess</span>');
+  const src = (l) => (mine.has(l.k) ? 'You changed this' : l.type === 'service' && l.from ? `“${E(l.from)}”<br>${l.said ? `“${E(l.said)}”` : l.price ? 'Price is our guess' : 'Add a price'}` : l.from ? `“${E(l.from)}”` : '<span class="ui-badge ui-badge--outline">Our guess</span>');
   const field = (l) => {
     const v = mine.get(l.k) ?? {};
     if (l.type === 'service') return `<input class="ui-input" data-k="${E(l.k)}" data-f="name" value="${E(v.name ?? l.name)}" aria-label="Service"><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-k="${E(l.k)}" data-f="price" value="${E(v.price ?? (l.price || ''))}" aria-label="Price of ${E(v.name ?? l.name)}"></span>`;
@@ -94,7 +97,7 @@
   function foot() {
     const n = parts.filter((p) => !out.has(p.id)).length, busy = shown < parts.length;
     $('keep').textContent = n === 1 ? 'Set up this part' : `Set up ${n === parts.length && n ? 'these' : 'the'} ${n} parts`; $('keep').disabled = busy || !n; $('fnote').textContent = busy ? 'You can read along and stop.' : n ? 'Nothing is made until you press this.' : 'Every part is left out. Put one back first.';
-    const g = parts.filter((p) => !out.has(p.id)).flatMap((p) => p.lines).filter((l) => !mine.has(l.k) && (!l.from || l.type === 'service')).length;
+    const g = parts.filter((p) => !out.has(p.id)).flatMap((p) => p.lines).filter((l) => !mine.has(l.k) && (!l.from || (l.type === 'service' && !l.said))).length;
     $('dstat').textContent = busy ? 'Drafting' : g ? `${g} guess${g > 1 ? 'es' : ''} to check` : 'Nothing left to check'; $('stop').hidden = !busy; $('make').disabled = busy;
   }
   const all = (fresh) => { $('parts').innerHTML = parts.map((p) => part(p, fresh)).join(''); foot(); };
@@ -103,11 +106,12 @@
     if (!P) return $('txt').focus();
     parts = P; view('full'); shown = slow ? 0 : parts.length; clearTimeout(timer);
     if (!slow) return all(); $('parts').innerHTML = bones.repeat(parts.length); foot();
-    const step = () => { $('parts').children[shown].outerHTML = part(parts[shown], true); shown++; foot(); if (shown < parts.length) timer = setTimeout(step, 420); else ui.say(`Draft ready. ${$('dstat').textContent}`); };
+    const step = () => { $('parts').children[shown].outerHTML = part(parts[shown], true); shown++; const on = document.activeElement === $('stop'); foot(); if (on && $('stop').hidden) $('dh').focus({ preventScroll: true }); if (shown < parts.length) timer = setTimeout(step, 420); else ui.say(`Draft ready. ${$('dstat').textContent}`); };
     timer = setTimeout(step, 600); if (innerWidth <= 960) { $('dh').scrollIntoView({ block: 'start' }); }
   }
   function view(v) { $('page').className = `wrap is-${v}`; $('cols').hidden = v === 'kept'; $('kept').hidden = v !== 'kept'; $('over').hidden = v !== 'full'; $('make').textContent = v === 'full' ? 'Draft again' : 'Draft my set-up'; $('make').className = v === 'full' ? 'ui-btn' : 'ui-btn ui-btn--primary'; $('hint').textContent = v === 'full' ? 'Change the text and draft again. What you changed by hand stays.' : 'What you do, who does it, and how clients pay. A few words are enough.'; }
-  $('say').onsubmit = (e) => { e.preventDefault(); draft(true); };
+  $('say').onsubmit = (e) => { e.preventDefault(); draft(true); if (shown < parts.length) $('dh').focus({ preventScroll: true }); };
+  $('bare').onclick = () => { parts = []; done(); };
   $('txt').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('say').requestSubmit(); } });
   $('txt').addEventListener('input', () => { $('txt-e').hidden = true; $('txt').removeAttribute('aria-invalid'); });
   $('eg').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('txt').value = b.textContent; $('txt-e').hidden = true; $('make').focus(); } };
@@ -120,9 +124,10 @@
   function done() {
     const T = { services: (p) => p.lines.map((l) => `${val(l, 'name')}${+val(l, 'price') ? ', $' + val(l, 'price') : ', no price yet'}`).join('. '), booking: (p) => `New work starts with ${val(p.lines[0])}`, team: (p) => (+val(p.lines[0]) === 1 ? 'Just you' : `${val(p.lines[0])} people, to invite when you are ready`), hours: (p) => `${val(p.lines[0])}, ${val(p.lines[1])}`, invoices: (p) => (/days/.test(val(p.lines[0])) ? `Due in ${val(p.lines[0])}` : `Paid ${val(p.lines[0])}`) };
     $('klist').innerHTML = parts.map((p) => (out.has(p.id) ? `<li>${I('minus')}<span>${p.name}<small>Left out. You can set it up in Settings.</small></span></li>` : `<li>${I('check')}<span>${p.name}<small>${E(T[p.id](p))}</small></span></li>`)).join('');
+    const bare = !parts.length; $('kh').textContent = bare ? 'Your account is open' : 'Your account is set up'; $('kp').hidden = !bare; $('klist').hidden = bare; $('kback').textContent = bare ? 'Describe it after all' : 'Back to the draft';
     view('kept'); $('kh').focus(); scrollTo(0, 0);
   }
-  $('keep').onclick = done; $('kback').onclick = () => { view('full'); all(); $('dh').focus(); }; $('kgo').onclick = () => ui.toast('The form for a new job opens here');
+  $('keep').onclick = done; $('kback').onclick = () => { if (!parts.length) { view('empty'); return $('txt').focus(); } view('full'); all(); $('dh').focus(); }; $('kgo').onclick = () => ui.toast('The form for a new job opens here');
   function start(s) {
     clearTimeout(timer); out.clear(); mine.clear(); $('txt-e').hidden = true; $('txt').removeAttribute('aria-invalid'); $('txt').value = s === 'asked' ? '' : s === 'unclear' ? '???' : FIRST;
     if (s === 'asked') return view('empty'); if (s === 'unclear') { view('empty'); $('txt-e').hidden = false; return $('txt').setAttribute('aria-invalid', 'true'); }

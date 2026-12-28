@@ -179,7 +179,10 @@
     if (wrong(c, err)) { c.select(); if (code.tries < 1 || clock.now() > code.until) { c.disabled = true; code.again = 0; id('again').disabled = false; id('again').focus(); } return false; }
     prove(true); mailOut(); ui.say('The code is right. Now choose a new password.'); id('pw').focus(); return true;
   };
-  id('code').oninput = (e) => { const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== v) c.value = v; if (v.length === 6) check(); else clear('code'); };
+  /* A field that is put in order at every key: the text goes in the way typing does, so Ctrl+Z keeps working. */
+  let tidying = false; const undoing = (e) => !!e?.inputType?.startsWith('history');
+  const retype = (el, text) => { if (el.value === text) return; if (document.activeElement !== el) { el.value = text; return; } tidying = true; el.select(); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) el.value = text; tidying = false; };
+  id('code').oninput = (e) => { if (tidying) return; const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (!undoing(e)) retype(c, v); if (v.length === 6) check(); else clear('code'); };
   id('again').onclick = () => { clear('code'); id('code').disabled = false; id('code').value = ''; id('none').hidden = true; hold(); newCode(code.to); id('code').focus(); ui.say('A new code is on its way. Only the newest one works.'); };
   id('back').onclick = id('back2').onclick = () => { code.live = null; mailOut(); show('signin'); id('in-pw').focus(); };
   id('fix').onclick = () => { code.live = null; mailOut(); show('ask'); clear('ask-mail'); id('ask-mail').value = code.to; id('ask-mail').focus(); id('ask-mail').select(); };

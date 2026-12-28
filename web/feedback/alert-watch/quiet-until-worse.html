@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mute until threshold</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 960px; gap: var(--sp-6); }
+  .card { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .card:focus { outline: 0; } .card.is-back { border-color: var(--bad); }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: start; padding: 20px 24px 0; } .top > div { flex: 1 1 320px; min-width: 0; } .top h1, .top p { margin: 0; } .top h1 { margin-top: 6px; } .top p { margin-top: 2px; }
+  .plot { position: relative; margin: 20px 24px 0; height: 190px; } .plot svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; } .plot path { fill: none; stroke: var(--text); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+  .zone { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); } .ln { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--line-field); } .ln span { position: absolute; left: 0; bottom: 2px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; } #usual span { bottom: auto; top: 3px; } .ln.lim { border-top: 2px solid var(--accent); } .ln.lim span { color: var(--text); font-weight: var(--fw-medium); }
+  .now { position: absolute; right: 0; width: 11px; height: 11px; margin: -5.5px -5.5px 0 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--surface); } .now b { position: absolute; right: 0; bottom: 14px; font-size: var(--fs-13); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; } .is-back .now { background: var(--bad); }
+  .ends { display: flex; justify-content: space-between; margin: 6px 24px 0; font-size: var(--fs-12); color: var(--text-muted); }
+  .set { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: end; padding: 20px 24px; margin-top: 16px; border-top: 1px solid var(--line); } .set .ui-field:first-child { width: 170px; } .set .ui-field:nth-child(2) { width: 210px; } .set .do { display: flex; gap: 8px; margin-left: auto; }
+  .set .ui-error { flex-basis: 100%; margin: 0; } 
+  .is { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 16px 24px; margin-top: 16px; border-top: 1px solid var(--line); } .is p { margin: 0; flex: 1 1 280px; } .is .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .try { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); } .try output { font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+  .others { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .o { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .o b { font-weight: var(--fw-strong); } .o p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .top { padding: 16px 16px 0; } .plot, .ends { margin-inline: 16px; } .plot { height: 160px; } .set, .is { padding: 16px; } .set .ui-field:first-child, .set .ui-field:nth-child(2) { width: 100%; } .set .do, .set .do .ui-btn { flex: 1; margin: 0; } .is .do, .is .do .ui-btn { flex: 1; } .o { grid-template-columns: minmax(0, 1fr); } .o .ui-btn { justify-self: start; } .try { grid-template-columns: minmax(0, 1fr) auto; } .try label { grid-column: 1; grid-row: 1; } .try output { grid-column: 2; grid-row: 1; } .try input { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <article class="card" id="card" tabindex="-1" aria-labelledby="t">
+    <div class="top"><div><span id="b"></span><h1 class="ui-title" id="t"></h1><p class="ui-muted" id="s"></p></div></div>
+    <div class="plot" id="plot"><div class="zone" id="zone"></div><div class="ln" id="usual"><span>Usually 1.2 hours</span></div><div class="ln lim" id="lim"><span id="lim-t"></span></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Time to a first reply over seven days: near 1.2 hours until 23 December, since then about 4.5"><path id="path"/></svg><span class="now" id="now"><b id="now-t"></b></span></div>
+    <div class="ends" aria-hidden="true"><span>21 December</span><span>Now</span></div>
+    <form class="set" id="set" novalidate>
+      <div class="ui-field"><label class="ui-label" for="l">Tell me again above</label><div class="ui-control"><input class="ui-input ui-input--num" id="l" inputmode="decimal" value="6.0" autocomplete="off"><span class="ui-control__affix">hours</span></div></div>
+      <div class="ui-field"><label class="ui-label" for="d">or on this day</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="d" data-value="2027-01-08" data-min="2026-12-29" data-max="2027-01-27"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="do"><button class="ui-btn ui-btn--primary">Mute until worse</button></div>
+      <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span id="err-t"></span></p>
+    </form>
+    <div class="is" id="is" hidden><p id="is-t"></p><div class="do" id="is-do"></div></div>
+  </article>
+  <div class="try" id="try" hidden><label for="r">Try it: change the reading</label><input class="ui-range" type="range" id="r" min="1" max="8" step="0.1" value="4.8"><output for="r" id="r-o"></output></div>
+  <section><div class="ui-heading"><h2>Other alerts</h2></div><ul class="others" id="others"></ul></section>
+</main>
+
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state, MAX = 9.6;
+  const base = [1.2, 1.1, 1.3, 1.2, 1.2, 1.3, 1.1, 1.2, 3.6, 4.2, 4.4, 4.1, 4.5, 4.3, 4.6, 4.4, 4.7, 4.5, 4.4, 4.6];
+  // mode: open (being set), quiet, back (worse than the limit, or the day came), over (normal again)
+  let mode = 'open', lim = 6, until = '2027-01-08', now = 4.8, feed = '';
+  if (state === 'silenced') mode = 'quiet';
+  if (state === 'within-limit') { mode = 'quiet'; now = 5.7; }
+  if (state === 'back-louder') { mode = 'back'; now = 6.4; }
+  const f = (v) => `${v.toFixed(1)} hours`, date = () => { const d = ui.date.fromIso(until); return `${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; }, y = (v) => 100 - Math.min(v, MAX) / MAX * 100;
+  function reading() {
+    const v = [...base, now]; $('path').setAttribute('d', v.map((n, k) => `${k ? 'L' : 'M'}${(k / (v.length - 1) * 100).toFixed(2)} ${y(n).toFixed(2)}`).join(''));
+    $('now').style.top = `${y(now)}%`; $('now-t').textContent = `${now.toFixed(1)} hours`; $('r-o').textContent = `${now.toFixed(1)} hours`;
+  }
+  function limit() { $('usual').style.top = `${y(1.2)}%`; $('lim').style.top = `${y(lim)}%`; $('zone').style.height = `${100 - y(lim)}%`; $('lim-t').textContent = mode === 'open' ? `Quiet up to ${lim.toFixed(1)} hours` : `You hear about it above ${lim.toFixed(1)} hours`; $('lim').hidden = $('zone').hidden = mode === 'over'; }
+  const buttons = (l) => l.map(([id, t, p]) => `<button class="ui-btn${p ? ' ui-btn--primary' : ''}" id="${id}">${t}</button>`).join('');
+  function draw(focus) {
+    $('card').classList.toggle('is-back', mode === 'back'); $('set').hidden = mode !== 'open'; $('is').hidden = mode === 'open'; $('try').hidden = !['quiet', 'back', 'over'].includes(mode);
+    $('b').innerHTML = { open: '<span class="ui-badge ui-badge--warn">Known problem</span>', quiet: '<span class="ui-badge">Muted</span>', back: '<span class="ui-badge ui-badge--bad">Worse than you accepted</span>', over: '<span class="ui-badge ui-badge--good">Back to normal</span>' }[mode];
+    $('t').textContent = mode === 'back' ? `Support replies now take ${f(now)}` : 'Support replies are slow';
+    $('s').textContent = mode === 'over' ? `${f(now)}, as usual. The mute has ended by itself.` : mode === 'back' ? `You accepted up to ${lim.toFixed(1)} on 28 December. Usually it is 1.2.` : `${f(now)}, since 23 December. Two people are on leave until 8 January.`;
+    $('is-t').textContent = { quiet: `Muted by you. We tell you above ${f(lim)}, or on ${date()}, whichever comes first.`, back: 'You and Mei got a message at 10:42 am.', over: 'If replies slow down again, that is a new alert.' }[mode] ?? '';
+    $('is-do').innerHTML = { quiet: buttons([['edit', 'Change limit'], ['un', 'Unmute']]), back: buttons([['edit', 'Accept a higher limit'], ['call', 'Call Mei', true]]), over: '' }[mode] ?? '';
+    reading(); limit();
+    $('others').innerHTML = `<li class="o"><div><b>The bank feed needs a new sign-in</b><p>${feed ? `Muted until ${feed}. It has no number, so only a day can end the mute.` : 'No transactions since Sunday 6:00 pm.'}</p></div><button class="ui-btn ui-btn--sm" id="feed">${feed ? 'Unmute' : 'Mute until tomorrow'}</button></li>
+      <li class="o"><div><b>Card payments are failing</b> <span class="ui-badge ui-badge--bad">Critical</span><p>6 of the last 20 since 10:21 am. Critical alerts cannot be muted.</p></div></li>`;
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  const bad = (t, el) => { $('err-t').textContent = t; $('err').hidden = !t; for (const i of ['l', 'd']) if ($(i) === el) { $(i).setAttribute('aria-invalid', 'true'); $(i).setAttribute('aria-describedby', 'err'); el.focus(); } else if (i === 'l') $(i).removeAttribute('aria-invalid'); };
+  const read = () => parseFloat($('l').value.replace(',', '.'));
+  $('l').addEventListener('input', () => { const v = read(); if (v > now && v <= 48) { lim = v; limit(); if (!$('err').hidden) bad(''); } });
+  $('set').addEventListener('submit', (e) => {
+    e.preventDefault(); const v = read(), day = $('dbox').uiValue;
+    if (!(v > now)) return bad(`It is at ${now.toFixed(1)} now, so the limit has to be higher. ${(Math.ceil(now * 1.25 * 2) / 2).toFixed(1)} would leave some room.`, $('l'));
+    if (v > 48) return bad('That is more than two days. Write the limit in hours, such as 6.0', $('l'));
+    if (!day) return bad('Choose a day, so the mute cannot be forgotten.', $('d'));
+    bad(''); lim = v; until = day; mode = 'quiet'; draw('#card'); ui.toast('Muted until it gets worse.', { action: 'Undo', onAction() { mode = 'open'; draw('#l'); } });
+  });
+  document.addEventListener('click', (e) => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'un') { mode = 'open'; draw('#card'); ui.say('Unmuted'); }
+    if (id === 'edit') { if (mode === 'back') { lim = Math.ceil(now * 1.25 * 2) / 2; ui.write($('l'), lim.toFixed(1)); } mode = 'open'; draw('#l'); }
+    if (id === 'call') { e.target.closest('button').textContent = 'Calling Mei'; ui.say('Calling Mei'); setTimeout(() => { if ($('call')) $('call').textContent = 'Call Mei again'; }, 2500); }
+    if (id === 'feed') { feed = feed ? '' : 'tomorrow, 8:00 am'; draw('#feed'); }
+  });
+  $('r').addEventListener('input', () => {
+    now = +$('r').value; const next = now <= 1.5 ? 'over' : now > lim ? 'back' : mode === 'back' ? 'back' : 'quiet';
+    if (next !== mode) { mode = next; draw(); ui.say($('t').textContent); } else { reading(); if (mode !== 'over') { if (mode === 'back') $('t').textContent = `Support replies now take ${f(now)}`; $('s').textContent = mode === 'back' ? $('s').textContent : `${f(now)}, since 23 December. Two people are on leave until 8 January.`; } }
+  });
+  // The second press of a double-click never lands on what has just moved under the pointer.
+  document.addEventListener('click', (e) => { if (e.detail > 1 && e.target.closest('button')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  $('r').value = now; $('l').value = lim.toFixed(1); draw();
+</script>
+</body>
+</html>

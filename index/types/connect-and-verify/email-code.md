@@ -84,4 +84,5 @@ One column. The number pad opens, and the phone offers the code from the email a
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [DNS record verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/copy-and-check.md): Copy the records to your domain host, and each is checked and compared on its own.
 - [Email-only sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/email-only.md) in Sign-up and joining: Type your email, open the link we send, and you are in. No password.
+- Alternative to [Email with a one-time code](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/one-time-code-email.md) in Transactional emails: Shows a six-digit code to type in the window you came from. There is no link.
 - Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/small-deposit-proof.md): We send 1 cent with a code to your bank account, and you type the code here.

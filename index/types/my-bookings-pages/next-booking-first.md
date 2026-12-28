@@ -22,14 +22,14 @@ Rebuild it with the product's own components.
 4. Buttons: the thing to show (filled), Change, Cancel, All details.
 5. Under a line: until when changing and cancelling is possible, and what each costs.
 6. Right third: a map with the place, the address and Directions.
-7. "Needs an answer": what was moved, overlaps or is unpaid. The title opens the booking, the buttons answer it. Missing when there is nothing.
+7. "Needs an answer": what was moved, clashes or is unpaid. The title opens the booking, the buttons answer it, and a clash has a button that moves the other booking. Missing when there is nothing.
 8. "After that": four rows with day, title and hours, place, one button. "Show all 8".
 9. "Past and cancelled": the last two. "Show all 10".
 
 ## Flow
 
 1. The page opens. The largest line is the answer.
-2. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).
+2. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).
 3. On the day, the large line becomes "Leaves in 45 minutes" and the ticket replaces the map, one per person.
 4. Change opens a dialog with the other times, each with its full price difference ("+$24.00", "$18.00 back", "No extra cost") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: "Move it and pay $24.00".
 5. Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: "Cancel and get $238.50 back". The other button says "Keep it" and is reached first. Undo stays for 6 seconds.
@@ -42,11 +42,12 @@ Rebuild it with the product's own components.
 - The countdown starts at 60 minutes and counts in whole minutes. Before that the clock time is the large line.
 - On the day the filled button is Directions, because the ticket is already there. On a phone it stays Show 4 tickets.
 - Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.
-- Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.
-- In "Needs an answer" an overlap shows once, at the booking that can still be answered, and is not repeated at the other.
+- Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long ("Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min"). Rooms and hired cars never count.
+- In "Needs an answer" a clash shows once, with ways to move either booking: Other times for this one, "Move your table at The Jetty Kitchen" for the other.
 - Times are those of the place. If the zone changes on the way, both are written: "6:15 pm in Adelaide is 6:45 pm in Melbourne".
 - Cancelling the next one puts the following one on top at once, with Undo.
 - After a move the hour to be there and the second time zone are worked out again from the new time.
+- If nothing comes back but the time can still be changed, the cancel dialog says until when and offers "Change the time instead".
 
 ## States
 
@@ -64,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Large line in 26 px, facts, then the filled button in full width with Change and Cancel side by side under it. The map, or on the day the ticket, follows at the end of the card.
+Large line in 26 px, facts, then the filled button in full width. Under it, two by two: Directions, Change, Cancel, All details. The map goes, because Directions opens the map app. On the day the ticket follows at the end of the card.
 
 ## Accessibility
 
@@ -98,9 +99,9 @@ Large line in 26 px, facts, then the filled button in full width with Change and
 
 ## Tested by agents, not by people
 
-- Feel: The answer is there before you look for it; everything after the first booking is a scroll away.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
-- Easy: Time, place, hour to be there and what to bring without a press; A moved, overlapping or unpaid booking is answered right under the first
-- Hard: Old and far-off bookings are behind Show all; 2,321 px long on a phone
+- Feel: Opens on the answer. The rest is one long page, calm enough, but old bookings sit at its very end.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: Time, place and hour to be there without a press, the way there with one; A clash can be solved from either side without looking for the booking
+- Hard: Past bookings are at the bottom, behind Show all; No search, so an old one is found by reading
 - Still open: No search; with more than about ten bookings use the list
 - Verdict: ship

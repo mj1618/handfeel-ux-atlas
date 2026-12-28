@@ -11,7 +11,7 @@ A new idea of this library, not seen in a product yet. Other ways ask for lists 
 - Best for: New customers who switch from paper, a calendar or a chat and have this week’s work in their head
 - Avoid when: People come without any work yet, or an entry needs more than about six facts
 - Gains: Ends with real work in the product, not only settings; No questions, no terms to learn; Only holds what the person really uses
-- Costs: Typing, which is slow on a phone; Reading loose lines well takes care to build; Settings nobody can see in a job still have to be asked later
+- Costs: Typing, which is slow on a phone; Reading loose lines well takes care to build, and some lines need a second look; Settings nobody can see in a job still have to be asked later
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/set-up-from-first-entries.html (add `?state=empty`, `?state=no-commas`, `?state=similar`, `?state=schedule`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/set-up-from-first-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/set-up-from-first-entries-phone.jpg)
 
@@ -21,7 +21,7 @@ A new idea of this library, not seen in a product yet. Other ways ask for lists 
 2. A pad of lines. The first empty one shows an example
 3. Under each line what was understood: day and time, client, service, length and price, person
 4. Right: “Set up so far”, with services, clients, team and working hours
-5. Under the pad “Open my schedule”
+5. Under the pad “Open my schedule”. Before the first job, “Start with an empty schedule” stands beside it
 
 ## Flow
 
@@ -34,8 +34,9 @@ A new idea of this library, not seen in a product yet. Other ways ask for lists 
 ## Behaviour
 
 - Commas part client, service and person, in that order. Day, time, length and price are found anywhere in the line
-- Tue, Tuesday, tomorrow, 4 Jan and “every Mon” all work. A weekday means the next one, today included. 9 means morning, 2 means afternoon
-- Without commas, names from earlier lines are found. Otherwise it asks which part is the client
+- Tue, Tuesday, tomorrow, 4 Jan and “every Mon” all work. A weekday means the next one, today included; “next Tue” means the one in the week after this. The date is always shown. 9 means morning, 2 means afternoon
+- Without commas, “tuning for Mrs Okafor” is read as service and client, and names from earlier lines are found. Otherwise it asks which part is the client, words with capitals first
+- More than three parts between commas: it says which part is left over and asks to take a comma out
 - A name almost like an earlier one asks “Is this the same as …?” It is never joined silently
 - An answer is written into the line, so the line is always the truth and undo works
 - Everything at the right comes from the lines. Change or delete a line and it follows
@@ -52,6 +53,7 @@ A new idea of this library, not seen in a product yet. Other ways ask for lists 
 - No commas: “Which part is the client?”
 - Almost the same: “Is “Weekly cleen” the same as Weekly clean?”
 - Schedule: the jobs by day
+- Started empty: “No jobs yet” with “Add your first job”
 
 ## Keyboard
 

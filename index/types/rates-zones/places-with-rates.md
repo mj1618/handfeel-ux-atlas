@@ -4,12 +4,12 @@
 Countries are grouped into zones, each with its prices; places in no zone are listed last.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Delivery prices of a shop that sends to a few regions, with one to four rates in each.
 - Avoid when: There is one price everywhere, or prices change with every kilogram: then use a single field or a rate table.
 - Gains: Reads like the answer to “what does delivery to Japan cost?”; Places nobody covers are visible, with the demand there; A postcode zone inside a country needs no extra concept
-- Costs: Raising all prices means opening every rate; Gets long above ten zones; Two zones can claim the same postcode, which needs a check
+- Costs: Raising all prices means opening every rate, and a change starts at once, never on a later day; Gets long above ten zones; Two zones can claim the same postcode, which needs a check
 - Seen in: Shopify, WooCommerce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/places-with-rates.html (add `?state=editing`, `?state=overlap`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/places-with-rates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/places-with-rates-phone.jpg)
@@ -44,6 +44,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Zones show five places, then “and 12 more”, when they have seven or more
 - Demand counts checkouts that stopped at the address. A country drops off the short list once it is in a zone
 - Closing the panel by pressing outside does nothing, so typed work is not lost
+- Saving a rate has Undo for ten seconds. The focus goes back to that rate, or to the next country in “Not covered”
+- A second press of a double press on Save is ignored, so it cannot open the rate behind the dialog
+- “Free from an order total” with no amount is an error, never silently dropped
 
 ## States
 
@@ -55,7 +58,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: through zones, their rates and the actions in reading order
-- Enter on a rate: open it
+- Enter on a rate: open it, with the price selected and ready to type over
+- Enter in a form: save
 - Escape in a panel: close without saving, focus goes back to the button
 - Arrow keys: move in the zone menu
 
@@ -93,3 +97,12 @@ One column: zone name and places, then its rates over the full width. The zone p
 - Alternative to [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
 - Alternative to [Service area editor](https://mj1618.github.io/handfeel-ui-library/index/types/maps/service-area.md) in Maps and locations: Set where you deliver by distance, by district or by drawing, and test an address.
 - Alternative to [Map pin picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a price list. Every place, its prices and the places left out are on one page, and one press opens any price.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: A new price took two presses: the rate, a figure, Enter; It is the only one that lists the places with no rate and offers the fix in the same row; A search for a country that does not exist says so, and a wrong postcode is explained under the field
+- Hard: No start day, so a planned rise has to be done on the day itself; All prices up means opening each rate; The page is long with six zones, most of all on a phone
+- Still open: Closing the zone panel with Escape drops what was typed, without asking
+- Verdict: ship

@@ -128,7 +128,7 @@
     /* The number changes the line, the total and the button. A number that had to be corrected is shown first, not paid with the same press. */
     let qty = 1, held = 0; const count = (v) => { qty = v; if (many.price) go = 'Pay $' + many.price * v; d.querySelector('.sum').innerHTML = '<p><span>' + v + ' x ' + many.name + '</span><b class="ui-num">' + (many.price ? '$' + many.price * v : 'Sold out') + '</b></p>'; if (n && many.price) d.querySelector('[for=ask-n]').textContent = 'Name on the ticket' + (v > 1 ? 's' : ''); how(); };
     byId('ask-q')?.addEventListener('input', (e) => { const v = +e.target.value; if (Number.isInteger(v) && v >= 1 && v <= many.max) count(v); });
-    byId('ask-q')?.addEventListener('change', (e) => { const v = Math.max(1, Math.min(many.max, Math.round(+e.target.value) || 1)); if (v !== +e.target.value) held = Date.now(); e.target.value = v; count(v); });
+    byId('ask-q')?.addEventListener('change', (e) => { const v = Math.max(1, Math.min(many.max, Math.round(+e.target.value) || 1)); if (v !== +e.target.value) held = Date.now(); ui.write(e.target, v); count(v); });
     byId('ask-f').onsubmit = (e) => { e.preventDefault(); if (busy || Date.now() - held < 600) return; const bad = [n && mark(n, n.value.trim() ? '' : 'Enter the name for the ticket.') && n, mark(m, mailWrong(m.value.trim())) && m].filter(Boolean); if (bad.length) return bad[0].focus(); busy = true; b.setAttribute('aria-busy', 'true'); setTimeout(() => { ui.close('ask'); done({ name: n?.value.trim(), mail: m.value.trim(), invoice: !!d.querySelector('[value=invoice]')?.checked, extra: byId('ask-x')?.value, n: qty }); }, 700); };
     ui.open('ask');
   }

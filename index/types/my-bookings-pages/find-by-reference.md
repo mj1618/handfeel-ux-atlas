@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Trains, hotels, restaurants, parcels of travel and events that people book as guests
 - Avoid when: Customers come every week and sign in anyway, or a booking shows health details
 - Gains: Works for guests, and for somebody who only has the mail; Every action and its cost beside the facts, nothing else on the page; A relative or colleague can look after one booking without seeing the rest
-- Costs: Without the number it is slow: an email, a mail, a link, and only then the booking; One booking at a time: overlaps and trips stay invisible; Number and name are weak proof, so keep card and contact details covered
+- Costs: Without the number it is slow: an email, a mail, a link, and only then the booking; One booking at a time: a clash is never mentioned, and a trip stays in pieces; Number and name are weak proof, so keep card and contact details covered
 - Seen in: VIA Rail (name and confirmation number), Amtrak (reservation number with email or phone)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/find-by-reference.html (add `?state=look-up`, `?state=not-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/find-by-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/find-by-reference-phone.jpg)
@@ -26,10 +26,10 @@ Rebuild it with the product's own components.
 
 1. Type the number and the last name, press Enter.
 2. The booking opens under the form and the focus goes to its title.
-3. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).
-4. Change opens a dialog with the other times, each with its full price difference ("+$24.00", "$18.00 back", "No extra cost") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: "Move it and pay $24.00".
+3. The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).
+4. Change opens a dialog with the other times, each with its full price difference ("+$24.00", "$18.00 back", "No extra cost"). The button is disabled until one is chosen, then says what it does: "Move it and pay $24.00".
 5. Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: "Cancel and get $238.50 back". The other button says "Keep it" and is reached first. Undo stays for 6 seconds.
-6. No number: give the email, Enter sends it. The page says the same whether there are bookings or not. The mail lists them with a link each.
+6. No number: give the email, Enter sends it. The page says the same whether there are bookings or not. The mail lists coming and past ones with a link each.
 
 ## Behaviour
 
@@ -37,12 +37,13 @@ Rebuild it with the product's own components.
 - The last name of any traveller on the booking fits, not only of the person who paid.
 - Numbers never use the letters O and I. A miss says so, because that is the usual reason.
 - A miss keeps what was typed, selects the number, and does not say which of the two was wrong.
-- After five misses in ten minutes, wait or have the mail sent.
+- After a second miss the note also offers to have the mail sent. Limit tries on the server: number and name can be guessed.
 - Links in the mail work for 24 hours. After that they open the form with the number filled in.
 - The email address is shown as e•••@marsh.example, cards by their last four digits.
 - Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.
-- Overlaps with other bookings (the demo shows one) belong here only if this product lets the holder of one booking know about the others. Usually it should not.
+- A clash with another booking is not mentioned, neither on the page nor in the list of other times. Number and name open one booking, and the holder may be somebody else.
 - After a move the hour to be there and the second time zone are worked out again from the new time.
+- If nothing comes back but the time can still be changed, the cancel dialog says until when and offers "Change the time instead".
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The two fields side by side, Find under them. Then title and day with the place and the hour to be there, then what was moved or overlaps, then "What you can do" with the tickets as the first button, then all facts.
+The two fields side by side, Find under them. Then title and day, the place and the hour to be there with Directions beside them, then what was moved, then "What you can do" with the tickets as the first button, then all facts.
 
 ## Accessibility
 
@@ -90,9 +91,9 @@ The two fields side by side, Find under them. Then title and day with the place 
 
 ## Tested by agents, not by people
 
-- Feel: Excellent with the number in hand, tedious without it.
-- Reached 10 of 10 goals, 4 presses on average, ease 4.3 of 7
-- Easy: All facts and every action with its cost on one page; Small letters, spaces and dashes in the number are accepted
-- Hard: Any other booking costs 5 or 6 presses and an email; Comparing two bookings means opening one after the other
-- Still open: A clash with another booking is named here; many products should not show that to the holder of one number
+- Feel: Very good for the one booking you hold the number of. Anything that takes two bookings is work.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 4.8 of 7
+- Easy: Everything and its cost on one page; lf-7k 2q in small letters with dash and space was accepted
+- Hard: Making room for both on 31 December took 7 presses and two numbers typed; It does not say that two bookings clash; you have to know
+- Still open: The person must know about a clash: the page may not tell the holder of one number about other bookings
 - Verdict: ship

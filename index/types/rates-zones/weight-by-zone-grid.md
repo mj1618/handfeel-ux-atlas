@@ -4,12 +4,12 @@
 Weights down the side, zones across the top; type prices or paste them from a spreadsheet.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Parcel prices by weight, carrier rate cards, and any fee that depends on two things.
 - Avoid when: Each place has only one or two prices: the table would be mostly empty.
 - Gains: Every price on one screen, easy to compare; Pastes straight from a carrier's sheet; A missing or odd price can be seen and is pointed out
-- Costs: Only two conditions fit in a table; On a phone it is one zone at a time; Conditions such as “free over $120” need a place outside it
+- Costs: Only two conditions fit in a table; On a phone it is one zone at a time; Conditions such as “free over $120”, or a start date, need a place outside it
 - Seen in: Adobe Commerce, WooCommerce Table Rate Shipping
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/weight-by-zone-grid.html (add `?state=changed`, `?state=gap`, `?state=one-band`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/weight-by-zone-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/weight-by-zone-grid-phone.jpg)
@@ -29,18 +29,18 @@ Rebuild it with the product's own components. Not tested yet.
 2. Move on with Enter, Tab or the arrows. Changed cells get a tint and bold figures
 3. Or copy a block in a spreadsheet and paste into the top left cell of where it belongs
 4. Or press “Raise prices”: choose all zones or one, a percentage and rounding. An example shows one price before and after
-5. Press “Save prices”. New orders use them, Undo is in the message, and the focus goes back to the last cell
+5. Press “Save prices”. New orders use them, Undo is in the message, and the focus goes back to the last cell. On a touch screen it does not, so the keyboard stays down
 
 ## Behaviour
 
 - An empty cell shows a dash and means “not sent there”
 - A band is “over the row above, up to and including this one”, so no weight can fall between two rows
 - An empty cell with a filled one below it is a gap and is outlined. So is a price lower than one for a lighter parcel. Both are warnings and can be saved
-- Text that is not a price turns the cell red, stays as typed and stops saving until it is corrected
+- Text that is not a price, or one over $9,999.99, turns the cell red, stays as typed and stops saving. It also stays when you switch method: the bar says under which one it is, and “Save prices” goes to it
 - Paste accepts tabs and line breaks, $ signs and commas. What does not fit is counted in the message, and the table never grows by itself
 - Raising leaves empty cells empty. Rounding is 50 cents, whole dollars or none. Prices never go below zero
 - A new weight is sorted in and starts empty, so it shows up as a gap until it is filled
-- Paste, raise, add and delete each have one Undo. Typing has the browser's own undo
+- Save, discard, paste, raise, add and delete each have one Undo for ten seconds. Typing has the browser's own undo
 - Switching method keeps unsaved changes; the bar counts both tables
 - Prices are tidied to two decimals when a cell is left
 
@@ -89,3 +89,12 @@ A select chooses the zone and the table becomes one column of prices beside the 
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+
+## Tested by agents, not by people
+
+- Feel: Fast for somebody who thinks in spreadsheets: click, type, next. The save bar keeps many small changes together.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: Any of 36 prices is one click and a figure away; Missing prices and prices out of order are named, with a link to the cell; A cell with an error is found again, also after switching the delivery method
+- Hard: On a phone one zone shows at a time, so changes in other zones are only a number in the save bar; Countries in no zone do not appear at all
+- Still open: On a phone the save bar does not say in which zones the changes are
+- Verdict: ship

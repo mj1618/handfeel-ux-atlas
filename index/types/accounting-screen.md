@@ -23,7 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Invoice list with detail | Who has not paid | Whoever sends invoices | 3 presses, with its history | No | No | Good: list, then one invoice | High: list, paper, editor |
 | Bank reconciliation workspace | What is still unmatched | Trained bookkeepers | No | Best: keys and bulk | No | Fair: a long list | High: matching, keys, undo |
 | Cash flow planner | Which day runs short | Owners who plan payments | Only gives it a date | No | Best: six weeks, by day | Fair: dates, no dragging | High: forecast and dragging |
-| Bookkeeping to-do list | What to do next | Owner and bookkeeper together | 2 presses, if it is listed | Sends you to the bank | No | Best: one column | Medium: many kinds of task |
+| Bookkeeping to-do list | What to do next | Owner and bookkeeper together | 2 presses, if it is yours | Sends you to the bank | No | Best: one column | Medium: many kinds of task |
 
 ## Options
 
@@ -60,10 +60,11 @@ Everything open in the books as one list, each with proof, a button, or "Ask Rut
 - Counting unpaid invoices as money you have. Show them apart, or on the day the customer usually pays.
 - Accounting words on an owner’s page: receivables, payables, accruals. Write "Customers owe you" and "You owe".
 - The same payment as "late" on one page and "paid" on another. All pages must read the same record.
-- Rows that close up after OK, so that the second press of a double-click accepts the next line.
+- Rows that close up after OK, so that the second press of a double-click accepts the next line. The same with a held Enter key.
 - Changing a planned pay date silently changes the due date on the bill. Keep both, and show how many days it is late.
 - Red for every minus. Money going out is normal. Keep red for late and for below zero.
 - All five on one page. Pick the page people live in as home, and link the others from the figures.
+- "Reminder sent" while Undo is still offered. Say when it goes out, and "sent" only after that.
 
 ## Often used with it
 

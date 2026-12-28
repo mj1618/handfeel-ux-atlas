@@ -4,12 +4,12 @@
 Type one order and see what it costs, which rule decided, and why the others did not.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops with several zones, limits and taxes, and support staff who are asked why delivery cost that much.
 - Avoid when: There are two simple rates that anybody can read off the page.
-- Gains: Answers “why did it cost that?” in seconds; Finds missing places before a customer does; Safe: nothing is saved
-- Costs: Checks only the cases somebody thinks of; It is a second page beside the settings; It has to use the same code as the checkout, or it misleads
+- Gains: Answers “why did it cost that?” in seconds; Finds missing places before a customer does; A wrong rule is corrected beside its reason, and the test runs again
+- Costs: Checks only the cases somebody thinks of; It is a second page beside the settings, and shows only the rules this order met; It has to use the same code as the checkout, or it misleads
 - Seen in: ShipperHQ
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/try-one-case.html (add `?state=free`, `?state=two-taxes`, `?state=exempt`, `?state=no-rule`, `?state=too-heavy`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/try-one-case.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/rates-zones/previews/try-one-case-phone.jpg)
@@ -18,14 +18,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Left, 300 px: “Start from an order”, country, postcode or province where it matters, price of the goods, weight, “Customer pays no tax”
 2. Right, top: the answer as a heading, the place and zone it came from, then every delivery choice the customer gets with its total
-3. Right, below: the reasons in three steps: which zone, which rate in that zone, which tax. A check for what applied, a dash for what did not, each with its reason and “Edit”
+3. Right, below: the reasons in three steps: which zone, which rate in that zone, which tax. A check for what applied, a dash for what did not, each with its reason. “Edit” stands beside rates and postcode zones
+4. When nothing fits, the way to fix it stands under the heading: “Add Italy to a zone”, “Add a rate for heavier orders”
 
 ## Flow
 
 1. Choose a recent order to fill the form, or type
 2. The answer is there as soon as nothing is missing, and changes with each key. There is no button to press
 3. Read the reasons from top to bottom
-4. Press “Edit” beside a rule to open it. The test is kept for a second look
+4. Press “Edit” beside a rule. A small form opens over the test, with what this order would pay
+5. Save. The same test runs again with the new rule, with Undo in the message
 
 ## Behaviour
 
@@ -37,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tax is shown for each choice, with two taxes on separate lines and the way they add up
 - An exemption replaces the tax lines and says that it beats the country rate
 - The form fields that a country does not need are left out
-- Nothing is stored. The test can be put in the page address to send to a colleague
+- A test stores nothing and charges nobody. A corrected rule is live for new orders at once, with Undo for ten seconds, and the first line of the page says so
 
 ## States
 
@@ -51,9 +53,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: through the form, then the Edit links
+- Tab: through the form, then the fixes and the Edit buttons
+- Enter in a rule form: save. Escape: close it. The focus goes back to its Edit button
 - Arrow keys and Enter: choose a country after typing its first letters
-- No Enter needed for the result
+- The result needs no Enter
 
 ## On a phone
 
@@ -63,7 +66,7 @@ One column: the form, then the answer, then the reasons. “Start from an order�
 
 - The answer is a live region; the reasons are not, so they are not read on each key
 - Check and dash are repeated in words: “not in 3000 to 3207”
-- Edit links name the rule
+- Edit buttons name the rule
 - The postcode error is shown on leaving the field
 
 ## Wording
@@ -84,3 +87,12 @@ One column: the form, then the answer, then the reasons. “Start from an order�
 - [Rate change preview on past orders](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/preview-on-past-orders.md): Type a new price and see what last month's orders would have paid, before anyone else does.
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md): Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
+
+## Tested by agents, not by people
+
+- Feel: A straight answer: the price in large type, then every rule that did or did not count, each with a reason.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.2 of 7
+- Easy: It is the only one that says why: “Free from $120.00. This order is $34.50 short.”; Too heavy, not covered, free and tax-free orders each get their own plain answer; A wrong rule is corrected on the spot and the test runs again
+- Hard: It finds a missing place only when somebody thinks of testing it; It shows the rules one order met, so it cannot replace the settings page
+- Still open: On a phone the reasons are more than a screen below the form
+- Verdict: ship

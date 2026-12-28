@@ -103,6 +103,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
 - changelog-pages (what's new; release notes): product-tours, status-labels, tabs, banners
 - media-library-pages (digital asset management; DAM): uploads, file-viewers, card-grids, table-filters, search-boxes, bulk-actions, share-dialogs, confirmations
+- content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
 - video-pages (watch page; player page): comments, search-boxes
 - lesson-pages (course player; learning page): tabs, comments, status-trackers, uploads, drawers
@@ -133,6 +134,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## AI
 
 - ai-assistant-pages (AI chat interface; chatbot page): prompt-boxes, ai-answers, ai-permissions, agent-work, writing-help, data-tables, versions-suggestions, message-composers
+- ai-screen (AI product; AI app UI): ai-assistant-pages, ai-answers, agent-work, ai-permissions, prompt-boxes, chat-widgets, versions-suggestions, help-desk-screen
 
 ## People and HR
 

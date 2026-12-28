@@ -33,17 +33,17 @@
     {
       "if": "People have several bookings, and you build only one page",
       "use": "upcoming-and-past-list",
-      "because": "Next, past and cancelled in one place, with search. No goal took more than 4 presses, and it stays the same with two hundred bookings."
+      "because": "Next, past and cancelled in one place, with search. No goal took more than 3 presses, and it stays the same with two hundred bookings."
     },
     {
       "if": "Most have one or two ahead and open the page to check a time or address",
       "use": "next-booking-first",
-      "because": "Time, place, what to bring and the cost of changing are readable without a press. What needs an answer comes right after it."
+      "because": "Time, place, what to bring and the cost of changing are readable without a press. Fewest presses over all test goals, and what needs an answer comes right after."
     },
     {
       "if": "People book as guests, without an account",
       "use": "find-by-reference",
-      "because": "Number and last name are in the mail they already have. Without the number it is slow, so also offer to mail the list."
+      "because": "Number and last name are in the mail they already have. It cannot warn of a clash or show the rest, so also offer to mail the list."
     },
     {
       "if": "Several bookings make one journey and depend on each other",
@@ -58,7 +58,7 @@
     {
       "if": "People come several times a week: classes, lessons, courts",
       "use": "bookings-calendar",
-      "because": "Free days and overlaps are seen, not read. Far-off bookings are slow to reach, so keep a list as the second view."
+      "because": "Free days and overlaps are seen, not read. Old bookings took the most presses, so keep a list as the second view."
     }
   ],
   "compare": {
@@ -84,14 +84,14 @@
         "One press, none that day",
         "Best for the next, with cost",
         "Overlaps named, gaps not",
-        "Fair: open the past list",
+        "Good: open the past list",
         "1 to 10"
       ],
       "find-by-reference": [
         "A form, then one booking",
         "One press",
         "Best once found, with cost",
-        "Not without the other booking",
+        "None: knows one booking only",
         "Only with its number",
         "1"
       ],
@@ -100,14 +100,14 @@
         "One press",
         "Open the booking first",
         "Best: ways, free time, delays",
-        "Weak: plain list",
+        "Fair: one list, no search",
         "4 to 20 in one trip"
       ],
       "ticket-wallet": [
         "The code",
         "Best: no press",
         "Slower: details come first",
-        "Only on that ticket",
+        "Clashes named, no gaps",
         "Weak: folded away",
         "1 to 10"
       ],
@@ -116,7 +116,7 @@
         "One press after the day",
         "Slower: day, then booking",
         "Good: free days, no hours",
-        "Fair: go back by weeks",
+        "Weakest: step back by weeks",
         "Several a week"
       ]
     }
@@ -144,7 +144,9 @@
     "A bill that arrives later, such as tolls or damage, hidden among finished bookings.",
     "A booking for somebody else that looks like your own.",
     "Offering a new time that no longer leaves room to walk from the booking before. Compare the hour to be there, not only the start.",
-    "A moved booking that loses its \"be there by\" hour. Work it out again from the new time."
+    "A moved booking that loses its \"be there by\" hour. Work it out again from the new time.",
+    "A list of small tickets that opens the large one out of sight, further up. Keep the open one in view.",
+    "A clash that is named without a way to move either booking."
   ],
   "usedIn": [
     "customer-account-pages",
@@ -299,7 +301,7 @@
         ],
         "flow": [
           "The page opens on Coming up, soonest first. The first row is the next booking.",
-          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).",
+          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).",
           "More opens Details, Change the time, Directions, Add to calendar, and below a line Cancel booking.",
           "Any title opens the booking in a drawer from the right, 480 px wide: number, title and day, what needs attention, when, where, for whom, what to bring, price, then \"If plans change\" with the cost of changing and of cancelling. Foot: Add to calendar at the left, the thing to show at the door at the right.",
           "Something moved or overlapping is answered in the row itself.",
@@ -310,17 +312,19 @@
           "A booking moves to Past when it ends, not when it starts. A stay that is running is still coming up.",
           "The day is written once, on the first row of that day. A line separates days, not rows.",
           "Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.",
-          "Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.",
+          "Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long (\"Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min\"). Rooms and hired cars never count.",
           "On the last day with free cancellation, or with money back, the row says until what hour.",
           "Search looks at places, titles, people, booking numbers, months and weekdays, in all three tabs at once. The tabs step aside while there is text in it.",
           "Change opens a dialog with the other times, each with its full price difference (\"+$24.00\", \"$18.00 back\", \"No extra cost\") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: \"Move it and pay $24.00\".",
           "Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: \"Cancel and get $238.50 back\". The other button says \"Keep it\" and is reached first. Undo stays for 6 seconds.",
           "After cancelling the row leaves Coming up, and both counts follow.",
           "A bill after the end, such as road tolls, stays in Past with \"Pay $14.80\" in place of Book again.",
-          "After a move the hour to be there and the second time zone are worked out again from the new time."
+          "After a move the hour to be there and the second time zone are worked out again from the new time.",
+          "If nothing comes back but the time can still be changed, the cancel dialog says until when and offers \"Change the time instead\".",
+          "The search field stays where it is while the tabs step aside."
         ],
         "states": [
-          "Default: nine coming up, one moved, two overlapping, one with money open",
+          "Default: nine coming up, one moved, two that clash, one with money open",
           "Past: grouped by month, each with Book again",
           "Cancelled: who cancelled, how much went back, to which card, on what day",
           "None: picture, one sentence, \"Find something\". No tabs and no search",
@@ -418,13 +422,13 @@
           "Buttons: the thing to show (filled), Change, Cancel, All details.",
           "Under a line: until when changing and cancelling is possible, and what each costs.",
           "Right third: a map with the place, the address and Directions.",
-          "\"Needs an answer\": what was moved, overlaps or is unpaid. The title opens the booking, the buttons answer it. Missing when there is nothing.",
+          "\"Needs an answer\": what was moved, clashes or is unpaid. The title opens the booking, the buttons answer it, and a clash has a button that moves the other booking. Missing when there is nothing.",
           "\"After that\": four rows with day, title and hours, place, one button. \"Show all 8\".",
           "\"Past and cancelled\": the last two. \"Show all 10\"."
         ],
         "flow": [
           "The page opens. The largest line is the answer.",
-          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).",
+          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).",
           "On the day, the large line becomes \"Leaves in 45 minutes\" and the ticket replaces the map, one per person.",
           "Change opens a dialog with the other times, each with its full price difference (\"+$24.00\", \"$18.00 back\", \"No extra cost\") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: \"Move it and pay $24.00\".",
           "Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: \"Cancel and get $238.50 back\". The other button says \"Keep it\" and is reached first. Undo stays for 6 seconds.",
@@ -436,11 +440,12 @@
           "The countdown starts at 60 minutes and counts in whole minutes. Before that the clock time is the large line.",
           "On the day the filled button is Directions, because the ticket is already there. On a phone it stays Show 4 tickets.",
           "Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.",
-          "Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.",
-          "In \"Needs an answer\" an overlap shows once, at the booking that can still be answered, and is not repeated at the other.",
+          "Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long (\"Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min\"). Rooms and hired cars never count.",
+          "In \"Needs an answer\" a clash shows once, with ways to move either booking: Other times for this one, \"Move your table at The Jetty Kitchen\" for the other.",
           "Times are those of the place. If the zone changes on the way, both are written: \"6:15 pm in Adelaide is 6:45 pm in Melbourne\".",
           "Cancelling the next one puts the following one on top at once, with Undo.",
-          "After a move the hour to be there and the second time zone are worked out again from the new time."
+          "After a move the hour to be there and the second time zone are worked out again from the new time.",
+          "If nothing comes back but the time can still be changed, the cancel dialog says until when and offers \"Change the time instead\"."
         ],
         "states": [
           "Default: tomorrow, with map",
@@ -454,7 +459,7 @@
           "Show all: focus stays on the button, which becomes Show fewer",
           "Escape: closes a dialog, focus back on what opened it"
         ],
-        "phone": "Large line in 26 px, facts, then the filled button in full width with Change and Cancel side by side under it. The map, or on the day the ticket, follows at the end of the card.",
+        "phone": "Large line in 26 px, facts, then the filled button in full width. Under it, two by two: Directions, Change, Cancel, All details. The map goes, because Directions opens the map app. On the day the ticket follows at the end of the card.",
         "a11y": [
           "The next booking is a section named \"Next booking\", its line an h2",
           "Facts are a description list",
@@ -524,7 +529,7 @@
         ],
         "costs": [
           "Without the number it is slow: an email, a mail, a link, and only then the booking",
-          "One booking at a time: overlaps and trips stay invisible",
+          "One booking at a time: a clash is never mentioned, and a trip stays in pieces",
           "Number and name are weak proof, so keep card and contact details covered"
         ]
       },
@@ -543,22 +548,23 @@
         "flow": [
           "Type the number and the last name, press Enter.",
           "The booking opens under the form and the focus goes to its title.",
-          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).",
-          "Change opens a dialog with the other times, each with its full price difference (\"+$24.00\", \"$18.00 back\", \"No extra cost\") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: \"Move it and pay $24.00\".",
+          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).",
+          "Change opens a dialog with the other times, each with its full price difference (\"+$24.00\", \"$18.00 back\", \"No extra cost\"). The button is disabled until one is chosen, then says what it does: \"Move it and pay $24.00\".",
           "Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: \"Cancel and get $238.50 back\". The other button says \"Keep it\" and is reached first. Undo stays for 6 seconds.",
-          "No number: give the email, Enter sends it. The page says the same whether there are bookings or not. The mail lists them with a link each."
+          "No number: give the email, Enter sends it. The page says the same whether there are bookings or not. The mail lists coming and past ones with a link each."
         ],
         "behaviour": [
           "Capitals, spaces and dashes in the number do not matter.",
           "The last name of any traveller on the booking fits, not only of the person who paid.",
           "Numbers never use the letters O and I. A miss says so, because that is the usual reason.",
           "A miss keeps what was typed, selects the number, and does not say which of the two was wrong.",
-          "After five misses in ten minutes, wait or have the mail sent.",
+          "After a second miss the note also offers to have the mail sent. Limit tries on the server: number and name can be guessed.",
           "Links in the mail work for 24 hours. After that they open the form with the number filled in.",
           "The email address is shown as e•••@marsh.example, cards by their last four digits.",
           "Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.",
-          "Overlaps with other bookings (the demo shows one) belong here only if this product lets the holder of one booking know about the others. Usually it should not.",
-          "After a move the hour to be there and the second time zone are worked out again from the new time."
+          "A clash with another booking is not mentioned, neither on the page nor in the list of other times. Number and name open one booking, and the holder may be somebody else.",
+          "After a move the hour to be there and the second time zone are worked out again from the new time.",
+          "If nothing comes back but the time can still be changed, the cancel dialog says until when and offers \"Change the time instead\"."
         ],
         "states": [
           "Default: a booking found",
@@ -574,7 +580,7 @@
           "Not found: focus in the number, all of it selected",
           "Escape: closes a dialog"
         ],
-        "phone": "The two fields side by side, Find under them. Then title and day with the place and the hour to be there, then what was moved or overlaps, then \"What you can do\" with the tickets as the first button, then all facts.",
+        "phone": "The two fields side by side, Find under them. Then title and day, the place and the hour to be there with Directions beside them, then what was moved, then \"What you can do\" with the tickets as the first button, then all facts.",
         "a11y": [
           "Labels stay above the fields, the mail is mentioned in text, not only in a picture",
           "The error is an alert and is tied to the field",
@@ -659,9 +665,9 @@
         "flow": [
           "The page opens on the trip that is next or running.",
           "Press a day at the left: the page moves there.",
-          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or What to say (the name a table is booked under).",
+          "The button of a booking is the thing you need at the door: Show 4 tickets, Door code, Booking number, or Booking name (the name a table is booked under).",
           "Add your own plan: what, day, time, where. It takes its place among the bookings and says \"Added by you\", with Remove.",
-          "Moved and overlapping things are answered where they stand.",
+          "Moved and clashing things are answered where they stand.",
           "Any title opens the booking in a drawer from the right, 480 px wide: number, title and day, what needs attention, when, where, for whom, what to bring, price, then \"If plans change\" with the cost of changing and of cancelling. Foot: Add to calendar at the left, the thing to show at the door at the right.",
           "Print leaves out buttons, tabs and the day list, and keeps each day on one sheet."
         ],
@@ -673,12 +679,13 @@
           "Free time is written from 90 minutes up, the way taken off, rounded down to 15 minutes. A day that starts after noon begins with \"Free until 5:00 pm\".",
           "A day without anything stays in the list: \"Nothing booked. The day is free.\"",
           "Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.",
-          "Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.",
+          "Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long (\"Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min\"). Rooms and hired cars never count.",
           "A delay changes the arrival, the reason stands beside it, and every estimate after it moves.",
           "On the day a line with the present time runs through the hours, and what is over turns grey.",
           "Times are those of the place. Where the zone changes both are written.",
           "A booking that is moved outside the trip adds its day to the trip.",
-          "After a move the hour to be there and the second time zone are worked out again from the new time."
+          "After a move the hour to be there and the second time zone are worked out again from the new time.",
+          "If nothing comes back but the time can still be changed, the cancel dialog says until when and offers \"Change the time instead\"."
         ],
         "states": [
           "Default: trip starts tomorrow",
@@ -686,7 +693,7 @@
           "Late: train 1 h 10 min late, arrival at the apartment moved to 8:10 pm",
           "With an own plan",
           "One day only: no day list",
-          "Past and cancelled: a plain list with Book again"
+          "Past and cancelled: one list, newest first, with date and year, place, price and Book again"
         ],
         "keyboard": [
           "Tab: trips, Print, Add, days, then each title and button",
@@ -765,7 +772,7 @@
         "costs": [
           "Built for five minutes at the door, poor for planning",
           "Changing and cancelling are one press further away than in a list",
-          "Overlaps show only on the ticket concerned",
+          "A clash is a line on two small tickets, never a picture of the day",
           "On a desktop computer the code is of little use"
         ]
       },
@@ -776,15 +783,15 @@
       "spec": {
         "anatomy": [
           "Title \"My tickets\", and at the right \"Saved on this device, they work without a signal\".",
-          "Left, 320 px: small tickets with icon, title, day and hour. The next day first, then Later, and closed at the end Used, past and cancelled.",
-          "Right, 460 px: the open ticket. Head with title, day, place; three figures: Leaves, Be there by, Arrives.",
+          "Left, 320 px: small tickets with icon, title, day and hour, and one line if it was moved, clashes or is for somebody else. The next day first, then Later, and closed at the end Used, past and cancelled.",
+          "Right, 460 px: the open ticket. Head with title, day, place; three figures: Leaves, Be there by, Arrives. It stays in view while the list at the left scrolls.",
           "A torn line with two notches.",
           "Names as a switch with arrows at both sides. Name and seat of that person, the code 232 px wide on white, the code in letters under it.",
           "Buttons: Show full screen (filled), Details and changes."
         ],
         "flow": [
           "The page opens on the next ticket that is not used, for the first person who has not been scanned.",
-          "Show full screen: white from edge to edge, the code as large as fits, name, seat, and a wide button \"Next: Tom\".",
+          "Show full screen: white from edge to edge, title, hour and \"ticket 1 of 4\", the code as large as fits, name, seat, Previous and a wide button \"Next: Tom\".",
           "At each scan the ticket is marked and the next person who has not been scanned comes up.",
           "When all are scanned the ticket goes to Used and the next booking opens.",
           "Pick another ticket at the left.",
@@ -793,13 +800,14 @@
         "behaviour": [
           "Sorted by start. A ticket goes to Used when everybody was scanned, or when the booking ends.",
           "Code tickets: one per person. A stay shows its door code and from when to when it works. A car or hotel desk shows the booking number. A table shows the name to say.",
-          "The code always stands on white with a quiet margin, in dark themes too. Full screen asks for full brightness and keeps the screen awake where the browser allows it.",
+          "The code always stands on white with a quiet margin, in dark themes too. Full screen keeps the screen awake where the browser allows it. A web page cannot raise the brightness, an app can.",
           "Swipe, arrows and names all turn to the next person.",
           "Everything is saved after booking and after each visit. The page says when it was saved.",
           "Without a signal the tickets stay. Changing, cancelling and paying step aside, and one sentence says why.",
           "A change makes new codes. The old ones stop working, and the dialog says so before.",
           "A cancelled or used ticket keeps its place but has no code.",
-          "After a move the hour to be there and the second time zone are worked out again from the new time."
+          "After a move the hour to be there and the second time zone are worked out again from the new time.",
+          "If nothing comes back but the time can still be changed, the cancel dialog says until when and offers \"Change the time instead\"."
         ],
         "states": [
           "Ready: next ticket open",
@@ -879,13 +887,13 @@
         "gains": [
           "Free days and full days are visible at once",
           "Stays and hired cars show how long they last",
-          "Two at once stands out",
+          "A clash stands out",
           "Moving through past and coming weeks works the same way"
         ],
         "costs": [
-          "Titles are cut off in the cells",
+          "Cells hold one word: \"Train\", \"Table\", not where to",
           "Hours, place and actions need a press on the day",
-          "A booking two months away takes paging, then the day, then its title",
+          "An old booking takes paging or stepping back, then its title",
           "Mostly empty for occasional customers",
           "On a phone only bars are left in the grid"
         ]
@@ -901,13 +909,13 @@
           "Weekdays, Monday first, then five weeks starting with this one.",
           "Cell: day number, the month after the first and at the start, a warning sign when something needs a look.",
           "Stays and cars as bars across their days. Things with an hour as chips: \"8:05am Train\". Cancelled ones in outline, crossed out.",
-          "Right, 336 px: the chosen day. Its bookings with hours, place, notes and one button each, then \"Next: Family car, Wed 30 Dec\"."
+          "Right, 336 px: the chosen day. Its bookings with hours, place, notes and one button each, then two jumps: \"Previous, Sat 5 Dec: Small car\" and \"Next, Wed 30 Dec: Family car\"."
         ],
         "flow": [
           "The page opens on the five weeks from this Monday, with the day of the next booking chosen.",
           "Press a day: its bookings appear beside it.",
           "An empty day says \"Nothing booked\" and offers to find something for that day.",
-          "\"Next\" jumps to the next day that has something.",
+          "Previous and Next jump to the nearest day that has a booking, over any number of empty weeks. The focus stays on the button, so it can be pressed again.",
           "Any title opens the booking in a drawer from the right, 480 px wide: number, title and day, what needs attention, when, where, for whom, what to bring, price, then \"If plans change\" with the cost of changing and of cancelling. Foot: Add to calendar at the left, the thing to show at the door at the right.",
           "Show in my own calendar gives an address to subscribe to, with a warning that anybody who has it can see the bookings."
         ],
@@ -917,16 +925,17 @@
           "A bar that began before the week or goes on after it has a straight edge there.",
           "In the day list: things with an hour first, then what lasts all day (\"Night 3 of 4\", \"You have it all day\").",
           "Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.",
-          "Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.",
-          "The arrows move five weeks and keep the weekday that was chosen.",
+          "Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long (\"Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min\"). Rooms and hired cars never count.",
+          "The arrows move five weeks and choose a booked day there: the last one going back, the first one going on. Without any, the same weekday.",
           "A chosen day outside the period moves the period.",
           "Change opens a dialog with the other times, each with its full price difference (\"+$24.00\", \"$18.00 back\", \"No extra cost\") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: \"Move it and pay $24.00\".",
           "Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: \"Cancel and get $238.50 back\". The other button says \"Keep it\" and is reached first. Undo stays for 6 seconds.",
-          "After a move the hour to be there and the second time zone are worked out again from the new time."
+          "After a move the hour to be there and the second time zone are worked out again from the new time.",
+          "If nothing comes back but the time can still be changed, the cancel dialog says until when and offers \"Change the time instead\"."
         ],
         "states": [
           "Default: day of the next booking chosen",
-          "Two at once: warning in the cell, both chips in amber, notes at the right",
+          "Two at once: warning in the cell, both chips in amber, the clash named at the right",
           "Free day: \"Nothing booked\", with a way to find something",
           "Later weeks: one stay in five weeks"
         ],
@@ -945,7 +954,7 @@
         "copy": [
           "\"Nothing booked\", not \"No events\"",
           "Short hours in cells (\"8:05am\"), full ones beside them",
-          "Shorten titles from the front: \"Table at\" and \"Train from\" cost the only word that fits"
+          "One word in the cell: \"Table at The Jetty Kitchen\" becomes \"Table\", \"Train to Adelaide\" becomes \"Train\""
         ]
       },
       "equivalents": [

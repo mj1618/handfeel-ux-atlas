@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Dropping keeps the day of the week. Never earlier than today
 - Moving a bill past its due date is allowed and says "7 days after it is due". The due date on the bill does not change
 - Pay, tax and direct debits cannot be moved. Pressing one says why
-- Every move has Undo in a toast. Nothing is saved until Save
+- Every move has Undo in a toast that also says what it did: "Still short by $1,496.80" or "The lowest day is $758.20". Nothing is saved until Save
 - Weeks start on Monday. Pointing at the line shows the balance of that day
 
 ## States
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The line stays on top, small. Under it the weeks follow each other as lists, each with its lowest day. Nothing is dragged: pressing an entry opens a sheet with the day, "A week later" and "A week earlier". Save sticks to the bottom after a change.
+The line stays on top, small. Under it the weeks follow each other as lists, each with its lowest day. Nothing is dragged: pressing an entry opens a sheet with the day, "A week later" and "A week earlier". Entries that cannot move say "Fixed day". Save sticks to the bottom after a change.
 
 ## Accessibility
 

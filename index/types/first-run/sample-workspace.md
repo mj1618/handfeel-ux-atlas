@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics
 - Avoid when: The first real entry takes seconds, or sample and real data cannot be kept apart
 - Gains: The value shows before any work is put in; Nothing can go wrong, so people press things; Stays useful later for training new staff
-- Costs: Nobody has set up anything after ten minutes of looking; The example has to stay fresh, with dates around today; Sending, bank links and invitations have to be played
+- Costs: The own account still starts almost empty after all the looking; People from another trade look at work that is not theirs; The example has to stay fresh, with dates around today; Sending, bank links and invitations have to be played
 - Seen in: Xero, Pipedrive
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/sample-workspace.html (add `?state=tried`, `?state=leaving`, `?state=own`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/sample-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/sample-workspace-phone.jpg)
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Dates are moved so that today is always a normal day with work left
 - “Put it back” restores the sample at once, with undo
 - Services come along without prices, messages with their wording. Clients, jobs and invoices never do
+- In the own account the services that came along can be renamed, priced, removed and added to
 - The strip cannot be closed. On a wide screen it stays in view. It is the only thing that tells the two apart, along with the name in the menu
 - After the start the sample stays in the menu. Nobody has to delete it
 - No reminders or emails are ever sent about the sample
@@ -45,7 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - First visit: one job done, three to do
 - Tried: all three ticks, “Put it back” in the strip
 - Leaving: the form with the name and what to bring
-- Own account: empty pages that say what is ready
+- Own account: empty pages that say what is ready, and the services without prices
 - Without a name: “Enter a name for your business”
 
 ## Keyboard

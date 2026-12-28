@@ -130,8 +130,8 @@
   };
   const words = (t) => plain(t).split(' ').filter(Boolean), FILL = new Set('the a an my our to at for of on'.split(' ')), NUM = { five: 5, eight: 8, ten: 10, fifteen: 15, twenty: 20, thirty: 30 };
   /* the stop a command names. sure only when every word fits and it fits one stop */
-  const named = (t, pool) => {
-    const w = words(t).filter((q) => !FILL.has(q)), hits = pool.map((x) => { const own = words(`${x.t} ${x.where} ${x.who}`); return { x, n: w.filter((q) => own.includes(q)).length }; }).filter((h) => h.n), best = Math.max(0, ...hits.map((h) => h.n)), top = hits.filter((h) => h.n === best);
+  const named = (t, pool, title = (x) => x.t) => {
+    const w = words(t).filter((q) => !FILL.has(q)), hits = pool.map((x) => { const own = words(`${title(x)} ${x.where} ${x.who}`); return { x, n: w.filter((q) => own.includes(q)).length }; }).filter((h) => h.n), best = Math.max(0, ...hits.map((h) => h.n)), top = hits.filter((h) => h.n === best);
     return top[0] && { x: top[0].x, exact: top.length === 1 && best === w.length };
   };
   const YES = /^(yes|yeah|yep|sure|go ahead|do it|correct)$/, NO = /^(no|nope|stop|cancel|not|no thanks|never mind|forget it|abort)$/, WITHDRAW = /^(no|nope|stop|cancel|wait|hold on|not|never mind|abort)\b|\b(do not|never|not)\b/, THAT = /^(there|here|it|this|that|this one|that one|them|him|her)$/;
@@ -154,7 +154,7 @@
     if (/^(go )?back$/.test(s)) return view === 'stop' ? DO.home() : show('stop');
     if (/^(undo( that| it| the change| the route| change)?|change it back)$/.test(s)) return DO.undo();
     if (/^(end|stop|cancel) (the |this |my )?(route|navigation|navigating)$/.test(s)) return driving ? DO.stop() : reply('No route is running');
-    if (command(s) || question(s)) return; unknown();
+    if (command(s) || (view !== 'fail' && question(s))) return; unknown(); /* a message that did not go stays on the screen until it is sent or given up */
   }
 
   function command(s) {
@@ -177,14 +177,14 @@
     if ((q = s.match(/^(?:call|ring|phone|dial|(?:start|make|join) (?:the |my )?(?:phone )?call)(?: (.+?))?(?: up| back)?$/))) {
       const rest = q[1], tel = list.filter((x) => x.tel), here = subject(), ring = (x) => { cur = x; show('dial'); }, check = (x) => askBack(`Call ${callee(x)} now?`, `${clock(x.s)} ${near(x.d).toLowerCase()}`, 'Call', 'tel', 'call', () => { cur = x; DO.call(); });
       if (!rest || THAT.test(rest)) { if (here?.tel) ring(here); else if (!rest && tel[0]) check(tel[0]); else reply(`There is no number for this stop<em>${here ? esc(here.t) : ''}</em>`); return true; }
-      const f = named(rest, tel); if (f) { if (f.exact) ring(f.x); else check(f.x); return true; }
+      const f = named(rest, tel, callee); if (f) { if (f.exact) ring(f.x); else check(f.x); return true; }
       const p = named(rest, list); if (!p?.exact && !list.some((x) => words(x.who).includes(rest))) return false; reply(`There is no number for ${esc(list.some((x) => words(x.who).includes(rest)) ? rest[0].toUpperCase() + rest.slice(1) : p.x.t)}<em>Nobody was called.</em>`); return true;
     }
     if ((q = s.match(/^(?:show|open)(?: me)? (.+)$/))) { const f = named(q[1], list); if (f?.exact) { cur = f.x; show('stop'); speak(`${f.x.t}, ${clock(f.x.s)} ${near(f.x.d).toLowerCase()}`); return true; } }
     return false;
   }
 
-  const SKIP = new Set('the a an my our to at for of on when is are am was with where what which who how time do does did i we you have has there any anything in it be will far long get drive tell me show give about next then route late early make free and today tomorrow meeting meetings'.split(' ').concat(WD.map((n) => n.toLowerCase())));
+  const SKIP = new Set('the a an my our to at for of on when is are am was with where what which who how time do does did i we you have has there any anything in it be will far long get drive tell me show give about next then route late early make free and today tomorrow day meeting meetings'.split(' ').concat(WD.map((n) => n.toLowerCase())));
   function question(s) {
     const has = (r) => r.test(s), wday = WD.findIndex((n) => s.split(' ').includes(n.toLowerCase()));
     if (!has(/^(what|when|where|who|which|how|is|are|am|will|do|does|did|can|should|have|has|any|anything|tell me|show me|give me)\b/) && !has(/^(on )?(next|next stop|today|tomorrow|free( today| tomorrow)?|\w+day)$/)) return false;

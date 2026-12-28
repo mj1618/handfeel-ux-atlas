@@ -82,6 +82,7 @@ No table. The region select stays on top, below it the eight services of that re
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
 - [Personal service status](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
 - [Table of all locations](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
+- Alternative to [Health status board](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/health-board.md) in Alerts and monitoring: A tile for every check, always in the same place. Only the ones with trouble have colour.
 
 ## Tested by agents, not by people
 

@@ -4,12 +4,12 @@
 Tick the columns you want and group the rows; every record stays visible with subtotals.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Payroll, orders, invoices, bookings and stock: lists that get checked, printed or sent to the bookkeeper.
 - Avoid when: Only the totals matter, or the answer should be a chart.
 - Gains: Works like the table people know; Every total can be checked against its rows; What is on screen is what is in the file
-- Costs: Long and wide, no picture of the result; Says little about change over time; Hard to use on a phone
+- Costs: Long and wide, no picture of the result; Says little about change over time; On a phone the rows scroll sideways
 - Seen in: Gusto, Oracle NetSuite
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/column-report-builder.html (add `?state=two-groups`, `?state=only-totals`, `?state=no-groups`, `?state=field-removed`, `?state=nothing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/column-report-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-builders/previews/column-report-builder-phone.jpg)
@@ -27,16 +27,16 @@ Rebuild it with the product's own components. Not tested yet.
 2. Drag the grip to another place, or press a column name and choose Move left
 3. Choose Group by. The rows gather under headings, the largest group first
 4. Press a column name for all that can be done to it: sort, group by, filter, sum or average in the totals, move, take out
-5. Switch on "Only totals" to fold away the rows
+5. Switch on "Only totals": the rows and the text columns go, and names and totals stand side by side
 6. Download makes a spreadsheet file with every row and the same columns; the groups become its first columns
-7. Save asks for a name, filled in from the title, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
+7. Save asks for a name, filled in from the title and the filters, and who can open it. The period is kept as a rule ("this quarter"), so the report moves on by itself
 
 ## Behaviour
 
 - One row is one product on one order. The page says what a row is
-- The preview shows 4 rows for each group, or 20 without groups, and "Show 20 more of 190". Totals always count all rows
+- The preview shows 4 rows for each group, or 20 without groups, then "Show 20 more of 190" or "Show the last 14". Totals always count all rows
 - Two levels of groups. Choosing "Group by" in a column menu makes that the first level
-- Groups are sorted by net sales, months and weekdays by their own order
+- Groups are sorted by net sales, and in "Only totals" by the column that was sorted. Months and weekdays keep their own order
 - Number columns are added up unless the column menu says average or nothing. An average is marked "avg"
 - Filters: tick values, or "more than" an amount, applied while typing
 - The last column cannot be taken out
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The table keeps its columns and scrolls sideways. "Columns" at the bottom opens groups and columns as a sheet, with the same grips to drag. Lists for a phone should have three or four columns.
+Each group carries its main total next to its name, so it can be read without scrolling. The rows scroll sideways. "Only totals" fits the screen. "Columns" at the bottom opens groups and columns as a sheet, with the same grips to drag.
 
 ## Accessibility
 
@@ -87,3 +87,11 @@ The table keeps its columns and scrolls sideways. "Columns" at the bottom opens 
 - [Export dialog](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+
+## Tested by agents, not by people
+
+- Feel: Like a tidy spreadsheet. Nothing is hidden, so you trust the total, but you read more to find it.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.7 of 7
+- Easy: The purchases stand under their total from the start; Columns are ticked, dragged or moved with the arrow keys; Only totals turns the list into a short summary; A field somebody deleted is named, and the rest keeps working
+- Hard: No picture, so the largest is found by reading; On a phone the rows scroll sideways, though group totals stay in view; The first view is long when all you want is one number
+- Verdict: ship

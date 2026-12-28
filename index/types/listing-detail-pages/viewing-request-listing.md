@@ -37,6 +37,8 @@ Rebuild it with the product's own components.
 - "None of these suit" opens a day and a part of the day. That is a wish, not a booking, and the page says so until the owner answers
 - Changing opens the same times with the current one chosen. Cancelling needs no reason and can be undone
 - Signed-in people are not asked for name or phone. Others give both after choosing the time, never before
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
+- On a desktop a slim bar comes up at the lower edge once the times have scrolled away: rent, total, "Request to book" and "Book a viewing". It leaves when the times are back in view
 
 ## States
 
@@ -50,12 +52,13 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- First Tab stop: a button that shows only when it has the focus, "Go to the viewing times". It lands on the first free time
 - Tab goes through days and times in reading order, Space or Enter chooses
 - After booking the focus is on the ticket
 
 ## On a phone
 
-Picture, title, rent, then the times: days in two columns, buttons 44 px high. The bar at the bottom shows "Request to book" and, filled, "Book a viewing", which opens the same times as a sheet. It steps aside while the button in the page is in view, and comes back with the booked time. The ticket takes the full width, so it can be shown at the door.
+Picture, title, rent, then the times: days in two columns, buttons 44 px high. The bar at the bottom shows "Request to book" and, filled, "Book a viewing", which opens the same times as a sheet. Above them the total is a button that opens dates and costs. It steps aside while the button in the page is in view, and comes back with the booked time. The ticket takes the full width, so it can be shown at the door.
 
 ## Accessibility
 
@@ -86,7 +89,7 @@ Picture, title, rent, then the times: days in two columns, buttons 44 px high. T
 ## Tested by agents, not by people
 
 - Feel: The shortest way to a visit: a time, a button that repeats it, done.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 5.5 of 7
-- Easy: A weekend visit was booked in 2 presses with no form; The ticket says where to stand and how to get there; Weak points are written as things to check on the spot
-- Hard: Booking without a visit is a small link under the times; On a desktop nothing stays in view, so after reading you scroll back up to the times
+- Reached 14 of 14 goals, 1.6 presses on average, ease 5.1 of 7
+- Easy: An evening visit took 2 presses, 3 in every other layout; Weak points are written as things to check on the spot; The bar brings both buttons along once the times have scrolled away
+- Hard: Facts are far down: up to five screens on a phone; On a phone the times start at the lower edge of the first screen
 - Verdict: ship

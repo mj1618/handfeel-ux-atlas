@@ -30,10 +30,10 @@ body { background: var(--surface); }
 .pick { display: grid; gap: 0; } .pick details { border-bottom: 1px solid var(--line); } .pick summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; } .pick summary::-webkit-details-marker { display: none; }
 .pick summary > svg { flex: none; transition: rotate var(--dur-1); } .pick details[open] > summary > svg { rotate: 90deg; } .pick summary b { font-weight: var(--fw-medium); flex: 1; } .pick summary small, .c small { color: var(--text-muted); font-size: var(--fs-13); }
 .c { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 0 4px 26px; cursor: pointer; } .c > span { flex: 1; min-width: 0; } .c small { text-align: right; } .c.moves small { color: var(--text); }
-.drawer { display: grid; gap: 20px; align-content: start; } .when { display: grid; gap: 12px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ui-dialog__body.drawer { padding-top: 16px; } .drawer { display: grid; gap: 20px; align-content: start; } .when { display: grid; gap: 12px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .says { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
 .none { padding: 12px 0; color: var(--text-muted); margin: 0; }
-.big { columns: 3 180px; column-gap: 24px; } .big h3 { margin: 0 0 4px; font-size: var(--fs-14); break-after: avoid; } .big div { break-inside: avoid-column; margin-bottom: 16px; } .big p { margin: 0; line-height: 24px; color: var(--text-muted); }
+.ui-dialog__body.big { padding-top: 16px; } .big > div { columns: 3 180px; column-gap: 24px; } .big h3 { margin: 0 0 4px; font-size: var(--fs-14); break-after: avoid; } .big section { break-inside: avoid-column; margin-bottom: 16px; } .big p { margin: 0; line-height: 24px; color: var(--text-muted); }
 @media (max-width: 760px) { .zone { grid-template-columns: minmax(0, 1fr); } .rates { margin: 0; } .rate, .un, .zone .foot { padding-inline: 0; } .hole { margin-inline: 0; } .c { min-height: 44px; } .zone__in:has(> button) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .zone__in:has(> button) > :is(h2, p) { grid-column: 1; } .zone__in > button { grid-column: 2; grid-row: 1 / 3; align-self: start; } .zone__in > p { margin-bottom: 0; } }
 </style>
 </head>
@@ -71,7 +71,7 @@ body { background: var(--surface); }
       <div class="ui-field"><label class="ui-label" for="ry">Delivery time</label><input class="ui-input" id="ry" placeholder="3 to 6 days" autocomplete="off"></div></div>
     <p class="ui-error" id="rp-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a price, or 0 for free delivery</span></p>
     <div class="when"><label class="ui-choice"><input class="ui-check" type="checkbox" id="rf"><span>Free from an order total</span></label>
-      <div class="ui-field" id="rf-w" hidden><label class="ui-label" for="rft">Order total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rft" inputmode="decimal" autocomplete="off"></div></div></div>
+      <div class="ui-field" id="rf-w" hidden><label class="ui-label" for="rft">Order total</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rft" inputmode="decimal" autocomplete="off" aria-describedby="rft-e"></div><p class="ui-error" id="rft-e" hidden><i data-ui-icon="alert sm"></i><span>Enter the order total from which delivery is free</span></p></div></div>
     <div class="when"><label class="ui-choice"><input class="ui-check" type="checkbox" id="rw"><span>Only for some weights</span></label>
       <div class="pair" id="rw-w" hidden><div class="ui-field"><label class="ui-label" for="rwa">Over</label><div class="ui-control"><input class="ui-input ui-input--num" id="rwa" inputmode="decimal" placeholder="0" autocomplete="off"><span class="ui-control__affix">kg</span></div></div>
         <div class="ui-field"><label class="ui-label" for="rwb">Up to and including</label><div class="ui-control"><input class="ui-input ui-input--num" id="rwb" inputmode="decimal" placeholder="No limit" autocomplete="off"><span class="ui-control__affix">kg</span></div></div></div>
@@ -138,10 +138,12 @@ function draw() {
     ${out.length ? `<section class="zone" id="not" tabindex="-1" aria-label="Not covered"><div class="zone__in"><h2>Not covered</h2><p>People here see “We do not deliver to your country yet”.</p></div><div style="margin-top:-8px" class="unw">
       ${tried.map((c) => `<div class="un"><span>${c}<small>${TRIED[c]} people tried to order in the last 30 days</small></span><button class="ui-btn ui-btn--sm act" data-put="${c}" data-ui-menu="to" data-ui-align="end" aria-label="Add ${c} to a zone">Add to a zone<i data-ui-icon="chevron-down sm"></i></button></div>`).join('')}
       <div class="un un--all"><span>${tried.length ? `${many(rest, 'other country', 'other countries')}, nobody tried` : many(rest, 'country', 'countries') + ', nobody tried lately'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm act" data-ui-dialog="all">See them</button><button class="ui-btn ui-btn--sm act" data-rest>Add the rest as one zone</button></div></div></section>` : ''}</div>`;
-  $('all-b').innerHTML = Object.entries(WORLD).map(([k, v]) => [k, v.filter((c) => !has.has(c))]).filter(([, v]) => v.length).map(([k, v]) => `<div><h3>${k}</h3>${v.map((c) => `<p>${esc(c)}</p>`).join('')}</div>`).join('');
+  $('all-b').innerHTML = `<div>${Object.entries(WORLD).map(([k, v]) => [k, v.filter((c) => !has.has(c))]).filter(([, v]) => v.length).map(([k, v]) => `<section><h3>${k}</h3>${v.map((c) => `<p>${esc(c)}</p>`).join('')}</section>`).join('')}</div>`;
 }
-const snap = () => { const s = structuredClone(zones); return () => { zones = s; draw(); }; };
-const said = (t, back) => ui.toast(t, { action: 'Undo', onAction: back });
+/* A redraw takes the pressed button away: the focus goes to its new copy, or to the nearest safe place */
+const keep = (fn, safe) => { const el = document.activeElement, a = el && [...el.attributes].find((x) => /^data-(?!ui)/.test(x.name)), key = a && `[${a.name}="${a.value}"]`; fn(); setTimeout(() => { if (document.activeElement === document.body) ((key && document.querySelector(key)) ?? safe?.())?.focus({ preventScroll: true }); }, 80); };
+const snap = () => { const s = structuredClone(zones); return () => { keep(() => { zones = s; draw(); }, () => $('add')); }; };
+const said = (t, back) => ui.toast(t, { action: 'Undo', onAction: back, ms: 10000 });
 
 /* zone drawer */
 function openZone(z, pre = []) {
@@ -180,7 +182,7 @@ $('zsave').onclick = () => {
   zones = zones.filter((z) => z === cur || z.places.length);
   if (cur) Object.assign(cur, { name, places, post });
   else { const z = { id: `z${Date.now()}`, name, places, post, rates: [] }, at = post ? zones.findIndex((x) => x.places.includes(places[0]) && !x.post) : -1; at < 0 ? zones.push(z) : zones.splice(at, 0, z); }
-  ui.close('zd'); draw(); said(moved.length ? `${name} saved. ${list(moved)} moved here.` : `${name} saved`, back);
+  ui.close('zd'); draw(); focusOn(`[data-edit="${(cur ?? zones.find((z) => z.name === name)).id}"]`); said(moved.length ? `${name} saved. ${list(moved)} moved here.` : `${name} saved`, back);
 };
 $('zdel').onclick = () => { const back = snap(), n = cur.name; zones = zones.filter((z) => z !== cur); ui.close('zd'); draw(); said(`${n} deleted`, back); };
 
@@ -189,7 +191,7 @@ function openRate(z, r) {
   cur = z; curRate = r; $('rd-t').textContent = r ? `Edit rate for ${z.name}` : `Add a rate for ${z.name}`; $('rdel').hidden = !r;
   $('rn').value = r?.name ?? (z.rates.length ? '' : 'Standard'); $('rp').value = r ? r.price.toFixed(2) : ''; $('ry').value = r?.days ?? '';
   $('rf').checked = !!r?.free; $('rft').value = r?.free ? r.free.toFixed(2) : ''; $('rw').checked = !!(r?.min || r?.max); $('rwa').value = r?.min ?? ''; $('rwb').value = r?.max ?? '';
-  for (const e of ['rp-e', 'rw-e']) $(e).hidden = true; $('rp').removeAttribute('aria-invalid'); say(); ui.open('rd', document.activeElement);
+  for (const e of ['rp-e', 'rw-e']) $(e).hidden = true; $('rft-e').hidden = true; $('rp').removeAttribute('aria-invalid'); say(); ui.open('rd', document.activeElement); if (r) { $('rp').focus(); $('rp').select(); }
 }
 const read = () => ({ name: $('rn').value.trim() || 'Standard', price: num($('rp').value), days: $('ry').value.trim(), free: $('rf').checked ? num($('rft').value) : null, min: $('rw').checked ? num($('rwa').value) : null, max: $('rw').checked ? num($('rwb').value) : null });
 function say() {
@@ -198,12 +200,16 @@ function say() {
   const w = r.max ? Math.min(r.max, (r.min ?? 0) + 1) : (r.min ?? 0) + 1, low = r.free ? r.free * .6 : 50;
   $('says').textContent = `An order of ${money(low)} that weighs ${kg(w)} pays ${r.price ? money(r.price) : 'nothing'}.${r.free ? ` At ${money(r.free)} or more it is free.` : ''}${r.max ? ` Over ${kg(r.max)}, this rate is not offered.` : ''}`;
 }
-$('rd').addEventListener('input', () => { $('rp-e').hidden = true; $('rw-e').hidden = true; $('rp').removeAttribute('aria-invalid'); say(); });
+const focusOn = (sel) => setTimeout(() => document.querySelector(sel)?.focus({ preventScroll: true }), 40);
+/* Enter in a text field saves, as in any form. The country search keeps Enter for itself */
+for (const [box, ok] of [['rd', 'rsave'], ['zd', 'zsave']]) $(box).addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input:not([type="search"])')) { e.preventDefault(); $(ok).click(); } });
+$('rd').addEventListener('input', () => { $('rp-e').hidden = $('rft-e').hidden = true; $('rw-e').hidden = true; $('rp').removeAttribute('aria-invalid'); say(); });
 $('rsave').onclick = () => {
   const r = read(); if (r.price === null) { $('rp-e').hidden = false; $('rp').setAttribute('aria-invalid', 'true'); $('rp').focus(); return; }
+  if ($('rf').checked && r.free === null) { $('rft-e').hidden = false; $('rft').focus(); return; }
   if (r.max !== null && r.max <= (r.min ?? 0)) { $('rw-e').hidden = false; $('rwb').focus(); return; }
   const back = snap(), z = cur; r.id = curRate?.id ?? `r${Date.now()}`; if (curRate) z.rates[z.rates.indexOf(curRate)] = r; else z.rates.push(r);
-  ui.close('rd'); draw(); said(`${r.name} for ${z.name} saved. New orders use it now.`, back);
+  ui.close('rd'); draw(); focusOn(`[data-rate="${r.id}"]`); said(`${r.name} for ${z.name} saved. New orders use it now.`, back);
 };
 $('rdel').onclick = () => { const back = snap(), n = curRate.name; cur.rates = cur.rates.filter((r) => r !== curRate); ui.close('rd'); draw(); said(`${n} deleted from ${cur.name}`, back); };
 
@@ -216,7 +222,7 @@ document.addEventListener('click', (e) => {
   else if ('first' in d) { const back = snap(); zones = [{ id: 'aus', name: 'Australia', places: ['Australia'], post: null, rates: [] }]; draw(); said('Australia added. Now give it a rate.', back); openRate(zones[0]); }
   else if ('rest' in d) { const back = snap(), has = cover(), z = { id: 'rest', name: 'Everywhere else', places: ALL.filter((c) => !has.has(c)), post: null, rates: [] }; zones.push(z); draw(); said('Everywhere else added. It needs a rate.', back); openRate(z); }
   else if (d.keep) { const back = snap(), { a, b: two, r } = clashes()[0], lose = d.keep === 'a' ? two : a, win = d.keep === 'a' ? a : two; lose.post = lose.post.flatMap(([x, y]) => [[x, Math.min(y, r[0] - 1)], [Math.max(x, r[1] + 1), y]].filter(([p, q]) => p <= q)); draw(); said(`Postcodes ${range(r)} now belong to ${win.name} only`, back); }
-  else if (d.zone) { const back = snap(), z = Z(d.zone), c = menuFor; z.places = [...z.places, c].sort(); draw(); said(`${c} added to ${z.name}`, back); }
+  else if (d.zone) { const back = snap(), z = Z(d.zone), c = menuFor; z.places = [...z.places, c].sort(); draw(); (document.querySelector('[data-put]') ?? $('not') ?? $('add')).focus({ preventScroll: true }); said(`${c} added to ${z.name}`, back); }
   else if ('fresh' in d) openZone(null, [menuFor]);
 });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (!b) return; menuFor = b.dataset.put;
@@ -225,6 +231,8 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-pu
 for (const id of ['zd', 'rd']) $(id).addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('add').hidden) $('add').focus({ preventScroll: true }); }, 30));
 draw();
 if (ui.state === 'editing') addEventListener('load', () => openZone(Z('eur'), ['Italy']));
+/* A double press on Save must not reach what was behind the dialog */
+let pressed; addEventListener('click', (e) => { const d = pressed?.closest('dialog'); pressed = e.target; if (e.detail > 1 && d && !d.open && !e.target.closest('dialog')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 </script>
 </body>
 </html>

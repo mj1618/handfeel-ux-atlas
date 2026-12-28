@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Classes, lessons, courts, desks and care visits: several bookings a week, many of them alike
 - Avoid when: People have two or three bookings a year. The grid is then almost empty
-- Gains: Free days and full days are visible at once; Stays and hired cars show how long they last; Two at once stands out; Moving through past and coming weeks works the same way
-- Costs: Titles are cut off in the cells; Hours, place and actions need a press on the day; A booking two months away takes paging, then the day, then its title; Mostly empty for occasional customers; On a phone only bars are left in the grid
+- Gains: Free days and full days are visible at once; Stays and hired cars show how long they last; A clash stands out; Moving through past and coming weeks works the same way
+- Costs: Cells hold one word: "Train", "Table", not where to; Hours, place and actions need a press on the day; An old booking takes paging or stepping back, then its title; Mostly empty for occasional customers; On a phone only bars are left in the grid
 - Seen in: ABC Fitness (My Schedule by week and month), Zipper (My calendar by month, week or list)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/bookings-calendar.html (add `?state=two-at-once`, `?state=free-day`, `?state=later`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar-phone.jpg)
@@ -21,14 +21,14 @@ Rebuild it with the product's own components.
 3. Weekdays, Monday first, then five weeks starting with this one.
 4. Cell: day number, the month after the first and at the start, a warning sign when something needs a look.
 5. Stays and cars as bars across their days. Things with an hour as chips: "8:05am Train". Cancelled ones in outline, crossed out.
-6. Right, 336 px: the chosen day. Its bookings with hours, place, notes and one button each, then "Next: Family car, Wed 30 Dec".
+6. Right, 336 px: the chosen day. Its bookings with hours, place, notes and one button each, then two jumps: "Previous, Sat 5 Dec: Small car" and "Next, Wed 30 Dec: Family car".
 
 ## Flow
 
 1. The page opens on the five weeks from this Monday, with the day of the next booking chosen.
 2. Press a day: its bookings appear beside it.
 3. An empty day says "Nothing booked" and offers to find something for that day.
-4. "Next" jumps to the next day that has something.
+4. Previous and Next jump to the nearest day that has a booking, over any number of empty weeks. The focus stays on the button, so it can be pressed again.
 5. Any title opens the booking in a drawer from the right, 480 px wide: number, title and day, what needs attention, when, where, for whom, what to bring, price, then "If plans change" with the cost of changing and of cancelling. Foot: Add to calendar at the left, the thing to show at the door at the right.
 6. Show in my own calendar gives an address to subscribe to, with a warning that anybody who has it can see the bookings.
 
@@ -39,17 +39,18 @@ Rebuild it with the product's own components.
 - A bar that began before the week or goes on after it has a straight edge there.
 - In the day list: things with an hour first, then what lasts all day ("Night 3 of 4", "You have it all day").
 - Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.
-- Two at once: two bookings with hours on the same day that overlap by any amount. Both say so and by how long. Rooms and hired cars never count.
-- The arrows move five weeks and keep the weekday that was chosen.
+- Clash: two bookings with hours on the same day that overlap by any amount. Both name the other, its hours, and by how long ("Clashes with your table at The Jetty Kitchen, 12:30 pm to 2:00 pm, by 30 min"). Rooms and hired cars never count.
+- The arrows move five weeks and choose a booked day there: the last one going back, the first one going on. Without any, the same weekday.
 - A chosen day outside the period moves the period.
 - Change opens a dialog with the other times, each with its full price difference ("+$24.00", "$18.00 back", "No extra cost") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: "Move it and pay $24.00".
 - Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: "Cancel and get $238.50 back". The other button says "Keep it" and is reached first. Undo stays for 6 seconds.
 - After a move the hour to be there and the second time zone are worked out again from the new time.
+- If nothing comes back but the time can still be changed, the cancel dialog says until when and offers "Change the time instead".
 
 ## States
 
 - Default: day of the next booking chosen
-- Two at once: warning in the cell, both chips in amber, notes at the right
+- Two at once: warning in the cell, both chips in amber, the clash named at the right
 - Free day: "Nothing booked", with a way to find something
 - Later weeks: one stay in five weeks
 
@@ -74,7 +75,7 @@ Cells 60 px high with bars of 5 px in place of names, amber for what needs a loo
 
 - "Nothing booked", not "No events"
 - Short hours in cells ("8:05am"), full ones beside them
-- Shorten titles from the front: "Table at" and "Train from" cost the only word that fits
+- One word in the cell: "Table at The Jetty Kitchen" becomes "Table", "Train to Adelaide" becomes "Train"
 
 ## The same job elsewhere
 
@@ -91,8 +92,8 @@ Cells 60 px high with bars of 5 px in place of names, amber for what needs a loo
 
 ## Tested by agents, not by people
 
-- Feel: You see the shape of the weeks at once, then press a day for every detail.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 5.1 of 7
-- Easy: The day with the clash stands out before anything is pressed; Arrow keys and Page Up and Down move through days and weeks
-- Hard: The February booking took 5 presses, the most among pages that show all bookings; Names are cut in the cells, and gone on a phone
+- Feel: The week explains itself in a glance. Far from today it is a lot of white squares.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5.1 of 7
+- Easy: The day with the clash is marked before anything is pressed; Previous and Next skip empty weeks
+- Hard: The October stay took 5 presses, the most of all pages; On a phone the grid shows bars without words, and the chosen day is below it
 - Verdict: ship

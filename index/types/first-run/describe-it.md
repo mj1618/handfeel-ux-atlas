@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through
 - Avoid when: A wrong setting costs money or breaks a rule, or people have nothing to say yet
 - Gains: No list to look through and no terms to know; Covers mixed businesses in one go; Guesses are quicker to correct than to enter
-- Costs: The draft has to be read before it can be trusted; A blank field stops some people; Needs an AI service, waiting time and money per draft
+- Costs: The draft has to be read before it can be trusted; A detail that is misread looks as sure as one that was read well; A blank field stops some people; Needs an AI service, waiting time and money per draft
 - Seen in: Airtable
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/describe-it.html (add `?state=asked`, `?state=drafting`, `?state=adjusted`, `?state=unclear`, `?state=kept`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/describe-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/first-run/previews/describe-it-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Left: title, one line on what to write, a text field of about six lines, the button
-2. While the field is empty: three real examples to press
+2. While the field is empty: “Start with nothing set up” beside the button, and three real examples to press
 3. Right: the draft in five parts: services, bookings, team, working hours, invoices
 4. Every line is a field to change, with the words it came from at the right, or “Our guess”
 5. Each part has “Leave out”
@@ -35,8 +35,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Every value shows its source: the words in quotes, “Our guess”, or “You changed this”
-- Prices are always a guess, unless they were in the text
+- A price in the text goes to the service named last before it. Every other price is a guess
 - Drafting again replaces only what the person did not touch. Own changes and parts left out stay
+- A trade that is not known keeps the person’s own words as the name of the service
 - A part left out shrinks to one line with “Put back”
 - “Start over” empties everything, with undo
 - Something is always drafted from a sentence with a verb and a thing. From “???” nothing is, and the field says what is missing
@@ -50,6 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changed: one price typed, one part left out
 - Not understood: “Say what you sell or do, for example …”
 - Done: what was made, what was left out and where to find it
+- Started with nothing: the account is open, with “Describe it after all”
 
 ## Keyboard
 
@@ -65,7 +67,7 @@ The text on top, the draft below; the page moves to the draft when it starts. Th
 ## Accessibility
 
 - The state of the draft is a status message: “Drafting”, then “6 guesses to check”
-- New parts never move the focus
+- The focus goes to the title of the draft when it starts. New parts never move it
 - “Our guess” is written, not only coloured
 - After “Leave out” the focus goes to “Put back”
 

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a customer in a phone app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cbp { position: relative; height: 100vh; height: 100dvh; min-height: 640px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 17px; line-height: 22px; user-select: none; -webkit-user-select: none; }
+  .cbp button, .cbp input { font: inherit; color: inherit; border: 0; background: none; margin: 0; padding: 0; } .cbp button { cursor: pointer; touch-action: manipulation; text-align: left; }
+  .cbp [hidden] { display: none !important; } .cbp svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cbp :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 10px; }
+  .cbp-bar { position: absolute; z-index: 6; inset: 0 0 auto; height: 48px; padding: 0 12px 0 28px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 650; }
+  .cbp .cbp-bar button { height: 44px; min-width: 60px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 14px; } .cbp-bar.is-dim { color: #fff; }
+  .cbp-form { position: absolute; inset: 0; padding: 60px 16px 34px; display: flex; flex-direction: column; }
+  .cbp-form h1 { margin: 0 4px 18px; font-size: 30px; line-height: 36px; letter-spacing: -.02em; }
+  .cbp-lab { margin: 0 4px 6px; font-size: 15px; font-weight: 600; color: var(--text-muted); }
+  .cbp-card { background: var(--surface); border-radius: 14px; overflow: hidden; margin-bottom: 22px; }
+  .cbp .cbp-who { width: 100%; min-height: 76px; padding: 12px 14px 12px 16px; display: flex; align-items: center; gap: 12px; } .cbp-who > span { flex: 1; min-width: 0; } .cbp-who b { display: block; font-weight: 650; font-size: 19px; line-height: 25px; overflow-wrap: anywhere; } .cbp-who small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .cbp-who em { font-style: normal; color: var(--accent); font-weight: 650; } .cbp-who svg { color: var(--text-muted); }
+  .cbp-card.is-bad { box-shadow: inset 0 0 0 2px var(--bad); } .cbp-err { margin: -14px 4px 18px; color: var(--bad); font-weight: 600; font-size: 15px; }
+  .cbp-line { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; } .cbp-line + .cbp-line { border-top: 1px solid var(--border); } .cbp-line.is-sum { font-weight: 700; }
+  .cbp .cbp-main { margin-top: auto; flex: none; height: 54px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-weight: 650; text-align: center; }
+  .cbp-dim { position: absolute; inset: 0; z-index: 2; background: rgb(0 0 0 / .62); opacity: 0; pointer-events: none; transition: opacity .28s; }
+  .cbp-sheet { position: absolute; z-index: 3; inset: 54px 0 0; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; background: var(--bg); transform: translateY(105%); visibility: hidden; transition: transform .32s var(--ease-out), visibility .32s; }
+  .is-open .cbp-sheet { transform: translateY(var(--pull, 0)); visibility: visible; } .is-open .cbp-dim { opacity: 1; pointer-events: auto; } .cbp-sheet.is-pulled { transition: none; }
+  .cbp-head { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 8px 6px 0 20px; font-size: 20px; font-weight: 700; touch-action: none; cursor: grab; } .cbp-head::before { content: ""; position: absolute; left: 50%; top: 7px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--text-muted); opacity: .5; }
+  .cbp .cbp-x { width: 48px; height: 48px; display: grid; place-items: center; color: var(--text-muted); }
+  .cbp-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 10px; overscroll-behavior: contain; scrollbar-width: none; } .cbp-list::-webkit-scrollbar { display: none; }
+  .cbp-list h2 { margin: 0; padding: 12px 20px 4px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text-muted); } .cbp-list h2 span { font-weight: 400; }
+  .cbp .cbp-r { position: relative; width: 100%; min-height: 62px; padding: 8px 16px 8px 20px; display: flex; align-items: center; gap: 12px; } .cbp-r::after { content: ""; position: absolute; left: 20px; right: 0; bottom: 0; border-bottom: 1px solid var(--border); } .cbp-r:active { background: var(--surface-2); }
+  .cbp-r > span { flex: 1; min-width: 0; } .cbp-r b { display: block; font-weight: 600; overflow-wrap: anywhere; } .cbp-r small { display: block; font-size: 15px; line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .cbp-r > svg { color: var(--accent); } .cbp-r[aria-disabled=true] { cursor: default; } .cbp-r[aria-disabled=true] b { color: var(--text-muted); } .cbp-r[aria-disabled=true] em { color: var(--bad); font-style: normal; }
+  .cbp-r .cbp-plus { flex: none; padding: 5px 13px; border-radius: 16px; background: color-mix(in oklab, var(--accent) 13%, var(--bg)); color: var(--accent); font-size: 15px; font-weight: 650; }
+  .cbp .cbp-new { color: var(--accent); } .cbp-new b { font-weight: 650; }
+  .cbp mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; }
+  .cbp-foot { margin: 0; padding: 12px 20px; font-size: 15px; line-height: 20px; color: var(--text-muted); } .cbp-foot b { color: var(--text); font-weight: 650; }
+  .cbp-find { flex: none; display: flex; align-items: center; margin: 8px 12px; height: 48px; padding: 0 4px 0 14px; gap: 8px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); } .cbp-find:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+  .cbp .cbp-find input:focus-visible { outline: 0; } .cbp-find input { flex: 1; min-width: 0; height: 48px; color: var(--text); user-select: text; -webkit-user-select: text; } .cbp-find input::placeholder { color: var(--text-muted); opacity: 1; } .cbp .cbp-find button { width: 44px; height: 44px; display: grid; place-items: center; }
+  .cbp-home { flex: none; height: 26px; }
+  .cbp-kb { flex: none; padding: 7px 3px 30px; display: grid; gap: 9px; background: var(--surface-2); } .cbp-kb div { display: flex; justify-content: center; } .cbp-kb button { flex: 0 0 10%; height: 44px; padding: 0 2.5px; } .cbp-kb span { display: grid; place-items: center; height: 100%; border-radius: 7px; background: var(--surface); font-size: 21px; } .cbp-kb .w span { font-size: 16px; } .cbp-kb button:active span { background: var(--accent); color: var(--on-accent); }
+  .cbp-toast { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: 100px; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 16px; } .cbp-toast span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cbp .cbp-toast button { min-width: 64px; height: 44px; text-align: center; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .cbp-toast button:focus-visible { outline-color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .cbp-sheet, .cbp-dim { transition: none; } }
+</style>
+
+<main class="cbp" id="cbp">
+  <div class="cbp-bar" id="cbp-bar"><span aria-hidden="true">9:41</span><button type="button" id="cbp-net"></button></div>
+  <div class="cbp-form" id="cbp-form">
+    <h1>New invoice</h1>
+    <p class="cbp-lab" id="cbp-lab">Customer</p>
+    <div class="cbp-card" id="cbp-card"><button type="button" class="cbp-who" id="cbp-who" aria-haspopup="dialog"></button></div>
+    <p class="cbp-err" id="cbp-err" role="alert" hidden>Choose a customer first.</p>
+    <p class="cbp-lab">Work</p>
+    <div class="cbp-card"><div class="cbp-line"><span>Window cleaning, 3 hours</span><span>$180.00</span></div><div class="cbp-line"><span>Materials</span><span>$24.00</span></div><div class="cbp-line is-sum"><span>Total</span><span>$204.00</span></div></div>
+    <button type="button" class="cbp-main" id="cbp-save">Save invoice</button>
+  </div>
+  <div class="cbp-dim" id="cbp-dim"></div>
+  <section class="cbp-sheet" id="cbp-sheet" role="dialog" aria-modal="true" aria-labelledby="cbp-t">
+    <div class="cbp-head" id="cbp-head"><span id="cbp-t">Choose a customer</span><button type="button" class="cbp-x" id="cbp-x" aria-label="Close, change nothing"><svg width="22" height="22" viewBox="0 0 22 22"><path d="m5 5 12 12M17 5 5 17"/></svg></button></div>
+    <div class="cbp-list" id="cbp-list"></div>
+    <div class="cbp-find" id="cbp-find"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6"/><path d="m13 13 4.500 4.500"/></svg><input id="cbp-q" type="text" inputmode="none" placeholder="Name, company or phone" aria-label="Search customers" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="cbp-clear" aria-label="Clear the search" hidden><svg width="18" height="18" viewBox="0 0 18 18"><path d="m4 4 10 10M14 4 4 14"/></svg></button></div>
+    <div class="cbp-home" id="cbp-home"></div>
+    <div class="cbp-kb" id="cbp-kb" aria-hidden="true" hidden></div>
+  </section>
+  <div class="cbp-toast" id="cbp-toast" hidden><span id="cbp-say"></span><button type="button" id="cbp-undo">Undo</button></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cbp-' + id), root = document.getElementById('cbp'), q = $('q');
+  const TICK = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.800 4 4 8-9"/></svg>', NEXT = '<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="m3 4 6 6-6 6"/></svg>';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ''), split = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean), digits = (s) => s.replace(/\D/g, '');
+
+  /* ---- Customers. The first ones are saved on the phone, the rest are only on the server. ---- */
+  const C = [['Danielle Carter', 'Northside Physio', 'Brisbane', '0491 570 110'], ['Rachel Adams', 'Greenleaf Cafe', 'Perth', '0491 570 313'], ['David Lee', 'Lee and Partners Accounting', 'Sydney', '0491 570 737'], ['Daniel Cartner', 'Cartner Electrical', 'Melbourne', '0491 570 159'], ['Sarah Mitchell', 'Bright Dental', 'Perth', '0491 570 156'],
+    ['Sarah Mitchell', 'Mitchell Plumbing', 'Sydney', '0491 570 157'], ['Sarah Mitchell-Hughes', 'Harbour View Hotel', 'Newcastle', '0491 570 158'], ['John Stevens', 'Stevens Catering', 'Melbourne', '0491 570 111'], ['Joan Stephens', 'Parkside Books', 'Geelong', '0491 570 112'], ['Seán O’Connor', 'O’Connor Joinery', 'Hobart', '0491 571 266'],
+    ['Alexandra Papadopoulos-Fitzgerald', 'International Office Furniture and Interiors', 'Melbourne', '0491 571 491'], ['Robert Kelly', 'Kelly Motors', 'Perth', '0491 571 804', 'Account closed'], ['Zoë Martin', 'Studio Martin', 'Adelaide', '0491 572 665']];
+  const HERE = C.length; {
+    let s = 41; const n = (m) => (s = (s * 16807) % 2147483647) % m, any = (l) => l[n(l.length)], F = 'Aaron Alice Amanda Andrew Anna Ben Beth Brian Carlos Chloe Claire Deepa Elena Eric Fatima George Hannah Ian Isabel Jack Jason Jessica Julia Karen Kevin Laura Leo Lucy Maria Mark Megan Nadia Oliver Paul Rosa Sam Thomas Victor'.split(' '), L = 'Allen Anderson Baker Bennett Brown Campbell Clark Collins Cooper Davis Edwards Evans Foster Garcia Green Hall Harris Hill Jackson Johnson Jones King Lewis Lopez Moore Morgan Murphy Nelson Nguyen Parker Phillips Roberts Scott Taylor Turner Walker White Wilson Wright Young'.split(' '), W = 'Bayside Central City Coastal Hillside Lakeside Metro Riverside Station Sunrise Village Westgate'.split(' '), K = 'Bakery Books Builders Catering Clinic Coffee Dental Design Fitness Flowers Garage Gardens Hotel Legal Pharmacy Printing School Studio'.split(' '), T = ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide', 'Hobart'];
+    while (C.length < 1248) C.push([any(F) + ' ' + any(L), any(W) + ' ' + any(K), any(T), '0491 57' + (3 + n(7)) + ' ' + String(n(1000)).padStart(3, '0')]);
+  }
+  const make = ([name, firm, city, phone, stop], i) => ({ name, firm, city, phone, stop, i, w: split(`${name} ${firm} ${city}`), nw: split(name), d: digits(phone || '') });
+  const ALL = C.map(make), SAVED = ALL.slice(0, HERE);
+  const PHONE = [['Jon Reilly', '', '', '0491 575 789'], ['Rachel Turner', '', '', '0491 578 148'], ['Sarah next door', '', '', '0491 577 426'], ['Mitch the plumber', '', '', '0491 576 398'], ['Priya Shah', '', '', '0491 579 455']].map(make);
+  let recent = [0, 1, 2, 3, 4].map((i) => ALL[i]);
+
+  /* Every word typed must begin a word of the record, in any order. Figures match anywhere in the phone number. */
+  const fits = (r, words, num) => (num ? r.d.includes(num) : words.every((w) => r.w.some((v) => v.startsWith(w))));
+  function apart(a, b) { let row = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } } return row[b.length]; }
+  function look(list, text) {
+    const num = /[a-z]/i.test(fold(text)) ? '' : digits(text), typed = split(text); let words = typed;
+    if (!typed.length) return { rows: [], words };
+    const run = () => { const whole = words.join(' '), rank = (r) => (r.stop ? 9 : 0) + (r.nw.join(' ') === whole ? 0 : r.nw.join(' ').startsWith(whole) ? 1 : words.every((w) => r.nw.some((v) => v.startsWith(w))) ? 2 : 3); return list.filter((r) => fits(r, words, num)).sort((a, b) => rank(a) - rank(b) || a.i - b.i); };
+    let rows = run(), slip = false;
+    if (!rows.length && !num) { /* Nothing fits: names that are a slip away, the closest first. A short word may differ by one letter, a long one by two. */
+      const off = (r) => typed.reduce((sum, w) => sum + (w.length < 3 ? (r.w.some((v) => v.startsWith(w)) ? 0 : 99) : Math.min(99, ...r.w.map((v) => { if (v.startsWith(w)) return 0; const n = Math.min(apart(w, v), v.length > w.length && w.length > 3 ? apart(w, v.slice(0, w.length)) : 9); return n <= (w.length > 5 ? 2 : 1) && (n < 2 || v[0] === w[0]) ? n : 99; }))), 0);
+      rows = list.map((r) => [off(r), r]).filter((x) => x[0] < 99).sort((a, b) => a[0] - b[0] || a[1].i - b[1].i).map((x) => x[1]); slip = rows.length > 0; if (slip) words = []; }
+    return { rows, words, num, slip };
+  }
+  function mark(s, f) {
+    if (f.num) { let seen = '', at = []; [...s].forEach((c, i) => { if (/\d/.test(c)) { seen += c; at.push(i); } }); const a = seen.indexOf(f.num); return a < 0 ? esc(s) : esc(s.slice(0, at[a])) + `<mark>${esc(s.slice(at[a], at[a + f.num.length - 1] + 1))}</mark>` + esc(s.slice(at[a + f.num.length - 1] + 1)); }
+    return s.split(/([\s-]+)/).map((p) => { const w = f.words.filter((x) => fold(p).startsWith(x)).sort((a, b) => b.length - a.length)[0]; if (!w) return esc(p); let n = 0, seen = 0; const ch = [...p]; while (n < ch.length && seen < w.length) seen += fold(ch[n++]).length; return `<mark>${esc(ch.slice(0, n).join(''))}</mark>${esc(ch.slice(n).join(''))}`; }).join('');
+  }
+
+  let chosen = null, before = null, open = false, keys = false, online = true, server = false, wait, tell, toast, swapped = -999, rows = [];
+  const busy = () => performance.now() - swapped < 400, focus = (el) => { if (!hf.preview) el.focus({ preventScroll: true }); };
+
+  function form() {
+    $('who').innerHTML = chosen ? `<span><b>${esc(chosen.name)}</b><small>${esc([chosen.firm, chosen.city].filter(Boolean).join(', ') || chosen.phone || 'New customer. Add a phone or email later.')}</small></span>${NEXT}` : `<span><em>Choose a customer</em></span>${NEXT}`;
+    $('who').setAttribute('aria-label', chosen ? `Customer: ${chosen.name}, ${chosen.firm || chosen.phone || 'new'}. Change` : 'Choose a customer');
+    $('net').innerHTML = online ? '<svg width="22" height="16" viewBox="0 0 22 16" stroke-width="3"><path d="M3 14v-2M8.500 14V9M14 14V6M19.500 14V2"/></svg>' : 'No signal'; $('net').setAttribute('aria-label', online ? 'Signal: on. Press to lose it' : 'No signal. Press to get it back');
+  }
+  const FREE = { words: [] };
+  function row(r, f, kind = '') {
+    rows.push({ r, kind }); const n = rows.length - 1, on = r === chosen, line = r.firm ? `${mark(r.firm, f.num ? FREE : f)}, ${mark(r.city, f.num ? FREE : f)}` : '';
+    const small = r.stop ? `${esc(r.firm)}. <em>${r.stop}</em>` : f.num ? `${r.firm ? esc(r.firm) + ' · ' : ''}${mark(r.phone, f)}` : line || esc(r.phone || 'New customer');
+    return `<button type="button" class="cbp-r" data-n="${n}"${r.stop ? ' aria-disabled="true"' : ''}${on ? ' aria-current="true"' : ''}><span><b>${mark(r.name, f.num ? FREE : f)}</b><small>${small}</small></span>${kind === 'phone' ? '<i class="cbp-plus" style="font-style:normal">Add</i>' : on ? TICK : ''}</button>`;
+  }
+  const title = (s) => s.trim().replace(/\s+/g, ' ').replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  function list(loud) {
+    rows = []; const text = q.value.trim(); $('clear').hidden = !q.value; let html = '', say = '';
+    if (!text) {
+      const r = recent.filter((x) => x !== chosen);
+      html = (chosen ? `<h2>On this invoice</h2>${row(chosen, FREE)}` : '') + `<h2>Recent</h2>${r.map((x) => row(x, FREE)).join('')}<p class="cbp-foot">${online ? '1,248 customers. Search to find the others.' : `<b>No signal.</b> You can search the ${SAVED.length} customers saved on this phone.`}</p>`;
+    } else {
+      /* What is on the phone shows at once. The rest of the customers join below it, so nothing moves under the finger. */
+      const near = look(SAVED, text), done = !online || server, all = done && online ? look(ALL, text) : near, f = near.rows.length && (!near.slip || all.slip) ? near : all;
+      const first = f === near ? near.rows : [], more = all.rows.filter((r) => !first.includes(r)), hits = (all.slip && !near.slip && near.rows.length ? first : [...first, ...more]).slice(0, 20), total = Math.max(all.rows.length, hits.length);
+      const mine = done ? look(PHONE, text) : { rows: [] };
+      if (hits.length && f.slip && done) html += `<h2>No “${esc(text)}”. Similar names</h2>`;
+      if (!f.slip || done) html += hits.map((r) => row(r, f)).join('');
+      if (!done) html += '<p class="cbp-foot">Searching all customers…</p>';
+      else {
+        if (!hits.length) html += `<p class="cbp-foot"><b>No customer ${f.num ? 'with' : 'called'} “${esc(text)}”</b>${online ? '' : ' on this phone'}</p>`;
+        if (total > 20) html += `<p class="cbp-foot">The first 20 of ${total}. Type more to narrow it.</p>`;
+        if (!online) html += '<p class="cbp-foot"><b>No signal.</b> Only customers saved on this phone.</p>';
+        if (mine.rows.length && !mine.slip) html += `<h2>In your contacts <span>· shared only if you add</span></h2>${mine.rows.map((r) => row(r, mine, 'phone')).join('')}`;
+        if (!f.num && text.length > 1 && (!hits.length || f.slip || (split(text).length > 1 && split(text).every((w) => w.length > 2)))) { const twin = hits.some((r) => fold(r.name) === fold(text)); rows.push({ kind: 'new', name: title(text) }); html += `<button type="button" class="cbp-r cbp-new" data-n="${rows.length - 1}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 4v14M4 11h14"/></svg><span><b>${twin ? `Add another “${esc(title(text))}”` : `Add “${esc(title(text))}” as a new customer`}</b></span></button>`; }
+        say = `${total} ${total === 1 ? 'customer' : 'customers'}${f.slip ? ' with a similar name' : ''}${mine.rows.length && !mine.slip ? `, ${mine.rows.length} in your contacts` : ''}`;
+      }
+    }
+    $('list').innerHTML = html; if (loud) { $('list').scrollTop = 0; } clearTimeout(tell); if (say && open) tell = setTimeout(() => hf.announce(say), 600);
+  }
+  function ask() { clearTimeout(wait); server = false; list(true); if (online && q.value.trim()) wait = setTimeout(() => { server = true; list(); }, 420); }
+  function board(on) { keys = on; $('kb').hidden = !on; $('home').hidden = on; }
+  function show() { if (open || busy()) return; open = true; swapped = performance.now(); hide(); q.value = ''; root.classList.add('is-open'); $('bar').classList.add('is-dim'); $('form').inert = true; $('sheet').inert = false; board(false); ask(); focus($('list').querySelector('button')); }
+  function shut() { if (!open) return; open = false; clearTimeout(wait); clearTimeout(tell); swapped = performance.now(); root.classList.remove('is-open'); $('bar').classList.remove('is-dim'); $('form').inert = false; $('sheet').inert = true; board(false); form(); focus($('who')); }
+  function hide() { clearTimeout(toast); $('toast').hidden = true; }
+  function note(text, undo) { $('say').textContent = text; $('undo').hidden = !undo; $('toast').hidden = false; hf.announce(text + (undo ? '. Undo is available' : '')); clearTimeout(toast); toast = setTimeout(() => { if ($('toast').contains(document.activeElement)) focus($('who')); hide(); }, undo ? 8000 : 4000); }
+  function take({ r, kind, name }) {
+    if (r?.stop) return hf.announce(`${r.name}: ${r.stop}. Cannot be chosen.`);
+    const old = chosen, was = recent; if (kind === 'new') r = make([name, '', '', ''], -1);
+    before = { old, was, added: kind ? r : null }; chosen = r; recent = [r, ...recent.filter((x) => x !== r)].slice(0, 5); $('card').classList.remove('is-bad'); $('err').hidden = true;
+    if (kind) { SAVED.push(r); ALL.push(r); if (kind === 'phone') PHONE.splice(PHONE.indexOf(r), 1); before.phone = kind === 'phone'; }
+    shut(); if (kind) note(`${r.name} is now a customer${online ? '' : ', saved on this phone'}`, true); else if (old && old !== r) note(`Changed from ${old.name}`, true); else hf.announce(`${r.name}, ${r.firm || r.phone} chosen`);
+  }
+  $('undo').onclick = () => { if (!before) return; if (before.added) { [SAVED, ALL].forEach((l) => l.splice(l.indexOf(before.added), 1)); if (before.phone) PHONE.push(before.added); } chosen = before.old; recent = before.was; before = null; hide(); form(); hf.announce(chosen ? `Back to ${chosen.name}` : 'No customer chosen'); focus($('who')); };
+
+  $('who').onclick = show; $('x').onclick = $('dim').onclick = () => { if (!busy()) shut(); };
+  $('list').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b && !busy()) take(rows[b.dataset.n]); };
+  q.oninput = ask; q.onclick = () => board(true); q.onfocus = () => board(true); $('clear').onclick = () => { q.value = ''; ask(); focus(q); };
+  $('list').addEventListener('touchmove', () => { if (keys) { board(false); q.blur(); } }, { passive: true }); $('list').addEventListener('wheel', () => { if (keys) board(false); }, { passive: true });
+  $('save').onclick = () => { if (chosen) return note(`Saved. Invoice for ${chosen.name}`); $('card').classList.add('is-bad'); $('err').hidden = false; focus($('who')); };
+  $('net').onclick = () => { online = !online; form(); if (open) ask(); hf.announce(online ? 'Signal is back' : 'No signal'); };
+  $('kb').innerHTML = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((l, i) => `<div>${[...l].map((k) => `<button type="button" tabindex="-1" data-k="${k}"><span>${k}</span></button>`).join('')}${i === 3 ? '<button type="button" tabindex="-1" class="w" style="flex-basis:15%" data-k="del"><span>⌫</span></button>' : ''}</div>`).join('') + '<div><button type="button" tabindex="-1" class="w" style="flex-basis:70%" data-k=" "><span>space</span></button><button type="button" tabindex="-1" class="w" style="flex-basis:30%" data-k="hide"><span>Hide keys</span></button></div>';
+  $('kb').addEventListener('pointerdown', (e) => e.preventDefault()); $('kb').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'hide') { board(false); return q.blur(); } const a = q.selectionStart ?? q.value.length, z = q.selectionEnd ?? a; q.setRangeText(k === 'del' ? '' : k, k === 'del' && a === z ? Math.max(0, a - 1) : a, z, 'end'); ask(); };
+
+  /* Pull the sheet down by its head to close it. */
+  let from = null; const head = $('head'), sheet = $('sheet');
+  head.onpointerdown = (e) => { if (e.target.closest('button')) return; from = e.clientY; head.setPointerCapture(e.pointerId); sheet.classList.add('is-pulled'); };
+  head.onpointermove = (e) => { if (from != null) root.style.setProperty('--pull', Math.max(0, e.clientY - from) + 'px'); };
+  const drop = (e, go) => { if (from == null) return; const d = e.clientY - from; from = null; sheet.classList.remove('is-pulled'); root.style.removeProperty('--pull'); if (go && d > 110) shut(); }; head.onpointerup = (e) => drop(e, true); head.onpointercancel = (e) => drop(e, false);
+
+  addEventListener('keydown', (e) => {
+    if (!open) return; const l = [...$('list').querySelectorAll('[data-n]')], at = l.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); if (q.value) { q.value = ''; ask(); focus(q); } else shut(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); const n = l[Math.min(l.length - 1, at + 1)]; if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (at > 0) { l[at - 1].focus({ preventScroll: true }); l[at - 1].scrollIntoView({ block: 'nearest' }); } else focus(q); }
+    else if (e.key === 'Enter' && document.activeElement === q) { e.preventDefault(); const ok = l.filter((b) => !rows[b.dataset.n].kind); if (server && ok.length === 1 && l.length <= 2) take(rows[ok[0].dataset.n]); else if (l[0]) focus(l[0]); }
+    else if (e.key === 'Tab') { const f = [...sheet.querySelectorAll('button:not([tabindex="-1"]), input')].filter((n) => n.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
+    else if (/^[\p{L}\d]$/u.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement !== q) focus(q);
+  });
+
+  $('sheet').inert = true; form();
+  if (hf.preview) { root.classList.add('is-open'); $('bar').classList.add('is-dim'); open = true; board(true); q.value = 'sarah'; server = true; list(); let k = 5; const word = 'sarah mit'; setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = k >= word.length + 4 ? 3 : k + 1; q.value = word.slice(0, k); server = true; list(true); }, 700); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

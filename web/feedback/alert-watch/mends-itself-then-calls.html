@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-retry with escalation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 980px; gap: var(--sp-6); }
+  .head h1, .head p { margin: 0; }
+  .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .j { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); } .j:focus { outline: 0; }
+  .j h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .j p { margin: 2px 0 0; } .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .track { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .track li { position: relative; display: grid; gap: 4px; justify-items: start; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; padding-right: 8px; } .track li::before { content: ""; position: absolute; left: 22px; right: 0; top: 11px; height: 1px; background: var(--line-press); } .track li:last-child::before { display: none; }
+  .m { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--line-field); background: var(--surface); box-sizing: border-box; z-index: 1; font-size: var(--fs-12); } .m .ui-icon { width: 14px; height: 14px; }
+  .is-no .m { border: 1.5px solid var(--line-field); color: var(--text); } .is-next .m { border: 2px solid var(--accent); } .is-next { color: var(--text) !important; } .is-next span:last-child { font-weight: var(--fw-medium); } .is-ok .m { border: 1.5px solid var(--good); color: var(--good); } .is-you .m { border: 1.5px solid var(--bad); background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .is-you, .is-ok { color: var(--text) !important; }
+  .rest { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--text-muted); } .rest .ui-icon { flex: none; }
+  .old { font-size: var(--fs-13); }
+  @media (max-width: 640px) {
+    .j { grid-template-columns: minmax(0, 1fr); } .do .ui-btn { flex: 1; } .do .ui-btn--icon { flex: none; }
+    .track { grid-template-columns: minmax(0, 1fr); } .track li { grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 34px; } .track li::before { left: 11px; right: auto; top: 28px; width: 1px; height: 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 class="ui-title" id="title"></h1><p class="ui-muted" id="lead"></p></header>
+  <ul class="jobs" id="jobs"></ul>
+  <p class="rest"><i data-ui-icon="check-circle sm"></i><span id="rest"></span></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="sign"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Connect the warehouse again</h2></div>
+  <form id="sign-f"><div class="ui-dialog__body"><p>The warehouse system ended the connection at 9:40 am. This lets the shop read stock levels again. It cannot change anything there.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Allow access</button></div></form></dialog>
+
+<script>
+  /* Fernhill Homewares, an online shop with one warehouse. Monday 28 December, 10:42 am. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  // st: trying, now (an attempt is running), paused, you (it gave up), ok. done: times of attempts that failed. plan: times still to come.
+  let J = [
+    { id: 'mail', t: 'Order emails', wait: '38 emails are waiting', st: 'trying', done: ['10:22 am', '10:23 am', '10:28 am'], plan: ['10:43 am', '11:43 am'], left: 45, call: 'Joel', works: true, sent: 'All 38 emails were sent' },
+    { id: 'stock', t: 'Stock from the warehouse', wait: '214 products may show the wrong stock', st: 'you', done: ['9:40 am', '9:41 am'], plan: [], why: 'The warehouse system asks for a new sign-in. Trying again cannot solve that.', sent: 'Stock is up to date for 214 products' },
+    { id: 'labels', t: 'Courier labels', wait: '', st: 'ok', done: ['10:28 am', '10:29 am'], at: '10:34 am', sent: 'All 12 labels were printed' }];
+  const [mail, stock, labels] = J;
+  if (state === 'needs-you') { mail.st = 'you'; mail.done = ['9:20 am', '9:21 am', '9:26 am', '9:41 am', '10:41 am']; mail.plan = []; mail.why = 'The email provider did not answer five times. Joel was called at 10:41 am.'; mail.give = true; J = [stock, mail, labels]; }
+  if (state === 'paused') { mail.st = 'paused'; J = [mail, labels]; }
+  if (state === 'mended') { mail.st = 'ok'; mail.at = '10:43 am'; stock.st = 'ok'; stock.at = '10:42 am'; }
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function track(j) {
+    const no = j.done.map((t, k) => `<li class="is-no"><span class="m">${ui.icon('x', 'sm')}</span><span>${t}<span class="ui-sr">, try ${k + 1} failed</span></span></li>`);
+    if (j.st === 'ok') return [...no, `<li class="is-ok"><span class="m">${ui.icon('check', 'sm')}</span><span>${j.at}, it worked</span></li>`].join('');
+    if (j.st === 'you') return [...no, `<li class="is-you"><span class="m">${ui.icon(j.give ? 'phone' : 'user', 'sm')}</span><span>${j.give ? 'Joel was called' : 'You are asked'}</span></li>`].join('');
+    const next = j.plan.map((t, k) => `<li class="${k === 0 && j.st !== 'paused' ? 'is-next' : ''}"><span class="m">${k === 0 && j.st === 'now' ? '<span class="ui-spinner ui-spinner--sm"></span>' : j.done.length + k + 1}</span><span${k === 0 && j.st === 'trying' ? ' data-count' : ''}>${j.st === 'paused' ? 'On hold' : k ? t : j.st === 'now' ? 'Trying now' : `in ${clock(j.left)}`}</span></li>`);
+    return [...no, ...next, `<li><span class="m">${ui.icon('phone', 'sm')}</span><span>then ${j.call} is called</span></li>`].join('');
+  }
+  const line = (j) => ({ trying: `${j.wait}. Nothing is lost, and nobody has to do anything yet.`, now: `${j.wait}. Trying now.`, paused: `${j.wait}. You paused it at 10:42 am, so nobody is called.`, you: `${j.wait}. ${j.why}`, ok: `${j.sent} at ${j.at}. Worked on try ${j.done.length + 1}.` })[j.st];
+  const doing = (j) => j.st === 'trying' ? '<button class="ui-btn" data-do="try">Try now</button><button class="ui-btn" data-do="pause">Pause</button>' : j.st === 'now' ? '<button class="ui-btn" aria-disabled="true">Trying</button>' : j.st === 'paused' ? '<button class="ui-btn ui-btn--primary" data-do="go">Start again</button>' : j.st === 'you' ? (j.give ? '<button class="ui-btn" data-do="again">Try five more times</button>' : '<button class="ui-btn ui-btn--primary" data-do="sign">Sign in again</button>') : '';
+  function draw(focus) {
+    const you = J.filter((j) => j.st === 'you' && !j.give).length, tr = J.filter((j) => ['trying', 'now'].includes(j.st)).length, gave = J.filter((j) => j.give && j.st === 'you').length, hold = J.filter((j) => j.st === 'paused').length;
+    $('title').textContent = you ? `${you} connection needs you` : gave ? 'Joel is looking at one connection' : hold ? '1 connection is on hold' : tr ? 'Nothing needs you' : 'All connections work';
+    $('lead').textContent = tr ? '1 is being tried again by itself. A person is called after 5 tries.' : gave && you ? 'Another was tried five times, and Joel was called.' : gave ? 'It was tried five times without success.' : hold ? 'It is not tried again until you start it.' : 'The last trouble ended by itself or was solved today.';
+    $('jobs').innerHTML = J.map((j) => `<li class="j" data-id="${j.id}" tabindex="-1"><div><h2>${esc(j.t)}</h2><p class="ui-muted">${esc(line(j))}</p></div><div class="do">${doing(j)}</div><ol class="track" aria-label="Tries">${track(j)}</ol></li>`).join('');
+    $('rest').textContent = `${J.length === 2 ? 10 : 9} other connections had no trouble today.`;
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  const at = (j) => `[data-id="${j.id}"]`;
+  function attempt(j) {
+    const had = document.querySelector(at(j))?.contains(document.activeElement); j.st = 'now'; draw(had ? at(j) : ''); clearTimeout(j.timer);
+    j.timer = setTimeout(() => { const f = document.querySelector(at(j))?.contains(document.activeElement); j.st = 'ok'; j.at = j.id === 'mail' ? '10:43 am' : '10:42 am'; draw(f ? at(j) : ''); ui.say(`${j.t}: it worked. ${j.sent}.`); }, 1600);
+  }
+  setInterval(() => { const j = J.find((x) => x.st === 'trying'); if (!j || document.hidden) return; j.left--; if (j.left <= 0) return attempt(j); const c = document.querySelector(`${at(j)} [data-count]`); if (c) c.textContent = `in ${clock(j.left)}`; }, 1000);
+  $('jobs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const j = J.find((x) => x.id === b.closest('[data-id]').dataset.id), k = b.dataset.do;
+    if (k === 'try') attempt(j);
+    if (k === 'pause') { j.st = 'paused'; draw(`${at(j)} [data-do]`); ui.say('Paused. Nobody is called.'); }
+    if (k === 'go') { j.st = 'trying'; j.left = Math.max(j.left, 20); draw(`${at(j)} [data-do]`); ui.say('It is being tried again.'); }
+    if (k === 'again') { Object.assign(j, { st: 'trying', done: [], plan: ['10:43 am', '10:44 am', '10:49 am', '11:04 am', '12:04 pm'], left: 45, give: false }); draw(at(j)); }
+    if (k === 'sign') ui.open('sign', b);
+  });
+  $('sign-f').addEventListener('submit', (e) => { e.preventDefault(); ui.close('sign', 'ok'); stock.wait = '214 products are being read'; queueMicrotask(() => attempt(stock)); setTimeout(() => document.querySelector(at(stock))?.focus({ focusVisible: false }), 60); });
+  // The second press of a double-click never lands on what has just moved under the pointer.
+  document.addEventListener('click', (e) => { if (e.detail > 1 && e.target.closest('button')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  draw();
+</script>
+</body>
+</html>

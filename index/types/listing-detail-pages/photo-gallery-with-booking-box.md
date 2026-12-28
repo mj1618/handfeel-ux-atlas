@@ -36,6 +36,7 @@ Rebuild it with the product's own components.
 - Whole months count from the day of moving in, the rest by the day: monthly price x 12 / 365
 - Bond is never part of the total and is named under the buttons, with when it comes back
 - A press on "Request to book" never sends anything by itself. The dialog does
+- A date can be typed and a button pressed straight after. The date is taken first, then the press counts. If the dates do not work, the dialog stays open and says why
 - Taken days cannot be pressed in the calendar. Days typed over a taken stretch give a message and the nearest dates that work, up to two, of the same length where possible
 - The box sticks 20 px below the top edge. It must be shorter than the window, so long explanations go into the page
 - Pictures open large over the page: room and size, 1 of 10, previous and next, a row of small ones, the floor plan last. On a phone they swipe
@@ -51,13 +52,14 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
+- First Tab stop: "Go to booking", a button that shows only when it has the focus. It lands on the dates or the first booking button
 - Tab: gallery, then text, then the box
 - In a date box: type "fri", "18 jan" or "18/1/27", or open the calendar and use the arrow keys
 - Left and Right in the open picture: previous and next. Escape closes it and returns to the picture pressed
 
 ## On a phone
 
-Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the title, then the box as part of the page, then the text. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards. The calendar opens under the field, the request comes up as a sheet.
+Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the title, then the box as part of the page, then the text. The bar at the bottom holds the rent and the total for the dates on one line, with "Book a viewing" and "Request to book" side by side under it. The total is a button that opens dates and costs. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards. The calendar opens under the field, the request comes up as a sheet.
 
 ## Accessibility
 
@@ -91,8 +93,8 @@ Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the
 
 ## Tested by agents, not by people
 
-- Feel: Familiar from the first second. Dates typed in the box changed the total at once, and it stayed beside the text.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.9 of 7
-- Easy: Dates and total are changed on the page itself, without opening a form; All pictures and the plan are one press away, each with its room and size; Taken dates give two that work, as buttons
-- Hard: In a window 800 px high the button in the box is just under the edge until you scroll a little; Noise and stairs come after the first screen
+- Feel: Familiar at once. Typed dates change the total in the page itself, and the box stays beside the text while you read.
+- Reached 14 of 14 goals, 1.6 presses on average, ease 5.4 of 7
+- Easy: Dates and total took 3 presses, 4 in every other layout; Dates that are taken give two that work, as buttons; Night noise and the quieter room are about one screen down
+- Hard: Facts about leaving early or washing are two to three screens down; For a few seconds the note after Save covers the foot of the booking box in a window 800 px high
 - Verdict: ship

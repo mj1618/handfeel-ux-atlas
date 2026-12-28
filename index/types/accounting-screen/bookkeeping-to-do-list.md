@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: An owner and a visiting bookkeeper who close each month together
 - Avoid when: One person does it all day, or most work is of one kind: a page for that kind is faster
 - Gains: Nothing has to be looked for in five sections; Always clear whose turn it is; Questions and answers stay with the payment, not in email
-- Costs: No overview of the money; Slow for many things of the same kind; Only shows what the software knows how to notice
+- Costs: No overview of the money; Slow for many things of the same kind; Only shows what the software knows how to notice; A decision that is with the other person takes five presses to do yourself
 - Seen in: Digits, QuickBooks Online Accountant, Xero
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/bookkeeping-to-do-list.html (add `?state=owner`, `?state=all-done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open the page: the first thing is open with its proof
 2. Press its button. The row says what was done, with Undo, and stays until you leave the tab
 3. Things to check first open their proof, and the last step is the filled button there: "Accept the bill", "Send reminder"
-4. Not yours to decide: "Ask Ruth", a question is written already. The row goes to her list
+4. Not yours to decide: "Ask Ruth", a question that fits the row is written already. The row goes to her list
 5. She answers with one press or a sentence, and it comes back to you as the next step
 6. When both lists are empty the month can be locked
 
@@ -38,9 +38,10 @@ Rebuild it with the product's own components. Not tested yet.
 - One open row at a time
 - Only steps without a doubt run from the closed row. Whatever sends, pays or accepts a difference shows its proof first
 - Many things of one kind are one row that leads to the page for it: "Look at 22 bank lines"
-- Somebody else’s rows can be read and taken back, not done
+- Somebody else’s rows can be opened, nudged and taken back, not done. Opened, they show what is known and which answers the other person can give
 - Later: tomorrow, Thursday, next Monday. It moves to the end and comes back that day
 - What was added by hand has only a title, whose turn, and Done
+- Reminders and emails go out at a time the row names, 3:00 pm, so Undo is honest until then. A changed message is kept when the row closes, an empty one is refused
 - A row closes by itself when the reason has gone, for example because the customer paid
 
 ## States
