@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting time finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .fd { display: grid; grid-template-columns: 312px minmax(0, 1fr); min-height: 100dvh; }
+  .what { display: grid; align-content: start; gap: var(--sp-5); padding: var(--sp-6) var(--sp-6); border-right: 1px solid var(--line); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .pair > * { min-width: 0; }
+  .ppl { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .ppl li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 40px; } .ppl li > span:nth-child(2) { overflow-wrap: anywhere; line-height: 18px; } .ppl__do { display: flex; }
+  .who { display: none; }
+  .main { display: grid; grid-template-rows: auto auto minmax(0, auto) 1fr; min-width: 0; padding: var(--sp-6) var(--sp-8) 0; }
+  .main h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .best { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-6); }
+  .best button { display: grid; align-content: start; gap: 2px; min-height: 68px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font-size: var(--fs-14); line-height: 20px; text-align: left; cursor: pointer; } .best button:hover { background: var(--wash-1); }
+  .best button[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .best b { font-weight: var(--fw-strong); } .best small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .none { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-6); } .none p { margin: 0; } .none > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .none .ui-btn { height: auto; min-height: var(--h-lg); padding-block: 6px; white-space: normal; text-align: left; }
+  .tabs { display: flex; gap: 4px; margin: 0 -6px var(--sp-3); padding: 2px 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { flex: 1 0 74px; display: grid; justify-items: center; padding: 6px 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font-size: var(--fs-14); line-height: 20px; cursor: pointer; white-space: nowrap; } .tabs button:hover { background: var(--wash-1); } .tabs button[aria-pressed="true"] { background: var(--wash-2); font-weight: var(--fw-strong); } .tabs small { color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); }
+  .grid { --name: 150px; position: relative; display: grid; grid-template-columns: var(--name) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .hrs { position: relative; grid-column: 2; height: 32px; border-bottom: 1px solid var(--line-press); } .hrs span { position: absolute; left: var(--a); padding-left: 6px; color: var(--text-muted); font-size: var(--fs-12); line-height: 32px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .corner { border-bottom: 1px solid var(--line-press); }
+  .nm { display: flex; align-items: center; gap: 8px; min-width: 0; height: 46px; padding: 0 var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 16px; } .nm small { display: block; color: var(--text-muted); font-size: var(--fs-12); } .nm.is-all { font-weight: var(--fw-strong); }
+  .lane { position: relative; height: 46px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--line) calc(10% - 1px) 10%); cursor: pointer; }
+  .grid > :nth-last-child(-n+3):not(.over) { border-bottom: 0; }
+  .b { position: absolute; left: calc(var(--a) + 1px); width: calc(var(--b) - 3px); top: 6px; bottom: 6px; display: flex; align-items: center; min-width: 0; padding: 0 7px; border-radius: 5px; background: color-mix(in oklab, var(--text) 13%, var(--surface)); color: var(--text); font-size: var(--fs-12); line-height: 15px; overflow: hidden; pointer-events: none; } .b span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .b.is-off { background: repeating-linear-gradient(-45deg, var(--bg) 0 5px, color-mix(in oklab, var(--text) 9%, var(--surface)) 5px 7px); } .b.is-off span { padding: 1px 5px; border-radius: 3px; background: var(--surface); color: var(--text-muted); }
+  .b.is-free { background: color-mix(in oklab, var(--good) 20%, var(--surface)); } .b.is-hit { background: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+  .over { position: absolute; inset: 0 0 0 calc(var(--name) + 1px); pointer-events: none; }
+  .slot { position: absolute; left: var(--a); width: var(--b); top: 2px; bottom: 2px; border: 2px solid var(--accent); border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 9%, transparent); cursor: grab; pointer-events: auto; touch-action: none; transition: left var(--dur-1), top var(--dur-1); } .slot.is-held { cursor: grabbing; transition: none; }
+  .slot b { position: absolute; left: 50%; top: 2px; translate: -50% 0; padding: 2px 8px; border-radius: 5px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; } .slot.is-first b { left: 0; translate: 0 0; } .slot.is-last b { left: auto; right: 0; translate: 0 0; }
+  .foot { position: sticky; z-index: 3; bottom: 0; align-self: end; display: flex; gap: var(--sp-3); align-items: center; margin: var(--sp-6) calc(-1 * var(--sp-8)) 0; padding: var(--sp-4) var(--sp-8); border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1; min-width: 0; margin: 0; } .foot b { font-weight: var(--fw-strong); } .foot .is-bad { color: var(--warn); }
+  .sent { max-width: 560px; margin: 0 auto; padding: var(--sp-10) var(--sp-4); } .sent h1 { display: flex; gap: 10px; margin: 0 0 var(--sp-5); font-size: var(--fs-20); line-height: 28px; outline: 0; } .sent h1 .ui-icon { flex: none; margin-top: 4px; color: var(--good); } .sent .ui-dl dd { text-align: left; } .sent .ui-btn { margin-top: var(--sp-5); }
+  @media (max-width: 1100px) { .best { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) { .fd { display: block; } .what { border: 0; padding-bottom: 0; } .main { display: block; } }
+  @media (max-width: 640px) {
+    .who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: var(--fs-14); line-height: 20px; text-align: left; cursor: pointer; } .who[aria-expanded="false"] + #pbox { display: none; }
+    html { scroll-padding-bottom: 140px; } .what { padding: var(--sp-4) var(--sp-4) var(--sp-5); } .main { padding: 0 var(--sp-4); } .ppl li { min-height: 48px; }
+    .best { gap: var(--sp-2); } .best button { min-height: 60px; }
+    .grid { --head: 52px; --tall: 480px; grid-template-columns: 48px repeat(var(--n), minmax(0, 1fr)); grid-template-rows: var(--head) var(--tall); grid-auto-flow: column; margin-inline: -16px; border-width: 1px 0; border-radius: 0; }
+    .corner { border-right: 0; } .hrs { grid-column: auto; height: auto; border: 0; } .hrs span { left: auto; right: 6px; top: var(--a); padding: 0; line-height: 14px; translate: 0 2px; }
+    .nm { flex-direction: column; justify-content: center; gap: 0; height: auto; padding: 0 2px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-12); text-align: center; } .nm .ui-avatar, .nm small { display: none; } .nm > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .grid > :nth-last-child(-n+3).nm { border-bottom: 1px solid var(--line-press); }
+    .lane { height: auto; border-bottom: 0; background: repeating-linear-gradient(to bottom, transparent 0 calc(10% - 1px), var(--line) calc(10% - 1px) 10%); }
+    .b { left: 2px; right: 2px; width: auto; top: calc(var(--a) + 1px); bottom: auto; height: calc(var(--b) - 3px); padding: 0; justify-content: center; } .b span { display: none; } .b.is-tall.is-off span { display: block; padding: 4px 1px; writing-mode: vertical-rl; }
+    .over { inset: var(--head) 0 0 48px; } .slot { left: 1px; right: 1px; width: auto; top: var(--a); bottom: auto; height: var(--b); } .slot b, .slot.is-first b, .slot.is-last b { left: 50%; right: auto; top: 50%; translate: -50% -50%; }
+    .foot { flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-5) -16px 0; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); } .foot p { flex: 0 0 100%; font-size: var(--fs-13); line-height: 18px; } .foot .ui-btn { height: auto; min-height: 48px; flex: 1; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<form class="fd" id="fd" autocomplete="off" novalidate>
+  <section class="what" aria-label="The meeting">
+    <div class="ui-field"><label class="ui-label" for="title">Title</label><input class="ui-input" id="title" value="Quarter review" maxlength="120"></div>
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="len">Length</label><span class="ui-select"><select id="len"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="90">1 h 30 min</option><option value="120">2 h</option><option value="180">3 h</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="when">Look at</label><span class="ui-select"><select id="when"><option value="3">This week</option><option value="8" selected>2 weeks</option></select></span></div></div>
+    <button class="who" type="button" id="who" aria-expanded="false" aria-controls="pbox"><span></span><i data-ui-icon="chevron-down sm"></i></button>
+    <div id="pbox"><div class="ui-field"><label class="ui-label" for="add">People</label><div class="ui-combo" data-ui-combo data-ui-create="Invite {}" id="addb"><div class="ui-control"><i data-ui-icon="user-plus"></i><input class="ui-input" id="add" placeholder="Add a name or email"></div><div class="ui-listbox" role="listbox" aria-label="People"></div></div><p class="ui-error" id="add-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><ul class="ppl" id="ppl"></ul></div>
+  </section>
+  <section class="main" aria-label="Times">
+    <div id="best"></div><p class="ui-sr" id="best-s" role="status"></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Day"></div>
+    <div class="grid" id="grid"></div>
+    <footer class="foot" data-ui-foot><p id="fit" role="status"></p><button class="ui-btn ui-btn--lg" type="button" id="next" hidden></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></footer>
+  </section>
+</form>
+<main class="sent" id="sent" hidden></main>
+<script>
+/* ---- shared by all event forms: one clinic, its week, and how times are written ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, addMonths, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), T = iso(TODAY), NOW = 10 * 60 + 40; // the clock in this demo stands at 10:40 am
+const mins = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const PEOPLE = { dana: ['Dana Whitlock', 'Practice manager', 1], marcus: ['Marcus Adeyemi', 'Physiotherapist', 2], priya: ['Priya Raghunathan', 'Physiotherapist', 3], jo: ['Jo Castellano', 'Front desk', 4], tim: ['Tim Okonkwo-Reyes', 'Accounts', 5] };
+const nameOf = (id) => PEOPLE[id]?.[0] ?? id, first = (id) => nameOf(id).split(' ')[0];
+const initials = (id) => nameOf(id).split(/[ -]/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const HOLIDAYS = { '2027-01-01': "New Year's Day", '2027-01-26': 'Australia Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-04-26': 'Anzac Day holiday', '2027-06-14': "King's Birthday", '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday', '2028-01-03': "New Year's Day holiday", '2028-01-26': 'Australia Day' };
+let nextId = 1;
+const ev = (title, day, start, end, who, where = '') => ({ id: nextId++, title, day, start: mins(start), end: mins(end), who, where });
+/* words */
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m % 1440 < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const boxTime = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`; // as the time box writes it
+const readTime = (s) => { const m = /^(\d+):(\d\d) (am|pm)$/.exec(s ?? ''); return m ? (m[1] % 12) * 60 + +m[2] + (m[3] === 'pm' ? 720 : 0) : null; };
+const span = (a, b) => `${hm(a, (a < 720) !== (b < 720))} – ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d, year) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+const small = () => innerWidth <= 640;
+
+/* ---- this option ---- */
+const A = 480, B = 1080, DAYSX = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'];
+const off = (who, day, why = 'Not working') => ({ who: [who], day, start: A, end: B, off: why });
+const e1 = (day, l) => l.map(([who, s, e, t]) => ev(t ?? 'Busy', day, s, e, [who]));
+const BUSY = [
+  ...e1(DAYSX[0], [['dana', '11:30', '12:30', 'Supervision with Marcus'], ['marcus', '9:00', '12:30'], ['marcus', '15:00', '17:00'], ['priya', '10:00', '13:00'], ['priya', '13:30', '14:30'], ['jo', '12:00', '12:30'], ['tim', '9:00', '11:00']]),
+  ...e1(DAYSX[1], [['dana', '9:00', '9:30', 'Bank'], ['dana', '15:30', '16:00', 'Rent review call'], ['marcus', '9:00', '12:00'], ['priya', '9:00', '12:00'], ['jo', '9:00', '10:30'], ['jo', '12:00', '13:00']]), off('tim', DAYSX[1]),
+  ...e1(DAYSX[2], [['dana', '15:00', '15:30', 'Close early, tell clients'], ['marcus', '9:00', '11:00'], ['priya', '13:00', '14:30'], ['jo', '9:00', '12:00'], ['tim', '9:00', '12:00']]),
+  ...e1(DAYSX[3], [['dana', '13:00', '14:00', 'Lease meeting'], ['marcus', '9:00', '13:00'], ['priya', '9:00', '12:00'], ['priya', '14:00', '15:30'], ['jo', '16:30', '17:00'], ['tim', '10:00', '11:00']]),
+  ...e1(DAYSX[4], [['marcus', '9:00', '12:30'], ['marcus', '15:00', '17:00'], ['priya', '10:00', '11:00'], ['priya', '14:30', '15:30'], ['tim', '11:00', '12:00']]),
+  ...e1(DAYSX[5], [['dana', '9:00', '10:00', 'Interview, front desk'], ['marcus', '9:00', '13:00'], ['priya', '9:00', '13:00'], ['jo', '15:00', '16:00']]), off('tim', DAYSX[5]),
+  ...e1(DAYSX[6], [['priya', '9:00', '12:00'], ['jo', '13:00', '14:00'], ['dana', '15:00', '17:00', 'Accountant']]), off('marcus', DAYSX[6], 'On leave'),
+  ...e1(DAYSX[7], [['marcus', '9:00', '11:00'], ['priya', '9:00', '12:00'], ['dana', '14:00', '15:00', 'Quote review'], ['tim', '15:00', '16:00']]),
+];
+let people, len, span8, pick, sentTimer; // pick: { day, start }
+const label = (p) => PEOPLE[p.id]?.[0] ?? p.id, short = (p) => (p.id === 'dana' ? 'You' : PEOPLE[p.id] ? first(p.id) : p.id.split('@')[0]);
+const days = () => DAYSX.slice(0, span8), hits = (p, day, a, z) => BUSY.filter((e) => e.day === day && e.who.includes(p.id) && e.start < z && e.end > a);
+const known = () => people.filter((p) => PEOPLE[p.id]);
+const missing = (day, s, l = len) => known().filter((p) => hits(p, day, s, s + l).length);
+const joined = (l) => list(l.map(short)), is = (l) => (l.length > 1 || l[0]?.id === 'dana' ? 'are' : 'is');
+
+/* the best times: first everybody, then without somebody optional. Early, late and lunch count against a time. */
+function rank(l = len, skipId, all = days()) {
+  const out = [];
+  all.forEach((day, i) => { for (let s = 540; s + l <= 1050; s += 30) { const m = missing(day, s, l).filter((p) => p.id !== skipId), need = m.filter((p) => !p.opt); if (need.length) continue; out.push({ day, start: s, away: m, score: m.length * 40 + i * 3 + (s < 780 && s + l > 720 ? 8 : 0) + (s + l > 1020 ? 4 : 0) + (s % 60 ? 1 : 0) + (s - 540) / 400 }); } });
+  out.sort((a, b) => a.score - b.score); const kept = []; for (const o of out) if (kept.filter((k) => k.day === o.day).length < 1 || (l < 60 && kept.filter((k) => k.day === o.day).length < 2 && !kept.some((k) => k.day === o.day && Math.abs(k.start - o.start) < 120))) kept.push(o);
+  return kept.slice(0, 4);
+}
+const same = (o) => pick && o.day === pick.day && o.start === pick.start;
+function drawBest() {
+  const l = rank(), el = $('#best'), blind = people.filter((p) => !PEOPLE[p.id]); let html;
+  if (l.length) html = `<h2>Best times</h2><div class="best">${l.map((o) => `<button type="button" data-day="${o.day}" data-at="${o.start}" aria-pressed="${!!same(o)}"><b>${shortDay(fromIso(o.day))}</b><span>${span(o.start, o.start + len)}</span><small>${o.away.length ? `Without ${esc(joined(o.away))}, optional` : blind.length ? 'All you can see are free' : 'Everybody is free'}</small></button>`).join('')}</div>`;
+  else { // nobody finds a time: say what would help, with the time it gives
+    const ways = []; for (const n of [90, 60, 45, 30]) if (n < len) { const r = rank(n)[0]; if (r) { ways.push([`Shorten to ${dur(n)}: ${shortDay(fromIso(r.day))}, ${hm(r.start)}`, `data-len="${n}"`, r]); break; } }
+    for (const p of known().filter((x) => !x.opt && x.id !== 'dana')) { const r = rank(len, p.id)[0]; if (r) { ways.push([`Make ${short(p)} optional: ${shortDay(fromIso(r.day))}, ${hm(r.start)}`, `data-opt="${p.id}"`, r]); if (ways.length > 2) break; } }
+    if (span8 < 8) { const r = rank(len, null, DAYSX)[0]; if (r) ways.push([`Look at next week: ${shortDay(fromIso(r.day))}, ${hm(r.start)}`, 'data-wide', r]); }
+    html = `<h2>No gap of ${dur(len)} suits everybody ${span8 < 8 ? 'this week' : 'in the next 2 weeks'}</h2><div class="none">${ways.length ? `<p class="ui-muted">What would help</p><div>${ways.map(([t, a, r]) => `<button class="ui-btn" type="button" ${a} data-day="${r.day}" data-at="${r.start}">${esc(t)}</button>`).join('')}</div>` : '<p class="ui-muted">Choose a time below and see who would miss it.</p>'}</div>`;
+  }
+  if (el.was !== html) el.innerHTML = el.was = html;
+  const says = l.length ? `${many(l.length, 'best time')}, the first ${shortDay(fromIso(l[0].day))}, ${span(l[0].start, l[0].start + len)}` : $('h2', el).textContent; if ($('#best-s').textContent !== says) $('#best-s').textContent = says;
+}
+function free(day) { // stretches in which everybody needed is free
+  const out = []; let from = null; for (let m = A; m <= B; m += 15) { const ok = m < B && !missing(day, m, 15).some((p) => !p.opt); if (ok && from === null) from = m; if (!ok && from !== null) { out.push([from, m]); from = null; } } return out;
+}
+const pos = (a, z) => `--a:${((a - A) / (B - A)) * 100}%;--b:${((z - a) / (B - A)) * 100}%`;
+function drawTabs() { $('#tabs').innerHTML = days().map((d) => { const n = free(d).filter(([a, z]) => z - a >= len && z > 540).length; return `<button type="button" data-day="${d}" aria-pressed="${d === pick.day}">${shortDay(fromIso(d))}<small>${n ? many(n, 'gap') : 'No gap'}</small></button>`; }).join(''); }
+const slot = document.createElement('div'), over = document.createElement('div'); over.className = 'over'; over.append(slot);
+slot.className = 'slot'; slot.tabIndex = 0; slot.setAttribute('role', 'slider'); slot.setAttribute('aria-label', 'Time of the meeting'); slot.innerHTML = '<b></b>';
+function drawGrid() {
+  const d = pick.day, z = pick.start + len, g = $('#grid'), had = document.activeElement === slot; g.style.setProperty('--n', people.length + 1);
+  let html = `<div class="corner"></div><div class="hrs" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<span style="--a:${i * 10}%">${hm(A + i * 60)}</span>`).join('')}</div>`;
+  html += `<div class="nm is-all"><span>All free</span></div><div class="lane">${free(d).map(([a, b]) => `<div class="b is-free" style="${pos(a, b)}"><span>${b - a >= 60 ? dur(b - a) : ''}</span></div>`).join('')}</div>`;
+  for (const p of people) { const l = PEOPLE[p.id] ? hits(p, d, A, B) : [off(p.id, d, 'Calendar not visible')];
+    html += `<div class="nm">${avatar(p, 'sm')}<span>${esc(short(p))}${p.opt ? '<small>Optional</small>' : ''}</span></div><div class="lane">${l.map((e) => `<div class="b${e.off ? ' is-off is-tall' : e.start < z && e.end > pick.start ? ' is-hit' : ''}" style="${pos(e.start, e.end)}"><span>${e.end - e.start < 60 ? '' : esc(e.off ?? (p.id === 'dana' ? e.title : 'Busy'))}</span></div>`).join('')}<span class="ui-sr">${l.length ? l.map((e) => e.off ?? `busy ${span(e.start, e.end)}`).join(', ') : 'free all day'}</span></div>`; }
+  g.innerHTML = html; g.append(over); if (had) slot.focus({ preventScroll: true }); drawSlot();
+}
+const avatar = (p, size) => `<span class="ui-avatar ui-avatar--${size}${PEOPLE[p.id] ? ` ui-avatar--${PEOPLE[p.id][2]}` : ''}">${esc(PEOPLE[p.id] ? initials(p.id) : p.id[0].toUpperCase())}</span>`;
+function drawSlot() {
+  slot.style.cssText = pos(pick.start, pick.start + len); slot.firstChild.textContent = small() ? span(pick.start, pick.start + len) : hm(pick.start); slot.classList.toggle('is-first', pick.start < 510); slot.classList.toggle('is-last', pick.start + len > 1050);
+  const m = missing(pick.day, pick.start), text = m.length ? `${joined(m)} ${is(m)} busy` : 'everybody is free';
+  for (const [k, x] of Object.entries({ valuemin: A, valuemax: B - len, valuenow: pick.start, valuetext: `${longDay(fromIso(pick.day))}, ${span(pick.start, pick.start + len)}, ${text}`, orientation: small() ? 'vertical' : 'horizontal' })) slot.setAttribute(`aria-${k}`, x);
+}
+function drawFoot() {
+  const m = missing(pick.day, pick.start), need = m.filter((p) => !p.opt), blind = people.filter((p) => !PEOPLE[p.id]), others = people.length - 1;
+  const why = m.map((p) => { const h = hits(p, pick.day, pick.start, pick.start + len)[0]; return `${short(p)} ${h.off ? (p.id === 'dana' ? 'are away' : `is ${h.off.toLowerCase()}`) : `${is([p])} busy ${span(h.start, h.end)}`}${p.opt ? ' (optional)' : ''}`; });
+  const says = [m.length ? `${why.join('. ')}.` : blind.length ? 'All you can see are free.' : others ? 'Everybody is free.' : 'You are free.', blind.length ? `You cannot see the calendar of ${list(blind.map((p) => p.id))}.` : ''].filter(Boolean).join(' ');
+  const html = `<b>${longDay(fromIso(pick.day))}, ${span(pick.start, pick.start + len)}</b><br><span${need.length ? ' class="is-bad"' : ''}>${esc(says)}</span>`; if ($('#fit').was !== html) $('#fit').innerHTML = $('#fit').was = html;
+  const n = need.length ? after() : null; $('#next').hidden = !n; if (n) { $('#next').textContent = `Next free: ${n.day === pick.day ? '' : `${shortDay(fromIso(n.day))}, `}${hm(n.start)}`; $('#next').onclick = () => { set(n.day, n.start); $('#send').focus(); }; }
+  $('#send').textContent = !others ? 'Add to my calendar' : need.length ? 'Invite anyway' : `Invite ${many(others, 'person', 'people')}`;
+}
+function after() { const all = days(), at = all.indexOf(pick.day); for (let i = 0; i < all.length; i++) { const d = all[(at + i) % all.length]; for (let s = i ? 540 : pick.start + 15; s + len <= B; s += 15) if (!missing(d, s).some((p) => !p.opt)) return { day: d, start: s }; } return null; }
+function drawPeople() {
+  drawWho();
+  $('#ppl').innerHTML = people.map((p) => `<li data-p="${esc(p.id)}">${avatar(p, 'sm')}<span>${p.id === 'dana' ? 'You' : esc(label(p))}</span>${p.id === 'dana' ? '' : `<span class="ppl__do"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="opt" aria-label="${esc(label(p))}: ${p.opt ? 'Optional. Make needed' : 'Needed. Make optional'}">${p.opt ? 'Optional' : 'Needed'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="off" aria-label="Remove ${esc(label(p))}">${ui.icon('x', 'sm')}</button></span>`}</li>`).join('');
+  $('#addb .ui-listbox').innerHTML = Object.keys(PEOPLE).filter((id) => !people.some((p) => p.id === id)).map((id) => `<div class="ui-option" role="option" data-value="${id}"><span class="ui-two"><span>${esc(nameOf(id))}</span><small>${PEOPLE[id][1]}</small></span></div>`).join(''); $('#addb').uiRefresh?.();
+}
+function drawWho() { $('#who span').textContent = `${many(people.length, 'person', 'people')}: ${list(people.map(short))}`; }
+$('#who').addEventListener('click', () => $('#who').setAttribute('aria-expanded', $('#who').getAttribute('aria-expanded') !== 'true'));
+function draw() { if (!days().includes(pick.day)) pick = { day: days()[0], start: pick.start }; pick.start = Math.min(pick.start, B - len); drawBest(); drawTabs(); drawGrid(); drawFoot(); }
+function set(day, start) { const other = day !== pick.day; pick = { day, start: Math.max(A, Math.min(B - len, start)) }; $$('.best button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.day === day && +x.dataset.at === pick.start)); if (other) { $$('#tabs button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.day === day)); $('#tabs [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } drawGrid(); drawFoot(); }
+
+$('#best').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const day = b.dataset.day, at = +b.dataset.at;
+  if (b.dataset.len) { len = +b.dataset.len; $('#len').value = len; } if (b.dataset.opt) people.find((p) => p.id === b.dataset.opt).opt = true; if ('wide' in b.dataset) { span8 = 8; $('#when').value = 8; }
+  if (b.closest('.none')) { pick = { day, start: at }; drawPeople(); draw(); ui.say($('#fit').textContent); $('.best button')?.focus(); } else set(day, at); });
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const f = rank(len, null, [b.dataset.day])[0]; set(b.dataset.day, f ? f.start : pick.start); });
+$('#len').addEventListener('change', (e) => { len = +e.target.value; draw(); }); $('#when').addEventListener('change', (e) => { span8 = +e.target.value; draw(); });
+$('#addb').addEventListener('ui:change', (e) => { const id = e.detail.value; if (!id) return; $('#addb').uiSet([]); const bad = !PEOPLE[id] && !/^\S+@\S+\.\S{2,}$/.test(id); $('#add-e').hidden = !bad; if (bad) { $('#add-e span').textContent = `Nobody here is called ${id}. Type an email address instead.`; return; } if (!people.some((p) => p.id === id)) people.push({ id }); drawPeople(); draw(); });
+$('#add').addEventListener('input', () => { $('#add-e').hidden = true; });
+$('#ppl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('li').dataset.p, p = people.find((x) => x.id === id); if (b.dataset.do === 'opt') p.opt = !p.opt; else people = people.filter((x) => x !== p); drawPeople(); draw(); (b.dataset.do === 'opt' ? $(`[data-p="${CSS.escape(id)}"] [data-do="opt"]`) : $('#add')).focus(); });
+
+/* the frame: press to put it, drag it, or arrow keys. Quarter hours. */
+const timeAt = (e) => { const r = over.getBoundingClientRect(); return A + (small() ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width) * (B - A); };
+$('#grid').addEventListener('click', (e) => { if (e.target.closest('.slot') || !e.target.closest('.lane')) return; set(pick.day, Math.floor(timeAt(e) / 30) * 30); slot.focus({ preventScroll: true }); });
+slot.addEventListener('pointerdown', (e) => {
+  if (e.button) return; const grab = timeAt(e) - pick.start, move = (m) => { const s = Math.max(A, Math.min(B - len, Math.round((timeAt(m) - grab) / 15) * 15)); slot.classList.add('is-held'); if (s !== pick.start) set(pick.day, s); };
+  const up = () => { slot.classList.remove('is-held'); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+slot.addEventListener('keydown', (e) => { const by = { ArrowRight: 15, ArrowDown: 15, ArrowLeft: -15, ArrowUp: -15 }[e.key], all = days(), i = all.indexOf(pick.day); if (by) { e.preventDefault(); set(pick.day, pick.start + by); } else if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); const d = all[i + (e.key === 'PageDown' ? 1 : -1)]; if (d) set(d, pick.start); } else if (e.key === 'Home') { e.preventDefault(); set(pick.day, A); } else if (e.key === 'End') { e.preventDefault(); set(pick.day, B); } });
+let wide = small(); addEventListener('resize', () => { if (small() !== wide) { wide = small(); drawGrid(); } });
+
+$('#fd').addEventListener('submit', (e) => { e.preventDefault(); if (document.activeElement === $('#title')) return; sent(); });
+function sent() {
+  const m = missing(pick.day, pick.start), el = $('#sent'), others = people.filter((p) => p.id !== 'dana'); $('#fd').hidden = true; el.hidden = false;
+  el.innerHTML = `<h1 tabindex="-1">${ui.icon('check-circle')}<span>${esc($('#title').value.trim() || 'Meeting')} is in your calendar${others.length ? `, ${many(others.length, 'invitation')} sent` : ''}</span></h1><dl class="ui-dl ui-dl--rows"><div><dt>When</dt><dd>${longDay(fromIso(pick.day), true)}, ${span(pick.start, pick.start + len)}</dd></div>${others.map((p) => `<div><dt>${esc(label(p))}</dt><dd>${m.includes(p) ? 'No answer yet, was busy then' : 'No answer yet'}</dd></div>`).join('')}</dl><button class="ui-btn" type="button">Find another time</button>`;
+  $('button', el).onclick = () => { el.hidden = true; $('#fd').hidden = false; slot.focus(); }; $('h1', el).focus({ preventScroll: true }); scrollTo(0, 0);
+}
+document.addEventListener('ui:state', (e) => queueMicrotask(() => {
+  const s = e.detail?.state ?? ui.state; $('#sent').hidden = true; $('#fd').hidden = false; $('#title').value = 'Quarter review'; $('#add-e').hidden = true;
+  people = [{ id: 'dana' }, { id: 'marcus' }, { id: 'priya' }, { id: 'jo' }, { id: 'tim', opt: true }]; len = 60; span8 = 8;
+  if (s === 'nobody-free') { len = 180; span8 = 3; } if (s === 'hidden-calendar') people[4] = { id: 'accounts@bexleythornbury.example' };
+  $('#len').value = len; $('#when').value = span8; const b = rank()[0]; pick = b ? { day: b.day, start: b.start } : { day: DAYSX[0], start: 780 }; if (s === 'clash') pick = { day: DAYSX[0], start: 840 };
+  drawPeople(); draw(); if (s === 'sent') sent();
+}));
+</script>
+</body>
+</html>

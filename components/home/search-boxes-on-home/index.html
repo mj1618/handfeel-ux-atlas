@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 20px/1.25 var(--font-ui); overflow: hidden; }
+  .sbh { position: fixed; inset: 0; display: flex; flex-direction: column; padding: 20px 24px 18px; }
+  .sbh button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: left; }
+  .sbh :focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; } .sbh [hidden] { display: none !important; }
+  .sbh-ask { flex: none; min-height: 76px; display: flex; align-items: center; gap: 18px; }
+  .sbh-ask div { flex: 1; min-width: 0; } .sbh-ask small { display: block; font-size: 18px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sbh-ask h1 { margin: 2px 0 0; font-size: 28px; line-height: 1.15; letter-spacing: -.015em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .sbh-mic { flex: none; width: 68px; height: 68px; border-radius: 34px; display: grid; place-items: center; background: var(--accent) !important; color: var(--on-accent) !important; } .sbh-mic.is-on { animation: sbh 900ms ease-in-out infinite alternate; }
+  @keyframes sbh { to { box-shadow: 0 0 0 12px color-mix(in oklab, var(--accent) 35%, transparent); } }
+  .sbh-cards { flex: 1; min-height: 0; margin: 12px 0 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sbh-card { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
+  .sbh-card svg { display: block; width: 100%; flex: 1; min-height: 0; } .sbh-card > span { flex: none; padding: 10px 14px 13px; } .sbh-card b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 21px; line-height: 1.15; font-weight: 650; } .sbh-card small { display: block; margin-top: 4px; font-size: 18px; color: var(--text-muted); }
+  .sbh-card i { position: absolute; left: 10px; top: 10px; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: var(--surface); color: var(--text); font-style: normal; font-size: 25px; font-weight: 750; }
+  .sbh-foot { flex: none; display: flex; align-items: center; gap: 10px; min-height: 52px; } .sbh-foot span { font-size: 18px; color: var(--text-muted); }
+  .sbh-chip { height: 52px; padding: 0 20px !important; border-radius: 26px; background: var(--surface-2) !important; font-weight: 600 !important; font-size: 19px !important; white-space: nowrap; } .sbh-chip.is-on { background: var(--text) !important; color: var(--bg) !important; } .sbh-more { margin-left: auto; color: var(--accent) !important; background: none !important; padding: 0 8px !important; }
+  .sbh-one { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px 1fr; gap: 28px; margin: 12px 0 14px; } .sbh-one svg { width: 100%; height: 100%; border-radius: 18px; } .sbh-one p { margin: 0 0 12px; font-size: 21px; color: var(--text-muted); } .sbh-one ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; font-size: 24px; } .sbh-one li { padding: 7px 0; break-inside: avoid; border-bottom: 1px solid var(--border); }
+  @media (prefers-reduced-motion: reduce) { .sbh-mic.is-on { animation: none; box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 35%, transparent); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sbh">
+  <div class="sbh-ask"><div><small id="heard"></small><h1 id="say"></h1></div><button type="button" class="sbh-mic" id="mic" aria-label="Speak"><svg width="30" height="34" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="1.5" width="7" height="11.5" rx="3.5"/><path d="M3 10.5a7 7 0 0 0 14 0M10 17.5V21"/></svg></button></div>
+  <div class="sbh-cards" id="cards"></div>
+  <section class="sbh-one" id="one" aria-label="Recipe" hidden></section>
+  <div class="sbh-foot" id="foot"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Every word must begin a word of the record. One wrong letter is put right, and the screen says so.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const split = (s) => String(s).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const num = (w) => /^\d+$/.test(w);
+  const near = (a, b) => {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const r = a.slice(i), s = b.slice(i);
+    return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
+  };
+  function finder(list, text) {
+    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+    const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
+    return (q) => {
+      const typed = split(q);
+      const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+    };
+  }
+  const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
+  // name, minutes, main words, what is in it, look of the dish
+  const R = [['Chickpea curry', 25, 'vegetarian vegan dinner', 'chickpeas, tomatoes, onion, coconut milk, spinach, rice'], ['Tomato and chickpea soup', 20, 'vegetarian vegan soup lunch', 'chickpeas, tomatoes, onion, garlic, bread'], ['Roast chickpea salad', 35, 'vegetarian salad lunch', 'chickpeas, cucumber, feta cheese, lemon, lettuce'], ['Chicken and rice', 40, 'dinner', 'chicken, rice, onion, peas, lemon'], ['Lemon chicken', 30, 'dinner', 'chicken, lemon, garlic, potatoes'], ['Chicken noodle soup', 30, 'soup dinner lunch', 'chicken, noodles, carrots, onion'], ['Chicken wraps', 15, 'quick lunch dinner', 'chicken, wraps, lettuce, tomatoes, yoghurt'], ['Chicken bake with cheese', 45, 'dinner', 'chicken, cheese, cream, potatoes'], ['Pasta with tomato sauce', 15, 'vegetarian vegan quick dinner', 'pasta, tomatoes, garlic, olive oil'], ['Pasta with mushrooms', 20, 'vegetarian dinner', 'pasta, mushrooms, cream, cheese'], ['Baked pasta', 50, 'vegetarian dinner', 'pasta, tomatoes, cheese, spinach'], ['Pasta salad', 20, 'vegetarian salad lunch', 'pasta, cucumber, tomatoes, feta cheese'], ['Vegetable omelette', 10, 'vegetarian quick breakfast lunch', 'eggs, peppers, onion, cheese'], ['Pancakes', 20, 'vegetarian sweet breakfast', 'eggs, flour, milk, butter'], ['Banana bread', 60, 'vegetarian sweet cake baking', 'bananas, flour, eggs, butter, sugar'], ['Fish and potatoes', 35, 'dinner', 'fish, potatoes, peas, lemon'], ['Potato soup', 30, 'vegetarian soup lunch dinner', 'potatoes, leek, onion, cream']].map(([name, min, tags, inside], i) => ({ name, min, tags, inside: inside.split(', '), i }));
+  const all = finder(R, (r) => `${r.name} ${r.tags} ${r.inside.join(' ')}`), START = [0, 8, 12].map((i) => R[i]);
+  // A dish seen from above. Food keeps its own colours in every theme.
+  const art = (r) => { const a = `hsl(${18 + (r.i * 37) % 28} 74% ${46 + (r.i * 5) % 9}%)`, b = '#4c8a3a', c = '#f5e6c4', bg = `var(--c${[1, 6, 5, 3][r.i % 4]})`, x = one ? 120 : 132; return `<svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="color-mix(in oklab, ${bg} 26%, var(--surface-2))"/><circle cx="${x}" cy="78" r="62" fill="#fff"/><circle cx="${x}" cy="78" r="49" fill="${a}"/>${Array.from({ length: 11 }, (_, k) => { const t = k * 2.4 + r.i, d = 8 + (k * 13) % 32; return `<circle cx="${(x + Math.cos(t) * d).toFixed(1)}" cy="${(78 + Math.sin(t) * d).toFixed(1)}" r="${5 + (k + r.i) % 4}" fill="${k % 3 ? b : c}"/>`; }).join('')}</svg>`; };
+  let one = null, q = '', max = 0, without = [], hits = [], page = 0, hearing = false, timer, trail = [], line = '', heardText = '', cur = -1, swapped = -999;
+  const busy = () => performance.now() - swapped < 450;
+  const keep = () => trail.push({ q, max, without: [...without], page, line, heardText, hits });
+  const forQ = (s) => (s ? ` for ${s}` : '');
+  const fits = (r, m = max, w = without) => (!m || r.min <= m) && !w.some((x) => split(`${r.name} ${r.inside.join(' ')}`).some((v) => v.startsWith(stem(split(x)[0] ?? x))));
+
+  function run() {
+    const f = q ? all(q) : { hits: R, words: [], fixed: '' }, base = f.hits; hits = base.filter((r) => fits(r)).sort((a, b) => a.min - b.min); page = 0;
+    const cond = `${max ? ` in ${max} minutes or less` : ''}${without.length ? ` without ${without.join(' or ')}` : ''}`, fixed = f.fixed || q;
+    if (!base.length) { line = `I found nothing for ${q}. Try one thing you have at home.`; q = ''; max = 0; without = []; hits = START; }
+    else if (!hits.length) { const quick = [...base].filter((r) => fits(r, 0)).sort((a, b) => a.min - b.min); if (quick.length) { line = `Nothing${forQ(fixed)}${cond}. The quickest takes ${quick[0].min}.`; max = 0; hits = quick; } else { line = `Every recipe${forQ(fixed)} has ${without.at(-1)} in it, so I ignored that.`; without.pop(); hits = base.filter((r) => fits(r)); } }
+    else line = hits.length === 1 ? `One recipe${forQ(fixed)}${cond}.` : `${hits.length} recipes${forQ(fixed)}${cond}.${hits.length > 3 ? ' The quickest first.' : ''}`;
+  }
+  function draw(say) {
+    const few = hits.slice(page * 3, page * 3 + 3), start = !q && !max && !without.length;
+    $('mic').classList.toggle('is-on', hearing); $('mic').setAttribute('aria-label', hearing ? 'Stop listening' : 'Speak');
+    $('cards').hidden = !!one; $('one').hidden = !one;
+    $('heard').textContent = hearing ? 'Listening' : heardText ? `You said “${heardText}”` : 'Ask from anywhere in the kitchen'; $('say').textContent = hearing ? (start ? 'Say what you have, or what you feel like' : 'Say a number, or “quicker”, or “without cheese”') : one ? one.name : line || 'What can I cook with…?';
+    if (one) $('one').innerHTML = `${art(one)}<div><p>${one.min} minutes. You need:</p><ul>${one.inside.map((x) => `<li>${esc(x[0].toUpperCase() + x.slice(1))}</li>`).join('')}</ul></div>`;
+    else $('cards').innerHTML = few.map((r, i) => `<button type="button" class="sbh-card" data-r="${r.i}">${art(r)}<i>${page * 3 + i + 1}</i><span><b>${esc(r.name)}</b><small>${r.min} minutes</small></span></button>`).join('');
+    const chip = (t, d, on) => `<button type="button" class="sbh-chip ${on ? 'is-on' : ''}" data-do="${d}" ${on !== undefined ? `aria-pressed="${!!on}"` : ''}>${t}</button>`;
+    $('foot').innerHTML = one ? chip('Back to the recipes', 'back') : start ? `<span>Or touch:</span>${['Chicken', 'Pasta', 'Soup', 'Something sweet'].map((x) => chip(x, `ask:${x.replace('Something ', '').toLowerCase()}`)).join('')}` : `${chip(max && max !== 20 ? `${max} minutes or less` : '20 minutes or less', 'quick', !!max)}${without.length ? chip(`No ${esc(without.join(', no '))}`, 'with', true) : chip('Vegetarian', 'veg', /vegetarian/.test(q))}${chip('Start again', 'new')}${hits.length > 3 ? `<button type="button" class="sbh-chip sbh-more" data-do="more">${(page + 1) * 3 < hits.length ? `More, ${hits.length - (page + 1) * 3} left` : 'Back to the first'}</button>` : ''}`;
+    swapped = performance.now(); if (say) hf.announce(one ? `${one.name}, ${one.min} minutes` : `${line} ${few.map((r, i) => `${page * 3 + i + 1}, ${r.name}`).join('. ')}`);
+  }
+  const stop = () => { clearTimeout(timer); hearing = false; };
+  const again = () => { stop(); q = ''; max = 0; without = []; hits = START; page = 0; one = null; line = ''; heardText = ''; trail = []; draw(); };
+  const open = (r) => { stop(); one = r; draw(true); if (!hf.preview) $('foot').firstChild.focus({ preventScroll: true }); };
+  function back() { stop(); if (one) { const i = one.i; one = null; draw(); if (!hf.preview) $('cards').querySelector(`[data-r="${i}"]`)?.focus({ preventScroll: true }); } else if (trail.length) { ({ q, max, without, page, line, heardText, hits } = trail.pop()); draw(true); } else again(); }
+  const NTH = [/\b(one|1|first)\b/, /\b(two|2|second)\b/, /\b(three|3|third)\b/, /\b(four|4|fourth)\b/, /\b(five|5|fifth)\b/, /\b(six|6|sixth)\b/];
+  const SAY = ['what can I cook with chickpeas', 'quicker', 'number one', 'chicken without cheese', 'recipes with dragon fruit']; let said = 0;
+
+  function heard(t) {
+    stop(); const w = t.toLowerCase().trim().replace(/[.?!]/g, ''); heardText = t.trim().slice(0, 60);
+    if (/^(back|go back|undo)$/.test(w)) return back(); if (/^(start again|start over|cancel|stop)$/.test(w)) return again();
+    if (/^(more|next|show more|more recipes)$/.test(w)) return act('more');
+    const mins = w.match(/(?:under|less than|within|in) (\d+)/), nth = !mins && /^(show me |open |take |the )*(number |the )?(one|two|three|four|five|six|[1-6]|first|second|third|fourth|fifth|sixth)( one)?$/.test(w) ? NTH.findIndex((r) => r.test(w)) : -1;
+    if (nth >= 0) { if (hits[nth] && (q || max || without.length || nth < 3)) { one = null; return open(hits[nth]); } line = `There is no number ${nth + 1}.`; one = null; return draw(true); }
+    keep(); one = null;
+    const out = w.match(/(?:without|no|not) (?:any )?([a-z]+)/), rest = w.replace(/(?:without|no|not) (?:any )?[a-z]+/, '').replace(/(?:under|less than|within|in) \d+( minutes)?/, '').replace(/\b(quicker|faster|quick|fast)\b/, '');
+    const fast = /\b(quicker|faster|quick|fast)\b/.test(w), thing = split(rest).filter((x) => !/^(what|whats|can|could|i|we|you|cook|make|with|have|from|for|find|search|show|me|a|an|the|some|something|recipe|recipes|and|or|of|is|there|please|dish|dishes|only|ones|that|are|to|eat|dinner|minutes|tonight|do|got)$/.test(x));
+    if (thing.length) { const refine = q && /^(only|and|with|also)\b/.test(w); q = refine ? `${q} ${thing.join(' ')}` : thing.join(' '); if (!refine) { max = 0; without = []; } }
+    else if (!out && !mins && !fast) { trail.pop(); line = 'I did not catch a food. Say one, such as pasta.'; return draw(true); }
+    if (out && !without.includes(out[1])) without.push(out[1]); if (mins) max = +mins[1]; if (fast) max = 20;
+    run(); draw(true);
+  }
+  hf.on('voice', heard);
+  function act(d) {
+    if (d === 'back') return back(); if (d === 'new') return again();
+    stop(); if (d === 'more') { page = (page + 1) * 3 < hits.length ? page + 1 : 0; return draw(true); }
+    keep(); heardText = ''; if (d === 'quick') max = max ? 0 : 20; else if (d === 'with') without = []; else if (d === 'veg') q = /vegetarian/.test(q) ? q.replace(/ ?vegetarian/, '') : `${q} vegetarian`.trim(); else if (d.startsWith('ask:')) { q = d.slice(4); max = 0; without = []; }
+    run(); draw(true);
+  }
+  $('foot').onclick = (e) => { const b = e.target.closest('button'); if (!b || busy()) return; const d = b.dataset.do; act(d); if (!hf.preview && !one && d !== 'back') ($('foot').querySelector(`[data-do="${d}"]`) ?? $('cards').firstChild)?.focus({ preventScroll: true }); };
+  $('cards').onclick = (e) => { const b = e.target.closest('button'); if (b && !busy()) open(R[b.dataset.r]); };
+  $('mic').onclick = () => { if (hearing) { stop(); return draw(); } hearing = true; draw(); hf.announce('Listening'); timer = setTimeout(() => heard(SAY[said++ % SAY.length]), 1900); };
+  const turn = (d) => { const l = [...document.querySelectorAll('.sbh-card, .sbh-chip')].filter((n) => n.offsetParent), i = l.indexOf(document.activeElement); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + d))].focus({ preventScroll: true }); };
+  let acc = 0; addEventListener('wheel', (e) => { e.preventDefault(); acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; turn(d); } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Escape') { if (hearing) { stop(); draw(); } else back(); } });
+
+  again();
+  if (hf.preview) { heard('chickpeas'); let k = 0; const loop = [() => { hearing = true; draw(); }, () => { heard('quicker'); }, () => {}, () => { again(); hearing = true; draw(); }, () => { heard('what can I cook with chickpeas'); }, () => {}]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) loop[k++ % 6](); }, 1700); }
+})();
+</script>
+</body>
+</html>

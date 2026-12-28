@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task list on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tlp { position: relative; height: 100%; min-height: 600px; overflow: hidden; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tlp [hidden] { display: none !important; }
+  .tlp button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .tlp svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tlp-page { position: absolute; inset: 0; overflow-y: auto; padding: 56px 0 120px; scrollbar-width: none; overscroll-behavior: contain; } .tlp-page::-webkit-scrollbar { display: none; }
+  .tlp h1 { margin: 0 20px 6px; font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  .tlp-g h2 { margin: 0; padding: 14px 20px 4px; min-height: 48px; display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px; } .tlp-g h2 span { font-weight: 400; font-size: 15px; color: var(--text-muted); } .tlp-g h2.late { color: var(--bad); }
+  .tlp-g h2 button { margin: -10px -8px -10px auto; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 600; color: var(--accent); }
+  .tlp ul { list-style: none; margin: 0; padding: 0; }
+  .tlp-row { position: relative; overflow: hidden; touch-action: pan-y; }
+  .tlp-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-weight: 700; font-size: 16px; background: var(--surface-2); color: var(--text-muted); visibility: hidden; }
+  .tlp-row.r .tlp-under, .tlp-row.l .tlp-under { visibility: visible; } .tlp-row.r .tlp-under span:last-child, .tlp-row.l .tlp-under span:first-child { visibility: hidden; }
+  .tlp-row.r.hot .tlp-under { background: var(--good); color: var(--bg); } .tlp-row.l.hot .tlp-under { background: var(--accent); color: var(--on-accent); }
+  .tlp-face { position: relative; display: grid; grid-template-columns: 56px 1fr; min-height: 58px; background: var(--bg); } .tlp-face::after { content: ""; position: absolute; left: 56px; right: 0; bottom: 0; height: 1px; background: var(--border); }
+  .tlp-row.back .tlp-face { transition: transform var(--dur-2) var(--ease-out); }
+  .tlp-tick { display: grid; place-items: center; } .tlp-tick i { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--text-muted); display: grid; place-items: center; color: transparent; }
+  .tlp-row.done .tlp-tick i { background: var(--good); border-color: var(--good); color: var(--bg); } .tlp-row.done b { color: var(--text-muted); text-decoration: line-through; }
+  .tlp .tlp-open { text-align: left; min-width: 0; padding: 9px 16px 9px 0; } .tlp-open b { display: block; font-size: 17px; line-height: 22px; font-weight: 500; overflow-wrap: anywhere; } .tlp-open small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); } .tlp-open small em { font-style: normal; color: var(--bad); }
+  .tlp-row.new .tlp-face { animation: tlp-new 1.6s var(--ease-out); } @keyframes tlp-new { from, 50% { background: color-mix(in oklab, var(--accent) 16%, var(--bg)); } }
+  .tlp button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+  .tlp-none { padding: 12px 20px 14px; color: var(--text-muted); }
+  .tlp-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; pointer-events: none; } .tlp-foot > * { pointer-events: auto; }
+  .tlp .tlp-plus { flex: none; margin-left: auto; width: 60px; height: 60px; border-radius: 30px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; box-shadow: var(--shadow); } .tlp .tlp-plus:focus-visible { border-radius: 30px; outline-offset: 3px; }
+  .tlp-said { min-width: 0; min-height: 52px; padding: 4px 4px 4px 16px; display: flex; align-items: center; gap: 4px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 15px; line-height: 19px; } .tlp .tlp-said button { flex: none; min-height: 44px; padding: 0 14px; font-weight: 700; } .tlp .tlp-said button:focus-visible { outline-color: var(--bg); }
+  .tlp-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .32); } .tlp-shade.thin { background: rgb(0 0 0 / .06); }
+  .tlp-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: var(--shadow); } .tlp-sheet.in { animation: tlp-in var(--dur-2) var(--ease-out); } @keyframes tlp-in { from { transform: translateY(50%); } }
+  .tlp-type { padding: 14px 16px 0; } .tlp-just { display: flex; align-items: center; min-height: 20px; margin: 0 0 6px 2px; font-size: 14px; color: var(--good); font-weight: 600; } .tlp-just.off { color: var(--warn); }
+  .tlp-field { position: relative; } .tlp-field div, .tlp-field textarea { display: block; width: 100%; margin: 0; padding: 2px; border: 0; font: 500 20px/27px var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 31px; max-height: 85px; }
+  .tlp-field div { color: transparent; overflow: hidden; } .tlp-field mark { background: color-mix(in oklab, var(--accent) 20%, transparent); color: transparent; border-radius: 5px; box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 20%, transparent); }
+  .tlp-field textarea { position: absolute; inset: 0; height: 100%; resize: none; outline: 0; background: none; color: var(--text); user-select: text; -webkit-user-select: text; } .tlp-field textarea::placeholder { color: var(--text-muted); font-weight: 400; }
+  .tlp-bar { display: flex; gap: 8px; align-items: center; } .tlp-chips { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px 0 12px; overflow-x: auto; scrollbar-width: none; } .tlp-chips::-webkit-scrollbar { display: none; }
+  .tlp .tlp-chip { flex: none; min-height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 7px; border-radius: 22px; background: var(--surface-2); font-size: 15px; font-weight: 600; } .tlp .tlp-chip.set { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: var(--accent); } .tlp .tlp-chip:focus-visible { border-radius: 22px; }
+  .tlp .tlp-send { flex: none; margin-left: auto; width: 48px; height: 44px; border-radius: 22px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; } .tlp .tlp-send:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; } .tlp .tlp-send:focus-visible { border-radius: 22px; outline-color: var(--text); }
+  .tlp-keys { padding: 8px 3px 26px; background: var(--surface-2); display: grid; gap: 9px; } .tlp-keys div { display: flex; gap: 6px; justify-content: center; padding: 0 3px; } .tlp-keys div:nth-child(2) { padding: 0 20px; }
+  .tlp .tlp-keys button { flex: 1; min-width: 0; height: 44px; border-radius: 7px; background: var(--surface); font-size: 21px; box-shadow: 0 1px 0 var(--border); } .tlp .tlp-keys button.w { flex: 1.6; font-size: 15px; } .tlp .tlp-keys button.sp { flex: 5; font-size: 15px; } .tlp .tlp-keys button:active { background: var(--border); } .tlp-keys svg { margin: auto; }
+  .tlp-pick { padding: 18px 16px 30px; } .tlp-pick h3 { margin: 0 4px; font-size: 19px; line-height: 25px; overflow-wrap: anywhere; } .tlp-pick p { margin: 2px 4px 14px; color: var(--text-muted); font-size: 15px; }
+  .tlp-pick .tlp-when { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .tlp .tlp-when button { min-height: 62px; padding: 8px 14px; border-radius: 14px; background: var(--surface-2); text-align: left; font-weight: 600; font-size: 16px; line-height: 21px; } .tlp-when small { display: block; font-weight: 400; font-size: 14px; color: var(--text-muted); }
+  .tlp-pick footer { display: flex; justify-content: space-between; margin-top: 10px; } .tlp .tlp-pick footer button { min-height: 48px; padding: 0 12px; font-weight: 600; } .tlp-pick footer button:first-child { color: var(--bad); }
+  .tlp-sk { margin: 18px 20px; height: 22px; border-radius: 8px; background: var(--surface-2); }
+  @media (prefers-reduced-motion: reduce) { .tlp *, .tlp-sheet { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="tlp" id="tlp">
+  <div class="tlp-page" id="tlp-page"><h1>My tasks</h1><div id="tlp-list" aria-busy="true"><div class="tlp-sk" style="width:36%"></div><div class="tlp-sk"></div><div class="tlp-sk" style="width:70%"></div><div class="tlp-sk"></div><div class="tlp-sk" style="width:58%"></div></div></div>
+  <div class="tlp-foot" id="tlp-foot"><div class="tlp-said" id="tlp-said" hidden><span id="tlp-text"></span><button id="tlp-undo">Undo</button></div><button class="tlp-plus" id="tlp-plus" aria-label="Add a task"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div>
+  <div class="tlp-shade" id="tlp-shade" hidden></div>
+  <section class="tlp-sheet" id="tlp-sheet" role="dialog" aria-modal="true" hidden></section>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Monday 28 December 2026, 9:41. In a product this is new Date(). */
+  const NOW = new Date(2026, 11, 28), WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const $ = (id) => document.getElementById('tlp-' + id), app = document.getElementById('tlp'), esc = (t) => t.replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
+  const date = (n) => new Date(2026, 11, 28 + n), short = (n) => { const d = date(n); return `${WD[d.getDay()].slice(0, 3)} ${d.getDate()} ${MO[d.getMonth()]}`; }, name = (n) => n === null ? 'No date' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : short(n);
+  const hour = (t) => { const [h, m] = t.split(':'); return `${h % 12 || 12}${+m ? ':' + m : ''} ${h < 12 ? 'am' : 'pm'}`; };
+  const TICK = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', CAL = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>', X = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>';
+  let id = 0; const T = (t, p, d, time = '') => ({ id: ++id, t, p, d, time, done: false });
+  let tasks = [T('Approve the photo budget', 'New website', -10), T('Answer the accessibility report', 'New website', -5), T('Send the product list to the translators', 'New website', 0, '11:00'), T('Try the checkout on a phone', 'New website', 0), T('Choose the cover photo', 'Spring catalogue', 0), T('Sign the parcel for Aisha', 'Office', 0),
+    T('Check the delivery prices for Tasmania and New Zealand before we show them to anybody', 'New website', 1), T('Call the printer about paper prices', 'Spring catalogue', 2, '14:00'), T('Renew the website address', 'New website', 4)];
+  const LATER = ['Check the photo of', 'Write the text for', 'Set the price of', 'Add the weight of'], THING = ['the oak table', 'the reading lamp', 'the wool blanket', 'the glass jug', 'the garden chair', 'the wall clock', 'the linen apron', 'the bread board', 'the desk tray', 'the door mat'];
+  for (let i = 0; i < 40; i++) tasks.push(T(`${LATER[i % 4]} ${THING[i % 10]}`, 'Spring catalogue', 8 + i));
+  let more = false, undo = null, timer, sheet = '', text = '', plain = [], manual, choosing = false, just = '', off = false, added = 0, from = null, fresh = 0;
+
+  const GROUPS = [['Overdue', (t) => t.d < 0], ['Today', (t) => t.d === 0], ['Tomorrow', (t) => t.d === 1], ['This week', (t) => t.d > 1 && t.d < 7], ['Later', (t) => t.d > 6], ['No date', (t) => t.d === null]];
+  function row(t) {
+    const sub = t.d < 0 ? `<em>${-t.d} days late</em>, ${t.p}` : [t.d > 1 ? short(t.d) : '', t.time && hour(t.time), t.p].filter(Boolean).join(', ');
+    return `<li class="tlp-row ${t.done ? 'done' : ''} ${fresh === t.id ? 'new' : ''}" data-id="${t.id}"><div class="tlp-under" aria-hidden="true"><span>${t.done ? 'Not done' : 'Done'}</span><span>Move</span></div><div class="tlp-face"><button class="tlp-tick" data-k="t${t.id}" aria-pressed="${t.done}" aria-label="Done: ${esc(t.t)}"><i>${TICK}</i></button><button class="tlp-open" data-k="o${t.id}"><b>${esc(t.t)}</b><small>${sub}</small></button></div></li>`;
+  }
+  function draw() {
+    const key = document.activeElement?.dataset?.k; $('list').removeAttribute('aria-busy');
+    $('list').innerHTML = GROUPS.map(([g, has]) => {
+      const l = tasks.filter(has).sort((a, b) => a.d - b.d || (a.time || '99:99').padStart(5, '0').localeCompare((b.time || '99:99').padStart(5, '0'))), n = l.filter((t) => !t.done).length; if (!l.length && g !== 'Today') return '';
+      const fold = g === 'Later' && !more;
+      return `<section class="tlp-g"><h2 class="${g === 'Overdue' ? 'late' : ''}">${g} <span>${n || ''}</span>${g === 'Overdue' && n ? '<button data-act="all" data-k="all">Move all to today</button>' : ''}${g === 'Later' ? `<button data-act="more" data-k="more" aria-expanded="${more}">${more ? 'Hide' : 'Show'}</button>` : ''}</h2><ul>${fold ? '' : l.map(row).join('')}</ul>${g === 'Today' && !l.length ? '<div class="tlp-none">Nothing left for today.</div>' : ''}</section>`;
+    }).join(''); fresh = 0;
+    if (key && !sheet && !hf.preview) app.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true });
+  }
+  /* Ticked rows stay where they are until the message goes, so nothing moves under the thumb. */
+  function said(t, u) { clearTimeout(timer); undo = u; $('text').textContent = t; $('said').hidden = !t; if (!hf.preview && t) hf.announce(t); if (t) timer = setTimeout(() => { $('said').hidden = true; undo = null; tasks = tasks.filter((x) => !x.done); if (!drag) draw(); }, 6000); }
+  function set(list, change, words) { const was = list.map((t) => [t, { ...t }]); list.forEach(change); draw(); said(words, () => { was.forEach(([t, o]) => { Object.assign(t, o); if (!tasks.includes(t)) tasks.push(t); }); draw(); said('', null); }); }
+  const tick = (t) => set([t], (x) => { x.done = !x.done; }, t.done ? 'Not done after all' : 'Done');
+  const move = (t, d) => set([t], (x) => { x.d = d; }, d === null ? 'Date removed' : `Moved to ${name(d).replace(/^To/, 'to')}`);
+  $('undo').onclick = () => { undo?.(); $('plus').focus({ preventScroll: true }); };
+
+  /* Swipe: right is done, left asks for a day. Only past the mark does letting go count. */
+  let drag = null, justDragged = 0;
+  $('list').addEventListener('pointerdown', (e) => { const r = e.target.closest('.tlp-row'); if (r && e.button === 0) drag = { r, x: e.clientX, y: e.clientY, dx: 0, on: false, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } if (Math.abs(dx) < 10) return; drag.on = true; drag.r.setPointerCapture(e.pointerId); }
+    drag.dx = dx; const c = drag.r.classList; c.remove('back'); c.toggle('r', dx > 0); c.toggle('l', dx < 0); c.toggle('hot', Math.abs(dx) > 84); drag.r.querySelector('.tlp-face').style.transform = `translateX(${dx}px)`;
+  });
+  function let_go(cancel) {
+    const g = drag; drag = null; if (!g?.on) return; justDragged = performance.now(); const t = tasks.find((x) => x.id === +g.r.dataset.id), hot = !cancel && Math.abs(g.dx) > 84;
+    g.r.classList.add('back'); g.r.querySelector('.tlp-face').style.transform = ''; setTimeout(() => g.r.classList.remove('r', 'l', 'hot', 'back'), 220);
+    if (hot && g.dx > 0) setTimeout(() => tick(t), hf.reducedMotion ? 0 : 200); else if (hot) pick(t);
+  }
+  addEventListener('pointerup', () => let_go(false)); addEventListener('pointercancel', () => let_go(true));
+  $('list').addEventListener('click', (e) => {
+    if (performance.now() - justDragged < 350) return; const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'more') { more = !more; return draw(); }
+    if (b.dataset.act === 'all') { const l = tasks.filter((t) => t.d < 0 && !t.done); return set(l, (t) => { t.d = 0; }, `${l.length} moved to today`); }
+    const t = tasks.find((x) => x.id === +b.closest('.tlp-row').dataset.id); if (b.classList.contains('tlp-tick')) tick(t); else pick(t);
+  });
+
+  function open(kind, html) { const first = !sheet; sheet = kind; from = from || document.activeElement?.dataset?.k || 'plus'; $('sheet').hidden = $('shade').hidden = false; $('foot').hidden = true; $('shade').classList.toggle('thin', kind === 'add'); $('sheet').className = 'tlp-sheet' + (first ? ' in' : ''); $('sheet').innerHTML = html; }
+  function close() { if (!sheet) return; sheet = ''; $('sheet').hidden = $('shade').hidden = true; $('foot').hidden = false; const k = from; from = null; if (!hf.preview) (app.querySelector(`[data-k="${k}"]`) || $('plus')).focus({ preventScroll: true }); }
+  $('shade').onclick = close; $('plus').dataset.k = 'plus';
+  const CHOICES = [[0, 'Today', 'Mon'], [1, 'Tomorrow', 'Tue'], [5, 'Weekend', 'Sat 2 Jan'], [7, 'Next week', 'Mon 4 Jan']];
+  function pick(t) {
+    from = 'o' + t.id; open('pick', `<div class="tlp-pick"><h3>${esc(t.t)}</h3><p>${t.d < 0 ? `${-t.d} days late` : name(t.d)}, ${t.p}</p><div class="tlp-when">${CHOICES.map(([d, a, b]) => `<button data-d="${d}">${a}<small>${b}</small></button>`).join('')}</div><footer><button data-del>Delete</button><button data-close>Cancel</button></footer></div>`);
+    $('sheet').setAttribute('aria-label', 'Move the task'); if (!hf.preview) $('sheet').querySelector('[data-d]').focus({ preventScroll: true });
+    $('sheet').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; close(); if (b.dataset.d) move(t, +b.dataset.d); if ('del' in b.dataset) { tasks = tasks.filter((x) => x !== t); draw(); said('Deleted', () => { tasks.push(t); draw(); said('', null); }); } };
+  }
+
+  /* Words such as "fri", "tomorrow" or "3pm" become the date. They stay in the text, marked, until the task is saved. */
+  function read(s) {
+    const out = { marks: [] }, find = (re, fn) => { const m = re.exec(s); if (m && !plain.includes(m[0].trim().toLowerCase())) { fn(m); const w = m[0].trim(); out.marks.push([m.index + m[0].indexOf(w), w.length]); } };
+    find(/(^|\s)(today|tonight|tomorrow|tom|next week)(?=\s|$)/i, (m) => { out.d = { today: 0, tonight: 0, tomorrow: 1, tom: 1, 'next week': 7 }[m[2].toLowerCase()]; if (/tonight/i.test(m[2])) out.time = '18:00'; });
+    if (out.d === undefined) find(/(^|\s)(on )?(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?=\s|$)/i, (m) => { const w = WD.findIndex((x) => x.toLowerCase().startsWith(m[3].toLowerCase().slice(0, 3))); out.d = (w - 1 + 7) % 7 || 7; });
+    if (out.d === undefined) find(/(^|\s)(on )?(\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?=\s|$)/i, (m) => { const mo = MO.findIndex((x) => x.toLowerCase() === m[4].toLowerCase()), d = new Date(mo === 11 && +m[3] >= 28 ? 2026 : 2027, mo, +m[3]); if (d.getDate() === +m[3]) out.d = Math.round((d - NOW) / 864e5); });
+    find(/(^|\s)(at )?(\d{1,2})([:.](\d\d))? ?(am|pm)(?=\s|$)/i, (m) => { const h = +m[3] % 12 + (/pm/i.test(m[6]) ? 12 : 0); if (+m[3] > 0 && +m[3] < 13) { out.time = `${h}:${m[5] || '00'}`; if (out.d === undefined) out.d = 0; } });
+    out.marks.sort((a, b) => a[0] - b[0]); let t = s; [...out.marks].reverse().forEach(([a, n]) => { t = t.slice(0, a) + t.slice(a + n); }); out.t = t.replace(/\s+/g, ' ').trim(); return out;
+  }
+  const area = () => $('sheet').querySelector('textarea');
+  function add() {
+    if (!sheet) { text = ''; plain = []; manual = undefined; choosing = false; just = ''; }
+    from = 'plus';
+    open('add', `<div class="tlp-type"><div class="tlp-just" id="tlp-just"></div><div class="tlp-field"><div id="tlp-mirror" aria-hidden="true"></div><textarea rows="1" inputmode="none" enterkeyhint="done" aria-label="New task" placeholder="Call Priya tomorrow 3pm" autocomplete="off" spellcheck="false"></textarea></div><div class="tlp-bar"><div class="tlp-chips" id="tlp-chips"></div><button class="tlp-send" data-k="send" data-send aria-label="Add the task"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div></div>
+      <div class="tlp-keys" id="tlp-keys" aria-hidden="true">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? '<button tabindex="-1" class="w" data-c="123">1 2 3</button>' : ''}${[...r].map((c) => `<button tabindex="-1" data-c="${c}">${c}</button>`).join('')}${i === 2 ? '<button tabindex="-1" class="w" data-c="del"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M8 3h13v14H8L2 10zM12 7.5l5 5M17 7.5l-5 5"/></svg></button>' : ''}</div>`).join('')}<div><button tabindex="-1" class="w" data-c="close">Close</button><button tabindex="-1" class="sp" data-c=" ">space</button><button tabindex="-1" class="w" data-c="ok">Add</button></div></div>`);
+    $('sheet').setAttribute('aria-label', 'New task'); const a = area(); a.value = text;
+    a.oninput = () => { text = a.value; if (text.includes('\n')) { const l = text.split('\n').map((x) => x.trim()).filter(Boolean); if (l.length > 1) { l.forEach((x) => { text = x; save(); }); return; } text = l[0] || ''; a.value = text; } just = ''; field(); };
+    a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (text.trim()) save(); else close(); } };
+    $('sheet').onclick = press; field(); if (!hf.preview) a.focus({ preventScroll: true });
+  }
+  function field() {
+    const r = read(text), d = manual !== undefined ? manual : r.d; let h = '', at = 0; if (manual === undefined) r.marks.forEach(([a, n]) => { h += esc(text.slice(at, a)) + `<mark>${esc(text.slice(a, a + n))}</mark>`; at = a + n; });
+    $('mirror').innerHTML = h + esc(text.slice(at)) + '​'; $('just').textContent = just; $('just').classList.toggle('off', off);
+    const key = document.activeElement?.dataset?.k; $('sheet').querySelector('.tlp-send').disabled = !(manual === undefined ? r.t : text.trim());
+    $('chips').innerHTML = choosing ? [...CHOICES.map(([n, a]) => [n, a]), ['', 'No date']].map(([n, a]) => `<button class="tlp-chip" data-k="c${n}" data-set="${n}">${a}</button>`).join('')
+      : `<button class="tlp-chip ${d == null ? '' : 'set'}" data-k="date" data-date aria-label="Date: ${d == null ? 'none' : name(d)}">${CAL}${d == null ? 'Date' : r.time && manual === undefined ? `${d > 1 ? short(d).slice(4) : name(d)}, ${hour(r.time)}` : name(d)}</button>${r.marks.length && manual === undefined ? `<button class="tlp-chip" data-k="keep" data-keep>${X}Not a date</button>` : ''}`;
+    if (key && document.activeElement === document.body) ($('chips').querySelector(`[data-k="${key}"]`) || area()).focus({ preventScroll: true });
+  }
+  function save() {
+    const r = read(text), d = manual !== undefined ? manual : r.d === undefined ? null : r.d, title = (manual !== undefined ? text : r.t).trim(); if (!title) return;
+    const t = T(title[0].toUpperCase() + title.slice(1), 'My tasks', d, manual === undefined ? r.time : ''); tasks.push(t); fresh = t.id; added++; off = added % 3 === 0;
+    just = off ? 'No signal. Saved on this phone.' : `Added: ${name(d)}`; text = ''; plain = []; manual = undefined; choosing = false; area().value = ''; draw(); field();
+    const el = app.querySelector(`[data-id="${t.id}"]`); if (el) $('page').scrollTop = Math.max(0, el.offsetTop - 130); hf.announce(just + ' ' + t.t);
+    if (off) setTimeout(() => { off = false; if (sheet === 'add' && just.startsWith('No signal')) { just = 'Sent. Everything is saved.'; field(); } }, 3000);
+  }
+  let digits = false;
+  function press(e) {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, a = area();
+    if (d.c) { if (d.c === 'close') return close(); if (d.c === 'ok') return text.trim() ? save() : close();
+      if (d.c === '123') { digits = !digits; $('keys').querySelectorAll('div:first-child button').forEach((k, i) => { const c = digits ? '1234567890'[i] : 'qwertyuiop'[i]; k.dataset.c = k.textContent = c; }); b.textContent = digits ? 'a b c' : '1 2 3'; return a.focus({ preventScroll: true }); }
+      const s = a.selectionStart, f = a.selectionEnd, c = d.c === 'del' ? '' : d.c; a.setRangeText(c, d.c === 'del' && s === f ? Math.max(0, s - 1) : s, f, 'end'); a.focus({ preventScroll: true }); return a.oninput(); }
+    if ('send' in d) save(); else if ('date' in d) choosing = true; else if ('keep' in d) { const r = read(text); r.marks.forEach(([x, n]) => plain.push(text.slice(x, x + n).trim().toLowerCase())); }
+    else if (d.set !== undefined) { manual = d.set === '' ? null : +d.set; choosing = false; }
+    field(); if (!choosing && !hf.preview) a.focus({ preventScroll: true });
+  }
+  $('plus').onclick = add;
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (sheet === 'add' && choosing) { choosing = false; field(); area().focus(); return; } return close(); }
+    if (sheet && e.key === 'Tab') { const all = [...$('sheet').querySelectorAll('button:not([tabindex="-1"]):not(:disabled), textarea')], i = all.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } return; }
+    if (!sheet && (e.key === 'n' || e.key === '+')) { e.preventDefault(); return add(); }
+    if (!sheet && /^Arrow(Up|Down|Right)$/.test(e.key)) { const all = [...app.querySelectorAll('.tlp-open')], at = document.activeElement?.closest?.('.tlp-row')?.querySelector('.tlp-open'), i = all.indexOf(at); e.preventDefault(); if (e.key === 'ArrowRight') { if (at) at.click(); return; } const n = all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
+  });
+
+  if (!hf.preview) setTimeout(draw, 450);
+  else {
+    draw(); const words = 'Call Priya tomorrow 3pm'; const type = (n) => { text = words.slice(0, n); area().value = text; just = ''; field(); };
+    add(); type(words.length);
+    if (!hf.reducedMotion) { let n = words.length, wait = 14; setInterval(() => { if (hf.paused) return; if (wait-- > 0) return; if (n === words.length) { save(); off = false; added = 0; n = 0; wait = 16; return; } if (n === 0) { tasks = tasks.filter((t) => t.t !== 'Call Priya'); draw(); $('page').scrollTop = 0; } type(++n); if (n === words.length) wait = 16; }, 110); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -80,7 +80,7 @@ Two columns. The line on what is inside is left out, the icon, the name and what
 
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
 - [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
-- [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
+- [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 
 ## Tested by agents, not by people
 

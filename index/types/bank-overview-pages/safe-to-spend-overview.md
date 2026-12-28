@@ -4,12 +4,12 @@
 One figure: what is free until payday, after the bills that are sure to come.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People and small firms who live from one payday to the next and ask "can I buy this?"
 - Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview.
 - Gains: Answers the real question. Of $25,544.85 available, only $3,146.20 was free; The sum stands under the figure, so it can be checked; An amount can be tried before it is spent; People set what they keep back, so the figure is theirs
-- Costs: A forgotten bill makes the figure wrong, and people trust it; One end day hides what comes after it, such as the next wages; Needs a payday or another clear end; The newest payments come second
+- Costs: A forgotten bill makes the figure wrong, and people trust it; One end day hides what comes after it. In the test a purchase looked fine once a client had paid, though the wages a few days later would not have been covered; Needs a payday or another clear end; The newest payments come second
 - Seen in: Monzo left to spend, Quicken Simplifi spending plan
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/safe-to-spend-overview.html (add `?state=tight`, `?state=short`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. The figure, the largest on the page. One sentence below: about how much a day, or Tight, or Short with the missing sum
 4. A bar of the available money in three parts: bills, kept back, free
 5. The sum as a list: available, less bills, less what you keep back, and what is free under a double line
-6. One box that adds invoices that are due by then. Off at the start
+6. One box that adds invoices that are due by then. Off at the start. When it is on, a line below takes off what comes in too late to be spent now
 7. Can we afford it? A field for an amount, and the answer under it
 8. The last five payments, and all accounts
 
@@ -34,13 +34,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Free = available in the main account, less known bills up to the end day, less what you keep back. Savings never count
+- Free = the least that is left on any day up to the end day, less what you keep back. It starts from the available money in the main account and takes off known bills. Savings never count
 - The end day is the day before the next payday. Also offered: this week, and the end of the month
 - Payments that wait for approval count as bills, so approving one does not change the figure
-- Money that has not arrived is not counted. The person can count it, and the line says why it was left out
+- Money that has not arrived is not counted. The person can count it. Then only the part that comes in time is free: a line "Comes in too late" takes off the rest and names the day with the least left
 - Under $1,000 (choose your own line) it says Tight. Under zero the figure is red and a transfer is offered with the sum filled in
 - Short is split in two: covered with the money you keep back, or missing for bills
-- The answer to a tried amount has four forms: fits, only with what you keep back, not yet, and not yet but once a named client has paid
+- The answer to a tried amount has four forms: fits, only with what you keep back, not yet, and not yet but it fits until the end day once a named client has paid
 - Trying an amount pays nothing and saves nothing
 - Hide amounts: one button with an eye turns every amount on the page into five dots of one width, also in charts, menus and messages. Names, dates and buttons stay. It lasts for the visit.
 
@@ -73,7 +73,7 @@ Figure, bar and list, then Can we afford it?, then payments and accounts. The fi
 
 - "Free to spend until", never "Your balance"
 - "About $197 a day until 12 Jan, after every known bill."
-- "Left out until it is paid: clients pay late"
+- "Left out until it is paid: clients pay late", and once counted "Counted from the day it is due"
 - "Only with the money you keep back", not "Insufficient funds"
 
 ## The same job elsewhere
@@ -88,3 +88,12 @@ Figure, bar and list, then Can we afford it?, then payments and accounts. The fi
 - [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md): Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+
+## Tested by agents, not by people
+
+- Feel: The only page that answers a purchase in plain words. You trust it as far as its end day.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 4.7 of 7
+- Easy: Type an amount and read yes or no; Every part of the sum is listed and can be changed; The large figure cannot be mistaken for the balance
+- Hard: What happens after the end day is not mentioned; Older payments are in a side panel
+- Still open: The end day stops one day before the next wages, and nothing on the page says so
+- Verdict: ship-with-caveats

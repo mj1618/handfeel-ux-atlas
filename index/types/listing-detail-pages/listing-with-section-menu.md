@@ -4,12 +4,12 @@
 One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Homes and vehicles with much to tell: six or more parts, each worth a screen
 - Avoid when: The whole listing fits on two screens, or parts would hold three lines each
 - Gains: The bar says what there is before anybody scrolls; A second visit goes straight to costs or place, and a link can too; Every picture is large and says which room it is and what to know about it; Nothing is folded away, so browser search finds it
-- Costs: Very long: about seven screens; On a phone only four of eight names are visible at once; Dates and total are one jump away, not in view
+- Costs: Very long: about seven screens; On a phone five of eight names are visible at once; The total is one jump away, not in view
 - Seen in: Redfin, Zillow
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/listing-with-section-menu.html (add `?state=jumped`, `?state=not-free`, `?state=let`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/listing-with-section-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/listing-with-section-menu-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title line
-2. Bar, 52 px high: Pictures, Facts, Costs, Good to know, Place, Reviews, Papers, Questions. At the right the rent and "Request to book"
+2. Bar, 52 px high: Pictures, Facts, Costs, Good to know, Place, Reviews, Papers, Questions. At the right the rent, "Book a viewing" and "Request to book"
 3. Each part over the full width: its name at the left in a column of 208 px, its content at the right, 40 px of air above and below, a hairline between
 4. Pictures: two columns, each with room, size and one honest sentence
 5. Facts: a few lines about the flat, the facts in groups, the floor plan
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Read the bar to see what there is.
 2. Press "Costs": the page glides there in under half a second, and the bar marks it.
 3. Scroll on: the mark in the bar moves along.
-4. Press "Request to book" in the bar at any time.
+4. Press "Request to book" or "Book a viewing" in the bar at any time.
 
 ## Behaviour
 
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The bar sits under the top bar and slides sideways. The last name fades out to show that there is more, and the marked one moves to the middle. Rent and button leave the bar for the bottom edge. Pictures one below the other.
+The bar sits under the top bar and slides sideways. The last name fades out to show that there is more, and the marked one moves to the middle. Rent and both buttons leave the bar for the bottom edge. Pictures one below the other.
 
 ## Accessibility
 
@@ -79,3 +79,11 @@ The bar sits under the top bar and slides sideways. The last name fades out to s
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The names in the bar tell you where to go, and nothing has to be opened.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.6 of 7
+- Easy: Every room shows its size and one honest sentence under a large picture, with no press; One press on Costs or Good to know lands on the title of that part; Both buttons stay in the bar
+- Hard: More than seven screens long, about ten on a phone; The bar slides sideways on a phone and hides three of the eight names
+- Verdict: ship

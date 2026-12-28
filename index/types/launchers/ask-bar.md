@@ -3,7 +3,7 @@
 
 Type what you want in plain words, check the proposed changes, confirm.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes that touch many records and are awkward to select by hand: move a whole day, remind everybody who owes.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Large field at the top of the page it can change
 2. Three examples that really work, under the field
 3. Proposal: one sentence with the understood parts as menus, a line per record with a tick, old and new value, and what will be sent to whom
-4. Buttons: "Move 7 appointments" and "Not this"
+4. Buttons: "Move 7 appointments" and "Edit request"
 5. The page underneath, with the change drawn into it: dashed where something leaves, tinted where it arrives
 
 ## Flow
@@ -33,10 +33,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Nothing is saved or sent before the button is pressed
 - If two people fit, it asks which one and shows what tells them apart. It never picks silently
-- If a time is taken it proposes the next free one and marks the row
+- If a time is taken it proposes the next free one and marks the row. A closed day, and today, cannot be chosen as the new day and say why
 - Messages wait until 5:00 pm, so Undo can also take them back
 - What it may not do, it refuses with the reason and who can
-- "Not this" removes the proposal and marks the sentence, ready to be changed
+- "Edit request" removes the proposal and marks the sentence, ready to be changed
 - The demo understands a few set sentences by rules. A real product needs a language model that returns the same kinds of answer
 
 ## States
@@ -73,6 +73,7 @@ The same order in one column. The two buttons share the width, days are listed o
 - The button says it again, with the number. Never only "OK" or "Apply"
 - Not understood: say what it can do. No jokes and no apologies
 - Not allowed: give the reason and the person who can
+- Field: "Ask for a change", with whole examples right under it
 
 ## The same job elsewhere
 

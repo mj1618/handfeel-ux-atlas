@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge duplicate tags</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; margin-inline: auto; }
+  .kind { margin-top: var(--sp-2); } .kind + .kind { margin-top: var(--sp-10); }
+  .kind__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding-bottom: var(--sp-3); }
+  .kind__head > div { flex: 1 1 280px; } .kind h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .kind__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .cols, .set { display: grid; grid-template-columns: minmax(0, 1fr) 190px 216px; gap: var(--sp-2) var(--sp-5); align-items: center; }
+  .cols { padding: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line-press); }
+  .sets { margin: 0; padding: 0; list-style: none; } .set { padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 57px; }
+  .names { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .name { position: relative; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 36px; padding: 4px 12px 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; }
+  .name:hover { background: var(--wash-1); } .name:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .name:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .name input[type="radio"]:focus-visible { outline: 0; }
+  .name b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .name:has(:checked) b { font-weight: var(--fw-strong); } .name span { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .name--other { border-color: transparent; color: var(--text-muted); } .name--other:has(:checked) { color: inherit; } .name--other .ui-input { width: 150px; height: 28px; } .name--other input[type="radio"]:not(:checked) { position: absolute; opacity: 0; }
+  .under { grid-column: 1; margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); overflow-wrap: anywhere; }
+  .result { min-width: 0; } .result b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .result small { font-size: var(--fs-13); color: var(--text-muted); }
+  .do { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+  .set.is-done { grid-template-columns: minmax(0, 1fr) auto; } .is-done p { display: flex; gap: var(--sp-2); margin: 0; color: var(--text-muted); overflow-wrap: anywhere; min-width: 0; } .is-done p b { color: var(--text); font-weight: var(--fw-medium); } .is-done .ui-icon { flex: none; }
+  .proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; }
+  .proof p { margin: 0; } .proof b { font-weight: var(--fw-strong); } .proof span { display: block; }
+  .unused { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 0 var(--sp-6); margin-bottom: var(--sp-5); } .unused .ui-choice { min-height: 40px; align-items: center; } .unused .ui-choice > span { overflow-wrap: anywhere; }
+  .past { width: 100%; } .tight { display: none; }
+  @media (max-width: 860px) {
+    .cols { display: none; } .tight { display: inline; } .past td[data-m="meta"] { white-space: normal; } .sets { border-top: 1px solid var(--line-press); }
+    .set { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4) 0; } .set.is-done { grid-template-columns: minmax(0, 1fr) auto; }
+    .name { min-height: 44px; } .result b, .result small { display: inline; } .do { justify-content: flex-start; } .do .ui-btn { flex: 1; } .kind__head .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Clean up tags</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-figs" role="tablist" aria-label="Clean up" id="figs"><button class="ui-fig" role="tab" data-value="alike" aria-controls="panel"><b></b><span>Look alike</span></button><button class="ui-fig" role="tab" data-value="unused" aria-controls="panel"><b></b><span>Never used</span></button><button class="ui-fig" role="tab" data-value="past" aria-controls="panel"><b></b><span>Merged lately</span></button></div>
+  <div id="panel"></div>
+</main>
+<script>
+/* An online home shop with 218 tags. Each set: tags that look alike, with the products that have them; the most used one is kept. */
+const T = (text) => text.split(',').map((x) => { const [name, n] = x.split(':'); return { name, n: +n }; });
+const START = { count: 218, sure: [
+  ['cushions:43,cushion:12,Cushions:5', 'Collection “Cushions”'], ['living room:142,livingroom:6'], ['oak:64,Oak:9'], ['grey:58,gray:7'], ['bestseller:36,best seller:8,best sellers:2', 'Home page'], ['linen:52,Linen:4'], ['rugs:28,rug:6'], ["mothers day:14,mother's day:3"], ['boucle:9,bouclé:4'],
+], maybe: [
+  ['scandinavian:33,scandi:12', '', ['Pine side table, Pendant light Nord, Wool throw stripe', 'Birch stool, Coffee table Lund, Ceramic lamp white']],
+  ['home office:73,office:12', '', ['Standing desk 140 cm, Desk lamp black, Corner desk oak', 'Filing cabinet 3 drawers, Desk organiser cork, Office chair Mesh']],
+  ['steel:38,stainless steel:26', '', ['Shelf bracket black, Bookshelf Loft, Pendant light Dome', 'Cutlery set 24 pieces, Mixing bowl 3 L, Utensil jar']],
+  ['wool:41,woollen:5', '', ['Rug Merino 160 × 230, Wool throw stripe, Felt cushion', 'Rug Merino runner, Blanket cream, Cushion cover knit']],
+  ['kids room:24,childrens room:3', '', ['Bookshelf low, Rug clouds, Desk small', 'Night light moon, Stool small, Toy basket']],
+], unused: ['Christmas 2024', 'black friday 2024', 'test', 'test 2', 'do not use', 'sale old', 'import march', 'website relaunch', 'catalogue 2019', 'catalogue 2021', 'trade fair', 'ask priya', 'seasonal old'],
+past: [{ from: ['xmas'], to: 'christmas', n: 31, who: 'Priya', day: -6 }, { from: ['navy blue', 'Navy'], to: 'navy', n: 21, who: 'Marcus', day: -17 }] };
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const products = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'product' : 'products'}`, words = (n) => `${n} ${n === 1 ? 'tag' : 'tags'}`;
+const set = (kind) => ([t, rule = '', proof], i) => { const tags = T(t); return { id: kind + i, kind, tags, rule, proof: proof?.map((p) => p.split(', ')), keep: tags[0].name, other: '', status: 'open', open: false }; };
+let sets, unused, past, count, off, view = 'alike', seen;
+/* A product with two of the tags counts once afterwards. */
+const together = (s) => { const sum = s.tags.reduce((a, t) => a + t.n, 0), both = Math.floor((sum - Math.max(...s.tags.map((t) => t.n))) / 6); return { both, total: sum - both }; };
+const nameOf = (s) => (s.keep === null ? s.other.trim().replace(/\s+/g, ' ') : s.keep);
+const gone = (s) => s.tags.filter((t) => t.name !== nameOf(s)).map((t) => t.name);
+const left = () => sets.filter((s) => s.status === 'open');
+
+const result = (s) => { const { total, both } = together(s); return `<b>${esc(nameOf(s)) || 'Type a name'}</b> <small>on ${products(total)}${both ? `, ${both} had ${s.tags.length > 2 ? 'several' : 'both'}` : ''}</small>`; };
+function row(s) {
+  if (s.status !== 'open') return `<li class="set is-done" data-id="${s.id}">${s.status === 'merged' ? `<p>${ui.icon('check', 'sm')}<span>${gone(s).map(esc).join(' and ')} merged into <b>${esc(nameOf(s))}</b>, on ${products(together(s).total)}</span></p>` : `<p>${ui.icon('minus', 'sm')}<span><b>${s.tags.map((t) => esc(t.name)).join('</b> and <b>')}</b> stay apart. We will not ask again.</span></p>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="undo" aria-label="Undo ${esc(s.tags[0].name)}">Undo</button></li>`;
+  const under = [s.rule ? `${esc(s.rule)} uses this tag and follows the name you keep.` : '', s.proof ? `<button class="ui-link" type="button" data-do="proof" aria-expanded="${s.open}">${s.open ? 'Hide products' : 'Compare products'}</button>` : ''].filter(Boolean).join(' ');
+  return `<li class="set" data-id="${s.id}"><fieldset class="names"><legend class="ui-sr">Which name stays?</legend>${s.tags.map((t) => `<label class="name"><input class="ui-radio" type="radio" name="${s.id}" value="${esc(t.name)}" ${s.keep === t.name ? 'checked' : ''}><b>${esc(t.name)}</b><span>${t.n}</span></label>`).join('')}<label class="name name--other"><input class="ui-radio" type="radio" name="${s.id}" value="" data-other ${s.keep === null ? 'checked' : ''} aria-label="Another name">${s.keep === null ? `<input class="ui-input ui-input--sm" data-word value="${esc(s.other)}" aria-label="The name to use" autocomplete="off" maxlength="40">` : 'Other name'}</label></fieldset>
+    <div class="result">${result(s)}</div><div class="do"><button class="ui-btn" data-do="apart">Not the same</button><button class="ui-btn" data-do="merge" aria-label="Merge into ${esc(nameOf(s))}">Merge</button></div>
+    ${under ? `<p class="under">${under}</p>` : ''}${s.open ? `<div class="proof">${s.tags.map((t, i) => `<p><b>${esc(t.name)}</b>${s.proof[i].map((p) => `<span>${esc(p)}</span>`).join('')}<span class="ui-muted">and ${t.n - 3 > 0 ? t.n - 3 + ' more' : 'no more'}</span></p>`).join('')}</div>` : ''}</li>`;
+}
+const COLS = '<div class="cols" aria-hidden="true"><span>Keep this name</span><span>After merging</span><span></span></div>';
+/* What was decided stays in its row until the tab is opened again, so nothing jumps under the pointer. */
+function alike() {
+  const part = (kind, title, why) => {
+    const all = sets.filter((s) => s.kind === kind && seen.has(s.id)), n = all.filter((s) => s.status === 'open').length; if (!all.length) return '';
+    return `<section class="kind" aria-labelledby="h-${kind}"><div class="kind__head"><div><h2 id="h-${kind}">${title}</h2><p>${why}</p></div>${kind === 'sure' && n > 1 ? `<button class="ui-btn ui-btn--primary" id="all">Merge all ${n}</button>` : ''}</div>${COLS}<ul class="sets">${all.map(row).join('')}</ul></section>`;
+  };
+  return part('sure', 'Same word, written differently', 'Only capitals, spaces, spelling or the plural differ.') + part('maybe', 'Might mean the same', 'Look at the products first. These can be two different things.')
+    || '<div class="ui-empty"><i data-ui-art="done"></i><h3>No tags look alike</h3><p>When somebody adds a tag that is nearly the same as another, it turns up here.</p></div>';
+}
+const until = (day) => ui.date.text(ui.date.addDays(ui.date.today(), day + 30)), when = (day) => (day ? ui.date.text(ui.date.addDays(ui.date.today(), day)) : 'Today');
+function draw() {
+  const now = left().length, tab = (v, n) => { $('figs').querySelector(`[data-value="${v}"] b`).textContent = n; }; tab('alike', now); tab('unused', unused.length); tab('past', past.length);
+  $('lead').textContent = `${words(count)} on 893 products`;
+  $('panel').innerHTML = view === 'alike' ? alike() : view === 'unused'
+    ? (unused.length ? `<section class="kind"><div class="kind__head"><div><h2>On no product and in no rule</h2><p>Untick what you want to keep.</p></div><button class="ui-btn ui-btn--danger" id="clear"></button></div><div class="unused">${unused.map((n) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${esc(n)}" ${off.has(n) ? '' : 'checked'}><span>${esc(n)}</span></label>`).join('')}</div></section>` : '<div class="ui-empty"><i data-ui-art="done"></i><h3>Every tag is in use</h3><p>Tags that lose their last product turn up here after 30 days.</p></div>')
+    : (past.length ? `<section class="kind"><div class="kind__head"><div><h2>Old names still work</h2><p>Whoever types an old name gets the new one. You can undo a merge for 30 days.</p></div></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow past"><thead><tr><th>Old names</th><th>Now</th><th class="is-num">Products</th><th>Merged</th><th>Undo until</th><th><span class="ui-sr">Undo</span></th></tr></thead><tbody>${past.map((p, i) => `<tr><td data-m="title">${p.from.map(esc).join(', ')}</td><td data-m="meta"><span class="tight">Now </span>${esc(p.to)}<span class="tight">, on ${products(p.n)}. Undo until ${until(p.day)}</span></td><td class="is-num">${p.n}</td><td>${when(p.day)}, ${esc(p.who)}</td><td>${until(p.day)}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--sm" data-back="${i}" aria-label="Undo ${esc(p.to)}">Undo</button></td></tr>`).join('')}</tbody></table></div></section>` : '<div class="ui-empty"><h3>Nothing merged in the last 30 days</h3></div>');
+  if (view === 'unused' && unused.length) tally();
+}
+function tally() { const n = unused.length - off.size; $('clear').textContent = n ? `Delete ${words(n)}` : 'Nothing ticked'; $('clear').disabled = !n; }
+const find = (e) => sets.find((s) => s.id === e.target.closest('[data-id]')?.dataset.id);
+/* Only the row that changed is drawn again. */
+function redraw(s, focus) { const li = $('panel').querySelector(`[data-id="${s.id}"]`), t = document.createElement('template'); t.innerHTML = row(s); const fresh = t.content.firstElementChild, tall = li.offsetHeight; li.replaceWith(fresh); if (s.status !== 'open' && !small.matches) fresh.style.minHeight = `${tall}px`; fresh.querySelector(focus)?.focus({ preventScroll: true }); figures(); }
+const small = matchMedia('(max-width: 860px)');
+function figures() { const f = (v, n) => { $('figs').querySelector(`[data-value="${v}"] b`).textContent = n; }; f('alike', left().length); f('past', past.length); $('lead').textContent = `${words(count)} on 893 products`; const n = left().filter((s) => s.kind === 'sure').length, b = $('all'); if (b) { b.textContent = `Merge all ${n}`; b.style.visibility = n > 1 ? '' : 'hidden'; } }
+function merge(s) { s.status = 'merged'; s.open = false; const from = gone(s); count -= s.tags.length - 1; past.unshift({ id: s.id, from, to: nameOf(s), n: together(s).total, who: 'you', day: 0 }); }
+function back(s) { if (s.status === 'merged') { count += s.tags.length - 1; past = past.filter((p) => p.id !== s.id); } s.status = 'open'; }
+
+$('panel').addEventListener('change', (e) => {
+  const s = find(e);
+  if (e.target.matches('.unused .ui-check')) { if (e.target.checked) off.delete(e.target.value); else off.add(e.target.value); tally(); return; }
+  if (!s || e.target.type !== 'radio') return; const was = s.keep; s.keep = 'other' in e.target.dataset ? null : e.target.value;
+  if (s.keep === null || was === null) redraw(s, s.keep === null ? '[data-word]' : 'input:checked');
+  else { const li = e.target.closest('li'); li.querySelector('.result').innerHTML = result(s); ui.say(li.querySelector('.result').innerText); li.querySelector('[data-do="merge"]').setAttribute('aria-label', `Merge into ${nameOf(s)}`); }
+});
+$('panel').addEventListener('input', (e) => { if (!('word' in e.target.dataset)) return; const s = find(e); s.other = e.target.value; e.target.removeAttribute('aria-invalid'); e.target.closest('li').querySelector('.result').innerHTML = result(s); });
+$('panel').addEventListener('keydown', (e) => { if (e.key === 'Enter' && 'word' in e.target.dataset) { e.preventDefault(); e.target.closest('li').querySelector('[data-do="merge"]').click(); } });
+$('panel').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const s = find(e), act = b.dataset.do;
+  if (b.id === 'all') { const list = left().filter((x) => x.kind === 'sure' && nameOf(x)); list.forEach(merge); draw(); $('figs').querySelector('[aria-selected="true"]').focus({ preventScroll: true }); ui.toast(`${list.length} sets merged. ${words(count)} left`, { action: 'Undo', ms: 10000, onAction() { list.forEach((x) => { if (x.status === 'merged') back(x); }); draw(); ui.say('Undone'); } }); return; }
+  if (b.id === 'clear') { const was = [...unused], n = unused.length - off.size; unused = unused.filter((x) => off.has(x)); off.clear(); unused.forEach((x) => off.add(x)); count -= n; draw(); $('figs').querySelector('[aria-selected="true"]').focus({ preventScroll: true }); ui.toast(`${words(n)} deleted`, { action: 'Undo', ms: 10000, onAction() { unused = was; off.clear(); count += n; draw(); ui.say('Undone'); } }); return; }
+  if (b.dataset.back) { const p = past[+b.dataset.back], x = sets.find((y) => y.id === p.id); if (x) { back(x); seen.add(x.id); } else { past = past.filter((q) => q !== p); count += p.from.length; } draw(); $('figs').querySelector('[aria-selected="true"]').focus({ preventScroll: true }); ui.toast(`${p.from.join(' and ')} ${p.from.length > 1 ? 'are' : 'is'} back`); return; }
+  if (act === 'merge') { if (!nameOf(s)) { const w = b.closest('li').querySelector('[data-word]'); w.setAttribute('aria-invalid', 'true'); w.focus(); return; } merge(s); redraw(s, '[data-do="undo"]'); ui.say(`Merged into ${nameOf(s)}`); }
+  else if (act === 'apart') { s.status = 'apart'; s.open = false; redraw(s, '[data-do="undo"]'); ui.say('Kept apart'); }
+  else if (act === 'undo') { back(s); redraw(s, '[data-do="merge"]'); ui.say('Undone'); }
+  else if (act === 'proof') { s.open = !s.open; redraw(s, '[data-do="proof"]'); }
+});
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; seen = new Set(left().map((s) => s.id)); draw(); });
+
+document.addEventListener('ui:state', () => {
+  const st = ui.state; sets = [...START.sure.map(set('sure')), ...START.maybe.map(set('maybe'))]; unused = [...START.unused]; past = structuredClone(START.past); count = START.count; off = new Set();
+  view = { merged: 'past', 'never-used': 'unused' }[st] || 'alike';
+  if (st === 'merged') sets.filter((s) => s.kind === 'sure').forEach(merge);
+  if (st === 'decided') { merge(sets[0]); merge(sets[1]); sets[2].status = 'apart'; }
+  if (st === 'all-done') { sets.forEach(merge); unused = []; count -= START.unused.length; }
+  if (st === 'comparing') sets.find((s) => s.tags[0].name === 'steel').open = true;
+  seen = new Set((st === 'decided' ? sets : left()).map((s) => s.id));
+  $('figs').querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === view)); draw();
+  if (st === 'comparing') queueMicrotask(() => requestAnimationFrame(() => $('panel').querySelector('.proof').closest('li').scrollIntoView({ block: 'center' })));
+});
+</script>
+</body>
+</html>

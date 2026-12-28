@@ -4,7 +4,7 @@
 One small step fills the screen; press Continue, and answer a question now and then.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short staff training and daily practice, mostly on phones, in five free minutes
 - Avoid when: The subject needs long arguments, comparisons across several steps, or looking up later
@@ -96,3 +96,12 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 
 - [Reading lesson page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md): One text from top to bottom, with a short check between the parts and practice at the end.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+
+## Tested by agents, not by people
+
+- Feel: No doubt about what to do next, best in the hand. Many presses, and the thread is cut into pieces.
+- Reached 10 of 10 goals, 6.2 presses on average, ease 5.8 of 7
+- Easy: The main button is always at the same place near the thumb; Leaving is safe: the same card, answers and formula were there after a reload; A missed question came back before the end, and the last card said so
+- Hard: 16 presses for the hard goal, the most of all; Six presses before the cure is told; Looking something up needs the contents first, and the card stands alone
+- Still open: Going through with Skip still marks the lesson as done. The last card says what was skipped
+- Verdict: ship

@@ -12,8 +12,9 @@
   .lh { position: relative; width: 100%; height: 100%; min-height: 480px; background: var(--bg); color: var(--text); display: grid; grid-template-rows: 80px 1fr 92px; overflow: hidden; user-select: none; -webkit-user-select: none; }
   .lh button { border: 0; margin: 0; background: none; cursor: pointer; text-align: left; }
   .lh button:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
-  .lh-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px 0; font-size: 22px; }
-  .lh-top b { font-weight: 650; } .lh-top span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lh-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 24px 0 32px; font-size: 22px; }
+  .lh-top { gap: 18px; } .lh-top b { font-weight: 650; } .lh-top > span { margin-right: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .lh-day { height: 60px; padding: 0 20px !important; border-radius: 30px; background: var(--surface-2) !important; font-size: 20px; font-weight: 600; white-space: nowrap; } .lh-day[hidden] { display: none; }
   .lh-list { list-style: none; margin: 0; padding: 4px 20px; display: grid; grid-template-rows: repeat(3, 98px); gap: 2px; }
   .lh-row { width: 100%; height: 98px; padding: 0 16px 0 12px !important; border-radius: 22px; display: grid; grid-template-columns: 68px 1fr auto; column-gap: 18px; align-items: center; }
   .lh-row i { width: 60px; height: 60px; margin-left: 4px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 34px; font-weight: 650; background: var(--surface-2); font-variant-numeric: tabular-nums; }
@@ -23,7 +24,11 @@
   .lh-row small { display: block; font-size: 20px; line-height: 26px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lh-row em { font-style: normal; font-size: 24px; color: var(--text-muted); } .lh-row.is-done em { color: var(--good); }
   .lh-row.is-done b { color: var(--text-muted); }
-  .lh-row.is-on { background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .lh-row.is-on i { background: var(--accent); color: var(--on-accent); }
+  /* The order a press opens. While the microphone itself has the focus nothing else is marked, because a press goes there. */
+  .lh:not(:has(.lh-talk :focus)) .lh-row.is-on { background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .lh:not(:has(.lh-talk :focus)) .lh-row.is-on i { background: var(--accent); color: var(--on-accent); }
+  .lh:not(:has(.lh-talk :focus)) :is(.lh-btn, .lh-day).is-on { outline: 4px solid var(--accent); outline-offset: 3px; }
+  /* The order being read out. It moves by itself, so it is never what a press opens. */
+  .lh-row i { transition: box-shadow var(--dur-1); } .lh-row.is-read i { box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--text-muted); }
   .lh-one { padding: 6px 36px; } .lh-one h2 { margin: 0 0 10px; font-size: 52px; line-height: 56px; letter-spacing: -.02em; overflow-wrap: anywhere; } .lh-one h2.long { font-size: 34px; line-height: 38px; }
   .lh-one p { margin: 0 0 8px; font-size: 26px; line-height: 34px; } .lh-one p.dim { color: var(--text-muted); }
   .lh-acts { display: flex; gap: 14px; margin-top: 18px; }
@@ -40,7 +45,7 @@
   .lh.is-listening .lh-mic { background: var(--accent) !important; color: var(--on-accent); box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 28%, transparent); }
 </style>
 <main class="lh" id="lh">
-  <header class="lh-top"><b id="when"></b><span id="count"></span></header>
+  <header class="lh-top"><b id="when"></b><span id="count"></span><button class="lh-day" id="prev" hidden></button><button class="lh-day" id="next" hidden></button></header>
   <section id="body" aria-label="Orders to pack"></section>
   <footer class="lh-talk"><p class="lh-said" id="said" role="status"></p><div class="lh-hints" id="hints" hidden></div>
     <button class="lh-mic" id="mic" aria-label="Talk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></footer>
@@ -118,91 +123,188 @@ Featherstonehaugh, Wojciechowska and Partners Chartered Accountants|124|Call the
 const items = (n) => (n === 1 ? '1 item' : `${n} items`);
 const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
 const $ = (id) => document.getElementById(id);
-const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, first: 1, second: 2, third: 3 };
-let day = 0, rows = ORDERS.filter((o) => o.day === 0 && !o.done), at = 0, one = null, state = '', lit = { 0: 1, 1: 1, 2: 1 }, failOnce = true, reading = 0, listenT = 0, wait = 0, lastDone = null, calm = 0;
+const WORDS = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const ORDINALS = 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split(' ');
+/* A day keeps its orders and their numbers for the whole visit, packed ones too, so "number five" stays the same order. */
+const lists = {}, listOf = (d) => (lists[d] ??= ORDERS.filter((o) => o.day === d && !o.done));
+/* pos is what the dial is on and what a press does: 'row', 'prev', 'next' (the days at the top) or the number of a button. */
+let day = 0, rows = listOf(0), at = 0, pos = 'row', one = null, state = '', lit = { 0: 1, 1: 1, 2: 1 }, failOnce = true, reading = 0, listenT = 0, wait = 0, calm = 0, micAt = 0;
+const packed = []; /* newest last, so that undo can go back more than one step */
 const page = () => Math.floor(at / 3) * 3;
-const left = () => rows.filter((o) => !o.done).length;
-const dayWord = () => day < 2 ? DAYS[day][0].toLowerCase() : `on ${DAYS[day][0]}`;
+const left = (r = rows) => r.filter((o) => !o.done).length;
+const onDay = (d) => d < 2 ? dayName(d) : `on ${dayName(d)}`;
+const dayName = (d) => d < 2 ? DAYS[d][0].toLowerCase() : DAYS[d][0];
+const soon = () => Date.now() - calm < 500;
+const buttons = () => [...$('body').querySelectorAll('.lh-btn')];
+const inList = () => !state && !one && rows.length > 0;
+/* What the dial can stop at, in order. The orders themselves are counted with `at`. */
+const target = () => pos === 'row' ? $('body').querySelector(`[data-i="${at}"]`) : pos === 'prev' || pos === 'next' ? $(pos) : buttons()[pos];
 
 function paint() {
-  const p = page();
+  const p = page(), b = $('body'), active = document.activeElement, had = b.contains(active) || active === $('prev') || active === $('next');
   $('when').textContent = `${DAYS[day][0]}, ${DAYS[day][1].replace(/^\w+ /, '')}`;
   $('count').textContent = state || !rows.length ? '' : one ? `Number ${rows.indexOf(one) + 1} of ${rows.length}` : left() ? `${left()} to pack` : 'All packed';
-  const b = $('body');
-  if (state === 'loading') { b.innerHTML = '<div class="lh-list"><div class="lh-skel"></div><div class="lh-skel"></div><div class="lh-skel"></div></div>'; return; }
-  if (state === 'error') { b.innerHTML = '<div class="lh-one"><h2 class="long">I could not get Monday</h2><p>The shop did not answer. Nothing was changed.</p><div class="lh-acts"><button class="lh-btn main" data-say="try again">Try again</button><button class="lh-btn" data-say="today">Today</button></div></div>'; return; }
-  if (!rows.length) { b.innerHTML = `<div class="lh-one"><h2>Nothing to pack</h2><p>${day === 2 ? 'We are closed on Wednesday.' : 'New orders show up here.'}</p><div class="lh-acts"><button class="lh-btn" data-say="today">Today</button></div></div>`; return; }
-  if (one) {
-    b.innerHTML = `<div class="lh-one"><h2${one.name.length > 40 ? ' class="long"' : ''}>${one.name}</h2><p>${items(one.items)}${one.done ? ', packed' : ''} <span style="color:var(--text-muted)">#${one.id}</span></p>${one.note ? `<p>${one.note}</p>` : ''}<div class="lh-acts">${one.done ? '<button class="lh-btn" data-say="undo">Undo</button>' : '<button class="lh-btn main" data-say="packed">Mark packed</button>'}<button class="lh-btn" data-say="back">Back to the list</button></div></div>`;
-    return;
-  }
-  b.innerHTML = `<ol class="lh-list" start="${p + 1}">${rows.slice(p, p + 3).map((o, i) => `<li><button class="lh-row${o.done ? ' is-done' : ''}${p + i === at ? ' is-on' : ''}" data-i="${p + i}"><i>${p + i + 1}</i><span><b${o.name.length > 34 ? ' class="long"' : ''}>${o.name}</b>${o.note && o.name.length <= 34 ? `<small>${o.note}</small>` : ''}</span><em>${o.done ? 'Packed' : items(o.items)}</em></button></li>`).join('')}</ol>`;
+  $('prev').hidden = !!one || !day; $('next').hidden = !!one || day === DAYS.length - 1;
+  if (day) $('prev').innerHTML = `<span aria-hidden="true">‹ </span>${DAYS[day - 1][0]}`; if (day < DAYS.length - 1) $('next').innerHTML = `${DAYS[day + 1][0]}<span aria-hidden="true"> ›</span>`;
+  if (state === 'loading') b.innerHTML = '<div class="lh-list"><div class="lh-skel"></div><div class="lh-skel"></div><div class="lh-skel"></div></div>';
+  else if (state === 'error') b.innerHTML = `<div class="lh-one"><h2 class="long">I could not get ${DAYS[day][0]}</h2><p>The shop did not answer. Nothing was changed.</p><div class="lh-acts"><button class="lh-btn main" data-say="try again">Try again</button><button class="lh-btn" data-say="today">Today</button></div></div>`;
+  else if (!rows.length) b.innerHTML = `<div class="lh-one"><h2>Nothing to pack</h2><p>${day === 2 ? 'We are closed on Wednesday.' : 'New orders show up here.'}</p><div class="lh-acts"><button class="lh-btn" data-say="today">Today</button></div></div>`;
+  else if (one) b.innerHTML = `<div class="lh-one"><h2${one.name.length > 40 ? ' class="long"' : ''}>${one.name}</h2><p>${items(one.items)}${one.done ? ', packed' : ''} <span style="color:var(--text-muted)">#${one.id}</span></p>${one.note ? `<p>${one.note}</p>` : ''}<div class="lh-acts">${one.done ? '<button class="lh-btn" data-act="unpack">Undo</button>' : '<button class="lh-btn main" data-act="pack">Mark packed</button>'}${rows[at + 1] ? '<button class="lh-btn" data-act="next">Next order</button>' : ''}<button class="lh-btn" data-act="list">Back to the list</button></div></div>`;
+  else b.innerHTML = `<ol class="lh-list" start="${p + 1}">${rows.slice(p, p + 3).map((o, i) => `<li><button class="lh-row${o.done ? ' is-done' : ''}" data-i="${p + i}"><i>${p + i + 1}</i><span><b${o.name.length > 34 ? ' class="long"' : ''}>${o.name}</b>${o.note && o.name.length <= 34 ? `<small>${o.note}</small>` : ''}</span><em>${o.done ? 'Packed' : items(o.items)}</em></button></li>`).join('')}</ol>`;
+  if (typeof pos === 'number') pos = inList() ? 'row' : Math.min(pos, Math.max(0, buttons().length - 1));
+  else if (!inList() && (pos === 'row' || one)) pos = 0;
+  mark(); if (had) take();
 }
-/* What it says out loud, shown as text as well. */
-function speak(t) { $('said').hidden = false; $('hints').hidden = true; $('said').innerHTML = ''; $('said').append(t); }
+function mark() { $('lh').querySelectorAll('.is-on').forEach((e) => e.classList.remove('is-on')); target()?.classList.add('is-on'); }
+/* The keyboard focus goes to the marked item after every turn, press and spoken request, so a press never lands on the microphone. */
+function take() { const e = target(); if (hf.preview) return; if (e) e.focus({ preventScroll: true }); else if ($('lh').contains(document.activeElement)) document.activeElement.blur(); }
+/* What it says out loud, shown as text as well. `quiet`: the focus has moved, so a screen reader names the item already. */
+function speak(t, quiet) { $('said').setAttribute('aria-live', quiet ? 'off' : 'polite'); $('said').hidden = false; $('hints').hidden = true; $('said').textContent = t; }
+function hush() { clearInterval(reading); $('body').querySelector('.is-read')?.classList.remove('is-read'); }
+const dayAfter = () => day < DAYS.length - 1 ? ` Say “${dayName(day + 1)}” to go on.` : '';
+/* Reads the three rows. The dial stays on the first one meanwhile. */
 function read() {
-  clearInterval(reading); const p = page(), n = Math.min(3, rows.length - p); let i = 0;
-  const say = () => { at = p + i; paint(); const o = rows[at], more = p + n < rows.length; speak(`${at + 1}. ${o.name}, ${items(o.items)}.${i === n - 1 ? (more ? ' Say “more”, or a number to open.' : ' That is all.') : ''}`); };
-  say(); reading = setInterval(() => { if (hf.paused) return; if (++i >= n) return clearInterval(reading); say(); }, 1900);
+  hush(); const p = page(), n = Math.min(3, rows.length - p); let i = 0; at = p; pos = 'row'; paint();
+  const say = () => {
+    $('body').querySelector('.is-read')?.classList.remove('is-read'); $('body').querySelector(`[data-i="${p + i}"]`)?.classList.add('is-read');
+    const o = rows[p + i], more = p + n < rows.length; speak(`${p + i + 1}. ${o.name}, ${o.done ? 'packed' : items(o.items)}.${i === n - 1 ? (more ? ' Say “more”, or a number to open.' : ` That is all.${dayAfter()}`) : ''}`);
+  };
+  say(); reading = setInterval(() => { if (hf.paused) return; if (++i >= n) return hush(); say(); }, 1900);
 }
 function load(d) {
-  day = d; at = 0; one = null; clearTimeout(wait); clearInterval(reading);
-  const go = () => { state = ''; rows = ORDERS.filter((o) => o.day === d && !o.done); paint(); rows.length ? read() : speak(d === 2 ? 'Nothing on Wednesday. We are closed.' : `Nothing to pack ${dayWord()}.`); };
+  day = d; at = 0; one = null; pos = 'row'; clearTimeout(wait); hush(); calm = Date.now();
+  const go = () => { state = ''; rows = listOf(d); calm = Date.now(); pos = 'row'; paint(); rows.length ? read() : speak(`Nothing to pack ${onDay(d)}.${d === 2 ? ' We are closed.' : ''}${dayAfter()}`); take(); };
   if (lit[d]) return go();
   state = 'loading'; rows = []; paint(); speak(`Getting ${DAYS[d][0]}`);
-  wait = setTimeout(() => { if (d === 5 && failOnce) { failOnce = false; state = 'error'; paint(); speak('I could not get Monday. Say “try again” or “today”.'); } else { lit[d] = 1; go(); } }, 1000);
+  wait = setTimeout(() => { if (d === 5 && failOnce) { failOnce = false; state = 'error'; calm = Date.now(); pos = 0; paint(); speak(`I could not get ${DAYS[d][0]}. Say “try again” or “today”.`); take(); } else { lit[d] = 1; go(); } }, 1000);
 }
-function open(o) { calm = Date.now(); clearInterval(reading); one = o; at = rows.indexOf(o); paint(); speak(`${o.name}. ${items(o.items)}. ${o.note ? o.note + '. ' : ''}${o.done ? 'It is packed.' : 'Say “packed” when it is done.'}`); }
-function hear(text) {
-  stop(); clearInterval(reading); const t = text.toLowerCase().replace(/[.,!?“”"]/g, '').replace(/\b(please|open|show me|show|number|the|go|what is|whats|who is|whos|mark|as|order)\b/g, ' ').replace(/\s+/g, ' ').trim();
-  const d = DAYS.findIndex((x) => t.includes(x[0].toLowerCase()));
-  if (/try again/.test(t) && state) return load(day);
-  if (d >= 0) return load(d);
-  if (state) return speak('Say “try again” or “today”.');
-  if (/undo|not packed|unpack|wrong|mistake|(take|put) (it|that|this) back/.test(t)) { const o = one?.done ? one : lastDone; if (!o) return speak('There is nothing to undo.'); o.done = false; lastDone = null; paint(); return speak(`${o.name} is back on the list.`); }
-  if (/^(packed|done|.* (is )?packed)$/.test(t)) {
-    const who = t.replace(/ ?(is )?packed| ?done/g, '').replace(/^(it|this|that|this one|that one)$/, '').trim(); const o = who ? find(who) : one; if (!o) return speak(who ? `I do not see “${who}” ${dayWord()}.` : 'Which one? Say its number first.');
-    o.done = true; lastDone = o; calm = Date.now(); paint(); return speak(`${o.name} is packed. ${left() ? left() + ' left' : 'That was the last one'}. Say “undo” if that is wrong.`);
+const about = (o) => `${o.name}. ${items(o.items)}. ${o.note ? o.note + '. ' : ''}${o.done ? 'It is packed.' : 'Say “packed” when it is done.'}`;
+/* From one order to the next the dial stays on the same button. */
+function open(o) { calm = Date.now(); hush(); if (!one) pos = 0; one = o; at = rows.indexOf(o); paint(); speak(about(o)); }
+function toList() { one = null; pos = 'row'; calm = Date.now(); paint(); speak('Say a number to open one.'); }
+function pack(o) {
+  calm = Date.now(); if (o.done) return speak(`${o.name} is already packed.`);
+  o.done = true; packed.push(o); paint(); speak(`${o.name} is packed. ${left() ? left() + ' left' : 'That was the last one'}. Say “undo” if that is wrong.`);
+}
+function unpack(o) {
+  calm = Date.now(); if (!o) return speak('There is nothing to undo.'); if (!o.done) return speak(`${o.name} is not packed yet.`);
+  o.done = false; packed.splice(packed.indexOf(o), 1); paint(); speak(`${o.name} is back on the list${o.day === day ? '' : ' for ' + dayName(o.day)}.`);
+}
+const undo = () => unpack(one?.done ? one : packed[packed.length - 1]);
+function turnPage(d) {
+  if (d > 0 && page() + 3 >= rows.length) return speak(`That is all ${onDay(day)}.${dayAfter()}`);
+  if (d < 0 && !page()) return speak('These are the first ones.');
+  at = page() + 3 * d; calm = Date.now(); read();
+}
+const nextOrder = (d) => rows[at + d] ? open(rows[at + d]) : speak(d > 0 ? 'That was the last one.' : 'That was the first one.');
+
+/* ---- Speech ---- Only a whole phrase counts. A day, a "wrong" or a name somewhere in a sentence changes nothing. */
+const plain = (t) => t.toLowerCase().replace(/[.,!?“”"'’]/g, '').replace(/[-\s]+/g, ' ').trim();
+const DAY = 'today|tomorrow|wednesday|thursday|saturday|monday|tuesday', IT = 'it|this|that|this one|that one|this order|that order|the order';
+const dayNo = (w) => DAYS.findIndex((x) => x[0].toLowerCase() === w);
+const RE = {
+  day: new RegExp(`^(?:(?:(?:show|show me|open|read|read me|go to|go back to|back to|what about|how about|whats|what is|what is there|whats there|what has|what have we|what do i have|what do we have|what do i have to pack|what do we have to pack|what do i need to pack|what has to be packed|what needs to be packed|what needs packing|whats to pack|what is to pack|orders|the orders|show me the orders|show the orders)(?: to pack| to be packed)?(?: for| on)? )?)(${DAY})(?: orders)?$`),
+  many: new RegExp(`^how many(?: (?:orders|are|there|left|to|pack|do|i|we|have|for|on))*(?: (${DAY}))?$`),
+  undo: new RegExp(`^(?:undo|undo (?:${IT})|(?:take|put) (?:${IT}) back|(?:that|it|this) (?:was|is) (?:wrong|a mistake)|unpack (?:${IT})|(?:(?:${IT}) is )?not packed)$`),
+  more: /^(?:more|show more|read more|go on|keep going|continue|next|next (?:three|page|ones|order|one)|the next (?:three|ones|order|one))$/,
+  back: /^(?:back|go back|before|the ones before|previous|previous (?:three|page|ones)|back to (?:the )?list|(?:the |show the )?list|close)$/,
+  again: /^(?:again|repeat|repeat (?:that|it)|read (?:it|that|them|the list)|(?:read|say) (?:it|that|them) again|read again)$/,
+  quiet: /^(?:stop|stop reading|quiet|be quiet|cancel|never mind|thanks|thank you)$/,
+};
+/* Who is meant. sure = a number or the whole name. A part of a name may open an order, but never packs one. */
+function pick(s) {
+  const n = s.replace(/^(?:the |order |number |customer )+/, '').replace(/ (?:one|order)$/, ''), i = WORDS.indexOf(n) + 1 || ORDINALS.indexOf(n) + 1 || (n === 'last' ? rows.length : /^\d+$/.test(n) ? +n : 0);
+  if (i || /^\d+$/.test(n)) { const o = rows[i - 1] || rows.find((x) => x.id === i), far = ORDERS.find((x) => x.id === i); return o ? { o, sure: true } : far ? { far } : { none: i }; }
+  const c = s.replace(/^customer /, ''), whole = rows.find((o) => plain(o.name) === c); if (whole) return { o: whole, sure: true };
+  if (c.length < 3 || /^(?:the|and|for)$/.test(c)) return {};
+  const part = (o) => ` ${plain(o.name)} `.includes(` ${c} `), here = rows.filter(part); if (here.length) return here.length > 1 ? { many: here } : { o: here[0] };
+  return { far: ORDERS.find((o) => !rows.includes(o) && part(o)) };
+}
+/* Every answer that is not an action: asks back, or says where the order is. */
+function miss(w, text) {
+  if (w.many) return speak(`Which one? ${w.many.slice(0, 3).map((o) => `Number ${rows.indexOf(o) + 1}, ${o.name}`).join('. ')}.`);
+  if (w.far) return speak(w.far.day === day || w.far.done ? `${w.far.name} is already packed.` : `${w.far.name} is on the list for ${dayName(w.far.day)}. Nothing was changed.`);
+  if (w.none !== undefined) return speak(`There is no number ${w.none} ${onDay(day)}. The last one is number ${rows.length}.`);
+  speak(`I did not get “${text.length > 44 ? text.slice(0, 42) + '…' : text}”. Say a number, a customer or “help”.`);
+}
+function hear(text) { stop(); hush(); obey(text); take(); }
+function obey(text) {
+  const t = plain(text).replace(/^(?:(?:please|ok|okay|can you|could you|now) )+/, '').replace(/(?: (?:please|thanks|thank you|now))+$/, ''); let m;
+  if (state === 'error' && /^(?:try again|retry|again)$/.test(t)) return load(day);
+  if ((m = t.match(RE.day))) return load(dayNo(m[1]));
+  if (/^(?:the )?next day$/.test(t)) return day < DAYS.length - 1 ? load(day + 1) : speak(`${DAYS[day][0]} is the last day.`);
+  if (/^(?:the )?(?:previous day|day before)$/.test(t)) return day ? load(day - 1) : speak('Today is the first day.');
+  if (RE.undo.test(t)) return one && /packed$|^unpack/.test(t) ? unpack(one) : undo();
+  if (/^(?:help|what can i say|what can you do)$/.test(t)) return speak(state || !rows.length ? 'Say a day, such as “today” or “Thursday”.' : one ? 'Say “packed”, “undo”, “next”, “back” or a day.' : 'Say a number, a customer, “more”, “back”, “how many”, or a day such as “tomorrow”.');
+  if (state) return speak(state === 'loading' ? `Still getting ${DAYS[day][0]}.` : 'Say “try again” or a day, such as “today”.');
+  if ((m = t.match(RE.many))) { const d = m[1] ? dayNo(m[1]) : day; return lit[d] ? speak(`${left(listOf(d)) || 'Nothing'} to pack ${onDay(d)}.`) : load(d); }
+  if (!rows.length) return speak(`Nothing to pack ${onDay(day)}. Say a day, such as “today”.`);
+  if ((m = t.match(/^(?:unpack (.+)|undo (.+)|(.+) is not (?:packed|done))$/))) { const w = pick(m[1] || m[2] || m[3]); return w.sure ? unpack(w.o) : w.o ? speak(`Do you mean ${w.o.name}? Say “undo number ${rows.indexOf(w.o) + 1}”.`) : miss(w, text); }
+  if ((m = t.match(/^is (.+) (?:packed|done)$/))) { const w = /^(?:it|this|that)$/.test(m[1]) && one ? { o: one } : pick(m[1]); return w.o ? speak(`${w.o.name} is ${w.o.done ? 'packed' : 'not packed yet'}.`) : miss(w, text); }
+  if ((m = t.match(/^(?:mark )?(?:(.+?) )??(?:is |as )?(?:packed|done)$/))) {
+    if (!m[1] || new RegExp(`^(?:${IT})$`).test(m[1])) return one ? pack(one) : speak('Which one? Say its number first.');
+    const w = pick(m[1]); return w.sure ? pack(w.o) : w.o ? speak(`Do you mean ${w.o.name}? Say “number ${rows.indexOf(w.o) + 1} is packed”.`) : miss(w, text);
   }
-  if (/how many/.test(t)) return speak(`${left()} to pack ${dayWord()}.`);
-  if (/^(more|next)/.test(t)) { if (one) { const n = rows[at + 1]; return n ? open(n) : speak('That was the last one.'); } if (page() + 3 >= rows.length) return speak('That is all. Say “back” for the ones before.'); at = page() + 3; paint(); return read(); }
-  if (/back|before|previous|list/.test(t)) { if (one) { one = null; calm = Date.now(); paint(); return speak('Say a number to open one.'); } if (!page()) return speak('These are the first ones.'); at = page() - 3; paint(); return read(); }
-  if (/read|again|repeat/.test(t)) { return one ? open(one) : read(); }
-  if (/stop|thank/.test(t)) { clearInterval(reading); return speak('Say a number to open one.'); }
-  const o = find(t); if (o) return open(o);
-  speak(`I do not see “${text}” ${dayWord()}. Say a number or a customer.`);
+  if (RE.more.test(t)) return one ? nextOrder(1) : turnPage(1);
+  if (/^(?:the )?previous (?:order|one)$/.test(t) && one) return nextOrder(-1);
+  if (RE.back.test(t)) return one ? toList() : turnPage(-1);
+  if (RE.again.test(t)) return one ? open(one) : read();
+  if (RE.quiet.test(t)) return speak('Say a number to open one.');
+  const w = pick(t.replace(/^(?:open|show|show me|read|go to|who is|whos|what is|whats|who is in|what is in|whats in) /, '').replace(/ for$/, '')); w.o ? open(w.o) : miss(w, text);
 }
-function find(t) { const w = t.split(' ').find((x) => NUM[x] || /^\d+$/.test(x)); const n = w && (NUM[w] || +w); if (n && t.split(' ').length < 3) return rows[n - 1] || ORDERS.find((o) => o.id === n && o.day === day); return t.length > 1 && rows.find((o) => o.name.toLowerCase().includes(t)); }
+
 function listen() {
-  clearInterval(reading); $('lh').classList.add('is-listening'); $('mic').setAttribute('aria-pressed', 'true');
-  const h = state ? ['Try again', 'Today'] : one ? [one.done ? 'Undo' : 'Packed', 'Next', 'Back'] : [page() + 3 < rows.length ? 'More' : 'Back', `Number ${page() + 2 <= rows.length ? page() + 2 : page() + 1}`, day ? 'Today' : 'Tomorrow', 'Monday', 'How many?'];
+  hush(); micAt = Date.now(); $('lh').classList.add('is-listening'); $('mic').setAttribute('aria-pressed', 'true');
+  const other = day ? 'Today' : 'Tomorrow', h = state === 'error' ? ['Try again', 'Today'] : state || !rows.length ? ['Today', day === 3 ? 'Saturday' : 'Thursday'] : one ? [one.done ? 'Undo' : 'Packed', ...(rows[at + 1] ? ['Next'] : []), 'Back'] : [...(page() + 3 < rows.length ? ['More'] : page() ? ['Back'] : []), `Number ${page() + 2 <= rows.length ? page() + 2 : page() + 1}`, other, 'Monday', 'How many?'];
   $('said').hidden = true; $('hints').hidden = false; $('hints').innerHTML = h.map((x) => `<button data-say="${x}">“${x}”</button>`).join(''); hf.announce('Listening');
   clearTimeout(listenT); listenT = setTimeout(() => { stop(); speak('Say a number to open one.'); }, 8000);
 }
-function stop() { clearTimeout(listenT); $('lh').classList.remove('is-listening'); $('mic').setAttribute('aria-pressed', 'false'); $('hints').hidden = true; $('said').hidden = false; }
+function stop() {
+  clearTimeout(listenT); if ($('hints').contains(document.activeElement)) $('mic').focus({ preventScroll: true });
+  $('lh').classList.remove('is-listening'); $('mic').setAttribute('aria-pressed', 'false'); $('hints').hidden = true; $('said').hidden = false;
+}
+const listening = () => $('lh').classList.contains('is-listening');
 hf.on('voice', hear);
-$('mic').onclick = () => $('lh').classList.contains('is-listening') ? (stop(), speak('Say a number to open one.')) : listen();
-$('lh').addEventListener('click', (e) => { const b = e.target.closest('[data-say], [data-i]'); if (!b) return; /* the second half of a double tap */ if (Date.now() - calm < 500) return; b.dataset.say ? hear(b.dataset.say) : open(rows[+b.dataset.i]); });
+$('mic').onclick = () => { if (!listening()) return listen(); /* a double tap opens it once */ if (Date.now() - micAt < 500) return; stop(); speak('Say a number to open one.'); };
+/* A touch or a mouse never takes the focus along: it belongs to the item the dial is on. */
+$('lh').addEventListener('mousedown', (e) => e.preventDefault());
+$('lh').addEventListener('click', (e) => {
+  const b = e.target.closest('.lh-day, [data-say], [data-act], [data-i]'); if (!b) return; if (b.closest('#hints')) return hear(b.dataset.say);
+  /* the second half of a double tap */ if (soon()) return;
+  if (listening()) stop(); hush();
+  if (b.dataset.i) { at = +b.dataset.i; open(rows[at]); } else if (b === $('prev')) load(day - 1); else if (b === $('next')) load(day + 1);
+  else { pos = buttons().indexOf(b); const a = b.dataset.act; if (a === 'pack') pack(one); else if (a === 'unpack') unpack(one); else if (a === 'next') nextOrder(1); else if (a === 'list') toList(); else obey(b.dataset.say); }
+  take();
+});
+/* Tab, or a screen reader, on another item: the mark and the press go with it. */
+$('lh').addEventListener('focusin', (e) => {
+  const b = e.target; if (b === target()) return; if (b.dataset.i) { at = +b.dataset.i; pos = 'row'; } else if (b === $('prev') || b === $('next')) pos = b.id; else if (b.matches('.lh-btn')) pos = buttons().indexOf(b); else return; mark();
+});
+/* One step of the dial. In the list: the day before, the orders, the day after. With an order open or a message: its buttons. */
 function step(d) {
-  clearInterval(reading); if (state || !rows.length) return; const to = at + d; if (to < 0 || to >= rows.length) return speak(to < 0 ? 'This is the first one.' : 'This is the last one.');
-  at = to; if (one) return open(rows[at]); const o = rows[at]; paint(); speak(`${at + 1}. ${o.name}, ${items(o.items)}.`);
+  if (listening()) stop(); hush(); if (state === 'loading') return speak(`Getting ${DAYS[day][0]}`);
+  const n = inList() ? rows.length : buttons().length, now = pos === 'prev' ? -1 : pos === 'next' ? n : pos === 'row' ? at : pos, to = now + d;
+  if ((to < 0 && $('prev').hidden) || (to >= n && $('next').hidden)) { mark(); take(); return speak(one ? `${target().textContent}.` : to < 0 ? 'This is the first one.' : 'This is the last one.'); }
+  if (to < 0 || to >= n) { pos = to < 0 ? 'prev' : 'next'; paint(); take(); return speak(`Press for ${dayName(day + (to < 0 ? -1 : 1))}.`, true); }
+  if (!inList()) { pos = to; mark(); take(); return speak(`${target().textContent}.`, true); }
+  at = to; pos = 'row'; paint(); take(); const o = rows[at]; speak(`${at + 1}. ${o.name}, ${o.done ? 'packed' : items(o.items)}.`, true);
 }
 let turn = 0;
 addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn -= Math.sign(turn) * 40; } }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if ($('body').contains(document.activeElement)) document.activeElement.blur(); step(e.key === 'ArrowDown' ? 1 : -1); }
-  else if (e.key === 'Escape') { if ($('lh').classList.contains('is-listening')) $('mic').click(); else if (one) hear('back'); }
-  else if (e.key === 'Enter' && document.activeElement === document.body) { if (one) $('body').querySelector('.lh-btn')?.click(); else if (rows[at]) open(rows[at]); }
-  else if (e.key === 'm') listen();
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
+  else if (e.key === 'Escape') { if (listening()) { stop(); speak('Say a number to open one.'); } else if (one) { hush(); toList(); take(); } }
+  else if (e.key === 'Enter') { if (e.repeat) return e.preventDefault(); if (document.activeElement?.closest('.lh-talk')) return; e.preventDefault(); target()?.click(); }
+  else if (e.key === 'm' && !e.repeat) listening() ? $('mic').click() : listen();
 });
 /* A swipe up is “more”, a swipe down is “back”. */
 let from = null; $('body').style.touchAction = 'none';
 $('body').addEventListener('pointerdown', (e) => { from = e.clientY; });
 addEventListener('pointerup', (e) => { if (from === null) return; const y = e.clientY - from; from = null; if (Math.abs(y) < 60) return; const eat = (c) => c.stopPropagation(); addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 60); hear(y < 0 ? 'more' : 'back'); });
 addEventListener('pointercancel', () => { from = null; });
-paint();
-if (hf.preview) { read(); const s = ['more', 'number 5', 'packed', 'undo', 'back', 'back']; let k = 0; setInterval(() => { if (!hf.paused) hear(s[k++ % s.length]); }, 6200); }
-else read();
+read();
+if (hf.preview) { const s = ['more', 'number 5', 'packed', 'undo', 'back', 'back']; let k = 0; setInterval(() => { if (!hf.paused) hear(s[k++ % s.length]); }, 6200); }
 </script>
 <!-- handfeel:component:end -->
 </body>

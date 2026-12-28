@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 26px/1.25 var(--font-ui); overflow: hidden; }
+  .sbv { position: fixed; inset: 0; }
+  .sbv button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; } .sbv button:focus { outline: none; }
+  .sbv [hidden] { display: none !important; }
+  .sbv .is-cur { background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: 0 0 0 4px var(--bg), 0 0 0 9px var(--accent) !important; } .sbv .is-cur small { color: var(--on-accent) !important; }
+  .sbv-view { position: absolute; inset: 0; padding: 40px 56px; }
+  .sbv-find { display: grid; grid-template-columns: 396px minmax(0, 1fr); gap: 52px; }
+  .sbv-word { position: relative; height: 66px; padding-right: 76px; display: flex; align-items: center; font-size: 36px; font-weight: 700; border-bottom: 4px solid var(--text); margin-bottom: 20px; white-space: nowrap; overflow: hidden; } .sbv-word span { overflow: hidden; } .sbv-word em { font-style: normal; font-size: 26px; font-weight: 500; color: var(--text-muted); } .sbv-word i { width: 4px; height: 38px; margin-left: 4px; background: var(--accent); }
+  .sbv-top { position: relative; } .sbv-mic { position: absolute; right: 0; top: 0; width: 60px; height: 56px; border-radius: 28px; display: grid; place-items: center; background: var(--surface) !important; }
+  .sbv-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .sbv-keys button { height: 57px; border-radius: 12px; text-align: center; font-size: 28px; font-weight: 600; } .sbv-keys .w { grid-column: span 2; font-size: 24px; background: var(--surface); }
+  .sbv-maybe { display: grid; margin-top: 14px; } .sbv-maybe button { height: 52px; padding: 0 14px; border-radius: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } 
+  .sbv-head { display: flex; align-items: flex-end; min-height: 66px; margin-bottom: 20px; color: var(--text-muted); overflow-wrap: anywhere; } .sbv-head b { color: var(--text); }
+  .sbv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; align-items: start; }
+  .sbv-film { min-width: 0; border-radius: 16px; padding: 8px 8px 10px !important; } .sbv-film b { display: block; margin-top: 8px; font-size: 24px; line-height: 1.15; font-weight: 650; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .sbv-film small { display: block; font-size: 24px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sbv-film svg, .sbv-one svg { display: block; width: 100%; border-radius: 10px; }
+  .sbv-home h1 { margin: 40px 0 18px; font-size: 32px; } .sbv-pill { height: 66px; padding: 0 32px !important; border-radius: 33px; background: var(--surface) !important; font-weight: 650 !important; } .sbv-home .sbv-grid { grid-template-columns: repeat(5, 1fr); }
+  .sbv-one { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-content: center; } .sbv-one h1 { margin: 20px 0 8px; font-size: 52px; line-height: 1.08; letter-spacing: -.02em; } .sbv-one p { margin: 0 0 30px; font-size: 28px; color: var(--text-muted); max-width: 26em; } .sbv-one div div { display: flex; gap: 22px; } .sbv-one button { height: 76px; padding: 0 36px; border-radius: 38px; background: var(--surface); font-weight: 650; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sbv">
+  <section class="sbv-view sbv-home" id="home" aria-label="Home" hidden><button type="button" class="sbv-pill">Search</button><h1>New this week</h1><div class="sbv-grid" id="new"></div></section>
+  <section class="sbv-view sbv-find" id="find" role="search" aria-label="Search films and series" hidden>
+    <div><div class="sbv-top"><div class="sbv-word" id="word"></div><button type="button" class="sbv-mic" id="mic" tabindex="-1" aria-label="Say it"><svg width="26" height="30" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="1.5" width="7" height="11.5" rx="3.5"/><path d="M3 10.5a7 7 0 0 0 14 0M10 17.5V21"/></svg></button></div><div class="sbv-keys" id="keys" role="group" aria-label="Letters"></div><div class="sbv-maybe" id="maybe" role="group" aria-label="Whole words"></div></div>
+    <div><div class="sbv-head" id="head"></div><div class="sbv-grid" id="grid" role="group" aria-label="Results"></div></div>
+  </section>
+  <section class="sbv-view sbv-one" id="one" aria-label="Film" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Every word must begin a word of the record. One wrong letter is put right, and the screen says so.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const split = (s) => String(s).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const num = (w) => /^\d+$/.test(w);
+  const near = (a, b) => {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const r = a.slice(i), s = b.slice(i);
+    return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
+  };
+  function finder(list, text) {
+    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+    const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
+    return (q) => {
+      const typed = split(q);
+      const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+    };
+  }
+  const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
+  const F = [['The Lighthouse Keeper', 'Film, 2024', 'drama sea', 'Ada Morland'], ['Lights Over Harbour Town', 'Series, 2 seasons', 'crime sea', 'Theo Brandt'], ['Night Train North', 'Film, 2023', 'thriller train', 'Ines Calder'], ['The Bakery', 'Series, 4 seasons', 'comedy food', 'Theo Brandt'], ['Small Island Cooks', 'Series, 1 season', 'food travel', 'Mara Lind'], ['Moonlight Garage', 'Film, 2022', 'comedy cars', 'Ada Morland'], ['Winter Birds', 'Documentary, 2025', 'nature birds', 'Jonas Pell'], ['The Long Garden', 'Film, 2021', 'drama family', 'Ines Calder'], ['Mountain Rescue', 'Series, 6 seasons', 'documentary nature', 'Jonas Pell'], ['Ocean Night', 'Documentary, 2024', 'nature sea', 'Mara Lind'], ['Little Fox and the Moon', 'Film, 2023', 'children family animals', 'Lena Osei'], ['Detective Marlow', 'Series, 3 seasons', 'crime', 'Theo Brandt'], ['A House for Lena', 'Film, 2020', 'drama family', 'Ada Morland'], ['The Great Tent Race', 'Series, 5 seasons', 'family travel', 'Lena Osei'], ['Harbour Lights', 'Film, 2019', 'romance sea', 'Ines Calder'], ['Light Years Away', 'Film, 2025', 'space adventure', 'Jonas Pell'], ['Lunch with Strangers', 'Series, 2 seasons', 'food', 'Mara Lind'], ['Last Bus Home', 'Film, 2024', 'comedy', 'Lena Osei']].map(([name, sub, kind, who], i) => ({ name, sub, kind, who, i }));
+  const art = (f, h) => { const c = `var(--c${f.i % 6 + 1})`, d = `var(--c${(f.i + 3) % 6 + 1})`, k = f.i % 4; return `<svg viewBox="0 0 160 ${h}" aria-hidden="true"><rect width="160" height="${h}" fill="${c}"/>${[`<circle cx="112" cy="${h * .36}" r="${h > 100 ? 26 : 16}" fill="#fff" opacity=".9"/><path d="M0 ${h * .72} 50 ${h * .5}l34 ${h * .2} 26-${h * .12} 50 ${h * .16}V${h}H0Z" fill="${d}"/>`, `<path d="M0 ${h * .66}h160V${h}H0Z" fill="${d}"/><path d="M68 ${h * .66} 74 ${h * .22}h14l6 ${h * .44}Z" fill="#fff"/><path d="M88 ${h * .27} 160 ${h * .08}v${h * .34}Z" fill="#fff" opacity=".45"/>`, `<circle cx="80" cy="${h * .52}" r="${h * .3}" fill="${d}"/><circle cx="96" cy="${h * .43}" r="${h * .26}" fill="${c}"/><circle cx="34" cy="${h * .24}" r="4" fill="#fff"/><circle cx="126" cy="${h * .74}" r="5" fill="#fff"/>`, `<path d="M20 ${h}V${h * .46}l30-${h * .18} 30 ${h * .18}V${h}Z" fill="#fff" opacity=".9"/><path d="M80 ${h}V${h * .34}h54V${h}Z" fill="${d}"/><path d="M42 ${h}v-${h * .24}h16v${h * .24}Z" fill="${c}"/>`][k]}</svg>`; };
+  const look = finder(F, (f) => `${f.name} ${f.kind} ${f.who} ${f.sub}`), top = [15, 3, 6, 10, 0, 8].map((i) => F[i]), WORDS = ['light', 'lena osei', 'food', 'sea', 'nature', 'crime', 'family', 'theo brandt', 'moon', 'comedy', 'harbour'];
+  const LETTERS = [...'abcdefghijklmnopqrstuvwxyz0123456789', ' ', 'del', 'clear'], MIC = 39, SAY = ['theo brandt', 'something about food', 'light']; let said = 0, ear = 0;
+  let q = '', view = 'find', zone = 'keys', at = 0, keyAt = 11, shown = [], maybe = [], full = [], off = 0, film = null, swapped = -999, note = '', noteT;
+  const busy = () => performance.now() - swapped < 450, name = { ' ': 'Space', del: 'Delete', clear: 'Clear' };
+
+  $('keys').innerHTML = LETTERS.map((k) => `<button type="button" tabindex="-1" data-k="${k}" class="${k.length > 1 || k === ' ' ? 'w' : ''}">${name[k] ?? k.toUpperCase()}</button>`).join('');
+  $('new').innerHTML = [15, 6, 9, 0, 4].map((i) => card(F[i], [])).join('');
+  function card(f, w) { const why = w.length && !w.some((x) => split(f.name).some((v) => v.startsWith(stem(x)))) && w.some((x) => split(f.who).some((v) => v.startsWith(x))); return `<button type="button" tabindex="-1" class="sbv-film" data-f="${f.i}">${art(f, 90)}<b>${esc(f.name)}</b><small>${esc(why ? `With ${f.who}` : f.sub)}</small></button>`; }
+  function find() {
+    const f = look(q.trim()), w = f.words; shown = q.trim() ? f.hits.slice(0, 6) : top;
+    // Names that begin with the word come before films that only fit by subject or actor.
+    if (q.trim()) { const inName = (x) => w.every((y) => split(x.name).some((v) => v.startsWith(stem(y)))) * 1 + (split(x.name.replace(/^(The|A) /, ''))[0].startsWith(w[0]) ? 1 : 0); shown = [...f.hits].sort((a, b) => inName(b) - inName(a)); }
+    maybe = q.trim() ? WORDS.filter((x) => x.startsWith(q.trim()) && x !== q.trim()).slice(0, 2) : WORDS.slice(0, 2);
+    $('word').innerHTML = q ? `<span>${esc(q.toUpperCase()).replace(/ /g, '&nbsp;')}</span><i></i>` : '<i></i><em>&nbsp;Title, actor or kind</em>';
+    $('maybe').innerHTML = maybe.map((m) => `<button type="button" tabindex="-1" data-w="${m}">${m[0].toUpperCase()}${m.slice(1).replace(/ (.)/, (s) => s.toUpperCase())}</button>`).join('');
+    $('head').innerHTML = `<span>${note || (!q.trim() ? '<b>Watched a lot this week</b>' : f.hits.length ? `${f.fixed ? `Showing <b>${esc(f.fixed)}</b>. ` : ''}<b>${f.hits.length}</b> ${f.hits.length === 1 ? 'result' : 'results'}${f.hits.length > 6 ? `, ${off * 3 + 1} to ${Math.min(f.hits.length, off * 3 + 6)}` : ''}` : `<b>Nothing for “${esc(q.trim())}”.</b> Delete a letter. Or watch one of these.`)}</span>`;
+    if (q.trim() && !f.hits.length) shown = top.slice(0, 3);
+    full = shown; shown = full.slice(off * 3, off * 3 + 6);
+    $('grid').innerHTML = shown.map((x) => card(x, w)).join(''); mark2();
+  }
+  const list = () => ({ keys: [...$('keys').children, $('mic')], maybe: [...$('maybe').children], grid: [...$('grid').children], home: [$('home').querySelector('.sbv-pill'), ...$('new').children], one: [...$('one').querySelectorAll('button')] })[zone];
+  function mark2() {
+    document.querySelectorAll('.is-cur').forEach((n) => { n.classList.remove('is-cur'); n.tabIndex = -1; });
+    const l = list(); at = Math.max(0, Math.min(l.length - 1, at)); const n = l[at]; n.classList.add('is-cur'); n.tabIndex = 0; if (zone === 'keys') keyAt = at; if (!hf.preview) n.focus({ preventScroll: true });
+  }
+  function show(v) { view = v; for (const x of ['home', 'find', 'one']) $(x).hidden = x !== v; swapped = performance.now(); }
+  const go = (z, i) => { zone = z; at = i; mark2(); };
+  let sayT; const say = () => { clearTimeout(sayT); sayT = setTimeout(() => hf.announce($('head').textContent), 700); };
+  function press(k) { quiet(); note = ''; off = 0; q = k === 'del' ? q.slice(0, -1) : k === 'clear' ? '' : (q + k).slice(0, 18); find(); say(); }
+  let from = null;
+  function openFilm(i, z) { quiet(); from = [z, at]; film = F[i]; $('one').innerHTML = `${art(film, 200)}<div><h1>${esc(film.name)}</h1><p>${esc(film.sub)}. ${film.kind.split(' ').map((s, n) => (n ? s : s[0].toUpperCase() + s.slice(1))).join(', ')}. With ${esc(film.who)}.</p><div><button type="button" tabindex="-1" data-play>Play</button><button type="button" tabindex="-1" data-back>${z === 'grid' ? 'Back to results' : 'Back'}</button></div></div>`; show('one'); go('one', 0); }
+  function back() {
+    if (view === 'one') { show(from[0] === 'home' ? 'home' : 'find'); go(...from); }
+    else if (view === 'find') { if (ear) { quiet(); return find(); } if (zone === 'grid') go('keys', keyAt); else { show('home'); go('home', 0); } }
+  }
+  document.querySelector('.sbv').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || busy()) return; const l = list(); if (l.includes(b)) at = l.indexOf(b);
+    if (b.id === 'mic') { zone = 'keys'; at = MIC; if (ear) { quiet(); return find(); } note = '<b>Listening…</b> Say a title, an actor or a kind.'; find(); hf.announce('Listening'); ear = setTimeout(() => hear(SAY[said++ % 3]), 1900); return; }
+    if (b.dataset.k) { zone = 'keys'; at = LETTERS.indexOf(b.dataset.k); press(b.dataset.k); }
+    else if (b.dataset.w) { q = b.dataset.w; off = 0; zone = 'grid'; at = 0; note = ''; swapped = performance.now(); find(); say(); }
+    else if (b.dataset.f) openFilm(+b.dataset.f, view === 'home' ? 'home' : 'grid');
+    else if ('play' in b.dataset) { b.textContent = b.textContent === 'Play' ? 'Playing. OK stops it' : 'Play'; hf.announce(b.textContent); } else if ('back' in b.dataset) back(); else { show('find'); zone = 'keys'; at = keyAt; find(); }
+  });
+  document.querySelector('.sbv').addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || !(e.movementX || e.movementY)) return; const b = e.target.closest('button'); if (!b || b.classList.contains('is-cur')) return; const z = b.dataset.k || b.id === 'mic' ? 'keys' : b.dataset.w ? 'maybe' : view === 'find' ? 'grid' : view; zone = z; at = list().indexOf(b); mark2(); });
+  addEventListener('keydown', (e) => {
+    const k = e.key, L = k === 'ArrowLeft', R = k === 'ArrowRight', U = k === 'ArrowUp', D = k === 'ArrowDown';
+    if (L || R || U || D) {
+      e.preventDefault();
+      if (zone === 'keys') {
+        if (at === MIC) return D ? go('keys', 5) : R ? go('grid', 0) : 0;
+        if (U && at < 6) return go('keys', MIC);
+        const wide = at >= 36, col = wide ? (at - 36) * 2 : at % 6, row = wide ? 6 : Math.floor(at / 6);
+        if (R && (wide ? at === 38 : col === 5)) return shown.length ? go('grid', Math.min(shown.length - 1, row > 3 ? 3 : 0)) : 0;
+        if (L && col === 0) return; if (L || R) return go('keys', at + (R ? 1 : -1));
+        if (D && wide) return maybe.length ? go('maybe', 0) : 0; if (U && row === 0) return;
+        const nr = row + (D ? 1 : -1); return go('keys', nr === 6 ? 36 + (col >> 1) : nr * 6 + col);
+      }
+      if (zone === 'maybe') { if (R) return go('grid', Math.min(shown.length - 1, 3)); if (U) return at ? go('maybe', at - 1) : go('keys', 36); if (D) return go('maybe', at + 1); return; }
+      if (zone === 'grid') { if (L && at % 3 === 0) return go('keys', keyAt); if (L || R) return R && at % 3 === 2 ? 0 : go('grid', at + (R ? 1 : -1)); if (D && at < 3 && shown.length > 3) return go('grid', at + 3); if (U && at > 2) return go('grid', at - 3);
+        if (D && at > 2 && full.length > off * 3 + 6) { off++; find(); } else if (U && off) { off--; find(); } return; }
+      if (zone === 'home') { if (D) return at ? 0 : go('home', 1); if (U) return go('home', 0); return at ? go('home', Math.max(1, at + (R ? 1 : -1))) : 0; }
+      if (L || R) go('one', at + (R ? 1 : -1));
+    } else if (k === 'Escape') { e.preventDefault(); back(); }
+    else if (k === 'Enter' && document.activeElement === document.body) { e.preventDefault(); list()[at].click(); }
+    else if (view === 'find' && k === 'Backspace') { e.preventDefault(); press('del'); } else if (view === 'find' && /^[a-z0-9 ]$/i.test(k) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); press(k.toLowerCase()); }
+  });
+  function quiet() { if (ear) { clearTimeout(ear); ear = 0; note = ''; } }
+  hf.on('voice', hear);
+  function hear(t) { quiet();
+    const w = t.toLowerCase().trim().replace(/[.?!]$/, '').replace(/^(search for|search|find|show me|look for|something about|films? (with|about))\s+/, ''); if (!w) return;
+    q = w.slice(0, 40); off = 0; note = ''; show('find'); swapped = -999; const some = look(q).hits.length; zone = some ? 'grid' : 'keys'; at = some ? 0 : keyAt; find(); say();
+  }
+
+  show('find'); swapped = -999; at = keyAt;
+  if (hf.preview) { q = 'li'; const word = 'light'; let k = 2; setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = k > 7 ? 0 : k + 1; if (k <= 5) { q = word.slice(0, k); zone = 'keys'; at = LETTERS.indexOf(word[Math.min(4, k)]); } else { zone = 'grid'; at = k - 6; } swapped = -999; find(); }, 1000); }
+  find();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift card manager</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; } .warn { color: var(--warn); } .bad { color: var(--bad); }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--surface-2), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; }
+.item { display: flex; align-items: center; gap: 12px; min-width: 0; } .item > span:last-child { min-width: 0; }
+/* the bar on top of a page about one thing */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .top h1 { min-width: 0; font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); overflow-wrap: anywhere; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .top__end .mute { white-space: nowrap; }
+@media (max-width: 860px) { .top { padding-inline: 12px 16px; min-height: 56px; } }
+
+/* ==== This option ==== */
+html, body { height: 100%; } body { background: var(--surface); }
+.frame { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: 100vh; height: 100dvh; } .frame > * { min-width: 0; overflow-y: auto; } .frame[hidden] { display: none; }
+.list { border-right: 1px solid var(--line); } .list > header { position: sticky; top: 0; z-index: 2; display: grid; gap: 14px; padding: 24px; background: var(--surface); border-bottom: 1px solid var(--line); } .list h1 { margin: 0; font: var(--fw-strong) var(--fs-20)/28px var(--font-display); } .owe { display: grid; gap: 0; } .owe b { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.gc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; min-height: 60px; padding: 10px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .gc:hover { background: var(--wash-1); } .gc[aria-current] { background: var(--wash-accent); } .gc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .gc b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gc small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .gc .v { font-variant-numeric: tabular-nums; } .gc.is-off .v { color: var(--text-muted); } .nil { padding: 32px 24px; display: grid; gap: 8px; justify-items: start; } .more { padding: 16px 24px 32px; }
+.view { padding: 32px 48px 64px; } .in { max-width: 720px; display: grid; gap: 28px; } .back { display: none; } .hero { display: grid; gap: 4px; } .hero h2 { font: var(--fw-strong) 32px/40px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .hero .ui-progress { max-width: 320px; margin: 10px 0 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .in h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 4px; }
+.led { width: 100%; border-collapse: collapse; } .led th { padding: 8px 0; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; } .led td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .led :is(th, td):nth-child(n+3) { text-align: right; padding-left: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; } .led td:first-child { width: 72px; color: var(--text-muted); white-space: nowrap; } .led small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .two .wide { grid-column: 1 / -1; } .nb { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .nb b { font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { html, body { height: auto; } .frame { display: block; height: auto; } .list { border: 0; } .list > header { position: static; padding: 20px 16px 16px; } .gc { padding-inline: 16px; } .nil, .more { padding-inline: 16px; } .frame[data-open="0"] .view, .frame[data-open="1"] .list { display: none; } .view { padding: 8px 16px 40px; } .back { display: inline-flex; justify-self: start; margin: 0 0 -12px -10px; } .acts .ui-btn { flex: 1 1 calc(50% - 8px); } .led td:first-child { width: 56px; } }
+</style>
+</head>
+<body>
+<div class="frame" id="frame" data-open="0"><main class="list"><header><div class="ui-spread"><h1>Gift cards</h1><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="issue">New gift card</button></div><p class="owe"><b id="owe"></b><span class="mute small" id="owe-n"></span></p>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Last 4 characters, name or email" aria-label="Find a gift card" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+  <div id="list"></div></main><section class="view" id="view" aria-label="The chosen gift card"></section></div>
+<main class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h3>No gift cards yet</h3><p>Sell them in the shop, or give one yourself to say sorry or thank you. What is left on them shows here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="issue">New gift card</button></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="issue" data-ui-strict aria-labelledby="is-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="is-t">New gift card</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="two">
+  <div class="ui-field"><label class="ui-label" for="i-v">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i-v" inputmode="decimal" autofocus></div><p class="ui-error" id="i-v-e" hidden><i data-ui-icon="alert sm"></i><span>Type an amount, up to $500</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="i-why">Why</label><span class="ui-select"><select id="i-why"><option>Goodwill</option><option>Prize</option><option>Paid outside the shop</option></select></span></div>
+  <div class="ui-field wide"><label class="ui-label" for="i-n">Name</label><input class="ui-input" id="i-n" autocomplete="off"><p class="ui-error" id="i-n-e" hidden><i data-ui-icon="alert sm"></i><span>Say who it is for</span></p></div>
+  <div class="ui-field wide"><label class="ui-label" for="i-m">Email</label><input class="ui-input" id="i-m" type="email" autocomplete="off"><p class="ui-error" id="i-m-e" hidden><i data-ui-icon="alert sm"></i><span>Type an email address, such as name@mail.example</span></p></div>
+  <p class="small mute wide">It works until 28 December 2029. Three years is the least the law allows.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="i-go">Send gift card</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="adj" data-ui-strict aria-labelledby="aj-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="aj-t">Change the balance</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg">
+  <span class="ui-segment" role="group" aria-label="Add or take off" id="a-dir" style="justify-self:start"><button type="button" aria-pressed="true" data-value="1">Add money</button><button type="button" aria-pressed="false" data-value="-1">Take money off</button></span>
+  <div class="two"><div class="ui-field"><label class="ui-label" for="a-v">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a-v" inputmode="decimal" autofocus></div><p class="ui-error" id="a-v-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="a-why">Reason</label><span class="ui-select"><select id="a-why"><option>Goodwill</option><option>Refund to the card</option><option>Correcting a mistake</option></select></span></div></div>
+  <p class="nb"><span>Balance after this</span><b id="a-new"></b></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="a-go">Add money</button></div></dialog>
+<dialog class="ui-dialog" id="swap"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Replace this card?</h2></div><div class="ui-dialog__body"><p id="sw-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Replace and send</button></div></dialog>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same offer in every option:
+// 20% off knitwear, 2 to 9 January. Prices include GST, costs do not.
+const GOODS = {
+  jumper: { name: 'Merino jumper', cat: 'Knitwear', price: 89, cost: 38 },
+  cardigan: { name: 'Wool cardigan', cat: 'Knitwear', price: 119, cost: 52 },
+  rollneck: { name: 'Cashmere blend roll-neck jumper with ribbed cuffs', cat: 'Knitwear', price: 189, cost: 94 },
+  beanie: { name: 'Cable-knit beanie', cat: 'Knitwear', price: 32, cost: 11 },
+  scarf: { name: 'Wool scarf', cat: 'Knitwear', price: 24, cost: 17.8 },
+  tee: { name: 'Cotton T-shirt', cat: 'Tops', price: 30, cost: 11.5 },
+  shirt: { name: 'Linen shirt', cat: 'Tops', price: 69, cost: 27 },
+  boots: { name: 'Leather ankle boots', cat: 'Shoes', price: 149, cost: 68 },
+  tote: { name: 'Canvas tote bag', cat: 'Accessories', price: 29, cost: 9 } };
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19z"/>',
+  cardigan: '<path class="gd" d="M23 11l9 14 9-14 9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="t" d="M32 25v30"/><path class="k" d="M34 30h2v2h-2zM34 38h2v2h-2zM34 46h2v2h-2z"/>',
+  rollneck: '<path class="m" d="M24 6h16v7l10 4 8 31-8 3-5-19v23H19V32l-5 19-8-3 8-31 10-4z"/><path class="k" d="M24 6h16v7c-4 3-12 3-16 0zM19 51h26v4H19z"/>',
+  beanie: '<path class="n" d="M12 42c0-18 8-28 20-28s20 10 20 28z"/><path class="nd" d="M9 40h46v11H9z"/><path class="nd" d="M27 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0z"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="t" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M37.500 47v5M41 47v5M44 47v5"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  shirt: '<path class="w" d="M24 9l8 5 8-5 10 6 7 32-7 3-6-19v25H20V31l-6 19-7-3 7-32z"/><path class="t" d="M32 14v42M24 9l3 10 5-5 5 5 3-10"/>',
+  tote: '<path class="w" d="M14 24h36l3 32H11z"/><path class="t" d="M22 30V18c0-12 20-12 20 0v12"/>' };
+const pic = (id) => `<span class="pic"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// What stays after GST (one eleventh of the price) and what the shop paid
+const keep = (price, id) => r2(price / 1.1 - GOODS[id].cost);
+const D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (iso, w) => { const d = D.fromIso(iso); return `${w ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MO[d.getMonth()]}`; };
+const span = (a, b) => (a === b ? day(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${day(b)}` : `${day(a)} to ${day(b)}`);
+
+// ==== This option ====
+const FIRST = 'Priya Marcus Tom Aroha Jordan Sofia Daniel Mei Hannah Luca Amira Noah Ines Callum Ruth Oscar'.split(' '), LAST = 'Nadar Hall Keane Ngata Pryce Lindqvist Okafor Tanaka Brandt Ferrante Haddad Whitlock Duarte Reid Castellano Osei Novak'.split(' '), ABC = 'ABCDEFGHJKMNPQRSTWXYZ23456789';
+const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), T = '2026-12-28', yr = (iso) => `${day(iso)} ${iso.slice(0, 4)}`;
+let C = [], cur = null, shown = 20;
+const left = (c) => r2(c.led.reduce((s, l) => s + l.v, 0)), mail = (n) => `${n.toLowerCase().replace(/[^a-z]+/g, '.')}@mail.example`;
+const st = (c) => (c.stop ? 'stop' : c.till < T ? 'exp' : left(c) <= 0 ? 'zero' : 'ok'), WORD = { stop: 'Stopped', exp: 'Expired', zero: 'Used up' };
+function seedAll() {
+  let s = 11; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  C = [{ n: '8830', who: 'Elena Marsh', till: '2029-06-12', led: [{ d: '2026-06-12', t: 'Bought by Peter Marsh', s: 'Order 5108', v: 150 }, { d: '2026-09-03', t: 'Paid for order 5663', s: 'Cotton T-shirt, canvas tote bag', v: -59 }, { d: '2026-12-14', t: 'Paid for order 6214', s: 'Part of $331.20', v: -50 }, { d: '2026-12-21', t: 'Refund to the card', s: 'Wool scarf, by Malik Osei', v: 24 }] },
+    { n: 'QX42', who: 'Riverside Early Learning Centre and Kindergarten', till: '2029-12-01', led: [{ d: '2026-12-01', t: 'Given by Malik Osei', s: 'Prize', v: 500 }] },
+    { n: '7TKD', who: 'Jordan Pryce', till: '2029-02-18', led: [{ d: '2026-02-18', t: 'Bought by Jordan Pryce', s: 'Order 4210', v: 50 }, { d: '2026-05-02', t: 'Paid for order 4876', s: 'Wool scarf, beanie', v: -50 }] },
+    { n: 'M3HB', who: 'Aroha Ngata', till: '2029-08-30', stop: '2026-12-19', led: [{ d: '2026-08-30', t: 'Bought by Aroha Ngata', s: 'Order 5590', v: 100 }] },
+    { n: 'E9WA', who: 'Daniel Okafor', till: '2026-11-20', led: [{ d: '2023-11-20', t: 'Bought by Grace Okafor', s: 'Order 1187', v: 75 }, { d: '2024-01-06', t: 'Paid for order 1402', s: 'Cable-knit beanie', v: -32 }] }];
+  for (let i = 0; i < 92; i++) { const who = `${FIRST[Math.floor(rnd() * 16)]} ${LAST[Math.floor(rnd() * 17)]}`, v = [25, 50, 50, 75, 100, 150][Math.floor(rnd() * 6)], d = plus(T, -Math.floor(20 + rnd() * 600)), led = [{ d, t: `Bought by ${who}`, s: `Order ${3000 + Math.floor(rnd() * 3000)}`, v }]; if (rnd() > 0.5) led.push({ d: plus(d, 14), t: `Paid for order ${6000 + i}`, s: 'Part of the order', v: -Math.min(v, r2(5 + Math.floor(rnd() * v))) }); C.push({ n: Array.from({ length: 4 }, () => ABC[Math.floor(rnd() * 29)]).join(''), who, till: plus(d, 1095), led }); }
+}
+const last = (c) => c.led[c.led.length - 1].d, q = () => by('find').value.trim();
+const found = () => C.filter((c) => !q() || c.n.endsWith(q().replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase() || '~') || ui.matches(`${c.who} ${mail(c.who)}`, q()));
+function drawList() {
+  const live = C.filter((c) => st(c) === 'ok'), l = found(); by('owe').textContent = money(live.reduce((s, c) => s + left(c), 0)); by('owe-n').textContent = `still to spend, on ${some(live.length, 'card')}`;
+  by('list').innerHTML = l.slice(0, shown).map((c) => { const s = st(c); return `<button class="gc${s !== 'ok' ? ' is-off' : ''}" type="button" data-n="${c.n}"${c === cur ? ' aria-current="true"' : ''}><b>${esc(c.who)}</b><span class="v">${s === 'ok' ? money(left(c)) : WORD[s]}</span><small>Ends in ${c.n}, ${c.led.length > 1 ? 'last used' : 'since'} ${yr(last(c))}</small></button>`; }).join('') + (l.length > shown ? `<p class="more"><button class="ui-btn" type="button" id="next">Show ${Math.min(20, l.length - shown)} more</button></p>` : '') + (l.length ? '' : `<div class="nil"><b>No card for “${esc(q())}”</b><p class="mute">Ask for the last 4 characters on the card, or the email it was sent to.</p><button class="ui-btn" type="button" id="wipe">Clear the search</button></div>`);
+}
+function drawCard() {
+  const c = cur; if (!c) { by('view').innerHTML = ''; return; } const b = left(c), s = st(c), full = c.led.reduce((m, l) => m + Math.max(0, l.v), 0); let run = 0;
+  const rows = c.led.map((l) => { run = r2(run + l.v); return { ...l, run }; }).reverse();
+  const note = { stop: ['Stopped', `Since ${yr(c.stop || T)} nobody can pay with it. The ${money(b)} on it is kept.`, 'Let it work again', 'go'], exp: ['Expired', `It ran out on ${yr(c.till)} with ${money(b)} on it.`, 'Give it one more year', 'year'] }[s];
+  by('view').innerHTML = `<div class="in"><button class="ui-btn ui-btn--ghost back" type="button" data-do="back"><i data-ui-icon="chevron-left"></i>Gift cards</button>
+    <div class="hero"><p>${esc(c.who)}, card ending in ${c.n}</p><h2 tabindex="-1" id="bal">${money(b)}</h2><p class="mute">left of ${money(full)} put on it</p><progress class="ui-progress" max="${full}" value="${b}" aria-label="${money(b)} left of ${money(full)}"></progress></div>
+    ${note ? `<div class="ui-alert ui-alert--${s === 'stop' ? 'warn' : 'info'}"><i data-ui-icon="${s === 'stop' ? 'pause' : 'clock'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${note[0]}</p><p>${note[1]}</p></div><button class="ui-btn ui-btn--sm" type="button" data-do="${note[3]}">${note[2]}</button></div>` : ''}
+    <div class="acts">${s === 'ok' ? '<button class="ui-btn" type="button" data-do="send"><i data-ui-icon="mail"></i>Send again</button>' : ''}${s === 'ok' || s === 'zero' ? '<button class="ui-btn" type="button" data-do="adj"><i data-ui-icon="edit"></i>Change balance</button>' : ''}${s === 'ok' || (s === 'stop' && b > 0) ? '<button class="ui-btn" type="button" data-do="swap"><i data-ui-icon="refresh"></i>Replace lost card</button>' : ''}${s === 'ok' ? '<button class="ui-btn ui-btn--danger-quiet" type="button" data-do="stop">Stop card</button>' : ''}</div>
+    <div><h3>What happened</h3><table class="led"><thead><tr><th>Date</th><th></th><th>Amount</th><th>Balance</th></tr></thead><tbody>${rows.map((l) => `<tr><td>${day(l.d)}${l.d < '2026' ? `<small>${l.d.slice(0, 4)}</small>` : ''}</td><td>${esc(l.t)}<small>${esc(l.s)}</small></td><td>${l.v > 0 ? '+' : ''}${money(l.v)}</td><td>${money(l.run)}</td></tr>`).join('')}</tbody></table></div>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Email</dt><dd>${esc(mail(c.who).replace('riverside.early.learning.centre.and.kindergarten', 'office.riverside'))}</dd></div><div><dt>Works until</dt><dd>${yr(c.till)}</dd></div><div><dt>Code</dt><dd>Only the last 4 characters are kept</dd></div></dl></div>`;
+}
+const draw = () => { const none = !C.length; by('frame').hidden = none; by('none').hidden = !none; if (!none) { drawList(); drawCard(); } };
+const wide = () => matchMedia('(min-width: 861px)').matches;
+const openCard = (c, move) => { cur = c; by('frame').dataset.open = '1'; draw(); if (!wide()) scrollTo(0, 0); by('view').scrollTop = 0; if (move || !wide()) by('bal').focus({ preventScroll: true }); else by('list').querySelector(`[data-n="${c.n}"]`)?.focus({ preventScroll: true }); };
+by('list').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) openCard(C.find((c) => c.n === b.dataset.n)); if (e.target.closest('#next')) { const n = shown; shown += 20; drawList(); by('list').children[n]?.focus(); } if (e.target.closest('#wipe')) { by('find').value = ''; drawList(); by('find').focus(); } });
+by('list').addEventListener('keydown', (e) => { if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return; const b = e.target.closest('[data-n]'), to = e.key === 'ArrowDown' ? b?.nextElementSibling : b?.previousElementSibling; if (to?.dataset.n) { e.preventDefault(); openCard(C.find((c) => c.n === to.dataset.n)); } });
+by('find').addEventListener('input', () => { shown = 20; const l = found(); if (wide() && q() && l.length === 1 && l[0] !== cur) { cur = l[0]; drawCard(); } drawList(); });
+by('find').addEventListener('keydown', (e) => { if (e.key === 'Enter' && found()[0]) openCard(found()[0], true); });
+const undo = (text, back) => ui.toast(text, { action: 'Undo', onAction() { back(); draw(); } });
+by('view').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const c = cur;
+  ({ back() { by('frame').dataset.open = '0'; drawList(); by('list').querySelector(`[data-n="${c.n}"]`)?.focus(); }, send() { ui.toast(`Sent to ${c.who} again, with ${money(left(c))} on it`); }, adj() { ui.open('adj', b); }, swap() { by('sw-p').textContent = `The card ending in ${c.n} stops now. ${c.who} gets a new one by email with the ${money(left(c))} that is left.`; ui.open('swap', b); },
+    stop() { c.stop = T; draw(); by('bal').focus({ preventScroll: true }); undo(`Card ending in ${c.n} is stopped`, () => { delete c.stop; }); }, go() { const was = c.stop; delete c.stop; draw(); by('bal').focus({ preventScroll: true }); undo('It works again', () => { c.stop = was; }); }, year() { const was = c.till; c.till = '2027-12-28'; draw(); by('bal').focus({ preventScroll: true }); undo('It works until 28 Dec 2027', () => { c.till = was; }); } })[b.dataset.do](); });
+const num = (id) => { const n = parseFloat(by(id).value.replace(/[$,\s]/g, '')); return Number.isFinite(n) ? r2(n) : NaN; }, err = (id, t) => { const e = by(`${id}-e`); e.hidden = !t; if (typeof t === 'string') e.lastElementChild.textContent = t; by(id)[t ? 'setAttribute' : 'removeAttribute']('aria-invalid', 'true'); return !!t; };
+let dir = 1; const after = () => r2(left(cur) + dir * (num('a-v') || 0)), adjSay = () => { by('a-new').textContent = after() < 0 ? 'Not possible' : money(after()); by('a-go').textContent = `${dir > 0 ? 'Add' : 'Take off'} ${num('a-v') > 0 ? money(num('a-v')) : 'money'}`; };
+by('adj').addEventListener('ui:open', () => { by('a-v').value = ''; err('a-v', ''); adjSay(); });
+by('a-dir').addEventListener('ui:change', (e) => { dir = +e.detail.value; err('a-v', ''); adjSay(); }); by('a-v').oninput = () => { err('a-v', ''); adjSay(); };
+by('a-go').onclick = () => { if (err('a-v', !(num('a-v') > 0) ? 'Type an amount' : after() < 0 ? `There is only ${money(left(cur))} on it` : '')) { by('a-v').focus(); return; } const c = cur; c.led.push({ d: T, t: by('a-why').value, s: 'By you', v: dir * num('a-v') }); ui.close('adj'); draw(); by('bal').focus({ preventScroll: true }); undo(`Balance is now ${money(left(c))}`, () => { c.led.pop(); }); };
+by('swap').addEventListener('close', () => { if (by('swap').returnValue !== 'yes') return; const c = cur, b = left(c), n = { n: Array.from({ length: 4 }, () => ABC[Math.floor(Math.random() * 29)]).join(''), who: c.who, till: c.till, led: [{ d: T, t: `Moved from the card ending in ${c.n}`, s: 'Replaced by you', v: b }] }; c.led.push({ d: T, t: `Moved to the card ending in ${n.n}`, s: 'Replaced by you', v: -b }); c.stop = T; C.unshift(n); by('find').value = ''; openCard(n, true); ui.toast(`New card sent to ${c.who}`, { kind: 'good' }); });
+by('issue').addEventListener('ui:open', () => ['i-v', 'i-n', 'i-m'].forEach((id) => { by(id).value = ''; err(id, false); })); ['i-v', 'i-n', 'i-m'].forEach((id) => by(id).addEventListener('input', () => err(id, false)));
+by('i-go').onclick = () => { const bad = [['i-v', !(num('i-v') > 0 && num('i-v') <= 500)], ['i-n', !by('i-n').value.trim()], ['i-m', !/^\S+@\S+\.\S+$/.test(by('i-m').value.trim())]].filter(([id, b]) => err(id, b)); if (bad.length) { by(bad[0][0]).focus(); return; } const c = { n: Array.from({ length: 4 }, () => ABC[Math.floor(Math.random() * 29)]).join(''), who: by('i-n').value.trim(), till: '2029-12-28', led: [{ d: T, t: 'Given by you', s: by('i-why').value, v: num('i-v') }] }; C.unshift(c); by('find').value = ''; ui.close('issue'); openCard(c, true); ui.toast(`${money(left(c))} gift card sent to ${c.who}`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { seedAll(); shown = 20; by('find').value = ''; const pick = { stopped: 'M3HB', expired: 'E9WA', 'used-up': '7TKD' }[ui.state] || '8830'; cur = C.find((c) => c.n === pick); by('frame').dataset.open = pick === '8830' ? '0' : '1'; if (ui.state === 'empty') { C = []; cur = null; } if (ui.state === 'not-found') by('find').value = 'ZZ91'; draw(); });
+</script>
+</body>
+</html>

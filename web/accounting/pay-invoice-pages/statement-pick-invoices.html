@@ -51,11 +51,12 @@
   .panel { position: sticky; top: var(--sp-6); } @media (max-width: 860px) { .panel { position: static; } }
   .picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .picks .ui-control { flex: 1 1 200px; max-width: 280px; }
   .inv .ui-btn--link { justify-content: start; padding: 0; height: auto; min-height: 24px; font-weight: var(--fw-medium); text-align: left; }
-  .inv td { vertical-align: middle; } .inv .sumin { width: 120px; margin-left: auto; } .inv tr[aria-selected="true"] { background: var(--wash-accent); }
+  .inv td { vertical-align: middle; } .inv .sumin { width: 120px; margin-left: auto; } .inv th:last-child { width: 144px; } .inv tr[aria-selected="true"] { background: var(--wash-accent); }
 .bw { display: none; color: var(--text-muted); font-size: var(--fs-13); margin-right: 8px; }
   .mini { display: grid; gap: 6px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; } .mini li { display: flex; justify-content: space-between; gap: var(--sp-3); } .mini .ui-muted { font-size: var(--fs-13); }
   .got { max-width: 672px; }
-  @media (max-width: 640px) { .picks .ui-segment { width: 100%; } .picks .ui-segment > button { flex: 1; padding: 0 6px; } .picks .ui-control { max-width: none; flex-basis: 100%; } .inv .ui-btn--link { min-height: 44px; margin: -12px 0; position: relative; } .sumin:not([hidden]) { display: grid; grid-template-columns: auto 120px; align-items: center; width: auto; } .sumin > small { grid-column: 1 / -1; } .picks > .ui-small { display: none; } .bw { display: inline; } .inv td .ui-two { white-space: normal; } }
+  @media (max-width: 640px) { .inv tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto; } .inv [data-m="title"] { grid-column: 2 / 4; } .inv [data-m="end"] { grid-column: 4; } .inv [data-m="status-end"] { grid-column: 3 / 5; }
+    .picks .ui-segment { width: 100%; } .picks .ui-segment > button { flex: 1; padding: 0 6px; } .picks .ui-control { max-width: none; flex-basis: 100%; } .inv .ui-btn--link { min-height: 44px; margin: -12px 0; position: relative; } .sumin:not([hidden]) { display: grid; grid-template-columns: auto 120px; align-items: center; width: auto; } .sumin > small { grid-column: 1 / -1; } .picks > .ui-small { display: none; } .bw { display: inline; } .inv td .ui-two { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -63,6 +64,12 @@
 <main class="ui-page pg" id="main"></main>
 <div class="bar ui-noprint" id="bar" hidden></div>
 <dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="inv" aria-labelledby="inv-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="inv-t"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="inv-b"></div><div class="ui-dialog__foot"><button class="ui-btn" id="inv-get"><i data-ui-icon="download"></i>Download PDF</button></div></dialog>
+<dialog class="ui-dialog" id="ask" aria-labelledby="ask-t"><form method="dialog" id="ask-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask about these invoices</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Your question to Alder Joinery</label><textarea class="ui-textarea" id="q" rows="4" autofocus aria-describedby="q-e"></textarea><p class="ui-error" id="q-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help">The answer comes by email. You can still pay in the meantime.</p></div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send question</button></div></form></dialog>
+<dialog class="ui-dialog" id="wrong" aria-labelledby="wrong-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wrong-t">Are these invoices not for you?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>We tell Alder Joinery that they reached the wrong person. They stop writing to this address, and this page closes. Nothing is paid.</p><hr class="ui-divider"><div class="ui-spread"><p>Does a colleague pay them? Send this page on.</p><button type="button" class="ui-btn ui-btn--sm" data-ui-copy="https://pay.alderjoinery.example/s/7QK4-M2XD">Copy link</button></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Back to the invoices</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Tell Alder Joinery</button></div></dialog>
 <script>
 /* ---- shared by the options of this type ---- */
 const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, money = (n) => ui.money(n), today = ui.date.today(), at = ui.date.fromIso;
@@ -71,8 +78,8 @@ const when = (d) => { const n = away(d); return n > 1 ? `in ${n} days` : n === 1
 const due = (d) => (away(d) < 0 ? `<span class="late">Was due ${day(d)}, ${when(d)}</span>` : `Due ${day(d)}, ${when(d)}`);
 const digits = (v) => v.replace(/\D/g, ''), MAIL = 'accounts@northgatedental.example';
 const BANK = { name: 'Alder Joinery Pty Ltd', bsb: '000-412', no: '1044 7218' };
-// One job at a time: the button turns, a second press does nothing, then the answer comes.
-function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 900); }
+// One job at a time: the button turns, nothing around it can change while the money moves, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; const area = b.closest('dialog') || $('main'); b.setAttribute('aria-busy', 'true'); area.inert = true; ui.say('One moment'); setTimeout(() => { b.removeAttribute('aria-busy'); area.inert = false; then(); }, 900); }
 function land(id, words) { const el = $(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); if (words) ui.say(words); }
 /* ---- ways to pay: fields are checked on leaving them and on Pay, and never redrawn while somebody types ---- */
 const RULES = {
@@ -111,6 +118,9 @@ const paper = (v) => `<article class="ui-paper doc" aria-label="Invoice ${v.no}"
   <dl class="meta"><div><dt>For</dt><dd><b>Northgate Dental</b></dd></div><div><dt>Sent</dt><dd>${day(v.sent)}</dd></div><div><dt>Due</dt><dd>${day(v.due)}</dd></div></dl>
   <ul class="lines">${v.lines.map((l) => `<li><span>${l[0]}<small>${l[1]}</small></span><span class="ui-num">${money(l[2])}</span></li>`).join('')}</ul>
   <dl class="ui-totals"><dt>Subtotal</dt><dd>${money(totalOf(v) / 1.1)}</dd><dt>GST 10%</dt><dd>${money(totalOf(v) / 11)}</dd><dt>Total</dt><dd>${money(totalOf(v))}</dd>${v.paid.map((p) => `<dt>${p[0]}</dt><dd>${money(-p[1])}</dd>`).join('')}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${money(leftOf(v))}</dd></div></dl></article>`;
+/* ---- a question, or the wrong person ---- */
+const HELP = '<div class="quiet"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="ask">Ask a question</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="wrong">Not for you?</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="https://pay.alderjoinery.example/s/7QK4-M2XD">Copy link for a colleague</button></div>';
+$('ask-f').addEventListener('submit', (e) => { e.preventDefault(); const t = $('q').value.trim(); setError('q', t ? '' : 'Write your question first'); if (!t) return $('q').focus(); $('q').value = ''; ui.close('ask'); document.querySelectorAll('[data-ui-dialog="ask"]').forEach((b) => { b.textContent = 'Question sent. Ask another'; }); ui.toast('Question sent to Alder Joinery', { kind: 'good' }); });
 /* ---- this option ---- */
 const main = $('main'), bar = $('bar'), r2 = (n) => Math.round(n * 100) / 100, OPEN = [
   { no: 'INV-2019', what: 'Shelf brackets, box of 20', sent: at('2026-11-13'), due: at('2026-11-27'), lines: [['Shelf brackets, box of 20', '1 × $90.00', 90]], paid: [] },
@@ -125,7 +135,7 @@ const isLate = (r) => away(r.due) < 0, chosen = () => rows.filter((r) => r.on), 
 const gross = () => sumOf(chosen(), typed), used = () => (S.useCredit ? Math.min(S.credit, gross()) : 0), toPay = () => r2(gross() - used()), count = (n) => `${n} ${n === 1 ? 'invoice' : 'invoices'}`;
 // While an amount is wrong there is no total, and when the credit covers everything there is nothing to charge.
 const wrong = () => chosen().find((r) => wrongSum(r)), covered = () => !wrong() && chosen().length > 0 && toPay() === 0;
-const wrongSum = (r) => (typed(r) <= 0 ? 'More than $0' : typed(r) > leftOf(r) ? `At most ${money(leftOf(r))}` : '');
+const wrongSum = (r) => (typed(r) <= 0 ? 'Enter an amount' : typed(r) > leftOf(r) ? `At most ${money(leftOf(r))}` : '');
 function draw() {
   const all = sumOf(rows, leftOf), late = rows.filter(isLate);
   if (!rows.length) { bar.hidden = true; main.innerHTML = `<header class="hd"><h1 id="t" tabindex="-1">${S.done ? S.title : 'Nothing to pay'}</h1><p>Northgate Dental has no ${S.done ? 'other ' : ''}open invoices with Alder Joinery.${S.done ? '' : ' The last one was paid on Tue 22 December.'}</p></header>${S.done || `<div><button class="ui-btn" data-get="Statement December">${icon('download')}Download statement</button></div>`}`; return; }
@@ -136,7 +146,7 @@ function draw() {
       <td data-m="status"><span class="ui-two ui-two--wrap"><span class="ui-num">${day(r.due).slice(4)}</span><small class="${isLate(r) ? 'late' : ''}">${isLate(r) ? `${-away(r.due)} days late` : when(r.due)}</small></span></td>
       <td class="is-num" data-m="end"><span>${money(leftOf(r))}</span>${r.paid.length ? `<small class="ui-small ui-muted" style="display:block">of ${money(totalOf(r))}</small>` : ''}</td>
       <td class="is-num" data-m="status-end"><div class="sumin" hidden><span class="bw" aria-hidden="true">Pay now</span><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Pay now for ${r.no}" aria-describedby="e${i}"></div><small class="ui-small" id="e${i}"></small></div></td></tr>`).join('')}</tbody></table></div><p class="ui-muted" id="nohit" hidden></p></section>
-    <aside class="panel" id="panel" aria-label="Payment"><div id="sums"></div><form id="pay" novalidate><div id="no" tabindex="-1">${S.refused ? REFUSED : ''}</div>${waysToPay(0, 'NGD-2812', S.way, S.card)}<div id="mailbox"${S.way === 'bank' ? ' hidden' : ''}>${mailField()}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="payb"><span></span></button></form></aside></div>`;
+    <aside class="panel" id="panel" aria-label="Payment"><div id="sums"></div><form id="pay" novalidate><div id="no" tabindex="-1">${S.refused ? REFUSED : ''}</div>${waysToPay(0, 'NGD-2812', S.way, S.card)}<div id="mailbox"${S.way === 'bank' ? ' hidden' : ''}>${mailField()}</div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="payb"><span></span></button>${HELP}</form></aside></div>`;
   rows.forEach((r) => { const f = numIn(r); f.value = r.now; }); refresh(); watch($('panel'));
 }
 const rowEl = (r) => main.querySelector(`tr[data-i="${rows.indexOf(r)}"]`), numIn = (r) => rowEl(r).querySelector('.sumin input');
@@ -145,7 +155,7 @@ function refresh() {
   rows.forEach((r) => { const el = rowEl(r), e = $(`e${rows.indexOf(r)}`), bad = r.on && wrongSum(r); el.querySelector('.ui-check').checked = r.on; r.on ? el.setAttribute('aria-selected', 'true') : el.removeAttribute('aria-selected'); el.querySelector('.sumin').hidden = !r.on; bad ? numIn(r).setAttribute('aria-invalid', 'true') : numIn(r).removeAttribute('aria-invalid');
     e.className = `ui-small ${bad ? 'late' : 'ui-muted'}`; e.textContent = bad || (typed(r) < leftOf(r) ? `leaves ${money(leftOf(r) - typed(r))}` : ''); });
   const c = chosen(), same = (f) => rows.every((r) => r.on === f(r)); main.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String({ late: c.length && same(isLate), all: same(() => true), none: !c.length }[b.dataset.pick] || false)));
-  $('sums').innerHTML = c.length ? `<h2>${count(c.length)}</h2><ul class="mini">${c.slice(0, 5).map((r) => `<li><span>${r.no}</span><span>${wrongSum(r) ? '<span class="late">Check the amount</span>' : money(typed(r))}</span></li>`).join('')}${c.length > 5 ? `<li><span>${c.length - 5} more</span><span>${c.slice(5).some((r) => wrongSum(r)) ? '<span class="late">Check the amount</span>' : money(sumOf(c.slice(5), typed))}</span></li>` : ''}${used() && !wrong() ? `<li><span>Credit CN-0117, damaged shelf</span><span>${money(-used())}</span></li>` : ''}</ul><dl class="ui-totals"><div class="ui-totals__sum"><dt>To pay</dt><dd>${wrong() ? '–' : money(toPay())}</dd></div></dl>${covered() ? '<p class="ui-muted">The credit covers it. No payment is needed.</p>' : ''}` : '<h2>No invoice ticked</h2><p class="ui-muted">Tick the invoices you want to pay.</p>';
+  $('sums').innerHTML = c.length ? `<h2>${count(c.length)}</h2><ul class="mini">${c.slice(0, 5).map((r) => `<li><span>${r.no}</span><span>${wrongSum(r) ? '<span class="late">Check the amount</span>' : money(typed(r))}</span></li>`).join('')}${c.length > 5 ? `<li><span>${c.length - 5} more</span><span>${c.slice(5).some((r) => wrongSum(r)) ? '<span class="late">Check the amount</span>' : money(sumOf(c.slice(5), typed))}</span></li>` : ''}${used() && !wrong() ? `<li><span>Credit CN-0117, damaged shelf</span><span>${money(-used())}</span></li>` : ''}</ul><dl class="ui-totals"><div class="ui-totals__sum"><dt>To pay</dt><dd>${wrong() ? '–' : money(toPay())}</dd></div></dl>${covered() ? '<p class="ui-muted">The credit covers it. No payment is needed.</p>' : ''}` : '<h2>No invoice ticked</h2><p class="ui-muted">Tick the invoices you want to pay.</p>' + HELP;
   $('pay').hidden = !c.length; $('bankrows').innerHTML = wrong() ? `<p class="ui-help late">Check the amount for ${wrong().no} first.</p>` : bankRows(toPay(), 'NGD-2812'); main.querySelector('.ways').hidden = covered(); label(); barText();
 }
 const label = () => { $('mailbox').hidden = S.way === 'bank' && !covered(); $('payb').firstElementChild.textContent = covered() ? 'Use the credit' : wrong() ? `Check ${wrong().no}` : S.way === 'bank' ? 'I have sent the transfer' : `Pay ${money(toPay())}`; };
@@ -171,6 +181,8 @@ function settle(how, mail) {
   S.title = free ? `${count(c.length)} paid from your credit` : `${bank ? 'Waiting for' : 'Paid'} ${money(sum)}`; S.credit = r2(S.credit - off); rows = rows.map((r) => (r.on ? { ...r, on: false, paid: [...r.paid, [bank ? 'Sent today by transfer' : 'Paid today', typed(r)]] } : r)).filter((r) => leftOf(r) > 0).map((r) => ({ ...r, now: plain(leftOf(r)) })); S.refused = false; S.card = undefined; draw();
 }
 main.addEventListener('submit', (e) => { if (e.target.id !== 'pay') return; e.preventDefault(); const bad = wrong(); if (bad) return numIn(bad).focus(); const after = (how, mail) => { settle(how, mail); scrollTo(0, 0); land('t', how === 'bank' ? 'Waiting for the transfer' : 'Payment made'); }; if (covered()) { if (fieldsOk(['c-mail'])) busy($('payb'), () => after('credit', $('c-mail').value.trim())); return; } S.way === 'bank' ? busy($('payb'), () => after('bank')) : charge($('payb'), after); });
+$('wrong').addEventListener('close', () => { if ($('wrong').returnValue !== 'yes') return; eye?.disconnect(); bar.hidden = true; main.innerHTML = `<section class="stop"><h1 id="t" tabindex="-1">Thank you, we told Alder Joinery</h1><p>They will not write to this address about these invoices again. You can close this page.</p><div><button class="ui-btn" id="mine">It was for me after all</button></div></section>`; scrollTo(0, 0); land('t', 'Alder Joinery has been told'); });
+document.addEventListener('click', (e) => { if (e.target.closest('#mine')) { draw(); land('t'); } });
 document.addEventListener('ui:state', () => { const s = ui.state; S = { way: s === 'bank-transfer' ? 'bank' : 'card', credit: 110, useCredit: true, done: '' };
   rows = (s === 'many' ? manyOpen() : s === 'nothing-open' ? [] : OPEN).map((r) => ({ ...r, on: isLate(r), now: plain(leftOf(r)) }));
   if (s === 'all-ticked') rows.forEach((r) => { r.on = true; }); if (s === 'part-amount') { rows.forEach((r) => { r.on = r.no === 'INV-2046'; }); rows[3].now = '2,000.00'; } if (s === 'nothing-open') S.credit = 0;

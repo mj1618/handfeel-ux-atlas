@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability troubleshooter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .top > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- This option ---- */
+  .ui-page { max-width: 1040px; margin-inline: auto; } .ask { display: flex; flex-wrap: wrap; gap: 12px 16px; } .ask .ui-field { flex: 0 1 248px; min-width: 0; }
+  .strip > .span { display: none; } .strip { display: grid; grid-template-columns: 36px repeat(7, minmax(0, 1fr)) 36px; gap: 6px; align-items: center; } .sday { display: grid; justify-items: center; padding: 6px 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; min-width: 0; } .sday:hover { border-color: var(--accent); } .sday b { font-weight: var(--fw-medium); } .sday b span { white-space: nowrap; } .sday small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .sday[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .two { display: grid; grid-template-columns: minmax(0, 336px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .times { padding: 0; list-style: none; border-top: 1px solid var(--line); } .times > li { border-bottom: 1px solid var(--line); }
+  .t { display: grid; grid-template-columns: 76px minmax(0, 1fr) 20px; gap: 0 8px; align-items: center; width: 100%; min-height: 36px; padding: 4px 8px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .t:hover { background: var(--wash-1); } .t[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .t b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; } .t span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .t.is-on b { font-weight: var(--fw-strong); } .t.is-on span { color: var(--good); font-weight: var(--fw-medium); } .t .ui-icon { color: var(--text-muted); }
+  .panel { display: grid; gap: 16px; } .two > .panel { position: sticky; top: 24px; } .panel h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .panel h2 + p { color: var(--text-muted); } .panel h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .head { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; } .head > .ui-icon { width: 24px; height: 24px; margin-top: 2px; color: var(--text-muted); } .head.is-on > .ui-icon { color: var(--good); }
+  .why { padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .why > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; padding: 14px 16px; } .why > li + li { border-top: 1px solid var(--line); } .why p { color: var(--text-muted); } .why .fix { display: grid; justify-items: end; gap: 4px; } .why .ui-select { width: 132px; } .why .where { font-size: var(--fs-13); line-height: 20px; }
+  .done { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 16px; border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 10%, var(--surface)); } .done p { flex: 1 1 200px; min-width: 0; }
+  .near { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .near > span { color: var(--text-muted); }
+  .ok summary { cursor: pointer; padding: 4px 0; color: var(--text-muted); } .ok ul { display: grid; gap: 4px; padding: 8px 0 0; list-style: none; } .ok li { display: flex; gap: 8px; } .ok .ui-icon { flex: none; color: var(--good); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .times .panel { padding: 16px 0 20px; } }
+  @media (max-width: 640px) { .ask .ui-field { flex: 1 1 100%; } .strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .strip > .ui-btn, .strip > .span { display: block; grid-row: 2; } .strip > .ui-btn { display: inline-flex; } .strip > .span { grid-column: 2 / 7; text-align: center; font-weight: var(--fw-medium); } .strip > #later { grid-column: 7; justify-self: end; } .sday { min-height: 52px; } .sday b span { display: none; } .t { min-height: 44px; } .why > li { grid-template-columns: minmax(0, 1fr); } .why .fix { justify-items: start; } .why .ui-select { width: 168px; } .panel h2 { font-size: 18px; line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1>Why is a time not offered?</h1><p>Press a time to see every rule that closes it, and change it here.</p></div></header>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="svc">Service</label><span class="ui-select"><select id="svc"></select></span></div><div class="ui-field"><label class="ui-label" for="who">With</label><span class="ui-select"><select id="who"><option value="h">Hannah Reid</option><option value="t">Tom Achterberg</option></select></span></div></div>
+  <div class="strip" id="strip" role="group" aria-label="Day"></div>
+  <div class="two" id="two"><ul class="times" id="times" aria-label="Start times"></ul></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: days, times, the usual week, who is booked ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, NB = '\u00a0';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], DAY = 1440;
+  const MONDAY = D.fromIso('2027-01-04'), dateOf = (d) => D.addDays(MONDAY, d), mon = (x) => D.MONTHS[x.getMonth()].slice(0, 3);
+  const dayText = (x) => `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${mon(x)}`;
+  const one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  /* Times are minutes after midnight. An end over 1440 is on the next day. */
+  const half = (m) => (Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'), hm = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`;
+  const at = (m) => `${hm(m)}${NB}${half(m)}`, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${half(m)}`;
+  const span = ([a, b]) => (b - a === DAY ? 'Open 24 hours' : `${hm(a)}${half(a) === half(b) && b - a < 720 ? '' : `${NB}${half(a)}`}${NB}–\u2060${NB}${at(b)}`);
+  const spans = (l) => (l.length ? l.map(span).join(', ') : 'Closed');
+  const mins = (v) => { const m = /^(\d+):(\d\d)\s*(am|pm)$/i.exec(v ?? ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+  const long = (l) => l.reduce((n, [a, b]) => n + b - a, 0), hours = (n) => one(Math.round(n / 6) / 10, 'hour');
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const FULL = [[480, 720], [780, 1080]], WEEK = [FULL, FULL, FULL, FULL, [[480, 900]], [[540, 780]], []];
+  /* Visits in the week of 4 January: day, start, minutes, name */
+  const VISITS = [[0, 510, 45, 'Grace Adeyemi'], [0, 840, 30, 'Leo Marchetti'], [1, 540, 45, 'Ingrid Solheim'], [1, 960, 45, 'Samuel Oduya'], [2, 630, 45, 'Farah Aziz'], [2, 1020, 45, 'Yuki Tanaka'], [3, 480, 30, 'Owen Pritchard'], [3, 855, 45, 'Nadia Costa'], [4, 555, 45, 'Ben Whitlock'], [4, 735, 30, 'Alexandra Papadopoulos-Wright'], [4, 840, 45, 'Kieran Doyle'], [5, 600, 45, 'Rosa Delgado']]
+    .map(([d, m, len, name]) => ({ d, m, len, name }));
+  const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
+  /* ---- Which times are offered, and why not. Shared by the rules and the troubleshooter ---- */
+  const TODAY = D.today(), NOW = 640, day = (n) => D.addDays(TODAY, n), far = (x) => Math.round((x - TODAY) / 864e5), wd = (x) => (x.getDay() + 6) % 7;
+  const STAFF = { h: { name: 'Hannah Reid', days: [0, 1, 3, 4] }, t: { name: 'Tom Achterberg', days: [1, 2, 3, 5] } }, first = (n) => n.split(' ')[0];
+  const SERVICES = { first: { name: 'First visit', len: 45 }, follow: { name: 'Follow-up visit', len: 30 }, gym: { name: 'Exercise session', len: 60, room: 'Gym room' } };
+  const SPECIAL = { '2026-12-28': [[[540, 780]], 'Boxing Day holiday'], '2026-12-31': [[[480, 720]], 'New Year’s Eve'], '2027-01-01': [[], 'New Year’s Day'], '2027-01-22': [[[720, 900]], 'Staff training'], '2027-01-26': [[], 'Australia Day'] };
+  const RULES = { step: 30, gap: 15, notice: 4, ahead: 8, most: 8, compact: false };
+  const dice = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % 100; };
+  const PEOPLE = ['Grace Adeyemi', 'Leo Marchetti', 'Ingrid Solheim', 'Samuel Oduya', 'Farah Aziz', 'Yuki Tanaka', 'Owen Pritchard', 'Ben Whitlock', 'Alexandra Papadopoulos-Wright', 'Kieran Doyle', 'Rosa Delgado', 'Anneke Visser'];
+  const FIXED = { '2027-01-07': { h: [[480, 30, 'Owen Pritchard'], [540, 45, 'Ingrid Solheim'], [855, 45, 'Nadia Costa'], [1020, 45, 'Ben Whitlock']], t: [[540, 60, 'Farah Aziz', 'Gym room'], [660, 45, 'Leo Marchetti'], [900, 60, 'Small group class', 'Gym room']] } };
+  const openOn = (x) => SPECIAL[D.iso(x)]?.[0] ?? WEEK[wd(x)], memo = {};
+  /* Visits of one person on one day: { m, end, name, room } */
+  function booked(x, who) {
+    const k = D.iso(x) + who; if (memo[k]) return memo[k]; const own = FIXED[D.iso(x)]?.[who]; let out = [];
+    if (own) out = own.map(([m, len, name, room]) => ({ m, end: m + len, name, room }));
+    else if (STAFF[who].days.includes(wd(x))) for (const [a, b] of openOn(x)) for (let m = a; m + 45 <= b;) { const r = dice(k + m), full = far(x) < 5 ? 62 : far(x) < 14 ? 30 : 14; if (r < full) { const len = [30, 45, 45, 60][r % 4], end = Math.min(b, m + len); out.push({ m, end, name: PEOPLE[dice(m + k) % 12], room: r % 5 === 0 && who === 't' ? 'Gym room' : undefined }); m = end + 15; } else m += 30; }
+    return (memo[k] = out);
+  }
+  /* Every rule that closes this time for this person. An empty list means it is offered. */
+  function reasons(x, m, s, who, r, opened = {}) {
+    const n = far(x), end = m + s.len, iso = D.iso(x), special = opened[iso] ? null : SPECIAL[iso], open = opened[iso] ?? openOn(x), mine = booked(x, who), out = [], name = first(STAFF[who].name);
+    if (n < 0 || (n === 0 && m < NOW)) return [{ k: 'past', short: 'Past', title: 'This time is over' }];
+    if (!open.length) return [{ k: special ? 'special' : 'shut', short: 'Closed', title: special ? `Closed for ${special[1]}` : `Closed on ${DAYS[wd(x)]}s`, where: special ? 'Special hours' : 'Opening hours' }];
+    if (!open.some(([a, b]) => m >= a && end <= b)) { const late = open.some(([a, b]) => m >= a && m < b); out.push({ k: 'open', short: late ? 'Ends after closing' : 'Closed', title: late ? `Too long before closing at ${at(open.find(([a, b]) => m >= a && m < b)[1])}` : 'Closed at this time', where: special ? 'Special hours' : 'Opening hours' }); }
+    if (!STAFF[who].days.includes(wd(x)) && !opened[who + iso]) return [...out, { k: 'staff', short: `${name} is off`, title: `${name} does not work on ${DAYS[wd(x)]}s`, where: 'Team shifts' }];
+    if (n > r.ahead * 7) out.push({ k: 'ahead', short: 'Too far ahead', title: 'Too far ahead', where: 'Booking rules' });
+    if (n * DAY + m < NOW + r.notice * 60) out.push({ k: 'notice', short: 'Too soon', title: 'Too soon', where: 'Booking rules' });
+    const clash = mine.find((v) => v.m < end && v.end > m); if (clash) out.push({ k: 'busy', v: clash, short: `${name} is booked`, title: `${name} is booked`, where: 'Calendar' });
+    else { const before = mine.find((v) => v.end <= m && v.end + r.gap > m), after = mine.find((v) => v.m >= end && end + r.gap > v.m), v = before ?? after; if (v) out.push({ k: 'gap', v, before: !!before, short: 'Gap between visits', title: `Needs a ${r.gap}-minute gap`, where: 'Booking rules' });
+      if (r.compact && mine.length && !mine.some((v) => Math.abs(v.end + r.gap - m) < r.step || Math.abs(end + r.gap - v.m) < r.step)) out.push({ k: 'compact', short: 'Would leave a hole', title: 'Would leave a hole in the day', where: 'Booking rules' }); }
+    if (s.room) for (const w of Object.keys(STAFF)) { const v = booked(x, w).find((v) => v.room === s.room && v.m < end && v.end > m); if (v && v !== clash) out.push({ k: 'room', v, w, short: `${s.room} is taken`, title: `${s.room} is taken`, where: 'Rooms' }); }
+    if (r.most && mine.length >= r.most) out.push({ k: 'most', n: mine.length, short: 'Day is full', title: `${name} has ${mine.length} visits that day`, where: 'Booking rules' });
+    return out;
+  }
+  const offered = (x, m, s, r, who = 'any', opened) => (who === 'any' ? Object.keys(STAFF) : [who]).some((w) => !reasons(x, m, s, w, r, opened).length);
+  const timesOn = (x, s, r, who, opened) => { const l = []; for (let m = 480; m < 1080; m += r.step) if (offered(x, m, s, r, who, opened)) l.push(m); return l; };
+
+  /* ---- This option ---- */
+  const wide = matchMedia('(min-width: 861px)'), panel = Object.assign(document.createElement('section'), { className: 'panel', id: 'panel' }); panel.setAttribute('aria-live', 'polite');
+  let rules, services, opened, svc, who, n, time, log;
+  $('#svc').innerHTML = Object.entries(SERVICES).map(([k, s]) => `<option value="${k}">${s.name}, ${s.len} min</option>`).join('');
+  const why = (m = time, x = day(n)) => reasons(x, m, services[svc], who, rules, opened), name = () => first(STAFF[who].name), hm2 = (a, b) => span([a, b]);
+  const TICKS = { gap: ['Gap after a visit', [[0, 'No gap'], [5, '5 minutes'], [10, '10 minutes'], [15, '15 minutes'], [30, '30 minutes']]], notice: ['Notice', [[0, 'None'], [2, '2 hours'], [4, '4 hours'], [24, '1 day']]], ahead: ['How far ahead', [[4, '4 weeks'], [8, '8 weeks'], [26, '6 months']]], most: ['Visits a day', [[0, 'No limit'], [6, 'At most 6'], [8, 'At most 8']]] };
+  /* The facts behind each reason, and what would change it */
+  function explain(r) {
+    const x = day(n), end = time + services[svc].len, d = DAYS[wd(x)];
+    if (r.k === 'gap') return r.before ? `${esc(r.v.name)} is with ${name()} until ${at(r.v.end)}, so the next visit can start at ${at(r.v.end + rules.gap)}.` : `${esc(r.v.name)} comes at ${at(r.v.m)}, so a visit before that must end by ${at(r.v.m - rules.gap)}.`;
+    if (r.k === 'busy') return `${esc(r.v.name)}, ${hm2(r.v.m, r.v.end)}. Only moving that visit makes this time free.`;
+    if (r.k === 'room') return `${esc(r.v.name)} with ${first(STAFF[r.w].name)}, ${hm2(r.v.m, r.v.end)}. The room takes one visit at a time.`;
+    if (r.k === 'open') { const o = opened[D.iso(x)] ?? openOn(x); return r.short === 'Closed' ? `You are open ${spans(o)} on this day.` : `The visit takes ${services[svc].len} minutes and would end at ${at(end)}.`; }
+    if (r.k === 'notice') return `Patients book at least ${rules.notice} hours before. It is ${at(NOW)} today now.`;
+    if (r.k === 'ahead') return `Patients can book until ${dayText(day(rules.ahead * 7))}.`;
+    return { most: `You allow ${rules.most} a day for each person.`, staff: `Works on ${and(STAFF[who].days.map((i) => DAYS[i]))}.`, special: `Usually open ${spans(WEEK[wd(x)])} on ${d}s.`, shut: 'No opening hours on this day.', past: 'Nobody can book in the past.' }[r.k] ?? '';
+  }
+  function fixOf(r) { const x = day(n);
+    if (TICKS[r.k]) { const [l, o] = TICKS[r.k]; return `<span class="ui-select ui-select--sm"><select data-rule="${r.k}" aria-label="${l}">${o.map(([v, t]) => `<option value="${v}" ${v === rules[r.k] ? 'selected' : ''}>${t}</option>`).join('')}</select></span>`; }
+    const b = (id, t) => `<button class="ui-btn ui-btn--sm" type="button" data-fix="${id}">${t}</button>`;
+    return { room: b('room', 'Do without the room'), open: b('open', `Open ${hm2(Math.min(time, 1080), time + services[svc].len)}`), special: b('special', 'Open as usual'), staff: b('staff', `${name()} works on ${dayText(x)}`) }[r.k] ?? ''; }
+  const nameOf = { gap: 'Gap after a visit', notice: 'Notice', ahead: 'Patients book ahead by up to', most: 'Visits a day' };
+  const total = () => { let c = 0; for (let i = 0; i < 28; i++) c += timesOn(day(i), services[svc], rules, who, opened).length; return c; };
+  function nearest() { const l = [], a = timesOn(day(n), services[svc], rules, who, opened); const b = a.filter((m) => m < time).at(-1), c = a.find((m) => m > time); if (b !== undefined) l.push([n, b]); if (c !== undefined) l.push([n, c]); for (let i = n + 1; l.length < 2 && i < n + 21; i++) { const t = timesOn(day(i), services[svc], rules, who, opened)[0]; if (t !== undefined) l.push([i, t]); } return l; }
+  function drawPanel() {
+    const x = day(n), l = why(), on = !l.length, all = [['open', 'Opening hours'], ['staff', `${name()} works that day`], ['notice', 'Enough notice'], ['ahead', 'Not too far ahead'], ['busy', `${name()} has no visit then`], ['gap', 'Gap before and after'], ...(services[svc].room ? [['room', `${services[svc].room} is free`]] : []), ['most', `Under ${rules.most || 'any'} visits that day`]];
+    const passed = l.some((r) => ['shut', 'special', 'staff', 'past'].includes(r.k)) ? [] : all.filter(([k]) => !l.some((r) => r.k === k || (k === 'gap' && r.k === 'busy'))), near = on ? [] : nearest();
+    panel.innerHTML = `<div class="head ${on ? 'is-on' : ''}">${icon(on ? 'check-circle' : 'x-circle')}<div><h2 tabindex="-1">${dayText(x)}, ${at(time)} is ${on ? 'offered' : 'not offered'}</h2><p>${services[svc].name}, ${services[svc].len} min, with ${STAFF[who].name}. ${on ? 'Patients can book it now.' : l.length === 1 ? 'One rule closes it.' : `${l.length} rules close it. Each one is enough.`}</p></div></div>
+      ${log.map((g, i) => `<div class="done"><p><b>${g.text}.</b> ${g.gain > 0 ? `Opens ${one(g.gain, 'time')} in the next 4 weeks.` : g.gain < 0 ? `Closes ${one(-g.gain, 'time')} in the next 4 weeks.` : 'No other times change.'}</p>${i === log.length - 1 ? '<button class="ui-btn ui-btn--sm" type="button" data-undo>Undo</button>' : ''}</div>`).join('')}
+      ${on ? '' : `<ul class="why">${l.map((r) => `<li><div><h3>${esc(r.title)}</h3><p>${explain(r)}</p>${r.where ? `<a class="ui-link where" href="#settings">${r.where}</a>` : ''}</div><div class="fix">${fixOf(r)}</div></li>`).join('')}</ul>`}
+      ${near.length ? `<div class="near"><span>Closest offered times</span>${near.map(([d, m]) => `<button class="ui-btn ui-btn--sm" type="button" data-go="${d},${m}">${d === n ? '' : `${dayText(day(d))}, `}${at(m)}</button>`).join('')}</div>` : ''}
+      ${passed.length && !on ? `<details class="ok"><summary>${one(passed.length, 'check')} passed</summary><ul>${passed.map(([, t]) => `<li>${icon('check')}${t}</li>`).join('')}</ul></details>` : ''}`;
+  }
+  function draw(say_) {
+    const s = services[svc], mondayN = n - wd(day(n));
+    $('#strip').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="earlier" aria-label="Week before" ${mondayN <= 0 ? 'aria-disabled="true"' : ''}>${icon('chevron-left')}</button>${Array.from({ length: 7 }, (_, i) => { const k = mondayN + i, x = day(k), c = timesOn(x, s, rules, who, opened).length; return `<button class="sday" type="button" data-n="${k}" aria-pressed="${k === n}" aria-label="${dayText(x)}, ${c ? one(c, 'time') : 'no times'} offered"><b>${D.DAYS[x.getDay()].slice(0, 3)} <span>${x.getDate()} ${mon(x)}</span></b><small>${innerWidth <= 640 ? x.getDate() : c ? one(c, 'time') : 'None'}</small></button>`; }).join('')}<span class="span ui-num">${dayText(day(mondayN)).slice(4)} – ${dayText(day(mondayN + 6)).slice(4)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="later" aria-label="Next week">${icon('chevron-right')}</button>`;
+    panel.remove(); let rows = ''; for (let m = 480; m < 1080; m += rules.step) { const l = why(m), on = !l.length; rows += `<li><button class="t ${on ? 'is-on' : ''}" type="button" data-m="${m}" aria-pressed="${m === time}"><b>${at(m)}</b><span>${on ? 'Offered' : `${esc(l[0].short)}${l.length > 1 ? `, and ${l.length - 1} more` : ''}`}</span>${icon(wide.matches ? 'chevron-right' : 'chevron-down', 'sm')}</button></li>`; }
+    $('#times').innerHTML = rows; place(); }
+  function place() { if (time === null) { panel.remove(); return; } drawPanel(); if (wide.matches) $('#two').append(panel); else $(`.t[data-m="${time}"]`)?.closest('li').append(panel); }
+  const act = (text, f) => { const back = { rules: { ...rules }, services: copy(services), opened: copy(opened), log: [...log] }, was = total(); f(); log.push({ text, gain: total() - was, back }); draw(); $('h2', panel).focus({ preventScroll: true }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const s = b.dataset, x = D.iso(day(n));
+    if (s.m) { const m = +s.m; time = !wide.matches && time === m ? null : m; log = []; $$('.t').forEach((t) => t.setAttribute('aria-pressed', +t.dataset.m === time)); place(); }
+    if (s.n) { n = +s.n; log = []; draw(); $(`.sday[data-n="${n}"]`).focus({ preventScroll: true }); }
+    if (b.id === 'earlier' || b.id === 'later') { n += b.id === 'later' ? 7 : -7; log = []; draw(); $(`#${b.id}`).focus({ preventScroll: true }); }
+    if (s.go) { [n, time] = s.go.split(',').map(Number); log = []; draw(); $('h2', panel).focus({ preventScroll: true }); }
+    if ('undo' in s) { ({ rules, services, opened, log } = log.at(-1).back); draw(); $('h2', panel).focus({ preventScroll: true }); }
+    if (s.fix === 'room') act(`${services[svc].name} now needs no room`, () => { services[svc].room = undefined; });
+    if (s.fix === 'open') act(`You now open at this time on ${dayText(day(n))}`, () => { const o = copy(opened[x] ?? openOn(day(n))); o.push([time, time + services[svc].len]); opened[x] = o.sort((p, q) => p[0] - q[0]).reduce((l, r) => { const p = l.at(-1); if (p && r[0] <= p[1]) p[1] = Math.max(p[1], r[1]); else l.push(r); return l; }, []); });
+    if (s.fix === 'special') act(`${dayText(day(n))} now has the usual hours`, () => { opened[x] = copy(WEEK[wd(day(n))]); });
+    if (s.fix === 'staff') act(`${name()} now works on ${dayText(day(n))}`, () => { opened[who + x] = [[0, 0]]; }); });
+  panel.addEventListener('change', (e) => { const k = e.target.dataset.rule; if (k) { const t = TICKS[k][1].find(([v]) => v === +e.target.value)[1].toLowerCase(); act(`${nameOf[k]}: now ${t.replace('no gap', 'none')}`, () => { rules[k] = +e.target.value; }); } });
+  $('#svc').onchange = (e) => { svc = e.target.value; log = []; draw(); }; $('#who').onchange = (e) => { who = e.target.value; log = []; draw(); };
+  wide.addEventListener('change', () => draw());
+  const start = () => { const s = ui.state; rules = { ...RULES }; services = copy(SERVICES); opened = {}; log = []; svc = 'gym'; who = 'h'; n = 10; time = s === 'default' && !wide.matches ? 570 : 900; STAFF.t.days = [1, 2, 3, 5];
+    if (s === 'offered') time = 780; if (s === 'closed-day') { n = 4; time = 600; } if (s === 'too-soon') { n = 0; svc = 'follow'; who = 't'; time = 690; STAFF.t.days = [0, 1, 2, 3, 5]; }
+    $('#svc').value = svc; $('#who').value = who; draw();
+    if (s === 'fixed') { act('Exercise session now needs no room', () => { services.gym.room = undefined; }); act('No gap between visits now', () => { rules.gap = 0; }); document.activeElement.blur(); }
+    if (!wide.matches && s !== 'default') $(`.t[data-m="${time}"]`).scrollIntoView({ block: 'start' }); };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

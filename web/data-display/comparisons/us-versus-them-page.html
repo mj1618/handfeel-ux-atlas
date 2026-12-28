@@ -58,7 +58,7 @@
 <section class="swap" id="switch" aria-labelledby="sw-h"><div class="wrap"><div><h2 id="sw-h">Have a Merrow already?</h2>
   <ol><li><div><b>Order the Halden</b><span>We take the credit off the price at once.</span></div></li><li><div><b>We bring it and take the Merrow away</b><span>One visit, 3 to 5 days later. You do not take anything apart.</span></div></li><li><div><b>Keep it or send it back</b><span>30 days. The credit for the Merrow is then paid to you in money.</span></div></li></ol></div>
   <form class="sum" id="calc"><div><span class="ui-label" id="age-l">How old is your Merrow?</span><span class="ui-segment" role="group" aria-labelledby="age-l" id="age"><button type="button" value="0" aria-pressed="false">Under 1 year</button><button type="button" value="1" aria-pressed="true">1 to 3 years</button><button type="button" value="2" aria-pressed="false">Older</button></span></div>
-    <dl class="ui-totals" id="sums"></dl><button class="ui-btn ui-btn--block">Order with trade-in</button></form></div></section>
+    <dl class="ui-totals" id="sums"></dl><button class="ui-btn ui-btn--block" id="trade">Order with trade-in</button></form></div></section>
 <div class="wrap fine"><p class="meta">We bought a Merrow Lite in October 2026 and tested both the same way. Merrow’s prices and data sheet checked on 9 December 2026.</p><p class="meta">Something wrong? <a class="ui-link" href="mailto:compare@halden.example">Tell us</a> and we correct it within two working days.</p></div></main>
 <script>
 /* The same seven desks in every option of this type. */
@@ -139,11 +139,13 @@ const PTS = [
 const won = (w) => PTS.filter((p) => p[4] === w).length;
 $('#score').textContent = `Halden ahead on ${won(0)}, Merrow on ${won(1)}, even on ${won(-1)}`;
 $('#pts').innerHTML = `<colgroup><col><col><col><col></colgroup><thead><tr><th scope="col"><span class="ui-sr">Point</span></th><th scope="col">Halden 140</th><th scope="col">Merrow Lite</th><th scope="col">Ahead</th></tr></thead><tbody>${PTS.map(([n, h, a, b, w]) => `<tr><th scope="row">${n}${h ? `<small>${h}</small>` : ''}</th><td${w === 0 ? ' class="win"' : ''}>${a}</td><td${w === 1 ? ' class="win"' : ''}>${b}</td><td${w < 0 ? ' class="even"' : ''}>${['Halden', 'Merrow'][w] ?? 'Even'}</td></tr>`).join('')}</tbody>`;
-const CREDIT = [160, 110, 50]; let age = 1;
-const sum = () => { $('#sums').innerHTML = `<dt>Halden 140</dt><dd>$749.00</dd><dt>Credit for your Merrow</dt><dd>${ui.money(-CREDIT[age])}</dd><dt>Delivery and collection</dt><dd>$0.00</dd><div class="ui-totals__sum"><dt>You pay</dt><dd>${ui.money(749 - CREDIT[age])}</dd></div>`; };
+const CREDIT = [160, 110, 50]; let age = 1, cart = ''; // '', 'plain' or 'trade': one Halden, with or without the trade-in
+const sum = () => { $('#sums').innerHTML = `<dt>Halden 140</dt><dd>$749.00</dd><dt>Credit for your Merrow</dt><dd>${ui.money(-CREDIT[age])}</dd><dt>Delivery and collection</dt><dd>$0.00</dd><div class="ui-totals__sum"><dt>You pay</dt><dd>${ui.money(749 - CREDIT[age])}</dd></div>`; shop(); };
+const shop = () => { const tick = ui.icon('check', 'sm'); $('#buy').innerHTML = cart ? `${tick}In your cart` : 'Buy the Halden 140'; $('#trade').innerHTML = cart === 'trade' ? `${tick}In your cart, ${dollars(749 - CREDIT[age])}` : 'Order with trade-in'; };
+const put = (kind) => { const was = cart; cart = kind === 'plain' && was ? was : kind; shop(); const cost = dollars(cart === 'trade' ? 749 - CREDIT[age] : 749), had = was === cart; ui.toast(`Halden 140 is ${had ? 'already ' : ''}in your cart, ${cost}${cart === 'trade' ? ' after the trade-in' : ''}`, { action: had ? 'Remove' : 'Undo', onAction() { cart = had ? '' : was; shop(); } }); };
 $('#age').addEventListener('ui:change', (e) => { age = +e.detail.value; sum(); ui.say(`Credit ${dollars(CREDIT[age])}. You pay ${dollars(749 - CREDIT[age])}.`); });
-$('#calc').addEventListener('submit', (e) => { e.preventDefault(); ui.toast(`Halden 140 is in your cart, ${dollars(749 - CREDIT[age])} after the trade-in`, { action: 'Undo', onAction() {} }); });
-$('#buy').addEventListener('click', () => ui.toast('Halden 140 is in your cart, $749', { action: 'Undo', onAction() {} }));
+$('#calc').addEventListener('submit', (e) => { e.preventDefault(); put('trade'); });
+$('#buy').addEventListener('click', () => put('plain'));
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} is not part of this demo.`); } });
 document.addEventListener('ui:state', () => { age = ui.state === 'switching-help' ? 0 : 1; $$('#age button').forEach((b) => b.setAttribute('aria-pressed', String(+b.value === age))); sum(); if (ui.state === 'switching-help') $('#switch').scrollIntoView({ behavior: 'instant' }); });
 sum();

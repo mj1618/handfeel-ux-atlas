@@ -4,12 +4,12 @@
 Pick a week and see what to do before class, in class and after. It opens on this week.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Classes that move together and meet on fixed days, online or in a room.
 - Avoid when: People start at any time and go at their own speed.
-- Gains: Answers "what do I do before Tuesday?"; Shows what to bring and when the group rests; Everybody talks about the same week
-- Costs: Somebody who is behind lands on a week they cannot do yet; Finding a lesson means knowing its week; Dates must be right for every group
+- Gains: One press answers "what do I do before that class?"; Shows what to bring and when the group rests; Everybody talks about the same week
+- Costs: Somebody who is behind lands on a week they cannot do yet; On a phone the weeks have no topic, only a number and a date; Dates must be right for every group
 - Seen in: Moodle
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/week-by-week-course-plan.html (add `?state=behind`, `?state=joined-late`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan-phone.jpg)
@@ -18,8 +18,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header: course name, group with teacher and week, and the button "Carry on with lesson 14"
 2. Tabs: Weeks, Assignments, Messages
-3. Left, 248 px: ten weeks with their dates. At the right of each a check, "4 left" or "This week". A week without class stands between them as a line of text
-4. Right: "Week 5: Entering bills", its dates, and two arrows to the week before and after
+3. Left, 248 px: ten weeks by topic, "Entering bills", with "Week 5, 28 Dec to 3 Jan" below. At the right of each a check, "4 left" or "This week". A week without class stands between them as a line of text
+4. Right: "Week 5: Entering bills", its dates, and two arrows to the week before and after. In any other week "Back to this week" stands beside the arrows
 5. Three parts with a line above each: Before class (by Tue 29 Dec), Class (day, time, what to bring), After class (by Sun 3 Jan)
 6. Rows as in a list: mark, name, kind and minutes, state at the right
 7. Below, in three columns: how far you are, due next, latest message
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open the course. This week is chosen.
 2. Do what stands under Before class, then see time and place of the class and what to bring.
 3. After the class do the rest by Sunday.
-4. Press another week, or the arrows, to look back or ahead. "Back to this week" takes the place of Carry on.
+4. Press another week, or the arrows, to look back or ahead. "Back to this week" appears beside the arrows, and Carry on stays in the header.
 
 ## Behaviour
 
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The weeks become a strip that scrolls sideways, with the chosen week in the middle. The three parts stand below one another, with their dates under the heading.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. The weeks become a strip that scrolls sideways, with the chosen week in the middle, by number and first day. The three parts stand below one another, with their dates under the heading. In another week, "Back to this week" and the arrows get a row of their own.
 
 ## Accessibility
 
@@ -84,3 +84,11 @@ The weeks become a strip that scrolls sideways, with the chosen week in the midd
 - [Assignments and due dates page](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/assignments-and-due-dates-page.md): Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a good timetable: before, in and after class. The quickest for planning ahead.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.2 of 7
+- Easy: One press shows a later class, its preparation and what to bring; Week topics in the list lead to an old lesson
+- Hard: Progress and due date are at the bottom on a wide screen; On a phone the week strip has numbers and dates only
+- Verdict: ship

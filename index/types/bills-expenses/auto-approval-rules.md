@@ -78,6 +78,7 @@ Conditions first, then the trial with every second month named. The result of th
 
 ## Also consider
 
+- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.

@@ -85,7 +85,7 @@ const SETTINGS = [
   ...P('general', 'Store details', 'Shown to customers on receipts and in emails.', [
     text('store-name', 'Store name', 'Northfield Supply Co.', { must: 1, words: 'company business title brand' }),
     text('email', 'Contact email', 'support@northfield.example', { half: 1, must: 1, email: 1, words: 'address reply sender support' }),
-    text('phone', 'Phone', '02 5550 0142', { half: 1, words: 'number telephone call contact' }),
+    text('phone', 'Phone', '02 5550 0142', { half: 1, tel: 1, words: 'number telephone call contact' }),
     text('address', 'Address', 'Level 2, 118 Harbour Street, Sydney NSW 2000', { words: 'location street where' }),
   ]),
   ...P('general', 'Formats', 'Used in the admin and in reports.', [
@@ -128,8 +128,8 @@ const SETTINGS = [
     num('late-fee', 'Late payment fee', '0', '$', 0, 500, { half: 1, words: 'overdue penalty interest charge invoice' }),
   ]),
   ...P('shipping', 'Rates', 'Inside Australia.', [
-    num('flat-rate', 'Standard shipping', '9', '$', 0, 200, { half: 1, words: 'delivery postage cost price freight' }),
-    num('free-over', 'Free shipping over', '150', '$', 0, 9999, { half: 1, words: 'delivery postage threshold minimum spend' }),
+    num('flat-rate', 'Standard shipping', '9', '$', 0, 200, { half: 1, words: 'postage delivery cost price freight' }),
+    num('free-over', 'Free shipping over', '150', '$', 0, 9999, { half: 1, words: 'threshold delivery postage minimum spend' }),
     yes('express', 'Express shipping', true, { help: 'Next business day in capital cities.', words: 'fast delivery overnight' }),
     num('express-rate', 'Express price', '19', '$', 0, 200, { needs: 'express', half: 1, words: 'fast delivery cost' }),
   ]),
@@ -140,7 +140,7 @@ const SETTINGS = [
     yes('pickup', 'In-store pickup', true, { help: 'Ready in 2 hours.', words: 'click collect local' }),
   ]),
   ...P('returns', 'Return policy', 'Applies to orders placed from now on.', [
-    num('return-days', 'Return window', '30', 'days', 0, 365, { half: 1, words: 'refund period how long exchange policy send bring back deadline time limit', by: 'David Chen', on: '3 Nov' }),
+    num('return-days', 'Return window', '30', 'days', 0, 365, { half: 1, words: 'send back bring refund period how long exchange policy deadline time limit', by: 'David Chen', on: '3 Nov' }),
     pick('return-postage', 'Return shipping paid by', 'customer', [['customer', 'The customer'], ['store', 'The store']], { half: 1, words: 'postage label cost free send back who pays' }),
     pick('refund-to', 'Refund to', 'original', [['original', 'Original payment method'], ['credit', 'Store credit'], ['choice', 'The customer chooses']], { half: 1, words: 'money back card voucher' }),
     num('restock-fee', 'Restocking fee', '0', '%', 0, 50, { half: 1, words: 'refund deduct charge' }),
@@ -182,7 +182,7 @@ const esc = ui.escape;
 function say(s, v) {
   if (s.kind === 'switch') return v ? 'On' : 'Off';
   if (s.kind === 'pick') return (s.options.find((o) => o[0] === v) ?? []).at(-1) ?? v;
-  if (s.kind === 'num') return s.unit === '$' ? (+v ? `$${v}` : 'None') : s.unit === '%' ? `${v}%` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? (+v % 1 ? ui.money(+v) : `$${+v}`) : 'None') : s.unit === '%' ? `${v}%` : `${v} ${+v === 1 ? s.unit.replace(/s\b/, '') : s.unit}`;
   if (s.kind === 'range') { const [a, b] = v.split('/').map(ui.date.fromIso); return `${ui.date.text(a, false)} to ${ui.date.text(b)}`; }
   return v || 'Not set';
 }
@@ -190,8 +190,10 @@ function say(s, v) {
 const low = (t) => (/^(\d|Sydney|Brisbane|Adelaide|Perth|Australian|New Z|Northfield|Level|[A-Z]{2})/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
 /** Why a value cannot be saved, or nothing. */
 function wrong(s, v) {
-  if (s.kind === 'num') { if (!/^\d+$/.test(v) || +v < s.min || +v > s.max) return `Enter a whole number from ${s.min} to ${s.max}.`; }
+  if (s.kind === 'num' && s.unit === '$') { if (!/^\d+(\.\d{1,2})?$/.test(v) || +v < s.min || +v > s.max) return `Enter an amount from ${s.min} to ${s.max}, such as 12.50.`; }
+  else if (s.kind === 'num') { if (!/^\d+$/.test(v) || +v < s.min || +v > s.max) return `Enter a whole number from ${s.min} to ${s.max}.`; }
   if (s.must && !v) return `${s.name} is required.`;
+  if (s.tel && v && (/[^\d\s()+-]/.test(v) || v.replace(/\D/g, '').length < 6)) return 'Enter a phone number, such as 02 5550 0142.';
   if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Enter a full address, such as name@company.com.';
   if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
 }
@@ -200,7 +202,7 @@ function control(s, v, { id = `s-${s.id}`, by = '' } = {}) {
   const at = `id="${id}" data-set="${s.id}"${by ? ` aria-describedby="${by}"` : ''}`;
   if (s.kind === 'switch') return `<input class="ui-switch" type="checkbox" role="switch" ${at}${v ? ' checked' : ''}>`;
   if (s.kind === 'pick') return `<span class="ui-select"><select ${at}>${s.options.map((o) => `<option value="${esc(o[0])}"${o[0] === v ? ' selected' : ''}>${esc(o.at(-1))}</option>`).join('')}</select></span>`;
-  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input${s.unit === '$' ? '' : ' ui-input--num'}" inputmode="numeric" autocomplete="off" ${at} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
+  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input${s.unit === '$' ? '' : ' ui-input--num'}" inputmode="${s.unit === '$' ? 'decimal' : 'numeric'}" autocomplete="off" ${at} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
   if (s.kind === 'range') return `<div class="ui-control" data-ui-date="range" data-range="${s.id}"><input class="ui-input" ${at} data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for ${esc(s.name)}">${ui.icon('calendar')}</button></div>`;
   return `<input class="ui-input" autocomplete="off" ${at} value="${esc(v)}">`;
 }
@@ -230,7 +232,7 @@ const split = (t) => String(t ?? '').toLowerCase().split(/[^a-z0-9%$:]+/).filter
 const bag = (s) => [[12, split(s.name)], [7, split(s.words)], [5, split(T(s.topic).name)], [4, split(s.group)], [4, s.kind === 'act' ? [] : split(say(s, now[s.id]))], [2, split(s.help)], [2, (s.options ?? []).flatMap((o) => split(o.at(-1)))]];
 function score(bags, words, loose) {
   let sum = 0;
-  for (const w of words) { let best = 0; for (const [n, list] of bags) list.forEach((x, i) => { const hit = x === w ? n + 2 : x.startsWith(w) && (w.length > 1 || n > 7) ? n : loose && ((x.length > 3 && near(w, x)) || (w.length > 4 && near(w, x.slice(0, w.length)))) ? n / 3 : 0; best = Math.max(best, hit && n === 12 && !i ? hit + 3 : hit); }); if (!best) return 0; sum += best; }
+  for (const w of words) { let best = 0; for (const [n, list] of bags) list.forEach((x, i) => { const hit = x === w ? n + 2 : x.startsWith(w) && (w.length > 1 || n > 7) ? n : loose && ((x.length > 3 && near(w, x)) || (w.length > 4 && near(w, x.slice(0, w.length)))) ? n / 3 : 0; best = Math.max(best, hit && n === 12 && !i ? hit + 3 : hit && n === 7 ? hit + 1 / (i + 1) : hit); }); if (!best) return 0; sum += best; }
   return sum;
 }
 function search(text) {

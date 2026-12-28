@@ -4,7 +4,7 @@
 One field per part. The country decides which fields there are and what they are called.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any form that needs an address, and the fallback behind every other option here
 - Avoid when: People enter addresses often, or a lookup service is already paid for and covers your countries
@@ -91,3 +91,12 @@ One column, fields 44 px high with 16 px text. The postcode field stays short. N
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+
+## Tested by agents, not by people
+
+- Feel: No surprises, and no help either. Everybody knows what to do, and everything has to be typed.
+- Reached 6 of 10 goals, 4.4 presses on average, ease 3.4 of 7
+- Easy: The brand-new house went in like any other address; ax42ln became AX4 2LN by itself; Changing the country keeps what was typed and renames the fields
+- Hard: Three spelling mistakes in one address were saved without a warning; Another address means typing every field again, and emptying the flat field by hand
+- Still open: No check that an address exists. That is the nature of this option: combine it with address verification.
+- Verdict: ship

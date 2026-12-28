@@ -92,8 +92,8 @@ Cards take the full width and the tracker in an open card runs down. The item li
 
 ## Tested by agents, not by people
 
-- Feel: More to read than one tracker, but you can find every chair.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 5.8 of 7
-- Easy: The item list says what is here and what comes when; Reporting something missing asks only about that parcel
-- Hard: The way to contact somebody is inside Show steps; The item list is below all the cards on a phone
+- Feel: A bit of reading, but no chair gets lost.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.2 of 7
+- Easy: Heading and first card say what comes next; A late parcel says why and when, and only that card is amber
+- Hard: What is finished must be opened parcel by parcel; A different day can only be asked for in a message, 3 presses away when the steps are closed
 - Verdict: ship

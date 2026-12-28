@@ -83,7 +83,7 @@ Under 980 px the file goes. Each step shows only its new lines in a box, with Wh
 - tablet: Both sides in landscape. As a lesson, the right side becomes the place to work. See [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
 - phone: The steps with their new lines only, and the whole file a press away.
 - terminal: A guided first run: the tool asks, does one step, shows the result and waits for Enter.
-- video: A recording with one chapter a step. Needs the finished file beside it to copy from. See [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- video: A recording with one chapter a step. Needs the finished file beside it to copy from. See [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Also consider
 

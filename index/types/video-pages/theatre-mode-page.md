@@ -4,12 +4,12 @@
 The video fills the whole width on a dark ground. Everything else is below it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Films, product launches, demos with small print on the screen, and evenings
 - Avoid when: People take notes, jump about or work beside it
 - Gains: Nothing beside the film pulls at the eye; Largest picture without leaving the page, so small text can be read; Controls get out of the way by themselves; The film stays in a corner while you read below
-- Costs: Next, parts and words are out of sight; Controls that disappear have to be woken first; A weak or small recording looks worse; Little of the page is seen at first, so newcomers may not know where they are
+- Costs: Next, parts and transcript are out of sight; Controls that disappear have to be woken first; A weak or small recording looks worse; Little of the page is seen at first, so newcomers may not know where they are
 - Seen in: YouTube
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/theatre-mode-page.html (add `?state=playing`, `?state=captions`, `?state=small-player`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/theatre-mode-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/theatre-mode-page-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The film over the full width, as high as the window minus the header and 64 px. A film that is narrower stands in the middle, with dark at both sides
 3. Controls over the lower edge of the picture on a dark fade
 4. In the last 64 px, on the light page: title, facts, Save and Share. They show that there is more below
-5. Below: two sentences, parts as pictures in four columns, the words in a fold, the next three sessions
+5. Below: two sentences, parts as pictures in four columns, the transcript in a fold, the next sessions, up to four
 6. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 
 ## Flow
@@ -39,7 +39,10 @@ Rebuild it with the product's own components. Not tested yet.
 - The small player comes only when the film is playing and nearly out of the window. Scrolling up puts it back
 - Closing the small player pauses. It does not come back by itself until you have been at the top again
 - The place of the large film is kept free and says "Playing in the corner", so nothing jumps
-- If this is a mode of a watch page, T switches it, and the choice is remembered
+- The film is never cut: in a tall window it stands in the middle with dark above and below
+- Share gives the link with a tick box "Start at 9:05", ticked once the film has moved
+- The next session opens in the same page at its own address, so the Back button of the browser returns to the one before
+- Moving over the time line shows a small picture, the name of the part and the time. A press lands exactly there. On a phone the picture shows while the finger slides
 
 ## States
 
@@ -47,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Playing: the picture only
 - Captions: larger than elsewhere, about 2% of the width
 - Small player: 380 px, with play, time, captions, back up, close
-- Ended: "The end", the next one with its length, Play next, Watch again. Nothing starts by itself
+- Ended: the next one with its length, Play next, Watch again. Nothing starts by itself
 
 ## Keyboard
 
@@ -87,3 +90,12 @@ There is no larger width to gain: the film goes edge to edge in 16:9 with its co
 
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
 - [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+
+## Tested by agents, not by people
+
+- Feel: The best place to watch and the longest way to everything else.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 4.7 of 7
+- Easy: Small print on the slides can be read; Controls leave by themselves and any move brings them back; The film stays in the corner while you read
+- Hard: Next is at the far end of the page; On a phone it gives no larger picture than the others; The small player covers text on a phone
+- Still open: On a phone it is nearly the same page as the ordinary one
+- Verdict: ship-with-caveats

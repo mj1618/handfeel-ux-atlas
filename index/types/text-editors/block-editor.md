@@ -89,5 +89,5 @@ No margin handles. A bar at the bottom always has Add, the kind of this block, m
 
 ## Also consider
 
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to put in a heading, a fact or ready text.
+- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.

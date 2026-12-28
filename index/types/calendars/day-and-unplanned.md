@@ -93,6 +93,7 @@ The day fills the screen, with one button at the bottom: â€œSchedule a task (6)â
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md): Put an event in the calendar, once or repeatedly, and change it later.
 
 ## Tested by agents, not by people
 

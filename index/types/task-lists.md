@@ -115,8 +115,12 @@ Goals:
 | Task dependencies | 4/5 | 0.8 | 4/5 | 5 | 4/5 | 1 | 4/5 | 5 | 0 |
 | Sprint planning from backlog | 1/5 | 0.4 | 1/5 | 2 | 1/5 | 0.4 | 1/5 | 2 | 0 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/task-lists-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/task-lists-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/task-lists-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/task-lists-on-car/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/task-lists-on-home/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/task-lists-on-terminal/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/task-lists-on-panel/component.json)
+
 ## Often used with it
 
-[Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
+[Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=task-lists. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.json

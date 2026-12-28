@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this library, not seen in a product yet. Other boxes fill gaps in silence or ask back after sending, and an answer for the wrong quarter looks right. Here every setting the answer depends on is listed before sending, with where it came from: your words, your usual choice, or an assumption. Closest: Power BI Q&A restates the question while you type but does not single out what you left open; a research tool lists editable assumptions after sending. It could fail if people stop reading the lines, or the reading is often wrong.
 
-- Best for: Questions about figures: sales, money owed, stock, hours, where period and basis change the answer
+- Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result
 - Avoid when: Open writing and chat, where nothing can be set
 - Gains: A misunderstanding shows before the answer; Missing details are filled in and named, so no questions come back; Your usual choices are remembered
 - Costs: Works only for kinds of question the product can read; Three more lines to look at for every question; A wrong reading looks official
@@ -31,14 +31,15 @@ A new idea of this library, not seen in a product yet. Other boxes fill gaps in 
 
 ## Behaviour
 
-- Only settings that change the result are listed, four at most. A question without any shows no rows
+- Only settings that change the result are listed, four at most: period, customer and GST for sales; how late, customer and order for money owed; customer and tone for a reminder. A question without any shows no rows
 - The menu starts with the other meanings of the same words: for “last quarter” also October to December so far, and September to November
 - Words win over a usual choice, and a usual choice wins over the default. A choice in a menu wins until the words for that setting change
-- A name that fits two customers is never guessed: “Which Tran?”. Sending opens that menu instead
+- A name that fits two customers, or none, is never guessed: “Which Tran?”. Sending opens that menu instead
 - “Always use this when I do not say” is the last line of each menu; pressing it again takes it back. A period is remembered as “this month”, not as December
 - Periods are written out as months and years, never as “last quarter”
 - Rows sit under Send, so Send does not move when they appear
 - If the reading is unsure about the kind of question, show nothing
+- A usual customer counts for questions, never for who gets a letter
 
 ## States
 

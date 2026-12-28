@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Editors for text, emails, tables and slides, where people apply colour many times in a row
 - Avoid when: The colour is a setting that is chosen once
 - Gains: The same colour again is one press; Brand colours come first, so documents stay on brand; Small: one button in a toolbar
-- Costs: The two halves of the button have to be learned; The open menu covers part of the page; Selection, focus and undo are hard to get right; A colour of your own can be unreadable, without a warning
+- Costs: The two halves of the button have to be learned; The open menu covers part of the page; Selection, focus and undo are hard to get right; A colour of your own can be hard to read: the menu says so, but does not stop it
 - Seen in: Google Docs (preset, custom and eyedropper in the toolbar), Canva (document, brand and default colours in one flyout)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/text-colour-menu.html (add `?state=menu-closed`, `?state=nothing-selected`, `?state=other-colour`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/text-colour-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/text-colour-menu-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Split button: the letter A with a bar in the last colour, and a narrow arrow beside it
 2. The menu, 296 px wide, in this order: Automatic, Your brand, Standard (8), Others in this message (only when there are any), the name of the colour under the pointer, Other colour
-3. Other colour turns into a code field with a square that opens the picker of the browser, and Use
+3. Other colour turns into a code field with a square that opens the picker of the browser, and Use. Below it, for a pale colour: Hard to read on white
 4. A tick on the colour of the selected text
 
 ## Flow
@@ -37,7 +37,8 @@ Rebuild it with the product's own components.
 - The bar starts with red, later with the last colour used
 - At most eight colours under Others, the newest first; a colour that is already offered above is not repeated
 - Colours are applied by the editor as one step of its history
-- The code field understands 3 or 6 digits with or without #, rgb() and three numbers. It does not check whether the colour can be read
+- The code field understands 3 or 6 digits with or without #, rgb() and three numbers. Under 4.5 to 1 on white it warns while the code is typed. The colour can still be used
+- While a code is typed the words stay marked, drawn by hand (CSS highlights), so it is clear what will change
 
 ## States
 
@@ -46,10 +47,11 @@ Rebuild it with the product's own components.
 - Open with nothing selected: Colours what you type next
 - Mixed colours in the selection: the tick shows the first one
 - Other colour, wrong code: Use 6 letters or numbers, such as #0B7A82.
+- Other colour, pale: Hard to read on white
 
 ## Keyboard
 
-- Tab to the toolbar button, Enter: apply the last colour; on the arrow: open
+- The toolbar is one tab stop: left, right, Home and End move along it. Enter on the letter: apply the last colour; on the arrow: open
 - In the menu: left and right through all colours, up and down to the nearest in the next row, Home and End
 - Enter: use it, focus back in the text with the selection
 - Escape: close, nothing changes, focus back in the text
@@ -85,9 +87,8 @@ The menu is a sheet from the bottom, below the text, so the selected words stay 
 
 ## Tested by agents, not by people
 
-- Feel: Quick once you know the two halves of the button. The words stay selected through everything.
-- Reached 8 of 10 goals, 2.2 presses on average, ease 5.2 of 7
-- Easy: The same colour again is one press; Brand colours come first; Undo takes a colour off in one step
-- Hard: Nothing on screen explains that the letter and the arrow do different things; On a wide screen the open menu covers the ends of the lines; A colour of your own is not checked
-- Still open: The arrow keys do not move along the toolbar. Tab does.
+- Feel: Quick once you know the two halves of the button. The words stay marked through everything.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.4 of 7
+- Easy: Brand colours come first; Undo takes a colour off in one step; The words stay marked while a code is typed
+- Hard: Nothing on the screen explains that the letter and the arrow do different things; On a wide screen the open menu covers the ends of the lines
 - Verdict: ship

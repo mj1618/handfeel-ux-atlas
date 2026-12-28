@@ -242,7 +242,9 @@ const weekly = (e) => (e.week ? e.every ? 'every second Sunday' : 'every ' + e.w
 /* ---- One thing on one day. What is over is never listed ---- */
 const over = (d, t) => gone(d) < 0 || (gone(d) === 0 && t <= NOW);
 const OCC = EVENTS.flatMap((e) => e.days.filter((d) => !over(d, e.t)).map((d) => ({ e, d, key: e.id + '@' + d }))).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.e.s - b.e.s || a.e.t - b.e.t));
-const passes = (e, o = S) => (!o.kind || e.kind === o.kind) && (!o.town || e.venue.town === o.town) && (!o.free || !e.price) && (!o.q || ui.matches(`${e.title} ${e.text} ${e.venue.name} ${e.venue.town} ${KINDS[e.kind][0]}`, o.q));
+/* what people type for a kind, beside its name */
+const WORDS = { music: 'concert gig live band', stage: 'play show cinema movie', food: 'eat drink', outdoors: 'walk hike exercise', family: 'kids children', classes: 'course workshop lesson', talks: 'lecture', art: 'exhibition' };
+const passes = (e, o = S) => (!o.kind || e.kind === o.kind) && (!o.town || e.venue.town === o.town) && (!o.free || !e.price) && (!o.q || ui.matches(`${e.title} ${e.text} ${e.venue.name} ${e.venue.town} ${KINDS[e.kind][0]} ${WORDS[e.kind]}`, o.q));
 const inDays = (d, w = S.when) => (w === 'all' ? true : w === 'weekend' ? WEEKEND.includes(d) : d === dayOf(w));
 const dayOf = (w) => ({ today: iso(0), tomorrow: iso(1), weekend: WEEKEND[0] })[w] || w;
 const found = (o = S) => OCC.filter((x) => inDays(x.d, o.when) && passes(x.e, o));

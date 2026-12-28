@@ -4,7 +4,7 @@
 Explanation and task on the left, the place to do it on the right, answers at once.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Skills that can be done and checked on a screen: code, queries, spreadsheets, sums, languages, your own software
 - Avoid when: Most people learn on a phone, or an answer cannot be judged by a rule
@@ -93,3 +93,12 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 
 - [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+
+## Tested by agents, not by people
+
+- Feel: You learn by the first press. The mistake happens under your hands and the next step explains it.
+- Reached 10 of 10 goals, 4.1 presses on average, ease 5.9 of 7
+- Easy: One press shows the zeros, one more brings the reason and the cure; Every wrong formula tried got its own answer, and a formula that cannot be read says what to look for; F4 works in the box, as the lesson says
+- Hard: On a phone each step costs an extra press to change sides, 12 presses instead of 9 for the hard goal; The shortcut shares a page with two other subjects; A skipped step is easy to forget. The foot now names it
+- Still open: The Mac key for the shortcut, Command T, belongs to the browser and cannot work in a web page
+- Verdict: ship

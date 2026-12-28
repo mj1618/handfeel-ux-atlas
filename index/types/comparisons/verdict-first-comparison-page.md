@@ -4,12 +4,12 @@
 Says which one is best for whom at the top; table and reasons follow.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Buying guides in a shop, help with choosing a plan or a course, internal advice on which tool to use
 - Avoid when: You have not tested or used the things, or must stay neutral
 - Gains: An answer in ten seconds; People find themselves in a need, not in a specification; Says who should not buy it, which builds trust; Reasons are there for those who doubt
-- Costs: You must know enough to take a stand; Has to be kept up to date; People outside your needs find nothing; A shop that recommends is suspected
+- Costs: You must know enough to take a stand; Has to be kept up to date; People outside your needs find nothing; A shop that recommends is suspected; Equal lines in the table cannot be hidden
 - Seen in: Which? (best buys by kind of printer, how it was tested), Reviewed (short picks first, longer reasons below)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/verdict-first-comparison-page.html (add `?state=need-chosen`, `?state=reason-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/verdict-first-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/verdict-first-comparison-page-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. One line: how many were used, for how long, the date, and the name of the author
 3. The verdict, one box in two parts. Left (5 of 12): three to five needs, each with the winner’s name in bold and its price. Right (7 of 12): the chosen winner
 4. The winner: picture, name, one sentence that says why, three reasons with a figure in each, then below a line "Not for you if …"
-5. The one filled button, with the price in it, and a link down to the table
+5. The one filled button, with the price in it, which changes to "In your cart", and a link down to the table
 6. The winners side by side: at most eight lines, with the chosen column tinted
 7. How we decided, as four folded questions: what was tested, what did not make it, what would change our mind, how we earn money
 
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing the need does not move the page
 - The table holds only winners, never all that were tested. The others are named under "Which desks did not make it", each with one reason
 - Date and author are above the verdict. When a price or product changes, the verdict is checked first
+- Adding to the cart offers Undo. What is in the cart is remembered while other needs are looked at, and pressing the button again offers Remove
 
 ## States
 
@@ -54,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The needs become a list. The chosen one opens right below its own line, and the line that was pressed stays where it is. The filled button has the full width. The table keeps the names of the facts pinned and slides sideways.
+The needs become a list. The chosen one opens right below its own line, and the line that was pressed stays where it is, unless the page is already at its top. The filled button has the full width. The table keeps the names of the facts pinned and slides sideways.
 
 ## Accessibility
 
@@ -82,3 +83,11 @@ The needs become a list. The chosen one opens right below its own line, and the 
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+
+## Tested by agents, not by people
+
+- Feel: Like asking somebody who knows. The line "Not for you if" makes it believable.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 5.3 of 7
+- Easy: The answer needs no press; Your own need is one press away; The catch of each one is written down
+- Hard: Needs outside the four on offer find nothing; On a phone the table shows two of four columns
+- Verdict: ship

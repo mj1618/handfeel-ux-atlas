@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team calendar on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .cv { height: 100%; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 44px; padding: 44px 56px 40px; background: var(--bg); color: var(--text); font-size: 26px; line-height: 34px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cv button { border: 0; background: none; padding: 0; color: inherit; text-align: left; cursor: pointer; } .cv button:focus-visible { outline: none; }
+  .cv-big { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .cv-big h1 { margin: 0; font-size: 54px; line-height: 60px; letter-spacing: -.025em; } .cv-big h1 + p { margin: 2px 0 18px; font-size: 28px; line-height: 36px; color: var(--text-muted); } .cv-whole { margin: 0 0 12px; padding: 6px 18px; border-radius: 10px; border-left: 8px solid var(--k); background: color-mix(in srgb, var(--k) 15%, var(--bg)); font-size: 26px; font-weight: 600; }
+  .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .cv-list { flex: 1; min-height: 0; margin: 0 -14px; padding: 6px 14px; overflow: hidden; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .cv .cv-ev { flex: none; width: 100%; display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 0 14px; padding: 10px 18px 11px; border-radius: 16px; font-size: 30px; line-height: 37px; } .cv-ev time { white-space: nowrap; color: var(--text-muted); } .cv-ev b { font-weight: 650; overflow-wrap: anywhere; } .cv-ev span { grid-column: 2; font-size: 25px; line-height: 32px; color: var(--text-muted); } .cv-ev.past b { font-weight: 500; color: var(--text-muted); } .cv-ev.next { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .cv-ev.next time { color: var(--text); font-weight: 650; } .cv-ev em { font-style: normal; font-weight: 650; color: var(--accent); }
+  .cv .cv-ev:focus { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent); } .cv .cv-ev:focus :is(time, span, b, em) { color: inherit; }
+  .cv-none { padding: 20px 4px; font-size: 34px; line-height: 42px; color: var(--text-muted); }
+  .cv-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .cv-top { display: flex; align-items: baseline; justify-content: space-between; margin: 0 20px 16px; font-size: 26px; color: var(--text-muted); } .cv-top time { font-size: 44px; line-height: 60px; font-weight: 650; color: var(--text); letter-spacing: -.02em; }
+  .cv-days { flex: 1; min-height: 0; display: grid; grid-auto-rows: 1fr; gap: 6px; } .cv .cv-day { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 16px; align-items: center; padding: 6px 18px; border-radius: 18px; min-height: 0; } .cv-day .n { text-align: center; font-size: 24px; line-height: 28px; color: var(--text-muted); } .cv-day .n b { display: block; font-size: 38px; line-height: 40px; color: var(--text); font-weight: 650; } .cv-day .n.now b { color: var(--accent); } .cv-day p { margin: 0; font-size: 24px; line-height: 31px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cv-day p.q { color: var(--text-muted); }
+  .cv .cv-day[aria-pressed=true] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); } .cv .cv-day:focus { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent); } .cv .cv-day:focus :is(p, .n, .n b) { color: inherit; }
+</style>
+<main class="cv" id="cv"><section class="cv-big" id="big" aria-live="polite"></section><section class="cv-side" aria-label="The week"><header class="cv-top"><span id="wk"></span><time>10:40</time></header><div class="cv-days" id="days"></div></section></main>
+<script>
+(() => {
+  /* The demo's clock stands still at Monday 28 December 2026, 10:40 am. Days are counted from it: 0 is today. */
+  const NOW = 640, WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const date = (d) => new Date(2026, 11, 28 + d), dayOf = (y, m, n) => Math.round((Date.UTC(y, m, n) - Date.UTC(2026, 11, 28)) / 864e5);
+  const wd = (d) => WD[date(d).getDay()], short = (d) => `${wd(d).slice(0, 3)} ${date(d).getDate()} ${MO[date(d).getMonth()].slice(0, 3)}`;
+  const near = (d) => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[d] || '';
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const span = (n) => [n >= 60 && `${Math.floor(n / 60)} h`, n % 60 && `${n % 60} min`].filter(Boolean).join(' ') || '0 min';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const m = (t) => { const [h, n] = t.split(':'); return h * 60 + +n; };
+  let uid = 0;
+  const ev = (d, s, e, t, kind = 'meet', where = '', who = '', more = {}) => ({ id: ++uid, d, s: m(s), e: m(e), t, kind, where, who, ...more });
+  const whole = (d, to, t, kind = 'away') => ({ id: ++uid, d, to, t, kind, all: true });
+  const every2 = { repeat: 'Every second Monday' };
+  let E = [
+    whole(-14, -12, 'Install, Kestrel Dental', 'job'), whole(-10, -10, 'Order deadline before the break', 'meet'), whole(-7, 3, 'Dele on leave'), whole(-3, -3, 'Christmas Day, closed'), whole(4, 4, 'New Year’s Day, closed'),
+    whole(8, 11, 'Install, North Quay Hotel', 'job'), whole(14, 18, 'Rosa on leave'), whole(22, 25, 'Install, Dunlin Design Studio', 'job'),
+    ev(-14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(-12, '16:00', '17:00', 'Handover, Kestrel Dental', 'meet', '14 Mill Lane'),
+    ...['Heron Lane Veterinary', 'Second Street Bakery', 'Teal and Co Florists', 'Bexley, Thornbury and Partners Architects', 'Pelican Print', 'Oddfellows Books', 'Cormorant Logistics', 'Saltbush Accounting', 'Pipit Kindergarten', 'Merganser Films', 'Albion Street School', 'Bittern Brewing']
+      .map((n, i) => ({ ...ev(-11, '9:00', '9:30', `${n}, showroom visit`, 'meet', 'Showroom'), s: 540 + i * 40 + (i > 5 ? 20 : 0), e: 570 + i * 40 + (i > 5 ? 20 : 0) })),
+    ev(-10, '12:30', '15:00', 'Year-end lunch', 'meet', 'Marigold Cafe', 'Everyone'), ev(-6, '8:30', '12:30', 'Warehouse walk-through', 'job', 'Warehouse', 'Tomasz'), ev(-6, '14:00', '15:00', 'Call with Avocet Theatre', 'meet', '', '', { tel: 1 }),
+    ev(0, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(0, '11:00', '12:30', 'Site visit, Shearwater Clinic', 'job', '9 Harbour Parade', 'Tomasz'),
+    ev(0, '14:00', '14:30', 'Call with Petrel Insurance', 'meet', '', '', { tel: 1 }), ev(0, '16:00', '16:30', 'Invoice review', 'meet', 'Meeting room', 'Ngaire'),
+    ev(1, '9:30', '11:30', 'Measure up, Bluebell Early Learning', 'job', '52 Orchard Road', 'Tomasz'), ev(1, '10:30', '11:00', 'Supplier call, desk frames', 'meet', '', '', { tel: 1 }), ev(1, '13:00', '14:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(1, '15:00', '16:30', 'Van service', 'job', 'Quay Motors'),
+    ev(2, '8:00', '9:00', 'Delivery, Halcyon Physiotherapy', 'job', '6 Elm Court', 'Tomasz'), ev(2, '10:00', '11:30', 'Design review, Avocet Theatre', 'meet', 'Meeting room', 'Rosa'), ev(2, '10:30', '11:15', 'Phone interview, installer', 'meet', '', '', { tel: 1 }), ev(2, '12:30', '13:30', 'Lunch with Tern Travel', 'meet', 'Marigold Cafe'),
+    ev(3, '9:00', '12:00', 'Stocktake', 'job', 'Warehouse', 'Tomasz, Rosa'), ev(7, '13:00', '14:00', 'Site visit, Dunlin Design Studio', 'job', '41 Foundry Street'), ev(11, '15:00', '16:00', 'Handover, North Quay Hotel', 'meet', 'Lobby, 3 Quay Road'),
+    ev(14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(23, '10:00', '11:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(28, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2),
+  ];
+  const timed = (d) => E.filter((x) => !x.all && x.d === d).sort((a, b) => a.s - b.s || b.e - a.e), allDay = (d) => E.filter((x) => x.all && x.d <= d && x.to >= d);
+  const $ = (id) => document.getElementById(id), still = () => hf.reducedMotion; let day = 0, mon = 0, last = 20, tries = 0, failed = false, loading = false, idle = 0, accum = 0, inside = false;
+  const next = () => timed(0).find((x) => x.e > NOW), long = (d) => `${date(d).getDate()} ${MO[date(d).getMonth()]}`;
+  function draw() {
+    const gone = day > last, l = gone ? [] : timed(day), nx = day ? null : next();
+    $('big').innerHTML = `<h1>${near(day) || wd(day)}</h1><p>${near(day) ? `${wd(day)} ` : ''}${long(day)}</p>${gone ? '' : allDay(day).map((x) => `<p class="cv-whole is-${x.kind}">${esc(x.t)}</p>`).join('')}${gone ? `<p class="cv-none" ${failed ? 'role="alert"' : ''}>${failed ? 'This week could not be loaded.<br>Press OK to try again.' : 'Loading…'}</p>` : l.length ? `<ul class="cv-list" id="list">${l.map((x) => `<li><button class="cv-ev ${x.d < 0 || (!x.d && x.e <= NOW) ? 'past' : ''} ${x === nx ? 'next' : ''}" tabindex="-1" data-id="${x.id}"><time>${clock(x.s)}</time><b>${esc(x.t)}</b>${x === nx ? `<span><em>${x.s > NOW ? `In ${span(x.s - NOW)}` : 'Now'}</em>${x.where ? `, ${esc(x.where)}` : ''}</span>` : ''}</button></li>`).join('')}</ul>` : '<p class="cv-none">Nothing planned</p>'}`;
+    $('wk').textContent = mon === 0 ? 'This week' : mon === 7 ? 'Next week' : mon === -7 ? 'Last week' : `Week of ${long(mon)}`;
+    const free = (d) => d > last ? '' : [...allDay(d).filter((x) => x.kind !== 'away' || /closed/.test(x.t) || !timed(d).length), ...timed(d)];
+    $('days').innerHTML = [0, 1, 2, 3, 4].concat([5, 6].filter((i) => mon + i <= last && (timed(mon + i).length || mon + i === day))).map((i) => { const d = mon + i, a = free(d) || [], t = (x) => `${x.all ? '' : `${clock(x.s).replace(/ .m/, '')} `}${esc(x.t)}`; return `<button class="cv-day" data-d="${d}" tabindex="${d === day ? 0 : -1}" aria-pressed="${d === day}" aria-label="${wd(d)} ${long(d)}, ${a.length} planned"><span class="n ${d === 0 ? 'now' : ''}">${wd(d).slice(0, 3)}<b>${date(d).getDate()}</b></span><span style="min-width:0">${a.length ? `<p>${t(a[0])}</p>${a.length > 1 ? `<p class="q">${a.length === 2 ? t(a[1]) : `and ${a.length - 1} more`}</p>` : ''}` : `<p class="q">${d > last ? '' : 'Nothing planned'}</p>`}</span></button>`; }).join('');
+    fit(nx && $('list')?.querySelector('.next'));
+    if (gone && !failed && !loading) { loading = true; setTimeout(() => { loading = false; tries++ ? last = 400 : failed = true; const f = document.activeElement?.dataset?.d; draw(); if (f) focusDay(); hf.announce(failed ? 'This week could not be loaded' : 'Loaded'); }, 1200); }
+  }
+  /* nothing scrolls by itself out of sight: the list moves so that the chosen line is in view */
+  const fit = (el) => { const l = $('list'); if (l) l.scrollTop = el ? el.parentElement.offsetTop - l.offsetTop - Math.max(0, l.clientHeight * .35) : 0; };
+  const focusDay = () => { if (!hf.preview) $('days').querySelector(`[data-d="${day}"]`).focus({ preventScroll: true }); };
+  function to(d, week) { day = Math.max(-28, Math.min(60, d)); if (day <= last) failed = false; const m2 = day - (date(day).getDay() + 6) % 7, turned = m2 !== mon; mon = m2; draw(); focusDay(); if (turned && !still()) $('days').animate([{ transform: `translateX(${week < 0 ? -60 : 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out' }); }
+  function enter() { if (day > last) { if (failed) { failed = false; draw(); focusDay(); } return; } const b = $('big').querySelector('.next') || $('big').querySelector('.cv-ev'); if (!b) return; inside = true; pick(b); }
+  function pick(b) { $('big').querySelectorAll('.cv-ev').forEach((v) => { const x = E.find((q) => q.id === +v.dataset.id); v.querySelector('span.more')?.remove(); if (v === b && !v.querySelector('span')) v.insertAdjacentHTML('beforeend', `<span class="more">to ${clock(x.e)}${x.where ? `, ${esc(x.where)}` : ''}${x.who ? `, ${esc(x.who.toLowerCase() === 'everyone' ? 'everyone' : x.who)}` : ''}</span>`); }); b.focus({ preventScroll: true }); fit(b); }
+  const leave = () => { inside = false; draw(); focusDay(); }, home = () => { inside = false; failed = false; to(0, -Math.sign(mon) || -1); };
+  function key(k) {
+    if (inside) { const all = [...$('big').querySelectorAll('.cv-ev')], i = all.indexOf(document.activeElement); if (k === 'ArrowDown' || k === 'ArrowUp') return pick(all[Math.max(0, Math.min(all.length - 1, i + (k === 'ArrowDown' ? 1 : -1)))]); if (k === 'ArrowRight' || k === 'Escape' || k === 'Enter') return leave(); return; }
+    if (k === 'ArrowDown') { const d = [...$('days').children].map((b) => +b.dataset.d), i = d.indexOf(day); return to(d[i + 1] ?? mon + 7, 1); } if (k === 'ArrowUp') { const d = [...$('days').children].map((b) => +b.dataset.d), i = d.indexOf(day); return to(d[i - 1] ?? mon - 3, -1); }
+    if (k === 'ArrowRight') return to(mon + 7, 1); if (k === 'ArrowLeft') return to(mon - 7, -1); if (k === 'Enter') return enter(); if (k === 'Escape') return home();
+  }
+  const rest = () => { clearTimeout(idle); if (!hf.preview) idle = setTimeout(() => { inside = false; failed = false; day = mon = 0; draw(); document.activeElement?.blur(); }, 60000); };
+  addEventListener('keydown', (e) => { rest(); if (!/^(Arrow|Enter|Escape)/.test(e.key)) return; e.preventDefault(); if (!document.activeElement?.closest?.('.cv') && !inside && e.key !== 'Escape' && e.key.startsWith('Arrow') && !/Left|Right/.test(e.key)) return focusDay(); key(e.key); });
+  $('cv').addEventListener('click', (e) => { rest(); const b = e.target.closest('button'); if (!b) return; if (b.dataset.d) { inside = false; const d = +b.dataset.d; if (d === day && failed) return enter(); return to(d, 1); } inside = true; pick(b); });
+  addEventListener('wheel', (e) => { accum += e.deltaY; while (Math.abs(accum) >= 40) { const n = Math.sign(accum); accum -= n * 40; key(n > 0 ? 'ArrowDown' : 'ArrowUp'); } }, { passive: true });
+  hf.on('voice', (t) => { rest(); const s = t.toLowerCase(), w = WD.findIndex((n) => s.includes(n.toLowerCase())), nw = /next week/.test(s) ? 7 : 0; if (/tomorrow/.test(s)) return to(1); if (/today/.test(s)) return to(0); if (w >= 0) return to((w + 6) % 7 + nw, 1); if (nw) return to(7, 1); hf.announce('Say a day, such as Thursday or next week'); });
+  draw(); if (hf.preview) { let k = 0; setInterval(() => { if (hf.paused || still()) return; day = [1, 2, 3, 0][k++ % 4]; draw(); }, 3400); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

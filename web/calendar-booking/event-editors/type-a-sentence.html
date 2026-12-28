@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural language quick add</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .say { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
+  .say > label { display: block; margin-bottom: var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .box { position: relative; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .box textarea, .under { display: block; width: 100%; margin: 0; padding: 15px 18px; border: 0; font: var(--fw-regular) var(--fs-20)/30px var(--font-ui); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; }
+  .box textarea { position: relative; z-index: 1; overflow: hidden; background: none; color: var(--text); outline: 0; resize: none; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .under { position: absolute; inset: 0; color: transparent; pointer-events: none; user-select: none; } .under mark { padding: 0; border: 0; border-radius: 4px; font: inherit; text-decoration: none; background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: transparent; box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+  .under mark.is-open { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--warn) 20%, var(--surface)); }
+  .tries { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); } .tries p { flex: 0 0 100%; margin: 0; }
+  .tries .ui-btn { height: auto; min-height: var(--h-md); padding-block: 5px; text-align: left; white-space: normal; }
+  .got { margin-top: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .got h2 { margin: 0; padding: var(--sp-4) var(--sp-5) var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; } .got h2.is-none { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .got dl { display: grid; margin: 0; padding: 0 var(--sp-5); }
+  .part { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); } .part:first-child { border-top: 0; }
+  .part dt { color: var(--text-muted); } .part dd { margin: 0; line-height: 20px; overflow-wrap: anywhere; } .part .is-none { color: var(--text-muted); }
+  .ask { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: 2px 0 4px; font-size: var(--fs-13); } .ask span { margin-right: 2px; }
+  .got__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .got__foot p { margin: 0; }
+  .done { margin-top: var(--sp-8); } .done h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .done ul { margin: 0; padding: 0; list-style: none; } .done li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; border-top: 1px solid var(--line); } .done li > .ui-icon { color: var(--good); }
+  .pick { display: grid; gap: var(--sp-3); width: 300px; } .pick .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .pick .two > * { min-width: 0; }
+  @media (max-width: 640px) { .say { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .got__foot .ui-btn { flex: 1; } .got__foot p { display: none; } .pick { width: auto; } .tries .ui-btn { width: 100%; justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main class="say">
+  <label for="line">New event</label>
+  <div class="box"><div class="under" id="under" aria-hidden="true"></div><textarea id="line" rows="1" placeholder="What, when, where and with whom" aria-describedby="got-t" spellcheck="false" autocomplete="off" enterkeyhint="done" maxlength="240"></textarea></div>
+  <div class="tries" id="tries" hidden><p class="ui-small ui-muted">Type it the way you would say it</p></div>
+  <section class="got" id="got" aria-label="The event as understood" hidden>
+    <h2 id="got-t"></h2>
+    <dl>
+      <div class="part" id="p-when"><dt><i data-ui-icon="clock"></i><span class="ui-sr">When</span></dt><dd></dd><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="change" aria-haspopup="dialog">Change</button><div class="ask" hidden></div></div>
+      <div class="part" id="p-rep"><dt><i data-ui-icon="refresh"></i><span class="ui-sr">Repeats</span></dt><dd></dd></div>
+      <div class="part" id="p-where"><dt><i data-ui-icon="map-pin"></i><span class="ui-sr">Place</span></dt><dd></dd></div>
+      <div class="part" id="p-who"><dt><i data-ui-icon="users"></i><span class="ui-sr">People</span></dt><dd></dd><div class="ask" hidden></div></div>
+    </dl>
+    <div class="got__foot"><p class="ui-small ui-muted" id="foot"></p><button class="ui-btn ui-btn--primary" type="button" id="add">Add event</button></div>
+  </section>
+  <section class="done" id="done" hidden><h2>Just added</h2><ul></ul></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pick" popover role="dialog" aria-label="Change day and time"><div class="pick">
+  <div class="ui-cal" data-ui-calendar data-min="2026-12-28" id="k-cal"></div>
+  <div class="two"><div class="ui-field"><label class="ui-label" for="k-at">Starts</label><div class="ui-combo" data-ui-time="15" data-min="7am" data-max="9pm" id="k-atb"><div class="ui-control"><input class="ui-input" id="k-at"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+  <div class="ui-field"><label class="ui-label" for="k-len">Length</label><span class="ui-select"><select id="k-len"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option><option value="90">1 h 30 min</option><option value="120">2 h</option><option value="180">3 h</option></select></span></div></div>
+  <button class="ui-btn ui-btn--primary" type="button" id="k-ok">Use this time</button>
+</div></div>
+<script>
+/* ---- shared by all event forms: one clinic, its week, and how times are written ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, addMonths, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), T = iso(TODAY), NOW = 10 * 60 + 40; // the clock in this demo stands at 10:40 am
+const mins = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const PEOPLE = { dana: ['Dana Whitlock', 'Practice manager', 1], marcus: ['Marcus Adeyemi', 'Physiotherapist', 2], priya: ['Priya Raghunathan', 'Physiotherapist', 3], jo: ['Jo Castellano', 'Front desk', 4], tim: ['Tim Okonkwo-Reyes', 'Accounts', 5] };
+const nameOf = (id) => PEOPLE[id]?.[0] ?? id, first = (id) => nameOf(id).split(' ')[0];
+const initials = (id) => nameOf(id).split(/[ -]/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const HOLIDAYS = { '2027-01-01': "New Year's Day", '2027-01-26': 'Australia Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-04-26': 'Anzac Day holiday', '2027-06-14': "King's Birthday", '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday', '2028-01-03': "New Year's Day holiday", '2028-01-26': 'Australia Day' };
+let nextId = 1;
+const ev = (title, day, start, end, who, where = '') => ({ id: nextId++, title, day, start: mins(start), end: mins(end), who, where });
+/* words */
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m % 1440 < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const boxTime = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`; // as the time box writes it
+const readTime = (s) => { const m = /^(\d+):(\d\d) (am|pm)$/.exec(s ?? ''); return m ? (m[1] % 12) * 60 + +m[2] + (m[3] === 'pm' ? 720 : 0) : null; };
+const span = (a, b) => `${hm(a, (a < 720) !== (b < 720))} – ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d, year) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+const small = () => innerWidth <= 640;
+
+/* ---- this option: the sentence is the only thing that is kept; everything below it is read from it ---- */
+const HAVE = [ev('Interview, front desk', T, '11:00', '12:00', ['dana', 'jo']), ev('Invoice review', T, '15:00', '16:00', ['dana']), ev('Back care class', '2026-12-29', '10:00', '11:00', ['priya'], 'Studio'), ev('Supervision with Marcus', '2026-12-29', '11:30', '12:30', ['dana', 'marcus']), ev('Rent review call', '2026-12-30', '15:30', '16:00', ['dana'])];
+const line = $('#line'), under = $('#under');
+const MON = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?', DAY = '(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?', CLOCK = '(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm)?';
+const dayNo = (w) => DAYS.findIndex((d) => d.toLowerCase().startsWith(w.toLowerCase().slice(0, 3)));
+const clock = (h, m, p) => { h = +h; m = +(m ?? 0); if (h > 23 || m > 59) return null; p = p?.toLowerCase(); if (p === 'pm' && h < 12) h += 12; if (p === 'am' && h === 12) h = 0; return h * 60 + m; };
+const guess = (m, had) => (had || m >= 720 || m < 60 || m >= 420 ? m : m + 720); // without am or pm, 1 to 6 is the afternoon
+const datePart = (d) => `${shortDay(d)}${d.getFullYear() !== TODAY.getFullYear() && d - TODAY > 200 * 864e5 ? ` ${d.getFullYear()}` : ''}`;
+const timePart = (m) => hm(m).replace(/\s/g, '');
+const coming = (d) => (iso(d) < T ? new Date(d.getFullYear() + 1, d.getMonth(), d.getDate(), 12) : d);
+
+function read(text) {
+  const used = [], r = { marks: used, day: null, start: null, len: null, rep: '', until: null, where: '', who: [], strangers: [], title: '' };
+  let rest = text; // what is understood is blanked out, so nothing is read twice
+  const take = (re, fn) => { const m = re.exec(rest); if (!m || fn(m) === false) return null; const k = { a: m.index, b: m.index + m[0].length }; while (/\s/.test(text[k.a])) k.a++; used.push(k); rest = rest.slice(0, m.index) + '\u0001'.repeat(m[0].length) + rest.slice(m.index + m[0].length); return k; };
+  const quoted = []; rest = rest.replace(/["“]([^"”]+)["”]/g, (all, q) => { quoted.push(q); return '\u0002'.repeat(all.length); }); // in quotation marks: title, never read
+  take(new RegExp(`\\bevery (?:(second|other|2nd) )?(day|weekday|week|month|${DAY}s?)\\b`, 'i'), (m) => { r.rep = m[0].replace(/\s+/g, ' ').toLowerCase().replace(/\b(other|2nd)\b/, 'second'); const w = dayNo(m[2]); if (!/^(day|weekday|week|month)$/i.test(m[2])) { r.rep = `every ${m[1] ? 'second ' : ''}${DAYS[w]}`; r.day = addDays(TODAY, (w - TODAY.getDay() + 7) % 7 || 7); r.dayFromRep = true; } });
+  if (r.rep) take(new RegExp(`\\buntil (\\d{1,2}) (${MON})\\b`, 'i'), (m) => { r.until = coming(new Date(TODAY.getFullYear(), MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[2].toLowerCase().slice(0, 3))), +m[1], 12)); });
+  take(/\bfor (?:(\d+(?:\.5)?)\s*(m(?:in(?:ute)?s?)?|h(?:(?:ou)?rs?)?)|(half an hour|an hour and a half|an hour))\b/i, (m) => { r.len = m[3] ? { 'half an hour': 30, 'an hour': 60, 'an hour and a half': 90 }[m[3].toLowerCase()] : m[1] * (m[2][0].toLowerCase() === 'h' ? 60 : 1); });
+  const range = take(new RegExp(`\\b(?:from |at )?${CLOCK}\\s*(?:-|–|to|until)\\s*${CLOCK}(?![\\d/])\\b`, 'i'), (m) => { let b = clock(m[4], m[5], m[6]), a = clock(m[1], m[2], m[3]); if (a === null || b === null) return false; b = guess(b, m[6]); if (!m[3]) { a = guess(a, false); if (m[6]?.toLowerCase() === 'pm' && a + 720 < b) a += 720; } if (b <= a) b += 720; if (b <= a || b > 1440) return false; r.start = a; r.len = b - a; });
+  if (!range) take(new RegExp(`\\b(?:at )?(?:(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm)|(\\d{1,2})[:.](\\d{2})|noon|midday)\\b|\\bat (\\d{1,2})\\b(?! \\w+ (?:st|street|road|rd|lane|parade)\\b)`, 'i'), (m) => {
+    if (/noon|midday/i.test(m[0])) { r.start = 720; return; } const h = m[1] ?? m[4] ?? m[6], t = clock(h, m[2] ?? m[5], m[3]); if (t === null) return false;
+    r.start = guess(t, m[3]); if (!m[3] && h >= 6 && h <= 8) { const eve = /dinner|drinks|evening|tonight|party/i.test(text); r.start = (h * 60 + +(m[5] ?? 0)) + (h < 7 || eve ? 720 : 0); r.either = r.start < 720 ? r.start + 720 : r.start - 720; } });
+  if (r.start !== null) { const k = used.at(-1); r.timeMark = k; if (r.either !== undefined) k.open = true; }
+  const date = take(new RegExp(`\\b(?:on )?(?:(today|tonight|tomorrow)|(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of )?(${MON})\\b(?: (\\d{4}))?|(\\d{1,2})/(\\d{1,2})(?:/(\\d{2,4}))?|in (\\d+) (day|week|month)s?|(next |this )?(${DAY})(?:\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MON})\\b(?: (\\d{4}))?)?)\\b`, 'i'), (m) => {
+    const make = (y, mo, d) => { const x = new Date(y ?? TODAY.getFullYear(), mo, d, 12); return x.getMonth() !== mo ? null : y ? x : coming(x); }, mon = (s) => MONTHS.findIndex((x) => x.toLowerCase().startsWith(s.toLowerCase().slice(0, 3)));
+    let d = null; if (m[1]) { d = /tomorrow/i.test(m[1]) ? addDays(TODAY, 1) : TODAY; if (/tonight/i.test(m[1]) && r.start === null) r.start = 1140; }
+    else if (m[2]) d = make(m[4] && +m[4], mon(m[3]), +m[2]); else if (m[5]) d = make(m[7] ? +m[7] + (m[7].length < 4 ? 2000 : 0) : undefined, m[6] - 1, +m[5]);
+    else if (m[8]) d = m[9][0].toLowerCase() === 'm' ? addMonths(TODAY, +m[8]) : addDays(TODAY, m[8] * (m[9][0].toLowerCase() === 'w' ? 7 : 1));
+    else if (m[12]) d = make(m[14] && +m[14], mon(m[13]), +m[12]);
+    else { const near = addDays(TODAY, (dayNo(m[11]) - TODAY.getDay() + 7) % 7 || 7), mondayNext = addDays(TODAY, 7 - ((TODAY.getDay() + 6) % 7)); d = near; if (/next/i.test(m[10] ?? '') && near < mondayNext) { d = addDays(near, 7); r.eitherDay = near; } }
+    if (!d) return false; r.day = d; r.dayFromRep = false; });
+  if (date) { r.dayMark = date; if (r.eitherDay) date.open = true; }
+  take(/\bwith ([^\u0001\u0002,.;]+(?:(?:,| and |, and )[^\u0001\u0002,.;]+)*)/i, (m) => { // names end where a place begins
+    let s = m[1]; const cut = s.search(/\s(?:at|in|about|to|for|on)\s/i); if (cut >= 0) s = s.slice(0, cut); m[0] = m[0].slice(0, m[0].length - m[1].length + s.length); m[0] = m[0].trimEnd();
+    for (const n of s.split(/,|\band\b|&/i).map((x) => x.trim()).filter(Boolean)) { const id = Object.keys(PEOPLE).find((k) => nameOf(k).toLowerCase() === n.toLowerCase() || first(k).toLowerCase() === n.toLowerCase()); if (id) r.who.push(id); else r.strangers.push(n); } if (!r.who.length && !r.strangers.length) return false; });
+  take(/\b(?:at|in)(?: the)? ([^\u0001\u0002,;]+)/i, (m) => { const p = m[1].trim(); if (p.length < 2) return false; r.where = p[0].toUpperCase() + p.slice(1); m[0] = m[0].trimEnd(); });
+  r.title = [...quoted, rest.replace(/[\u0001\u0002]+/g, ' ').replace(/\s*,\s*(?=,|$)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$|\s+(?:on|at|in|for|from)$/g, '')].filter(Boolean).join(' '); r.title = r.title && r.title[0].toUpperCase() + r.title.slice(1);
+  if (r.start !== null && !r.day) { r.day = r.start > NOW ? TODAY : addDays(TODAY, 1); r.assumed = !r.rep; }
+  if (r.start !== null && r.len === null) { r.len = 60; r.guessLen = true; }
+  used.sort((a, b) => a.a - b.a); return r;
+}
+
+/* writing back: every correction changes the words, so the sentence and the event can never disagree. execCommand keeps undo. */
+function rewrite(a, b, words) { line.focus(); line.setSelectionRange(a, b); if (!document.execCommand('insertText', false, words)) { line.setRangeText(words, a, b, 'end'); line.dispatchEvent(new Event('input')); } }
+const append = (words) => rewrite(line.value.trimEnd().length, line.value.length, ` ${words}`);
+
+let now = read('');
+const lengthText = (r) => `${dur(r.len)}${r.guessLen ? ', the usual length' : ''}`;
+function put(el, html) { if (el.was !== html) el.innerHTML = el.was = html; }
+function ask(where, words, choices) { const el = $(`#${where} .ask`); el.hidden = !words; put(el, words ? `<span>${esc(words)}</span>${choices.map((c, i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${esc(c[0])}</button>`).join('')}` : ''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) choices[b.dataset.i][1](); }; }
+function draw() {
+  const text = line.value, r = (now = read(text)), has = !!text.trim(); line.style.height = 'auto'; line.style.height = `${line.scrollHeight}px`;
+  let html = '', at = 0; for (const k of r.marks) { html += `${esc(text.slice(at, k.a))}<mark${k.open ? ' class="is-open"' : ''}>${esc(text.slice(k.a, k.b))}</mark>`; at = k.b; } put(under, `${html}${esc(text.slice(at))} `);
+  $('#tries').hidden = has; $('#got').hidden = !has; if (!has) return;
+  const h = $('#got-t'), title = r.title || 'No title yet'; if (h.textContent !== title) h.textContent = title; h.className = r.title ? '' : 'is-none';
+  const hol = r.day && HOLIDAYS[iso(r.day)], c = r.day && r.start !== null ? HAVE.find((e) => e.day === iso(r.day) && e.start < r.start + r.len && e.end > r.start) : null;
+  const dd = $('#p-when dd'); dd.className = r.day ? '' : 'is-none'; put(dd, !r.day ? 'No day yet' : `${longDay(r.day, r.day.getFullYear() !== TODAY.getFullYear())}, ${r.start === null ? 'all day' : `<span style="white-space:nowrap">${span(r.start, r.start + r.len)}</span> <span class="ui-muted">(${lengthText(r)})</span>`}`); $('#change').textContent = r.day ? 'Change' : 'Choose';
+  if (!r.day) ask('p-when', 'When is it?', [['Today', () => append('today')], ['Tomorrow', () => append('tomorrow')], ...[nextWeekday()].map((d) => [shortDay(d), () => append(datePart(d))])]);
+  else if (r.eitherDay) ask('p-when', `Or did you mean this week?`, [[shortDay(r.eitherDay), () => rewrite(r.dayMark.a, r.dayMark.b, datePart(r.eitherDay))], [`Keep ${shortDay(r.day)}`, () => rewrite(r.dayMark.a, r.dayMark.b, datePart(r.day))]]);
+  else if (r.either !== undefined) ask('p-when', 'Morning or evening?', [r.start, r.either].sort((a, b) => a - b).map((m) => [hm(m), () => rewrite(r.timeMark.a, r.timeMark.b, `at ${timePart(m)}`)]));
+  else ask('p-when', hol ? `${hol}: the clinic is closed` : c ? `Overlaps ${c.title}, ${span(c.start, c.end)}` : r.assumed ? 'No day given, so the next time it is that late' : '', []);
+  $('#p-rep').hidden = !r.rep; $('#p-rep dd').textContent = r.rep ? `${r.rep[0].toUpperCase()}${r.rep.slice(1)}${r.until ? ` until ${longDay(r.until, true)}` : ', no end'}` : '';
+  $('#p-where').hidden = !r.where; $('#p-where dd').textContent = r.where;
+  $('#p-who').hidden = !r.who.length && !r.strangers.length; put($('#p-who dd'), esc(list([...r.who.map(nameOf), ...r.strangers]))); ask('p-who', r.strangers.length ? `${list(r.strangers)} ${r.strangers.length > 1 ? 'are' : 'is'} not in your team, so gets no invitation` : '', []);
+  $('#foot').textContent = r.title && r.day ? 'Enter adds it' : r.day ? 'Say what it is' : 'It needs a day first'; $('#add').setAttribute('aria-disabled', !(r.title && r.day)); $('#add').textContent = r.who.length ? `Add and invite ${r.who.length}` : 'Add event';
+}
+const nextWeekday = () => { let d = addDays(TODAY, 2); while (!(d.getDay() % 6) || HOLIDAYS[iso(d)]) d = addDays(d, 1); return d; };
+line.addEventListener('input', draw); addEventListener('resize', draw);
+line.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); add(); } });
+
+let added = [];
+function add(quiet) {
+  const r = now; if (!r.title || !r.day) { ui.say($('#foot').textContent); if (!r.day && line.value.trim()) $('#p-when .ask button')?.focus(); else line.focus(); return; }
+  added.unshift({ id: nextId++, text: line.value, r }); line.value = ''; draw(); drawAdded(); if (!quiet) { line.focus(); ui.say(`Added: ${r.title}, ${longDay(r.day)}${r.start === null ? '' : `, ${span(r.start, r.start + r.len)}`}`); }
+}
+function drawAdded() { $('#done').hidden = !added.length; $('#done ul').innerHTML = added.slice(0, 5).map(({ id, r }) => `<li>${ui.icon('check-circle')}<span class="ui-two ui-two--wrap"><span>${esc(r.title)}</span><small>${shortDay(r.day)}${r.start === null ? ', all day' : `, ${span(r.start, r.start + r.len)}`}${r.rep ? `, ${esc(r.rep)}` : ''}${r.who.length ? `. Invited ${esc(list(r.who.map(first)))}` : ''}</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-id="${id}" aria-label="Undo ${esc(r.title)}">Undo</button></li>`).join(''); }
+$('#done').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = added.find((x) => x.id === +b.dataset.id); added = added.filter((x) => x !== a); drawAdded(); if (!line.value.trim()) { line.value = a.text; draw(); } line.focus(); ui.say('Taken back, the sentence is in the box again'); });
+$('#add').addEventListener('click', () => add());
+
+/* choosing by hand: the answer goes into the sentence */
+let hand = null;
+$('#change').addEventListener('click', () => { const el = $('#pick'); hand = iso(now.day ?? nextWeekday()); $('#k-cal').uiSet?.(hand); $('#k-atb').uiSet(boxTime(now.start ?? 540)); const n = String(now.len ?? 60); if (![...$('#k-len').options].some((o) => o.value === n)) $('#k-len').add(new Option(dur(+n), n)); $('#k-len').value = n; ui.show(el, $('#change'), { align: 'end' }); $('.ui-cal__day[tabindex="0"]', el)?.focus({ focusVisible: false }); });
+$('#k-cal').addEventListener('ui:change', (e) => { e.stopPropagation(); hand = e.detail.value; });
+$('#k-ok').addEventListener('click', () => {
+  const m = readTime($('#k-atb').uiValue) ?? 540, len = +$('#k-len').value, words = `${datePart(fromIso(hand))} ${timePart(m)}-${timePart(m + len)}`; $('#pick').hidePopover();
+  const text = line.value, gone = now.marks.filter((k) => k === now.dayMark || k === now.timeMark || /^for \d|^for (an|half)/i.test(text.slice(k.a, k.b))).sort((a, b) => b.a - a.a); let out = text; gone.forEach((k) => { out = out.slice(0, k.a) + out.slice(k.b); });
+  const spot = gone.length ? gone.at(-1).a : out.trimEnd().length; out = `${out.slice(0, spot).trimEnd()} ${words} ${out.slice(spot).trimStart()}`.replace(/ {2,}/g, ' ').trim(); rewrite(0, text.length, out);
+});
+
+const TRIES = ['Lunch with Priya and Jo tomorrow 12:30 for 45 min at Marigold Cafe', 'Team meeting every second Tuesday 9-9:30am until 29 June', 'Dinner with Marcus next Friday at 7'];
+$('#tries').insertAdjacentHTML('beforeend', TRIES.map((t) => `<button class="ui-btn" type="button">${esc(t)}</button>`).join(''));
+$('#tries').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) rewrite(0, line.value.length, b.textContent); });
+document.addEventListener('ui:state', (e) => queueMicrotask(() => {
+  const s = e.detail?.state ?? ui.state; added = []; drawAdded();
+  line.value = { empty: '', 'two-meanings': TRIES[2], 'no-day': 'Call Kestrel Dental about the lease', repeating: TRIES[1], added: TRIES[0] }[s] ?? TRIES[0];
+  draw(); if (s === 'added') add(true); line.focus({ preventScroll: true }); line.setSelectionRange(line.value.length, line.value.length);
+}));
+</script>
+</body>
+</html>

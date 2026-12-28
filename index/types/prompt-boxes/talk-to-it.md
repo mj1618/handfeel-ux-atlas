@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Phones, field work, busy hands, and long requests that are tiring to type
 - Avoid when: Open offices, private subjects, and codes or numbers that must be exact
 - Gains: Long requests take less effort than typing them; Words are seen before they are sent; Doubtful names are pointed out, with your own customers as choices
-- Costs: Not usable where others can hear; Names and numbers are often misheard; Needs a permission that people refuse
+- Costs: Not usable where others can hear; Misheard names take two more presses to put right; Needs a permission that people refuse
 - Seen in: ChatGPT (dictation into the box, edited before sending; voice conversation is a separate button), AI Elements (speech button in the prompt field)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/talk-to-it.html (add `?state=check-the-words`, `?state=blocked`, `?state=nothing-heard`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Speaking never sends by itself
 - Pauses do not end it. After 2 s: “Still listening. Take your time, or press Done”. After about 8 s of silence it stops by itself and keeps the words
-- Cancel brings back exactly what was in the box before
+- Cancel brings back exactly what was in the box before, and offers “Bring the words back” in case it was a slip
 - Names are compared with your customers and products; close misses are the first choice
 - Long speech gets punctuation, so it can be read before sending
 - The level bars move with the voice, so people see that the right microphone is on

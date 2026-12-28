@@ -83,7 +83,7 @@
     .tk--s { grid-template-columns: 24px minmax(0, 1fr); }
     .more, .side .more { display: inline-block; line-height: 40px; margin-block: -6px; } .row { min-height: 56px; } .plan li { padding: 8px 0; }
     .grp span:last-child { margin-left: 0; } .hd__do { width: 100%; } .hd__do > .ui-btn { flex: 1; }
-    .bud .opt { display: none; }
+    .bud .opt { display: none; } .bud { font-size: var(--fs-13); } .bud :is(th, td) { padding-left: 10px; } .bud :is(th, td):first-child { overflow-wrap: normal; }
     .ui-alert { flex-wrap: wrap; } .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 30px; }
   }
   /* ---- this layout ---- */
@@ -242,6 +242,7 @@
   if (FINISHED) messages = [{ id: 'm1', by: 'hannah', on: '2027-05-14', at: '4:20 pm', title: 'Thank you, all twelve of you', text: 'Nine months, 90 tasks, one website. Lunch is on Friday.', replies: [] }];
   const fresh = () => messages.filter((m) => m.fresh).length;
   const EVENTS = NEW ? [['2026-09-07', '10:00 am', 'First meeting with everyone'], ['2026-09-18', '', 'Customer talks finished']] : FINISHED ? [['2027-06-18', '12:30 pm', 'Lunch for the team']] : [['2027-01-04', '10:00 am', 'Monday meeting'], ['2027-01-08', '', 'Budget decision for the extra weeks'], ['2027-02-04', '', 'Answer from the payment provider'], ['2027-02-08', '', 'Online ordering works']];
+  if (GUEST) EVENTS.splice(1, 1); /* a guest hears nothing about money */
   if (ONTRACK) EVENTS.splice(1, 3, ['2027-01-14', '', 'Payment account opens'], ['2027-01-18', '', 'Online ordering works']);
 
   const OVER = state === 'over-budget';
@@ -331,7 +332,7 @@
     if (!focus) return;
     if (route !== was) scrollTo(0, 0);
     if (route !== was) { const t = route === 'home' ? document.getElementById('h1') : $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } $('#tabs [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' }); }
-    else if (arg !== wasArg) { const b = $(`[data-go="${route}/${arg}"], [data-pick="${arg}"]`); if (b) b.focus({ preventScroll: true }); else { const t = $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } scrollTo(0, 0); } }
+    else if (arg !== wasArg) { const b = $(`[data-go="${route}/${arg || 'open'}"], [data-pick="${arg || 'done'}"]`); if (b) b.focus({ preventScroll: true }); else { const t = $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } scrollTo(0, 0); } }
     else if (document.activeElement === document.body) $('#tabs [aria-current]')?.focus({ preventScroll: true });
   }
   const counts = () => { const v = { open: open().length, mine: mine().length, late: late().length, done: doneN(), fresh: fresh(), all: allN() }; $$('[data-n]').forEach((el) => { if (el.dataset.n in v) el.textContent = v[el.dataset.n]; }); LAYOUT.counted?.(); };
@@ -349,7 +350,17 @@
   /* the page behind may have been drawn again: find the button that opened the window by what it does */
   let from = '';
   dlg.addEventListener('close', () => setTimeout(() => { if (document.activeElement !== document.body || !from) return; const el = $$(from).find((x) => !dlg.contains(x) && x.offsetParent) || document.getElementById('h1'); if (el.id === 'h1') el.tabIndex = -1; el.focus({ preventScroll: true }); }, 30));
-  const show = (title, body, foot, by, strict) => { dlg.toggleAttribute('data-ui-strict', !!strict); dlg.setAttribute('aria-label', title); dlg.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${h(title)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body dlg">${body}</div>${foot ? `<div class="ui-dialog__foot">${foot}</div>` : ''}`; if (!dlg.open) ui.open('win', by); };
+  /* text that was typed is never lost: Escape and Cancel offer it back */
+  let saved = false, last = [];
+  const fields = () => $$('textarea, input:not([type="file"])', dlg);
+  dlg.addEventListener('close', () => {
+    if (!saved && fields().some((x) => x.value !== x.defaultValue)) {
+      const was = last, text = fields().map((x) => [x.id, x.value]), press = $$('.ui-segment button', dlg).map((x) => x.ariaPressed);
+      toast('Not saved', { action: 'Go on writing', ms: 10000, kind: 'info', onAction() { show(...was); text.forEach(([id, v]) => { document.getElementById(id).value = v; }); $$('.ui-segment button', dlg).forEach((x, i) => { x.ariaPressed = press[i]; }); document.getElementById(text[0][0]).focus(); } });
+    }
+    saved = false;
+  });
+  const show = (title, body, foot, by, strict) => { last = [title, body, foot, null, strict]; dlg.toggleAttribute('data-ui-strict', !!strict); dlg.setAttribute('aria-label', title); dlg.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${h(title)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body dlg">${body}</div>${foot ? `<div class="ui-dialog__foot">${foot}</div>` : ''}`; if (!dlg.open) ui.open('win', by); };
   const talk = (list) => list.map(([p, d, t]) => `<div class="ui-comment">${face(p, 'sm')}<div class="ui-comment__head"><b>${who(p)}</b><time>${when(d)}</time></div><p class="ui-comment__body">${h(t)}</p></div>`).join('');
   function openMessage(id, by) {
     const m = messages.find((x) => x.id === id); m.fresh = false;
@@ -379,8 +390,8 @@
     else if (d.act) (ACT[d.act] || LAYOUT.act?.[d.act])?.(b);
     else if (d.doTask) { const t = tasks.find((x) => x.id === d.doTask); tick(t.id, !t.done); }
     else if (d.send) { const v = $('#re').value.trim(); if (!v) return $('#re').focus(); messages.find((x) => x.id === d.send).replies.push([ME, NOW, v]); openMessage(d.send); draw(); $('#re').focus(); toast('Reply sent'); }
-    else if ('post' in d) { if (!need('u1')) return; updates.unshift({ on: NOW, by: ME, health: $('#uh [aria-pressed="true"]').textContent, head: $('#u1').value.trim(), text: $('#u2').value.trim() ? [$('#u2').value.trim()] : [] }); LAYOUT.posted = true; ui.close('win'); draw(); toast(`Update posted. Next one is due on ${day(iso(D.addDays(today(), 14)))}`); }
-    else if ('postmsg' in d) { if (!need('m1')) return; messages.unshift({ id: `m${Date.now()}`, by: ME, on: NOW, at: '', title: $('#m1').value.trim(), text: $('#m2').value.trim(), replies: [] }); ui.close('win'); draw(); toast('Message sent to everyone'); }
+    else if ('post' in d) { if (!need('u1')) return; updates.unshift({ on: NOW, by: ME, health: $('#uh [aria-pressed="true"]').textContent, head: $('#u1').value.trim(), text: $('#u2').value.trim() ? [$('#u2').value.trim()] : [] }); LAYOUT.posted = true; saved = true; ui.close('win'); draw(); toast(`Update posted. Next one is due on ${day(iso(D.addDays(today(), 14)))}`); }
+    else if ('postmsg' in d) { if (!need('m1')) return; messages.unshift({ id: `m${Date.now()}`, by: ME, on: NOW, at: '', title: $('#m1').value.trim(), text: $('#m2').value.trim(), replies: [] }); saved = true; ui.close('win'); draw(); toast('Message sent to everyone'); }
   });
   addEventListener('hashchange', () => go());
 

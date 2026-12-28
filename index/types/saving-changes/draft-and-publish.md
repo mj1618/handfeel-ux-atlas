@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - Only fields that differ from the live version count. Typing the live value back removes the change.
 - Publish is there only while something waits. Without changes there is nothing to press.
 - All waiting changes go live together, or none.
-- Before publishing, everything needed is checked: Fix 1 thing first, with a link to the field. The draft itself may be incomplete.
+- A value that cannot be right gets its message when you leave the field. The draft keeps it all the same, and may be incomplete. Before publishing everything is checked: Fix 1 thing first, with a link to the field.
 - Later: the draft goes live as it is at that time, so what is changed before then goes with it, and the strip says so. Do not publish keeps the draft.
 - Say what publishing does not do: orders already placed keep the old price.
 - Undo after publishing puts the earlier version live again and keeps the changes in the draft.
@@ -97,8 +97,8 @@ One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the
 
 ## Tested by agents, not by people
 
-- Feel: You can try anything, because nobody sees it. The last look before publishing gives confidence.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 6.3 of 7
-- Easy: Leave work half done; See what visitors see now and what they will see
+- Feel: Free to try things, because nobody sees them. The list before publishing gives confidence.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
+- Easy: Leave work half done; See the live page beside the coming one; A wrong value is named at its field, long before publishing
 - Hard: One step more for a small correction; Undo after publishing leaves the mistake in the draft
 - Verdict: ship

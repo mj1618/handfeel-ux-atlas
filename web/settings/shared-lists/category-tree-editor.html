@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category tree editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1160px; margin-inline: auto; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .both h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .seen { position: sticky; top: var(--sp-4); }
+  #which { display: none; }
+
+  .tree { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .tree li { outline: 0; border-bottom: 1px solid var(--line); }
+  .node { position: relative; display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 2px 4px 2px calc((var(--level) - 1) * 24px); cursor: pointer; user-select: none; }
+  .node:hover { background: var(--wash-1); }
+  li[aria-selected="true"] > .node { background: var(--wash-accent); }
+  li:focus-visible > .node { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  .grab { flex: none; display: grid; place-items: center; width: 24px; height: 32px; color: var(--text-muted); cursor: grab; touch-action: none; }
+  .fold { flex: none; display: grid; place-items: center; width: 24px; height: 32px; border-radius: var(--r-sm); color: var(--text-muted); }
+  .fold:not(:empty):hover { background: var(--wash-2); color: var(--text); }
+  .fold .ui-icon { transition: rotate var(--dur-1); } [aria-expanded="true"] .fold .ui-icon { rotate: 90deg; }
+  .word { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 20px; } [aria-level="1"] .word { font-weight: var(--fw-medium); }
+  .word .ui-badge { margin-left: 6px; vertical-align: 1px; font-weight: var(--fw-regular); }
+  .is-off .word { color: var(--text-muted); }
+  .many { flex: none; min-width: 36px; text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .node .ui-input { flex: 1; min-width: 0; width: auto; height: 32px; user-select: text; }
+  .is-lifted > .node { background: var(--surface-2); } .is-lifted .word, .is-lifted .many { color: var(--text-muted); }
+  .is-into > .node { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-sm); }
+  .is-before > .node::before, .is-after > .node::before { content: ""; position: absolute; z-index: 2; left: calc((var(--at, 1) - 1) * 24px + 4px); right: 0; height: 3px; border-radius: 2px; background: var(--accent); }
+  .is-before > .node::before { top: -2px; } .is-after > .node::before { bottom: -2px; }
+  .ghost { position: fixed; z-index: 30; left: 0; top: 0; display: grid; max-width: 280px; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow), 0 0 0 1px var(--line); pointer-events: none; font-size: var(--fs-13); line-height: var(--lh-13); }
+  .ghost b { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); } .ghost .to { color: var(--accent); font-weight: var(--fw-medium); } .ghost .no { color: var(--bad); font-weight: var(--fw-medium); } .ghost span:first-of-type { color: var(--text-muted); }
+  .dragging, .dragging * { cursor: grabbing !important; }
+
+  .shop { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  .shop__bar { display: flex; flex-wrap: wrap; padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--line); }
+  .shop__bar button { position: relative; min-height: 40px; padding: 0 9px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); cursor: pointer; border-radius: var(--r-sm); }
+  .shop__bar button:hover { background: var(--wash-1); } .shop__bar button[aria-pressed="true"] { font-weight: var(--fw-strong); } .shop__bar button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 9px 3px; height: 2px; background: var(--text); }
+  .shop__open { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: var(--sp-5) var(--sp-4); min-height: 232px; align-content: start; padding: var(--sp-5); font-size: var(--fs-13); line-height: 20px; }
+  .shop__open div { display: grid; gap: 4px; align-content: start; min-width: 0; overflow-wrap: anywhere; } .shop__open b { font-weight: var(--fw-strong); } .shop__open span { color: var(--text-muted); }
+  .shop__open p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); }
+  .shop mark { background: var(--wash-accent); color: inherit; border-radius: 3px; box-shadow: 0 0 0 3px var(--wash-accent); }
+  .off { margin: var(--sp-3) 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .changes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); max-width: 320px; max-height: 280px; overflow: auto; font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+  .ui-savebar p { min-width: 0; }
+  #move .ui-listbox { max-height: 320px; overflow: auto; margin-top: var(--sp-2); }
+  #del .ui-dialog__body { display: grid; gap: var(--sp-4); } #del p { margin: 0; }
+  .none { padding: var(--sp-3); color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .both { grid-template-columns: minmax(0, 1fr); gap: 0; } #which { display: flex; } #which button { flex: 1; }
+    .both h2 { display: none; } .both[data-show="tree"] .seen, .both[data-show="shop"] .made { display: none; }
+    #menu kbd { display: none; } .grab { display: none; } .node { min-height: 48px; padding-left: calc((var(--level) - 1) * 18px); } .fold { width: 40px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Product categories</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add category</button></div>
+  </header>
+  <span class="ui-segment" id="which" role="group" aria-label="Show"><button aria-pressed="true" data-value="tree">Categories</button><button aria-pressed="false" data-value="shop">Shop menu</button></span>
+  <div class="both" id="both" data-show="tree">
+    <section class="made" aria-labelledby="h-tree"><h2 id="h-tree">Categories</h2><ul class="tree" id="tree" role="tree" aria-labelledby="h-tree"></ul><div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>No categories yet</h3><p>Add the top level first, such as Furniture and Lighting. Each can hold two more levels.</p></div></section>
+    <section class="seen" aria-labelledby="h-shop"><h2 id="h-shop">Shop menu, as shoppers will see it</h2><div class="shop"><div class="shop__bar" id="shop-bar"></div><div class="shop__open" id="shop-open"></div></div><p class="off" id="off"></p></section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p><button class="ui-link" id="see" data-ui-popover="list"></button></p><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="publish">Publish</button></div>
+</main>
+<div class="ui-popover" id="list" popover><ul class="changes" id="changes"></ul></div>
+
+<div class="ui-menu ui-menu--sheet" id="menu" popover>
+  <button class="ui-menu__item" data-act="move"><i data-ui-icon="folder"></i><span>Move to</span><kbd>M</kbd></button>
+  <button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span><kbd data-ui-kbd="alt+up"></kbd></button>
+  <button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span><kbd data-ui-kbd="alt+down"></kbd></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-act="rename"><i data-ui-icon="edit"></i><span>Rename</span><kbd>F2</kbd></button>
+  <button class="ui-menu__item" data-act="inside"><i data-ui-icon="plus"></i><span>Add a category inside</span></button>
+  <button class="ui-menu__item" data-act="hide"><i data-ui-icon="eye-off"></i><span id="hide-word">Hide from the shop</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" data-act="delete"><i data-ui-icon="trash"></i><span>Delete</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="move" aria-labelledby="move-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="move-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="where" type="search" role="combobox" aria-expanded="true" aria-controls="places" aria-label="Find the new place" placeholder="Find the new place" autocomplete="off" autofocus></div><div class="ui-listbox" id="places" role="listbox" aria-label="Places"></div></div></dialog>
+<dialog class="ui-dialog" id="del" aria-labelledby="del-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="del-w"></p><div class="ui-field"><label class="ui-label" for="to">Move them to</label><span class="ui-select"><select id="to"></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="delete">Delete category</button></div>
+</dialog>
+
+<script>
+/* An online home shop: name, then products or the categories inside. "-" in front: hidden from shoppers. */
+const START = [
+  ['Furniture', [['Desks', [['Standing desks', 18], ['Corner desks', 9], ['Writing desks', 14]]], ['Chairs', [['Office chairs', 26], ['Dining chairs', 22], ['Stools and benches', 12]]], ['Tables', [['Dining tables', 16], ['Coffee tables', 19], ['Side tables', 11]]], ['Storage', [['Bookshelves', 17], ['Filing cabinets', 8], ['Shoe racks and hallway storage', 10]]]]],
+  ['Lighting', [['Desk lamps', 12], ['Floor lamps', 34], ['Table lamps', 17], ['Pendant lights', 17], ['Outdoor lights', 34], ['Bulbs and string lights', 34]]],
+  ['Kitchen', [['Cookware', 31], ['Tableware', [['Plates and bowls', 42], ['Glasses and mugs', 38], ['Cutlery', 15]]], ['Jars and containers', 23]]],
+  ['Textiles', [['Bedding', 64], ['Rugs', 28], ['Curtains and blinds', 33], ['Cushions and throws', 47]]],
+  ['Bathroom', 38], ['Outdoor', [['Garden furniture', 21], ['Pots and planters', 31], ['Parasols', 0]]],
+  ['Office supplies', [['Notebooks and paper', 36], ['Pens and pencils', 44], ['Desk organisers', 21]]], ['Gift cards', 4], ['-Seasonal', 26],
+];
+const DEEP = 3, ON_BAR = 6;
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const say = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+let ids = 0, root, live, here, chosen, open = new Set(), edit = null, drag = null, dropped = 0;
+const plant = (list) => list.map(([name, inside]) => ({ id: 'n' + ids++, name: name.replace(/^-/, ''), hidden: name[0] === '-', own: Array.isArray(inside) ? 0 : inside, kids: Array.isArray(inside) ? plant(inside) : [] }));
+const copy = (n) => structuredClone(n);
+const walk = (n = root, up = null, level = 0) => [{ n, up, level }, ...n.kids.flatMap((k) => walk(k, n, level + 1))];
+const spot = (id, from = root) => walk(from).find((x) => x.n.id === id);
+const total = (n) => n.own + n.kids.reduce((s, k) => s + total(k), 0);
+const tall = (n) => 1 + Math.max(0, ...n.kids.map(tall));
+const path = (id, from = root) => { const s = spot(id, from); return !s || s.n === from ? [] : [...path(s.up.id, from), s.n]; };
+const rows = () => { const out = []; const go = (n, level) => n.kids.forEach((k) => { out.push({ n: k, up: n, level }); if (open.has(k.id)) go(k, level + 1); }); go(root, 1); return out; };
+const inside = (n) => [n.kids.length ? say(walk(n).length - 1, 'category', 'categories') : '', total(n) ? say(total(n), 'product') : ''].filter(Boolean).join(' and ');
+const placeName = (n) => (n === root ? 'the top level' : n.name);
+
+/* What differs from the shop as it is now, in words. */
+function changes() {
+  const list = [], now = walk().slice(1), was = walk(live).slice(1);
+  for (const { n, up } of now) {
+    const old = spot(n.id, live); if (!old || n.id === edit?.fresh) { if (n.id !== edit?.fresh) list.push([n.id, 'New', `${n.name}: new in ${placeName(up)}`]); continue; }
+    if (old.up.id !== up.id) list.push([n.id, 'Moved', `${n.name}: from ${old.up === live ? 'the top level' : old.up.name} to ${placeName(up)}`]);
+    if (old.n.name !== n.name) list.push([n.id, 'Renamed', `${old.n.name} is now ${n.name}`]);
+    if (old.n.hidden !== n.hidden) list.push([n.id, n.hidden ? 'Hidden' : 'Shown', `${n.name}: ${n.hidden ? 'hidden from shoppers' : 'shown to shoppers'}`]);
+  }
+  for (const { n } of was) if (!spot(n.id)) list.push([n.id, 'Deleted', `${n.name}: deleted`]);
+  for (const { n } of [{ n: root }, ...now]) { const old = spot(n.id, live)?.n; if (!old) continue; const keep = (a, b) => a.kids.filter((k) => b.kids.some((x) => x.id === k.id)).map((k) => k.id).join(); if (keep(n, old) !== keep(old, n)) list.push([n.id, '', `${n === root ? 'Top level' : n.name}: new order`]); }
+  return list;
+}
+
+function draw(focus) {
+  const diff = changes(), list = rows();
+  if (!list.some((r) => r.n.id === here)) here = list[0]?.n.id;
+  $('tree').innerHTML = list.map(({ n, up, level }) => {
+    const tag = n.id === edit?.id ? '' : diff.filter((d) => d[0] === n.id && d[1]).map((d) => d[1])[0] || (n.hidden ? 'Hidden' : ''), typing = edit?.id === n.id;
+    return `<li role="treeitem" data-id="${n.id}" aria-level="${level}" aria-setsize="${up.kids.length}" aria-posinset="${up.kids.indexOf(n) + 1}" aria-selected="${n.id === chosen}" ${n.kids.length ? `aria-expanded="${open.has(n.id)}"` : ''} aria-label="${esc(n.name || 'New category')}, ${say(total(n), 'product')}${tag ? ', ' + tag : ''}" tabindex="${n.id === here ? 0 : -1}" style="--level:${level}" class="${n.hidden ? 'is-off' : ''}">
+      <div class="node"><span class="grab" aria-hidden="true">${ui.icon('grip', 'sm')}</span><span class="fold" aria-hidden="true">${n.kids.length ? ui.icon('chevron-right', 'sm') : ''}</span>${typing ? `<input class="ui-input" id="word" value="${esc(n.name)}" aria-label="Name" maxlength="50" autocomplete="off">` : `<span class="word">${esc(n.name)}${tag ? `<span class="ui-badge">${tag}</span>` : ''}</span><span class="many">${total(n).toLocaleString('en-AU')}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="menu" data-ui-align="end" tabindex="${n.id === here ? 0 : -1}" aria-label="More for ${esc(n.name)}"><i data-ui-icon="more"></i></button>`}</div></li>`;
+  }).join('');
+  $('tree').hidden = !list.length; $('empty').hidden = !!list.length;
+  $('bar').hidden = !diff.length; $('see').textContent = `${say(diff.length, 'change')} not in the shop yet`; $('changes').innerHTML = diff.map((d) => `<li>${esc(d[2])}</li>`).join('');
+  shop();
+  if (focus) $('tree').querySelector(`[data-id="${focus}"]`)?.focus();
+}
+function shop() {
+  const seen = (n) => !n.hidden && total(n) > 0 && n.id !== edit?.id, top = root.kids.filter(seen), bar = top.slice(0, ON_BAR), rest = top.slice(ON_BAR);
+  const at = path(chosen)[0], more = { id: 'more', name: 'More', kids: rest }, now = rest.includes(at) ? more : bar.includes(at) ? at : bar[0];
+  const mark = (n) => (n.id === chosen ? `<mark>${esc(n.name)}</mark>` : esc(n.name));
+  $('shop-bar').innerHTML = [...bar, ...(rest.length ? [more] : [])].map((n) => `<button data-top="${n.id}" aria-pressed="${n === now}">${mark(n)}</button>`).join('');
+  const kids = now ? now.kids.filter(seen) : [];
+  $('shop-open').innerHTML = kids.map((k) => `<div><b>${mark(k)}</b>${k.kids.filter(seen).map((x) => `<span>${mark(x)}</span>`).join('')}</div>`).join('') || `<p>${now ? `${esc(now.name)} opens its ${say(total(now), 'product')} at once. Nothing is inside it.` : 'The menu is empty.'}</p>`;
+  const hidden = walk().slice(1).filter(({ n }) => n.hidden && n.name).map(({ n }) => n.name), bare = walk().slice(1).filter(({ n }) => !total(n) && !n.hidden && n.name).map(({ n }) => n.name);
+  $('off').textContent = [hidden.length ? `Hidden: ${hidden.join(', ')}.` : '', bare.length ? `Not shown while empty: ${bare.join(', ')}.` : ''].filter(Boolean).join(' ');
+}
+
+const snap = () => ({ root: copy(root), live: copy(live) });
+function told(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { root = was.root; live = was.live; edit = null; draw(here); ui.say('Undone'); } }); }
+/* Says why something cannot go there, or nothing when it can. */
+const refuse = (n, up, level) => (walk(n).some((x) => x.n === up) ? 'It cannot go inside itself' : level + tall(n) > DEEP ? `Only ${DEEP} levels deep` : '');
+function put(id, up, at, quiet) {
+  const s = spot(id), was = snap(), from = s.up, i = from.kids.indexOf(s.n);
+  if (from === up && (at === i || at === i + 1)) return draw(id);
+  from.kids.splice(i, 1); up.kids.splice(from === up && at > i ? at - 1 : at, 0, s.n);
+  if (up !== root) path(up.id).forEach((p) => open.add(p.id));
+  here = chosen = id; draw(id);
+  const next = up.kids[up.kids.indexOf(s.n) - 1], text = from === up ? `${s.n.name} is now ${next ? `after ${next.name}` : 'first'}` : `${s.n.name} moved to ${placeName(up)}${total(s.n) ? `, with ${inside(s.n)}` : ''}`;
+  if (quiet) ui.say(text); else told(text, was);
+}
+function nudge(id, step) { const { n, up } = spot(id), i = up.kids.indexOf(n), to = i + step; if (to < 0 || to >= up.kids.length) { ui.say(step < 0 ? 'Already first' : 'Already last'); return; } put(id, up, step < 0 ? to : to + 1, true); }
+function nest(id, deeper) {
+  const { n, up, level } = spot(id), i = up.kids.indexOf(n);
+  if (deeper) { const above = up.kids[i - 1], no = above ? refuse(n, above, level) : 'Nothing above it to go into'; if (no) { ui.toast(no, { kind: 'info' }); return; } put(id, above, above.kids.length); }
+  else if (up !== root) { const over = spot(up.id).up; put(id, over, over.kids.indexOf(up) + 1); }
+}
+
+function rename(id, fresh = null) { edit = { id, fresh }; if (id !== here) here = id; draw(); const w = $('word'); w.focus(); w.select(); }
+function finish(keep) {
+  if (!edit) return; const { id, fresh } = edit, s = spot(id), name = $('word').value.trim().replace(/\s+/g, ' '); edit = null;
+  if (fresh && (!keep || !name)) { s.up.kids.splice(s.up.kids.indexOf(s.n), 1); draw(s.up === root ? here : s.up.id); return; }
+  if (!keep || !name || name === s.n.name) { draw(id); return; }
+  if (s.up.kids.some((k) => k !== s.n && k.name.toLowerCase() === name.toLowerCase())) { edit = { id, fresh }; $('word').setAttribute('aria-invalid', 'true'); $('word').focus(); ui.toast(`${placeName(s.up)[0].toUpperCase() + placeName(s.up).slice(1)} already has ${name}`, { kind: 'bad' }); return; }
+  const before = s.n.name; if (fresh) { s.up.kids.splice(s.up.kids.indexOf(s.n), 1); } const was = snap(); if (fresh) s.up.kids.push(s.n); s.n.name = name; chosen = id; draw(id); told(fresh ? `${name} added` : `${before} is now ${name}`, was);
+}
+function addIn(up) { const n = { id: 'n' + ids++, name: '', hidden: false, own: 0, kids: [] }; up.kids.push(n); if (up !== root) open.add(up.id); rename(n.id, n.id); $('word').scrollIntoView({ block: 'center' }); }
+
+let going;
+function remove(id) {
+  const { n, up } = spot(id); going = id;
+  if (!n.kids.length && !n.own) { const was = snap(); up.kids.splice(up.kids.indexOf(n), 1); draw(up === root ? null : up.id); told(`${n.name} deleted. It was empty`, was); return; }
+  $('del-t').textContent = `Delete ${n.name}?`; $('del-w').textContent = `It holds ${inside(n)}. They stay, and need a new place.`;
+  const fits = walk().filter(({ n: p, level }) => (p !== root || !n.own) && p !== n && !walk(n).some((x) => x.n === p) && level + tall(n) - 1 <= DEEP);
+  fits.sort((a, b) => (b.n === up) - (a.n === up));
+  $('to').innerHTML = fits.map(({ n: p }) => `<option value="${p.id}">${p === root ? 'Top level' : path(p.id).map((x) => esc(x.name)).join(' / ')}${p === up ? ' (one level up)' : ''}</option>`).join('');
+  ui.open('del');
+}
+$('del').addEventListener('close', () => {
+  if ($('del').returnValue !== 'delete') return; const was = snap(), { n, up } = spot(going), to = spot($('to').value).n, i = up.kids.indexOf(n);
+  up.kids.splice(i, 1); to.own += n.own; if (to === up) to.kids.splice(i, 0, ...n.kids); else to.kids.push(...n.kids);
+  const what = inside(n); if (to !== root) open.add(to.id); chosen = to === root ? null : to.id; here = chosen || here; draw(chosen); told(`${n.name} deleted. ${what} moved to ${placeName(to)}`, was);
+});
+
+/* Move to: every place by name, for a phone, the keyboard and far moves. */
+let moving; const nav = ui.listbox($('where'), $('places'), { first: true, pick(o) { if (o.getAttribute('aria-disabled') === 'true') return; const up = spot(o.dataset.to).n; ui.close('move'); put(moving, up, up.kids.length); } });
+function places() {
+  const { n, up } = spot(moving), q = $('where').value.trim();
+  const list = walk().filter(({ n: p }) => p !== up && !walk(n).some((x) => x.n === p) && ui.matches(p === root ? 'Top level' : p.name, q)).map(({ n: p, level }) => ({ p, no: refuse(n, p, level) })).sort((a, b) => !!a.no - !!b.no);
+  $('places').innerHTML = list.map(({ p, no }) => `<div class="ui-option" role="option" data-to="${p.id}" ${no ? 'aria-disabled="true"' : ''}><span class="ui-two"><span>${p === root ? 'Top level' : ui.mark(p.name, q)}</span>${path(p.id).length > 1 ? `<small>in ${path(p.id).slice(0, -1).map((x) => esc(x.name)).join(' / ')}</small>` : ''}</span>${no ? `<span class="ui-option__end">${no}</span>` : ''}</div>`).join('') || `<p class="none">No category matches “${esc(q)}”</p>`;
+  nav.refresh();
+}
+function moveTo(id) { moving = id; const { n } = spot(id); $('move-t').textContent = `Move ${n.name}`; $('where').value = ''; places(); ui.open('move'); }
+$('where').addEventListener('input', places);
+
+/* Dragging: the top and bottom of a row mean before and after, its middle means inside. */
+let hover = 0, hoverOn = null;
+function lift(id) { const { n } = spot(id); finish(true); if (open.delete(id)) draw(); const g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = `<b>${esc(n.name)}</b>${inside(n) ? `<span>with ${inside(n)}</span>` : ''}<span class="aim"></span>`; document.body.append(g); drag = { id, g, aim: null }; $('tree').querySelector(`[data-id="${id}"]`).classList.add('is-lifted'); document.documentElement.classList.add('dragging'); }
+function follow(x, y) {
+  drag.g.style.translate = `${Math.min(x + 14, innerWidth - 290)}px ${y + 12}px`;
+  const box = $('tree').getBoundingClientRect(), all = [...$('tree').children]; all.forEach((li) => li.classList.remove('is-into', 'is-before', 'is-after'));
+  const li = x > box.left - 40 && x < box.right + 40 ? all.find((el) => { const r = el.getBoundingClientRect(); return y >= r.top && y < r.bottom; }) : null;
+  let text = '', no = ''; drag.aim = null;
+  if (li && li.dataset.id !== drag.id) {
+    const r = li.getBoundingClientRect(), part = (y - r.top) / r.height, t = spot(li.dataset.id), me = spot(drag.id).n;
+    let mode = part < .27 ? 'before' : part > .73 ? 'after' : 'into', up = t.up, at = t.up.kids.indexOf(t.n), lv = t.level;
+    if (mode === 'into') { up = t.n; at = t.n.kids.length; lv++; } else if (mode === 'after') { if (open.has(t.n.id) && t.n.kids.length) { up = t.n; at = 0; lv++; } else at++; }
+    no = refuse(me, up, lv - 1);
+    if (!no) { drag.aim = { up, at }; li.classList.add('is-' + mode); li.style.setProperty('--at', lv); text = mode === 'into' ? `Into ${t.n.name}` : up === spot(drag.id).up ? 'New order' : `Into ${placeName(up)}`; }
+    if (hoverOn !== li.dataset.id) { clearTimeout(hover); hoverOn = li.dataset.id; if (t.n.kids.length && !open.has(t.n.id)) hover = setTimeout(() => { if (!drag) return; open.add(hoverOn); draw(); $('tree').querySelector(`[data-id="${drag.id}"]`)?.classList.add('is-lifted'); follow(x, y); }, 700); }
+  } else { clearTimeout(hover); hoverOn = null; }
+  const a = drag.g.querySelector('.aim'); a.textContent = no || text; a.className = `aim ${no ? 'no' : 'to'}`; a.hidden = !a.textContent;
+  if (y > innerHeight - 60) scrollBy(0, 10); else if (y < 40) scrollBy(0, -10);
+}
+function land(ok) { const { id, g, aim } = drag; clearTimeout(hover); hoverOn = null; g.remove(); drag = null; dropped = Date.now(); document.documentElement.classList.remove('dragging'); if (ok && aim) put(id, aim.up, aim.at); else draw(id); }
+$('tree').addEventListener('pointerdown', (e) => {
+  const li = e.target.closest('li'); if (!li || e.button || e.target.closest('button, input, .fold') || (e.pointerType !== 'mouse' && !e.target.closest('.grab'))) return;
+  const x = e.clientX, y = e.clientY, id = li.dataset.id;
+  const go = (ev) => { if (!drag && Math.hypot(ev.clientX - x, ev.clientY - y) > 5) lift(id); if (drag) { ev.preventDefault(); follow(ev.clientX, ev.clientY); } };
+  const end = (ev) => { if (ev.type === 'keydown') { if (ev.key !== 'Escape' || !drag) return; ev.preventDefault(); } on.forEach(([t, f]) => removeEventListener(t, f, true)); if (drag) land(ev.type === 'pointerup'); };
+  const on = [['pointermove', go], ['pointerup', end], ['pointercancel', end], ['keydown', end]]; on.forEach(([t, f]) => addEventListener(t, f, true));
+});
+
+function pick(id) { here = chosen = id; draw(id); }
+function fold(id, on = !open.has(id)) { if (!spot(id).n.kids.length) return; if (on) open.add(id); else open.delete(id); if (!rows().some((r) => r.n.id === here)) here = id; draw(id); }
+$('tree').addEventListener('click', (e) => {
+  const id = e.target.closest('li')?.dataset.id; if (!id || Date.now() - dropped < 80 || e.target.closest('input')) return;
+  if (e.target.closest('[data-ui-menu]')) { target(id); return; }
+  if (edit) return; if (e.target.closest('.fold') && spot(id).n.kids.length) { here = id; fold(id); } else pick(id);
+});
+$('tree').addEventListener('dblclick', (e) => { const id = e.target.closest('li')?.dataset.id; if (id && e.target.closest('.word')) rename(id); });
+$('tree').addEventListener('focusout', (e) => { if (e.target.id === 'word' && edit && !$('word').hasAttribute('aria-invalid')) setTimeout(() => { if (edit && document.activeElement !== $('word')) finish(true); }); });
+$('tree').addEventListener('input', () => $('word')?.removeAttribute('aria-invalid'));
+$('tree').addEventListener('keydown', (e) => {
+  if (e.target.id === 'word') { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(e.key === 'Enter'); } return; }
+  if (e.target.getAttribute('role') !== 'treeitem') return; const id = e.target.dataset.id, all = rows(), i = all.findIndex((r) => r.n.id === id), { n, up } = all[i];
+  const go = (r) => { if (r) { here = r.n.id; draw(here); } };
+  const act = e.altKey ? { ArrowUp: () => nudge(id, -1), ArrowDown: () => nudge(id, 1), ArrowRight: () => nest(id, true), ArrowLeft: () => nest(id, false) }[e.key] : e.metaKey || e.ctrlKey ? null
+    : { ArrowDown: () => go(all[i + 1]), ArrowUp: () => go(all[i - 1]), Home: () => go(all[0]), End: () => go(all.at(-1)), ArrowRight: () => (n.kids.length && !open.has(id) ? fold(id, true) : n.kids.length && go(all[i + 1])), ArrowLeft: () => (open.has(id) && n.kids.length ? fold(id, false) : up !== root && go(all.find((r) => r.n === up))), Enter: () => pick(id), ' ': () => pick(id), F2: () => rename(id), m: () => moveTo(id), Delete: () => remove(id) }[e.key];
+  if (act) { e.preventDefault(); e.stopPropagation(); act(); }
+});
+
+let aimed;
+function target(id) { aimed = id; const { n, up, level } = spot(id), i = up.kids.indexOf(n), it = (a) => $('menu').querySelector(`[data-act="${a}"]`); $('hide-word').textContent = n.hidden ? 'Show in the shop' : 'Hide from the shop'; it('inside').hidden = level >= DEEP; it('up').disabled = !i; it('down').disabled = i === up.kids.length - 1; }
+$('menu').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return; const id = aimed;
+  requestAnimationFrame(() => ({ move: () => moveTo(id), up: () => nudge(id, -1), down: () => nudge(id, 1), rename: () => rename(id), inside: () => addIn(spot(id).n), delete: () => remove(id), hide() { const was = snap(), { n } = spot(id); n.hidden = !n.hidden; chosen = id; draw(id); told(n.hidden ? `${n.name} hidden. Its products can still be found by search` : `${n.name} is shown`, was); } })[act]());
+});
+$('shop-bar').addEventListener('click', (e) => { const id = e.target.closest('button')?.dataset.top; if (!id) return; chosen = id === 'more' ? root.kids.filter((k) => !k.hidden && total(k)).slice(ON_BAR)[0].id : id; here = chosen; draw(); $('shop-bar').querySelector('[aria-pressed="true"]')?.focus(); });
+$('which').addEventListener('ui:change', (e) => { $('both').dataset.show = e.detail.value; });
+$('add').addEventListener('click', () => { if (edit) finish(true); addIn(root); });
+$('drop').addEventListener('click', () => { const was = snap(); root = copy(live); edit = null; draw(here); told('Changes discarded', was); });
+$('publish').addEventListener('click', () => { const was = snap(), n = changes().length; live = copy(root); draw(here); told(`Published ${say(n, 'change')}. The shop shows them now`, was); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, id = (name) => walk().find((x) => x.n.name === name).n.id; ids = 0; edit = null;
+  root = { id: 'root', name: '', hidden: false, own: 0, kids: s === 'empty' ? [] : plant(START) }; live = copy(root); open = new Set(); chosen = here = null; $('both').dataset.show = 'tree';
+  if (s === 'empty') { draw(); return; }
+  open.add(id('Furniture')); if (s !== 'moving') open.add(id('Chairs')); chosen = here = id('Chairs');
+  if (s === 'changed') {
+    const take = (name) => { const x = spot(id(name)); x.up.kids.splice(x.up.kids.indexOf(x.n), 1); return x.n; };
+    spot(id('Office supplies')).n.kids.push(take('Storage')); spot(id('Kitchen')).n.name = 'Kitchenware'; open.delete(id('Furniture')); open.add(id('Office supplies')); chosen = here = id('Storage');
+  }
+  draw();
+  queueMicrotask(() => requestAnimationFrame(() => {
+    if (s === 'moving') { if (matchMedia('(max-width: 860px)').matches) { moveTo(id('Storage')); return; } lift(id('Storage')); const r = $('tree').querySelector(`[data-id="${id('Office supplies')}"]`).getBoundingClientRect(); follow(r.left + 190, r.top + r.height / 2); }
+    if (s === 'deleting') remove(id('Chairs'));
+  }));
+});
+</script>
+</body>
+</html>

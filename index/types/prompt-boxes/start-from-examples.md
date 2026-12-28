@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: New people, first runs and assistants that can do a known set of things
 - Avoid when: Daily users who know what to ask: the list takes room and is no longer read
 - Gains: Shows what is possible, with your own customers and dates; Little typing, which counts on a phone; People learn how much detail a good request has
-- Costs: Poor or old suggestions make the whole assistant look poor; Steers everybody to the same few questions; Must be made from live data to be worth reading
+- Costs: Poor or old suggestions make the whole assistant look poor; Steers everybody to the same few questions; No way to say which file or record to read
 - Seen in: Nielsen Norman Group research (suggestions that fill the field for editing), Open WebUI (saved prompts with parts to fill in)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/start-from-examples.html (add `?state=after-an-answer`, `?state=new-account`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/start-from-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/start-from-examples-phone.jpg)
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Empty box: four suggestions
 - Filled: changeable part selected, other values offered
 - After an answer: “Ask next”
-- New account: three general suggestions and “You have no invoices yet, so these are about getting started”
+- New account: three general suggestions, “You have no invoices yet, so these are about getting started”, and answers marked as general advice
 - Typing: only suggestions that match
 
 ## Keyboard

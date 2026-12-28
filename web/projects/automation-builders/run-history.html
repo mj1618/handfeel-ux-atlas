@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations: run history</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-main { min-height: 100dvh; } .ui-page { align-content: start; gap: 20px; }
+  .fix { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; padding: 14px 16px; border: 1px solid var(--bad); border-radius: var(--r-lg); } .fix > div:first-child { flex: 1 1 340px; min-width: 0; } .fix h2 { margin: 0; display: flex; gap: 8px; align-items: center; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .fix h2 .ui-icon { color: var(--bad); } .fix p { margin: 2px 0 0 28px; color: var(--text-muted); } .fix .ui-row { flex-wrap: wrap; } .fix .ui-select { min-width: 148px; }
+  /* people down, steps across: each cell is the day it happened */
+  .grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .grid th { padding: 8px 12px 8px 0; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); text-align: left; vertical-align: bottom; border-bottom: 1px solid var(--line-press); } .grid th:first-child { width: 27%; } .grid th b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+  .grid td { padding: 0 12px 0 0; height: 48px; border-bottom: 1px solid var(--line); color: var(--text-muted); } .grid tbody tr { cursor: pointer; } .grid tbody tr:hover { background: var(--wash-1); }
+  .grid td > span { display: flex; gap: 6px; align-items: center; } .grid .now { color: var(--text); } .grid .bad { color: var(--bad); font-weight: var(--fw-medium); } .grid .open { width: 100%; padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .foot { display: flex; gap: 16px; align-items: center; color: var(--text-muted); }
+  .miss { max-width: 620px; padding: 16px 0; display: grid; gap: 12px; justify-items: start; } .miss h2, .miss p { margin: 0; } .miss h2 { font-size: var(--fs-16); line-height: 24px; }
+  /* one run */
+  .run { margin: 0; padding: 0; list-style: none; } .run > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding-bottom: 20px; } .run > li::before { content: ""; position: absolute; left: 15.5px; top: 32px; bottom: 0; width: 1px; background: var(--line-field); } .run > li:last-child::before { display: none; }
+  .step__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); } .is-bad .step__i { background: none; border: 1px solid var(--bad); color: var(--bad); } .is-next .step__i { background: none; border: 1px dashed var(--line-field); color: var(--text-muted); }
+  .what { min-width: 0; padding-top: 6px; display: grid; gap: 2px; } .what p { margin: 0; } .what b { font-weight: var(--fw-medium); } .what small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .is-next .what b { font-weight: var(--fw-regular); color: var(--text-muted); } .what .act { display: grid; gap: 12px; margin-top: 10px; justify-items: start; } .what .act .ui-field { width: 100%; }
+  @media (max-width: 760px) {
+    .grid, .grid tbody, .grid tr { display: block; } .grid thead { display: none; } .grid tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); min-height: 60px; } .grid td { border: 0; height: auto; padding: 0; } .grid td:not(:first-child):not(.at) { display: none; } .grid td.at { text-align: right; padding-left: 12px; } .grid td.at::before { content: attr(data-step); display: block; font-size: var(--fs-13); line-height: 18px; } .grid td.at > span { justify-content: flex-end; }
+    .fix .ui-row, .fix .ui-select { width: 100%; } .fix .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-main"><div class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Automations</a></li><li aria-current="page">Run history</li></ol></nav><div class="ui-pagehead__title"><h1>New enquiry follow-up</h1><span class="ui-badge ui-badge--good">On</span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="edit">Edit steps</button></div></header>
+  <div id="full" class="ui-stack ui-stack--lg">
+    <section class="fix" id="fix" aria-label="Same problem for several people"></section>
+    <div class="ui-figs" role="tablist" aria-label="Runs in the last 30 days" id="figs"></div>
+    <div id="panel" class="ui-stack">
+      <div class="ui-control" style="max-width:320px"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a person" placeholder="Find a person" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div id="rows"></div></div>
+  </div>
+  <div id="none" hidden><div class="ui-empty"><i data-ui-art="calendar"></i><h3>It has not run yet</h3><p>It has been on since today, 9:30 am. The first person who sends the contact form appears here.</p><div class="ui-empty__actions"><button class="ui-btn" id="try">Try it on somebody</button></div></div></div>
+</div></main>
+<dialog class="ui-dialog ui-dialog--drawer" id="run" aria-labelledby="run-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="run-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="run-b"></div><div class="ui-dialog__foot" id="run-f"></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui, D = ui.date;
+  const FIRST = 'Hannah Marcus Aoife Priyanka Peter Yuki Deshawn Elena Omar Sofia Liam Ngaire Tomasz Fatima Joel Mei Isla Ravi Clara Ben Zara Hugo Leila Anton Ruth Diego Nina Oscar Tara Felix Amara Paul Ingrid Sean Lucia Kofi Marta Evan'.split(' ');
+  const LAST = 'Whitfield,Chen,Gallagher-Montgomery,Desai,Novak,Tanaka,Brooks,Petrova,Haddad,Ferreira,Walsh,Parata,Zielinski,Rahman,Bernstein,Lin,Campbell,Menon,Dubois,Harding,Ahmed,Bergmann,Karimi,Volkov,Adler,Morales,Castellano,Lindgren,OʼBrien,Weber,Nwosu,Fraser,Solberg,Doyle,Romano,Mensah,Kowalska,Pryce'.split(',');
+  const ABOUT = ['Price for 40 desks', 'Chairs for a training room', 'Delivery to Tasmania', 'Meeting table for 12', 'Height of the standing desk', 'Reception counter', 'Two more shelves'];
+  const day = (ago) => (ago === 0 ? 'Today' : D.text(D.addDays(D.today(), -ago)).replace(/ \d{4}$/, ''));
+  const STEPS = [['mail', 'Thank-you email'], ['check-circle', 'Task for the owner'], ['clock', 'Reply in 2 days?'], ['mail', 'Second email'], ['columns', 'Result']];
+  let runs, tab, all, giveTo, open;
+  /* a cell: [state, text]. done, now (waiting), bad, next, none */
+  function cells(r) {
+    const c = [['done', day(r.ago)]];
+    if (r.fail) return [...c, ['bad', 'Stopped'], ['next', ''], ['next', ''], ['next', '']];
+    c.push(r.skipped ? ['none', 'Skipped'] : ['done', day(r.fixed ? 0 : r.ago)]); const k = r.fixed ? 0 : r.ago;
+    if (r.out) return [...c, ['none', ''], ['none', ''], ['done', 'Taken out']];
+    if (k < 2) return [...c, ['now', `Until ${day(k - 2)}`], ['next', ''], ['next', '']];
+    if (r.reply) return [...c, ['done', 'Yes'], ['none', ''], ['done', 'In conversation']];
+    c.push(['done', 'No'], ['done', day(k - 2)]);
+    return [...c, k < 7 ? ['now', `Until ${day(k - 7)}`] : ['done', 'Closed']];
+  }
+  const kind = (r) => (r.fail ? 'bad' : cells(r).some((c) => c[0] === 'now') ? 'now' : 'done');
+  const make = () => FIRST.map((f, i) => ({ id: i, name: `${f} ${LAST[i]}`, about: ABOUT[i % 7], ago: i < 17 ? Math.floor(i * 7 / 17) : 7 + Math.floor((i - 17) * 23 / 21), time: `${8 + (i * 5) % 9 > 12 ? (8 + (i * 5) % 9) - 12 : 8 + (i * 5) % 9}:${String((i * 17) % 60).padStart(2, '0')} ${8 + (i * 5) % 9 >= 12 ? 'pm' : 'am'}`, reply: i > 16 && i % 5 !== 1 && i % 3 !== 2, fail: [4, 7, 11].includes(i) }));
+
+  function draw() {
+    const n = (k) => runs.filter((r) => kind(r) === k).length, bad = runs.filter((r) => r.fail);
+    $('#fix').hidden = !bad.length; if (bad.length && !$('#to')) $('#fix').innerHTML = `<div><h2>${icon('alert')}<span id="fix-n"></span></h2><p>The task goes to Tom Ellery, whose account was closed on 22 Dec.</p></div><div class="ui-row"><span class="ui-select"><select id="to" aria-label="Give these tasks to">${['Priya Nair', 'Sam Okoro'].map((p) => `<option value="${p}">Give to ${p}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary" id="all-on"></button></div>`;
+    if (bad.length) { $('#fix-n').textContent = `${bad.length === 1 ? '1 person' : `${bad.length} people`} stopped at “Task for the owner”`; $('#all-on').textContent = bad.length === 1 ? 'Carry on' : `Carry on for all ${bad.length}`; }
+    [['all', runs.length], ['bad', n('bad')], ['now', n('now')], ['done', n('done')]].forEach(([k, v]) => { const f = $(`#figs [data-value="${k}"]`); $('b', f).textContent = v; if (k === 'bad') f.classList.toggle('ui-fig--bad', v > 0); });
+    rows();
+  }
+  function rows() {
+    const q = $('#q').value.trim(), hit = runs.filter((r) => (tab === 'all' || q || kind(r) === tab) && ui.matches(`${r.name} ${r.about}`, q)), list = all || q ? hit : hit.slice(0, 12);
+    if (!hit.length) { $('#rows').innerHTML = q && ui.matches('Grace Lindqvist Two more shelves', q) ? `<div class="miss"><h2>Grace Lindqvist: did not start</h2><p>She sent the quote request form on 21 Dec, 4:02 pm. This one starts with the contact form only.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" id="start">Start it for Grace now</button><button class="ui-btn ui-btn--ghost" id="rule">Start with both forms</button></div></div>` : `<div class="miss"><p>${q ? `Nobody called “${esc(q)}” sent the contact form in the last 30 days.` : tab === 'bad' ? 'Nobody is stopped.' : 'Nobody here at the moment.'}</p></div>`; return; }
+    $('#rows').innerHTML = `<table class="grid"><thead><tr><th scope="col">Person</th>${STEPS.map((s) => `<th scope="col"><b>${s[1]}</b></th>`).join('')}</tr></thead><tbody>${list.map((r) => { const c = cells(r); let at = c.findIndex((x) => x[0] === 'now' || x[0] === 'bad'); if (at < 0) at = 4; return `<tr data-id="${r.id}"><td><button class="open" data-open="${r.id}"><span class="ui-two"><span>${ui.mark(r.name, q)}</span><small>${esc(r.about)}</small></span></button></td>${c.map((x, i) => `<td class="${i === at ? 'at' : ''}" data-step="${STEPS[i][1]}"><span class="${x[0]}">${x[0] === 'bad' ? icon('alert', 'sm') : x[0] === 'now' ? icon('clock', 'sm') : ''}${x[1] || '<span class="ui-sr">Not reached</span>'}</span></td>`).join('')}</tr>`; }).join('')}</tbody></table>${hit.length > list.length ? `<div class="foot" style="padding-top:12px"><button class="ui-btn" id="rest">Show all ${hit.length}</button></div>` : ''}`;
+  }
+  $('#figs').innerHTML = [['all', 'Started in 30 days'], ['bad', 'Stopped'], ['now', 'Under way'], ['done', 'Finished']].map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel"><b></b><span>${t}</span></button>`).join('');
+  $('#figs').addEventListener('ui:change', (e) => { tab = e.detail.value; all = false; rows(); });
+  $('#q').addEventListener('input', rows);
+  $('#rows').addEventListener('click', (e) => {
+    if (e.target.closest('#rest')) { all = true; rows(); return $$open(12); }
+    if (e.target.closest('#start')) { runs.unshift({ id: 99, name: 'Grace Lindqvist', about: 'Two more shelves', ago: 0, time: 'just now' }); draw(); $('.open').focus(); return ui.toast('Started. The thank-you email went to Grace.', { kind: 'good' }); }
+    if (e.target.closest('#rule')) return ui.toast('The first step opens, with the list of forms.', { kind: 'info' });
+    const tr = e.target.closest('tr[data-id]'); if (tr) show(+tr.dataset.id, $('.open', tr));
+  });
+  const $$open = (i) => document.querySelectorAll('.open')[i]?.focus();
+  $('#fix').addEventListener('click', (e) => { if (e.target.closest('#all-on')) carry(runs.filter((r) => r.fail), $('#to').value); });
+  function carry(list, who, skip) {
+    const n = list.length; list.forEach((r) => { r.fail = false; r.fixed = true; r.who = who; r.skipped = skip; }); draw(); $('#figs [aria-selected="true"]').focus();
+    ui.toast(skip ? `${list[0].name} goes on without the task` : `${n === 1 ? list[0].name : `${n} people`} carried on. ${n === 1 ? 'The task is' : 'Tasks are'} with ${who}, no email was sent twice.`, { kind: 'good', action: 'Undo', onAction() { list.forEach((r) => { r.fail = true; r.fixed = r.skipped = false; }); $('#fix').innerHTML = ''; draw(); } });
+  }
+  /* ---- one run ---- */
+  function show(id, by) {
+    const r = open = runs.find((x) => x.id === id), c = cells(r), k = r.fixed ? 0 : r.ago; $('#run-t').textContent = r.name;
+    const li = (i, title, note, cls = '', more = '') => `<li class="${cls}"><span class="step__i">${icon(cls === 'is-bad' ? 'alert' : i)}</span><div class="what"><p><b>${title}</b></p><small>${note}</small>${more}</div></li>`;
+    const out = [li('bolt', `Sent the contact form: ${esc(r.about)}`, `${day(r.ago)}, ${r.time}`), li('mail', 'Got the email “Thanks for your enquiry”', `${day(r.ago)}, ${r.time}. Delivered`)];
+    if (r.fail) out.push(li('check-circle', 'The task was not created', `${day(r.ago)}, ${r.time}. It goes to Tom Ellery, whose account was closed on 22 Dec`, 'is-bad', `<div class="act"><div class="ui-field"><label class="ui-label" for="to1">Give the task to</label><span class="ui-select"><select id="to1"><option>Priya Nair</option><option>Sam Okoro</option></select></span></div><p class="ui-help">It goes on from this step. The email is not sent again.</p></div>`), li('clock', 'Wait 2 days for a reply', 'Not reached yet', 'is-next'));
+    else {
+      out.push(r.skipped ? li('check-circle', 'The task was skipped', `${day(0)}, by you`) : li('check-circle', `Task “Call ${esc(r.name.split(' ')[0])}” for ${r.who ?? 'Sam Okoro'}`, `${day(k)}${r.fixed ? ', just now' : `, ${r.time}`}`));
+      if (r.out) out.push(li('stop', 'Taken out', `${day(0)}, by you. Nothing more is sent`));
+      else if (k < 2) out.push(li('clock', 'Waiting for a reply', `Until ${day(k - 2)}. Then the second email goes out`, '', ''), li('mail', 'Email “Are you still looking?”', 'If there is no reply', 'is-next'));
+      else if (r.reply) out.push(li('chat', 'Replied', `Checked on ${day(k - 2)}`), li('columns', 'Moved to “In conversation”', `${day(k - 2)}. It ended here`));
+      else { out.push(li('clock', 'No reply', `Checked on ${day(k - 2)}`), li('mail', 'Got the email “Are you still looking?”', `${day(k - 2)}. Delivered`)); out.push(k < 7 ? li('clock', 'Waiting', `Until ${day(k - 7)}. Then it moves to “Closed, no reply”`) : li('columns', 'Moved to “Closed, no reply”', `${day(k - 7)}. It ended here`)); }
+    }
+    $('#run-b').innerHTML = `<ol class="run">${out.join('')}</ol>`; const st = kind(r);
+    $('#run-f').hidden = st === 'done'; $('#run-f').innerHTML = st === 'bad' ? '<button class="ui-btn" data-ui-close="skip">Skip this step</button><button class="ui-btn ui-btn--primary" data-ui-close="on">Carry on from here</button>' : '<button class="ui-btn" data-ui-close="out">Take out</button>';
+    ui.open('run', by);
+  }
+  $('#run').addEventListener('close', (e) => {
+    const v = e.target.returnValue, r = open; e.target.returnValue = ''; if (v === 'on') carry([r], $('#to1').value); if (v === 'skip') carry([r], null, true);
+    if (v === 'out') { r.out = true; draw(); ui.toast(`${r.name} is out. Nothing more is sent.`, { action: 'Undo', onAction() { r.out = false; draw(); } }); $('#figs [aria-selected="true"]').focus(); }
+  });
+  $('#edit').onclick = () => ui.toast('The step builder opens.', { kind: 'info' }); $('#try').onclick = () => ui.toast('The test run opens.', { kind: 'info' });
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail?.state ?? ui.state; runs = make(); tab = 'all'; all = false; $('#fix').innerHTML = ''; $('#q').value = s === 'did-not-start' ? 'grace' : ''; $('#full').hidden = s === 'no-runs'; $('#none').hidden = s !== 'no-runs';
+    draw(); if (s === 'stopped-run') setTimeout(() => show(4, $('.open')), 0); if (s === 'all-well') { runs.forEach((r) => { r.fail = false; }); draw(); }
+  });
+})();
+</script>
+</body>
+</html>

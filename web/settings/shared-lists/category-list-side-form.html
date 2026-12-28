@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category list with side form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; margin-inline: auto; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; }
+  .side { position: sticky; top: var(--sp-4); }
+  .side .ui-card { padding: var(--sp-5); }
+  .find { margin-bottom: var(--sp-3); max-width: 320px; }
+  #form { display: grid; gap: var(--sp-5); }
+  #form-title { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  #form .ui-help, .near { overflow-wrap: anywhere; }
+  .near { display: flex; gap: var(--sp-2); margin: var(--sp-2) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .near > .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .acts .ui-btn--danger-quiet { margin-left: auto; }
+  .leave { display: grid; gap: var(--sp-3); padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); }
+  .leave p { margin: 0; overflow-wrap: anywhere; }
+
+  tbody tr { cursor: pointer; }
+  .plain tbody tr { cursor: default; }
+  .open-it { display: grid; align-content: center; min-height: 26px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); }
+  .open-it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .open-it small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .open-it b .ui-badge { margin-left: 6px; }
+  tr[aria-current="true"] > td { background: var(--wash-accent); }
+  tr.is-new > td { animation: arrive 2.4s var(--ease-out); }
+  @keyframes arrive { 0%, 40% { background: var(--wash-accent); } }
+  .do { width: 88px; white-space: nowrap; text-align: right; }
+  .count { min-width: 90px; }
+  #rows > tr > td { padding-block: 7px; }
+  .moves { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); font-size: var(--fs-13); }
+  .moves li { display: flex; gap: var(--sp-2); } .moves .ui-icon { flex: none; color: var(--text-muted); }
+  #del .ui-dialog__body { display: grid; gap: var(--sp-5); } #del p { margin: 0; }
+  .phone-only { display: none; }
+  .note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  @media (max-width: 860px) {
+    .both { grid-template-columns: minmax(0, 1fr); } .side:not(.is-read) { display: none; } .side.is-read { position: static; order: -1; }
+    .phone-only { display: inline-flex; } .find { max-width: none; }
+    tr.is-new > td { animation: none; } tr.is-new { animation: arrive 2.4s var(--ease-out); } .do { display: none; } .open-it { min-height: 44px; } #rows > tr > td { padding-block: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Product categories</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary phone-only" id="add-phone"><i data-ui-icon="plus"></i>Add category</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div class="both">
+    <section aria-label="Categories">
+      <div class="ui-control find" id="find-box"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a category" aria-label="Find a category" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
+      <div class="ui-tablewrap" id="wrap">
+        <table class="ui-table ui-table--reflow" id="table">
+          <thead><tr>
+            <th id="h-name"><button class="ui-sort" data-by="name">Category<i data-ui-icon="arrow-down"></i></button></th>
+            <th class="is-num count" id="h-n"><button class="ui-sort" data-by="n">Products<i data-ui-icon="arrow-down"></i></button></th>
+            <th class="do" id="h-do"><span class="ui-sr">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="none" hidden></div>
+    </section>
+    <aside class="side" id="side" aria-label="Add or edit"><div class="ui-card" id="desk">
+      <form id="form" novalidate>
+        <h2 id="form-title" tabindex="-1">Add a category</h2>
+        <div class="ui-field">
+          <label class="ui-label" for="name">Name</label>
+          <input class="ui-input" id="name" autocomplete="off" maxlength="60" aria-describedby="name-err name-help near">
+          <p class="ui-error" id="name-err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+          <p class="ui-help" id="name-help">Shoppers see this in the menu and in filters.</p>
+          <div class="near" id="near" role="status" hidden></div>
+        </div>
+        <div class="ui-field">
+          <label class="ui-label" for="desc">Description <span class="ui-label__hint">Optional</span></label>
+          <textarea class="ui-textarea" id="desc" rows="3" aria-describedby="desc-help"></textarea>
+          <p class="ui-help" id="desc-help">Says what belongs here, so everybody sorts the same way.</p>
+        </div>
+        <div class="leave" id="leave" role="alert" hidden><p></p><div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" id="leave-save">Save</button><button class="ui-btn ui-btn--sm" type="button" id="leave-drop">Discard</button></div></div>
+        <div class="acts"><button class="ui-btn ui-btn--primary" id="save">Add category</button><button class="ui-btn" type="button" id="cancel" hidden>Cancel</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="remove" hidden>Delete</button></div>
+        <p class="note" id="fixed" hidden>This category cannot be deleted. Products without a category are kept here.</p>
+      </form>
+      <div id="read" hidden><p class="note">You can look at categories. Only managers can add, rename or delete them.</p></div>
+    </div></aside>
+  </div>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="form-title" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__body" id="hand"></div></dialog>
+
+<dialog class="ui-dialog" id="del" aria-labelledby="del-title">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="ui-field"><label class="ui-label" for="to" id="to-label"></label><span class="ui-select"><select id="to"></select></span><p class="ui-help">The products stay in the shop. Only their category changes.</p></div>
+    <div id="also"><p class="ui-strong" style="margin-bottom:8px">Also changes</p><ul class="moves" id="moves"></ul></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="delete" id="del-go"></button></div>
+</dialog>
+
+<script>
+/* An online home shop: categories with what is in them, and where else each is used. */
+const START = [
+  ['Bathroom', 'Mats, bins, shelves and soap dishes', 38], ['Bedding', 'Sheets, quilts, pillows and covers', 64, ['menu']],
+  ['Curtains and blinds', '', 33], ['Cushions and throws', '', 47, ['menu']],
+  ['Furniture', 'Anything you sit at, on or in front of', 182, ['menu', 'Free delivery over $300']], ['Gift cards', '', 4],
+  ['Kitchen', 'Cookware, tableware, jars and linen', 149, ['menu']], ['Lighting', 'Lamps, pendants and bulbs', 148, ['menu']],
+  ['Office supplies', '', 101], ['Outdoor', 'Garden furniture, pots and lanterns', 52, ['menu']],
+  ['Rugs', 'All sizes, with runners and door mats', 28, ['menu', 'Winter rugs 20% off']], ['Seasonal', 'Christmas and Easter. Empty until October', 0],
+  ['Storage and shelving', 'Bookshelves, boxes, hooks and baskets', 35], ['Uncategorised', 'Products nobody has sorted yet', 12, [], true],
+].map(([name, desc, n, uses = [], fixed = false], i) => ({ id: 'c' + i, name, desc, n, uses, fixed }));
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const count = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'product' : 'products'}`;
+let cats = structuredClone(START), sort = 'name', down = false, query = '', editing = null, next = 100, fresh = null, readOnly = false, going = null, after = null;
+
+/* Nearly the same word: case, accents, "&", plurals, one wrong letter, or one whole word of a longer name. */
+const plainWord = (w) => w.replace(/ies$/, 'y').replace(/(ss|sh|ch|x)es$/, '$1').replace(/([^s])s$/, '$1');
+const key = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w && w !== 'and').map(plainWord).sort().join(' ');
+function oneOff(a, b) {
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+function alike(text) {
+  const k = key(text); if (k.length < 3) return null;
+  const others = cats.filter((c) => c.id !== editing && !c.fixed);
+  return others.find((c) => key(c.name) === k) || others.find((c) => oneOff(key(c.name), k) || key(c.name).split(' ').some((w) => w === k || oneOff(w, k)));
+}
+const same = (text) => cats.find((c) => c.id !== editing && c.name.toLowerCase() === text.trim().toLowerCase());
+
+function draw() {
+  const list = cats.filter((c) => ui.matches(c.name + ' ' + c.desc, query)).sort((a, b) => (sort === 'n' ? a.n - b.n : a.name.localeCompare(b.name)) * (down ? -1 : 1) || a.name.localeCompare(b.name));
+  const real = cats.filter((c) => !c.fixed).length, all = cats.reduce((s, c) => s + c.n, 0);
+  $('lead').textContent = real ? `${cats.length} categories for ${count(all)}` : 'Groups that shoppers use to find a product';
+  $('table').classList.toggle('plain', readOnly);
+  $('rows').innerHTML = list.map((c) => {
+    const words = `<b>${ui.mark(c.name, query)}${c.fixed ? ' <span class="ui-badge">Default</span>' : ''}</b>${c.desc ? `<small>${ui.mark(c.desc, query)}</small>` : ''}`;
+    return `<tr data-id="${c.id}" class="${c.id === fresh ? 'is-new' : ''}" ${c.id === editing ? 'aria-current="true"' : ''}>
+      <td data-m="title">${readOnly ? `<span class="open-it" style="cursor:default">${words}</span>` : `<button class="open-it" type="button">${words}</button>`}</td>
+      <td class="is-num count" data-m="end">${c.n ? c.n.toLocaleString('en-AU') : '<span class="ui-muted">0</span>'}</td>
+      <td class="do">${readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="edit" aria-label="Edit ${esc(c.name)}"><i data-ui-icon="edit"></i></button>${c.fixed ? '<span style="display:inline-block;width:32px"></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="delete" aria-label="Delete ${esc(c.name)}"><i data-ui-icon="trash"></i></button>`}`}</td></tr>`;
+  }).join('');
+  for (const [id, by] of [['h-name', 'name'], ['h-n', 'n']]) $(id).setAttribute('aria-sort', sort === by ? (down ? 'descending' : 'ascending') : 'none');
+  $('h-do').hidden = readOnly; if (readOnly) document.querySelectorAll('td.do').forEach((td) => td.remove());
+  const empty = !real && !query;
+  $('find-box').hidden = empty; $('wrap').hidden = !list.length || empty; $('none').hidden = !!list.length && !empty;
+  $('none').className = 'ui-empty';
+  $('none').innerHTML = empty ? `<i data-ui-art="box"></i><h3>No categories yet</h3><p>Start with the five or six groups your shoppers would ask for, such as Furniture or Lighting.</p>`
+    : `<h3>No category matches “${esc(query)}”</h3><p>Look for a shorter word, or add it.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear search</button>${readOnly ? '' : `<button class="ui-btn" id="add-it">Add “${esc(query)}”</button>`}</div>`;
+}
+
+/* The form has two jobs, and says in its title and button which one it is doing. */
+const current = () => cats.find((c) => c.id === editing);
+const dirty = () => { const c = current(); return c ? $('name').value.trim() !== c.name || $('desc').value.trim() !== c.desc : false; };
+function fill(c, focus = true) {
+  editing = c?.id || null; after = null;
+  $('form-title').textContent = c ? `Edit ${c.name}` : 'Add a category';
+  $('name').value = c?.name || ''; $('desc').value = c?.desc || '';
+  $('save').textContent = c ? 'Save changes' : 'Add category';
+  $('cancel').hidden = !c && !small.matches; $('remove').hidden = !c || c.fixed; $('fixed').hidden = !c?.fixed; $('leave').hidden = true;
+  wrong(''); hint(); draw();
+  if (small.matches && focus) ui.open('sheet');
+  if (focus) { $('name').focus(); if (c) $('name').select(); }
+}
+function wrong(text) { $('name-err').hidden = !text; $('name-help').hidden = !!text; $('name-err').querySelector('span').textContent = text; if (text) $('name').setAttribute('aria-invalid', 'true'); else $('name').removeAttribute('aria-invalid'); }
+function hint() {
+  const c = current(), text = $('name').value.trim(), twin = alike(text), box = $('near');
+  const renamed = c && text && text !== c.name;
+  $('name-help').textContent = renamed ? `Changes the name on ${count(c.n)}${c.uses.length ? ` and in ${c.uses.map(place).join(', ')}` : ''}. Old links keep working.` : 'Shoppers see this in the menu and in filters.';
+  const html = twin && !same(text) ? `${ui.icon('info', 'sm')}<span>You already have <b>${esc(twin.name)}</b>, with ${count(twin.n)}. <button class="ui-link" type="button" id="use">Edit that one</button></span>` : '';
+  if (box.dataset.now !== html) { box.dataset.now = html; box.innerHTML = html; box.hidden = !html; }
+}
+const place = (u) => (u === 'menu' ? 'the shop menu' : `the discount “${u}”`);
+function open(c) {
+  if (editing !== c?.id && dirty()) { after = c; $('leave').querySelector('p').textContent = `Save your changes to ${current().name} first?`; $('leave').hidden = false; $('leave-save').focus(); return; }
+  fill(c);
+}
+function undoable(text, was) {
+  ui.toast(text, { action: 'Undo', ms: 10000, onAction() { cats = was; fresh = null; fill(null, false); ui.say('Undone'); } });
+}
+function save() {
+  const name = $('name').value.trim().replace(/\s+/g, ' '), desc = $('desc').value.trim();
+  if (!name) { wrong('Give the category a name'); $('name').focus(); return false; }
+  if (same(name)) { wrong(`There is already a category called ${same(name).name}`); $('name').focus(); return false; }
+  const was = structuredClone(cats), c = current();
+  if (c) {
+    const old = c.name; Object.assign(c, { name, desc }); fresh = c.id;
+    const go = after; ui.close('sheet'); fill(go || null, !!go);
+    undoable(old !== name ? `${old} is now ${name} on ${count(c.n)}` : `${name} saved`, was);
+  } else {
+    const made = { id: 'c' + next++, name, desc, n: 0, uses: [], fixed: false }; cats.push(made); fresh = made.id;
+    if (query && !ui.matches(name, query)) { query = ''; $('find').value = ''; }
+    ui.close('sheet'); fill(null, false); if (!small.matches) $('name').focus();
+    undoable(`${name} added`, was);
+  }
+  document.querySelector('.is-new')?.scrollIntoView({ block: 'nearest' });
+  return true;
+}
+function remove(c) {
+  if (!c.n && !c.uses.length) { const was = structuredClone(cats); cats = cats.filter((x) => x !== c); ui.close('sheet'); fill(null, false); undoable(`${c.name} deleted. It was empty`, was); return; }
+  going = c; ui.close('sheet');
+  $('del-title').textContent = `Delete ${c.name}?`; $('to-label').textContent = `Move its ${count(c.n)} to`;
+  $('to').innerHTML = cats.filter((x) => x !== c).sort((a, b) => b.fixed - a.fixed || a.name.localeCompare(b.name)).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  sum(); ui.open('del');
+}
+function sum() {
+  const to = cats.find((x) => x.id === $('to').value);
+  $('del-go').textContent = `Delete and move ${count(going.n)}`;
+  $('also').hidden = !going.uses.length;
+  $('moves').innerHTML = going.uses.map((u) => `<li>${ui.icon(u === 'menu' ? 'list' : 'percent', 'sm')}<span>${u === 'menu' ? `Shop menu: the link to ${esc(going.name)} goes away` : `Discount “${esc(u)}”: will apply to ${esc(to.name)}`}</span></li>`).join('');
+}
+
+const small = matchMedia('(max-width: 860px)');
+const seat = () => { const f = $('form'); if (small.matches) $('hand').append(f); else { ui.close('sheet'); $('desk').prepend(f); } $('cancel').hidden = !editing && !small.matches; };
+small.addEventListener('change', seat);
+
+$('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+$('name').addEventListener('input', () => { wrong(''); hint(); });
+$('name').addEventListener('blur', () => { const twin = same($('name').value); if (twin && $('name').value.trim()) wrong(`There is already a category called ${twin.name}`); });
+$('near').addEventListener('click', (e) => { if (e.target.id === 'use') fill(alike($('name').value)); });
+$('cancel').addEventListener('click', () => { ui.close('sheet'); fill(null, false); });
+$('remove').addEventListener('click', () => remove(current()));
+$('leave-save').addEventListener('click', save); $('leave-drop').addEventListener('click', () => fill(after));
+$('add-phone').addEventListener('click', () => fill(null));
+$('rows').addEventListener('click', (e) => {
+  if (readOnly) return; const c = cats.find((x) => x.id === e.target.closest('tr')?.dataset.id); if (!c) return;
+  if (e.target.closest('[data-do="delete"]')) remove(c); else open(c);
+});
+document.querySelector('thead').addEventListener('click', (e) => { const by = e.target.closest('[data-by]')?.dataset.by; if (!by) return; if (sort === by) down = !down; else { sort = by; down = by === 'n'; } draw(); });
+$('find').addEventListener('input', () => { query = $('find').value.trim(); draw(); });
+$('none').addEventListener('click', (e) => {
+  if (e.target.id === 'clear') { query = $('find').value = ''; draw(); $('find').focus(); }
+  if (e.target.id === 'add-it') { const text = query; query = $('find').value = ''; fill(null); $('name').value = text[0].toUpperCase() + text.slice(1); hint(); }
+});
+$('to').addEventListener('change', sum);
+$('del').addEventListener('close', () => {
+  if ($('del').returnValue !== 'delete') return;
+  const was = structuredClone(cats), to = cats.find((x) => x.id === $('to').value), gone = going;
+  to.n += gone.n; to.uses = [...new Set([...to.uses, ...gone.uses.filter((u) => u !== 'menu')])]; cats = cats.filter((x) => x.id !== gone.id); fresh = to.id;
+  fill(null, false); document.querySelector('.is-new .open-it')?.focus(); undoable(`${gone.name} deleted. ${count(gone.n)} moved to ${to.name}`, was);
+});
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, by = (n) => cats.find((c) => c.name === n);
+  cats = s === 'empty' ? START.filter((c) => c.fixed).map((c) => ({ ...c, n: 0 })) : structuredClone(START);
+  readOnly = s === 'read-only'; query = $('find').value = ''; fresh = null;
+  $('form').hidden = readOnly; $('read').hidden = !readOnly; $('side').classList.toggle('is-read', readOnly); $('add-phone').hidden = readOnly;
+  if (readOnly) $('desk').append($('read'));
+  seat(); fill(null, false);
+  queueMicrotask(() => requestAnimationFrame(() => {
+    if (s === 'adding') { fill(null); $('name').value = 'Cushion'; hint(); }
+    if (s === 'editing') { fill(by('Rugs')); $('name').value = 'Rugs and mats'; hint(); }
+    if (s === 'in-use') remove(by('Rugs'));
+  }));
+});
+</script>
+</body>
+</html>

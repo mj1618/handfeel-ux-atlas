@@ -23,7 +23,7 @@ Rebuild it with the product's own components.
 5. Right, 384 px, stays in view while the invoice scrolls: "Left to pay", the amount in 32 px, the due day with the days left
 6. Below it one choice between card and bank transfer. The chosen one opens its fields or its details right under its name
 7. Where the receipt goes, filled in with the address the invoice went to
-8. One button with the amount in it. Below it two quiet buttons: Ask a question, Not for you?
+8. One button with the amount in it. Below it three quiet buttons: Ask a question, Not for you?, Copy link for a colleague
 
 ## Flow
 
@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - The amount is always what is left, never the total. Earlier payments are lines on the invoice with their dates
 - Fields are checked when a person leaves them, and again on Pay. Focus goes to the first wrong one
 - Changing between card and bank transfer keeps what was typed
+- While the bank answers, nothing in the panel can be changed or pressed
 - A refused card keeps the number and the expiry, empties the security code, and says that nothing was taken
 - With bank transfer the button says "I have sent the transfer". It stops the reminders and shows "Waiting for $4,620.00"; "I have not sent it" takes it back
 - The link stays the same for the life of the invoice. Opened after payment it shows the receipt, not a form
@@ -85,7 +86,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 
 ## The same job elsewhere
 
-- phone: The same page in one column with the amount in a bar at the bottom. When most open it there, use the payment link page. See [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one Pay button. Details are folded.
+- phone: The same page in one column with the amount in a bar at the bottom. When most open it there, use the payment link page. See [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
 - tablet: Upright: one column as on a phone. Sideways: invoice and panel beside each other.
 - paper: The printed invoice carries the same amount, account and reference, and a code that opens this page.
 - email: Sender, amount, due day and one button. The PDF is attached for the bookkeeper.
@@ -93,7 +94,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 
 ## Also consider
 
-- [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one Pay button. Details are folded.
+- [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md): The amount in large figures, who asks for it, and one button to pay. Details are folded.
 - [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md): Check the invoice, add a note, and send it to a colleague who pays.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
@@ -101,7 +102,7 @@ One column: title, invoice, then payment. A bar at the bottom shows the amount, 
 ## Tested by agents, not by people
 
 - Feel: Calm and complete. The bill and the payment sit side by side, so there is nothing to look for.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.5 of 7
-- Easy: Every line, the tax number and what is left are in view before any press; The refusal says nothing was taken and keeps the card number; After paying, the same page is the receipt
-- Hard: On a phone the payment is a full screen further down; the bar brings you there; Passing it to a colleague is hidden under "Not for you?"
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Easy: Every line, the tax number and what is left are in view before any press; A refused card keeps its number, and the bank details are one press away; After paying, the same page is the receipt
+- Hard: On a phone the payment is a full screen further down. The bar brings you there
 - Verdict: ship

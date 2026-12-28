@@ -95,9 +95,9 @@ Made for it. Tabs are 48 px high, the send button has a 44 px target, and the no
 
 ## Tested by agents, not by people
 
-- Feel: Quick and calm for sending tasks on. For questions about the whole project you open tab after tab and remember.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 5.1 of 7
-- Easy: One press sends a task on, and you stay where you are; Full names are on the cards; Same presses on a phone as on a laptop
-- Hard: Finding everything one person has means looking through every tab; The late task in another column stays out of sight; At 1280 px half the screen is empty
-- Still open: No search or person filter, so it needs another view beside it for questions about a person.
+- Feel: The quickest way to send work on, the same on a phone and a laptop. The rest of the project is behind tabs.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
+- Easy: One press sends a task on, and you stay where you are; Full names are on the cards; Dragging onto a tab, swiping and arrow keys all work too
+- Hard: The other late task was in a tab you had to think of opening; No search and no person filter; At 1280 px half the screen is empty
+- Still open: Questions about one person need another view beside it.
 - Verdict: ship

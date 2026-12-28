@@ -74,7 +74,7 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 
 - phone: The same list as a sheet at the thumb. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
 - watch: Four big rows under a reminder: Later today, Tomorrow, Friday, No date.
-- desktop: In a command menu: write "due fri" on the selected task. See [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
+- desktop: In a command menu: write "due fri" on the selected task. See [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - email: Three links under a reminder that move it to tomorrow, Friday or next week.
 
 ## Also consider

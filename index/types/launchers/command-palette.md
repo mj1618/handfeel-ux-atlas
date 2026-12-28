@@ -3,20 +3,20 @@
 
 Press Cmd+K, type a few letters, and open a page or start an action.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products people use all day, with more pages, records and actions than a sidebar can show.
 - Avoid when: People visit now and then, or records have many actions each: then a visible field or an action panel serves better.
 - Gains: One thing to learn for everything; Same few keys from every page; Teaches the direct shortcuts as people use it
 - Costs: Nobody finds it without a visible button; Actions on a record need a page change first; Ranking very different kinds of things in one list is hard to get right
-- Seen in: GitHub, Intercom
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`)
+- Seen in: GitHub, Intercom, Netlify
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/command-palette.html (add `?state=typing`, `?state=none`, `?state=slow`, `?state=not-allowed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/command-palette-phone.jpg)
 
 ## Anatomy
 
-1. Button in the sidebar that looks like a field, with the shortcut written in it. On a phone: a magnifier in the top bar
+1. Button in the sidebar that looks like a search field, with the shortcut written in it. On a phone: a magnifier in the top bar
 2. Dialog about 640 px wide, near the top, with the page dimmed behind it
 3. Field without a border, in larger text
 4. List: face or icon, name, one line that tells it apart, shortcut, kind at the right
@@ -25,23 +25,23 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Press Cmd or Ctrl with K, or the button
-2. Before typing: what is likely now (check in the next patient), what was last opened, then all actions
+2. Before typing: what is likely now (check in the next patient), what was opened recently, then all actions
 3. Type two or three letters. The first row is marked at once
 4. Enter opens the record or page, or starts the action. The palette closes first
-5. After an action that has its own key, a short note tells that key, once
+5. The first time an action with its own key is run, a short note tells that key
 
 ## Behaviour
 
 - Matches the start of the name, then the start of any word, then initials, then synonyms. Recent things rank a little higher
 - At most 4 of one kind among the top 9, so forty invoices cannot push out "New invoice"
 - Slow results are added in their own group below. Rows already shown never move
-- Choosing a record puts it first in "Last opened"
+- Choosing a record puts it first in "Recent"
 - Opening it again starts empty
 - Actions with a next step open their form; actions without one happen at once and offer Undo
 
 ## States
 
-- Before typing: Now, Last opened, Do
+- Before typing: Suggested, Recent, Actions
 - Typing: one ranked list, matched letters marked
 - Slow: first results stay, with "Looking in older records" at the end
 - Nothing found: says so and offers to add what was typed as a new patient
@@ -68,7 +68,7 @@ Fills the screen with the field at the top and a close button. Rows are at least
 
 ## Wording
 
-- Field: "Find or do anything"
+- Field: "Search or type a command"
 - Actions start with the verb: "New invoice", "Close the day"
 - Nothing found repeats the words: No patient, page, letter or action called "zelda"
 - Not allowed: "Only the practice manager can"
@@ -85,4 +85,5 @@ Fills the screen with the field at the top and a close button. Rows are at least
 
 - [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md): Find a record, then press Cmd+K again to see everything you can do to it.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md): A search field that is always visible and finds every kind of record.
+- [Multi-step command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/step-by-step-command.md): Pick a command, and the same box asks for each detail in turn.
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.

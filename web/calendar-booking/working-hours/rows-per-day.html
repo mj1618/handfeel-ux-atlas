@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening hours: weekly hours form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .top > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- This option ---- */
+  .days { border-top: 1px solid var(--line-press); }
+  .day { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 0 16px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .day__name { display: flex; align-items: center; gap: 10px; min-height: 36px; font-weight: var(--fw-medium); cursor: pointer; }
+  .day__shut { min-height: 36px; display: flex; align-items: center; color: var(--text-muted); }
+  .day__times { display: grid; gap: 8px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 128px) auto minmax(0, 128px) 36px; gap: 8px; align-items: center; justify-content: start; } .pair > span { color: var(--text-muted); }
+  .day__acts { display: flex; gap: 4px; min-height: 36px; align-items: center; }
+  .note { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); padding-top: 8px; } .note[hidden] { display: none; }
+  .note > span { flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; } .note .ui-icon { flex: none; margin-top: 2px; } .note.is-bad { color: var(--bad); } .note.is-warn .ui-icon { color: var(--warn); } .note.is-warn { color: var(--text); }
+  .foot { display: grid; gap: 4px; color: var(--text-muted); } .foot b { color: var(--text); font-weight: var(--fw-strong); }
+  .copy { width: 336px; } .copy h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .copy .ui-choices { gap: 0; margin: 8px 0 12px; } .copy .ui-choice { padding: 6px 0; } .copy .ui-choice > span { flex: 1; display: flex; justify-content: space-between; gap: 12px; } .copy small { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .quick { display: flex; gap: 12px; }
+  .ui-savebar p { min-width: 0; }
+  @media (max-width: 640px) {
+    .day { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px 0; } .day__name { min-height: 40px; } .day__acts { grid-column: 2; grid-row: 1; min-height: 40px; } .day__times { grid-column: 1 / -1; padding-bottom: 6px; } .day__shut { display: none; }
+    .day.is-shut .day__name { font-weight: var(--fw-regular); } .day.is-shut .day__name::after { content: "Closed"; color: var(--text-muted); margin-left: 2px; }
+    .pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 40px; } .note { grid-column: 1 / -1; padding: 0 0 6px; } .copy { width: auto; }
+    .ui-savebar { flex-wrap: wrap; padding: 10px 0; } .ui-savebar > p { flex: 1 1 100%; } .ui-savebar > .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="top"><div><h1>Opening hours</h1><p>Lodge Lane Physio. Patients can book in these hours, every week.</p></div></header>
+  <form id="form" novalidate>
+    <div class="days" id="days"></div>
+    <div class="ui-savebar" id="bar" hidden><p id="bar-text"></p><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary">Save hours</button></div>
+  </form>
+  <div class="foot"><p><b id="total"></b> Melbourne time.</p><p>Different on one day, such as a public holiday? Set <a class="ui-link" href="#special">special hours</a>.</p></div>
+</main>
+<div class="ui-popover ui-popover--sheet copy" id="copy" popover aria-labelledby="copy-h"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: days, times, the usual week, who is booked ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, NB = '\u00a0';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], DAY = 1440;
+  const MONDAY = D.fromIso('2027-01-04'), dateOf = (d) => D.addDays(MONDAY, d), mon = (x) => D.MONTHS[x.getMonth()].slice(0, 3);
+  const dayText = (x) => `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${mon(x)}`;
+  const one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  /* Times are minutes after midnight. An end over 1440 is on the next day. */
+  const half = (m) => (Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'), hm = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`;
+  const at = (m) => `${hm(m)}${NB}${half(m)}`, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${half(m)}`;
+  const span = ([a, b]) => (b - a === DAY ? 'Open 24 hours' : `${hm(a)}${half(a) === half(b) && b - a < 720 ? '' : `${NB}${half(a)}`}${NB}–\u2060${NB}${at(b)}`);
+  const spans = (l) => (l.length ? l.map(span).join(', ') : 'Closed');
+  const mins = (v) => { const m = /^(\d+):(\d\d)\s*(am|pm)$/i.exec(v ?? ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+  const long = (l) => l.reduce((n, [a, b]) => n + b - a, 0), hours = (n) => one(Math.round(n / 6) / 10, 'hour');
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const FULL = [[480, 720], [780, 1080]], WEEK = [FULL, FULL, FULL, FULL, [[480, 900]], [[540, 780]], []];
+  /* Visits in the week of 4 January: day, start, minutes, name */
+  const VISITS = [[0, 510, 45, 'Grace Adeyemi'], [0, 840, 30, 'Leo Marchetti'], [1, 540, 45, 'Ingrid Solheim'], [1, 960, 45, 'Samuel Oduya'], [2, 630, 45, 'Farah Aziz'], [2, 1020, 45, 'Yuki Tanaka'], [3, 480, 30, 'Owen Pritchard'], [3, 855, 45, 'Nadia Costa'], [4, 555, 45, 'Ben Whitlock'], [4, 735, 30, 'Alexandra Papadopoulos-Wright'], [4, 840, 45, 'Kieran Doyle'], [5, 600, 45, 'Rosa Delgado']]
+    .map(([d, m, len, name]) => ({ d, m, len, name }));
+  const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
+
+  /* ---- This option ---- */
+  let saved, week, kept, from = 0;
+  const box = $('#days'), copyBox = $('#copy');
+  const field = (d, i, side, m) => `<div class="ui-combo" data-ui-time="30" data-side="${side}" data-i="${i}"><div class="ui-control"><input class="ui-input" aria-label="${DAYS[d]}, ${i ? `stretch ${i + 1}, ` : ''}${side ? 'closes' : 'opens'}" aria-describedby="note-${d}" data-value="${clock(m % DAY)}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div>`;
+  const row = (d) => { const l = week[d], open = l.length > 0;
+    return `<label class="day__name"><input class="ui-check" type="checkbox" data-open ${open ? 'checked' : ''} aria-label="${DAYS[d]}, open"><span>${DAYS[d]}</span></label>
+      ${open ? `<div class="day__times">${l.map(([a, b], i) => `<div class="pair">${field(d, i, 0, a)}<span>to</span>${field(d, i, 1, b)}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop="${i}" aria-label="Remove ${span([a, b])} on ${DAYS[d]}" ${l.length < 2 ? 'hidden' : ''}>${icon('x', 'sm')}</button></div>`).join('')}</div>` : '<p class="day__shut">Closed</p>'}
+      <div class="day__acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-add data-ui-tip="${open ? 'Add hours after a break' : 'Add hours'}" aria-label="Add hours on ${DAYS[d]}">${icon('plus')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-popover="copy" data-ui-align="end" data-ui-tip="Copy to other days" aria-label="Copy ${DAYS[d]} to other days">${icon('copy')}</button></div>
+      <div class="note" id="note-${d}" hidden></div>`; };
+  function draw(d) { const el = box.children[d]; el.innerHTML = row(d); el.classList.toggle('is-shut', !week[d].length); }
+  /* What is wrong or worth knowing about a day, without touching its fields */
+  function check(d) {
+    const l = week[d], n = DAYS[(d + 1) % 7], next = week[(d + 1) % 7];
+    for (const [i, [a, b]] of l.entries()) {
+      if (a === b) return { bad: 1, i, text: `Opens and closes at ${at(a)}. Choose a later closing time.` };
+      const o = l.findIndex(([x, y], j) => j < i && a < y && b > x); if (o >= 0) return { bad: 1, i, text: `${span([a, b])} overlaps ${span(l[o])}.`, fix: 'Join them', run() { const j = [Math.min(a, l[o][0]), Math.max(b, l[o][1])]; week[d] = l.filter((_, k) => k !== i && k !== o).concat([j]).sort((x, y) => x[0] - y[0]); } };
+      if (b - a > 14 * 60 && b - a < DAY && b - 720 > a) return { odd: 1, i, text: `That is ${hours(b - a)}, until ${at(b)} on ${n}.`, fix: `Close at ${at(b - 720)}`, run() { l[i][1] = b - 720; } };
+      if (b > DAY && next.some(([x]) => x < b - DAY)) return { bad: 1, i, text: `Runs into ${n}, which opens at ${at(next[0][0])}.` };
+    }
+    const late = l.find(([, b]) => b > DAY), out = outside(week).filter((v) => v.d === d);
+    if (out.length) return { warn: 1, text: `${and(out.map((v) => `${v.name} (${dayText(dateOf(d))}, ${at(v.m)})`))} ${out.length === 1 ? 'is' : 'are'} booked outside these hours. ${out.length === 1 ? 'The visit stays' : 'The visits stay'} booked.` };
+    return late ? { text: `Closes at ${at(late[1])} on ${n}.` } : null;
+  }
+  function notes() {
+    let bad = 0; const changed = DAYS.filter((_, d) => JSON.stringify(week[d]) !== JSON.stringify(saved[d]));
+    DAYS.forEach((_, d) => { const c = check(d), el = $(`#note-${d}`); bad += c?.bad ? 1 : 0;
+      el.hidden = !c; el.className = `note${c?.bad ? ' is-bad' : c?.warn || c?.odd ? ' is-warn' : ''}`;
+      const html = c ? `<span>${c.bad || c.warn || c.odd ? icon('alert', 'sm') : icon('moon', 'sm')}<span>${esc(c.text)}</span></span>${c.fix ? `<button class="ui-link" type="button" data-fix>${c.fix}</button>` : ''}` : '';
+      if (el.dataset.was !== html) { el.innerHTML = html; el.dataset.was = html; if (c && !c.quiet && notes.live) say(c.text); }
+      $$('.pair input', box.children[d]).forEach((x) => { const i = +x.closest('.ui-combo').dataset.i; c?.bad && i === c.i ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'); }); });
+    const n = week.filter((l) => l.length).length; $('#total').textContent = n ? `Open ${hours(long(week.flat()))} a week, on ${one(n, 'day')}.` : 'Closed all week. Nobody can book.';
+    const out = outside(week).length; $('#bar').hidden = !changed.length;
+    $('#bar-text').textContent = bad ? `Fix ${DAYS.filter((_, d) => check(d)?.bad).join(' and ')} before saving` : `${changed.length > 3 ? one(changed.length, 'day') : and(changed)} changed`;
+    return bad;
+  }
+  const all = () => { box.innerHTML = DAYS.map((n, d) => `<div class="day" role="group" aria-label="${n}" data-d="${d}"></div>`).join(''); DAYS.forEach((_, d) => draw(d)); notes(); };
+  const dayAt = (t) => +t.closest('.day').dataset.d;
+  box.addEventListener('ui:change', (e) => { const c = e.target.closest('.ui-combo'), d = dayAt(c), s = week[d][+c.dataset.i], m = mins(c.uiValue); if (m === null) { c.uiSet(clock(s[+c.dataset.side] % DAY)); return; }
+    const end = c.dataset.side === '1' ? m : s[1] % DAY; if (c.dataset.side === '0') s[0] = m; s[1] = end < s[0] || (end === 0 && s[0] === 0) ? end + DAY : end; notes(); });
+  box.addEventListener('change', (e) => { if (!('open' in e.target.dataset)) return; const d = dayAt(e.target); if (e.target.checked) week[d] = kept[d] ?? [[540, 1020]]; else { kept[d] = week[d]; week[d] = []; } draw(d); notes(); $('[data-open]', box.children[d]).focus(); });
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = dayAt(b), s = b.dataset;
+    if ('add' in s) { const last = week[d].at(-1), a = last ? Math.min(last[1] + 60, 1380) : 540; week[d] = [...week[d], [a, last ? Math.min(a + 180, DAY) : 1020]]; draw(d); notes(); $$('.pair', box.children[d]).at(-1).querySelector('input').focus(); }
+    if (s.drop) { const was = week[d][+s.drop]; week[d] = week[d].filter((_, i) => i !== +s.drop); draw(d); notes(); $('[data-add]', box.children[d]).focus(); say(`${span(was)} removed`); }
+    if ('fix' in s) { check(d).run(); draw(d); notes(); $('.pair input', box.children[d]).focus({ preventScroll: true }); } });
+  /* Copy a day */
+  function fillCopy(d) { from = d;
+    copyBox.innerHTML = `<h2 id="copy-h">Copy ${DAYS[d]} to</h2><p class="ui-small ui-muted">${spans(week[d])}</p><div class="ui-choices">${DAYS.map((n, i) => (i === d ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"><span>${n}<small>${week[i].length ? spans(week[i]) : 'Closed'}</small></span></label>`)).join('')}</div>
+      <div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" data-pick="5">Mon to Fri</button><button class="ui-btn ui-btn--sm" type="button" data-pick="7">Every day</button><button class="ui-btn ui-btn--soft ui-btn--sm" type="button" id="do-copy" style="margin-left:auto">Copy</button></div>`; }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-popover="copy"]'); if (b) fillCopy(dayAt(b)); }, true);
+  copyBox.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.pick) $$('.ui-check', copyBox).forEach((c) => { c.checked = +c.value < +b.dataset.pick; });
+    if (b.id === 'do-copy') { const to = $$('.ui-check:checked', copyBox).map((c) => +c.value); if (!to.length) { $('.ui-check', copyBox).focus(); say('Choose at least one day'); return; }
+      const was = copy(week); to.forEach((d) => { week[d] = copy(week[from]); }); ui.hide(copyBox); to.forEach(draw); notes(); $('[data-ui-popover]', box.children[from]).focus();
+      ui.toast(`${DAYS[from]} copied to ${to.length > 3 ? one(to.length, 'day') : and(to.map((d) => DAYS[d]))}`, { action: 'Undo', onAction() { week = was; all(); } }); } });
+  $('#discard').onclick = () => { week = copy(saved); all(); $('[data-open]').focus(); ui.toast('Changes discarded'); };
+  $('#form').onsubmit = (e) => { e.preventDefault(); if (notes()) { $('[aria-invalid]', box)?.focus(); return; }
+    const was = saved, out = outside(week).length; week = week.map((l) => l.sort((x, y) => x[0] - y[0])); saved = copy(week); all(); $('[data-open]').focus({ preventScroll: true });
+    ui.toast(`Opening hours saved.${out ? ` ${one(out, 'visit')} outside them ${out === 1 ? 'stays' : 'stay'} booked.` : ''}`, { kind: 'good', action: 'Undo', onAction() { saved = was; week = copy(was); all(); } }); };
+  const start = () => { notes.live = false; saved = copy(WEEK); week = copy(WEEK); kept = []; const s = ui.state;
+    if (s === 'overnight') week[4] = [[480, 900], [1080, DAY + 60]];
+    if (s === 'needs-fixing') { week[1] = [[480, 780], [720, 1080]]; week[2] = [[540, DAY + 300]]; }
+    if (s === 'booked-outside') week[4] = [[480, 750]];
+    all(); notes.live = true; if (s === 'overnight' || s === 'booked-outside') box.children[4].scrollIntoView({ block: 'center' }); if (s === 'copy-days') setTimeout(() => { $('[data-ui-popover]').click(); $$('.ui-check', copyBox).forEach((c) => { c.checked = +c.value < 4; }); }, 60); };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

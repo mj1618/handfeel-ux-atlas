@@ -4,7 +4,7 @@
 Your saved addresses are a list. Pick one, edit it in place, or add another.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Signed-in customers who come back, and business buyers with several sites
 - Avoid when: First-time or guest visitors, who have nothing saved
@@ -92,3 +92,12 @@ The same list at full width. Rows have at least 64 px and the whole row selects.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.
+
+## Tested by agents, not by people
+
+- Feel: The quickest by far when the address is already there, and an ordinary form when it is not.
+- Reached 6 of 10 goals, 3.8 presses on average, ease 4.2 of 7
+- Easy: One press sent it to the usual address; The button says where it goes: Deliver to Mum and Dad
+- Hard: A new address took eight presses and all the typing; Misspelled addresses are saved and come back next time; In a search the selected address can be out of sight while the button still names it
+- Still open: New addresses are not checked. Use address autocomplete in the new-address form.
+- Verdict: ship

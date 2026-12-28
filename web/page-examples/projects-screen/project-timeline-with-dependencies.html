@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project timeline with dependencies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shell, the same in every option for the team ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.ui-app { grid-template-columns: 64px minmax(0, 1fr); }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+.title { min-width: 0; } .title h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } .title p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 860px) { .ui-app { grid-template-columns: minmax(0, 1fr); } }
+
+.desk { display: flex; flex-direction: column; height: 100dvh; min-height: 480px; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; padding: 20px 24px 12px; } .top .title { flex: 1 1 260px; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 24px 16px; } .verdict div { flex: 1 1 320px; min-width: 0; } .verdict p { margin: 0; line-height: 20px; color: var(--text-muted); } .verdict p:first-child { color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .verdict b { color: var(--text); font-weight: var(--fw-medium); }
+.gantt { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--line); position: relative; scrollbar-width: thin; } .in { position: relative; width: calc(var(--left) + var(--wide)); --left: 344px; }
+.head { position: sticky; top: 0; z-index: 6; display: flex; height: 48px; background: var(--surface); border-bottom: 1px solid var(--line); } .head__l { position: sticky; left: 0; z-index: 2; flex: none; width: var(--left); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 12px 6px 24px; background: var(--surface); border-right: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .head__r { position: relative; flex: 1; }
+.wk { position: absolute; top: 6px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); white-space: nowrap; padding-left: 6px; } .dn { position: absolute; bottom: 5px; text-align: center; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; } .dn.is-today { color: var(--surface); background: var(--text); border-radius: 8px; font-weight: var(--fw-strong); } .dn.is-off { visibility: hidden; } .flag { position: absolute; top: 5px; z-index: 1; transform: translateX(-50%); padding: 0 6px; border-radius: 9px; background: var(--text); color: var(--surface); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); }
+.body { position: relative; } .bands, .links { position: absolute; top: 0; left: var(--left); height: 100%; width: var(--wide); pointer-events: none; } .bands i { position: absolute; top: 0; bottom: 0; background: var(--bg); } .bands .t { width: 2px; background: var(--text); z-index: 1; } .bands .l { width: 0; border-left: 2px dashed var(--line-field); }
+.links { z-index: 1; overflow: visible; } .links path { fill: none; stroke: color-mix(in oklab, var(--text) 42%, var(--surface)); stroke-width: 1.25; } .links .tip { fill: color-mix(in oklab, var(--text) 42%, var(--surface)); stroke: none; } .links .is-on { stroke: var(--accent); stroke-width: 2; } .links .tip.is-on { fill: var(--accent); stroke: none; }
+.line { position: relative; display: flex; height: 32px; } .line__l { position: sticky; left: 0; z-index: 4; flex: none; width: var(--left); display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; background: var(--surface); border-right: 1px solid var(--line); } .line__r { position: relative; flex: 1; }
+.line--g { height: 32px; } .line--g .line__l { padding: 4px 12px 0 24px; font-weight: var(--fw-strong); }
+.line:not(.line--g):hover .line__l { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); }
+.nm { flex: 1; min-width: 0; padding: 4px 8px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; } .nm:focus-visible { outline: 2px solid var(--accent); } .is-done .nm { color: var(--text-muted); }
+.slip { flex: none; width: 54px; text-align: right; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .slip.is-tight { color: var(--text); font-weight: var(--fw-strong); }
+.bar { position: absolute; top: 4px; height: 24px; min-width: 24px; padding: 0; border: 1px solid color-mix(in oklab, var(--accent) 55%, var(--surface)); border-radius: 5px; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); z-index: 2; cursor: grab; touch-action: none; } .bar:hover { border-color: var(--accent); } .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar.st-doing, .bar.st-review { background: color-mix(in oklab, var(--accent) 48%, var(--surface)); } .bar.st-done { background: color-mix(in oklab, var(--text) 16%, var(--surface)); border-color: transparent; cursor: pointer; } .bar.is-stuck { border-color: var(--warn); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--warn) 34%, var(--surface)) 0 5px, color-mix(in oklab, var(--warn) 12%, var(--surface)) 5px 10px); } .bar.is-late { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 22%, var(--surface)); }
+.bar.is-sel { box-shadow: 0 0 0 2px var(--accent); } .bar.is-new { border-color: var(--accent); background: var(--accent); }
+.bar .end { position: absolute; top: -4px; bottom: -4px; right: -5px; width: 12px; cursor: ew-resize; } .bar:not(.st-done):hover .end::after { content: ""; position: absolute; right: 7px; top: 11px; width: 2px; height: 10px; border-radius: 1px; background: currentColor; }
+.bar.mile { width: 18px !important; height: 18px; top: 7px; border-radius: 3px; transform: rotate(45deg); background: var(--text); border-color: var(--text); } .bar.mile.is-new { background: var(--accent); border-color: var(--accent); }
+.was { position: absolute; top: 4px; height: 24px; border: 1.5px dashed var(--line-field); border-radius: 5px; z-index: 1; pointer-events: none; } .was.mile { width: 16px; height: 16px; top: 8px; transform: rotate(45deg); border-radius: 3px; }
+.tag { position: absolute; top: 7px; z-index: 2; padding: 0 4px; background: color-mix(in oklab, var(--surface) 88%, transparent); border-radius: 3px; font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; } .tag.w { color: var(--warn); } .tag.b { color: var(--bad); } .tag.n { color: var(--accent); }
+.dock { flex: none; display: grid; gap: 12px; padding: 14px 24px 16px; border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 -6px 20px color-mix(in oklab, var(--text) 7%, transparent); z-index: 7; } .dock__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .dock__top > div { flex: 1 1 320px; min-width: 0; } .dock p { margin: 0; line-height: 20px; color: var(--text-muted); } .dock p.big { color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .dock .acts { display: flex; gap: 8px; }
+.moves { display: block; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-height: 172px; overflow-y: auto; } .moves li { display: grid; grid-template-columns: minmax(0, 1fr) 24px 270px; gap: 12px; align-items: center; min-height: 34px; border-bottom: 1px solid var(--line); } .moves span:last-child { text-align: right; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .moves s { color: var(--text-muted); text-decoration-thickness: 1px; margin-right: 6px; }
+#pop { width: 320px; } #pop h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); text-wrap: balance; } #pop .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #pop p { margin: 0; line-height: 20px; } #pop .who { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); } #pop .hold { padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 2px; font-size: var(--fs-13); } #pop .hold b { font-weight: var(--fw-medium); }
+.weeks { display: none; } .mid { padding: 24px; } .bones { display: grid; gap: 20px; padding: 24px; } .bones .ui-skel { height: 16px; }
+.is-readonly .bar { cursor: pointer; } .is-readonly .end { display: none; }
+
+@media (max-width: 1100px) { .in { --left: 280px; } }
+@media (min-width: 861px) { .ui-tabbar { display: none; } }
+@media (max-width: 860px) {
+  .desk { height: auto; min-height: 100dvh; padding-bottom: 72px; } .top { padding: 14px 16px 8px; } .verdict { margin: 0 16px 12px; } .gantt { display: none; } .weeks { display: grid; gap: 24px; padding: 8px 16px 24px; }
+  .weeks h2 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .weeks ul { list-style: none; margin: 0; padding: 0; }
+  .wrow { display: grid; width: 100%; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; min-height: 60px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; } .wrow:focus-visible { outline: 2px solid var(--accent); } .wrow b { display: block; font-weight: var(--fw-medium); line-height: 20px; } .wrow small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .wrow .d { text-align: right; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .wrow .new { color: var(--accent); font-weight: var(--fw-medium); } .wrow small.w { color: var(--warn); } .wrow small.b { color: var(--bad); }
+  .dock { position: fixed; inset: auto 0 0; padding: 14px 16px 16px; z-index: 20; } .dock .acts { width: 100%; } .dock .acts .ui-btn { flex: 1; } .moves { max-height: 150px; } .moves li { grid-template-columns: minmax(0, 1fr) auto; } .moves .ui-avatar { display: none; } .moves span:last-child { padding: 6px 0; } .moves s { display: block; margin: 0; } #pop { width: auto; } .desk.has-dock { padding-bottom: 300px; }
+}
+</style>
+</head>
+<body>
+<div class="ui-app ui-app--rail">
+  <aside class="ui-sidebar"><div class="ui-switcher" style="margin-bottom:12px"><span class="ui-avatar ui-avatar--square ui-avatar--mark" role="img" aria-label="Northline Studio">N</span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" data-ui-tip="Home"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#projects" aria-current="page" data-ui-tip="Projects"><i data-ui-icon="board"></i><span>Projects</span></a></li>
+      <li><a class="ui-nav__item" href="#mine" data-ui-tip="My tasks"><i data-ui-icon="check-circle"></i><span>My tasks</span></a></li>
+      <li><a class="ui-nav__item" href="#team" data-ui-tip="Team"><i data-ui-icon="users"></i><span>Team</span></a></li>
+      <li><a class="ui-nav__item" href="#clients" data-ui-tip="Clients"><i data-ui-icon="briefcase"></i><span>Clients</span></a></li>
+    </ul></nav></aside>
+  <main class="ui-main"><div class="desk" id="desk">
+    <header class="top"><div class="title"><h1>Bellwood Dental website</h1><p id="sub">18 tasks to go, 4 done</p></div><span class="ui-segment" role="group" aria-label="Which tasks" id="which"><button aria-pressed="true" data-value="open">To go</button><button aria-pressed="false" data-value="tight">Tight</button><button aria-pressed="false" data-value="all">All</button></span></header>
+    <div class="verdict" id="verdict" role="status"></div>
+    <div class="gantt" id="gantt" tabindex="0" role="region" aria-label="Timeline, scrolls sideways"></div>
+    <div class="weeks" id="weeks"></div>
+    <div class="mid" id="mid" hidden></div>
+    <section class="dock" id="dock" data-ui-foot aria-label="Dates that are not saved" hidden></section>
+  </div></main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#home"><i data-ui-icon="home"></i><span>Home</span></a><a href="#projects" aria-current="page"><i data-ui-icon="board"></i><span>Projects</span></a><a href="#mine"><i data-ui-icon="check-circle"></i><span>My tasks</span></a><a href="#team"><i data-ui-icon="users"></i><span>Team</span></a></nav>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<dialog class="ui-dialog" id="tell"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Tell Karen about the new date</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="tell-text">Message to Karen Whitlock, Bellwood Dental</label><textarea class="ui-textarea" id="tell-text" rows="8" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send to Karen</button></div></dialog>
+<script>
+/* ---- Northline Studio builds a website for Bellwood Dental. The same project in every option. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.iso(ui.date.today()), OFF = ['2026-12-25', '2027-01-01', '2027-01-26'];
+const day = (iso) => ui.date.fromIso(iso), plus = (iso, n) => ui.date.iso(ui.date.addDays(day(iso), n));
+const isOff = (iso) => [0, 6].includes(day(iso).getDay()) || OFF.includes(iso);
+const workFrom = (iso) => { while (isOff(iso)) iso = plus(iso, 1); return iso; };
+const addWork = (iso, n) => { const s = Math.sign(n); for (n = Math.abs(n); n; n--) do iso = plus(iso, s); while (isOff(iso)); return iso; };
+const workDays = (a, b) => { if (b < a) return -workDays(b, a); let n = 0; while (a < b) { a = plus(a, 1); if (!isOff(a)) n++; } return n; }; // working days after a, up to b
+const dm = (iso) => `${day(iso).getDate()} ${ui.date.MONTHS[day(iso).getMonth()].slice(0, 3)}`, wdm = (iso) => `${ui.date.DAYS[day(iso).getDay()].slice(0, 3)} ${dm(iso)}`;
+const near = (iso) => iso === TODAY ? 'Today' : iso === plus(TODAY, 1) ? 'Tomorrow' : wdm(iso);
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { gh: ['Grace Holloway', 'Project lead', 3], tb: ['Tom Brennan', 'Designer', 2], mc: ['Mei Chen', 'Developer', 5], so: ['Samuel Okoro', 'Developer', 1], hw: ['Hannah Weiss', 'Writer', 4], dr: ['Daniel Rossi', 'Designer, 3 days a week', 6] };
+const nameOf = (p) => PEOPLE[p]?.[0] ?? 'Nobody yet', firstOf = (p) => nameOf(p).split(' ')[0], ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const face = (p, size = 'sm') => PEOPLE[p] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${ini(nameOf(p))}</span>` : `<span class="nobody" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const T = (id, title, area, who, state, start, due, needs = [], o = {}) => ({ id, title, area, who, state, start, due, needs, steps: [], talk: [], about: '', ...o });
+const PLAN = () => [
+  T('map', 'Site map and page list', 'Design', 'gh', 'done', '2026-12-01', '2026-12-03', [], { about: '38 pages, agreed with Karen.' }),
+  T('talks', 'Interviews with the four practices', 'Content', 'hw', 'done', '2026-12-03', '2026-12-09', ['map'], { about: 'What patients ask for on the phone, practice by practice.' }),
+  T('host', 'Hosting and test site', 'Build', 'so', 'done', '2026-12-09', '2026-12-11', [], { about: 'The test site is up. Only the studio and Bellwood can open it.' }),
+  T('home-d', 'Home page design', 'Design', 'tb', 'done', '2026-12-07', '2026-12-15', ['map'], { about: 'Approved by Karen on 15 December.' }),
+  T('treat-d', 'Treatment page design', 'Design', 'tb', 'review', '2026-12-16', '2026-12-29', ['home-d'], { about: 'One layout for all 12 treatments: what it is, what it costs, how long it takes, book.', steps: [['Desktop', 1], ['Phone', 1], ['Price table', 1]], talk: [['tb', 'Today, 9:05 am', 'Ready for a look. The price table is the part I am least sure about.']] }),
+  T('texts', 'Treatment texts, 12 pages', 'Content', 'hw', 'doing', '2026-12-10', '2026-12-23', ['talks'], { about: 'About 300 words each, in words a patient would use.', steps: [['Check-ups, fillings, crowns', 1], ['Whitening, braces, implants', 1], ['Children, gums, root canals', 1], ['Dentures, wisdom teeth, emergencies', 0]], talk: [['hw', 'Thu 24 Dec, 3:40 pm', 'Nine are done. The last three need a dentist to check them, and Dr Lam is back on Tuesday.']] }),
+  T('loc-d', 'Location page design', 'Design', 'dr', 'doing', '2026-12-21', '2026-12-31', ['home-d'], { about: 'Map, opening hours, parking and team for each of the four practices.', steps: [['Desktop', 1], ['Phone', 0]] }),
+  T('home-b', 'Home page build', 'Build', 'mc', 'doing', '2026-12-16', '2026-12-30', ['home-d'], { about: 'Everything on the home page, with real texts.', steps: [['Top and menu', 1], ['Treatments', 1], ['Reviews', 1], ['Opening hours', 0], ['Footer', 0]], talk: [['mc', 'Today, 8:50 am', 'Opening hours are next. They change over New Year, so they come from the practice calendar.']] }),
+  T('book', 'Booking form', 'Build', 'so', 'doing', '2026-12-16', '2026-12-29', ['host'], { about: 'Patients choose a practice, a dentist and a time. The form sends the booking to the system Bellwood already uses.', steps: [['Choose a practice and a dentist', 1], ['Choose a time', 1], ['Your details', 1], ['Send to the booking system', 0], ['Confirmation email', 0]], stuck: { what: 'Access to the booking system', who: 'Karen Whitlock, Bellwood Dental', since: '2026-12-21' },
+    talk: [['so', 'Mon 21 Dec, 2:10 pm', 'I can go no further without access to their booking system. Three days of work are left once we have it.'], ['gh', 'Mon 21 Dec, 2:32 pm', 'Asked Karen by email. She is checking with the company that runs it.'], ['so', 'Thu 24 Dec, 11:15 am', 'Nothing yet. I am doing the confirmation email texts in the meantime.']] }),
+  T('cal', 'Connect the form to the practice calendars', 'Build', 'so', 'todo', '2026-12-30', '2027-01-07', ['book'], { about: 'So that a time that is taken cannot be booked twice.' }),
+  T('treat-b', 'Treatment pages build', 'Build', 'mc', 'todo', '2027-01-04', '2027-01-08', ['treat-d', 'texts'], { about: '12 pages from one layout.' }),
+  T('loc-b', 'Location pages build', 'Build', 'mc', 'todo', '2027-01-05', '2027-01-08', ['loc-d'], { about: 'Four pages, with a map that loads only when it is pressed.' }),
+  T('team-b', 'Dentist profiles build', 'Build', 'mc', 'todo', '2027-01-04', '2027-01-06', [], { about: '17 dentists, with their languages and days.' }),
+  T('shoot', 'Photo shoot at the Carlton practice', 'Content', 'hw', 'todo', '2027-01-05', '2027-01-05', [], { about: 'Photographer from 8 am. Two rooms are kept free until noon.', steps: [['Photographer booked', 1], ['Consent forms', 0], ['Shot list', 1]] }),
+  T('photos', 'Choose and edit the photos', 'Content', 'hw', 'todo', '2027-01-06', '2027-01-08', ['shoot'], { about: 'About 40 photos for the home, team and location pages.' }),
+  T('privacy', 'Privacy page and cookie notice', 'Content', null, 'todo', '2027-01-07', '2027-01-08', [], { about: 'Karen sends the text from their lawyer.' }),
+  T('links', 'Send 140 old addresses to the new pages', 'Build', null, 'todo', '2027-01-11', '2027-01-12', [], { about: 'So that old links and search results keep working.' }),
+  T('check', 'Check on phones and for accessibility', 'Launch', 'tb', 'todo', '2027-01-11', '2027-01-13', ['treat-b', 'loc-b', 'home-b'], { about: 'Six phones, two tablets, keyboard and screen reader.' }),
+  T('review', 'Client review of the test site', 'Launch', 'gh', 'todo', '2027-01-14', '2027-01-18', ['check', 'cal', 'team-b'], { about: 'Karen and the four practice managers. Three working days.' }),
+  T('fix', 'Corrections after the review', 'Launch', 'mc', 'todo', '2027-01-19', '2027-01-20', ['review'], { about: 'Only what stops the launch. The rest goes on the list for February.' }),
+  T('train', 'Training for the front desks', 'Launch', 'gh', 'todo', '2027-01-20', '2027-01-20', ['cal'], { about: 'One hour by video, recorded.' }),
+  T('live', 'Launch', 'Launch', 'gh', 'todo', '2027-01-22', '2027-01-22', ['fix', 'train', 'links', 'privacy', 'photos'], { about: 'At 7 am, before the practices open.', milestone: true }),
+];
+
+const by = (id) => document.getElementById(id), small = matchMedia('(max-width: 860px)');
+const FIRST = '2026-11-30', LAST = '2027-02-14', DW = 20, AREAS = ['Content', 'Design', 'Build', 'Launch'], PLANNED = '2027-01-22';
+const nth = (iso) => Math.round((day(iso) - day(FIRST)) / 864e5), X = (iso) => nth(iso) * DW;
+let base = PLAN(), edits = {}, which = 'open', sel = null, phase = 'ready', readonly = false, told = true, room = {};
+const find = (l, id) => l.find((t) => t.id === id), launch = (l) => find(l, 'live').start;
+
+/* A task never starts before what it needs is done. What is pushed keeps its length in working days. Nothing moves earlier by itself */
+function flow(list, ed = {}) {
+  const out = list.map((t) => ({ ...t, ...ed[t.id] })), seen = new Set();
+  const visit = (t) => { if (seen.has(t.id)) return; seen.add(t.id); const need = t.needs.map((n) => find(out, n)); need.forEach(visit); if (t.state === 'done' || !need.length) return; const last = need.map((n) => n.due).sort().at(-1); if (t.start <= last && t.state === 'todo') { const len = workDays(t.start, t.due); t.start = addWork(last, 1); t.due = addWork(t.start, len); } };
+  out.forEach(visit); return out;
+}
+const now = () => flow(base, edits), moved = (l) => l.filter((t) => { const b = find(base, t.id); return b.start !== t.start || b.due !== t.due; });
+function slack(list) { // how many working days a task can end later before the launch moves
+  const end = launch(list), out = {};
+  list.forEach((t) => { if (t.state === 'done') return; let n = 0; while (n < 30 && launch(flow(list, { [t.id]: { due: addWork(t.due, n + 1), ...(t.milestone && { start: addWork(t.due, n + 1) }) } })) <= end) n++; out[t.id] = n; }); return out;
+}
+const isLate = (t) => t.state !== 'done' && t.due < TODAY, dates = (t) => t.start === t.due ? wdm(t.due) : `${dm(t.start)} to ${dm(t.due)}`;
+const shows = (t) => which === 'all' || (t.state !== 'done' && (which === 'open' || room[t.id] <= 1));
+const days = (n) => n === 0 ? 'none' : some(n, 'day');
+
+function draw() {
+  const l = now(); room = slack(l); const ok = phase === 'ready';
+  by('gantt').hidden = by('weeks').hidden = by('verdict').hidden = by('which').hidden = !ok; by('mid').hidden = ok; by('desk').classList.toggle('is-readonly', readonly);
+  $$('button', by('which')).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which));
+  if (!ok) { by('mid').innerHTML = phase === 'loading' ? `<div class="bones" aria-hidden="true">${[30, 45, 25, 60, 40, 55].map((w, i) => `<span class="ui-skel" style="width:${w}%;margin-left:${i * 7}%"></span>`).join('')}</div>` : `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The timeline did not load</p><p>Nothing is lost, and no date has changed.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; by('dock').hidden = true; return; }
+  const done = l.filter((t) => t.state === 'done').length; by('sub').textContent = `${l.length - done} tasks to go, ${done} done`;
+  drawVerdict(l); small.matches ? drawWeeks(l) : drawChart(l); drawDock(l);
+}
+function drawVerdict(l) {
+  const end = launch(base), stuck = base.find((t) => t.stuck && t.state !== 'done'), r = slack(base), el = by('verdict');
+  if (moved(l).length) { el.innerHTML = `<div><p>You are trying new dates</p><p>The team still sees the saved plan, with the launch on ${wdm(end)}.</p></div>`; return; }
+  if (end !== PLANNED) { el.innerHTML = `<div><p>Launch is now ${wdm(end)}</p><p>It was ${wdm(PLANNED)}. ${told ? 'Karen Whitlock was told today.' : 'Karen Whitlock at Bellwood Dental does not know yet.'}</p></div>${told || readonly ? '' : '<button class="ui-btn ui-btn--primary" id="tellk">Tell Karen</button>'}`; return; }
+  const latest = stuck && addWork(stuck.due, r[stuck.id]);
+  el.innerHTML = `<div><p>Launch on ${wdm(end)} still works</p><p>${stuck ? `<b>${esc(stuck.title)}</b> waits for ${esc(stuck.stuck.who.split(',')[0])}. It has to be done by <b>${wdm(latest)}</b>, or the launch moves.` : 'Nothing is stuck.'}</p></div>${readonly ? '<span class="ui-badge">You can look, not change</span>' : ''}`;
+}
+function drawChart(l) {
+  const g = by('gantt'), at = [g.scrollLeft, g.scrollTop], act = g.contains(document.activeElement) && document.activeElement.dataset.k ? [document.activeElement.dataset.id, document.activeElement.dataset.k] : null, had = g.childElementCount, wide = nth(LAST) * DW + DW, Y = {}; let y = 0, rows = '';
+  AREAS.forEach((a) => { const in_ = l.filter((t) => t.area === a && shows(t)); if (!in_.length) return; rows += `<div class="line line--g"><div class="line__l">${a}</div><div class="line__r"></div></div>`; y += 32; in_.forEach((t) => { Y[t.id] = y; y += 32; rows += rowOf(t); }); });
+  let bands = '', heads = ''; for (let i = 0, d = FIRST; d <= LAST; d = plus(d, 1), i++) { const wd = day(d).getDay(); if (isOff(d)) bands += `<i style="left:${i * DW}px;width:${DW}px"></i>`; if (wd === 1) heads += `<span class="wk" style="left:${i * DW}px">${dm(d)}</span>`; heads += `<span class="dn${d === TODAY ? ' is-today' : ''}${wd % 6 ? '' : ' is-off'}" style="left:${i * DW + (d === TODAY ? 1 : 0)}px;width:${DW - (d === TODAY ? 2 : 0)}px">${day(d).getDate()}</span>`; }
+  heads += `<span class="flag" style="left:${X(launch(l)) + DW / 2}px">Launch</span>`;
+  bands += `<i class="t" style="left:${X(TODAY)}px"></i><i class="l" style="left:${X(launch(l)) + DW / 2}px"></i>`;
+  const paths = l.flatMap((t) => t.needs.filter((n) => Y[n] !== undefined && Y[t.id] !== undefined).map((n) => { const a = find(l, n), x1 = X(a.due) + DW, y1 = Y[n] + 16, x2 = X(t.start) + (t.milestone ? 0 : 1), y2 = Y[t.id] + 16, on = sel && (sel === t.id || sel === n) ? ' is-on' : '', dn = y2 > y1 ? 1 : -1, mx = x1 + 5; return `<path class="${on}" d="${x2 >= x1 + 10 ? `M${x1} ${y1}H${mx}V${y2}H${x2 - 5}` : `M${x1} ${y1}H${mx}V${y2 - dn * 16}H${x2 - 10}V${y2}H${x2 - 5}`}"/><path class="tip${on}" d="M${x2} ${y2}l-7 -4v8z"/>`; })).join('');
+  g.innerHTML = `<div class="in" style="--wide:${wide}px"><div class="head"><div class="head__l"><span>Task</span><span data-ui-tip="Working days it can end later before the launch moves" tabindex="0">Can slip</span></div><div class="head__r" aria-hidden="true">${heads}</div></div><div class="body"><div class="bands" aria-hidden="true">${bands}</div><svg class="links" aria-hidden="true" width="${wide}" height="${y}">${paths}</svg>${rows}<div style="height:24px;display:flex"><div class="line__l" style="height:24px"></div></div></div></div>`;
+  g.scrollLeft = had ? at[0] : X('2026-12-14'); g.scrollTop = at[1]; if (act) $(`[data-id="${act[0]}"][data-k="${act[1]}"]`, g)?.focus({ preventScroll: true });
+}
+function rowOf(t) {
+  const b = find(base, t.id), is = b.start !== t.start || b.due !== t.due, w = X(t.due) - X(t.start) + DW - 2, bw = X(b.due) - X(b.start) + DW - 2, m = t.milestone, late = isLate(t), stuck = t.stuck && t.state !== 'done', n = room[t.id];
+  const tag = is ? ['n', t.start === t.due ? wdm(t.due) : `ends ${wdm(t.due)}`] : stuck ? ['w', `Waits for ${t.stuck.who.split(' ')[0]}`] : late ? ['b', `Late, due ${dm(t.due)}`] : m ? ['', `Launch, ${wdm(t.due)}`] : null;
+  return `<div class="line${t.state === 'done' ? ' is-done' : ''}"><div class="line__l"><button class="nm" type="button" data-id="${t.id}" data-k="name" title="${esc(t.title)}">${esc(t.title)}</button>${face(t.who)}<span class="slip${n <= 1 ? ' is-tight' : ''}">${t.state === 'done' ? 'done' : days(n)}</span></div><div class="line__r">
+    ${is ? `<span class="was${m ? ' mile' : ''}" style="left:${X(b.start) + (m ? 3 : 1)}px;width:${bw}px"></span>` : ''}<button type="button" class="bar st-${t.state}${m ? ' mile' : ''}${stuck ? ' is-stuck' : late ? ' is-late' : ''}${is ? ' is-new' : ''}${sel === t.id ? ' is-sel' : ''}" data-id="${t.id}" data-k="bar" style="left:${X(t.start) + (m ? 2 : 1)}px;width:${w}px" aria-label="${esc(t.title)}, ${dates(t)}, ${nameOf(t.who)}${stuck ? ', stuck' : late ? ', late' : ''}${n !== undefined ? `, can slip ${days(n)}` : ''}">${m ? '' : '<span class="end" data-end></span>'}</button>${tag ? `<span class="tag ${tag[0]}" style="left:${X(t.due) + DW + 8}px">${esc(tag[1])}</span>` : ''}</div></div>`;
+}
+function drawWeeks(l) {
+  const G = [['Late or stuck', (t) => isLate(t) || t.stuck], ['This week', (t) => t.start <= '2026-12-31'], ...['2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01', '2027-02-08'].map((d) => [`Week of ${dm(d)}`, (t) => t.start >= d && t.start < plus(d, 7)])], left = l.filter((t) => shows(t) && t.state !== 'done').sort((a, b) => a.start.localeCompare(b.start)), done = l.filter((t) => shows(t) && t.state === 'done');
+  const row = (t) => { const b = find(base, t.id), is = b.due !== t.due || b.start !== t.start; return `<li><button type="button" class="wrow" data-id="${t.id}" data-k="bar">${face(t.who)}<span><b>${esc(t.title)}</b>${t.stuck ? `<small class="w">Waits for ${esc(t.stuck.who.split(',')[0])}</small>` : isLate(t) ? '<small class="b">Late</small>' : `<small>${t.state === 'done' ? 'Done' : room[t.id] === 0 ? 'Cannot slip' : `Can slip ${days(room[t.id])}`}</small>`}</span><span class="d${is ? ' new' : ''}">${t.start === t.due ? wdm(t.due) : `${dm(t.start)}<br>to ${dm(t.due)}`}</span></button></li>`; };
+  const used = new Set(); by('weeks').innerHTML = G.map(([n, f]) => { const in_ = left.filter((t) => !used.has(t.id) && f(t)); in_.forEach((t) => used.add(t.id)); return in_.length ? `<section><h2>${n}</h2><ul>${in_.map(row).join('')}</ul></section>` : ''; }).join('') + (done.length ? `<section><h2>Done</h2><ul>${done.map(row).join('')}</ul></section>` : '');
+}
+let seeAll = false;
+function drawDock(l) {
+  const m = moved(l), el = by('dock'), focus = el.contains(document.activeElement) && document.activeElement.id; const was = el.hidden; el.hidden = !m.length || !!drag; if (was && !el.hidden) ui.toast.clear(); by('desk').classList.toggle('has-dock', !el.hidden); if (el.hidden) return;
+  const ids = Object.keys(edits).filter((id) => find(m, id)), t = find(l, ids[0]) ?? m[0], more = m.filter((x) => !ids.includes(x.id)), a = launch(base), b = launch(l), n = workDays(a, b), rest = more.filter((x) => !x.milestone).length;
+  el.innerHTML = `<div class="dock__top"><div><p class="big">${b === a ? `Launch stays on ${wdm(a)}` : `Launch moves from ${wdm(a)} to ${wdm(b)}`}</p><p>${ids.length > 1 ? `${ids.length} tasks have new dates` : `${esc(t.title)} ends ${wdm(t.due)}`}${rest ? `, and ${some(rest, 'task')} after it ${rest === 1 ? 'moves' : 'move'} too` : b === a ? '. Nothing else moves' : ''}. ${b !== a ? `That is ${some(Math.abs(n), 'working day')} ${n > 0 ? 'later' : 'earlier'}.` : ''} Nothing is saved yet.</p></div><div class="acts" style="flex:none"><button class="ui-btn ui-btn--ghost" id="d-see" aria-expanded="${seeAll}">${seeAll ? 'Hide dates' : 'See dates'}</button><button class="ui-btn" id="d-no">Cancel</button><button class="ui-btn ui-btn--primary" id="d-yes">Save dates</button></div></div>${seeAll ? `<ul class="moves">${m.map((x) => { const o = find(base, x.id); return `<li><span>${esc(x.title)}</span>${face(x.who)}<span><s>${dates(o)}</s>${dates(x)}</span></li>`; }).join('')}</ul>` : ''}`;
+  if (focus) by(focus)?.focus();
+}
+
+/* ---- One task: its dates, and how much room it has ---- */
+function openPop(id, el) {
+  sel = id; draw(); const l = now(), t = find(l, id), lock = readonly || t.state === 'done', n = room[id], pop = by('pop'); el = $(`[data-id="${id}"][data-k="${el.dataset.k}"]`);
+  pop.setAttribute('aria-label', t.title); pop.innerHTML = `<div class="ui-stack"><div><h2>${esc(t.title)}</h2><p class="who" style="margin-top:6px">${face(t.who)}${nameOf(t.who)}</p></div>${lock ? `<p>${dates(t)}</p>` : `<div class="two">${t.milestone ? '' : field('Start', t.start)}${field(t.milestone ? 'Date' : 'End', t.due)}</div>`}
+    <p id="pop-room"></p>${needs(l, t)}</div>`; roomText(); ui.show(pop, el, { align: 'start' });
+}
+const field = (n, v) => `<div class="ui-field"><label class="ui-label" for="p-${n}">${n}</label><div class="ui-control" data-ui-date><input class="ui-input" id="p-${n}" data-min="2026-12-01" data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>`;
+function needs(l, t) { const a = t.needs.map((n) => find(l, n)).filter((x) => x.state !== 'done'), b = l.filter((x) => x.needs.includes(t.id)); return !a.length && !b.length ? '' : `<div class="hold">${a.length ? `<span class="ui-muted">Cannot start before</span>${a.map((x) => `<span><b>${esc(x.title)}</b>, ${dm(x.due)}</span>`).join('')}` : ''}${b.length ? `<span class="ui-muted"${a.length ? ' style="margin-top:8px"' : ''}>After it comes</span>${b.map((x) => `<span><b>${esc(x.title)}</b>, ${dm(x.start)}</span>`).join('')}` : ''}</div>`; }
+function roomText() { const l = now(), t = find(l, sel), n = room[sel], el = by('pop-room'), a = launch(base), b = launch(l); if (!el || !t) return; el.textContent = t.state === 'done' ? 'Done.' : b > a ? `This moves the launch to ${wdm(b)}.` : t.milestone ? 'The date everything works towards.' : n === 0 ? 'No room: a day later here is a day later for the launch.' : n >= 30 ? 'Nothing waits for it.' : `It can end ${some(n, 'working day')} later, on ${wdm(addWork(t.due, n))}, before the launch moves.`; }
+function setDates(id, start, due) { // keeps to working days, and behind what the task needs
+  const l = flow(base, { ...edits, [id]: undefined }), t = find(now(), id), last = t.needs.map((n) => find(l, n).due).sort().at(-1); start = workFrom(start); due = workFrom(due); let why = '';
+  if (last && start <= last && t.state === 'todo') { const len = workDays(start, due); start = addWork(last, 1); due = addWork(start, Math.max(0, len)); why = `It cannot start before ${find(l, t.needs.find((n) => find(l, n).due === last)).title} is done, on ${wdm(last)}`; }
+  if (due < start) due = start; const b = find(base, id); if (b.start === start && b.due === due) delete edits[id]; else edits[id] = { start, due }; return why;
+}
+by('pop').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v || !sel) return; const t = find(now(), sel), first = e.target.querySelector('input')?.id === 'p-Start' || e.target.id === 'p-Start'; const len = workDays(t.start, t.due), why = first ? setDates(sel, v, addWork(workFrom(v), len)) : setDates(sel, t.milestone || v < t.start ? v : t.start, v);
+  draw(); const x = find(now(), sel); const f = $('#p-Start'), g = $('#p-End, #p-Date'); queueMicrotask(() => { f?.closest('[data-ui-date]').uiSet?.(x.start); g?.closest('[data-ui-date]').uiSet?.(x.due); }); roomText(); if (why) ui.toast(why, { kind: 'warn' }); });
+by('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed' && !drag) { const id = sel; sel = null; draw(); setTimeout(() => { if (document.activeElement === document.body && !by('pop').matches(':popover-open')) $$(`[data-id="${id}"][data-k="bar"]`).find((n) => n.offsetParent)?.focus({ preventScroll: true }); }, 30); } });
+
+/* ---- Drag a bar to another day, or its right end to make it longer ---- */
+let drag = null, press = null, dragged = false;
+document.addEventListener('pointerdown', (e) => { dragged = false; const b = e.target.closest?.('.bar'); if (!b || e.button) return; const t = find(now(), b.dataset.id); if (t.state === 'done' || readonly) return; press = { id: t.id, x: e.clientX, end: !!e.target.closest('[data-end]'), start: t.start, due: t.due, m: t.milestone, len: workDays(t.start, t.due), left: by('gantt').scrollLeft }; });
+document.addEventListener('pointermove', (e) => {
+  if (press && !drag && Math.abs(e.clientX - press.x) > 4) { drag = press; dragged = true; sel = drag.id; drag.before = structuredClone(edits); document.documentElement.style.cursor = drag.end ? 'ew-resize' : 'grabbing'; }
+  if (!drag) return; e.preventDefault(); const g = by('gantt'), r = g.getBoundingClientRect(); if (e.clientX > r.right - 40) g.scrollLeft += 12; else if (e.clientX < r.left + 384) g.scrollLeft -= 12;
+  const n = Math.round((e.clientX - drag.x + g.scrollLeft - drag.left) / DW); if (n === drag.n) return; drag.n = n;
+  if (drag.end) { const d = plus(drag.due, n); drag.why = setDates(drag.id, drag.start, d < drag.start ? drag.start : d); } else { const s = workFrom(plus(drag.start, n)); drag.why = setDates(drag.id, s, addWork(s, drag.len)); } draw();
+});
+function drop(cancel) { const d = drag; drag = press = null; document.documentElement.style.cursor = ''; if (!d) return; if (cancel) edits = d.before; sel = null; draw(); $(`.bar[data-id="${d.id}"]`)?.closest('.line').scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (d.why && !cancel) ui.toast(d.why, { kind: 'warn' }); const l = now(); if (moved(l).length) ui.say(by('dock').innerText.split('\n').slice(0, 2).join('. ')); }
+document.addEventListener('pointerup', () => drop()); document.addEventListener('pointercancel', () => drop(true));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && drag) return drop(true);
+  const b = e.target.closest?.('.bar'); if (!b) return; const t = find(now(), b.dataset.id), step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step && t.state !== 'done' && !readonly) { e.preventDefault(); const why = e.shiftKey ? setDates(t.id, t.start, addWork(t.due, step)) : setDates(t.id, addWork(t.start, step), addWork(addWork(t.start, step), workDays(t.start, t.due))); draw(); const x = find(now(), t.id); ui.say(`${dates(x)}. Launch ${wdm(launch(now()))}`); if (why) ui.toast(why, { kind: 'warn', replace: 'why' }); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const all = $$('.bar'), n = all[all.indexOf(b) + (e.key === 'ArrowDown' ? 1 : -1)]; n?.focus({ preventScroll: true }); n?.closest('.line').scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+});
+document.addEventListener('click', (e) => {
+  if (dragged) { dragged = false; return; } const on = (s) => e.target.closest(s), b = on('[data-id]');
+  if (b) return openPop(b.dataset.id, b);
+  if (on('#d-see')) { seeAll = !seeAll; drawDock(now()); return by('d-see').focus(); }
+  if (on('#d-no')) { edits = {}; draw(); by('gantt').focus({ preventScroll: true }); return ui.say('Nothing was changed'); }
+  if (on('#d-yes')) { const was = base, wasTold = told, wasEdits = edits, l = now(), n = moved(l).length, late = launch(l) !== launch(base); base = l; edits = {}; if (late) told = false; draw(); (by('tellk') ?? by('gantt')).focus({ preventScroll: true }); return ui.toast(`${some(n, 'date')} saved. The people on them get a message.`, { action: 'Undo', onAction() { base = was; edits = wasEdits; told = wasTold; draw(); } }); }
+  if (on('#tellk')) { by('tell-text').value = `Hi Karen,\n\nthe launch of your new website moves from ${wdm(PLANNED)} to ${wdm(launch(base))}.\n\n${base.some((t) => t.id === 'book' && t.stuck) ? 'The booking form cannot be finished without access to your booking system. Everything after it moves with it.\n\n' : ''}Can we talk about it tomorrow?\n\nGrace`; return ui.open('tell', by('tellk')); }
+  if (on('#again')) { phase = 'loading'; draw(); setTimeout(() => { phase = 'ready'; draw(); }, 800); }
+});
+by('tell').addEventListener('close', () => { if (by('tell').returnValue !== 'send') return; by('tell').returnValue = ''; told = true; draw(); ui.toast('Sent to Karen Whitlock', { kind: 'good' }); });
+by('which').addEventListener('ui:change', (e) => { which = e.detail.value; draw(); });
+small.addEventListener('change', draw);
+document.addEventListener('click', (e) => { if (e.target.closest('.ui-nav__item, .ui-tabbar a')) e.preventDefault(); }); // the other pages are not part of this demo
+
+function start(s) {
+  base = PLAN(); edits = {}; which = s === 'tight' ? 'tight' : 'open'; phase = s === 'loading' ? 'loading' : s === 'not-loaded' ? 'failed' : 'ready'; readonly = s === 'view-only'; told = true; seeAll = false; by('gantt').innerHTML = '';
+  if (s === 'unsaved-move' || s === 'launch-moved') { edits.book = { start: '2026-12-16', due: '2027-01-08' }; } if (s === 'launch-moved') { base = now(); edits = {}; told = false; }
+  draw(); if (s === 'unsaved-move') reveal('book');
+}
+function reveal(id) { $(`.bar[data-id="${id}"]`)?.scrollIntoView({ block: 'center', inline: 'nearest' }); by('gantt').scrollLeft = Math.max(by('gantt').scrollLeft, X('2026-12-14')); }
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations: test run</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .frame { display: grid; grid-template: auto minmax(0, 1fr) / 320px minmax(0, 1fr); height: 100dvh; background: var(--surface); }
+  .bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+  .bar__name { flex: 1 1 160px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .who { overflow: auto; border-right: 1px solid var(--line); padding: 20px 12px; } .who h2 { margin: 0 12px 2px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .who > p { margin: 0 12px 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .who .ui-control { margin: 0 12px 8px; width: auto; } .who h3 { margin: 16px 12px 4px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .who ul { margin: 0; padding: 0; list-style: none; } .case { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 52px; } .case:hover { background: var(--wash-1); } .case[aria-current="true"] { background: var(--wash-accent); } .case .ui-two { flex: 1; min-width: 0; } .case > .ui-icon { color: var(--good); } .case > .ui-icon.is-bad { color: var(--bad); }
+  .out { overflow: auto; background: var(--bg); padding: 24px 32px 64px; } .out > div { max-width: 720px; }
+  .sum { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: start; justify-content: space-between; margin-bottom: 20px; } .sum > div { flex: 1 1 280px; min-width: 0; } .sum h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .sum h2:focus-visible { outline: 0; } .sum p { margin: 2px 0 0; color: var(--text-muted); }
+  /* what would happen, by date */
+  .run { margin: 0; padding: 0; list-style: none; } .run > li { display: grid; grid-template-columns: 92px 32px minmax(0, 1fr); gap: 0 12px; position: relative; padding-bottom: 20px; } .run > li::before { content: ""; position: absolute; left: 119.5px; top: 32px; bottom: 0; width: 1px; background: var(--line-field); } .run > li:last-child::before { display: none; }
+  .run time { padding-top: 6px; text-align: right; font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .run time small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .step__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); } .is-bad .step__i { border-color: var(--bad); color: var(--bad); }
+  .what { min-width: 0; padding-top: 6px; display: grid; gap: 10px; } .what > p { margin: 0; } .what b { font-weight: var(--fw-strong); } .what small { color: var(--text-muted); font-size: var(--fs-13); }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow-wrap: anywhere; } .mail dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .mail dt { color: var(--text-muted); } .mail dd { margin: 0; } .mail p { margin: 0; padding: 14px 16px 16px; white-space: pre-line; line-height: 21px; } .mail mark { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: inherit; border-radius: 3px; padding: 1px 2px; text-decoration: none; box-shadow: none; border: 0; }
+  .bad { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 12px 10px 14px; border: 1px solid var(--bad); border-radius: var(--r-lg); background: var(--surface); } .bad p { flex: 1 1 240px; margin: 0; }
+  .if { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .pickone { padding: 72px 0; max-width: 44ch; } .pickone h2 { margin: 0 0 6px; } .pickone p { margin: 0; color: var(--text-muted); }
+  .ok { display: grid; gap: 16px; } .ok .mail + .ui-row { margin-top: -4px; } .ok h2 { margin: 0; } .ok p { margin: 0; }
+  #again { display: none; }
+  @media (max-width: 860px) {
+    .frame { display: block; height: auto; min-height: 100dvh; background: var(--bg); } .bar { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 10px 16px; } .who { border: 0; background: var(--surface); padding-inline: 4px; min-height: calc(100dvh - 61px); } .out { padding: 16px 16px 64px; }
+    .frame.has-case .who, .frame:not(.has-case) .out { display: none; } #again { display: inline-flex; margin: 0 0 8px -10px; }
+    .run > li { grid-template-columns: 32px minmax(0, 1fr); } .run time { grid-column: 2; grid-row: 1; text-align: left; padding: 0; } .run time small { display: inline; margin-left: 6px; } .run .step__i { grid-row: 1 / 3; } .run > li::before { left: 15.5px; } .what { grid-column: 2; padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="frame" id="frame">
+  <header class="bar"><div class="bar__name"><h1>New enquiry follow-up</h1><span class="ui-badge" id="on">Off</span></div>
+    <span class="ui-btn-group" id="gos"><button class="ui-btn ui-btn--primary" id="go">Turn on</button><button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="gos" aria-label="Other ways to turn it on"><i data-ui-icon="chevron-down sm"></i></button></span><button class="ui-btn" id="off" hidden>Turn off</button></header>
+  <section class="who" aria-label="Whom to try it on"><h2>Try it on somebody</h2><p>Real people from your list. Nothing is sent to them.</p>
+    <div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="q" aria-label="Find a person" placeholder="Find a person" autocomplete="off"></div><div id="list"></div></section>
+  <section class="out" aria-label="What would happen" id="outs"><div id="out"></div></section>
+</main>
+<div class="ui-menu" id="ways" popover><button class="ui-menu__item" id="ask"><span class="ui-two"><span>Turn on, ask me for the first 5</span><small>Emails wait until you press Send</small></span></button></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui, D = ui.date;
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const P = [
+    { id: 'hannah', name: 'Hannah Whitfield', first: 'Hannah', mail: 'hannah@whitfieldjoinery.example', about: 'Price for 40 desks', owner: 'Sam Okoro', at: 'today, 10:42 am' },
+    { id: 'marcus', name: 'Marcus Chen', first: 'Marcus', mail: 'marcus.chen@brightlearning.example', about: 'Chairs for a training room', owner: 'Priya Nair', at: 'today, 8:15 am' },
+    { id: 'aoife', name: 'Aoife Gallagher-Montgomery', first: 'Aoife', mail: 'aoife@gallaghermontgomeryarchitects.example', about: 'Do you deliver to Tasmania, and can the old furniture be taken away on the same day?', owner: 'Sam Okoro', at: '27 Dec, 6:20 pm' },
+    { id: 'peter', name: 'Peter Novak', first: 'Peter', mail: 'peter@novakaccounting.example', about: 'Height of the standing desk', owner: 'Sam Okoro', at: '24 Dec, 11:05 am' },
+    { id: 'noname', name: 'office@lakesidedental.example', first: '', mail: 'office@lakesidedental.example', about: 'Reception counter', owner: 'Priya Nair', at: '23 Dec, 2:31 pm', odd: 'No first name' },
+    { id: 'noowner', name: 'Deshawn Brooks', first: 'Deshawn', mail: 'deshawn@brooksprint.example', about: 'Meeting table for 12', owner: '', at: '22 Dec, 9:48 am', odd: 'Nobody owns this contact' },
+    { id: 'customer', name: 'Grace Lindqvist', first: 'Grace', mail: 'grace@lindqvist.example', about: 'Two more shelves', owner: 'Sam Okoro', at: '21 Dec, 4:02 pm', odd: 'Wrote 9 days before, so it is still running' },
+  ];
+  let cur, tried, fixed, reply, mode;
+  const date = (n) => D.text(D.addDays(D.today(), n)).replace(/ \d{4}$/, '');
+  const mail = (p, subject, body) => { const hi = p.first || (fixed.name ? 'there' : ''); return `<div class="mail"><dl><dt>To</dt><dd>${esc(p.mail)}</dd><dt>Subject</dt><dd><b>${esc(subject)}</b></dd></dl><p>${hi ? `Hi ${esc(hi)},` : '<mark>Hi ,</mark>'}\n\n${esc(body)}\n\nThe team at Northgate Office Furniture</p></div>`; };
+  const bad = (text, id, fix) => `<div class="bad"><p>${text}</p><button class="ui-btn ui-btn--sm" data-fix="${id}">${fix}</button></div>`;
+  /* what would happen to one person: [day, note, icon, html, wrong] */
+  function plan(p) {
+    if (p.id === 'customer') return [[0, 'At once', icon('stop'), `<p><b>It would not start</b><br><small>${esc(p.first)} also wrote on 12 Dec. It starts once per person in 30 days.</small></p>`]];
+    const owner = p.owner || (fixed.owner ? 'Sam Okoro' : ''), noName = !p.first && !fixed.name;
+    const out = [[0, 'At once', icon('mail'), `<p><b>Would send this email</b></p>${mail(p, 'Thanks for your enquiry', `Thanks for writing to us about “${p.about}”. ${owner || 'Somebody'} will get back to you within one working day.`)}${noName ? bad('This person gave no first name, so the greeting has a gap.', 'name', 'Write “Hi there” instead') : ''}`, noName],
+      [0, 'At once', icon('check-circle'), `<p><b>Would create the task “Call ${esc(p.first || 'them')}: ${esc(p.about)}”</b><br><small>${owner ? `For ${owner}, due ${date(1)}` : 'Due tomorrow'}</small></p>${owner ? '' : bad('Nobody owns this contact, so nobody would get the task.', 'owner', 'Give those to Sam Okoro')}`, !owner],
+      [2, '2 days later', FORK, `<p><b>Would check for a reply</b><br><small>Nobody can know this yet. Look at both ways.</small></p><div class="if"><span class="ui-segment" role="group" aria-label="Suppose that" id="suppose"><button aria-pressed="${!reply}" data-value="no">No reply</button><button aria-pressed="${reply}" data-value="yes">They reply</button></span></div>`]];
+    if (reply) out.push([2, '', icon('columns'), '<p><b>Would move to “In conversation”</b><br><small>It ends here.</small></p>']);
+    else out.push([2, '', icon('mail'), `<p><b>Would send this email</b></p>${mail(p, `Are you still looking${p.first ? `, ${p.first}` : ''}?`, `Just checking whether you still need an answer about “${p.about}”.`)}`], [7, '5 days later', icon('columns'), '<p><b>Would move to “Closed, no reply”</b><br><small>It ends here.</small></p>']);
+    return out;
+  }
+  function people() {
+    const row = (p) => { const wrong = plan(p).some((s) => s[4]); return `<li><button class="case" data-id="${p.id}"${p === cur ? ' aria-current="true"' : ''}><span class="ui-two"><span>${ui.mark(p.name, $('#q').value)}</span><small>${esc(p.odd ?? `Wrote ${p.at}`)}</small></span>${tried.has(p.id) ? icon(wrong ? 'alert' : 'check', 'sm').replace('class="', `aria-label="${wrong ? 'Problem' : 'Tried'}" class="${wrong ? 'is-bad ' : ''}`).replace(' aria-hidden="true"', ' role="img"') : ''}</button></li>`; };
+    const hit = P.filter((p) => ui.matches(`${p.name} ${p.mail} ${p.about}`, $('#q').value)), a = hit.filter((p) => !p.odd), b = hit.filter((p) => p.odd);
+    $('#list').innerHTML = (a.length ? `<h3>Wrote last</h3><ul>${a.map(row).join('')}</ul>` : '') + (b.length ? `<h3>Unusual cases</h3><ul>${b.map(row).join('')}</ul>` : '') || '<p class="ui-muted" style="margin:12px">Nobody by that name has written yet.</p>';
+  }
+  function show(focus) {
+    $('#frame').classList.toggle('has-case', !!cur || !!mode);
+    if (mode) return turned();
+    if (!cur) { $('#out').innerHTML = '<div class="pickone"><h2 class="ui-title">Choose somebody on the left</h2><p>You see each email and task they would get, with the day it would happen.</p></div>'; return; }
+    const steps = plan(cur), wrong = steps.filter((s) => s[4]).length, mails = steps.filter((s) => s[3].includes('class="mail"')).length; tried.add(cur.id); people();
+    $('#out').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="again">${icon('arrow-left')}Try somebody else</button><header class="sum"><div><h2 tabindex="-1">${esc(cur.name)}</h2><p>${wrong ? `<b style="color:var(--bad)">${wrong} problem${wrong === 1 ? '' : 's'}.</b> ` : ''}This is a test. Nothing was sent or changed.</p></div>${mails ? `<button class="ui-btn" id="me">${icon('send')}Send me ${mails === 1 ? 'the email' : `the ${mails} emails`}</button>` : ''}</header>
+      <ol class="run">${steps.map((s) => `<li class="${s[4] ? 'is-bad' : ''}"><time>${date(s[0])}<small>${s[1]}</small></time><span class="step__i">${s[2]}</span><div class="what">${s[3]}</div></li>`).join('')}</ol>`;
+    if (focus) { $('#outs').scrollTop = 0; if (matchMedia('(max-width: 860px)').matches) scrollTo(0, 0); $('.sum h2').focus({ preventScroll: true }); }
+  }
+  $('#list').addEventListener('click', (e) => { const id = e.target.closest('.case')?.dataset.id; if (!id) return; cur = P.find((p) => p.id === id); reply = false; mode = null; bar(); show(true); });
+  $('#q').addEventListener('input', people);
+  $('#out').addEventListener('ui:change', (e) => { if (!e.target.closest('#suppose')) return; reply = e.detail.value === 'yes'; const y = $('#outs').scrollTop; show(); $('#outs').scrollTop = y; $('#suppose [aria-pressed="true"]').focus(); ui.say(reply ? 'If they reply: 1 more step' : 'With no reply: 2 more steps'); });
+  $('#out').addEventListener('click', (e) => {
+    const f = e.target.closest('[data-fix]')?.dataset.fix;
+    if (f) { fixed[f] = true; show(true); return ui.toast(f === 'name' ? 'Fixed for everybody without a first name' : 'Fixed for all contacts without an owner', { kind: 'good', replace: true, action: 'Undo', onAction() { fixed[f] = false; show(); } }); }
+    if (e.target.closest('#again')) { cur = null; show(); people(); $('.case').focus(); }
+    if (e.target.closest('#me')) { const n = plan(cur).filter((s) => s[3].includes('class="mail"')).length; ui.toast(`${n} email${n === 1 ? '' : 's'} sent to you, sam@northgate.example, marked “Test”`, { kind: 'good' }); }
+    if (e.target.closest('#send, #skip')) { const sent = !!e.target.closest('#send'), p = queue.shift(); done++; turned(); ($('#send') ?? $('#off')).focus(); ui.toast(sent ? `Sent to ${p.name}` : `Skipped. ${p.name} gets nothing.`, { kind: sent ? 'good' : 'info', replace: true }); }
+  });
+  /* ---- on ---- */
+  let queue = [], done = 0;
+  function on(how) { ui.toast.clear(); mode = how; cur = null; people(); queue = P.slice(1, 4); done = 0; bar(); show(); $('#off').focus(); }
+  function bar() { $('#on').textContent = mode ? 'On' : 'Off'; $('#on').className = `ui-badge${mode ? ' ui-badge--good' : ''}`; $('#gos').hidden = !!mode; $('#off').hidden = !mode; }
+  function turned() {
+    const p = queue[0];
+    $('#out').innerHTML = mode === 'ask' ? `<div class="ok"><div><h2 class="ui-title">${p ? 'Send this one?' : 'Nothing waits for you'}</h2><p class="ui-muted">${done} of the first 5 checked. After that it runs by itself.</p></div>${p ? `${mail(p, 'Thanks for your enquiry', `Thanks for writing to us about “${p.about}”. ${p.owner} will get back to you within one working day.`)}<div class="ui-row"><button class="ui-btn ui-btn--primary" id="send">Send</button><button class="ui-btn" id="skip">Skip ${esc(p.first)}</button></div>` : '<p>You get a notification when the next person writes.</p>'}</div>`
+      : `<div class="ok"><h2 class="ui-title">It is on</h2><p>It starts with the next enquiry. The people you tried it on get nothing.</p><p class="ui-muted">You tried ${tried.size} ${tried.size === 1 ? 'person' : 'people'}.</p></div>`;
+  }
+  $('#go').onclick = () => { const p = P.find((x) => tried.has(x.id) && plan(x).some((s) => s[4])); if (p) { cur = p; show(true); return ui.toast(`Fix this first: ${p.odd.toLowerCase()}`, { kind: 'warn' }); } on('all'); };
+  $('#ask').onclick = () => setTimeout(() => on('ask'), 0); $('#off').onclick = () => { mode = null; cur = P[0]; bar(); show(); people(); $('#go').focus(); ui.toast('Off', { kind: 'info', replace: true }); };
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail?.state ?? ui.state; tried = new Set(); fixed = {}; reply = false; mode = null; $('#q').value = '';
+    cur = { choose: null, problem: P[4], 'not-started': P[6] }[s]; if (cur === undefined) cur = P[0]; bar(); people(); show(); if (s === 'ask-first') { on('ask'); }
+  });
+})();
+</script>
+</body>
+</html>

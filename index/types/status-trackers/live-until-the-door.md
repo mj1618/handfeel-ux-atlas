@@ -89,8 +89,8 @@ One column: time left, stops, map at 300 px high across the full width, driver, 
 
 ## Tested by agents, not by people
 
-- Feel: The minutes are all you need, and the map makes you believe them.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 6.2 of 7
-- Easy: Works without looking at the map; The range got narrower as the van came closer, then the page changed to the photo by itself
-- Hard: No way to say that this hour does not suit; Says nothing about the days before
+- Feel: The minutes calm you down. The map is nice, but you do not need it.
+- Reached 6 of 10 goals, 0.2 presses on average, ease 4.8 of 7
+- Easy: Time left, clock times and the age of the position without a press; Without a signal it says that it is guessing, and gives a wider range
+- Hard: Change is about the place, not the time: a wrong turn when the hour does not suit; Nothing about the days before
 - Verdict: ship

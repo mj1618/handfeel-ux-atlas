@@ -25,8 +25,8 @@ Rebuild it with the product's own components.
 
 1. Paste a code: the square and everything that uses the colour change at once
 2. Or press the square: the panel opens on the current colour. Drag in the area, move the hue. The code follows
-3. Press Before to go back to the colour from when the panel was opened
-4. Escape or a press outside closes the panel and keeps the colour. The new colour and the one from before both join the recent ones
+3. Press Before to go back to the saved colour
+4. Escape or a press outside closes the panel and keeps the colour. Colours tried in the panel join the recent ones
 5. Or press the eyedropper and click any spot on the screen. Escape leaves everything as it was
 
 ## Behaviour
@@ -38,7 +38,9 @@ Rebuild it with the product's own components.
 - Hue is kept when somebody drags into black, white or grey, so the way back works
 - Focus on the field selects the whole code, ready for a paste
 - The eyedropper button is not shown where the browser cannot do it
-- Before means the colour from when the panel was opened. Closed and opened again, the older colour is still there under Recent
+- Before means the saved colour. It stays the same while people type, close the panel and open it again. Saving moves it on, with Undo in the message
+- The first Enter takes the typed code and shows it. Saving needs a second Enter or the button
+- Ctrl or Cmd Z in the field goes back one colour. Rewriting a code in its tidy form empties the undo of the browser, so the field keeps its own list
 
 ## States
 
@@ -55,7 +57,7 @@ Rebuild it with the product's own components.
 - Enter or Space on the square: open the panel, focus in the area
 - Arrow keys in the area: 1% strength or brightness, 10% with Shift
 - Arrow keys on the hue: one degree
-- Escape in the code: back to the code from before. Escape in the panel: close, focus on the square
+- Enter in the code: take it. Ctrl or Cmd Z: the colour before. Escape: undo what was typed. Escape in the panel: close, focus on the square
 
 ## On a phone
 
@@ -90,9 +92,9 @@ The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 
 
 ## Tested by agents, not by people
 
-- Feel: The fastest way in for a code. By eye it is a bit of a lottery, and Before is a comfort.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.8 of 7
-- Easy: Took 1D4ED8, #abc, rgb(1,2,3), 190 52 117, hsl() and a colour name; A wrong code stays in the field, and the last good colour stays in use; Before brings the old colour back in one press
-- Hard: No warning for a colour on which nothing can be read; The open panel covers the hint and the fields below it; Square and slider have to be understood together
+- Feel: The shortest way in for a code. Choosing by eye is slower, and Before is a comfort.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.8 of 7
+- Easy: Took 1F3A5F, rgb(31, 58, 95), abc and navy; A sentence pasted by mistake stays in the field with an error, and the last good colour stays in use; Before still knew the saved colour after typing, closing and opening
+- Hard: Says nothing about a colour on which text cannot be read; The open panel covers the fields beside and below it; Square and slider have to be understood together
 - Still open: The eyedropper opens a tool of the browser and could not be tried in the test browser.
 - Verdict: ship

@@ -84,6 +84,7 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- [Availability troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/why-not-this-time.md) in Opening hours and booking rules: Press a time and see every rule that closes it, each with a control to change it.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task list in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tlx { height: 100%; min-height: 400px; overflow-y: auto; padding: 18px 22px 26px; background: var(--bg); color: var(--text); font: 17px/25px var(--font-mono); font-variant-ligatures: none; cursor: text; scrollbar-width: thin; }
+  .tlx pre { margin: 0; font: inherit; white-space: pre-wrap; } .tlx em { font-style: normal; color: var(--text-muted); } .tlx b { font-weight: 700; } .tlx i { font-style: normal; color: var(--accent); font-weight: 700; } .tlx .ok { color: var(--good); } .tlx .bad { color: var(--bad); } .tlx .warn { color: var(--warn); }
+  .tlx-t { display: grid; grid-template-columns: 5ch minmax(0, 1fr) 13ch 11ch; column-gap: 1ch; cursor: pointer; } .tlx-t > :first-child { text-align: right; color: var(--accent); font-weight: 700; } .tlx-t > :nth-child(3) { color: var(--text-muted); } .tlx-t > :nth-child(4) { color: var(--text-muted); overflow: hidden; } .tlx-t:hover { background: var(--surface-2); } .tlx-t span { overflow-wrap: anywhere; } .tlx-t > .bad { color: var(--bad); }
+  .tlx-t.next { background: color-mix(in oklab, var(--accent) 7%, var(--bg)); } .tlx-h { margin-top: 0; font-weight: 700; padding-left: 2ch; }
+  .tlx label { display: flex; } .tlx label > span { color: var(--text-muted); white-space: pre; }
+  .tlx-in { position: relative; flex: 1; min-width: 0; } .tlx input { width: 100%; height: 25px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; caret-color: transparent; }
+  .tlx-in::after { content: ""; position: absolute; left: calc(var(--at, 0) * 1ch); top: 1px; width: 1ch; height: 23px; background: color-mix(in oklab, var(--text) 50%, transparent); pointer-events: none; }
+  .tlx-in.long::after { display: none; } .tlx-in.long input { caret-color: auto; }
+  .tlx-in s { position: absolute; left: 0; top: 0; text-decoration: none; color: var(--text-muted); white-space: pre; pointer-events: none; }
+  #tlx-hint { min-height: 50px; padding-left: 9ch; }
+</style>
+
+<main class="tlx" id="tlx" aria-label="Terminal">
+  <pre id="tlx-log" role="log"></pre>
+  <label><span id="tlx-ps">~/work $ </span><div class="tlx-in" id="tlx-box"><s id="tlx-ghost" aria-hidden="true"></s><input id="tlx-in" aria-label="Command" aria-describedby="tlx-hint" autocomplete="off" autocapitalize="off" spellcheck="false"></div></label>
+  <pre id="tlx-hint" aria-live="polite"></pre>
+</main>
+
+<script>
+(() => {
+  /* The demo's clock stands still: Monday 28 December 2026. In a product this is new Date(). */
+  const WD = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], MO = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const $ = (id) => document.getElementById('tlx-' + id), box = $('in'), term = document.getElementById('tlx'), esc = (t) => t.replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
+  const short = (n) => { const d = new Date(2026, 11, 28 + n); return `${cap(WD[d.getDay()])} ${d.getDate()} ${cap(MO[d.getMonth()])}`; }, when = (d) => d === null ? '' : d < 0 ? `${-d} days late` : d === 0 ? 'today' : d === 1 ? 'tomorrow' : short(d);
+  const say = (d) => d === null ? 'no date' : d < 0 ? when(d) : d < 2 ? `${when(d)}, ${short(d)}` : short(d);
+  /* A number belongs to its task for good. Ticking number 2 never turns number 3 into number 2. */
+  let tasks = [['Approve the photo budget', -10, 'website'], ['Answer the accessibility report', -5, 'website'], ['Send the product list to the translators', 0, 'website'], ['Try the checkout on a phone', 0, 'website'], ['Choose the cover photo', 0, 'catalogue'], ['Sign the parcel for Aisha', 0, 'office'], ['Check the delivery prices for Tasmania and New Zealand before we show them to anybody', 1, 'website'], ['Call the printer about paper prices', 2, 'catalogue'], ['Renew the website address', 4, 'website']].map(([t, d, p], i) => ({ n: i + 1, t, d, p }));
+  const A = ['Check the photo of', 'Write the text for', 'Set the price of', 'Add the weight of'], B = ['the oak table', 'the reading lamp', 'the wool blanket', 'the glass jug', 'the garden chair', 'the wall clock', 'the linen apron', 'the bread board', 'the desk tray', 'the door mat'];
+  for (let i = 0; i < 40; i++) tasks.push({ n: 10 + i, t: `${A[i % 4]} ${B[i % 10]}`, d: 8 + i, p: 'catalogue' });
+  let last = 49, undo = [], hist = [], at = 0, ghost = '', nudged = false;
+  const order = (l) => [...l].sort((a, b) => (a.d ?? 1e4) - (b.d ?? 1e4) || a.n - b.n), by = (n) => tasks.find((t) => t.n === +n), projects = () => [...new Set(tasks.map((t) => t.p).filter(Boolean))];
+  const CMD = { add: 'a new task: t add Call Anna fri +office', done: 'tick: t done 3, or t done 3 5 6', move: 'another day: t move 3 fri', drop: 'delete: t drop 3', undo: 'take the last change back', all: 'every task', help: 'all commands' };
+
+  const print = (html) => { const d = document.createElement('div'); d.innerHTML = html || '&nbsp;'; $('log').append(d); while ($('log').children.length > 400) $('log').firstChild.remove(); };
+  const line = (t, next) => `<div class="tlx-t ${next ? 'next' : ''}" data-n="${t.n}"><span>${t.n}</span><span>${esc(t.t)}</span><span class="${t.d < 0 && t.d !== null ? 'bad' : ''}">${when(t.d)}</span><span>${t.p ? '+' + esc(t.p) : ''}</span></div>`;
+  function list(l, all) {
+    if (!l.length) return print('  <span class="ok">Nothing to do.</span> <em>t add writes the first task.</em>'); const G = [['Late', (t) => t.d !== null && t.d < 0], ['Today', (t) => t.d === 0], ['This week', (t) => t.d > 0 && t.d < 7], ['Later', (t) => t.d > 6], ['No date', (t) => t.d === null]], first = order(l)[0]; let left = 0;
+    G.forEach(([g, has]) => { const x = order(l.filter(has)); if (!x.length) return; if (g === 'Later' && !all) { left = x.length; return; } print(`<div class="tlx-h">${g}</div>`); x.forEach((t) => print(line(t, t === first))); });
+    if (left) print(`  <em>${left} more later:</em> t all`);
+  }
+  function day(words) {
+    const w = words.join(' ').toLowerCase(), fix = { today: 0, tonight: 0, tomorrow: 1, tom: 1, 'next week': 7 }; if (w in fix) return fix[w]; const i = WD.findIndex((x) => w.slice(0, 3) === x && /^(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(w)); if (i >= 0) return (i - 1 + 7) % 7 || 7;
+    const m = /^(\d{1,2}) ?([a-z]{3})[a-z]*$/.exec(w), mo = m && MO.indexOf(m[2]); if (m && mo >= 0) { const d = new Date(mo === 11 && +m[1] >= 28 ? 2026 : 2027, mo, +m[1]); if (d.getDate() === +m[1]) return Math.round((d - new Date(2026, 11, 28)) / 864e5); }
+  }
+  /* The day and +project may stand at the end, in any order. Quotes keep a word that only looks like a day. */
+  function parse(rest) { let w = rest.trim().split(/\s+/).filter(Boolean), p = ''; const q = w.findIndex((x) => /^\+\w/.test(x)); if (q >= 0) { p = w[q].slice(1).toLowerCase(); w.splice(q, 1); } let d = null; for (const n of [2, 1]) if (w.length > n) { const x = day(w.slice(-n)); if (x !== undefined) { d = x; w = w.slice(0, -n); break; } } const t = w.join(' ').replace(/^["']|["']$/g, ''); return { t: t && cap(t), d, p }; }
+  const nums = (w) => w.filter((x) => /^\d+$/.test(x)).map(Number), keep = (what) => { undo.push([what, tasks.map((t) => ({ ...t })), last]); };
+
+  /* What Enter would do, in words, before it is pressed. Returns an error or a sentence. */
+  function preview(text) {
+    const w = text.trim().split(/\s+/); if (w[0] !== 't' || w.length < 2) return null; const c = w[1], rest = w.slice(2), k = c === 'move' ? lead(rest) : rest.length, ns = nums(rest.slice(0, k)), own = rest.slice(k);
+    if (c === 'add') { const r = parse(rest.join(' ')); return r.t ? { say: `<b>${esc(r.t)}</b>\n<em>${say(r.d)}${r.p ? ', +' + esc(r.p) : ''}</em>` } : { say: '<em>What has to be done? A day and +project can follow.</em>' }; }
+    if (/^(done|move|drop)$/.test(c)) { if (!ns.length) return { say: `<em>Which number? ${CMD[c]}</em>` }; const bad = ns.find((n) => !by(n)); if (bad) return { bad: `There is no task ${bad}.` };
+      const d = own.length ? day(own) : undefined, days = c !== 'move' ? '' : d !== undefined ? `\n<em>to ${say(d)}</em>` : own.length ? `\n<span class="bad">${esc(own.join(' '))} is not a day I know. Try fri or 14 jan.</span>` : '\n<em>To which day?</em>';
+      return { ns, d, say: ns.slice(0, 2).map((n) => `<i>${n}</i> ${esc(by(n)?.t.slice(0, 60) || '')}`).join(c === 'move' ? ', ' : '\n') + (ns.length > 2 ? ` <em>and ${ns.length - 2} more</em>` : '') + days }; }
+    if (c === 'undo') return { say: undo.length ? `<em>Takes back: ${undo[undo.length - 1][0]}</em>` : '<em>Nothing to take back</em>' }; if (CMD[c]) return { say: `<em>${CMD[c]}</em>` }; return null;
+  }
+  /* "3 5 14 jan": the leading numbers are tasks, but a number followed by a month is part of the day. */
+  function lead(r) { let i = 0; while (i < r.length && /^\d+$/.test(r[i]) && !(MO.includes((r[i + 1] || '').slice(0, 3).toLowerCase()) && i > 0)) i++; return i; }
+
+  function run(text) {
+    print(`<em>~/work $</em> ${esc(text)}`); const w = text.trim().split(/\s+/), c = w[1], rest = w.slice(2); if (!text.trim()) return; hist.push(text); at = hist.length;
+    if (w[0] === 'clear') { $('log').innerHTML = ''; return; } if (w[0] !== 't') return print(`  <span class="bad">${esc(w[0])}: command not found.</span> <em>This demo knows t. Try t help.</em>`);
+    if (!c) return list(tasks); if (c === 'all') return list(tasks, true); if (c === 'help') return print(`  <b>t</b>        <em>what is next</em>\n` + Object.entries(CMD).map(([k, v]) => `  <b>t ${k.padEnd(6)}</b> <em>${v}</em>`).join('\n') + `\n  <b>t +name</b>  <em>one project: ${projects().map((p) => '+' + p).join(' ')}</em>`);
+    if (c[0] === '+') { const l = tasks.filter((t) => t.p.startsWith(c.slice(1).toLowerCase())); return l.length ? list(l, true) : print(`  <span class="bad">No tasks in ${esc(c)}.</span> <em>There is ${projects().map((p) => '+' + p).join(' ')}</em>`); }
+    const pv = preview(text);
+    if (c === 'add') { const r = parse(rest.join(' ')); if (!r.t) return print('  <span class="bad">Nothing was added.</span> <em>t add Call Anna fri</em>'); keep(`added ${last + 1}`); const t = { n: ++last, t: r.t, d: r.d, p: r.p }; tasks.push(t); return print(`  <span class="ok">Added</span> <i>${t.n}</i> ${esc(t.t)}, ${say(t.d)}`); }
+    if (c === 'undo') { const u = undo.pop(); if (!u) return print('  <em>Nothing to take back.</em>'); tasks = u[1]; return print(`  <span class="ok">Taken back:</span> ${u[0]}`); }
+    if (/^(done|move|drop)$/.test(c)) {
+      if (pv.bad) return print(`  <span class="bad">${pv.bad} Nothing was changed.</span> <em>t shows the numbers.</em>`); if (!pv.ns) return print(`  <span class="bad">Which number?</span> <em>${CMD[c]}</em>`);
+      if (c === 'move' && pv.d === undefined) return print('  <span class="bad">No day given. Nothing was changed.</span> <em>t move 3 fri</em>'); keep(`${{ done: 'done', move: 'moved', drop: 'deleted' }[c]} ${pv.ns.join(', ')}`);
+      pv.ns.forEach((n) => { const t = by(n); if (!t) return; if (c === 'move') t.d = pv.d; else tasks = tasks.filter((x) => x !== t); print(`  <span class="ok">${{ done: '✓ Done', move: 'Moved', drop: 'Deleted' }[c]}</span> <i>${n}</i> ${esc(t.t)}${c === 'move' ? `, ${say(pv.d)}` : ''}`); });
+      const n = tasks.filter((t) => t.d !== null && t.d <= 0), next = order(tasks)[0]; if (c === 'done') print(n.length ? `  <em>${n.length} left today. Next:</em> <i>${next.n}</i> ${esc(next.t)}` : '  <span class="ok">Nothing left for today.</span>'); return;
+    }
+    const near = { delete: 'drop', remove: 'drop', rm: 'drop', del: 'drop', finish: 'done', complete: 'done', tick: 'done', new: 'add', create: 'add', due: 'move', later: 'move', list: 'all', ls: 'all' }[c] || Object.keys(CMD).find((k) => k[0] === c[0] || k.slice(1, 3) === c.slice(1, 3)); print(`  <span class="bad">t ${esc(c)} is not a command.</span> ${near ? `<em>Did you mean</em> t ${near}<em>?</em>` : '<em>t help lists them.</em>'}`);
+  }
+  function type() {
+    const v = box.value, w = v.split(' '), pv = preview(v); ghost = ''; if (v.startsWith('t ') && w.length === 2 && w[1]) { const k = [...Object.keys(CMD), ...projects().map((p) => '+' + p)].find((x) => x.startsWith(w[1]) && x !== w[1]); if (k) ghost = k.slice(w[1].length); }
+    $('ghost').innerHTML = ghost && box.selectionStart === v.length ? `${' '.repeat(v.length)}${ghost} <span>  tab</span>` : ''; $('box').classList.toggle('long', v.length > 64); $('box').style.setProperty('--at', box.selectionStart ?? v.length);
+    $('hint').innerHTML = pv ? pv.bad ? `<span class="bad">${pv.bad}</span>` : pv.say : v ? '' : nudged ? '' : '<em>t done 3   t add Call Anna fri   t help</em>';
+  }
+  const bottom = () => { term.scrollTop = term.scrollHeight; };
+  const enter = () => { const v = box.value; box.value = ''; nudged = true; run(v); type(); bottom(); };
+  box.addEventListener('input', () => { type(); bottom(); }); ['keyup', 'click', 'select'].forEach((e) => box.addEventListener(e, type));
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); enter(); } else if (e.key === 'Tab' && ghost && !e.shiftKey) { e.preventDefault(); box.value += ghost + ' '; type(); } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(hist.length, at + (e.key === 'ArrowUp' ? -1 : 1))); box.value = hist[at] || ''; type(); }
+    else if (e.ctrlKey && e.key === 'c' && box.selectionStart === box.selectionEnd) { e.preventDefault(); print(`<em>~/work $</em> ${esc(box.value)}^C`); box.value = ''; type(); bottom(); } else if (e.ctrlKey && e.key === 'l') { e.preventDefault(); $('log').innerHTML = ''; } else if (e.key === 'Escape') { box.value = ''; type(); }
+  });
+  /* A click on a task writes its command. Nothing happens until Enter. */
+  term.addEventListener('click', (e) => { if (String(getSelection())) return; const r = e.target.closest('[data-n]'); if (r && by(r.dataset.n)) { box.value = /^t (done|drop|move)( \d+)*\s*$/.test(box.value) ? box.value.trim() + ' ' + r.dataset.n : `t done ${r.dataset.n}`; type(); bottom(); } box.focus({ preventScroll: true }); });
+  addEventListener('keydown', (e) => { if (document.activeElement !== box && !e.metaKey && !e.ctrlKey && (e.key.length === 1 || e.key === 'Enter')) box.focus({ preventScroll: true }); });
+  run('t'); hist = []; at = 0; type();
+  if (!hf.preview) { bottom(); box.focus({ preventScroll: true }); }
+  else {
+    const S = ['t done 3', 't add Call Anna fri +office', 't']; box.value = 't done 3'; type(); bottom();
+    if (!hf.reducedMotion) { const start = [tasks, last]; let i = 0, n = 8, wait = 16; setInterval(() => { if (hf.paused || wait-- > 0) return; if (n < S[i].length) { box.value = S[i].slice(0, ++n); type(); wait = n === S[i].length ? 14 : 0; return; } if (i === 2) { [tasks, last] = start; $('log').innerHTML = ''; undo = []; } enter(); i = (i + 1) % 3; n = 0; wait = 14; }, 100); }
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

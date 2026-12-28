@@ -97,9 +97,9 @@ Backlog and Board become two halves of a switch under the head, each with its co
 
 ## Tested by agents, not by people
 
-- Feel: Planning and doing side by side works well on a laptop. On a phone it is two screens, and everyday updates start in the wrong one.
-- Reached 10 of 10 goals, 4.3 presses on average, ease 4.6 of 7
-- Easy: Write a task down, then drag it to the top of To do: 3 presses; The arrow sends row after row without moving the pointer; Ticking several moves them together
-- Hard: On a phone the add field puts urgent work in the backlog, and its arrow sends it to the end of To do; Columns are narrow, so the kind of work drops off some cards; No person filter: Tomas is found by his initials
-- Still open: On a phone it opens on the backlog, so each daily update costs one more press.
+- Feel: Planning the next week is quick: press the arrow and the next idea slides up. On a phone the everyday board is one tab away.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.6 of 7
+- Easy: Two presses on the arrow lined up the next two tasks, at both widths; A new idea is typed straight into the list and shows at the top; Ticking several moves them together
+- Hard: On a phone it opens on the backlog, so each daily update takes one press more; Four columns share what is left, so cards wrap more and drop facts; A new idea goes above the most important one until you move it
+- Still open: On a phone it opens on the backlog, so the board costs one more press each time.
 - Verdict: ship-with-caveats

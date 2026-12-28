@@ -26,12 +26,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Press “Add zone”. A panel opens at the right with a name and a country list
-2. Search or open a continent and tick countries. With one country ticked, “Only some postcodes” appears
+2. Search or open a continent and tick countries. In an existing zone its own countries come first, under “In this zone”. With one country ticked, “Only some postcodes” appears
 3. Save. The zone shows with “No rates yet. People here cannot order”
 4. Press “Add a rate”: name, price, delivery time, and two options that open more fields: free from an order total, only for some weights
 5. A sentence in the form says what an example order would pay, and changes with each key
 6. Save. The rate is live for new orders at once, with Undo in the message
-7. For a country under “Not covered”: press “Add to a zone”, choose the zone. The menu shows the lowest price of each
+7. For a country under “Not covered”: press “Add to a zone”, choose the zone. The menu shows the lowest price of each and leaves out zones that are one country
 
 ## Behaviour
 
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - default: six zones, three countries with demand not covered
-- editing: the zone panel with countries by continent and where each one is now
+- editing: the zone panel with its own countries first, then the others by continent and where each one is now
 - overlap: two postcode zones share 3200 to 3207, with the choice at the top
 - empty: nobody can check out, and one button adds the shop's own country
 

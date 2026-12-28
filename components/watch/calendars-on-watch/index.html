@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { overflow: hidden; }
+  .cw { position: fixed; inset: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 18px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+  .cw button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .cw button:focus-visible, .cw [role=slider]:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .cw [hidden] { display: none !important; }
+  .cw-view { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .cw-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 14px 0 6px; }
+  .cw-top time { color: var(--text-muted); }
+  .cw .cw-day { display: flex; align-items: center; gap: 5px; height: 40px; padding: 0 8px; border-radius: 20px; font-weight: 650; color: var(--accent); }
+  .cw-day svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cw-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; padding: 0 6px 70px; position: relative; }
+  .cw-list::-webkit-scrollbar { display: none; }
+  .cw-sep { margin: 12px 10px 5px; font-size: 14px; font-weight: 650; } .cw-sep span { font-weight: 450; color: var(--text-muted); }
+  .cw-gap { margin: 0 12px 5px; font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .cw .cw-ev { position: relative; display: block; width: 100%; min-height: 56px; margin-bottom: 5px; padding: 8px 10px 9px 18px; border-radius: 15px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .cw-ev::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 4px; border-radius: 2px; background: var(--k); }
+  .cw-ev b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; overflow-wrap: anywhere; } .cw-ev span { display: block; font-size: 13.5px; color: var(--text-muted); }
+  .cw-ev.is-past { opacity: 1; background: none; } .cw-ev.is-past b { color: var(--text-muted); font-weight: 500; }
+  .cw .cw-ev.is-next { background: var(--accent); color: var(--on-accent); box-shadow: none; padding: 11px 12px 13px; } .cw-ev.is-next::before { display: none; } .cw-ev.is-next b { font-size: 19px; line-height: 22px; margin: 3px 0 4px; font-weight: 650; } .cw-ev.is-next span { color: inherit; font-size: 15px; } .cw-ev.is-next em { font-style: normal; font-weight: 600; }
+  .cw .cw-ev.is-next:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
+  .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .cw-all { margin: 0 12px 6px; padding-left: 9px; border-left: 4px solid var(--k); border-radius: 2px; font-size: 13.5px; line-height: 17px; }
+  .cw-more { padding: 8px 10px 0; text-align: center; font-size: 13.5px; color: var(--text-muted); }
+  .cw .cw-btn { display: block; width: 100%; min-height: 44px; margin-top: 6px; border-radius: 22px; background: var(--surface-2); text-align: center; font-weight: 600; } .cw .cw-btn.go { background: var(--accent); color: var(--on-accent); } .cw .cw-btn.go:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
+  .cw-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 10px 22px; } .cw-body::-webkit-scrollbar { display: none; }
+  .cw-body h2 { margin: 2px 4px 6px; font-size: 19px; line-height: 22px; font-weight: 650; overflow-wrap: anywhere; } .cw-body p { margin: 0 4px 5px; } .cw-body p.q { color: var(--text-muted); }
+  .cw-body .cw-btn:first-of-type { margin-top: 10px; }
+  .cw-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 12px 14px; text-align: center; } .cw-mid h2 { margin: 0 0 4px; font-size: 20px; line-height: 24px; font-weight: 650; } .cw-mid p { margin: 0; color: var(--text-muted); }
+  .cw-cal { flex: 1; margin: 0 8px; border-radius: 10px; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 16px; grid-auto-rows: 1fr; text-align: center; cursor: pointer; touch-action: none; }
+  .cw-cal small { font-size: 12px; line-height: 16px; color: var(--text-muted); } .cw-cal i { position: relative; display: grid; place-items: center; font-style: normal; font-size: 14px; line-height: 16px; border-radius: 9px; padding-bottom: 4px; }
+  .cw-cal i.has::after { content: ""; position: absolute; bottom: 2px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 2px; background: currentColor; } .cw-cal i.now { color: var(--accent); font-weight: 750; } .cw-cal i.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .cw .cw-open { flex: none; height: 44px; margin: 4px 8px 8px; border-radius: 22px; background: var(--surface-2); text-align: center; font-weight: 600; font-size: 14.5px; white-space: nowrap; }
+</style>
+<main class="cw" id="cw">
+  <section class="cw-view" id="v-list" aria-label="Your events">
+    <header class="cw-top"><button class="cw-day" id="day"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="3"/><path d="M1.5 6.5h13M5 1v2M11 1v2"/></svg><span id="dayname"></span></button><time>10:40</time></header>
+    <div class="cw-list" id="list"></div>
+  </section>
+  <section class="cw-view" id="v-one" hidden></section>
+  <section class="cw-view" id="v-month" hidden aria-label="Choose a day">
+    <header class="cw-top"><button class="cw-day" id="mback"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2 3 8l6 6"/></svg><span id="mname"></span></button><time>10:40</time></header>
+    <div class="cw-cal" id="cal" role="slider" tabindex="0" aria-label="Day" aria-valuemin="-60" aria-valuemax="60"></div>
+    <button class="cw-open" id="open"></button>
+  </section>
+</main>
+<script>
+(() => {
+  /* The demo's clock stands still at Monday 28 December 2026, 10:40 am. Days are counted from it: 0 is today. */
+  const NOW = 640, WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const date = (d) => new Date(2026, 11, 28 + d), dayOf = (y, m, n) => Math.round((Date.UTC(y, m, n) - Date.UTC(2026, 11, 28)) / 864e5);
+  const wd = (d) => WD[date(d).getDay()], short = (d) => `${wd(d).slice(0, 3)} ${date(d).getDate()} ${MO[date(d).getMonth()].slice(0, 3)}`;
+  const near = (d) => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[d] || '';
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const span = (n) => [n >= 60 && `${Math.floor(n / 60)} h`, n % 60 && `${n % 60} min`].filter(Boolean).join(' ') || '0 min';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const m = (t) => { const [h, n] = t.split(':'); return h * 60 + +n; };
+  let uid = 0;
+  const ev = (d, s, e, t, kind = 'meet', where = '', who = '', more = {}) => ({ id: ++uid, d, s: m(s), e: m(e), t, kind, where, who, ...more });
+  const whole = (d, to, t, kind = 'away') => ({ id: ++uid, d, to, t, kind, all: true });
+  const every2 = { repeat: 'Every second Monday' };
+  let E = [
+    whole(-14, -12, 'Install, Kestrel Dental', 'job'), whole(-10, -10, 'Order deadline before the break', 'meet'), whole(-7, 3, 'Dele on leave'), whole(-3, -3, 'Christmas Day, closed'), whole(4, 4, 'New Year’s Day, closed'),
+    whole(8, 11, 'Install, North Quay Hotel', 'job'), whole(14, 18, 'Rosa on leave'), whole(22, 25, 'Install, Dunlin Design Studio', 'job'),
+    ev(-14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(-12, '16:00', '17:00', 'Handover, Kestrel Dental', 'meet', '14 Mill Lane'),
+    ...['Heron Lane Veterinary', 'Second Street Bakery', 'Teal and Co Florists', 'Bexley, Thornbury and Partners Architects', 'Pelican Print', 'Oddfellows Books', 'Cormorant Logistics', 'Saltbush Accounting', 'Pipit Kindergarten', 'Merganser Films', 'Albion Street School', 'Bittern Brewing']
+      .map((n, i) => ({ ...ev(-11, '9:00', '9:30', `${n}, showroom visit`, 'meet', 'Showroom'), s: 540 + i * 40 + (i > 5 ? 20 : 0), e: 570 + i * 40 + (i > 5 ? 20 : 0) })),
+    ev(-10, '12:30', '15:00', 'Year-end lunch', 'meet', 'Marigold Cafe', 'Everyone'), ev(-6, '8:30', '12:30', 'Warehouse walk-through', 'job', 'Warehouse', 'Tomasz'), ev(-6, '14:00', '15:00', 'Call with Avocet Theatre', 'meet', '', '', { tel: 1 }),
+    ev(0, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(0, '11:00', '12:30', 'Site visit, Shearwater Clinic', 'job', '9 Harbour Parade', 'Tomasz'),
+    ev(0, '14:00', '14:30', 'Call with Petrel Insurance', 'meet', '', '', { tel: 1 }), ev(0, '16:00', '16:30', 'Invoice review', 'meet', 'Meeting room', 'Ngaire'),
+    ev(1, '9:30', '11:30', 'Measure up, Bluebell Early Learning', 'job', '52 Orchard Road', 'Tomasz'), ev(1, '10:30', '11:00', 'Supplier call, desk frames', 'meet', '', '', { tel: 1 }), ev(1, '13:00', '14:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(1, '15:00', '16:30', 'Van service', 'job', 'Quay Motors'),
+    ev(2, '8:00', '9:00', 'Delivery, Halcyon Physiotherapy', 'job', '6 Elm Court', 'Tomasz'), ev(2, '10:00', '11:30', 'Design review, Avocet Theatre', 'meet', 'Meeting room', 'Rosa'), ev(2, '10:30', '11:15', 'Phone interview, installer', 'meet', '', '', { tel: 1 }), ev(2, '12:30', '13:30', 'Lunch with Tern Travel', 'meet', 'Marigold Cafe'),
+    ev(3, '9:00', '12:00', 'Stocktake', 'job', 'Warehouse', 'Tomasz, Rosa'), ev(7, '13:00', '14:00', 'Site visit, Dunlin Design Studio', 'job', '41 Foundry Street'), ev(11, '15:00', '16:00', 'Handover, North Quay Hotel', 'meet', 'Lobby, 3 Quay Road'),
+    ev(14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(23, '10:00', '11:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(28, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2),
+  ];
+  const timed = (d) => E.filter((x) => !x.all && x.d === d).sort((a, b) => a.s - b.s || b.e - a.e), allDay = (d) => E.filter((x) => x.all && x.d <= d && x.to >= d);
+  const $ = (id) => document.getElementById(id), still = () => hf.reducedMotion || hf.preview;
+  const FIRST = -14; let last = 11, view = 'list', pick = 0, cur = null, sel = 0, accum = 0, tries = 0, timer = 0;
+  const next = () => E.filter((x) => !x.all && (x.d > 0 || (x.d === 0 && x.e > NOW))).sort((a, b) => a.d - b.d || a.s - b.s)[0];
+  const until = (x) => { const n = x.d * 1440 + x.s - NOW; return n <= 0 ? 'Now' : n < 600 ? `In ${span(n)}` : ''; };
+
+  function draw() {
+    const nx = next(); let html = '';
+    for (let d = FIRST; d <= last; d++) {
+      const list = timed(d), all = allDay(d); if (!list.length && !all.length && d) continue;
+      html += `<div data-d="${d}">${d === FIRST ? '' : `<h3 class="cw-sep">${near(d) || wd(d)} <span>${near(d) ? short(d) : short(d).slice(4)}</span></h3>`}`;
+      html += all.map((x) => `<p class="cw-all is-${x.kind}">${esc(x.t)}</p>`).join('');
+      let free = 0;
+      list.forEach((x) => {
+        if (free && x.s - free >= 30) html += `<p class="cw-gap">Free ${clock(Math.max(free, d ? 0 : NOW))} to ${clock(x.s)}</p>`;
+        free = Math.max(free, x.e); const past = d < 0 || (!d && x.e <= NOW);
+        html += x === nx ? `<button class="cw-ev is-next" data-id="${x.id}"><span><em>${until(x) || near(d)}</em></span><b>${esc(x.t)}</b><span>${clock(x.s)} to ${clock(x.e)}</span></button>`
+          : `<button class="cw-ev is-${x.kind} ${past ? 'is-past' : ''}" data-id="${x.id}"><span>${clock(x.s)}</span><b>${esc(x.t)}</b></button>`;
+      });
+      if (!list.length && !d) html += '<p class="cw-gap">Nothing more today</p>';
+      html += '</div>';
+    }
+    $('list').innerHTML = html + (last < 40 ? `<div class="cw-more" id="more"><span id="moretext">Later than ${short(last).slice(4)} is on your phone.</span><button class="cw-btn" id="get">Get January</button></div>` : '<p class="cw-more">That is everything planned.</p>');
+  }
+  const items = () => [...$('list').querySelectorAll('button')];
+  const paintDay = () => { const top = $('list').scrollTop + 40; let d = FIRST; for (const g of $('list').querySelectorAll('[data-d]')) if (g.offsetTop <= top) d = +g.dataset.d; $('dayname').textContent = near(d) || short(d); $('day').setAttribute('aria-label', `${near(d) || short(d)}. Choose another day`); };
+  const nearTop = (el, smooth) => $('list').scrollTo({ top: el.offsetTop - 26, behavior: smooth && !still() ? 'smooth' : 'instant' });
+  function focusItem(i, smooth = true) { const all = items(); sel = Math.max(0, Math.min(all.length - 1, i)); const el = all[sel]; nearTop(el, smooth); if (!hf.preview) el.focus({ preventScroll: true }); }
+  function toDay(d) {
+    const g = [...$('list').querySelectorAll('[data-d]')].find((x) => +x.dataset.d >= d); const el = (d === 0 && $('list').querySelector('.is-next')) || g?.querySelector('button') || $('get');
+    show('list'); el ? focusItem(items().indexOf(el), false) : 0; if (g && d) $('list').scrollTop = g.offsetTop; paintDay();
+  }
+  function show(v) { clearTimeout(timer); view = v; for (const k of ['list', 'one', 'month']) $('v-' + k).hidden = k !== v; }
+  const top = (label) => `<header class="cw-top"><button class="cw-day" data-do="back"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2 3 8l6 6"/></svg>${label}</button><time>10:40</time></header>`;
+  function one(html, focus = '.cw-btn') { show('one'); $('v-one').innerHTML = html; if (!hf.preview) ($('v-one').querySelector(focus) || $('v-one').querySelector('button')).focus({ preventScroll: true }); }
+  function detail(x, focus) {
+    cur = x; const past = x.d * 1440 + x.e <= NOW, who = x.who && x.who !== 'Everyone';
+    one(`${top(near(x.d) || short(x.d))}<div class="cw-body"><h2>${esc(x.t)}</h2><p>${clock(x.s)} to ${clock(x.e)}</p><p class="q">${[x.where && esc(x.where), x.who && `With ${esc(x.who === 'Everyone' ? 'everyone' : x.who)}`].filter(Boolean).join('<br>') || span(x.e - x.s)}</p>${past ? '' : (x.tel ? '<button class="cw-btn go" data-do="call">Call</button>' : /\d/.test(x.where) ? '<button class="cw-btn go" data-do="go">Directions</button>' : '') + `<button class="cw-btn" data-do="late">${who ? 'I’m running late' : 'Remind me later'}</button>`}</div>`, focus);
+  }
+  const who = () => cur.who.split(',')[0];
+  const DO = {
+    back: () => { if (view === 'one' && $('v-one').dataset.step === 'sub') { $('v-one').dataset.step = ''; return detail(cur); } show('list'); const el = $('list').querySelector(`[data-id="${cur?.id}"]`); if (el) focusItem(items().indexOf(el), false); },
+    go: () => done('Directions started', `To ${esc(cur.where)}`), call: () => done('Calling', esc(cur.t.replace(/^Call with /, ''))),
+    late: () => { $('v-one').dataset.step = 'sub'; const w = cur.who && cur.who !== 'Everyone'; one(`${top(w ? 'How late?' : 'Remind me')}<div class="cw-body" style="padding-top:0">${[5, 10, 20].map((n) => `<button class="cw-btn" data-do="${w ? 'send' : 'rem'}" data-n="${n}">${w ? `${n} minutes` : `${n} min before`}</button>`).join('')}</div>`); },
+    rem: (n) => done('Reminder set', `${clock(cur.s - n)}, ${n} min before`),
+    send: (n) => { one(`${top('Back')}<div class="cw-mid"><h2>Telling ${esc(who())}</h2><p>${n} min late for ${clock(cur.s)}</p></div><button class="cw-open" data-do="stop">Stop</button>`, '.cw-open'); hf.announce(`Telling ${who()} you are ${n} minutes late. Stop?`); timer = setTimeout(() => done(`Sent to ${esc(who())}`, `${n} min late for ${clock(cur.s)}`), 4000); },
+    stop: () => { clearTimeout(timer); done('Not sent', `${esc(who())} was not told`); },
+    ok: () => { $('v-one').dataset.step = ''; detail(cur); },
+  };
+  function done(h, p) { $('v-one').dataset.step = 'sub'; one(`${top('Back')}<div class="cw-mid"><h2>${h}</h2><p>${p}</p></div><button class="cw-open" data-do="ok">OK</button>`, '.cw-open'); if (!hf.preview) hf.announce(h); }
+
+  function month() {
+    const D = date(pick), y = D.getFullYear(), mo = D.getMonth(), first = dayOf(y, mo, 1), lead = (date(first).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate();
+    $('mname').textContent = `${MO[mo].slice(0, 3)} ${y}`; $('mback').setAttribute('aria-label', `${MO[mo]} ${y}. Back to the list`);
+    $('cal').innerHTML = 'MTWTFSS'.split('').map((c) => `<small>${c}</small>`).join('') + Array.from({ length: n }, (_, i) => { const d = first + i; return `<i data-d="${d}" ${i ? '' : `style="grid-column-start:${lead + 1}"`} class="${d <= last && (timed(d).length || allDay(d).length) ? 'has' : ''} ${d === 0 ? 'now' : ''} ${d === pick ? 'on' : ''}">${i + 1}</i>`; }).join('');
+    const c = timed(pick).length + allDay(pick).length, unknown = pick > last || pick < FIRST, words = unknown ? 'on your phone' : c ? `${c} event${c > 1 ? 's' : ''}` : 'nothing';
+    $('open').textContent = `${short(pick)}: ${words}`; $('open').setAttribute('aria-disabled', !c || unknown); $('open').style.color = c && !unknown ? '' : 'var(--text-muted)';
+    $('cal').setAttribute('aria-valuenow', pick); $('cal').setAttribute('aria-valuetext', `${wd(pick)} ${date(pick).getDate()} ${MO[mo]}, ${words}`);
+  }
+  const step = (n) => { pick = Math.max(-60, Math.min(60, pick + n)); month(); };
+  $('day').onclick = () => { const l = $('list').scrollTop + 40; pick = 0; for (const g of $('list').querySelectorAll('[data-d]')) if (g.offsetTop <= l) pick = +g.dataset.d; show('month'); month(); if (!hf.preview) $('cal').focus({ preventScroll: true }); };
+  $('mback').onclick = () => toDay(0);
+  $('open').onclick = () => { if ($('open').getAttribute('aria-disabled') !== 'true') toDay(pick); };
+  /* A finger is wider than a day here: sliding over the month follows the finger, and the bar below says which day it is. */
+  const at = (e) => { const c = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.dataset?.d && x.parentElement === $('cal')); if (c && +c.dataset.d !== pick) { pick = +c.dataset.d; month(); } };
+  $('cal').addEventListener('pointerdown', (e) => { $('cal').setPointerCapture(e.pointerId); at(e); }); $('cal').addEventListener('pointermove', (e) => { if (e.buttons) at(e); });
+  $('list').addEventListener('scroll', paintDay, { passive: true });
+  $('list').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; sel = items().indexOf(b);
+    if (b.dataset.id) return detail(E.find((x) => x.id === +b.dataset.id));
+    $('moretext').textContent = 'Asking your phone…'; b.style.visibility = 'hidden'; $('list').scrollTop = 1e5;
+    setTimeout(() => { if (!tries++) { $('moretext').textContent = 'Your phone is out of reach.'; b.textContent = 'Try again'; b.style.visibility = ''; b.focus({ preventScroll: true }); $('list').scrollTop = 1e5; return hf.announce('Your phone is out of reach'); } last = 41; const i = sel; draw(); focusItem(i); }, 900);
+  });
+  $('v-one').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](+b.dataset.n); });
+  function turn(n) {
+    if (view === 'list') { const el = document.activeElement; const i = items().indexOf(el); focusItem((i < 0 ? sel : i) + n); }
+    else if (view === 'month') step(n); else { const b = $('v-one').querySelector('.cw-body'); if (b) b.scrollTop += n * 44; }
+  }
+  addEventListener('wheel', (e) => { e.preventDefault(); accum += e.deltaY; while (Math.abs(accum) >= 40) { const n = Math.sign(accum); accum -= n * 40; turn(n); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return view === 'month' ? toDay(0) : view === 'one' ? DO.back() : toDay(0);
+    const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], side = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (view === 'month') { const v = n ? n * 7 : side; if (v) { e.preventDefault(); return step(v); } if (e.key === 'Enter' && document.activeElement === $('cal')) return $('open').click(); return; }
+    if (!n) return; e.preventDefault();
+    if (view === 'one') { const all = [...$('v-one').querySelectorAll('button')], i = all.indexOf(document.activeElement); return all[Math.max(0, Math.min(all.length - 1, i + n))].focus(); }
+    turn(n);
+  });
+  draw(); const start = items().indexOf($('list').querySelector('.is-next')); sel = start; nearTop(items()[start]); paintDay();
+  if (hf.preview) { let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; const n = [1, 1, 1, 0][k++ % 4]; focusItem(n ? sel + n : start); }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

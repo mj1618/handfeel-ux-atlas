@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount form with summary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; } .warn { color: var(--warn); } .bad { color: var(--bad); }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--surface-2), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; }
+.item { display: flex; align-items: center; gap: 12px; min-width: 0; } .item > span:last-child { min-width: 0; }
+/* the bar on top of a page about one thing */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .top h1 { min-width: 0; font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); overflow-wrap: anywhere; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .top__end .mute { white-space: nowrap; }
+@media (max-width: 860px) { .top { padding-inline: 12px 16px; min-height: 56px; } }
+
+/* ==== This option ==== */
+body { background: var(--bg); }
+.page { max-width: 1120px; margin: 0 auto; padding: 24px 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; } .main { display: grid; gap: 20px; min-width: 0; }
+.page > .ui-alert { grid-column: 1 / -1; } .main .ui-card__body { display: grid; gap: 20px; } .main h2 { margin: 0; }
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .kinds .ui-choice { min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; } .pair[hidden] { display: none; } .short { max-width: 200px; } .ticks { display: grid; gap: 4px; } .sub { padding-left: 28px; } .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.side { position: sticky; top: 84px; display: grid; gap: 0; } .side section { padding: 20px; } .side section + section { border-top: 1px solid var(--line); } .side h2 { font-size: var(--fs-14); line-height: 20px; margin: 0 0 8px; }
+.say { font-size: var(--fs-16); line-height: 28px; text-wrap: pretty; } .say a { font-weight: var(--fw-strong); color: inherit; text-decoration: underline; text-decoration-color: var(--line-field); text-decoration-thickness: 1px; text-underline-offset: 5px; } .say a:hover { color: var(--accent); text-decoration-color: currentColor; } .say a.is-gap { color: var(--text-muted); font-weight: var(--fw-regular); }
+.pays { width: 100%; border-collapse: collapse; } .pays td { padding: 5px 0; vertical-align: top; } .pays td + td { padding-left: 12px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .pays s { color: var(--text-muted); } .pays .is-loss td:last-child { color: var(--warn); }
+.checks { display: grid; gap: 14px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 8px; } .checks .ui-icon { margin-top: 0; } .checks .is-warn > .ui-icon { color: var(--warn); } .checks .is-ok > .ui-icon { color: var(--text-muted); } .checks b { font-weight: var(--fw-medium); } .checks div > .ui-btn { margin-top: 8px; }
+.mini { display: none; }
+@media (max-width: 860px) { body { background: var(--surface); } .page { display: block; padding: 0 0 24px; } .main { gap: 0; } .page .ui-card { border-width: 0 0 8px; border-color: var(--bg); border-radius: 0; } .page > .ui-alert { margin: 16px; } .side { position: static; } .side section { padding: 20px 16px; } .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top .w-only { display: none; }
+  .mini { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line-press); background: var(--surface); } .mini > div { flex: 1; min-width: 0; } .mini p { font-weight: var(--fw-medium); overflow-wrap: anywhere; } html { scroll-padding-bottom: 96px; scroll-padding-top: 72px; } .mini .ui-btn--link { min-height: 32px; } }
+@media (max-width: 480px) { .pair { grid-template-columns: minmax(0, 1fr); } .pair.is-keep { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+</style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to discounts"><i data-ui-icon="arrow-left"></i></button><h1 id="h1" tabindex="-1"></h1><span class="ui-badge" id="badge"></span>
+  <div class="top__end"><span class="mute small w-only" id="said" role="status"></span><button class="ui-btn w-only" type="button" id="stop" hidden>Stop now</button><button class="ui-btn ui-btn--primary w-only" type="button" data-save data-ui-key="mod+s"></button></div></header>
+<main class="page">
+  <div class="ui-alert ui-alert--bad" id="errs" tabindex="-1" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="errs-t"></p><ul id="errs-l"></ul></div></div>
+  <div class="ui-alert ui-alert--info" id="note" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="note-t"></p><p id="note-p"></p></div><button class="ui-btn ui-btn--sm" type="button" id="again" hidden>Run it again</button></div>
+  <form class="main" id="form" novalidate>
+    <section class="ui-card"><div class="ui-card__body"><h2>The offer</h2>
+      <div class="kinds" role="radiogroup" aria-label="Kind of discount">
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="pct"><span>Percentage off</span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="amt"><span>Amount off</span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="bxgy"><span>Buy X, get Y</span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="ship"><span>Free delivery</span></label></div>
+      <div class="ui-field short" id="f-pct"><label class="ui-label" for="pct">Take off</label><div class="ui-control"><input class="ui-input ui-input--num" id="pct" inputmode="decimal"><span class="ui-control__affix">%</span></div><p class="ui-error" id="pct-e" hidden></p></div>
+      <div id="f-amt" class="pair" hidden><div class="ui-field"><label class="ui-label" for="amt">Take off</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal"></div><p class="ui-error" id="amt-e" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="per">Taken off</label><span class="ui-select"><select id="per"><option value="order">Once per order</option><option value="item">From each item</option></select></span></div></div>
+      <div id="f-bxgy" class="pair is-keep" hidden><div class="ui-field"><label class="ui-label" for="buy">Buy</label><input class="ui-input ui-input--num" id="buy" inputmode="numeric"></div><div class="ui-field"><label class="ui-label" for="get">Get free, the cheapest</label><input class="ui-input ui-input--num" id="get" inputmode="numeric"></div></div>
+      <fieldset class="ui-choices" id="f-on"><legend>Applies to</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="all"><span>Everything in the shop</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="cats"><span>Categories</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="ids"><span>Chosen products</span></label></fieldset>
+      <div class="ui-field" id="f-cats"><label class="ui-label" for="cats">Categories</label><div class="ui-combo" id="c-cats" data-ui-combo data-ui-multi><div class="ui-control"><input class="ui-input" id="cats" placeholder="Add a category"></div><div class="ui-listbox" role="listbox" aria-label="Categories"></div></div><p class="ui-error" id="cats-e" hidden></p></div>
+      <div class="ui-field" id="f-ids" hidden><label class="ui-label" for="ids">Products</label><div class="ui-combo" id="c-ids" data-ui-combo data-ui-multi><div class="ui-control"><input class="ui-input" id="ids" placeholder="Find a product"></div><div class="ui-listbox" role="listbox" aria-label="Products"></div></div><p class="ui-error" id="ids-e" hidden></p></div>
+      <div class="ui-field" id="f-out"><label class="ui-label" for="out">Leave out <span class="ui-label__hint">Optional</span></label><div class="ui-combo" id="c-out" data-ui-combo data-ui-multi><div class="ui-control"><input class="ui-input" id="out" placeholder="Find a product"></div><div class="ui-listbox" role="listbox" aria-label="Products to leave out"></div></div></div>
+    </div></section>
+    <section class="ui-card"><div class="ui-card__body"><h2>How shoppers get it</h2>
+      <fieldset class="ui-choices"><legend class="ui-sr">How shoppers get it</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="code"><span class="ui-choice__text"><span>They type a code</span><span class="ui-small ui-muted">For newsletters, partners and support</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="auto"><span class="ui-choice__text"><span>By itself, in the basket</span><span class="ui-small ui-muted">Everybody gets it</span></span></label></fieldset>
+      <div class="ui-field" id="f-code"><label class="ui-label" for="code">Code</label><div class="code"><input class="ui-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-h"><button class="ui-btn ui-btn--lg" type="button" id="make">Make one up</button></div><p class="ui-help" id="code-h">Capitals and small letters are the same.</p><p class="ui-error" id="code-e" hidden></p></div>
+      <div class="ui-field" id="f-name" hidden><label class="ui-label" for="title">Name in the basket</label><input class="ui-input" id="title" autocomplete="off"><p class="ui-error" id="title-e" hidden></p></div>
+    </div></section>
+    <section class="ui-card"><div class="ui-card__body"><h2>Limits</h2>
+      <div class="pair"><div class="ui-field"><label class="ui-label" for="min">Minimum</label><span class="ui-select"><select id="min"><option value="none">None</option><option value="spend">Spend at least</option><option value="count">Number of items</option></select></span></div>
+        <div class="ui-field" id="f-minv" hidden><label class="ui-label" for="minv" id="minv-l">At least</label><div class="ui-control"><span class="ui-control__affix" id="minv-a">$</span><input class="ui-input ui-input--num" id="minv" inputmode="decimal"></div><p class="ui-error" id="minv-e" hidden></p></div></div>
+      <div class="ui-field"><label class="ui-label" for="who">Who can use it</label><span class="ui-select"><select id="who"><option value="all">Everybody</option><option value="new">First order only</option><option value="news">Newsletter subscribers</option></select></span></div>
+      <div class="ticks"><label class="ui-choice"><input class="ui-check" type="checkbox" id="once"><span class="ui-choice__text"><span>Once per customer</span><span class="ui-small ui-muted">Checked by email and phone number</span></span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="cap"><span>Stop after a number of orders</span></label>
+        <div class="ui-field sub short" id="f-capn" hidden><label class="ui-label" for="capn">Orders</label><input class="ui-input ui-input--num" id="capn" inputmode="numeric"><p class="ui-error" id="capn-e" hidden></p></div></div>
+    </div></section>
+    <section class="ui-card"><div class="ui-card__body"><h2>Together with other offers</h2>
+      <div class="ticks"><label class="ui-choice"><input class="ui-check" type="checkbox" id="w-ship"><span class="ui-choice__text"><span>Free delivery</span><span class="ui-small ui-muted">Now: orders over $120</span></span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="w-auto"><span class="ui-choice__text"><span>Automatic offers</span><span class="ui-small ui-muted">Now: 15% off shoes, until 4 January</span></span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" id="w-code"><span class="ui-choice__text"><span>Other codes</span><span class="ui-small ui-muted">Now: WELCOME10, 10% off a first order</span></span></label></div>
+      <p class="ui-help">Where two offers cannot be used together, the shopper gets the larger one.</p>
+    </div></section>
+    <section class="ui-card" id="when"><div class="ui-card__body"><h2>Dates</h2>
+      <div class="pair is-keep"><div class="ui-field"><label class="ui-label" for="from">Starts</label><div class="ui-control" id="c-from" data-ui-date><input class="ui-input" id="from"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the start"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="from-e" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="t1">At</label><div class="ui-combo" id="c-t1" data-ui-time="60"><div class="ui-control"><input class="ui-input" id="t1" data-value="12:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Start times"></div></div></div></div>
+      <div class="pair is-keep" id="f-to"><div class="ui-field"><label class="ui-label" for="to">Ends</label><div class="ui-control" id="c-to" data-ui-date><input class="ui-input" id="to"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the end"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="to-e" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="t2">At</label><div class="ui-combo" id="c-t2" data-ui-time="60"><div class="ui-control"><input class="ui-input" id="t2" data-value="11:59 pm"></div><div class="ui-listbox" role="listbox" aria-label="End times"></div></div></div></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="open"><span>No end date</span></label>
+      <p class="ui-help">Sydney time, the time of your shop.</p>
+    </div></section>
+  </form>
+  <aside class="ui-card side" id="side" aria-label="Summary">
+    <section><h2>In one sentence</h2><p class="say" id="say"></p></section>
+    <section><h2>What shoppers pay</h2><table class="pays"><tbody id="pays"></tbody></table><p class="small mute" id="more"></p></section>
+    <section><h2 id="chk-h" tabindex="-1">Check before it starts</h2><ul class="checks" id="checks"></ul></section>
+  </aside>
+</main>
+<div class="mini" data-ui-foot><div><p id="mini-t"></p><button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="mini-b"></button></div><button class="ui-btn ui-btn--primary" type="button" data-save></button></div>
+<dialog class="ui-dialog" id="halt"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop KNIT20 now?</h2></div><div class="ui-dialog__body ui-stack"><p>14 shoppers have it in a basket at this moment.</p>
+  <div class="ui-choices" role="radiogroup" aria-label="Open baskets"><label class="ui-choice"><input class="ui-radio" type="radio" name="hold" checked><span>Let those 14 use it for one more hour</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="hold"><span>Take it off now. They see why in the basket</span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it running</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop the discount</button></div></dialog>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same offer in every option:
+// 20% off knitwear, 2 to 9 January. Prices include GST, costs do not.
+const GOODS = {
+  jumper: { name: 'Merino jumper', cat: 'Knitwear', price: 89, cost: 38 },
+  cardigan: { name: 'Wool cardigan', cat: 'Knitwear', price: 119, cost: 52 },
+  rollneck: { name: 'Cashmere blend roll-neck jumper with ribbed cuffs', cat: 'Knitwear', price: 189, cost: 94 },
+  beanie: { name: 'Cable-knit beanie', cat: 'Knitwear', price: 32, cost: 11 },
+  scarf: { name: 'Wool scarf', cat: 'Knitwear', price: 24, cost: 17.8 },
+  tee: { name: 'Cotton T-shirt', cat: 'Tops', price: 30, cost: 11.5 },
+  shirt: { name: 'Linen shirt', cat: 'Tops', price: 69, cost: 27 },
+  boots: { name: 'Leather ankle boots', cat: 'Shoes', price: 149, cost: 68 },
+  tote: { name: 'Canvas tote bag', cat: 'Accessories', price: 29, cost: 9 } };
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19z"/>',
+  cardigan: '<path class="gd" d="M23 11l9 14 9-14 9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="t" d="M32 25v30"/><path class="k" d="M34 30h2v2h-2zM34 38h2v2h-2zM34 46h2v2h-2z"/>',
+  rollneck: '<path class="m" d="M24 6h16v7l10 4 8 31-8 3-5-19v23H19V32l-5 19-8-3 8-31 10-4z"/><path class="k" d="M24 6h16v7c-4 3-12 3-16 0zM19 51h26v4H19z"/>',
+  beanie: '<path class="n" d="M12 42c0-18 8-28 20-28s20 10 20 28z"/><path class="nd" d="M9 40h46v11H9z"/><path class="nd" d="M27 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0z"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="t" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M37.500 47v5M41 47v5M44 47v5"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  shirt: '<path class="w" d="M24 9l8 5 8-5 10 6 7 32-7 3-6-19v25H20V31l-6 19-7-3 7-32z"/><path class="t" d="M32 14v42M24 9l3 10 5-5 5 5 3-10"/>',
+  tote: '<path class="w" d="M14 24h36l3 32H11z"/><path class="t" d="M22 30V18c0-12 20-12 20 0v12"/>' };
+const pic = (id) => `<span class="pic"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// What stays after GST (one eleventh of the price) and what the shop paid
+const keep = (price, id) => r2(price / 1.1 - GOODS[id].cost);
+const D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (iso, w) => { const d = D.fromIso(iso); return `${w ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MO[d.getMonth()]}`; };
+const span = (a, b) => (a === b ? day(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${day(b)}` : `${day(a)} to ${day(b)}`);
+
+// ==== This option ====
+const CATS = ['Knitwear', 'Tops', 'Shoes', 'Accessories'], USED = { WELCOME10: 'It gives 10% off a first order.', STAFF25: 'It gives staff 25% off.' };
+const base = { kind: 'pct', pct: '20', amt: '15', per: 'order', buy: '2', get: '1', on: 'cats', cats: ['Knitwear'], ids: [], out: [], how: 'code', code: 'KNIT20', title: '', min: 'none', minv: '60', who: 'all', once: true, cap: false, capn: '200', ship: true, auto: false, codes: false, from: '2027-01-02', t1: '12:00 am', to: '2027-01-09', t2: '11:59 pm', open: false };
+const S = { ...base }; let mode = 'draft', dirty = false;
+const radio = (n) => document.querySelector(`[name=${n}]:checked`)?.value, num = (v) => { const n = parseFloat(String(v).replace(/[$,%\s]/g, '')); return Number.isFinite(n) ? n : NaN; };
+const lower = (s) => s.replace(/^(?!T-)./, (c) => c.toLowerCase()), and = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const hit = () => Object.keys(GOODS).filter((id) => (S.on === 'all' || (S.on === 'cats' ? S.cats.includes(GOODS[id].cat) : S.ids.includes(id))) && !(S.on !== 'ids' && S.out.includes(id)));
+// The price of one of these after the offer
+const after = (id) => { const p = GOODS[id].price; if (S.kind === 'pct') return r2(p * (1 - Math.min(100, num(S.pct) || 0) / 100)); if (S.kind === 'amt') return r2(Math.max(0, p - (num(S.amt) || 0))); if (S.kind === 'bxgy') return r2((p * (num(S.buy) || 1)) / ((num(S.buy) || 1) + (num(S.get) || 0))); return p; };
+
+const ph = (to, text, gap) => `<a href="#${to}" data-to="${to}"${gap ? ' class="is-gap"' : ''}>${esc(text)}</a>`;
+const blank = () => (S.kind === 'pct' && !(num(S.pct) > 0)) || (S.kind === 'amt' && !(num(S.amt) > 0));
+const offer = () => (blank() ? 'A discount' : { pct: `${num(S.pct) || 0}% off`, amt: `${money(num(S.amt) || 0).replace('.00', '')} off`, bxgy: `Buy ${num(S.buy) || 0}, get ${num(S.get) || 0} free`, ship: 'Free delivery' }[S.kind]);
+const things = () => (S.on === 'all' ? (S.kind === 'pct' || S.kind === 'ship' ? 'everything' : 'any order') : S.on === 'cats' ? (S.cats.length ? and(S.cats.map(lower)) : '') : S.ids.length ? (S.ids.length > 2 ? `${S.ids.length} products` : and(S.ids.map((i) => lower(GOODS[i].name)))) : '');
+function sentence() {
+  const t = things(), first = { pct: 'pct', amt: 'amt', bxgy: 'buy', ship: 'kind' }[S.kind];
+  let s = ph(first, blank() ? 'No amount yet' : offer(), blank()) + (blank() ? ',' : '') + (S.kind === 'bxgy' ? ' on ' : S.kind === 'ship' ? ' for ' : S.kind === 'amt' && S.per === 'order' ? ' an order with ' : ' ') + ph(S.on === 'cats' ? 'cats' : S.on === 'ids' ? 'ids' : 'on', t || 'nothing chosen yet', !t);
+  if (S.on !== 'ids' && S.out.length) s += `, but not ${ph('out', and(S.out.map((i) => `the ${lower(GOODS[i].name)}`)))}`;
+  if (S.min === 'spend') s += `, when they spend ${ph('minv', `${money(num(S.minv) || 0).replace('.00', '')} or more`)}`; if (S.min === 'count') s += `, from ${ph('minv', some(num(S.minv) || 0, 'item'))}`;
+  s += S.how === 'code' ? `, with the code ${ph('code', S.code || 'not set', !S.code)}` : `, taken off ${ph('how', 'by itself')}`;
+  s += `. From ${ph('from', `${day(S.from, 1)}, ${S.t1}`)} ${S.open ? `until ${ph('open', 'you stop it')}` : `to ${ph('to', S.to ? `${day(S.to, 1)}, ${S.t2}` : 'not set', !S.to)}`}. `;
+  s += S.who === 'new' ? `Only on a ${ph('who', 'first order')}. ` : S.who === 'news' ? `Only for ${ph('who', 'newsletter subscribers')}. ` : '';
+  s += S.once ? `${ph('once', 'Once per customer')}. ` : `${ph('once', 'As often as they like')}. `; if (S.cap) s += `Ends early after ${ph('capn', some(num(S.capn) || 0, 'order'))}. `;
+  const yes = [S.ship && S.kind !== 'ship' && 'free delivery', S.auto && 'automatic offers', S.codes && 'other codes'].filter(Boolean), no = [!S.ship && S.kind !== 'ship' && 'free delivery', !S.auto && 'automatic offers', !S.codes && 'other codes'].filter(Boolean);
+  s += yes.length ? `Can be used with ${ph('w-ship', and(yes))}${no.length ? `, not with ${ph('w-code', no.length > 1 ? `${no.slice(0, -1).join(', ')} or ${no[no.length - 1]}` : no[0])}` : ''}.` : `${ph('w-ship', 'Not with any other offer')}.`;
+  return s;
+}
+function notes() {
+  const out = [], ids = hit(), at = (id) => after(id);
+  if (S.kind !== 'ship') {
+    const zero = S.kind === 'amt' ? ids.filter((i) => at(i) === 0 && !(S.min === 'spend' && num(S.minv) > GOODS[i].price)) : [];
+    if (zero.length) out.push({ t: `The ${lower(GOODS[zero[0]].name)} costs nothing on its own`, p: `${offer()} is more than its price of ${money(GOODS[zero[0]].price)}.`, b: `Ask for ${money(num(S.amt) * 4).replace('.00', '')} or more`, f: () => { S.min = 'spend'; S.minv = String(r2(num(S.amt) * 4)); } });
+    const loss = ids.filter((i) => !zero.includes(i) && keep(at(i), i) < 0 && !(S.kind === 'amt' && S.per === 'order' && S.min === 'spend'));
+    if (loss.length === 1) out.push({ t: `You lose ${money(-keep(at(loss[0]), loss[0]))} on each ${lower(GOODS[loss[0]].name)}`, p: `Of the ${money(at(loss[0]))} shoppers pay, ${money(at(loss[0]) / 11)} is GST. You paid ${money(GOODS[loss[0]].cost)} for it.`, b: 'Leave it out', f: () => leave(loss) });
+    if (loss.length > 1) out.push({ t: `You lose money on ${loss.length} products`, p: `${and(loss.map((i) => GOODS[i].name))}.`, b: `Leave out these ${loss.length}`, f: () => leave(loss) });
+    if (S.codes && S.kind === 'pct') { const both = r2(100 - (100 - num(S.pct)) * 0.9); out.push({ t: `A first order can get ${both}% off`, p: 'WELCOME10 comes on top of this code.', b: 'Do not allow other codes', f: () => { S.codes = false; } }); }
+    if (!S.auto && ids.some((i) => GOODS[i].cat === 'Shoes') && S.from <= '2027-01-04') out.push({ t: 'Shoes are 15% off until 4 January', p: 'Shoppers get the larger of the two, not both.' });
+  }
+  if (S.open) out.push({ t: 'It has no end', p: 'It runs until somebody stops it.' });
+  if (!S.once && S.how === 'code' && !S.cap) out.push({ t: 'A shared code can be used without limit', p: 'One customer can use it on every order.', b: 'Limit to once per customer', f: () => { S.once = true; } });
+  return out;
+}
+const leave = (ids) => { if (S.on === 'ids') S.ids = S.ids.filter((i) => !ids.includes(i)); else S.out = [...new Set([...S.out, ...ids])]; };
+const saveText = () => (mode === 'live' || mode === 'planned' ? 'Save changes' : S.from <= '2026-12-28' ? 'Start now' : 'Schedule');
+let list = [];
+function draw() {
+  const ids = hit(), show = (id, on) => { by(id).hidden = !on; };
+  show('f-pct', S.kind === 'pct'); show('f-amt', S.kind === 'amt'); show('f-bxgy', S.kind === 'bxgy'); show('f-cats', S.on === 'cats'); show('f-ids', S.on === 'ids'); show('f-out', S.on !== 'ids'); show('f-code', S.how === 'code'); show('f-name', S.how === 'auto'); show('f-minv', S.min !== 'none'); show('f-capn', S.cap); show('f-to', !S.open);
+  by('minv-a').hidden = S.min !== 'spend';
+  by('h1').textContent = (S.how === 'code' ? S.code : S.title) || 'New discount';
+  by('say').innerHTML = sentence();
+  const rows = S.kind === 'ship' ? '<tr><td>Standard delivery</td><td><s>$9.95</s></td><td>$0.00</td></tr>' : ids.slice(0, 6).map((i) => { const loss = keep(after(i), i) < 0; const n = (num(S.buy) || 1) + (num(S.get) || 0), k = S.kind === 'bxgy' ? n : 1; return `<tr${loss ? ' class="is-loss"' : ''}><td>${k > 1 ? `${k} × ` : ''}${esc(GOODS[i].name)}</td><td><s>${money(GOODS[i].price * k)}</s></td><td>${money(after(i) * k)}</td></tr>`; }).join('');
+  by('pays').innerHTML = rows || '<tr><td class="mute">Choose what it applies to, and the new prices show here.</td></tr>';
+  by('more').textContent = ids.length > 6 && S.kind !== 'ship' ? `and ${ids.length - 6} more` : S.kind === 'amt' && S.per === 'order' && ids.length ? 'Each bought on its own' : '';
+  list = ids.length || S.kind === 'ship' ? notes() : [];
+  by('checks').innerHTML = list.length ? list.map((n, i) => `<li class="is-warn">${ui.icon('alert')}<div><b>${esc(n.t)}</b><p class="small mute">${esc(n.p)}</p>${n.b && mode !== 'ended' ? `<button class="ui-btn ui-btn--sm" type="button" data-fix="${i}">${esc(n.b)}</button>` : ''}</div></li>`).join('') : ids.length || S.kind === 'ship' ? `<li class="is-ok">${ui.icon('check')}<div><b>Nothing sells at a loss</b><p class="small mute">And nothing here clashes with your other offers.</p></div></li>` : '<li class="is-ok"><span></span><p class="small mute">Nothing to check yet.</p></li>';
+  const t = saveText(); document.querySelectorAll('[data-save]').forEach((b) => { b.textContent = t; b.hidden = mode === 'ended'; b.disabled = (mode === 'live' || mode === 'planned') && !dirty; });
+  by('mini-t').textContent = `${offer()}${things() ? ` ${blank() ? 'on ' : ''}${things()}` : ''}${S.to && !S.open ? `, ${span(S.from, S.to)}` : ''}`; by('mini-b').textContent = list.length ? `${some(list.length, 'thing')} to check` : 'See the summary';
+}
+// Put the model into the fields: once at the start, and after a fix. Never while somebody types.
+function fill() {
+  for (const k of ['pct', 'amt', 'buy', 'get', 'code', 'title', 'minv', 'capn', 'per', 'min', 'who']) if (by(k).value !== S[k]) by(k).value = S[k];
+  for (const k of ['once', 'cap', 'open']) by(k).checked = S[k]; by('w-ship').checked = S.ship; by('w-auto').checked = S.auto; by('w-code').checked = S.codes;
+  for (const k of ['kind', 'on', 'how']) document.querySelector(`[name=${k}][value=${S[k]}]`).checked = true;
+  for (const k of ['cats', 'ids', 'out']) by(`c-${k}`).uiSet(S[k]); by('c-from').uiSet(S.from); by('c-to').uiSet(S.to); by('c-t1').uiSet(S.t1); by('c-t2').uiSet(S.t2);
+}
+const err = (id, text) => { const e = by(`${id}-e`), f = by(id); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>` : ''; if (text) { f.setAttribute('aria-invalid', 'true'); e.dataset.on = '1'; f.setAttribute('aria-describedby', `${id}-e`); } else f.removeAttribute('aria-invalid'); return text ? [id, text] : null; };
+const RULES = {
+  pct: () => (S.kind !== 'pct' ? '' : !(num(S.pct) > 0) ? 'Type a percentage, such as 20' : num(S.pct) > 100 ? 'More than 100% is not possible. Did you mean an amount in dollars?' : ''),
+  amt: () => (S.kind === 'amt' && !(num(S.amt) > 0) ? 'Type an amount, such as 15' : ''),
+  cats: () => (S.on === 'cats' && !S.cats.length ? 'Choose at least one category' : ''), ids: () => (S.on === 'ids' && !S.ids.length ? 'Choose at least one product' : ''),
+  code: () => (S.how !== 'code' ? '' : !S.code ? 'Type a code, or let us make one up' : USED[S.code] ? `${S.code} is taken. ${USED[S.code]}` : ''), title: () => (S.how === 'auto' && !S.title.trim() ? 'Give it a name. Shoppers see it in the basket' : ''),
+  minv: () => (S.min !== 'none' && !(num(S.minv) > 0) ? 'Type a number' : ''), capn: () => (S.cap && !(num(S.capn) > 0) ? 'Type a number of orders' : ''),
+  from: () => (S.from ? '' : 'Choose a start date'), to: () => (S.open ? '' : !S.to ? 'Choose an end date, or tick "No end date"' : S.to < S.from ? `The end is before the start on ${day(S.from)}` : '') };
+const check = (id) => err(id, RULES[id]());
+const recheck = () => Object.keys(RULES).forEach((id) => { if (by(id).getAttribute('aria-invalid')) check(id); });
+const changed = () => { dirty = true; recheck(); draw(); if (mode !== 'draft') by('said').textContent = 'Changes not saved'; };
+
+for (const id of ['cats']) by('c-cats').querySelector('.ui-listbox').innerHTML = CATS.map((c) => `<div class="ui-option" role="option" data-value="${c}"><span class="ui-option__text">${c}</span><span class="ui-option__end">${Object.values(GOODS).filter((g) => g.cat === c).length}</span></div>`).join('');
+for (const id of ['c-ids', 'c-out']) by(id).querySelector('.ui-listbox').innerHTML = Object.entries(GOODS).map(([k, g]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${esc(g.name)}"><span class="ui-option__text">${esc(g.name)}</span><span class="ui-option__end">${money(g.price)}</span></div>`).join('');
+
+by('form').addEventListener('submit', (e) => e.preventDefault());
+by('form').addEventListener('input', (e) => { const t = e.target; if (['pct', 'amt', 'buy', 'get', 'title', 'minv', 'capn'].includes(t.id)) S[t.id] = t.value; else if (t.id === 'code') { S.code = t.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); } else return; changed(); });
+by('form').addEventListener('change', (e) => { const t = e.target; if (['per', 'min', 'who'].includes(t.id)) S[t.id] = t.value; else if (['once', 'cap', 'open'].includes(t.id)) S[t.id] = t.checked; else if (t.id === 'w-ship') S.ship = t.checked; else if (t.id === 'w-auto') S.auto = t.checked; else if (t.id === 'w-code') S.codes = t.checked; else if (['kind', 'on', 'how'].includes(t.name)) S[t.name] = t.value; else return; changed(); });
+by('form').addEventListener('ui:change', (e) => { const k = { 'c-cats': 'cats', 'c-ids': 'ids', 'c-out': 'out', 'c-from': 'from', 'c-to': 'to', 'c-t1': 't1', 'c-t2': 't2' }[e.target.id]; if (!k) return; const v = e.detail.value; S[k] = ['cats', 'ids', 'out'].includes(k) ? [].concat(v ?? []) : v || ''; if (k === 'from' && S.to && S.to < S.from && S.from) { S.to = D.iso(D.addDays(D.fromIso(S.from), 7)); by('c-to').uiSet(S.to); } changed(); });
+by('form').addEventListener('focusout', (e) => { const id = e.target.id; if (id === 'code') e.target.value = S.code; if (['pct', 'amt', 'code', 'title', 'minv', 'capn'].includes(id) && e.target.value) check(id); });
+by('make').onclick = () => { const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; S.code = Array.from({ length: 8 }, () => abc[Math.floor(Math.random() * abc.length)]).join(''); by('code').value = S.code; err('code', ''); changed(); };
+const go = (id) => { const el = id === 'on' || id === 'kind' || id === 'how' ? document.querySelector(`[name=${id}]:checked`) : by(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+by('say').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { e.preventDefault(); go(b.dataset.to); } };
+by('checks').onclick = (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const old = JSON.stringify(S), n = list[b.dataset.fix]; n.f(); fill(); changed(); ui.toast(`${n.b}: done`, { action: 'Undo', onAction() { Object.assign(S, JSON.parse(old)); fill(); changed(); } }); by('chk-h').focus({ preventScroll: true }); };
+by('mini-b').onclick = () => by('side').scrollIntoView({ block: 'start', behavior: 'smooth' });
+function save() {
+  const bad = Object.keys(RULES).map(check).filter(Boolean); by('errs').hidden = !bad.length;
+  if (bad.length) { by('errs-t').textContent = bad.length === 1 ? 'One thing to fix first' : `${bad.length} things to fix first`; by('errs-l').innerHTML = bad.map(([id, t]) => `<li><button class="ui-link" type="button" data-go="${id}">${esc(t)}</button></li>`).join(''); by('errs').focus({ preventScroll: true }); by('errs').scrollIntoView({ block: 'center' }); return; }
+  dirty = false;
+  if (mode !== 'draft') { by('said').textContent = 'Saved'; draw(); ui.toast(mode === 'live' ? 'Saved. New baskets get the new offer from now on' : `Saved. It starts on ${day(S.from, 1)}`); return; }
+  const was = mode; mode = S.from <= '2026-12-28' ? 'live' : 'planned'; head(); draw();
+  ui.toast(mode === 'live' ? `${by('h1').textContent} is on now` : `Scheduled. It starts on ${day(S.from, 1)} at ${S.t1}`, { kind: 'good', action: 'Undo', onAction() { mode = was; head(); draw(); } });
+}
+document.querySelectorAll('[data-save]').forEach((b) => { b.onclick = save; });
+by('errs-l').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); };
+by('back').onclick = () => ui.toast('Back to all discounts');
+by('stop').onclick = (e) => ui.open('halt', e.currentTarget);
+by('halt').addEventListener('close', () => { if (by('halt').returnValue !== 'stop') return; mode = 'ended'; S.to = '2026-12-28'; head('Stopped today at 2:14 pm', 'Used on 83 orders. Shoppers saved $1,412.60.'); draw(); });
+by('again').onclick = () => { mode = 'draft'; S.from = '2027-01-02'; S.to = '2027-01-09'; S.code = S.code.replace(/\d*$/, (n) => `${n}B`); fill(); head(); draw(); by('h1').focus(); ui.toast('Copied with a new code and new dates. Nothing has started'); };
+function head(t, p) {
+  const b = by('badge'), ro = mode === 'ended'; b.textContent = { draft: 'Draft', planned: 'Scheduled', live: 'On now', ended: 'Ended' }[mode]; b.className = `ui-badge${mode === 'live' ? ' ui-badge--good' : ''}`;
+  by('stop').hidden = mode !== 'live'; by('stop').classList.remove('w-only'); by('note').hidden = mode === 'draft' || mode === 'planned'; by('again').hidden = !ro; by('said').textContent = mode === 'planned' ? `Starts ${day(S.from, 1)}` : '';
+  by('chk-h').textContent = ro ? 'How it was set' : mode === 'live' ? 'Worth a look' : 'Check before it starts';
+  if (mode === 'live') { by('note-t').textContent = 'Used on 83 orders so far. Shoppers saved $1,412.60.'; by('note-p').textContent = 'The code and the start are fixed now, because people have them. Other changes count for new baskets at once.'; }
+  if (ro) { by('note-t').textContent = t || 'Ended on 9 December. Used on 214 orders, shoppers saved $3,640.20.'; by('note-p').textContent = p || 'An ended discount cannot be changed, so old orders still add up.'; }
+  by('form').querySelectorAll('input, select, button').forEach((x) => { x.disabled = ro || (mode === 'live' && ['code', 'make', 'from', 't1'].includes(x.id)) || (mode === 'live' && (x.name === 'how' || x.closest('#c-from'))); });
+}
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  Object.assign(S, base, { cats: [...base.cats], out: [], ids: [] }); mode = 'draft'; dirty = false; by('errs').hidden = true; Object.keys(RULES).forEach((k) => err(k, ''));
+  if (ui.state === 'new') Object.assign(S, { pct: '', cats: [], code: '', to: '', ship: true });
+  if (ui.state === 'on-now') { mode = 'live'; Object.assign(S, { from: '2026-12-26', to: '2027-01-04', out: ['scarf'] }); }
+  if (ui.state === 'ended') { mode = 'ended'; Object.assign(S, { from: '2026-12-02', to: '2026-12-09', out: ['scarf'] }); }
+  if (ui.state === 'errors') Object.assign(S, { pct: '120', cats: [], code: 'WELCOME10', to: '2026-12-31' });
+  fill(); head(); draw(); if (ui.state === 'errors') save();
+}));
+</script>
+</body>
+</html>

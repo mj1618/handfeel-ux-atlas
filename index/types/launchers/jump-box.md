@@ -3,7 +3,7 @@
 
 A search field that is always visible and finds every kind of record.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products built around records that are looked up by name or number, and teams with new or occasional people.
@@ -20,12 +20,12 @@ Rebuild it with the product's own components. Not tested yet.
 2. Panel right below, as wide as the field
 3. Row of kinds with their numbers: All, Patients, Invoices, Letters, Pages
 4. Results in groups: name, one line that tells it apart, state at the right, a pin
-5. Last row, always in sight: see all results
+5. Last row, always in sight: see all results. Left out when all of them are already listed
 
 ## Flow
 
 1. Click the field or press /
-2. Before typing: last opened, then pinned
+2. Before typing: opened recently, then pinned
 3. Type a name, part of a phone number, an invoice number or a word from a letter
 4. Enter opens the marked record and empties the field
 5. Or choose "See all" for a page with every result by kind
@@ -35,16 +35,16 @@ Rebuild it with the product's own components. Not tested yet.
 - The kind with the best match comes first, three of each kind
 - Pressing a kind shows up to 12 of that kind only, and typing on keeps it as long as it has results
 - A letter found by a word inside shows the line with that word
-- Phone and invoice numbers match with or without spaces
+- Phone and invoice numbers match with or without spaces. A patient found by phone shows that number in the second line
 - A pin keeps a record in the panel. Pinning does not close it
 - Leaving the field closes the panel and keeps what was typed
 
 ## States
 
-- Before typing: Last opened and Pinned
+- Before typing: Recent and Pinned
 - Typing: kinds with numbers, and grouped results. Kinds with none are grey
 - One kind chosen: a flat list of that kind
-- Nothing found: says what is searched
+- Nothing found: says what is searched, without the row of kinds
 - Results page: total, then every group in full
 
 ## Keyboard

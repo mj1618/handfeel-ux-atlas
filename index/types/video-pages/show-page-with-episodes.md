@@ -4,12 +4,12 @@
 The series is the page. Press play on any episode and it plays in a bar at the foot.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Podcasts, weekly sessions and training series that people come back to and often only listen to
 - Avoid when: There are fewer than five recordings, or people arrive for one of them from a link
 - Gains: One address to come back to, with the place kept in every episode; Browsing goes on while it plays; Works the same for sound without a picture; Follow brings people back
-- Costs: The picture is tiny until it is made large; Parts and words of one episode are two presses away; Starts a session with choosing, not with watching; Needs somebody to bring out a new one regularly
+- Costs: The picture is tiny until it is made large; Parts of one episode are behind its title, and there is no transcript; Starts a session with choosing, not with watching; Needs somebody to bring out a new one regularly
 - Seen in: Apple Podcasts, Pocket Casts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/show-page-with-episodes.html (add `?state=playing`, `?state=season`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/show-page-with-episodes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/show-page-with-episodes-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Continue: the last one you started goes on where you stopped, in the bar
 2. Or press the round button of any row. Its title takes the accent colour and the button shows pause
 3. Go on looking around: change the season, search, open a title
-4. Press a title: the row opens with the parts, Mark as finished and Copy link
+4. Press a title: the row opens with the parts, Mark as finished and Share
 5. Press Large player: the film fills the window over a dark ground. Escape makes it small again
 
 ## Behaviour
@@ -41,6 +41,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Starting another one keeps the place in the first
 - At the end a message offers the next unfinished one. It does not start by itself
 - Close pauses and keeps the place
+- Share of the episode that plays starts at its moment, with a tick box to take that off. Any other episode is shared from the start
+- The part that plays is marked in the opened row and in the large player on a phone
+- Player keys do nothing until an episode has been chosen, so Space scrolls the page
+- Moving over the time line shows a small picture, the name of the part and the time. A press lands exactly there. On a phone the picture shows while the finger slides
 
 ## States
 
@@ -64,7 +68,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Picture 96 px beside the name, text and buttons below. Each row has picture, title and play button in one line, the text under it. The bar has only the time line, title, pause and Large player. Large fills the screen: film on top, all controls under it but full screen.
+Picture 96 px beside the name, text and buttons below. Each row has picture, title and play button in one line, the text under it. The bar has only the time line, title, pause and Large player. Speed, captions and 10 s jumps are only in Large, which fills the screen: film on top, controls, title, then the parts to press.
 
 ## Accessibility
 
@@ -91,6 +95,15 @@ Picture 96 px beside the name, text and buttons below. Each row has picture, tit
 ## Also consider
 
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
-- [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
 - [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+
+## Tested by agents, not by people
+
+- Feel: Like a podcast app: everything goes on while you look around.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.7 of 7
+- Easy: Any episode is one press; It keeps playing while you search and change the season; What is left is said in minutes
+- Hard: The picture is tiny until it is made large; No transcript, so a remark has to be guessed from the parts; No Share in the large player on a phone
+- Still open: No Share in the large player
+- Verdict: ship

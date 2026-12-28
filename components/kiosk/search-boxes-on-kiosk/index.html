@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a product at a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 26px/1.25 var(--font-ui); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .sbk { position: fixed; inset: 0; display: flex; flex-direction: column; padding: 34px 32px 26px; }
+  .sbk button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: left; }
+  .sbk :focus-visible { outline: 6px solid var(--accent); outline-offset: 3px; } .sbk h1:focus-visible { outline: none; }
+  .sbk [hidden] { display: none !important; }
+  .sbk h1 { margin: 0 0 18px; font-size: 48px; line-height: 1.08; letter-spacing: -.025em; }
+  .sbk-field { flex: none; position: relative; display: flex; align-items: center; height: 92px; padding-left: 28px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); font-size: 38px; font-weight: 650; }
+  .sbk-field svg { flex: none; margin-right: 18px; color: var(--accent); } .sbk-field output { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; } .sbk-field output em { font-style: normal; font-weight: 500; font-size: 30px; color: var(--text-muted); } .sbk-field output i { flex: none; width: 4px; height: 44px; margin: 0 2px; background: var(--accent); }
+  .sbk-field button { flex: none; height: 92px; padding: 0 28px; font-size: 26px; font-weight: 650; color: var(--accent); }
+  .sbk-note { flex: none; min-height: 34px; margin: 18px 4px 12px; font-size: 26px; color: var(--text-muted); } .sbk-note b { color: var(--text); overflow-wrap: anywhere; }
+  .sbk-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px; scrollbar-width: none; }
+  .sbk-item { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: center; width: 100%; min-height: 96px; padding: 12px 22px !important; border-radius: 18px; background: var(--surface) !important; box-shadow: inset 0 0 0 2px var(--border); }
+  .sbk-item b { font-size: 28px; line-height: 1.15; font-weight: 650; } .sbk-item small { display: block; font-size: 23px; color: var(--text-muted); } .sbk-item small.is-out { color: var(--bad); font-weight: 600; } .sbk-item em { font-style: normal; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sbk mark { background: color-mix(in oklab, var(--accent) 20%, transparent); color: inherit; border-radius: 4px; }
+  .sbk-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .sbk-tiles button { padding: 0 26px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); font-size: 32px; font-weight: 650; }
+  .sbk-tiles small { display: block; font-size: 23px; font-weight: 500; color: var(--text-muted); } .sbk-tiles.is-few { flex: none; grid-auto-rows: 88px; }
+  .sbk-kb { flex: none; display: grid; gap: 8px; margin-top: 18px; } .sbk-kb div { display: flex; gap: 6px; justify-content: center; } .sbk-kb button { flex: 0 0 60px; height: 76px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); text-align: center; font-size: 32px; font-weight: 600; } .sbk-kb button:active { background: var(--accent); color: var(--on-accent); } .sbk-kb .w { flex: 1; font-size: 26px; }
+  .sbk-one { flex: 1; min-height: 0; display: flex; flex-direction: column; } .sbk-one h1 { margin: 8px 0 10px; } .sbk-one p { margin: 0 0 20px; font-size: 30px; } .sbk-one p b.is-out { color: var(--bad); }
+  .sbk-shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; } .sbk-shelf div { padding: 14px 24px; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-size: 25px; } .sbk-shelf b { display: block; font-size: 56px; line-height: 1.05; }
+  .sbk-map { flex: 1; min-height: 0; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); } .sbk-map svg { display: block; width: 100%; height: 100%; }
+  .sbk-end { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 20px; } .sbk-end button, .sbk-ask button { height: 88px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--border); text-align: center; font-size: 30px; font-weight: 650; } .sbk .is-main { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .sbk-ask { position: fixed; inset: 0; display: grid; place-content: center; padding: 60px; background: var(--bg); text-align: center; } .sbk-ask p { margin: 0 0 30px; font-size: 32px; } .sbk-ask button { padding: 0 60px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sbk">
+  <section id="find" role="search" aria-label="Find a product" style="display:contents">
+    <h1 id="title" tabindex="-1">What are you looking for?</h1>
+    <div class="sbk-field"><svg width="40" height="40" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><output id="word" aria-label="Your words"></output><button type="button" id="clear" hidden>Clear</button></div>
+    <p class="sbk-note" id="note"></p>
+    <div class="sbk-list" id="list"></div>
+    <div class="sbk-tiles" id="tiles"></div>
+    <div class="sbk-kb" id="kb" role="group" aria-label="Keyboard"></div>
+  </section>
+  <section class="sbk-one" id="one" aria-label="Where it is" hidden></section>
+  <section class="sbk-ask" id="ask" role="alertdialog" aria-labelledby="askT" aria-describedby="askP" hidden><h1 id="askT">Still looking?</h1><p id="askP"></p><button type="button" class="is-main" id="stay">Yes, carry on</button></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Every word must begin a word of the record. One wrong letter is put right, and the screen says so.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const split = (s) => String(s).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const num = (w) => /^\d+$/.test(w);
+  const near = (a, b) => {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const r = a.slice(i), s = b.slice(i);
+    return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
+  };
+  function finder(list, text) {
+    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+    const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
+    return (q) => {
+      const typed = split(q);
+      const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+    };
+  }
+  const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
+  const money = (n) => `$${n.toFixed(2)}`;
+  // name, price, in stock, aisle, shelf, other words people use
+  const P = [['Stapler, desktop, black', 14.5, 84, 4, 2, ''], ['Stapler, mini, blue', 6.9, 37, 4, 2, ''], ['Stapler, heavy duty, 100 sheets', 58, 9, 4, 5, 'big'], ['Stapler, heavy duty, 200 sheets', 89, 0, 4, 5, 'big'], ['Staples, 26/6, pack of 5000', 5.8, 240, 4, 1, ''], ['Hole punch, 2 hole', 12.5, 41, 4, 3, 'hole puncher'], ['Sticky tape, clear, pack of 4', 4.2, 130, 4, 1, 'adhesive'], ['Tape dispenser, black', 8.9, 22, 4, 1, ''], ['Scissors, 20 cm', 5.5, 66, 4, 3, 'cutter'],
+    ['Copy paper, white, A4, 500 sheets', 6.4, 312, 1, 1, 'printer plain'], ['Recycled paper, A4, 500 sheets', 7.1, 140, 1, 1, 'printer copy'], ['Photo paper, gloss, A4, 20 sheets', 9.6, 28, 1, 3, 'printer'], ['Coloured paper, A4, 100 sheets', 5.9, 54, 1, 2, 'craft'],
+    ['Ballpoint pen, blue, pack of 12', 7.2, 190, 2, 1, 'biro'], ['Gel pen, black, pack of 12', 18.9, 75, 2, 1, 'biro'], ['Highlighter, yellow, pack of 5', 6.5, 60, 2, 3, 'marker'], ['Whiteboard marker, black, pack of 4', 7.6, 55, 2, 4, 'pen'], ['Pencil, HB, pack of 10', 3.4, 88, 2, 2, ''],
+    ['Spiral notebook, A5, ruled', 2.4, 160, 3, 1, 'book pad lined'], ['Hardcover notebook, A4', 8.9, 47, 3, 1, 'book journal'], ['Diary 2027, A5', 12.9, 33, 3, 4, 'calendar planner'],
+    ['Envelope, C5, window, pack of 100', 9.2, 48, 5, 1, 'post mail'], ['Envelope, C4, white, pack of 25', 5.4, 70, 5, 1, 'post mail'], ['Address label, white, pack of 500', 7.8, 39, 5, 3, 'sticker'],
+    ['Lever arch file, blue', 5.1, 90, 6, 1, 'folder binder'], ['Ring binder, black', 4.2, 77, 6, 1, 'folder file'], ['Document wallet, pack of 5', 4.5, 58, 6, 3, 'folder'], ['Desk lamp, LED, black', 49, 22, 7, 2, 'light'], ['Desk lamp, LED, white', 49, 3, 7, 2, 'light'], ['Office chair, mesh back, grey', 189, 8, 7, 5, 'seat'], ['Standing desk, electric, oak', 549, 2, 7, 4, 'table']]
+    .map(([name, price, stock, aisle, shelf, also]) => ({ name, price, stock, aisle, shelf, also }));
+  const KIND = [['Paper', 1, 'Copy, photo, coloured'], ['Pens and pencils', 2, 'Markers, highlighters'], ['Notebooks', 3, 'And diaries'], ['Staplers and tape', 4, 'Scissors, hole punches'], ['Envelopes', 5, 'And labels'], ['Files and folders', 6, 'Binders, wallets']];
+  const look = finder(P, (p) => `${p.name} ${p.also}`);
+  let q = '', kind = null, one = null, ask = false, idle, left, swapped = -999, top = 0;
+  const busy = () => performance.now() - swapped < 500, plain = () => !q && !kind && !one;
+  const focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
+
+  function draw() {
+    $('find').style.display = one ? 'none' : 'contents'; $('one').hidden = !one;
+    if (one) return;
+    const f = look(q.trim()), hits = kind ? P.filter((p) => p.aisle === kind[1]) : f.hits;
+    $('title').hidden = !plain(); $('kb').hidden = !!kind; $('tiles').hidden = !plain(); $('list').hidden = plain(); $('clear').hidden = plain(); $('clear').textContent = kind ? 'Back' : 'Clear';
+    $('word').innerHTML = kind ? esc(kind[0]) : q ? `<span style="white-space:pre">${esc(q)}</span><i></i>` : '<i></i><em>Type a word, such as stapler</em>';
+    $('note').innerHTML = plain() ? 'Or pick a shelf' : hits.length ? `${f.fixed && !kind ? `Showing <b>${esc(f.fixed)}</b>. ` : ''}${hits.length} ${hits.length === 1 ? 'product' : 'products'}. Touch one to see where it is.` : `<b>We found nothing for “${esc(q.trim())}”.</b> Try another word, or ask at the till.`;
+    $('list').innerHTML = hits.map((p) => `<button type="button" class="sbk-item" data-p="${P.indexOf(p)}"><span><b>${mark(p.name, kind ? [] : f.words)}</b><small class="${p.stock ? '' : 'is-out'}">${p.stock ? `Aisle ${p.aisle}` : 'Sold out today'}</small></span><em>${money(p.price)}</em></button>`).join('') + (!hits.length && !plain() ? `<div class="sbk-tiles is-few">${KIND.slice(0, 4).map((k, i) => `<button type="button" data-kind="${i}">${k[0]}</button>`).join('')}</div>` : '');
+  }
+  // The map: seven aisles, this kiosk at the door, and the way to the shelf.
+  function map(p) {
+    const x = (a) => 24 + (a - 1) * 86, sx = x(p.aisle) + 57, y = 40 + (p.shelf - 1) * 48 + 24;
+    return `<svg viewBox="0 0 640 400" role="img" aria-label="Map: from here to aisle ${p.aisle}, shelf ${p.shelf}">${[1, 2, 3, 4, 5, 6, 7].map((a) => `<rect x="${x(a)}" y="40" width="42" height="240" rx="8" fill="${a === p.aisle ? 'color-mix(in oklab, var(--accent) 24%, var(--surface))' : 'var(--surface-2)'}"/><text x="${x(a) + 21}" y="28" text-anchor="middle" font-size="22" font-weight="700" fill="${a === p.aisle ? 'var(--accent)' : 'var(--text-muted)'}">${a}</text>`).join('')}<path d="M320 372V312H${sx}V${y}" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 14"/><rect x="${x(p.aisle)}" y="${y - 21}" width="42" height="42" rx="8" fill="var(--accent)"/><circle cx="320" cy="372" r="14" fill="var(--text)"/><text x="344" y="380" font-size="22" font-weight="700" fill="var(--text)">You are here</text><text x="24" y="380" font-size="22" fill="var(--text-muted)">Tills</text></svg>`;
+  }
+  function open(p) {
+    top = $('list').scrollTop; one = p; swapped = performance.now(); draw();
+    const near = p.stock ? null : P.filter((o) => o !== p && o.stock && o.aisle === p.aisle && split(o.name)[0] === split(p.name)[0]).sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price))[0], to = near ?? p;
+    $('one').innerHTML = `<h1 tabindex="-1">${esc(p.name)}</h1><p>${p.stock ? `${money(p.price)}, ${p.stock > 10 ? 'in stock' : `only ${p.stock} left`}` : `<b class="is-out">Sold out today.</b>${near ? ` The map shows the nearest to it: ${esc(near.name)}, ${money(near.price)}.` : ''}`}</p><div class="sbk-shelf"><div>Aisle<b>${to.aisle}</b></div><div>Shelf<b>${to.shelf}</b></div></div><div class="sbk-map">${map(to)}</div><div class="sbk-end"><button type="button" id="back">${kind ? 'Back to the shelf' : 'Back to the products'}</button><button type="button" class="is-main" id="done">Done</button></div>`;
+    $('back').onclick = () => { if (busy()) return; one = null; swapped = performance.now(); draw(); $('list').scrollTop = top; focus($('list').querySelector(`[data-p="${P.indexOf(p)}"]`)); };
+    $('done').onclick = () => { if (!busy()) reset(); };
+    focus($('one').querySelector('h1')); hf.announce(`${p.name}. ${p.stock ? '' : 'Sold out today. '}Aisle ${to.aisle}, shelf ${to.shelf}`);
+  }
+  // Nothing of one visitor is left for the next.
+  function reset() { q = ''; kind = one = null; hush(); swapped = performance.now(); draw(); $('list').scrollTop = 0; focus($('title')); wake(); }
+  let sayT; const typed = () => { draw(); $('list').scrollTop = 0; clearTimeout(sayT); sayT = setTimeout(() => hf.announce($('note').textContent), 700); };
+  function press(k) { kind = null; q = k === 'del' ? q.slice(0, -1) : q.length < 22 ? (q + k).replace(/^\s+/, '').replace(/\s+/g, ' ') : q; typed(); }
+
+  $('kb').innerHTML = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${[...r].map((k) => `<button type="button" data-key="${k}">${k}</button>`).join('')}${i === 3 ? '<button type="button" class="w" data-key="del">Delete</button>' : ''}</div>`).join('') + '<div><button type="button" class="w" data-key=" ">Space</button></div>';
+  $('tiles').innerHTML = KIND.map((k, i) => `<button type="button" data-kind="${i}">${k[0]}<small>${k[2]}</small></button>`).join('');
+  $('kb').onclick = (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.key); };
+  const shelf = (e) => { const b = e.target.closest('button'); if (!b || busy()) return; if (b.dataset.kind) { kind = KIND[b.dataset.kind]; q = ''; swapped = performance.now(); typed(); focus($('list').firstChild); } else open(P[b.dataset.p]); };
+  $('tiles').onclick = shelf; $('list').onclick = shelf;
+  $('clear').onclick = () => { if (busy()) return; q = ''; kind = null; swapped = performance.now(); draw(); focus($('title')); };
+
+  /* ---- walked away: ask after 40 seconds, then start again ---- */
+  let was = null;
+  function hush() { clearInterval(left); ask = false; $('ask').hidden = true; $('find').inert = $('one').inert = false; }
+  function wake() {
+    clearTimeout(idle); if (ask) { hush(); if (was?.isConnected) focus(was); } if (hf.preview) return;
+    idle = setTimeout(() => {
+      if (plain()) return; let s = 15; ask = true; was = document.activeElement;
+      const tell = () => { $('askP').textContent = `This screen starts again in ${s} second${s === 1 ? '' : 's'}.`; }; tell();
+      $('ask').hidden = false; $('find').inert = $('one').inert = true; focus($('stay')); left = setInterval(() => { s--; tell(); if (s <= 0) reset(); }, 1000);
+    }, 40000);
+  }
+  addEventListener('pointerdown', (e) => { if (ask) { e.preventDefault(); swapped = performance.now(); } wake(); }, true);
+  addEventListener('keydown', (e) => {
+    if (ask) { if (e.key !== 'Tab') { e.preventDefault(); wake(); } return; } wake();
+    if (e.key === 'Escape') { if (one) $('back').click(); else if (!plain()) $('clear').click(); return; }
+    if (one || e.metaKey || e.ctrlKey) return;
+    if (/^[a-z0-9]$/i.test(e.key) || (e.key === ' ' && !e.target.closest?.('button'))) { e.preventDefault(); press(e.key.toLowerCase()); } else if (e.key === 'Backspace') { e.preventDefault(); press('del'); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const l = [...$('list').querySelectorAll('.sbk-item')]; if (!l.length || $('list').hidden) return; e.preventDefault(); const n = l[Math.max(0, Math.min(l.length - 1, l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
+  });
+
+  if (hf.preview) { q = 'stapler'; draw(); let k = 7; setInterval(() => { if (hf.paused || hf.reducedMotion) return; k++; if (k === 10) open(P[2]); else if (k > 14) { one = null; k = 1; q = 's'; draw(); } else if (k < 8) { q = 'stapler'.slice(0, k); draw(); } }, 700); } else draw();
+})();
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. A bar for the whole price, one piece per payment and as wide as its share: paid, due now, later. Under it "$1,980.00 paid of $6,600.00" and what is left
 3. The payments from first to last. Each has a mark, a name with its share, the amount, the due day and what sets it off
 4. Paid ones: day, how, and a receipt button
-5. The one due now is open: this payment or everything left, card or bank transfer, receipt address, button
+5. The one due now is open: this payment or everything left, card or bank transfer, receipt address, button. Below it Ask a question, Not for you?, Copy link for a colleague
 6. Later ones: "Nothing to do yet. We email you a week before." With everything left chosen: "Included in what you pay now."
 7. Beside it: what the whole price is for, line by line, and the invoice
 
@@ -93,8 +93,8 @@ One column. The bar with the shares stays on top, the list follows, and what the
 ## Tested by agents, not by people
 
 - Feel: Clear about where you are in a long job. The open payment is long, but nothing in it is a riddle.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 4.8 of 7
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.6 of 7
 - Easy: What is paid, due now and later is plain at once; Only the payment due now is chosen, so nobody pays all by mistake
-- Hard: At 1280 by 860 the Pay button is below the first screen; No way to ask a question or pass it on, only the phone number
-- Still open: Pay is below the fold on a laptop; No question to the sender and no way to hand it to a colleague on the page
+- Hard: At 1280 by 860 the Pay button is below the first screen; Paying all takes one press more
+- Still open: Pay is below the fold on a laptop
 - Verdict: ship

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type or paste your opening hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .top > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- This option ---- */
+  .ui-page { max-width: 1040px; margin-inline: auto; } .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; } .two > * { min-width: 0; } .left { display: grid; gap: 16px; } .left textarea { min-height: 176px; font-size: var(--fs-16); line-height: 28px; resize: vertical; }
+  .eg { display: grid; gap: 4px; justify-items: start; } .eg p { color: var(--text-muted); font-size: var(--fs-13); } .eg .ui-btn { height: auto; min-height: 32px; white-space: normal; text-align: left; }
+  .got h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; } .got h2 span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  .rows { padding: 0; list-style: none; } .rows > li { border-bottom: 1px solid var(--line); } .r { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 200px); gap: 0 16px; align-items: center; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; } button.r { cursor: pointer; } button.r:hover { background: var(--wash-1); }
+  .track { position: relative; height: 16px; border-radius: 4px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%), var(--surface-2); overflow: hidden; } .track i { position: absolute; inset-block: 0; left: calc(var(--a) * 1%); width: calc(var(--w) * 1%); border-radius: 3px; background: var(--accent); } .r .h { font-variant-numeric: tabular-nums; } .r small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .r.is-shut .h { color: var(--text-muted); }
+  .asks { display: grid; gap: 8px; } .q { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .q > .ui-icon { color: var(--warn); } .q .ui-row { grid-column: 2; margin-top: 8px; flex-wrap: wrap; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 16px; } .foot p { color: var(--text-muted); flex: 1 1 200px; } .got .ui-error { padding-top: 12px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+  @media (max-width: 640px) { .left textarea { min-height: 148px; line-height: 24px; } .r { grid-template-columns: 84px minmax(0, 1fr); } .r .track { display: none; } .foot .ui-btn { width: 100%; } .foot { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); } .foot p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1>Opening hours</h1><p>Write them as you would on the door, or paste them from your website.</p></div></header>
+  <div class="two">
+    <div class="left"><div class="ui-field"><label class="ui-label" for="text">Your hours</label><textarea class="ui-textarea" id="text" aria-describedby="read-h" spellcheck="false" placeholder="Mon–Fri 9–5, Sat 10–2"></textarea></div><div class="asks" id="asks"></div>
+      <div class="eg" id="eg"><p>Examples</p><button class="ui-btn ui-btn--sm" type="button">Weekdays 9–5</button><button class="ui-btn ui-btn--sm" type="button">Mon–Fri 8:30–12, 1–5, Sat 9–1</button><button class="ui-btn ui-btn--sm" type="button">Every day 10–8 except Tue</button></div></div>
+    <section class="got" aria-labelledby="read-h"><h2 id="read-h">What patients will see<span id="total" role="status"></span></h2><ul class="rows" id="rows"></ul><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <div class="foot" data-ui-foot><p id="note"></p><button class="ui-btn ui-btn--primary" type="button" id="save">Save hours</button></div></section>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: days, times, the usual week, who is booked ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, NB = '\u00a0';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], DAY = 1440;
+  const MONDAY = D.fromIso('2027-01-04'), dateOf = (d) => D.addDays(MONDAY, d), mon = (x) => D.MONTHS[x.getMonth()].slice(0, 3);
+  const dayText = (x) => `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${mon(x)}`;
+  const one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  /* Times are minutes after midnight. An end over 1440 is on the next day. */
+  const half = (m) => (Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'), hm = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`;
+  const at = (m) => `${hm(m)}${NB}${half(m)}`, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${half(m)}`;
+  const span = ([a, b]) => (b - a === DAY ? 'Open 24 hours' : `${hm(a)}${half(a) === half(b) && b - a < 720 ? '' : `${NB}${half(a)}`}${NB}–\u2060${NB}${at(b)}`);
+  const spans = (l) => (l.length ? l.map(span).join(', ') : 'Closed');
+  const mins = (v) => { const m = /^(\d+):(\d\d)\s*(am|pm)$/i.exec(v ?? ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+  const long = (l) => l.reduce((n, [a, b]) => n + b - a, 0), hours = (n) => one(Math.round(n / 6) / 10, 'hour');
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const FULL = [[480, 720], [780, 1080]], WEEK = [FULL, FULL, FULL, FULL, [[480, 900]], [[540, 780]], []];
+  /* Visits in the week of 4 January: day, start, minutes, name */
+  const VISITS = [[0, 510, 45, 'Grace Adeyemi'], [0, 840, 30, 'Leo Marchetti'], [1, 540, 45, 'Ingrid Solheim'], [1, 960, 45, 'Samuel Oduya'], [2, 630, 45, 'Farah Aziz'], [2, 1020, 45, 'Yuki Tanaka'], [3, 480, 30, 'Owen Pritchard'], [3, 855, 45, 'Nadia Costa'], [4, 555, 45, 'Ben Whitlock'], [4, 735, 30, 'Alexandra Papadopoulos-Wright'], [4, 840, 45, 'Kieran Doyle'], [5, 600, 45, 'Rosa Delgado']]
+    .map(([d, m, len, name]) => ({ d, m, len, name }));
+  const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
+
+  /* ---- This option ---- */
+  const box = $('#text'), MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+  const TOKEN = [['date', `\\d{1,2}(?:st|nd|rd|th)?(?: of)? ${MONTH}\\b|${MONTH} \\d{1,2}(?:st|nd|rd|th)?\\b|(?:public|bank|school) holidays?`], ['second', '(?:every )?(?:second|other|alternate)(?: week)?'], ['always', '24 ?/ ?7|(?:open )?24 ?(?:hours|hrs|h)\\b'], ['many', 'weekdays?|weekends?|every ?day|daily|all week|m ?[-–] ?f\\b|wkdays?|wknds?|weekend|7 days(?: a week)?'],
+    ['day', '(?:mon|tue|wed|thu|fri|sat|sun)(?:day|s|sday|nesday|rsday|urday|r|rs)?s?\\b'], ['time', '(?:noon|midday|midnight)\\b|\\d{1,2}(?:[:.]?\\d{2})?\\s*(?:a\\.?m\\.?|p\\.?m\\.?)?(?![\\d/])'], ['shut', 'closed|shut'], ['not', 'except(?: for)?|but not'], ['to', '-|–|—|\\bto\\b|\\buntil\\b|\\btill?\\b|’til'], ['vague', 'late|dark|early|evening|sunset|close|dawn'], ['skip', '\\b(?:and|open|opening|hours?|from|we|are|on|the|our|clinic|times?|trading|also|at|is|lunch|break|with|a|only|then)\\b|[&,;:.|•*()\\n\\t ]+'], ['odd', '[^\\s,;]+']];
+  const RX = new RegExp(TOKEN.map(([, r]) => `(${r})`).join('|'), 'giu'), IX = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 };
+  const timeOf = (t) => { t = t.toLowerCase(); if (/noon|midday/.test(t)) return { m: 720, sure: 1 }; if (/midnight/.test(t)) return { m: 0, sure: 1 }; const [, h, mm, p] = /^(\d{1,2}?)[:.]?(\d{2})?\s*([ap])?[.m]*$/.exec(t) ?? []; if (!h || +h > 24 || (mm && +mm > 59)) return null; let x = +h % 24; if (p === 'p' && x < 12) x += 12; if (p === 'a' && x === 12) x = 0; return { m: x * 60 + +(mm ?? 0), sure: p || +h > 12 || h.length > 1 && h[0] === '0' }; };
+  /* A start without am or pm: 7 to 11 is the morning, 12 to 6 the afternoon. An end is the first such time after the start. */
+  const pair = (a, b) => { let s = a.m; if (!a.sure && s >= 60 && s < 420) s += 720; if (!a.sure && b.sure && s >= 720 && b.m <= s && b.m > a.m) s = a.m; let e = b.m; if (!b.sure && e <= s) e += e + 720 > s ? 720 : 1440; if (e <= s) e += DAY; return [s, e]; };
+  function read(text) {
+    const week = DAYS.map(() => null), from = DAYS.map(() => null), asks = [], left = [], twice = new Set(); let days = [], last = null, to = false, not = false, used = false, first = null, hrs = [], begin = 0, endAt = 0, second = false;
+    const flush = () => { if (days.length && (hrs.length || used)) for (const d of new Set(days)) { if (week[d]) twice.add(d); week[d] = hrs.slice().sort((a, b) => a[0] - b[0]); from[d] = [begin, endAt]; } if (days.length && !hrs.length && !used && text.slice(begin, endAt).trim()) asks.push({ at: [begin, endAt], q: `What are the hours for “${text.slice(begin, endAt).trim()}”?`, kind: 'none', key: 1 }); days = []; hrs = []; used = false; first = null; last = null; not = false; };
+    for (const m of text.matchAll(RX)) { const k = TOKEN[m.slice(1).findIndex((x) => x !== undefined)][0], t = m[0].toLowerCase(), s = m.index, e = s + m[0].length;
+      if (k === 'skip') continue;
+      if (k === 'day' || k === 'many') { if ((hrs.length || used) && !not) { flush(); } if (!days.length) begin = s; endAt = e;
+        const set = k === 'many' ? (/weekd|wkd|^m/.test(t) ? [0, 1, 2, 3, 4] : /weeke|wkn/.test(t) ? [5, 6] : [0, 1, 2, 3, 4, 5, 6]) : [IX[t.slice(0, 3)]];
+        if (not) { for (const d of set) { if (hrs.length || used) { flush.keep = 1; week[d] = []; from[d] = [s, e]; } days = days.filter((x) => x !== d); } }
+        else if (to && last !== null && k === 'day') { for (let d = (last + 1) % 7; ; d = (d + 1) % 7) { days.push(d); if (d === set[0]) break; } } else days.push(...set);
+        last = k === 'day' ? set[0] : null; to = false; if (second) { asks.push({ at: [s, e], q: 'Every second week cannot be set here. It is saved for every week.', kind: 'note' }); second = false; } continue; }
+      if (k === 'to') { to = true; continue; }
+      if (k === 'not') { not = true; continue; }
+      if (k === 'second') { second = true; continue; }
+      if (k === 'date') { flush(); asks.push({ at: [s, e], q: `“${m[0]}” is not part of a normal week. Add it to special hours.`, kind: 'note', link: 1 }); used = true; begin = s; endAt = e; continue; }
+      if (k === 'shut' || k === 'always') { if (!days.length && k === 'always') { days = [0, 1, 2, 3, 4, 5, 6]; begin = s; } if (k === 'always') hrs = [[0, DAY]]; used = true; endAt = e; to = false; continue; }
+      if (k === 'time') { const v = timeOf(m[0].trim()); if (!v) { asks.push({ at: [s, e], q: `“${m[0].trim()}” is not a time.`, kind: 'none', key: 1 }); continue; } endAt = e; if (!days.length) { if (!asks.some((a) => a.kind === 'who')) asks.push({ at: [s, e], q: `Which days are open at ${m[0].trim()}?`, kind: 'who', key: 1, put: s }); continue; }
+        if (first && to) { hrs.push(pair(first.v, v)); first = null; used = true; } else first = { v, s, e }; to = false; continue; }
+      if (k === 'vague' && first && to) { const st = pair(first.v, { m: 0, sure: 1 })[0]; asks.push({ at: [s, e], q: `Until when is “${m[0]}”?`, kind: 'time', key: 1, opts: [1200, 1260, 1320].filter((x) => x > st) }); hrs.push([st, null]); first = null; used = true; endAt = e; to = false; continue; }
+      if (/\p{L}{2,}/u.test(t) && days.length) left.push(m[0].replace(/[^\p{L}\p{N}’'-]/gu, '')); }
+    flush(); if (left.length) asks.push({ at: [0, 0], q: `Left out: ${left.join(', ')}`, kind: 'note' }); return { week, from, asks, twice };
+  }
+  let saved, got;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function draw() {
+    const text = box.value; got = read(text); const { week, from, asks, twice } = got, blank = !text.trim(), hole = week.some((l) => l?.some(([, b]) => b === null));
+    $('#rows').innerHTML = DAYS.map((n, d) => { const l = week[d] ?? [], open = l.filter(([, b]) => b !== null), wait = l.some(([, b]) => b === null), tag = from[d] ? 'button' : 'div';
+      const small = blank ? '' : wait ? `${at(l.find(([, b]) => b === null)[0])} until?` : !week[d] ? 'Not mentioned' : twice.has(d) ? 'Written twice, the last one counts' : !same(l, saved[d]) ? `Was ${spans(saved[d]).replace('Closed', 'closed')}` : '';
+      return `<li><${tag} class="r ${l.length ? '' : 'is-shut'}" ${from[d] ? `type="button" data-d="${d}" aria-label="${n}: ${spans(open)}. ${small} Show it in the text"` : ''}><span>${n}</span><span class="track" aria-hidden="true">${open.map(([a, b]) => `<i style="--a:${(a / DAY) * 100};--w:${(Math.min(b, DAY) - a) / DAY * 100}"></i>`).join('')}</span><span class="h">${blank ? '' : wait && !open.length ? '' : open.length ? open.map((h) => `${span(h)}${h[1] > DAY ? ` ${DAYS[(d + 1) % 7].slice(0, 3)}` : ''}`).join(', ') : 'Closed'}${small ? `<small>${small}</small>` : ''}</span></${tag}></li>`; }).join('');
+    const n = long(week.flat().filter((h) => h && h[1] !== null)); $('#total').textContent = blank ? '' : `${hours(n)} a week`;
+    const html = asks.map((a, i) => `<div class="q">${icon(a.key ? 'help' : 'info')}<p>${esc(a.q)}${a.link ? ' <a class="ui-link" href="#special">Special hours</a>' : ''}</p>${a.kind === 'time' ? `<div class="ui-row">${a.opts.map((m) => `<button class="ui-btn ui-btn--sm" type="button" data-a="${i}" data-put="${hm(m)} ${half(m)}">${at(m)}</button>`).join('')}</div>` : a.kind === 'who' ? `<div class="ui-row">${['Every day', 'Weekdays'].map((w) => `<button class="ui-btn ui-btn--sm" type="button" data-a="${i}" data-put="${w} ">${w}</button>`).join('')}</div>` : ''}</div>`).join(''); if ($('#asks').innerHTML !== html) $('#asks').innerHTML = html;
+    $('#eg').hidden = !blank; $('#err').hidden = true; const diff = DAYS.filter((_, d) => !same(week[d] ?? [], saved[d])).length; $('#note').textContent = blank ? 'Nothing to save yet.' : diff ? hole ? 'One question is open.' : `${one(diff, 'day')} ${diff === 1 ? 'differs' : 'differ'} from now.` : 'Same as now.'; }
+  /* Changes go in as typing, so that Undo in the text box takes them back */
+  const type = (a, b, t) => { box.focus(); box.setSelectionRange(a, b); if (!document.execCommand('insertText', false, t)) { box.setRangeText(t, a, b, 'end'); draw(); } };
+  let wait; box.addEventListener('input', () => { draw(); clearTimeout(wait); wait = setTimeout(() => say(`${$('#total').textContent}. ${got.asks.length ? got.asks[0].q : ''}`), 900); });
+  $('#asks').addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (!b) return; const a = got.asks[+b.dataset.a]; type(a.at[0], a.kind === 'who' ? a.at[0] : a.at[1], b.dataset.put); });
+  $('#eg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) type(0, box.value.length, b.textContent); });
+  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { box.focus(); box.setSelectionRange(...got.from[+b.dataset.d]); } });
+  $('#save').onclick = () => { const key = got.asks.find((a) => a.key), err = (t) => { $('#err').hidden = false; $('#err span').textContent = t; }; if (!box.value.trim()) { err('Write your hours first.'); box.focus(); return; } if (key) { err(key.q); box.focus(); box.setSelectionRange(...key.at); return; }
+    const was = saved; saved = got.week.map((l) => l ?? []); draw(); ui.toast('Opening hours saved', { kind: 'good', action: 'Undo', onAction() { saved = was; draw(); } }); };
+  const start = () => { const s = ui.state; saved = copy(WEEK); box.value = { empty: '', unclear: 'Mon–Thu 8–12, 1–6\nFri 8 till late\nSat 9–1', pasted: 'Our opening times\nMonday to Wednesday: 8.30am - 12pm and 1pm - 5.30pm\nThursday: 8.30am - 8pm (late night)\nFriday: 8.30am - 3pm\nSaturday & Sunday: Closed\n25 December: Closed' }[s] ?? 'Mon–Thu 8–12, 1–6\nFri 8–3\nSat 9–1\nSun closed'; draw(); };
+  document.addEventListener('ui:state', start); start(); window.readHours = read;
+});
+</script>
+</body>
+</html>

@@ -84,12 +84,13 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 - phone: A sheet at the bottom with the same two fields, pulled down to put it away. See [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - watch: Dictate the name. The record waits on the desktop marked as missing its details.
 - voice: "New project for Maple Street Dental, website redesign." It reads back the two answers and creates.
-- desktop: The same two fields started from the command menu, wherever the person is. See [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open or do anything quickly, without going through menus.
+- desktop: The same two fields started from the command menu, wherever the person is. See [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 
 ## Also consider
 
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
+- [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 - [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
 
 ## Tested by agents, not by people

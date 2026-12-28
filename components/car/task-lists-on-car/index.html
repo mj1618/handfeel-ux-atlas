@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task list in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tlc { height: 100%; min-height: 540px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 24px; padding: 24px 28px 28px; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .tlc.one { grid-template-columns: minmax(0, 1fr); }
+  .tlc button { border: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .tlc button.is-on, .tlc button:focus-visible { outline: 6px solid var(--accent); outline-offset: 0; }
+  .tlc svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tlc-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; } .tlc h1 { margin: 0 4px 16px; font-size: 32px; line-height: 40px; letter-spacing: -.01em; }
+  .tlc-rows { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; }
+  .tlc .tlc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 0 28px; text-align: left; } .tlc-row b { display: block; font-size: 30px; line-height: 36px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tlc-row span span { display: block; font-size: 24px; line-height: 32px; color: var(--text-muted); } .tlc-row em { font-style: normal; font-size: 32px; font-weight: 650; } .tlc-row em small { font-size: 22px; font-weight: 500; }
+  .tlc-row .go { color: var(--good); font-weight: 600; }
+  .tlc-none { align-self: center; grid-row: 1 / -1; padding: 0 28px; font-size: 26px; line-height: 36px; color: var(--text-muted); } .tlc-none b { display: block; font-size: 34px; line-height: 44px; color: var(--text); }
+  .tlc .tlc-mic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--accent); color: var(--on-accent); box-shadow: none; font-size: 30px; font-weight: 650; border-radius: 28px; } .tlc .tlc-mic.is-on, .tlc .tlc-mic:focus-visible { outline-color: var(--text); }
+  .tlc-big { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; } .tlc-big small { font-size: 28px; line-height: 36px; color: var(--text-muted); } .tlc-big small.good { color: var(--good); font-weight: 650; } .tlc-big h2 { margin: 6px 0 10px; font-size: 50px; line-height: 58px; letter-spacing: -.02em; overflow-wrap: anywhere; } .tlc-big p { margin: 0; font-size: 32px; line-height: 40px; }
+  .tlc-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 20px; } .tlc .tlc-acts button { height: 120px; padding: 0 16px; font-size: 32px; font-weight: 650; } .tlc .tlc-acts button.main { background: var(--accent); color: var(--on-accent); box-shadow: none; } .tlc .tlc-acts button.main.is-on, .tlc .tlc-acts button.main:focus-visible { outline-color: var(--text); }
+  .tlc-bars { display: flex; gap: 14px; align-items: center; height: 130px; margin-top: 16px; } .tlc-bars i { width: 16px; height: 36px; border-radius: 8px; background: var(--accent); animation: tlc-b 800ms ease-in-out infinite alternate; } .tlc-bars i:nth-child(2n) { animation-delay: -300ms; } .tlc-bars i:nth-child(3n) { animation-delay: -620ms; }
+  @keyframes tlc-b { to { height: 124px; } }
+  @media (prefers-reduced-motion: reduce) { .tlc-bars i { animation: none; height: 70px; } }
+</style>
+
+<main class="tlc" id="tlc"></main>
+
+<script>
+(() => {
+  const app = document.getElementById('tlc'), esc = (t) => t.replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
+  const MIC = '<svg width="92" height="92" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  /* Only tasks that belong to a place on this route. The rest of the list stays on the phone. */
+  let tasks = [{ t: 'Collect the parcel', at: 'Post office', min: 4 }, { t: 'Buy printer paper', at: 'Office shop', min: 11 }, { t: 'Give Aisha the samples', at: 'Office', min: 18 }];
+  const PLACES = [[/\b(home|house)\b/, 'home', 'Home', 41], [/\boffice shop\b/, 'at the office shop', 'Office shop', 11], [/\b(post office|post)\b/, 'at the post office', 'Post office', 4], [/\b(office|work)\b/, 'at the office', 'Office', 18]];
+  let screen = 'list', on = 3, acts = [], timer, undo = null, tries = 0, card = null, spoke = 0;
+  const speak = (t) => { if (!hf.preview) hf.announce(t); };
+
+  function mark(i, focus) { const b = [...app.querySelectorAll('button')]; on = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('is-on', k === on)); if (focus && !hf.preview) b[on]?.focus({ preventScroll: true }); }
+  function set(name, html, a, at = 0) { const held = app.contains(document.activeElement); clearTimeout(timer); screen = name; app.className = 'tlc' + (name === 'list' ? '' : ' one'); app.innerHTML = html; acts = a; [...app.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => { if (performance.now() - spoke > 350) { spoke = performance.now(); a[i](); } }; }); mark(at, held); }
+  function list(at) {
+    const l = [...tasks].sort((a, b) => a.min - b.min).slice(0, 3);
+    set('list', `<section class="tlc-main"><h1>Tasks on your way</h1><div class="tlc-rows">${l.map((t) => `<button class="tlc-row"><span><b>${esc(t.t)}</b><span class="${t.stop ? 'go' : ''}">${t.at}${t.stop ? ', stop added' : ''}</span></span><em>${t.min}<small> min</small></em></button>`).join('') || '<div class="tlc-none"><b>No tasks on this route</b>Say one, and a place if it has one.</div>'}</div></section><button class="tlc-mic" aria-label="Add a task by voice">${MIC}Add a task</button>`, [...l.map((t) => () => open(t)), listen], at === undefined ? l.length : at);
+  }
+  const big = (small, head, sub, buttons, cls = '') => `<section class="tlc-main"><div class="tlc-big"><small class="${cls}">${small}</small><h2>${esc(head)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div><div class="tlc-acts">${buttons.map((b, i) => `<button class="${i ? '' : 'main'}">${b}</button>`).join('')}</div></section>`;
+  const back = (ms) => { timer = setTimeout(() => list(), ms); };
+  function open(t) { card = t; set('card', big(`${t.at}, ${t.min} min`, t.t, '', [t.stop ? 'Remove the stop' : 'Stop there', 'Done', 'Back']), [() => { t.stop = !t.stop; said(t.stop ? 'Stop added' : 'Stop removed', t.at, '', () => { t.stop = !t.stop; }); }, () => done(t), () => list(tasks.indexOf(t))]); speak(`${t.t}, ${t.at}, in ${t.min} minutes.`); back(20000); }
+  function said(small, head, sub, u) { undo = u; set('said', big(small, head, sub, u ? ['OK', 'Undo'] : ['OK'], 'good'), [() => list(), () => takeBack()]); speak(`${small}. ${head}. ${sub}`); back(7000); }
+  function takeBack() { if (!undo) { speak('Nothing to take back'); return list(); } undo(); undo = null; set('back', big('Taken back', 'Nothing changed', '', ['OK']), [() => list()]); speak('Taken back'); back(3000); }
+  function done(t) { const i = tasks.indexOf(t); tasks.splice(i, 1); said('Done', t.t, '', () => tasks.splice(i, 0, t)); }
+  function arrive(t) { card = t; set('here', big('You are here', t.t, t.at, ['Done', 'Next time']), [() => done(t), () => { t.min = 26; t.stop = false; said('Later', t.t, 'The car asks again when you pass', null); }]); speak(`You are at the ${t.at.toLowerCase()}. ${t.t}.`); }
+
+  /* The car says back what it understood. The words come first, the place or the time below. */
+  function heard(raw) {
+    const s = ' ' + raw.toLowerCase().replace(/[.,!?]/g, '') + ' ';
+    if (/ (undo|take (it|that) back) /.test(s)) return takeBack(); if (/ (cancel|stop|never mind) /.test(s) && s.length < 16) { speak('Cancelled'); return list(); }
+    if (screen === 'here' && / (done|yes|got it|have it) /.test(s)) return done(card); if (screen === 'here' && / (next time|later|not now|no) /.test(s)) return acts[1](); if (screen === 'card' && / (done|stop there) /.test(s)) return acts[/ done /.test(s) ? 1 : 0]();
+    if (/ (what|which|read) .*(task|list|do|way)/.test(s)) { list(); return speak(tasks.length ? tasks.slice(0, 3).map((t) => `${t.t}, ${t.at}, ${t.min} minutes`).join('. ') : 'No tasks on this route'); }
+    let t = raw.replace(/[.!?]$/, '').replace(/^\s*(please )?(remind me to|remind me|add a task to|add a task|add|i need to|i have to|don'?t forget to)\s+/i, ''), when = 'On your list, no date', place = null;
+    const at = / (?:when i (?:get|am|arrive|'m)(?: to| at)?|at|in)(?: the| my)? (home|house|office shop|office|work|post office|post)\s*$/i.exec(t); if (at) { place = PLACES.find((p) => p[0].test(at[1].toLowerCase())); t = t.slice(0, at.index); when = `When you are ${place[1]}`; }
+    const day = / (?:on )?(today|tonight|this evening|tomorrow(?: morning| evening)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: at (\w+(?::\d\d)?)( am| pm)?)?\s*$/i.exec(t); if (!at && day) { t = t.slice(0, day.index); when = day[1][0].toUpperCase() + day[1].slice(1) + (day[2] ? ` at ${day[2]}${day[3] || ''}` : ''); }
+    t = t.trim(); if (t.length < 3) return miss(raw);
+    const n = { t: t[0].toUpperCase() + t.slice(1), at: place?.[2], min: place?.[3] }; if (place) tasks.push(n); said('Added', n.t, when, () => { tasks = tasks.filter((x) => x !== n); });
+  }
+  function miss() { set('miss', big('No task was added', 'I did not hear a task', '', ['Say it again', 'Back']), [listen, () => list()]); speak('I did not hear a task. Say it again?'); back(15000); }
+  /* The demo has no microphone: it "hears" these in turn. */
+  const SAY = ['Remind me to call Anna when I get home', 'Send the quote tomorrow at nine', '', 'Order new business cards'];
+  function listen() { set('hear', '<section class="tlc-main"><div class="tlc-big"><small>Say the task, and when or where</small><h2>Listening</h2><div class="tlc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="tlc-acts"><button>Cancel</button></div></section>', [() => list()]); speak('What should I add?'); timer = setTimeout(() => { const s = SAY[tries++ % 4]; s ? heard(s) : miss(); }, 2600); }
+  hf.on('voice', heard);
+
+  let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { mark(on + Math.sign(turn), app.contains(document.activeElement)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); return mark(e.key === 'ArrowRight' && screen === 'list' ? 9 : on + d, true); }
+    if (e.key === 'Escape' && screen !== 'list') return list(); if (e.key === 'Enter' && !app.contains(document.activeElement)) { e.preventDefault(); app.querySelectorAll('button')[on].click(); }
+  });
+  app.addEventListener('focusin', (e) => { const i = [...app.querySelectorAll('button')].indexOf(e.target); if (i >= 0 && i !== on) mark(i); });
+  list();
+  /* The drive: a minute passes every 9 seconds here. Arriving waits until nobody is in the middle of something. */
+  const drive = () => { if (hf.paused) return; tasks.forEach((t) => { t.min = Math.max(0, t.min - 1); }); const t = tasks.find((x) => !x.min); if (screen !== 'list') return; if (t) return arrive(t); app.querySelectorAll('.tlc-row em').forEach((m, i) => { m.innerHTML = `${[...tasks].sort((a, b) => a.min - b.min)[i].min}<small> min</small>`; }); };
+  if (!hf.preview) setInterval(drive, 9000);
+  else if (!hf.reducedMotion) { const S = [() => listen(), () => {}, () => {}, () => list(), () => arrive(tasks[0]), () => {}, () => { tasks = tasks.filter((t) => t.at !== 'Home'); tries = 0; list(); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 2000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

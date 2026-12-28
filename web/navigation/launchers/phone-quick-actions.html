@@ -48,7 +48,7 @@
   <main class="ui-page" id="page"></main>
   <button class="ui-btn ui-btn--primary go" id="go"><i data-ui-icon="bolt"></i>Quick actions</button>
 </div>
-<dialog class="ui-dialog" id="sheet" aria-label="Quick actions"><button class="ui-sheet__grip" type="button"></button><div class="level" id="level"></div><div class="seek" id="seek"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="ask" type="search" placeholder="Or find a patient or action" aria-label="Find a patient or action" autocomplete="off" enterkeyhint="go"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div></dialog>
+<dialog class="ui-dialog" id="sheet" aria-label="Quick actions"><button class="ui-sheet__grip" type="button"></button><div class="level" id="level"></div><div class="seek" id="seek"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="ask" type="search" placeholder="Search patients and actions" aria-label="Find a patient or action" autocomplete="off" enterkeyhint="go"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div></dialog>
 
 <script>
 /* ---- The clinic. The same people, days and screens in every launcher option. ---- */
@@ -74,6 +74,7 @@ const APPTS = [
 ].map(([iso, at, who, with_, room, what, state]) => ({ id: `a${++serial}`, iso, at, who, with: with_, room, what, state }));
 const next = (id) => APPTS.filter((a) => a.who === id && a.state !== 'Finished' && (a.iso > D.iso(TODAY) || a.iso === D.iso(TODAY))).sort((a, b) => (a.iso + String(a.at).padStart(4, 0)).localeCompare(b.iso + String(b.at).padStart(4, 0)))[0];
 const when = (a) => `${dayName(a.iso)}, ${clock(a.at)}`;
+const whenIn = (a) => when(a).replace(/^T(?=o)/, 't'); // inside a sentence: moved to tomorrow, 10:00 am
 const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdue 6 days'], ['2039', 'marisol', 184, 'Overdue 19 days'], ['2038', 'martin', 92, 'Paid'], ['2032', 'sam58', 236.5, 'Overdue 31 days'], ['2030', 'kofi', 92, 'Paid']]
   .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
 const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
@@ -91,9 +92,10 @@ function skips(q, words) {
 }
 function score(t, query) {
   const q = fold(query.trim()), name = fold(t.name), parts = name.split(/[\s-]+/), ws = q.split(/\s+/), rest = fold(`${t.sub ?? ''} ${t.words ?? ''}`).split(/[\s,-]+/);
+  const digits = q.replace(/\s/g, ''); if (/^\d{4,}$/.test(digits)) return parts.includes(digits) ? 95 : fold(t.phone ?? '').replace(/\s/g, '').includes(digits) ? 85 : rest.includes(digits) ? 45 : 0; // a phone or invoice number, typed with or without spaces
   if (name === q) return 100; if (name.startsWith(q)) return 90; if (ws.every((w) => parts.some((p) => p.startsWith(w)))) return 80;
   if (q.length > 2 && !/\s/.test(q) && skips(q, parts)) return 70; if (ws.every((w) => [...parts, ...rest].some((p) => p.startsWith(w)))) return 50;
-  return q.replace(/\s/g, '').length > 3 && /^\d/.test(q) && fold(t.phone ?? '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) ? 45 : 0;
+  return 0;
 }
 const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
 
@@ -143,7 +145,7 @@ const now = () => { const day = onDay(D.iso(TODAY)).filter((a) => a.state === 'B
     late && { name: `Call ${first(patient(late.who))}`, sub: `${NOW - late.at} minutes late, ${patient(late.who).phone}`, icon: 'phone', run: () => [`Calling ${patient(late.who).name}`] },
     owes && { name: `Take ${money(owes.sum)} from ${first(patient(owes.who))}`, sub: `${owes.name}, here at 11:15 am`, icon: 'card', run() { const was = owes.state; owes.state = 'Paid'; return [`${money(owes.sum)} taken from ${first(patient(owes.who))}`, () => { owes.state = was; }]; } }].filter(Boolean); };
 const person = (p) => { const a = next(p.id), here = a && a.iso === D.iso(TODAY) && a.state === 'Booked';
-  return [here && { name: `Check in for ${clock(a.at)}`, icon: 'check-circle', run: set(a, 'Arrived', `${first(p)} checked in`) }, { name: 'Call', sub: p.phone, icon: 'phone', run: () => [`Calling ${p.name}`] }, { name: 'Send a text', icon: 'chat', run: form(`Text to ${first(p)}`, 'Send text', [['Message', `Hello ${first(p)}, `]], 'Text sent') }, a && { name: 'Move to tomorrow', sub: `Booked: ${when(a)}`, icon: 'calendar', run() { const was = { iso: a.iso, at: a.at }; a.iso = '2026-12-29'; return [`${first(p)} moved to ${when(a)}`, () => Object.assign(a, was)]; } }, { name: 'Open record', icon: 'user', run() { go(p); } }, a && { name: 'Cancel appointment', icon: 'x-circle', risky: true, run() { const i = APPTS.indexOf(a); APPTS.splice(i, 1); return [`${first(p)}’s appointment cancelled`, () => APPTS.splice(i, 0, a)]; } }].filter(Boolean); };
+  return [here && { name: `Check in for ${clock(a.at)}`, icon: 'check-circle', run: set(a, 'Arrived', `${first(p)} checked in`) }, { name: 'Call', sub: p.phone, icon: 'phone', run: () => [`Calling ${p.name}`] }, { name: 'Send a text', icon: 'chat', run: form(`Text to ${first(p)}`, 'Send text', [['Message', `Hello ${first(p)}, `]], 'Text sent') }, a && { name: 'Move to tomorrow', sub: `Booked: ${when(a)}`, icon: 'calendar', run() { const was = { iso: a.iso, at: a.at }; a.iso = '2026-12-29'; return [`${first(p)} moved to ${whenIn(a)}`, () => Object.assign(a, was)]; } }, { name: 'Open record', icon: 'user', run() { go(p); } }, a && { name: 'Cancel appointment', icon: 'x-circle', risky: true, run() { const i = APPTS.indexOf(a); APPTS.splice(i, 1); return [`${first(p)}’s appointment cancelled`, () => APPTS.splice(i, 0, a)]; } }].filter(Boolean); };
 
 /* ---- the sheet: first level, a person, or what was typed ---- */
 let who = null, acts = [];
@@ -153,10 +155,10 @@ function paint(focus) {
   acts = []; const q = box.value.trim(); $('#seek').hidden = !!who; sheet.setAttribute('aria-label', who ? who.name : 'Quick actions');
   if (who) level.innerHTML = `<div class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-back aria-label="All quick actions">${icon('arrow-left')}</button><h1>${esc(who.name)}</h1></div>${person(who).map(act).join('')}`;
   else if (q) { const hit = find([...now(), ...NEW, ...PATIENTS.map((p) => ({ name: p.name, sub: p.sub, words: p.phone, face: p, open: p }))], q); level.innerHTML = hit.slice(0, 7).map(act).join('') || `<p class="none">Nobody and nothing called “${esc(q)}”.</p>`; }
-  else level.innerHTML = `${now().length ? `<h2>Now</h2>${now().map(act).join('')}` : ''}<h2>New</h2><div class="grid">${NEW.map((t) => `<button type="button" class="ui-btn" data-act="${acts.push(t) - 1}">${icon(t.icon)}${t.name}</button>`).join('')}</div><h2>People you had open</h2><div class="faces">${people().map((p) => `<button type="button" class="face" data-act="${acts.push({ open: p }) - 1}">${face(p, 'ui-avatar--lg')}<span>${esc(first(p))}</span></button>`).join('')}</div>`;
+  else level.innerHTML = `${now().length ? `<h2>Suggested</h2>${now().map(act).join('')}` : ''}<h2>New</h2><div class="grid">${NEW.map((t) => `<button type="button" class="ui-btn" data-act="${acts.push(t) - 1}">${icon(t.icon)}${t.name}</button>`).join('')}</div><h2>Recent patients</h2><div class="faces">${people().map((p) => `<button type="button" class="face" data-act="${acts.push({ open: p }) - 1}">${face(p, 'ui-avatar--lg')}<span>${esc(first(p))}</span></button>`).join('')}</div>`;
   if (focus) $('.act, [data-back]', level)?.focus({ focusVisible: false, preventScroll: true });
 }
-function open(p, by) { who = p; box.value = ''; ui.enhance(sheet); paint(); $('[data-ui-clear]').hidden = true; ui.open(sheet, by); level.scrollTop = 0; $('.act', level)?.focus({ focusVisible: false }); }
+function open(p, by) { who = p; box.value = ''; ui.enhance(sheet); paint(); $('[data-ui-clear]').hidden = true; ui.open(sheet, by); level.scrollTop = 0; document.activeElement?.blur(); $('.act', level)?.focus({ focusVisible: false }); }
 function run(t) { if (t.open) { who = t.open; box.value = ''; return paint(true); } sheet.close(); const r = t.run(); if (!r) return; const [said, undo] = r; draw(); ui.toast(said, undo && { action: 'Undo', onAction() { undo(); draw(); } }); }
 level.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) run(acts[b.dataset.act]); else if (e.target.closest('[data-back]')) { who = null; paint(true); } });
 box.addEventListener('input', () => paint()); box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && box.value.trim() && acts[0]) { e.preventDefault(); run(acts[0]); } });

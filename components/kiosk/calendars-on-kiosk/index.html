@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar on a room door</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .ck { height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; position: relative; }
+  .ck button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; } .ck button:focus-visible { outline: 5px solid var(--accent); outline-offset: 3px; } .ck [hidden] { display: none !important; } .ck svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ck-sign { flex: none; min-height: 556px; display: flex; flex-direction: column; padding: 36px 40px 36px; background: var(--sg); color: var(--bg); transition: background var(--dur-3); } .is-free { --sg: var(--good); } .is-busy { --sg: var(--bad); } .is-soon { --sg: var(--warn); } .is-off { --sg: var(--text-muted); }
+  .ck-top { display: flex; justify-content: space-between; align-items: center; font-size: 28px; line-height: 36px; font-weight: 600; } .ck-top time { font-weight: 500; }
+  .ck-sign h1 { margin: auto 0 0; font-size: 92px; line-height: 92px; font-weight: 750; letter-spacing: -.035em; } .ck-sign h1 + p { margin: 14px 0 0; font-size: 32px; line-height: 40px; font-weight: 500; overflow-wrap: anywhere; } .ck-ask { margin: 34px 0 14px; font-size: 24px; line-height: 30px; font-weight: 600; }
+  .ck-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; margin-top: 34px; } .ck-ask + .ck-acts { margin-top: 0; } .ck .ck-act { min-height: 100px; padding: 8px 10px; border-radius: 22px; background: var(--bg); color: var(--text); font-size: 28px; line-height: 32px; font-weight: 700; } .ck-act small { display: block; margin-top: 2px; font-size: 20px; line-height: 25px; font-weight: 500; color: var(--text-muted); } .ck .ck-act.quiet { background: none; color: inherit; box-shadow: inset 0 0 0 3px currentColor; } .ck-act.quiet small { color: inherit; } .ck .ck-sign button:focus-visible { outline-color: var(--bg); outline-offset: 5px; }
+  .ck-day { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 26px 0 0; } .ck-day h2 { margin: 0 40px 10px; font-size: 26px; line-height: 32px; font-weight: 650; } .ck-day h2 span { font-weight: 450; color: var(--text-muted); }
+  .ck-list { flex: 1; min-height: 0; margin: 0; padding: 4px 28px 20px; overflow-y: auto; list-style: none; scrollbar-width: none; touch-action: pan-y; } .ck-list::-webkit-scrollbar { display: none; }
+  .ck .ck-row { width: 100%; display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 68px; padding: 8px 12px; border-top: 1px solid var(--border); text-align: left; font-size: 22px; } .ck-list li:first-child .ck-row { border: 0; } .ck-row time { color: var(--text-muted); white-space: nowrap; } .ck-row b { font-weight: 600; overflow-wrap: anywhere; line-height: 27px; } .ck-row.on { font-weight: 600; } .ck-row.on time { color: var(--text); } .ck-row.free b { color: var(--good); } .ck-row em { font-style: normal; font-weight: 650; color: var(--accent); padding: 0 6px; } .ck-row span { color: var(--text-muted); }
+  .ck .ck-foot { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 84px; padding: 0 40px; border-top: 1px solid var(--border); background: var(--surface); font-size: 24px; font-weight: 600; } .ck .ck-foot:focus-visible { outline-offset: -6px; }
+  .ck-sheet { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 48px 40px 40px; background: var(--bg); } .ck-sheet h2 { margin: 0 0 6px; font-size: 48px; line-height: 54px; letter-spacing: -.02em; } .ck-sheet p { margin: 0 0 28px; font-size: 26px; line-height: 34px; color: var(--text-muted); } .ck-sheet .grid { display: grid; gap: 14px; } .ck .ck-big { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 104px; padding: 14px 28px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); text-align: left; font-size: 28px; line-height: 34px; font-weight: 650; } .ck-big span { font-size: 22px; font-weight: 600; } .ck-big .free { color: var(--good); } .ck-big .busy { color: var(--bad); } .ck-big .soon { color: var(--warn); } .ck-big .off { color: var(--text-muted); } .ck .ck-big.go { background: var(--accent); color: var(--on-accent); box-shadow: none; } .ck .ck-big[disabled] { color: var(--text-muted); cursor: default; background: none; } .ck .ck-close { margin-top: auto; justify-content: center; }
+  @media (prefers-reduced-motion: reduce) { .ck * { transition: none !important; } }
+</style>
+<main class="ck" id="ck"><section class="ck-sign" id="sign" aria-live="polite"></section><section class="ck-day" aria-label="Today in this room"><h2 id="dh"></h2><ul class="ck-list" id="list"></ul></section><button class="ck-foot" id="other"><span>Other rooms</span><span id="freenow"></span></button><section class="ck-sheet" id="sheet" role="dialog" aria-modal="true" hidden></section></main>
+<script>
+(() => {
+  /* The demo's clock stands still at 10:40 am. */
+  const NOW = 640, END = 1080, $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clock = (n) => `${Math.floor(n / 60) % 12 || 12}:${String(n % 60).padStart(2, '0')} ${n < 720 ? 'am' : 'pm'}`, plain = (n) => clock(n).replace(/ .m/, ''), span = (n) => [n >= 60 && `${Math.floor(n / 60)} h`, n % 60 && `${n % 60} min`].filter(Boolean).join(' '), e = (s, n, t, who = '') => ({ s, e: s + n, t, who });
+  const ROOMS = [
+    { name: 'Meeting room', seats: 8, day: [e(540, 30, 'Team meeting', 'Rosa'), e(690, 60, 'Quote review', 'Rosa'), e(780, 60, 'Interview, installer', 'Ngaire'), e(960, 30, 'Invoice review', 'Ngaire')] },
+    { name: 'Small room', seats: 4, day: [e(600, 75, 'Call with Petrel Insurance', 'Tomasz'), e(675, 45, 'Bexley, Thornbury and Partners Architects, first meeting about the new office', 'Rosa')] },
+    { name: 'Showroom', seats: 12, day: [e(645, 45, 'Customer visit, Tern Travel', 'Dele')] },
+    { name: 'Workshop', seats: 6, day: [] },
+    { name: 'Boardroom', seats: 16, day: [e(840, 120, 'Budget meeting', 'Ngaire')], off: true },
+  ];
+  let at = 0, tries = 0, undo = null, note = '', timer = 0, idle = 0, taken = false;
+  const R = () => ROOMS[at], cur = (r) => r.day.find((x) => x.s <= NOW && x.e > NOW), next = (r, t = NOW) => r.day.find((x) => x.s >= t && x.s >= NOW && x !== cur(r));
+  const state = (r) => r.off ? 'off' : cur(r) ? 'busy' : next(r) && next(r).s - NOW <= 10 ? 'soon' : 'free';
+  const until = (r) => next(r)?.s ?? END, sort = (r) => r.day.sort((a, b) => a.s - b.s);
+  const act = (k, v, t, small = '', c = '') => `<button class="ck-act ${c}" data-k="${k}" data-v="${v}">${t}${small ? `<small>${small}</small>` : ''}</button>`;
+  function draw(focus) {
+    const r = R(), s = state(r), c = cur(r), n = next(r); $('sign').className = `ck-sign is-${s}`; let h = '';
+    if (s === 'free') { const room = until(r) - NOW, l = [15, 30, 60].filter((x) => x < room), all = room <= 120; h = `<h1>Free</h1><p>${n ? `until ${clock(n.s)}` : 'for the rest of the day'}</p><p class="ck-ask" style="margin-bottom:14px">${note || 'Use it now for'}</p><div class="ck-acts">${l.slice(0, all ? 2 : 3).map((x) => act('book', x, span(x), `until ${plain(NOW + x)}`)).join('')}${all ? act('book', room, span(room), `until ${plain(NOW + room)}`) : ''}</div>`; }
+    if (s === 'busy') { const gap = until(r) - c.e; h = `<h1>In use</h1><p>until ${clock(c.e)}<br>${esc(c.t)}${c.who ? `, ${esc(c.who)}` : ''}</p>${note ? `<p class="ck-ask">${note}</p>` : ''}<div class="ck-acts">${undo ? act('undo', '', 'Undo', 'give the room back') : act('end', '', 'End now', 'the room is free again', 'quiet')}${gap >= 15 ? act('more', 15, '15 min more', `until ${plain(c.e + 15)}`) : act('others', '', 'Other rooms', n ? `next here at ${plain(n.s)}` : '')}</div>`; }
+    if (s === 'soon') h = `<h1>Starts ${plain(n.s)}</h1><p>${esc(n.t)}, ${esc(n.who)}</p><p class="ck-ask">Nobody here by ${clock(n.s + 10)}? Then the room is free again.</p><div class="ck-acts">${act('in', '', 'We are here', 'start now')}${act('others', '', 'Other rooms', '', 'quiet')}</div>`;
+    if (s === 'off') h = `<h1>Not sure</h1><p>No connection since 9:55 am. The list below may be old.</p><p class="ck-ask">Look inside first. Booking works again when the connection is back.</p><div class="ck-acts">${act('retry', '', 'Try again')}${act('others', '', 'Other rooms', '', 'quiet')}</div>`;
+    $('sign').innerHTML = `<div class="ck-top"><span>${r.name}</span><time>${plain(NOW)}</time></div>${h}`;
+    const rows = []; let t = NOW; const gap = (to) => { if (to - t >= 15 && s !== 'off') rows.push(`<li><button class="ck-row free" data-from="${t}" data-to="${to}"><time>${plain(t)} to ${plain(to)}</time><b>Free</b><em>Book</em></button></li>`); };
+    r.day.filter((x) => x.e > NOW).forEach((x) => { gap(x.s); rows.push(`<li class="ck-row ${x === c ? 'on' : ''}" style="cursor:default"><time>${plain(x.s)} to ${plain(x.e)}</time><b>${esc(x.t)}</b><span>${esc(x.who)}</span></li>`); t = Math.max(t, x.e); }); gap(END);
+    $('dh').innerHTML = `Today <span>Monday 28 December</span>`; $('list').innerHTML = rows.join(''); const f = ROOMS.filter((x) => x !== r && state(x) === 'free').length; $('freenow').textContent = f ? `${f} free now` : 'none free now'; $('freenow').style.color = f ? 'var(--good)' : 'var(--text-muted)';
+    if (focus && !hf.preview) $('sign').querySelector('button')?.focus({ preventScroll: true });
+  }
+  /* the screen belongs to everybody: a minute without a touch and it is this room again */
+  const rest = () => { clearTimeout(idle); if (!hf.preview) idle = setTimeout(() => { shut(); at = 0; note = ''; undo = null; draw(); }, 60000); };
+  const calm = () => { clearTimeout(timer); timer = setTimeout(() => { undo = null; note = ''; draw(); }, 10000); };
+  function sheet(html, label) { $('sheet').innerHTML = html; $('sheet').hidden = false; $('sheet').setAttribute('aria-label', label); [...$('ck').children].forEach((c) => { if (c !== $('sheet')) c.inert = true; }); if (!hf.preview) $('sheet').querySelector('button:not([disabled])').focus({ preventScroll: true }); }
+  const shut = () => { $('sheet').hidden = true; [...$('ck').children].forEach((c) => { c.inert = false; }); }, close = '<button class="ck-big ck-close" data-k="close">Close</button>';
+  function book(s, len) { const r = R(), x = e(s, len, s === NOW ? 'Meeting, booked at the door' : 'Booked at the door'); r.day.push(x); sort(r); undo = () => r.day.splice(r.day.indexOf(x), 1); note = s === NOW ? 'It is yours.' : `Booked for ${clock(s)}, ${span(len)}.`; draw(true); calm(); hf.announce(note); }
+  const DO = {
+    book: (v) => book(NOW, +v), undo: () => { undo(); undo = null; note = 'Given back.'; draw(true); calm(); }, more: (v) => { const c = cur(R()); c.e += +v; undo = null; note = `Longer now, until ${clock(c.e)}.`; draw(true); calm(); },
+    end: () => { const c = cur(R()), r = R(); if (c.s === NOW) r.day.splice(r.day.indexOf(c), 1); else c.e = NOW; undo = null; note = 'Thank you. Use it now for'; draw(true); calm(); },
+    in: () => { const n = next(R()); n.s = NOW; note = 'Started. Have a good meeting.'; undo = null; draw(true); calm(); }, retry: () => { const b = $('sign').querySelector('button'); b.textContent = 'Trying…'; setTimeout(() => { if (!tries++) { b.innerHTML = 'Try again<small>still no connection</small>'; return hf.announce('Still no connection'); } R().off = false; draw(true); }, 900); },
+    others: () => sheet(`<h2>Other rooms</h2><p>Tap one to see its day or take it.</p><div class="grid">${ROOMS.map((r, i) => { if (i === at) return ''; const s = state(r); return `<button class="ck-big" data-k="room" data-v="${i}"><div>${r.name}<br><span style="color:var(--text-muted);font-weight:500">${r.seats} seats</span></div><span class="${s}">${{ free: next(r) ? `Free until ${plain(until(r))}` : 'Free all day', busy: `In use until ${plain(cur(r)?.e ?? 0)}`, soon: `Starts ${plain(next(r)?.s ?? 0)}`, off: 'Not sure' }[s]}</span></button>`; }).join('')}</div>${close}`, 'Other rooms'),
+    room: (v) => { at = +v; note = ''; undo = null; shut(); draw(true); }, close: () => { shut(); if (!hf.preview) $('other').focus({ preventScroll: true }); },
+    later: (v) => { const [s, n] = v.split(',').map(Number); if (!taken && s > NOW) { taken = true; const r = R(); r.day.push(e(s, 30, 'Call with Avocet Theatre', 'Tomasz')); sort(r); shut(); note = `Tomasz took ${clock(s)} a moment ago. Choose another time.`; draw(true); hf.announce(note); return calm(); } shut(); book(s, n); },
+  };
+  function slot(a, b) { const len = b - a, starts = []; for (let t = a === NOW ? NOW : a; t + 15 <= b && starts.length < 6; t = t === NOW ? Math.ceil((NOW + 1) / 30) * 30 : t + 30) starts.push(t); let s = starts[0];
+    const pick = (f) => { const l = [15, 30, 60, 90]; sheet(`<h2>Book ${R().name.toLowerCase()}</h2><p>When does it start?</p><div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:34px">${starts.map((t) => `<button class="ck-big" style="justify-content:center;min-height:84px;${t === s ? 'background:var(--text);color:var(--bg)' : ''}" data-s="${t}" aria-pressed="${t === s}">${t === NOW ? 'Now' : plain(t)}</button>`).join('')}</div><p style="margin-bottom:14px">For how long?</p><div class="grid" style="grid-template-columns:repeat(2,1fr)">${l.map((n) => `<button class="ck-big" data-k="later" data-v="${s},${n}" ${s + n > b ? 'disabled' : ''}>${span(n)}<span>${s + n > b ? 'too long' : `until ${plain(s + n)}`}</span></button>`).join('')}</div>${close}`, 'Book a time'); $('sheet').querySelectorAll('[data-s]').forEach((q) => { q.onclick = () => { s = +q.dataset.s; pick(); $('sheet').querySelector(`[data-s="${s}"]`).focus({ preventScroll: true }); }; }); }; pick(); }
+  $('ck').addEventListener('click', (ev) => { const b = ev.target.closest('[data-k],[data-from]'); if (!b || b.disabled) return; if (b.dataset.from) return slot(+b.dataset.from, +b.dataset.to); DO[b.dataset.k](b.dataset.v); }); $('other').onclick = DO.others;
+  addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('sheet').hidden) return DO.close(); const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key]; if (!n) return; ev.preventDefault(); const all = [...($('sheet').hidden ? $('ck') : $('sheet')).querySelectorAll('button:not([disabled])')].filter((q) => $('sheet').hidden || $('sheet').contains(q)), i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i + n))]?.focus(); });
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, rest, { passive: true });
+  draw(); if (hf.preview) { let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; if (k++ % 2) { R().day = R().day.filter((x) => !/door/.test(x.t)); note = ''; undo = null; draw(); } else { book(NOW, 30); clearTimeout(timer); } }, 3200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

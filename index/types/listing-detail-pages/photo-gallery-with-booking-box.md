@@ -4,12 +4,12 @@
 Pictures on top, text below, and a box beside it with your dates and the total.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Stays, furnished homes, rooms, cars and equipment that are booked by date without a visit
 - Avoid when: There are no dates to choose, or nobody decides without a visit, such as when selling a house
 - Gains: Known from every holiday site, so nothing has to be learned; Dates, total and button stay beside whatever people are reading; A total for the exact dates, with every part of it, before any form
-- Costs: Weak points and rules are below the first screen; Lives on pictures: with one picture it looks poor; The box takes a third of the width all the way down
+- Costs: Weak points and rules are below the first screen; Lives on pictures: with one picture it looks poor; The box takes a third of the width, and in a low window its button starts below the first screen
 - Seen in: Airbnb, Uniplaces, HousingAnywhere
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/photo-gallery-with-booking-box.html (add `?state=no-dates`, `?state=not-free`, `?state=one-photo`, `?state=let`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/previews/photo-gallery-with-booking-box-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A press on "Request to book" never sends anything by itself. The dialog does
 - Taken days cannot be pressed in the calendar. Days typed over a taken stretch give a message and the nearest dates that work, up to two, of the same length where possible
 - The box sticks 20 px below the top edge. It must be shorter than the window, so long explanations go into the page
-- Pictures open large over the page: 1 of 10, previous and next, a row of small ones, the floor plan last
+- Pictures open large over the page: room and size, 1 of 10, previous and next, a row of small ones, the floor plan last. On a phone they swipe
 
 ## States
 
@@ -57,13 +57,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the title, then the box as part of the page, then the text. A bar at the bottom holds price, total and "Request to book", and steps aside while the button in the box is on screen. The calendar opens under the field, the request comes up as a sheet.
+Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the title, then the box as part of the page, then the text. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards. The calendar opens under the field, the request comes up as a sheet.
 
 ## Accessibility
 
 - One h1 with the kind of home and the street. Every part is a section named by its h2
 - Each picture button is named after what it shows, and the open picture has its caption as text
-- Total and date problems sit in a status region, so a change of dates is read out
+- A change of dates is read out: the problem together with the dates that are free instead
 - After a request or a booking the focus goes to the confirmation
 
 ## Wording
@@ -85,3 +85,11 @@ Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the
 - [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 - [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+
+## Tested by agents, not by people
+
+- Feel: Familiar from the first second. Dates typed in the box changed the total at once, and it stayed beside the text.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.9 of 7
+- Easy: Dates and total are changed on the page itself, without opening a form; All pictures and the plan are one press away, each with its room and size; Taken dates give two that work, as buttons
+- Hard: In a window 800 px high the button in the box is just under the edge until you scroll a little; Noise and stairs come after the first screen
+- Verdict: ship

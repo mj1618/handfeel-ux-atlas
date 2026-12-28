@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App launcher, Mistral Street Clinic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every launcher option: the clinic's own screens behind the launcher */
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; margin-bottom: 8px; font-weight: var(--fw-strong); }
+  .ui-sidebar .ui-nav { margin-top: 12px; }
+  .launch { width: 100%; justify-content: flex-start; font-weight: var(--fw-regular); color: var(--text-muted); border-color: var(--line-field); }
+  .launch kbd { margin-left: auto; }
+  .page h1:focus { outline: 0; }
+  .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
+  .page .is-new td { background: var(--wash-accent); }
+  .page .ui-table td:first-child { white-space: nowrap; }
+  .only-phone { display: none; }
+  @media (max-width: 860px) { .only-phone { display: inline-flex; } .not-phone { display: none !important; } }
+  @media (max-width: 860px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .page td .ui-link { padding-block: 13px; margin-block: -13px; } }
+
+/* This option */
+  body { background: var(--surface); }
+  .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 24px 0 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar__app { font-size: var(--fs-16); font-weight: var(--fw-strong); min-width: 0; } .bar__firm { padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); min-width: 0; } .bar .ui-avatar { margin-left: auto; }
+  .dots[aria-expanded="true"] { background: var(--wash-3); }
+  .page { max-width: 1040px; margin-inline: auto; }
+  #apps { width: 368px; padding: 0; } #apps:popover-open { display: flex; flex-direction: column; max-height: min(700px, calc(100dvh - 72px)); }
+  .apps__in { overflow-y: auto; overscroll-behavior: contain; padding: 4px 12px 12px; }
+  .apps__head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding-left: 8px; } .apps__head h2 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .tile { position: relative; display: grid; justify-items: center; align-content: center; gap: 8px; width: 100%; min-height: 84px; padding: 10px 4px 8px; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 16px; text-align: center; text-decoration: none; cursor: pointer; }
+  .tile > span:last-child { max-width: 100%; overflow-wrap: anywhere; } .tile .ui-icon { width: 24px; height: 24px; }
+  .tile:hover { background: var(--wash-1); } .tile:active { background: var(--wash-3); } .tile[aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); } .tile[aria-current] .ui-icon { color: var(--accent); }
+  .tile.is-locked { color: var(--text-muted); }
+  .tile__mark { position: absolute; top: 6px; right: calc(50% - 30px); } .tile__mark .ui-icon { width: 16px; height: 16px; }
+  .is-editing .tile { box-shadow: inset 0 0 0 1px var(--line); } .is-editing .tile__mark { display: grid; place-items: center; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--wash-3); } .is-editing .tile[aria-pressed="true"] .tile__mark { background: var(--primary); color: var(--on-primary); }
+  .apps__note { margin: 0 12px 12px; flex-wrap: wrap; } .apps__note .ui-alert__body { flex: 1 1 200px; } .apps__note .ui-btn { margin-left: 30px; } .apps__none { margin: 4px 8px 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .bar { padding: 0 12px 0 4px; } }
+  @media (max-width: 640px) { #apps:popover-open { width: 100vw; max-height: calc(100dvh - 48px); } .tile { min-height: 88px; } .apps__head { min-height: 48px; } }
+</style>
+</head>
+<body>
+<header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon dots" id="dots" data-ui-popover="apps" data-ui-tip="All apps" aria-label="All apps"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="16" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="16" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/></g></svg></button><span class="bar__app ui-truncate" id="place">Today</span><span class="bar__firm ui-truncate">Mistral Street Clinic</span><span class="ui-avatar ui-avatar--3" role="img" aria-label="Bea Toomey">BT</span></header>
+<main class="ui-page page" id="page"></main>
+<div class="ui-popover ui-popover--sheet" id="apps" popover aria-label="Apps"><nav class="apps__in" id="grid" aria-label="Apps"></nav><div id="note"></div></div>
+
+<script>
+/* ---- The clinic. The same people, days and screens in every launcher option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money, date: D } = ui;
+const TODAY = D.today(), NOW = 10 * 60 + 25;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const dayName = (iso) => { const d = D.fromIso(iso), n = Math.round((d - TODAY) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${D.DAYS[d.getDay()].slice(0, 3)} ${D.text(d, false)}`; };
+const PATIENTS = [
+  ['ondine', 'Ondine Marchetti', '14 Mar 1984', '0491 570 006'], ['theo', 'Theo Marsh', '2 Sep 1971', '0491 570 156'], ['marisol', 'Marisol Quintero', '30 Jan 1990', '0491 570 157'],
+  ['sam58', 'Sam Okoye', '8 Jun 1958', '0491 570 158'], ['sam91', 'Sam Okoye', '19 Nov 1991', '0491 570 159'], ['anneliese', 'Anneliese Vandersloot-Papadimitriou', '5 May 1949', '0491 570 110'],
+  ['martin', 'Martin Abara', '21 Oct 1966', '0491 570 313'], ['iris', 'Iris Delacourt', '11 Feb 2003', '0491 570 737'], ['kofi', 'Kofi Lindgren', '27 Jul 1979', '0491 571 266'],
+  ['wren', 'Wren Halloran', '3 Dec 1995', '0491 571 491'], ['dev', 'Dev Castellan', '16 Apr 1988', '0491 571 804'], ['noor', 'Noor Whitlock', '9 Aug 1962', '0491 572 549'], ['marnie', 'Marnie Folau', '24 Mar 1974', '0491 572 665'],
+].map(([id, name, born, phone]) => ({ kind: 'patient', id, name, born, phone, sub: `Born ${born}`, icon: 'user', words: `patient ${phone}` }));
+const patient = (id) => PATIENTS.find((p) => p.id === id);
+let serial = 0;
+const APPTS = [
+  ['2026-12-28', 540, 'kofi', 'Hana Field', 1, 'Follow-up', 'Finished'], ['2026-12-28', 585, 'iris', 'Jonas Reeve', 2, 'First visit', 'Finished'], ['2026-12-28', 600, 'wren', 'Hana Field', 1, 'Follow-up', 'Booked'],
+  ['2026-12-28', 630, 'theo', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2026-12-28', 675, 'ondine', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2026-12-28', 780, 'anneliese', 'Hana Field', 1, 'First visit', 'Booked'], ['2026-12-28', 840, 'martin', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+  ['2026-12-29', 540, 'marisol', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2026-12-31', 630, 'sam91', 'Jonas Reeve', 2, 'First visit', 'Booked'],
+  ['2027-01-01', 540, 'dev', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 570, 'noor', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 600, 'sam58', 'Hana Field', 1, 'First visit', 'Booked'], ['2027-01-01', 660, 'marnie', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2027-01-01', 690, 'kofi', 'Jonas Reeve', 2, 'Follow-up', 'Booked'], ['2027-01-01', 780, 'iris', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-01', 840, 'marisol', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+  ['2027-01-04', 570, 'martin', 'Hana Field', 1, 'Follow-up', 'Booked'], ['2027-01-04', 720, 'theo', 'Jonas Reeve', 2, 'Follow-up', 'Booked'],
+].map(([iso, at, who, with_, room, what, state]) => ({ id: `a${++serial}`, iso, at, who, with: with_, room, what, state }));
+const next = (id) => APPTS.filter((a) => a.who === id && a.state !== 'Finished' && (a.iso > D.iso(TODAY) || a.iso === D.iso(TODAY))).sort((a, b) => (a.iso + String(a.at).padStart(4, 0)).localeCompare(b.iso + String(b.at).padStart(4, 0)))[0];
+const when = (a) => `${dayName(a.iso)}, ${clock(a.at)}`;
+const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdue 6 days'], ['2039', 'marisol', 184, 'Overdue 19 days'], ['2038', 'martin', 92, 'Paid'], ['2032', 'sam58', 236.5, 'Overdue 31 days'], ['2030', 'kofi', 92, 'Paid']]
+  .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
+const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
+  .map(([id, name, who, text]) => ({ kind: 'letter', id, name, who, text, sub: `About ${patient(who).name}`, icon: 'file', words: `letter ${patient(who).name} ${text}` }));
+const PLACES = [['today', 'Today', 'home', 'home start'], ['calendar', 'Calendar', 'calendar', 'week schedule diary'], ['patients', 'Patients', 'users', 'people clients'], ['letters', 'Letters', 'mail', 'referrals reports'], ['invoices', 'Invoices', 'receipt', 'bills money'], ['reports', 'Reports', 'chart', 'figures numbers'], ['team', 'Team', 'briefcase', 'staff hours'], ['settings', 'Settings', 'settings', 'options preferences']]
+  .map(([id, name, ic, words]) => ({ kind: 'place', id, name, icon: ic, words, sub: 'Page' }));
+const place = (id) => PLACES.find((p) => p.id === id);
+
+/* ---- finding: the start of a name beats the start of a word, that beats skipped letters (ninv = New invoice), that beats the small print ---- */
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function skips(q, words) {
+  if (!q) return true; if (!words.length) return false; const [w, ...rest] = words;
+  for (let n = Math.min(q.length, w.length); n > 0; n--) if (q.startsWith(w.slice(0, n)) && skips(q.slice(n), rest)) return true;
+  return skips(q, rest);
+}
+function score(t, query) {
+  const q = fold(query.trim()), name = fold(t.name), parts = name.split(/[\s-]+/), ws = q.split(/\s+/), rest = fold(`${t.sub ?? ''} ${t.words ?? ''}`).split(/[\s,-]+/);
+  const digits = q.replace(/\s/g, ''); if (/^\d{4,}$/.test(digits)) return parts.includes(digits) ? 95 : fold(t.phone ?? '').replace(/\s/g, '').includes(digits) ? 85 : rest.includes(digits) ? 45 : 0; // a phone or invoice number, typed with or without spaces
+  if (name === q) return 100; if (name.startsWith(q)) return 90; if (ws.every((w) => parts.some((p) => p.startsWith(w)))) return 80;
+  if (q.length > 2 && !/\s/.test(q) && skips(q, parts)) return 70; if (ws.every((w) => [...parts, ...rest].some((p) => p.startsWith(w)))) return 50;
+  return 0;
+}
+const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
+
+/* ---- the screens: go(thing) opens any patient, invoice, letter or page ---- */
+let view = place('today'), fresh = null; const trail = [];
+const rowsFor = (list, day) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>${day ? 'When' : 'Time'}</th><th>Patient</th><th>With</th><th>Progress</th></tr></thead><tbody>${list.map((a) => `<tr class="${a.id === fresh ? 'is-new' : ''}"><td data-m="end" class="ui-num">${day ? when(a) : clock(a.at)}</td><td data-m="title"><a class="ui-link ui-link--quiet" href="#${a.who}" data-go="patient:${a.who}">${esc(patient(a.who).name)}</a></td><td data-m="meta">${a.with}, room ${a.room}</td><td data-m="status"><span class="ui-status${{ Finished: ' ui-status--done', Arrived: ' ui-status--part', Cancelled: ' ui-status--stopped' }[a.state] ?? ''}">${a.state}</span></td></tr>`).join('')}</tbody></table></div>`;
+const head = (title, extra = '', lead = '') => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(title)}</h1></div><div class="ui-pagehead__actions">${extra}</div>${lead ? `<p class="ui-pagehead__lead">${esc(lead)}</p>` : ''}</header>`;
+const listOf = (list) => `<ul class="ui-list ui-list--flush">${list.map((t) => `<li><a class="ui-list__row" href="#${t.id}" data-go="${t.kind}:${t.id}">${t.kind === 'patient' ? face(t) : icon(t.icon)}<span class="ui-two"><span>${esc(t.name)}</span><small>${esc(t.sub)}</small></span>${t.state ? `<span class="ui-list__end">${t.state}</span>` : ''}</a></li>`).join('')}</ul>`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${(PATIENTS.indexOf(p) % 6) + 1}" aria-hidden="true">${esc(p.name.split(/[\s-]/).map((w) => w[0]).slice(0, 2).join(''))}</span>`;
+const onDay = (iso) => APPTS.filter((a) => a.iso === iso).sort((a, b) => a.at - b.at);
+const SCREENS = {
+  today: () => head('Today', '', 'Monday 28 December, 10:25 am') + rowsFor(onDay(D.iso(TODAY))),
+  calendar: () => head('Calendar') + [...new Set(APPTS.map((a) => a.iso))].sort().map((iso) => `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>${dayName(iso)}</h2></div>${rowsFor(onDay(iso))}</section>`).join(''),
+  patients: () => head('Patients') + listOf(PATIENTS), letters: () => head('Letters') + listOf(LETTERS), invoices: () => head('Invoices') + listOf(INVOICES),
+  reports: () => head('Reports') + '<dl class="ui-stats"><div class="ui-stat"><dt>Appointments this week</dt><dd>16</dd></div><div class="ui-stat"><dt>Invoices overdue</dt><dd>3</dd></div><div class="ui-stat"><dt>Free today</dt><dd>4 hours</dd></div></dl>',
+  team: () => head('Team') + '<dl class="ui-dl ui-dl--rows"><div><dt>Hana Field</dt><dd>Room 1, until 4:00 pm</dd></div><div><dt>Jonas Reeve</dt><dd>Room 2, until 5:30 pm</dd></div><div><dt>Bea Toomey</dt><dd>Front desk</dd></div></dl>',
+  settings: () => head('Settings') + '<dl class="ui-dl ui-dl--rows"><div><dt>Clinic</dt><dd>Mistral Street Clinic</dd></div><div><dt>Opening hours</dt><dd>Monday to Friday, 8:30 am to 5:30 pm</dd></div></dl>',
+};
+const RECORDS = {
+  place: (v) => SCREENS[v.id](),
+  patient: (p) => head(p.name, '', `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
+  invoice: (v) => head(v.name, '', v.sub) + `<dl class="ui-dl ui-dl--rows"><div><dt>Patient</dt><dd><a class="ui-link" href="#${v.who}" data-go="patient:${v.who}">${esc(patient(v.who).name)}</a></dd></div><div><dt>Amount</dt><dd class="ui-num">${money(v.sum)}</dd></div><div><dt>Progress</dt><dd>${v.state}</dd></div></dl>`,
+  letter: (v) => head(v.name, '', v.sub) + `<p>${esc(v.text)}</p>`,
+  form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
+};
+function draw(focus) {
+  $('#page').innerHTML = (view.screen ?? RECORDS[view.kind])(view); const title = $('#place'); if (title) title.textContent = view.name;
+  $$('[data-nav] a').forEach((a) => (a.dataset.go === `${view.kind}:${view.id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (focus) { scrollTo(0, 0); $('#page h1')?.focus({ focusVisible: false }); }
+}
+function go(thing) { if (view !== thing && view.kind !== 'form') { trail.unshift(view); } view = thing; fresh = null; draw(true); }
+const thing = (ref) => { const [kind, id] = ref.split(':'); return { place: PLACES, patient: PATIENTS, invoice: INVOICES, letter: LETTERS }[kind].find((t) => t.id === id); };
+$$('[data-nav]').forEach((n) => { n.innerHTML = PLACES.map((p) => `<li><a class="ui-nav__item" href="#${p.id}" data-go="place:${p.id}">${icon(p.icon)}<span>${p.name}</span></a></li>`).join(''); });
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
+document.addEventListener('submit', (e) => { if (!e.target.matches('[data-form]')) return; e.preventDefault(); const said = view.done; go(place('today')); ui.toast(said); });
+
+/* ---- This option ---- */
+const panel = $('#apps'), grid = $('#grid'), note = $('#note'), dots = $('#dots'), MOST = 9;
+/* More apps of the same product, each with a page of its own */
+const facts = (name, rows) => () => head(name) + `<dl class="ui-dl ui-dl--rows">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+for (const [id, name, ic, rows, off] of [
+  ['messages', 'Messages', 'chat', [['Marisol Quintero', 'Can I come at 10 instead?'], ['Kofi Lindgren', 'Thank you, see you on Friday.'], ['Coastline Insurance', 'We are missing page 2 of the report.']]],
+  ['bookings', 'Online bookings', 'globe', [['Booking page', 'Open to new patients'], ['Booked online this week', '6']]], ['forms', 'Forms', 'list-check', [['New patient form', '4 sent, 3 filled in'], ['Consent form', '2 sent, 2 filled in']]],
+  ['stock', 'Stock', 'box', [['Strapping tape', '14 rolls'], ['Resistance bands', '6 packs']]], ['rooms', 'Rooms', 'building', [['Room 1', 'Hana Field until 4:00 pm'], ['Room 2', 'Jonas Reeve until 5:30 pm']]],
+  ['calls', 'Phone calls', 'phone', [['Missed today', '1'], ['Voicemail', 'None']]], ['payroll', 'Payroll', 'bank', [], true],
+]) { PLACES.push({ kind: 'place', id, name, icon: ic, off, sub: 'Page', words: '' }); SCREENS[id] = facts(name, rows); }
+let favourites = ['today', 'calendar', 'patients', 'messages', 'letters', 'invoices'], editing = false, asked = false;
+const others = () => PLACES.map((p) => p.id).filter((id) => !favourites.includes(id));
+/* Opening: the tile is a link, so it can also be opened in a new tab. Editing: the same tile is a switch. Nothing changes its place by itself. */
+const tile = (id) => { const p = place(id), on = favourites.includes(id), pic = `${icon(p.icon)}`;
+  if (editing && !p.off) return `<li><button type="button" class="tile" data-fav="${id}" aria-pressed="${on}" aria-label="${esc(p.name)}, favourite">${pic}<span class="tile__mark">${icon(on ? 'minus' : 'plus')}</span><span>${esc(p.name)}</span></button></li>`;
+  if (p.off) return `<li><button type="button" class="tile is-locked" data-locked="${id}" ${editing ? 'disabled ' : ''}aria-label="${esc(p.name)}, locked">${pic}<span class="tile__mark">${icon('lock')}</span><span>${esc(p.name)}</span></button></li>`;
+  return `<li><a class="tile" href="#${id}" data-app="${id}"${view.id === id ? ' aria-current="page"' : ''}>${pic}<span>${esc(p.name)}</span></a></li>`; };
+function paint(focus) {
+  panel.classList.toggle('is-editing', editing);
+  grid.innerHTML = `<div class="apps__head"><h2>${editing ? `Favourites, ${favourites.length} of ${MOST}` : 'Favourites'}</h2><button type="button" class="ui-btn ui-btn--sm ${editing ? '' : 'ui-btn--ghost'}" id="edit">${editing ? 'Done' : 'Edit'}</button></div>
+    ${favourites.length ? `<ul class="tiles">${favourites.map(tile).join('')}</ul>` : '<p class="apps__none">No favourites. Press Edit, then the apps you use most.</p>'}
+    ${others().length ? `<div class="apps__head"><h2>More apps</h2></div><ul class="tiles">${others().map(tile).join('')}</ul>` : ''}`;
+  if (focus) $(focus, panel)?.focus();
+}
+function tell(html) { note.innerHTML = html ? `<div class="ui-alert apps__note" role="status">${html}</div>` : ''; }
+const lockedNote = () => tell(`${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">You cannot open Payroll</p><p>${asked ? 'Asked just now. The practice manager decides.' : 'Only the practice manager can. Ask if you need it.'}</p></div>${asked ? '' : '<button type="button" class="ui-btn ui-btn--sm" data-ask>Ask for access</button>'}`);
+const start = () => { editing = false; tell(''); paint(); };
+/* Draw before the panel is shown, so the focus lands on the app you are in */
+panel.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') start(); });
+panel.addEventListener('toggle', (e) => { if (e.newState === 'open') ($('[aria-current]', panel) ?? $('.tile', panel))?.focus({ focusVisible: false }); });
+panel.addEventListener('click', (e) => {
+  const app = e.target.closest('[data-app]'), fav = e.target.closest('[data-fav]')?.dataset.fav;
+  if (app) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); ui.hide(panel); go(place(app.dataset.app)); }
+  else if (e.target.closest('#edit')) { editing = !editing; tell(''); paint('#edit'); if (!editing) ui.say('Favourites saved'); }
+  else if (fav) {
+    if (favourites.includes(fav)) favourites = favourites.filter((x) => x !== fav); else if (favourites.length < MOST) favourites.push(fav); else return tell(`${icon('info')}<div class="ui-alert__body"><p>Nine favourites at most. Take one out first.</p></div>`);
+    tell(''); paint(`[data-fav="${fav}"]`); ui.say(`${place(fav).name} ${favourites.includes(fav) ? 'added to' : 'taken out of'} favourites`);
+  } else if (e.target.closest('[data-locked]')) { lockedNote(); $('[data-locked]', panel).scrollIntoView({ block: 'nearest' }); } else if (e.target.closest('[data-ask]')) { asked = true; lockedNote(); $('[data-locked]', panel)?.focus(); }
+});
+/* Arrow keys move by what is on screen, a letter goes to the next app that starts with it */
+panel.addEventListener('keydown', (e) => {
+  const all = $$('a.tile, .tile:enabled', panel), here = all.indexOf(document.activeElement); if (here < 0 || e.metaKey || e.ctrlKey || e.altKey) return;
+  const box = (el) => el.getBoundingClientRect(), a = box(all[here]); let to;
+  if (e.key === 'ArrowRight') to = all[here + 1]; else if (e.key === 'ArrowLeft') to = all[here - 1]; else if (e.key === 'Home') to = all[0]; else if (e.key === 'End') to = all.at(-1);
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const s = e.key === 'ArrowDown' ? 1 : -1; to = all.filter((t) => (box(t).top - a.top) * s > 4).sort((x, y) => (box(x).top - box(y).top) * s || Math.abs(box(x).left - a.left) - Math.abs(box(y).left - a.left))[0]; }
+  else if (/^\p{L}$/u.test(e.key)) to = [...all.slice(here + 1), ...all.slice(0, here + 1)].find((t) => fold(t.textContent).trim().startsWith(fold(e.key))); else return;
+  e.preventDefault(); to?.focus(); to?.scrollIntoView({ block: 'nearest' });
+});
+draw(); paint();
+addEventListener('load', () => { if (ui.state === 'closed') return; dots.click(); if (ui.state === 'edit') { editing = true; paint('#edit'); } if (ui.state === 'locked') { lockedNote(); $('[data-locked]', panel).focus({ focusVisible: false }); } });
+</script>
+</body>
+</html>

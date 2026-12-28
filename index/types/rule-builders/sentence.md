@@ -83,4 +83,5 @@ The same sentence at 20 px with 44 px between lines. The editor opens as a sheet
 
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
+- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.

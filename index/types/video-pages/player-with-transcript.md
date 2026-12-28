@@ -4,12 +4,12 @@
 Everything that is said stands beside the video. Search it, press a sentence, hear it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said
 - Avoid when: The picture carries the meaning (music, product films), or nobody will check the text
 - Gains: A word finds the moment in seconds; Can be read without sound, and faster than it is spoken; A quote is copied together with a link to its second; Works for people who do not hear
-- Costs: The video gets about half the width; Wrong words are there for all to see, so somebody has to correct names and figures; A wall of text for somebody who only wants to watch; What comes next is one small line
+- Costs: The video gets about half the width; An everyday word gives too many places: "free" has 12; Wrong words are there for all to see, so somebody has to correct names and figures; A wall of text for somebody who only wants to watch; What comes next is one small row
 - Seen in: Vimeo, YouTube
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-transcript.html (add `?state=following`, `?state=searched`, `?state=no-words`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press / and type "free": 12 places are marked in the text and as small marks over the time line, and the first is in view
 2. Enter goes to the next one. The film does not move while you look
-3. Press the sentence: the film goes there and plays
+3. Press the sentence: the film goes there and plays. The search stays until you clear it
 4. The sentence being said is tinted, and the text moves along with it
 5. Scroll away to read on: the text stops following and a button says "Back to 1:40"
 6. Select some words: a small bar offers Copy with link and Play from here
@@ -41,6 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A press that ends a selection does not jump
 - Copy with link gives the words in quotation marks, the speaker, the time and the address
 - The time in front of a paragraph is a button. Single sentences react to the pointer only, so there are not 156 stops for the Tab key
+- Share gives the link with a tick box "Start at 9:05", ticked once the film has moved
+- The next session opens in the same page at its own address, so the Back button of the browser returns to the one before
+- Moving over the time line shows a small picture, the name of the part and the time. A press lands exactly there. On a phone the picture shows while the finger slides
 
 ## States
 
@@ -50,6 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Searched: marks, count, two arrow buttons
 - No hit: "Not said", so it is clear that the text was searched and not the site
 - No transcript: says so, says that there are no captions either, offers Ask for a transcript, and lists the parts to press
+- Ended: the next session over the picture with Play next and Watch again. Nothing starts by itself
 
 ## Keyboard
 
@@ -62,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The player stays at the top, the search field sticks under it, and the text scrolls below. About ten lines are in view. Text about the session and the next session are left out.
+The player stays at the top, the search field sticks under it, and the text scrolls below. About ten lines are in view. The next session is a row above the search. The text about the session is left out. Share is at the top of a long page, so scroll up or use Copy with link.
 
 ## Accessibility
 
@@ -89,6 +93,14 @@ The player stays at the top, the search field sticks under it, and the text scro
 
 ## Also consider
 
-- [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+
+## Tested by agents, not by people
+
+- Feel: Like searching a document that can talk. With one remembered word it is the quickest of the six.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.7 of 7
+- Easy: One word finds a remark that no heading mentions; Marks over the time line show where the hits are; A selected sentence copies with speaker, time and link
+- Hard: A common word gives too many hits; On a phone Share is far above the text you are reading
+- Verdict: ship

@@ -94,8 +94,8 @@ Each row becomes a card: name with the arrow, the bar at full width, then the st
 
 ## Tested by agents, not by people
 
-- Feel: You see which orders are in trouble at once. For one order of your own it is too much.
-- Reached 10 of 10 goals, 0.9 presses on average, ease 6.2 of 7
-- Easy: Late orders are on top and in the first figure beside All; The full tracker opens in the row, and the focus stays there
-- Hard: On a phone the last update is one press away; A word that is not in the chosen figure finds nothing until you press Look in all deliveries
+- Feel: Like a morning list: trouble on top, the rest quiet. For one order of your own you must search.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.1 of 7
+- Easy: Late orders are on top and red. Everything normal is grey; The message to the customer is already drafted with how late it is
+- Hard: On a phone the last update of an order that is on time is one press away; On a phone your own order is below the first screen, so you search for it; It says who is late, but not always why
 - Verdict: ship

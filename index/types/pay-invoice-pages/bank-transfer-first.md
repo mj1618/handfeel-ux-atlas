@@ -23,6 +23,7 @@ Rebuild it with the product's own components.
 5. Buttons: "I have sent it", and "Pay by card instead"
 6. Quiet: See the invoice, which opens it over the page with Download PDF, and Copy all as text
 7. Beside it: a code to scan with the bank app, and what happens next in three steps with days
+8. Below that: Ask a question, Not for you?, Copy link for a colleague
 
 ## Flow
 
@@ -42,6 +43,7 @@ Rebuild it with the product's own components.
 - Nothing arrived after three working days: three things to check, and a place for the proof of payment
 - The account line appears only when it is true. For a first payment it says how to check: call a number you already have
 - If the account did change, say so on top, with the day and a person to call
+- BSB and account number never break over two lines
 
 ## States
 
@@ -93,8 +95,8 @@ The label sits above its value, with Copy at the right of each row. The code is 
 ## Tested by agents, not by people
 
 - Feel: Made for sitting beside a bank page. Copy, paste, next, and the page keeps the place.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
-- Easy: All five details in view, each with its own Copy; One press to say it was sent, and then it says when it arrives; Says that the account is the one used before
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.7 of 7
+- Easy: All five details in view, each with its own Copy; The best answer to "is this a scam": same account as last time, and how to check; Says when the money normally arrives
 - Hard: The page can only believe that the money was sent; What was bought is a press away
 - Still open: The code was not scanned with a bank app in this test
 - Verdict: ship

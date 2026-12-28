@@ -41,8 +41,10 @@ Rebuild it with the product's own components.
 - The shade for links is the same hue made darker in small steps until it reaches 4.5 on white
 - Once pressed, the fix stays on: a new colour gets readable text by itself. Undo switches it off
 - Pressing a shade keeps the strip still, so people can walk along it. A code typed in the field builds a new strip
-- Saving is never blocked. With open problems the message says so: Saved #D9641E. Text is still hard to read in two places.
+- Saving is never blocked. With open problems the message says so: Saved #D9641E. Text is still hard to read in two places. It offers Undo
 - A colour that passes shows no button
+- The first Enter takes the typed code, so the checks are seen before anything is saved. The second Enter saves
+- Ctrl or Cmd Z in the field goes back one colour, shades included
 
 ## States
 
@@ -54,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab: colour square, code, Back to the saved colour, the chosen shade, the fix, Save
+- Tab: colour square, code, Back to the saved colour, the chosen shade, the fix, Save. Enter in the code: take it
 - Arrow keys on the shades: next lighter or darker one, chosen at once
 - The focus stays on the button when it turns from the fix into Undo
 
@@ -90,7 +92,7 @@ The invoice becomes a low strip that sticks to the top: header, amount, button a
 
 - Feel: It answers a question you had not asked yet, and the invoice beside it proves the answer.
 - Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
-- Easy: Hard to read is said in words, next to the place where it happens; One press made both places readable, and Undo sat in the same spot; A colour that already works gives one calm line and no button
-- Hard: More on the screen than somebody needs who only wants to type a code; With a very light colour the label White text works breaks into two lines
+- Easy: Hard to read is said in words, next to the place where it happens; One press made both places readable, with Undo in the same spot; The way back is a button that shows the old colour
+- Hard: More on the screen than somebody needs who only wants to type a code; After Undo of the save, the text fix stays switched on
 - Still open: The square opens the colour picker of the browser, which looks different in each one.
 - Verdict: ship

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky CTA bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p { text-wrap: pretty; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .big { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .mid { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .fine .ui-link, .lnk { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .ok { color: var(--good); flex: none; }
+  .there { padding-block: 32px 72px; } .there > div { max-width: 440px; margin-inline: auto; display: grid; gap: var(--sp-4); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; justify-self: start; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); cursor: pointer; } .back:hover { color: var(--text); }
+  .there .ui-form { display: grid; gap: var(--sp-5); } .there .price b { font-size: var(--fs-32); line-height: 40px; }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .big { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } .there { padding-block: 8px 40px; } }
+  @media (max-width: 640px) { .fine .ui-link, .lnk { padding: 12px 0; margin-block: -10px; } .fine .ui-link:focus-visible, .lnk:focus-visible { outline-offset: -8px; } .there .ui-btn--primary { width: 100%; } }
+  html { scroll-padding-bottom: 88px; }
+  .hero { display: grid; justify-items: start; gap: var(--sp-3); padding-block: 72px; } .hero h1 { max-width: 640px; } .hero .lead { max-width: 560px; } .hero .ui-btn { margin-top: var(--sp-3); }
+  .part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-4) 64px; padding-block: 48px; border-top: 1px solid var(--line); } .part h2 { font-size: 24px; line-height: 32px; letter-spacing: -.015em; } .part .body { display: grid; gap: var(--sp-3); font-size: var(--fs-16); line-height: 26px; }
+  .part .ui-table td, .part .ui-table th { font-size: var(--fs-14); } 
+  .end { display: grid; justify-items: center; gap: var(--sp-3); margin-top: 24px; padding: 48px 32px; border-radius: var(--r-lg); background: var(--bg); text-align: center; } .end .ui-btn { margin-top: var(--sp-3); }
+  .foot { margin-top: 48px; padding-block: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; }
+  section:focus, main:focus { outline: 0; }
+  .bar { position: fixed; inset: auto 0 0; z-index: 5; background: var(--surface-float); border-top: 1px solid var(--line-press); box-shadow: var(--shadow); padding-bottom: env(safe-area-inset-bottom); transition: transform var(--dur-2) var(--ease-out); }
+  .bar[inert] { transform: translateY(105%); visibility: hidden; box-shadow: none; transition: transform var(--dur-2) var(--ease-out), visibility 0s var(--dur-2); }
+  .bar > div { display: flex; align-items: center; gap: var(--sp-3); min-height: 68px; } .bar p { flex: 1; min-width: 0; line-height: 20px; } .bar p b { font-size: var(--fs-16); font-weight: var(--fw-strong); margin-inline-end: var(--sp-2); }
+  @media (prefers-reduced-motion: reduce) { .bar, .bar[inert] { transition: none; } }
+  @media (max-width: 860px) { .hero { padding-block: 32px; } .part { grid-template-columns: minmax(0, 1fr); padding-block: 32px; } .end { padding: 32px 20px; } }
+  @media (max-width: 640px) { .hero .ui-btn, .end .ui-btn { width: 100%; } .end { justify-items: stretch; } .bar > div { gap: var(--sp-2); } .bar p b { display: block; margin: 0; } .bar .ui-btn--primary { flex: none; } .bar p span { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main id="here">
+  <div class="wrap">
+    <header class="hero"><h1 class="big">Quotes that turn into invoices</h1><p class="lead">Write the quote on site. When the customer says yes, one press makes the invoice.</p><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="signup" data-main>Start free trial</button></header>
+    <section class="part" id="first"><h2>Write it while you are still there</h2><div class="body"><p>Pick the customer, then type the first letters of a job. The price you used last time fills in, and you can change it for this quote alone.</p><p>Add photos from the phone. They stay with the quote, so everybody remembers what was agreed.</p></div></section>
+    <section class="part"><h2>The customer answers online</h2><div class="body"><p>They open a link, read every line and press Accept, or write a question under the line it is about. You get a message either way.</p><p>A quote that is about to run out reminds them once, three days before.</p></div></section>
+    <section class="part"><h2>One press makes the invoice</h2><div class="body"><p>All lines are copied. Bill everything at once, or a deposit first.</p>
+      <div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Quote Q-318</th><th class="is-num">Amount</th></tr></thead><tbody><tr><td>Replace kitchen tap</td><td class="is-num">$240.00</td></tr><tr><td>Mixer tap, brushed steel</td><td class="is-num">$189.00</td></tr><tr><td><b>Deposit, 30%</b></td><td class="is-num"><b>$128.70</b></td></tr></tbody></table></div></div></section>
+    <section class="part"><h2>Know what is still open</h2><div class="body"><p>One list shows every quote that has no answer, the oldest first, with the date you last wrote.</p><p>Declined quotes stay in the list for a year, with the reason if the customer gave one. That helps with the next price.</p></div></section>
+    <section class="part"><h2>Change a quote after it was sent</h2><div class="body"><p>The customer sees the new version at the same link, with the changed lines marked. The old one stays in the history, so nobody has to argue about what was said.</p><p>If they had already accepted, they are asked again.</p></div></section>
+    <section class="part"><h2>Your paper, your words</h2><div class="body"><p>Put your logo, your terms and your bank details in once. Every quote and invoice uses them.</p><p>Keep up to ten texts for the jobs you quote most often, such as a yearly service or a call-out.</p></div></section>
+    <section class="part"><h2>What it costs</h2><div class="body"><p>$29 a month including GST, for up to five people and as many quotes as you like. The first 30 days are free and you give no card.</p><p>Stop at any time. You take every quote and invoice with you as a PDF.</p></div></section>
+    <section class="end" aria-labelledby="eh"><h2 class="big" id="eh">Send your first quote today</h2><p class="lead">Free for 30 days. No card needed.</p><button class="ui-btn ui-btn--primary ui-btn--xl" data-go="signup" data-main>Start free trial</button></section>
+    <footer class="foot fine"><span>Ledgerwren, 14 Tannery Lane, Geelong</span><span>Phone 03 5550 0142</span></footer>
+  </div>
+</main>
+<aside class="bar" id="bar" aria-label="Start free trial" data-ui-foot inert><div class="wrap"><p><b>30 days free</b><span>then $29 a month</span></p><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="signup">Start free trial</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close this bar"><i data-ui-icon="x"></i></button></div></aside>
+<main class="wrap there" id="there" hidden><div></div></main>
+<script>
+  const $ = id => document.getElementById(id), tick = ui.icon('check', 'sm');
+  /* What is wrong with an address, in words that say how to mend it. '' when it can be used. */
+  function mailProblem(v) {
+    v = v.trim();
+    if (!v) return 'Enter your email address';
+    if (/\s/.test(v)) return 'Take out the space';
+    if (!v.includes('@')) return 'Add the part after your name, such as @company.com';
+    if (/^@|@$|@.*@/.test(v)) return 'Enter it in full, like name@company.com';
+    if (!/@[^@]+\.[^.@]{2,}$/.test(v)) return 'Add the ending, such as .com';
+    if (/\.(con|cmo|comm)$/i.test(v)) return 'The ending looks mistyped. Did you mean .com?';
+    return '';
+  }
+  /* Shows or clears one error under a field, without redrawing the field. */
+  function fault(input, text) {
+    const p = $(input.id + '-e'), hint = $(input.id + '-h');
+    p.hidden = !text; p.lastElementChild.textContent = text;
+    if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    input.setAttribute('aria-describedby', [text ? p.id : '', hint ? hint.id : ''].join(' ').trim());
+    return !!text;
+  }
+  /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
+  function watchMail(input) {
+    input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
+    input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
+  }
+  /* Where the buttons lead: two small pages, and back to the same place. */
+  let cameFrom, cameAt = 0;
+  const pages = {
+    signup: `<h1 class="big" tabindex="-1">Start your free trial</h1><p class="ui-muted">30 days with everything included. No card needed.</p>
+      <form class="ui-form" novalidate><div class="ui-field"><label class="ui-label" for="su">Work email</label><input class="ui-input" id="su" type="email" autocomplete="email" spellcheck="false" aria-describedby="su-h"><p class="ui-error" id="su-e" hidden>${ui.icon('alert', 'sm')}<span></span></p><p class="ui-help" id="su-h">We send a link that opens your account.</p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg">Send me the link</button></div></form>`,
+    prices: `<h1 class="big" tabindex="-1">One plan, one price</h1><p class="price"><b>$29</b> a month, GST included</p><ul class="ticks"><li>${tick}<span>Unlimited invoices, quotes and customers</span></li><li>${tick}<span>Five people, each with their own sign-in</span></li><li>${tick}<span>Bank feeds and quarterly GST figures</span></li></ul><p class="ui-muted">Pay by the month and stop whenever you like.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="signup">Start free trial</button></div>`,
+    plan: `<h1 class="big" tabindex="-1">Keep everything as it is</h1><p class="price"><b>$29</b> a month, GST included</p><p>The first payment is on Saturday 9 January. Until then you can change your mind without paying.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-chosen>Choose this plan</button></div>`
+  };
+  function go(name, by) {
+    if ($('there').hidden) { cameFrom = by; cameAt = scrollY; }
+    $('there').firstElementChild.innerHTML = `<button class="back" type="button">${ui.icon('arrow-left', 'sm')}Back</button>` + pages[name];
+    $('here').hidden = true; $('there').hidden = false; document.dispatchEvent(new Event('moved')); scrollTo(0, 0);
+    const box = $('there'), form = box.querySelector('form');
+    box.querySelector('h1').focus({ preventScroll: true });
+    box.querySelector('.back').onclick = () => { box.hidden = true; $('here').hidden = false; scrollTo(0, cameAt); document.dispatchEvent(new Event('moved')); if (cameFrom) cameFrom.focus({ preventScroll: true }); };
+    const pick = box.querySelector('[data-chosen]');
+    if (pick) pick.onclick = () => { const h = box.querySelector('h1'); h.textContent = 'The plan is chosen'; h.nextElementSibling.remove(); h.nextElementSibling.textContent = 'We email you the first invoice on Saturday 9 January. You can stop any day before that.'; pick.remove(); h.focus(); };
+    if (form) {
+      const field = $('su'); watchMail(field);
+      form.onsubmit = e => {
+        e.preventDefault();
+        if (fault(field, mailProblem(field.value))) return field.focus();
+        const to = field.value.trim();
+        form.outerHTML = `<p>We sent a link to <b>${ui.escape(to)}</b>. It works for 24 hours. Look in spam if it is not there in five minutes.</p>`;
+        const h = box.querySelector('h1'); h.textContent = 'Check your inbox'; h.nextElementSibling.remove(); h.focus();
+      };
+    }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go, b); } });
+  /* The bar stands in for the button in the page: it shows only while no button of the page is in sight. */
+  const bar = $('bar'), mains = [...document.querySelectorAll('[data-main]')], seen = new Set();
+  let closed = false;
+  function set() { bar.inert = closed || seen.size > 0 || $('here').hidden || scrollY < 40; }
+  const eye = new IntersectionObserver(list => { list.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); set(); });
+  mains.forEach(b => eye.observe(b));
+  addEventListener('scroll', set, { passive: true });
+  document.addEventListener('moved', set);
+  $('shut').addEventListener('click', () => { closed = true; set();
+    /* the reader goes on from the part that is on screen */
+    const part = [...document.querySelectorAll('#here section')].find(s => s.getBoundingClientRect().bottom > 80) || $('here'); part.tabIndex = -1; part.focus({ preventScroll: true }); });
+  function place() {
+    const s = ui.state; closed = s === 'closed';
+    const y = s === 'top' ? 0 : s === 'end' ? document.documentElement.scrollHeight : $('first').getBoundingClientRect().top + scrollY - 8;
+    scrollTo({ top: y, behavior: 'instant' }); set();
+  }
+  document.addEventListener('ui:state', () => requestAnimationFrame(place));
+  if (document.readyState !== 'complete') addEventListener('load', place);
+</script>
+</body>
+</html>

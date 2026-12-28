@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk code generator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; } .warn { color: var(--warn); } .bad { color: var(--bad); }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--surface-2), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; }
+.item { display: flex; align-items: center; gap: 12px; min-width: 0; } .item > span:last-child { min-width: 0; }
+/* the bar on top of a page about one thing */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .top h1 { min-width: 0; font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); overflow-wrap: anywhere; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .top__end .mute { white-space: nowrap; }
+@media (max-width: 860px) { .top { padding-inline: 12px 16px; min-height: 56px; } }
+
+/* ==== This option ==== */
+body { background: var(--surface); }
+.page { max-width: 1160px; margin: 0 auto; padding: 24px 32px 88px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.offer { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; color: var(--text-muted); } .code { font-family: var(--font-mono); font-size: var(--fs-13); letter-spacing: .01em; white-space: nowrap; } .cp { display: inline-flex; align-items: center; gap: 4px; }
+.tb { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .tb .ui-control { width: 320px; max-width: 100%; } .tb p { margin-left: auto; }
+.nil { padding: 40px 0; text-align: center; display: grid; gap: 8px; justify-items: center; } .foot { display: flex; justify-content: center; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .opts > .wide { grid-column: 1 / -1; } .prev { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 6px; } .prev p:first-child { display: flex; flex-wrap: wrap; gap: 4px 20px; } .guess.is-weak { color: var(--warn); } #bulk { position: sticky; bottom: 0; }
+.prog { display: grid; gap: 12px; padding: 24px 0; }
+@media (max-width: 640px) { .page { padding: 16px 16px 88px; } .top .w-only { display: none; } .tb .ui-control { width: 100%; } .tb p { margin: 0; } .ui-figs { margin-inline: -16px; padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to discounts"><i data-ui-icon="arrow-left"></i></button><h1 id="h1" tabindex="-1">Knitwear for subscribers</h1><span class="ui-badge ui-badge--good">On now</span>
+  <div class="top__end"><button class="ui-btn w-only" type="button" id="dl"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="make" id="more">Make codes</button></div></header>
+<main class="page">
+  <p class="offer"><span>20% off knitwear, until 9 January.</span><span>Each code works for one order.</span></p>
+  <div id="alerts"></div>
+  <div id="full" class="ui-stack">
+    <div class="ui-figs" role="tablist" aria-label="Codes" id="figs"></div>
+    <div class="tb"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Code, name or order" aria-label="Find a code, name or order" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><p class="small mute" id="n" role="status"></p></div>
+    <div id="panel"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="tbl" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Tick all on this page"></th><th>Code</th><th>Status</th><th>Given to</th><th>Used on</th><th class="is-num">Saved</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div><div class="nil" id="nil" hidden></div><p class="foot"><button class="ui-btn" type="button" id="next">Show 50 more</button></p></div>
+  </div>
+  <div class="ui-bulk" id="bulk" hidden><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" id="b-stop">Stop these codes</button><button class="ui-btn ui-btn--sm" type="button" id="b-dl">Download</button></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>No codes yet</h3><p>Make one code per person, so nobody can pass it on. You see who used which.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" data-ui-dialog="make">Make codes</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="act" popover><div class="ui-menu__label" id="act-l"></div><button class="ui-menu__item" id="a-copy"><i data-ui-icon="copy"></i><span>Copy code</span></button><button class="ui-menu__item" id="a-order"><i data-ui-icon="receipt"></i><span>Open the order</span></button><button class="ui-menu__item" id="a-stop"><i data-ui-icon="pause"></i><span>Stop this code</span></button><button class="ui-menu__item" id="a-go"><i data-ui-icon="play"></i><span>Let it work again</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="make" data-ui-strict aria-labelledby="mk-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mk-t">Make codes</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="opts" id="mk-f">
+    <div class="ui-field"><label class="ui-label" for="count">How many</label><input class="ui-input ui-input--num" id="count" inputmode="numeric" value="200" autofocus><p class="ui-error" id="count-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="pre">Starts with <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="pre" value="KNIT" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+    <div class="ui-field wide"><label class="ui-label" for="len">Random part</label><span class="ui-select"><select id="len"><option value="4">4 characters</option><option value="6" selected>6 characters</option><option value="8">8 characters</option><option value="10">10 characters</option></select></span></div>
+    <div class="prev wide"><p class="code" id="ex"></p><p class="small guess" id="guess"></p></div>
+    <p class="small mute wide">They follow the rules of this discount: 20% off knitwear, until 9 January, one order each.</p></div>
+    <div class="prog" id="mk-p" hidden><p id="mk-s" role="status"></p><progress class="ui-progress" id="mk-b" max="100" value="0" aria-label="Making codes"></progress></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="mk-go"></button></div></dialog>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same offer in every option:
+// 20% off knitwear, 2 to 9 January. Prices include GST, costs do not.
+const GOODS = {
+  jumper: { name: 'Merino jumper', cat: 'Knitwear', price: 89, cost: 38 },
+  cardigan: { name: 'Wool cardigan', cat: 'Knitwear', price: 119, cost: 52 },
+  rollneck: { name: 'Cashmere blend roll-neck jumper with ribbed cuffs', cat: 'Knitwear', price: 189, cost: 94 },
+  beanie: { name: 'Cable-knit beanie', cat: 'Knitwear', price: 32, cost: 11 },
+  scarf: { name: 'Wool scarf', cat: 'Knitwear', price: 24, cost: 17.8 },
+  tee: { name: 'Cotton T-shirt', cat: 'Tops', price: 30, cost: 11.5 },
+  shirt: { name: 'Linen shirt', cat: 'Tops', price: 69, cost: 27 },
+  boots: { name: 'Leather ankle boots', cat: 'Shoes', price: 149, cost: 68 },
+  tote: { name: 'Canvas tote bag', cat: 'Accessories', price: 29, cost: 9 } };
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19z"/>',
+  cardigan: '<path class="gd" d="M23 11l9 14 9-14 9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="t" d="M32 25v30"/><path class="k" d="M34 30h2v2h-2zM34 38h2v2h-2zM34 46h2v2h-2z"/>',
+  rollneck: '<path class="m" d="M24 6h16v7l10 4 8 31-8 3-5-19v23H19V32l-5 19-8-3 8-31 10-4z"/><path class="k" d="M24 6h16v7c-4 3-12 3-16 0zM19 51h26v4H19z"/>',
+  beanie: '<path class="n" d="M12 42c0-18 8-28 20-28s20 10 20 28z"/><path class="nd" d="M9 40h46v11H9z"/><path class="nd" d="M27 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0z"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="t" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M37.500 47v5M41 47v5M44 47v5"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  shirt: '<path class="w" d="M24 9l8 5 8-5 10 6 7 32-7 3-6-19v25H20V31l-6 19-7-3 7-32z"/><path class="t" d="M32 14v42M24 9l3 10 5-5 5 5 3-10"/>',
+  tote: '<path class="w" d="M14 24h36l3 32H11z"/><path class="t" d="M22 30V18c0-12 20-12 20 0v12"/>' };
+const pic = (id) => `<span class="pic"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// What stays after GST (one eleventh of the price) and what the shop paid
+const keep = (price, id) => r2(price / 1.1 - GOODS[id].cost);
+const D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (iso, w) => { const d = D.fromIso(iso); return `${w ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MO[d.getMonth()]}`; };
+const span = (a, b) => (a === b ? day(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${day(b)}` : `${day(a)} to ${day(b)}`);
+
+// ==== This option ====
+// Letters and figures that people mix up are left out: 0 O 1 I L U V
+const ABC = 'ABCDEFGHJKMNPQRSTWXYZ23456789', FIRST = 'Priya Marcus Elena Tom Aroha Jordan Sofia Daniel Mei Hannah Luca Amira Noah Ines Callum Ruth Oscar Leila Hugo Nadia'.split(' '), LAST = 'Nadar Hall Marsh Keane Ngata Pryce Lindqvist Okafor Tanaka Brandt Ferrante Haddad Whitlock Duarte Reid Castellano Osei Novak Bell Sorensen Fairweather'.split(' ');
+const PEOPLE = Array.from({ length: 420 }, (_, i) => (i === 11 ? 'Bartholomew Featherstonehaugh-Montgomery' : `${FIRST[i % 20]} ${LAST[(i * 8 + Math.floor(i / 20)) % 21]}`));
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, part = (n, f = rnd) => Array.from({ length: n }, () => ABC[Math.floor(f() * ABC.length)]).join('');
+let C = [], view = 'all', shown = 50, cur = null;
+const SAVE = [17.8, 23.8, 37.8, 6.4, 24.2, 41.6];
+function seedCodes(n, used, stopped) { seed = 7; C = Array.from({ length: n }, (_, i) => { const who = PEOPLE[i]; return { code: `KNIT-${part(6)}`, who: i < n * 0.8 ? who : '', st: 'free', i }; }); for (let k = 0; k < used; k++) { const c = C[(k * 5 + 2) % n]; if (c.st === 'free') Object.assign(c, { st: 'used', who: c.who || PEOPLE[c.i], order: 6400 - k * 3, day: plus('2026-12-28', -Math.floor(k / 5)), saved: SAVE[k % 6] }); } for (let k = 0; k < stopped; k++) { const c = C[(k * 5 + 4) % n]; if (c.st === 'free') Object.assign(c, { st: 'stop' }); } }
+const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const NAMES = { all: 'All codes', used: 'Used', free: 'Not used yet', stop: 'Stopped' }, ST = { free: '<span class="ui-status">Not used yet</span>', used: '<span class="ui-status ui-status--done">Used</span>', stop: '<span class="ui-status ui-status--stopped">Stopped</span>' };
+const count = (k) => (k === 'all' ? C.length : C.filter((c) => c.st === k).length), text = () => by('find').value.trim();
+const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const list = () => C.filter((c) => (view === 'all' || c.st === view) && (!text() || norm(c.code).includes(norm(text()) || '~') || ui.matches(`${c.who} ${c.order ? `order ${c.order}` : ''}`, text()))).sort((a, b) => (b.order || 0) - (a.order || 0) || a.i - b.i);
+function rows() {
+  const l = list(); by('tbl').parentElement.hidden = !l.length; by('nil').hidden = l.length > 0;
+  by('rows').innerHTML = l.slice(0, shown).map((c) => `<tr data-i="${c.i}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Tick ${c.code}"></td><td data-m="title"><span class="code">${text() ? ui.mark(c.code, text()) : c.code}</span></td><td data-m="status">${ST[c.st]}</td><td data-m="meta">${c.who ? esc(c.who) : '<span class="mute">Nobody yet</span>'}</td><td data-m="end">${c.order ? `<span class="pre">${day(c.day)}, order ${c.order}</span>` : ''}</td><td class="is-num">${c.saved ? money(c.saved) : ''}</td><td data-m="status-end" class="is-num"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="act" data-ui-align="end" aria-label="Actions for ${c.code}"><i data-ui-icon="more"></i></button></td></tr>`).join('');
+  by('next').parentElement.hidden = l.length <= shown; by('next').textContent = `Show ${Math.min(50, l.length - shown)} more`;
+  by('n').textContent = text() ? (l.length ? `${some(l.length, 'code')} found` : '') : l.length > shown ? `${shown} of ${l.length} shown` : '';
+  if (!l.length) by('nil').innerHTML = text() ? `<b>Nothing with “${esc(text())}”${view === 'all' ? '' : ` in ${NAMES[view].toLowerCase()}`}</b><p class="mute">${view === 'all' ? 'A shopper may have mistyped it. Try only the first letters.' : ''}</p><button class="ui-btn" type="button" id="wipe">${view === 'all' ? 'Clear the search' : 'Search all codes'}</button>` : `<p class="mute">${{ used: 'No code has been used yet.', free: 'Every code is used or stopped.', stop: 'No code is stopped.' }[view] || ''}</p>`;
+  by('bulk').hidden = true; by('tbl').querySelector('[data-ui-all]').checked = false; by('tbl').querySelector('[data-ui-all]').indeterminate = false;
+}
+function draw() {
+  const has = C.length > 0; by('full').hidden = !has; by('none').hidden = has; by('dl').hidden = !has; by('more').hidden = !has;
+  by('figs').innerHTML = Object.keys(NAMES).map((k) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === view}"><b>${count(k).toLocaleString('en-AU')}</b><span>${NAMES[k]}</span></button>`).join(''); rows();
+}
+by('figs').addEventListener('ui:change', (e) => { if (e.detail.value === view) return; view = e.detail.value; shown = 50; rows(); });
+by('find').addEventListener('input', () => { shown = 50; rows(); }); by('next').onclick = () => { shown += 50; rows(); };
+by('nil').onclick = (e) => { if (!e.target.closest('#wipe')) return; if (view === 'all') by('find').value = ''; view = 'all'; draw(); by('find').focus(); };
+const file = (l) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([`Code,Status,Given to,Order\n${l.map((c) => `${c.code},${NAMES[c.st === 'free' ? 'free' : c.st]},"${c.who}",${c.order || ''}`).join('\n')}`], { type: 'text/csv' })); a.href = u; a.download = 'knitwear-codes.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); ui.toast(`${some(l.length, 'code')} downloaded as a spreadsheet file`); };
+by('dl').onclick = () => file(list()); const ticked = () => [...by('rows').querySelectorAll('tr:has([type=checkbox]:checked)')].map((tr) => C[tr.dataset.i]);
+by('b-dl').onclick = () => file(ticked());
+const stop = (l) => { const can = l.filter((c) => c.st === 'free'), rest = l.length - can.length; if (!can.length) { ui.toast('These are used or stopped already'); return; } can.forEach((c) => { c.st = 'stop'; }); draw(); ui.toast(`${can.length === 1 ? can[0].code : some(can.length, 'code')} stopped${rest ? `. ${rest} were used already` : ''}`, { action: 'Undo', onAction() { can.forEach((c) => { c.st = 'free'; }); draw(); } }); };
+by('b-stop').onclick = () => { stop(ticked()); by('find').focus({ preventScroll: true }); };
+by('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (!b) return; cur = C[b.closest('tr').dataset.i]; by('act-l').textContent = cur.code; by('a-order').hidden = cur.st !== 'used'; by('a-stop').hidden = cur.st !== 'free'; by('a-go').hidden = cur.st !== 'stop'; }, true);
+by('a-copy').onclick = () => { navigator.clipboard?.writeText(cur.code).catch(() => {}); ui.toast(`${cur.code} copied`); }; by('a-order').onclick = () => ui.toast(`Opens order ${cur.order}`); by('a-stop').onclick = () => stop([cur]); by('a-go').onclick = () => { cur.st = 'free'; draw(); ui.toast(`${cur.code} works again`); };
+by('back').onclick = () => ui.toast('Back to all discounts');
+
+// Making codes
+const num = () => parseInt(by('count').value.replace(/[\s,]/g, ''), 10), len = () => +by('len').value, pre = () => by('pre').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+let sample = part(10, Math.random) + part(10, Math.random) + part(10, Math.random);
+function preview() {
+  const n = num(), p = pre() ? `${pre()}-` : '', one = Math.round(ABC.length ** len() / ((n || 1) + count('free'))), weak = one < 1e5;
+  by('ex').innerHTML = [0, 1, 2].map((i) => `<span>${p}${sample.slice(i * 10, i * 10 + len())}</span>`).join(''); by('guess').classList.toggle('is-weak', weak);
+  by('guess').textContent = weak ? `Too easy to guess: 1 try in ${one.toLocaleString('en-AU')} finds one. Use more characters.` : `Hard to guess: 1 try in ${one >= 1e9 ? `${Math.round(one / 1e9).toLocaleString('en-AU')} billion` : one >= 1e6 ? `${Math.round(one / 1e6)} million` : one.toLocaleString('en-AU')} finds one.`;
+  by('mk-go').textContent = n > 0 ? `Make ${some(n, 'code')}` : 'Make codes';
+}
+['count', 'pre'].forEach((id) => by(id).addEventListener('input', () => { if (id === 'count') bad(''); preview(); })); by('len').onchange = preview; by('pre').onblur = () => { by('pre').value = pre(); };
+const bad = (t) => { by('count-e').hidden = !t; by('count-e').lastElementChild.textContent = t; by('count')[t ? 'setAttribute' : 'removeAttribute']('aria-invalid', 'true'); };
+let run = 0;
+by('make').addEventListener('ui:open', () => { by('mk-f').hidden = false; by('mk-p').hidden = true; by('mk-go').hidden = false; bad(''); preview(); });
+by('make').addEventListener('close', () => { clearInterval(run); });
+by('mk-go').onclick = () => {
+  const n = num(); if (!(n > 0) || n > 10000) { bad(n > 10000 ? 'At most 10,000 at a time' : 'Type a number, such as 200'); by('count').focus(); return; }
+  by('mk-f').hidden = true; by('mk-p').hidden = false; by('mk-go').hidden = true; let done = 0; const p = pre() ? `${pre()}-` : '', L = len(), had = new Set(C.map((c) => c.code)), step = () => { done = Math.min(n, done + Math.max(20, Math.ceil(n / 12))); by('mk-b').value = (done / n) * 100; by('mk-s').textContent = `${done.toLocaleString('en-AU')} of ${n.toLocaleString('en-AU')} made`; if (done < n) return; clearInterval(run);
+    const fresh = []; while (fresh.length < n) { const c = p + part(L, Math.random); if (!had.has(c)) { had.add(c); fresh.push({ code: c, who: '', st: 'free', i: C.length + fresh.length }); } } C.push(...fresh); ui.close('make'); by('alerts').innerHTML = ''; view = 'free'; shown = 50; by('find').value = ''; draw(); by('h1').focus({ preventScroll: true });
+    ui.toast(`${some(n, 'new code')} ready`, { kind: 'good', action: 'Download them', ms: 12000, onAction() { file(fresh); } }); };
+  step(); if (done < n) run = setInterval(step, 120);
+};
+document.addEventListener('ui:state', () => { by('find').value = ''; view = 'all'; shown = 50; by('alerts').innerHTML = '';
+  if (ui.state === 'empty') C = []; else if (ui.state === 'running-low') { seedCodes(400, 370, 12); C.filter((c) => c.st === 'free').slice(18).forEach((c, k) => Object.assign(c, { st: 'used', who: c.who || PEOPLE[c.i], order: 5200 - k * 3, day: '2026-12-16', saved: SAVE[k % 6] })); } else seedCodes(400, 61, 12);
+  const box = (t, p, b) => `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${p}</p></div>${b}</div>`;
+  if (ui.state === 'running-low') by('alerts').innerHTML = box('18 codes left. They run out on Wednesday', '9 were used on each of the last 3 days.', '<button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="make">Make 200 more</button>');
+  if (ui.state === 'shared') { const c = C.find((x) => x.st === 'used'); by('alerts').innerHTML = box(`${c.code} was tried 48 times after it was used`, `It was given to ${c.who}, who probably shared it. Nobody else got the discount.`, '<button class="ui-btn ui-btn--sm" type="button" id="see">See this code</button>'); by('see').onclick = () => { by('find').value = c.code; view = 'all'; draw(); by('find').focus(); }; }
+  draw(); });
+</script>
+</body>
+</html>

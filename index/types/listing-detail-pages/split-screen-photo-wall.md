@@ -4,7 +4,7 @@
 Pictures scroll on the left, details on the right; press a room on the plan to see it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Homes, cars and second-hand things chosen by eye, opened one after another from a result list
 - Avoid when: You often have one or two pictures, or most visitors use a phone
@@ -52,14 +52,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-No split. Pictures swipe sideways on top, then title, plan, facts and the rest. A press on a room opens its picture large. Price and button at the bottom edge.
+No split. Pictures swipe sideways on top, then title, plan, facts and the rest. A press on a room opens its picture large. The box with price and both buttons comes after the plan. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
 - Both sides are regions with a name and can be scrolled with the keyboard
 - The current room on the plan has aria-current, and "Bathroom is in view" is announced after a press
 - Each picture button is named after what it shows, and the open picture has its caption as text
-- Total and date problems sit in a status region, so a change of dates is read out
+- A change of dates is read out: the problem together with the dates that are free instead
 - After a request or a booking the focus goes to the confirmation
 
 ## Wording
@@ -77,3 +77,12 @@ No split. Pictures swipe sideways on top, then title, plan, facts and the rest. 
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+
+## Tested by agents, not by people
+
+- Feel: Lively on a desktop: press a room on the plan and its picture is there while the text stays.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
+- Easy: The small bedroom was one press away on the plan, at both widths; Total and both buttons never leave the foot of the right side
+- Hard: Two areas scroll by themselves, and the wheel moves only the one under the pointer; After a request and a viewing the foot takes about a third of the right side; Room names on the plan are only 9 to 10 px high on a phone
+- Still open: Room names on the floor plan are about 9 to 10 px high at 390 px. The same rooms are named in the pictures.
+- Verdict: ship-with-caveats

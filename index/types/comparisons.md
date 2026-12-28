@@ -3,8 +3,8 @@
 
 Let someone see how two or more things differ, and pick one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: comparison table, compare products, product comparison, versus, vs page, side by side, diff table, spec comparison, decision matrix, before and after, best of list, buying guide, alternative page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+8 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: comparison table, compare products, product comparison, versus, vs page, side by side, diff table, spec comparison, decision matrix, before and after, best of list, buying guide, alternative page, head to head, merge conflict.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,60 +15,62 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two records disagree and one value has to win: **Conflicting record comparison** (`which-one-is-right`). It asks one question for each fact that differs and saves an answer. The others only show.
 - If it is one thing at two moments: **Before and after comparison** (`before-and-after`). The eye finds a change in one picture faster than in two columns of text.
 - If a team must agree and be able to explain why: **Weighted scoring comparison** (`weighted-scoring`). It writes down what matters first, so the discussion is about that and not about favourites.
+- If people already search for you against one named rival: **Us versus them page** (`us-versus-them-page`). It answers both sides, says where the rival is ahead, and gives the price of switching.
+- If you have tested five or more and can defend the order: **Ranked roundup page** (`ranked-roundup-page`). The whole order fits on one screen, and each place links to its review.
 
 ## Compare
 
-| Option | How many things | Who decides | Time to an answer | On a phone | You must supply |
-|---|---|---|---|---|---|
-| Comparison table | 2 to 4 | The reader, line by line | A few minutes | Fair, slides sideways | The same facts for each |
-| Verdict-first comparison page | 3 to 5 picks | You, for each need | Ten seconds | Good, answers become a list | Tests and a date |
-| Two-item comparison | 2, from any number | The reader | Under a minute | Best, made for it | The same facts for each |
-| Conflicting record comparison | 2 versions of one | The reader, and it is saved | Seconds per question | Good, answers stay side by side | Where each value came from |
-| Before and after comparison | 1, at two moments | Nobody, it only shows | At once | Good, drag with a thumb | Two pictures, same spot |
-| Us versus them page | 2, one is yours | The reader, with your advice | Half a minute | Good, two short columns | Checked facts about the other |
-| Weighted scoring comparison | 3 to 10 | The reader, by what matters | One or two minutes | Fair, list below the settings | Facts turned into points |
-| Ranked roundup page | 5 to 15 | You, first to last | Ten seconds, or long reading | Good, list then reviews | A test and a review each |
+| Option | How many things | Who decides | Time to an answer | On a phone | You must supply | Ends in |
+|---|---|---|---|---|---|---|
+| Comparison table | 2 to 4 | The reader, line by line | A few minutes | Fair, slides sideways | The same facts for each | A cart button per column |
+| Verdict-first comparison page | 3 to 5 picks | You, for each need | Ten seconds | Good, answers become a list | Tests and a date | One button, for the winner |
+| Two-item comparison | 2, from any number | The reader | Under a minute | Best, made for it | The same facts for each | One cart button per side |
+| Conflicting record comparison | 2 versions of one | The reader, and it is saved | Seconds per question | Good, answers stay side by side | Where each value came from | Saved values, with Undo |
+| Before and after comparison | 1, at two moments | Nobody, it only shows | At once | Good, drag with a thumb | Two pictures, same spot | Nothing to choose |
+| Us versus them page | 2, one is yours | The reader, with your advice | Half a minute | Good, two short columns | Checked facts about the other | Your cart or their site |
+| Weighted scoring comparison | 3 to 10 | The reader, by what matters | One or two minutes | Fair, list below the settings | Facts turned into points | One marked as chosen |
+| Ranked roundup page | 5 to 15 | You, first to last | Ten seconds, or long reading | Good, list then reviews | A test and a review each | A link to a shop |
 
 ## Options
 
 ### 1. Comparison table (`all-facts-side-by-side`)
 
-Each thing is a column, each fact is a line; a switch hides what is the same. Best for: Two to four products, plans or suppliers with ten to forty facts, for people who want to check for themselves. Avoid when: One fact decides (sort a list instead), or there are more than five things.
+Each thing is a column, each fact is a line; a switch hides what is the same. Best for: Two to four products, plans or suppliers with ten to forty facts, for people who want to check for themselves. Avoid when: One fact decides (sort a list instead), or there are more than five things. In the test: Complete and calm. You can check anything, but you do the thinking yourself.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/all-facts-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/all-facts-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/all-facts-side-by-side.html)
 
 ### 2. Verdict-first comparison page (`verdict-first-comparison-page`)
 
-Says which one is best for whom at the top; table and reasons follow. Best for: Buying guides in a shop, help with choosing a plan or a course, internal advice on which tool to use. Avoid when: You have not tested or used the things, or must stay neutral.
+Says which one is best for whom at the top; table and reasons follow. Best for: Buying guides in a shop, help with choosing a plan or a course, internal advice on which tool to use. Avoid when: You have not tested or used the things, or must stay neutral. In the test: Like asking somebody who knows. The line "Not for you if" makes it believable.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/verdict-first-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/verdict-first-comparison-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/verdict-first-comparison-page.html)
 
 ### 3. Two-item comparison (`two-with-a-swipe`)
 
-Two stay on screen; swipe or press a name to change either one. Best for: Phones, and a last decision between two when there are many others in the list. Avoid when: People need three or four at once on a wide screen.
+Two stay on screen; swipe or press a name to change either one. Best for: Phones, and a last decision between two when there are many others in the list. Avoid when: People need three or four at once on a wide screen. In the test: Quick and clear for two. It says how much better, so there is nothing to work out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/two-with-a-swipe.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/two-with-a-swipe-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/two-with-a-swipe.html)
 
 ### 4. Conflicting record comparison (`which-one-is-right`)
 
-Two sources disagree: pick the right value for each fact that differs. Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step. Avoid when: Nothing has to be changed, or one source is always right: then use it and show what changed.
+Two sources disagree: pick the right value for each fact that differs. Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step. Avoid when: Nothing has to be changed, or one source is always right: then use it and show what changed. In the test: A short form that asks fair questions and says what each answer causes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/which-one-is-right.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/which-one-is-right-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/which-one-is-right.html)
 
 ### 5. Before and after comparison (`before-and-after`)
 
-One place at two moments; drag the divider or read the list of changes. Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed. Avoid when: The things are different, or the pictures were not taken from the same spot.
+One place at two moments; drag the divider or read the list of changes. Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed. Avoid when: The things are different, or the pictures were not taken from the same spot. In the test: Understood at once. The list turns a nice picture into facts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/before-and-after.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/before-and-after-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/before-and-after.html)
 
 ### 6. Us versus them page (`us-versus-them-page`)
 
-Your product against one named rival, also where the rival is better. Best for: People who search for "you or them", and customers who want to leave the other product. Avoid when: You cannot check the facts about the other one, or would have to hide where it is better.
+Your product against one named rival, also where the rival is better. Best for: People who search for "you or them", and customers who want to leave the other product. Avoid when: You cannot check the facts about the other one, or would have to hide where it is better. In the test: Advertising that you can believe, because it says when to buy the other one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/us-versus-them-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/us-versus-them-page.html)
 
 ### 7. Weighted scoring comparison (`weighted-scoring`)
 
-Say how much each point matters, and the list sorts itself by score. Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice. Avoid when: One person buys something small, or the facts cannot be turned into points fairly.
+Say how much each point matters, and the list sorts itself by score. Best for: Teams that choose a supplier, a tool, a flat or a candidate and have to explain the choice. Avoid when: One person buys something small, or the facts cannot be turned into points fairly. In the test: Playful and honest at once. Every press moves the list, and close calls are called close.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/weighted-scoring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/weighted-scoring.html)
 
 ### 8. Ranked roundup page (`ranked-roundup-page`)
 
-A numbered list with scores on top, then a short review of each. Best for: Review sites, shop magazines and lists of tools, with five to fifteen things. Avoid when: There are only two or three, or you cannot say why number 2 is not number 1.
+A numbered list with scores on top, then a short review of each. Best for: Review sites, shop magazines and lists of tools, with five to fifteen things. Avoid when: There are only two or three, or you cannot say why number 2 is not number 1. In the test: Easy to skim, pleasant to read. Good for finding candidates, weak for the last decision.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/ranked-roundup-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/ranked-roundup-page.html)
 
 ## Pitfalls
@@ -83,6 +85,37 @@ A numbered list with scores on top, then a short review of each. Best for: Revie
 - Technical facts without meaning. "62 to 128 cm" says little, "for people from 148 to 203 cm tall" decides.
 - The comparison ends in nothing. Put the next step at the top and at the end of every column.
 - No date. Prices and features change. Say when it was checked.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Checking two to four things on many facts: **Comparison table**. One press left the 12 lines of 19 that differ, and names, prices and buttons stayed in view. It gave no answer by itself.
+- Best for Giving an answer fast: **Verdict-first comparison page**. Answer, reason and price without a press at both widths, and the catch of any other pick after one press.
+- Best for The last two candidates, and phones: **Two-item comparison**. The only product comparison that writes how far apart two values are. Every goal took the same presses at 390 px as at 1280 px, with nothing off to the side.
+- Best for Two records that disagree: **Conflicting record comparison**. The only one that saves a value for each fact. Three presses to choose, save and undo, and the answers were kept.
+- Best for Showing what a change did: **Before and after comparison**. The change was clear without a press, and the list held only differences. It reached no goal that asks for a decision.
+- Best for Visitors who already know the rival: **Us versus them page**. Both sides get their own reasons, and the price with a trade-in is worked out on the page.
+- Best for A choice that has to be explained later: **Weighted scoring comparison**. Names a winner, shows the sum behind it and says when it is close. Watch for facts that are not rated: a desk without a motor came first when price counted most.
+- Best for Finding candidates among many: **Ranked roundup page**. Seven in order on one screen, and one press to the bad points of any. Two of them could not be put side by side.
+
+Goals:
+1. I have ten seconds. Which one do I go with, and what is the reason?
+2. Get one exact figure for two of them and say how far apart they are.
+3. Skip everything that is identical and look only at what sets them apart.
+4. Commit to one, then take it back.
+5. Hard: one of them has a gap or a catch. Find it before committing.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Comparison table | 4/5 | 0.6 | 5/5 | 5.2 | 4/5 | 0.8 | 5/5 | 4.8 | 0 |
+| Verdict-first comparison page | 4/5 | 0.6 | 5/5 | 5.6 | 4/5 | 0.6 | 5/5 | 5 | 0 |
+| Two-item comparison | 5/5 | 0.4 | 5/5 | 6.2 | 5/5 | 0.4 | 5/5 | 6.2 | 0 |
+| Conflicting record comparison | 5/5 | 0.8 | 5/5 | 6 | 5/5 | 0.8 | 5/5 | 6 | 0 |
+| Before and after comparison | 2/5 | 0 | 5/5 | 3.6 | 2/5 | 0 | 5/5 | 3.6 | 0 |
+| Us versus them page | 5/5 | 0.4 | 5/5 | 5.4 | 5/5 | 0.4 | 5/5 | 5.2 | 0 |
+| Weighted scoring comparison | 4/5 | 0.6 | 5/5 | 4.8 | 4/5 | 0.6 | 5/5 | 4.6 | 0 |
+| Ranked roundup page | 3/5 | 0.4 | 4/5 | 4.6 | 3/5 | 0.4 | 4/5 | 4.6 | 0 |
 
 ## Often used with it
 

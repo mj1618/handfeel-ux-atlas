@@ -70,6 +70,7 @@ Each store follows the shared settings, and every row says what was changed ther
 - A “Settings saved” message that does not say what was saved.
 - Personal preferences and company settings in one list. People cannot tell who else is affected.
 - A live preview with one tidy sample. The late fee, the long name and the free shipping never show, so people think those settings are missing.
+- A note at the bottom right that covers the Save button of the next page. Keep notes above the save bar.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 See how much money there is, what came in or went out, and what is coming.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: online banking home, accounts page, balance page, bank dashboard, money dashboard, account summary, cash flow dashboard, net worth page, safe to spend, left to spend, wallet home, treasury overview.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -20,43 +20,43 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | First thing you see | Did a payment arrive? | Will it last? | With 12 accounts | What it needs | On a phone |
 |---|---|---|---|---|---|---|
-| Accounts list page | Every balance, in groups | One press | Next payments at the side | Good: groups and a search | Balances only | Good: a plain list |
-| Accounts beside transactions | Accounts and payments together | In sight, or one press | Next payments, folded | Best: switch without going back | Balances and payments | Two screens, one more press |
-| Single account feed | One balance, newest payments | In sight at once | Next payments, folded | Weak: a long menu | Balances and payments | Best: made for it |
-| Cash flow overview | The lowest day ahead | Two presses | Best: day by day, six weeks | Only the main account counts | Invoices, bills, payroll | Fair: a long page |
-| Safe to spend overview | What is free to spend | Last five, further down | Until the next payday | Only the main account counts | Known bills and a payday | Good: one figure, then why |
-| Net worth overview | One total and its history | Two presses | No: it looks back | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
+| Accounts list page | Every balance, in groups | One press | Next six payments, no result | Good: groups and a search | Balances only | Good: a plain list |
+| Accounts beside transactions | Accounts and payments together | In sight, or one press | Bills to come, as one sum | Best: switch without going back | Balances and payments | Two screens, one more press |
+| Single account feed | One balance, newest payments | In sight at once | Bills to come, as one sum | Weak: a long menu | Balances and payments | Best: made for it |
+| Cash flow overview | The lowest day ahead | One press, after scrolling | Best: day by day, six weeks | Only the main account counts | Invoices, bills, payroll | Fair: a long page |
+| Safe to spend overview | What is free to spend | Last five, further down | Yes or no, until one day | Only the main account counts | Known bills and a payday | Good: one figure, then why |
+| Net worth overview | One total and its history | One press, after scrolling | No: it looks back | Good: folded by kind | Other banks, debts, own values | Fair: a long page |
 
 ## Options
 
 ### 1. Accounts list page (`accounts-list-page`)
 
-Every account with its balance, in groups. Press one to open its payments. Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury. Avoid when: There is one account: the page would be one line and a press in the way.
+Every account with its balance, in groups. Press one to open its payments. Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury. Avoid when: There is one account: the page would be one line and a press in the way. In the test: Calm and clear, like a statement. You see what is there, and work out for yourself what it means.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-list-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/accounts-list-page.html)
 
 ### 2. Accounts beside transactions (`accounts-beside-transactions`)
 
-Accounts stay on the left. The chosen one shows its balance and payments on the right. Best for: People who check several accounts in a row on a wide screen: bookkeepers, owners, office teams. Avoid when: Most visits are on a phone: there it is the accounts list with one more screen.
+Accounts stay on the left. The chosen one shows its balance and payments on the right. Best for: People who check several accounts in a row on a wide screen: bookkeepers, owners, office teams. Avoid when: Most visits are on a phone: there it is the accounts list with one more screen. In the test: The quickest to work in on a wide screen. Everything about one account is there, and the next one is a press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-beside-transactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-beside-transactions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/accounts-beside-transactions.html)
 
 ### 3. Single account feed (`single-account-feed`)
 
-One balance in large type, buttons to pay, and the newest payments right below. Best for: One main account, looked at often and briefly: bank apps, wallets, card accounts, sole traders. Avoid when: People compare accounts: the others are behind a menu.
+One balance in large type, buttons to pay, and the newest payments right below. Best for: One main account, looked at often and briefly: bank apps, wallets, card accounts, sole traders. Avoid when: People compare accounts: the others are behind a menu. In the test: The most natural on a phone: how much, then what happened. Everything outside this account is easy to forget.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/single-account-feed.html)
 
 ### 4. Cash flow overview (`business-cash-overview`)
 
-Shows the lowest day in the next six weeks, and what comes in and goes out each week. Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered. Avoid when: Bills and invoices are not in the product: a forecast from guesses is worse than none.
+Shows the lowest day in the next six weeks, and what comes in and goes out each week. Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered. Avoid when: Bills and invoices are not in the product: a forecast from guesses is worse than none. In the test: Answers a question nobody else on this list can: which day will be tight. For anything about today it is a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/business-cash-overview.html)
 
 ### 5. Safe to spend overview (`safe-to-spend-overview`)
 
-One figure: what is free until payday, after the bills that are sure to come. Best for: People and small firms who live from one payday to the next and ask "can I buy this?". Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview.
+One figure: what is free until payday, after the bills that are sure to come. Best for: People and small firms who live from one payday to the next and ask "can I buy this?". Avoid when: Income and bills are not known, or a treasurer needs every day: use the cash flow overview. In the test: The only page that answers a purchase in plain words. You trust it as far as its end day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/safe-to-spend-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/safe-to-spend-overview.html)
 
 ### 6. Net worth overview (`net-worth-overview`)
 
-Everything you have less everything you owe, month by month, with each part below. Best for: Savers, families and owners with money, loans and things in several places, who look once a month. Avoid when: People come to pay or to check a payment: nothing here is about today.
+Everything you have less everything you owe, month by month, with each part below. Best for: Savers, families and owners with money, loans and things in several places, who look once a month. Avoid when: People come to pay or to check a payment: nothing here is about today. In the test: Good to look at once a month. For daily money it shows the wrong figure first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/net-worth-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/net-worth-overview.html)
 
 ## Pitfalls
@@ -67,10 +67,38 @@ Everything you have less everything you owe, month by month, with each part belo
 - Showing $0.00 or "No transactions" when the bank did not answer. Say that it could not be loaded, and when it last worked.
 - What is owed on a card shown like money you have. Give debts their own group and the words "You owe".
 - Forecasts without a reason. Every expected figure must open into the bills and invoices behind it.
+- Counting money that comes later as free today. The day with the least left before it arrives decides.
 - Counting on unpaid invoices without saying so. Clients pay late.
 - Offers and tips above the balance.
 - Red and green for every amount. A plus sign and a minus sign say it. Keep red for overdrawn and blocked.
 - Hiding amounts in the page but not in the menu, the chart scale or the message after a transfer.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Pressed by position after looking at a picture, on the final version. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was searched with the word "rent"; "landlord" finds nothing, because search knows names, notes and bank text., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Several accounts, and people come for different ones: **Accounts list page**. Every usable amount was read without a press, and no figure was mistaken for another. One press opened the right account.
+- Best for Daily work across accounts on a wide screen: **Accounts beside transactions**. Three of five goals took no press and the search one. No other option did as well at 1280.
+- Best for One main account, mostly on a phone: **Single account feed**. The balance and the payment that came in needed no press at 390 px. The accounts list and the two panes needed one.
+- Best for Will wages and rent be covered weeks from now?: **Cash flow overview**. The headline alone answered the hard goal, with the day. The two pages with a sum of bills left the subtraction to the reader.
+- Best for Can we buy this now?: **Safe to spend overview**. The only one that takes an amount and says yes or no, in one press. Check that its end day includes the next wages.
+- Best for What is it all worth, debts included?: **Net worth overview**. The only option that reached this goal. It was the worst one for what can be used today.
+
+Goals:
+1. How much could we use right this minute?
+2. The dentist swears they settled up. Has it come through, and when?
+3. How much went to the landlord last time?
+4. Add everything up and take off the debts: where do we stand?
+5. Hard: if we spend 5,000 on new computers, can the wages still go out in two weeks?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Accounts list page | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 0.6 | 3/5 | 4.4 | 0 |
+| Accounts beside transactions | 4/5 | 0.2 | 4/5 | 5.4 | 4/5 | 0.8 | 4/5 | 4.8 | 0 |
+| Single account feed | 4/5 | 0.4 | 4/5 | 5.2 | 4/5 | 0.4 | 4/5 | 5 | 0 |
+| Cash flow overview | 4/5 | 0.6 | 4/5 | 4.4 | 4/5 | 0.6 | 4/5 | 4 | 0 |
+| Safe to spend overview | 4/5 | 0.6 | 4/5 | 5 | 4/5 | 0.6 | 4/5 | 4.4 | 0 |
+| Net worth overview | 4/5 | 0.8 | 3/5 | 4 | 4/5 | 0.8 | 3/5 | 3.6 | 2 |
 
 ## Often used with it
 

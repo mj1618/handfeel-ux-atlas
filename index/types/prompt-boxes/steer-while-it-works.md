@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Work of one minute or more, in steps whose results are useful one by one
 - Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun
 - Gains: A forgotten detail costs nothing; Stopping is safe, because finished parts are kept; You see when a message is read, and what it changed
-- Costs: The work must be split into small steps; Two ways to send (now, afterwards) need a moment of thought; Earlier results no longer match later ones until they are redone
+- Costs: The work must be split into small steps; Two ways to send (now, after this job) need a moment of thought; Earlier results no longer match later ones until they are redone
 - Seen in: Replit (steer by default, a queue above the box), GitHub Copilot SDK (steering read at the next step), FlutterFlow (stop keeps the queue)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/steer-while-it-works.html (add `?state=redirected`, `?state=stopped`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The job: its title, “3 of 8 written, about 30 seconds left. Nothing is sent”, a Stop button at the right and a progress bar
 2. One row per step: tick, spinner or dot, name, state. A finished row opens to show its result
 3. Messages that wait, in dashed frames right above the box: the text, when it will be read, Edit, remove
-4. The box, always open: Send, and “Do it after” beside it once there is text
+4. The box, always open: Send, and “After this job” beside it once there is text
 
 ## Flow
 
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. When that step ends the message moves into the list, at the place where it was read: “Read. Writing them shorter”
 3. The next steps follow it. The steps before it stay as they are, with “Redo the 4 before it”
 4. Stop: the header says “Stopped. 4 written and kept, 4 not started”, and Stop becomes “Carry on”
-5. “Do it after” puts a message in line for when the job is finished; then it is done as a request of its own
+5. “After this job” puts a message in line for when the job is finished; then it is done as a request of its own
 
 ## Behaviour
 
@@ -40,6 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Writing after a stop carries on with the new instruction
 - A message about a step that is already done says so instead of pretending
 - Nothing leaves the product (no email, no payment) without a separate yes
+- A question (“Who owes us the most?”) is answered at once in the list and changes nothing; the work goes on, or stays stopped
+- “Only Kestrel” leaves out all the others that are not written yet
+- A message it does not understand gets “Nothing changed: it is not clear what to do differently”, never a polite yes
 
 ## States
 

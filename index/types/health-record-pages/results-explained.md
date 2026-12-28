@@ -4,12 +4,12 @@
 Each result says what it means and what to do. The number and its range come after.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Patients who open a message about new results: clinics, labs, check-ups, home test kits.
 - Avoid when: Clinicians who compare many values, or when nobody writes and checks the sentences.
 - Gains: Answers “must I do something?” in the title; Results outside the range that need nothing say so; Unread results are told apart from fine ones
-- Costs: Somebody has to write or approve a sentence for each result; Earlier values take another press; History and medicines are only at the side
+- Costs: Somebody has to write or approve a sentence for each result; Earlier values: one press for each result, and none is marked; History and medicines are at the side, on a phone at the end
 - Seen in: MyChart (doctor's comment beside range and trend), NHS App
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-explained.html (add `?state=all-fine`, `?state=waiting`, `?state=call-us`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-explained.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/results-explained-phone.jpg)
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If a value is outside but harmless, a second thin mark says from where doctors act: “looked into from 100”
 - No red and no exclamation mark on any result. The word “low” or “high” carries it
 - An unread number stays hidden until the patient asks. After that it comes with “Dr Nair has not read this yet”
+- Earlier values of the result to act on open under their link, below the buttons, so no button moves under the pointer
 - Several rows can be open at the same time. Nothing opens by itself
 - Ask, book and report open in a dialog and return to the same place. Each sends a message with Undo
 - Report a mistake: choose what is wrong, add what it should say. The entry keeps standing with “You reported a mistake”, because it may still be true
@@ -89,3 +90,11 @@ One column: box, unread, fine, then next steps and the rest of the record. The s
 - [Results table by date](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
 - [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+
+## Tested by agents, not by people
+
+- Feel: Calm and clear. The title answers before any number does, and the rest can wait.
+- Reached 12 of 12 goals, 2.3 presses on average, ease 5.1 of 7
+- Easy: The title and one box say what is wrong and what to do; A result nobody has explained has its own heading, with a date; Results that are fine say so, also the one just above its range
+- Hard: Old events are the last row at the side, then a long list without search; Comparing with earlier years means opening every row
+- Verdict: ship

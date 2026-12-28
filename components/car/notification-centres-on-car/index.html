@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification centre in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  html, body { overflow: hidden; } body { display: grid; grid-template-rows: minmax(0, 1fr) 68px; }
+  .sim { display: flex; align-items: center; gap: 16px; padding: 0 10px 0 20px; background: var(--text); color: var(--bg); font-size: 18px; line-height: 22px; } .sim p { flex: 1; min-width: 0; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .sim p b { font-weight: 600; opacity: .85; margin-right: 8px; }
+  .sim fieldset { display: flex; flex: none; margin: 0; padding: 0; border: 0; } .sim button { min-width: 112px; min-height: 60px; border: 2px solid var(--bg); background: none; color: inherit; font-weight: 600; cursor: pointer; } .sim button:first-of-type { border-radius: 30px 0 0 30px; } .sim button:last-of-type { border-radius: 0 30px 30px 0; border-left: 0; } .sim button[aria-pressed="true"] { background: var(--bg); color: var(--text); } .sim :focus-visible { outline-color: var(--accent); outline-offset: -7px; }
+</style>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cn-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="cn-i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="cn-i-bell" viewBox="0 0 20 20"><path d="M5 13.75V9a5 5 0 0 1 10 0v4.75l1.25 1H3.75z"/><path d="M8.25 17.25h3.5"/></symbol><symbol id="cn-i-play" viewBox="0 0 20 20"><path d="M6.5 4.25v11.5L16 10z"/></symbol><symbol id="cn-i-refresh" viewBox="0 0 20 20"><path d="M16.25 8.5A6.5 6.5 0 0 0 4.5 6.75M4 3.5v3.75h3.75M3.75 11.5a6.5 6.5 0 0 0 11.75 1.75M16 16.5v-3.75h-3.75"/></symbol><symbol id="cn-i-chevron-right" viewBox="0 0 20 20"><path d="m8 6 4 4-4 4"/></symbol><symbol id="cn-i-pause" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8.25 7.5v5M11.75 7.5v5"/></symbol><symbol id="cn-i-lock" viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M6.75 9V6.5a3.25 3.25 0 0 1 6.5 0V9"/></symbol><symbol id="cn-i-alert" viewBox="0 0 20 20"><path d="M10 3.25 17.75 16.5H2.25z"/><path d="M10 8.25v3.75"/><circle cx="10" cy="14.2" r=".85" fill="currentColor" stroke="none"/></symbol><symbol id="cn-i-user" viewBox="0 0 20 20"><circle cx="10" cy="6.75" r="3.25"/><path d="M3.75 16.75c.5-3.25 3-5 6.25-5s5.75 1.75 6.25 5"/></symbol><symbol id="cn-i-calendar" viewBox="0 0 20 20"><rect x="3.25" y="4.5" width="13.5" height="12.25" rx="1.5"/><path d="M3.25 8.5h13.5M7 2.75v3.5M13 2.75v3.5"/></symbol><symbol id="cn-i-image" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><circle cx="7" cy="8" r="1.25"/><path d="m3.5 15 4.25-4 2.75 2.5 2.5-2.25L17 14.5"/></symbol><symbol id="cn-i-at" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.9"/><path d="M12.9 7.25V11a2 2 0 0 0 4.1 0v-1a7 7 0 1 0-3 5.75"/></symbol><symbol id="cn-i-folder" viewBox="0 0 20 20"><path d="M2.75 15.75V4.5h5l1.75 2.25h7.75v9z"/></symbol><symbol id="cn-i-check-circle" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="m6.9 10.25 2.25 2.25 4-4.75"/></symbol><symbol id="cn-i-map-pin" viewBox="0 0 20 20"><path d="M10 17.25c-3.5-3.5-5.25-6.25-5.25-8.75a5.25 5.25 0 0 1 10.5 0c0 2.5-1.75 5.25-5.25 8.75z"/><circle cx="10" cy="8.5" r="1.9"/></symbol><symbol id="cn-i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.25l2.75 1.75"/></symbol><symbol id="cn-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="cn-i-mobile" viewBox="0 0 20 20"><rect x="5.5" y="2.5" width="9" height="15" rx="1.75"/><path d="M9 14.75h2"/></symbol></svg>
+<style>
+  .cn { position: relative; min-height: 0; background: var(--bg); color: var(--text); font-size: 20px; line-height: 26px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .cn button { border: 0; color: inherit; background: none; cursor: pointer; text-align: left; touch-action: manipulation; border-radius: 20px; } .cn button:focus-visible, .cn button.at { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .cn .ic { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cn-top { display: flex; align-items: center; gap: 14px; height: 78px; padding: 0 14px 0 28px; } .cn-top h1 { flex: 1; margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -.01em; } .cn .cn-pill { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 24px 0 18px; border-radius: 30px; background: var(--surface-2); font-weight: 600; font-size: 22px; }
+  .cn-list { margin: 0; padding: 4px 18px 18px; height: calc(100% - 78px); display: grid; gap: 10px; align-content: start; overflow-y: auto; scrollbar-width: none; }
+
+  /* driving: a row says what it is, never what is in it, and has one thing to press */
+  .cn-row { display: flex; align-items: center; gap: 20px; min-height: 100px; padding: 0 12px 0 20px; border-radius: 22px; background: var(--surface); }
+  .cn-icon { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--surface-2); } .cn-row.warn .cn-icon { background: var(--warn); color: var(--bg); }
+  .cn-row > div { flex: 1; min-width: 0; } .cn-row b { display: block; font-size: 26px; line-height: 32px; font-weight: 650; } .driving .cn-row b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cn-row span.s { display: block; font-size: 20px; line-height: 26px; color: var(--text-muted); } .cn-row p { margin: 2px 0 0; font-size: 20px; line-height: 26px; }
+  .cn .cn-b { display: flex; align-items: center; justify-content: center; gap: 10px; flex: none; min-width: 170px; min-height: 76px; padding: 0 22px; background: var(--surface-2); font-weight: 600; font-size: 22px; line-height: 26px; } .cn .cn-b.go { background: var(--accent); color: var(--on-accent); }
+  .cn-wait { display: flex; align-items: center; gap: 14px; padding: 8px 20px; font-size: 21px; color: var(--text-muted); } .cn-wait b { color: var(--text); font-weight: 600; }
+
+  /* parked: the same list, now with the words, and with answers */
+  .parked .cn-row { padding: 16px 12px 16px 20px; } .parked .cn-row b { font-size: 23px; line-height: 29px; overflow-wrap: anywhere; } .cn-row .two { display: flex; gap: 10px; flex: none; } .parked .cn-b { min-width: 124px; min-height: 64px; }
+
+  .cn-play { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) 126px; } .cn-mid { display: flex; align-items: center; gap: 32px; padding: 0 46px; min-width: 0; } .cn-mid .cn-icon { width: 124px; height: 124px; border-radius: 36px; } .cn-mid .cn-icon .ic { width: 60px; height: 60px; } .cn-mid.warn .cn-icon { background: var(--warn); color: var(--bg); } .cn-mid.ok .cn-icon { background: var(--good); color: var(--bg); } .cn-mid.bad .cn-icon { background: var(--bad); color: var(--bg); } .cn-mid > div { flex: 1; min-width: 0; } .cn-mid h1 { margin: 0; font-size: 42px; line-height: 48px; letter-spacing: -.02em; overflow-wrap: anywhere; } .cn-mid p { margin: 6px 0 0; font-size: 25px; line-height: 32px; color: var(--text-muted); }
+  .cn-bar { height: 10px; margin-top: 24px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .cn-bar i { display: block; height: 100%; border-radius: 5px; background: var(--accent); transform-origin: left; animation: cn-fill var(--t, 5s) linear both; } @keyframes cn-fill { from { transform: scaleX(0); } }
+  .cn-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; padding: 0 18px 18px; } .cn-acts .cn-b { font-size: 24px; }
+
+  /* the map, with one card that goes away by itself */
+  .cn-map { position: absolute; inset: 0; width: 100%; height: 100%; } .cn-turn { position: absolute; left: 18px; top: 18px; width: 290px; padding: 16px 22px 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); } .cn-turn b { display: block; font-size: 40px; line-height: 46px; letter-spacing: -.02em; } 
+  .cn .cn-bell { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 0 28px 0 22px; border-radius: 38px; background: var(--surface); box-shadow: var(--shadow); font-weight: 650; font-size: 24px; }
+  .cn-pop { position: absolute; right: 18px; top: 18px; width: 570px; padding: 20px; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); animation: cn-drop var(--dur-3) var(--ease-out); overflow: hidden; } @keyframes cn-drop { from { translate: 0 -120%; } } .cn-pop header { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; } .cn-pop h2 { margin: 0; font-size: 28px; line-height: 34px; } .cn-pop header p { margin: 0; font-size: 21px; color: var(--text-muted); } .cn-pop footer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .cn-left { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--accent); transform-origin: left; animation: cn-drain 8s linear both; } @keyframes cn-drain { to { transform: scaleX(0); } }
+  .cn-none { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; } .cn-none .ic { width: 56px; height: 56px; color: var(--good); } .cn-none h1 { margin: 6px 0 0; font-size: 36px; line-height: 44px; } .cn-none p { margin: 0 0 20px; font-size: 22px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .cn-pop, .cn-bar i, .cn-left { animation: none; } }
+</style>
+<main class="cn driving" id="cn" aria-label="Notifications"></main>
+<!-- handfeel:component:end -->
+<aside class="sim" id="sim" aria-label="Outside the screen"><p id="hear"></p><fieldset aria-label="The car is"><button data-park="0" aria-pressed="true">Driving</button><button data-park="1" aria-pressed="false">Parked</button></fieldset></aside>
+<script>
+(() => {
+  const root = document.getElementById('cn'), sim = document.getElementById('sim'), hear = document.getElementById('hear'), $ = (s) => root.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#cn-i-${n}"/></svg>`;
+  // road: may be shown while driving, by kind only. The others wait until the car is parked.
+  let list = [
+    { id: 'tyre', road: 1, warn: 1, icon: 'alert', title: 'Tyre pressure is low', kind: 'Front left. Drive on slowly', text: 'Front left, 1.7 bar. It should be 2.4. You can drive on slowly.' },
+    { id: 'leave', road: 1, icon: 'user', title: 'Laura Bennett', kind: 'Leave request, 10:21 am', head: 'Laura Bennett asks for leave', text: '4 to 8 January, 5 days. Nobody else is away.', aloud: 'Laura Bennett asks for leave from 4 to 8 January. Nobody else in the team is away. You can answer when you have parked.', ask: ['Approve', 'Decline'], told: 'Laura has been told' },
+    { id: 'call', road: 1, icon: 'calendar', title: 'Bright Dental', kind: 'Meeting moved, 9:40 am', head: 'Kick-off call moved by a week', text: 'Now Tuesday 5 January, 10 am.', aloud: 'Bright Dental moved the kick-off call by a week. It is now on Tuesday 5 January at 10 am.' },
+    { id: 'price', icon: 'at', head: 'Sam Okafor asks: $4,800 or $8,400?', text: 'Proposal for Oakline Furniture. The draft says both.', ask: ['$4,800', '$8,400'], told: 'Sam has your answer' },
+    { id: 'checkout', icon: 'check-circle', head: 'Checkout error on mobile', text: 'Priya: Found it. The fix should be live by 5 pm.' },
+    { id: 'design', icon: 'image', head: 'Homepage design, 17 updates', text: 'Sam: Version 4 has the phone number at the top.' },
+    { id: 'move', icon: 'check-circle', head: 'Alexandra Montgomery-Fitzgerald completed “Move the customer list, order history and saved addresses”', text: 'Wednesday 23 December' },
+    { id: 'photos', icon: 'folder', head: 'Daniel Kim added 10 photos', text: 'Product photos, Thursday 24 December' },
+  ];
+  let parked = false, view = 'list', cur = null, at = -1, t = 0, tries = 0, seenPop = false, last = null;
+  const road = () => list.filter((n) => n.road), waits = () => list.length - road().length;
+  const say = (text) => { hear.innerHTML = text ? `<b>You hear</b>“${esc(text)}”` : '<b>Quiet</b>Nothing is read aloud until you ask.'; if (text) hf.announce(text); };
+  const B = (d, l, i = '', c = '', x = '') => `<button class="cn-b ${c}" data-do="${d}" ${x}>${i ? ic(i) : ''}<span>${l}</span></button>`;
+  const big = (cls, icon, h, p, acts, bar = '') => `<div class="cn-play"><div class="cn-mid ${cls}"><span class="cn-icon">${ic(icon)}</span><div><h1>${esc(h)}</h1><p>${esc(p)}</p>${bar}</div></div><div class="cn-acts">${acts}</div></div>`;
+  const map = `<svg class="cn-map" viewBox="0 0 960 472" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="960" height="472" fill="var(--surface-2)"/><path d="M0 330C180 300 300 420 520 390S800 250 960 270V472H0z" fill="color-mix(in srgb,var(--good) 16%,var(--surface-2))"/><g fill="none" stroke="var(--surface)" stroke-width="15" stroke-linecap="round"><path d="M-10 210 330 250 560 110 970 170M200-10 250 480M700-10 640 480M330 250 420 480M560 110 520-10"/></g><path d="M250 480 236 300 330 252 556 112 700 132" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="m243 356 17 34-19-8-16 11z" fill="var(--text)" stroke="var(--surface)" stroke-width="3"/></svg>`;
+
+  function show(v = view, focusOn) {
+    clearTimeout(t); const old = document.activeElement, had = root.contains(old), y = $('.cn-list')?.scrollTop || 0, same = view === v; view = v; const n = cur; root.className = `cn ${parked ? 'parked' : 'driving'}`;
+    root.innerHTML = {
+      list: () => {
+        const shown = parked ? list : road(); if (!shown.length) return `<div class="cn-none">${ic('check')}<h1>Nothing new</h1><p>${waits() ? `${waits()} wait until you park.` : 'New ones ring once and wait here.'}</p>${B('close', 'Back to the map', '', 'go')}</div>`;
+        return `<header class="cn-top"><h1>Notifications</h1>${parked && shown.some((x) => !x.ask && !x.warn) ? '<button class="cn-pill" data-do="clear">' + ic('check') + 'Clear news</button>' : ''}<button class="cn-pill" data-do="close">${ic('x')}Map</button></header><div class="cn-list">` + shown.map((x) => `<section class="cn-row ${x.warn ? 'warn' : ''}" data-id="${x.id}"><span class="cn-icon">${ic(x.icon)}</span><div><b>${esc(x.said || (parked ? x.head || x.title : x.title))}</b>${x.said ? `<span class="s">${esc(x.sub)}</span>` : parked ? `<p>${esc(x.text)}</p>` : `<span class="s">${esc(x.kind)}</span>`}</div>`
+          + (x.said ? B('undo', 'Undo') : x.warn ? B('garage', 'Find a garage', 'map-pin') : !parked ? B('read', 'Read aloud', 'play', 'go', `aria-label="Read aloud: ${esc(x.title)}, ${esc(x.kind)}"`) : x.ask ? `<div class="two">${B('answer', x.ask[0], '', 'go')}${B('answer', x.ask[1])}</div>` : B('drop', 'Clear', 'x')) + '</section>').join('')
+          + (!parked && waits() ? `<p class="cn-wait" style="margin:0">${ic('lock')}<span><b>${waits()} more</b> wait until you park</span></p>` : '') + '</div>'; },
+      read: () => big('', n.icon, n.title, n.kind, B('again', 'Repeat', 'refresh') + B('mute', 'Mute this', 'pause') + B('next', nextOf(n) ? 'Next' : 'Finish', nextOf(n) ? 'chevron-right' : 'check', 'go'), '<div class="cn-bar" style="--t:6s"><i></i></div>'),
+      wait: () => big('', 'map-pin', 'Looking for a garage', 'Near your route', B('list', 'Cancel', 'x')),
+      error: () => big('bad', 'offline', 'No signal', 'No garage found yet. The route is as it was.', B('list', 'Leave it') + B('garage', 'Try again', 'refresh', 'go')),
+      garage: () => big('ok', 'check', 'Garage added to the route', 'Motorway services, 6 km ahead, 4 minutes longer', B('take', 'Take it out') + B('close', 'To the map', '', 'go')),
+      map: () => map + `<div class="cn-turn"><b>400 m</b>Right into Station Road</div><button class="cn-bell" data-do="list">${ic('bell')}${road().length || list.length ? `${parked ? list.length : road().length} new` : 'Notifications'}</button>`,
+      pop: () => map + `<div class="cn-turn"><b>400 m</b>Right into Station Road</div><section class="cn-pop" role="alertdialog" aria-label="Slow traffic ahead"><i class="cn-left"></i><header><span class="cn-icon" style="background:var(--warn);color:var(--bg)">${ic('clock')}</span><div><h2>Slow traffic ahead</h2><p>Another way saves 12 minutes</p></div></header><footer>${B('stay', 'Stay on this one')}${B('other', 'Take it', '', 'go')}</footer></section>`,
+    }[v]();
+    if (same && $('.cn-list')) $('.cn-list').scrollTop = y;
+    at = -1; if (had && !hf.preview) { const b = focusOn && $(focusOn) || $('.cn-row .cn-b, .go, .cn-b, button'); b?.focus({ preventScroll: same }); }
+  }
+  const nextOf = (n) => { const l = road().filter((x) => x.aloud); return l[l.indexOf(n) + 1]; };
+  function pop() { t = setTimeout(() => { if (view !== 'map' || parked) return; seenPop = true; show('pop'); say('Slow traffic ahead. Another way saves 12 minutes. Take it?'); t = setTimeout(() => { if (view === 'pop') { say(''); show('map'); } }, 8000); }, 2500); }
+  function said(n, head, sub) { Object.assign(n, { said: head, sub }); hf.announce(`${head}. ${sub}`); show('list', `[data-id="${n.id}"] button`); n.t = setTimeout(() => { if (!n.said) return; if (n.muted) { n.said = ''; n.kind = 'Muted for this drive'; } else list = list.filter((x) => x !== n && x.batch !== n.id); if (view === 'list') show('list'); }, 5000); }
+  const act = {
+    read: (n) => { cur = n; show('read', '.go'); say(n.aloud); }, again: () => act.read(cur), next: () => { const x = nextOf(cur); if (x) act.read(x); else { say('That was the last one.'); show('list'); } },
+    mute: () => { const n = cur; cur.muted = true; n.was = n.was || n.kind; say('Muted for this drive.'); show('list'); said(n, 'Muted for this drive', n.title); },
+    garage: () => { show('wait'); say('Looking for a garage.'); t = setTimeout(() => { if (!tries++) { show('error'); return say('No signal. The route is as it was.'); } list = list.filter((x) => x.id !== 'tyre'); show('garage'); say('Garage added. Six kilometres ahead, four minutes longer.'); }, 1400); },
+    take: () => { say('Taken out of the route.'); list.unshift(tyre); show('list'); }, list: () => { say(''); show('list'); },
+    close: () => { say(''); show('map', '.cn-bell'); if (!seenPop && !parked) pop(); }, stay: () => { say('Staying on this route.'); show('map', '.cn-bell'); }, other: () => { say('New route. You arrive at 11:20.'); show('map', '.cn-bell'); },
+    answer: (n, b) => said(n, /^\$/.test(b.textContent) ? `Answered ${b.textContent}` : b.textContent === 'Approve' ? 'Approved' : 'Declined', `${n.told.split(' ')[0]} is told in 5 seconds`), drop: (n) => said(n, 'Cleared', n.head || n.title),
+    clear: () => { const news = list.filter((x) => !x.ask && !x.warn && !x.said); before = list.slice(); news.slice(1).forEach((x) => { x.batch = news[0].id; }); list = list.filter((x) => !news.slice(1).includes(x)); const k = list.filter((x) => x.ask && !x.said).length; said(news[0], `${news.length} cleared`, k ? `${k} still ${k === 1 ? 'needs' : 'need'} an answer` : 'Nothing else is waiting'); news[0].many = before; },
+    undo: (n) => { clearTimeout(n.t); n.said = ''; if (n.muted) { n.muted = false; n.kind = n.was; } if (n.many) { const now = list; list = n.many.filter((x) => now.includes(x) || x.batch === n.id); n.many = null; } list.forEach((x) => { if (x.batch === n.id) x.batch = null; }); hf.announce('Undone'); show('list', `[data-id="${n.id}"] button`); },
+  };
+  let before; const tyre = list[0];
+  let calm = 0; // a bump in the road can press twice
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || e.timeStamp < calm) return; calm = e.timeStamp + 500; act[b.dataset.do](list.find((n) => n.id === b.closest('[data-id]')?.dataset.id), b); });
+  sim.addEventListener('click', (e) => { const b = e.target.closest('[data-park]'); if (b) park(b.dataset.park === '1'); });
+  function park(p) { parked = p; sim.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.park === '1') === p))); list.forEach((x) => { if (x.said && x.muted) { x.said = ''; clearTimeout(x.t); x.kind = 'Muted for this drive'; } else if (x.said) act.undo(x); }); say(''); hf.announce(p ? `Parked. All ${list.length} notifications are shown.` : 'Driving. Only what belongs on the road is shown.'); show(view === 'map' ? 'map' : 'list'); if (!p && view === 'map' && !seenPop) pop(); }
+  /* knob: turn to move, press to choose */
+  function knob(d) { const all = [...root.querySelectorAll('button')]; if (!all.length) return; let i = all.indexOf(document.activeElement); if (i < 0) i = d > 0 ? all.findIndex((b) => b.closest('.cn-row')) - 1 : 1; const b = all[Math.max(0, Math.min(all.length - 1, i + d))]; b.focus({ focusVisible: true }); b.scrollIntoView({ block: 'nearest' }); }
+  let turn = 0; addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { knob(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { if (sim.contains(e.target)) return; if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); knob(1); } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); knob(-1); } else if (e.key === 'Escape') { if (view === 'list') act.close(); else if (view === 'pop') act.stay(); else if (view !== 'map') act.list(); } });
+  hf.on('voice', (x) => {
+    const w = x.toLowerCase(), first = road().find((n) => n.aloud && !n.muted), byName = road().find((n) => n.aloud && w.includes(n.title.split(' ')[0].toLowerCase()));
+    if (view === 'read' && /repeat|again/.test(w)) act.again(); else if (view === 'read' && /next/.test(w)) act.next(); else if (view === 'read' && /mute/.test(w)) act.mute(); else if (view === 'pop' && /yes|take|other/.test(w)) act.other(); else if (view === 'pop' && /no|stay/.test(w)) act.stay();
+    else if (/garage/.test(w)) act.garage(); else if (/map|close|stop/.test(w)) act.close(); else if (/read|new|miss/.test(w) || byName) { if (byName || first) act.read(byName || first); else say('Nothing new to read.'); } else if (/notification/.test(w)) act.list(); else say('Say read, next, repeat, mute or map.');
+  });
+
+  say(''); show('list');
+  if (hf.preview) {
+    const steps = [() => { act.read(list[1]); }, () => { act.list(); }, () => park(true), () => park(false)];
+    let i = 0, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { steps[i](); i = (i + 1) % steps.length; }, 3000); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+</body>
+</html>

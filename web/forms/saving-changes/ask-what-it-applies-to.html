@@ -33,7 +33,7 @@
   #ask-sub { margin-top: -6px; }
   .opt .ui-spinner { width: 14px; height: 14px; }
   .gone { color: var(--text-muted); }
-  @media (max-width: 860px) { .crumb { display: none; } .ui-page { padding-top: var(--sp-5); } .on-list .ui-page { padding-bottom: 88px; } body:not(.on-list) .ui-tabbar { display: none; } }
+  @media (max-width: 860px) { .crumb { display: none; } .ui-page { padding-top: var(--sp-5); } .on-list .ui-page { padding-bottom: 88px; } .on-list .ui-topbar .ui-truncate { padding-left: var(--sp-2); } body:not(.on-list) .ui-tabbar { display: none; } }
   @media (max-width: 640px) {
     .do .ui-btn { flex: 1; } .after { flex-basis: 100%; margin: 4px 0 0; } .text { min-height: 44px; } .after .text { min-height: 0; padding-block: 12px; margin-block: -12px; } .opt__more { margin-top: -8px; padding-bottom: 4px; padding-left: 42px; } .opt__more.when { padding-bottom: 12px; padding-top: 8px; } .see { margin: 0 0 var(--sp-2); max-height: 30vh; }
     .stay .text { margin-left: -4px; } #ask .ui-dialog__foot { flex-wrap: wrap; } #ask-back { flex: 1 1 96px; } #ask-go { flex: 3 1 176px; white-space: normal; }
@@ -126,14 +126,14 @@ function faults(v) {
   if (v.title === '') e.title = 'Give the product a name';
   if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
   if (!/^\d+\.\d\d$/.test(v.price)) e.price = v.price ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
-  if (!/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  if (!/^\d+$/.test(v.stock)) e.stock = 'Use a whole number, 0 or more';
   return e;
 }
 const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
 const fault = (id, message) => { const p = by(id + '-e'); if (!p) return; if (message) { by(id).setAttribute('aria-invalid', 'true'); $('span', p).textContent = message; } else by(id).removeAttribute('aria-invalid'); p.hidden = !message; };
 const tell = (tone, html) => { by('after').className = 'after' + (tone ? ' is-' + tone : ''); by('after').innerHTML = html; };
 const good = (words, undo) => { back = undo; tell('good', `${ui.icon('check', 'sm')}<span>${words}${undo ? ' <button class="ui-link text" type="button" id="undo">Undo</button>' : ''}</span>`); };
-const refuse = (e) => { for (const f of fields()) fault(f.id, e[f.id]); const ids = Object.keys(e); goTo = null; tell('bad', `Not saved. ${n(ids.length, 'answer')} to fix`); by(ids[0]).focus(); };
+const refuse = (e) => { for (const f of fields()) fault(f.id, e[f.id]); const ids = Object.keys(e); goTo = null; tell('bad', `Not saved. ${n(ids.length, 'field')} to fix`); by(ids[0]).focus(); };
 
 /* ---- what the page shows ---- */
 function paint() {
@@ -226,7 +226,7 @@ async function commit(v, to, button) {
   last = time; const typed = readAll(); saved = Object.fromEntries(fields().map((f) => [f.id, r[f.id]]));
   for (const f of fields()) if (typed[f.id] === was[f.id] || typed[f.id] === v[f.id]) by(f.id).value = saved[f.id];
   head(); paint(); const more = diff().length;
-  good(esc(words) + (more ? ` ${n(more, 'new change')} since.` : ''), () => { if (kind === 'product') PRODUCTS[at] = shot; else RUN.splice(0, RUN.length, ...shot); const typed = readAll(), now = saved; saved = was; put(Object.fromEntries(fields().map((f) => [f.id, typed[f.id] === now[f.id] ? was[f.id] : typed[f.id]]))); head(); paint(); tell('', 'Undone. Everything is as it was before you saved'); by('save').focus({ focusVisible: false }); });
+  good(esc(words) + (more ? ` ${n(more, 'new change')} since.` : ''), () => { if (kind === 'product') PRODUCTS[at] = shot; else RUN.splice(0, RUN.length, ...shot); const typed = readAll(), now = saved; saved = was; last = ''; put(Object.fromEntries(fields().map((f) => [f.id, typed[f.id] === now[f.id] ? was[f.id] : typed[f.id]]))); head(); paint(); tell('', 'Undone. Everything is as it was before you saved'); by('save').focus({ focusVisible: false }); });
   if (by('ask').open) { q.sent = true; ui.close('ask'); } if (goTo) { const to = goTo; const k = kind, i = at; toList(to); ui.toast(words, { kind: 'good', action: 'Undo', ms: 10000, onAction() { if (k === 'product') PRODUCTS[i] = shot; else RUN.splice(0, RUN.length, ...shot); toList(kind); ui.toast('Undone. Everything is as it was before you saved'); } }); }
 }
 by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); });

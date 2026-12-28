@@ -30,7 +30,7 @@
   .head__name { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; min-height: 40px; margin-top: var(--sp-2); padding: 4px 8px 4px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .head__name:hover { background: var(--wash-1); } .head__name span { min-width: 0; overflow-wrap: anywhere; }
   .head__cost { margin-top: 6px; padding-left: 13px; } .head__cost .ui-muted { white-space: nowrap; }
   .sum { margin: var(--sp-5) 0 0; padding: var(--sp-4) 0; border-block: 1px solid var(--line-press); text-align: center; font-size: var(--fs-16); line-height: 24px; }
-  .stick { position: sticky; top: 0; z-index: 4; height: 0; } .stick > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); padding: 10px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); visibility: hidden; } .stick.is-on > div { visibility: visible; } .stick b { font-weight: var(--fw-strong); }
+  .stick { position: sticky; top: 0; z-index: 4; height: 0; } .stick > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); padding: 10px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); visibility: hidden; } .stick.is-on > div { visibility: visible; } .stick b { font-weight: var(--fw-strong); } .stick span:last-child { text-align: right; }
   .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px) minmax(0, 1fr); gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 8px 0; box-sizing: border-box; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
   .rows .v { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); overflow-wrap: anywhere; } .rows .v:last-child { text-align: right; } .rows .v.is-best { color: var(--text); font-weight: var(--fw-strong); } .rows .v.is-even { color: var(--text); }
   .rows .f { text-align: center; line-height: 20px; color: var(--text-muted); } .rows .v small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
@@ -42,7 +42,7 @@
   @media (max-width: 620px) {
     .two { padding: var(--sp-4) var(--sp-4) var(--sp-6); } h1 { font-size: 22px; line-height: 28px; margin-bottom: var(--sp-4); } .heads, .stick > div, .buy { gap: var(--sp-3); }
     .head__name { min-height: 44px; font-size: var(--fs-14); } .head__pic .ui-btn { background: none; border: 0; } .head__pic .is-prev { left: -8px; } .head__pic .is-next { right: -8px; }
-    .rows > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp-3); } .rows .f { grid-column: 1 / -1; grid-row: 1; text-align: left; font-size: var(--fs-13); } .rows > li { align-items: start; } .rows .v:last-child { text-align: left; } .group { text-align: left; }
+    .rows > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp-3); } .rows .f { grid-column: 1 / -1; grid-row: 1; text-align: left; font-size: var(--fs-13); } .rows > li { align-items: start; } .rows .v:last-child { text-align: left; } .group, .stick span:last-child { text-align: left; }
     .head__cost { padding-left: 0; } .sum { text-align: left; }
   }
 </style>
@@ -144,7 +144,7 @@ function draw() {
     const v = (i) => `<span class="v${a === i ? ' is-best' : a < 0 ? ' is-even' : ''}"><span class="ui-sr">${ds[i].name}: </span>${f.show(ds[i]) ?? '<span class="none">Not published</span>'}${a === i ? `<small>${f.more(Math.abs(f.n(ds[0]) - f.n(ds[1])))}</small>` : ''}</span>`;
     return `<li>${v(0)}<span class="f">${f.name}</span>${v(1)}</li>`; }).join('')}</ul>` : ''; }).join('');
   const open = $('#same').open; $('#same').hidden = !alike.length;
-  $('#same').innerHTML = `<summary>${alike.length} more lines are the same in both</summary><dl class="ui-dl ui-dl--rows">${alike.map((f) => `<div><dt>${f.name}</dt><dd>${shown(f, ds[0])}</dd></div>`).join('')}</dl>`; $('#same').open = open;
+  $('#same').innerHTML = `<summary>${alike.length === 1 ? '1 more line is' : `${alike.length} more lines are`} the same in both</summary><dl class="ui-dl ui-dl--rows">${alike.map((f) => `<div><dt>${f.name}</dt><dd>${shown(f, ds[0])}</dd></div>`).join('')}</dl>`; $('#same').open = open;
   $('#buy').innerHTML = ds.map((d) => `<button class="ui-btn ui-btn--lg" data-buy="${d.id}">${cart.has(d.id) ? `${ui.icon('check', 'sm')}In cart` : `Add ${d.name}`}</button>`).join('');
 }
 /* The page stays where it is, so the same line can be read again with the new desk. The two are never the same: the other one is stepped over. */
@@ -152,7 +152,7 @@ function put(i, id, focus) { if (pair[1 - i] === id) pair.reverse(); else pair[i
 function step(i, by, focus) { const ids = DESKS.map((d) => d.id).filter((id) => id !== pair[1 - i]), at = ids.indexOf(pair[i]); put(i, ids[(at + by + ids.length) % ids.length], focus); }
 function choose(i, by) {
   side = i; $('#choose-h').textContent = `Compare ${desk(pair[1 - i]).name} with`;
-  $('#choose-list').innerHTML = DESKS.filter((d) => d.id !== pair[1 - i]).map((d) => `<button class="pick" data-pick="${d.id}"${d.id === pair[i] ? ' aria-current="true"' : ''}>${deskPic(d)}<span class="ui-two"><span>${d.name}</span><small>${d.w} × ${d.d} cm, ${d.load} kg</small></span><span class="ui-num">${dollars(d.price)}</span></button>`).join('');
+  $('#choose-list').innerHTML = DESKS.filter((d) => d.id !== pair[1 - i]).map((d) => `<button class="pick" data-pick="${d.id}"${d.id === pair[i] ? ' aria-current="true" autofocus' : ''}>${deskPic(d)}<span class="ui-two"><span>${d.name}</span><small>${d.w} × ${d.d} cm, ${d.load} kg</small></span><span class="ui-num">${dollars(d.price)}</span></button>`).join('');
   ui.open('choose', by);
 }
 document.addEventListener('click', (e) => {
@@ -160,7 +160,7 @@ document.addEventListener('click', (e) => {
   if (b.dataset.step) step(+b.dataset.side, +b.dataset.step, b.id);
   else if (b.dataset.choose) choose(+b.dataset.choose, b);
   else if (b.dataset.pick) { const i = side; ui.close('choose'); put(i, b.dataset.pick); requestAnimationFrame(() => document.getElementById(`name-${i}`).focus({ preventScroll: true })); }
-  else if (b.dataset.buy) { const d = desk(b.dataset.buy); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`); cart.add(d.id); draw(); $(`[data-buy="${d.id}"]`).focus({ preventScroll: true }); ui.toast(`${d.name} is in your cart, ${dollars(d.price)}`, { action: 'Undo', onAction() { cart.delete(d.id); draw(); } }); }
+  else if (b.dataset.buy) { const d = desk(b.dataset.buy); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`, { action: 'Remove', onAction() { cart.delete(d.id); draw(); } }); cart.add(d.id); draw(); $(`[data-buy="${d.id}"]`).focus({ preventScroll: true }); ui.toast(`${d.name} is in your cart, ${dollars(d.price)}`, { action: 'Undo', onAction() { cart.delete(d.id); draw(); } }); }
 });
 /* Swipe a picture: the next or the last desk on that side. 48 px is enough, less springs back. */
 let drag = null;

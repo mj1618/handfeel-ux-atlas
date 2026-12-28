@@ -4,12 +4,12 @@
 Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Marked courses with several tasks, and people who come mainly to see what is due and what they got.
 - Avoid when: Nothing is handed in, or people should wander and explore.
 - Gains: Nothing is missed: late and due come first; Each task lists the lessons it needs; Mark, feedback and weight in one place
-- Costs: Turns learning into ticking off tasks; Lessons without a task hardly show; Somebody with nothing due sees an almost empty top
+- Costs: Turns learning into ticking off tasks; Lessons without a task are only in another tab; Somebody with nothing due sees an almost empty top
 - Seen in: Google Classroom, Canvas
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/assignments-and-due-dates-page.html (add `?state=late`, `?state=nothing-due`, `?state=all-marked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page-phone.jpg)
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The date stands above the name, the state at the right. The open row holds the lessons and a wide Hand in button. Mark and next lesson follow after all rows.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. Below it a plain Carry on button of full width. The date stands above the name, the state at the right. The open row holds the lessons and a wide Hand in button. The mark so far, next class and message follow after all rows.
 
 ## Accessibility
 
@@ -84,3 +84,11 @@ The date stands above the name, the state at the right. The open row holds the l
 - [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+
+## Tested by agents, not by people
+
+- Feel: Work first. The task, its date and the lessons it needs are open before you press anything.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
+- Easy: Nothing to press to see what is due and what is missing for it; Marks and feedback one press away
+- Hard: With the keyboard, Carry on is the 20th stop on a wide screen; Lessons are only in the other tab, in a list of 44 rows
+- Verdict: ship

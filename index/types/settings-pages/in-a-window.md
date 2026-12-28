@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Behind: the page you were on, here the orders, only lightly darkened (16%), so its colours can still be judged.
+1. Behind: the page you were on, here the orders, darkened by about a quarter in light and dark themes, so its colours can still be judged.
 2. Dialog, 728 by 520 px, the same size for every topic. Left, 196 px: “My settings”, Appearance, Tables, Sounds, Shortcuts, and at the foot “Only for you. Changes save automatically.”
 3. Right: topic name, a close button, then rows of about 60 px: name at the left, control at the right. No Save, no OK.
 4. Appearance: theme with three small pictures (same as device, light, dark) and text size. Tables: row height, rows per page, date format, two optional columns. Sounds: two switches, volume, Play. Shortcuts: each command with its key and Change.

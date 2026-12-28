@@ -108,8 +108,12 @@ Goals:
 | Year planner | 1/5 | 0 | 1/5 | 2.2 | 1/5 | 0.6 | 1/5 | 1.8 | 0 |
 | Calendar of missing entries | 0/5 | 0.2 | 1/5 | 1.2 | 0/5 | 0.2 | 1/5 | 1.2 | 0 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/calendars-on-kiosk/component.json)
+
 ## Often used with it
 
-[Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=calendars. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.json

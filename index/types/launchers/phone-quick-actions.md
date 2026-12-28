@@ -3,7 +3,7 @@
 
 On a phone, one button opens a sheet with the most likely actions.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone use between other things: at a front desk, on the way, with one hand.
@@ -18,9 +18,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Wide button at the bottom of the screen
 2. Sheet from below with a grip
-3. Now: up to three actions with the name and the reason ("25 minutes late")
+3. Suggested: up to three actions with the name and the reason ("25 minutes late")
 4. New: four buttons, two by two
-5. People you had open: four faces
+5. Recent patients: four faces
 6. Search field at the bottom edge, nearest to the thumb
 
 ## Flow
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Now is worked out from the day: who is next, who is late, who is about to arrive and owes money
+- Suggested is worked out from the day: who is next, who is late, who is about to arrive and owes money
 - An action goes away once it no longer applies, and the next one moves up
 - Actions that need more than a tap open a screen, not a second sheet
 - A person’s sheet starts with check in and call. Cancelling is last and red
@@ -41,11 +41,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Usual: Now, New, People
+- Usual: Suggested, New, Recent patients
 - One person: name and their actions, with a back arrow when it was reached from the sheet
 - Typing: up to seven matches in place of the groups
 - Nothing found: says so
-- Nothing likely: the Now group is left out
+- Nothing likely: the Suggested group is left out
 
 ## Keyboard
 

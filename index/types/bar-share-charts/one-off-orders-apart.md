@@ -24,6 +24,7 @@ A new idea of this library, not seen in a product yet. A ranking hides that one 
 5. Then 2 smaller categories in one row without a place, and a last row with the total and its change
 6. Below: 4 one-off orders, $123,100, with a select for the limit
 7. One line per order: tick box, customer, order number and date, how much of its category it is, amount
+8. When something is left out, a sentence below: the orders are only hidden in this chart, and whether last year had any of that size
 
 ## Flow
 
@@ -95,5 +96,4 @@ Name, figure and change on one line, the bar below. Moved rows have their place 
 - Reached 4 of 12 goals, 0.5 presses on average, ease 3.5 of 7
 - Easy: The title already names the suspicious order; Outlines keep the full figure in sight
 - Hard: Two sets of figures: easy to quote the wrong one; Pressing a striped bar does nothing; the orders are below
-- Still open: The change compares sales without the large orders with all of 2025, which is only fair because 2025 had none; the page does not say so
 - Verdict: ship

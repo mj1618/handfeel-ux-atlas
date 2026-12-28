@@ -136,7 +136,8 @@
     .rail a[aria-current] { border-color: var(--accent); }
     .when { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .when .rows { margin-top: 0; }
   }
-  .rail i { font-style: normal; }
+  .rail i, .rail em { font-style: normal; }
+  @media (min-width: 861px) { .rail em { display: none; } }
   @media (max-width: 640px) { .week__h .ui-btn { min-width: 45px; } .is-far { flex-wrap: wrap; } .is-far > div { flex-basis: 100%; } .is-far > .ui-btn { flex: 1; } }
 </style>
 </head>
@@ -386,7 +387,7 @@
   const weekLeft = (w) => inWeek(w).filter((i) => i.k !== 'class' && !isDone(i) && !excused(i)).length;
   const weekWord = (w) => { const n = weekLeft(w), now = nowWeek(); return !n ? `${ic('check')}<span class="ui-sr">Done</span>` : w < now ? (S.late ? 'Before you' : `${n} left`) : w === now ? 'This week' : ''; };
   const span = (w) => `${md(wk(w))} to ${md(D.addDays(wk(w), 6))}`;
-  const rail = () => `<nav aria-label="Weeks"><ol class="rail">${WEEKS.slice(1).map((t, k) => { const w = k + 1; return `${S.brk && w === 5 ? `<li class="rail__break">No class, ${md(D.addDays(wk(5), -7))} to ${md(D.addDays(wk(5), -1))}</li>` : ''}<li class="${w === nowWeek() ? 'is-now' : ''}"><a href="#/w/${w}" ${w === S.week ? 'aria-current="true"' : ''}><span><b>Week ${w}</b><small style="display:block">${md(wk(w))}<i> to ${md(D.addDays(wk(w), 6))}</i></small></span><span>${weekWord(w)}</span></a></li>`; }).join('')}</ol></nav>`;
+  const rail = () => `<nav aria-label="Weeks"><ol class="rail">${WEEKS.slice(1).map((t, k) => { const w = k + 1; return `${S.brk && w === 5 ? `<li class="rail__break">No class, ${md(D.addDays(wk(5), -7))} to ${md(D.addDays(wk(5), -1))}</li>` : ''}<li class="${w === nowWeek() ? 'is-now' : ''}"><a href="#/w/${w}" ${w === S.week ? 'aria-current="true"' : ''}><span><b><i>${t}</i><em>Week ${w}</em></b><small style="display:block"><i>Week ${w}, ${md(wk(w)).slice(0, wk(w).getMonth() === D.addDays(wk(w), 6).getMonth() ? -4 : 9)} to ${md(D.addDays(wk(w), 6))}</i><em>${md(wk(w))}</em></small></span><span>${weekWord(w)}</span></a></li>`; }).join('')}</ol></nav>`;
   function week(w) {
     const l = inWeek(w), c = l.findIndex((i) => i.k === 'class'), cl = l[c], a = l.slice(0, c), z = l.slice(c + 1), now = nowWeek(), m = cl.mod, far = now <= 10 && w !== now;
     const part = (h, sub, html) => `<section class="when"><div><h3>${h}</h3><p>${sub}</p></div><div>${html}</div></section>`;

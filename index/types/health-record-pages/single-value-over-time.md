@@ -4,7 +4,7 @@
 A sentence and a line show where one value is heading, with what was done marked on it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Blood pressure, blood sugar, weight and other values that are measured often and treated.
 - Avoid when: There are only one or two readings, or many different tests to go through.
@@ -17,12 +17,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Measurements at the left, 248 px: name and newest value with a word, the chosen one marked
-2. Name of the value, then the direction as title: “Your blood pressure is coming down”, and one line with start, now and goal
-3. Period: 6 months, 1 year, all. Unit switch where two units are common. Button: Add a reading
-4. Chart, 330 px high: usual range as a pale band, or goal lines for a value with two numbers. Dots for readings, last value written at the end
-5. Dashed lines with words for what was done: “Dose raised to 5 mg”
-6. Two columns: what it means and what to do, and every reading with date, place, value and change
-7. What comes next and the rest of the record
+2. If another value needs the patient, one grey line above the title: “Your iron is low. It needs something from you. What to do”
+3. Name of the value, then the direction as title: “Your blood pressure is coming down”, and one line with start, now and goal
+4. Period: 6 months, 1 year, all. Unit switch where two units are common. Button: Add a reading
+5. Chart, 330 px high: usual range as a pale band, or goal lines for a value with two numbers. Dots for readings, last value written at the end
+6. Dashed lines with words for what was done: “Dose raised to 5 mg”
+7. Two columns: what it means and what to do, and every reading with date, place, value and change
+8. What comes next and the rest of the record
 
 ## Flow
 
@@ -34,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
+- “What to do” opens that value. The line goes when it is open or its test is booked
 - The time axis is true to scale, so months without readings are wide
 - Opens with 1 year for home readings and with all for yearly tests. A period with fewer than three readings is not offered
 - The scale is chosen from the readings and the range together, so the band is always visible
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list of measurements becomes a menu above the title. The chart is 260 px high with fewer dates, and labels lean to the side with room. Add a reading stays above the chart.
+The list of measurements becomes a menu above the title. The chart is 260 px high with fewer dates, and labels lean to the side with room. Add a reading stays above the chart. The line about another value stays above the title, because the menu hides the other values.
 
 ## Accessibility
 
@@ -88,3 +90,11 @@ The list of measurements becomes a menu above the title. The chart is 260 px hig
 - [Results table by date](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+
+## Tested by agents, not by people
+
+- Feel: One question, answered fully: the title says the direction and the line proves it.
+- Reached 12 of 12 goals, 2.6 presses on average, ease 4.7 of 7
+- Easy: Before and after the higher dose is in the title, the sentence and the line; Every value has a direction in words, not only a chart
+- Hard: The other values are hidden in a menu on a phone; Everything that is not a measurement is below the readings
+- Verdict: ship

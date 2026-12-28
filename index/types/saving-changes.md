@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Save and Cancel buttons (`save-button`)
 
-Save and Cancel stand under the form. The result appears right beside them. Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it. Avoid when: The form is so long that Save is off the screen, or people write in it for hours. In the test: Nothing to learn. The answer stands where the hand already is.
+Save and Cancel stand under the form. The result appears right beside them. Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it. Avoid when: The form is so long that Save is off the screen, or people write in it for hours. In the test: Nothing to learn, and the answer stands beside the button you just pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/save-button.html)
 
 ### 2. Unsaved changes bar (`bar-when-changed`)
 
-A bar comes up with the first change: 3 unsaved changes, Discard, Save. Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details. Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself. In the test: Always says how things stand, in one place. The clearest about what is waiting.
+A bar comes up with the first change: 3 unsaved changes, Discard, Save. Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details. Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself. In the test: You always know how many changes wait, and each can be taken back before or after.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/bar-when-changed.html)
 
 ### 3. Autosave with a status line (`saves-itself`)
 
-No Save button. A line beside the title says Saving, Saved or Not saved. Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go. Avoid when: A change takes effect for other people at once, such as prices, access rights or anything public. Then use a bar or a draft. In the test: Calm. You forget about saving, until you want something back.
+No Save button. A line beside the title says Saving, Saved or Not saved. Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go. Avoid when: A change takes effect for other people at once, such as prices, access rights or anything public. Then use a bar or a draft. In the test: Quiet. Saving is off your mind until you want something back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/saves-itself.html)
 
 ### 4. Edit one section at a time (`section-by-section`)
 
-The page shows plain text. Edit opens one section as a form, with its own Save. Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending. Avoid when: People change most of the page in one go, or two sections must change together to make sense. In the test: Reads like a page and edits like a small form. Safe, a little slower.
+The page shows plain text. Edit opens one section as a form, with its own Save. Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending. Avoid when: People change most of the page in one go, or two sections must change together to make sense. In the test: Reads like a page, edits like a small form. Safe, and a little slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/section-by-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/section-by-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/section-by-section.html)
 
 ### 5. Draft and publish (`draft-and-publish`)
 
-Edits go into a draft. The live page changes only when you press Publish. Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations. Avoid when: Only the team sees it and nobody would mind a half-finished state for a minute. In the test: You can try anything, because nobody sees it. The last look before publishing gives confidence.
+Edits go into a draft. The live page changes only when you press Publish. Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations. Avoid when: Only the team sees it and nobody would mind a half-finished state for a minute. In the test: Free to try things, because nobody sees them. The list before publishing gives confidence.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/draft-and-publish.html)
 
 ### 6. Ask what the change applies to (`ask-what-it-applies-to`)
 
-Save asks how far the change goes: new orders only, existing quotes too, or from a date. Best for: Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries. Avoid when: The changed value belongs to this record alone. Then save without a question, or it is soon pressed away unread. If the answer is always the same, one line under the field is enough: A new price applies to new orders only. In the test: A pause at the right moment. You see in numbers what will change and what stays before anything is saved.
+Save asks how far the change goes: new orders only, existing quotes too, or from a date. Best for: Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries. Avoid when: The changed value belongs to this record alone. Then save without a question, or it is soon pressed away unread. If the answer is always the same, one line under the field is enough: A new price applies to new orders only. In the test: A pause at the right moment: what will change and what stays, in numbers, before anything is saved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/ask-what-it-applies-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/ask-what-it-applies-to-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/ask-what-it-applies-to.html)
 
 ### 7. Edit conflict: compare and choose (`someone-else-changed-it`)
 
-A colleague saved first: see both versions side by side and choose which to keep. Best for: Any shared record without live editing together: products, customers, bookings, settings, articles. Avoid when: Everybody edits live in the same document, or only one person ever changes it. In the test: An interruption, but a short one: small questions, and it is clear whose version is whose.
+A colleague saved first: see both versions side by side and choose which to keep. Best for: Any shared record without live editing together: products, customers, bookings, settings, articles. Avoid when: Everybody edits live in the same document, or only one person ever changes it. In the test: An interruption, but a short one. It is always clear whose value is whose.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html)
 
 ## Pitfalls
@@ -88,33 +88,33 @@ A colleague saved first: see both versions side by side and choose which to keep
 
 agent-driven browser session (Chromium), same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A short form or a dialog: **Save and Cancel buttons**. 2 presses to correct one thing and nothing to learn. A mistake that was already saved took 3 presses, so add an Undo where that matters.
-- Best for A settings page or a record with many fields: **Unsaved changes bar**. Every change with its old value in 1 press, and 1 press took back a save. The only option with both.
-- Best for Long writing, or a bad connection: **Autosave with a status line**. Nothing to press for saving, and leaving took 1 press without a question. Taking back a saved mistake took 3.
-- Best for A record that is mostly read: **Edit one section at a time**. Plain text until you press Edit, and Undo stays beside the heading after saving. Leaving with an open section took 3 presses.
-- Best for A page that customers see: **Draft and publish**. Leaving half way took 1 press and changed nothing for visitors. A small correction takes 3 presses, the most of all.
-- Best for Two people in the same record: **Edit conflict: compare and choose**. Showed whose value is whose without a press, and 2 presses settled three clashes. It is an addition to the others, not a replacement.
-- Best for A price, a rate or one date of a series that other records use: **Ask what the change applies to**. 4 presses put the new price on new orders and 6 open quotes, and named the 212 invoices that keep the old one. No other option here offers that choice. A plain correction takes 3 presses instead of 2, so ask only when it matters.
+- Best for A short form or a dialog: **Save and Cancel buttons**. 2 presses to put one thing right and 1 to drop two changes. After saving nothing is offered to go back: the old value had to be typed again.
+- Best for A settings page or a record with many fields: **Unsaved changes bar**. The best all round: 1 press dropped two changes, 1 took back a save, 1 got through after a failure. It only costs a question on leaving.
+- Best for Long writing, or a bad connection: **Autosave with a status line**. No press to save and 1 to leave, without a question. Mistakes save themselves too: 3 presses to go back, the most of all.
+- Best for A record that is mostly read: **Edit one section at a time**. Plain text until you press Edit, and an Undo that stays beside the heading. Leaving with an open change took 3 presses.
+- Best for A page that customers see: **Draft and publish**. Leaving half way took 1 press and changed nothing for customers. In return a small correction takes 3 presses.
+- Best for Two people in the same record: **Edit conflict: compare and choose**. 2 presses settled three clashes, and Use both put two changes to one text together. It is added to one of the others, not used instead.
+- Best for A price, a rate or one date of a series that other records use: **Ask what the change applies to**. 4 presses put 6 open quotes on the new price, with one Undo, and named the 212 invoices that stay. A plain correction takes 3 presses instead of 2, so ask only when others use the value.
 
 Goals:
-1. Make one small correction to this mug and be certain it has stuck.
-2. That was wrong, and it has already gone through. Put back what stood there.
-3. Called away half way: get out of here without losing what is typed.
-4. What exactly is different from before?
-5. Hard: the line drops just as you finish. Lose nothing and get it through.
+1. Put one thing right about this mug and be sure it held.
+2. Two things were changed by mistake and nothing has been sent off. Get rid of both.
+3. It has already gone through, and it was wrong. Put the old value back.
+4. The phone rings. Go somewhere else and lose nothing half finished.
+5. Hard: the connection drops just as you finish. Get it in without typing it again.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Save and Cancel buttons | 5/5 | 1.4 | 4/5 | 5.2 | 5/5 | 1.4 | 4/5 | 5.2 | 2 |
+| Save and Cancel buttons | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
 | Unsaved changes bar | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.8 | 0 |
-| Autosave with a status line | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
-| Edit one section at a time | 5/5 | 1.4 | 4/5 | 6 | 5/5 | 1.4 | 4/5 | 6 | 2 |
-| Draft and publish | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
-| Ask what the change applies to | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
-| Edit conflict: compare and choose | 5/5 | 1.6 | 4/5 | 5.6 | 5/5 | 2 | 4/5 | 5.4 | 3 |
+| Autosave with a status line | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Edit one section at a time | 5/5 | 1.6 | 4/5 | 6.2 | 5/5 | 1.6 | 4/5 | 6.2 | 2 |
+| Draft and publish | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
+| Ask what the change applies to | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.4 | 0 |
+| Edit conflict: compare and choose | 5/5 | 2 | 4/5 | 5.4 | 5/5 | 2.4 | 4/5 | 5.2 | 3 |
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md)
+[Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=saving-changes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.json

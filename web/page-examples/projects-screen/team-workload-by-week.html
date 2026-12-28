@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team workload by week</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- Shell, the same in every option for the team ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.ui-app { grid-template-columns: 64px minmax(0, 1fr); }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+.title { min-width: 0; } .title h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } .title p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 860px) { .ui-app { grid-template-columns: minmax(0, 1fr); } }
+
+.desk { height: 100dvh; min-height: 480px; display: flex; flex-direction: column; min-width: 0; }
+.top { padding: 20px 24px 12px; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 24px 16px; } .verdict div { flex: 1 1 340px; min-width: 0; } .verdict p { margin: 0; line-height: 20px; color: var(--text-muted); } .verdict p:first-child { color: var(--text); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.scroll { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--line); scrollbar-width: thin; }
+.load { display: grid; grid-template-columns: 176px repeat(4, minmax(196px, 1fr)); min-width: 980px; } .load > * { min-width: 0; border-bottom: 1px solid var(--line); }
+.wh { position: sticky; top: 0; z-index: 3; padding: 10px 12px; background: var(--surface); } .wh b { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .wh small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .wh:first-child { left: 0; z-index: 4; }
+.p { position: sticky; left: 0; z-index: 2; display: flex; gap: 10px; align-items: flex-start; padding: 12px 8px 12px 24px; background: var(--surface); } .p b { display: block; line-height: 20px; font-weight: var(--fw-medium); } .p small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.cell { padding: 10px 12px; border-left: 1px solid var(--line); display: grid; gap: 8px; align-content: start; } .cell.is-now { background: color-mix(in oklab, var(--text) 2%, var(--surface)); }
+.cell.is-over { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .cell.is-no { box-shadow: inset 0 0 0 2px var(--line-field); }
+.sum { display: grid; gap: 5px; } .sum p { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .sum b { color: var(--text); font-weight: var(--fw-medium); } .sum .much { color: var(--bad); font-weight: var(--fw-strong); }
+.meter { position: relative; height: 5px; border-radius: 3px; background: color-mix(in oklab, var(--text) 11%, var(--surface)); overflow: hidden; display: flex; } .meter i { display: block; background: color-mix(in oklab, var(--text) 52%, var(--surface)); } .meter i + i { background: var(--bad); margin-left: 2px; }
+.chips { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; } .chips li { min-width: 0; }
+.chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 28px; padding: 3px 8px; border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--surface)); border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; } .chip span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .chip span:last-child { flex: none; font-variant-numeric: tabular-nums; color: var(--text-muted); } .chip:hover { border-color: var(--accent); } .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .chip .late { color: var(--warn); }
+.chip.is-late { border-color: var(--warn); } .chip.is-lifted { opacity: .4; }
+.other { display: flex; justify-content: space-between; gap: 8px; padding: 3px 9px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+.away { display: grid; place-items: center; min-height: 48px; height: 100%; border-radius: var(--r-md); background: repeating-linear-gradient(135deg, var(--surface-2) 0 4px, transparent 4px 9px); font-size: var(--fs-13); } .away span { padding: 2px 8px; border-radius: 4px; background: var(--surface); }
+.nobody-cell { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.ghost { position: fixed; left: 0; top: 0; z-index: 60; width: 220px; pointer-events: none; box-shadow: var(--shadow); background: var(--surface-float); } .is-dragging, .is-dragging * { cursor: grabbing !important; }
+.weektabs { display: none; }
+#pop { width: 380px; } #pop h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); text-wrap: balance; } #pop .sub { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+.give { display: grid; margin: 0; padding: 0; border: 0; min-width: 0; } .give legend { padding: 0 0 4px; font-weight: var(--fw-medium); } .give button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: calc(100% + 16px); margin: 0 -8px; min-height: 36px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .give button:hover { background: var(--wash-1); } .give button[aria-pressed="true"] { background: var(--wash-2); } .give button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .give button > span:last-child { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .give button > span.much { color: var(--bad); font-weight: var(--fw-medium); } .give button:disabled { cursor: default; color: var(--text-muted); background: none; }
+#pop .ui-segment { display: flex; } #pop .ui-segment button { flex: 1; padding-inline: 4px; } #pop .lab { margin: 0 0 6px; font-weight: var(--fw-medium); }
+.mid { padding: 24px; } .bones { display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 28px 24px; }
+
+@media (min-width: 861px) { .ui-tabbar { display: none; } }
+@media (max-width: 860px) {
+  .desk { height: auto; min-height: 100dvh; padding-bottom: 80px; } .top { padding: 14px 16px 8px; } .verdict { margin: 0 16px 16px; } .weektabs { display: flex; margin: 0 16px; } .scroll { overflow: visible; border: 0; } .load { display: block; min-width: 0; } .wh, .cell:not(.is-shown) { display: none; } .p { position: static; padding: 16px 16px 4px; border: 0; } .p small { display: inline; } .p b { display: inline; margin-right: 6px; } .cell { border-left: 0; padding: 4px 16px 16px; background: none; } .cell.is-now { background: none; } .chips { gap: 6px; } .chip { min-height: 44px; padding: 8px 12px; font-size: var(--fs-14); cursor: pointer; } .other { padding: 4px 12px; } .away { min-height: 44px; } #pop { width: auto; } .give button { min-height: 48px; }
+  .p.is-empty, .cell.is-empty { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="ui-app ui-app--rail">
+  <aside class="ui-sidebar"><div class="ui-switcher" style="margin-bottom:12px"><span class="ui-avatar ui-avatar--square ui-avatar--mark" role="img" aria-label="Northline Studio">N</span></div>
+    <nav aria-label="Main"><ul class="ui-nav">
+      <li><a class="ui-nav__item" href="#home" data-ui-tip="Home"><i data-ui-icon="home"></i><span>Home</span></a></li>
+      <li><a class="ui-nav__item" href="#projects" data-ui-tip="Projects"><i data-ui-icon="board"></i><span>Projects</span></a></li>
+      <li><a class="ui-nav__item" href="#mine" data-ui-tip="My tasks"><i data-ui-icon="check-circle"></i><span>My tasks</span></a></li>
+      <li><a class="ui-nav__item" href="#team" aria-current="page" data-ui-tip="Team"><i data-ui-icon="users"></i><span>Team</span></a></li>
+      <li><a class="ui-nav__item" href="#clients" data-ui-tip="Clients"><i data-ui-icon="briefcase"></i><span>Clients</span></a></li>
+    </ul></nav></aside>
+  <main class="ui-main"><div class="desk">
+    <header class="top"><div class="title"><h1>Team workload</h1><p>Hours of planned work against hours each person has, all projects</p></div></header>
+    <div class="verdict" id="verdict" role="status"></div>
+    <div class="ui-tabs weektabs" role="tablist" aria-label="Week" id="weektabs"></div>
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="People by week"><div class="load" id="load"></div></div>
+    <div class="mid" id="mid" hidden></div>
+  </div></main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#home"><i data-ui-icon="home"></i><span>Home</span></a><a href="#projects"><i data-ui-icon="board"></i><span>Projects</span></a><a href="#mine"><i data-ui-icon="check-circle"></i><span>My tasks</span></a><a href="#team" aria-current="page"><i data-ui-icon="users"></i><span>Team</span></a></nav>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<script>
+/* ---- Northline Studio builds a website for Bellwood Dental. The same project in every option. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const TODAY = ui.date.iso(ui.date.today()), OFF = ['2026-12-25', '2027-01-01', '2027-01-26'];
+const day = (iso) => ui.date.fromIso(iso), plus = (iso, n) => ui.date.iso(ui.date.addDays(day(iso), n));
+const isOff = (iso) => [0, 6].includes(day(iso).getDay()) || OFF.includes(iso);
+const workFrom = (iso) => { while (isOff(iso)) iso = plus(iso, 1); return iso; };
+const addWork = (iso, n) => { const s = Math.sign(n); for (n = Math.abs(n); n; n--) do iso = plus(iso, s); while (isOff(iso)); return iso; };
+const workDays = (a, b) => { if (b < a) return -workDays(b, a); let n = 0; while (a < b) { a = plus(a, 1); if (!isOff(a)) n++; } return n; }; // working days after a, up to b
+const dm = (iso) => `${day(iso).getDate()} ${ui.date.MONTHS[day(iso).getMonth()].slice(0, 3)}`, wdm = (iso) => `${ui.date.DAYS[day(iso).getDay()].slice(0, 3)} ${dm(iso)}`;
+const near = (iso) => iso === TODAY ? 'Today' : iso === plus(TODAY, 1) ? 'Tomorrow' : wdm(iso);
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const PEOPLE = { gh: ['Grace Holloway', 'Project lead', 3], tb: ['Tom Brennan', 'Designer', 2], mc: ['Mei Chen', 'Developer', 5], so: ['Samuel Okoro', 'Developer', 1], hw: ['Hannah Weiss', 'Writer', 4], dr: ['Daniel Rossi', 'Designer, 3 days a week', 6] };
+const nameOf = (p) => PEOPLE[p]?.[0] ?? 'Nobody yet', firstOf = (p) => nameOf(p).split(' ')[0], ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const face = (p, size = 'sm') => PEOPLE[p] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${ini(nameOf(p))}</span>` : `<span class="nobody" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+
+const by = (id) => document.getElementById(id), small = matchMedia('(max-width: 860px)');
+const WEEKS = [['2026-12-28', '28 to 31 Dec', 'This week, 4 days'], ['2027-01-04', '4 to 8 Jan', 'Next week'], ['2027-01-11', '11 to 15 Jan', 'In 2 weeks'], ['2027-01-18', '18 to 22 Jan', 'Launch on Friday']];
+const HAS = { gh: [30, 38, 38, 38], tb: [30, 38, 38, 38], dr: [22, 0, 22, 22], mc: [30, 38, 38, 38], so: [30, 38, 38, 38], hw: [30, 38, 38, 38] }, SKILL = { gh: 'lead', tb: 'design', dr: 'design', mc: 'build', so: 'build', hw: 'words' }, ORDER = ['mc', 'so', 'tb', 'dr', 'hw', 'gh'];
+const OTHER = () => ({ gh: [16, 20, 18, 18], tb: [20, 26, 16, 30], dr: [4, 0, 16, 18], mc: [9, 4, 22, 20], so: [4, 6, 30, 32], hw: [10, 8, 24, 20] });
+/* One line is one task in one week. A task that runs over two weeks has two lines */
+const J = (id, title, who, w, h, due, skill) => ({ id, title, who, w, h, due, skill });
+const WORK = () => [
+  J('home', 'Home page build', 'mc', 0, 14, '2026-12-30', 'build'), J('treat', 'Treatment pages build', 'mc', 1, 22, '2027-01-08', 'build'), J('loc', 'Location pages build', 'mc', 1, 12, '2027-01-08', 'build'), J('team', 'Dentist profiles build', 'mc', 1, 14, '2027-01-06', 'build'), J('fix', 'Corrections after the review', 'mc', 3, 12, '2027-01-20', 'build'),
+  J('book', 'Booking form', 'so', 0, 12, '2026-12-29', 'build'), J('cal1', 'Connect the form to the practice calendars', 'so', 0, 8, '2027-01-07', 'build'), J('cal2', 'Connect the form to the practice calendars', 'so', 1, 16, '2027-01-07', 'build'),
+  J('treatd', 'Treatment page design', 'tb', 0, 6, '2026-12-29', 'design'), J('check', 'Check on phones and for accessibility', 'tb', 2, 18, '2027-01-13', 'design'), J('locd', 'Location page design', 'dr', 0, 16, '2026-12-31', 'design'),
+  J('texts', 'Treatment texts, 12 pages', 'hw', 0, 12, '2026-12-23', 'words'), J('shoot', 'Photo shoot at the Carlton practice', 'hw', 1, 8, '2027-01-05', 'words'), J('photos', 'Choose and edit the photos', 'hw', 1, 14, '2027-01-08', 'words'),
+  J('plan0', 'Planning and weekly call', 'gh', 0, 6, null, 'lead'), J('plan1', 'Planning and weekly call', 'gh', 1, 6, null, 'lead'), J('review', 'Client review of the test site', 'gh', 2, 8, '2027-01-18', 'lead'), J('train', 'Training for the front desks', 'gh', 3, 6, '2027-01-20', 'lead'), J('live', 'Launch', 'gh', 3, 8, '2027-01-22', 'lead'),
+  J('privacy', 'Privacy page and cookie notice', null, 1, 4, '2027-01-08', 'words'), J('links', 'Send 140 old addresses to the new pages', null, 2, 8, '2027-01-12', 'build')];
+let work = WORK(), other = OTHER(), week = 1, phase = 'ready', openId = null;
+const get = (id) => work.find((j) => j.id === id), sum = (p, w, not) => work.filter((j) => j.who === p && j.w === w && j.id !== not).reduce((n, j) => n + j.h, 0) + other[p][w], room = (p, w, not) => HAS[p][w] - sum(p, w, not), hrs = (n) => `${n} h`;
+const late = (j) => !!j.due && WEEKS[j.w][0] > j.due, wk = (w) => w === 0 ? 'this week' : w === 1 ? 'next week' : `the week of ${dm(WEEKS[w][0])}`;
+
+function worst() { let out = null; ORDER.forEach((p) => WEEKS.forEach((_, w) => { const n = -room(p, w); if (n > 0 && (!out || n > out.n)) out = { p, w, n }; })); return out; }
+function wayOut({ p, w, n }) { // to somebody with the same trade and enough time; else to a later week that is still before the due date
+  const l = work.filter((j) => j.who === p && j.w === w).sort((a, b) => (a.h < n) - (b.h < n) || a.h - b.h);
+  for (const j of l) { const q = ORDER.filter((x) => x !== p && SKILL[x] === j.skill && HAS[x][w] && room(x, w) >= j.h).sort((a, b) => room(b, w) - room(a, w))[0]; if (q) return { j, who: q, w }; }
+  for (const j of l) { const v = WEEKS.findIndex(([d], i) => i > w && j.due && d <= j.due && room(p, i) >= j.h); if (v > 0) return { j, who: p, w: v }; } return null;
+}
+const chip = (j) => `<li><button type="button" class="chip${late(j) ? ' is-late' : ''}" data-id="${j.id}" title="${esc(j.title)}" aria-label="${esc(j.title)}, ${j.h} hours${late(j) ? `, planned after it is due on ${dm(j.due)}` : ''}. Press to move it."><span>${esc(j.title)}</span><span>${late(j) ? `<span class="late">due ${dm(j.due)}</span> ` : ''}${hrs(j.h)}</span></button></li>`;
+const sumHtml = (s, has) => { const over = s - has, top = Math.max(s, has); return `<p><span><b>${s}</b> of ${has} h</span><span class="${over > 0 ? 'much' : ''}">${over > 0 ? `${over} h too much` : over === 0 ? 'full' : `${-over} h free`}</span></p><div class="meter" aria-hidden="true"><i style="width:${Math.min(s, has) / top * 100}%"></i>${over > 0 ? '<i style="flex:1"></i>' : ''}</div>`; };
+
+function draw(focus) {
+  const ok = phase === 'ready'; by('verdict').hidden = by('scroll').hidden = !ok; by('weektabs').style.display = ok ? '' : 'none'; by('mid').hidden = ok;
+  if (!ok) { by('mid').innerHTML = phase === 'loading' ? `<div class="bones" aria-hidden="true">${'<span class="ui-skel"></span>'.repeat(30)}</div>` : `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The workload did not load</p><p>Nothing is lost. Do not hand out work before you can see it again.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; return; }
+  drawVerdict(); const act = focus ?? document.activeElement?.dataset?.id;
+  const cell = (p, w) => { const l = work.filter((j) => j.who === p && j.w === w), cls = `cell${w === 0 ? ' is-now' : ''}${w === week ? ' is-shown' : ''}`, name = `${p ? nameOf(p) : 'Nobody yet'}, ${WEEKS[w][1]}`;
+    if (p && !HAS[p][w]) return `<div class="${cls}" data-off role="group" aria-label="${name}"><div class="away"><span>Away</span></div></div>`;
+    return `<div class="${cls}${!p && !l.length ? ' is-empty' : ''}" data-p="${p ?? ''}" data-w="${w}" role="group" aria-label="${name}">${p ? `<div class="sum">${sumHtml(sum(p, w), HAS[p][w])}</div>` : ''}${l.length ? `<ul class="chips">${l.map(chip).join('')}</ul>` : ''}${p && other[p][w] ? `<div class="other"><span>Other projects</span><span>${hrs(other[p][w])}</span></div>` : ''}</div>`; };
+  const free = work.filter((j) => !j.who).length;
+  by('load').innerHTML = `<div class="wh"></div>${WEEKS.map(([, n, s]) => `<div class="wh"><b>${n}</b><small>${s}</small></div>`).join('')}${free ? `<div class="p${work.some((j) => !j.who && j.w === week) ? '' : ' is-empty'}">${face(null)}<span><b>Nobody yet</b><small>${matchMedia('(max-width: 860px)').matches ? `${work.filter((j) => !j.who && j.w === week).length} of ${free} in this week` : some(free, 'task')}</small></span></div>${WEEKS.map((_, w) => cell(null, w)).join('')}` : ''}${ORDER.map((p) => `<div class="p">${face(p)}<span><b>${nameOf(p)}</b> <small>${PEOPLE[p][1].replace(/,.*/, '')}</small></span></div>${WEEKS.map((_, w) => cell(p, w)).join('')}`).join('')}`;
+  $$('[role=tab]', by('weektabs')).forEach((b) => { const w = +b.dataset.value, n = ORDER.filter((p) => room(p, w) < 0).length; $('.ui-tab__n', b).innerHTML = n ? `<span class="ui-count ui-count--bad"><span class="ui-sr">too much for </span>${n}</span>` : ''; });
+  if (act && (focus || document.activeElement === document.body)) { const b = $(`.chip[data-id="${act}"]`); b?.focus({ preventScroll: true }); if (focus) b?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+}
+function drawVerdict() {
+  const o = worst(), free = work.filter((j) => !j.who), el = by('verdict'); 
+  if (!o) { el.innerHTML = `<div><p>Nobody has too much in the next four weeks</p><p>${free.length ? `${some(free.length, 'task has', 'tasks have')} nobody yet. ${ORDER.filter((p) => HAS[p][1]).sort((a, b) => room(b, 1) - room(a, 1)).slice(0, 1).map((p) => `${firstOf(p)} has the most room next week, ${hrs(room(p, 1))}.`)}` : 'Every task has somebody.'}</p></div>`; return; }
+  const way = wayOut(o), head = `${firstOf(o.p)} has ${some(o.n, 'hour')} too much ${wk(o.w)}`;
+  el.innerHTML = way ? `<div><p>${head}</p><p>${way.who !== o.p ? `${firstOf(way.who)} has ${hrs(room(way.who, way.w))} free and does the same work. “${esc(way.j.title)}” needs ${hrs(way.j.h)}.` : `“${esc(way.j.title)}” is due ${wdm(way.j.due)} and fits into ${wk(way.w)}.`}</p></div><button class="ui-btn ui-btn--primary" id="solve" data-j="${way.j.id}" data-p="${way.who}" data-w="${way.w}">${way.who !== o.p ? `Give it to ${firstOf(way.who)}` : `Move it to ${wk(way.w)}`}</button>` : `<div><p>${head}</p><p>Nobody who does this work has enough room, and nothing can wait. A date has to move, or somebody has to be hired in.</p></div><button class="ui-btn" id="dates">Open the timeline</button>`;
+}
+
+function move(id, who, w, focus = id) {
+  const j = get(id); if (j.who === who && j.w === w) return; const was = structuredClone(work), other_ = j.who !== who; j.who = who; j.w = w; if (small.matches) week = w; selectWeek(); draw(focus);
+  const over = who && -room(who, w), txt = who ? `${other_ ? `${firstOf(who)} has it now` : `Moved to ${wk(w)}`}: ${sum(who, w)} of ${hrs(HAS[who][w])}${over > 0 ? `, ${over} too much` : ''}${late(j) ? `. It is due ${wdm(j.due)}, before that week` : ''}` : 'Nobody has it now';
+  ui.toast(txt, { kind: over > 0 || late(j) ? 'warn' : 'good', action: 'Undo', onAction() { work = was; draw(id); ui.say('Undone'); } });
+}
+/* ---- Press a task: who could take it, and what that does to their week ---- */
+let popWeek = 0;
+function openPop(id) { openId = id; popWeek = get(id).w; fillPop(); ui.show(by('pop'), $(`.chip[data-id="${id}"]`), { align: 'start' }); }
+function fillPop() {
+  const j = get(openId), pop = by('pop'); pop.setAttribute('aria-label', `Move ${j.title}`);
+  pop.innerHTML = `<div class="ui-stack"><div><h2>${esc(j.title)}</h2><p class="sub">Bellwood Dental website, ${hrs(j.h)}${j.due ? `, due ${wdm(j.due)}` : ''}</p></div><div><p class="lab" id="pw">Week</p><span class="ui-segment" role="group" aria-labelledby="pw" id="popweek">${WEEKS.map(([d], w) => `<button aria-pressed="${w === popWeek}" data-value="${w}">${dm(d)}</button>`).join('')}</span>${j.due && WEEKS[popWeek][0] > j.due ? `<p class="ui-small" style="margin:6px 0 0;color:var(--warn)">That is after it is due.</p>` : ''}</div>
+    <fieldset class="give"><legend>Who does it</legend>${[...ORDER].sort((a, b) => (SKILL[b] === j.skill) - (SKILL[a] === j.skill)).map((p) => { const off = !HAS[p][popWeek], s = sum(p, popWeek, j.id) + j.h, over = s - HAS[p][popWeek]; return `<button type="button" data-give="${p}" aria-pressed="${j.who === p && j.w === popWeek}"${off ? ' disabled' : ''}>${face(p)}<span>${nameOf(p)}</span><span class="${over > 0 && !off ? 'much' : ''}">${off ? 'Away' : `${s} of ${HAS[p][popWeek]} h`}</span></button>`; }).join('')}</fieldset></div>`;
+}
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#popweek')) { popWeek = +e.detail.value; fillPop(); $(`#popweek [data-value="${popWeek}"]`).focus(); } if (e.target.closest('#weektabs') && +e.detail.value !== week) { week = +e.detail.value; draw(); } });
+document.addEventListener('click', (e) => {
+  if (dragged) { dragged = false; return; } const on = (s) => e.target.closest(s); let b;
+  if (b = on('[data-give]')) { const id = openId, p = b.dataset.give, w = popWeek; ui.hide(by('pop')); return move(id, p, w); }
+  if (b = on('#solve')) { move(b.dataset.j, b.dataset.p, +b.dataset.w); return; }
+  if (on('#dates')) return ui.toast('This opens the timeline of the project', { kind: 'info' });
+  if (on('#again')) { phase = 'loading'; draw(); return setTimeout(() => { phase = 'ready'; draw(); }, 800); }
+  if (b = on('.chip')) openPop(b.dataset.id);
+});
+by('weektabs').innerHTML = WEEKS.map(([d], w) => `<button class="ui-tab" role="tab" aria-controls="load" data-value="${w}"${w === week ? ' aria-selected="true"' : ''}>${dm(d)} <span class="ui-tab__n"></span></button>`).join('');
+const selectWeek = () => $$('[role=tab]', by('weektabs')).forEach((b) => { const is = +b.dataset.value === week; b.setAttribute('aria-selected', is); b.tabIndex = is ? 0 : -1; });
+
+/* ---- Drag to another person or week: the target shows its new sum before you let go ---- */
+let press = null, drag = null, dragged = false;
+document.addEventListener('pointerdown', (e) => { dragged = false; const c = e.target.closest?.('.chip'); if (!c || e.button || e.pointerType !== 'mouse' || small.matches) return; press = { id: c.dataset.id, c, x: e.clientX, y: e.clientY }; });
+document.addEventListener('pointermove', (e) => {
+  if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 4) { drag = press; press = null; dragged = true; const g = document.createElement('div'); g.className = 'chip ghost'; g.innerHTML = drag.c.innerHTML; document.body.append(g); drag.g = g; drag.c.classList.add('is-lifted'); document.documentElement.classList.add('is-dragging'); getSelection().removeAllRanges(); }
+  if (!drag) return; drag.g.style.transform = `translate(${Math.min(e.clientX + 10, innerWidth - 232)}px, ${e.clientY + 10}px)`;
+  const s = by('scroll'), r = s.getBoundingClientRect(); if (e.clientY > r.bottom - 36) s.scrollTop += 9; else if (e.clientY < r.top + 60) s.scrollTop -= 9;
+  const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cell'); if (c === drag.on) return; clear(); drag.on = c; if (!c) return; if (c.dataset.off !== undefined) return c.classList.add('is-no'); c.classList.add('is-over');
+  const p = c.dataset.p, w = +c.dataset.w, box = $('.sum', c); if (box) { drag.old = [box, box.innerHTML]; box.innerHTML = sumHtml(sum(p, w, drag.id) + get(drag.id).h, HAS[p][w]); }
+});
+function clear() { $$('.is-over, .is-no').forEach((n) => n.classList.remove('is-over', 'is-no')); if (drag?.old) { drag.old[0].innerHTML = drag.old[1]; drag.old = null; } }
+function land(cancel) { const d = drag; clear(); drag = null; d.g.remove(); d.c.classList.remove('is-lifted'); document.documentElement.classList.remove('is-dragging'); if (cancel || !d.on) return; if (d.on.dataset.off !== undefined) return ui.toast('Daniel is away that week', { kind: 'warn' }); move(d.id, d.on.dataset.p || null, +d.on.dataset.w); }
+document.addEventListener('pointerup', () => { press = null; if (drag) land(); }); document.addEventListener('pointercancel', () => { press = null; if (drag) land(true); });
+document.addEventListener('keydown', (e) => { if (drag && e.key === 'Escape') { e.stopImmediatePropagation(); land(true); } }, true);
+small.addEventListener('change', () => draw());
+document.addEventListener('click', (e) => { if (e.target.closest('.ui-nav__item, .ui-tabbar a')) e.preventDefault(); }); // the other pages are not part of this demo
+
+function start(s) {
+  work = WORK(); other = OTHER(); week = s === 'balanced' ? 2 : 1; phase = s === 'loading' ? 'loading' : s === 'not-loaded' ? 'failed' : 'ready';
+  if (s === 'balanced') get('team').who = 'so'; if (s === 'nobody-free') { other.so[1] = 20; other.mc[2] = 36; }
+  selectWeek(); draw(); if (s === 'task-open') setTimeout(() => openPop('team'), 60);
+}
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

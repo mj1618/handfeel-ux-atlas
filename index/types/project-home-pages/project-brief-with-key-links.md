@@ -41,6 +41,8 @@ Rebuild it with the product's own components.
 - Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds. The next tick replaces it, so messages never pile up
 - A status always has a word, a name, a date and an age: "At risk, Hannah Reid, Tue 22 Dec, 6 days ago". Only At risk and Off track have colour
 - Every page and filter has its own address, so Back, reload and shared links work
+- Typed text is not lost: closing a window with Escape, Cancel or the cross says "Not saved" and offers "Go on writing" for 10 seconds
+- The window of a key link says what is in the file. For the budget these are the sums: spent, still to come and what that leaves
 
 ## States
 

@@ -9,12 +9,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If the assistant sits beside records in your product: **Context-aware prompt box** (`it-knows-where-you-are`). Nobody has to name the customer or invoice, and a wrong guess is one press to remove.
+- If the assistant sits beside records in your product: **Context-aware prompt box** (`it-knows-where-you-are`). Nobody has to name the customer or invoice, and the wider question is one press away.
 - If it is a general chat, or you need one box to start from: **Prompt box** (`standard-prompt-box`). Everybody knows it. The other options are additions to this box, so build it first.
-- If many people are new and do not know what they can ask: **Prompt suggestions** (`start-from-examples`). A real request with one word to change teaches more than an empty box.
+- If many people are new and do not know what they can ask: **Prompt suggestions** (`start-from-examples`). Two presses to an answer without typing, and a real request teaches more than an empty box.
 - If the answer must come from certain files or records: **Prompt with attached context** (`choose-what-it-reads`). People see exactly what is read, and what does not fit, before they send.
 - If one request runs for a minute or longer: **Interrupt and redirect** (`steer-while-it-works`). A forgotten detail can be added without losing the finished part.
-- If questions are about figures, and a wrong period or tax basis would go unnoticed: **Prompt with visible assumptions** (`shows-its-assumptions`). What was not said is shown and can be changed before the answer, not found out after it.
+- If questions are about figures, and a wrong period or tax basis would go unnoticed: **Prompt with visible assumptions** (`shows-its-assumptions`). What was not said is shown before the answer. It was the only option that asked which of two customers was meant.
+- If people ask on a phone, away from a desk: **Voice input** (`talk-to-it`). Long requests need no typing, and a misheard name is caught before sending.
 
 ## Compare
 
@@ -62,7 +63,7 @@ Press Speak, see your words appear, fix the doubtful one, then send. Best for: P
 
 ### 7. Prompt with visible assumptions (`shows-its-assumptions`)
 
-New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures: sales, money owed, stock, hours, where period and basis change the answer. Avoid when: Open writing and chat, where nothing can be set.
+New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result. Avoid when: Open writing and chat, where nothing can be set.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/shows-its-assumptions.html)
 
 ## Pitfalls
@@ -78,6 +79,9 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 - Sending spoken words before they were read
 - A steering message that says “sent” when nobody has read it yet
 - Stop that throws away finished work
+- An answer about one record that reads like an answer about everything
+- Drafting to the wrong customer because the name was not found: say so, and write nothing
+- Answering “I will keep that in mind” to a message that was not understood
 
 ## Often used with it
 

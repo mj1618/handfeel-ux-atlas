@@ -35,17 +35,17 @@
 <div class="ui-app">
   <aside class="ui-sidebar">
     <div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span><span>Mistral Street Clinic</span></div>
-    <button class="ui-btn launch" data-open data-ui-key="mod+k"><i data-ui-icon="command"></i>Do something<kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
+    <button class="ui-btn launch" data-open data-ui-key="mod+k"><i data-ui-icon="command"></i>Run a command<kbd class="ui-kbd" data-ui-kbd="mod+k"></kbd></button>
     <nav aria-label="Main"><ul class="ui-nav" data-nav></ul></nav>
     <div class="ui-sidebar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--3">BT</span><span class="ui-two"><span>Bea Toomey</span><small>Front desk</small></span></span></div>
   </aside>
   <main class="ui-main">
-    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="place">Today</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open aria-label="Do something"><i data-ui-icon="command"></i></button></div>
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="drawer" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate" id="place">Today</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-open data-ui-key="mod+k" aria-label="Run a command"><i data-ui-icon="command"></i></button></div>
     <div class="ui-page page" id="page"></div>
   </main>
 </div>
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="drawer" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Mistral Street Clinic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main, in the drawer"><ul class="ui-nav" data-nav></ul></nav></div></dialog>
-<dialog class="ui-dialog ui-dialog--command" id="doer" aria-label="Do something">
+<dialog class="ui-dialog ui-dialog--command" id="doer" aria-label="Run a command">
   <div class="ui-command">
     <div class="ui-command__head"><i data-ui-icon="command"></i><div class="line" id="line"><input class="ui-command__input" id="ask" type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" autofocus></div><span class="at" id="at"></span>
       <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
@@ -78,6 +78,7 @@ const APPTS = [
 ].map(([iso, at, who, with_, room, what, state]) => ({ id: `a${++serial}`, iso, at, who, with: with_, room, what, state }));
 const next = (id) => APPTS.filter((a) => a.who === id && a.state !== 'Finished' && (a.iso > D.iso(TODAY) || a.iso === D.iso(TODAY))).sort((a, b) => (a.iso + String(a.at).padStart(4, 0)).localeCompare(b.iso + String(b.at).padStart(4, 0)))[0];
 const when = (a) => `${dayName(a.iso)}, ${clock(a.at)}`;
+const whenIn = (a) => when(a).replace(/^T(?=o)/, 't'); // inside a sentence: moved to tomorrow, 10:00 am
 const INVOICES = [['2044', 'theo', 118, 'Draft'], ['2041', 'ondine', 92, 'Overdue 6 days'], ['2039', 'marisol', 184, 'Overdue 19 days'], ['2038', 'martin', 92, 'Paid'], ['2032', 'sam58', 236.5, 'Overdue 31 days'], ['2030', 'kofi', 92, 'Paid']]
   .map(([id, who, sum, state]) => ({ kind: 'invoice', id, name: `Invoice ${id}`, who, sum, state, sub: `${patient(who).name}, ${money(sum)}`, icon: 'receipt', words: `invoice bill ${patient(who).name}` }));
 const LETTERS = [['l1', 'Referral to Dr Amara Voss', 'ondine', 'Knee pain after a fall, please arrange a scan.'], ['l2', 'Progress report for Coastline Insurance', 'marisol', 'Full range of movement is back in the left shoulder.'], ['l3', 'Return to work letter', 'martin', 'Light duties for two weeks, no lifting above 5 kg.']]
@@ -95,9 +96,10 @@ function skips(q, words) {
 }
 function score(t, query) {
   const q = fold(query.trim()), name = fold(t.name), parts = name.split(/[\s-]+/), ws = q.split(/\s+/), rest = fold(`${t.sub ?? ''} ${t.words ?? ''}`).split(/[\s,-]+/);
+  const digits = q.replace(/\s/g, ''); if (/^\d{4,}$/.test(digits)) return parts.includes(digits) ? 95 : fold(t.phone ?? '').replace(/\s/g, '').includes(digits) ? 85 : rest.includes(digits) ? 45 : 0; // a phone or invoice number, typed with or without spaces
   if (name === q) return 100; if (name.startsWith(q)) return 90; if (ws.every((w) => parts.some((p) => p.startsWith(w)))) return 80;
   if (q.length > 2 && !/\s/.test(q) && skips(q, parts)) return 70; if (ws.every((w) => [...parts, ...rest].some((p) => p.startsWith(w)))) return 50;
-  return q.replace(/\s/g, '').length > 3 && /^\d/.test(q) && fold(t.phone ?? '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) ? 45 : 0;
+  return 0;
 }
 const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
 
@@ -156,9 +158,9 @@ const way = { ask: 'Paid how', hint: 'Choose one', list: (d, q) => { const l = [
 const appt = (id) => APPTS.find((a) => a.id === id), bill = (id) => INVOICES.find((i) => i.id === id);
 const COMMANDS = [
   { id: 'book', name: 'Book', sub: 'Who, when, what for', icon: 'calendar-check', words: 'appointment new add', parts: [who, time, kind], go: 'Book it', sum: ([p, t, k]) => [['Patient', patient(p).name], ['When', `${dayName(t.iso)}, ${clock(t.at)}`], ['What for', k], ['With', 'Hana Field, room 1']],
-    run([p, t, k]) { const a = { id: `a${++serial}`, who: p, ...t, with: 'Hana Field', room: 1, what: k, state: 'Booked' }; APPTS.push(a); return [`${first(p)} booked for ${when(a)}`, () => APPTS.splice(APPTS.indexOf(a), 1), a]; } },
+    run([p, t, k]) { const a = { id: `a${++serial}`, who: p, ...t, with: 'Hana Field', room: 1, what: k, state: 'Booked' }; APPTS.push(a); return [`${first(p)} booked for ${whenIn(a)}`, () => APPTS.splice(APPTS.indexOf(a), 1), a]; } },
   { id: 'move', name: 'Move', sub: 'Which appointment, when', icon: 'refresh', words: 'appointment change reschedule', parts: [booked, time], go: 'Move it', sum: ([id, t]) => [['Patient', patient(appt(id).who).name], ['From', when(appt(id))], ['To', `${dayName(t.iso)}, ${clock(t.at)}`]],
-    run([id, t]) { const a = appt(id), was = { iso: a.iso, at: a.at }; Object.assign(a, t); return [`${first(a.who)} moved to ${when(a)}`, () => Object.assign(a, was), a]; } },
+    run([id, t]) { const a = appt(id), was = { iso: a.iso, at: a.at }; Object.assign(a, t); return [`${first(a.who)} moved to ${whenIn(a)}`, () => Object.assign(a, was), a]; } },
   { id: 'pay', name: 'Take a payment', sub: 'Which invoice, how', icon: 'cash', words: 'money paid invoice', parts: [owing, way], go: 'Record it', sum: ([id, w]) => [['From', patient(bill(id).who).name], ['Amount', money(bill(id).sum)], ['Paid by', w]],
     run([id, w]) { const i = bill(id), was = i.state; i.state = 'Paid'; return [`${money(i.sum)} from ${first(i.who)} recorded, ${w.toLowerCase()}`, () => { i.state = was; }]; } },
 ];
@@ -170,7 +172,7 @@ const ready = () => cmd && parts.length === cmd.parts.length;
 function paint(say) {
   const q = box.value.trim(), step = cmd?.parts[parts.length]; $$('.ui-token', $('#line')).forEach((t) => t.remove());
   [cmd && { name: cmd.name, what: 'the command' }, ...parts.map((p, i) => ({ name: p.name, what: cmd.parts[i].ask.toLowerCase() }))].filter(Boolean).forEach((t, i) => box.insertAdjacentHTML('beforebegin', `<span class="ui-token"><button type="button" class="part" data-back="${i}" aria-label="Change ${esc(t.what)}: ${esc(t.name)}">${esc(t.name)}</button></span>`));
-  const ask = ready() ? 'Everything is filled in' : step?.ask ?? 'What do you want to do?'; $('#line').classList.toggle('is-ready', !!ready()); box.placeholder = ready() ? '' : step ? `${step.ask}?` : ask; box.setAttribute('aria-label', ask); $('#at').textContent = !cmd ? '' : ready() ? 'Check it' : `${parts.length + 1} of ${cmd.parts.length}`;
+  const ask = ready() ? 'Everything is filled in' : step?.ask ?? 'What do you want to do?'; $('#line').classList.toggle('is-ready', !!ready()); box.placeholder = ready() ? '' : step ? `${step.ask}?` : ask; box.setAttribute('aria-label', ask); $('#at').textContent = !cmd ? '' : ready() ? 'Review' : `${parts.length + 1} of ${cmd.parts.length}`;
   $('#goback').textContent = cmd ? `${ui.keyText('backspace')} goes back` : '';
   if (ready()) { shown = [{ name: cmd.go, icon: 'check', done: true }]; hits.innerHTML = row(shown[0], '', 0) + `<dl class="ui-dl ui-dl--start sum">${cmd.sum(parts.map((p) => p.value)).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`; }
   else { shown = step ? step.list(parts, q) : q ? find(COMMANDS, q) : COMMANDS; hits.innerHTML = (step ? `<div class="ui-listbox__label">${q ? step.ask : step.hint}</div>` : '') + (shown.map((t, i) => row(t, q, i)).join('') || `<p class="ui-listbox__none">Nothing fits “${esc(q)}”. ${step ? `${step.hint}.` : 'You can book, move, or take a payment.'}</p>`); }

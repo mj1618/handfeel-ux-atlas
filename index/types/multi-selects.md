@@ -101,6 +101,6 @@ Goals:
 
 ## Often used with it
 
-[Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md)
+[Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Categories and tags](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=multi-selects. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.json

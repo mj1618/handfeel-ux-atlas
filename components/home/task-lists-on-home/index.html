@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task list on a smart display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .tlh { height: 100%; min-height: 480px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); user-select: none; -webkit-user-select: none; }
+  .tlh button { border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+  .tlh button:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+  .tlh svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tlh-head { flex: none; display: flex; align-items: center; gap: 26px; height: 76px; padding: 6px 24px 0; }
+  .tlh .tlh-tab { min-height: 56px; font-size: 28px; font-weight: 700; color: var(--text-muted); border-bottom: 5px solid transparent; } .tlh .tlh-tab span { font-weight: 500; font-size: 20px; } .tlh .tlh-tab[aria-selected=true] { color: var(--text); border-color: var(--accent); }
+  .tlh .tlh-page { margin-left: auto; min-height: 52px; padding: 0 18px; border-radius: 26px; background: var(--surface-2); font-size: 18px; font-weight: 600; } .tlh .tlh-page[hidden] { display: none; }
+  .tlh-list { flex: 1; min-height: 0; margin: 0; padding: 8px 20px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); grid-auto-flow: column; gap: 2px 16px; }
+  .tlh .tlh-item { width: 100%; height: 100%; min-height: 52px; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; padding: 0 10px; border-radius: 14px; text-align: left; } .tlh-item > span { min-width: 0; font-size: 21px; line-height: 25px; font-weight: 500; } .tlh-item span span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; } .tlh-item:has(small) span span { -webkit-line-clamp: 1; } .tlh-item small { display: block; font-size: 16px; line-height: 20px; font-weight: 400; color: var(--text-muted); }
+  .tlh-item i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--text-muted); display: grid; color: transparent; } .tlh-item[aria-pressed=true] i { background: var(--good); border-color: var(--good); color: var(--bg); } .tlh-item[aria-pressed=true] span { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .tlh .tlh-item.new { background: color-mix(in oklab, var(--accent) 13%, var(--bg)); }
+  .tlh-none { grid-column: 1 / -1; grid-row: 1 / -1; place-self: center; text-align: center; font-size: 20px; color: var(--text-muted); } .tlh-none b { display: block; font-size: 30px; color: var(--text); }
+  .tlh-bar { flex: none; min-height: 112px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 12px 20px 14px 24px; background: var(--surface); border-top: 1px solid var(--border); }
+  .tlh-bar p { margin: 0; font-size: 20px; line-height: 26px; } .tlh-bar p.big { font-size: 24px; line-height: 30px; font-weight: 600; } .tlh-bar p span { color: var(--text-muted); font-weight: 400; }
+  .tlh .tlh-mic { width: 72px; height: 72px; border-radius: 36px; background: var(--accent); color: var(--on-accent); } .tlh .tlh-mic:focus-visible { outline-color: var(--text); outline-offset: 2px; } .tlh .tlh-mic.on { animation: tlh-p 900ms ease-in-out infinite alternate; } @keyframes tlh-p { to { box-shadow: 0 0 0 9px color-mix(in oklab, var(--accent) 30%, transparent); } }
+  .tlh .tlh-undo { min-height: 56px; padding: 0 22px; border-radius: 28px; background: var(--surface-2); font-size: 20px; font-weight: 600; }
+  .tlh-parts { display: flex; flex-wrap: wrap; align-items: center; margin-top: 5px; } .tlh-parts b { padding: 7px 13px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 13%, var(--surface)); font-size: 19px; line-height: 24px; font-weight: 600; }
+  .tlh .tlh-and { min-width: 54px; min-height: 48px; font-size: 17px; font-weight: 600; color: var(--accent); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; border-radius: 12px; }
+  @media (prefers-reduced-motion: reduce) { .tlh .tlh-mic.on { animation: none; box-shadow: 0 0 0 7px color-mix(in oklab, var(--accent) 30%, transparent); } }
+</style>
+
+<main class="tlh" id="tlh">
+  <header class="tlh-head"><div role="tablist" aria-label="Lists" id="tlh-tabs" style="display:flex;gap:26px"></div><button class="tlh-page" id="tlh-page" hidden></button></header>
+  <ul class="tlh-list" id="tlh-list"></ul>
+  <footer class="tlh-bar" id="tlh-bar"><div id="tlh-say"></div><button class="tlh-undo" id="tlh-undo" hidden>Undo</button><button class="tlh-mic" id="tlh-mic" aria-label="Speak"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tlh-' + id), app = document.getElementById('tlh'), esc = (t) => t.replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
+  const TICK = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', up = (t) => t[0].toUpperCase() + t.slice(1), NUM = ['', 'one thing', 'two things', 'three things', 'four things', 'five things', 'six things', 'seven things', 'eight things'];
+  let id = 0; const T = (t, when = '') => ({ id: ++id, t, when, done: false });
+  const NAME = { todo: 'To do', shop: 'Shopping' }, lists = { todo: [T('Take the bins out'), T('Sign the school form', 'Tomorrow'), T('Water the plants')], shop: ['Milk', 'Eggs', 'Bananas', 'Washing powder', 'Cat food', 'Coffee', 'Onions', 'Olive oil', 'A birthday card for Maya', 'Batteries'].map((t) => T(t)) };
+  let tab = 'todo', page = 0, fresh = [], added = null, undo = null, timer, hearing, tries = 0;
+  const copy = () => { const was = { todo: [...lists.todo], shop: [...lists.shop] }, done = [...lists.todo, ...lists.shop].map((t) => [t, t.done]); return () => { lists.todo = was.todo; lists.shop = was.shop; done.forEach(([t, d]) => { t.done = d; }); }; };
+
+  function draw() {
+    const key = document.activeElement?.dataset?.k, l = lists[tab], pages = Math.max(1, Math.ceil(l.length / 8)); page = Math.min(page, pages - 1);
+    $('tabs').innerHTML = Object.keys(lists).map((k) => `<button class="tlh-tab" role="tab" data-k="tab-${k}" data-tab="${k}" aria-selected="${k === tab}">${NAME[k]} <span>${lists[k].filter((t) => !t.done).length || ''}</span></button>`).join('');
+    $('page').hidden = pages < 2; $('page').textContent = page < pages - 1 ? `${l.length - 8 * (page + 1)} more` : 'Back to the top'; $('page').dataset.k = 'page';
+    $('list').innerHTML = l.slice(page * 8, page * 8 + 8).map((t) => `<li><button class="tlh-item ${fresh.includes(t.id) ? 'new' : ''}" data-k="i${t.id}" data-id="${t.id}" aria-pressed="${t.done}"><i>${TICK}</i><span><span>${esc(t.t)}</span>${t.when ? `<small>${t.when}</small>` : ''}</span></button></li>`).join('') || `<li class="tlh-none"><b>Nothing on this list</b>Say “add ${tab === 'todo' ? 'call the plumber' : 'milk and bread'}”.</li>`;
+    if (key && !hf.preview) (app.querySelector(`[data-k="${key}"]`) || app.querySelector('.tlh-item') || $('mic')).focus({ preventScroll: true });
+  }
+  function bar(html, u, ms = 12000) { $('mic').classList.remove('on'); clearTimeout(timer); clearTimeout(hearing); undo = u || null; $('undo').hidden = !u; $('say').innerHTML = html; if (ms) timer = setTimeout(quiet, ms); }
+  function quiet() { fresh = []; added = null; ['todo', 'shop'].forEach((k) => { lists[k] = lists[k].filter((t) => !t.done); }); bar(`<p>Say several at once:<br><span>“Add ${tab === 'todo' ? 'call the plumber and buy stamps' : 'milk, bread and cheese'}”</span></p>`, null, 0); draw(); }
+  const plain = (t) => `<p class="big">${esc(t)}</p>`, speak = (t) => { if (!hf.preview) hf.announce(t); };
+
+  /* One sentence, several things. Where the split was a guess, the word "and" is a button that joins the two sides again. */
+  function add(k, words, when) {
+    const back = copy(), one = /\b(salt and pepper|fish and chips|mac and cheese|bread and butter)\b/gi; const parts = []; let glue = '';
+    words.replace(one, (m) => m.replace(/ and /i, ' & ')).split(/(,? and |, )/i).forEach((x, i) => { if (i % 2) { glue = / and /i.test(x) ? 'and' : ','; return; } const t = x.trim().replace(/ & /g, ' and ').replace(/^(to|some) /i, ''); if (t) parts.push({ t, glue: parts.length ? glue : '' }); });
+    if (!parts.length) return lost(words); parts.forEach((p) => { p.item = T(up(p.t), when); }); lists[k].unshift(...parts.map((p) => p.item)); tab = k; page = 0; added = { k, parts, back }; fresh = parts.map((p) => p.item.id); told(); speak(`Added ${NUM[parts.length] || parts.length + ' things'}: ${parts.map((p) => p.t).join(', ')}`);
+  }
+  function told() {
+    const { k, parts, back } = added, guess = parts.some((p) => p.glue === 'and');
+    bar(`<p><b>Added ${NUM[parts.length] || parts.length + ' things'}</b>${guess ? ' <span>Belongs together? Touch “and”.</span>' : ''}</p><div class="tlh-parts">${parts.map((p, i) => `${p.glue === 'and' ? `<button class="tlh-and" data-k="and${i}" data-join="${i}" aria-label="Join ${esc(parts[i - 1].t)} and ${esc(p.t)}">and</button>` : p.glue ? '<span style="width:10px"></span>' : ''}<b>${esc(up(p.t))}</b>`).join('')}</div>`, () => { back(); tab = k; }, 25000); draw();
+  }
+  function join(i) { const { k, parts } = added, a = parts[i - 1], b = parts[i]; a.t = `${a.t} and ${b.t}`; a.item.t = up(a.t); lists[k] = lists[k].filter((t) => t !== b.item); parts.splice(i, 1); told(); speak(`One thing: ${a.t}`); if (!hf.preview) (app.querySelector('.tlh-and') || $('undo')).focus({ preventScroll: true }); }
+  function tick(t, on = !t.done) { const back = copy(); fresh = []; added = null; t.done = on; bar(plain(on ? `Done: ${t.t}` : `Back on the list: ${t.t}`), back); draw(); speak($('say').textContent); }
+  function lost(s) { bar(`<p class="big">I did not add anything</p><p><span>I heard “${esc(s.slice(0, 60))}”. Start with “add”.</span></p>`); speak('I did not add anything. Start with add.'); }
+  function takeBack() { if (!undo) { bar(plain('Nothing to take back'), null, 5000); return; } undo(); fresh = []; added = null; bar(plain('Taken back'), null, 5000); draw(); speak('Taken back'); }
+
+  const root = (w) => w.replace(/(ing|ed|es|s)$/, '');
+  function heard(raw) {
+    const s = raw.trim().replace(/[.!?]+$/, ''), low = s.toLowerCase(); if (/^(undo|take (it|that) back)/.test(low)) return takeBack();
+    const which = /shopping|grocer/.test(low) ? 'shop' : /to.?do|task/.test(low) ? 'todo' : tab;
+    let m = /^(?:please )?(?:add|put|we need|i need|we are out of|remind me to|remember to)\s+(.+?)(?:\s+(?:to|on|onto)\s+(?:my|the|our)\s+(?:shopping|grocery|to.?do|task)?\s*list)?(?:\s+(today|tomorrow|on \w+day))?$/i.exec(s);
+    if (m) { const to = /^(we need|we are out of)/i.test(s) ? 'shop' : /^(remind|remember)/i.test(s) ? 'todo' : which; let w = m[1], day = m[2] || ''; const d = /\s+(today|tomorrow|on \w+day)$/i.exec(w); if (d) { day = d[1]; w = w.slice(0, d.index); } return add(to, w, day ? up(day.replace(/^on /i, '')) : ''); }
+    if (/(what|read|show|open)\b.*\b(list|do|need|buy|shopping|tasks?)\b/.test(low)) { tab = which === tab && /\bdo\b/.test(low) ? 'todo' : which === tab && /buy|need/.test(low) ? 'shop' : which; page = 0; fresh = []; const l = lists[tab].filter((t) => !t.done); bar(plain(l.length ? `${l.length} on the ${NAME[tab].toLowerCase()} list` : 'The list is empty'), null, 8000); draw(); return speak(`${$('say').textContent}. ${l.slice(0, 5).map((t) => t.t).join(', ')}${l.length > 5 ? `, and ${l.length - 5} more` : ''}`); }
+    if (/\b(done|got|have|bought|took|did|called|signed|watered|finished|tick|check|remove|take|cross)\b/.test(low) && !/\b(not|don'?t|didn'?t|haven'?t)\b/.test(low)) {
+      const words = low.split(/\W+/).filter((x) => x.length > 2 && !/^(the|and|our|off|list|done|got|have|bought|tick|check|remove|take|cross|took|finished|did)$/.test(x)).map(root); const rank = [...lists[tab], ...lists[tab === 'todo' ? 'shop' : 'todo']].filter((t) => !t.done).map((t) => [t.t.toLowerCase().split(/\W+/).filter((x) => x.length > 2 && words.includes(root(x))).length, t]).sort((a, b) => b[0] - a[0]);
+      if (rank[0]?.[0]) { const t = rank[0][1]; tab = lists.todo.includes(t) ? 'todo' : 'shop'; page = Math.floor(lists[tab].indexOf(t) / 8); return tick(t, true); } bar(`<p class="big">That is not on the list</p><p><span>I heard “${esc(s.slice(0, 60))}”</span></p>`); return speak('That is not on the list');
+    }
+    lost(s);
+  }
+  hf.on('voice', heard);
+  /* The demo has no microphone: the button "hears" these in turn. */
+  const SAY = ['Add call the plumber, wash and iron the shirts and buy stamps', 'We need bread, cheese and salt and pepper', 'I watered the plants', 'Is it going to rain'];
+  function listen() { bar('<p class="big">Listening</p>', null, 0); $('mic').classList.add('on'); speak('Listening'); hearing = setTimeout(() => heard(SAY[tries++ % 4]), 1900); }
+  $('mic').dataset.k = 'mic'; $('mic').onclick = () => ($('mic').classList.contains('on') ? quiet() : listen()); $('undo').onclick = () => { takeBack(); if (!hf.preview) $('mic').focus({ preventScroll: true }); };
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'), d = b?.dataset; if (!b) return; if (d.id) tick(lists[tab].find((t) => t.id === +d.id)); else if (d.tab) { tab = d.tab; page = 0; quiet(); } else if (b === $('page')) { page = page < Math.ceil(lists[tab].length / 8) - 1 ? page + 1 : 0; draw(); } else if (d.join) join(+d.join); });
+
+  const go = (d) => { const l = [...app.querySelectorAll('.tlh-item, .tlh-and, .tlh-undo:not([hidden]), .tlh-mic, .tlh-tab, .tlh-page:not([hidden])')].sort((a, b) => rank(a) - rank(b)), i = l.indexOf(document.activeElement); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + d))]?.focus({ preventScroll: true }); }, rank = (b) => b.matches('.tlh-tab') ? 0 : b.matches('.tlh-page') ? 2 : b.matches('.tlh-item') ? 1 : 3;
+  let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { go(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const items = [...app.querySelectorAll('.tlh-item')], i = items.indexOf(document.activeElement); if (e.key === 'Escape') return quiet(); if (!e.key.startsWith('Arrow')) return; e.preventDefault(); if (i >= 0 && /Left|Right/.test(e.key)) { const n = items[i + (e.key === 'ArrowRight' ? 4 : -4)]; if (n) return n.focus(); } go(/Down|Right/.test(e.key) ? 1 : -1); });
+  quiet();
+  if (hf.preview) { heard(SAY[0]); clearTimeout(timer); if (!hf.reducedMotion) { const S = [() => join(2), () => {}, () => { takeBack(); quiet(); }, () => listen(), () => {}, () => { tries = 0; clearTimeout(timer); }]; let i = 0; setInterval(() => { if (!hf.paused) S[i++ % S.length](); }, 1900); } }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

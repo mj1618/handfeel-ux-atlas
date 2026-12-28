@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Done: table part by part (done, late, until), a chart of done against the plan, and the seven people with most to do
 5. Late: "Late tasks, oldest first", with person and days, to tick here
 6. Launch: each step with first plan and now, and the reason in words
-7. Budget: planned, spent, still to come and left over for each part, with a total
+7. Budget: one sentence with the sums ("$130,640 is spent and $45,900 is still to come. That leaves $7,460 of $184,000."), then planned, spent, still to come and left over for each part, with a total
 8. Last row, always the same: how it is going, your next tasks, key files
 
 ## Flow
@@ -35,13 +35,15 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Tasks done is chosen at first, or Budget when it is heading over
-- Each figure has a comparison: "plan for today: 66", "oldest: 11 days", "3 weeks later than planned", "$7,460 free"
+- Each figure has a comparison: "plan for today: 66", "oldest: 11 days", "3 weeks later than planned", "$7,460 left over"
 - Only Late above zero and a budget heading over are red
 - Over budget counts spent plus still to come, so the warning comes before the money is gone
 - Money says how old it is: "Figures from Sofia, as at Fri 18 December"
 - The chosen figure is in the address, so a link can point at the late tasks
 - Pressing the name of a part opens its open tasks
 - Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds. The next tick replaces it, so messages never pile up
+- Typed text is not lost: closing a window with Escape, Cancel or the cross says "Not saved" and offers "Go on writing" for 10 seconds
+- On a desktop the line with the purpose stays on every tab, so the tabs do not move when you change between them
 
 ## States
 
@@ -60,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The figures stand two by two across the full width. Tables lose their least important column (until, still to come) and the bars. The chart shows every second date.
+The figures stand two by two across the full width. Tables lose their least important column (until, still to come) and the bars. The sentence above the budget table still names what is to come, so the sums add up. The chart shows every second date.
 
 ## Accessibility
 

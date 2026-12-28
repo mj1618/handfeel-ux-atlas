@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: An assistant beside records: customers, orders, tickets, documents
 - Avoid when: The assistant has a page of its own: there is no place to know about
 - Gains: “How late do they usually pay?” works without a name; Ticking rows narrows the question to them; What is read, and what is not, can be looked up in one press
-- Costs: Every page has to tell the box what it is about; People can forget the chip and get an answer about too little; Needs a rule for moving on with a half-written question
+- Costs: Every page has to tell the box what it is about; A question about the whole business takes one more press; Needs a rule for moving on with a half-written question
 - Seen in: Notion (the page you are on is the context, selected blocks narrow it)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/it-knows-where-you-are.html (add `?state=moved-on`, `?state=without-the-page`, `?state=limited-access`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/it-knows-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/it-knows-where-you-are-phone.jpg)
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Without a chip, “they” or “this” is not guessed at: the reply asks who is meant
 - The placeholder is an example that fits the context
 - It reads no more than the person may see; bank details and emails are never included silently
+- A question that one record cannot answer (“Who owes us the most?”) says what was read, “I looked only at Marchetti Catering”, and offers “Ask about the whole business”, which asks it again without the chip
 
 ## States
 

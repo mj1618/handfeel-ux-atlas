@@ -275,7 +275,7 @@ function move(ids, to, at = {}, { from, focus } = {}) {
   const lane = to.lane !== undefined && to.lane !== oldLane;
   if (to.col !== oldCol || lane) {
     const many = ids.length > 1 ? `${ids.length} tasks moved` : 'Moved';
-    tell(app.moved?.(t, oldCol, lane) ?? `${many} to ${colName(to.col)}`, { action: 'Undo', onAction() { tasks = was; redraw({ focus: ids[0] }); ui.say('Move undone'); } });
+    tell(app.moved?.(t, oldCol, lane) ?? `${many} to ${colName(to.col)}`, { kind: app.tone?.(t), action: 'Undo', onAction() { tasks = was; redraw({ focus: ids[0] }); ui.say('Move undone'); } });
   } else undo = () => { forget(); tasks = was; redraw({ focus: ids[0] }); }; // a new place in the same column: no note, but the keys work
   ui.say(`${t.title}: ${place(t.id)}`);
   app.after?.(ids, oldCol, was);
@@ -518,6 +518,7 @@ app.draw = () => COLS.forEach((c) => {
   $(`.col[data-col="${c.id}"] [data-list]`).innerHTML = seen.map(app.html).join('') || '<li class="none">No tasks. Drag one here, or add one below.</li>';
 });
 app.dragging = (to, d) => COLS.forEach((c) => { const t = d && get(d.id); head(c.id, !t || !to ? 0 : (to.col === c.id ? 1 : 0) - (t.col === c.id ? 1 : 0)); });
+app.tone = (t) => (limits[t.col] && count(t.col) > limits[t.col].n ? 'warn' : undefined); // going over is allowed, but it is not a green tick
 app.moved = (t) => { const l = limits[t.col], n = count(t.col); return l && n > l.n ? `Moved. ${colName(t.col)} is now ${n - l.n} over its limit` : `Moved to ${colName(t.col)}`; };
 
 $('#limit').addEventListener('toggle', (e) => { if (e.newState === 'closed') redraw(); });

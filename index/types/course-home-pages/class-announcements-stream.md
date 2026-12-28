@@ -4,7 +4,7 @@
 The newest message from the teacher comes first, with its lessons and questions attached.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: School classes and groups with a teacher who writes every few days, and courses where plans change.
 - Avoid when: Nobody posts, or the material has to stand on its own.
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The question box opens in place of the filter. Cancel closes it and keeps nothing
 - A new question offers Undo for 6 seconds
 - Reply stays in the line, so a second one can follow. An empty reply is not sent
+- A reply or question that was started is still there after a look at a lesson or another tab
 - Handing in and marks are never posted to the group
 - Opening something and coming back returns to the same place on the page, with the focus on the row that was opened
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The next lesson with its button comes first, then due date and class side by side, then the stream. Progress is left out here and stands in the lessons tab.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. Then the next lesson with its button, due date and class side by side, then the stream.
 
 ## Accessibility
 
@@ -82,3 +83,11 @@ The next lesson with its button comes first, then due date and class side by sid
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+
+## Tested by agents, not by people
+
+- Feel: Feels like a class with a teacher in it. The course itself stays in the background.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.2 of 7
+- Easy: Next lesson, due date and next class are together at the side, or on top on a phone; A lesson opens straight from the message about it; A half-written reply is still there after looking at a lesson
+- Hard: Old lessons and later classes are only in the Lessons tab, in a long list; Every post shows a reply box, which makes the page long
+- Verdict: ship

@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Saved is written only after the answer, and only if nothing was typed in the meantime. Otherwise it stays Saving.
 - After 5 seconds without an answer: Still saving, keep this page open.
 - Every key is also kept on the device, so a closed tab or a dead battery loses nothing.
-- If the server refuses or is silent: Not saved since 10:38 am. Tries again after 20 seconds and counts down. Try now and Copy the text are offered.
+- If the server refuses or is silent: Not saved since 10:38 am. Tries again after 20 seconds and counts down. Try now and Copy the text are offered. If the device does not let the page copy, the text is selected instead.
 - Signed out: the text stays, a small sign-in window opens over it, and saving goes on after it.
 - If the device has newer words than the server on opening, say when they were typed and how many, and offer Put them in or Leave them out. Never choose silently.
 - A version is kept of the text from before the first change of a visit, named Before the changes you just made. Without it a mistake that saved itself cannot be taken back on a phone, where there is no Ctrl+Z.
@@ -98,8 +98,8 @@ The sheet fills the screen. The top bar has only the arrow and the status line. 
 
 ## Tested by agents, not by people
 
-- Feel: Calm. You forget about saving, until you want something back.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
-- Easy: Leaving without a question; A lost connection does not stop the writing; An earlier version shows what bringing it back would change
-- Hard: Taking back a mistake is three presses; The way to what changed is behind the status line, not in the text
+- Feel: Quiet. Saving is off your mind until you want something back.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
+- Easy: Leaving without a question; Writing goes on without a connection; An earlier version marks what would come back and what would go
+- Hard: Any mistake is saved as well, and taking it back is three presses; Nothing in the text shows what changed
 - Verdict: ship

@@ -4,12 +4,12 @@
 One place at two moments; drag the divider or read the list of changes.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Building work, cleaning, design changes, photo editing, maps, plans: one thing that was changed
 - Avoid when: The things are different, or the pictures were not taken from the same spot
 - Gains: Understood at once, without reading; Fun to use, so people stay; The list says what the picture cannot: figures; A press on a line shows the place
-- Costs: Needs two pictures from exactly the same spot; You never see both whole at once in the slider; Small changes are missed without the list
+- Costs: Needs two pictures from exactly the same spot; You never see both whole at once in the slider; Small changes are missed without the list; Every place has to be set by hand in both pictures
 - Seen in: Juxtapose by Knight Lab (used on news sites)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/before-and-after.html (add `?state=side-by-side`, `?state=marked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/before-and-after.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/before-and-after-phone.jpg)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The divider stands in the middle, so both sides are visible
 2. The person drags anywhere on the picture, or presses a place, and the divider goes there
-3. They press a line such as "Cables". A ring marks the place, and the divider swings over it once, so the same place is seen before and after
+3. They press a line such as "Cables". A ring marks the place, and the divider swings over it once: first the ring in the old picture, then the ring in the new one
 4. Pressing the line again takes the ring away
 
 ## Behaviour
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If the picture has scrolled off, a press on a line brings it back
 - Side by side is better for a colour or for a printed page, and the ring then shows in both pictures
 - Before is always at the left. After an edit by software, say so
+- Each line has two places, one for each picture, because things move: cables from the floor to the tray. The ring belongs to its own picture and is never drawn over the other
 
 ## States
 
@@ -81,3 +82,12 @@ The picture has the full width, 4 to 3, and is dragged with the thumb. Side by s
 - [Before and after gallery](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md) in Portfolio pages: Each project is one picture with a handle; drag it to see the old state.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md): Two sources disagree: pick the right value for each fact that differs.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+
+## Tested by agents, not by people
+
+- Feel: Understood at once. The list turns a nice picture into facts.
+- Reached 4 of 10 goals, 0 presses on average, ease 3.6 of 7
+- Easy: Drag anywhere on the picture, or use the arrow keys; A press on a line shows the place in both pictures
+- Hard: No decision can be made here; What got worse has no place unless you add it
+- Still open: Only for one thing at two moments. It does not help anybody pick between things.
+- Verdict: ship-with-caveats

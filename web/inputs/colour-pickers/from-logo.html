@@ -19,10 +19,12 @@
   .logo { display: grid; place-items: center; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); max-width: none; box-shadow: none; }
   .logo canvas { display: block; max-width: 100%; height: auto; cursor: crosshair; }
   .logo__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-top: 8px; } .logo__foot p { margin: 0; }
-  .file { position: relative; overflow: hidden; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .file:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .found { display: flex; flex-wrap: wrap; gap: 14px 12px; }
-  .fc { position: relative; display: grid; justify-items: center; gap: 6px; width: 60px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); cursor: pointer; }
+  .own { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; max-width: 300px; margin-top: 16px; } .own .ui-input { font-family: var(--font-mono); } .own .ui-error { grid-column: 1 / -1; margin: 0; } .own[hidden] { display: none; }
+  .logo__foot p { flex: 1 1 200px; } .logo__foot .ui-link { display: inline-block; padding: 3px 0; } .file { position: relative; overflow: hidden; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; } .file:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .found { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 60px)); gap: 14px 12px; } /* up to seven in one row */
+  .fc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; min-width: 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); cursor: pointer; }
   .fc input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .fc span { white-space: nowrap; }
   .fc i { display: grid; place-items: center; width: 100%; height: 40px; border-radius: var(--r-md); background: var(--c); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); } .fc .ui-icon { opacity: 0; stroke-width: 2.25; }
   .fc:hover i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); } .fc :checked ~ i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .fc :checked ~ i .ui-icon { opacity: 1; } .fc :checked ~ span { color: var(--text); font-weight: var(--fw-medium); } .fc :focus-visible ~ i { outline: 2px solid var(--accent); outline-offset: 5px; }
   .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .try > p { width: 100%; margin: 0; } #bad { margin: 8px 0 0; } .try { padding-top: 20px; border-top: 1px solid var(--line); }
@@ -37,7 +39,7 @@
     /* The effect stays in sight as a strip on top */
     .show { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
     .show .cap, .doc__logo, .doc .ui-totals, .doc__in > p:first-child { display: none; } .band { padding: 10px 16px; } .doc__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; } .due { font-size: var(--fs-16); line-height: 22px; } .pay { padding: 6px 12px; } form > .ui-btn { width: 100%; }
-    .found { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); } .fc { width: auto; } .fc i { height: 44px; }
+    .found { gap: 14px 8px; } .fc i { height: 44px; } .own { max-width: none; }
   }
 </style>
 </head>
@@ -51,11 +53,12 @@
       <p class="ui-error" id="bad" role="alert" hidden></p></section>
     <section id="has"><h2 class="h">Your logo</h2>
       <div class="ui-paper logo"><canvas id="logo" role="img" aria-label="Your logo"></canvas></div>
-      <div class="logo__foot"><p class="ui-help" id="hint"></p><label class="ui-btn ui-btn--sm file">Replace logo<input type="file" id="f2" accept="image/*" aria-label="Replace logo"></label></div></section>
+      <div class="logo__foot"><p class="ui-help" id="hint"></p><label class="ui-btn ui-btn--sm file">Replace logo<input type="file" id="f2" accept="image/*" aria-label="Replace logo"></label></div>
+      <div class="own" id="own" hidden><div class="ui-field"><label class="ui-label" for="code">Colour code</label><input class="ui-input" id="code" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="code-e"></div><button class="ui-btn ui-btn--lg" type="button" id="add">Add</button><p class="ui-error" id="code-e" hidden>Use 6 letters or numbers, such as #0B7A82.</p></div></section>
     <fieldset id="fs1"><legend>Main colour</legend><div class="found" id="r1"></div></fieldset>
     <fieldset id="fs2"><legend>Button colour</legend><div class="found" id="r2"></div></fieldset>
     <button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save colours</button>
-    <div class="try"><p class="ui-small ui-muted">Sample logos to try</p><button class="ui-btn ui-btn--sm" type="button" data-try="two">Two colours</button><button class="ui-btn ui-btn--sm" type="button" data-try="black">Black only</button><button class="ui-btn ui-btn--sm" type="button" data-try="many">Many colours</button></div>
+    <div class="try"><p class="ui-small ui-muted">Sample logos to try</p><button class="ui-btn ui-btn--sm" type="button" data-try="two">Three colours</button><button class="ui-btn ui-btn--sm" type="button" data-try="black">Black only</button><button class="ui-btn ui-btn--sm" type="button" data-try="many">Many colours</button></div>
   </form>
   <section class="show" aria-label="Your invoice in these colours"><h2 class="cap">On your invoice</h2>
     <div class="ui-paper doc"><div class="doc__logo" id="dl"></div><div class="band"><span>Tax invoice</span><span class="ui-num">INV-2046</span></div>
@@ -101,7 +104,9 @@
   }
 
   let colours = [], main = null, second = null, loaded = true;
-  const row = (id, name, value) => { $(id).innerHTML = colours.map((c) => `<label class="fc" style="--c:${paint(c.code)};--ink:${paint(inkOn(c.code))}"><input type="radio" name="${name}" value="${c.code}"${c.code === value ? ' checked' : ''} aria-label="${nameOf(c.code)}, ${paint(c.code)}"><i>${ui.icon('check', 'sm')}</i><span>${nameOf(c.code)}</span></label>`).join(''); };
+  /* Two blues are both Blue: then the code says which is which */
+  const label = (c) => (colours.filter((x) => nameOf(x.code) === nameOf(c.code)).length > 1 ? c.code : nameOf(c.code));
+  const row = (id, name, value) => { $(id).style.setProperty('--n', Math.min(7, Math.max(5, colours.length))); $(id).innerHTML = colours.map((c) => `<label class="fc" style="--c:${paint(c.code)};--ink:${paint(inkOn(c.code))}"><input type="radio" name="${name}" value="${c.code}"${c.code === value ? ' checked' : ''} aria-label="${nameOf(c.code)}, ${paint(c.code)}"><i>${ui.icon('check', 'sm')}</i><span>${label(c)}</span></label>`).join(''); };
   function preview() {
     const m = main ?? '66727A', s = second ?? '66727A';
     for (const [k, v] of [['--main', m], ['--on-main', inkOn(m)], ['--second', s], ['--on-second', inkOn(s)]]) $('#all').style.setProperty(k, paint(v));
@@ -116,7 +121,7 @@
     if (!n) return refuse('We found no colour in this logo: it is all white. Use the dark version of your logo.');
     main = (bright[0] ?? colours[0]).code; second = (bright[1] ?? bright[0] ?? colours[0]).code; loaded = true; $('#bad').hidden = true;
     if (!bright.length) { colours.push(...['0B7A82', '2563C9', 'C4322B', '2E7D42'].map((code) => ({ code }))); }
-    $('#hint').textContent = bright.length ? 'A colour is missing? Press it in the logo.' : 'Your logo is black only. Stay with black, or add a colour.';
+    $('#hint').innerHTML = `${bright.length ? 'A colour is missing? Press it in the logo, or' : 'Your logo is black only. Choose another colour below, or'} <button class="ui-link" type="button" id="more" aria-expanded="false" aria-controls="own">enter its code</button>.`; $('#own').hidden = true;
     draw(); ui.say(`${n} ${n === 1 ? 'colour' : 'colours'} found in your logo.`);
   }
   function refuse(text) { loaded = false; main = second = null; $('#bad').innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; $('#bad').hidden = false; draw(); }
@@ -135,6 +140,20 @@
     const code = hex([...d].slice(0, 3)), same = colours.find((c) => far(rgb(c.code), rgb(code)) < 12); if (!same) colours.push({ code });
     main = (same ?? { code }).code; draw(); ui.say(`${paint(main)} is now the main colour.`);
   };
+  /* A code from a brand guide joins both rows like a pressed colour. It is also the way in without a pointer */
+  $('#hint').onclick = (e) => { if (e.target.id !== 'more') return; const on = $('#own').hidden; $('#own').hidden = !on; e.target.setAttribute('aria-expanded', on); if (on) { $('#code').value = ''; bad(false); $('#code').focus(); } };
+  const bad = (on) => { $('#code-e').hidden = !on; $('#code').setAttribute('aria-invalid', on); };
+  const read = (t) => {
+    t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = [...t].map((x) => x + x).join('');
+    const n = t.match(/^(?:rgb\()?\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*\)?$/i)?.slice(1).map(Number); if (n?.every((x) => x < 256)) t = n.map((x) => x.toString(16).padStart(2, '0')).join('');
+    return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null;
+  };
+  const add = () => {
+    const c = read($('#code').value); if (!c) { bad(true); $('#code').focus(); return $('#code').select(); }
+    if (!colours.some((x) => x.code === c)) colours.push({ code: c }); main = c; $('#own').hidden = true; $('#more').setAttribute('aria-expanded', false); draw();
+    $('#r1 :checked').focus({ focusVisible: false }); ui.say(`${paint(c)} is now the main colour.`);
+  };
+  $('#add').onclick = add; $('#code').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } if (e.key === 'Escape') { $('#own').hidden = true; $('#more').setAttribute('aria-expanded', false); $('#more').focus(); } };
   $('#form').onsubmit = (e) => { e.preventDefault(); ui.toast(`Colours saved: ${paint(main)} and ${paint(second)}`, { kind: 'good' }); };
   function start() {
     const s = ui.state;

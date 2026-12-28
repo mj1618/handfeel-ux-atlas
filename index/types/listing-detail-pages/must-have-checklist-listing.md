@@ -4,7 +4,7 @@
 Starts with your own list: what fits, what does not, and what is not stated.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Signed-in people who look at dozens of homes, rooms or cars over weeks
 - Avoid when: People come once from an advert, or your listings are free text without fields
@@ -56,14 +56,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A lower strip of pictures, the title, then the heading and the groups. In each row the need and its link share a line, and the fact goes under them. Price and button at the bottom edge.
+A lower strip of pictures, the title, then the heading and the groups. In each row the need and its link share a line, and the fact goes under them. The box with price and both buttons comes after the list. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
 - The group title says the verdict, so the mark is only decoration
 - After saving, the focus is on the new heading
 - Each picture button is named after what it shows, and the open picture has its caption as text
-- Total and date problems sit in a status region, so a change of dates is read out
+- A change of dates is read out: the problem together with the dates that are free instead
 - After a request or a booking the focus goes to the confirmation
 
 ## Wording
@@ -83,3 +83,11 @@ A lower strip of pictures, the title, then the heading and the groups. In each r
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md): A table of costs, size, rules and gaps comes first; pictures stand beside it.
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Location first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/location-first-listing.md): Map and travel times to your own places come first, the rooms after.
+
+## Tested by agents, not by people
+
+- Feel: Says at once what is wrong with it. The night trams were readable before any scrolling.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
+- Easy: Noise and stairs stand first, with the fact and a link to the proof; Making the lift a must-have changed the heading and the order at once; The gap is asked about from its row with the question already written
+- Hard: Only useful once people have said what matters, and the list has ten or more settings; The first picture is cropped to a low strip on a phone
+- Verdict: ship

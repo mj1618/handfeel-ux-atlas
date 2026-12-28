@@ -35,10 +35,11 @@ Rebuild it with the product's own components.
 
 - One draft per topic. Setting a field back to its old value removes it from the bar; when nothing is left, the bar goes.
 - Save checks the whole page and saves all or nothing. The first wrong field gets the focus and says what is allowed: “Enter a whole number from 0 to 40.” The bar says “Not saved. Check “Tax rate”.”
+- Amounts take cents: “Enter an amount from 0 to 200, such as 12.50.” A phone number must have six digits or more and no letters. The first press in a number field selects the number, so you type over it.
 - No connection: the draft stays, the bar says that it was not saved, and Save becomes “Try again”.
 - Changed by somebody else since the page opened: an alert at the top names the person, the time and both values, with a button for each. Only fields that both changed are asked about.
 - A setting that depends on another is shown only while the other is on (“Express price” under “Express shipping”). Its value is kept for later.
-- Undo after saving puts back the whole page as it was before that save, until the next change or another topic. When you saved from the leaving dialog, a note on the next page says “Returns saved” with Undo for 8 seconds.
+- Undo after saving puts back the whole page as it was before that save, until the next change or another topic. When you saved from the leaving dialog, a note on the next page says “Returns saved” with Undo for 8 seconds. While the save bar is there, the note stands above it, never over Save.
 - Closing the browser tab with unsaved changes should ask with the browser’s own question. The demo leaves that out.
 - Closing the store is the last section of the last topic and never part of the save bar.
 

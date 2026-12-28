@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotion calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; } .warn { color: var(--warn); } .bad { color: var(--bad); }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--surface-2), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; }
+.item { display: flex; align-items: center; gap: 12px; min-width: 0; } .item > span:last-child { min-width: 0; }
+/* the bar on top of a page about one thing */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .top h1 { min-width: 0; font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); overflow-wrap: anywhere; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .top__end .mute { white-space: nowrap; }
+@media (max-width: 860px) { .top { padding-inline: 12px 16px; min-height: 56px; } }
+
+/* ==== This option ==== */
+body { background: var(--surface); }
+.page { max-width: 1320px; margin: 0 auto; padding: 32px 32px 64px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } .page > header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; } h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; } .nav b { min-width: 164px; text-align: center; font-weight: var(--fw-medium); }
+.cl { display: grid; gap: 8px; } .cl:empty { display: none; }
+.cal { --l: 268px; position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .r { display: grid; grid-template-columns: var(--l) minmax(0, 1fr); } .r + .r { border-top: 1px solid var(--line); } .lab { padding: 9px 16px; min-width: 0; background: var(--surface); border-right: 1px solid var(--line); } .lab b { display: block; font-weight: var(--fw-medium); } .lab small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.tr { position: relative; min-width: 0; --d: calc(100% / 42); background: repeating-linear-gradient(90deg, transparent 0 calc(var(--d) * 5), color-mix(in oklab, var(--text) 3.5%, transparent) calc(var(--d) * 5) calc(var(--d) * 7)); } .hd .tr { height: 52px; background: none; } .hd .lab { display: flex; align-items: end; color: var(--text-muted); font-size: var(--fs-13); } .hd span { position: absolute; white-space: nowrap; font-size: var(--fs-13); } .hd .wk { bottom: 8px; padding-left: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .hd .mo { top: 6px; padding-left: 6px; font-weight: var(--fw-strong); }
+.now { position: absolute; z-index: 2; top: 48px; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; } .now i { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.bar { position: absolute; z-index: 1; top: 10px; height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--accent); border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font: var(--fw-medium) var(--fs-13)/20px var(--font-ui); text-align: left; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .bar > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: clip; position: relative; z-index: 1; } .bar.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .bar.is-old { background: var(--surface-2); border-color: var(--line-press); color: var(--text-muted); cursor: pointer; } .bar.is-open { cursor: pointer; border: 0; background: none; } .bar.is-open::before { content: ""; position: absolute; inset: 15px 0; background: var(--primary); } .bar.cut-l { border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; } .bar.cut-r { border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; } .bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 3; } .bar.is-drag { cursor: grabbing; z-index: 4; box-shadow: var(--shadow); }
+.bar .h { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; } .bar .h.l { left: -3px; } .bar .h.rr { right: -3px; } .hit { position: absolute; z-index: 1; top: 10px; height: 36px; border: 2px solid var(--warn); background: color-mix(in oklab, var(--warn) 16%, transparent); border-radius: var(--r-md); pointer-events: none; }
+.outside { position: absolute; top: 18px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .tipd { position: absolute; z-index: 6; top: -14px; padding: 2px 8px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font: var(--fw-medium) var(--fs-13)/20px var(--font-ui); white-space: nowrap; pointer-events: none; transform: translateX(-50%); } .cal.is-drag { overflow: visible; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--text-muted); font-size: var(--fs-13); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 18px; height: 12px; border-radius: 3px; border: 1px solid var(--accent); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .key .on { background: var(--primary); } .key .old { background: var(--surface-2); border-color: var(--line-press); } .key .al { height: 6px; border: 0; border-radius: 0; background: var(--primary); } .key .hh { border: 2px solid var(--warn); background: color-mix(in oklab, var(--warn) 16%, transparent); }
+.pop { width: 360px; max-width: calc(100vw - 32px); } .pop h2 { margin: 0; } .agenda { display: none; } .agenda h2 { font-size: var(--fs-14); margin: 20px 0 4px; } .agenda button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; min-height: 56px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .agenda b { font-weight: var(--fw-medium); } .agenda small { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .agenda .w { grid-column: 1 / -1; display: flex; gap: 6px; color: var(--warn); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 16px; } .page > header { justify-content: space-between; } h1 { font-size: 22px; line-height: 28px; } .nav, .cal, .key { display: none; } .agenda { display: block; } .agenda h2:first-child { margin-top: 0; } .cl .ui-alert { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header><h1>Promotions</h1><div class="nav"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Two weeks back"><i data-ui-icon="chevron-left"></i></button><b id="range" aria-live="polite"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Two weeks on"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn" type="button" id="today">Today</button></div><button class="ui-btn ui-btn--primary" type="button" id="new"><i data-ui-icon="plus"></i>New promotion</button></header>
+  <div class="cl" id="cl"></div>
+  <div class="cal" id="cal" role="group" aria-label="Promotions by date"></div>
+  <p class="key" id="key"><span><i class="on"></i>On now</span><span><i></i>Coming up</span><span><i class="al"></i>Always on</span><span><i class="old"></i>Ended</span><span><i class="hh"></i>Discounts add up</span><span>Drag a bar to move it, or its end to change the length.</span></p>
+  <div class="agenda" id="agenda"></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No promotions yet</h3><p>Plan the first one, and it shows here with its dates. Two that meet on the same products are marked.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="new2">Plan a promotion</button></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="pop" popover aria-labelledby="pop-h"><div class="ui-stack"><div><h2 id="pop-h"></h2><p class="mute" id="pop-p"></p></div>
+  <div class="ui-field" id="pop-f"><label class="ui-label" for="span" id="pop-l">Dates</label><div class="ui-control" id="c-span" data-ui-date="range"><input class="ui-input" id="span" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div id="pop-x"></div><div class="ui-row"><button class="ui-btn" type="button" id="pop-o">Open discount</button><button class="ui-btn ui-btn--ghost" type="button" data-ui-close>Close</button></div></div></div>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same offer in every option:
+// 20% off knitwear, 2 to 9 January. Prices include GST, costs do not.
+const GOODS = {
+  jumper: { name: 'Merino jumper', cat: 'Knitwear', price: 89, cost: 38 },
+  cardigan: { name: 'Wool cardigan', cat: 'Knitwear', price: 119, cost: 52 },
+  rollneck: { name: 'Cashmere blend roll-neck jumper with ribbed cuffs', cat: 'Knitwear', price: 189, cost: 94 },
+  beanie: { name: 'Cable-knit beanie', cat: 'Knitwear', price: 32, cost: 11 },
+  scarf: { name: 'Wool scarf', cat: 'Knitwear', price: 24, cost: 17.8 },
+  tee: { name: 'Cotton T-shirt', cat: 'Tops', price: 30, cost: 11.5 },
+  shirt: { name: 'Linen shirt', cat: 'Tops', price: 69, cost: 27 },
+  boots: { name: 'Leather ankle boots', cat: 'Shoes', price: 149, cost: 68 },
+  tote: { name: 'Canvas tote bag', cat: 'Accessories', price: 29, cost: 9 } };
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19z"/>',
+  cardigan: '<path class="gd" d="M23 11l9 14 9-14 9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="t" d="M32 25v30"/><path class="k" d="M34 30h2v2h-2zM34 38h2v2h-2zM34 46h2v2h-2z"/>',
+  rollneck: '<path class="m" d="M24 6h16v7l10 4 8 31-8 3-5-19v23H19V32l-5 19-8-3 8-31 10-4z"/><path class="k" d="M24 6h16v7c-4 3-12 3-16 0zM19 51h26v4H19z"/>',
+  beanie: '<path class="n" d="M12 42c0-18 8-28 20-28s20 10 20 28z"/><path class="nd" d="M9 40h46v11H9z"/><path class="nd" d="M27 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0z"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="t" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M37.500 47v5M41 47v5M44 47v5"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  shirt: '<path class="w" d="M24 9l8 5 8-5 10 6 7 32-7 3-6-19v25H20V31l-6 19-7-3 7-32z"/><path class="t" d="M32 14v42M24 9l3 10 5-5 5 5 3-10"/>',
+  tote: '<path class="w" d="M14 24h36l3 32H11z"/><path class="t" d="M22 30V18c0-12 20-12 20 0v12"/>' };
+const pic = (id) => `<span class="pic"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// What stays after GST (one eleventh of the price) and what the shop paid
+const keep = (price, id) => r2(price / 1.1 - GOODS[id].cost);
+const D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (iso, w) => { const d = D.fromIso(iso); return `${w ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MO[d.getMonth()]}`; };
+const span = (a, b) => (a === b ? day(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${day(b)}` : `${day(a)} to ${day(b)}`);
+
+// ==== This option ====
+const TODAY = '2026-12-28', DAYS42 = 42;
+const BASE = [
+  { id: 'free', name: 'Free delivery', what: 'Orders over $120, by itself', a: '2026-03-01', b: '', on: 'delivery' },
+  { id: 'welcome', name: 'WELCOME10', what: '10% off a first order', a: '2026-06-15', b: '', on: 'first' },
+  { id: 'xmas', name: 'Express for Christmas', what: 'Free express delivery', a: '2026-12-14', b: '2026-12-22', on: 'delivery' },
+  { id: 'shoes', name: 'Boxing Day shoes', what: '15% off shoes, by itself', a: '2026-12-26', b: '2027-01-04', on: 'Shoes', pct: 15, add: [] },
+  { id: 'knit', name: 'KNIT20', what: '20% off knitwear', a: '2027-01-02', b: '2027-01-09', on: 'Knitwear', pct: 20, add: ['news'] },
+  { id: 'news', name: 'NEWS15', what: '15% off everything, for subscribers', a: '2027-01-07', b: '2027-01-13', on: 'all', pct: 15, add: ['knit'] },
+  { id: 'tees', name: 'Buy 2 T-shirts, get 1 free', what: 'By itself', a: '2027-01-12', b: '2027-01-20', on: 'Tops', pct: 33, add: [] },
+  { id: 'long', name: 'Long weekend sale', what: '10% off everything, by itself', a: '2027-01-23', b: '2027-01-26', on: 'all', pct: 10, add: [] } ];
+let P = [], start = '2026-12-21', open = null;
+const plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n)), diff = (a, b) => Math.round((D.fromIso(b) - D.fromIso(a)) / 864e5), end = () => plus(start, DAYS42 - 1);
+const state = (p) => (p.b && p.b < TODAY ? 'old' : p.a > TODAY ? 'soon' : 'on'), when = (p) => (p.b ? span(p.a, p.b) : 'No end date');
+const lowerCat = (c) => (c === 'all' ? 'everything' : c.toLowerCase());
+// Two promotions meet when they share days and products
+function meets() { const out = []; const q = P.filter((p) => p.pct && state(p) !== 'old'); q.forEach((x, i) => q.slice(i + 1).forEach((y) => { const a = x.a > y.a ? x.a : y.a, b = x.b < y.b ? x.b : y.b; if (a > b || !(x.on === y.on || x.on === 'all' || y.on === 'all')) return; const on = x.on === 'all' ? y.on : x.on, both = x.add.includes(y.id) && y.add.includes(x.id); out.push({ x, y, a, b, on, both, pct: r2(100 - (100 - x.pct) * (100 - y.pct) / 100) }); })); return out; }
+const losing = (m) => Object.keys(GOODS).filter((id) => (m.on === 'all' || GOODS[id].cat === m.on) && keep(GOODS[id].price * (1 - m.pct / 100), id) < 0);
+const say = (m) => { const l = losing(m); return `${m.x.name} and ${m.y.name} can be used together.${l.length ? ` You lose money on ${l.length === 1 ? `the ${GOODS[l[0]].name.toLowerCase()}` : some(l.length, 'product')}.` : ''}`; };
+function draw() {
+  const M = meets(), warn = M.filter((m) => m.both), cells = [];
+  by('range').textContent = `${day(start)} to ${day(end())}`; const none = !P.length; by('none').hidden = !none; for (const id of ['cal', 'key', 'agenda']) by(id).style.display = none ? 'none' : ''; by('new').hidden = none;
+  by('cl').innerHTML = warn.map((m, i) => `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${span(m.a, m.b)}: ${m.pct}% off ${lowerCat(m.on)}</p><p>${esc(say(m))}</p></div><button class="ui-btn ui-btn--sm" type="button" data-apart="${i}">Do not add up</button><button class="ui-btn ui-btn--sm" type="button" data-later="${i}">Start ${esc(m.y.name)} on ${day(plus(m.x.b, 1))}</button></div>`).join('');
+  let hd = ''; for (let i = 0; i < DAYS42; i += 7) hd += `<span class="wk" style="left:${(i / DAYS42) * 100}%">${+plus(start, i).slice(8)}</span>`; for (let i = 0; i < DAYS42; i++) { const d = plus(start, i); if ((i === 0 && +d.slice(8) < 24) || d.endsWith('-01')) hd += `<span class="mo" style="left:${(i / DAYS42) * 100}%">${D.MONTHS[+d.slice(5, 7) - 1]}</span>`; }
+  const rows = P.filter((p) => p.a <= end() && (!p.b || p.b >= start)).sort((x, y) => !!x.b - !!y.b || (x.a < y.a ? -1 : 1));
+  const pos = (d) => (diff(start, d) / DAYS42) * 100, t = diff(start, TODAY);
+  by('cal').innerHTML = `<div class="r hd"><div class="lab">${some(rows.length, 'promotion')} in these weeks</div><div class="tr">${hd}</div></div>` + (rows.length ? rows.map((p) => { const a = p.a < start ? start : p.a, b = !p.b || p.b > end() ? end() : p.b, l = pos(a), w = pos(plus(b, 1)) - l, st = state(p), hits = warn.filter((m) => (m.x === p || m.y === p) && m.a <= end() && m.b >= start); const small = w < 14;
+    return `<div class="r" data-id="${p.id}" style="height:56px"><div class="lab"><b class="ui-truncate">${esc(p.name)}</b><small class="ui-truncate">${esc(p.what)}</small></div><div class="tr"><button class="bar${st === 'on' ? ' is-on' : st === 'old' ? ' is-old' : ''}${!p.b ? ' is-open' : ''}${p.a < start ? ' cut-l' : ''}${p.b > end() ? ' cut-r' : ''}" type="button" data-bar="${p.id}" style="left:${l}%;width:${w}%" aria-label="${esc(p.name)}, ${esc(p.what)}, ${when(p)}${hits.length ? ', adds up with another discount' : ''}"><span>${small || !p.b ? '' : when(p)}</span>${p.b && st !== 'old' ? `${st === 'soon' && p.a >= start ? '<span class="h l" data-h="a"></span>' : ''}${p.b <= end() ? '<span class="h rr" data-h="b"></span>' : ''}` : ''}</button>${hits.map((m) => `<span class="hit" style="left:${pos(m.a < start ? start : m.a)}%;width:${pos(plus(m.b > end() ? end() : m.b, 1)) - pos(m.a < start ? start : m.a)}%"></span>`).join('')}${small ? `<span class="outside" style="${l + w > 80 ? `right:calc(${100 - l}% + 8px)` : `left:calc(${l + w}% + 8px)`}">${when(p)}</span>` : ''}</div></div>`; }).join('') : `<div class="r"><div class="lab mute">Nothing planned</div><div class="tr" style="height:56px"></div></div>`) + (t >= 0 && t < DAYS42 ? `<div class="r now-r" style="position:absolute;inset:0;border:0;pointer-events:none"><span></span><span style="position:relative"><span class="now" style="left:${((t + 0.5) / DAYS42) * 100}%"><i></i></span></span></div>` : '');
+  const sets = [['On now', (p) => p.b && state(p) === 'on'], ['Coming up', (p) => state(p) === 'soon'], ['Always on', (p) => !p.b], ['Ended', (p) => state(p) === 'old']];
+  by('agenda').innerHTML = sets.map(([h, f]) => { const l = P.filter(f).sort((x, y) => (x.a < y.a ? -1 : 1)); return l.length ? `<h2>${h}</h2>${l.map((p) => { const m = warn.find((m) => m.x === p || m.y === p); return `<button type="button" data-bar="${p.id}"><b>${esc(p.name)}</b><span class="small pre">${p.b ? when(p) : ''}</span><small>${esc(p.what)}</small>${m ? `<span class="w">${ui.icon('alert', 'sm')}<span>Adds up with ${esc((m.x === p ? m.y : m.x).name)}, ${span(m.a, m.b)}</span></span>` : ''}</button>`; }).join('')}` : ''; }).join('');
+  window.warnNow = warn;
+}
+const setDates = (p, a, b, text) => { const old = [p.a, p.b]; if (old[0] === a && old[1] === b) return; p.a = a; p.b = b; draw(); ui.toast(text || `${p.name}: ${when(p)}`, { action: 'Undo', onAction() { [p.a, p.b] = old; draw(); } }); };
+by('cl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const w = window.warnNow, m = w[b.dataset.apart ?? b.dataset.later]; if (b.dataset.apart) { m.x.add = m.x.add.filter((i) => i !== m.y.id); m.y.add = m.y.add.filter((i) => i !== m.x.id); draw(); ui.toast(`Shoppers now get the larger of ${m.x.name} and ${m.y.name}`, { action: 'Undo', onAction() { m.x.add.push(m.y.id); m.y.add.push(m.x.id); draw(); } }); } else { const a = plus(m.x.b, 1); setDates(m.y, a, plus(a, diff(m.y.a, m.y.b))); } by('new').focus({ preventScroll: true }); };
+function details(id, el) {
+  const p = P.find((x) => x.id === id); open = p; by('pop-h').textContent = p.name; by('pop-p').textContent = p.what; const st = state(p), old = st === 'old' || !p.b; by('pop-f').hidden = old;
+  if (!old) { const inp = by('span'); inp.dataset.min = st === 'on' ? p.a : TODAY; by('c-span').uiSet(`${p.a}/${p.b}`); by('pop-l').textContent = st === 'on' ? 'Dates. It has started, so only the end can change' : 'Dates'; }
+  const m = meets().filter((x) => x.x === p || x.y === p); by('pop-x').innerHTML = (old ? `<p>${p.b ? `Ended on ${day(p.b, 1)}. Used on 96 orders.` : `Since ${day(p.a)}, with no end date.`}</p>` : '') + m.map((x) => { const o = x.x === p ? x.y : x.x; return `<p class="small ${x.both ? 'warn' : 'mute'}">${span(x.a, x.b)}: ${x.both ? `adds up with ${esc(o.name)} to ${x.pct}% off ${lowerCat(x.on)}` : `meets ${esc(o.name)}. Shoppers get the larger one`}.</p>`; }).join('');
+  ui.show(by('pop'), el);
+}
+by('c-span').addEventListener('ui:change', (e) => { const v = String(e.detail.value || '').split('/'); if (!open || !v[1]) return; const a = state(open) === 'on' ? open.a : v[0]; setDates(open, a, v[1] < TODAY ? TODAY : v[1]); });
+by('pop-o').onclick = () => { ui.hide(by('pop')); ui.toast(`Opens ${open.name}`); };
+by('agenda').onclick = (e) => { const b = e.target.closest('[data-bar]'); if (b) details(b.dataset.bar, b); };
+// Drag to move, drag an end to change the length. A press without moving opens the details.
+let drag = null; const cal = by('cal');
+cal.addEventListener('pointerdown', (e) => { const el = e.target.closest('.bar'); if (!el || e.button) return; const p = P.find((x) => x.id === el.dataset.bar); drag = { p, el, x: e.clientX, h: e.target.dataset.h, w: el.parentElement.clientWidth / DAYS42, n: 0, a: p.a, b: p.b, can: p.b && state(p) !== 'old', pid: e.pointerId }; });
+window.addEventListener('pointermove', (e) => { if (!drag || !drag.can) return; const dx = e.clientX - drag.x; if (!drag.on) { if (Math.abs(dx) < 4) return; drag.on = true; drag.el.setPointerCapture(drag.pid); drag.el.classList.add('is-drag'); cal.classList.add('is-drag'); drag.tip = document.createElement('span'); drag.tip.className = 'tipd'; drag.el.parentElement.append(drag.tip); }
+  let n = Math.round(dx / drag.w); const { p } = drag, st = state(p); let a = drag.a, b = drag.b;
+  if (drag.h === 'b' || st === 'on') { b = plus(b, n); if (b < (a > TODAY ? a : TODAY)) b = a > TODAY ? a : TODAY; } else if (drag.h === 'a') { a = plus(a, n); if (a > b) a = b; if (a < TODAY) a = TODAY; } else { if (plus(a, n) < TODAY) n = diff(a, TODAY); a = plus(a, n); b = plus(b, n); }
+  drag.na = a; drag.nb = b; const s = a < start ? start : a, f = b > end() ? end() : b, l = (diff(start, s) / DAYS42) * 100, w = ((diff(s, f) + 1) / DAYS42) * 100; drag.el.style.left = `${l}%`; drag.el.style.width = `${w}%`; drag.el.firstElementChild.textContent = ''; drag.tip.style.left = `${Math.min(92, Math.max(8, l + w / 2))}%`; drag.tip.textContent = `${span(a, b)}, ${some(diff(a, b) + 1, 'day')}`; drag.el.parentElement.querySelectorAll('.hit, .outside').forEach((x) => { x.style.display = 'none'; }); });
+const drop = (keepIt) => { if (!drag) return; const d = drag; drag = null; cal.classList.remove('is-drag'); d.tip?.remove(); if (d.on) { justDragged = true; setTimeout(() => { justDragged = false; }, 50); if (keepIt && d.na) { const same = d.na === d.a && d.nb === d.b; if (same) draw(); else setDates(d.p, d.na, d.nb); } else draw(); refocus(d.p.id); } };
+let justDragged = false; const refocus = (id) => cal.querySelector(`[data-bar="${id}"]`)?.focus({ preventScroll: true });
+window.addEventListener('pointerup', () => drop(true)); window.addEventListener('pointercancel', () => drop(false));
+cal.addEventListener('click', (e) => { const el = e.target.closest('.bar'); if (el && !justDragged) details(el.dataset.bar, el); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag?.on) drop(false); });
+cal.addEventListener('keydown', (e) => { const el = e.target.closest('.bar'); if (!el || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault();
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const all = [...cal.querySelectorAll('.bar')]; all[all.indexOf(el) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); return; }
+  const p = P.find((x) => x.id === el.dataset.bar), n = e.key === 'ArrowRight' ? 1 : -1, st = state(p); if (!p.b || st === 'old') { ui.say('This one cannot be moved'); return; }
+  let a = p.a, b = plus(p.b, n); if (!e.shiftKey && st === 'soon') a = plus(a, n); if (a < TODAY && st === 'soon') return; if (b < a || b < TODAY) return; setDates(p, a, b); refocus(p.id); });
+by('prev').onclick = () => { start = plus(start, -14); draw(); }; by('next').onclick = () => { start = plus(start, 14); draw(); }; by('today').onclick = () => { start = '2026-12-21'; draw(); };
+const make = (el) => { const n = P.filter((p) => p.fresh).length + 1, p = { id: `new${n}`, name: `New promotion${n > 1 ? ` ${n}` : ''}`, what: 'Not set up yet', a: '2027-01-14', b: '2027-01-17', on: 'none', fresh: true }; P.push(p); draw(); const bar = [...document.querySelectorAll(`[data-bar="${p.id}"]`)].find((b) => b.offsetParent) || el; bar.scrollIntoView({ block: 'nearest' }); details(p.id, bar); };
+by('new').onclick = (e) => make(e.currentTarget); by('new2').onclick = (e) => make(e.currentTarget);
+document.addEventListener('ui:state', () => { P = JSON.parse(JSON.stringify(BASE)); start = '2026-12-21'; if (ui.state === 'empty') P = []; if (ui.state === 'no-overlap') { P.find((p) => p.id === 'news').a = '2027-01-10'; P.find((p) => p.id === 'news').b = '2027-01-11'; }
+  if (ui.state === 'many') { const c = ['Tops', 'Shoes', 'Accessories'], n = ['T-shirts', 'boots', 'bags', 'linen', 'belts', 'sandals', 'shirts', 'socks']; for (let i = 0; i < 18; i++) { const a = plus('2026-12-24', (i * 7) % 33); P.push({ id: `m${i}`, name: `${['Weekend', 'Last sizes', 'Early access', 'Bundle'][i % 4]} ${n[i % 8]}`, what: `${10 + (i % 4) * 5}% off ${n[i % 8]}`, a, b: plus(a, 2 + (i * 5) % 9), on: c[i % 3], pct: 10 + (i % 4) * 5, add: [] }); } }
+  draw(); });
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@
   .strip label:has(:checked) { z-index: 1; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .strip label:has(:focus-visible) { z-index: 2; outline: 2px solid var(--accent); outline-offset: 5px; }
   .marks { display: grid; margin-top: 10px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
   .marks span { padding-top: 6px; border-top: 1px solid var(--line-press); } .marks span + span { margin-left: 4px; }
+  .marks span { white-space: nowrap; } .marks.is-late span + span { display: flex; justify-content: flex-end; } /* a short end keeps its label on one line */
 
   .checks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .checks li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -100,7 +101,7 @@
     $('#strip').innerHTML = strip.map((c, i) => `<label style="--s:${paint(c)};--i:${paint(ratio(c, LIGHT) >= NEED ? LIGHT : DARK)}"><input type="radio" name="shade" value="${c}"${i === at ? ' checked' : ''} aria-label="${paint(c)}, ${ratio(c, LIGHT) >= NEED ? 'white text can be read' : 'too light for white text'}">${ui.icon('check', 'sm')}</label>`).join('');
     const n = strip.filter((c) => ratio(c, LIGHT) < NEED).length;
     $('#marks').style.gridTemplateColumns = `minmax(0, ${n || 1}fr) minmax(0, ${10 - n || 1}fr)`; $('#marks').innerHTML = `<span${n ? '' : ' hidden'}>Too light for white text</span><span${n < 10 ? '' : ' hidden'}>White text works</span>`;
-    if (!n || n === 10) $('#marks').style.gridTemplateColumns = 'minmax(0, 1fr)';
+    $('#marks').classList.toggle('is-late', n >= 7 && n < 10); if (!n || n === 10) $('#marks').style.gridTemplateColumns = 'minmax(0, 1fr)';
   }
 
   function draw({ keepStrip } = {}) {
@@ -130,19 +131,28 @@
     return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null;
   };
   function set(c, { from, keepStrip } = {}) { brand = c; if (from !== code) code.value = paint(c); wrong(false); draw({ keepStrip }); }
-  code.oninput = () => { if (code.value.replace('#', '').trim().length === 6) { const c = read(code.value); if (c) set(c, { from: code }); } };
-  const settle = () => { const c = read(code.value); if (c) set(c); else wrong(true); return c; };
+  /* Writing the code back in its tidy form empties the browser's own undo, so the field keeps the colours it had. */
+  let typed = false, last = brand; const trail = [];
+  const commit = () => { if (brand !== last) { trail.push(last); last = brand; } };
+  code.oninput = () => { typed = true; if (code.value.replace('#', '').trim().length === 6) { const c = read(code.value); if (c) set(c, { from: code }); } };
+  const settle = () => { const c = read(code.value); typed = false; if (c) { if (c !== brand || code.value !== paint(c)) set(c); commit(); } else wrong(true); return c; };
   code.onchange = settle; code.onfocus = () => code.select();
-  $('#was').onclick = () => { set(saved); code.focus({ preventScroll: true }); };
-  $('#native').oninput = (e) => set(read(e.target.value));
+  /* The first Enter takes the code, so its effect is seen before anything is saved. The next one saves. */
+  code.onkeydown = (e) => {
+    if (e.key === 'Enter' && typed) { e.preventDefault(); if (settle()) code.select(); }
+    else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typed && trail.length) { e.preventDefault(); last = trail.pop(); set(last); code.select(); }
+  };
+  $('#was').onclick = () => { set(saved); commit(); code.focus({ preventScroll: true }); };
+  $('#native').oninput = (e) => set(read(e.target.value)); $('#native').onchange = commit;
   /* Walking along the shades leaves the row as it is, so it does not move under the pointer */
-  $('#strip').onchange = (e) => set(e.target.value, { keepStrip: true });
+  $('#strip').onchange = (e) => { set(e.target.value, { keepStrip: true }); commit(); };
   $('#fix').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; auto = 'fix' in b.dataset; draw({ keepStrip: true }); ui.say(auto ? 'Both places can be read now.' : 'Put back.'); };
   $('#form').onsubmit = (e) => {
     e.preventDefault(); if (!settle()) { code.focus(); return code.select(); }
-    const n = document.querySelectorAll('.v.is-bad').length; saved = brand; $('#was').hidden = true; ui.toast(n ? `Saved ${paint(brand)}. Text is still hard to read in ${n === 1 ? 'one place' : 'two places'}.` : `Brand colour saved: ${paint(brand)}`, { kind: n ? 'warn' : 'good' });
+    const n = document.querySelectorAll('.v.is-bad').length, was = saved; saved = brand; $('#was').hidden = true;
+    ui.toast(n ? `Saved ${paint(brand)}. Text is still hard to read in ${n === 1 ? 'one place' : 'two places'}.` : `Brand colour saved: ${paint(brand)}`, { kind: n ? 'warn' : 'good', ...(was !== brand && { action: 'Undo', onAction() { saved = was; set(was); commit(); } }) });
   };
-  const start = () => { auto = ui.state === 'text-fixed'; shown = ''; saved = ui.state === 'easy-to-read' ? '1F4E8C' : 'F0B429'; set(saved); if (ui.state === 'wrong-code') { code.value = '#F0B4'; settle(); } };
+  const start = () => { auto = ui.state === 'text-fixed'; shown = ''; typed = false; trail.length = 0; saved = ui.state === 'easy-to-read' ? '1F4E8C' : 'F0B429'; set(saved); last = saved; if (ui.state === 'wrong-code') { code.value = '#F0B4'; settle(); } };
   document.addEventListener('ui:state', start); start();
 </script>
 </body>

@@ -4,12 +4,12 @@
 Everything you have less everything you owe, month by month, with each part below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Savers, families and owners with money, loans and things in several places, who look once a month
 - Avoid when: People come to pay or to check a payment: nothing here is about today.
 - Gains: The only layout where debts, invoices and other banks count; Shows which part made a month better or worse; Everything folds, so twenty accounts stay readable
-- Costs: Rests on links to other banks, which break; Things like equipment are only an estimate; Payments are two presses away; The figure is large, and none of it says what can be spent
+- Costs: Rests on links to other banks, which break; Things like equipment are only an estimate; Payments are one press away, below the chart and the list of changes; The figure is large, and none of it says what can be spent; Accounts show what is in them, not what can be spent
 - Seen in: Monarch, MX
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/net-worth-overview.html (add `?state=bank-not-answering`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/net-worth-overview-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Opens with one year and Money in the bank unfolded
 2. Press a month: the others go pale and the list shows what changed in that month. Press it again, or Whole period, to go back
-3. Open a part and press an account: its payments open at the right
+3. Open a part and press an account: its payments open at the right, with a search
 4. Change the value of a thing you own: the figure and the last bar follow, with Undo
 
 ## Behaviour
@@ -81,3 +81,12 @@ Figure, chart with every second month named, what changed, then the two lists be
 - [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): Every account with its balance, in groups. Press one to open its payments.
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+
+## Tested by agents, not by people
+
+- Feel: Good to look at once a month. For daily money it shows the wrong figure first.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 3.8 of 7
+- Easy: The one page with everything added up, debts off; A press on a month says what moved in it; Folded parts keep many accounts short
+- Hard: The amount of an account is not what can be spent; Nothing about the coming weeks; Payments are below the chart and the changes
+- Still open: The accounts say what is in them. Nothing says that part of it is waiting to be taken
+- Verdict: ship-with-caveats

@@ -4,11 +4,11 @@
 A table of costs, size, rules and gaps comes first; pictures stand beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long lets, used cars, machines and offices, where people compare figures over days
 - Avoid when: People buy on mood, such as holiday homes, or you only have five facts
-- Gains: Twenty facts without scrolling; Shows who says so: agreement, certificate, or the owner; Gaps are counted, and one message asks for all of them; Saved ones stand beside it, and "Only what differs" shortens the table
+- Gains: Thirteen to sixteen facts before any scrolling; Shows who says so: agreement, certificate, or the owner; Gaps are counted, and one message asks for all of them; Saved ones stand beside it, and "Only what differs" shortens the table
 - Costs: Cold: does nothing to make somebody want it; Looks careless if half the rows say "Not stated"; Every listing needs the same fields filled in
 - Seen in: Rightmove (the facts a listing has to state)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/listing-detail-pages/key-facts-first-listing.html (add `?state=compare`, `?state=paper-open`, `?state=missing-fact`, `?state=let`)
@@ -35,15 +35,15 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Same facts, same order, same words on every listing. That is what makes them comparable
 - While comparing, the value of this home is bold and values equal to it are grey. The source column gives way
-- A missing fact keeps its row with a small open circle and "Not stated". With two or more missing, "Ask for all 5" writes the question. After sending, the rows say "Asked just now"
+- A missing fact keeps its row with a small open circle and "Not stated". With two or more missing, "Ask about all 5" writes the question. Asking about one marks only that row. After sending, the rows say "Asked just now"
 - A date of checking stands above the table. Facts from the calendar say "Calendar, live"
 - "Only what differs" is off each time comparing starts
-- Pictures open large over the page: 1 of 10, previous and next, a row of small ones, the floor plan last
+- Pictures open large over the page: room and size, 1 of 10, previous and next, a row of small ones, the floor plan last. On a phone they swipe
 
 ## States
 
 - Paper open (?state=paper-open): the certificate as a sheet, with Print and Close
-- Several facts missing (?state=missing-fact): the count goes up, "Ask for all 5" appears, and each row offers to ask
+- Several facts missing (?state=missing-fact): the count goes up, "Ask about all 5" appears, and each row offers to ask
 - Comparing (?state=compare): three columns of values. Without saved homes the button is not shown
 - Let already (?state=let): a note above the page says until when, with "Tell me if it is free sooner". The dates are cleared, booking is offered from the first free day, and homes like it stay at the end. The page is never replaced by "not found"
 - Dates that do not work: one line under the dates says why ("Somebody else lives here from 1 July to 31 August 2027.") and one or two buttons with dates that do. Pressing one fills them in and the total appears
@@ -56,13 +56,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The title has a small picture at its right that opens all of them. The table loses the source column, and the papers are reached further down. When comparing, there is one other home at a time, chosen with two buttons above the table. Price and button at the bottom edge.
+The title has a small picture at its right that opens all of them. The table loses the source column: "Ask Marta" and "Change dates" move behind the value, and the papers are reached further down. When comparing, there is one other home at a time, chosen with two buttons above the table. The box with price and both buttons comes after the table. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
 - A real table: facts are row heads, groups are group heads, homes are column heads
 - Each picture button is named after what it shows, and the open picture has its caption as text
-- Total and date problems sit in a status region, so a change of dates is read out
+- A change of dates is read out: the problem together with the dates that are free instead
 - After a request or a booking the focus goes to the confirmation
 
 ## Wording
@@ -83,3 +83,11 @@ The title has a small picture at its right that opens all of them. The table los
 - [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+
+## Tested by agents, not by people
+
+- Feel: Like reading a good specification sheet: quick to check, little to fall in love with.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.3 of 7
+- Easy: 13 facts stood on the first screen in a window 800 px high, 16 at 900 px; The missing fact is counted at the top and asked about from its own row; Two saved homes stand beside it, and equal rows can be hidden
+- Hard: Noise is not in the table but in a part below it, two scrolls down, three on a phone; "+5" on the pictures opens the seventh, so the small bedroom takes one more step back
+- Verdict: ship

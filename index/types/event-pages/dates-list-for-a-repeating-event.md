@@ -94,7 +94,7 @@ Each row becomes a block: calendar leaf on the left; city, hall, hours, state an
 
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md): Read about the event on the left; date, price and button stay in a box on the right.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in What’s on pages: A row of days with counts, and under it every event of each day in order of time.
+- [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
 
 ## Tested by agents, not by people

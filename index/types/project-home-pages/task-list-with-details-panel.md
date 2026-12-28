@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - The panel stays open or closed while you move through the project
 - A status always has a word, a name, a date and an age: "At risk, Hannah Reid, Tue 22 Dec, 6 days ago". Only At risk and Off track have colour
 - Every page and filter has its own address, so Back, reload and shared links work
+- Typed text is not lost: closing a window with Escape, Cancel or the cross says "Not saved" and offers "Go on writing" for 10 seconds
 
 ## States
 

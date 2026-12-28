@@ -4,7 +4,7 @@
 After Continue, the corrected address stands beside yours, with the changes marked.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Parcels, invoices and official letters, where a wrong address costs money
 - Avoid when: No reliable checking service for your countries, or nothing is sent there
@@ -87,3 +87,12 @@ The cards stack, suggestion first, each with its button at full width. Both fit 
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+
+## Tested by agents, not by people
+
+- Feel: You notice it only when something is off. Then the question is clear and one press settles it.
+- Reached 8 of 10 goals, 5 presses on average, ease 4.2 of 7
+- Easy: Three mistakes in one address were found and marked, and one press corrected them; A right address went through without a question; The missing flat number was asked for
+- Hard: All the typing of a plain form; The new house is doubted, although it was right
+- Still open: It is a step after a form, not a way to enter an address
+- Verdict: ship

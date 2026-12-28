@@ -52,6 +52,8 @@
     .tip { width: 44px; height: 44px; margin: -12px 0 -12px -8px; } .cmp td { font-weight: var(--fw-medium); }
     .cell__do { top: 0; right: 0; gap: 0; } .cell__do .ui-btn { background: none; border-color: transparent; } .cell__do .ui-btn .ui-icon { padding: 6px; border-radius: var(--r-md); background: var(--surface); box-sizing: content-box; width: 16px; height: 16px; }
     .cmp tfoot { display: block; } .cmp tfoot tr { border: 0; padding: var(--sp-4) 0 0; }
+    /* room at the end, so the last two columns can stop at the left edge like all others */
+    .slide, .bar > div { padding-right: max(var(--sp-4), min(50px, calc(100vw - 340px))) !important; }
     .bar { position: sticky; top: 0; z-index: 4; display: block; height: 0; margin-block: calc(var(--sp-6) * -1) 0; } .bar > div { position: absolute; inset: 0 calc(var(--sp-4) * -1) auto; overflow: hidden; padding: 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--line-press); visibility: hidden; } .bar.is-on > div { visibility: visible; }
     .bar ul { display: grid; grid-template-columns: repeat(var(--n), 156px); gap: var(--sp-3); width: max-content; padding: 8px 0; } .bar li { line-height: 20px; } .bar b { display: block; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
@@ -172,7 +174,7 @@ $('#cmp').addEventListener('click', (e) => {
   else if (b.id === 'slot') choose(list.length, b);
   else if (b.dataset.drop) { const i = +b.dataset.drop, gone = list[i]; list.splice(i, 1); draw('slot'); ui.toast(`${desk(gone).name} removed`, { action: 'Undo', onAction() { list.splice(i, 0, gone); draw(`swap-${i}`); } }); }
   else if (b.dataset.buy) {
-    const d = desk(b.dataset.buy), foot = !!b.closest('tfoot'); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`);
+    const d = desk(b.dataset.buy), foot = !!b.closest('tfoot'); if (cart.has(d.id)) return ui.toast(`${d.name} is already in your cart`, { action: 'Remove', onAction() { cart.delete(d.id); draw(); } });
     cart.add(d.id); draw(); $(`${foot ? 'tfoot' : 'thead'} [data-buy="${d.id}"]`).focus({ preventScroll: true });
     ui.toast(`${d.name} is in your cart, ${dollars(d.price)}`, { action: 'Undo', onAction() { cart.delete(d.id); draw(); } });
   }

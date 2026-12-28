@@ -3,15 +3,15 @@
 
 Watch or listen to a recording, find a moment in it again, and go on to the next one.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: watch page, video page, video player page, player page, podcast page, episode page, recording page, webinar recording, meeting recording page, audio player page, interactive transcript, video chapters, cinema mode, timestamped comments, video library page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: watch page, video page, video player page, player page, podcast page, episode page, recording page, webinar recording, meeting recording page, audio player page, interactive transcript, video chapters, timestamped comments, video library page, theatre mode, chaptered recording, video review comments, up next queue.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you have a library, and people come to watch more than one thing: **Watch page with up next list** (`player-with-up-next-list`). Everybody knows this page. It is the safe start, and parts and words fit under the player.
-- If people come back to find what somebody said: calls, meetings, interviews: **Player with transcript** (`player-with-transcript`). Searching words is faster than searching a time line, and most of them will read instead of watch.
-- If it runs longer than twenty minutes and most people need only some of it: **Recording split into chapters** (`chaptered-recording-page`). Names and one-line answers let people choose first. A part can be sent on its own.
+- If you have a library, and people come to watch more than one thing: **Watch page with up next list** (`player-with-up-next-list`). Everybody knows this page. Going on is one press without scrolling, and chapters and transcript fit under the player.
+- If people come back to find what somebody said: calls, meetings, interviews: **Player with transcript** (`player-with-transcript`). One remembered word finds a passing remark. The other five need reading, guessing or luck.
+- If it runs longer than twenty minutes and most people need only some of it: **Recording with chapters** (`chaptered-recording-page`). Names and one-line answers let people choose first. A single part can be sent on its own.
 - If colleagues or clients should react to it: **Player with timed comments** (`player-with-timed-comments`). A remark that hangs at its second needs no explaining, and you see what still waits for an answer.
 - If it is a series people follow, or they mostly listen: **Series page with episodes** (`show-page-with-episodes`). The series is what they return to. The bar at the foot lets them look around while it plays.
 - If the picture itself is the point: **Theatre mode page** (`theatre-mode-page`). Nothing stands beside the film. Offer it as a mode of the watch page before you make it the only form.
@@ -20,43 +20,43 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Beside the video | Find one sentence | Go on to the next | Size of the picture | On a phone | Work for you |
 |---|---|---|---|---|---|---|
-| Watch page with up next list | What to watch next | Slow: open Words, then read | One press, always in view | Two thirds of the width | Good: list below | Little: titles and pictures |
-| Player with transcript | Everything that is said | Fastest: type a word | One small link | About half | Good: text under fixed player | Correct the words |
-| Recording split into chapters | Named parts with their answer | Fair: guess the part, then read | Next part, not next video | Small: a third | Good, but a long page | Cut and describe parts |
-| Player with timed comments | Comments at their second | Only if somebody commented there | One small link | Two thirds | Good: list and field below | Answer people |
+| Watch page with up next list | What to watch next | Slow: open transcript, then read | One press, always in view | Two thirds of the width | Good: list below | Little: titles and pictures |
+| Player with transcript | Everything that is said | Fastest: type a word | One small row under the video | About half | Good: text under fixed player | Correct the words |
+| Recording with chapters | Named parts with their answer | Good if the summary names it | Link beside the parts | Small: a third | Good, but a long page | Cut and describe parts |
+| Player with timed comments | Comments at their second | Poor: slide along the time line | One small link under the text | Two thirds | Good, but faces overlap | Answer people |
 | Series page with episodes | All episodes of the series | Poor: only names of parts | One press, any episode | Tiny, or the whole window | Best: like a podcast app | Bring out new ones |
-| Theatre mode page | Nothing | Slow: scroll, open, read | Below, or at the end | Largest | Gains nothing there | Little, but a good film |
+| Theatre mode page | Nothing | Slow: scroll, open, read | Scroll down, or at the end | Largest | Same as a normal page | Little, but a good film |
 
 ## Options
 
 ### 1. Watch page with up next list (`player-with-up-next-list`)
 
-The player and its facts on the left, a list of what to watch next on the right. Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips. Avoid when: There is only one recording, or people come to find one sentence in it.
+The player and its facts on the left, a list of what to watch next on the right. Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips. Avoid when: There is only one recording, or people come to find one sentence in it. In the test: Nothing to learn. Going on is the easiest thing on the page, finding a remark is not.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-up-next-list.html)
 
 ### 2. Player with transcript (`player-with-transcript`)
 
-Everything that is said stands beside the video. Search it, press a sentence, hear it. Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said. Avoid when: The picture carries the meaning (music, product films), or nobody will check the text.
+Everything that is said stands beside the video. Search it, press a sentence, hear it. Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said. Avoid when: The picture carries the meaning (music, product films), or nobody will check the text. In the test: Like searching a document that can talk. With one remembered word it is the quickest of the six.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-transcript-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-transcript.html)
 
-### 3. Recording split into chapters (`chaptered-recording-page`)
+### 3. Recording with chapters (`chaptered-recording-page`)
 
-The recording is a list of named parts with pictures. Press one to play only that. Best for: Long webinars, trainings and all-hands meetings that people watch in pieces, or send around in pieces. Avoid when: It is shorter than about five minutes, or it is a story that has to be seen in order.
+The recording is a list of named parts with pictures. Press one to play only that. Best for: Long webinars, trainings and all-hands meetings that people watch in pieces, or send around in pieces. Avoid when: It is shorter than about five minutes, or it is a story that has to be seen in order. In the test: You read what it says before you play anything, and often that is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/chaptered-recording-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/chaptered-recording-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/chaptered-recording-page.html)
 
 ### 4. Player with timed comments (`player-with-timed-comments`)
 
-Comments hang at their second: faces on the time line, the talk beside the video. Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions. Avoid when: The audience is the open public and nobody answers, or there will be two comments at most.
+Comments hang at their second: faces on the time line, the talk beside the video. Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions. Avoid when: The audience is the open public and nobody answers, or there will be two comments at most. In the test: Good for talking about a video, weak for looking something up in it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-timed-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-timed-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-timed-comments.html)
 
 ### 5. Series page with episodes (`show-page-with-episodes`)
 
-The series is the page. Press play on any episode and it plays in a bar at the foot. Best for: Podcasts, weekly sessions and training series that people come back to and often only listen to. Avoid when: There are fewer than five recordings, or people arrive for one of them from a link.
+The series is the page. Press play on any episode and it plays in a bar at the foot. Best for: Podcasts, weekly sessions and training series that people come back to and often only listen to. Avoid when: There are fewer than five recordings, or people arrive for one of them from a link. In the test: Like a podcast app: everything goes on while you look around.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/show-page-with-episodes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/show-page-with-episodes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/show-page-with-episodes.html)
 
 ### 6. Theatre mode page (`theatre-mode-page`)
 
-The video fills the whole width on a dark ground. Everything else is below it. Best for: Films, product launches, demos with small print on the screen, and evenings. Avoid when: People take notes, jump about or work beside it.
+The video fills the whole width on a dark ground. Everything else is below it. Best for: Films, product launches, demos with small print on the screen, and evenings. Avoid when: People take notes, jump about or work beside it. In the test: The best place to watch and the longest way to everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/theatre-mode-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/theatre-mode-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/theatre-mode-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/theatre-mode-page.html)
 
 ## Pitfalls
@@ -68,10 +68,38 @@ The video fills the whole width on a dark ground. Everything else is below it. B
 - A link that always starts at 0:00. Let people share the moment they are looking at.
 - A transcript that pulls the text back while somebody reads elsewhere. Their scroll has to win.
 - Captions over the figures at the lower edge of the slide, or under the controls.
+- A preview over the time line that shows one second while the press lands on another. Measure both the same way.
 - A large play button that covers the slide as soon as somebody pauses to read it.
 - Page keys such as K and Space that also work while somebody types a comment.
 - An empty black box for a video that is private or gone. Say which of the two it is, and what to do.
 - A player that scrolls away on a phone while people read what is said.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Find something that was said, from one remembered word: **Player with transcript**. The hard goal took a word and one press on the sentence, at both sizes. The other pages needed long scrolling, opening a part, or pointing along the time line.
+- Best for Watch one thing after another: **Watch page with up next list**. The next one was one press on the right without scrolling. In the theatre page it was at the far end, and in the others it is one small link.
+- Best for Get one part out of a long recording, or send only that part: **Recording with chapters**. The sum was found and played with one press, because the line under the name already said it. A link to a part stops when the part is over.
+- Best for A series people follow or mostly listen to: **Series page with episodes**. Any other episode was one press, the first kept its place, and playing went on while searching and changing the season.
+- Best for Talk about a video with colleagues: **Player with timed comments**. It is the only page where a remark keeps its second: the film paused at 4:32, the comment went in at 4:32. For looking something up it was among the weakest.
+- Best for Slides or films with small details: **Theatre mode page**. It had the largest picture at 1280 px. Finding a remark and going on both took the longest scrolls, so offer it as a mode and not as the only page.
+
+Goals:
+1. I have ten minutes. Get it going, and have them talk a bit quicker.
+2. They did a sum for how big a basket must be before postage costs nothing. Play me that.
+3. Somebody mentioned what one country overseas costs to send to. Only a passing remark. Play that sentence.
+4. Give me an address that opens right there, for a colleague.
+5. Done with this one. Put on whatever comes after it.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Watch page with up next list | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 4.8 | 1 |
+| Player with transcript | 5/5 | 2.8 | 5/5 | 5.6 | 5/5 | 2 | 5/5 | 5.8 | 1 |
+| Recording with chapters | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5 | 0 |
+| Player with timed comments | 5/5 | 1.6 | 4/5 | 5.2 | 5/5 | 1.6 | 4/5 | 5.4 | 0 |
+| Series page with episodes | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 2.4 | 4/5 | 5.6 | 0 |
+| Theatre mode page | 5/5 | 1.8 | 5/5 | 4.8 | 5/5 | 1.8 | 5/5 | 4.6 | 0 |
 
 ## Often used with it
 

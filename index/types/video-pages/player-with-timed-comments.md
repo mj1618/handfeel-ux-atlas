@@ -4,12 +4,12 @@
 Comments hang at their second: faces on the time line, the talk beside the video.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Screen recordings for colleagues, review of a video before it goes out, training where people ask questions
 - Avoid when: The audience is the open public and nobody answers, or there will be two comments at most
 - Gains: Nobody has to write "at 4:30 you say"; The faces show where people had questions; The owner sees what is still not answered; Works with hours or days between question and answer
-- Costs: Other people's remarks distract from the film; Crowded over the time line from about 30 comments; Looks sad when it is empty; Somebody has to answer and keep order
+- Costs: Other people's remarks distract from the film; Nothing to look a moment up in: only the time line and its preview; Crowded over the time line from about 30 comments; Looks sad when it is empty; Somebody has to answer and keep order
 - Seen in: Loom, Frame.io
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-timed-comments.html (add `?state=playing`, `?state=writing`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-timed-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-timed-comments-phone.jpg)
@@ -42,6 +42,10 @@ Rebuild it with the product's own components. Not tested yet.
 - A new comment and a deleted one can be undone from the message for six seconds. No question before deleting
 - Not answered leaves out your own comments
 - From about 30 comments, join faces that are closer than 24 px into one with a number
+- Share gives the link with a tick box "Start at 9:05", ticked once the film has moved
+- The next session opens in the same page at its own address, so the Back button of the browser returns to the one before
+- Moving over the time line shows a small picture, the name of the part and the time. A press lands exactly there. On a phone the picture shows while the finger slides
+- A half-written answer survives when the list changes
 
 ## States
 
@@ -52,6 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Empty: no row of faces. "No comments yet. Pause where you have a question and write it below."
 - Filter with nothing: "Every comment has an answer."
 - Not signed in: the field reads "Sign in to comment", and the comments can be read
+- Ended: the next session over the picture with Play next and Watch again. Nothing starts by itself
 
 ## Keyboard
 
@@ -65,7 +70,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The player with its faces stays at the top, the list scrolls below, and the comment field is fixed at the lower edge over the keyboard. The list does not follow the film, so it never moves under your thumb.
+The player with its faces stays at the top, the list scrolls below, and the comment field is fixed at the lower edge over the keyboard. The next session is a link above the comments. The text about the session is left out. Faces less than about 40 s apart cover each other in a ten minute film. The list does not follow the film, so it never moves under your thumb.
 
 ## Accessibility
 
@@ -92,3 +97,12 @@ The player with its faces stays at the top, the list scrolls below, and the comm
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md): Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Pinned annotations](https://mj1618.github.io/handfeel-ui-library/index/types/comments/on-the-exact-spot.md) in Comments and mentions: Click a spot on a picture or page to leave a numbered pin with a comment.
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
+
+## Tested by agents, not by people
+
+- Feel: Good for talking about a video, weak for looking something up in it.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.3 of 7
+- Easy: The moment is already in the label of the field; Writing pauses the film and sending lets it go on; Undo after sending and after deleting
+- Hard: Finding a moment that nobody commented on; Faces cover each other on a phone
+- Still open: Faces closer than about 40 seconds overlap on a phone. Joining them is described but not built
+- Verdict: ship-with-caveats

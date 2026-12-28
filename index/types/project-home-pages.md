@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If new members, partners or managers often open the project and ask what it is: **Project brief with key links** (`project-brief-with-key-links`). Purpose, finish line, key files and state are all on the first screen. It is the safe default.
 - If the same people open it every day to work on tasks: **Task list with a details panel** (`task-list-with-details-panel`). Doing your own task and finding the most overdue one took one press each, also on a phone.
 - If managers or clients follow the project from outside: **Latest status update first** (`status-update-first`). The new date and the reason for it are read without a press. Everything else costs more on a phone.
-- If clients or people new to such tools share it with the team: **Project tool tiles** (`project-tool-tiles`). Named boxes explain themselves, and every question was answered in one press at both widths.
+- If clients or people new to such tools share it with the team: **Project tool tiles** (`project-tool-tiles`). Named boxes explain themselves, and no question took more than one press, on a phone as well.
 - If a lead answers for dates and money, and the records are kept up to date: **Key figures overview** (`project-figures-overview`). Late work, moved dates and money open from their own figure. Own tasks and files are far down.
 - If the files are the result: code, research, designs, contracts: **Files with a readme** (`readme-and-files`). The newest version is one press away on a desktop, two on a phone, and the readme says which one counts.
 
@@ -71,6 +71,7 @@ Folders and files come first, and the readme below them explains where to start.
 - Guests meet locked doors. Leave out what they may not see, and say so once at the top.
 - A finished project still asks for tasks and updates. Say when it finished and take the buttons away.
 - Messages with Undo pile up over the next task on a phone. Show one at a time.
+- The budget shows what is spent, but not what is already ordered. Show both, and what that leaves.
 
 ## Test results
 
@@ -101,6 +102,6 @@ Goals:
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+[Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=project-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.json

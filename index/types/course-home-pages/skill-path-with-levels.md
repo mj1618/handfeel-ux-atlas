@@ -4,12 +4,12 @@
 Lessons are stops on one path. Each opens the next, and a check opens the next level.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Skills that build on each other and are practised a little every day: languages, music, maths, safety training.
 - Avoid when: Adults with one question and little time, or topics that stand on their own.
 - Gains: Always one small next step; A missed question brings its own practice stop; Progress can be seen as a way travelled
-- Costs: No free choice inside a level, only the check; Takes much height for few lessons; Can feel like a game where none was wanted
+- Costs: No free choice of lessons inside a level, only the check; An old lesson takes three presses; Takes much height for few lessons; Can feel like a game where none was wanted
 - Seen in: Duolingo, Khan Academy
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/skill-path-with-levels.html (add `?state=stop-locked`, `?state=again`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/skill-path-with-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/skill-path-with-levels-phone.jpg)
@@ -20,9 +20,10 @@ Rebuild it with the product's own components. Not tested yet.
 2. Tabs: Path, Assignments, Messages
 3. Levels below one another: "Level 3: Bills and expenses", "1 of 7 stops done"
 4. Open level: a winding path of round stops, 56 px, 88 px apart, each with name, lesson number, kind and minutes
-5. Stops: filled check for done, filled accent for now, lock for later, a flag for the check at the end
-6. Finished levels are one line with the result and "Show stops". Later levels are one line with what opens them
-7. Side column, 320 px: the card of the chosen stop, then how far you are, due next, next class, message
+5. Stops: filled check for done, filled accent for now, lock for later, an upload arrow for an assignment, a flag for the check at the end
+6. Live classes: small marks of 28 px on the line between two stops, with name and date. They open the class page and never hold anybody up
+7. Finished levels are one line with the result and "Show stops". Later levels are one line with what opens them
+8. Side column, 320 px: the card of the chosen stop, then how far you are, due next, next class, message
 
 ## Flow
 
@@ -34,9 +35,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- One stop is open at a time, in the order of the course. Classes are not on the path, they stand at the side
+- Lessons open one at a time, in the order of the course. Two things are never locked in an open level: the assignment, so that nobody misses a date, and the check
 - "Know this? Take the check" skips the rest of a level at any time
 - Pressing a stop only chooses it. The button in the card opens it
+- On a wide screen the card stays at the top of the side column while the path scrolls, and the rest of the column goes under it
 - A practice stop asks the missed question right in the card. A wrong answer points to the lesson, and it can be tried again at once
 - What counts as done: a video played to its end, a reading marked as read, all steps of an exercise ticked, a check passed with 2 of 3, an assignment handed in. Opening something never counts
 - A finished stop never closes again, and nothing is lost by a break of some weeks
@@ -45,7 +47,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- Locked stop: "Opens when you have done “Which expenses can be claimed”." and "Show where you are"
+- Locked stop: "Opens when you have done “Record ten bills”." and "Show where you are"
+- Assignment ahead of time: "You can hand it in now, but it needs lessons 13, 14 and 15."
 - After a missed check: practice stops in front of it, and "Try the check again" at the level
 - Finished: the final mark, the certificate as the main button, and until when lessons and recordings stay open. All levels are closed, their stops can be shown
 
@@ -57,12 +60,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The path is narrower. The card of the chosen stop stays at the bottom of the screen with its button under the thumb, and comes to rest after the last level.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. The path is narrower. The card of the chosen stop stays at the bottom of the screen with its button under the thumb, and comes to rest after the last level.
 
 ## Accessibility
 
 - The path is an ordered list, the line is decoration
-- Each stop says Done, Now or Locked first and is a pressed button when chosen
+- Each stop says Done, Now, Open or Locked first and is a pressed button when chosen
 - The card is a live region, so choosing a stop is read out
 
 ## Wording
@@ -84,3 +87,12 @@ The path is narrower. The card of the chosen stop stays at the bottom of the scr
 - [Continue where you left off](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/continue-where-you-left-off.md): The next lesson fills the top with one large button. Everything else is short below it.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
+
+## Tested by agents, not by people
+
+- Feel: Clear and encouraging for the next small step, slow for looking something up.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 5.7 of 7
+- Easy: The card with its button follows, also on a phone; A locked stop says what opens it and leads back to the current one; After a missed check the practice question is answered in the card
+- Hard: An old lesson takes three presses; With the keyboard, Carry on is the 17th stop, after the whole path; On a phone the card of a practice question covers about a third of the screen
+- Still open: The card comes after all stops in keyboard order
+- Verdict: ship-with-caveats

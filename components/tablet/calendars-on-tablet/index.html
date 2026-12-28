@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .ct { position: relative; height: 100%; min-height: 700px; display: grid; grid-template-columns: 208px minmax(0, 1fr); background: var(--surface); color: var(--text); font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  .ct button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: none; } .ct [hidden] { display: none !important; } .ct svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+  .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .ct-tray { display: flex; flex-direction: column; min-height: 0; padding: 20px 10px 14px; background: var(--bg); border-right: 1px solid var(--border); } .ct-tray h2 { margin: 0 6px 12px; font-size: 17px; line-height: 24px; } .ct-tray h2 span { color: var(--text-muted); font-weight: 500; }
+  .ct-tray.over { box-shadow: inset 0 0 0 3px var(--accent); } .ct-list { display: grid; gap: 8px; }
+  .ct .ct-task { width: 100%; min-height: 58px; padding: 9px 12px 9px 16px; border-radius: 12px; background: var(--surface); box-shadow: inset 5px 0 0 var(--k), inset 0 0 0 1px var(--border); text-align: left; overflow: hidden; } .ct-task b { display: block; font-weight: 600; overflow-wrap: anywhere; } .ct-task span { font-size: 14px; color: var(--text-muted); } .ct .ct-task[aria-pressed=true] { box-shadow: inset 0 0 0 2.5px var(--accent); } .ct-task.gone, .ct-ev.gone { opacity: .35; }
+  .ct-tip { margin: auto 6px 4px; padding-top: 16px; font-size: 14px; color: var(--text-muted); } .ct-tip b { display: block; font-size: 15px; color: var(--text); } .ct-none { margin: 4px 6px; color: var(--text-muted); }
+  .ct-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .ct-bar { flex: none; display: flex; align-items: center; height: 68px; padding: 0 14px 0 20px; } .ct-bar h1 { flex: 1; margin: 0; font-size: 22px; letter-spacing: -.015em; white-space: nowrap; } .ct .ct-nav { width: 48px; height: 48px; border-radius: 24px; } .ct .ct-nav.over { background: var(--accent); color: var(--on-accent); } .ct .ct-tod { height: 44px; padding: 0 14px; font-weight: 600; color: var(--accent); } .ct .ct-new { height: 44px; margin-left: 10px; padding: 0 18px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .ct-cols { display: grid; grid-template-columns: 50px repeat(5, minmax(0, 1fr)) 46px 46px; } .ct-heads { flex: none; height: 46px; text-align: center; border-bottom: 1px solid var(--border); } .ct-heads span { font-size: 14px; line-height: 40px; color: var(--text-muted); white-space: nowrap; } .ct-heads b { font-size: 18px; color: var(--text); font-weight: 600; } .ct-heads .now b { display: inline-block; min-width: 32px; line-height: 32px; border-radius: 16px; background: var(--accent); color: var(--on-accent); } .ct-heads span:nth-child(n+7) { font-size: 12px; letter-spacing: -.02em; } .ct-heads span:nth-child(n+7) b { font-size: 14px; font-weight: 500; }
+  .ct-all { flex: none; min-height: 34px; padding: 4px 0; row-gap: 3px; border-bottom: 1px solid var(--border); } .ct-all p { margin: 0 3px 0 1px; padding: 3px 8px 3px 11px; border-radius: 6px; background: color-mix(in srgb, var(--k) 16%, var(--surface)); box-shadow: inset 4px 0 0 var(--k); font-size: 13.5px; line-height: 17px; font-weight: 500; overflow-wrap: anywhere; }
+  .ct-week { position: relative; flex: 1; min-height: 0; margin: 10px 0 14px; } .ct-week u { position: absolute; left: 50px; right: 0; height: 1px; background: var(--border); } .ct-week small { position: absolute; left: 0; width: 44px; margin-top: -9px; text-align: right; font-size: 12.5px; line-height: 18px; color: var(--text-muted); white-space: nowrap; }
+  .ct-days { position: absolute; inset: 0; } .ct-day { position: relative; border-left: 1px solid var(--border); } .ct-day:first-child { border: 0; } .ct-day.off { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+  .ct .ct-ev { position: absolute; overflow: hidden; display: flex; flex-direction: column; padding: 4px 5px 2px 10px; border-radius: 7px; background: color-mix(in srgb, var(--k) 18%, var(--surface)); box-shadow: inset 4px 0 0 var(--k), 0 0 0 1.5px var(--surface); text-align: left; font-size: 13.5px; line-height: 16.5px; } .ct-ev b { flex: none; font-weight: 600; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l); overflow: hidden; } .ct-ev span { font-size: 13px; } .ct-ev.thin { padding: 3px 2px 1px 7px; font-size: 12.5px; line-height: 15.5px; } .ct-ev.thin span { display: none; } .ct-ev.tiny { justify-content: center; padding-block: 1px; } .ct-ev.past { background: color-mix(in srgb, var(--k) 8%, var(--surface)); } .ct-ev:focus-visible { outline-offset: -3px; }
+  .ct-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--bad); z-index: 2; pointer-events: none; } .ct-now::before { content: ""; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 5px; background: var(--bad); }
+  .ct .ct-fit { position: absolute; left: 2px; right: 2px; border-radius: 7px; background: color-mix(in srgb, var(--good) 11%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--good) 55%, transparent); }
+  .ct-ghost { position: absolute; z-index: 5; left: -3px; right: -3px; min-height: 40px; overflow: hidden; padding: 4px 6px 4px 11px; border-radius: 9px; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); box-shadow: 0 0 0 2.5px var(--accent), 0 12px 28px rgb(0 0 0 / .3); font-size: 13.5px; line-height: 16.5px; font-weight: 650; pointer-events: none; } .ct-ghost span { display: block; font-size: 13px; font-weight: 500; } .ct-ghost.hit { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); box-shadow: 0 0 0 2.5px var(--warn), 0 12px 28px rgb(0 0 0 / .3); }
+  .ct-ghost.loose { position: fixed; left: 0; top: 0; right: auto; width: 170px; }
+  .ct-msg { position: absolute; z-index: 4; inset: 30% 54px auto; text-align: center; } .ct-msg b { display: block; font-size: 18px; line-height: 26px; } .ct .ct-msg button { height: 46px; margin-top: 10px; padding: 0 20px; border-radius: 23px; background: var(--surface-2); font-weight: 600; } .ct-bone { position: absolute; left: 3px; right: 5px; border-radius: 7px; background: var(--surface-2); animation: ctb 1.1s ease-in-out infinite alternate; } @keyframes ctb { to { opacity: .4; } }
+  .ct-toast { position: absolute; z-index: 9; left: calc(50% + 104px); translate: -50%; bottom: 20px; display: flex; align-items: center; min-height: 52px; padding: 4px 6px 4px 20px; border-radius: 16px; background: var(--text); color: var(--bg); font-weight: 500; white-space: nowrap; } .ct .ct-toast button { height: 44px; padding: 0 16px; font-weight: 700; } .ct-toast :focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  .ct-pop { position: absolute; z-index: 8; width: 312px; padding: 16px 16px 14px; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 18px 50px rgb(0 0 0 / .28); } .ct-pop h2 { margin: 0 0 2px; font-size: 19px; line-height: 24px; overflow-wrap: anywhere; } .ct-pop p { margin: 0 0 8px; color: var(--text-muted); } .ct-pop .warn { margin: 6px 0 0; min-height: 20px; color: var(--warn); font-weight: 600; } .ct-pop input { width: 100%; height: 46px; margin: 4px 0 10px; padding: 0 12px; border: 1px solid var(--text-muted); border-radius: 10px; background: var(--surface); font-size: 16px; }
+  .ct-row { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--border); } .ct-row span { width: 56px; color: var(--text-muted); } .ct-row output { flex: 1; text-align: center; font-weight: 600; } .ct .ct-row button { width: 46px; height: 44px; border-radius: 10px; background: var(--surface-2); } .ct-foot { display: flex; gap: 8px; margin-top: 8px; } .ct .ct-foot button { flex: 1; height: 46px; border-radius: 12px; background: var(--surface-2); font-weight: 650; } .ct .ct-foot .go { background: var(--accent); color: var(--on-accent); } .ct .ct-foot .del { color: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { .ct * { animation: none !important; } }
+</style>
+<main class="ct" id="ct">
+  <aside class="ct-tray" id="tray" aria-label="Jobs without a time"><h2>No time yet <span id="count"></span></h2><div class="ct-list" id="list"></div><p class="ct-tip" id="tip"></p></aside>
+  <section class="ct-main"><header class="ct-bar"><h1 id="title"></h1><button class="ct-nav" id="prev" aria-label="Week before"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><button class="ct-tod" id="tod">Today</button><button class="ct-nav" id="next" aria-label="Week after"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button><button class="ct-new" id="new">New event</button></header>
+    <div class="ct-cols ct-heads" id="heads"></div><div class="ct-cols ct-all" id="all"></div><div class="ct-week" id="week"><div class="ct-cols ct-days" id="days"></div></div></section>
+  <div class="ct-toast" id="toast" hidden><span></span><button>Undo</button></div><section class="ct-pop" id="pop" role="dialog" hidden></section>
+</main>
+<script>
+(() => {
+  /* The demo's clock stands still at Monday 28 December 2026, 10:40 am. Days are counted from it: 0 is today. */
+  const NOW = 640, WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const date = (d) => new Date(2026, 11, 28 + d), dayOf = (y, m, n) => Math.round((Date.UTC(y, m, n) - Date.UTC(2026, 11, 28)) / 864e5);
+  const wd = (d) => WD[date(d).getDay()], short = (d) => `${wd(d).slice(0, 3)} ${date(d).getDate()} ${MO[date(d).getMonth()].slice(0, 3)}`;
+  const near = (d) => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[d] || '';
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const span = (n) => [n >= 60 && `${Math.floor(n / 60)} h`, n % 60 && `${n % 60} min`].filter(Boolean).join(' ') || '0 min';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const m = (t) => { const [h, n] = t.split(':'); return h * 60 + +n; };
+  let uid = 0;
+  const ev = (d, s, e, t, kind = 'meet', where = '', who = '', more = {}) => ({ id: ++uid, d, s: m(s), e: m(e), t, kind, where, who, ...more });
+  const whole = (d, to, t, kind = 'away') => ({ id: ++uid, d, to, t, kind, all: true });
+  const every2 = { repeat: 'Every second Monday' };
+  let E = [
+    whole(-14, -12, 'Install, Kestrel Dental', 'job'), whole(-10, -10, 'Order deadline before the break', 'meet'), whole(-7, 3, 'Dele on leave'), whole(-3, -3, 'Christmas Day, closed'), whole(4, 4, 'New Year’s Day, closed'),
+    whole(8, 11, 'Install, North Quay Hotel', 'job'), whole(14, 18, 'Rosa on leave'), whole(22, 25, 'Install, Dunlin Design Studio', 'job'),
+    ev(-14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(-12, '16:00', '17:00', 'Handover, Kestrel Dental', 'meet', '14 Mill Lane'),
+    ...['Heron Lane Veterinary', 'Second Street Bakery', 'Teal and Co Florists', 'Bexley, Thornbury and Partners Architects', 'Pelican Print', 'Oddfellows Books', 'Cormorant Logistics', 'Saltbush Accounting', 'Pipit Kindergarten', 'Merganser Films', 'Albion Street School', 'Bittern Brewing']
+      .map((n, i) => ({ ...ev(-11, '9:00', '9:30', `${n}, showroom visit`, 'meet', 'Showroom'), s: 540 + i * 40 + (i > 5 ? 20 : 0), e: 570 + i * 40 + (i > 5 ? 20 : 0) })),
+    ev(-10, '12:30', '15:00', 'Year-end lunch', 'meet', 'Marigold Cafe', 'Everyone'), ev(-6, '8:30', '12:30', 'Warehouse walk-through', 'job', 'Warehouse', 'Tomasz'), ev(-6, '14:00', '15:00', 'Call with Avocet Theatre', 'meet', '', '', { tel: 1 }),
+    ev(0, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(0, '11:00', '12:30', 'Site visit, Shearwater Clinic', 'job', '9 Harbour Parade', 'Tomasz'),
+    ev(0, '14:00', '14:30', 'Call with Petrel Insurance', 'meet', '', '', { tel: 1 }), ev(0, '16:00', '16:30', 'Invoice review', 'meet', 'Meeting room', 'Ngaire'),
+    ev(1, '9:30', '11:30', 'Measure up, Bluebell Early Learning', 'job', '52 Orchard Road', 'Tomasz'), ev(1, '10:30', '11:00', 'Supplier call, desk frames', 'meet', '', '', { tel: 1 }), ev(1, '13:00', '14:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(1, '15:00', '16:30', 'Van service', 'job', 'Quay Motors'),
+    ev(2, '8:00', '9:00', 'Delivery, Halcyon Physiotherapy', 'job', '6 Elm Court', 'Tomasz'), ev(2, '10:00', '11:30', 'Design review, Avocet Theatre', 'meet', 'Meeting room', 'Rosa'), ev(2, '10:30', '11:15', 'Phone interview, installer', 'meet', '', '', { tel: 1 }), ev(2, '12:30', '13:30', 'Lunch with Tern Travel', 'meet', 'Marigold Cafe'),
+    ev(3, '9:00', '12:00', 'Stocktake', 'job', 'Warehouse', 'Tomasz, Rosa'), ev(7, '13:00', '14:00', 'Site visit, Dunlin Design Studio', 'job', '41 Foundry Street'), ev(11, '15:00', '16:00', 'Handover, North Quay Hotel', 'meet', 'Lobby, 3 Quay Road'),
+    ev(14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(23, '10:00', '11:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(28, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2),
+  ];
+  const timed = (d) => E.filter((x) => !x.all && x.d === d).sort((a, b) => a.s - b.s || b.e - a.e), allDay = (d) => E.filter((x) => x.all && x.d <= d && x.to >= d);
+  const $ = (id) => document.getElementById(id), root = $('ct'), A = 480, Z = 1080, pc = (n) => n / (Z - A) * 100, say = (t) => { if (!hf.preview) hf.announce(t); };
+  const task = (t, len, kind = 'job', where = '') => ({ id: ++uid, d: null, s: 0, e: len, t, kind, where, who: '' });
+  E.push(task('Fix shelf, Tern Travel', 60, 'job', '12 Mill Lane'), task('Measure up, Pipit Kindergarten', 120, 'job', '8 Fern Street'), task('Order carpet samples', 30), task('Pay review, Tomasz', 60, 'meet'));
+  let mon = 0, last = 20, tries = 0, failed = false, loading = false, lift = null, armed = null, form = null, undo = null, tt = 0, eat = -999;
+  const loose = () => E.filter((x) => x.d === null), clash = (d, s, e, id) => timed(d).find((x) => x.id !== id && x.s < e && x.e > s), closed = (d) => allDay(d).some((x) => /closed/.test(x.t));
+  /* the free stretches of a working day, 8 to 5, that are long enough */
+  function fits(d, len, id) { if (d < 0 || d > last || closed(d) || [0, 6].includes(date(d).getDay())) return []; let at = d ? 480 : Math.ceil(NOW / 15) * 15; const out = []; [...timed(d).filter((x) => x.id !== id), { s: 1020, e: 1020 }].forEach((x) => { if (x.s - at >= len) out.push([at, x.s]); at = Math.max(at, x.e); }); return out; }
+  function lanes(list) { let group = [], end = -1; const out = [], flush = () => { const cols = []; group.forEach((x) => { let c = cols.findIndex((t) => t <= x.s); if (c < 0) c = cols.length; cols[c] = x.e; out.push({ x, c, g: group }); }); group.n = cols.length; group = []; }; list.forEach((x) => { if (x.s >= end && group.length) flush(); group.push(x); end = Math.max(group.length > 1 ? end : 0, x.e); }); if (group.length) flush(); return out; }
+
+  function draw(slide = 0) {
+    const from = date(mon), to = date(mon + 6), mm = (d) => MO[d.getMonth()], cy = to.getFullYear() !== 2026 || from.getFullYear() !== 2026 ? ` ${to.getFullYear()}` : '', act = lift || armed, gone = mon > last;
+    $('title').textContent = `${from.getDate()}${mm(from) === mm(to) ? '' : ` ${mm(from)}`} to ${to.getDate()} ${mm(to)}${cy}`;
+    $('heads').innerHTML = '<i></i>' + Array.from({ length: 7 }, (_, i) => `<span class="${mon + i === 0 ? 'now' : ''}">${wd(mon + i).slice(0, 3)} <b>${date(mon + i).getDate()}</b></span>`).join('');
+    const bars = gone ? [] : E.filter((x) => x.all && x.d <= mon + 6 && x.to >= mon).sort((a, b) => a.d - b.d); $('all').innerHTML = bars.map((x) => { const a = Math.max(0, x.d - mon), b = Math.min(6, x.to - mon); return `<p class="is-${x.kind}" title="${esc(x.t)}" style="grid-column:${a + 2}/${b + 3}">${esc(x.t)}</p>`; }).join('');
+    const bone = [[540, 60], [660, 90], [840, 60]], len = act ? act.len : 0, id = act && act.x ? act.x.id : 0;
+    $('days').innerHTML = '<div class="ct-day"></div>' + Array.from({ length: 7 }, (_, i) => { const d = mon + i, off = i > 4 || (!gone && closed(d));
+      const body = gone ? (failed || i > 4 ? '' : bone.map(([a, n], k) => (i + k) % 3 ? `<div class="ct-bone" style="top:${pc(a - A)}%;height:${pc(n)}%"></div>` : '').join('')) : lanes(timed(d)).map(({ x, c, g }) => { const n = g.n, h = x.e - x.s, past = d < 0 || (!d && x.e <= NOW); return `<button class="ct-ev is-${x.kind} ${h < 45 ? 'tiny' : ''} ${n > 1 ? 'thin' : ''} ${past ? 'past' : ''} ${lift?.x === x ? 'gone' : ''}" data-id="${x.id}" aria-label="${esc(x.t)}, ${short(d)}, ${clock(x.s)} to ${clock(x.e)}" style="top:${pc(x.s - A)}%;height:${pc(h)}%;left:calc((100% - 5px) * ${c / n} + 1px);width:calc((100% - 5px) / ${n});--l:${Math.max(1, Math.floor((h * .95 - 6) / 16.5))}"><b>${esc(x.t)}</b>${h >= 90 && n === 1 ? `<span>${esc(x.where)}</span>` : ''}</button>`; }).join('');
+      const fit = act && !gone ? fits(d, len, id).map(([a, b]) => armed ? `<button class="ct-fit" data-at="${a}" data-to="${b}" aria-label="${short(d)}, free from ${clock(a)} to ${clock(b)}" style="top:${pc(a - A)}%;height:${pc(b - a)}%"></button>` : `<div class="ct-fit" style="top:${pc(a - A)}%;height:${pc(b - a)}%"></div>`).join('') : '';
+      return `<div class="ct-day ${off ? 'off' : ''}" data-d="${d}">${fit}${body}${d === 0 ? `<div class="ct-now" style="top:${pc(NOW - A)}%"></div>` : ''}</div>`; }).join('');
+    $('week').querySelector('.ct-msg')?.remove(); if (gone && failed) $('week').insertAdjacentHTML('beforeend', '<div class="ct-msg"><b>Could not load this week</b>The weeks before it are still here.<br><button id="retry">Try again</button></div>');
+    const l = loose(); $('count').textContent = l.length || ''; $('list').innerHTML = l.map((x) => `<button class="ct-task is-${x.kind} ${lift?.x === x ? 'gone' : ''}" data-id="${x.id}" aria-pressed="${armed?.x === x}"><b>${esc(x.t)}</b><span>${span(x.e - x.s)}</span></button>`).join('') || '<p class="ct-none">Every job has a time.</p>';
+    $('tip').innerHTML = lift ? (lift.key === 'kb' ? '<b>Arrow keys move it</b>Enter puts it down, Escape cancels.' : '<b>Another week?</b>Keep holding and swipe with your other hand.') : armed ? `<b>Tap a green stretch</b>It is long enough for ${span(armed.len)}.` : l.length ? 'Drag a job onto the week, or tap it to see where it fits.' : '';
+    if (slide && !hf.reducedMotion) [$('days'), $('all')].forEach((q) => q.animate([{ transform: `translateX(${slide * 90}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+    if (gone && !failed && !loading) { loading = true; setTimeout(() => { loading = false; tries++ ? last = 400 : failed = true; draw(); ghost(); say(failed ? 'Could not load this week' : 'Loaded'); }, 1100); } ghost();
+  }
+  function turn(n) { mon += n * 7; if (mon <= last) failed = false; draw(n); say(`Week of ${short(mon)}`); }
+  function ghost() {
+    root.querySelectorAll('.ct-ghost').forEach((g) => g.remove()); $('tray').classList.toggle('over', !!lift?.tray); if (!lift) return; const { x, s, len } = lift, hit = lift.d <= last && !lift.tray && clash(lift.d, s, s + len, x.id), out = lift.tray || lift.d === null || lift.d < mon || lift.d > mon + 6;
+    const html = `<div class="ct-ghost ${hit ? 'hit' : ''} ${out ? 'loose' : ''}" style="${out ? `translate:${lift.cx - 85}px ${lift.cy - 24}px` : `top:${pc(s - A)}%;height:${pc(len)}%`}">${out ? '' : `<span>${hit ? `Overlaps ${esc(hit.t)}` : `${clock(s)} to ${clock(s + len)}`}</span>`}${esc(x.t)}</div>`;
+    (out ? root : $('days').querySelector(`[data-d="${lift.d}"]`)).insertAdjacentHTML('beforeend', html);
+  }
+  /* worked out from the frame, not from the columns: they are still sliding just after the week has turned */
+  const place = (cx, cy) => { const r = $('week').getBoundingClientRect(), x = cx - r.left - 50, w = (r.width - 142) / 5, i = x < 0 ? -1 : x < 5 * w ? Math.floor(x / w) : Math.min(6, 5 + Math.floor((x - 5 * w) / 46)); return { d: i < 0 ? null : mon + i, at: A + (cy - r.top) / r.height * (Z - A), inside: cy > r.top - 20 && cy < r.bottom + 20 }; };
+  const clamp = (s, len) => Math.max(A, Math.min(Z - len, Math.round(s / 15) * 15));
+  function startLift(x, P, fresh) { disarm(); closePop(); const at = place(P.x0, P.y0); lift = { x, fresh, id: P.id, len: x.e - x.s, d: x.d, s: x.s, off: x.d === null || fresh ? (x.e - x.s) / 2 : at.at - x.s, cx: P.x0, cy: P.y0, was: mon }; $('toast').hidden = true; navigator.userActivation?.hasBeenActive && navigator.vibrate?.(12); move(P.x0, P.y0); draw(); lift.t = setInterval(dwell, 80); }
+  function move(cx, cy) {
+    Object.assign(lift, { cx, cy }); const p = place(cx, cy), tr = $('tray').getBoundingClientRect(); lift.tray = cx < tr.right;
+    if (!lift.tray && p.d !== null && p.inside) { lift.d = p.d; lift.s = clamp(p.at - lift.off, lift.len); } else if (!lift.tray && lift.x.d === null && !p.inside) lift.d = null;
+    const nav = ['prev', 'next'].find((k) => { const r = $(k).getBoundingClientRect(); return cx > r.left - 6 && cx < r.right + 6 && cy > r.top - 10 && cy < r.bottom + 10; }) || (cx > innerWidth - 22 ? 'next' : ''); if (nav !== lift.nav) { lift.nav = nav; lift.since = performance.now(); } for (const k of ['prev', 'next']) $(k).classList.toggle('over', nav === k); ghost();
+  }
+  function dwell() { if (lift?.nav && performance.now() - lift.since > 600) { lift.since = performance.now() + 300; slip(lift.nav === 'next' ? 1 : -1); } }
+  /* the week turns under a block that stays in the hand */
+  function slip(n) { turn(n); if (!lift) return; if (lift.key === 'kb') lift.d += 0; else if (!lift.nav) move(lift.cx, lift.cy); else if (lift.d !== null) lift.d += n * 7; ghost(); }
+  function endLift(keep) {
+    const l = lift; lift = null; clearInterval(l.t); for (const k of ['prev', 'next']) $(k).classList.remove('over'); const back = () => { mon = l.was; draw(); say('Nothing changed'); };
+    if (!keep || (l.d === null && !l.tray)) return back(); if (l.d > last && !l.tray) { back(); return toast('That week is not loaded yet. Nothing was moved.', null); }
+    if (l.fresh) { if (l.tray) return back(); draw(); return edit({ ...l.x, d: l.d, s: l.s, e: l.s + l.len }, true); }
+    if (l.tray) { if (l.x.d === null) return back(); return set(l.x, { d: null, s: 0, e: l.len }); } if (l.d === l.x.d && l.s === l.x.s) return draw(); set(l.x, { d: l.d, s: l.s, e: l.s + l.len });
+  }
+  function set(x, to) { const was = { d: x.d, s: x.s, e: x.e }, w = mon, time = to.d === was.d && to.s === was.s; Object.assign(x, to); if (x.d !== null) mon = x.d - (date(x.d).getDay() + 6) % 7; draw(); toast(x.d === null ? `${x.t} has no time now` : `${time ? `Now ${span(to.e - to.s)} long` : `${near(x.d) || short(x.d)}, ${clock(x.s)}`}${x.repeat ? '. Only this one' : ''}`, () => { Object.assign(x, was); mon = w; }); if (!hf.preview) root.querySelector(`[data-id="${x.id}"]`)?.focus({ preventScroll: true }); }
+  function toast(t, act) { clearTimeout(tt); undo = act; $('toast').hidden = false; $('toast').firstChild.textContent = t; $('toast').lastChild.hidden = !act; $('toast').style.paddingRight = act ? '' : '20px'; say(t); tt = setTimeout(() => { $('toast').hidden = true; }, 7000); }
+  $('toast').lastChild.onclick = () => { $('toast').hidden = true; undo?.(); draw(); say('Undone'); };
+  const disarm = () => { if (armed) { armed = null; draw(); } };
+  function arm(x) { closePop(); armed = armed?.x === x ? null : { x, len: x.e - x.s }; if (armed && !Array.from({ length: 7 }, (_, i) => fits(mon + i, armed.len)).flat().length && mon < last) mon += 7; draw(); if (!hf.preview) $('list').querySelector(`[data-id="${x.id}"]`)?.focus({ preventScroll: true }); }
+
+  /* ---- hands ---- */
+  let p = null, q = null;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button) return; if (lift && lift.key !== 'kb') { if (e.pointerId !== lift.id) q = { id: e.pointerId, x: e.clientX, nav: e.target.closest('.ct-nav')?.id }; return; }
+    if (!e.target.closest('.ct-pop')) closePop(); if (p) return; const b = e.target.closest('[data-id]'), grid = e.target.closest('.ct-days'); if (!b && !grid) return; if (e.target.closest('.ct-fit')) return;
+    p = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: b && E.find((v) => v.id === +b.dataset.id), touch: e.pointerType === 'touch', grid }; const P = p;
+    if (p.touch) p.t = setTimeout(() => { if (p !== P) return; p = null; if (P.x) return startLift(P.x, P); const at = place(P.x0, P.y0); if (at.d === null || mon > last) return; startLift({ id: -1, t: 'New event', kind: 'meet', where: '', who: '', d: at.d, s: 0, e: 60 }, P, true); }, 280);
+  });
+  addEventListener('pointermove', (e) => {
+    if (lift) return e.pointerId === lift.id && move(e.clientX, e.clientY); if (!p || e.pointerId !== p.id) return; const dx = e.clientX - p.x0, dy = e.clientY - p.y0;
+    if (p.draw) { const a = place(p.x0, p.y0), b = place(p.x0, e.clientY), s = Math.round(Math.min(a.at, b.at) / 15) * 15, n = Math.max(A, s); p.draw = { ...p.draw, d: a.d, s: n, e: Math.min(Z, Math.max(n + 15, Math.round(Math.max(a.at, b.at) / 15) * 15)) }; $('days').querySelector('.ct-ghost')?.remove(); $('days').querySelector(`[data-d="${a.d}"]`).insertAdjacentHTML('beforeend', `<div class="ct-ghost" style="min-height:0;top:${pc(p.draw.s - A)}%;height:${pc(p.draw.e - p.draw.s)}%"><span>${clock(p.draw.s)} to ${clock(p.draw.e)}</span></div>`); return; }
+    if (Math.hypot(dx, dy) < 6) return; clearTimeout(p.t); const P = p;
+    if (!p.touch) { if (P.x) { p = null; startLift(P.x, P); return move(e.clientX, e.clientY); } if (mon <= last && place(P.x0, P.y0).d !== null) p.draw = { id: -1, t: '', kind: 'meet', where: '', who: '', d: 0, s: 0, e: 0 }; else p = null; return; } p.dx = dx;
+  });
+  const up = (e, keep) => {
+    if (lift && lift.key !== 'kb') { if (e.pointerId === lift.id) { eat = performance.now(); return endLift(keep); } if (q && e.pointerId === q.id) { const dx = e.clientX - q.x, k = q.nav; q = null; eat = performance.now(); if (Math.abs(dx) > 40) slip(dx < 0 ? 1 : -1); else if (k) slip(k === 'next' ? 1 : -1); } return; }
+    if (!p || e.pointerId !== p.id) return; clearTimeout(p.t); const P = p; p = null; if (P.draw) { eat = performance.now(); root.querySelectorAll('.ct-ghost').forEach((g) => g.remove()); if (keep && P.draw.e) edit(P.draw, true); return; } if (keep && P.grid && P.dx && Math.abs(P.dx) > 60) { eat = performance.now(); turn(P.dx < 0 ? 1 : -1); }
+  };
+  addEventListener('pointerup', (e) => up(e, true)); addEventListener('pointercancel', (e) => up(e, false)); root.addEventListener('contextmenu', (e) => e.preventDefault());
+  root.addEventListener('click', (e) => {
+    if (performance.now() - eat < 80) return; const f = e.target.closest('.ct-fit'); if (f && armed) { const len = armed.len, a = +f.dataset.at, b = +f.dataset.to, s = e.detail ? Math.max(a, Math.min(b - len, Math.floor(place(e.clientX, e.clientY).at / 30) * 30)) : a, x = armed.x, d = +f.parentElement.dataset.d; armed = null; if (x.id === -1) { draw(); return edit({ ...x, d, s, e: s + len }, true); } return set(x, { d, s, e: s + len }); }
+    if (e.target.id === 'retry') { failed = false; return draw(); } const b = e.target.closest('[data-id]'); if (!b) return; const x = E.find((v) => v.id === +b.dataset.id); x.d === null ? arm(x) : edit(x);
+  });
+  $('prev').onclick = () => performance.now() - eat > 80 && turn(-1); $('next').onclick = () => performance.now() - eat > 80 && turn(1); $('tod').onclick = () => { const n = Math.sign(-mon); mon = 0; failed = false; draw(n); }; $('new').onclick = () => arm({ id: -1, t: '', kind: 'meet', where: '', who: '', d: null, s: 0, e: 60 });
+
+  /* ---- the same without dragging ---- */
+  const ar = (d) => `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
+  function closePop(focus) { if ($('pop').hidden) return; const id = form.x.id; $('pop').hidden = true; form = null; if (focus && !hf.preview) (root.querySelector(`[data-id="${id}"]`) || $('new')).focus({ preventScroll: true }); }
+  function edit(x, fresh) {
+    form = { x, fresh, d: x.d, s: x.s, e: x.e }; $('toast').hidden = true; const L = 'M12 5l-5 5 5 5', R = 'M8 5l5 5-5 5', M = 'M5 10h10', P = 'M5 10h10M10 5v10';
+    $('pop').innerHTML = `${fresh ? '<h2>New event</h2><input id="name" placeholder="What is it?" aria-label="What is it?" autocomplete="off">' : `<h2>${esc(x.t)}</h2><p>${[x.where, x.who && `with ${x.who === 'Everyone' ? 'everyone' : x.who}`, x.repeat].filter(Boolean).map(esc).join(', ')}</p>`}${[['Day', 'd', L, R, 'One day earlier', 'One day later'], ['Starts', 's', M, P, '15 minutes earlier', '15 minutes later'], ['Length', 'e', M, P, '15 minutes shorter', '15 minutes longer']].map(([n, k, a, b, la, lb]) => `<div class="ct-row"><span>${n}</span><button data-k="${k}" data-n="-1" aria-label="${la}">${ar(a)}</button><output id="o-${k}"></output><button data-k="${k}" data-n="1" aria-label="${lb}">${ar(b)}</button></div>`).join('')}<p class="warn" id="warn" role="status"></p><div class="ct-foot">${fresh ? '<button data-do="no">Cancel</button>' : '<button class="del" data-do="del">Delete</button>'}<button class="go" data-do="ok">${fresh ? 'Add' : 'Done'}</button></div>`;
+    $('pop').hidden = false; $('pop').setAttribute('aria-label', fresh ? 'New event' : x.t); fill(); const col = $('days').querySelector(`[data-d="${x.d}"]`).getBoundingClientRect(), o = root.getBoundingClientRect(), box = $('pop').getBoundingClientRect(), g = $('days').getBoundingClientRect(), left = col.right - o.left + 10 + box.width < o.width - 8 ? col.right - o.left + 10 : col.left - o.left - box.width - 10;
+    $('pop').style.left = `${Math.max(8, left)}px`; $('pop').style.top = `${Math.max(12, Math.min(o.height - box.height - 14, g.top - o.top + (x.s - A) / (Z - A) * g.height - 40))}px`; if (!hf.preview) ($('pop').querySelector('input') || $('pop').querySelector('.go')).focus({ preventScroll: true });
+  }
+  function fill() { const f = form, h = f.d <= last && clash(f.d, f.s, f.e, f.x.id); $('o-d').textContent = near(f.d) || short(f.d); $('o-s').textContent = clock(f.s); $('o-e').textContent = span(f.e - f.s); $('warn').textContent = h ? `Overlaps ${h.t}, ${clock(h.s)}` : ''; }
+  $('pop').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const f = form, n = +b.dataset.n, len = f.e - f.s, x = f.x; if (b.dataset.k === 'd') f.d = Math.min(last, f.d + n); if (b.dataset.k === 's') { f.s = clamp(f.s + n * 15, len); f.e = f.s + len; } if (b.dataset.k === 'e') f.e = Math.max(f.s + 15, Math.min(Z, f.e + n * 15)); if (b.dataset.k) { fill(); return say($(`o-${b.dataset.k}`).textContent); }
+    if (b.dataset.do === 'no') return closePop(true); if (b.dataset.do === 'del') { const i = E.indexOf(x); E.splice(i, 1); closePop(); draw(); return toast(`Deleted ${x.t}`, () => E.splice(i, 0, x)); }
+    if (f.fresh) { const y = { ...x, id: ++uid, t: $('name').value.trim() || 'New event', d: null, s: 0, e: 0 }; E.push(y); closePop(); set(y, { d: f.d, s: f.s, e: f.e }); undo = () => E.splice(E.indexOf(y), 1); return; } closePop(true); if (f.d !== x.d || f.s !== x.s || f.e !== x.e) set(x, { d: f.d, s: f.s, e: f.e });
+  });
+  addEventListener('keydown', (e) => {
+    const inPop = !$('pop').hidden; if (e.key === 'Escape') return lift ? endLift(false) : armed ? disarm() : closePop(true); if (inPop) { if (e.key === 'Enter' && e.target.id === 'name') $('pop').querySelector('.go').click(); return; }
+    if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); const n = e.key === 'PageDown' ? 1 : -1; if (lift?.key === 'kb') { lift.d += n * 7; } return lift ? slip(n) : turn(n); }
+    if (lift?.key === 'kb') { e.preventDefault(); const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[e.key]; if (k) { lift.d += k[0]; lift.s = clamp(lift.s + k[1], lift.len); if (lift.d < mon) slip(-1); else if (lift.d > mon + 6) slip(1); ghost(); const h = clash(lift.d, lift.s, lift.s + lift.len, lift.x.id); say(`${short(lift.d)}, ${clock(lift.s)}${h ? `, overlaps ${h.t}` : ''}`); } else if (e.key === 'Enter' || e.key === ' ') endLift(true); return; }
+    if (e.key === ' ' && e.target.dataset?.id && !lift) { e.preventDefault(); const x = E.find((v) => v.id === +e.target.dataset.id); let d = x.d, s = x.s; if (d === null) { d = Math.max(0, mon); while (!fits(d, x.e - x.s).length && d < last) d++; s = fits(d, x.e - x.s)[0]?.[0] ?? 540; } lift = { x, key: 'kb', len: x.e - x.s, d, s, was: mon }; if (d > mon + 6) mon += 7; draw(); say(`Picked up. ${short(d)}, ${clock(s)}`); }
+  });
+  $('week').insertAdjacentHTML('afterbegin', Array.from({ length: 11 }, (_, i) => `<u style="top:${i * 10}%"></u><small style="top:${i * 10}%">${(i + 8) % 12 || 12} ${i < 4 ? 'am' : 'pm'}</small>`).join(''));
+  draw();
+  if (hf.preview) { const x = loose()[1], steps = [[2, 840], [2, 855], [2, 870], [3, 780], [3, 795], [3, 795], [1, 1000 - 40]]; let k = 4; const show = () => { const [d, s] = steps[k % 6]; lift = { x, len: 120, d, s, cx: 0, cy: 0 }; draw(); }; show(); setInterval(() => { if (hf.paused || hf.reducedMotion) return; k++; show(); }, 1100); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

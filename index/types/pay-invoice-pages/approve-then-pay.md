@@ -43,6 +43,7 @@ A new idea of this library, not seen in a product yet. An invoice page only offe
 - "I pay it myself" turns the panel into the payment on the same page
 - The sender sees that it was approved and by whom, not the notes between colleagues
 - Reminders go to the person who has it now
+- A long name wraps inside the button and is cut short in the steps
 
 ## States
 
@@ -70,6 +71,7 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 - People are a radio group named "Who pays it"
 - After sending, focus goes to the title, which says who has it now
 - The approval on the payer's page is a region that comes before the payment
+- "Pass it on" moves focus to the first person in the list
 
 ## Wording
 
@@ -97,8 +99,8 @@ Invoice first, then the panel. A bar at the bottom shows the amount and "Pass it
 ## Tested by agents, not by people
 
 - Feel: The best way to hand a bill on, and a detour for somebody who just wants to pay.
-- Reached 10 of 10 goals, 2.7 presses on average, ease 5.2 of 7
-- Easy: One press sends it to the person who paid last time; The payer sees who approved it, the note and the booking; "Something is wrong" goes to the sender instead of into a payment
-- Hard: Four presses to pay it yourself, six on a phone; The payer still has to do the whole payment after that
-- Still open: Only right where one person checks and another pays. Others lose two presses; Needs the sender to look after names and emails of people at the customer
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.7 of 7
+- Easy: The page sends it, with approval and note. Elsewhere you copy a link and write the message yourself; It can be taken back, and the payer can ask first
+- Hard: Four presses to pay it yourself, eight taps on a phone; The payer still has to do the whole payment after that
+- Still open: Only right where one person checks and another pays; Needs the sender to look after names and emails of people at the customer
 - Verdict: ship-with-caveats

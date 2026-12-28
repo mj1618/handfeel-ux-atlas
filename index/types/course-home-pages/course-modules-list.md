@@ -4,12 +4,12 @@
 All modules in order; the current one is open and every lesson shows done, next or locked.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most courses, and the default when lessons, live classes and tasks are mixed.
 - Avoid when: The course has one or two lessons, or everything hangs on dates.
-- Gains: The whole course in one look; Any earlier lesson is two presses away; Gaps show, because the list is in order
-- Costs: Gets long: what is due sits beside or below it; An outline to read before the first lesson
+- Gains: The whole course in one look; Any earlier lesson is two presses away; Later classes stand between the lessons they need
+- Costs: Long on a phone: next class and messages come last; An outline to read before the first lesson
 - Seen in: Canvas, Open edX, Moodle, Google Classroom
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/course-modules-list.html (add `?state=behind`, `?state=joined-late`, `?state=teacher`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/course-modules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/course-modules-list-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A locked module can be opened to read what is in it, and offers "Take the check now"
 - Live classes stand between the lessons on their date. After the date the same row opens the recording
 - Opening something and coming back returns to the same place on the page, with the focus on the row that was opened
+- The main button stays in the header on every tab, so the tabs never jump
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The main button is full width under the title. Modules fill the screen, and progress, due date, class and message follow below the list.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. The main button is full width below. Modules fill the screen. What is due stands in its row of the open module, and again below the list with class and message.
 
 ## Accessibility
 
@@ -85,3 +86,11 @@ The main button is full width under the title. Modules fill the screen, and prog
 - [Continue where you left off](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/continue-where-you-left-off.md): The next lesson fills the top with one large button. Everything else is short below it.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. Almost every answer is in one list, and the list is long.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 6 of 7
+- Easy: One button in the header goes back to the exact minute; Any earlier lesson: open its module, press the row; Later classes stand between the lessons they need
+- Hard: On a phone the next class and the message come after all modules
+- Verdict: ship

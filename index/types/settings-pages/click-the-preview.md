@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 - Nothing is live until Save, and one Save covers all parts. “2 unsaved changes” opens a list of old and new values.
 - In a part with several lines, the line you press decides the field: press the phone number and Phone is ready to type in, not the store name above it.
-- Amounts take cents, as an invoice prints them. Pressing a number field selects the number, so you type over it.
+- Amounts take cents, as an invoice prints them. A phone number with letters is refused. Pressing a number field selects the number, so you type over it.
 - A changed setting shows its old value beside the label: “was 14 days”. In the list its part says “Not saved yet”.
 - The invoice follows every key. While a value cannot be accepted, the invoice shows the saved one, and the reason appears when you leave the field.
 - A setting that this sample cannot show says so below its field, with a way to see it: “Only on overdue invoices. Show an overdue one”.

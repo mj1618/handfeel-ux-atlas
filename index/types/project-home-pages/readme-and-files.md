@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - A locked folder stays in the list with a padlock and the names of those who can open it
 - Every page and filter has its own address, so Back, reload and shared links work
 - Files that were just added stand on top in their folder
+- Typed text is not lost: closing a window with Escape, Cancel or the cross says "Not saved" and offers "Go on writing" for 10 seconds
 
 ## States
 

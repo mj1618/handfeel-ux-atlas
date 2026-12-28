@@ -4,7 +4,7 @@
 The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks
 - Avoid when: Content changes every month, or people come back to look up single facts
@@ -102,3 +102,12 @@ One column. The video runs edge to edge under the bar and stays there while you 
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. Resume, watch, or read the words below. The practice is a tab away and easy to pass by.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.7 of 7
+- Easy: One press goes on from the same second, also after leaving and reloading; Transcript finds the shortcut without playing anything; On a phone the video stays on top while you read and makes room when you practise
+- Hard: At 1280 by 820 the tabs start at the lower edge, so the exercise is below the first screen; Reading the transcript at 1280 pushes the picture out of view; Marks on the time line have no name of their own, only the current chapter is written beside the time
+- Still open: At 1280 px the video leaves the screen while the transcript is read
+- Verdict: ship

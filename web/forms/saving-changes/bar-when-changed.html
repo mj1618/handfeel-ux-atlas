@@ -34,11 +34,11 @@
   @media (max-width: 860px) { .bar__in { padding-inline: var(--sp-4); } .ui-page { padding-top: var(--sp-5); } .crumb { display: none; } }
   @media (max-width: 640px) {
     .list li { grid-template-columns: minmax(0, 1fr) auto; } .list li > p { grid-column: 1; grid-row: 2; } .list li > .ui-btn { grid-row: 1 / 3; grid-column: 2; } .list { max-height: 50vh; }
-    .wide { display: none; } .bar.is-bad:has(#fix) #discard { display: none; }
+    .wide { display: none !important; } #fix-s { min-height: 44px; padding-inline: 4px; white-space: nowrap; }
   }
   @media (min-width: 641px) { .slim { display: none; }
   }
-  .ui-toasts { bottom: 84px; }
+  .ui-toasts { bottom: 84px; } .ui-topbar > [hidden] + .ui-truncate { padding-left: var(--sp-2); }
   /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
   .ui-btn[aria-busy="true"] { pointer-events: auto; }
 </style>
@@ -96,7 +96,7 @@ function faults(v) {
   if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
   for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
   if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
-  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number, 0 or more';
   return e;
 }
 const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
@@ -150,9 +150,9 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     if (mode === 'done') say = `${ui.icon('check')}<p>${back.words}</p><button class="ui-btn ui-btn--sm" type="button" id="undo">Undo</button>`;
     else if (busy) say = `<p>Saving ${n(busy, 'change')}</p>`;
     else if (mode === 'failed') say = `${ui.icon('alert')}<p><b>Not saved.</b> <span class="wide">The server did not answer.</span> Your changes are still here.</p>`;
-    else if (isBad) say = `${ui.icon('alert')}<p><b>Not saved.</b> <span class="wide">${n(bad, 'answer')}</span><span class="slim">${bad}</span> to fix.</p><button class="ui-btn ui-btn--sm" type="button" id="fix">Show me</button>`;
+    else if (isBad) say = `${ui.icon('alert')}<p><b>Not saved.</b> <span class="wide">${n(bad, 'field')} to fix.</span></p><button class="ui-btn ui-btn--sm wide" type="button" id="fix">Show me</button><button class="ui-link slim" type="button" id="fix-s" aria-label="Show me: ${n(bad, 'field')} to fix">${bad} to fix</button>`;
     else say = count;
-    const had = document.activeElement?.id, key = say; if (by('say').dataset.key !== key) { by('say').dataset.key = key; by('say').innerHTML = say; if (['count', 'undo', 'fix'].includes(had)) (by(had) ?? by('save')).focus({ focusVisible: false }); }
+    const had = document.activeElement?.id, key = say; if (by('say').dataset.key !== key) { by('say').dataset.key = key; by('say').innerHTML = say; if (['count', 'undo', 'fix', 'fix-s'].includes(had)) (by(had) ?? by('save')).focus({ focusVisible: false }); }
     if (isBad || busy || mode === 'done') open = false;
     by('changes').hidden = !open || !list.length;
     const rows = list.map((f) => `<li><a class="ui-link ui-link--quiet" href="#${f.id}" data-to="${f.id}">${esc(f.name)}</a><p>${beforeAfter(f, saved[f.id], now[f.id])}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-one="${f.id}" aria-label="Undo ${esc(f.name)}">Undo</button></li>`).join('');
@@ -166,7 +166,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
 
   /* ---- checks ---- */
   const jump = (id) => { by(id).closest('.ui-field, .ui-choice').scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); by(id).focus({ preventScroll: true }); };
-  function refuse(e) { errors = e; mode = 'refused'; goTo = null; paint(); ui.say(`Nothing saved yet. ${Object.values(e).join('. ')}`); jump(FIELDS.find((f) => e[f.id]).id); }
+  function refuse(e) { errors = e; mode = 'refused'; goTo = null; paint(); ui.say(`Nothing saved yet. ${FIELDS.filter((f) => e[f.id]).map((f) => `${f.name}: ${e[f.id]}`).join('. ')}`); jump(FIELDS.find((f) => e[f.id]).id); }
 
   /* ---- save, discard, undo ---- */
   async function save() {
@@ -191,7 +191,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     const b = e.target.closest('button, a'); if (!b) return;
     if (b.id === 'count') { open = !open; paint(); by('count').focus({ focusVisible: false }); }
     if (b.id === 'undo') { const u = back.undo; mode = 'edit'; u(); }
-    if (b.id === 'fix') jump(FIELDS.find((f) => errors[f.id]).id);
+    if (b.id.startsWith('fix')) jump(FIELDS.find((f) => errors[f.id]).id);
     if (b.dataset.to) { e.preventDefault(); jump(b.dataset.to); }
     if (b.dataset.one) { const f = field(b.dataset.one), i = $$('[data-one]').indexOf(b); fill(f, saved[f.id]); delete errors[f.id]; ui.say(`${f.name} is ${show(f, saved[f.id])} again`); paint(); ($$('#changes:not([hidden]) [data-one]')[i] ?? $$('#changes:not([hidden]) [data-one]').at(-1) ?? by(f.id)).focus({ focusVisible: false }); }
   });

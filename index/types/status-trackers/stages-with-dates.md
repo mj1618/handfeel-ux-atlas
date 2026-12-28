@@ -99,8 +99,8 @@ The stages run down the page, name above date, with the line at the left. This h
 
 ## Tested by agents, not by people
 
-- Feel: You know where it is before you have finished reading. There is little else to do.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 6.4 of 7
-- Easy: Date, stage and last update are all on the first screen, also on a phone; Check for updates says so when there is nothing new
-- Hard: When the plan does not suit you, all you can do is write to somebody
+- Feel: The answer is the heading, and the line under it proves it. Then there is nothing left to do.
+- Reached 8 of 10 goals, 0.4 presses on average, ease 6 of 7
+- Easy: The expected day, the finished stages and the time of the last check are all read without a press; With no news for 4 days it says so, and says when it writes next
+- Hard: You cannot move the day. You can only write and wait for an answer
 - Verdict: ship

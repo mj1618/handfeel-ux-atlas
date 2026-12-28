@@ -113,9 +113,8 @@ Columns are 84% of the width and snap, so the edge of the next one shows. A swip
 
 ## Tested by agents, not by people
 
-- Feel: You see the whole project at once, and a drag is the update. The person filter turns a hunt into a short list.
-- Reached 10 of 10 goals, 4.4 presses on average, ease 5.1 of 7
-- Easy: Finishing a task is one drag; Undo puts a card back between the same neighbours; Filtering by person leaves only that person's cards, with counts such as 1 of 5
-- Hard: Nothing says how long a card has not moved: the red late date is only a clue; New cards land at the bottom, so making one the next takes two more presses; On a phone, comparing columns means swiping back and forth
-- Still open: A card shows initials only. The full name needs a press on the card.
+- Feel: The whole project on one screen, and a drag is the update. It shows what is late, but not what has stopped moving.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
+- Easy: Sending a task on is one drag, and Undo puts it back between the same neighbours; Search and a person filter cut 21 tasks to the few you want; Every part of a card opens it
+- Hard: No sign of how long a card has not moved: the red date is only a clue; Cards show initials, so the full name needs a press; On a phone, comparing columns means swiping back and forth
 - Verdict: ship

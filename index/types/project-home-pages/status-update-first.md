@@ -43,6 +43,8 @@ Rebuild it with the product's own components.
 - Dates that moved are filled in from the plan, not typed
 - A status always has a word, a name, a date and an age: "At risk, Hannah Reid, Tue 22 Dec, 6 days ago". Only At risk and Off track have colour
 - Every page and filter has its own address, so Back, reload and shared links work
+- Typed text is not lost: closing a window with Escape, Cancel or the cross says "Not saved" and offers "Go on writing" for 10 seconds
+- On a desktop the line with the purpose stays on every tab, so the tabs do not move when you change between them
 
 ## States
 
@@ -56,7 +58,7 @@ Rebuild it with the product's own components.
 
 - Tab: Write an update, tabs, reply, earlier updates, side column
 - Enter or Space on an earlier update: opens and closes it
-- In the window the focus starts in the sentence. Escape cancels, and a press outside does not
+- In the window the focus starts in the sentence. Escape closes it and offers the text back, a press outside does nothing
 - Enter in the reply line: sends it
 
 ## On a phone

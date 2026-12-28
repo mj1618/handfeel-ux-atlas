@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: More than about 40 settings, and people who know what they want but not where it is.
 - Avoid when: All settings fit on one or two pages, where looking is quicker than typing.
 - Gains: No need to know how settings are sorted; Shows the current value without opening anything; Searches without a result tell you which names are wrong
-- Costs: Needs a list of synonyms for every setting: without “send back”, Return window was not found; Every name has to make sense alone; People who do not know that a setting exists still need a list or a menu
+- Costs: Needs a list of synonyms for every setting: without “send back”, Return window was not found; Every name has to make sense alone; People who do not know that a setting exists still need a list or a menu; Changes count at once, so every field needs its own check
 - Seen in: Visual Studio Code (settings editor), SAP user settings dialog (optional search)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html (add `?state=all-settings`, `?state=found`, `?state=none`, `?state=saved`, `?state=save-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg)
@@ -32,10 +32,10 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Searches name, synonyms, topic, section, current value, help and choices. Every word typed has to match the start of a word somewhere. Small words (how, do, I, the) are ignored.
-- Order: name first, best when it starts the name; then synonyms, topic, section and current value; then help and the choices.
+- Order: name first, best when it starts the name; then synonyms, topic, section and current value; then help and the choices. Synonyms are kept in order of importance: the first one of a setting counts a little more, so “postage” finds the price before the tax on it.
 - When nothing matches, search again and allow one wrong, missing, extra or swapped letter in words of four letters or more. If two or more words still find nothing together, take the settings that match the most of them (at least half). Both kinds stand under “No exact match. Closest settings”, never as normal results.
 - Eight results, then a “Show more” row with the number left, which keeps your place.
-- Switches and lists save at once, fields when you leave them or press Enter. A wrong value is not saved; the row says what is allowed and what is still set.
+- Switches and lists save at once, fields when you leave them or press Enter. Every value is checked first, because nothing else stands between a slip and the shop: a phone number with letters or an amount like 12,5o is not saved, and the row says what is allowed and what is still set.
 - Only the last change has an Undo. It puts back that one value. “Saved” goes as soon as you type in that field again.
 - Each search and each setting has an address (#returns/refund-to), so help pages can link to the row, and the browser’s Back returns to the results.
 - Keep a list of searches without a result and add those words to the right setting.
@@ -73,7 +73,7 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 
 - Every name works without its heading: “Return window”, not “Window”.
 - Nothing found: repeat the word, suggest another and offer the topics.
-- Synonyms to keep for “Return window”: refund period, how long, send back, bring back, exchange, policy.
+- Synonyms to keep for “Return window”: send back, bring back, refund period, how long, exchange, policy.
 
 ## The same job elsewhere
 

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations: templates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-main { min-height: 100dvh; } .ui-page { align-content: start; }
+  .find { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .find .ui-control { flex: 0 1 300px; } .find .ui-segment { max-width: 100%; overflow-x: auto; }
+  /* the gallery: each card is its own sentence */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; } .cards > li { display: grid; }
+  .card { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; width: 100%; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .card:hover { border-color: var(--text-muted); }
+  .card h3 { margin: 0; display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .card p { margin: 0; color: var(--text-muted); line-height: 21px; text-wrap: pretty; } .card p b { font-weight: var(--fw-medium); color: var(--text); }
+  .card small { font-size: var(--fs-13); color: var(--text-muted); display: flex; gap: 6px; align-items: center; min-height: 20px; }
+  .none { padding: 24px 0; max-width: 52ch; } .none p { margin: 0 0 12px; }
+  /* one template: a sentence with blanks */
+  .fill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px 56px; align-items: start; } .fill > div { min-width: 0; }
+  .fill__h { display: grid; gap: 4px; justify-items: start; } .fill__h h1:focus-visible { outline: 0; } .fill__h h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .sentence { margin: 0; font-size: var(--fs-20); line-height: 40px; text-wrap: pretty; }
+  .blank { display: inline-block; position: relative; max-width: 100%; vertical-align: baseline; } .blank select { appearance: none; field-sizing: content; max-width: 100%; margin: 0; padding: 0 24px 0 6px; border: 0; border-bottom: 2px solid var(--accent); border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--wash-accent); color: var(--text); font: inherit; font-weight: var(--fw-medium); line-height: 30px; cursor: pointer; text-overflow: ellipsis; } .blank select:hover, .word:hover { background: var(--wash-3); }
+  .blank .ui-icon { position: absolute; right: 5px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--accent); }
+  .word { display: inline; padding: 3px 6px; border: 0; border-bottom: 2px solid var(--accent); border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--wash-accent); color: var(--text); font: inherit; font-weight: var(--fw-medium); line-height: 30px; text-align: left; cursor: pointer; }
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--text-muted); } .facts li { display: flex; gap: 10px; } .facts .ui-icon { flex: none; }
+  .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .mail__h { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); } .mail__h h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .mail__b { padding: 16px; display: grid; gap: 12px; } .mail__b p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 21px; } .mail__b dl { margin: 0; } .mail__b textarea { min-height: 190px; }
+  /* what is on */
+  .mine { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .mine li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .mine p { margin: 0; color: var(--text-muted); } .mine h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .mine .ui-small { text-align: right; }
+  @media (max-width: 860px) { .fill { grid-template-columns: minmax(0, 1fr); } .fill__acts { position: sticky; bottom: 0; z-index: 2; margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .fill__acts .ui-btn--primary { flex: 1; } .fill { display: flex; flex-direction: column; align-items: stretch; } .fill > .left { display: contents; } .fill__acts { order: 9; } .sentence { font-size: 18px; line-height: 44px; } .blank select { line-height: 34px; } }
+  @media (max-width: 640px) { .find .ui-control { flex: 1 0 100%; } .mine li { grid-template-columns: auto minmax(0, 1fr); } .mine .ui-small { grid-column: 2; text-align: left; } }
+</style>
+</head>
+<body>
+<main class="ui-main">
+  <div class="ui-page ui-page--wide" id="home">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Automations</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="blank">Start from scratch</button></div></header>
+    <div class="ui-tabs" role="tablist" aria-label="Automations"><button class="ui-tab" role="tab" id="tab-t" aria-controls="gallery" data-value="t">Templates</button><button class="ui-tab" role="tab" id="tab-m" aria-controls="yours" data-value="m">Yours <span class="ui-tab__n" id="count"></span></button></div>
+    <div id="gallery" class="ui-stack ui-stack--lg">
+      <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a template" placeholder="What takes your time?" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-segment" role="group" aria-label="Kind" id="cats"></span></div>
+      <ul class="cards" id="cards" aria-label="Templates"></ul><div class="none" id="none" hidden></div>
+    </div>
+    <div id="yours"><ul class="mine" id="mine"></ul></div>
+  </div>
+  <div class="ui-page ui-page--wide" id="one" hidden>
+    <div><button class="ui-btn ui-btn--ghost ui-btn--sm" id="back" style="margin-left:-10px"><i data-ui-icon="arrow-left"></i>All templates</button></div>
+    <div class="fill"><div class="left ui-stack ui-stack--lg"><div class="fill__h"><h1 id="title" tabindex="-1"></h1></div><p class="sentence" id="sentence"></p><div id="need"></div><ul class="facts" id="facts"></ul><div class="go fill__acts" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Turn on</button><button class="ui-btn ui-btn--lg" id="more">Open as steps</button></div></div><div id="mail"></div></div>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const DAYS = ['1 day', '2 days', '3 days', '5 days', '1 week'], WHO = ['the owner', 'Sam Okoro', 'Priya Nair', 'Tom Ellery'], hello = 'Hi {First name},\n\n', bye = '\n\nThe team at Northgate Office Furniture';
+  /* {key} in the text is a blank; its first value is the usual one unless v says otherwise */
+  const T = [
+    { id: 'enquiry', name: 'New enquiry follow-up', cat: 'Sales', text: 'When the {form} is sent, email the person {mail}. If they do not reply in {days}, remind {who} to call.', b: { form: { o: ['contact form', 'quote request'] }, mail: { subject: 'Thanks for your enquiry', body: `${hello}Thanks for writing to us. {Owner} will get back to you within one working day.${bye}` }, days: { o: DAYS, v: '2 days' }, who: { o: WHO } }, fact: '38 enquiries came in during the last 30 days', next: 'the next enquiry', words: 'lead contact form customer' },
+    { id: 'quote', name: 'Quote without an answer', cat: 'Sales', text: 'When a quote has no answer for {days}, email the customer {mail} and tell {who}.', b: { days: { o: DAYS, v: '5 days' }, mail: { subject: 'Any questions about your quote?', body: `${hello}Your quote is still open until the end of the month. Is there anything you would like to change?${bye}` }, who: { o: WHO } }, fact: '9 quotes went 5 days without an answer in the last 30 days', next: 'the next quote', words: 'offer proposal chase reminder' },
+    { id: 'won', name: 'Hand over a won deal', cat: 'Sales', text: 'When a deal is won, create the task {task} for {who}, due in {days}.', b: { task: { o: ['Plan delivery', 'Send welcome pack', 'Book installation'] }, who: { o: WHO, v: 'Priya Nair' }, days: { o: DAYS, v: '2 days' } }, fact: '11 deals were won in the last 30 days', next: 'the next deal', words: 'project start delivery' },
+    { id: 'late', name: 'Overdue invoice reminder', cat: 'Billing', text: 'When an invoice is {days} overdue, email the customer {mail}. Skip customers with {skip}.', b: { days: { o: DAYS, v: '3 days' }, mail: { subject: 'Your invoice is overdue', body: `${hello}Invoice {Invoice} was due a few days ago. If you have paid already, please ignore this message.${bye}` }, skip: { o: ['an open support ticket', 'the tag “Key account”', 'nothing: remind everyone'] } }, fact: '6 invoices are 3 days overdue in a usual month', next: 'the next invoice', words: 'payment unpaid chase money' },
+    { id: 'card', name: 'Failed card payment', cat: 'Billing', text: 'When a card payment fails, email the customer {mail} after {days}. Tell {who} if it is still unpaid a week later.', b: { mail: { subject: 'Your payment did not go through', body: `${hello}We could not charge your card. You can update it in your account at any time.${bye}` }, days: { o: DAYS }, who: { o: WHO } }, fact: '4 card payments failed in the last 30 days', next: 'the next failed payment', words: 'subscription dunning retry' },
+    { id: 'urgent', name: 'Urgent ticket alert', cat: 'Support', text: 'When a ticket is marked {level}, send a text message to {who}.', b: { level: { o: ['urgent', 'high or urgent'] }, who: { o: ['whoever is on call', ...WHO.slice(1)] } }, needs: 'text messages', fact: '3 tickets were marked urgent in the last 30 days', next: 'the next urgent ticket', words: 'sms phone on call' },
+    { id: 'quiet', name: 'Close tickets that went quiet', cat: 'Support', text: 'When a customer does not answer for {days}, email them {mail} and close the ticket.', b: { days: { o: DAYS, v: '1 week' }, mail: { subject: 'We are closing your request', body: `${hello}We have not heard from you, so we are closing this request. Reply to this email and it opens again.${bye}` } }, fact: '22 tickets went a week without an answer in the last 30 days', next: 'the next ticket', words: 'solved waiting' },
+    { id: 'rate', name: 'Ask for feedback', cat: 'Support', text: 'When a ticket is solved, wait {days}, then email the customer {mail}.', b: { days: { o: DAYS }, mail: { subject: 'How did we do?', body: `${hello}Your request was solved yesterday. Was it handled well? One click is enough.${bye}` } }, fact: '140 tickets were solved in the last 30 days', next: 'the next solved ticket', words: 'survey rating review csat' },
+    { id: 'round', name: 'Share new enquiries fairly', cat: 'Team', text: 'When an enquiry has no owner, give it to {who}.', b: { who: { o: ['the sales team in turn', 'whoever has the fewest open deals', 'Sam Okoro'] } }, fact: '38 enquiries came in during the last 30 days', next: 'the next enquiry', words: 'assign round robin lead' },
+    { id: 'weekly', name: 'Weekly summary', cat: 'Team', text: 'Every {day} at {time}, email {who} the week’s new enquiries, open quotes and overdue invoices.', b: { day: { o: ['Monday', 'Friday'] }, time: { o: ['8:00 am', '9:00 am', '4:00 pm'] }, who: { o: ['the sales team', 'Sam Okoro', 'Priya Nair'] } }, fact: 'First one: Monday 4 January, 8:00 am', next: 'Monday 4 January', words: 'report digest schedule' },
+    { id: 'leave', name: 'Cover for time off', cat: 'Team', text: 'When somebody is on leave, give their new enquiries and tickets to {who}.', b: { who: { o: ['their manager', 'the rest of the team in turn', 'Priya Nair'] } }, fact: 'Tom Ellery is on leave from 4 to 8 January', next: 'the next day off', words: 'holiday vacation absence' },
+  ];
+  const plain = (t, on = {}) => t.text.replace(/\{(\w+)\}/g, (_, k) => { const b = t.b[k]; return b.subject ? `“${on.mail?.subject ?? b.subject}”` : on[k] ?? b.v ?? b.o[0]; });
+  const rich = (t) => esc(t.text).replace(/\{(\w+)\}/g, (_, k) => { const b = t.b[k]; return `<b>${esc(b.subject ? `“${b.subject}”` : b.v ?? b.o[0])}</b>`; });
+  let mine, cat, cur, val, edit;
+  const byId = (id) => T.find((t) => t.id === id), isOn = (id) => mine.some((m) => m.id === id && m.on);
+
+  /* ---- gallery ---- */
+  $('#cats').innerHTML = ['All', 'Sales', 'Support', 'Billing', 'Team'].map((c, i) => `<button aria-pressed="${!i}" data-value="${c}">${c}</button>`).join('');
+  function gallery() {
+    const q = $('#q').value.trim(), hits = T.filter((t) => (cat === 'All' || t.cat === cat) && ui.matches(`${t.name} ${plain(t)} ${t.cat} ${t.words}`, q));
+    $('#cards').innerHTML = hits.map((t) => `<li><button class="card" data-id="${t.id}"><h3><span>${ui.mark(t.name, q)}</span>${isOn(t.id) ? '<span class="ui-badge ui-badge--good">On</span>' : ''}</h3><p>${rich(t)}</p><small>${t.needs ? `${icon('plug', 'sm')}Needs ${t.needs}` : t.cat}</small></button></li>`).join('');
+    const elsewhere = !hits.length && cat !== 'All' ? T.filter((t) => ui.matches(`${t.name} ${plain(t)} ${t.cat} ${t.words}`, q)).length : 0;
+    $('#none').hidden = !!hits.length; $('#none').innerHTML = `<p>No template for “${esc(q)}”${cat === 'All' ? '' : ` in ${cat}`}.${elsewhere ? ` There ${elsewhere === 1 ? 'is 1' : `are ${elsewhere}`} in other kinds.` : ' Try the thing it is about, such as invoice, quote or ticket.'}</p><div class="ui-row ui-row--wrap">${elsewhere ? '<button class="ui-btn" data-all>Look in all kinds</button>' : '<button class="ui-btn" data-clear>Show all templates</button>'}<button class="ui-btn" data-scratch>Start from scratch</button></div>`;
+  }
+  $('#q').addEventListener('input', gallery); $('#cats').addEventListener('ui:change', (e) => { cat = e.detail.value; gallery(); });
+  $('#none').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) { cat = 'All'; $$('#cats button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); gallery(); } else if (e.target.closest('[data-clear]')) { $('#q').value = ''; gallery(); $('#q').focus(); } else if (e.target.closest('[data-scratch]')) scratch(); });
+  const atEnd = (f) => { f.focus(); f.setSelectionRange(f.value.length, f.value.length); };
+  const scratch = () => ui.toast('The step builder opens, with nothing in it.', { kind: 'info' }); $('#blank').onclick = scratch;
+  $('#cards').addEventListener('click', (e) => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) open(id); });
+
+  /* ---- one template ---- */
+  function open(id, from) {
+    cur = byId(id); edit = false; const was = mine.find((m) => m.id === id);
+    val = Object.fromEntries(Object.entries(cur.b).map(([k, b]) => [k, b.subject ? { subject: b.subject, body: b.body } : b.v ?? b.o[0]])); if (was) val = JSON.parse(JSON.stringify(was.val));
+    $('#home').hidden = true; $('#one').hidden = false; $('#title').textContent = cur.name; $('#back').lastChild.textContent = from === 'm' ? 'Your automations' : 'All templates'; $('#back').dataset.to = from ?? 't';
+    $('#sentence').innerHTML = esc(cur.text).replace(/(\{(\w+)\})([.,]?)/g, (_, all, k, dot) => { const b = cur.b[k]; return `<span style="white-space:${b.subject ? 'normal' : 'nowrap'}">${b.subject ? `<button class="word" data-mail aria-label="Email: ${esc(val.mail.subject)}. Change the words">“${esc(val.mail.subject)}”</button>` : `<span class="blank"><select data-k="${k}" aria-label="${{ days: 'How long', who: 'Who', form: 'Which form', task: 'Task', skip: 'Skip', level: 'Priority', day: 'Day', time: 'Time' }[k]}">${b.o.map((o) => `<option${o === val[k] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>${icon('chevron-down', 'sm')}</span>`}${dot}</span>`; });
+    $('#facts').innerHTML = `<li>${icon('history')}<span>${cur.fact}.</span></li><li>${icon('shield')}<span>${id === 'weekly' ? 'Goes to your own team only.' : 'Only from now on. Nothing is sent about what is already there.'}</span></li>`;
+    need(); mail(); $('#go').textContent = was ? 'Save' : 'Turn on'; scrollTo(0, 0); $('#title').focus({ preventScroll: true });
+  }
+  function need() { $('#need').innerHTML = cur.needs ? `<div class="ui-alert ui-alert--warn">${icon('plug')}<div class="ui-alert__body"><p class="ui-alert__title">Text messages are not connected yet</p><p>Connect a text service once. What you filled in here stays.</p></div><button class="ui-btn ui-btn--sm" data-connect>Connect</button></div>` : ''; $('#need').hidden = !cur.needs; $('#go').setAttribute('aria-disabled', !!cur.needs); }
+  $('#need').addEventListener('click', (e) => { const b = e.target.closest('[data-connect]'); if (!b) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { T.forEach((t) => { if (t.needs === cur.needs) delete t.needs; }); need(); ui.toast('Text messages are connected', { kind: 'good' }); $('#go').focus(); }, 900); });
+  const EX = { 'First name': 'Hannah', Owner: 'Sam Okoro', Invoice: 'INV-2046' }, filled = (t) => esc(t).replace(/\{([^}]+)\}/g, (_, k) => EX[k] ?? k);
+  function mail() {
+    if (!val.mail) { $('#mail').innerHTML = ''; $('#mail').hidden = true; return; } $('#mail').hidden = false;
+    $('#mail').innerHTML = `<section class="mail" aria-label="The email"><div class="mail__h"><h2>${edit ? 'Change the words' : 'The email, as Hannah Whitfield gets it'}</h2><button class="ui-btn ui-btn--sm" id="ed">${edit ? 'Done' : 'Change'}</button></div><div class="mail__b">${edit ? `<div class="ui-field"><label class="ui-label" for="m-s">Subject</label><input class="ui-input" id="m-s" autocomplete="off" value="${esc(val.mail.subject)}"></div><div class="ui-field"><label class="ui-label" for="m-b">Message</label><textarea class="ui-textarea" id="m-b" aria-describedby="m-h">${esc(val.mail.body)}</textarea><p class="ui-help" id="m-h">{First name} is filled in for each person.</p></div>` : `<p><b>${filled(val.mail.subject)}</b></p><p>${filled(val.mail.body)}</p>`}</div></section>`;
+  }
+  $('#mail').addEventListener('click', (e) => { if (!e.target.closest('#ed')) return; if (edit && !val.mail.subject) { $('#m-s').focus(); return ui.toast('The email needs a subject', { kind: 'info' }); } edit = !edit; mail(); if (edit) atEnd($('#m-s')); else $('#ed').focus(); });
+  $('#mail').addEventListener('input', (e) => { if (e.target.id === 'm-s') { val.mail.subject = e.target.value.trim(); const w = $('#sentence .word'); w.textContent = `“${val.mail.subject || '...'}”`; } else val.mail.body = e.target.value; });
+  $('#sentence').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k) val[k] = e.target.value; });
+  $('#sentence').addEventListener('click', (e) => { if (!e.target.closest('[data-mail]')) return; edit = true; mail(); atEnd($('#m-s')); $('#mail').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  $('#more').onclick = () => ui.toast('The step builder opens with these steps. After that it is no longer one sentence.', { kind: 'info' });
+  $('#go').onclick = () => {
+    if (cur.needs) return $('[data-connect]').focus(); if (val.mail && !val.mail.subject) { edit = true; mail(); atEnd($('#m-s')); return ui.toast('The email needs a subject', { kind: 'info' }); }
+    const was = mine.find((m) => m.id === cur.id); if (was) { was.val = val; home('m'); return ui.toast('Saved. It counts from the next one on.', { kind: 'good' }); }
+    const m = { id: cur.id, on: true, val, last: `Starts with ${cur.next}` }; mine.unshift(m); home('m'); $('#mine input').focus();
+    ui.toast(`On: ${cur.name}`, { kind: 'good', action: 'Undo', onAction() { mine.splice(mine.indexOf(m), 1); yours(); gallery(); } });
+  };
+  /* ---- what is on ---- */
+  function yours() { $('#count').textContent = mine.length; $('#mine').innerHTML = mine.map((m, i) => { const t = byId(m.id); return `<li><input class="ui-switch" type="checkbox" role="switch" aria-label="${t.name}" data-i="${i}"${m.on ? ' checked' : ''}><div><h3><button class="ui-link ui-link--quiet" data-open="${m.id}">${t.name}</button></h3><p>${esc(plain(t, m.val))}</p></div><span class="ui-small ui-muted">${m.on ? m.last : 'Off'}</span></li>`; }).join(''); }
+  $('#mine').addEventListener('change', (e) => { const m = mine[+e.target.dataset.i]; m.on = e.target.checked; e.target.closest('li').querySelector('.ui-small').textContent = m.on ? m.last : 'Off'; gallery(); });
+  $('#mine').addEventListener('click', (e) => { const id = e.target.closest('[data-open]')?.dataset.open; if (id) open(id, 'm'); });
+  function home(tab) { $('#one').hidden = true; $('#home').hidden = false; gallery(); yours(); $(`#tab-${tab}`).click(); }
+  $('#back').onclick = (e) => { const id = cur.id, to = e.currentTarget.dataset.to; home(to); $(to === 'm' ? `[data-open="${id}"]` : `.card[data-id="${id}"]`)?.focus(); };
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail?.state ?? ui.state; cat = 'All';
+    mine = ['round', 'rate', 'weekly'].map((id, i) => ({ id, on: i < 2, last: ['Ran today, 9:12 am', 'Ran yesterday, 4:30 pm', 'Next: Monday 4 January'][i], val: Object.fromEntries(Object.entries(byId(id).b).map(([k, b]) => [k, b.subject ? { ...b } : b.v ?? b.o[0]])) }));
+    $('#q').value = s === 'no-match' ? 'birthday' : ''; $('#one').hidden = true; $('#home').hidden = false; gallery(); yours();
+    if (s === 'fill-in') open('enquiry'); if (s === 'not-connected') open('urgent');
+    if (s === 'turned-on') queueMicrotask(() => { open('enquiry'); $('#go').click(); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@
   /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
   .ui-btn[aria-busy="true"] { pointer-events: auto; }
   /* Leaving shows the list of products, with the state of this one in its row. */
-  #list { display: none; } .is-out > :not(.ui-navbar, .ui-topbar, #list, .ui-toasts), .is-out .ui-topbar .ui-btn { display: none !important; } .is-out > #list { display: grid; }
+  #list { display: none; } .is-out > :not(.ui-navbar, .ui-topbar, #list, .ui-toasts), .is-out .ui-topbar .ui-btn { display: none !important; } .is-out > #list { display: grid; } .is-out .ui-topbar .ui-truncate { padding-left: var(--sp-2); }
 </style>
 </head>
 <body>
@@ -95,7 +95,7 @@ function faults(v) {
   if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
   for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
   if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
-  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number, 0 or more';
   return e;
 }
 const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
@@ -139,7 +139,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   function paint() {
     const list = diff(), d = readAll(), k = list.length;
     by('h1').textContent = d.title || 'No name yet';
-    for (const f of FIELDS) { const on = live && list.includes(f); by(f.id + '-was').textContent = !on ? '' : f.kind === 'text' ? 'Not live yet' : `Live: ${f.kind === 'flag' ? show(f, live[f.id]).toLowerCase() : show(f, live[f.id])}`; fault(f.id, errors[f.id]); }
+    for (const f of FIELDS) { const on = live && list.includes(f); by(f.id + '-was').textContent = !on ? '' : f.kind === 'text' ? 'Not live yet' : `Live: ${f.kind === 'flag' ? show(f, live[f.id]).toLowerCase() : show(f, live[f.id])}`; fault(f.id, errors[f.id] && problems()[f.id]); }
     by('facts').innerHTML = (live ? `<span>Live since <b>${since}</b></span>` : '<span><b>Not published yet.</b> Only the team can see it</span>') + (live ? (k ? `<span><button class="ui-link" type="button" data-see aria-haspopup="dialog">${n(k, 'change')}</button><b class="slim">${n(k, 'change')}</b> not live yet</span>` : '<span>No changes waiting</span>') : '') + `<span id="kept"${saved === 'late' ? ' class="is-late"' : ''}>${saved === 'late' ? 'Draft kept on this device: no connection' : saved === '...' ? 'Saving the draft' : `Draft saved ${saved}`}</span>`;
     const foot = !live ? 'Not published yet' : k ? `<button class="ui-btn ui-btn--ghost foot__see" type="button" data-see aria-haspopup="dialog"><span>${n(k, 'change')} not live yet</span>${ui.icon('chevron-up', 'sm')}</button>` : 'No changes waiting'; if (by('foot').innerHTML !== foot) by('foot').innerHTML = foot;
     $$('[data-pub]').forEach((b) => { b.textContent = asked ? 'Asked ' + asked : !may ? 'Ask to publish' : live ? 'Publish' : 'Publish page'; b.hidden = (live && !k) || !!due; b.disabled = !!asked; b.classList.toggle('ui-btn--primary', !asked); });
@@ -161,7 +161,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   /* The draft saves itself. Only publishing asks. */
   function touched(e) { const id = e?.target.closest?.('.ui-field, .ui-choice')?.querySelector('input, textarea')?.id; delete errors[id]; saved = '...'; clearTimeout(timer); timer = setTimeout(() => { saved = net ? clock() : 'late'; paint(); }, 900); paint(); }
   for (const k of ['input', 'ui:change']) by('form').addEventListener(k, touched);
-  by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); setTimeout(paint); }); by('form').addEventListener('submit', (e) => e.preventDefault());
+  by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); if (f && read(f) !== '' && problems()[f.id]) errors[f.id] = problems()[f.id]; setTimeout(paint); }); by('form').addEventListener('submit', (e) => e.preventDefault());
 
   /* ---- leaving: the list of products. This one opens again from its row ---- */
   function out(v, end) {
@@ -170,22 +170,24 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     document.body.classList.add('is-out'); bar.textContent = 'Northfield Goods'; scrollTo(0, 0); by('list-h').focus({ focusVisible: false });
     by('again-in').onclick = () => { document.body.classList.remove('is-out'); bar.textContent = was; scrollTo(0, 0); by('h1').focus({ focusVisible: false }); };
   }
-  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (document.body.classList.contains('is-out')) return; const k = diff().length; out(live || readAll(), !live ? 'Not published yet' : due ? `Goes live ${dueText(due)}` : k ? `${n(k, 'change')} not live yet` : 'Live'); }));
+  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (document.body.classList.contains('is-out')) return; const k = diff().length; out(live || readAll(), !live ? 'Not published yet' : due ? `Goes live ${ui.date.fromIso(due.day).getDate()} ${ui.date.MONTHS[ui.date.fromIso(due.day).getMonth()].slice(0, 3)}` : k ? `${n(k, 'change')} not live yet` : 'Live'); }));
 
   /* ---- publish: what changes, for whom, and when ---- */
+  /* Redrawn only when it says something else: a redraw would take the focus off its buttons. */
+  const keep = (el, html) => { if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; } };
   const later = () => $('[name="w"]:checked').value === 'later';
   const problems = () => { const d = readAll(), e = faults(d); if (!d.about) e.about = 'Write a short description'; if (!e.sku && taken(d.sku)) e.sku = `Already used by ${taken(d.sku)}`; return e; };
   function sheet() {
     const list = diff(), d = readAll(), k = list.length, bad = Object.entries(problems()); if (!k && live) return ui.close('pub');
     by('pub-h').textContent = !live ? 'Publish this page' : may ? `Publish ${n(k, 'change')}` : `${n(k, 'change')} not live yet`;
-    by('stop').innerHTML = lost ? `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Not published: no answer from the server</p><p>The live page is as it was. Your draft is kept.</p></div></div>` : bad.length ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Fix ${n(bad.length, 'thing')} first</p>${bad.map(([id, t]) => `<p>${field(id).name}: ${t}. <button class="ui-btn ui-btn--link" type="button" data-fix="${id}">Go to it</button></p>`).join('')}</div></div>` : ''; by('stop').hidden = !bad.length && !lost;
-    by('diff').hidden = !live; if (live) by('diff').innerHTML = list.map((f) => `<li><span>${f.name}</span><p>${beforeAfter(f, live[f.id], d[f.id])}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-one="${f.id}" aria-label="Undo ${f.name}">Undo</button></li>`).join('');
+    keep(by('stop'), lost ? `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Not published: no answer from the server</p><p>The live page is as it was. Your draft is kept.</p></div></div>` : bad.length ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Fix ${n(bad.length, 'thing')} first</p>${bad.map(([id, t]) => `<p>${field(id).name}: ${t}. <button class="ui-btn ui-btn--link" type="button" data-fix="${id}">Go to it</button></p>`).join('')}</div></div>` : ''); by('stop').hidden = !bad.length && !lost;
+    by('diff').hidden = !live; if (live) keep(by('diff'), list.map((f) => `<li><span>${f.name}</span><p>${beforeAfter(f, live[f.id], d[f.id])}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-one="${f.id}" aria-label="Undo ${f.name}">Undo</button></li>`).join(''));
     const price = list.some((f) => f.id === 'price');
     by('note').textContent = !live ? `Anybody with the address northfield.example/ceramic-mug will see it.` : price ? 'Orders already placed keep the old price.' : ''; by('note').hidden = !by('note').textContent;
     by('when').hidden = !later(); const w = { day: $('[data-ui-date]', by('when')).uiValue, time: by('wt').value }; by('go').textContent = later() && w.day ? `Publish ${dueText(w)}` : lost ? 'Try again' : live ? 'Publish now' : 'Publish page now'; by('go').hidden = $('fieldset', by('pub')).hidden = !may; by('drop').hidden = !live;
   }
   const open = (b, at) => { lost = false; $(`[name="w"][value="${at ? 'later' : 'now'}"]`).checked = true; sheet(); ui.open('pub', b); };
-  $$('[data-pub]').forEach((b) => b.addEventListener('click', () => { if (may) return open(b); asked = clock(); paint(); toast('Emma Clarke has been asked to publish it', { action: 'Undo', onAction() { asked = ''; paint(); } }); }));
+  $$('[data-pub]').forEach((b) => b.addEventListener('click', () => { if (may) return open(b); asked = clock(); paint(); by('h1').focus({ focusVisible: false, preventScroll: true }); toast('Emma Clarke has been asked to publish it', { action: 'Undo', onAction() { asked = ''; paint(); } }); }));
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-see]'); if (b) open(b, !!due); });
   addEventListener('offline', () => { net = false; }); addEventListener('online', () => { net = true; if (saved === 'late') { saved = clock(); paint(); } });
   by('due-change').onclick = (e) => open(e.target, true); by('due-stop').onclick = () => { const was = due; due = null; paint(); $('[data-pub]:not([hidden])')?.focus(); toast('It stays a draft', { action: 'Undo', onAction() { due = was; paint(); } }); };
@@ -210,8 +212,8 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
 
   /* ---- states ---- */
   put(PRODUCT); const change = (o) => { for (const [k, v] of Object.entries(o)) fill(field(k), v); };
-  if (ui.state !== 'published' && ui.state !== 'first-draft') change({ price: '19.50', compare: '26.00', about: PRODUCT.about.replace('so it is easy to clean.', 'and safe in the dishwasher and the microwave.'), left: true });
-  if (ui.state === 'published') { since = 'today, 10:41 am'; saved = '10:41 am'; }
+  if (ui.state !== 'first-draft') change({ price: '19.50', compare: '26.00', about: PRODUCT.about.replace('so it is easy to clean.', 'and safe in the dishwasher and the microwave.'), left: true });
+  if (ui.state === 'published') { live = readAll(); since = 'today, 10:41 am'; saved = '10:41 am'; }
   if (ui.state === 'first-draft') { live = null; }
   if (ui.state === 'scheduled') due = { day: '2027-01-01', time: '9:00 am' };
   if (ui.state === 'something-missing') change({ price: '' });

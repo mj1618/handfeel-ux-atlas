@@ -4,7 +4,7 @@
 Two sources disagree: pick the right value for each fact that differs.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Supplier data against your own, imports, duplicates, a bill against an order, two systems that are kept in step
 - Avoid when: Nothing has to be changed, or one source is always right: then use it and show what changed
@@ -86,3 +86,11 @@ The name of the fact stands above, both cards stay next to each other below it, 
 
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md): One place at two moments; drag the divider or read the list of changes.
+
+## Tested by agents, not by people
+
+- Feel: A short form that asks fair questions and says what each answer causes.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 6 of 7
+- Easy: Nothing is preselected and nothing changes before Save; A part can be saved, the button says how much stays open; A third value can be typed
+- Hard: The consequence shows only after choosing; Four questions fill more than one phone screen
+- Verdict: ship

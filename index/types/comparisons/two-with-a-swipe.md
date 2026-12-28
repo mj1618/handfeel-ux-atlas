@@ -4,7 +4,7 @@
 Two stay on screen; swipe or press a name to change either one.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, and a last decision between two when there are many others in the list
 - Avoid when: People need three or four at once on a wide screen
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If one value is not published, neither side is better
 - When the pictures have scrolled away, both names and prices stay in a bar on top
 - The address holds both, so the comparison can be sent
+- The button of the one you added says "In cart". Pressed again it offers Remove
 
 ## States
 
@@ -51,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: arrows and name of the left side, then of the right side, then the folded line and the two buttons
 - Enter on an arrow: next or last one, focus stays on the arrow
-- Escape: closes the list
+- Enter on a name: opens the list with the focus on the one shown now. Tab goes through the others, Escape closes it
 
 ## On a phone
 
@@ -83,3 +84,11 @@ This is the phone form. Name of the fact above, two values below it side by side
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+
+## Tested by agents, not by people
+
+- Feel: Quick and clear for two. It says how much better, so there is nothing to work out.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 6.2 of 7
+- Easy: Differences come in words and units; Changing one side leaves the page where it was; Same ease on a phone and a wide screen
+- Hard: With a third candidate you have to remember; The count of lines says nothing about what matters
+- Verdict: ship

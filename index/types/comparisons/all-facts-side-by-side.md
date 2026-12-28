@@ -4,12 +4,12 @@
 Each thing is a column, each fact is a line; a switch hides what is the same.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to four products, plans or suppliers with ten to forty facts, for people who want to check for themselves
 - Avoid when: One fact decides (sort a list instead), or there are more than five things
 - Gains: Everything can be checked in one place; Reads across and down; The switch leaves only what matters; Easy to print and send
-- Costs: Gives no advice; Needs the same facts for everything; Slides sideways on a phone; Long tables tire people
+- Costs: Gives no advice: the reader has to weigh the lines; Needs the same facts for everything; Slides sideways on a phone; Long tables tire people
 - Seen in: Apple (iPhone compare), GSMArena (compare specs)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/all-facts-side-by-side.html (add `?state=differences-only`, `?state=two-and-a-slot`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/all-facts-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/all-facts-side-by-side-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The person arrives with two to four things they ticked in a list
 2. They read down the first lines, then press "Show only differences". Equal lines go, the count says "7 of 19 lines are the same and hidden"
 3. They swap one: a dialog lists what is not in the table yet, with picture, size, load and price. One press puts it in the same column
-4. They press "Add to cart" in the head, which is always in sight. The button changes to "In cart" and a message offers Undo
+4. They press "Add to cart" in the head, which is always in sight. The button changes to "In cart" and a message offers Undo. Pressed again later, the same button offers Remove
 
 ## Behaviour
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The name of each fact stands above its values and keeps its place at the left. Columns are 156 px wide, two and a bit are visible, and the table slides sideways and stops at a column. When the head has scrolled away, a bar on top shows name and price and slides with the table. The buy buttons are repeated below the last line.
+The name of each fact stands above its values and keeps its place at the left. Columns are 156 px wide, two and a bit are visible, and the table slides sideways and stops at a column. There is room after the last one, so the last two also stop at the left edge, under the names of the facts. When the head has scrolled away, a bar on top shows name and price and slides with the table. The buy buttons are repeated below the last line.
 
 ## Accessibility
 
@@ -89,3 +89,11 @@ The name of each fact stands above its values and keeps its place at the left. C
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+
+## Tested by agents, not by people
+
+- Feel: Complete and calm. You can check anything, but you do the thinking yourself.
+- Reached 8 of 10 goals, 0.7 presses on average, ease 5 of 7
+- Easy: One switch hides what is the same; Names, prices and buttons stay in view while scrolling; Swap keeps the column and its place
+- Hard: No answer within ten seconds; On a phone two of the four are out of sight
+- Verdict: ship

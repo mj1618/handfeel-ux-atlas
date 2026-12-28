@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .cp { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--surface); color: var(--text); font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
+  .cp button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; } .cp [hidden] { display: none !important; }
+  .cp svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cp-bar { flex: none; display: flex; align-items: center; height: 60px; padding: 10px 8px 0 12px; } .cp .cp-mon { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 8px; margin-right: auto; border-radius: 12px; font-size: 22px; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; } .cp-mon svg { transition: transform var(--dur-2); } .cp-mon[aria-expanded=true] svg { transform: rotate(180deg); }
+  .cp .cp-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 22px; } .cp .cp-tod { height: 44px; padding: 0 12px; font-weight: 600; color: var(--accent); }
+  .cp-top { flex: none; border-bottom: 1px solid var(--border); touch-action: none; }
+  .cp-wd { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 8px; text-align: center; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .cp-grid { overflow: hidden; transition: height var(--dur-2) var(--ease-out); } .cp-weeks { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 50px; padding: 0 8px; transition: translate var(--dur-2) var(--ease-out); }
+  .cp-weeks button { position: relative; display: grid; place-items: center; align-content: start; } .cp-weeks b { display: grid; place-items: center; width: 38px; height: 38px; margin-top: 1px; border-radius: 19px; font-size: 18px; font-weight: 500; }
+  .cp-weeks button.out { color: var(--text-muted); } .cp-weeks button.now b { color: var(--accent); font-weight: 750; } .cp-weeks button[aria-pressed=true] b { background: var(--text); color: var(--bg); font-weight: 650; } .cp-weeks button.now[aria-pressed=true] b { background: var(--accent); color: var(--on-accent); } .cp-weeks button.over b { box-shadow: 0 0 0 3px var(--accent); }
+  .cp-dots { display: flex; gap: 3px; height: 5px; margin-top: 2px; } .cp-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--k); }
+  .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
+  .cp .cp-grab { display: block; width: 100%; height: 24px; touch-action: none; } .cp-grab::after { content: ""; display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: var(--border); }
+  .cp-head { flex: none; padding: 9px 20px 8px; border-bottom: 1px solid var(--border); font-weight: 650; min-height: 38px; } .cp-head span { font-weight: 450; color: var(--text-muted); } .cp-head p { margin: 6px 0 0; padding: 5px 10px; border-left: 4px solid var(--k); border-radius: 5px; background: color-mix(in srgb, var(--k) 14%, var(--surface)); font-weight: 500; font-size: 14px; }
+  .cp-scroll { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; position: relative; } .cp-scroll::-webkit-scrollbar { display: none; }
+  .cp-day { position: relative; height: 1488px; margin: 10px 0 90px; } .cp-day u { position: absolute; left: 62px; right: 0; height: 1px; background: var(--border); } .cp-day > small { position: absolute; left: 0; width: 54px; margin-top: -9px; text-align: right; font-size: 13px; line-height: 18px; color: var(--text-muted); white-space: nowrap; }
+  .cp-track { position: absolute; inset: 0 0 0 64px; overflow: clip; overflow-clip-margin: 0px; } .cp-panes { position: absolute; inset: 0; } .cp-pane { position: absolute; inset: 0; } .cp-pane:nth-child(1) { left: -100%; right: 100%; } .cp-pane:nth-child(3) { left: 100%; right: -100%; }
+  .cp .cp-ev { position: absolute; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; padding: 5px 8px 4px 12px; border-radius: 8px; text-align: left; font-size: 15px; line-height: 19px; background: color-mix(in srgb, var(--k) 17%, var(--surface)); box-shadow: 0 0 0 1.5px var(--surface); touch-action: pan-y; }
+  .cp-ev::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k); } .cp-ev b { font-weight: 600; overflow-wrap: anywhere; } .cp-ev span { font-size: 13px; line-height: 17px; } .cp-ev.tiny { padding-block: 0; justify-content: center; } .cp-ev.past { background: color-mix(in srgb, var(--k) 8%, var(--surface)); }
+  .cp-ev.gone { opacity: .35; } .cp .cp-ev:focus-visible { outline-offset: -3px; }
+  .cp-now { position: absolute; left: 56px; right: 0; height: 2px; background: var(--bad); z-index: 3; pointer-events: none; } .cp-now::before { content: ""; position: absolute; left: 3px; top: -4px; width: 10px; height: 10px; border-radius: 5px; background: var(--bad); }
+  .cp-none { position: absolute; left: 0; right: 0; text-align: center; color: var(--text-muted); } .cp-none b { display: block; font-size: 17px; line-height: 24px; color: var(--text); font-weight: 600; } .cp .cp-none button { height: 44px; margin-top: 8px; padding: 0 18px; border-radius: 22px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .cp-bone { position: absolute; left: 0; right: 14px; border-radius: 8px; background: var(--surface-2); animation: cpb 1.1s ease-in-out infinite alternate; } @keyframes cpb { to { opacity: .45; } }
+  .cp-ghost { position: absolute; left: 0; right: 10px; z-index: 4; padding: 7px 12px 6px 16px; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); box-shadow: 0 0 0 2px var(--accent), 0 10px 26px rgb(0 0 0 / .28); font-weight: 650; pointer-events: none; } .cp-ghost span { display: block; font-size: 14px; line-height: 18px; font-weight: 500; }
+  .cp-ghost.hit { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); box-shadow: 0 0 0 2px var(--warn), 0 10px 26px rgb(0 0 0 / .28); }
+  .cp-tag { position: absolute; z-index: 5; left: 2px; min-width: 58px; margin-top: -11px; padding: 0 4px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 22px; font-weight: 650; text-align: center; white-space: nowrap; pointer-events: none; }
+  .cp-toast { position: absolute; z-index: 8; left: 12px; right: 12px; bottom: 16px; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 6px 4px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-weight: 500; } .cp-toast span { flex: 1; } .cp .cp-toast button { height: 44px; padding: 0 14px; font-weight: 700; } .cp-toast :focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+  .cp-scrim { position: absolute; inset: 0; z-index: 9; background: rgb(0 0 0 / .32); }
+  .cp-sheet { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; padding: 8px 20px 24px; border-radius: 22px 22px 0 0; background: var(--surface); box-shadow: 0 -8px 40px rgb(0 0 0 / .2); } .cp-sheet h2 { margin: 6px 0 2px; font-size: 22px; line-height: 28px; letter-spacing: -.01em; overflow-wrap: anywhere; } .cp-sheet > p { margin: 0 0 4px; color: var(--text-muted); } .cp-sheet .warn { min-height: 20px; margin: 8px 0 0; color: var(--warn); font-weight: 600; }
+  .cp-sheet .grab { display: block; width: 100%; height: 14px; touch-action: none; cursor: grab; } .cp-sheet .grab::after { content: ""; display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: var(--border); }
+  .cp-sheet input { width: 100%; height: 52px; margin: 8px 0 4px; padding: 0 14px; border: 1px solid var(--text-muted); border-radius: 12px; background: var(--surface); font-size: 18px; }
+  .cp-row { display: flex; align-items: center; min-height: 58px; border-top: 1px solid var(--border); } .cp-row span { width: 68px; color: var(--text-muted); } .cp-row output { flex: 1; text-align: center; font-size: 17px; font-weight: 600; } .cp .cp-row button { display: grid; place-items: center; width: 52px; height: 44px; border-radius: 12px; background: var(--surface-2); }
+  .cp-foot { display: flex; gap: 10px; margin-top: 12px; } .cp .cp-foot button { flex: 1; height: 52px; border-radius: 14px; background: var(--surface-2); font-size: 17px; font-weight: 650; } .cp .cp-foot .go { background: var(--accent); color: var(--on-accent); flex: 1.6; } .cp .cp-foot .del { color: var(--bad); }
+  .cp-foot.col { flex-direction: column; } .cp .cp-foot.col button { flex: none; }
+  @media (prefers-reduced-motion: reduce) { .cp * { transition: none !important; animation: none !important; } }
+</style>
+<main class="cp" id="cp">
+  <header class="cp-bar"><button class="cp-mon" id="mon" aria-expanded="false"><span id="monname"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="cp-tod" id="tod">Today</button><button class="cp-ic" id="add" aria-label="New event"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header>
+  <section class="cp-top" id="top" aria-label="Choose a day"><div class="cp-wd" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="cp-grid" id="grid"><div class="cp-weeks" id="weeks"></div></div><button class="cp-grab" id="grab" aria-label="Show the whole month"></button></section>
+  <div class="cp-head" id="head"></div>
+  <div class="cp-scroll" id="scroll"><div class="cp-day" id="hours"><div class="cp-track" id="track"><div class="cp-panes" id="panes"><div class="cp-pane"></div><div class="cp-pane"></div><div class="cp-pane"></div></div></div></div></div>
+  <div class="cp-toast" id="toast" hidden><span></span><button></button></div>
+  <div class="cp-scrim" id="scrim" hidden></div><section class="cp-sheet" id="sheet" role="dialog" aria-modal="true" hidden></section>
+</main>
+<script>
+(() => {
+  /* The demo's clock stands still at Monday 28 December 2026, 10:40 am. Days are counted from it: 0 is today. */
+  const NOW = 640, WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const date = (d) => new Date(2026, 11, 28 + d), dayOf = (y, m, n) => Math.round((Date.UTC(y, m, n) - Date.UTC(2026, 11, 28)) / 864e5);
+  const wd = (d) => WD[date(d).getDay()], short = (d) => `${wd(d).slice(0, 3)} ${date(d).getDate()} ${MO[date(d).getMonth()].slice(0, 3)}`;
+  const near = (d) => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[d] || '';
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+  const span = (n) => [n >= 60 && `${Math.floor(n / 60)} h`, n % 60 && `${n % 60} min`].filter(Boolean).join(' ') || '0 min';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const m = (t) => { const [h, n] = t.split(':'); return h * 60 + +n; };
+  let uid = 0;
+  const ev = (d, s, e, t, kind = 'meet', where = '', who = '', more = {}) => ({ id: ++uid, d, s: m(s), e: m(e), t, kind, where, who, ...more });
+  const whole = (d, to, t, kind = 'away') => ({ id: ++uid, d, to, t, kind, all: true });
+  const every2 = { repeat: 'Every second Monday' };
+  let E = [
+    whole(-14, -12, 'Install, Kestrel Dental', 'job'), whole(-10, -10, 'Order deadline before the break', 'meet'), whole(-7, 3, 'Dele on leave'), whole(-3, -3, 'Christmas Day, closed'), whole(4, 4, 'New Year’s Day, closed'),
+    whole(8, 11, 'Install, North Quay Hotel', 'job'), whole(14, 18, 'Rosa on leave'), whole(22, 25, 'Install, Dunlin Design Studio', 'job'),
+    ev(-14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(-12, '16:00', '17:00', 'Handover, Kestrel Dental', 'meet', '14 Mill Lane'),
+    ...['Heron Lane Veterinary', 'Second Street Bakery', 'Teal and Co Florists', 'Bexley, Thornbury and Partners Architects', 'Pelican Print', 'Oddfellows Books', 'Cormorant Logistics', 'Saltbush Accounting', 'Pipit Kindergarten', 'Merganser Films', 'Albion Street School', 'Bittern Brewing']
+      .map((n, i) => ({ ...ev(-11, '9:00', '9:30', `${n}, showroom visit`, 'meet', 'Showroom'), s: 540 + i * 40 + (i > 5 ? 20 : 0), e: 570 + i * 40 + (i > 5 ? 20 : 0) })),
+    ev(-10, '12:30', '15:00', 'Year-end lunch', 'meet', 'Marigold Cafe', 'Everyone'), ev(-6, '8:30', '12:30', 'Warehouse walk-through', 'job', 'Warehouse', 'Tomasz'), ev(-6, '14:00', '15:00', 'Call with Avocet Theatre', 'meet', '', '', { tel: 1 }),
+    ev(0, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(0, '11:00', '12:30', 'Site visit, Shearwater Clinic', 'job', '9 Harbour Parade', 'Tomasz'),
+    ev(0, '14:00', '14:30', 'Call with Petrel Insurance', 'meet', '', '', { tel: 1 }), ev(0, '16:00', '16:30', 'Invoice review', 'meet', 'Meeting room', 'Ngaire'),
+    ev(1, '9:30', '11:30', 'Measure up, Bluebell Early Learning', 'job', '52 Orchard Road', 'Tomasz'), ev(1, '10:30', '11:00', 'Supplier call, desk frames', 'meet', '', '', { tel: 1 }), ev(1, '13:00', '14:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(1, '15:00', '16:30', 'Van service', 'job', 'Quay Motors'),
+    ev(2, '8:00', '9:00', 'Delivery, Halcyon Physiotherapy', 'job', '6 Elm Court', 'Tomasz'), ev(2, '10:00', '11:30', 'Design review, Avocet Theatre', 'meet', 'Meeting room', 'Rosa'), ev(2, '10:30', '11:15', 'Phone interview, installer', 'meet', '', '', { tel: 1 }), ev(2, '12:30', '13:30', 'Lunch with Tern Travel', 'meet', 'Marigold Cafe'),
+    ev(3, '9:00', '12:00', 'Stocktake', 'job', 'Warehouse', 'Tomasz, Rosa'), ev(7, '13:00', '14:00', 'Site visit, Dunlin Design Studio', 'job', '41 Foundry Street'), ev(11, '15:00', '16:00', 'Handover, North Quay Hotel', 'meet', 'Lobby, 3 Quay Road'),
+    ev(14, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2), ev(23, '10:00', '11:00', 'Quote review with Rosa', 'meet', 'Meeting room', 'Rosa'), ev(28, '9:00', '9:30', 'Team meeting', 'meet', 'Meeting room', 'Everyone', every2),
+  ];
+  const timed = (d) => E.filter((x) => !x.all && x.d === d).sort((a, b) => a.s - b.s || b.e - a.e), allDay = (d) => E.filter((x) => x.all && x.d <= d && x.to >= d);
+  const $ = (id) => document.getElementById(id), root = $('cp'), H = 62, y = (n) => n / 60 * H, snap = (n) => Math.round(n / 15) * 15, still = () => hf.reducedMotion;
+  const say = (t) => { if (!hf.preview) hf.announce(t); };
+  let day = 0, open = false, last = 20, tries = 0, loading = false, failed = false, lift = null, undo = null, tt = 0, form = null, back = null;
+  $('hours').insertAdjacentHTML('afterbegin', Array.from({ length: 25 }, (_, h) => `<u style="top:${h * H}px"></u><small style="top:${h * H}px">${h % 24 % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}</small>`).join(''));
+  const monday = (d) => d - (date(d).getDay() + 6) % 7, clash = (d, s, e, id) => timed(d).find((x) => x.id !== id && x.s < e && x.e > s);
+
+  /* events that overlap stand side by side, never on top of each other */
+  function lanes(list) {
+    let group = [], end = -1; const out = [];
+    const flush = () => { const cols = []; group.forEach((x) => { let c = cols.findIndex((t) => t <= x.s); if (c < 0) c = cols.length; cols[c] = x.e; out.push({ x, c, g: group }); }); group.n = cols.length; group = []; };
+    list.forEach((x) => { if (x.s >= end && group.length) flush(); group.push(x); end = Math.max(group.length > 1 ? end : 0, x.e); }); if (group.length) flush(); return out;
+  }
+  function pane(d) {
+    if (d > last) return failed ? `<div class="cp-none" style="top:${y(600)}px"><b>Could not load this week</b>Your other days are still here.<br><button data-do="retry">Try again</button></div>` : [[540, 60], [660, 90], [840, 60]].map(([a, n]) => `<div class="cp-bone" style="top:${y(a)}px;height:${y(n) - 2}px"></div>`).join('');
+    const l = timed(d);
+    return lanes(l).map(({ x, c, g }) => { const n = g.n, tall = y(x.e - x.s), past = d < 0 || (!d && x.e <= NOW); return `<button class="cp-ev is-${x.kind} ${tall < 44 ? 'tiny' : ''} ${past ? 'past' : ''}" data-id="${x.id}" aria-label="${esc(x.t)}, ${clock(x.s)} to ${clock(x.e)}" style="top:${y(x.s)}px;height:${tall}px;left:calc((100% - 10px) * ${c / n});width:calc((100% - 10px) / ${n})"><b>${esc(x.t)}</b>${tall >= 58 ? `<span>${clock(x.s)}${x.where && n < 3 ? `, ${esc(x.where)}` : ''}</span>` : ''}</button>`; }).join('')
+      || (allDay(d).length ? '' : `<div class="cp-none" style="top:${y(570)}px"><b>Nothing planned</b>Hold on an hour to add something.</div>`);
+  }
+  const dots = (d) => d > last ? '' : [...allDay(d), ...timed(d)].slice(0, 3).map((x) => `<i class="is-${x.kind}"></i>`).join('');
+  function strip() {
+    const D = date(day), first = dayOf(D.getFullYear(), D.getMonth(), 1), from = monday(first), rows = Math.ceil((dayOf(D.getFullYear(), D.getMonth() + 1, 1) - from) / 7), row = (monday(day) - from) / 7;
+    $('monname').textContent = `${MO[D.getMonth()]} ${D.getFullYear()}`; $('mon').setAttribute('aria-expanded', open); $('grab').setAttribute('aria-label', open ? 'Show one week' : 'Show the whole month');
+    const had = document.activeElement?.closest?.('#weeks');
+    $('weeks').innerHTML = Array.from({ length: rows * 7 }, (_, i) => { const d = from + i, n = d > last ? 0 : timed(d).length + allDay(d).length; return `<button data-d="${d}" ${!open && Math.floor(i / 7) !== row ? 'inert' : ''} tabindex="${d === day ? 0 : -1}" aria-pressed="${d === day}" aria-label="${wd(d)} ${date(d).getDate()} ${MO[date(d).getMonth()]}, ${n ? `${n} event${n > 1 ? 's' : ''}` : 'nothing'}" class="${date(d).getMonth() !== D.getMonth() ? 'out' : ''} ${d === 0 ? 'now' : ''}"><b>${date(d).getDate()}</b><span class="cp-dots">${dots(d)}</span></button>`; }).join('');
+    $('grid').style.height = `${open ? rows * 50 : 50}px`; $('weeks').style.translate = `0 ${open ? 0 : -row * 50}px`;
+    if (had) $('weeks').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  }
+  function draw() {
+    strip(); const free = day > last ? '' : near(day);
+    $('head').innerHTML = `${free || wd(day)} <span>${free ? `${wd(day)} ` : ''}${date(day).getDate()} ${MO[date(day).getMonth()]}</span>${day > last ? '' : allDay(day).map((x) => `<p class="is-${x.kind}">${esc(x.t)}</p>`).join('')}`;
+    [...$('panes').children].forEach((p, i) => { p.innerHTML = pane(day + i - 1); p.inert = i !== 1; });
+    root.querySelector('.cp-now')?.remove(); if (!day) $('hours').insertAdjacentHTML('beforeend', `<div class="cp-now" style="top:${y(NOW)}px"></div>`);
+    if (day > last && !failed && !loading) { loading = true; setTimeout(() => { loading = false; if (tries++) last = 400; else failed = true; draw(); say(failed ? 'Could not load this week' : 'Loaded'); }, 1100); }
+  }
+  function go(d, slide = 0) { const same = d === day; if (d <= last) failed = failed && last < 400; day = d; draw(); if (slide && !still()) $('panes').animate([{ transform: `translateX(${slide}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); if (!same) say(`${near(d) || ''} ${wd(d)} ${date(d).getDate()} ${MO[date(d).getMonth()]}`); }
+  const top = (n) => { $('scroll').scrollTop = y(n); };
+  const turn = (n) => go(day + n, n * $('track').clientWidth);
+
+  function toast(text, act, label = 'Undo') { clearTimeout(tt); undo = act; $('toast').hidden = false; $('toast').firstChild.textContent = text; const b = $('toast').lastChild; b.textContent = label; b.hidden = !act; say(text); tt = setTimeout(() => { $('toast').hidden = true; }, 7000); }
+  $('toast').lastChild.onclick = () => { $('toast').hidden = true; undo?.(); draw(); say('Undone'); };
+  const whenText = (x) => `${near(x.d) || short(x.d)}, ${clock(x.s)}`;
+
+  /* ---- hold to lift ---- */
+  function startLift(x, e, fresh) {
+    const r = $('track').getBoundingClientRect(), at = (e.clientY - r.top) / H * 60;
+    lift = { x, fresh, id: e.pointerId, len: x.e - x.s, off: fresh ? 30 : at - x.s, d: day, s: x.s, cx: e.clientX, cy: e.clientY, since: 0 };
+    navigator.userActivation?.hasBeenActive && navigator.vibrate?.(12); $('toast').hidden = true;
+    /* the day is redrawn while the finger is down: its events go on arriving at the element that was touched, even when that has left the page */
+    try { $('scroll').setPointerCapture(e.pointerId); } catch {} e.target.addEventListener('touchmove', (t) => { if (lift && t.cancelable) t.preventDefault(); }, { passive: false }); ghost();
+    lift.t = setInterval(edge, 60);
+  }
+  function ghost() {
+    root.querySelectorAll('.cp-ghost,.cp-tag').forEach((g) => g.remove()); root.querySelectorAll('.cp-ev.gone').forEach((b) => b.classList.remove('gone')); if (!lift) return;
+    const { x, s, len } = lift, hit = day <= last && clash(day, s, s + len, x.id), pane = $('panes').children[1]; pane.querySelector(`[data-id="${x.id}"]`)?.classList.add('gone'); pane.querySelector('.cp-none')?.remove();
+    pane.insertAdjacentHTML('beforeend', `<div class="cp-ghost ${hit ? 'hit' : ''}" style="top:${y(s)}px;height:${Math.max(52, y(len))}px">${esc(x.t)}<span>${hit ? `Overlaps ${esc(hit.t)}` : `${clock(s)} to ${clock(s + len)}`}</span></div>`);
+    $('hours').insertAdjacentHTML('beforeend', `<div class="cp-tag" style="top:${y(s)}px">${clock(s)}</div>`);
+  }
+  function moveLift(cx, cy) { Object.assign(lift, { cx, cy }); const over = document.elementFromPoint(cx, cy)?.closest?.('#weeks button'); $('weeks').querySelectorAll('.over').forEach((b) => b !== over && b.classList.remove('over'));
+    const key = over ? `d${over.dataset.d}` : cx < 26 ? 'prev' : cx > innerWidth - 26 ? 'next' : ''; if (key !== lift.key) { lift.key = key; lift.since = performance.now(); } over?.classList.add('over');
+    if (cy > $('scroll').getBoundingClientRect().top - 10) { const s = snap((cy - $('track').getBoundingClientRect().top) / H * 60 - lift.off), n = Math.max(0, Math.min(1440 - lift.len, s)); if (n !== lift.s) { lift.s = n; ghost(); } } }
+  /* near an edge: scroll, or go to the next day after a moment */
+  function edge() {
+    if (!lift) return; const r = $('scroll').getBoundingClientRect(), before = $('scroll').scrollTop;
+    if (lift.cy > r.bottom - 60) $('scroll').scrollTop += 7; else if (lift.cy < r.top + 40 && lift.cy > r.top - 10) $('scroll').scrollTop -= 7; if ($('scroll').scrollTop !== before) moveLift(lift.cx, lift.cy);
+    if (lift.key && performance.now() - lift.since > (lift.key[0] === 'd' ? 350 : 650)) { const k = lift.key; lift.since = performance.now() + 350; if (k[0] === 'd') { if (+k.slice(1) !== day) go(+k.slice(1)); } else turn(k === 'next' ? 1 : -1); ghost(); if (k[0] === 'd') $('weeks').querySelector(`[data-d="${k.slice(1)}"]`)?.classList.add('over'); }
+  }
+  function endLift(keep) {
+    const l = lift; lift = null; clearInterval(l.t); ghost(); $('weeks').querySelectorAll('.over').forEach((b) => b.classList.remove('over'));
+    if (!keep) { if (day !== l.d) go(l.d); else draw(); return say('Nothing changed'); }
+    if (day > last) { draw(); return toast('Those days are not loaded yet. Nothing was moved.', null); }
+    if (l.fresh) return edit({ d: day, s: l.s, e: l.s + l.len, t: '', kind: 'meet', where: '', who: '' }, true);
+    if (day === l.x.d && l.s === l.x.s) return draw(); change(l.x, { d: day, s: l.s, e: l.s + l.len });
+  }
+  function change(x, to, asked) {
+    if (x.repeat && !asked) return ask(x, to);
+    const was = { d: x.d, s: x.s, e: x.e, t: x.t }; Object.assign(x, to); draw(); toast(to.d === was.d && to.s === was.s ? `Now ${span(to.e - to.s)} long` : `Moved to ${whenText(x)}`, () => { Object.assign(x, was); day = was.d; });
+  }
+
+  /* ---- fingers on the day: hold, swipe sideways, scroll ---- */
+  let p = null;
+  $('scroll').addEventListener('pointerdown', (e) => {
+    if (e.button || lift || p) return; if (e.target.closest('.cp-none button')) return; const b = e.target.closest('.cp-ev'), x = b && E.find((v) => v.id === +b.dataset.id);
+    p = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x, e, mouse: e.pointerType === 'mouse' };
+    p.t = setTimeout(() => { if (!p) return; const P = p; p = null; if (P.x) return startLift(P.x, P.e); if (P.x0 < 62 || day > last) return; const at = Math.floor((P.y0 - $('track').getBoundingClientRect().top) / H * 60 / 30) * 30; startLift({ id: -1, t: 'New event', d: day, s: at, e: at + 60 }, P.e, true); }, 380);
+  });
+  addEventListener('pointermove', (e) => {
+    if (lift) return e.pointerId === lift.id && moveLift(e.clientX, e.clientY); if (!p || e.pointerId !== p.id) return; const dx = e.clientX - p.x0, dy = e.clientY - p.y0;
+    if (p.swipe) { p.dx = dx; $('panes').style.transform = `translateX(${dx}px)`; return; }
+    if (Math.hypot(dx, dy) < 8) return; clearTimeout(p.t);
+    if (p.mouse && p.x) { const P = p; p = null; startLift(P.x, P.e); return moveLift(e.clientX, e.clientY); }
+    if (Math.abs(dx) > Math.abs(dy)) { p.swipe = true; p.at = performance.now(); $('scroll').setPointerCapture(e.pointerId); } else p = null;
+  });
+  const up = (e, keep) => {
+    if (lift && e.pointerId === lift.id) { eat = performance.now(); return endLift(keep); } if (!p || e.pointerId !== p.id) return; clearTimeout(p.t); const P = p; p = null;
+    if (P.swipe) { eat = performance.now(); const w = $('track').clientWidth, dx = P.dx || 0, fast = Math.abs(dx) / (performance.now() - P.at) > .4; $('panes').style.transform = ''; if (keep && (Math.abs(dx) > w * .3 || (fast && Math.abs(dx) > 24))) go(day - Math.sign(dx), dx + -Math.sign(dx) * -1 * -w); else if (!still()) $('panes').animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], 180); }
+  };
+  let eat = -999; addEventListener('pointerup', (e) => up(e, true)); addEventListener('pointercancel', (e) => up(e, false));
+  root.addEventListener('touchmove', (e) => { if (lift && e.cancelable) e.preventDefault(); }, { passive: false }); root.addEventListener('contextmenu', (e) => e.preventDefault());
+  $('scroll').addEventListener('click', (e) => { if (performance.now() - eat < 80) return; if (e.target.closest('[data-do=retry]')) { failed = false; draw(); return; } const b = e.target.closest('.cp-ev'); if (b) edit(E.find((x) => x.id === +b.dataset.id)); });
+
+  /* ---- the week strip opens into the month ---- */
+  let g = null; const setOpen = (v) => { open = v; strip(); };
+  const months = (n) => { const D = date(day); const to = new Date(D.getFullYear(), D.getMonth() + n, 1); go(Math.min(dayOf(to.getFullYear(), to.getMonth(), D.getDate()), dayOf(to.getFullYear(), to.getMonth() + 1, 0))); };
+  $('top').addEventListener('pointerdown', (e) => { g = { x: e.clientX, y: e.clientY, id: e.pointerId }; }); $('top').addEventListener('pointerup', (e) => { if (!g || lift) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; g = null; if (Math.hypot(dx, dy) < 24) return; eat = performance.now(); if (Math.abs(dy) > Math.abs(dx)) return setOpen(dy > 0); const n = dx < 0 ? 1 : -1; open ? months(n) : go(day + n * 7); });
+  $('top').addEventListener('click', (e) => { if (performance.now() - eat < 80) return; if (e.target.closest('#grab')) return setOpen(!open); const b = e.target.closest('[data-d]'); if (b) { const d = +b.dataset.d; open = false; go(d, Math.sign(d - day) * 60); } });
+  $('mon').onclick = () => setOpen(!open); $('tod').onclick = () => { open = false; go(0, day ? -Math.sign(day) * 60 : 0); top(NOW - 90); };
+  $('add').onclick = () => { let s = day ? 540 : Math.ceil(NOW / 30) * 30; const n = s; while (clash(day, s, s + 60) && s < 1080) s += 30; edit({ d: day, s: s >= 1080 ? n : s, e: (s >= 1080 ? n : s) + 60, t: '', kind: 'meet', where: '', who: '' }, true); };
+
+  /* ---- the sheet does everything that a finger can drag ---- */
+  function sheet(html) { if ($('sheet').hidden) back = document.activeElement?.dataset?.id ? `[data-id="${document.activeElement.dataset.id}"]` : '#add'; $('sheet').innerHTML = `<div class="grab"></div>${html}`; const was = $('sheet').hidden; $('sheet').hidden = $('scrim').hidden = false; [...root.children].forEach((c) => { if (c !== $('sheet') && c !== $('scrim')) c.inert = true; }); if (was && !still()) $('sheet').animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  function shut() { $('sheet').hidden = $('scrim').hidden = true; [...root.children].forEach((c) => { c.inert = false; }); form = null; draw(); if (!hf.preview) (root.querySelector(back) || $('add')).focus({ preventScroll: true }); }
+  const arrow = (d) => `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`, L = 'M12 5l-5 5 5 5', R = 'M8 5l5 5-5 5', M = 'M5 10h10', P = 'M5 10h10M10 5v10';
+  function edit(x, fresh) {
+    form = { x, fresh, d: x.d, s: x.s, e: x.e }; $('toast').hidden = true;
+    sheet(`${fresh ? '<h2>New event</h2><input id="name" placeholder="What is it?" aria-label="What is it?" autocomplete="off" enterkeyhint="done">' : `<h2>${esc(x.t)}</h2><p>${[x.where, x.who && `with ${x.who === 'Everyone' ? 'everyone' : x.who}`, x.repeat].filter(Boolean).map(esc).join(', ')}</p>`}<div style="height:8px"></div>${[['Day', 'day', L, R, 'One day earlier', 'One day later'], ['Starts', 'start', M, P, '15 minutes earlier', '15 minutes later'], ['Length', 'len', M, P, '15 minutes shorter', '15 minutes longer']].map(([n, k, a, b, la, lb]) => `<div class="cp-row"><span>${n}</span><button data-k="${k}" data-n="-1" aria-label="${la}">${arrow(a)}</button><output id="o-${k}"></output><button data-k="${k}" data-n="1" aria-label="${lb}">${arrow(b)}</button></div>`).join('')}<p class="warn" id="warn" role="status"></p><div class="cp-foot">${fresh ? '<button data-do="shut">Cancel</button>' : '<button class="del" data-do="del">Delete</button>'}<button class="go" data-do="save">${fresh ? 'Add' : 'Done'}</button></div>`);
+    $('sheet').setAttribute('aria-label', fresh ? 'New event' : x.t); fill(); if (!hf.preview) ($('sheet').querySelector('input') || $('sheet').querySelector('.go')).focus({ preventScroll: true });
+  }
+  function fill() { const hit = form.d <= last && clash(form.d, form.s, form.e, form.x.id); $('o-day').textContent = near(form.d) || short(form.d); $('o-start').textContent = clock(form.s); $('o-len').textContent = span(form.e - form.s); $('warn').textContent = hit ? `Overlaps ${hit.t}, ${clock(hit.s)}` : ''; }
+  function ask(x, to) { sheet(`<h2>Move the other team meetings too?</h2><p>It repeats every second Monday.</p><div class="cp-foot col"><button class="go" data-do="one">Only this one</button><button data-do="all">This and all later ones</button><button data-do="shut">Cancel</button></div>`); $('sheet').setAttribute('aria-label', 'Move the other team meetings too?'); form = { x, to, fresh: false }; if (!hf.preview) $('sheet').querySelector('.go').focus(); }
+  const DO = {
+    shut, del: () => { const x = form.x, i = E.indexOf(x); E.splice(i, 1); shut(); toast(`Deleted ${x.t}`, () => E.splice(i, 0, x)); },
+    one: () => { const { x, to } = form; shut(); change(x, to, true); },
+    all: () => { const { x, to } = form, set = E.filter((v) => v.repeat && v.d >= x.d), was = set.map((v) => ({ d: v.d, s: v.s, e: v.e })), n = to.d - x.d; set.forEach((v) => Object.assign(v, { d: v.d + n, s: to.s, e: to.e })); day = to.d; shut(); toast(`${set.length} meetings moved to ${wd(to.d)}, ${clock(to.s)}`, () => { set.forEach((v, i) => Object.assign(v, was[i])); day = was[0].d; }); },
+    save: () => { const { x, fresh, d, s, e } = form; if (fresh) { const t = $('name').value.trim() || 'New event', n = { ...x, id: ++uid, t, d, s, e }; E.push(n); day = d; shut(); top(Math.max(0, s - 120)); return toast(`Added for ${whenText(n)}`, () => E.splice(E.indexOf(n), 1)); } if (d === x.d && s === x.s && e === x.e) return shut(); if (!x.repeat) { day = d; shut(); top(Math.max(0, s - 120)); } change(x, { d, s, e }); },
+  };
+  $('sheet').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.do) return DO[b.dataset.do](); const n = +b.dataset.n, f = form, len = f.e - f.s; if (b.dataset.k === 'day') f.d += n; if (b.dataset.k === 'start') { f.s = Math.max(0, Math.min(1440 - len, f.s + n * 15)); f.e = f.s + len; } if (b.dataset.k === 'len') f.e = Math.max(f.s + 15, Math.min(1440, f.e + n * 15)); fill(); say($(`o-${b.dataset.k}`).textContent); });
+  let sy = null; $('sheet').addEventListener('pointerdown', (e) => { if (e.target.closest('.grab')) { sy = e.clientY; e.target.setPointerCapture(e.pointerId); } }); $('sheet').addEventListener('pointermove', (e) => { if (sy !== null) $('sheet').style.translate = `0 ${Math.max(0, e.clientY - sy)}px`; }); const letGo = (e) => { if (sy === null) return; const n = e.clientY - sy; sy = null; $('sheet').style.translate = ''; if (e.type === 'pointerup' && n > 70) shut(); }; $('sheet').addEventListener('pointerup', letGo); $('sheet').addEventListener('pointercancel', letGo);
+  $('scrim').onclick = () => { if (performance.now() - eat > 80) shut(); };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return lift ? endLift(false) : !$('sheet').hidden ? shut() : open && setOpen(false); if (!$('sheet').hidden) { if (e.key === 'Enter' && e.target.id === 'name') DO.save(); return; }
+    const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!k) return; const inWeeks = e.target.closest?.('#weeks'); if (!inWeeks && Math.abs(k) === 7) return; e.preventDefault(); inWeeks ? go(day + k) : turn(k);
+  });
+  draw(); top(NOW - 90);
+  if (hf.preview) {
+    const x = E.find((v) => v.t.startsWith('Call with Petrel') && v.d === 0); let k = 0;
+    const show = () => { const s = [840, 855, 870, 900, 900, 885, 855, 840][k++ % 8]; lift = { x, s, len: 30, d: 0 }; ghost(); };
+    top(600); k = 3; show(); setInterval(() => { if (!hf.paused && !still()) show(); }, 700);
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

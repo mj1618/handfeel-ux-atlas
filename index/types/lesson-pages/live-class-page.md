@@ -4,7 +4,7 @@
 The teacher’s screen large, questions and people beside it, the recording there later.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course
 - Avoid when: Learners live in distant time zones, or the same talk is held every week
@@ -95,5 +95,14 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
-- [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+
+## Tested by agents, not by people
+
+- Feel: The best place to ask and the worst to look something up. Everything else has to wait for the recording.
+- Reached 2 of 10 goals, 1.1 presses on average, ease 3.2 of 7
+- Easy: A question is with the teacher in 2 presses, from any tab, and stands in the list at once; Leaving and coming back in is one press each; In the recording the practice was solved with 2 presses and the words are written out below
+- Hard: What was explained before you came cannot be seen again until the recording is there; During the class the page has a file to practise with, but nothing that says whether it is right; The lesson cannot be finished before the class ends
+- Still open: The goals to understand, practise, look up and finish were not reached during the class, only on the page with the recording
+- Verdict: ship-with-caveats

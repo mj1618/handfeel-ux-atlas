@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.35 var(--font-ui); }
+  .sbt { position: fixed; inset: 0; display: grid; grid-template-columns: 384px minmax(0, 1fr); }
+  .sbt button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .sbt :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .sbt [hidden] { display: none !important; }
+  .sbt-side { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 1px solid var(--border); }
+  .sbt-side h1 { margin: 20px 20px 10px; font-size: 26px; letter-spacing: -.02em; }
+  .sbt-field { position: relative; display: flex; align-items: center; gap: 10px; height: 60px; margin: 0 16px; padding-left: 16px; border-radius: 14px; background: var(--surface-2); color: var(--text-muted); }
+  .sbt-field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+  .sbt-field input { flex: 1; min-width: 0; height: 60px; padding: 0; border: 0; background: none; color: var(--text); font-size: 18px; } .sbt .sbt-field input { outline: none; } .sbt-field input::placeholder { color: var(--text-muted); opacity: 1; }
+  .sbt-field canvas { position: absolute; inset: -34px -12px -60px; width: calc(100% + 24px); height: 154px; pointer-events: none; z-index: 3; }
+  .sbt-x { flex: none; width: 52px; height: 60px; display: grid; place-items: center; }
+  .sbt-count { margin: 0; padding: 10px 20px; min-height: 44px; font-size: 15px; color: var(--text-muted); } .sbt-count b { color: var(--text); font-weight: 650; }
+  .sbt-list { flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid var(--border); overscroll-behavior: contain; }
+  .sbt-row { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; width: 100%; min-height: 76px; padding: 12px 20px !important; border-bottom: 1px solid var(--border) !important; align-content: center; }
+  .sbt-row b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sbt-row em { font-style: normal; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .sbt-row small { font-size: 14.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sbt-row em + small + small { text-align: right; font-weight: 600; } .is-due { color: var(--bad) !important; }
+  .sbt-row[aria-current=true] { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); box-shadow: inset 5px 0 0 var(--accent); }
+  .sbt mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; }
+  .sbt-wide { display: block; width: calc(100% - 32px); min-height: 50px; margin: 14px 16px; border-radius: 12px; background: var(--surface-2) !important; text-align: center !important; font-weight: 600 !important; color: var(--accent) !important; } .sbt-note { margin: 16px 20px 0; color: var(--text-muted); } .sbt-note b { color: var(--text); }
+  .sbt-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .sbt-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; padding: 12px 32px; border-bottom: 1px solid var(--border); color: var(--text-muted); } .sbt-step b { color: var(--text); font-weight: 650; }
+  .sbt-step div { display: flex; gap: 8px; } .sbt-step button { min-width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); } .sbt-step button[aria-disabled=true] { color: var(--text-muted); background: none; }
+  .sbt-doc { flex: 1; min-height: 0; overflow-y: auto; padding: 26px 32px 40px; }
+  .sbt-doc h2 { margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; } .sbt-doc h2 + p { margin: 6px 0 22px; color: var(--text-muted); font-size: 17px; }
+  .sbt-doc table { width: 100%; border-collapse: collapse; font-size: 17px; } .sbt-doc th { padding: 8px 12px; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border); } .sbt-doc td { padding: 17px 12px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; } .sbt-doc :is(td, th):not(:first-child) { text-align: right; white-space: nowrap; }
+  .sbt-doc tr.is-hit td { background: color-mix(in oklab, var(--accent) 9%, transparent); } .sbt-doc tr.is-hit td:first-child { box-shadow: inset 5px 0 0 var(--accent); padding-left: 18px; font-weight: 650; }
+  .sbt-doc tfoot td { font-weight: 700; font-size: 20px; border: 0; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sbt">
+  <section class="sbt-side" aria-label="Orders">
+    <h1>Orders</h1>
+    <div class="sbt-field" id="field" role="search"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Customer, item or number" aria-label="Search orders"><button type="button" class="sbt-x" id="x" aria-label="Clear the words" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><canvas id="ink" aria-hidden="true"></canvas></div>
+    <p class="sbt-count" id="count"></p>
+    <div class="sbt-list" id="list" tabindex="-1"></div>
+  </section>
+  <section class="sbt-main" aria-label="Open order">
+    <div class="sbt-step"><span id="where"></span><div><button type="button" id="prev" aria-label="Result before"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 13 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="Next result"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <div class="sbt-doc" id="doc"></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const C = [['Harlow & Webb Architects', '12 Mill Lane', '555 0142'], ['Harlow Dental Practice', '3 Station Road', '555 0118'], ['Northgate Primary School', '40 Church Street', '555 0163'], ['Bramley Vets', '7 Orchard Row', '555 0125'], ['Quill & Co Accountants', '88 High Street', '555 0187'], ['Fenwick Street Surgery', '21 Fenwick Street', '555 0131'], ['Marlow Community Library', '2 Market Square', '555 0176'], ['Orchard House Nursery', '15 Orchard Row', '555 0109'], ['Tilbury Print Studio', '60 Canal Street', '555 0154'], ['Upper Wensley and District Volunteer Bookkeepers Association', '9 Chapel Hill', '555 0190']]
+    .map(([name, street, phone]) => ({ name, street, phone }));
+  const P = [['Stapler, heavy duty, 200 sheets', 89, 0], ['Stapler, heavy duty, 100 sheets', 58, 9], ['Stapler, desktop, black', 14.5, 84], ['Stapler, mini, blue', 6.9, 37], ['Staples, 26/6, pack of 5000', 5.8, 240], ['Copy paper, white, A4, 500 sheets', 6.4, 312], ['Recycled paper, A4, 500 sheets', 7.1, 140], ['Gel pen, black, pack of 12', 18.9, 75], ['Highlighter, yellow, pack of 5', 6.5, 60], ['Desk lamp, LED, black', 49, 22], ['Desk lamp, LED, white', 49, 3], ['Office chair, mesh back, grey', 189, 8], ['Lever arch file, blue', 5.1, 90], ['Spiral notebook, A5, ruled', 2.4, 160], ['Envelope, C5, window, pack of 100', 9.2, 48], ['Whiteboard marker, black, pack of 4', 7.6, 55]]
+    .map(([name, price, stock]) => ({ name, price, stock }));
+  const money = (n) => `$${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const order = (no, i, date) => {
+    const c = C[(i * 7 + (i >> 2)) % 10], lines = [];
+    for (let k = 0; k <= (i * 5) % 4; k++) { const p = P[(i * 3 + k * 5 + (i >> 3)) % 16]; lines.push({ p, n: p.price > 40 ? 1 + (i + k) % 3 : 2 + (i * 3 + k) % 9 }); }
+    return { no, c, date, lines, paid: i % 5 !== 0, total: lines.reduce((s, l) => s + l.n * l.p.price, 0) };
+  };
+  const O = Array.from({ length: 60 }, (_, i) => order(1060 - i, i, `${28 - (i % 28)} ${i < 28 ? 'Dec' : i < 56 ? 'Nov' : 'Oct'}`));
+  const OLD = [61, 68, 75, 82, 89, 96, 103, 110].map((i, k) => order(412 - k * 9, i, `${20 - k} Nov 2025`));
+  // Every word must begin a word of the record. One wrong letter is put right, and the screen says so.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const split = (s) => String(s).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const num = (w) => /^\d+$/.test(w);
+  const near = (a, b) => {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const r = a.slice(i), s = b.slice(i);
+    return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
+  };
+  function finder(list, text) {
+    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+    const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
+    return (q) => {
+      const typed = split(q);
+      const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+    };
+  }
+  const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
+  const all = [...O], text = (o) => `order ${o.no} ${o.c.name} ${o.date} ${o.paid ? 'paid' : 'unpaid'} ${o.lines.map((l) => l.p.name).join(' ')}`;
+  let look = finder(all, text), found = { hits: [], words: [] }, hits = all, open = O[2], older = '';
+  const many = (n) => `${n} order${n === 1 ? '' : 's'}`;
+  const lineHit = (l, w) => w.some((x) => split(l.p.name).some((v) => (num(x) ? v === x : v.startsWith(stem(x)))));
+
+  function list(keep) {
+    const q = $('q').value.trim(), top = $('list').scrollTop; found = look(q); hits = q ? found.hits : all; const w = found.words;
+    $('x').hidden = !$('q').value;
+    $('count').innerHTML = !q ? `${many(all.length)}, newest first` : found.fixed ? `<b>${many(hits.length)}</b> with <b>${esc(found.fixed)}</b>. None with “${esc(q)}”.` : `<b>${many(hits.length)}</b> with “${esc(q)}”`;
+    $('list').innerHTML = (hits.length ? '' : `<p class="sbt-note"><b>Nothing in 2026.</b><br>Try one word, such as a name or an item.${open ? ` Order ${open.no} stays open.` : ''}</p>`) + hits.map((o) => {
+      const l = w.length && o.lines.find((x) => lineHit(x, w));
+      return `<button type="button" class="sbt-row" data-no="${o.no}" aria-current="${o === open}"><b>${mark(o.c.name, w)}</b><em>${money(o.total)}</em><small>${l ? mark(`${l.n} × ${l.p.name}`, w) : `Order ${mark(String(o.no), w)}, ${mark(o.date, w)}`}</small><small class="${o.paid ? '' : 'is-due'}">${mark(o.paid ? 'Paid' : 'Unpaid', w)}</small></button>`;
+    }).join('') + (!q ? '' : { '': '<button type="button" class="sbt-wide" id="older">Search 2025 too</button>', wait: '<p class="sbt-note" role="status">Looking in 2025…</p>', fail: '<p class="sbt-note" role="alert"><b>2025 could not be searched: no connection.</b> The orders from 2026 are all here.</p><button type="button" class="sbt-wide" id="older">Try 2025 again</button>', done: '<p class="sbt-note" style="padding-bottom:16px">2025 is included.</p>' }[older]);
+    $('list').scrollTop = keep ? top : 0; doc();
+  }
+  function doc() {
+    const w = found.words, i = hits.indexOf(open), searching = w.length > 0, inIt = open.lines.filter((l) => lineHit(l, w)).length;
+    $('where').innerHTML = i >= 0 ? `<b>${i + 1}</b> of ${many(hits.length)}` : hits.length ? '<b>Still open.</b> Not one of the results.' : '<b>Still open.</b> There are no results.';
+    $('prev').setAttribute('aria-disabled', i <= 0 && !(i < 0 && hits.length)); $('next').setAttribute('aria-disabled', i === hits.length - 1);
+    $('doc').innerHTML = `<h2>${mark(open.c.name, w)}</h2><p>Order ${mark(String(open.no), w)}, ${mark(open.date, w)}. ${mark(open.c.street, [])}</p><table><thead><tr><th>Item</th><th>Price</th><th>Number</th><th>Total</th></tr></thead><tbody>${open.lines.map((l) => `<tr class="${searching && lineHit(l, w) ? 'is-hit' : ''}"><td>${mark(l.p.name, w)}</td><td>${money(l.p.price)}</td><td>${l.n}</td><td>${money(l.n * l.p.price)}</td></tr>`).join('')}</tbody><tfoot><tr><td class="${open.paid ? '' : 'is-due'}">${mark(open.paid ? 'Paid' : 'Unpaid', w)}</td><td></td><td></td><td>${money(open.total)}</td></tr></tfoot></table>`;
+    if (inIt) $('doc').querySelector('.is-hit')?.scrollIntoView({ block: 'nearest' });
+  }
+  function pick(o, focus) {
+    if (!o) return; open = o; doc(); $('doc').scrollTop = 0;
+    for (const b of $('list').querySelectorAll('.sbt-row')) { const on = +b.dataset.no === o.no; b.setAttribute('aria-current', on); if (on) { b.scrollIntoView({ block: 'nearest' }); if (focus) b.focus({ preventScroll: true }); } }
+    hf.announce(`${o.c.name}, order ${o.no}`);
+  }
+  const step = (d, focus) => { const i = hits.indexOf(open); pick(hits[i < 0 ? 0 : i + d], focus); };
+  let t; const changed = () => { list(); clearTimeout(t); t = setTimeout(() => hf.announce($('count').textContent), 600); };
+  $('q').addEventListener('input', changed);
+  $('x').onclick = () => { $('q').value = ''; changed(); $('q').focus({ preventScroll: true }); $('list').querySelector('[aria-current=true]')?.scrollIntoView({ block: 'center' }); };
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('list').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.no) return pick(hits.find((o) => o.no === +b.dataset.no));
+    const again = older === 'fail'; older = 'wait'; list(true); $('list').focus({ preventScroll: true });
+    setTimeout(() => { older = again ? 'done' : 'fail'; if (again) { all.push(...OLD); look = finder(all, text); } list(true); if (again) hf.announce($('count').textContent); }, 1100);
+  };
+  addEventListener('keydown', (e) => {
+    const typing = e.target === $('q');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (e.target.closest?.('.sbt-step')) return; e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1, !typing); }
+    else if (e.key === 'Enter' && typing) { e.preventDefault(); pick(hits[0]); }
+    else if (e.key === 'Escape' && $('q').value) $('x').click();
+    else if ((e.key === '/' && !typing) || (e.key === 'f' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); $('q').focus(); $('q').select(); }
+  });
+
+  // Writing in the field with a pen. A zigzag over a word takes the last word away. The demo cannot read handwriting: it puts in the next word of a list.
+  const ink = $('ink'), g = ink.getContext('2d'), SAY = ['lamp', 'northgate', 'unpaid'];
+  let pen = null, wrote = false, turns = 0, dir = 0, far = 0, said = 0, wait;
+  const wipe = () => { ink.width = ink.clientWidth * 2; ink.height = ink.clientHeight * 2; g.scale(2, 2); g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = getComputedStyle(document.body).color; };
+  const at = (e) => { const r = ink.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  $('field').style.touchAction = 'none';
+  $('field').addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; clearTimeout(wait); pen = { id: e.pointerId, p: at(e), x: e.clientX, y: e.clientY }; if (!wrote) { wipe(); turns = dir = far = 0; } if (e.pointerType === 'pen') { e.preventDefault(); $('field').setPointerCapture(e.pointerId); } });
+  addEventListener('pointermove', (e) => {
+    if (!pen || e.pointerId !== pen.id) return;
+    if (!wrote && Math.hypot(e.clientX - pen.x, e.clientY - pen.y) < 14) return;
+    if (!wrote) { wrote = true; getSelection().removeAllRanges(); $('q').blur(); $('q').style.userSelect = 'none'; }
+    const p = at(e), d = Math.sign(p[0] - pen.p[0]); if (d && d !== dir) { if (dir) turns++; dir = d; }
+    g.beginPath(); g.moveTo(...pen.p); g.lineTo(...p); g.stroke(); far += Math.hypot(p[0] - pen.p[0], p[1] - pen.p[1]); pen.p = p;
+  });
+  const lift = (ok) => { if (!pen) return; pen = null; if (!wrote) return; if (!ok) { wrote = false; wipe(); return; } wait = setTimeout(read, 750); };
+  addEventListener('pointerup', (e) => lift(true)); addEventListener('pointercancel', () => lift(false));
+  function read() {
+    wrote = false; wipe(); const q = $('q'), words = q.value.trim().split(/\s+/).filter(Boolean); q.style.userSelect = '';
+    if (words.length && turns >= 3 && far > 120) words.pop(); else words.push(SAY[said++ % 3]);
+    q.value = words.join(' '); changed(); hf.announce(q.value || 'Words cleared');
+  }
+
+  if (hf.preview) { $('q').value = 'lamp'; }
+  list();
+  if (hf.preview) { pick(hits[0]); let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = (k + 1) % Math.min(5, hits.length); pick(hits[k]); }, 2000); }
+})();
+</script>
+</body>
+</html>

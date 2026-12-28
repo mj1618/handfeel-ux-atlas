@@ -88,6 +88,7 @@ The list fills the screen, with the main number below it. A topic replaces title
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md) in Help centres, articles and portals: One question at a time leads to the likely cause and its cure, or to a person.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
+- [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
 - [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
 
 ## Tested by agents, not by people

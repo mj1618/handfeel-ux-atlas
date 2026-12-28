@@ -31,7 +31,7 @@
   {
    "if": "The assistant sits beside records in your product",
    "use": "it-knows-where-you-are",
-   "because": "Nobody has to name the customer or invoice, and a wrong guess is one press to remove."
+   "because": "Nobody has to name the customer or invoice, and the wider question is one press away."
   },
   {
    "if": "It is a general chat, or you need one box to start from",
@@ -41,7 +41,7 @@
   {
    "if": "Many people are new and do not know what they can ask",
    "use": "start-from-examples",
-   "because": "A real request with one word to change teaches more than an empty box."
+   "because": "Two presses to an answer without typing, and a real request teaches more than an empty box."
   },
   {
    "if": "The answer must come from certain files or records",
@@ -56,7 +56,12 @@
   {
    "if": "Questions are about figures, and a wrong period or tax basis would go unnoticed",
    "use": "shows-its-assumptions",
-   "because": "What was not said is shown and can be changed before the answer, not found out after it."
+   "because": "What was not said is shown before the answer. It was the only option that asked which of two customers was meant."
+  },
+  {
+   "if": "People ask on a phone, away from a desk",
+   "use": "talk-to-it",
+   "because": "Long requests need no typing, and a misheard name is caught before sending."
   }
  ],
  "compare": {
@@ -148,7 +153,10 @@
   "Cutting off a long paste without a word",
   "Sending spoken words before they were read",
   "A steering message that says “sent” when nobody has read it yet",
-  "Stop that throws away finished work"
+  "Stop that throws away finished work",
+  "An answer about one record that reads like an answer about everything",
+  "Drafting to the wrong customer because the name was not found: say so, and write nothing",
+  "Answering “I will keep that in mind” to a message that was not understood"
  ],
  "usedIn": [
   "ai-assistant-pages",
@@ -278,7 +286,7 @@
     ],
     "costs": [
      "An empty box says little about what is possible",
-     "People have to name every record and file themselves",
+     "People name every record and file themselves, and a name shared by two customers is settled for them",
      "You wait or stop; there is no way to add something in between"
     ]
    },
@@ -306,12 +314,14 @@
      "Grows from 2 to 8 lines, then scrolls inside",
      "Send is grey while the box is empty; pressing it then puts the cursor in the box",
      "A press on Stop in the first 0.6 s after sending is ignored, so a double press on Send does not stop the answer",
-     "Stop keeps what was written and adds “You stopped it here. Carry on”",
+     "Stop keeps what was written and adds “You stopped it here”, with “Carry on” and “Change the question”, which puts the question back into the box",
      "While an answer is being written the next question can be typed, but Enter only says to wait or stop",
      "A paste of more than 1,500 characters becomes a file token “Pasted text, 84 lines” with Edit, which puts it back into the box",
      "Limit 4,000 characters. The count shows from 90%. Above it the extra text is marked, Send is off, and one press turns the text into a file",
      "Files up to 20 MB. A larger one shows a red token, and the message names it; the others stay",
-     "The unsent text is saved for each conversation and is still there after a reload, with the line “Your text from before is still here”"
+     "The unsent text is saved for each conversation and is still there after a reload, with the line “Your text from before is still here”",
+     "A draft names who it is for. A name that is no customer gets “You have no customer called Smith, so I wrote nothing”",
+     "An answer from an attached file names the file and the page"
     ],
     "states": [
      "Empty: placeholder names what can be asked, attach, grey Send",
@@ -409,7 +419,7 @@
     ],
     "costs": [
      "Every page has to tell the box what it is about",
-     "People can forget the chip and get an answer about too little",
+     "A question about the whole business takes one more press",
      "Needs a rule for moving on with a half-written question"
     ]
    },
@@ -439,7 +449,8 @@
      "A question that names another record is answered about that one",
      "Without a chip, “they” or “this” is not guessed at: the reply asks who is meant",
      "The placeholder is an example that fits the context",
-     "It reads no more than the person may see; bank details and emails are never included silently"
+     "It reads no more than the person may see; bank details and emails are never included silently",
+     "A question that one record cannot answer (“Who owes us the most?”) says what was read, “I looked only at Marchetti Catering”, and offers “Ask about the whole business”, which asks it again without the chip"
     ],
     "states": [
      "Record: chip with its name",
@@ -530,7 +541,7 @@
     "costs": [
      "Poor or old suggestions make the whole assistant look poor",
      "Steers everybody to the same few questions",
-     "Must be made from live data to be worth reading"
+     "No way to say which file or record to read"
     ]
    },
    "seenIn": [
@@ -564,7 +575,7 @@
      "Empty box: four suggestions",
      "Filled: changeable part selected, other values offered",
      "After an answer: “Ask next”",
-     "New account: three general suggestions and “You have no invoices yet, so these are about getting started”",
+     "New account: three general suggestions, “You have no invoices yet, so these are about getting started”, and answers marked as general advice",
      "Typing: only suggestions that match"
     ],
     "keyboard": [
@@ -677,7 +688,8 @@
      "Things already added are not offered again. Things you may not open are listed but cannot be picked, with the reason",
      "@ opens the list only at the start of a word, so email addresses do not. With no match it closes",
      "Added things stay for the next question until they are removed",
-     "Files: PDF, documents, spreadsheets and text up to 20 MB. Anything else shows a red row and is left out; the question can still be sent"
+     "Files: PDF, documents, spreadsheets and text up to 20 MB. Anything else shows a red row and is left out; the question can still be sent",
+     "With one customer or invoice added, a request without a name (“Write a polite reminder”) is about that one"
     ],
     "states": [
      "Nothing added",
@@ -765,7 +777,7 @@
     ],
     "costs": [
      "The work must be split into small steps",
-     "Two ways to send (now, afterwards) need a moment of thought",
+     "Two ways to send (now, after this job) need a moment of thought",
      "Earlier results no longer match later ones until they are redone"
     ]
    },
@@ -780,14 +792,14 @@
      "The job: its title, “3 of 8 written, about 30 seconds left. Nothing is sent”, a Stop button at the right and a progress bar",
      "One row per step: tick, spinner or dot, name, state. A finished row opens to show its result",
      "Messages that wait, in dashed frames right above the box: the text, when it will be read, Edit, remove",
-     "The box, always open: Send, and “Do it after” beside it once there is text"
+     "The box, always open: Send, and “After this job” beside it once there is text"
     ],
     "flow": [
      "Type “Keep them to one sentence” and press Enter. It waits above the box: “Read after Banksia Dental Group”",
      "When that step ends the message moves into the list, at the place where it was read: “Read. Writing them shorter”",
      "The next steps follow it. The steps before it stay as they are, with “Redo the 4 before it”",
      "Stop: the header says “Stopped. 4 written and kept, 4 not started”, and Stop becomes “Carry on”",
-     "“Do it after” puts a message in line for when the job is finished; then it is done as a request of its own"
+     "“After this job” puts a message in line for when the job is finished; then it is done as a request of its own"
     ],
     "behaviour": [
      "Enter means now. Doing it afterwards is the second choice, on its own button and Ctrl or Cmd+Enter",
@@ -798,7 +810,10 @@
      "Stop drops the step in progress, keeps finished ones and keeps waiting messages",
      "Writing after a stop carries on with the new instruction",
      "A message about a step that is already done says so instead of pretending",
-     "Nothing leaves the product (no email, no payment) without a separate yes"
+     "Nothing leaves the product (no email, no payment) without a separate yes",
+     "A question (“Who owes us the most?”) is answered at once in the list and changes nothing; the work goes on, or stays stopped",
+     "“Only Kestrel” leaves out all the others that are not written yet",
+     "A message it does not understand gets “Nothing changed: it is not clear what to do differently”, never a polite yes"
     ],
     "states": [
      "Working",
@@ -891,7 +906,7 @@
     ],
     "costs": [
      "Not usable where others can hear",
-     "Names and numbers are often misheard",
+     "Misheard names take two more presses to put right",
      "Needs a permission that people refuse"
     ]
    },
@@ -916,7 +931,7 @@
     "behaviour": [
      "Speaking never sends by itself",
      "Pauses do not end it. After 2 s: “Still listening. Take your time, or press Done”. After about 8 s of silence it stops by itself and keeps the words",
-     "Cancel brings back exactly what was in the box before",
+     "Cancel brings back exactly what was in the box before, and offers “Bring the words back” in case it was a slip",
      "Names are compared with your customers and products; close misses are the first choice",
      "Long speech gets punctuation, so it can be read before sending",
      "The level bars move with the voice, so people see that the right microphone is on",
@@ -1006,7 +1021,7 @@
    "name": "Prompt with visible assumptions",
    "usefulness": 40,
    "idea": "While you type, it lists what it will use, marks what it assumed, and lets you change it.",
-   "bestFor": "Questions about figures: sales, money owed, stock, hours, where period and basis change the answer",
+   "bestFor": "Questions about figures and letters to customers, where period, basis or a mistaken name changes the result",
    "avoidWhen": "Open writing and chat, where nothing can be set",
    "tradeoffs": {
     "gains": [
@@ -1037,14 +1052,15 @@
      "The answer ends with what it used and “Change and ask again”, which puts question and settings back into the box"
     ],
     "behaviour": [
-     "Only settings that change the result are listed, four at most. A question without any shows no rows",
+     "Only settings that change the result are listed, four at most: period, customer and GST for sales; how late, customer and order for money owed; customer and tone for a reminder. A question without any shows no rows",
      "The menu starts with the other meanings of the same words: for “last quarter” also October to December so far, and September to November",
      "Words win over a usual choice, and a usual choice wins over the default. A choice in a menu wins until the words for that setting change",
-     "A name that fits two customers is never guessed: “Which Tran?”. Sending opens that menu instead",
+     "A name that fits two customers, or none, is never guessed: “Which Tran?”. Sending opens that menu instead",
      "“Always use this when I do not say” is the last line of each menu; pressing it again takes it back. A period is remembered as “this month”, not as December",
      "Periods are written out as months and years, never as “last quarter”",
      "Rows sit under Send, so Send does not move when they appear",
-     "If the reading is unsure about the kind of question, show nothing"
+     "If the reading is unsure about the kind of question, show nothing",
+     "A usual customer counts for questions, never for who gets a letter"
     ],
     "states": [
      "Nothing typed: “What it will use for your question shows here before you send”",

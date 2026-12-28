@@ -59,7 +59,9 @@
   const WAIT = 700; let changed = -1e9, pressed = 0; const turn = () => { changed = performance.now(); };
   addEventListener('pointerdown', () => { pressed = performance.now(); }, true);
   addEventListener('keydown', (e) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) pressed = performance.now(); }, true);
-  addEventListener('click', (e) => { const from = pressed > changed ? pressed : performance.now(); pressed = 0; if (from - changed < WAIT) { e.preventDefault(); e.stopPropagation(); } }, true);
+  const early = () => (pressed > changed ? pressed : performance.now()) - changed < WAIT;
+  addEventListener('mousedown', (e) => { if (early()) e.preventDefault(); }, true); // nor may it move the focus to the red answer
+  addEventListener('click', (e) => { const no = early(); pressed = 0; if (no) { e.preventDefault(); e.stopPropagation(); } }, true);
   const focus = (el, ring) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: ring ?? knob }); };
   function toast(text, ms = 4000) { heard.textContent = text; heard.hidden = false; hf.announce(text); clearTimeout(toast.t); toast.t = setTimeout(() => { heard.hidden = true; }, ms); }
 

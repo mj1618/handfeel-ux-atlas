@@ -14,6 +14,7 @@ body { background: var(--surface); }
 .ui-page { max-width: 1040px; margin-inline: auto; }
 .ui-pagehead__lead { text-wrap: pretty; }
 .act { min-height: 32px; } p { text-wrap: pretty; }
+.ui-pagehead__lead .ui-link { padding-block: 3px; }
 .zones { border-top: 1px solid var(--line-press); }
 .zone { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 48px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .zone h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
@@ -33,7 +34,7 @@ body { background: var(--surface); }
 .says { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
 .none { padding: 12px 0; color: var(--text-muted); margin: 0; }
 .big { columns: 3 180px; column-gap: 24px; } .big h3 { margin: 0 0 4px; font-size: var(--fs-14); break-after: avoid; } .big div { break-inside: avoid-column; margin-bottom: 16px; } .big p { margin: 0; line-height: 24px; color: var(--text-muted); }
-@media (max-width: 760px) { .zone { grid-template-columns: minmax(0, 1fr); } .rates { margin: 0; } .rate, .un, .zone .foot { padding-inline: 0; } .hole { margin-inline: 0; } .c { min-height: 44px; } .zone__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .zone__in > button { grid-column: 2; grid-row: 1 / 3; align-self: start; } .zone__in > p { margin-bottom: 0; } }
+@media (max-width: 760px) { .zone { grid-template-columns: minmax(0, 1fr); } .rates { margin: 0; } .rate, .un, .zone .foot { padding-inline: 0; } .hole { margin-inline: 0; } .c { min-height: 44px; } .zone__in:has(> button) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .zone__in:has(> button) > :is(h2, p) { grid-column: 1; } .zone__in > button { grid-column: 2; grid-row: 1 / 3; align-self: start; } .zone__in > p { margin-bottom: 0; } }
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ const ALL = Object.values(WORLD).flat();
 </script>
 <script>
 const TRIED = { Italy: 14, Norway: 6, Sweden: 5 };
-let zones = ui.state === 'empty' ? [] : structuredClone(ZONES), open = new Set(), cur = null, curRate = null, picked = new Set(), menuFor = '';
+let zones = ui.state === 'empty' ? [] : structuredClone(ZONES), open = new Set(), cur = null, curRate = null, picked = new Set(), start = [], menuFor = '';
 if (ui.state === 'overlap') zones.splice(1, 0, { id: 'gee', name: 'Geelong and Bellarine', places: ['Australia'], post: [[3200, 3230]], rates: [{ id: 'g1', name: 'Standard', days: '2 to 3 days', price: 10, free: 100, max: 22 }] });
 const cover = () => new Set(zones.flatMap((z) => z.places));
 /* The rest of a zone's country list; a zone with postcodes stands above the zone for its whole country */
@@ -144,7 +145,7 @@ const said = (t, back) => ui.toast(t, { action: 'Undo', onAction: back });
 
 /* zone drawer */
 function openZone(z, pre = []) {
-  cur = z; picked = new Set([...(z?.places ?? []), ...pre]);
+  cur = z; picked = new Set([...(z?.places ?? []), ...pre]); start = [...picked].sort();
   $('zd-t').textContent = z ? `Edit ${z.name}` : 'Add a zone'; $('zn').value = z?.name ?? ''; $('zf').value = ''; $('zdel').hidden = !z;
   $('zo').checked = !!z?.post; $('zr').value = z?.post?.map(([a, b]) => a === b ? a : `${a}-${b}`).join(', ') ?? '';
   for (const e of ['zn-e', 'zp-e', 'zr-e']) $(e).hidden = true; $('zn').removeAttribute('aria-invalid'); $('zr').removeAttribute('aria-invalid');
@@ -154,12 +155,12 @@ const one = (c) => `<label class="c" data-c="${esc(c)}"><input class="ui-check" 
 function options() {
   const q = $('zf').value.trim();
   if (q) { const hit = ALL.filter((c) => ui.matches(c, q)); $('zp').innerHTML = hit.length ? hit.map(one).join('') : `<p class="none">No country called “${esc(q)}”</p>`; }
-  else $('zp').innerHTML = Object.entries(WORLD).map(([k, v]) => `<details${cur && !cur.post && v.some((c) => picked.has(c)) ? ' open' : ''}><summary><i data-ui-icon="chevron-right sm"></i><b>${k}</b><small data-n="${k}"></small></summary>${v.map(one).join('')}</details>`).join('');
+  else $('zp').innerHTML = (start.length ? `<details open><summary>${ui.icon('chevron-right', 'sm')}<b>In this zone</b><small data-n=""></small></summary>${start.map(one).join('')}</details>` : '') + Object.entries(WORLD).map(([k, v]) => [k, v.filter((c) => !start.includes(c))]).map(([k, v]) => `<details${v.some((c) => picked.has(c)) ? ' open' : ''}><summary><i data-ui-icon="chevron-right sm"></i><b>${k}</b><small data-n="${k}"></small></summary>${v.map(one).join('')}</details>`).join('');
   sync();
 }
 function sync() {
   $('zc').textContent = picked.size ? `${picked.size} chosen` : '';
-  $('zp').querySelectorAll('[data-n]').forEach((e) => { const v = WORLD[e.dataset.n], n = v.filter((c) => picked.has(c)).length; e.textContent = n ? `${n} of ${v.length}` : `${v.length}`; });
+  $('zp').querySelectorAll('[data-n]').forEach((e) => { const v = e.dataset.n ? WORLD[e.dataset.n].filter((c) => !start.includes(c)) : start, n = v.filter((c) => picked.has(c)).length; e.textContent = n ? `${n} of ${v.length}` : `${v.length}`; });
   const post = picked.size === 1, some = post && $('zo').checked;
   $('zp').querySelectorAll('.c').forEach((l) => { const c = l.dataset.c, o = owner(c, cur), on = picked.has(c); l.classList.toggle('moves', !!o && on && !some); l.lastElementChild.textContent = !o ? '' : on ? some ? `Rest stays in ${o.name}` : `Moves here from ${o.name}` : `In ${o.name}`; });
   $('zpost').hidden = !post; if (post) $('zo-t').textContent = `Only some postcodes in ${[...picked][0]}`; $('zr-w').hidden = !some;
@@ -219,7 +220,7 @@ document.addEventListener('click', (e) => {
   else if ('fresh' in d) openZone(null, [menuFor]);
 });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (!b) return; menuFor = b.dataset.put;
-  $('to').innerHTML = `<div class="ui-menu__label">Add ${esc(menuFor)} to</div>${zones.filter((z) => !z.post).map((z) => `<button class="ui-menu__item" data-zone="${z.id}"><span>${esc(z.name)}</span><span class="ui-menu__end">${z.rates[0] ? `from ${money(Math.min(...z.rates.map((r) => r.price)))}` : 'no rates'}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-fresh><i data-ui-icon="plus"></i><span>New zone</span></button>`; }, true);
+  $('to').innerHTML = `<div class="ui-menu__label">Add ${esc(menuFor)} to</div>${zones.filter((z) => !z.post && !(z.places.length === 1 && z.places[0] === z.name)).map((z) => `<button class="ui-menu__item" data-zone="${z.id}"><span>${esc(z.name)}</span><span class="ui-menu__end">${z.rates[0] ? `from ${money(Math.min(...z.rates.map((r) => r.price)))}` : 'no rates'}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-fresh><i data-ui-icon="plus"></i><span>New zone</span></button>`; }, true);
 /* the button that opened a panel may be gone: put the focus on a safe one */
 for (const id of ['zd', 'rd']) $(id).addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('add').hidden) $('add').focus({ preventScroll: true }); }, 30));
 draw();

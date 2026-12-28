@@ -36,7 +36,7 @@
   /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
   .ui-btn[aria-busy="true"] { pointer-events: auto; }
   /* Leaving shows the list of products, with the state of this one in its row. */
-  #list { display: none; } .is-out > :not(.ui-navbar, .ui-topbar, #list, .ui-toasts), .is-out .ui-topbar .ui-btn { display: none !important; } .is-out > #list { display: grid; }
+  #list { display: none; } .is-out > :not(.ui-navbar, .ui-topbar, #list, .ui-toasts), .is-out .ui-topbar .ui-btn { display: none !important; } .is-out > #list { display: grid; } .is-out .ui-topbar .ui-truncate { padding-left: var(--sp-2); }
 </style>
 </head>
 <body>
@@ -79,7 +79,7 @@ function faults(v) {
   if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
   for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
   if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
-  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number, 0 or more';
   return e;
 }
 const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
@@ -142,10 +142,27 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     pick = {}; both = ''; asked = false; const { m, clash, same, mine, hers } = split();
     by('settle-h').textContent = `${n(clash.length, 'difference')} to settle`; by('her-time').textContent = herTime;
     by('cmp').innerHTML = `<div class="row row--head"><span></span><div class="side"><span class="ui-avatar ui-avatar--sm ui-avatar--5" aria-hidden="true">ST</span><span class="ui-two"><span class="ui-strong">Yours</span><small>Not saved yet</small></span><button class="ui-btn ui-btn--sm" type="button" data-all="mine">Keep all of mine</button></div><div class="side"><span class="ui-avatar ui-avatar--sm ui-avatar--2" aria-hidden="true">EC</span><span class="ui-two"><span class="ui-strong">${her}'s</span><small>Saved ${herTime}</small></span><button class="ui-btn ui-btn--sm" type="button" data-all="hers">Keep all of hers</button></div></div>`
-      + clash.map((f) => `<div class="row" role="radiogroup" aria-labelledby="q-${f.id}" data-q="${f.id}"><div class="what" id="q-${f.id}"><b>${f.name}</b><small>${f.kind === 'text' ? 'Marked: what differs' : `Was ${show(f, base[f.id])}`}</small></div>${[['mine', 'Yours', m, saved], ['hers', `${her}'s`, saved, m]].map(([v, who, a, b]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="p-${f.id}" value="${v}" aria-describedby="x-${f.id}"><span class="ui-choice__text"><span class="who">${who}</span><span><span class="ui-sr">${who}: </span>${marked(f, a[f.id], b[f.id])}</span></span></label>`).join('')}${f.kind === 'text' ? `<div class="both"><button class="ui-btn ui-btn--sm" type="button" data-both>Write it from both</button><div class="ui-field" hidden><label class="ui-label" for="both">Your wording, starting from both</label><textarea class="ui-textarea" id="both" rows="6"></textarea></div></div>` : ''}<p class="ui-error" id="x-${f.id}" hidden>${ui.icon('alert', 'sm')}<span>Choose one</span></p></div>`).join('');
+      + clash.map((f) => `<div class="row" role="radiogroup" aria-labelledby="q-${f.id}" data-q="${f.id}"><div class="what" id="q-${f.id}"><b>${f.name}</b><small>${f.kind === 'text' ? 'Marked: what differs' : `Was ${show(f, base[f.id])}`}</small></div>${[['mine', 'Yours', m, saved], ['hers', `${her}'s`, saved, m]].map(([v, who, a, b]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="p-${f.id}" value="${v}" aria-describedby="x-${f.id}"><span class="ui-choice__text"><span class="who">${who}</span><span><span class="ui-sr">${who}: </span>${marked(f, a[f.id], b[f.id])}</span></span></label>`).join('')}${f.kind === 'text' ? `<div class="both"><button class="ui-btn ui-btn--sm" type="button" data-both>Use both</button><div class="ui-field" hidden><label class="ui-label" for="both" id="both-l"></label><textarea class="ui-textarea" id="both" rows="6"></textarea></div></div>` : ''}<p class="ui-error" id="x-${f.id}" hidden>${ui.icon('alert', 'sm')}<span>Choose one</span></p></div>`).join('');
     const line = (f, who, v) => `<li><span>${f.name}</span><span>${beforeAfter(f, took[f.id] ?? base[f.id], v)}</span><span>${who}</span></li>`, rest = FIELDS.flatMap((f) => (hers.includes(f) ? line(f, her, saved[f.id]) : mine.includes(f) ? line(f, 'You', m[f.id]) : same.includes(f) ? line(f, 'You both', m[f.id]) : []));
     by('joined').hidden = !rest.length; by('joined').innerHTML = `<h2 id="joined-h">${n(rest.length, 'other change')} ${rest.length === 1 ? 'fits' : 'fit'} together</h2><p class="ui-muted" style="margin:0">Nobody else touched these, or you agreed. They are kept.</p><ul>${rest.join('')}</ul>`;
     by('edit').hidden = true; by('settle').hidden = false; by('bar').hidden = false; by('top-title').textContent = 'Settle differences'; scrollTo(0, 0); by('settle-h').focus({ focusVisible: false, preventScroll: true }); paint();
+  }
+  /* Two sets of changes to one text, put together when they are in different places. Null when they touch the same words. */
+  function join(from, a, b) {
+    const cut = (s) => s.split(/(?<=\s)(?=\S)/), o = cut(from), space = o.map((w) => w.slice(w.trimEnd().length));
+    const edits = (to) => {
+      const x = cut(to), t = Array.from({ length: o.length + 1 }, () => new Uint16Array(x.length + 1)), found = []; let i = 0, j = 0, now = null;
+      for (let p = o.length - 1; p >= 0; p--) for (let r = x.length - 1; r >= 0; r--) t[p][r] = o[p].trim() === x[r].trim() ? t[p + 1][r + 1] + 1 : Math.max(t[p + 1][r], t[p][r + 1]);
+      while (i < o.length || j < x.length) {
+        if (i < o.length && j < x.length && o[i].trim() === x[j].trim()) { const w = x[j].slice(x[j].trimEnd().length); if (w.length > space[i].length) space[i] = w; now = null; i++; j++; continue; }
+        if (!now) found.push(now = { at: i, end: i, put: '' });
+        if (j >= x.length || (i < o.length && t[i + 1][j] >= t[i][j + 1])) now.end = ++i; else now.put += x[j++];
+      }
+      return found;
+    };
+    const all = [...edits(a), ...edits(b)].sort((p, r) => p.at - r.at || p.end - r.end); if (all.some((e, k) => k && e.at <= all[k - 1].end)) return null;
+    let text = '', i = 0; for (const e of [...all, { at: o.length, end: o.length, put: '' }]) { for (; i < e.at; i++) text += o[i].trimEnd() + space[i]; text += e.put && e.end < o.length && !/\s$/.test(e.put) ? e.put + ' ' : e.put; i = e.end; }
+    return text.trim();
   }
   const ids = () => $$('[data-q]').map((q) => q.dataset.q);
   function paintSettle() {
@@ -157,7 +174,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   by('cmp').addEventListener('input', (e) => { if (e.target.id === 'both') both = e.target.value; });
   by('cmp').addEventListener('click', (e) => {
     const all = e.target.closest('[data-all]')?.dataset.all; if (all) { for (const id of ids()) pick[id] = all; paint(); ui.say(`All ${ids().length} set to ${all === 'mine' ? 'yours' : her + "'s"}`); }
-    if (e.target.closest('[data-both]')) { both ||= `${read(field('about'))}\n\n${saved.about}`; pick.about = 'both'; paint(); by('both').value = both; by('both').focus(); }
+    if (e.target.closest('[data-both]')) { const one = join(base.about, read(field('about')), saved.about); both ||= one ?? `${read(field('about'))}\n\n${saved.about}`; by('both-l').textContent = one ? 'Both changes are in. Correct the wording if you like' : 'Both texts, one after the other. Make them one'; pick.about = 'both'; paint(); by('both').value = both; by('both').focus(); }
   });
 
   /* ---- save: always checked against what is saved now, never simply on top of it ---- */

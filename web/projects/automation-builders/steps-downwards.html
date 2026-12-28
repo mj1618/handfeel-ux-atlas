@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations: vertical step builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* one step, the same in every option of this type */
+  .step { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; align-items: center; width: 100%; padding: 11px 14px 11px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; }
+  button.step { cursor: pointer; } button.step:hover { border-color: var(--text-muted); }
+  .step__i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); }
+  .step__t { min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; } .step__t b { font-weight: var(--fw-medium); } .step__t small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .step__bad { grid-column: 2; display: flex; gap: 6px; align-items: start; color: var(--bad); font-size: var(--fs-13); line-height: 18px; } .step__bad .ui-icon { margin-top: 1px; }
+  .step.is-bad { border-color: var(--bad); }
+  .step[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+  /* the frame: bar on top, flow, settings */
+  .frame { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 368px; height: 100dvh; background: var(--surface); }
+  .bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+  .bar__name { flex: 1 1 160px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .flow { overflow: auto; background: var(--bg); padding: 32px 24px 80px; } .flow:focus-visible { outline-offset: -2px; }
+  .side { overflow: auto; border-left: 1px solid var(--line); padding: 20px 24px 32px; }
+
+  /* the line of steps */
+  .col { display: grid; justify-items: center; min-width: 0; } .col > .step { max-width: 400px; }
+  .join { position: relative; display: grid; place-items: center; height: 44px; width: 100%; } .join::before { content: ""; position: absolute; inset: 0 auto; left: calc(50% - .5px); width: 1px; background: var(--line-field); }
+  .plus { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text-muted); cursor: pointer; } .plus:is(:hover, [aria-expanded="true"]) { border-color: var(--accent); color: var(--accent); }
+  .plus::after { content: ""; position: absolute; inset: -10px; }
+  .end { color: var(--text-muted); font-size: var(--fs-13); padding: 2px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+  .fork { display: grid; grid-template-columns: repeat(2, minmax(232px, 1fr)); gap: 24px; width: 100%; padding-top: 20px; position: relative; } .fork::before { content: ""; position: absolute; top: 0; left: calc(50% - .5px); width: 1px; height: 20px; background: var(--line-field); }
+  .arm { position: relative; padding-top: 20px; align-content: start; } .arm::before { content: ""; position: absolute; top: 0; left: 50%; right: -12px; height: 20px; border: solid var(--line-field); border-width: 1px 0 0 1px; border-top-left-radius: 10px; } .arm + .arm::before { left: -12px; right: calc(50% - 1px); border-width: 1px 1px 0 0; border-radius: 0 10px 0 0; }
+  .arm__n { font-weight: var(--fw-strong); font-size: var(--fs-13); line-height: 24px; padding: 0 12px; border-radius: 12px; background: var(--surface-2); }
+  .is-long .step { padding-block: 5px; } .is-long .step__t { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .is-long .step__t small { display: none; } .is-long .step__i { height: 26px; } .is-long .join { height: 26px; }
+  .first { max-width: 460px; margin: 24px auto; display: grid; gap: 4px; } .first h2 { margin: 0; } .first p { margin: 0 0 12px; color: var(--text-muted); } .first .step + .step { margin-top: 4px; }
+
+  /* settings of one step */
+  .set { display: grid; gap: 20px; } .set__h { display: flex; gap: 8px; align-items: start; } .set__h > div { flex: 1; min-width: 0; } .set__h h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .set__h p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .set textarea { min-height: 168px; } .set .ui-label .ui-btn { margin-left: auto; } .lab { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+  .pair { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+  .probs { margin: 0; padding: 4px; list-style: none; } .probs button { display: grid; gap: 1px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .probs button:hover { background: var(--wash-1); } .probs small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) {
+    .frame { display: block; height: auto; min-height: 100dvh; background: var(--bg); } .bar { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 10px 16px; } .side { display: none; } .flow { overflow: visible; padding: 20px 16px 96px; }
+    .plus { width: 28px; height: 28px; } .col > .step { max-width: 560px; }
+    .fork { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 0 0; } .fork::before { height: 16px; left: 15px; } .arm { padding: 0 0 0 20px; border-left: 1px solid var(--line-field); justify-items: start; margin-left: 15px; } .arm::before { display: none; } .arm .join { width: 32px; } .arm > .step { max-width: none; }
+    .probs button { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="frame" id="frame">
+  <header class="bar">
+    <div class="bar__name"><h1>New enquiry follow-up</h1><span class="ui-badge" id="on">Off</span><span class="ui-small ui-muted" id="saved" role="status"></span></div>
+    <div class="bar__acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="probs" data-ui-popover="problist" data-ui-align="end" hidden><i data-ui-icon="alert"></i><span></span></button><button class="ui-btn" id="pause" hidden>Turn off</button><button class="ui-btn ui-btn--primary" id="go">Turn on</button></div>
+  </header>
+  <section class="flow" id="flow" aria-label="Steps, from top to bottom" tabindex="-1"></section>
+  <aside class="side" id="side" aria-label="Settings"><div id="panel"></div></aside>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Settings of this step"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="sheet-body"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<div class="ui-popover ui-popover--flush" id="problist" popover aria-label="To fix before it can run"><ul class="probs" id="problems"></ul></div>
+<div class="ui-menu ui-menu--sheet" id="add" popover aria-label="Add a step"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a step" aria-label="Find a step"></label><div role="menu" aria-label="Steps" id="kinds"></div><p class="ui-menu__none" hidden>No step by that name</p></div>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-act="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-act="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><button class="ui-menu__item" data-act="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="del"><i data-ui-icon="trash"></i><span>Remove</span></button></div>
+<div class="ui-menu" id="vars" popover><div class="ui-menu__label">Filled in for each person</div><button class="ui-menu__item" data-var="First name"><span>First name</span><span class="ui-menu__end">Hannah</span></button><button class="ui-menu__item" data-var="Company"><span>Company</span><span class="ui-menu__end">Whitfield Joinery</span></button><button class="ui-menu__item" data-var="Subject"><span>Subject of the enquiry</span><span class="ui-menu__end">Price for 40 desks</span></button><button class="ui-menu__item" data-var="Owner"><span>Owner</span><span class="ui-menu__end">Sam Okoro</span></button></div>
+<dialog class="ui-dialog" id="publish">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish your changes?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p style="margin:0">14 people are partway through. New enquiries follow the new steps from now on.</p>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="People partway through"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="old" checked><span class="ui-choice__text"><span>They finish with the old steps</span><span class="ui-small ui-muted">The last one is done by Mon 4 Jan</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="new"><span class="ui-choice__text"><span>They go on with the new steps</span><span class="ui-small ui-muted">From where they are now. Nothing is sent twice</span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Publish changes</button></div>
+</dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const KINDS = {
+    email: { name: 'Send email', icon: 'mail', group: 'Send' }, text: { name: 'Send text message', icon: 'mobile', group: 'Send' }, team: { name: 'Message the team', icon: 'chat', group: 'Send' },
+    task: { name: 'Create task', icon: 'check-circle', group: 'Records' }, stage: { name: 'Change stage', icon: 'columns', group: 'Records' }, tag: { name: 'Add tag', icon: 'tag', group: 'Records' },
+    wait: { name: 'Wait', icon: 'clock', group: 'Flow' }, check: { name: 'Check a condition', icon: 'fork', group: 'Flow' }, start: { name: 'When this happens', icon: 'bolt' },
+  };
+  const pic = (k) => (k === 'check' ? FORK : icon(KINDS[k].icon));
+  let n = 0;
+  const S = (kind, more = {}) => ({ id: `s${++n}`, kind, ...more });
+  const FORMS = ['Contact form', 'Quote request', 'Newsletter sign-up'], ASK = ['Have they replied?', 'Did they open the email?', 'Is the deal above $5,000?', 'Are they already a customer?'];
+  const usual = () => [
+    S('start', { form: 'Contact form', again: '30' }),
+    S('email', { subject: 'Thanks for your enquiry, {First name}', body: 'Hi {First name},\n\nThanks for writing to us about “{Subject}”. {Owner} will get back to you within one working day.\n\nThe team at Northgate Office Furniture' }),
+    S('task', { title: 'Call {First name}: {Subject}', who: 'The owner of the contact', due: '1' }),
+    S('wait', { n: 2, unit: 'days' }),
+    S('check', { ask: 'Have they replied?', yes: [S('stage', { to: 'In conversation' })], no: [S('email', { subject: 'Are you still looking, {First name}?', body: 'Hi {First name},\n\nJust checking whether you still need a price for “{Subject}”.' }), S('wait', { n: 5, unit: 'days' }), S('stage', { to: 'Closed, no reply' })] }),
+  ];
+  const long = () => { const T = ['Ask for the floor plan', 'Send the catalogue', 'Check the delivery date', 'Book the measuring visit', 'Send the quote', 'Ask for the purchase order']; return [S('start', { form: 'Quote request', again: '30' }), ...Array.from({ length: 39 }, (_, i) => (i % 3 === 0 ? S('email', { subject: T[(i / 3) % 6], body: 'Hi {First name}' }) : i % 3 === 1 ? S('wait', { n: 1 + (i % 4), unit: 'days' }) : S('task', { title: `${T[(i + 1) % 6]}, second try`, who: 'The owner of the contact', due: '1' })))]; };
+  let steps, sel, live = false, changed = 0, past = [], addAt = null;
+
+  /* ---- words ---- */
+  const days = (s) => `${s.n} ${s.n === 1 ? s.unit.replace(/s$/, '') : s.unit}`;
+  const says = (s) => ({
+    start: () => [`When the ${s.form.toLowerCase()} is sent`, s.again === '0' ? 'Every time' : `Once per person in ${s.again} days`],
+    email: () => [s.subject ? `Email “${s.subject}”` : 'Send email', 'To the person who wrote'], text: () => [s.body ? `Text “${s.body}”` : 'Send text message', 'To the person who wrote'], team: () => [s.body ? `Tell the team “${s.body}”` : 'Message the team', 'In the channel Sales'],
+    task: () => [s.title ? `Task “${s.title}”` : 'Create task', `For ${s.who.replace(/^The/, 'the')}, due in ${s.due} day${s.due === '1' ? '' : 's'}`],
+    stage: () => [s.to ? `Move to “${s.to}”` : 'Change stage', 'In the sales pipeline'], tag: () => [s.tag ? `Add tag “${s.tag}”` : 'Add tag', 'On the contact'],
+    wait: () => [`Wait ${days(s)}`, 'Counts weekends'], check: () => [s.ask || 'Check a condition', s.ask ? 'Looks at the moment they get here' : 'Two paths: yes and no'],
+  })[s.kind]();
+  const lacks = (s) => ({ email: () => (!s.subject ? 'Add a subject' : !s.body ? 'Write the message' : ''), text: () => (s.body ? '' : 'Write the text'), team: () => (s.body ? '' : 'Write the message'), task: () => (s.title ? '' : 'Say what to do'), stage: () => (s.to ? '' : 'Choose a stage'), tag: () => (s.tag ? '' : 'Choose a tag'), check: () => (s.ask ? '' : 'Choose what to check') })[s.kind]?.() ?? '';
+  /* every step with the list it stands in */
+  const walk = (list, out = []) => { list.forEach((s, i) => { out.push({ s, list, i }); if (s.kind === 'check') { walk(s.yes, out); walk(s.no, out); } }); return out; };
+  const find = (id) => walk(steps).find((x) => x.s.id === id);
+
+  /* ---- drawing the flow ---- */
+  const inner = (s) => { const [a, b] = says(s), bad = lacks(s); return `<span class="step__i">${pic(s.kind)}</span><span class="step__t"><b>${esc(a)}</b><small>${esc(b)}</small></span>${bad ? `<span class="step__bad">${icon('alert', 'sm')}${bad}</span>` : ''}`; };
+  const plus = (path, i, after) => `<div class="join"><button class="plus" data-ui-menu="add" data-path="${path}" data-i="${i}" aria-label="Add a step after ${esc(after)}">${icon('plus', 'sm')}</button></div>`;
+  const line = (list, path) => list.map((s, i) => `<button class="step${lacks(s) ? ' is-bad' : ''}" data-id="${s.id}"${s.id === sel ? ' aria-current="true"' : ''}>${inner(s)}</button>${s.kind === 'check' ? `<div class="fork">${['yes', 'no'].map((k) => `<div class="col arm" role="group" aria-label="${k === 'yes' ? 'Yes' : 'No'}: ${esc(says(s)[0])}"><span class="arm__n">${k === 'yes' ? 'Yes' : 'No'}</span>${plus(`${s.id}.${k}`, 0, `${k}, ${says(s)[0]}`)}${line(s[k], `${s.id}.${k}`)}<span class="end">Ends here</span></div>`).join('')}</div>` : plus(path, i + 1, says(s)[0])}`).join('');
+  function draw() {
+    const flow = $('#flow'), top = flow.scrollTop;
+    flow.classList.toggle('is-long', walk(steps).length > 15);
+    flow.innerHTML = steps.length ? `<div class="col">${line(steps, 'top')}${steps.at(-1).kind === 'check' ? '' : '<span class="end">Ends here</span>'}</div>`
+      : `<div class="first"><h2 class="ui-title">What starts it?</h2><p>The steps come after this.</p>${FORMS.map((f) => `<button class="step" data-start="${f}"><span class="step__i">${icon('bolt')}</span><span class="step__t"><b>${f} is sent</b><small>${{ 'Contact form': '38 times in the last 30 days', 'Quote request': '12 times in the last 30 days', 'Newsletter sign-up': '96 times in the last 30 days' }[f]}</small></span></button>`).join('')}</div>`;
+    flow.scrollTop = top; bar();
+  }
+  function bar() {
+    const bad = walk(steps).filter((x) => lacks(x.s)), b = $('#on');
+    b.textContent = live ? 'On' : 'Off'; b.className = `ui-badge${live ? ' ui-badge--good' : ''}`;
+    $('#saved').textContent = live && changed ? 'Your changes are not live yet' : changed ? 'Saved as a draft' : '';
+    $('#undo').disabled = !past.length; $('#pause').hidden = !live; $('#go').hidden = live && !changed; $('#go').textContent = live ? 'Publish changes' : 'Turn on';
+    $('#probs').hidden = !bad.length; $('#probs span').textContent = `${bad.length} to fix`;
+    $('#problems').innerHTML = bad.map((x) => `<li><button data-jump="${x.s.id}">${lacks(x.s)}<small>${KINDS[x.s.kind].name}, step ${walk(steps).findIndex((y) => y.s === x.s) + 1}</small></button></li>`).join('');
+  }
+  const keep = () => { ui.toast.clear(); past.push(JSON.stringify(steps)); if (past.length > 50) past.shift(); changed++; };
+  const narrow = matchMedia('(max-width: 860px)');
+  const place = () => (narrow.matches ? $('#sheet-body') : $('#side')).append($('#panel')); narrow.addEventListener('change', place);
+  function choose(id, open = true) {
+    sel = id; $$('#flow .step').forEach((b) => (b.dataset.id === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    panel(); if (open && narrow.matches && id) ui.open('sheet', $(`.step[data-id="${id}"]`));
+  }
+
+  /* ---- settings ---- */
+  const pick = (id, label, list, v, blank) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}" data-k="${id.slice(2)}">${blank && !v ? `<option value="" selected>${blank}</option>` : ''}${list.map((o) => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(txt)}</option>`; }).join('')}</select></span></div>`;
+  const words = (k, label, v, area) => `<div class="ui-field"><div class="lab"><label class="ui-label" for="f-${k}">${label}</label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="vars" data-ui-align="end" data-into="f-${k}" aria-label="Insert a detail into ${label.toLowerCase()}">${icon('plus', 'sm')}Insert detail</button></div>${area ? `<textarea class="ui-textarea" id="f-${k}" data-k="${k}">${esc(v ?? '')}</textarea>` : `<input class="ui-input" id="f-${k}" data-k="${k}" autocomplete="off" value="${esc(v ?? '')}">`}</div>`;
+  const FIELDS = {
+    start: (s) => pick('f-form', 'Form', FORMS, s.form) + pick('f-again', 'If the same person writes again', [['0', 'Start again every time'], ['30', 'Start again after 30 days'], ['365', 'Start again after a year']], s.again),
+    email: (s) => words('subject', 'Subject', s.subject) + words('body', 'Message', s.body, true) + '<p class="ui-help" style="margin:0">Sent from Sam Okoro, sam@northgate.example. Replies go to the shared inbox.</p>',
+    text: (s) => words('body', 'Text', s.body, true), team: (s) => words('body', 'Message', s.body, true),
+    task: (s) => words('title', 'What to do', s.title) + pick('f-who', 'For', ['The owner of the contact', 'Sam Okoro', 'Priya Nair'], s.who) + pick('f-due', 'Due', [['1', 'In 1 day'], ['2', 'In 2 days'], ['7', 'In 7 days']], s.due),
+    stage: (s) => pick('f-to', 'Stage', ['New', 'In conversation', 'Quote sent', 'Won', 'Closed, no reply'], s.to, 'Choose a stage'), tag: (s) => pick('f-tag', 'Tag', ['Website', 'Follow up', 'Large order'], s.tag, 'Choose a tag'),
+    wait: (s) => `<div class="ui-field"><label class="ui-label" for="f-n">Wait</label><div class="pair"><input class="ui-input ui-input--num" id="f-n" data-k="n" type="number" min="1" max="90" value="${s.n}"><span class="ui-select"><select data-k="unit" aria-label="Unit">${['hours', 'days', 'weeks'].map((u) => `<option${u === s.unit ? ' selected' : ''}>${u}</option>`).join('')}</select></span></div></div>`,
+    check: (s) => pick('f-ask', 'Question', ASK, s.ask, 'Choose what to check'),
+  };
+  function panel() {
+    const x = sel && find(sel), p = $('#panel');
+    if (!x) { p.innerHTML = steps.length ? `<div class="set"><div class="set__h"><div><h2>About this automation</h2><p>Press a step to change it.</p></div></div><dl class="ui-dl ui-dl--start"><dt>Runs as</dt><dd>Sam Okoro</dd><dt>In it now</dt><dd>${live ? '14 people' : 'Nobody, it is off'}</dd><dt>Steps</dt><dd>${walk(steps).length}</dd></dl></div>` : '<div class="set"><p class="ui-muted" style="margin:0">Choose what starts it. Its settings appear here.</p></div>'; return; }
+    const at = walk(steps).findIndex((y) => y.s === x.s) + 1;
+    p.innerHTML = `<div class="set"><div class="set__h"><div><h2>${KINDS[x.s.kind].name}</h2><p>Step ${at} of ${walk(steps).length}</p></div>${x.s.kind === 'start' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this step">${icon('more')}</button>`}</div>${FIELDS[x.s.kind](x.s)}</div>`;
+  }
+  /* typing changes the card, never the field itself */
+  let typed = '';
+  $('#panel').addEventListener('focusin', () => { typed = ''; });
+  $('#panel').addEventListener('input', (e) => {
+    const k = e.target.dataset.k, x = find(sel); if (!k || !x) return;
+    if (typed !== k) { keep(); typed = k; }
+    x.s[k] = k === 'n' ? Math.min(90, Math.max(1, parseInt(e.target.value, 10) || 1)) : e.target.value.trim();
+    const b = $(`.step[data-id="${sel}"]`); b.innerHTML = inner(x.s); b.classList.toggle('is-bad', !!lacks(x.s)); bar();
+  });
+  let into, spot;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-into]'); if (b) { into = b.dataset.into; const f = document.getElementById(into); spot = [f.selectionStart, f.selectionEnd]; } }, true);
+  $('#vars').addEventListener('click', (e) => { const b = e.target.closest('[data-var]'); if (!b) return; const f = document.getElementById(into); setTimeout(() => { f.focus(); f.setSelectionRange(...spot); document.execCommand('insertText', false, `{${b.dataset.var}}`); }, 0); });
+
+  /* ---- adding, moving, removing ---- */
+  $('#kinds').innerHTML = ['Send', 'Records', 'Flow'].map((g) => `<div class="ui-menu__label">${g}</div>${Object.entries(KINDS).filter(([, k]) => k.group === g).map(([id]) => `<button class="ui-menu__item" data-kind="${id}">${pic(id)}<span>${KINDS[id].name}</span></button>`).join('')}`).join('');
+  document.addEventListener('click', (e) => { const b = e.target.closest('.plus'); if (b) addAt = b; }, true);
+  $('#kinds').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-kind]')?.dataset.kind; if (!k || !addAt) return;
+    keep(); const [id, arm] = addAt.dataset.path.split('.'), list = arm ? find(id).s[arm] : steps, i = +addAt.dataset.i;
+    const s = S(k, { ...({ task: { who: 'The owner of the contact', due: '1' }, wait: { n: 1, unit: 'days' }, check: { yes: [], no: [] } }[k] ?? {}) });
+    if (k === 'check') { s.yes = list.splice(i); } /* what stood below goes on under yes */
+    list.splice(i, 0, s); sel = s.id; draw(); panel(); ui.say(`${KINDS[k].name} added`);
+    setTimeout(() => { $(`.step[data-id="${s.id}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (narrow.matches) ui.open('sheet', $(`.step[data-id="${s.id}"]`)); else ($('#panel [data-k]') ?? $(`.step[data-id="${s.id}"]`))?.focus(); }, 0);
+  });
+  function act(a, id = sel) {
+    const x = find(id); if (!x || x.s.kind === 'start') return; const { list, i, s } = x, low = list === steps ? 1 : 0;
+    if (a === 'up' && i <= low) return ui.say('Already the first'); if (a === 'down' && (i >= list.length - 1 || list[i + 1].kind === 'check' || s.kind === 'check')) return ui.say('Already the last');
+    if (a === 'up' && s.kind === 'check') return ui.toast('A check stays last: its two paths end there.', { kind: 'info' });
+    keep();
+    if (a === 'up' || a === 'down') { list.splice(i, 1); list.splice(i + (a === 'up' ? -1 : 1), 0, s); }
+    if (a === 'copy') { const c = JSON.parse(JSON.stringify(s), (k, v) => (k === 'id' ? `s${++n}` : v)); if (s.kind === 'check') { past.pop(); changed--; return ui.toast('A check cannot be duplicated: nothing can come after it.', { kind: 'info' }); } list.splice(i + 1, 0, c); sel = c.id; }
+    if (a === 'del') { const inside = s.kind === 'check' ? walk([...s.yes, ...s.no]).length : 0; list.splice(i, 1); sel = list[Math.min(i, list.length - 1)]?.id ?? steps[0].id; if (narrow.matches) ui.close('sheet'); ui.toast(inside ? `Removed the check and ${inside} step${inside === 1 ? '' : 's'} in it` : `Removed: ${says(s)[0]}`, { action: 'Undo', onAction: back }); }
+    draw(); panel(); if (!narrow.matches || a === 'del') $(`.step[data-id="${sel}"]`)?.focus();
+  }
+  function back() { if (!past.length) return; ui.toast.clear(); steps = JSON.parse(past.pop()); changed = Math.max(0, changed - 1); if (sel && !find(sel)) sel = null; draw(); panel(); ui.say('Undone'); }
+  $('#more').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a) setTimeout(() => act(a), 0); });
+  $('#undo').onclick = back;
+  $('#flow').addEventListener('click', (e) => { const b = e.target.closest('.step'); if (!b) return; if (b.dataset.start) { keep(); steps = [S('start', { form: b.dataset.start, again: '30' })]; sel = steps[0].id; draw(); panel(); $('.plus').focus(); } else choose(b.dataset.id); });
+  $('#flow').addEventListener('keydown', (e) => {
+    const b = e.target.closest('.step'); if (!b?.dataset.id) return; const all = $$('#flow .step'), i = all.indexOf(b), d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d && e.altKey) { e.preventDefault(); sel = b.dataset.id; act(d > 0 ? 'down' : 'up'); } else if (d) { e.preventDefault(); all[i + d]?.focus(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); act('del', b.dataset.id); }
+  });
+  $('#problems').addEventListener('click', (e) => { const id = e.target.closest('[data-jump]')?.dataset.jump; if (id) jump(id); });
+  function jump(id) { ui.hide($('#problist')); setTimeout(() => { choose(id); $(`.step[data-id="${id}"]`).scrollIntoView({ block: 'center' }); if (!narrow.matches) { const f = $$('#panel [data-k]').find((x) => !x.value) ?? $('#panel [data-k]'); f?.focus(); } }, 0); }
+
+  /* ---- on, off, publish ---- */
+  $('#go').onclick = () => {
+    const bad = walk(steps).filter((x) => lacks(x.s));
+    if (bad.length) { ui.toast(`${bad.length} step${bad.length === 1 ? ' is' : 's are'} not finished. This is the first.`, { kind: 'warn' }); return jump(bad[0].s.id); }
+    if (steps.length < 2) return ui.toast('Add at least one step: nothing would happen yet.', { kind: 'info' });
+    if (live) return ui.open('publish', $('#go')); live = true; changed = 0; bar(); if (!sel) panel(); $('#pause').focus(); ui.toast('On. It starts with the next enquiry.', { kind: 'good' });
+  };
+  $('#publish').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; changed = 0; past = []; bar(); $('#pause').focus(); ui.toast($('[name=w]:checked').value === 'old' ? 'Published. 14 people finish with the old steps.' : 'Published. 14 people go on with the new steps.', { kind: 'good' }); });
+  $('#pause').onclick = () => { live = false; changed = 0; bar(); if (!sel) panel(); $('#go').focus(); ui.toast('Off. 14 people stay where they are until it is on again.', { action: 'Turn on again', onAction() { live = true; bar(); } }); };
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail?.state ?? ui.state; n = 0; live = false; changed = 0; past = []; steps = s === 'empty' ? [] : s === 'long' ? long() : usual(); sel = s === 'empty' ? null : steps[1].id;
+    if (s === 'missing') { steps.splice(3, 0, S('text')); steps.at(-1).yes.push(S('team')); steps.at(-1).ask = ''; sel = steps[3].id; }
+    if (s === 'publish') { live = true; steps[3].n = 3; changed = 1; sel = steps[3].id; }
+    place(); draw(); panel();
+    if (s === 'publish') setTimeout(() => ui.open('publish', $('#go')), 0);
+    if (s === 'add-step') setTimeout(() => { addAt = $$('.plus')[2]; addAt.click(); }, 50);
+  });
+})();
+</script>
+</body>
+</html>

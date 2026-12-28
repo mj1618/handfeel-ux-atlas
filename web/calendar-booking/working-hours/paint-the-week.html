@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly availability grid you draw on</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .top > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- This option ---- */
+  .ui-page { gap: 16px; } .hint { color: var(--text-muted); } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .bar > p { flex: 1 1 260px; min-width: 0; } .bar .ui-row { gap: 4px; }
+  .board { --hour: 48px; --side: 56px; position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .heads { position: sticky; top: 0; z-index: 6; background: var(--surface); display: grid; grid-template-columns: var(--side) repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line-press); }
+  .head { display: grid; gap: 0; justify-items: start; padding: 8px 10px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; } .head:hover { background: var(--wash-1); } .head b { font-weight: var(--fw-strong); } .head small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); } .hrs { position: relative; font-size: var(--fs-12); color: var(--text-muted); } .hrs span { position: absolute; right: 8px; translate: 0 -50%; line-height: 16px; white-space: nowrap; }
+  .field { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--cell); touch-action: none; user-select: none; -webkit-user-select: none; cursor: cell; background: var(--surface-2); }
+  .field:focus { outline: 0; } .c { border-left: 1px solid var(--line); border-top: 1px solid transparent; outline-offset: -2px; } .c.is-hour { border-top-color: var(--line); } .c:hover { background: var(--wash-2); }
+  .c:focus-visible { outline: 2px solid var(--accent); z-index: 3; position: relative; }
+  .over { position: absolute; left: calc(var(--d) * 100% / 7); width: calc(var(--n, 1) * 100% / 7); top: calc(var(--a) / 60 * var(--hour)); height: calc(var(--l) / 60 * var(--hour)); pointer-events: none; }
+  .block { padding: 1px 3px 1px 4px; } .block > div { height: 100%; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 22%, var(--surface)); border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .block button { pointer-events: auto; display: block; max-width: 100%; min-height: min(24px, 100%); padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; touch-action: none; } .block button:hover { text-decoration: underline; }
+  .draw { z-index: 4; border: 2px solid var(--accent); border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 30%, transparent); } .draw.is-cut { border-style: dashed; background: color-mix(in oklab, var(--surface) 82%, transparent); }
+  .tip { position: absolute; z-index: 5; pointer-events: none; padding: 4px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; }
+  .visit { z-index: 2; padding: 1px 3px 1px 4px; } .visit > div { display: flex; gap: 4px; align-items: flex-start; height: 100%; min-height: 22px; padding: 1px 6px; overflow: hidden; border: 1px dashed var(--warn); border-radius: var(--r-sm); background: var(--surface); font-size: var(--fs-12); line-height: 18px; } .visit .ui-icon { flex: none; color: var(--warn); margin-top: 1px; }
+  .none { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 2; } .none p { max-width: 80%; padding: 12px 20px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); text-align: center; } .none b { display: block; }
+  .exact:popover-open { display: grid; gap: 12px; } .exact h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .exact .pair { display: grid; grid-template-columns: minmax(0, 128px) auto minmax(0, 128px); gap: 8px; align-items: center; } .exact .pair span { color: var(--text-muted); } .exact .ui-btn { justify-self: start; }
+  .under { display: flex; gap: 8px; } .under[hidden] { display: none; } .under .ui-icon { flex: none; color: var(--warn); }
+  @media (max-width: 640px) {
+    .ui-page { gap: 12px; } .board { --hour: 38px; --side: 40px; margin-inline: -8px; } .head { justify-items: center; padding: 6px 0; min-height: 44px; } .head b { font-size: var(--fs-13); font-weight: var(--fw-medium); } .hrs span { right: 6px; }
+    .block { padding: 1px 1px 1px 2px; } .block button { width: 100%; min-height: min(34px, 100%); padding: 2px 0; text-align: center; font-size: var(--fs-12); line-height: 16px; } .visit { padding: 0 1px 0 2px; } .visit > div { justify-content: center; padding: 1px; } .visit span { display: none; }
+    .tip { font-size: var(--fs-14); } .exact .pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .bar > b { margin-right: auto; } .ui-savebar { flex-wrap: wrap; margin-inline: -16px; padding: 10px 16px; } .ui-savebar > p { flex: 1 1 100%; } .ui-savebar > .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><div><h1>Opening hours</h1><p>Lodge Lane Physio. Patients can book in the coloured hours, every week.</p></div></header>
+  <div class="bar"><p class="hint" id="hint"></p><b id="total"></b><div class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="redo" data-ui-tip="Redo" aria-label="Redo"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--sm" type="button" id="nights" aria-pressed="false">Show nights</button></div></div>
+  <div class="board"><div class="heads" id="heads"></div><div class="body"><div class="hrs" id="hrs" aria-hidden="true"></div><div class="field" id="field" role="grid" aria-label="Opening hours, half an hour in each cell" aria-multiselectable="true"></div></div></div>
+  <div class="under" id="under" role="status" hidden></div>
+  <div class="ui-savebar" id="save" hidden><p id="save-text"></p><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="ok">Save hours</button></div>
+</main>
+<div class="ui-popover ui-popover--sheet exact" id="exact" popover aria-labelledby="exact-h"></div>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><div class="ui-menu__label" id="menu-h"></div><button class="ui-menu__item" type="button" data-to="5"><i data-ui-icon="copy"></i><span>Copy to Monday to Friday</span></button><button class="ui-menu__item" type="button" data-to="7"><i data-ui-icon="copy"></i><span>Copy to every day</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-to="0"><i data-ui-icon="x"></i><span>Close all day</span></button></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: days, times, the usual week, who is booked ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, NB = '\u00a0';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], DAY = 1440;
+  const MONDAY = D.fromIso('2027-01-04'), dateOf = (d) => D.addDays(MONDAY, d), mon = (x) => D.MONTHS[x.getMonth()].slice(0, 3);
+  const dayText = (x) => `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${mon(x)}`;
+  const one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  /* Times are minutes after midnight. An end over 1440 is on the next day. */
+  const half = (m) => (Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'), hm = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`;
+  const at = (m) => `${hm(m)}${NB}${half(m)}`, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${half(m)}`;
+  const span = ([a, b]) => (b - a === DAY ? 'Open 24 hours' : `${hm(a)}${half(a) === half(b) && b - a < 720 ? '' : `${NB}${half(a)}`}${NB}–\u2060${NB}${at(b)}`);
+  const spans = (l) => (l.length ? l.map(span).join(', ') : 'Closed');
+  const mins = (v) => { const m = /^(\d+):(\d\d)\s*(am|pm)$/i.exec(v ?? ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+  const long = (l) => l.reduce((n, [a, b]) => n + b - a, 0), hours = (n) => one(Math.round(n / 6) / 10, 'hour');
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const FULL = [[480, 720], [780, 1080]], WEEK = [FULL, FULL, FULL, FULL, [[480, 900]], [[540, 780]], []];
+  /* Visits in the week of 4 January: day, start, minutes, name */
+  const VISITS = [[0, 510, 45, 'Grace Adeyemi'], [0, 840, 30, 'Leo Marchetti'], [1, 540, 45, 'Ingrid Solheim'], [1, 960, 45, 'Samuel Oduya'], [2, 630, 45, 'Farah Aziz'], [2, 1020, 45, 'Yuki Tanaka'], [3, 480, 30, 'Owen Pritchard'], [3, 855, 45, 'Nadia Costa'], [4, 555, 45, 'Ben Whitlock'], [4, 735, 30, 'Alexandra Papadopoulos-Wright'], [4, 840, 45, 'Kieran Doyle'], [5, 600, 45, 'Rosa Delgado']]
+    .map(([d, m, len, name]) => ({ d, m, len, name }));
+  const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
+
+  /* ---- This option ---- */
+  const field = $('#field'), narrow = matchMedia('(max-width: 640px)'), exact = $('#exact');
+  let week, saved, past, next, clinic = true, first = 420, last = 1260, night = false, step = 30, reg = null, spot = [0, 480], anchor = null, chosen, headDay;
+  const brief = ([a, b]) => `${hm(a)}–${hm(b)}`;
+  /* Hours are kept as stretches, so exact minutes survive drawing next to them */
+  const tidy = (l) => l.filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]).reduce((o, r) => { const p = o.at(-1); if (p && r[0] <= p[1]) p[1] = Math.max(p[1], r[1]); else o.push([...r]); return o; }, []);
+  const cut = (l, a, b) => tidy(l.flatMap(([x, y]) => (y <= a || x >= b ? [[x, y]] : [[x, Math.min(y, a)], [Math.max(x, b), y]])));
+  const isOpen = (d, m) => week[d].some(([a, b]) => m >= a && m < b);
+  const change = (f) => { past.push(copy(week)); next = []; f(); paint(); };
+  /* 7 am to 9 pm, or more when there are hours outside it */
+  const range = () => { const l = week.flat(); return night ? [0, DAY] : [Math.min(420, ...l.map(([a]) => Math.floor(a / 60) * 60)), Math.max(1260, ...l.map(([, b]) => Math.ceil(b / 60) * 60))]; };
+  function build() {
+    [first, last] = range(); spot[1] = Math.max(first, Math.min(last - 60, Math.floor(spot[1] / 60) * 60));
+    step = narrow.matches ? 60 : 30; const rows = (last - first) / step; $('.board').style.setProperty('--cell', `calc(var(--hour) * ${step / 60})`);
+    $('#hint').textContent = narrow.matches ? 'Draw with a finger to open hours. Draw over open hours to close them. Press a time for exact minutes.' : 'Drag to open hours. Drag over open hours to close them. Press a time to type exact minutes.';
+    $('#heads').innerHTML = `<span></span>${DAYS.map((n, d) => `<button class="head" type="button" data-ui-menu="menu" data-d="${d}"><b>${n.slice(0, 3)}</b><small></small></button>`).join('')}`;
+    $('#hrs').innerHTML = Array.from({ length: (last - first) / 60 - 1 }, (_, i) => `<span style="top:calc(${i + 1} * var(--hour))">${at(first + (i + 1) * 60)}</span>`).join('');
+    field.innerHTML = Array.from({ length: rows }, (_, r) => `<div role="row" style="display:contents">${DAYS.map((_, d) => `<div class="c ${r && (first + r * step) % 60 === 0 ? 'is-hour' : ''}" role="gridcell" tabindex="-1" data-d="${d}" data-m="${first + r * step}"></div>`).join('')}</div>`).join('');
+    paint();
+  }
+  const cell = ([d, m]) => $(`.c[data-d="${d}"][data-m="${m}"]`, field);
+  function paint() {
+    if (range().join() !== [first, last].join()) return build();
+    $$('.over, .none', field).forEach((x) => x.remove()); const out = clinic ? outside(week) : [];
+    field.insertAdjacentHTML('beforeend', week.map((l, d) => l.map(([a, b], i) => { const x = Math.max(a, first), y = Math.min(b, last); return y > x ? `<div class="over block" role="presentation" style="--d:${d};--a:${x - first};--l:${y - x}"><div><button type="button" data-b="${d},${i}" aria-label="${DAYS[d]} ${span([a, b])}, change the exact times">${narrow.matches ? brief([a, b]) : span([a, b])}</button></div></div>` : ''; }).join('')).join('')
+      + out.map((v) => `<div class="over visit" role="presentation" style="--d:${v.d};--a:${v.m - first};--l:${v.len}"><div>${icon('alert', 'sm')}<span>${esc(v.name)}</span></div></div>`).join('')
+      + (week.flat().length ? '' : `<div class="none" role="presentation"><p><b>Closed all week</b>Draw over the hours when patients can book.</p></div>`));
+    $$('.c', field).forEach((c) => { const d = +c.dataset.d, m = +c.dataset.m, o = isOpen(d, m); c.setAttribute('aria-selected', o); c.setAttribute('aria-label', `${DAYS[d]} ${clock(m)}, ${o ? 'open' : 'closed'}`); c.tabIndex = d === spot[0] && m === spot[1] ? 0 : -1; });
+    $$('.head', $('#heads')).forEach((h, d) => { const n = long(week[d]); $('small', h).textContent = n ? `${Math.round(n / 6) / 10} h` : 'Closed'; h.setAttribute('aria-label', `${DAYS[d]}, ${n ? hours(n) : 'closed'}. Copy or close`); });
+    $('#total').textContent = `${hours(long(week.flat()))} a week`; for (const [id, l] of [['undo', past], ['redo', next]]) $(`#${id}`).setAttribute('aria-disabled', !l.length);
+    const u = $('#under'); u.hidden = !out.length; const text = out.length ? `${icon('alert')}<p>${and(out.map((v) => `${esc(v.name)} (${dayText(dateOf(v.d))}, ${at(v.m)})`))} ${out.length === 1 ? 'is' : 'are'} booked in closed hours. ${out.length === 1 ? 'The visit stays' : 'The visits stay'} booked.</p>` : ''; if (u.innerHTML !== text) u.innerHTML = text;
+    const diff = DAYS.filter((_, d) => JSON.stringify(week[d]) !== JSON.stringify(saved[d])); $('#save').hidden = !diff.length; $('#save-text').textContent = `${diff.length > 3 ? one(diff.length, 'day') : and(diff)} changed`;
+  }
+  /* The rectangle that is being drawn */
+  const words = (r) => `${r.open ? 'Open' : 'Close'} ${r.d0 === r.d1 ? DAYS[r.d0] : `${DAYS[r.d0].slice(0, 3)} to ${DAYS[r.d1].slice(0, 3)}`}, ${span([r.a, r.b])}`;
+  const inside = (r) => (r.open ? 0 : VISITS.filter((v) => v.d >= r.d0 && v.d <= r.d1 && v.m < r.b && v.m + v.len > r.a && isOpen(v.d, v.m)).length);
+  const region = ([d, m], [e, n]) => ({ d0: Math.min(d, e), d1: Math.max(d, e), a: Math.min(m, n), b: Math.max(m, n) + step, open: !isOpen(d, m) });
+  function show(r) { reg = r; $('.draw', field)?.remove(); $('.tip', field)?.remove(); if (!r) return; const n = inside(r);
+    field.insertAdjacentHTML('beforeend', `<div class="over draw ${r.open ? '' : 'is-cut'}" role="presentation" style="--d:${r.d0};--n:${r.d1 - r.d0 + 1};--a:${r.a - first};--l:${r.b - r.a}"></div><div class="tip" role="presentation">${words(r)}${n ? `. ${one(n, 'visit')} booked` : ''}</div>`);
+    const t = $('.tip', field), f = field.getBoundingClientRect(), y = ((r.a - first) / 60) * (f.height / ((last - first) / 60)); t.style.left = `${Math.max(4, Math.min(f.width - t.offsetWidth - 4, ((r.d0 + r.d1 + 1) / 14) * f.width - t.offsetWidth / 2))}px`; t.style.top = `${y > 40 ? y - 34 : ((r.b - first) / (last - first)) * f.height + 6}px`; }
+  function apply(r) { show(null); change(() => { for (let d = r.d0; d <= r.d1; d++) week[d] = r.open ? tidy([...copy(week[d]), [r.a, r.b]]) : cut(week[d], r.a, r.b); }); say(`${words(r)}. ${hours(long(week.flat()))} a week`); }
+  const spotAt = (e) => { const f = field.getBoundingClientRect(), lim = (x, n) => Math.max(0, Math.min(n - 1, x)); return [lim(Math.floor(((e.clientX - f.left) / f.width) * 7), 7), first + step * lim(Math.floor(((e.clientY - f.top) / f.height) * ((last - first) / step)), (last - first) / step)]; };
+  let down = null;
+  field.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; down = { at: spotAt(e), x: e.clientX, y: e.clientY, label: e.target.closest('[data-b]'), moved: false }; anchor = null; if (!down.label) { e.preventDefault(); show(region(down.at, down.at)); } });
+  addEventListener('pointermove', (e) => { if (!down) return; if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) return; if (!down.moved) { down.moved = true; try { field.setPointerCapture(e.pointerId); } catch { /* the pointer is gone */ } } const r = region(down.at, spotAt(e)); if (!reg || words(r) !== words(reg)) show(r); });
+  const quit = () => { down = null; show(null); };
+  addEventListener('pointerup', (e) => { if (!down) return; const was = down; down = null; if (was.label && !was.moved) return; spot = spotAt(e); if (reg) apply(reg); if (was.moved) addEventListener('click', (c) => { c.stopPropagation(); c.preventDefault(); }, { capture: true, once: true }); setTimeout(() => cell(spot)?.focus({ preventScroll: true })); });
+  addEventListener('pointercancel', quit); addEventListener('keydown', (e) => { if (e.key === 'Escape' && (down || reg)) { quit(); anchor = null; } if (ui.isKey(e, 'mod+z') && !e.target.closest('input')) { e.preventDefault(); back(); } if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); forth(); } });
+  /* Keys */
+  field.addEventListener('keydown', (e) => { const c = e.target.closest('.c'); if (!c) return; let [d, m] = [+c.dataset.d, +c.dataset.m]; const k = e.key;
+    if (k === ' ' || k === 'Enter') { e.preventDefault(); apply(reg && anchor ? reg : region([d, m], [d, m])); anchor = null; cell(spot).focus({ preventScroll: true }); return; }
+    const go = { ArrowUp: [0, -step], ArrowDown: [0, step], ArrowLeft: [-1, 0], ArrowRight: [1, 0], Home: [0, first - m], End: [0, last - step - m] }[k]; if (!go) return; e.preventDefault();
+    if (e.shiftKey) anchor ??= [d, m]; else { anchor = null; show(null); }
+    d = Math.max(0, Math.min(6, d + go[0])); m = Math.max(first, Math.min(last - step, m + go[1])); c.tabIndex = -1; spot = [d, m]; const to = cell(spot); to.tabIndex = 0; to.focus({ preventScroll: false }); if (anchor) { show(region(anchor, spot)); say(words(reg)); } });
+  field.addEventListener('focusin', (e) => { const c = e.target.closest('.c'); if (c) spot = [+c.dataset.d, +c.dataset.m]; });
+  const hold = () => { if (document.activeElement === document.body) cell(spot)?.focus({ preventScroll: true }); };
+  const back = () => { if (past.length) { next.push(copy(week)); week = past.pop(); paint(); hold(); say('Undone'); } }, forth = () => { if (next.length) { past.push(copy(week)); week = next.pop(); paint(); hold(); say('Redone'); } };
+  $('#undo').onclick = back; $('#redo').onclick = forth;
+  $('#nights').onclick = (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Hide nights' : 'Show nights'; night = on; spot = [0, 480]; build(); };
+  /* Exact minutes */
+  const time = (side, m) => `<div class="ui-combo" data-ui-time="15" data-side="${side}"><div class="ui-control"><input class="ui-input" aria-label="${side ? 'Closes' : 'Opens'}" data-value="${clock(m % DAY)}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div>`;
+  field.addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (!b) return; const [d, i] = b.dataset.b.split(',').map(Number); chosen = { d, i, first: true }; const r = week[d][i]; exact.innerHTML = `<h2 id="exact-h">${DAYS[d]}</h2><div class="pair">${time(0, r[0])}<span>to</span>${time(1, r[1])}</div><p class="ui-error" id="exact-e" hidden>${icon('alert', 'sm')}<span>Closing time must be after opening time.</span></p><button class="ui-btn ui-btn--danger-quiet ui-btn--sm" type="button" id="shut">Close these hours</button>`; exact.style.position = ''; ui.show(exact, b, { align: 'start' }); $('input', exact).focus(); });
+  exact.addEventListener('ui:change', (e) => { const c = e.target.closest('.ui-combo'), m = mins(c.uiValue), r = [...week[chosen.d][chosen.i]]; if (m === null) return; r[+c.dataset.side] = +c.dataset.side && m === 0 ? DAY : m; const bad = r[1] <= r[0]; $('#exact-e').hidden = !bad; $$('input', exact)[+c.dataset.side].toggleAttribute('aria-invalid', bad); if (bad) return; change(() => { const l = week[chosen.d]; l.splice(chosen.i, 1, r); week[chosen.d] = tidy(l); chosen.i = week[chosen.d].findIndex(([a, b]) => r[0] >= a && r[1] <= b); }); });
+  exact.addEventListener('click', (e) => { if (e.target.closest('#shut')) { ui.hide(exact); change(() => week[chosen.d].splice(chosen.i, 1)); cell(spot).focus({ preventScroll: true }); } });
+  /* The block was drawn again meanwhile, so its button is a new one */
+  exact.addEventListener('toggle', (e) => { if (e.newState === 'closed') setTimeout(() => { if (document.activeElement === document.body) ($(`[data-b="${chosen.d},${chosen.i}"]`, field) ?? cell(spot))?.focus({ preventScroll: true }); }); });
+  /* A whole day */
+  document.addEventListener('click', (e) => { const h = e.target.closest('.head'); if (h) { headDay = +h.dataset.d; $('#menu-h').textContent = `${DAYS[headDay]}: ${spans(week[headDay])}`; } }, true);
+  $('#menu').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; change(() => { if (b.dataset.to === '0') week[headDay] = []; else for (let d = 0; d < +b.dataset.to; d++) week[d] = copy(week[headDay]); }); });
+  $('#discard').onclick = () => { change(() => { week = copy(saved); }); cell(spot).focus({ preventScroll: true }); ui.toast('Changes discarded'); };
+  $('#ok').onclick = () => { const was = saved; saved = copy(week); paint(); cell(spot).focus({ preventScroll: true }); ui.toast('Opening hours saved', { kind: 'good', action: 'Undo', onAction() { saved = was; week = copy(was); paint(); } }); };
+  const start = () => { const s = ui.state; night = false; saved = copy(WEEK); week = copy(WEEK); past = []; next = []; reg = null; clinic = s !== 'closed-all-week';
+    if (s === 'closed-all-week') { week = DAYS.map(() => []); saved = copy(week); } if (s === 'booked-outside') { past.push(copy(week)); week[4] = [[480, 720]]; }
+    build(); if (s === 'drawing') show({ d0: 1, d1: 3, a: 1080, b: 1200, open: true }); if (s === 'exact-times') setTimeout(() => $('[data-b="4,0"]').click(), 80); };
+  narrow.addEventListener('change', build); document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

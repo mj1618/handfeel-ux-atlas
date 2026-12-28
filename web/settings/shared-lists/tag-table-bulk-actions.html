@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag table with bulk actions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; margin-inline: auto; }
+  .bar { min-height: 60px; display: grid; align-items: center; position: sticky; top: 0; z-index: 3; background: var(--surface); padding-block: var(--sp-2); margin-bottom: calc(-1 * var(--sp-4)); }
+  .bar .ui-control { max-width: 320px; }
+  .hint { margin-left: var(--sp-2); font-size: var(--fs-13); }
+  .tag { display: inline-flex; max-width: 100%; align-items: center; gap: 6px; margin-left: -8px; padding: 3px 8px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: text; }
+  .tag span { overflow-wrap: anywhere; } .tag:hover { background: var(--wash-2); }
+  .tag:disabled { cursor: default; background: none; color: inherit; }
+  .rule { font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+  .do { width: 88px; white-space: nowrap; text-align: right; }
+  .when { white-space: nowrap; color: var(--text-muted); }
+  tr[data-edit] > td { background: var(--wash-accent); vertical-align: top; padding-block: 10px; }
+  .edit { display: grid; gap: 6px; max-width: 480px; }
+  .edit__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .edit__row .ui-input { flex: 1 1 180px; min-width: 0; width: auto; }
+  .edit .ui-help, .edit .ui-error { margin: 0; }
+  tr.is-new > td { animation: arrive 2.4s var(--ease-out); } @keyframes arrive { 0%, 40% { background: var(--wash-accent); } }
+  .more { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .more:empty { display: none; }
+  .names { display: grid; max-height: 260px; overflow: auto; margin: 0; padding: 0; border: 0; }
+  .names .ui-choice { width: 100%; } .names .ui-choice > span:last-child { margin-left: auto; color: var(--text-muted); }
+  .dlg { display: grid; gap: var(--sp-4); } .dlg p, .dlg ul { margin: 0; }
+  .sum { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); overflow-wrap: anywhere; }
+  .keepers { display: grid; gap: var(--sp-2); padding: 0; list-style: none; } .keepers li { display: grid; overflow-wrap: anywhere; } .keepers small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) {
+    tr.is-new > td { animation: none; } tr.is-new { animation: arrive 2.4s var(--ease-out); } tr[data-edit] { background: var(--wash-accent); } tr[data-edit] > td { background: none; padding-block: 0; } .edit { max-width: none; } .edit__row .ui-input { flex-basis: 100%; }
+    .bar .ui-control { max-width: none; }
+    .bar:has(.ui-bulk:not([hidden])) { position: fixed; inset: auto 0 0; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); margin: 0; }
+    .bar .ui-bulk { height: 52px; } .hint { display: none; }
+    body:has(.ui-bulk:not([hidden])) .ui-page { padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Product tags</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New tag</button></div>
+  </header>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div class="ui-stack" id="panel">
+    <div class="bar" data-ui-foot>
+      <div class="ui-control" id="find-box"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a tag" aria-label="Find a tag" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>
+      <div class="ui-bulk" id="bulk" role="group" aria-label="Selected tags" hidden><button class="ui-btn ui-btn--icon ui-btn--sm" id="none-btn" aria-label="Clear the selection"><i data-ui-icon="x"></i></button><b id="picked" role="status"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="merge">Merge</button><button class="ui-btn ui-btn--sm" id="delete">Delete</button><span class="hint" id="hint">Tick another one to merge</span></div>
+    </div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" id="table">
+      <thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all shown"></th>
+        <th data-h="name"><button class="ui-sort" data-by="name">Tag<i data-ui-icon="arrow-down"></i></button></th>
+        <th class="is-num" data-h="n"><button class="ui-sort" data-by="n">Products<i data-ui-icon="arrow-down"></i></button></th>
+        <th data-h="ago"><button class="ui-sort" data-by="ago">Last added<i data-ui-icon="arrow-down"></i></button></th>
+        <th>Used by</th><th class="do"><span class="ui-sr">Actions</span></th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <div id="empty" class="ui-empty" hidden></div>
+    <div class="more" id="more"></div>
+  </div>
+</main>
+
+<dialog class="ui-dialog" id="dm" aria-labelledby="dm-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dm-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body dlg"><fieldset class="names ui-choices" id="names"></fieldset><div class="sum" id="sum" role="status"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="merge" id="dm-go"></button></div>
+</dialog>
+<dialog class="ui-dialog" id="dd" aria-labelledby="dd-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dd-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body dlg" id="dd-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus id="dd-no">Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="delete" id="dd-go"></button></div>
+</dialog>
+
+<script>
+/* An online home shop: every tag anybody ever typed on a product, with how many products have it. */
+const RAW = 'oak:64,Oak:9,oakwood:3,walnut:31,pine:22,beech:14,birch:8,ash wood:4,teak:11,bamboo:19,rattan:17,wicker:6,cane:3,mango wood:7,plywood:5,cork:4,cotton:88,linen:52,Linen:4,wool:41,woollen:5,jute:16,hemp:3,velvet:27,boucle:9,bouclé:4,leather:23,faux leather:12,sheepskin:6,polyester:18,recycled polyester:7,felt:5,silk:2,glass:46,recycled glass:8,ceramic:57,ceramics:6,porcelain:12,stoneware:21,terracotta:13,marble:15,concrete:4,steel:38,stainless steel:26,brass:19,copper:7,iron:12,aluminium:9,aluminum:2,enamel:8,paper:14,plastic-free:11,living room:142,livingroom:6,bedroom:118,kitchen:97,bathroom:44,dining room:61,home office:73,office:12,hallway:29,kids room:24,childrens room:3,nursery:9,laundry:7,garden:26,balcony:18,patio:5,studio flat:4,white:77,off-white:18,cream:22,black:69,grey:58,gray:7,light grey:13,charcoal:16,blue:44,navy:21,green:39,sage:14,olive:12,pink:17,terracotta red:4,rust:9,mustard:11,yellow:8,natural:53,multicolour:6,multicolor:2,brass finish:3,modern:46,scandinavian:33,scandi:12,mid-century:28,midcentury:5,mid century modern:4,industrial:15,rustic:18,coastal:9,minimal:24,minimalist:6,vintage look:7,classic:19,traditional:8,boho:10,japandi:6,spring:12,summer:31,autumn:16,winter:38,christmas:27,xmas:5,Christmas 2024:0,Christmas 2025:19,easter:4,mothers day:14,mother\'s day:3,fathers day:9,back to school:11,boxing week:48,black friday:36,black friday 2024:0,cushion:12,cushions:43,Cushions:5,throw:9,throws:26,rug:6,rugs:28,curtain:4,curtains:19,blinds:14,lamp:17,lamps:31,bulb:9,candle:11,candles:21,vase:16,vases:3,mug:8,mugs:22,plates:19,bowls:24,cutlery:15,jar:7,jars:23,shelf:5,shelves:18,mirror:13,mirrors:2,clock:8,desk:11,desks:41,stool:7,stools:12,bench:9,basket:6,baskets:17,small:34,medium:41,large:39,extra large:8,xl:3,compact:19,foldable:14,stackable:16,extendable:11,flat pack:22,ready made:9,new:44,new in:3,bestseller:36,best seller:8,best sellers:2,staff pick:14,gift:47,gifts:9,gift idea:6,under $50:58,under $100:71,clearance:26,last chance:12,limited:5,free delivery:83,bulky item:31,made in australia:22,australian made:9,handmade:27,hand made:4,fair trade:12,eco:18,eco-friendly:21,organic:16,vegan:5,outdoor safe:19,dishwasher safe:42,machine washable:37,test:0,test 2:0,do not use:0,sale old:0,to check:2,import march:0,supplier b:1,photo missing:4,website relaunch:0,catalogue 2019:0,catalogue 2021:0,showroom:1,wholesale only:3,trade fair:0,returned stock:1,ask priya:0,seasonal old:0,pack of 4:6,pack of 6:9,set of 2:17';
+/* Places outside the products that look for a tag by name. */
+const RULES = { 'boxing week': 'Discount “Boxing Week”', clearance: 'Discount “Clearance 30% off”', 'free delivery': 'Shipping rule', 'bulky item': 'Shipping rule', cushions: 'Collection “Cushions”', bestseller: 'Home page', new: 'Home page' };
+const START = RAW.split(',').map((t, i) => { const [, name, n] = t.match(/^(.*):(\d+)$/); return { id: 't' + i, name, n: +n, ago: +n ? (i * 37) % (n > 20 ? 40 : 420) : null, rule: RULES[name] || '' }; });
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const products = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'product' : 'products'}`, tagsWord = (n) => `${n} ${n === 1 ? 'tag' : 'tags'}`;
+const lastly = (d) => (d === null ? 'Never' : d === 0 ? 'Today' : d === 1 ? 'Yesterday' : ui.date.text(ui.date.addDays(ui.date.today(), -d)));
+const VIEWS = [['all', 'All tags', () => true], ['never', 'Not on any product', (t) => !t.n], ['few', 'On 1 to 3 products', (t) => t.n > 0 && t.n < 4], ['rule', 'Used by a rule', (t) => t.rule]];
+let tags, view = 'all', sort = 'n', down = true, query = '', limit = 50, picked = new Set(), edit = null, fresh = null, above = null, next = 1000;
+
+const clean = (t) => t.trim().replace(/\s+/g, ' ');
+const twin = (name, id) => tags.find((t) => t.id !== id && t.name.toLowerCase() === clean(name).toLowerCase());
+/* Some products carry two of the tags that are merged: they count once. */
+const together = (list) => { const sum = list.reduce((s, t) => s + t.n, 0), both = Math.floor((sum - Math.max(...list.map((t) => t.n))) / 6); return { both, total: sum - both }; };
+
+function found() {
+  const test = VIEWS.find((v) => v[0] === view)[2];
+  const by = { name: (a, b) => a.name.localeCompare(b.name), n: (a, b) => a.n - b.n, ago: (a, b) => (b.ago ?? 1e6) - (a.ago ?? 1e6) }[sort];
+  return tags.filter((t) => test(t) && ui.matches(t.name, query)).sort((a, b) => by(a, b) * (down ? -1 : 1) || (b.id === above) - (a.id === above) || a.name.localeCompare(b.name)).sort((a, b) => (b.id === above) - (a.id === above));
+}
+const pencil = (t) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="edit" aria-label="Rename ${esc(t.name)}"><i data-ui-icon="edit"></i></button>`;
+function rowOf(t) {
+  if (edit === t.id) return editRow(t);
+  return `<tr data-id="${t.id}" class="${fresh === t.id ? 'is-new' : ''}" aria-selected="${picked.has(t.id)}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(t.name)}" ${picked.has(t.id) ? 'checked' : ''}></td>
+    <td data-m="title"><button class="tag" type="button" data-do="edit" title="Rename"><span>${ui.mark(t.name, query)}</span></button></td>
+    <td class="is-num" data-m="end">${t.n ? t.n.toLocaleString('en-AU') : '<span class="ui-muted">0</span>'}</td><td class="when" data-m="meta">${lastly(t.ago)}</td><td data-m="meta-end"><span class="rule">${esc(t.rule)}</span></td>
+    <td class="do">${pencil(t)}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="delete" aria-label="Delete ${esc(t.name)}"><i data-ui-icon="trash"></i></button></td></tr>`;
+}
+const editRow = (t) => `<tr data-edit data-id="${t.id}"><td class="is-check"></td><td data-m="title" colspan="5"><form class="edit" novalidate>
+  <div class="edit__row"><input class="ui-input" id="word" value="${esc(t.name)}" aria-label="${t.name ? 'New name for ' + esc(t.name) : 'Name of the new tag'}" aria-describedby="word-h" autocomplete="off" maxlength="40"><button class="ui-btn ui-btn--lg" id="word-go">${t.name ? 'Rename' : 'Add tag'}</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-do="stop">Cancel</button></div>
+  <p class="ui-help" id="word-h" role="status"></p></form></td></tr>`;
+
+function draw() {
+  const list = found(), page = list.slice(0, limit);
+  for (const id of picked) if (!list.some((t) => t.id === id)) picked.delete(id);
+  $('rows').innerHTML = (edit === 'new' ? editRow({ id: 'new', name: '', n: 0, rule: '' }) : '') + page.map(rowOf).join('');
+  document.querySelectorAll('[data-h]').forEach((th) => th.setAttribute('aria-sort', th.dataset.h === sort ? (down ? 'descending' : 'ascending') : 'none'));
+  VIEWS.forEach(([id, , test]) => { const b = $('figs').querySelector(`[data-value="${id}"] b`); if (b) b.textContent = tags.filter(test).length; });
+  $('more').innerHTML = list.length > page.length ? `<span>${page.length} of ${list.length} tags</span><button class="ui-btn" id="next">Show ${Math.min(50, list.length - page.length)} more</button>` : '';
+  const none = !list.length && edit !== 'new';
+  $('wrap').hidden = none; $('empty').hidden = !none; $('find-box').hidden = !tags.length;
+  if (none) $('empty').innerHTML = !tags.length ? '<i data-ui-art="box"></i><h3>No tags yet</h3><p>Tags turn up here when somebody types one on a product. You can also add them first.</p>'
+    : query ? `<h3>No tag matches “${esc(query)}”</h3><div class="ui-empty__actions"><button class="ui-btn" data-act="clear">Clear search</button><button class="ui-btn" data-act="add">Add “${esc(query)}”</button></div>` : '<h3>Nothing left here</h3><p>Every tag in this group has been dealt with.</p>';
+  bar(); if (edit) tell();
+}
+function bar() {
+  const list = found(), shown = list.slice(0, limit), n = picked.size;
+  $('all').checked = n > 0 && shown.every((t) => picked.has(t.id)); $('all').indeterminate = n > 0 && !$('all').checked;
+  $('bulk').hidden = !n; $('find-box').hidden = !!n || !tags.length;
+  $('picked').textContent = n ? `${n} selected` : ''; $('hint').hidden = n !== 1; $('merge').hidden = n < 2;
+}
+/* Says what the new name will do, while it is typed. An existing name turns the rename into a merge. */
+function tell() {
+  const t = tags.find((x) => x.id === edit) || { name: '', n: 0 }, name = $('word').value, other = twin(name, edit), changed = clean(name) !== t.name;
+  $('word-h').textContent = other ? (t.name ? `“${other.name}” already exists, on ${products(other.n)}. This puts the two together: ${products(together([t, other]).total)}.` : `“${other.name}” already exists, on ${products(other.n)}.`)
+    : !t.name ? 'Lower case, one word for one thing: cushions, not Cushion.' : changed ? `Changes it on ${products(t.n)}${t.rule ? ` and in ${t.rule}` : ''}.` : `On ${products(t.n)}${t.rule ? `, and used by ${t.rule}` : ''}.`;
+  $('word-go').textContent = !t.name ? 'Add tag' : other ? 'Merge' : 'Rename'; $('word-go').disabled = !t.name && !!other;
+}
+function start(id) { edit = id; fresh = null; draw(); $('word').focus(); $('word').select(); }
+function stop() { const id = edit; edit = null; draw(); ($('rows').querySelector(`[data-id="${id}"] .tag`) || $('new')).focus(); }
+function toast(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { tags = was; picked.clear(); edit = null; fresh = null; draw(); ui.say('Undone'); } }); }
+/* A tag that would land out of sight stands on top until the list is sorted, searched or changed. */
+function show(t) { fresh = t.id; edit = null; if (!found().slice(0, limit).includes(t)) { if (!found().includes(t)) { query = $('find').value = ''; if (view !== 'all') $('figs').querySelector('[data-value="all"]').click(); } fresh = above = t.id; } draw(); const row = document.querySelector('.is-new'); row?.scrollIntoView({ block: 'nearest' }); row?.querySelector('.tag').focus({ preventScroll: true }); }
+
+function join(list, keep, name = keep.name) {
+  const was = structuredClone(tags), { total } = together(list), rest = list.filter((t) => t !== keep);
+  keep.name = name; keep.n = total; keep.rule = [...new Set(list.map((t) => t.rule).filter(Boolean))].join(', '); keep.ago = Math.min(...list.map((t) => t.ago ?? 1e6)); if (keep.ago === 1e6) keep.ago = null;
+  tags = tags.filter((t) => !rest.includes(t)); picked.clear(); show(keep);
+  toast(`${tagsWord(list.length)} merged into ${name}, on ${products(total)}`, was);
+}
+let mine = [];
+function askMerge() {
+  mine = tags.filter((t) => picked.has(t.id)).sort((a, b) => b.n - a.n);
+  $('dm-t').textContent = `Merge ${tagsWord(mine.length)} into one`;
+  $('names').innerHTML = '<legend>Which name stays?</legend>' + mine.map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="keep" value="${t.id}" ${i ? '' : 'checked autofocus'}><span>${esc(t.name)}</span><span class="ui-num">${products(t.n)}</span></label>`).join('');
+  sum(); ui.open('dm');
+}
+const keeper = () => mine.find((t) => t.id === $('names').querySelector(':checked').value);
+function sum() {
+  const k = keeper(), { total, both } = together(mine), rules = mine.filter((t) => t !== k && t.rule).map((t) => t.rule);
+  $('sum').textContent = `${products(total)} will have “${k.name}”.${both ? ` ${both} of them had more than one of these tags.` : ''}${rules.length ? ` ${rules.join(' and ')} will look for “${k.name}” from now on.` : ''}`;
+  $('dm-go').textContent = `Merge into ${k.name}`;
+}
+let doomed = [];
+function askDelete(list) {
+  const held = list.filter((t) => t.rule); doomed = list.filter((t) => !t.rule); const n = doomed.reduce((s, t) => s + t.n, 0);
+  if (doomed.length && !n && !held.length) { drop(); return; }
+  $('dd-t').textContent = !doomed.length ? (held.length === 1 ? `${held[0].name} is still needed` : 'These tags are still needed') : doomed.length === 1 ? `Delete ${doomed[0].name}?` : `Delete ${tagsWord(doomed.length)}?`;
+  $('dd-b').innerHTML = (doomed.length ? `<p>${n ? `${doomed.length === 1 ? 'It comes' : 'They come'} off ${products(n)}. The products stay.` : 'No product has them.'}</p>` : '')
+    + (held.length ? `<div class="sum"><p style="margin-bottom:8px">${doomed.length ? `${tagsWord(held.length)} will stay, because a rule looks for ${held.length === 1 ? 'it' : 'them'}:` : `Rules look for ${held.length === 1 ? 'it' : 'them'} by name. Change the rule first, or merge the tag into another: the rule then follows.`}</p><ul class="keepers">${held.map((t) => `<li><b>${esc(t.name)}</b><small>${esc(t.rule)}</small></li>`).join('')}</ul></div>` : '');
+  $('dd-go').hidden = !doomed.length; $('dd-go').textContent = doomed.length === 1 ? 'Delete tag' : `Delete ${tagsWord(doomed.length)}`; $('dd-no').textContent = doomed.length ? 'Cancel' : 'Close';
+  ui.open('dd');
+}
+function drop() { const was = structuredClone(tags), names = doomed; tags = tags.filter((t) => !doomed.includes(t)); picked.clear(); draw(); toast(names.length === 1 ? `${names[0].name} deleted` : `${tagsWord(names.length)} deleted`, was); $('find').focus({ preventScroll: true }); }
+
+$('figs').innerHTML = VIEWS.map(([id, name], i) => `<button class="ui-fig" role="tab" data-value="${id}" aria-controls="panel" aria-selected="${!i}"><b></b><span>${name}</span></button>`).join('');
+$('figs').addEventListener('ui:change', (e) => { view = e.detail.value; limit = 50; edit = above = null; query = $('find').value = ''; picked.clear(); draw(); });
+$('find').addEventListener('input', () => { query = $('find').value.trim(); limit = 50; above = null; draw(); });
+document.querySelector('thead').addEventListener('click', (e) => { const by = e.target.closest('[data-by]')?.dataset.by; if (!by) return; above = null; if (sort === by) down = !down; else { sort = by; down = by !== 'name'; } draw(); });
+$('all').addEventListener('change', () => { found().slice(0, limit).forEach((t) => ($('all').checked ? picked.add(t.id) : picked.delete(t.id))); draw(); });
+let last = null;
+$('rows').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr'), t = tags.find((x) => x.id === tr?.dataset.id), what = e.target.closest('[data-do]')?.dataset.do;
+  if (what === 'stop') stop(); else if (what === 'edit' && t) start(t.id); else if (what === 'delete') askDelete([t]);
+  else if (e.target.matches('.ui-check')) {
+    const boxes = [...$('rows').querySelectorAll('.ui-check')], at = boxes.indexOf(e.target), from = e.shiftKey && last !== null ? last : at;
+    boxes.slice(Math.min(at, from), Math.max(at, from) + 1).forEach((b) => { b.checked = e.target.checked; const r = b.closest('tr'); r.setAttribute('aria-selected', b.checked); if (b.checked) picked.add(r.dataset.id); else picked.delete(r.dataset.id); });
+    last = at; bar();
+  }
+});
+$('rows').addEventListener('input', (e) => { if (e.target.id === 'word') { e.target.removeAttribute('aria-invalid'); tell(); } });
+$('rows').addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit) { e.preventDefault(); stop(); } });
+$('rows').addEventListener('submit', (e) => {
+  e.preventDefault(); const name = clean($('word').value), t = tags.find((x) => x.id === edit), other = twin(name, edit);
+  if (!name) { $('word').setAttribute('aria-invalid', 'true'); $('word-h').textContent = 'Type a name first.'; $('word').focus(); return; }
+  if (!t) { if (other) return; const was = structuredClone(tags), made = { id: 't' + next++, name, n: 0, ago: null, rule: '' }; tags.push(made); show(made); toast(`${name} added`, was); return; }
+  if (other) { join([t, other], other); return; }
+  if (name === t.name) { stop(); return; }
+  const was = structuredClone(tags), old = t.name; t.name = name; show(t); toast(`${old} is now ${name} on ${products(t.n)}`, was);
+});
+$('new').addEventListener('click', () => { picked.clear(); start('new'); scrollTo(0, 0); });
+$('none-btn').addEventListener('click', () => { picked.clear(); draw(); $('find').focus({ preventScroll: true }); });
+$('merge').addEventListener('click', askMerge); $('delete').addEventListener('click', () => askDelete(tags.filter((t) => picked.has(t.id))));
+$('names').addEventListener('change', sum);
+$('dm').addEventListener('close', () => { if ($('dm').returnValue === 'merge') join(mine, keeper()); });
+$('dd').addEventListener('close', () => { if ($('dd').returnValue === 'delete') drop(); });
+$('more').addEventListener('click', (e) => { if (e.target.id !== 'next') return; const at = limit; limit += 50; draw(); $('rows').querySelectorAll('.tag')[at]?.focus(); });
+$('empty').addEventListener('click', (e) => { const act = e.target.dataset.act; if (!act) return; const text = query; query = $('find').value = ''; if (act === 'add') { start('new'); $('word').value = text; tell(); } else { draw(); $('find').focus(); } });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; tags = s === 'empty' ? [] : structuredClone(START); picked.clear(); edit = fresh = above = null; query = $('find').value = ''; view = s === 'never-used' ? 'never' : 'all';
+  const ids = (...names) => names.map((n) => tags.find((t) => t.name === n).id);
+  if (s === 'never-used') sort = 'name', down = false; else sort = 'n', down = true;
+  if (s === 'selected' || s === 'merging') { query = $('find').value = 'cush'; ids('cushions', 'cushion', 'Cushions').forEach((id) => picked.add(id)); }
+  $('figs').querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === view));
+  $('figs').hidden = !tags.length; draw();
+  queueMicrotask(() => requestAnimationFrame(() => { if (s === 'renaming') { start(ids('living room')[0]); $('word').value = 'lounge room'; tell(); } if (s === 'merging') askMerge(); }));
+});
+</script>
+</body>
+</html>

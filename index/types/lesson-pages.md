@@ -3,7 +3,7 @@
 
 Follow one lesson, try it out, and move on once I have got it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: lesson player, course player, video lesson, learning page, tutorial player, training module page, LMS lesson page, e-learning lesson, microlearning, virtual classroom, course content page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -30,27 +30,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Video lesson with outline (`video-lesson-with-outline`)
 
-The video on top, its transcript, practice and notes in tabs, all lessons beside it. Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks. Avoid when: Content changes every month, or people come back to look up single facts.
+The video on top, its transcript, practice and notes in tabs, all lessons beside it. Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks. Avoid when: Content changes every month, or people come back to look up single facts. In the test: Calm and familiar. Resume, watch, or read the words below. The practice is a tab away and easy to pass by.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/video-lesson-with-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/video-lesson-with-outline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/video-lesson-with-outline.html)
 
 ### 2. Reading lesson page (`reading-lesson-page`)
 
-One text from top to bottom, with a short check between the parts and practice at the end. Best for: Theory, rules, onboarding and policy training, and everything people look up again or print. Avoid when: The skill lies in the hands or in the order of movements, or readers are not at ease with long text.
+One text from top to bottom, with a short check between the parts and practice at the end. Best for: Theory, rules, onboarding and policy training, and everything people look up again or print. Avoid when: The skill lies in the hands or in the order of movements, or readers are not at ease with long text. In the test: The quickest to use as a reader: no press to understand it, one to reach any part, and it opens where you stopped.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/reading-lesson-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/reading-lesson-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/reading-lesson-page.html)
 
 ### 3. Split-screen lesson with exercise (`split-screen-lesson-with-exercise`)
 
-Explanation and task on the left, the place to do it on the right, answers at once. Best for: Skills that can be done and checked on a screen: code, queries, spreadsheets, sums, languages, your own software. Avoid when: Most people learn on a phone, or an answer cannot be judged by a rule.
+Explanation and task on the left, the place to do it on the right, answers at once. Best for: Skills that can be done and checked on a screen: code, queries, spreadsheets, sums, languages, your own software. Avoid when: Most people learn on a phone, or an answer cannot be judged by a rule. In the test: You learn by the first press. The mistake happens under your hands and the next step explains it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/split-screen-lesson-with-exercise.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/split-screen-lesson-with-exercise-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/split-screen-lesson-with-exercise.html)
 
 ### 4. Card-by-card lesson (`card-by-card-lesson`)
 
-One small step fills the screen; press Continue, and answer a question now and then. Best for: Short staff training and daily practice, mostly on phones, in five free minutes. Avoid when: The subject needs long arguments, comparisons across several steps, or looking up later.
+One small step fills the screen; press Continue, and answer a question now and then. Best for: Short staff training and daily practice, mostly on phones, in five free minutes. Avoid when: The subject needs long arguments, comparisons across several steps, or looking up later. In the test: No doubt about what to do next, best in the hand. Many presses, and the thread is cut into pieces.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/card-by-card-lesson.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/card-by-card-lesson.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/card-by-card-lesson-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/card-by-card-lesson.html)
 
 ### 5. Live class page (`live-class-page`)
 
-The teacher’s screen large, questions and people beside it, the recording there later. Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course. Avoid when: Learners live in distant time zones, or the same talk is held every week.
+The teacher’s screen large, questions and people beside it, the recording there later. Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course. Avoid when: Learners live in distant time zones, or the same talk is held every week. In the test: The best place to ask and the worst to look something up. Everything else has to wait for the recording.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/live-class-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/live-class-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/live-class-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/live-class-page.html)
 
 ## Pitfalls
@@ -67,6 +67,31 @@ The teacher’s screen large, questions and people beside it, the recording ther
 - Next is offered twice as loudly as practice. Put practice first at the end of a video, and next lesson after it.
 - A double press on Continue turns two steps, and the skipped one is never seen. Take the first press only.
 - The lesson teaches a key or a gesture that does nothing in its own exercise. Whatever the text tells people to press has to work there.
+
+## Test results
+
+agent-driven browser session, same goals on every option. First pass by position from pictures, then every goal again on the final version. Presses count clicks and taps, not typed letters or scrolling. The live class was measured during the class., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Looking up one fact again, and coming back after a break: **Reading lesson page**. One press to the shortcut at 1280 px and 4 presses for the whole interrupted goal. The cards needed 16 for the same.
+- Best for A skill that is practised on the screen, at a computer: **Split-screen lesson with exercise**. The first press is already the exercise. Reason and cure came after 2 presses, and every wrong formula tried got its own answer.
+- Best for A normal course with many lessons, where people have to see it done: **Video lesson with outline**. All five goals reached, first press right each time. One press goes on from the same second, and the shortcut was in the transcript without playing.
+- Best for Short lessons on a phone: **Card-by-card lesson**. Always one button at the thumb and nothing lost on leaving. The price is the most presses: 16 for the hard goal, 6 before the cure is told.
+- Best for Getting an answer from the teacher: **Live class page**. 2 presses against 3 elsewhere, and the question is in front of the teacher at once instead of on the next weekday. The four other goals had to wait for the recording.
+
+Goals:
+1. The amounts under the first person come out as nothing. Find out why, and what has to be typed instead.
+2. Have a go at it, until something tells you that you have it.
+3. You forgot only the keyboard shortcut. Look that up, without going through everything again.
+4. You are stuck. Get your problem in front of somebody who knows.
+5. Hard: you are called away halfway. Leave, come back, pick up where you were, finish, and start the following one.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Video lesson with outline | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 5.4 | 0 |
+| Reading lesson page | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
+| Split-screen lesson with exercise | 5/5 | 3.6 | 5/5 | 6.4 | 5/5 | 4.6 | 5/5 | 5.4 | 0 |
+| Card-by-card lesson | 5/5 | 6.2 | 5/5 | 5.6 | 5/5 | 6.2 | 5/5 | 6 | 0 |
+| Live class page | 1/5 | 1.4 | 2/5 | 3.2 | 1/5 | 0.8 | 2/5 | 3.2 | 3 |
 
 ## Often used with it
 

@@ -4,12 +4,12 @@
 Visits, tests, medicines and letters in one list by date. Filter by kind or search.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long histories, several clinics, a new doctor, and questions such as “when was my last tetanus shot?”
 - Avoid when: People come for one value, or the record holds fewer than about five entries.
 - Gains: Shows what came after what; One place for entries from every clinic; Gaps are visible, with a way to fill them
-- Costs: Gets long: needs years, filters and search; What counts today has to be repeated at the side; Values are inside the entries
+- Costs: Gets long: needs years, filters and search; What counts today has to be repeated: at the side, on a phone after the last entry; Values are inside the entries
 - Seen in: NHS Wales App, Elation Health, MedicalDirector Helix
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/medical-timeline.html (add `?state=letters-only`, `?state=first-visit`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/medical-timeline-phone.jpg)
@@ -36,7 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Newest first. On one day, the later entry stands on top
-- Search looks in title, outcome, place, full text, kind and year, inside the chosen kind
+- Search looks in title, outcome, place, full text, kind and year, inside the chosen kind. It also knows everyday words: “bone” finds “Broken left wrist”, “antibiotic” finds the penicillin allergy
+- If the word is only in the full text, that text shows under the entry with the word marked
+- Only the list and the years change while somebody types. The search field keeps its cursor and its undo
 - Pinned box, coming dates and gaps show only when all kinds are shown and nothing is searched
 - Years without entries are left out of the year list
 - Kinds without entries are left out of the filter
@@ -63,13 +65,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Kinds and years become two strips that scroll sideways, with the search between them. The date stands above the title, and the round marks stay at the left edge.
+Kinds and years become two strips that scroll sideways, with the search between them. The date stands above the title, and the round marks stay at the left edge. “What counts now” comes after the last entry, so search is the short way to an allergy.
 
 ## Accessibility
 
 - Each year is a heading with an ordered list, dates are time elements
 - The round mark is named by its kind, so the kind is not only an icon
-- The number of entries is announced after a filter
+- The number of entries is announced after a filter, and when typing stops
 - The dashed line for future dates is repeated in the heading “What comes next”
 
 ## Wording
@@ -89,3 +91,12 @@ Kinds and years become two strips that scroll sideways, with the search between 
 - [Health summary by topic](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
+
+## Tested by agents, not by people
+
+- Feel: The place to ask when something happened. Search does the work, the list gives the story.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 5.6 of 7
+- Easy: Typing “bone” finds the wrist, the date and the hospital at once; What needs the patient is pinned above the events; The next dates and who reads the open result stand on the first screen
+- Hard: Whether a dose worked is not in the entries: Medicines shows only the reading before; On a phone the present state comes after 21 entries
+- Still open: Coming dates run from the farthest to the nearest, which is right for the line but puts next December first
+- Verdict: ship

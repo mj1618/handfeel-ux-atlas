@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List and detail on a kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lk { position: relative; width: 100%; height: 100%; min-height: 1080px; overflow: hidden; display: grid; grid-template-rows: 474px 1fr; background: var(--bg); color: var(--text); font-size: 22px; line-height: 30px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .lk button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; } .lk button:active { transform: scale(.985); }
+  .lk-way { position: relative; padding: 32px 36px 20px; display: flex; flex-direction: column; background: var(--surface); }
+  .lk-way h1 { margin: 0; font-size: 38px; line-height: 46px; font-weight: 750; letter-spacing: -.015em; overflow-wrap: anywhere; } .lk-way h1:focus { outline: 0; } .lk-way .sub { margin: 2px 0 14px; font-size: 26px; line-height: 34px; font-weight: 600; color: var(--accent); }
+  .lk-maps { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; } .lk-maps figure { margin: 0; display: flex; flex-direction: column; min-height: 0; } .lk-maps figcaption { font-size: 20px; line-height: 28px; font-weight: 650; padding-bottom: 6px; } .lk-maps svg { flex: 1; min-height: 0; width: 100%; background: var(--bg); border-radius: 16px; } .lk-maps text { font: 650 19px var(--font-ui); fill: var(--text); }
+  .lk-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; font-size: 20px; line-height: 27px; } .lk-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; } .lk-steps i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--bg); font-style: normal; font-weight: 700; }
+  .lk-warn { padding: 20px 24px; border-radius: 16px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); font-size: 24px; line-height: 34px; } .lk .lk-warn button { display: block; margin-top: 14px; min-height: 64px; padding: 0 26px; border-radius: 32px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .lk-do { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px 36px 0; } .lk .lk-do button { height: 76px; border-radius: 38px; font-size: 24px; font-weight: 650; background: var(--accent); color: var(--on-accent); } .lk .lk-do .plain { background: var(--surface-2); color: var(--text); } .lk .lk-do button:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .lk-said { grid-column: 1 / -1; min-height: 30px; text-align: center; font-weight: 600; } .lk-said.bad { color: var(--bad); }
+  .lk-pick { display: flex; flex-direction: column; min-height: 0; }
+  .lk-tabs { display: flex; gap: 8px; padding: 2px 36px 10px; } .lk .lk-tabs button { flex: 1; height: 64px; border-radius: 16px; font-size: 22px; font-weight: 600; background: var(--surface-2); } .lk .lk-tabs [aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .lk-rows { list-style: none; margin: 0; padding: 0 36px; height: 306px; } .lk .lk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; height: 74px; margin-bottom: 2px; padding: 0 20px; border-radius: 16px; text-align: left; background: var(--surface); } .lk-row b { font-size: 25px; line-height: 32px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lk-row span { color: var(--text-muted); font-size: 20px; } .lk-row[aria-pressed=true] { background: var(--accent) !important; color: var(--on-accent) !important; } .lk-row[aria-pressed=true] span { color: inherit; }
+  .lk-pages { display: grid; grid-template-columns: 76px 1fr 76px; gap: 10px; align-items: center; padding: 4px 36px 0; } .lk .lk-pages .go { height: 68px; border-radius: 34px; background: var(--surface-2); display: grid; place-items: center; } .lk .lk-pages .go:disabled { opacity: .35; cursor: default; } .lk-pages svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .lk-mid { display: flex; justify-content: center; align-items: center; gap: 6px; font-weight: 600; } .lk .lk-mid button { min-width: 92px; height: 64px; border-radius: 16px; font-size: 22px; font-weight: 650; } .lk .lk-mid [aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--text); }
+  .lk-still { position: absolute; z-index: 5; inset: 0; display: grid; place-items: end center; padding-bottom: 210px; background: color-mix(in oklab, var(--text) 45%, transparent); } .lk-still[hidden] { display: none; } .lk-still div { width: 560px; padding: 34px; border-radius: 28px; text-align: center; background: var(--surface); box-shadow: var(--shadow); } .lk-still b { font-size: 34px; line-height: 42px; } .lk-still p { margin: 6px 0 22px; } .lk .lk-still button { width: 100%; height: 84px; border-radius: 42px; background: var(--accent); color: var(--on-accent); font-size: 26px; font-weight: 650; }
+  .lk-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: lk-go 900ms var(--ease-out); } .lk-line.two { animation-delay: 700ms; animation-fill-mode: backwards; } @keyframes lk-go { from { stroke-dashoffset: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lk * { animation: none !important; transform: none !important; } }
+</style>
+<main class="lk" id="lk">
+  <section class="lk-way" id="way" aria-label="The way"></section>
+  <section class="lk-pick" aria-label="Where to">
+    <div class="lk-do" id="do"></div>
+    <div class="lk-tabs" id="tabs" role="group" aria-label="Look for"></div>
+    <ul class="lk-rows" id="rows"></ul>
+    <div class="lk-pages"><button class="go" id="less" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div class="lk-mid" id="mid"></div><button class="go" id="more" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div>
+  </section>
+  <section class="lk-still" id="still" role="dialog" aria-modal="true" aria-labelledby="stillT" hidden><div><b id="stillT">Still looking?</b><p id="stillN"></p><button>Yes, keep this open</button></div></section>
+</main>
+<script>
+/* A medical centre with three floors. Every floor has rooms 1 to 4 above the corridor and 5 to 8 below it.
+   name | floor and room */
+const D = `Blood tests|0-1
+Children's clinic|1-6
+Dentist|2-2
+Ear, nose and throat|1-3
+Emergency|0-4
+Eye clinic|1-1
+Heart clinic|2-3
+Occupational health, travel vaccinations and medical certificates|2-8
+Pharmacy|0-3
+Physiotherapy|1-7
+Skin clinic|2-6
+Women's health|2-7
+X-ray and scans|0-2|moved`, P = `Adams, Ruth|1-1
+Bennett, Claire|2-3
+Carter, James|1-6
+Chen, Mei|1-3|out
+Dvorak, Pavel|2-2
+Farrow, Alice|2-7
+Grant, Oliver|1-7
+Haddad, Nadia|2-6
+Hughes, Taylor|1-1
+Ingram, Paul|2-3
+Kaya, Deniz|1-6
+Lewis, Amara|2-3
+Lindgren, Emma|2-7
+Morgan, David|2-2
+Nair, Priya|1-3
+Nolan, Peter|0-4
+Osei, Daniel|0-4
+Patel, Jasmine|1-6
+Quill, Dorothea|2-6
+Reid, Callum|1-7
+Shaw, Ivy|2-8
+Tran, Linh|1-1
+Vandenbroucke-Fitzgerald, Annelise|2-7
+Whitfield, Grace|2-2
+Young, Marcus|2-8`, O = `Café|0-4x
+Cash machine|0-3x
+Chapel|1-8
+Lost property|0-1x
+Toilets, ground floor|0-2x
+Toilets, level 1|1-4
+Toilets, level 2|2-4`;
+const rows = (t, who) => t.split('\n').map((l) => { const [n, at, how] = l.split('|'), [f, r] = at.replace('x', '').split('-').map(Number); return { name: who ? 'Dr ' + n : n, floor: f, room: at.endsWith('x') ? 0 : r, spot: r, how: how || '' }; });
+const LISTS = [['Departments', rows(D)], ['Doctors', rows(P, true)], ['Other places', rows(O)]], FLOOR = ['Ground floor', 'Level 1', 'Level 2'], LETTERS = [['A–F', 'A'], ['G–L', 'G'], ['M–R', 'M'], ['S–Z', 'S']], N = 4;
+const $ = (id) => document.getElementById(id), no = (p) => `${p.floor}.0${p.room}`, count = (n) => ['first', 'second', 'third', 'fourth'][n - 1];
+let tab = 0, page = 0, now = null, printed = 0, printing = 0, idleT = 0, tick = 0;
+
+/* The plan: a corridor, the lift at its left end, the way in at the bottom. Rooms stand at 88, 146, 224 and 282. */
+const X = [88, 146, 224, 282], roomX = (r) => X[(r - 1) % 4], LX = 30, IN = 185;
+function plan(floor, to, route, cls = '') {
+  const rooms = X.flatMap((x, i) => [[x, 14, i + 1], [x, 116, i + 5]]).map(([x, y, r]) => { const on = to && to.spot === r; return `<rect x="${x - 25}" y="${y}" width="50" height="50" rx="7" fill="${on ? 'var(--accent)' : 'var(--surface-2)'}"/>${on && to.room ? `<text x="${x}" y="${y + 32}" text-anchor="middle" style="fill:var(--on-accent)">${no(to)}</text>` : ''}`; }).join('');
+  return `<svg viewBox="0 0 320 196" role="img" aria-label="Map of ${FLOOR[floor].toLowerCase()}">${rooms}<rect x="${LX - 23}" y="64" width="46" height="52" rx="7" fill="none" stroke="var(--text)" stroke-width="2.5"/><text x="${LX}" y="97" text-anchor="middle">Lift</text>${route ? `<path class="lk-line ${cls}" pathLength="1" d="${route}" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : ''}${floor === 0 ? `<circle cx="${IN}" cy="158" r="10" fill="var(--text)" stroke="var(--bg)" stroke-width="3"/><text x="${IN}" y="190" text-anchor="middle">You are here</text>` : ''}</svg>`;
+}
+const said = (p) => p.name.replace(/^Dr (.+), (.+)$/, 'Dr $2 $1');
+const door = (p) => `M${roomX(p.spot)} 90V${p.spot < 5 ? 68 : 112}`;
+function way(p) { /* the words are worked out from the same plan, so the map and the text cannot disagree */
+  const x = roomX(p.spot), up = p.spot < 5, k = ((p.spot - 1) % 4) + 1, what = p.room ? `Room ${no(p)}` : 'It';
+  if (p.floor === 0) { const right = x > IN, n = right ? k - 2 : 3 - k; return { maps: `<figure><figcaption>Ground floor, where you are now</figcaption>${plan(0, p, `M${IN} 146V90H${x}` + door(p).replace(/M\d+ 90/, ''))}</figure>`, steps: [`Walk ahead and turn ${right ? 'right' : 'left'}.`, `${what} is the ${count(n)} door on the ${right === up ? 'left' : 'right'}.`] }; }
+  return { maps: `<figure><figcaption>Ground floor, where you are now</figcaption>${plan(0, null, `M${IN} 146V90H60`)}</figure><figure><figcaption>${FLOOR[p.floor]}</figcaption>${plan(p.floor, p, `M60 90H${x}` + door(p).replace(/M\d+ 90/, ''), 'two')}</figure>`, steps: [`Turn left and take the lift to ${FLOOR[p.floor].toLowerCase()}.`, `${what} is the ${count(k)} door on the ${up ? 'left' : 'right'}.`] };
+}
+function paintWay() {
+  const p = now, w = $('way');
+  if (!p) w.innerHTML = `<h1 tabindex="-1">Where do you want to go?</h1><p class="sub">Choose below and see the way.</p><div class="lk-maps"><figure><figcaption>Ground floor, where you are now</figcaption>${plan(0)}</figure></div>`;
+  else if (p.how === 'out') w.innerHTML = `<h1 tabindex="-1">${said(p)}</h1><p class="sub">Not here today</p><div class="lk-warn">Dr Nair sees these patients today. Appointments stay at the same time.<button data-see="Dr Nair, Priya">Show the way to Dr Nair</button></div>`;
+  else if (p.how === 'moved') w.innerHTML = `<h1 tabindex="-1">${said(p)}</h1><p class="sub">Moved until Friday</p><div class="lk-warn">The scan room is being repaired. Please go to the eye clinic on level 1 and say you came for X-ray.<button data-see="Eye clinic">Show the way to the eye clinic</button></div>`;
+  else { const r = way(p); w.innerHTML = `<h1 tabindex="-1">${said(p)}</h1><p class="sub">${FLOOR[p.floor]}${p.room ? `, room ${no(p)}` : ''}</p><div class="lk-maps">${r.maps}</div><ol class="lk-steps">${r.steps.map((s, i) => `<li><i>${i + 1}</i>${s}</li>`).join('')}</ol>`; }
+  const ok = p && !p.how; $('do').innerHTML = `<button id="print" ${ok ? '' : 'disabled'}>Print the way</button><button class="plain" id="over" ${p ? '' : 'disabled'}>Start over</button><div class="lk-said" id="said" role="status"></div>`;
+}
+function paintList() {
+  const all = LISTS[tab][1], pages = Math.ceil(all.length / N); page = Math.max(0, Math.min(pages - 1, page));
+  $('tabs').innerHTML = LISTS.map(([t], i) => `<button data-t="${i}" aria-pressed="${i === tab}">${t}</button>`).join('');
+  $('rows').innerHTML = all.slice(page * N, page * N + N).map((p) => `<li><button class="lk-row" data-n="${p.name}" aria-pressed="${p === now}"><b>${p.name}</b><span>${p.how === 'out' ? 'Not here today' : p.how === 'moved' ? 'Moved' : FLOOR[p.floor]}</span></button></li>`).join('');
+  $('less').disabled = !page; $('more').disabled = page === pages - 1;
+  $('mid').innerHTML = tab === 1 ? LETTERS.map(([t, l], i) => { const from = Math.floor(first(l) / N), to = i < 3 ? Math.floor(first(LETTERS[i + 1][1]) / N) : 99; return `<button data-l="${l}" aria-pressed="${page >= from && page < Math.max(to, from + 1)}">${t}</button>`; }).join('') : `Page ${page + 1} of ${pages}`;
+}
+const first = (l) => LISTS[1][1].findIndex((p) => p.name[3] >= l), find = (n) => LISTS.flatMap((l) => l[1]).find((p) => p.name === n);
+function choose(p) { if (printing) return; now = p; paintWay(); paintList(); hf.announce(p.how ? `${said(p)}. ${$('way').querySelector('.sub').textContent}` : `${said(p)}. ${FLOOR[p.floor]}. ${way(p).steps.join(' ')}`); }
+function print() {
+  printing = 1; const b = $('print'); b.disabled = true; b.textContent = 'Printing'; $('over').disabled = true;
+  setTimeout(() => { printing = 0; printed += 1; paintWay(); const bad = printed % 3 === 2; $('said').className = `lk-said${bad ? ' bad' : ''}`; $('said').textContent = bad ? 'No paper left. Take a photo of the map instead.' : 'Take your map from the slot below.'; if (!hf.preview) $('print').focus({ preventScroll: true }); }, 1400);
+}
+function reset() { now = null; tab = page = 0; $('still').hidden = true; clearInterval(tick); paintWay(); paintList(); }
+/* A stranger walks away: the next person must find the first screen. */
+function awake() { if (hf.preview) return; clearTimeout(idleT); clearInterval(tick); $('still').hidden = true; if (now || tab || page) idleT = setTimeout(ask, 45000); }
+function ask() { let n = 15; const t = () => { $('stillN').textContent = `This closes in ${n} seconds.`; if (n-- <= 0) reset(); }; $('still').hidden = false; $('still').querySelector('button').focus({ preventScroll: true }); t(); tick = setInterval(t, 1000); }
+addEventListener('pointerdown', (e) => { if ($('still').hidden) awake(); else e.preventDefault(); }, true);
+$('still').addEventListener('click', awake);
+$('lk').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.closest('#still')) return;
+  if (b.dataset.t) { tab = +b.dataset.t; page = 0; paintList(); $('tabs').children[tab].focus({ preventScroll: true }); }
+  else if (b.dataset.n) { choose(find(b.dataset.n)); $('rows').querySelector('[aria-pressed=true]')?.focus({ preventScroll: true }); }
+  else if (b.dataset.see) { const p = find(b.dataset.see); tab = LISTS.findIndex((l) => l[1].includes(p)); page = Math.floor(LISTS[tab][1].indexOf(p) / N); choose(p); $('way').querySelector('h1').focus({ preventScroll: true }); }
+  else if (b.dataset.l) { page = Math.floor(first(b.dataset.l) / N); paintList(); $('mid').querySelector(`[data-l="${b.dataset.l}"]`).focus({ preventScroll: true }); }
+  else if (b.id === 'less' || b.id === 'more') { page += b.id === 'more' ? 1 : -1; paintList(); hf.announce(`Page ${page + 1}`); if (b.disabled) $(b.id === 'more' ? 'less' : 'more').focus({ preventScroll: true }); }
+  else if (b.id === 'print') print(); else if (b.id === 'over') { reset(); $('way').querySelector('h1').focus({ preventScroll: true }); }
+  awake();
+});
+addEventListener('keydown', (e) => { awake(); if (e.key === 'Escape' && now && !printing) { reset(); return; } const r = [...$('rows').querySelectorAll('.lk-row')], i = r.indexOf(document.activeElement); if (i >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); r[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } });
+paintWay(); paintList();
+if (hf.preview) { page = 1; choose(find('Heart clinic')); const run = ['Eye clinic', "Children's clinic", 'Blood tests', 'Heart clinic']; let k = 0; setInterval(() => { if (hf.paused || document.hidden) return; const p = find(run[k++ % run.length]); page = Math.floor(LISTS[0][1].indexOf(p) / N); choose(p); }, 3200); }
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

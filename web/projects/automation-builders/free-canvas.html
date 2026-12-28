@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations: workflow canvas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .frame { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); z-index: 3; background: var(--surface); }
+  .bar__name { flex: 1 1 160px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar__acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stage { position: relative; min-height: 0; overflow: hidden; background: var(--bg); }
+  .view { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; background-image: radial-gradient(circle, var(--line-press) 1px, transparent 1.2px); } .view.is-pan { cursor: grabbing; }
+  .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; } .world svg.wires { position: absolute; left: 0; top: 0; overflow: visible; width: 1px; height: 1px; pointer-events: none; } .wires path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .wires path.on { stroke: var(--accent); stroke-width: 2; } .wires path.pull { stroke: var(--accent); stroke-dasharray: 4 4; }
+  .node { position: absolute; width: 200px; height: 60px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; align-items: center; padding: 6px 10px 6px 9px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 17px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; touch-action: none; user-select: none; } .node:hover { border-color: var(--text-muted); } .node > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .node__i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); background: var(--surface-2); } .node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node.is-bad { border-color: var(--bad); } .node.is-target { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); } .node.is-drag { box-shadow: var(--shadow); cursor: grabbing; z-index: 2; }
+  .port { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: crosshair; touch-action: none; transform: scale(var(--inv, 1)); } .port::before { content: ""; width: 9px; height: 9px; border: 1.5px solid var(--line-field); border-radius: 50%; background: var(--surface); } .port:hover::before { border-color: var(--accent); background: var(--accent); } .port.is-free { border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); } .port.is-free::before { display: none; } .port.is-free:hover { color: var(--accent); border-color: var(--accent); } .port.is-bad { border-color: var(--bad); color: var(--bad); }
+  .is-far .port:not(.is-free) { display: none; }
+  .tag { position: absolute; transform: translate(-50%, 0); padding: 0 7px; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: 12px; line-height: 18px; font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; }
+  .warn { position: absolute; display: flex; gap: 4px; align-items: center; color: var(--bad); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; pointer-events: none; }
+  .tools { position: absolute; left: 50%; transform: translateX(-50%); bottom: 16px; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .tools output { min-width: 48px; align-self: center; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--fs-13); } .tools hr { width: 1px; height: auto; margin: 4px; border: 0; background: var(--line); }
+  .mini { position: absolute; right: 16px; bottom: 16px; width: 172px; height: 132px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); cursor: pointer; overflow: hidden; } .mini svg { display: block; width: 100%; height: 100%; } .mini rect { fill: var(--line-field); } .mini .bad { fill: var(--bad); } .mini .on { fill: var(--accent); } .mini .box { fill: var(--wash-accent); stroke: var(--accent); }
+  .side { position: absolute; right: 0; top: 0; bottom: 0; width: 320px; overflow: auto; padding: 20px 20px 32px; border-left: 1px solid var(--line); background: var(--surface); z-index: 2; } .has-side .mini { right: 336px; } .has-side .tools { left: calc(50% - 160px); }
+  .set { display: grid; gap: 20px; } .set__h { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .set__h h2, .set h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .set h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; }
+  .outs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .outs li { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--line); } .outs li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .outs small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .outs .is-bad { color: var(--bad); }
+  .probs { margin: 0; padding: 4px; list-style: none; } .probs button { display: grid; gap: 1px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .probs button:hover { background: var(--wash-1); } .probs small { color: var(--text-muted); font-size: var(--fs-13); }
+  /* the same as a list */
+  .list { position: absolute; inset: 0; overflow: auto; padding: 20px 24px 64px; background: var(--surface); } .list ol { margin: 0; padding: 0; list-style: none; max-width: 640px; } .list ol ol { margin: 0 0 8px 17px; padding-left: 18px; border-left: 1px solid var(--line-field); } .list .path { margin: 8px 0 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); color: var(--text); }
+  .row { display: grid; grid-template-columns: 24px 24px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; min-height: 40px; padding: 4px 8px; margin-left: -8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-pressed="true"] { background: var(--wash-accent); } .row > .n { color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: right; } .row small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--bad); } .goes { margin: 0; padding: 6px 0 6px 32px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .frame { height: 100dvh; } .bar { padding: 10px 16px; } .side { display: none; } .mini { display: none; } .has-side .mini { right: 16px; } .has-side .tools { left: 50%; } .list { padding: 12px 16px 64px; } .bar__acts { width: 100%; } .bar__acts #go { margin-left: auto; } .row { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="bar"><div class="bar__name"><h1>Enquiry routing</h1><span class="ui-badge" id="on">Off</span></div>
+    <div class="bar__acts"><span class="ui-segment" role="group" aria-label="Show as" id="as"><button aria-pressed="true" data-value="map">Map</button><button aria-pressed="false" data-value="list">List</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="probs" data-ui-popover="problist" data-ui-align="end"><i data-ui-icon="alert"></i><span></span></button><button class="ui-btn ui-btn--primary" id="go">Turn on</button></div></header>
+  <div class="stage" id="stage">
+    <section class="view" id="view" aria-label="Map of the steps. Arrow keys go from step to step."><div class="world" id="world"></div></section>
+    <div class="tools" id="tools" role="group" aria-label="View"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-z="-1" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><output id="pct"></output><button class="ui-btn ui-btn--ghost ui-btn--icon" data-z="1" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><hr><button class="ui-btn ui-btn--ghost" data-z="fit">Fit</button><button class="ui-btn ui-btn--ghost" data-z="tidy">Tidy up</button></div>
+    <button class="mini" id="mini" aria-label="Small map: press to go there" tabindex="-1"></button>
+    <section class="list" id="list" aria-label="The steps as a list" hidden></section>
+    <aside class="side" id="side" aria-label="Settings" hidden><div id="panel"></div></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Settings of this step"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="sheet-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<div class="ui-popover ui-popover--flush" id="problist" popover aria-label="To fix"><ul class="probs" id="problems"></ul></div>
+<div class="ui-menu ui-menu--sheet" id="add" popover aria-label="What comes next"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a step" aria-label="Find a step"></label><div role="menu" aria-label="Steps" id="kinds"></div><p class="ui-menu__none" hidden>No step by that name</p></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, W = 200, H = 60, GX = 28, GY = 46;
+  const FORK = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v5M10 8c0 4-5 2-5 7M10 8c0 4 5 2 5 7M3 13l2 2.5 2-2.5M13 13l2 2.5 2-2.5"/></svg>';
+  const K = { email: ['Send email', 'mail', 'Subject', (t) => `Email “${t}”`], text: ['Send text message', 'mobile', 'Send it to', (t) => `Text ${t}`], task: ['Create task', 'check-circle', 'What to do', (t) => `Task “${t}”`], give: ['Assign', 'user', 'Give it to', (t) => `Give to ${t}`], stage: ['Change stage', 'columns', 'Stage', (t) => `Move to “${t}”`], ticket: ['Open ticket', 'inbox', 'Queue', (t) => `Open a ticket in ${t}`], wait: ['Wait', 'clock', 'How long', (t) => `Wait ${t}`], check: ['Check a condition', '', 'Question', (t) => t], start: ['When this happens', 'bolt', 'What starts it', (t) => t] };
+  const pic = (k) => (k === 'check' ? FORK : icon(K[k][1])), says = (s) => (s.text ? K[s.kind][3](s.text) : K[s.kind][0]);
+  /* a step: kind, text, outs { path name: id of the next step }, end: it is meant to end here */
+  const first = () => { const s = {}, add = (id, kind, text, outs = {}, end = false) => { s[id] = { id, kind, text, outs, end, x: 0, y: 0 }; };
+    add(1, 'start', 'Contact form is sent', { '': 2 }); add(2, 'check', 'What is it about?', { Quote: 3, Support: 13, Job: 17 }); add(3, 'check', 'Already a customer?', { Yes: 4, No: 5 }); add(4, 'give', 'their account owner', { '': 6 }); add(5, 'give', 'the sales team in turn', { '': 6 }); add(6, 'email', 'Thanks for your enquiry', { '': 7 }); add(7, 'wait', '2 days', { '': 8 }); add(8, 'check', 'Have they replied?', { Yes: 9, No: 10 }); add(9, 'stage', 'In conversation', {}, true); add(10, 'email', 'Are you still looking?', { '': 11 }); add(11, 'wait', '5 days', { '': 12 }); add(12, 'stage', 'Closed, no reply', {}, true);
+    add(13, 'ticket', 'Customer support', { '': 14 }); add(14, 'check', 'Is it urgent?', { Yes: 15, No: 16 }); add(15, 'text', 'whoever is on call'); add(16, 'email', 'We are looking into it', {}, true); add(17, 'email', 'Thanks for applying', { '': 18 }); add(18, 'task', 'Read the application', {}, true); return s; };
+  let S, sel, past, cam = { x: 0, y: 0, k: 1 }, as, live, addFrom, next;
+  const all = () => Object.values(S), ports = (s) => (s.kind === 'check' ? Object.keys(s.outs) : ['']), into = (id) => all().filter((s) => Object.values(s.outs).includes(id));
+  const problems = () => { const seen = new Set(), go = (id) => { if (!id || seen.has(id)) return; seen.add(id); Object.values(S[id].outs).forEach(go); }; go(1); return all().flatMap((s) => [...(!s.text ? [[s, `Fill in: ${K[s.kind][2].toLowerCase()}`]] : []), ...(!seen.has(s.id) ? [[s, 'Nothing leads here']] : []), ...(s.end ? [] : ports(s).filter((p) => !s.outs[p]).map((p) => [s, p ? `“${p}” leads nowhere` : 'Leads nowhere']))]); };
+
+  /* ---- tidy up: rows by the longest way from the start; paths side by side; where they meet again, below the middle ---- */
+  function tidy() {
+    const row = {}, seen = [], deep = (id, r) => { if (seen.includes(id)) return; seen.push(id); row[id] = Math.max(row[id] ?? 0, r); Object.values(S[id].outs).forEach((o) => o && deep(o, row[id] + 1)); seen.pop(); }; deep(1, 0);
+    const up = (id, out = new Set()) => { into(id).forEach((p) => { if (!out.has(p.id) && (row[p.id] ?? 0) < (row[id] ?? 0)) { out.add(p.id); up(p.id, out); } }); return out; }, meets = {};
+    all().forEach((s) => { const ps = [...new Set(into(s.id).filter((p) => row[p.id] < row[s.id]))]; if (ps.length < 2) return; const sets = ps.map((p) => new Set([p.id, ...up(p.id)])), common = [...sets[0]].filter((a) => sets.every((x) => x.has(a))).sort((a, b) => row[b] - row[a])[0]; (meets[common] ??= []).push(s.id); });
+    const met = new Set(Object.values(meets).flat()), wide = (id) => Math.max(1, ports(S[id]).reduce((n, p) => { const o = S[id].outs[p]; return n + (o && row[o] > row[id] ? (met.has(o) ? (S[id].kind === 'check' ? 1 : 0) : wide(o)) : 0); }, 0), ...(meets[id] ?? []).map(wide));
+    const put = (id, x) => { const w = wide(id), s = S[id]; s.x = (x + w / 2 - .5) * (W + GX); s.y = row[id] * (H + GY); const kids = ports(s).map((p) => s.outs[p]).filter((o) => o && row[o] > row[id]), sum = kids.reduce((n, o) => n + (met.has(o) ? (s.kind === 'check' ? 1 : 0) : wide(o)), 0); let at = x + (w - sum) / 2; kids.forEach((o) => { if (met.has(o)) { if (s.kind === 'check') at += 1; } else { put(o, at); at += wide(o); } }); (meets[id] ?? []).forEach((o) => put(o, x + (w - wide(o)) / 2)); };
+    put(1, 0); let loose = 0; all().forEach((s) => { if (row[s.id] == null) { s.x = (wide(1) + .2) * (W + GX); s.y = loose++ * (H + GY); } });
+  }
+
+  /* ---- drawing ---- */
+  const portAt = (s, p) => { const ps = ports(s), i = ps.indexOf(p); return [s.x + W * (i + .5) / ps.length, s.y + H]; };
+  const wire = ([x, y], [u, v]) => { const d = Math.max(24, Math.abs(v - y) / 2); return `M${x} ${y}C${x} ${y + d} ${u} ${v - d} ${u} ${v - 1}`; };
+  function draw() {
+    const bad = problems(), isBad = (s) => bad.some((b) => b[0] === s);
+    const wires = all().flatMap((s) => ports(s).filter((p) => s.outs[p]).map((p) => { const t = S[s.outs[p]]; return `<path class="${sel && (s.id === sel || t.id === sel) ? 'on' : ''}" d="${wire(portAt(s, p), [t.x + W / 2, t.y])}"/>`; })).join('');
+    $('#world').innerHTML = `<svg class="wires" aria-hidden="true">${wires}<path class="pull" id="pull"/></svg>${all().map((s) => `<button class="node${isBad(s) ? ' is-bad' : ''}" data-id="${s.id}" aria-pressed="${s.id === sel}" style="left:${s.x}px;top:${s.y}px"><span class="node__i">${pic(s.kind)}</span><span>${esc(says(s))}</span></button>${s.end ? '' : ports(s).map((p) => { const [x, y] = portAt(s, p), free = !s.outs[p]; return `<button class="port${free ? ` is-free${p || !s.text ? '' : ' is-bad'}` : ''}" data-ui-menu="add" data-port="${s.id}" data-p="${esc(p)}" tabindex="${free ? 0 : -1}" style="left:${x}px;top:${y + (free ? 14 : 0)}px" aria-label="${free ? 'Add a step after' : 'Put a step after'} ${esc(says(s))}${p ? `, ${esc(p)}` : ''}">${free ? icon('plus', 'sm') : ''}</button>${p ? `<span class="tag" style="left:${x}px;top:${y + (free ? 30 : 10)}px">${esc(p)}</span>` : ''}${free && !p ? `<span class="warn" style="left:${x + 18}px;top:${y + 5}px">Leads nowhere</span>` : ''}`; }).join('')}`).join('')}`;
+    list(bad); $('#probs').hidden = !bad.length; $('#probs span').textContent = `${bad.length} to fix`; $('#problems').innerHTML = bad.map(([s, t]) => `<li><button data-jump="${s.id}">${esc(t)}<small>${esc(says(s))}</small></button></li>`).join('');
+    $('#undo').disabled = !past.length; $('#on').textContent = live ? 'On' : 'Off'; $('#on').className = `ui-badge${live ? ' ui-badge--good' : ''}`; $('#go').textContent = live ? 'Turn off' : 'Turn on'; $('#go').classList.toggle('ui-btn--primary', !live); look();
+  }
+  const box = () => { const a = all(), x = Math.min(...a.map((s) => s.x)), y = Math.min(...a.map((s) => s.y)); return { x, y, w: Math.max(...a.map((s) => s.x)) + W - x, h: Math.max(...a.map((s) => s.y)) + H - y }; };
+  const room = () => ({ w: $('#view').clientWidth - ($('#side').hidden || narrow.matches ? 0 : 320), h: $('#view').clientHeight });
+  function look() {
+    $('#world').style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`; $('#view').style.backgroundSize = `${24 * cam.k}px ${24 * cam.k}px`; $('#view').style.backgroundPosition = `${cam.x}px ${cam.y}px`; $('#world').classList.toggle('is-far', cam.k < .6); $('#world').style.setProperty('--inv', Math.max(1, 1 / cam.k)); $('#pct').textContent = `${Math.round(cam.k * 100)}%`;
+    const b = box(), r = room(), bad = problems().map((x) => x[0]); $('#mini').innerHTML = `<svg viewBox="${b.x - 80} ${b.y - 80} ${b.w + 160} ${b.h + 160}" aria-hidden="true">${all().map((s) => `<rect class="${bad.includes(s) ? 'bad' : s.id === sel ? 'on' : ''}" x="${s.x}" y="${s.y}" width="${W}" height="${H}" rx="8"/>`).join('')}<rect class="box" vector-effect="non-scaling-stroke" x="${-cam.x / cam.k}" y="${-cam.y / cam.k}" width="${r.w / cam.k}" height="${r.h / cam.k}"/></svg>`;
+  }
+  const zoom = (k, x = room().w / 2, y = room().h / 2) => { k = Math.min(1.5, Math.max(.3, k)); cam.x = x - (x - cam.x) * k / cam.k; cam.y = y - (y - cam.y) * k / cam.k; cam.k = k; look(); };
+  function fit() { const b = box(), r = room(); cam.k = Math.min(1, (r.w - 64) / b.w, (r.h - 96) / b.h); cam.x = (r.w - b.w * cam.k) / 2 - b.x * cam.k; cam.y = 28 - b.y * cam.k; look(); }
+  function home() { const b = box(), r = room(); cam.k = Math.min(1, Math.max(.7, (r.w - 48) / b.w)); cam.x = b.w * cam.k < r.w ? (r.w - b.w * cam.k) / 2 : 24; cam.y = 28; if (cam.k === .7) cam.x = r.w / 2 - (S[1].x + W / 2) * cam.k; look(); }
+  const centre = (s) => { const r = room(); cam.x = r.w / 2 - (s.x + W / 2) * cam.k; cam.y = r.h / 2 - (s.y + H / 2) * cam.k; look(); };
+  function seen(s) { const r = room(), x = s.x * cam.k + cam.x, y = s.y * cam.k + cam.y; if (x < 8 || y < 8 || x + W * cam.k > r.w - 8 || y + H * cam.k + 50 > r.h) centre(s); }
+
+  /* ---- the same as a list: every step once, "goes on at" where paths meet ---- */
+  function list(bad) {
+    let n = 0; const num = {}; const count = (id) => { if (!id || num[id]) return; num[id] = ++n; Object.values(S[id].outs).forEach(count); }; count(1); all().forEach((s) => count(s.id)); const done = new Set();
+    const go = (id) => { let h = ''; while (id) { const s = S[id]; if (done.has(id)) return `${h}<li><p class="goes">Goes on at step ${num[id]}: ${esc(says(s))}</p></li>`; done.add(id); const b = bad.filter((x) => x[0] === s); h += `<li><button class="row" data-row="${s.id}" aria-pressed="${s.id === sel}"><span class="n">${num[id]}</span>${pic(s.kind)}<span>${esc(says(s))}${b.map((x) => `<small>${esc(x[1])}</small>`).join('')}</span></button>${s.kind === 'check' ? ports(s).map((p) => `<ol aria-label="${esc(p)}"><li class="path">${esc(p)}</li>${go(s.outs[p])}</ol>`).join('') : ''}</li>`; id = s.kind === 'check' ? null : s.outs['']; } return h; };
+    const y = $('#list').scrollTop; $('#list').innerHTML = `<ol>${go(1)}${all().filter((s) => !done.has(s.id)).map((s) => (done.has(s.id) ? '' : go(s.id))).join('')}</ol>`; $('#list').scrollTop = y;
+  }
+
+  /* ---- settings of one step, with its links ---- */
+  const narrow = matchMedia('(max-width: 860px)'), place = () => (narrow.matches ? $('#sheet-b') : $('#side')).append($('#panel')); narrow.addEventListener('change', () => { place(); look(); });
+  function panel() {
+    const s = S[sel]; $('#side').hidden = !s; $('#stage').classList.toggle('has-side', !!s); if (!s) return;
+    $('#panel').innerHTML = `<div class="set"><div class="set__h"><h2>${K[s.kind][0]}</h2>${narrow.matches ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close settings">${icon('x')}</button>`}</div><div class="ui-field"><label class="ui-label" for="f">${K[s.kind][2]}</label><input class="ui-input" id="f" autocomplete="off" value="${esc(s.text)}"></div>
+      <div><h3>Goes on to</h3><ul class="outs">${ports(s).map((p, i) => { const t = S[s.outs[p]], name = p ? `<small>${esc(p)}</small>` : ''; return `<li><span class="${t || s.end ? '' : 'is-bad'}">${name}${t ? esc(says(t)) : s.end ? 'It ends here' : 'Leads nowhere'}</span>${t ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-cut="${esc(p)}" aria-label="Remove the link to ${esc(says(t))}">${icon('x', 'sm')}</button>` : ''}</li>${t ? '' : `<li><span class="ui-select"><select data-join="${esc(p)}" aria-label="Link to${p ? `, ${esc(p)}` : ''}"><option value="">Link to a step</option>${all().filter((x) => x !== s && x.kind !== 'start').map((x) => `<option value="${x.id}">${esc(says(x))}</option>`).join('')}</select></span>${s.end || p ? '' : '<button class="ui-btn" id="end">End here</button>'}</li>`}`; }).join('')}</ul></div>${s.kind === 'start' ? '' : '<div><button class="ui-btn ui-btn--danger-quiet" id="del">Remove step</button></div>'}</div>`;
+  }
+  const keep = () => { ui.toast.clear(); past.push(JSON.stringify(S)); if (past.length > 60) past.shift(); }, back = () => { if (!past.length) return; ui.toast.clear(); S = JSON.parse(past.pop()); if (!S[sel]) sel = null; draw(); panel(); ui.say('Undone'); }; $('#undo').onclick = back;
+  function pick(id, o = {}) { sel = id; draw(); panel(); look(); if (!id) return; if (as === 'map' && !o.still) seen(S[id]); if (narrow.matches) ui.open('sheet', $(as === 'list' ? `[data-row="${id}"]` : `.node[data-id="${id}"]`)); else if (o.focus) $(as === 'list' ? `[data-row="${id}"]` : `.node[data-id="${id}"]`).focus({ preventScroll: true }); }
+  /* a loop needs a wait in it, or it would run round at once and for ever */
+  const loops = (from, to) => { const go = (id, seenIds) => (id === from ? true : !id || seenIds.has(id) || S[id].kind === 'wait' ? false : Object.values(S[id].outs).some((o) => go(o, new Set([...seenIds, id])))); return S[from].kind !== 'wait' && go(to, new Set()); };
+  function join(a, p, b) { if (a === b) return; if (S[b].kind === 'start') return ui.toast('Nothing can lead to the start.', { kind: 'info' }); if (loops(a, b)) return ui.toast('That would go round for ever. Put a wait into the loop first.', { kind: 'warn' }); keep(); S[a].outs[p] = b; S[a].end = false; draw(); panel(); ui.say(`${says(S[a])} now goes on to ${says(S[b])}`); return true; }
+  $('#panel').addEventListener('focusin', (e) => { if (e.target.id === 'f') e.target.kept = false; });
+  $('#panel').addEventListener('input', (e) => { if (e.target.id !== 'f') return; if (!e.target.kept) { keep(); e.target.kept = true; } S[sel].text = e.target.value.trim(); draw(); });
+  $('#panel').addEventListener('change', (e) => { const p = e.target.dataset.join; if (p != null && e.target.value) { if (join(sel, p, +e.target.value)) $('#f').focus(); else e.target.value = ''; } });
+  $('#panel').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'shut') { const id = sel; pick(null); $(`[data-id="${id}"]`)?.focus({ preventScroll: true }); } if (b.id === 'end') { keep(); S[sel].end = true; draw(); panel(); $('#f').focus(); } if (b.id === 'del') remove(sel); if (b.dataset.cut != null) { keep(); delete S[sel].outs[b.dataset.cut]; if (S[sel].kind === 'check') S[sel].outs[b.dataset.cut] = 0; draw(); panel(); $('[data-join]').focus(); } });
+  function remove(id) { const s = S[id]; if (!s || s.kind === 'start') return; keep(); const to = Object.values(s.outs).filter(Boolean), was = says(s); into(id).forEach((p) => Object.keys(p.outs).forEach((k) => { if (p.outs[k] === id) p.outs[k] = to.length === 1 && to[0] !== p.id ? to[0] : 0; })); const up = into(id)[0]; delete S[id]; sel = null; if (narrow.matches) ui.close('sheet'); draw(); panel(); look(); $(up ? `.node[data-id="${up.id}"]` : '.node')?.focus({ preventScroll: true }); ui.toast(`Removed: ${was}`, { action: 'Undo', onAction: back }); }
+
+  /* ---- adding ---- */
+  $('#kinds').innerHTML = Object.entries(K).filter(([k]) => k !== 'start').map(([k, v]) => `<button class="ui-menu__item" data-kind="${k}">${pic(k)}<span>${v[0]}</span></button>`).join('');
+  document.addEventListener('click', (e) => { const b = e.target.closest('.port'); if (b) addFrom = [+b.dataset.port, b.dataset.p]; }, true);
+  $('#kinds').addEventListener('click', (e) => { const k = e.target.closest('[data-kind]')?.dataset.kind; if (!k || !addFrom) return; keep(); const [from, p] = addFrom, s = S[from], after = s.outs[p] || 0, [x, y] = portAt(s, p), id = next++; const n = { id, kind: k, text: '', outs: k === 'check' ? { Yes: after, No: 0 } : after ? { '': after } : {}, end: false, x: Math.round((x - W / 2) / 8) * 8, y: s.y + H + GY }; S[id] = n; s.outs[p] = id; s.end = false;
+    if (after) { const low = new Set(), go = (i) => { if (!i || low.has(i) || i === from) return; low.add(i); Object.values(S[i].outs).forEach(go); }; go(after); low.forEach((i) => { S[i].y += H + GY; }); } else while (all().some((o) => o !== n && Math.abs(o.x - n.x) < W + 8 && Math.abs(o.y - n.y) < H + 8)) n.y += H + GY;
+    setTimeout(() => { pick(id); $('#f')?.focus(); }, 0); });
+
+  /* ---- pointer: pan, move a step, pull a link; two fingers zoom ---- */
+  const view = $('#view'), fingers = new Map(); let act = null, block = false;
+  const toWorld = (e) => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left - cam.x) / cam.k, (e.clientY - r.top - cam.y) / cam.k]; };
+  view.addEventListener('pointerdown', (e) => { if (e.button) return; block = false; fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 2) { const [a, b] = [...fingers.values()]; act = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), k: cam.k }; return; } const port = e.target.closest('.port'), node = e.target.closest('.node'); act = { sx: e.clientX, sy: e.clientY, cx: cam.x, cy: cam.y, port: port && [+port.dataset.port, port.dataset.p], node: node && S[node.dataset.id] }; if (act.node) Object.assign(act, { nx: act.node.x, ny: act.node.y }); });
+  addEventListener('pointermove', (e) => {
+    if (!act || !fingers.has(e.pointerId)) return; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (act.pinch) { if (fingers.size < 2) return; const [a, b] = [...fingers.values()], r = view.getBoundingClientRect(); block = true; return zoom(act.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / act.pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); }
+    const dx = e.clientX - act.sx, dy = e.clientY - act.sy; if (!act.on && Math.hypot(dx, dy) < 5) return;
+    if (!act.on) { act.on = block = true; if (act.node) keep(); if (!act.node && !act.port) view.classList.add('is-pan'); }
+    if (act.port) { const w = toWorld(e), hit = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList?.contains('node')); $('#pull').setAttribute('d', wire(portAt(S[act.port[0]], act.port[1]), w)); $$('.is-target').forEach((n) => n.classList.remove('is-target')); act.to = hit && +hit.dataset.id !== act.port[0] ? +hit.dataset.id : null; if (act.to) hit.classList.add('is-target'); }
+    else if (act.node) { act.node.x = Math.round((act.nx + dx / cam.k) / 8) * 8; act.node.y = Math.round((act.ny + dy / cam.k) / 8) * 8; draw(); $(`.node[data-id="${act.node.id}"]`).classList.add('is-drag'); }
+    else { cam.x = act.cx + dx; cam.y = act.cy + dy; look(); }
+  });
+  const up = (e) => { fingers.delete(e.pointerId); if (!act) return; const a = act; if (fingers.size) return; act = null; view.classList.remove('is-pan'); if (a.port && a.on) { if (a.to) join(a.port[0], a.port[1], a.to); else $('#pull').removeAttribute('d'); draw(); } else if (a.node && a.on) draw(); if (a.on || a.pinch) setTimeout(() => { block = false; }, 0); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  view.addEventListener('click', (e) => { if (block) { e.preventDefault(); e.stopPropagation(); block = false; return; } const n = e.target.closest('.node'); if (n) pick(+n.dataset.id, { focus: true }); else if (!e.target.closest('.port') && sel) pick(null); }, true);
+  view.addEventListener('wheel', (e) => { e.preventDefault(); const r = view.getBoundingClientRect(); if (e.ctrlKey || e.metaKey) zoom(cam.k * Math.exp(-e.deltaY / 300), e.clientX - r.left, e.clientY - r.top); else { cam.x -= e.deltaX; cam.y -= e.deltaY; look(); } }, { passive: false });
+  view.addEventListener('focusin', (e) => { const n = e.target.closest('.node'); view.scrollLeft = view.scrollTop = 0; if (n && !act) seen(S[n.dataset.id]); });
+  view.addEventListener('keydown', (e) => {
+    const n = e.target.closest('.node'), D = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (e.key === '+' || e.key === '=') return zoom(cam.k * 1.2); if (e.key === '-') return zoom(cam.k / 1.2); if (e.key === '1') return fit(); if (!n) return; const s = S[n.dataset.id];
+    if (D && e.altKey) { e.preventDefault(); keep(); s.x += D[0] * 16; s.y += D[1] * 16; draw(); $(`.node[data-id="${s.id}"]`).focus({ preventScroll: true }); }
+    else if (D) { e.preventDefault(); const best = all().filter((o) => o !== s && (o.x - s.x) * D[0] + (o.y - s.y) * D[1] > 8).map((o) => { const a = Math.abs((o.x - s.x) * D[0] + (o.y - s.y) * D[1]), c = Math.abs((o.x - s.x) * D[1] + (o.y - s.y) * D[0]); return [a + c * 2, o]; }).sort((a, b) => a[0] - b[0])[0]; if (best) $(`.node[data-id="${best[1].id}"]`).focus({ preventScroll: true }); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(s.id); }
+  });
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.closest('input, textarea')) { e.preventDefault(); back(); } if (e.key === 'Escape' && sel && !narrow.matches && !$(':popover-open.ui-menu, :popover-open.ui-popover') && as === 'map') { const id = sel; pick(null); $(`.node[data-id="${id}"]`)?.focus({ preventScroll: true }); } });
+  $('#tools').addEventListener('click', (e) => { const z = e.target.closest('[data-z]')?.dataset.z; if (!z) return; if (z === 'fit') fit(); else if (z === 'tidy') { keep(); tidy(); draw(); fit(); ui.toast('Tidied up', { action: 'Undo', onAction: back }); } else zoom(cam.k * (z > 0 ? 1.2 : 1 / 1.2)); });
+  $('#mini').addEventListener('click', (e) => { const m = $('#mini svg').getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), r = room(); cam.x = r.w / 2 - p.x * cam.k; cam.y = r.h / 2 - p.y * cam.k; look(); });
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (b) pick(+b.dataset.row, { focus: true }); });
+  function showAs(v) { as = v; $('#list').hidden = v !== 'list'; $('#view').inert = v === 'list'; $('#tools').hidden = $('#mini').hidden = v === 'list'; $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+  $('#as').addEventListener('ui:change', (e) => { showAs(e.detail.value); if (e.detail.value === 'map') { home(); if (sel) seen(S[sel]); } });
+  $('#problems').addEventListener('click', (e) => { const id = +e.target.closest('[data-jump]')?.dataset.jump; if (!id) return; ui.hide($('#problist')); setTimeout(() => { pick(id, { still: true, focus: true }); if (as === 'map') centre(S[id]); else $(`[data-row="${id}"]`).scrollIntoView({ block: 'center' }); }, 0); });
+  $('#go').onclick = () => { if (live) { live = false; draw(); return ui.toast('Off', { kind: 'info' }); } const p = problems(); if (p.length) { ui.toast(`Fix this first: ${p[0][1].toLowerCase()}`, { kind: 'warn' }); pick(p[0][0].id, { still: true, focus: true }); if (as === 'map') centre(p[0][0]); return; } live = true; draw(); ui.toast('On. It starts with the next enquiry.', { kind: 'good' }); };
+
+  document.addEventListener('ui:state', (e) => {
+    const s = e.detail?.state ?? ui.state; S = first(); past = []; sel = null; live = false; next = 19; tidy(); place(); showAs(s === 'list' || (narrow.matches && !['fit', 'add-step'].includes(s)) ? 'list' : 'map'); draw(); panel(); home();
+    if (s === 'fit') fit(); if (s === 'step-open') setTimeout(() => { pick(15, { still: true }); if (as === 'map') centre(S[15]); }, 0);
+    if (s === 'add-step') setTimeout(() => { centre(S[15]); $('.port.is-free').click(); }, 60);
+  });
+})();
+</script>
+</body>
+</html>

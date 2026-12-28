@@ -43,18 +43,19 @@
   const root = document.getElementById('ci'), $ = (s) => root.querySelector(s);
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#ci-i-${n}"/></svg>`;
-  // The text is only ever spoken. The screen shows who and when.
+  // The text is only ever spoken. The screen shows who and when. One person can have several messages, the oldest first.
   let list = [
-    { who: 'Marcus Oyelaran', when: '8:05 am', n: 1, text: 'The panel saw is down again. The technician can come at 1 pm today for 380 dollars. He needs a yes or no by 10:30.', say: ['Yes, go ahead', 'No, wait until Tuesday'] },
-    { who: 'Priya Raman', when: '9:12 am', n: 1, text: 'We want the oak. Is the price still 6,840 dollars, and does Tuesday 24 March still work?', say: ['Yes to both', 'I will check the date'] },
-    { who: 'Ines Duarte', when: '6:50 am', n: 2, text: 'I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?', say: ['Yes, tomorrow at 9 am', 'Sorry, I will find out today'] },
-    { who: 'Noah Lindqvist', when: 'Yesterday', n: 1, text: 'The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8?', say: ['Yes, 7 am works', 'Sorry, 8 is the earliest'] },
-    { who: 'Alexandra Papadopoulos-Whitmore', when: 'Yesterday', n: 1, text: 'Please find variation 4 attached. We need a signed copy back by Wednesday 18 March so the board can approve it.', say: ['You will have it by Wednesday'] },
-    { who: 'Lena Brandt', when: '7:31 am', n: 1, text: 'Invoice 1182 shows GST of 312 dollars, but 10 percent of 2,840 is 284. Could you send a new one?', say: ['Yes, a new one follows today'] },
+    { who: 'Marcus Oyelaran', when: '8:05 am', texts: ['The panel saw is down again. The technician can come at 1 pm today for 380 dollars. He needs a yes or no by 10:30.'], say: ['Yes, go ahead', 'No, wait until Tuesday'] },
+    { who: 'Priya Raman', when: '9:12 am', texts: ['We want the oak. Is the price still 6,840 dollars, and does Tuesday 24 March still work?'], say: ['Yes to both', 'I will check the date'] },
+    { who: 'Ines Duarte', when: '6:50 am', texts: ['Two of the new drawer fronts have scratches. Can somebody come and look at them this week?', 'I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?'], say: ['Yes, tomorrow at 9 am', 'Sorry, I will find out today'] },
+    { who: 'Noah Lindqvist', when: 'Yesterday', texts: ['The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8?'], say: ['Yes, 7 am works', 'Sorry, 8 is the earliest'] },
+    { who: 'Alexandra Papadopoulos-Whitmore', when: 'Yesterday', texts: ['Please find variation 4 attached. We need a signed copy back by Wednesday 18 March so the board can approve it.'], say: ['You will have it by Wednesday'] },
+    { who: 'Lena Brandt', when: '7:31 am', texts: ['Invoice 1182 shows GST of 312 dollars, but 10 percent of 2,840 is 284. Could you send a new one?'], say: ['Yes, a new one follows today'] },
   ];
   const HUE = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'], face = (m) => `<span class="ci-face" style="--h:var(${HUE[m.who.length % 6]})" aria-hidden="true">${m.who.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
   const first = (m) => m.who.split(' ')[0], people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
-  let view = 'home', at = 0, all = false, heard = '', last = null, t = 0, checks = 0, calm = 0;
+  let view = 'home', at = 0, all = false, heard = '', last = null, t = 0, checks = 0, calm = 0, part = 0, reading = false;
+  const num = (n, one, many = `${one}s`) => `${n === 1 ? 'One' : n} ${n === 1 ? one : many}`;
 
   /* the voice of the car: a host strip shows it for the eyes of whoever tries the demo */
   const spoken = { text: '', sound: false };
@@ -64,59 +65,116 @@
     if (spoken.sound && window.speechSynthesis) { speechSynthesis.cancel(); const v = speechSynthesis.getVoices().find((x) => x.localService && x.lang.startsWith('en')); if (v) { const u = new SpeechSynthesisUtterance(text); u.voice = v; speechSynthesis.speak(u); } }
     speak.t = setInterval(() => { const k = (performance.now() - t0) / ms; bars.forEach((b, i) => b.classList.toggle('on', i / bars.length < k)); if (k >= 1) { clearInterval(speak.t); then?.(); } }, 90);
   }
-  const hush = () => { clearInterval(speak.t); clearTimeout(t); window.speechSynthesis?.cancel(); };
+  const hush = () => { reading = false; clearInterval(speak.t); clearTimeout(t); window.speechSynthesis?.cancel(); };
   const wave = () => `<div class="ci-wave live" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="height:${20 + Math.abs(Math.sin(i * 1.7) * 58 + Math.sin(i * .6) * 22)}%;animation-delay:${-i * 130}ms"></i>`).join('')}</div>`;
   const page = (top, mid, acts) => `<section class="ci-play"><header class="ci-top">${view === 'home' ? '<span></span>' : `<button class="ci-back" data-do="home">${ic('chevron-left')}Messages</button>`}<span>${top}</span></header><div class="ci-mid">${mid}</div><div class="ci-acts">${acts}</div></section>`;
   const A = (d, i, l, c = '') => `<button class="ci-act ${c}" data-do="${d}">${i ? ic(i) : ''}${l}</button>`;
 
-  function show(v, focus) {
-    hush(); view = v; const m = list[at];
+  // One message after the other. Only what has been read aloud counts as heard, and only that can leave the list
+  function read(k, before = '') {
+    const m = list[at], n = m.texts.length; hush(); part = k; reading = true;
+    $('.ci-wave')?.classList.add('live'); const p = $('#ci-part'); if (p) p.textContent = `Message ${k + 1} of ${n}`;
+    t = setTimeout(() => { m.heard = Math.max(m.heard || 0, k + 1); }, k ? 1500 : 0); // a word said over the end of one message is not about the next
+    speak(`${before}${n === 1 ? `${first(m)} says: ` : k ? `Message ${k + 1}: ` : `${n} messages from ${first(m)}. The first: `}${m.texts[k]}`, () => {
+      if (k + 1 < n) { t = setTimeout(() => read(k + 1), 500); return; }
+      reading = false; $('.ci-wave')?.classList.remove('live'); t = setTimeout(() => speak('Reply, done, or next?'), 500);
+    });
+  }
+  const more = (m) => m.texts.length - (m.heard || 0); // messages nobody has heard yet
+  // back to a message without reading it again
+  function stay(say) {
+    const m = list[at]; if (!m?.heard) { act.home(); return speak(say); }
+    part = m.heard - 1; show('read', undefined, true); speak(`${say} ${more(m) ? `${num(more(m), 'more message', 'more messages')} from ${first(m)}. Reply, done, or next?` : 'Reply, done, or next?'}`);
+  }
+  const follows = () => (all && list.length > 0) || (last.left > 0 && last.h > 0);
+
+  function show(v, focus, quiet, before, again) {
+    hush(); view = v; calm = performance.now() + 500; const m = list[at];
     root.innerHTML = {
       home: () => !list.length ? page('', `<span class="ci-ear quiet">${ic('check')}</span><div><h1>No new messages</h1><p>The rest can wait until you stop.</p></div>`, A('check', 'refresh', 'Check again')) :
-        `<section class="ci-home"><div class="ci-left"><button class="ci-all" data-do="all">${ic('play')}Read new messages<small>From ${people(list.length)}</small></button><button class="ci-mic" data-do="ask">${ic('mic')}Speak</button></div><ul class="ci-list" aria-label="People who wrote">${list.map((x, i) => `<li><button class="ci-row" data-at="${i}" aria-label="${esc(`Read ${x.who} aloud, ${x.n} new`)}">${face(x)}<span><b>${esc(x.who)}</b><small>${x.n === 1 ? '1 new' : `${x.n} new`}, ${x.when}</small></span>${ic('play')}</button></li>`).join('')}</ul></section>`,
-      read: () => page(all ? `${at + 1} of ${list.length}` : m.when, `${face(m)}<div><h1>${esc(m.who)}</h1>${wave()}</div>`, A('reply', 'mic', 'Reply', 'go') + A('repeat', 'refresh', 'Repeat') + A('done', 'check', 'Done') + A('next', 'chevron-right', 'Next')),
+        `<section class="ci-home"><div class="ci-left"><button class="ci-all" data-do="all">${ic('play')}Read new messages<small>From ${people(list.length)}</small></button><button class="ci-mic" data-do="ask">${ic('mic')}Speak</button></div><ul class="ci-list" aria-label="People who wrote">${list.map((x, i) => `<li><button class="ci-row" data-at="${i}" aria-label="${esc(`Read ${x.who} aloud, ${x.texts.length} new`)}">${face(x)}<span><b>${esc(x.who)}</b><small>${x.texts.length} new, ${x.when}</small></span>${ic('play')}</button></li>`).join('')}</ul></section>`,
+      read: () => page(all ? `Person ${at + 1} of ${list.length}` : m.when, `${face(m)}<div><h1>${esc(m.who)}</h1>${m.texts.length > 1 ? `<p id="ci-part">Message ${part + 1} of ${m.texts.length}</p>` : ''}${wave()}</div>`, A('reply', 'mic', 'Reply', 'go') + A('repeat', 'refresh', 'Repeat') + A('done', 'check', 'Done') + A('next', 'chevron-right', 'Next')),
       ask: () => page('', `<span class="ci-ear">${ic('mic')}</span><div><h1>Listening</h1><p>Say “read my messages” or “read Priya”.</p></div>`, A('all', 'play', 'Read all', 'go') + A('home', 'x', 'Cancel')),
       reply: () => page(`To ${esc(first(m))}`, `<span class="ci-ear">${ic('mic')}</span><div><h1>Say your answer</h1><p>Or tap one of these.</p></div>`, [...m.say, 'I will call when I stop'].slice(0, 3).map((s) => `<button class="ci-act say" data-say="${esc(s)}">${esc(s)}</button>`).join('')),
-      check: () => page(`To ${esc(first(m))}`, `<div><p class="q">“${esc(heard.length > 90 ? heard.slice(0, 88) + '…' : heard)}”</p></div>`, A('send', 'send', 'Send', 'go') + A('reply', 'mic', 'Say it again') + A('home', 'x', 'Cancel')),
-      sent: () => page('', `<span class="ci-ear quiet">${ic(last.kind === 'sent' ? 'send' : 'check')}</span><div><h1>${last.kind === 'sent' ? `Sent to ${esc(first(last.m))}` : 'Marked done'}</h1><p>${last.kind === 'sent' ? '' : `${esc(last.m.who)}. `}${all && list.length ? 'The next message follows.' : ''}</p></div>`, A('undo', 'undo', 'Undo') + A(all && list.length ? 'go' : 'home', 'chevron-right', all && list.length ? 'Next' : 'Messages')),
-      loading: () => page('', `<span class="ci-ear quiet">${ic('refresh')}</span><div role="status"><h1>Checking</h1></div>`, ''),
-      error: () => page('', `<span class="ci-ear bad">${ic('offline')}</span><div role="alert"><h1>No signal</h1><p>New messages come when there is signal again.</p></div>`, A('check', 'refresh', 'Try again', 'go') + A('home', '', 'Not now')),
+      check: () => page(`To ${esc(first(m))}`, `<div><p class="q">“${esc(heard.length > 90 ? heard.slice(0, 88) + '…' : heard)}”</p></div>`, A('send', 'send', 'Send', 'go') + A('reply', 'mic', 'Say it again') + A('drop', 'x', 'Cancel')),
+      sent: () => page('', `<span class="ci-ear quiet">${ic(last.kind === 'sent' ? 'send' : 'check')}</span><div><h1>${last.kind === 'sent' ? `Sent to ${esc(first(last.m))}` : 'Marked done'}</h1><p>${last.kind === 'sent' ? '' : `${last.h > 1 ? `${last.h} messages from ` : ''}${esc(last.m.who)}. `}${last.left ? last.h ? `${num(last.left, 'more', 'more')} from ${esc(first(last.m))} follows.` : `${num(last.left, 'message', 'messages')} from ${esc(first(last.m))} not heard yet.` : follows() ? 'The next message follows.' : ''}</p></div>`, A('undo', 'undo', 'Undo') + A(follows() ? 'go' : 'home', 'chevron-right', follows() ? 'Next' : 'Messages')),
+      loading: () => page('', `<span class="ci-ear quiet">${ic('refresh')}</span><div><h1>Checking</h1></div>`, ''),
+      error: () => page('', `<span class="ci-ear bad">${ic('offline')}</span><div><h1>No signal</h1><p>New messages come when there is signal again.</p></div>`, A('check', 'refresh', 'Try again', 'go') + A('home', '', 'Not now')),
     }[v]();
     if (!hf.preview && focus !== false) $({ home: '.ci-all, .ci-act', read: '[data-do=reply]' }[v] || '.ci-acts button')?.focus({ preventScroll: true });
-    if (v === 'read') speak(`${first(m)} says: ${m.text}`, () => { $('.ci-wave')?.classList.remove('live'); t = setTimeout(() => speak('Reply, done, or next?'), 500); });
+    if (v === 'read') { if (quiet) $('.ci-wave').classList.remove('live'); else { if (!again) m.heard = 0; read(0, before); } }
     if (v === 'reply') speak(`What do you want to say to ${first(m)}?`); if (v === 'ask') speak('What would you like?');
     if (v === 'check') speak(`Your answer: ${heard}. Send it?`);
-    if (v === 'sent') { speak(last.kind === 'sent' ? 'Sent.' : 'Done.'); t = setTimeout(() => (all && list.length ? act.go() : act.home()), 5000); }
-    if (v === 'error') speak('There is no signal.'); if (v === 'home') speak(list.length ? '' : 'No new messages.');
+    if (v === 'sent') {
+      const { h, left } = last, who = first(last.m), rest = !left ? (last.all && !follows() ? ' That was the last one.' : '') : h ? ` ${num(left, 'more message', 'more messages')} from ${who} to hear.` : ` ${num(left, 'message', 'messages')} from ${who} not heard yet.`;
+      speak((last.kind === 'sent' ? `Sent to ${who}.` : `${num(h, 'message', 'messages')} from ${who} done.`) + rest); timer();
+    }
+    if (v === 'loading') speak('Checking.'); if (v === 'error') speak('There is no signal. New messages come when there is signal again.'); if (v === 'home') speak(list.length ? '' : 'No new messages.');
   }
-  function finish(kind) { last = { kind, m: list[at], at }; list.splice(at, 1); if (at >= list.length) at = 0; show('sent'); }
+  const timer = () => { clearTimeout(t); t = setTimeout(() => (follows() ? act.go() : act.home()), 5000); };
+  function finish(kind) {
+    const m = list[at], h = Math.min(kind === 'done' ? Math.max(1, m.heard || 0) : m.heard || 0, m.texts.length), left = m.texts.length - h;
+    last = { kind, m, at, all, h, left, texts: m.texts, heard }; m.texts = m.texts.slice(h); m.heard = 0;
+    if (!left) list.splice(at, 1); if (at >= list.length) { at = 0; all = false; } show('sent');
+  }
   const act = {
-    home: () => { all = false; show('home'); }, all: () => { if (!list.length) return show('home'); all = true; at = 0; show('read'); }, go: () => show('read'), ask: () => show('ask'),
-    reply: () => show('reply'), repeat: () => show('read'), done: () => finish('done'), send: () => finish('sent'),
-    next: () => { if (at + 1 < list.length) { at++; show('read'); } else { act.home(); speak('That was the last one.'); } },
-    undo: () => { if (!last) return speak('There is nothing to undo.'); if (last.kind === 'sent' && view !== 'sent') return speak('That one is already sent.'); list.splice(last.at, 0, last.m); at = last.at; const k = last.kind; last = null; if (k === 'sent') show('check'); else show('read'); },
-    check: () => { show('loading', false); const n = ++checks; t = setTimeout(() => { if (n === 1) return show('error'); if (n === 2) list.push({ who: 'Hana Mori', when: 'Now', n: 1, text: 'The client likes both handles. Which one holds up better, brass or black?', say: ['Black', 'I will call you'] }); act.home(); }, 1300); },
-    back: () => ({ reply: act.go, check: act.reply }[view] || act.home)(),
+    home: () => { const lost = view === 'check'; if (lost) keep(); all = false; show('home'); if (lost) speak('Not sent.'); }, all: () => { if (!list.length) return show('home'); all = true; at = 0; show('read'); }, go: () => show('read'), ask: () => show('ask'),
+    reply: () => show('reply'), drop: () => { keep(); stay('Not sent.'); }, repeat: () => show('read', undefined, false, '', true), done: () => finish('done'), send: () => finish('sent'),
+    next: () => { const m = list[at], k = reading ? part + 1 : m.heard; if (k < m.texts.length) read(k); else if (at + 1 < list.length) { at++; show('read'); } else { act.home(); speak('That was the last one.'); } },
+    undo: () => {
+      if (!last) return speak('There is nothing to undo.'); if (last.kind === 'sent' && view !== 'sent') return speak(`The answer to ${first(last.m)} is already sent.`);
+      const l = last; last = null; all = l.all;
+      if (l.kind === 'drop') { at = Math.max(0, list.indexOf(l.m)); heard = l.heard; return show('check'); }
+      l.m.texts = l.texts; l.m.heard = l.h; if (!l.left) list.splice(l.at, 0, l.m); at = list.indexOf(l.m); if (l.kind === 'sent') { heard = l.heard; show('check'); } else show('read', undefined, false, 'Back in the list. ', true);
+    },
+    check: () => { show('loading', false); const n = ++checks; t = setTimeout(() => { if (n === 1) return show('error'); if (n === 2) list.push({ who: 'Hana Mori', when: 'Now', texts: ['The client likes both handles. Which one holds up better, brass or black?'], say: ['Black', 'I will call you'] }); act.home(); if (n === 2) speak('One new message, from Hana. Say read to hear it.'); else if (list.length) speak('Nothing new since the last check.'); }, 1300); },
+    back: () => ({ reply: () => stay('Cancelled.'), check: act.reply }[view] || act.home)(),
   };
-  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || e.timeStamp < calm) return; calm = e.timeStamp + 500; /* on a rough road one press can arrive twice: the second must not hit the button that has just appeared */ if (b.dataset.at) { at = +b.dataset.at; all = false; show('read'); } else if (b.dataset.say) { heard = b.dataset.say; show('check'); } else act[b.dataset.do]?.(); });
+  const keep = () => { last = { kind: 'drop', m: list[at], all, heard }; }; // an answer that was not sent can be called back with undo
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || e.timeStamp < calm) return; /* on a rough road one press can arrive twice: the second must not hit the button that has just appeared (show sets calm) */ if (b.dataset.at) { at = +b.dataset.at; all = false; show('read'); } else if (b.dataset.say) { heard = b.dataset.say; show('check'); } else act[b.dataset.do]?.(); });
   // The knob walks from button to button; pressing it is Enter.
   function turn(d) { const all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), n = all[Math.max(0, Math.min(all.length - 1, i + d))]; n?.focus(); n?.scrollIntoView({ block: 'nearest' }); }
   let acc = 0; addEventListener('wheel', (e) => { e.preventDefault(); if (e.target.closest?.('.ci-list') && e.isTrusted && Math.abs(e.deltaY) < 30) { $('.ci-list').scrollTop += e.deltaY; return; } acc += e.deltaY; if (Math.abs(acc) >= 40) { turn(Math.sign(acc)); acc = 0; } }, { passive: false });
-  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Escape') act.back(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); // holding the knob down is one press
+    if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); return $('.ci-all, .ci-acts button')?.focus(); }
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Escape') act.back();
+  });
+  // Whatever a button on this screen says can also be said. A command is the whole phrase, never a word inside a sentence
+  const CMD = {
+    undo: /^(undo( that| it)?|take (that|it) back|bring (that|it) back)$/, stop: /^(stop|cancel|never mind)$/, back: /^(go back|back)$/, home: /^(close|messages|(back to|show)( my| the)? messages|not now)$/, no: /^no$/, yes: /^(yes|yes please)$/, send: /^(send|(yes )?send (it|that))$/,
+    redo: /^(say it again|again|change it|change that)$/, repeat: /^(repeat( it| that| this)?|repeat the message|(read|play|say) (it|that) again|once more)$/, next: /^(next( one| message| person)?|skip( it| this| that| this one)?)$/, done: /^((mark )?(it |this |that )?(as )?done|archive( it| this| that)?)$/,
+    reply: /^(reply|answer)( to)?( it| this| that| him| her| them)?$/, all: /^(read|play)( me)?( all| them all| everything)?( of)?( my| the)?( new)?( messages?)?$/, check: /^(check|try)( again| for( new)? messages)?$/, ask: /^speak$/,
+  };
+  const SAY = { home: 'Say read my messages, or a name.', ask: 'Say read my messages, or a name.', read: 'Say reply, repeat, done or next.', check: 'Say send, say it again, or cancel.', sent: 'Say undo or next.', error: 'Say try again, or not now.', loading: 'Checking.' };
   hf.on('voice', (s) => {
-    const w = s.toLowerCase().replace(/[.!?]/g, '').trim();
-    // Whatever a button on this screen says can also be said
-    if (view === 'reply') { if (/^(cancel|stop|never mind|go back)$/.test(w)) return act.back(); heard = s; return show('check'); }
-    if (view === 'check' && /again|repeat/.test(w)) return act.reply();
-    if (view === 'sent' && /^(next|skip)/.test(w)) return all && list.length ? act.go() : act.home();
-    if ((view === 'error' || !list.length) && /again|check|^yes/.test(w)) return act.check();
-    if (view === 'error' && /^not now/.test(w)) return act.home();
-    const who = list.findIndex((m) => w.includes(first(m).toLowerCase())), cmd = Object.entries({ undo: /undo/, home: /^(stop|cancel|close|messages)/, repeat: /repeat|again/, next: /^(next|skip)/, done: /^(done|archive)/, reply: /reply|answer/, send: /^(send|yes)/, all: /read|messages/, check: /check/ }).find(([, r]) => r.test(w))?.[0];
-    if (who >= 0 && (view === 'home' || view === 'ask')) { at = who; all = false; return show(/reply|answer/.test(w) ? 'reply' : 'read'); }
-    if (cmd === 'send' ? view === 'check' : cmd === 'repeat' ? view === 'read' : ['next', 'done'].includes(cmd) ? view === 'read' : cmd === 'reply' ? view === 'read' || view === 'check' : cmd) act[cmd](); else speak('Sorry, I did not get that.');
+    const w = s.toLowerCase().replace(/[.,!?“”"]/g, '').replace(/[-\s]+/g, ' ').trim().replace(/^(please|okay|ok) /, '').replace(/ (please|now)$/, '');
+    const names = (m) => { const f = m.who.toLowerCase().replace(/-/g, ' '), p = f.split(' '); return [f, p[0], p.slice(1).join(' ')]; };
+    let who = -1, named = w; list.some((m, i) => names(m).some((n) => { const x = ` ${w} `.replace(` ${n} `, ' @ ').trim(); if (x !== w) { who = i; named = x; return true; } }));
+    const cmd = Object.keys(CMD).find((k) => CMD[k].test(w)), open = who >= 0 && /^((read|play|open|hear)( me)?( the| my)?( new)?( messages?)?( from)? )?@( aloud| again)?$/.test(named), answer = who >= 0 && /^(reply to|reply|answer) @$/.test(named), end = who >= 0 && /^(done with @|archive @|mark @( as)? done)$/.test(named);
+    const go = (v) => { const lost = view === 'check'; if (lost) keep(); at = who; all = false; show(v, undefined, false, lost ? 'Not sent. ' : ''); };
+    if (view === 'reply') {
+      if (['stop', 'back', 'undo'].includes(cmd)) return act.back(); if (cmd === 'repeat' && list[at].heard) return act.go(); if (open && named !== '@') return go('read');
+      heard = s; return show('check');
+    }
+    const can = {
+      home: { all: act.all, ask: act.ask, check: act.check, undo: act.undo, stop: act.home, home: act.home, back: act.home }, ask: { all: act.all, undo: act.undo, stop: act.home, home: act.home, back: act.home, check: act.check },
+      read: { reply: act.reply, repeat: act.repeat, redo: act.repeat, done: act.done, next: act.next, undo: act.undo, stop: act.home, home: act.home, back: act.home, all: act.all },
+      check: { send: act.send, yes: act.send, redo: act.reply, reply: act.reply, back: act.reply, repeat: () => show('check'), stop: act.drop, no: act.drop, undo: act.drop, home: act.home },
+      sent: { undo: act.undo, stop: act.undo, next: () => (follows() ? act.go() : act.home()), home: act.home, back: act.home, all: act.all },
+      loading: { stop: act.home, home: act.home, back: act.home }, error: { check: act.check, redo: act.check, repeat: act.check, yes: act.check, no: act.home, stop: act.home, home: act.home, back: act.home, undo: act.undo },
+    }[view];
+    if (!list.length && ['home', 'ask'].includes(view)) can.redo = can.repeat = can.yes = act.check;
+    if (cmd && can[cmd]) return can[cmd]();
+    if (view !== 'loading' && open) return go('read'); if (view !== 'loading' && answer) return go('reply');
+    if (end && view === 'read' && who === at) return act.done();
+    // Not a command. While a message is read, talk in the car does not stop it. Half a command gets a question, and the message starts again
+    const half = who >= 0 || /\b(read|play|reply|answer|repeat|again|next|skip|done|archive|undo|send|cancel|messages?)\b/.test(w); if (reading && !half) return;
+    const ask = end ? `Nothing changed. ${view === 'read' ? `This is ${first(list[at])}. ` : ''}Say read ${first(list[who])} first.` : `Sorry, I did not get that. ${view === 'home' && !list.length ? 'Say check again.' : SAY[view]}`;
+    if (reading) { const k = part; hush(); reading = true; speak(ask, () => { t = setTimeout(() => read(k), 400); }); part = k; } else { speak(ask); if (view === 'sent') timer(); }
   });
   document.addEventListener('ci-sound', (e) => { spoken.sound = e.detail; if (!e.detail) window.speechSynthesis?.cancel(); });
-  show('home', false);
+  show('home'); calm = 0;
   if (hf.preview) { let i = 0, loop; const steps = [() => { at = 0; all = true; show('read'); }, () => show('reply'), () => { heard = list[0].say[0]; show('check'); }], run = () => { clearInterval(loop); steps[i](); loop = setInterval(() => steps[i = (i + 1) % 3](), i ? 4200 : 8600); }; hf.on('pause', () => { clearInterval(loop); hush(); }); hf.on('resume', run); setTimeout(() => (hf.paused ? steps[0]() : run())); }
 })();
 </script>

@@ -4,7 +4,7 @@
 Paste a whole address from an email. It is split into the fields for you.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Staff who take orders by email, phone notes or chat and copy addresses all day
 - Avoid when: Customers type their own address, for whom the browser fills it in
@@ -85,3 +85,12 @@ One column: the text on top, as high as its content, then the fields. Add to ope
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+
+## Tested by agents, not by people
+
+- Feel: Satisfying with a text at hand: paste, glance, save. Without one it is a long form.
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5 of 7
+- Easy: One paste filled every part, from an address on four lines or on one; The line about the rear entrance was kept and went into the delivery note with two presses
+- Hard: Somebody must have written the address first. The goals were done with a text ready to paste; On a phone the save button is a long way below the text; Wrong spelling in the text goes straight through
+- Still open: Street names without a known ending are placed by position, before the town and postcode. Check them by eye.
+- Verdict: ship-with-caveats

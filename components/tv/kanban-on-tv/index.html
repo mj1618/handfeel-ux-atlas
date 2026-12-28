@@ -57,7 +57,7 @@
   let back = null, backT, note = '', noteT, open = false, still = 0, view = 'wall', col = 2, row = 0, acts = -1, log = [];
   /* what OK does now, in the same words on the button, for a screen reader and by voice */
   const ACTS = () => [`Move to ${COLS[col + 1]}`, now().why ? 'Not stuck' : 'Stuck', now().after ? 'No talk after' : 'Talk after'];
-  const short = (t, n = 36) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…';
+  const short = (t, n = 30) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…';
   const calm = () => { still = performance.now() + 500; }; /* what has just opened under the finger ignores presses */
   const walk = () => [2, 1, 0].flatMap((c) => board[c].map((k) => [c, k]));
   const say = (t) => { if (!hf.preview) hf.announce(t); };
@@ -160,7 +160,7 @@
     if (is('previous|(?:the |go to the )?previous card')) return step(-1);
     if (other) return hint(`Nothing changed. ${short(other.t)} is not the card on screen`);
     const move = s.match(new RegExp(`^move (?:${it}(?: on)?|(?:${it} )?to (?:the )?(to do|doing|review|done)(?: column)?)$`));
-    if (move) return move[1] && move[1] !== to.toLowerCase() ? hint(`Nothing changed. ${name} goes to ${to} next. Say “move it to ${to}”`) : act(0);
+    if (move) return move[1] && move[1] !== to.toLowerCase() ? hint(`Nothing changed. ${name} goes to ${to} next`) : act(0);
     const label = acts >= 0 && ACTS().findIndex((a) => plain(a) === s); /* with the choices open, their own words are enough */
     if (label > 0) return act(label);
     if (is(`mark ${it}(?: as)? stuck`)) return k.why ? hint(`${name} is already stuck`) : act(1);

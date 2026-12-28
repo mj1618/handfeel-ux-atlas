@@ -113,8 +113,8 @@ The panel is a sheet from the bottom with the same order. Back and the button sh
 
 ## Tested by agents, not by people
 
-- Feel: A pause at the right moment. You see in numbers what will change and what stays before anything is saved.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.2 of 7
-- Easy: Giving 6 open quotes the new price too: 4 presses, counting the field, and one Undo for all of it; Seeing which quotes and dates are meant before saving; Planning a price for a later day, and dropping it again
-- Hard: One more press for a price, also when the answer is always the same; Leaving with a changed price asks two questions in a row; With the list open and a low window the panel has to be scrolled
+- Feel: A pause at the right moment: what will change and what stays, in numbers, before anything is saved.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.4 of 7
+- Easy: The new price for 6 open quotes as well: 4 presses, counting the field, and one Undo for all of it; Seeing which quotes and dates are meant before saving; Planning a price for a later day, and dropping it again
+- Hard: One more press for a price, also when the answer is always the same; Leaving with a changed price asks two questions in a row
 - Verdict: ship

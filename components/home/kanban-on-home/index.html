@@ -14,7 +14,7 @@
   .kbh button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
   .kbh-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0 6px 10px; } .kbh-head h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; }
   .kbh-head h1 { flex: none; margin-right: 24px !important; } .kbh-side { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 23px; text-align: right; color: var(--text-muted); }
-  .kbh .kbh-mic, .kbh .kbh-undo { min-width: 48px; height: 48px; border-radius: 24px; background: var(--surface-2); color: var(--text); } .kbh .kbh-undo { padding: 0 20px; font-weight: 600; } .kbh-mic svg { display: block; margin: auto; } .kbh-mic.on { background: var(--accent) !important; color: var(--on-accent) !important; }
+  .kbh .kbh-mic, .kbh .kbh-undo { flex: none; min-width: 48px; height: 48px; border-radius: 24px; background: var(--surface-2); color: var(--text); } .kbh .kbh-undo { padding: 0 20px; font-weight: 600; } .kbh-mic svg { display: block; margin: auto; } .kbh-mic.on { background: var(--accent) !important; color: var(--on-accent) !important; }
   .kbh-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .kbh-col { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; border-top: 7px solid var(--kc); }
   .kbh-col.any { background: transparent; border: 2px dashed var(--border); border-top: 7px solid var(--text-muted); }
@@ -49,7 +49,7 @@
   function draw() {
     const key = document.activeElement?.dataset?.id, pick = document.activeElement?.dataset?.pick, was = {}; app.querySelectorAll('.kbh-job').forEach((b) => { was[b.dataset.id] = b.getBoundingClientRect(); });
     $('cols').innerHTML = WHO.map((w, i) => { const l = mine(i), left = l.filter((j) => !j.done).length, a = jobs.find((j) => j.id === asking);
-      return `<section class="kbh-col ${i ? '' : 'any'}" style="--kc:${TINT[i]}" aria-label="${w}"><h2>${w}<span class="${i && !left && l.length ? 'all' : ''}">${i ? (left ? `${left} left` : l.length ? 'All done' : '') : ''}</span></h2><ul class="kbh-list">${l.map((j) => `<li><button class="kbh-job" data-id="${j.id}" ${i ? `aria-pressed="${j.done}"` : 'aria-haspopup="true"'}><i>${i ? tick : '+'}</i><span>${j.t}</span></button></li>`).join('') || `<p>${i ? 'Nothing today' : 'Every chore has somebody'}</p>`}</ul>${a && a.who === i ? `<div class="kbh-who" role="dialog" aria-label="${a.t}. ${sure.ask}"><b>${a.t}</b><span>${sure.ask}</span>${sure.a.map((o, k) => `<button ${o.who ? `style="--kc:${TINT[o.who]}"` : ''} data-pick="${k}">${o.t}</button>`).join('')}</div>` : ''}</section>`; }).join('');
+      return `<section class="kbh-col ${i ? '' : 'any'}" style="--kc:${TINT[i]}" aria-label="${w}"><h2>${w}<span class="${i && !left && l.length ? 'all' : ''}">${i ? (left ? `${left} left` : l.length ? 'All done' : '') : ''}</span></h2><ul class="kbh-list" ${a && a.who === i ? 'inert' : ''}>${l.map((j) => `<li><button class="kbh-job" data-id="${j.id}" ${i ? `aria-pressed="${j.done}"` : 'aria-haspopup="true"'}><i>${i ? tick : '+'}</i><span>${j.t}</span></button></li>`).join('') || `<p>${i ? 'Nothing today' : 'Every chore has somebody'}</p>`}</ul>${a && a.who === i ? `<div class="kbh-who" role="dialog" aria-label="${a.t}. ${sure.ask}"><b>${a.t}</b><span>${sure.ask}</span>${sure.a.map((o, k) => `<button ${o.who ? `style="--kc:${TINT[o.who]}"` : ''} data-pick="${k}">${o.t}</button>`).join('')}</div>` : ''}</section>`; }).join('');
     const n = jobs.filter((j) => !j.done).length; if (!undo) $('say').textContent = n ? `${jobs.length - n} of ${jobs.length} done` : 'Everything is done';
     app.querySelectorAll('.kbh-job').forEach((b) => { const o = was[b.dataset.id]; if (!o) return; const q = b.getBoundingClientRect(), x = o.left - q.left, y = o.top - q.top; if (x || y) { still = performance.now() + 520; if (hf.reducedMotion) return; b.style.position = 'relative'; b.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 360, delay: 160, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }); } });
     if (key) (app.querySelector(`[data-id="${key}"]`) || app.querySelector('.kbh-job'))?.focus({ preventScroll: true });
@@ -79,7 +79,7 @@
     const j = jobs.find((x) => x.id === +b.dataset.id); if (j.id === last && t < lastAt + 450) return; last = j.id; lastAt = t;
     if (j.who) done(j); else who(j);
   });
-  function ask(j, q, a) { asking = j.id; sure = { ask: q, a }; calm(700); draw(); if (!hf.preview) { app.querySelector('.kbh-who button').focus({ preventScroll: true }); hf.announce(`${j.t}. ${q}`); } clearTimeout(close.t); close.t = setTimeout(close, 20000); }
+  function ask(j, q, a) { asking = j.id; sure = { ask: q, a }; if (undo) $('say').textContent = told; calm(700); draw(); if (!hf.preview) { app.querySelector('.kbh-who button').focus({ preventScroll: true }); hf.announce(`${j.t}. ${q}`); } clearTimeout(close.t); close.t = setTimeout(close, 20000); }
   function answer(o) { const k = asking; calm(); if (!o.go) return close(); o.go(); if (!hf.preview) app.querySelector(`[data-id="${k}"]`)?.focus({ preventScroll: true }); }
   function close() { clearTimeout(close.t); if (!asking) return; const k = asking; asking = 0; draw(); if (!hf.preview) app.querySelector(`[data-id="${k}"]`)?.focus({ preventScroll: true }); }
   const names = (go) => [1, 2, 3].map((w) => ({ t: WHO[w], who: w, go: () => go(w) }));
@@ -109,7 +109,7 @@
     const about = jobs.filter((j) => has(SAY[j.id][4])), j = about[0];
     if (!j) return note(/\bundo\b/.test(s) ? 'Nothing changed. To take back the last change, say “undo”' : `Nothing changed. No chore in “${raw.length > 32 ? raw.slice(0, 30) + '…' : raw}”`);
     if (about.length > 1) return note('Nothing changed. Say one chore at a time');
-    const [past, base, ing, thing, noun, eg, own] = SAY[j.id], how = `Nothing changed. To tick “${j.t}”, say “${j.who ? WHO[j.who] : 'Sam'} ${eg}”`;
+    const [past, base, ing, thing, noun, eg, own] = SAY[j.id], how = `Nothing changed. Say “${j.who ? WHO[j.who] : 'Sam'} ${eg}” to tick it`;
     const act = has(`(?:${past}|${base}|${ing}) (?:${thing})`) || has(`(?:${noun}) (?:is|are|has been|have been) (?:${past}|done|out)`), said1 = [1, 2, 3].filter((i) => has(WHO[i].toLowerCase()));
     if (/\?|^(?:did|do|does|has|have|is|are|was|were|will|would|can|could|should|shall|who|whose|what|when|where|which|why|how)\b/.test(s)) return note(act ? `Nothing changed. ${state(j)}` : how);
     if (/\b(?:not|never|no|nobody|nothing|none|forgot|forgotten|without|if|unless|cannot|\w+n't|didnt|dont|doesnt|hasnt|havent|isnt|wont|cant|wasnt)\b/.test(s)) return note(how);

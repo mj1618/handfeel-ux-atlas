@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking rules with a live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- Shared by every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .top > div:first-child { flex: 1 1 280px; min-width: 0; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top p { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .top h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- This option ---- */
+  .two { display: grid; grid-template-columns: minmax(280px, 344px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .rules { display: grid; } .rule { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 2px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .rule:first-child { padding-top: 0; } .rule label { font-weight: var(--fw-medium); } .rule .eff { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .rule .eff b { font-weight: var(--fw-strong); color: var(--text); }
+  .rule.is-tick { grid-template-columns: minmax(0, 1fr); } .rule.is-tick .eff { padding-left: 26px; }
+  .see { border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; } .see__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .see__head h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-right: auto; } .see__head .ui-select { width: 200px; }
+  .see__week { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 12px 16px 0; } .see__week p { flex: 1 1 200px; } .see__week b { font-weight: var(--fw-strong); } .delta { color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 16px; } .col h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); padding-bottom: 6px; } .col h3 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .col ul { display: grid; gap: 4px; padding: 0; list-style: none; } .col li { padding: 3px 0; border: 1px solid var(--line-press); border-radius: var(--r-md); text-align: center; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+  .col li.is-gone { border-style: dashed; border-color: var(--line-press); color: var(--text-muted); text-decoration: line-through; } .col li.is-new { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: var(--fw-medium); } .col p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key s, .key i { font-style: normal; padding: 0 6px; border-radius: var(--r-sm); border: 1px dashed var(--line-press); } .key i { border: 1px solid var(--accent); background: var(--wash-accent); color: var(--text); } .key a { margin-left: auto; }
+  .see .ui-alert { margin: 12px 16px 0; } .foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 8px; min-height: 56px; border-top: 1px solid var(--line-press); background: var(--surface); } .foot.is-clean { display: none; } .foot p { flex: 1; min-width: 0; } #flip { display: none; }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); } .two[data-side="rules"] .see, .two[data-side="see"] .rules { display: none; } #flip { display: inline-flex; } .foot, .foot.is-clean { display: flex; flex-wrap: wrap; margin-inline: -16px; padding: 10px 16px; } .foot p { flex: 1 1 100%; } .foot .ui-btn { flex: 1; } .foot.is-clean :is(#discard, #save) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; } .col ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .col li { padding: 6px 0; } .see { border: 0; } .see__head { padding: 0 0 12px; } .see__head .ui-select { width: 100%; } .see__week, .cols, .key { padding-inline: 0; } .see .ui-alert { margin-inline: 0; } .key a { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><div><h1>Booking rules</h1><p>Change a rule and see which times patients can still book.</p></div></header>
+  <div class="two" id="two" data-side="rules">
+    <form class="rules" id="rules"></form>
+    <section class="see" aria-labelledby="see-h"><div class="see__head"><h2 id="see-h">What patients see</h2><span class="ui-select ui-select--sm"><select id="svc" aria-label="Service"></select></span></div>
+      <div class="see__week"><p id="sum" role="status"></p><div class="ui-row" style="gap:4px"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><b id="week" class="ui-num"></b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></div>
+      <div id="warn"></div><div class="cols" id="cols"></div><div class="key" id="key"></div></section>
+  </div>
+  <div class="foot is-clean" id="foot" data-ui-foot><p id="foot-text"></p><button class="ui-btn" type="button" id="flip">See times</button><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save rules</button></div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ---- Shared by every option of this type: days, times, the usual week, who is booked ---- */
+  const { icon, say, escape: esc } = ui, D = ui.date, NB = '\u00a0';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], DAY = 1440;
+  const MONDAY = D.fromIso('2027-01-04'), dateOf = (d) => D.addDays(MONDAY, d), mon = (x) => D.MONTHS[x.getMonth()].slice(0, 3);
+  const dayText = (x) => `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${mon(x)}`;
+  const one = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`, and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+  /* Times are minutes after midnight. An end over 1440 is on the next day. */
+  const half = (m) => (Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm'), hm = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`;
+  const at = (m) => `${hm(m)}${NB}${half(m)}`, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${half(m)}`;
+  const span = ([a, b]) => (b - a === DAY ? 'Open 24 hours' : `${hm(a)}${half(a) === half(b) && b - a < 720 ? '' : `${NB}${half(a)}`}${NB}–\u2060${NB}${at(b)}`);
+  const spans = (l) => (l.length ? l.map(span).join(', ') : 'Closed');
+  const mins = (v) => { const m = /^(\d+):(\d\d)\s*(am|pm)$/i.exec(v ?? ''); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+  const long = (l) => l.reduce((n, [a, b]) => n + b - a, 0), hours = (n) => one(Math.round(n / 6) / 10, 'hour');
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const FULL = [[480, 720], [780, 1080]], WEEK = [FULL, FULL, FULL, FULL, [[480, 900]], [[540, 780]], []];
+  /* Visits in the week of 4 January: day, start, minutes, name */
+  const VISITS = [[0, 510, 45, 'Grace Adeyemi'], [0, 840, 30, 'Leo Marchetti'], [1, 540, 45, 'Ingrid Solheim'], [1, 960, 45, 'Samuel Oduya'], [2, 630, 45, 'Farah Aziz'], [2, 1020, 45, 'Yuki Tanaka'], [3, 480, 30, 'Owen Pritchard'], [3, 855, 45, 'Nadia Costa'], [4, 555, 45, 'Ben Whitlock'], [4, 735, 30, 'Alexandra Papadopoulos-Wright'], [4, 840, 45, 'Kieran Doyle'], [5, 600, 45, 'Rosa Delgado']]
+    .map(([d, m, len, name]) => ({ d, m, len, name }));
+  const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
+  /* ---- Which times are offered, and why not. Shared by the rules and the troubleshooter ---- */
+  const TODAY = D.today(), NOW = 640, day = (n) => D.addDays(TODAY, n), far = (x) => Math.round((x - TODAY) / 864e5), wd = (x) => (x.getDay() + 6) % 7;
+  const STAFF = { h: { name: 'Hannah Reid', days: [0, 1, 3, 4] }, t: { name: 'Tom Achterberg', days: [1, 2, 3, 5] } }, first = (n) => n.split(' ')[0];
+  const SERVICES = { first: { name: 'First visit', len: 45 }, follow: { name: 'Follow-up visit', len: 30 }, gym: { name: 'Exercise session', len: 60, room: 'Gym room' } };
+  const SPECIAL = { '2026-12-28': [[[540, 780]], 'Boxing Day holiday'], '2026-12-31': [[[480, 720]], 'New Year’s Eve'], '2027-01-01': [[], 'New Year’s Day'], '2027-01-22': [[[720, 900]], 'Staff training'], '2027-01-26': [[], 'Australia Day'] };
+  const RULES = { step: 30, gap: 15, notice: 4, ahead: 8, most: 8, compact: false };
+  const dice = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % 100; };
+  const PEOPLE = ['Grace Adeyemi', 'Leo Marchetti', 'Ingrid Solheim', 'Samuel Oduya', 'Farah Aziz', 'Yuki Tanaka', 'Owen Pritchard', 'Ben Whitlock', 'Alexandra Papadopoulos-Wright', 'Kieran Doyle', 'Rosa Delgado', 'Anneke Visser'];
+  const FIXED = { '2027-01-07': { h: [[480, 30, 'Owen Pritchard'], [540, 45, 'Ingrid Solheim'], [855, 45, 'Nadia Costa'], [1020, 45, 'Ben Whitlock']], t: [[540, 60, 'Farah Aziz', 'Gym room'], [660, 45, 'Leo Marchetti'], [900, 60, 'Small group class', 'Gym room']] } };
+  const openOn = (x) => SPECIAL[D.iso(x)]?.[0] ?? WEEK[wd(x)], memo = {};
+  /* Visits of one person on one day: { m, end, name, room } */
+  function booked(x, who) {
+    const k = D.iso(x) + who; if (memo[k]) return memo[k]; const own = FIXED[D.iso(x)]?.[who]; let out = [];
+    if (own) out = own.map(([m, len, name, room]) => ({ m, end: m + len, name, room }));
+    else if (STAFF[who].days.includes(wd(x))) for (const [a, b] of openOn(x)) for (let m = a; m + 45 <= b;) { const r = dice(k + m), full = far(x) < 5 ? 62 : far(x) < 14 ? 30 : 14; if (r < full) { const len = [30, 45, 45, 60][r % 4], end = Math.min(b, m + len); out.push({ m, end, name: PEOPLE[dice(m + k) % 12], room: r % 5 === 0 && who === 't' ? 'Gym room' : undefined }); m = end + 15; } else m += 30; }
+    return (memo[k] = out);
+  }
+  /* Every rule that closes this time for this person. An empty list means it is offered. */
+  function reasons(x, m, s, who, r, opened = {}) {
+    const n = far(x), end = m + s.len, iso = D.iso(x), special = opened[iso] ? null : SPECIAL[iso], open = opened[iso] ?? openOn(x), mine = booked(x, who), out = [], name = first(STAFF[who].name);
+    if (n < 0 || (n === 0 && m < NOW)) return [{ k: 'past', short: 'Past', title: 'This time is over' }];
+    if (!open.length) return [{ k: special ? 'special' : 'shut', short: 'Closed', title: special ? `Closed for ${special[1]}` : `Closed on ${DAYS[wd(x)]}s`, where: special ? 'Special hours' : 'Opening hours' }];
+    if (!open.some(([a, b]) => m >= a && end <= b)) { const late = open.some(([a, b]) => m >= a && m < b); out.push({ k: 'open', short: late ? 'Ends after closing' : 'Closed', title: late ? `Too long before closing at ${at(open.find(([a, b]) => m >= a && m < b)[1])}` : 'Closed at this time', where: special ? 'Special hours' : 'Opening hours' }); }
+    if (!STAFF[who].days.includes(wd(x)) && !opened[who + iso]) return [...out, { k: 'staff', short: `${name} is off`, title: `${name} does not work on ${DAYS[wd(x)]}s`, where: 'Team shifts' }];
+    if (n > r.ahead * 7) out.push({ k: 'ahead', short: 'Too far ahead', title: 'Too far ahead', where: 'Booking rules' });
+    if (n * DAY + m < NOW + r.notice * 60) out.push({ k: 'notice', short: 'Too soon', title: 'Too soon', where: 'Booking rules' });
+    const clash = mine.find((v) => v.m < end && v.end > m); if (clash) out.push({ k: 'busy', v: clash, short: `${name} is booked`, title: `${name} is booked`, where: 'Calendar' });
+    else { const before = mine.find((v) => v.end <= m && v.end + r.gap > m), after = mine.find((v) => v.m >= end && end + r.gap > v.m), v = before ?? after; if (v) out.push({ k: 'gap', v, before: !!before, short: 'Gap between visits', title: `Needs a ${r.gap}-minute gap`, where: 'Booking rules' });
+      if (r.compact && mine.length && !mine.some((v) => Math.abs(v.end + r.gap - m) < r.step || Math.abs(end + r.gap - v.m) < r.step)) out.push({ k: 'compact', short: 'Would leave a hole', title: 'Would leave a hole in the day', where: 'Booking rules' }); }
+    if (s.room) for (const w of Object.keys(STAFF)) { const v = booked(x, w).find((v) => v.room === s.room && v.m < end && v.end > m); if (v && v !== clash) out.push({ k: 'room', v, w, short: `${s.room} is taken`, title: `${s.room} is taken`, where: 'Rooms' }); }
+    if (r.most && mine.length >= r.most) out.push({ k: 'most', n: mine.length, short: 'Day is full', title: `${name} has ${mine.length} visits that day`, where: 'Booking rules' });
+    return out;
+  }
+  const offered = (x, m, s, r, who = 'any', opened) => (who === 'any' ? Object.keys(STAFF) : [who]).some((w) => !reasons(x, m, s, w, r, opened).length);
+  const timesOn = (x, s, r, who, opened) => { const l = []; for (let m = 480; m < 1080; m += r.step) if (offered(x, m, s, r, who, opened)) l.push(m); return l; };
+
+  /* ---- This option ---- */
+  const FIELDS = [
+    { k: 'notice', label: 'Book at least', off: 0, opts: [[0, 'Any time before'], [2, '2 hours before'], [4, '4 hours before'], [24, '1 day before'], [48, '2 days before'], [336, '2 weeks before']] },
+    { k: 'ahead', label: 'Book at most', off: 520, opts: [[2, '2 weeks ahead'], [4, '4 weeks ahead'], [8, '8 weeks ahead'], [26, '6 months ahead']] },
+    { k: 'gap', label: 'Gap after a visit', off: 0, opts: [[0, 'No gap'], [5, '5 minutes'], [10, '10 minutes'], [15, '15 minutes'], [30, '30 minutes'], [45, '45 minutes']] },
+    { k: 'step', label: 'Start times every', opts: [[15, '15 minutes'], [30, '30 minutes'], [60, '1 hour']] },
+    { k: 'most', label: 'Visits a day, each', off: 0, opts: [[0, 'No limit'], [4, 'At most 4'], [6, 'At most 6'], [8, 'At most 8'], [10, 'At most 10']] }];
+  let saved, now, svc = 'first', weekNo = 1;
+  const wk = () => Array.from({ length: 7 }, (_, i) => day(weekNo * 7 + i)), times = (r) => wk().map((x) => timesOn(x, SERVICES[svc], r)), count = (l) => l.reduce((n, d) => n + d.length, 0);
+  $('#rules').innerHTML = `${FIELDS.map((f) => `<div class="rule"><label for="r-${f.k}">${f.label}</label><span class="ui-select"><select id="r-${f.k}" data-k="${f.k}" aria-describedby="e-${f.k}">${f.opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></span><p class="eff" id="e-${f.k}"></p></div>`).join('')}
+    <div class="rule is-tick"><label class="ui-choice"><input class="ui-check" type="checkbox" id="r-compact" data-k="compact" aria-describedby="e-compact"><span>Keep days without holes</span></label><p class="eff" id="e-compact"></p></div>`;
+  $('#svc').innerHTML = Object.entries(SERVICES).map(([k, s]) => `<option value="${k}">${s.name}, ${s.len} min</option>`).join('');
+  const where = () => (weekNo === 0 ? 'this week' : weekNo === 1 ? 'next week' : 'that week');
+  function draw() {
+    const t = times(now), was = times(saved), n = count(t), old = count(was), d = n - old, days = wk();
+    for (const f of [...FIELDS, { k: 'compact', off: false }]) { const e = $(`#e-${f.k}`);
+      if (f.k === 'step') { e.textContent = `A ${SERVICES[svc].len}-minute visit can start at ${[0, 1, 2].map((i) => hm(540 + i * now.step)).join(', ')}…`; continue; }
+      const free = { ...now, [f.k]: f.off }, hid = now[f.k] === f.off ? 0 : count(times(free)) - n;
+      e.innerHTML = f.k === 'compact' && !now.compact ? 'Offers only times next to other visits' : now[f.k] === f.off ? '&nbsp;' : hid ? `Hides <b>${one(hid, 'time')}</b> ${where()}` : `Hides nothing ${where()}`; }
+    $('#week').textContent = `${days[0].getDate()}${days[0].getMonth() === days[6].getMonth() ? '' : ` ${mon(days[0])}`} – ${days[6].getDate()} ${mon(days[6])}`; $('#prev').setAttribute('aria-disabled', weekNo === 0); $('#next').setAttribute('aria-disabled', weekNo === 8);
+    const change = d ? `${Math.abs(d)} ${d < 0 ? 'fewer' : 'more'} than now` : ''; const sum = `<b>${n ? one(n, 'time') : 'No times'} ${where()}</b>${change ? ` <span class="delta">${change}</span>` : ''}`; if ($('#sum').innerHTML !== sum) $('#sum').innerHTML = sum;
+    const blame = [...FIELDS.filter((f) => f.off !== undefined), { k: 'compact', off: false, label: 'Keep days without holes' }].map((f) => [f, count(times({ ...now, [f.k]: f.off }))]).sort((a, b) => b[1] - a[1])[0];
+    $('#warn').innerHTML = n ? '' : `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody can book ${where()}</p><p>${blame[1] ? `“${blame[0].label}${blame[0].opts ? ` ${blame[0].opts.find(([v]) => v === now[blame[0].k])?.[1] ?? ''}` : ''}” hides ${one(blame[1], 'time')}.` : 'The clinic is closed, or the days are full.'}</p></div></div>`;
+    $('#cols').innerHTML = days.map((x, i) => { const all = [...new Set([...t[i], ...was[i]])].sort((a, b) => a - b), sp = SPECIAL[D.iso(x)], shut = !openOn(x).length;
+      return `<section class="col"><h3>${D.DAYS[x.getDay()].slice(0, 3)} <span>${x.getDate()} ${mon(x)}</span></h3>${all.length ? `<ul>${all.map((m) => { const gone = !t[i].includes(m), add = !was[i].includes(m); return `<li class="${gone ? 'is-gone' : add ? 'is-new' : ''}">${gone ? '<span class="ui-sr">No longer offered: </span>' : add ? '<span class="ui-sr">New: </span>' : ''}${at(m)}</li>`; }).join('')}</ul>` : `<p>${shut ? (sp ? sp[1] : 'Closed') : far(x) === 0 ? 'Nothing left today' : 'No times'}</p>`}</section>`; }).join('');
+    const lost = t.some((l, i) => was[i].some((m) => !l.includes(m))), won = t.some((l, i) => l.some((m) => !was[i].includes(m)));
+    $('#key').innerHTML = `${lost ? '<span><s>9 am</s> no longer offered</span>' : ''}${won ? '<span><i>9 am</i> new</span>' : ''}<a class="ui-link" style="padding-block:3px" href="#why">Why is a time missing?</a>`;
+    const dirty = JSON.stringify(now) !== JSON.stringify(saved); $('#foot').classList.toggle('is-clean', !dirty); $('#foot-text').innerHTML = `${sum}`; }
+  const fill = () => { for (const f of FIELDS) $(`#r-${f.k}`).value = now[f.k]; $('#r-compact').checked = now.compact; draw(); };
+  $('#rules').addEventListener('change', (e) => { const k = e.target.dataset.k; now[k] = k === 'compact' ? e.target.checked : +e.target.value; draw(); }); $('#rules').onsubmit = (e) => e.preventDefault();
+  $('#svc').onchange = (e) => { svc = e.target.value; draw(); };
+  for (const [id, by] of [['prev', -1], ['next', 1]]) $(`#${id}`).onclick = (e) => { if (e.currentTarget.getAttribute('aria-disabled') === 'true') return; weekNo += by; draw(); };
+  $('#flip').onclick = (e) => { const to = $('#two').dataset.side === 'rules' ? 'see' : 'rules'; $('#two').dataset.side = to; e.currentTarget.textContent = to === 'see' ? 'Back to rules' : 'See times'; scrollTo(0, 0); };
+  $('#discard').onclick = () => { now = { ...saved }; fill(); $('#r-notice').focus({ preventScroll: true }); ui.toast('Changes discarded'); };
+  $('#save').onclick = () => { const was = saved; saved = { ...now }; draw(); $('#r-notice').focus({ preventScroll: true }); ui.toast('Booking rules saved. Visits already booked stay.', { kind: 'good', action: 'Undo', onAction() { saved = was; now = { ...was }; fill(); } }); };
+  const start = () => { const s = ui.state; saved = { ...RULES }; now = { ...RULES }; weekNo = 1; svc = 'first'; if (s === 'fewer-times') now.gap = 45; if (s === 'more-times') { now.step = 15; now.gap = 5; } if (s === 'nothing-left') now.notice = 336; fill(); if (s !== 'default' && innerWidth < 860 && $('#two').dataset.side === 'rules') $('#flip').click(); };
+  document.addEventListener('ui:state', start); start();
+});
+</script>
+</body>
+</html>

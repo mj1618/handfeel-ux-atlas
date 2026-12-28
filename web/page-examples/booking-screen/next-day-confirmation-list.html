@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next-day confirmation list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar__brand { white-space: nowrap; }
+  .conf { width: 100%; max-width: 1240px; margin: 0 auto; padding: 28px 32px 96px; } .conf > * { min-width: 0; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: end; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); } .top p b { color: var(--text); font-weight: var(--fw-medium); } .top .dead { text-align: right; } .top .ui-progress { grid-column: 1 / -1; width: 100%; margin-top: 12px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 40px; align-items: start; margin-top: 12px; }
+  .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 52px; padding: 16px 0 10px; border-bottom: 1px solid var(--line-press); } .grp h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .grp h2 span { margin-left: 6px; color: var(--text-muted); font-weight: var(--fw-regular); } .grp .ui-btn { margin-left: auto; }
+  .rows { list-style: none; margin: 0 0 12px; padding: 0; } .rows li { border-bottom: 1px solid var(--line); }
+  .r { display: grid; grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1.1fr) 20px; gap: 0 16px; align-items: center; width: 100%; min-height: 60px; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .r:hover { background: var(--wash-1); } .r[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 2px 0 0 var(--accent); } .r:focus-visible { outline-offset: -2px; }
+  .r time { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; } .r b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .r small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .r .why { font-size: var(--fs-14); line-height: 20px; } .r .ok { display: inline-flex; gap: 6px; align-items: baseline; } .r .ok .ui-icon { flex: none; align-self: center; color: var(--good); } .r .ok.gone .ui-icon { color: var(--text-muted); } .r > .ui-icon { color: var(--text-muted); } .r.is-set b, .r.is-set time { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .sure > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 16px 0 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); cursor: pointer; list-style: none; border-bottom: 1px solid var(--line-press); } .sure > summary::-webkit-details-marker { display: none; } .sure > summary span { color: var(--text-muted); font-weight: var(--fw-regular); } .sure > summary .ui-icon { margin-left: auto; color: var(--text-muted); } .sure[open] > summary .ui-icon { rotate: 180deg; }
+  .plain { display: grid; grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1.1fr) 20px; gap: 0 16px; padding: 10px 12px; } .plain time { font-variant-numeric: tabular-nums; white-space: nowrap; } .plain span:last-of-type { color: var(--text-muted); }
+  .call { position: sticky; top: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .c { display: grid; gap: 16px; padding: 20px; } .c > * { min-width: 0; } .c h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .c p { margin: 0; } .c .sub { margin-top: 2px; color: var(--text-muted); } .c h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .tel { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 8px 10px 14px; border-radius: var(--r-md); background: var(--surface-2); } .tel a { color: var(--text); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; } .tel a:hover { text-decoration: underline; }
+  .log { list-style: none; margin: 0; padding: 0; } .log li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .log time { color: var(--text-muted); }
+  .ans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ans .ui-btn { min-height: 44px; height: auto; white-space: normal; } .one { display: grid; gap: 8px; }
+  .res { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .res .ui-icon { margin-top: 1px; color: var(--good); } .res p + p { color: var(--text-muted); }
+  .who { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .who li { border-bottom: 1px solid var(--line); } .who .ui-choice { padding: 10px 0; } .msg { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 19px; }
+  .done { padding: 24px 0 8px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .call { display: none; } }
+  @media (max-width: 640px) {
+    .conf { padding: 16px 16px 120px; } .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 22px; line-height: 28px; } .top .dead { text-align: left; } .two { margin-top: 4px; } .grp .ui-btn { margin-left: 0; width: 100%; }
+    .r { grid-template-columns: 72px minmax(0, 1fr) 20px; gap: 0 10px; margin-inline: -16px; width: calc(100% + 32px); padding: 12px 16px; } .r .why { grid-column: 2; font-size: var(--fs-13); line-height: 18px; margin-top: 2px; } .r > .ui-icon { grid-column: 3; grid-row: 1 / span 2; } .r time { align-self: start; }
+    .plain { grid-template-columns: 72px minmax(0, 1fr); padding-inline: 0; gap: 0 10px; } .plain span:last-of-type { grid-column: 2; font-size: var(--fs-13); } .c { padding: 4px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#home">Elm Court Physio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#front">Front desk</a><a class="ui-tab" href="#schedule">Schedule</a><a class="ui-tab" href="#tomorrow" aria-current="page">Tomorrow</a><a class="ui-tab" href="#patients">Patients</a></nav><div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">RM</span><span>Rosa</span></span></div></header>
+<main class="conf">
+  <header class="top"><div><h1 id="title"></h1><p id="sum" role="status"></p></div><p class="dead" id="dead"></p><progress class="ui-progress" id="bar" aria-label="Certain bookings"></progress></header>
+  <div class="two" id="two"><div id="list"></div><aside class="call" id="call" aria-label="Call"></aside></div>
+  <div id="lost" hidden style="margin-top:24px"><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Tomorrow’s answers did not load</p><p>Do not ring people yet, they may have answered. The reminders themselves went out.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div></div>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#front"><i data-ui-icon="inbox"></i><span>Front desk</span></a><a href="#schedule"><i data-ui-icon="calendar"></i><span>Schedule</span></a><a href="#tomorrow" aria-current="page"><i data-ui-icon="calendar-check"></i><span>Tomorrow</span></a><a href="#patients"><i data-ui-icon="users"></i><span>Patients</span></a></nav>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="sheet" aria-label="Call"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div id="sheet-in"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="send-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="msg" id="send-m"></p><ul class="who" id="send-w"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send-go"></button></div></dialog>
+<script>
+  // Elm Court Physio, a small clinic: four people, three rooms and a gym. Monday 28 December 2026, 10:40 am.
+  // The same bookings stand behind all the staff pages of this type.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const esc = ui.escape, TODAY = ui.date.today();
+  let NOW = 640;
+  const STAFF = {
+    priya: { name: 'Priya Nair', job: 'Physio', ini: 'PN', c: 1, from: 480, to: 990, room: 'Room 1', does: ['first', 'follow'] },
+    tom: { name: 'Tom Whitlock', job: 'Physio', ini: 'TW', c: 2, from: 510, to: 1020, room: 'Room 2', does: ['first', 'follow'] },
+    elena: { name: 'Elena Rossi', job: 'Massage', ini: 'ER', c: 5, from: 540, to: 990, room: 'Room 3', does: ['massage'] },
+    sam: { name: 'Sam Okoro', job: 'Exercise', ini: 'SO', c: 4, from: 540, to: 960, room: 'Gym', does: ['exercise', 'class'] } };
+  const ROOMS = ['Room 1', 'Room 2', 'Room 3', 'Gym'];
+  const SERVICE = { first: { name: 'First visit', min: 45, price: 128 }, follow: { name: 'Follow-up', min: 30, price: 96 }, massage: { name: 'Massage', min: 60, price: 115 }, exercise: { name: 'Exercise session', min: 45, price: 84 }, class: { name: 'Back care class', min: 45, price: 28 } };
+  const LUNCH = { priya: [735, 780], tom: [735, 780], elena: [720, 780], sam: [735, 780] };
+  const PHONES = ['0491 570 006', '0491 570 156', '0491 570 157', '0491 570 158', '0491 570 159', '0491 570 110', '0491 570 313', '0491 570 737', '0491 570 266', '0491 570 804'];
+  const mins = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+  let nextId = 1;
+  // states: booked, here (waiting), in (with somebody), pay (finished, not gone), left, missed
+  const row = (staff, start, service, name, state = 'booked', more = {}) => { const id = nextId++, s = SERVICE[service], a = mins(start); return { id, staff, service, name, state, room: STAFF[staff].room, start: a, end: a + s.min, phone: PHONES[id % PHONES.length], form: service === 'first' ? 'done' : 'none', deposit: service === 'first' ? 30 : 0, paid: state === 'left', ...more }; };
+  const today = () => [
+    row('priya', '8:00', 'first', 'Daniel Whitcombe', 'left'), row('priya', '9:00', 'follow', 'Aisha Rahman', 'left'), row('priya', '9:30', 'follow', 'Grace Lindqvist', 'left'),
+    row('priya', '10:00', 'first', 'Marcus Oyelaran', 'in', { at: 594, since: 601 }), row('priya', '10:45', 'follow', 'Hannah Kowalczyk', 'here', { at: 631 }), row('priya', '11:15', 'follow', 'Joel Pemberton', 'booked', { paid: true }),
+    row('priya', '11:45', 'follow', 'Nina Castellano'), row('priya', '13:00', 'first', 'Beatrix van der Westhuizen-Carmichael', 'booked', { form: 'missing' }), row('priya', '14:00', 'follow', 'Leo Santos'), row('priya', '14:30', 'follow', 'Ines Moreau'), row('priya', '15:15', 'first', 'Oscar Tan'), row('priya', '16:00', 'follow', 'Ruth Adeyemi'),
+    row('tom', '8:30', 'follow', 'Peter Callahan', 'left'), row('tom', '9:00', 'first', 'Yuki Tanaka', 'left'), row('tom', '10:00', 'follow', 'Nadia Haddad', 'pay', { at: 592, since: 634 }), row('tom', '10:30', 'follow', 'Callum Reid'),
+    row('tom', '11:45', 'follow', 'Imran Qureshi'), row('tom', '13:00', 'first', 'Charlotte Nguyen'), row('tom', '13:45', 'follow', 'Wesley Grant', 'booked', { room: 'Gym' }), row('tom', '14:30', 'first', 'Freya Andersen', 'booked', { form: 'missing' }), row('tom', '16:30', 'follow', 'Hugo Bennett', 'booked', { room: 'Gym' }),
+    row('elena', '9:00', 'massage', 'Victoria Ashworth', 'left'), row('elena', '10:00', 'massage', 'Ben Harrington', 'in', { at: 598, since: 610 }), row('elena', '11:00', 'massage', 'Lucy Fairweather', 'here', { at: 637 }),
+    row('elena', '13:00', 'massage', 'Owen Gallagher'), row('elena', '14:00', 'massage', 'Mei Chua', 'booked', { paid: true }), row('elena', '15:30', 'massage', 'Patrick Doyle', 'booked', { room: 'Room 2' }),
+    row('sam', '9:00', 'exercise', 'Greta Sorensen', 'left'), row('sam', '9:45', 'exercise', 'Tobias Lindholm', 'left'), row('sam', '10:30', 'exercise', 'Mia Robertson', 'in', { at: 622, since: 630 }),
+    row('sam', '11:30', 'class', 'Back care class', 'booked', { group: ['Alan Petrie', 'Denise Fong', 'Kath Murray', 'Stefan Novak', 'Zainab Yusuf'].map((name) => ({ name, here: 0, paid: true })), paid: true }),
+    row('sam', '13:00', 'exercise', 'George Papadakis'), row('sam', '14:30', 'exercise', 'Layla Karim'), row('sam', '15:15', 'exercise', 'Ewan Fraser')];
+  // tomorrow, with what is known about each booking
+  // need: change (asked for another time), none (no answer), link (said yes, something is missing), '' = certain
+  const T = (staff, start, service, name, need = '', more = {}) => row(staff, start, service, name, 'booked', { need, ...more, log: [...(more.log ?? [])].reverse().concat(more.old ? [more.old] : []) });
+  const sat = 'Sat 26 Dec', tod = 'Today, 8:00 am';
+  const tomorrow = () => [
+    T('priya', '9:00', 'follow', 'Alice Moran', 'change', { log: [[sat, 'Reminder text'], [tod, 'Answered: “Could I come later in the day?”']], quote: 'Could I come later in the day?' }),
+    T('tom', '8:30', 'first', 'Jonathan Featherstonehaugh', 'none', { log: [[sat, 'Reminder text, no answer'], [tod, 'Second text, no answer']], risk: 'New patient' }), T('elena', '10:00', 'massage', 'Clara Byrne', 'none', { log: [[sat, 'Reminder text, no answer'], [tod, 'Second text, no answer']], old: ['Tue 24 Nov', 'Did not come'], risk: 'Did not come last time' }),
+    T('priya', '11:15', 'follow', 'Tane Walker', 'none', { log: [[sat, 'Reminder text, no answer'], [tod, 'Second text, no answer']] }), T('sam', '14:00', 'exercise', 'Zoe Papas', 'none', { log: [[sat, 'Text did not arrive'], [tod, 'Text did not arrive']], bad: true, risk: 'Texts do not arrive' }),
+    T('tom', '10:00', 'first', 'Farah Aziz', 'link', { form: 'missing', log: [[sat, 'Said yes'], [sat, 'Link to the form sent']] }), T('priya', '15:15', 'first', 'Mateo Ruiz', 'link', { due: 30, log: [[sat, 'Said yes'], [sat, 'Deposit of $30 not paid']] }),
+    ...[['priya', '8:00', 'first', 'Hugo Marsh'], ['priya', '9:30', 'follow', 'Ingrid Sorby'], ['tom', '9:15', 'follow', 'Noah Fraser'], ['elena', '9:00', 'massage', 'Leila Costa'], ['sam', '9:00', 'exercise', 'Finn Doyle'], ['tom', '11:15', 'follow', 'Ruby Keane'], ['elena', '13:00', 'massage', 'Kofi Mensah'], ['priya', '13:00', 'follow', 'Isla Barker'], ['tom', '13:00', 'follow', 'Theo Winters'], ['priya', '14:00', 'follow', 'Sofia Demir'], ['elena', '14:30', 'massage', 'Elsie Hart']].map(([a, b, c, d], i) => T(a, b, c, d, '', { said: i % 4 === 3 ? 'Said yes by phone' : `Said yes ${i % 3 ? 'Sat 26 Dec' : 'today'}` }))];
+  // people who want to come sooner
+  const WAITING = () => [
+    { id: 'w1', name: 'Margaret Tansley', service: 'follow', wants: 'tom', only: false, from: 480, to: 720, when: 'Mornings', since: 14, phone: '0491 570 491', note: 'Lives five minutes away' },
+    { id: 'w2', name: 'Joan Whitfield', service: 'first', wants: '', only: false, from: 480, to: 1020, when: 'Any time', since: 6, phone: '0491 570 266', note: '' },
+    { id: 'w3', name: 'Robert Hale', service: 'follow', wants: 'priya', only: true, from: 480, to: 720, when: 'Before noon', since: 9, phone: '0491 570 737', note: '' },
+    { id: 'w4', name: 'Dylan Brooks', service: 'first', wants: '', only: false, from: 840, to: 1020, when: 'After 2 pm', since: 4, phone: '0491 570 110', note: 'Comes from work' },
+    { id: 'w5', name: 'Fatima El-Amin', service: 'massage', wants: 'elena', only: true, from: 480, to: 1020, when: 'Any time', since: 3, phone: '0491 570 313', note: '' }];
+  /* words */
+  const clock = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (m < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+  const span = (a, b) => `${clock(a, (a < 720) !== (b < 720))} – ${clock(b)}`;
+  const lasts = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const firstName = (n) => n.split(' ')[0], money = (n) => n % 1 ? ui.money(n) : `$${n.toLocaleString('en-AU')}`;
+  const owes = (b) => b.paid ? 0 : SERVICE[b.service].price - b.deposit;
+  const dayName = (d) => `${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${STAFF[k].c}" aria-hidden="true">${STAFF[k].ini}</span>`;
+  // the same day at another hour: everything before has happened
+  const wind = (list, now) => list.map((b) => {
+    if (b.state === 'missed') return b;
+    if (b.end <= now - 3) return { ...b, state: 'left', paid: true, group: b.group?.map((g) => ({ ...g, here: b.start - 5 })) };
+    if (b.start <= now) return { ...b, state: 'in', at: b.at ?? b.start - 8, since: b.start, form: b.form === 'missing' ? 'done' : b.form };
+    return b.state === 'here' || b.state === 'in' ? { ...b, state: 'booked' } : b;
+  });
+  // free stretches of one person's day, from a minute on
+  const gapsOf = (list, k, from = NOW, least = 30) => {
+    const s = STAFF[k], busy = [LUNCH[k], ...list.filter((b) => b.staff === k && b.state !== 'missed').map((b) => [b.start, b.end])].sort((a, b) => a[0] - b[0]), out = [];
+    let t = Math.max(s.from, Math.ceil(from / 15) * 15);
+    for (const [a, b] of [...busy, [s.to, s.to]]) { if (a - t >= least) out.push({ staff: k, a: t, b: a }); t = Math.max(t, b); }
+    return out;
+  };
+  /* ---- tomorrow ---- */
+  document.documentElement.dataset.uiToasts = 'left';
+  const OTHER = { follow: [['Tomorrow', 900, 'tom'], ['Wed 30 Dec', 570, 'priya'], ['Wed 30 Dec', 945, 'tom']], first: [['Tomorrow', 945, 'tom'], ['Wed 30 Dec', 600, 'tom'], ['Thu 31 Dec', 540, 'priya']], massage: [['Wed 30 Dec', 540, 'elena'], ['Wed 30 Dec', 840, 'elena'], ['Thu 31 Dec', 600, 'elena']], exercise: [['Tomorrow', 600, 'sam'], ['Wed 30 Dec', 780, 'sam'], ['Thu 31 Dec', 540, 'sam']] };
+  let list = [], pick = 0, step = '', timers = [], past = false;
+  const get = (id) => list.find((b) => b.id === +id), first = (k) => firstName(STAFF[k].name), wide = () => innerWidth > 1000, open = (b) => b.need && !b.end2;
+  const sure = (b) => !b.need || b.end2 === 'yes', what = (b) => `${SERVICE[b.service].name}, ${SERVICE[b.service].min} min`;
+  const taker = (b) => WAITING().find((w) => w.service === b.service && (!w.only || w.wants === b.staff) && Math.max(w.from, b.start) + SERVICE[w.service].min <= w.to);
+  // what the row says: why it is not certain, or what came of it
+  function why(b) {
+    if (b.end2) return `<span class="ok ${b.end2}">${ui.icon(b.end2 === 'gone' ? 'x' : 'check', 'sm')}${esc(b.result)}</span>`;
+    if (b.need === 'change') return `“${esc(b.quote)}”`;
+    if (b.need === 'link') return b.sent ? `Link sent ${clock(b.sent)}` : b.form === 'missing' ? 'Form missing' : `Deposit of $${b.due} not paid`;
+    const last = b.rang ? `Rang ${clock(b.rang)}, did not pick up` : b.texted ? `Texted again ${clock(b.texted)}` : b.bad ? 'Texts do not arrive' : 'No answer to 2 texts';
+    return `${last}${b.risk && !b.bad ? `<small>${b.risk}</small>` : ''}`;
+  }
+  const GROUPS = [['change', 'Wants another time', 'Want another time'], ['none', 'No answer', 'No answer'], ['link', 'Something missing', 'Something missing']];
+  function draw() {
+    const n = list.filter((b) => b.end2 !== 'gone').length, ok = list.filter(sure).length, left = list.filter(open).length, f = document.activeElement?.closest('[data-id]')?.dataset.id;
+    by('title').textContent = `Tomorrow, ${dayName(ui.date.addDays(TODAY, 1))}`;
+    by('sum').innerHTML = left ? `${n} bookings. <b>${ok} are certain, ${left} ${left === 1 ? 'is' : 'are'} not.</b>` : `${n} bookings, all certain.`; by('bar').max = n; by('bar').value = ok;
+    by('dead').innerHTML = past ? '<b>It is past 5:00 pm.</b> Cancelling now costs them half the price.' : `Free to cancel until 5:00 pm today, in ${lasts(1020 - NOW)}.`;
+    const html = GROUPS.map(([k, one, more]) => { const rows = list.filter((b) => b.need === k).sort((a, b) => a.start - b.start), todo = rows.filter(open), able = todo.filter((b) => !b.bad && !b.texted && !b.sent); if (!rows.length) return '';
+      const act = k === 'none' && able.length > 1 && !past ? `<button class="ui-btn ui-btn--primary" data-send="none">Text ${able.length} people again</button>` : k === 'link' && able.length ? `<button class="ui-btn" data-send="link">Send ${able.length === 1 ? 'the link' : 'both links'} again</button>` : '';
+      return `<section><div class="grp"><h2>${rows.length === 1 ? one : more}<span>${todo.length || 'done'}</span></h2>${act}</div><ul class="rows">${rows.map((b) => `<li><button class="r ${b.end2 ? 'is-set' : ''}" data-id="${b.id}" aria-pressed="${wide() && b.id === pick}"><time>${clock(b.start)}</time><span><b>${esc(b.name)}</b><small>${what(b)}, ${first(b.staff)}</small></span><span class="why">${why(b)}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul></section>`; }).join('');
+    const calm = list.filter((b) => !b.need).sort((a, b) => a.start - b.start), was = $('.sure')?.open;
+    by('list').innerHTML = (left ? '' : '<div class="ui-empty done"><i data-ui-art="done"></i><h3>Everybody is coming tomorrow</h3><p>Nothing more to do here. New cancellations come up on this page.</p></div>') + html + `<details class="sure"${was ? ' open' : ''}><summary>Certain<span>${calm.length}</span>${ui.icon('chevron-down', 'sm')}</summary><ul class="rows">${calm.map((b) => `<li class="plain"><time>${clock(b.start)}</time><span>${esc(b.name)}</span><span>${b.said}</span></li>`).join('')}</ul></details>`;
+    ui.enhance(by('list')); by('call').hidden = !get(pick); by('two').style.gridTemplateColumns = get(pick) ? '' : 'minmax(0, 1fr)'; panel(); if (f) $(`[data-id="${f}"]`)?.focus({ preventScroll: true });
+  }
+  const nextOf = (b) => { const o = GROUPS.flatMap(([k]) => list.filter((x) => x.need === k).sort((a, c) => a.start - c.start)), i = o.indexOf(b), rest = [...o.slice(i + 1), ...o.slice(0, i)].filter(open); return rest.find((x) => !x.rang && !x.sent) ?? rest[0]; };
+  function panel() {
+    const b = get(pick); if (!b) return; const f = firstName(b.name), box = wide() ? by('call') : by('sheet-in'), nx = nextOf(b), inside = box.contains(document.activeElement); let body;
+    if (b.end2) { const w = b.end2 === 'gone' && taker(b);
+      body = `<div class="res" role="status">${ui.icon('check-circle')}<div><p><b class="ui-strong">${esc(b.result)}</b></p><p>${esc(b.note)}</p></div></div>${w ? b.offered ? `<p class="ui-row">${ui.icon('check', 'sm')}Offered to ${esc(w.name)} by text</p>` : `<div class="one"><p>${esc(w.name)} is on the waiting list and fits ${clock(Math.max(b.start, w.from))}.</p><button class="ui-btn" data-act="offer">Offer it to ${esc(firstName(w.name))} by text</button></div>` : ''}<div class="one">${nx ? `<button class="ui-btn" data-act="next">Next: ${esc(nx.name)}</button>` : ''}<button class="ui-btn ui-btn--ghost" data-act="undo">Undo</button></div>`;
+    } else {
+      const times = `<div class="one"><h3>Next free with ${b.service === 'follow' || b.service === 'first' ? 'Priya or Tom' : first(b.staff)}</h3>${OTHER[b.service].map(([d, t, k], i) => `<button class="ui-btn" data-act="to" data-i="${i}">${d}, ${clock(t)} with ${first(k)}</button>`).join('')}<button class="ui-btn ui-btn--ghost" data-act="list">None of these: waiting list</button>${step === 'time' ? '<button class="ui-btn ui-btn--ghost" data-act="back">Back</button>' : ''}</div>`;
+      const ask = `<div><h3>What did ${esc(f)} say?</h3><div class="ans"><button class="ui-btn" data-act="yes">Is coming</button><button class="ui-btn" data-act="time">Wants another time</button><button class="ui-btn" data-act="rang">Did not pick up</button><button class="ui-btn" data-act="gone">Cancels</button></div></div>`;
+      const link = `<div class="one"><button class="ui-btn" data-act="link">${b.sent ? 'Send the link once more' : b.form === 'missing' ? 'Send the form again' : 'Send the payment link again'}</button><button class="ui-btn" data-act="ok">${b.form === 'missing' ? 'They will fill it in here' : 'They will pay here'}</button></div>`;
+      body = `<div class="tel"><a href="tel:${b.phone.replace(/ /g, '')}">${b.phone}</a><button class="ui-btn ui-btn--ghost" data-ui-copy="${b.phone}">Copy</button></div>${past && b.need === 'none' ? `<div class="one"><button class="ui-btn" data-act="keep">Keep the time</button><button class="ui-btn ui-btn--danger-quiet" data-act="away">Give the time away</button></div>` : ''}${step === 'time' || b.need === 'change' ? times : b.need === 'link' ? link : ask}<div><h3>So far</h3><ul class="log">${b.log.map(([t, x]) => `<li><time>${t}</time><span>${esc(x)}</span></li>`).join('')}</ul></div>`;
+    }
+    box.innerHTML = `<div class="c"><div><h2 tabindex="-1">${esc(b.name)}</h2><p class="sub">${what(b)}, ${clock(b.start)} with ${first(b.staff)}</p></div>${body}</div>`; if (inside) $('h2', box).focus({ preventScroll: true, focusVisible: false });
+  }
+  function show(id) { pick = +id; step = ''; draw(); if (!wide() && !by('sheet').open) ui.open('sheet'); }
+  const end = (b, how, result, note) => { b.before = JSON.stringify({ ...b, before: undefined }); Object.assign(b, { end2: how, result, note }); step = ''; ui.toast.clear(); draw(); };
+  function act(e) {
+    const x = e.target.closest('[data-act]'); if (!x || e.detail > 1) return; const b = get(pick), f = firstName(b.name), a = x.dataset.act;
+    if (a === 'yes') end(b, 'yes', `${f} is coming`, 'Marked as certain.'); if (a === 'keep') end(b, 'yes', `${f} keeps the time`, 'Nobody has confirmed it. The front desk sees a note tomorrow.');
+    if (a === 'time') { step = 'time'; panel(); } if (a === 'back') { step = ''; panel(); }
+    if (a === 'to') { const [d, t, k] = OTHER[b.service][x.dataset.i]; end(b, d === 'Tomorrow' ? 'yes' : 'gone', `Moved to ${d === 'Tomorrow' ? '' : `${d}, `}${clock(t)}${d === 'Tomorrow' ? ' tomorrow' : ''}`, `With ${first(k)}. ${f} gets a text with the new time.`); }
+    if (a === 'list') end(b, 'gone', 'On the waiting list', `${f} gets a text when a time fits. ${clock(b.start)} is free again.`);
+    if (a === 'gone') end(b, 'gone', `${f} cancelled`, `No fee${past ? ' was charged yet: it is past 5:00 pm, half the price is due' : ''}. ${clock(b.start)} is free again.`);
+    if (a === 'away') end(b, 'gone', `${clock(b.start)} is free again`, `${f} gets a text: “We could not reach you, so your time has gone to somebody else.”`);
+    if (a === 'ok') end(b, 'yes', b.form === 'missing' ? 'Fills in the form here' : 'Pays here', `The front desk sees it next to ${f}’s name tomorrow.`);
+    if (a === 'rang') { b.rang = NOW; b.log.unshift([`Today, ${clock(NOW)}`, 'Rang, did not pick up']); const nx = nextOf(b); draw(); ui.toast(`Noted: rang ${b.name} at ${clock(NOW)}`, nx && nx !== b ? { action: `Next: ${firstName(nx.name)}`, onAction: () => show(nx.id) } : {}); }
+    if (a === 'link') { b.sent = NOW; b.log.unshift([`Today, ${clock(NOW)}`, 'Link sent again']); draw(); ui.toast(`Link sent to ${b.name}`); }
+    if (a === 'next') show(nextOf(b).id); if (a === 'undo') { const o = JSON.parse(b.before); for (const k of Object.keys(b)) delete b[k]; Object.assign(b, o); draw(); ui.say('Undone'); }
+    if (a === 'offer') { b.offered = true; panel(); ui.say('Offer sent'); }
+  }
+  by('call').addEventListener('click', act); by('sheet-in').addEventListener('click', act);
+  let sending = '';
+  const able = (k) => list.filter((b) => b.need === k && open(b) && !b.bad && !b.texted && !b.sent);
+  const count = () => { const n = $$('#send-w input:checked').length; by('send-go').textContent = `Send ${many(n, 'text')}`; by('send-go').disabled = !n; };
+  by('list').addEventListener('click', (e) => { const s = e.target.closest('[data-send]'), r = e.target.closest('[data-id]'); if (r) show(r.dataset.id); if (!s) return; sending = s.dataset.send; const rows = able(sending);
+    by('send-t').textContent = sending === 'none' ? 'Text them again' : 'Send the links again'; by('send-m').textContent = sending === 'none' ? 'Hi [first name], are you still coming tomorrow at [time]? Please reply YES or NO before 5:00 pm today. Elm Court Physio, (03) 5550 0142' : 'Hi [first name], one thing is missing before your visit tomorrow at [time]: [link]. It takes 4 minutes. Elm Court Physio';
+    by('send-w').innerHTML = rows.map((b) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${b.id}" checked><span class="ui-choice__text"><span>${esc(b.name)}, ${clock(b.start)}</span><span class="ui-small ui-muted">${b.phone}</span></span></label></li>`).join(''); count(); ui.open('send', s); });
+  by('send-w').addEventListener('change', count);
+  by('send-go').onclick = () => { const ids = $$('#send-w input:checked').map((i) => +i.value), k = sending; for (const b of ids.map(get)) { b[k === 'none' ? 'texted' : 'sent'] = NOW; b.log.unshift([`Today, ${clock(NOW)}`, k === 'none' ? 'Third text' : 'Link sent again']); } ui.close('send'); draw(); ui.toast(`${many(ids.length, 'text')} sent`);
+    if (k === 'none') timers.push(setTimeout(() => { const b = ids.map(get).find((x) => open(x) && x.name === 'Tane Walker'); if (b) { end(b, 'yes', 'Said yes by text', 'Answered just now.'); ui.toast(`${b.name} said yes`); } }, 7000)); };
+  by('sheet').addEventListener('close', () => { if (!wide()) $(`[data-id="${pick}"]`)?.focus({ preventScroll: true }); });
+  function start(state) {
+    timers.forEach(clearTimeout); timers = []; nextId = 1; NOW = state === 'after-deadline' ? 1026 : 640; past = NOW >= 1020; list = tomorrow(); step = ''; if (by('sheet').open) ui.close('sheet');
+    const quick = (b, how, result) => Object.assign(b, { before: JSON.stringify(b), end2: how, result, note: '' });
+    if (past || state === 'all-certain') { for (const b of list) if (b.need && !(past && ['Clara Byrne', 'Zoe Papas'].includes(b.name))) { b.need = ''; b.said = b.name === 'Alice Moran' ? 'Moved to 3:00 pm' : 'Said yes today'; if (b.name === 'Alice Moran') b.start = 900; } for (const b of list) if (b.need) { b.rang = 905; b.log.unshift(['Today, 3:05 pm', 'Rang, did not pick up']); } }
+    if (state === 'cancelled') { const b = list.find((x) => x.name === 'Tane Walker'); pick = b.id; end(b, 'gone', 'Tane cancelled', 'No fee. 11:15 am is free again.'); } else pick = list.filter((b) => b.need === 'none').sort((a, b) => a.start - b.start)[0]?.id ?? 0;
+    by('two').hidden = state === 'not-loaded'; by('two').style.display = state === 'not-loaded' ? 'none' : ''; by('lost').hidden = state !== 'not-loaded'; for (const i of ['sum', 'dead', 'bar']) by(i).hidden = state === 'not-loaded'; draw(); if (!wide() && state === 'cancelled') setTimeout(() => ui.open('sheet'), 50);
+  }
+  by('again').onclick = () => start('default');
+  let size = innerWidth; addEventListener('resize', () => { if (innerWidth !== size) { size = innerWidth; draw(); } });
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

@@ -112,7 +112,7 @@ function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through
 function promptBox(host, o) {
   host.innerHTML = `<form class="pb" novalidate><div class="tray" hidden></div><div class="pb__text"><div class="pb__back" aria-hidden="true"></div><textarea class="pb__in" rows="1" aria-label="${esc(o.label)}" placeholder="${esc(o.placeholder)}" spellcheck="true"></textarea></div>${o.inside ?? ''}<div class="pb__foot"><div class="pb__start">${o.start ?? ''}</div><span class="pb__count" hidden></span><div class="pb__end">${o.end ?? ''}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><div class="pb__note" role="status"></div>`;
   const form = $('.pb', host), input = $('.pb__in', host), back = $('.pb__back', host), send = $('.pb__send', host), count = $('.pb__count', host), note = $('.pb__note', host), tray = $('.tray', host);
-  const touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const touch = matchMedia('(pointer: coarse)'); let since = 0, long = false;
   const box = {
     form, input, send, tray, busy: false, blocked: false, limit: o.limit ?? 4000, marks: () => [],
     get text() { return input.value.trim(); }, get over() { return Math.max(0, input.value.length - box.limit); },
@@ -126,7 +126,7 @@ function promptBox(host, o) {
       box.paint(box.over ? [{ start: box.limit, end: n, style: 'background:color-mix(in oklab, var(--bad) 22%, var(--surface))' }] : box.marks());
     },
     work(on) { box.busy = on; since = Date.now(); send.classList.toggle('is-stop', on); send.classList.toggle('ui-btn--primary', !on); send.classList.toggle('ui-btn--icon', !on); send.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); send.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
-    submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
+    submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over && !o.tooLong) { box.note(`${icon('alert', 'sm')}<span>${box.over.toLocaleString('en-AU')} characters too many. Shorten the text, then send.</span>`, 'bad'); long = true; return; } if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
     stop() { if (Date.now() - since > 600) { o.stop?.(box); if (!touch.matches) input.focus({ preventScroll: true }); } }, // a double press on Send must not land on Stop
   };
   form.onsubmit = (e) => { e.preventDefault(); if (box.busy) box.stop(); else box.submit(); };
@@ -135,7 +135,7 @@ function promptBox(host, o) {
     if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!e.repeat) box.submit(); }
     else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.stop(); }
   });
-  input.addEventListener('input', () => { o.typed?.(box); box.draw(); });
+  input.addEventListener('input', () => { if (long && !box.over) { long = false; box.note(''); } o.typed?.(box); box.draw(); });
   input.addEventListener('scroll', () => { back.scrollTop = input.scrollTop; });
   form.addEventListener('click', (e) => { if (!e.target.closest('button, a, input, textarea, .tray, [role]')) input.focus(); });
   let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);

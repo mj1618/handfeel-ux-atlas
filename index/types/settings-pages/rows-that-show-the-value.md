@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 - Everything is saved the same way, on and off included: On and Off are two choices, with what they mean where that helps (“Products show “Sold out” at zero”).
 - A field opens with its old value selected, so typing replaces it. One row is open at a time. With an unsaved choice, pressing another row or the browser’s Back leaves the open one: it says “Save or cancel this change first.” and Save gets the focus.
-- Save without a change just closes the row.
+- Save without a change just closes the row. A refused value stays in the field with the reason: “Enter an amount from 0 to 200, such as 12.50.”
 - For 400 ms after a row closes, presses on rows are ignored, so the second press of a double-click cannot open the row that moved up.
 - The saved note and its Undo stay until another row is opened or the topic is left.
 - Locked rows open too: they give the reason and the next step.

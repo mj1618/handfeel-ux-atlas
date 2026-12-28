@@ -27,7 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Arrival window picker | A day | 1 to 3 | Two-hour windows only | Seven days with prices | Very good | High: routes and prices |
 | Week availability grid | A time | 1, more per week ahead | Fast: look along a row | Seven days with all times | Fair: three days at once | Medium, high with own calendar |
 | Seat map picker | A place | 2 for one, 3 for two | The time is fixed | One date at a time | Good up to 60 seats | High: a plan per room |
-| Preferred time calendar | An hour | 1 to 3 | Very fast: set it once | Five weeks, best time each | Good: beats the week grid | Medium |
+| Preferred time calendar | An hour | 1 to 3 | Very fast: set it once | Five weeks, best time each | Good, though the days are tight | Medium |
 
 ## Options
 
@@ -112,6 +112,6 @@ Goals:
 
 ## Often used with it
 
-[Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen.md), [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Event pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Opening hours and booking rules](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=slot-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.json

@@ -4,7 +4,7 @@
 Free viewing times stand beside the picture: pick one, and it is booked.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Selling homes, long lets, used cars: whatever nobody takes without having seen it
 - Avoid when: People book from far away, or the owner cannot keep times up to date
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press a time. The wide button becomes "Book Thu 7 January, 12:15 pm".
 2. Press it. It is booked at once, with no form and no waiting.
 3. The box turns into a ticket: day and time in large type, where to stand, how to get there, when the reminder comes.
-4. Add to calendar, change the time or cancel from there.
+4. Add to calendar, change or cancel from there. "Request to book" stays on the ticket for people who are sure.
 
 ## Behaviour
 
@@ -55,13 +55,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Picture, title, rent, then the times: days in two columns, buttons 44 px high. The bar at the bottom says "Book a viewing" until the times are in view, and opens the same times as a sheet. The ticket takes the full width, so it can be shown at the door.
+Picture, title, rent, then the times: days in two columns, buttons 44 px high. The bar at the bottom shows "Request to book" and, filled, "Book a viewing", which opens the same times as a sheet. It steps aside while the button in the page is in view, and comes back with the booked time. The ticket takes the full width, so it can be shown at the door.
 
 ## Accessibility
 
 - Each time is a button with a pressed state. Taken ones say "taken"
 - The wide button always says exactly what it will book
-- Total and date problems sit in a status region, so a change of dates is read out
+- A change of dates is read out: the problem together with the dates that are free instead
 - After a request or a booking the focus goes to the confirmation
 
 ## Wording
@@ -82,3 +82,11 @@ Picture, title, rent, then the times: days in two columns, buttons 44 px high. T
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md): Pictures on top, text below, and a box beside it with your dates and the total.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way to a visit: a time, a button that repeats it, done.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.5 of 7
+- Easy: A weekend visit was booked in 2 presses with no form; The ticket says where to stand and how to get there; Weak points are written as things to check on the spot
+- Hard: Booking without a visit is a small link under the times; On a desktop nothing stays in view, so after reading you scroll back up to the times
+- Verdict: ship

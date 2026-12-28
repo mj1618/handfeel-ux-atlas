@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount check on past orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; } .warn { color: var(--warn); } .bad { color: var(--bad); }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--surface-2), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 40%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; }
+.item { display: flex; align-items: center; gap: 12px; min-width: 0; } .item > span:last-child { min-width: 0; }
+/* the bar on top of a page about one thing */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); background: var(--surface); } .top h1 { min-width: 0; font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); overflow-wrap: anywhere; } .top__end { margin-left: auto; display: flex; align-items: center; gap: 8px; } .top__end .mute { white-space: nowrap; }
+@media (max-width: 860px) { .top { padding-inline: 12px 16px; min-height: 56px; } }
+
+/* ==== This option ==== */
+body { background: var(--surface); }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 64px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); } .page > header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+.rule { display: grid; grid-template-columns: minmax(180px, 1.6fr) repeat(3, minmax(120px, 1fr)); gap: 16px 24px; align-items: start; padding: 20px 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .rule output { font-variant-numeric: tabular-nums; } .rule .ui-label output { font-weight: var(--fw-strong); font-size: var(--fs-16); color: var(--text); }
+.ans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .ans > div { padding: 0 24px; border-left: 1px solid var(--line); } .ans > div:first-child { padding-left: 0; border: 0; } .ans dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .ans dd b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .ans dd span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.lv { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } .lv button { position: relative; display: grid; grid-template-rows: 120px auto auto; gap: 4px; padding: 6px 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: center; cursor: pointer; } .lv button:hover { background: var(--wash-1); } .lv button[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .lv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .lv .b { display: flex; flex-direction: column; justify-content: end; align-items: center; } .lv .b i { display: block; width: 100%; max-width: 56px; background: color-mix(in oklab, var(--text) 22%, var(--surface)); border-radius: 4px 4px 0 0; min-height: 2px; } .lv [aria-pressed="true"] .b i { background: var(--primary); } .lv .b span { font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; } .lv b { font-weight: var(--fw-strong); } .lv small { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); font-variant-numeric: tabular-nums; }
+.led { width: 100%; border-collapse: collapse; } .led th { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; } .led td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .led :is(th, td):nth-child(n+3) { text-align: right; padding-left: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; } .led td:first-child { width: 88px; padding-right: 12px; } .led small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .foot { margin-top: 16px; display: flex; justify-content: center; } .nil { padding: 32px 0; color: var(--text-muted); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .rule { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; gap: 16px 12px; } .rule > :first-child { grid-column: 1 / -1; } .do { position: fixed; z-index: 5; inset: auto 0 0; padding: 10px 16px; border-top: 1px solid var(--line-press); background: var(--surface); } .do .ui-btn { width: 100%; } .page { padding-bottom: 96px; } html { --toast-bottom: 84px; scroll-padding-bottom: 88px; } }
+@media (max-width: 640px) { .ans { grid-template-columns: minmax(0, 1fr); } .ans > div, .ans > div:first-child { padding: 12px 0; border: 0; border-top: 1px solid var(--line); } .lv { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lv button { grid-template-rows: 88px auto auto; } .led .o { display: none; } .led td:first-child { width: 60px; } .led :is(th, td):nth-child(n+3) { padding-left: 12px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header><div><h1>What would this discount have cost?</h1><p class="mute" id="lead"></p></div><div class="do" data-ui-foot><button class="ui-btn ui-btn--primary" type="button" id="use">Use this discount</button></div></header>
+  <section class="rule" aria-label="The discount to check">
+    <div class="ui-field"><label class="ui-label" for="pct">Take off <output for="pct" id="pct-o" data-text="{}%"></output></label><input class="ui-range" type="range" id="pct" min="5" max="50" step="1" value="20"></div>
+    <div class="ui-field"><label class="ui-label" for="on">On</label><span class="ui-select"><select id="on"><option value="all">Everything</option><option selected>Knitwear</option><option>Tops</option><option>Shoes</option><option>Accessories</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="min">Orders from</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="min" inputmode="decimal" value="0"></div></div>
+    <div class="ui-field"><label class="ui-label" for="per">Past orders</label><span class="ui-select"><select id="per"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option></select></span></div>
+  </section>
+  <div id="few" class="ui-alert ui-alert--info" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="few-t"></p><p>With so few, one large order changes everything. Use it as a hint only.</p></div></div>
+  <div id="res"><div class="ui-stack ui-stack--lg" style="gap:32px">
+  <dl class="ans" id="ans" aria-live="polite"></dl>
+  <section><h2>What you keep, at each discount</h2><p class="mute small">From the same orders, after GST and the cost of the goods. Below each: the extra orders you need to earn what you earn now.</p><div class="lv" id="lv" role="group" aria-label="Discount levels"></div></section>
+  <section><div class="ui-tabs" role="tablist" aria-label="Orders" id="tabs"></div><div id="panel"><table class="led"><thead><tr><th>Order</th><th>In it</th><th class="o">Paid</th><th>Would pay</th><th>You keep</th></tr></thead><tbody id="rows"></tbody></table><p class="nil" id="nil" hidden></p><p class="foot"><button class="ui-btn" type="button" id="next">Show 10 more</button></p></div></section></div></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="search"></i><h3 id="none-t"></h3><p>So nothing can be said about it yet. Lower the minimum, or choose other products.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="reset">Take the minimum away</button></div></div>
+</main>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same offer in every option:
+// 20% off knitwear, 2 to 9 January. Prices include GST, costs do not.
+const GOODS = {
+  jumper: { name: 'Merino jumper', cat: 'Knitwear', price: 89, cost: 38 },
+  cardigan: { name: 'Wool cardigan', cat: 'Knitwear', price: 119, cost: 52 },
+  rollneck: { name: 'Cashmere blend roll-neck jumper with ribbed cuffs', cat: 'Knitwear', price: 189, cost: 94 },
+  beanie: { name: 'Cable-knit beanie', cat: 'Knitwear', price: 32, cost: 11 },
+  scarf: { name: 'Wool scarf', cat: 'Knitwear', price: 24, cost: 17.8 },
+  tee: { name: 'Cotton T-shirt', cat: 'Tops', price: 30, cost: 11.5 },
+  shirt: { name: 'Linen shirt', cat: 'Tops', price: 69, cost: 27 },
+  boots: { name: 'Leather ankle boots', cat: 'Shoes', price: 149, cost: 68 },
+  tote: { name: 'Canvas tote bag', cat: 'Accessories', price: 29, cost: 9 } };
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19z"/>',
+  cardigan: '<path class="gd" d="M23 11l9 14 9-14 9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="t" d="M32 25v30"/><path class="k" d="M34 30h2v2h-2zM34 38h2v2h-2zM34 46h2v2h-2z"/>',
+  rollneck: '<path class="m" d="M24 6h16v7l10 4 8 31-8 3-5-19v23H19V32l-5 19-8-3 8-31 10-4z"/><path class="k" d="M24 6h16v7c-4 3-12 3-16 0zM19 51h26v4H19z"/>',
+  beanie: '<path class="n" d="M12 42c0-18 8-28 20-28s20 10 20 28z"/><path class="nd" d="M9 40h46v11H9z"/><path class="nd" d="M27 10a5 5 0 1 1 10 0 5 5 0 0 1-10 0z"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="t" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M37.500 47v5M41 47v5M44 47v5"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  shirt: '<path class="w" d="M24 9l8 5 8-5 10 6 7 32-7 3-6-19v25H20V31l-6 19-7-3 7-32z"/><path class="t" d="M32 14v42M24 9l3 10 5-5 5 5 3-10"/>',
+  tote: '<path class="w" d="M14 24h36l3 32H11z"/><path class="t" d="M22 30V18c0-12 20-12 20 0v12"/>' };
+const pic = (id) => `<span class="pic"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+// What stays after GST (one eleventh of the price) and what the shop paid
+const keep = (price, id) => r2(price / 1.1 - GOODS[id].cost);
+const D = ui.date, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (iso, w) => { const d = D.fromIso(iso); return `${w ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${MO[d.getMonth()]}`; };
+const span = (a, b) => (a === b ? day(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${day(b)}` : `${day(a)} to ${day(b)}`);
+
+// ==== This option ====
+// Orders of the last 90 days, made up once and always the same
+const NAMES = 'Priya Nadar,Marcus Hall,Elena Marsh,Tom Keane,Aroha Ngata,Jordan Pryce,Sofia Lindqvist,Daniel Okafor,Mei Tanaka,Hannah Brandt,Luca Ferrante,Amira Haddad,Noah Whitlock,Ines Duarte,Callum Reid,Riverside Early Learning Centre and Kindergarten'.split(',');
+let s = 5; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, WEIGHT = { jumper: 9, cardigan: 5, rollneck: 2, beanie: 9, scarf: 8, tee: 26, shirt: 13, boots: 9, tote: 12 }, BAG = Object.entries(WEIGHT).flatMap(([k, n]) => Array(n).fill(k));
+const ALL = Array.from({ length: 640 }, (_, i) => { const g = {}, n = 1 + Math.floor(rnd() * rnd() * 4); for (let k = 0; k < n; k++) { const id = BAG[Math.floor(rnd() * BAG.length)]; g[id] = (g[id] || 0) + (id === 'tee' && rnd() > 0.6 ? 2 : 1); } const ago = Math.floor((i / 640) * 90); return { no: 6400 - i, ago, d: D.iso(D.addDays(D.fromIso('2026-12-28'), -ago)), who: NAMES[Math.floor(rnd() * 16)], g, sum: Object.entries(g).reduce((t, [id, q]) => t + GOODS[id].price * q, 0) }; });
+let few = false, tab = 'got', shown = 10;
+const R = () => ({ pct: +by('pct').value, on: by('on').value, min: parseFloat(by('min').value.replace(/[$,\s]/g, '')) || 0, per: +by('per').value });
+const pool = (r) => ALL.filter((o) => o.ago < r.per && (!few || o.no % 91 === 0)), has = (o, r) => r.on === 'all' || Object.keys(o.g).some((id) => GOODS[id].cat === r.on);
+const cost = (o) => Object.entries(o.g).reduce((t, [id, q]) => t + GOODS[id].cost * q, 0), off = (o, r, p = r.pct) => Object.entries(o.g).reduce((t, [id, q]) => t + (r.on === 'all' || GOODS[id].cat === r.on ? r2(GOODS[id].price * p / 100) * q : 0), 0), kept = (o, paid) => r2(paid / 1.1 - cost(o));
+const whole = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
+let L = {};
+function draw() {
+  const r = R(), base = pool(r), may = base.filter((o) => has(o, r)), got = may.filter((o) => o.sum >= r.min), before = got.reduce((t, o) => t + kept(o, o.sum), 0), at = (p) => got.reduce((t, o) => t + kept(o, o.sum - off(o, r, p)), 0), now = at(r.pct), given = got.reduce((t, o) => t + off(o, r), 0);
+  const loss = got.filter((o) => kept(o, o.sum - off(o, r)) < 0), miss = r.min ? may.filter((o) => o.sum < r.min && o.sum >= r.min - 20) : [];
+  L = { got, loss, miss }; if (tab === 'miss' && !r.min) tab = 'got';
+  by('pct-o').textContent = `${r.pct}%`; by('lead').textContent = `Your last ${some(base.length, 'order')}, as if they had had it.`; by('few').hidden = !(got.length && got.length < 20); by('few-t').textContent = `Only ${some(got.length, 'order')} to go by`;
+  by('res').hidden = !got.length; by('none').hidden = got.length > 0; by('none-t').textContent = `None of your ${base.length} orders would have got it`; by('reset').hidden = !r.min; by('use').disabled = !got.length;
+  if (!got.length) return;
+  by('ans').innerHTML = `<div><dt>Orders that get it</dt><dd><b>${got.length}</b><span>of ${base.length}, so ${Math.round((got.length / base.length) * 100)}%</span></dd></div><div><dt>Taken off</dt><dd><b>${whole(given)}</b><span>${money(given / got.length)} an order</span></dd></div><div><dt>You keep</dt><dd><b class="${now < 0 ? 'bad' : ''}">${whole(now)}</b><span>instead of ${whole(before)}${now < before ? `, ${Math.round((1 - now / before) * 100)}% less` : ''}</span></dd></div>`;
+  const lv = [5, 10, 15, 20, 25, 30, 40, 50], top = at(5);
+  if (!by('lv').children.length) by('lv').innerHTML = lv.map((p) => `<button type="button" data-p="${p}"><span class="b"><span></span><i></i></span><b>${p}%</b><small></small></button>`).join('');
+  [...by('lv').children].forEach((b, i) => { const k = at(lv[i]), more = k > 0 ? Math.ceil(got.length * (before / k - 1)) : null; b.setAttribute('aria-pressed', String(lv[i] === r.pct)); b.querySelector('.b span').textContent = whole(k); b.querySelector('i').style.height = `${Math.max(2, (k / top) * 76)}%`; b.querySelector('small').textContent = more === null ? 'never' : `+${some(more, 'order')}`; b.setAttribute('aria-label', `${lv[i]}% off: you keep ${whole(k)}, ${more === null ? 'more orders do not help' : `takes ${more} more orders`}`); });
+  const T = [['got', 'Would get it', got.length], ['loss', 'Sold at a loss', loss.length]].concat(r.min ? [['miss', 'Just missed it', miss.length]] : []);
+  if (by('tabs').children.length !== T.length) { by('tabs').innerHTML = T.map(([k, t]) => `<button class="ui-tab" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === tab}">${t} <span class="ui-tab__n"></span></button>`).join(''); }
+  T.forEach(([, , n], i) => { by('tabs').children[i].querySelector('.ui-tab__n').textContent = n; }); rows();
+}
+function rows() {
+  const r = R(), l = L[tab].slice().sort((a, b) => (tab === 'loss' ? kept(a, a.sum - off(a, r)) - kept(b, b.sum - off(b, r)) : b.no - a.no));
+  by('rows').innerHTML = l.slice(0, shown).map((o) => { const d = tab === 'miss' ? 0 : off(o, r), k = kept(o, o.sum - d); return `<tr><td>${o.no}<small>${day(o.d)}</small></td><td>${Object.entries(o.g).map(([id, q]) => `${q > 1 ? `${q} × ` : ''}${esc(GOODS[id].name)}`).join(', ')}<small>${esc(o.who)}</small></td><td class="o">${money(o.sum)}</td><td>${tab === 'miss' ? `${money(o.sum)}<small>${money(r.min - o.sum)} short</small>` : `${money(o.sum - d)}<small>${money(-d)}</small>`}</td><td>${k < 0 ? `<span class="warn">${money(k)}</span>` : money(k)}<small>${tab === 'miss' ? '' : `was ${money(kept(o, o.sum))}`}</small></td></tr>`; }).join('');
+  by('rows').parentElement.hidden = !l.length; by('nil').hidden = l.length > 0; by('nil').textContent = tab === 'loss' ? 'No order would have been sold at a loss.' : 'No order came within $20 of the minimum.'; by('next').parentElement.hidden = l.length <= shown; by('next').textContent = `Show ${Math.min(10, l.length - shown)} more`;
+}
+by('pct').addEventListener('input', draw); by('on').onchange = draw; by('per').onchange = draw; by('min').addEventListener('input', () => { shown = 10; draw(); }); by('min').onblur = () => { by('min').value = String(R().min); };
+by('lv').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { by('pct').value = b.dataset.p; draw(); } };
+by('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; shown = 10; rows(); }); by('next').onclick = () => { shown += 10; rows(); };
+by('reset').onclick = () => { by('min').value = '0'; draw(); by('min').focus(); };
+by('use').onclick = () => { const r = R(); ui.toast(`A draft is ready: ${r.pct}% off ${r.on === 'all' ? 'everything' : r.on.toLowerCase()}${r.min ? `, from ${money(r.min)}` : ''}`, { kind: 'good', action: 'Open it', onAction() { ui.toast('Opens the discount form'); } }); };
+document.addEventListener('ui:state', () => { few = ui.state === 'few-orders'; tab = 'got'; by('pct').value = 20; by('min').value = '0'; by('on').value = 'Knitwear'; if (ui.state === 'loss') { by('pct').value = 40; tab = 'loss'; } if (ui.state === 'minimum') { by('min').value = '60'; tab = 'miss'; } if (ui.state === 'none') { by('min').value = '900'; } by('tabs').innerHTML = ''; draw(); });
+</script>
+</body>
+</html>

@@ -34,7 +34,6 @@
     .top { padding: 0 var(--sp-1); } .top__name { display: none; } .stat { flex: 0 1 auto; padding-inline: 4px; font-size: var(--fs-14); } .vers { width: auto; }
     .tell { flex-wrap: wrap; justify-content: flex-start; gap: var(--sp-2) var(--sp-3); padding-block: 12px calc(12px + env(safe-area-inset-bottom)); } .tell p { flex: 1; } .tell__do { flex-basis: 100%; } .tell__do .ui-btn { flex: 1; }
   }
-  .ui-toasts { bottom: 84px; }
 </style>
 </head>
 <body>
@@ -42,7 +41,7 @@
   <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="Back to all texts"><i data-ui-icon="arrow-left"></i></button><span class="top__name ui-truncate" id="name"></span><button class="ui-btn ui-btn--ghost stat" type="button" id="stat" data-ui-menu="vers"></button></header>
   <main class="sheet"><div id="write" class="ui-stack"><input class="big" id="t" aria-label="Title" autocomplete="off"><textarea class="words" id="b" aria-label="Text" rows="4" placeholder="Describe the product"></textarea></div>
     <article id="old" hidden tabindex="-1"><h1 class="big" id="old-t" style="margin:0 0 16px"></h1><p class="words" id="old-b"></p></article></main>
-  <div class="tell" id="tell" role="region" aria-label="About saving" hidden></div>
+  <div class="tell" id="tell" data-ui-foot role="region" aria-label="About saving" hidden></div>
   <div class="ui-menu ui-menu--sheet vers" id="vers" popover aria-label="Earlier versions"></div>
 </div>
 <main class="files" id="files" hidden><h1 tabindex="-1" id="files-h">Texts</h1><p class="ui-muted" style="margin:0">Ceramic mug 350 ml</p><ul class="ui-list ui-list--flush" id="rows"></ul></main>
@@ -76,7 +75,7 @@ function faults(v) {
   if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
   for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
   if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
-  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number, 0 or more';
   return e;
 }
 const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
@@ -162,7 +161,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   by('tell').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-do]')?.dataset.do;
     if (b === 'try') { clearInterval(tick); tick = null; net = 'ok'; await send(); by('b').focus({ preventScroll: true }); }
-    if (b === 'copy') { try { await navigator.clipboard.writeText(`${doc.title}\n\n${doc.body}`); toast('The text is copied'); } catch { by('b').select(); toast('Press ' + ui.keyText('mod+c') + ' to copy', { kind: 'info' }); } }
+    if (b === 'copy') { try { await navigator.clipboard.writeText(`${doc.title}\n\n${doc.body}`); toast('The text is copied'); } catch { by('b').select(); toast(matchMedia('(pointer: coarse)').matches ? 'The text is selected. Copy it from here' : 'Press ' + ui.keyText('mod+c') + ' to copy', { kind: 'info' }); } }
     if (b === 'sign') ui.open('sign', e.target);
     if (b === 'now') back();
     if (b === 'restore') restore(look);
@@ -186,7 +185,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   }
   function view(v) {
     if (net === 'ok' && !same(doc)) send(); look = v; by('write').hidden = true; by('old').hidden = false; by('old-t').textContent = v.title ?? doc.title;
-    by('old-b').innerHTML = words(v.body, doc.body).map(([k, s]) => { const t = s.trimEnd(), end = s.slice(t.length); return !k ? esc(s) : k === '-' ? `<mark>${esc(t)}</mark>${end || ' '}` : `<s>${esc(t)}</s>${end}`; }).join('');
+    by('old-b').innerHTML = words(v.body, doc.body).map(([k, s], i, all) => { const t = s.trimEnd(), end = s.slice(t.length), pair = k === '-' && all[i + 1]?.[0] === '+' && /\n\s*$/.test(all[i + 1][1]); /* Old and new stand on one line: the break comes after both. */ return !k ? esc(s) : k === '-' ? `<mark>${esc(t)}</mark>${pair ? ' ' : end || ' '}` : `<s>${esc(t)}</s>${end}`; }).join('');
     status(); scrollTo(0, 0); requestAnimationFrame(() => by('old').focus({ focusVisible: false, preventScroll: true }));
   }
   function back() { if (!look) return; look = null; by('write').hidden = false; by('old').hidden = true; grow(); status(); by('b').focus({ preventScroll: true }); }

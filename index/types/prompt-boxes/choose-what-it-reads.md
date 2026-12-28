@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - @ opens the list only at the start of a word, so email addresses do not. With no match it closes
 - Added things stay for the next question until they are removed
 - Files: PDF, documents, spreadsheets and text up to 20 MB. Anything else shows a red row and is left out; the question can still be sent
+- With one customer or invoice added, a request without a name (“Write a polite reminder”) is about that one
 
 ## States
 
@@ -83,4 +84,4 @@ Each row has two lines, name over size. The list opened by @ is nearly as wide a
 - [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md): A chip in the box names the record you are looking at; remove it to ask about everything.
 - [Full-page drop target](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md) in File uploads: Drag files anywhere over the page; a frame and one line say where they will go.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
-- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to put in a heading, a fact or ready text.
+- [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.

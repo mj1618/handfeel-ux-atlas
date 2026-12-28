@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Any shared record without live editing together: products, customers, bookings, settings, articles.
 - Avoid when: Everybody edits live in the same document, or only one person ever changes it.
 - Gains: Nobody is overwritten without knowing; Most clashes solve themselves; Each question is small: this or that; Works on top of any other way of saving
-- Costs: Needs the version the person started from; An extra screen in the middle of the work; Long texts are hard to join by choosing; Nobody can leave half way: settle or discard first
+- Costs: Needs the version the person started from; An extra screen in the middle of the work; Two rewrites of the same sentence still have to be joined by hand; Nobody can leave half way: settle or discard first
 - Seen in: MediaWiki: differing paragraphs in pairs with a choice for each, Business software that refuses the second save and shows the values from the database
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html (add `?state=notice`, `?state=found-on-save`, `?state=not-all-chosen`, `?state=saved`, `?state=no-clash`, `?state=deleted`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. The compare page: title with the number of differences, and one sentence that nothing is saved yet
 4. A head row with two sides: Yours, not saved yet, and Emma’s, saved 10:40 am, each with Keep all
 5. One row per clash: name and the value both started from at the left, then the two versions as cards to choose
-6. For long text the differing words are marked, and Write it from both opens a box that starts with both texts
+6. For long text the differing words are marked, and Use both opens a box with both changes put together
 7. Under it the changes that fit together: name, old and new value, and whose it is
 8. Bar at the bottom: 1 of 3 settled, Back to editing, Save
 
@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - Changed by one person only: joined without a question. Changed by both to the same value: no question either.
 - Nothing is chosen beforehand, so nobody is overwritten by a quick Save.
 - Save with open rows saves nothing, marks them and goes to the first one: Choose one.
-- Write it from both counts as settled. Choosing one of the two cards afterwards closes the box and keeps its text for a second try.
+- Use both joins the two texts word by word, from the text both started with, and counts as settled. If both changed the same words, the box starts with both texts one after the other and says so. Choosing one of the two cards afterwards closes the box and keeps its text for a second try.
 - Back to editing keeps everything typed.
 - The same check runs with every Save, also after settling.
 - Undo after saving puts her version back as the saved one and your changes back into the form.
@@ -99,9 +99,9 @@ One difference under the other: name and old value, then the two versions as car
 
 ## Tested by agents, not by people
 
-- Feel: An interruption, but a short one: small questions, and it is clear whose version is whose.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.5 of 7
-- Easy: Seeing whose is whose; What fits together is not asked
-- Hard: Nobody can go away half way; Joining two long texts still means writing
+- Feel: An interruption, but a short one. It is always clear whose value is whose.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.3 of 7
+- Easy: Changes that fit together are not asked about; Two changes to one text are put together with one press
+- Hard: Nobody can go away half way, least of all on a phone; If both rewrote the same sentence, somebody has to write
 - Still open: Half-made choices are not kept for later. If people are often called away, keep the choices with the record.
 - Verdict: ship

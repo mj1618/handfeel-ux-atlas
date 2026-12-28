@@ -4,12 +4,12 @@
 Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners, bookkeepers and treasurers who must know if wages, rent and tax are covered
 - Avoid when: Bills and invoices are not in the product: a forecast from guesses is worse than none.
 - Gains: Shows trouble weeks before it happens, with the day; People can try a client who pays late, without changing the invoice; What clients owe and what waits for approval sit beside the forecast; Every figure opens into the payments behind it
-- Costs: Only as good as the bills and invoices in it; The most to read, and the most to build; The balance of today is not the first thing; One account is forecast; the others are only listed
+- Costs: Only as good as the bills and invoices in it; The most to read, and the most to build; The balance of today is a small line above the chart; One account is forecast; the others are only listed; Payments that arrived are one press away, after scrolling to the accounts
 - Seen in: QuickBooks cash flow planner, Quicken Simplifi projected cash flow
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/business-cash-overview.html (add `?state=low-soon`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/business-cash-overview-phone.jpg)
@@ -32,8 +32,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Balance of a day = available today, less approvals (counted for tomorrow), less known bills, plus invoices on the day they are expected
-- Late invoices are not counted until somebody gives them a day. The list says "not counted"
+- Balance of a day = available today, less approvals, less known bills, plus invoices on the day they are expected. Approvals are listed under today and leave the line from tomorrow, so today shows the real balance
+- Late invoices are not counted until somebody gives them a day. The list says "not counted", with Remind, and "Reminded today" afterwards
 - Trying a later day changes only the forecast, never the due day of the invoice
 - The lowest day is looked for from tomorrow on. The same amount twice: the first day counts
 - Under zero the area is red. Between zero and the amount to keep only the sentence changes
@@ -87,3 +87,12 @@ Answer, chart, weeks, then what is at the right. A week shows what is left, with
 - [Safe to spend overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
 - [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md) in Line charts and trends: The line goes on past today as a dashed line inside a band that gets wider.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+
+## Tested by agents, not by people
+
+- Feel: Answers a question nobody else on this list can: which day will be tight. For anything about today it is a detour.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 4.2 of 7
+- Easy: The hard question was answered by the headline, without a press; A client who pays late can be tried, and undone; Each week opens into its bills and invoices
+- Hard: Did it arrive? is at the bottom of the page; A long page on a phone, about three screens; A purchase cannot be typed in: compare it with the lowest day yourself
+- Still open: On a narrow chart the label of the lowest day lies over the line
+- Verdict: ship

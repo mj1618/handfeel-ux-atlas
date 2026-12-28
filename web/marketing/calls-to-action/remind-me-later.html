@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remind me later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p { text-wrap: pretty; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .big { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .mid { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .fine .ui-link, .lnk { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .ok { color: var(--good); flex: none; }
+  .there { padding-block: 32px 72px; } .there > div { max-width: 440px; margin-inline: auto; display: grid; gap: var(--sp-4); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; justify-self: start; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); cursor: pointer; } .back:hover { color: var(--text); }
+  .there .ui-form { display: grid; gap: var(--sp-5); } .there .price b { font-size: var(--fs-32); line-height: 40px; }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .big { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } .there { padding-block: 8px 40px; } }
+  @media (max-width: 640px) { .fine .ui-link, .lnk { padding: 12px 0; margin-block: -10px; } .fine .ui-link:focus-visible, .lnk:focus-visible { outline-offset: -8px; } .there .ui-btn--primary { width: 100%; } }
+  .outer { padding-block: 24px; } .offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) 64px; align-items: start; padding: 40px; border-radius: var(--r-lg); background: var(--bg); }
+  .offer .lead { margin-top: var(--sp-2); } .offer .main { margin-top: var(--sp-6); } .offer .fine { margin-top: var(--sp-3); }
+  .later { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .later > div, .later form { display: grid; gap: var(--sp-5); }
+  .later .say { margin-top: 2px; color: var(--text-muted); line-height: 20px; } .later .fine { margin: 0; }
+  .when { min-width: 0; margin: 0; padding: 0; border: 0; } .when legend { padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-medium); } .when > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .topic { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); line-height: 20px; cursor: pointer; } .topic:hover { background: linear-gradient(var(--wash-1), var(--wash-1)) var(--surface); }
+  .topic input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .topic:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); font-weight: var(--fw-medium); } .topic:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #dayf { max-width: 240px; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .done { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); } .done .ok { margin-top: 3px; } .done p { margin-top: var(--sp-1); line-height: 22px; overflow-wrap: anywhere; }
+  .offer.is-single { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .is-single > div { max-width: 620px; }
+  @media (max-width: 860px) { .offer { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .topic { min-height: 44px; } .outer { padding-block: 16px; } .offer { padding: 24px 16px 16px; } .later { padding: 20px 16px; } .offer .main, .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap outer" id="here"><section class="offer" aria-labelledby="h">
+  <div><h2 class="big" id="h">Send your first invoice today</h2><p class="lead" id="lead">Every feature is free for 30 days. No card needed.</p><button class="ui-btn ui-btn--primary ui-btn--xl main" type="button" data-go="signup">Start free trial</button><p class="fine" id="note">$29 a month after that, if you stay.</p></div>
+  <div class="later" id="later"><form id="form" novalidate>
+    <div><h3 class="mid">Not today?</h3><p class="say">Get one reminder on a day that suits you. Nothing else.</p></div>
+    <fieldset class="when"><legend>Remind me</legend><div id="days"></div></fieldset>
+    <div class="ui-field" id="dayf" hidden><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="dayb"><input class="ui-input" id="day" data-min="2026-12-29" data-max="2027-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="day-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="mail">Your email</label><input class="ui-input" id="mail" type="email" autocomplete="email" spellcheck="false" maxlength="254" aria-describedby="mail-h"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="mail-h">Deleted as soon as the reminder is sent. The calendar needs no email.</p></div>
+    <div class="acts"><button class="ui-btn ui-btn--lg" id="set">Email me on Mon 4 January</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="cal"><i data-ui-icon="calendar"></i>Add to my calendar</button></div>
+  </form><div id="done" hidden></div></div>
+</section></main>
+<main class="wrap there" id="there" hidden><div></div></main>
+<script>
+  const $ = id => document.getElementById(id), tick = ui.icon('check', 'sm');
+  /* What is wrong with an address, in words that say how to mend it. '' when it can be used. */
+  function mailProblem(v) {
+    v = v.trim();
+    if (!v) return 'Enter your email address';
+    if (/\s/.test(v)) return 'Take out the space';
+    if (!v.includes('@')) return 'Add the part after your name, such as @company.com';
+    if (/^@|@$|@.*@/.test(v)) return 'Enter it in full, like name@company.com';
+    if (!/@[^@]+\.[^.@]{2,}$/.test(v)) return 'Add the ending, such as .com';
+    if (/\.(con|cmo|comm)$/i.test(v)) return 'The ending looks mistyped. Did you mean .com?';
+    return '';
+  }
+  /* Shows or clears one error under a field, without redrawing the field. */
+  function fault(input, text) {
+    const p = $(input.id + '-e'), hint = $(input.id + '-h');
+    p.hidden = !text; p.lastElementChild.textContent = text;
+    if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    input.setAttribute('aria-describedby', [text ? p.id : '', hint ? hint.id : ''].join(' ').trim());
+    return !!text;
+  }
+  /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
+  function watchMail(input) {
+    input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
+    input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
+  }
+  /* Where the buttons lead: two small pages, and back to the same place. */
+  let cameFrom, cameAt = 0;
+  const pages = {
+    signup: `<h1 class="big" tabindex="-1">Start your free trial</h1><p class="ui-muted">30 days with everything included. No card needed.</p>
+      <form class="ui-form" novalidate><div class="ui-field"><label class="ui-label" for="su">Work email</label><input class="ui-input" id="su" type="email" autocomplete="email" spellcheck="false" aria-describedby="su-h"><p class="ui-error" id="su-e" hidden>${ui.icon('alert', 'sm')}<span></span></p><p class="ui-help" id="su-h">We send a link that opens your account.</p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg">Send me the link</button></div></form>`,
+    prices: `<h1 class="big" tabindex="-1">One plan, one price</h1><p class="price"><b>$29</b> a month, GST included</p><ul class="ticks"><li>${tick}<span>Unlimited invoices, quotes and customers</span></li><li>${tick}<span>Five people, each with their own sign-in</span></li><li>${tick}<span>Bank feeds and quarterly GST figures</span></li></ul><p class="ui-muted">Pay by the month and stop whenever you like.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-go="signup">Start free trial</button></div>`,
+    plan: `<h1 class="big" tabindex="-1">Keep everything as it is</h1><p class="price"><b>$29</b> a month, GST included</p><p>The first payment is on Saturday 9 January. Until then you can change your mind without paying.</p><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-chosen>Choose this plan</button></div>`
+  };
+  function go(name, by) {
+    if ($('there').hidden) { cameFrom = by; cameAt = scrollY; }
+    $('there').firstElementChild.innerHTML = `<button class="back" type="button">${ui.icon('arrow-left', 'sm')}Back</button>` + pages[name];
+    $('here').hidden = true; $('there').hidden = false; document.dispatchEvent(new Event('moved')); scrollTo(0, 0);
+    const box = $('there'), form = box.querySelector('form');
+    box.querySelector('h1').focus({ preventScroll: true });
+    box.querySelector('.back').onclick = () => { box.hidden = true; $('here').hidden = false; scrollTo(0, cameAt); document.dispatchEvent(new Event('moved')); if (cameFrom) cameFrom.focus({ preventScroll: true }); };
+    const pick = box.querySelector('[data-chosen]');
+    if (pick) pick.onclick = () => { const h = box.querySelector('h1'); h.textContent = 'The plan is chosen'; h.nextElementSibling.remove(); h.nextElementSibling.textContent = 'We email you the first invoice on Saturday 9 January. You can stop any day before that.'; pick.remove(); h.focus(); };
+    if (form) {
+      const field = $('su'); watchMail(field);
+      form.onsubmit = e => {
+        e.preventDefault();
+        if (fault(field, mailProblem(field.value))) return field.focus();
+        const to = field.value.trim();
+        form.outerHTML = `<p>We sent a link to <b>${ui.escape(to)}</b>. It works for 24 hours. Look in spam if it is not there in five minutes.</p>`;
+        const h = box.querySelector('h1'); h.textContent = 'Check your inbox'; h.nextElementSibling.remove(); h.focus();
+      };
+    }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go, b); } });
+  /* A calendar file made in the page: nothing is sent anywhere. */
+  function calendarFile(name, title, start, end, text) {
+    const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ledgerwren//EN', 'BEGIN:VEVENT', 'UID:' + start + '@ledgerwren.example', 'DTSTAMP:20261228T030000Z', 'DTSTART:' + start, 'DTEND:' + end, 'SUMMARY:' + title, 'DESCRIPTION:' + text, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' })); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const form = $('form'), mail = $('mail'), done = $('done');
+  const choices = [['2027-01-04', 'In a week'], ['2027-01-28', 'In a month'], ['2027-07-01', 'New tax year'], ['', 'Another day']];
+  $('days').innerHTML = choices.map(([v, a], i) => `<label class="topic"><input type="radio" name="day" value="${v}"${i ? '' : ' checked'}>${a}</label>`).join('');
+  const chosen = () => form.querySelector('[name="day"]:checked').value || $('dayb').uiValue || '';
+  const long = iso => { const d = ui.date.fromIso(iso); return d.toLocaleDateString('en-AU', { weekday: 'long' }) + ' ' + d.getDate() + ' ' + d.toLocaleDateString('en-AU', { month: 'long' }) + (d.getFullYear() > 2027 ? ' ' + d.getFullYear() : ''); };
+  function dayFault() { const iso = chosen(), text = !iso ? 'Choose a day' : iso <= '2026-12-28' ? 'Choose a day after today' : iso > '2027-12-28' ? 'Choose a day within a year' : ''; if (!$('dayf').hidden) fault($('day'), text); return !!text; }
+  $('days').addEventListener('change', () => { const other = !form.querySelector('[name="day"]:checked').value; $('dayf').hidden = !other; label(); ui.say(chosen() ? long(chosen()) : 'Choose a day'); });
+  /* the button always says which day it is */
+  function label() { const iso = chosen(); $('set').textContent = iso ? 'Email me on ' + long(iso).replace(/^(\w{3})\w*/, '$1') : 'Email me on that day'; }
+  $('dayb').addEventListener('ui:change', () => { label(); if (!$('day-e').hidden) dayFault(); });
+  watchMail(mail);
+  function finish(title, text, buttons, focus) {
+    form.hidden = true; done.hidden = false;
+    done.innerHTML = `<div class="done">${ui.icon('check-circle').replace('ui-icon', 'ui-icon ok')}<div><h3 class="mid" tabindex="-1">${title}</h3><p>${text}</p></div></div><div class="acts">${buttons}</div>`;
+    done.querySelector('#alter').onclick = () => { again(); (form.querySelector('[name="day"]:checked')).focus(); };
+    if ($('drop')) $('drop').onclick = () => { const to = mail.value; again(); mail.value = ''; form.querySelector('[name="day"]:checked').focus(); ui.toast('No reminder. Your address is deleted', { action: 'Undo', onAction() { mail.value = to; emailed(true); } }); };
+    if (focus) done.querySelector('h3').focus();
+  }
+  function again() { form.hidden = false; done.hidden = true; }
+  function emailed(focus) { finish(`One reminder, on ${long(chosen())}`, `It goes to <b>${ui.escape(mail.value.trim())}</b> at 9 am, with today’s offer in it. Then we delete the address.`, '<button class="ui-btn" type="button" id="alter">Change the day</button><button class="ui-btn ui-btn--ghost" type="button" id="drop">Do not remind me</button>', focus); }
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const b = $('set'); if (b.getAttribute('aria-busy') === 'true') return;
+    const one = dayFault(), two = fault(mail, mailProblem(mail.value)); if (one || two) return (one ? $('day') : mail).focus();
+    b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); emailed(true); }, 700);
+  });
+  $('cal').onclick = () => {
+    if (dayFault()) return $('day').focus();
+    fault(mail, ''); const d = chosen().replace(/-/g, '');
+    calendarFile('ledgerwren-reminder.ics', 'Look at Ledgerwren again', d + 'T090000', d + 'T091500', 'Free for 30 days\\, then $29 a month. ledgerwren.example/start');
+    finish(`Your calendar file for ${long(chosen())}`, 'Open it to add the reminder at 9 am. We have stored nothing about you.', '<button class="ui-btn" type="button" id="alter">Change the day</button>', true);
+  };
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state, pick = v => { form.querySelector(`[name="day"][value="${v}"]`).checked = true; $('dayf').hidden = !!v; label(); };
+    again(); pick('2027-01-04'); mail.value = ''; fault(mail, ''); fault($('day'), ''); $('later').hidden = false; $('later').parentElement.classList.remove('is-single');
+    $('h').textContent = 'Send your first invoice today'; $('lead').textContent = 'Every feature is free for 30 days. No card needed.'; $('note').textContent = '$29 a month after that, if you stay.';
+    if (s === 'another-day') { pick(''); $('dayb').uiSet('2027-02-15'); label(); }
+    if (s === 'invalid') { mail.value = 'imogen@harrowstreet.con'; fault(mail, mailProblem(mail.value)); }
+    if (s === 'set') { mail.value = 'imogen@harrowstreet.example'; emailed(); }
+    if (s === 'came-back') { $('later').hidden = true; $('later').parentElement.classList.add('is-single'); $('h').textContent = 'You asked us to remind you today'; $('lead').textContent = 'The offer is the one you saw on 28 December: every feature free for 30 days, no card needed.'; $('note').textContent = '$29 a month after that, if you stay. Your address has been deleted.'; }
+  }));
+</script>
+</body>
+</html>

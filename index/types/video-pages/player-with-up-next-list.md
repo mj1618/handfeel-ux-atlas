@@ -4,12 +4,12 @@
 The player and its facts on the left, a list of what to watch next on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/video-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Libraries where people watch one thing after another: webinars, product tutorials, a video channel, training clips
 - Avoid when: There is only one recording, or people come to find one sentence in it
 - Gains: Known from the big video sites, so nobody has to learn it; Going on is one press, at any time; Shows how large the library is; Still useful when the video itself is private or gone
-- Costs: The list competes with the video all the time; Parts and words are below the edge, so finding a moment again is slower; On a phone the list is under everything else; Needs at least ten recordings to look alive
+- Costs: The list competes with the video all the time; Parts and transcript are below the edge, so finding a moment again is slower; On a phone the list is under everything else; Needs at least ten recordings to look alive
 - Seen in: YouTube, Vimeo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/player-with-up-next-list.html (add `?state=playing`, `?state=ended`, `?state=private`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/video-pages/previews/player-with-up-next-list-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Player, the same in all six layouts: 16:9 picture with a large play button in the middle until the first play. Under it a time line cut into parts with small gaps, then play, back 10 s, forward 10 s, sound, time played and total, name of the part, captions, speed, full screen
 4. Title, one line of facts (series and number, guest, date), Save and Share at the right end
 5. Two or three sentences about it
-6. Parts, open: the time and name of each in two columns. Words, closed: everything that is said
+6. Parts, open: the time and name of each in two columns. Transcript, closed: everything that is said
 7. Right, 368 px: "Up next" with an Autoplay switch, off. The next three of the same series in their own order
 8. "More from" the series: started ones first with a bar and the minutes left, then unseen, then seen
 9. Each row: picture 152 px, title in up to three lines, guest, minutes
@@ -40,9 +40,12 @@ Rebuild it with the product's own components. Not tested yet.
 - The countdown is 8 seconds. Cancel, scrolling the page or turning the switch off stops it for good
 - A started session goes on where it was left. What you leave after 5 seconds counts as started
 - Next means the next in the series, not the newest and not a guess
-- Pressing a time in Words scrolls the player back into view
+- Pressing a sentence in the transcript scrolls the player back into view. On a wide screen the transcript opens at what is being said
 - Share gives the link with a tick box "Start at 1:00", ticked once the film has moved. The time is the one on the player
 - Captions and speed stay as set when another session opens
+- The next session opens in the same page at its own address, so the Back button of the browser returns to the one before
+- Moving over the time line shows a small picture, the name of the part and the time. A press lands exactly there. On a phone the picture shows while the finger slides
+- A double press on the picture or on a play button counts as one
 
 ## States
 
@@ -65,7 +68,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The player goes edge to edge and stays at the top while the page scrolls under it. Title, buttons, text, Parts and Words closed, then Up next. In the end card the picture is left out so that both buttons fit.
+The player goes edge to edge and stays at the top while the page scrolls under it. Title, buttons, text, Parts and Transcript closed, then Up next. In the end card the picture is left out so that both buttons fit.
 
 ## Accessibility
 
@@ -93,3 +96,12 @@ The player goes edge to edge and stays at the top while the page scrolls under i
 - [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md): The series is the page. Press play on any episode and it plays in a bar at the foot.
 - [Theatre mode page](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/theatre-mode-page.md): The video fills the whole width on a dark ground. Everything else is below it.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. Going on is the easiest thing on the page, finding a remark is not.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.3 of 7
+- Easy: The next one is one press away without scrolling; Parts sit under the player and the player stays on top on a phone; The Back button of the browser returns to the session before
+- Hard: The transcript has no search, so a passing remark means reading; Share is at the top of a long page on a phone
+- Still open: The transcript under the player cannot be searched
+- Verdict: ship

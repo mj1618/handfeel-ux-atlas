@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Save is never grey. With nothing changed it answers Nothing has changed since 10:42 am and sends nothing.
-- Checks run on Save. Each wrong field gets its message, the first one gets the cursor, and the line says Not saved. 1 answer to fix.
+- Checks run on Save. Each wrong field gets its message, the first one gets the cursor, and the line says Not saved. 1 field to fix.
 - A problem only the server knows, such as an SKU that is already used, shows at its field in the same way.
 - If the server does not answer: Not saved: no answer from the server. Try again. Everything typed stays.
 - A second press while it saves does nothing, and the focus stays on the button.
@@ -72,7 +72,7 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 - Save, or the thing itself: Save product, Create invoice
 - Cancel, because it leaves the form. In a bar that stays use Discard
 - Saved 10:42 am, not Success!
-- Not saved. 1 answer to fix
+- Not saved. 1 field to fix
 
 ## The same job elsewhere
 
@@ -91,8 +91,8 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. The answer stands where the hand already is.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.2 of 7
-- Easy: Save and the result beside each other; Cancel before saving offers an Undo
-- Hard: After a save there is no way back: Cancel only answers Nothing has changed; No list of what changed
+- Feel: Nothing to learn, and the answer stands beside the button you just pressed.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: Save and its result in one place; Cancel can be undone
+- Hard: Once it is saved there is no way back but typing; No list of what changed
 - Verdict: ship

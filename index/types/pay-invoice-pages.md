@@ -36,7 +36,7 @@ The whole invoice on the left, the amount and the ways to pay on the right. Best
 
 ### 2. Payment link page (`amount-first-payment-link`)
 
-The amount in large figures, who asks for it, and one Pay button. Details are folded. Best for: Phones, consumers and small or expected sums: a repair, a lesson, a booking, a link sent by text message. Avoid when: Somebody has to check many lines, or a company needs the tax details in view before it pays. In the test: Fast. One look, one button, then a sheet that says which card is charged.
+The amount in large figures, who asks for it, and one button to pay. Details are folded. Best for: Phones, consumers and small or expected sums: a repair, a lesson, a booking, a link sent by text message. Avoid when: Somebody has to check many lines, or a company needs the tax details in view before it pays. In the test: Fast. One look, one button, then a sheet that says which card is charged.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/amount-first-payment-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/previews/amount-first-payment-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/accounting/pay-invoice-pages/amount-first-payment-link.html)
 
 ### 3. Statement with several invoices (`statement-pick-invoices`)
@@ -69,35 +69,35 @@ New idea, not seen in a product yet. Check the invoice, add a note, and send it 
 - "Payment failed" without saying whether money was taken, and with the form empty again.
 - Red banners, countdowns or threats on an invoice that is a few days late.
 - New bank details in an email. Say on the page that the account never changes by email, and how to check.
-- A second press on Pay that charges twice. The button must stop at the first one.
+- A second press that charges twice, or that charges at all. Pay stops at the first press, and Pay in a sheet ignores the double tap that opened it.
 - A receipt that goes only to the person who paid. The bookkeeper needs it, with tax and invoice number.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. First from screenshots, then all goals again on the final version. Presses count clicks and taps, not typed letters or Tab. Goal 3 counts from the refusal. The two goals not reached had nothing on the page to press., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second, fresh round: all options first, then goals 1, 3 and 4 again on the final version. Presses count clicks and taps, not typed letters or Tab. On the phone each card field is tapped. Goal 4 counts from the refusal., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One page for most business invoices: **Invoice with payment panel**. The only one, with the forward page, where lines and tax number were in view with no press, and it paid by card in two presses. The forward page needed four.
-- Best for Consumers, phones and returning customers: **Payment link page**. Two presses on both sizes with nothing typed, and after a refusal the saved card was two presses away. The others need card fields.
-- Best for Several open invoices for one customer: **Statement with several invoices**. Five invoices and a credit went in one payment with three presses, four on a phone.
-- Best for A job paid in steps: **Deposit and instalments**. Only the payment due now is chosen. Paying everything left took one press more, on purpose.
-- Best for Customers who pay from their bank: **Bank transfer with details to copy**. One press to finish, because all details were in view. The others took two to six.
-- Best for One person checks, another pays: **Forward to the person who pays**. One press handed it over with approval and note, two on a phone. Elsewhere you copy a link or text and write the message yourself, or cannot do it on the page.
+- Best for One page for most business invoices: **Invoice with payment panel**. Lines, tax number, what is left and the way to pay were in view with no press, and a card payment took two. The forward page shows the same but needed four.
+- Best for Consumers, phones and returning customers: **Payment link page**. Two taps on a phone with a saved card. The others took four to eight, with card fields to fill in.
+- Best for Several open invoices for one customer: **Statement with several invoices**. Five invoices and a credit went in one payment with three presses, six on a phone.
+- Best for A job paid in steps: **Deposit and instalments**. The only one that shows what is paid, due now and due later. Paying everything left took one press more, on purpose.
+- Best for Customers who pay from their bank, or fear a fraud: **Bank transfer with details to copy**. All five details have a Copy button, and it is the only page that says the account is the one used last time.
+- Best for One person checks, another pays: **Forward to the person who pays**. The new idea held up: it sent the invoice to a colleague by itself, with approval and note. The others only copy a link. For paying yourself it is the slowest.
 
 Goals:
-1. What exactly did we get for this money, and is it really the firm we know?
-2. Settle all of it right now with plastic.
-3. Do it through the bank's website instead: find what to type there, then tell them it is coming.
-4. Hard: the plastic is turned down. Get it settled anyway.
-5. Somebody else in the office handles the money. Get this in front of them.
+1. How much do they want from us, by when, what for, and has any of it gone already?
+2. Settle the whole thing on the spot and keep proof for the books.
+3. Could this be a scam? Find out who is behind it and how to check.
+4. My colleague Hannah handles the money. Get it to her.
+5. Hard: the plastic is turned down. Settle it another way without doing it twice.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Invoice with payment panel | 5/5 | 1.6 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.2 | 0 |
-| Payment link page | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2 | 5/5 | 5.6 | 0 |
-| Statement with several invoices | 4/5 | 1.6 | 4/5 | 5 | 4/5 | 2 | 4/5 | 4.6 | 0 |
-| Deposit and instalments | 4/5 | 1.6 | 4/5 | 5 | 4/5 | 1.6 | 4/5 | 4.6 | 0 |
-| Bank transfer with details to copy | 5/5 | 1.4 | 5/5 | 5.4 | 5/5 | 1.4 | 5/5 | 5.4 | 0 |
-| Forward to the person who pays | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 3.2 | 5/5 | 4.8 | 0 |
+| Invoice with payment panel | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Payment link page | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
+| Statement with several invoices | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.2 | 0 |
+| Deposit and instalments | 5/5 | 1.4 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Bank transfer with details to copy | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
+| Forward to the person who pays | 5/5 | 1.6 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

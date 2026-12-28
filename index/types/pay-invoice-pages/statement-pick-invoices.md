@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Three buttons that tick for you: Overdue, All 5, None. From about 10 invoices also a search
 3. Table: tick, number with what it was for, due day with days late or left, left to pay (of the total when a part is paid), and "Pay now" with an amount to change
 4. Right, stays in view: the ticked invoices with their amounts, five at most and "11 more", the credit, and To pay
-5. Card or bank transfer, where the receipt goes, and the button with the sum
+5. Card or bank transfer, where the receipt goes, and the button with the sum. Below it Ask a question, Not for you?, Copy link for a colleague
 
 ## Flow
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 - Oldest due day first
 - Only overdue invoices are ticked at the start. Ticking all would push people to pay early
-- An amount is what is left at first. More than that, or zero, is an error next to the field. Until it is right there is no total: To pay shows a dash, and Pay reads "Check INV-2031" and leads to the field
+- An amount is what is left at first. More than that, zero or nothing is an error next to the field. Until it is right there is no total: To pay shows a dash, and Pay reads "Check INV-2031" and leads to the field
 - Taking a tick away sets the amount back to what is left
 - Credit is taken off by itself, up to the sum, and is named in the list. When it covers everything, the ways to pay go away and the button is "Use the credit"
 - A transfer has one reference for the customer, NGD-2812, not an invoice number. The amount follows the ticks
@@ -94,8 +94,7 @@ Each row becomes a card: tick and number, what for, due, what is left, and the a
 ## Tested by agents, not by people
 
 - Feel: Sensible bookkeeping: what is late is ticked, and the sum follows every change.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.5 of 7
 - Easy: One payment and one receipt for five invoices; A part of an invoice can be paid, and it says what stays open; A credit is taken off by itself
-- Hard: Three presses to pay all, four on a phone; No way to ask a question or pass it on, only the phone number
-- Still open: No question to the sender and no way to hand it to a colleague on the page
+- Hard: Six taps on a phone to pay all by card; The person has to decide what to pay
 - Verdict: ship

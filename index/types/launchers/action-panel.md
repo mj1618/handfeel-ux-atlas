@@ -3,7 +3,7 @@
 
 Find a record, then press Cmd+K again to see everything you can do to it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who handle many records an hour and do different things to each: check in, call, move, remind.
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Actions are in groups: open and daily ones, changes, then what is risky, in red and last
 - Actions that make no sense now are left out: no Check in for somebody who is not booked
 - Filtering turns the groups into one flat list
-- Keys work with and without the panel. After use without the panel a note repeats which key it was
+- Keys work with and without the panel. After an action chosen in the panel, the note names the key that does it directly
 - Risky actions happen at once and can be undone. The record goes back to the same place
 
 ## States

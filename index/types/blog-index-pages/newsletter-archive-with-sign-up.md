@@ -82,7 +82,7 @@ The sign-up box moves above the issue, with field and button in one line, so the
 
 ## The same job elsewhere
 
-- phone: The sign-up as a low box above the issue.
+- phone: The sign-up as a low box above the issue. See [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
 - eink: The issue as pages; the sign-up is left out, since the reader already gets it.
 - car: The issue read aloud, with one large button to skip to its next part.
 - voice: "Read me the latest issue" starts it, and "skip" goes to its next heading.
@@ -90,6 +90,7 @@ The sign-up box moves above the issue, with field and button in one line, so the
 ## Also consider
 
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
+- [Newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/mail-field.md) in Calls to action, newsletter and contact: One email field that says what comes and how often, and confirms in the same place.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 

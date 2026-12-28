@@ -58,7 +58,7 @@ function faults(v) {
   if (v.sku === '') e.sku = 'Add an SKU, such as MUG-350';
   for (const id of ['price', 'compare', 'cost']) if (id in v && !/^\d+\.\d\d$/.test(v[id]) && (v[id] || id === 'price')) e[id] = v[id] ? 'Use numbers, such as 18.00' : 'Add a price, or 0 if it is free';
   if (!e.price && !e.compare && v.compare && +v.compare <= +v.price) e.compare = 'Must be higher than the price';
-  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number';
+  if ('stock' in v && !/^\d+$/.test(v.stock)) e.stock = 'Use a whole number, 0 or more';
   return e;
 }
 const taken = (sku) => ({ 'MUG-400': 'Ceramic mug 400 ml', 'BOWL-01': 'Ceramic bowl' })[sku.toUpperCase()];
@@ -91,7 +91,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   let saved = Object.fromEntries(EDIT.map((f) => [f.id, PRODUCT[f.id]])), busy = false, last = '', down = ui.state === 'failed', back = null, held = ui.state === 'saving';
   const put = (v) => { for (const f of EDIT) fill(f, v[f.id]); }, diff = () => { const now = readAll(); return EDIT.filter((f) => now[f.id] !== saved[f.id]); };
   const hints = () => { const list = diff(); for (const f of EDIT) by(f.id + '-was').textContent = list.includes(f) ? (f.kind === 'line' ? 'Changed' : `Was ${show(f, saved[f.id])}`) : ''; };
-  const refuse = (e) => { for (const f of EDIT) fault(f.id, e[f.id]); const ids = Object.keys(e); tell(by('after'), 'bad', `Not saved. ${n(ids.length, 'answer')} to fix`); by(ids[0]).focus(); };
+  const refuse = (e) => { for (const f of EDIT) fault(f.id, e[f.id]); const ids = Object.keys(e); tell(by('after'), 'bad', `Not saved. ${n(ids.length, 'field')} to fix`); by(ids[0]).focus(); };
   async function save() {
     if (busy) return; const v = readAll(), list = diff(); for (const f of EDIT) fault(f.id);
     if (!list.length) return tell(by('after'), '', last ? `Nothing has changed since ${last}` : 'Nothing has changed');
@@ -113,7 +113,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   if (self === top) addEventListener('beforeunload', (e) => { if (diff().length) e.preventDefault(); });
 
   /* ---- the same buttons in every state, next to each other. Save plays its state again ---- */
-  const STATES = [['Nothing changed', '18.00', '', 'Nothing has changed'], ['Changed', '19.50', '', ''], ['Saving', '19.50', 'busy', ''], ['Saved', '19.50', 'good', `${ui.icon('check', 'sm')}Saved 10:42 am`], ['Something to fix', '19,5o', 'bad', 'Not saved. 1 answer to fix'], ['No answer from the server', '19.50', 'bad', 'Not saved: no answer from the server. Try again']];
+  const STATES = [['Nothing changed', '18.00', '', 'Nothing has changed'], ['Changed', '19.50', '', ''], ['Saving', '19.50', 'busy', ''], ['Saved', '19.50', 'good', `${ui.icon('check', 'sm')}Saved 10:42 am`], ['Something to fix', '19,5o', 'bad', 'Not saved. 1 field to fix'], ['No answer from the server', '19.50', 'bad', 'Not saved: no answer from the server. Try again']];
   by('states').innerHTML = STATES.map(([name, value, kind], i) => { const wrong = i === 4; return `<li data-i="${i}"><h2>${name}</h2><div class="ui-field"><label class="ui-label" for="p${i}"><span>Price</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p${i}" inputmode="decimal" autocomplete="off" value="${value}"${wrong ? ` aria-invalid="true" aria-describedby="p${i}-e"` : ''}></div>${wrong ? `<p class="ui-error" id="p${i}-e">${ui.icon('alert', 'sm')}<span>Use numbers, such as 18.00</span></p>` : ''}</div><div class="do"><button class="ui-btn ui-btn--primary" type="button" data-save aria-label="Save, example: ${name}"><span>Save</span></button><button class="ui-btn" type="button" data-cancel aria-label="Cancel, example: ${name}">Cancel</button><p class="after" role="status"></p></div></li>`; }).join('');
   const settle = (li) => { const [, value, kind, words] = STATES[li.dataset.i]; $('input', li).value = value; if (kind === 'busy') $('[data-save]', li).setAttribute('aria-busy', 'true'); else tell($('.after', li), kind, li.dataset.i === '0' ? '' : words); };
   $$('#states li').forEach(settle);

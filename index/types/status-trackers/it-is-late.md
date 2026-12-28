@@ -95,8 +95,8 @@ Same order. The button fills the width and sits right after the choices. Free da
 
 ## Tested by agents, not by people
 
-- Feel: Bad news, but you are never stuck: new date, reason and choices in one screen.
-- Reached 10 of 10 goals, 0.4 presses on average, ease 6.2 of 7
-- Easy: The only option where you can move the day yourself; Change my answer brings back the last choice; Two fast presses on the button count once
-- Hard: How far it is comes last on the page; On a phone you scroll to confirm another day
+- Feel: Bad news told straight, with a way out right under it.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 6.3 of 7
+- Easy: The day was moved in 3 presses without talking to anybody; It says what happens if you do nothing; After Change my answer you can go back with one press
+- Hard: On a phone the stages that are finished are below the choices; With the free days open on a phone, the button is below the first screen
 - Verdict: ship

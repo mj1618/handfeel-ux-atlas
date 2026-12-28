@@ -92,9 +92,9 @@ The table turns into one list of people. Unassigned is open and everybody else i
 
 ## Tested by agents, not by people
 
-- Feel: Sharing work out is where it shines: drag from one name to another. For anything else you scroll past a lot of empty cells.
-- Reached 10 of 10 goals, 3.1 presses on average, ease 5.3 of 7
-- Easy: Handing over two tasks is two drags; Each name says how many are open and how many are late; Folded rows on a phone read as a list of people
-- Hard: At 1280 by 800 four rows fit, and both late tasks were below them; A new task can be first among the unassigned, but no order runs across the rows; It shows late, not how long a task has sat still
+- Feel: Made for covering for somebody: drag the job from one name to another. Other jobs mean scrolling past empty cells.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.2 of 7
+- Easy: Giving Jun's job to Ana was one drag; Each name says how many are open and how many are late; On a phone the folded rows read as a list of people
+- Hard: At 1280 by 800 the row with the late task was below the fold; It shows late, not how long a task has sat still; On a phone two rows had to be opened to compare two late tasks
 - Still open: With eight rows the board always scrolls on a laptop.
 - Verdict: ship

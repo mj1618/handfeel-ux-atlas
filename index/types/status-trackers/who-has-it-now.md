@@ -95,8 +95,8 @@ The header comes first with both buttons under it at full width. In the chain, w
 
 ## Tested by agents, not by people
 
-- Feel: You know exactly whom to talk to, and one press does it.
-- Reached 10 of 10 goals, 0.7 presses on average, ease 6.6 of 7
-- Easy: Remind, stand-in and send again are one or two presses; After a no the reason and the way on are on one screen
-- Hard: There is no single line with the last thing that happened; In the dialog the focus starts on Close, not on the first choice
+- Feel: It feels like asking a colleague where the paper is, and being told the name.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 5.8 of 7
+- Easy: Passing it on to the director brought the likely day forward in 2 presses; When the person is away, the stand-in is the main button
+- Hard: No time says how fresh the page is. You see only when each person acted; The day it will be finished is a guess in small type
 - Verdict: ship

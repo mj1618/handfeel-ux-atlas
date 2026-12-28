@@ -4,12 +4,12 @@
 Accounts stay on the left. The chosen one shows its balance and payments on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who check several accounts in a row on a wide screen: bookkeepers, owners, office teams
 - Avoid when: Most visits are on a phone: there it is the accounts list with one more screen.
 - Gains: Balances and payments are in sight together; Next account: one press or one arrow key, and no way back; All accounts puts every payment in one list, so a payment is found without knowing the account; Each side scrolls on its own, so the accounts never leave
-- Costs: Two lists compete, and the first look is busier; Only one figure per account fits on the left; On a phone it falls apart into two screens
+- Costs: Two lists compete, and the first look is busier; Only one figure per account fits on the left; On a phone it falls apart into two screens; Coming up gives the sum of the bills, not what is left after them
 - Seen in: YNAB on the web
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/accounts-beside-transactions.html (add `?state=all-accounts`, `?state=many-accounts`, `?state=overdrawn`, `?state=card-blocked`, `?state=bank-not-answering`, `?state=hidden`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-beside-transactions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-beside-transactions-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Opens on the account used most, or the one looked at last
 2. Press another account: the right side changes at once and starts at the top. The left side does not move
 3. Press All accounts: every payment by day, each with the name of its account
-4. Type in the search: the list narrows to name, note, bank text or amount
+4. Type in the search: only the list below narrows, to name, note, bank text or amount. Coming up stays where it is
 5. No match: a button searches the same words in all accounts
 
 ## Behaviour
@@ -86,3 +86,11 @@ First the accounts with their amounts. A press opens the account on its own scre
 - [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): Every account with its balance, in groups. Press one to open its payments.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+
+## Tested by agents, not by people
+
+- Feel: The quickest to work in on a wide screen. Everything about one account is there, and the next one is a press away.
+- Reached 8 of 10 goals, 0.5 presses on average, ease 5.1 of 7
+- Easy: Balance, latest payment and search are on the first screen together; Arrow keys walk through the accounts while the right side follows; All accounts searches every payment at once
+- Hard: The left amounts need their small headings: available for some, owed for others; On a phone it is the accounts list with one more screen
+- Verdict: ship

@@ -134,7 +134,7 @@
 
   const q = $('q'), list = $('list'), hits = $('hits'); let found = [];
   const shut = () => { list.hidden = true; q.setAttribute('aria-expanded', false); nav.set(null); };
-  const nav = ui.listbox(q, hits, { pick(o) { const p = found[+o.dataset.i], n = $('note'), was = n.value; /* a note such as Flat 5 belongs to the place it was written for */ if (was.trim() && p.n !== home.n) { n.value = ''; ui.toast(`Note for ${home.n} removed`, { action: 'Undo', onAction() { n.value = was; } }); } home = p; q.value = p.n; shut(); alertBox(''); go(p.at); } });
+  const nav = ui.listbox(q, hits, { pick(o) { const p = found[+o.dataset.i], n = $('note'), was = n.value; /* a note such as Flat 5 belongs to the place it was written for */ if (was.trim() && p.n !== home.n) { n.value = ''; ui.toast('Note removed, it was for the other place', { action: 'Undo', onAction() { n.value = was; } }); } home = p; q.value = p.n; shut(); alertBox(''); go(p.at); } });
   q.addEventListener('focus', () => q.select());
   q.addEventListener('input', () => { found = q.value.trim().length < 2 ? [] : PLACES.filter((p) => ui.matches(`${p.n} ${p.d}`, q.value)).slice(0, 5); list.hidden = q.value.trim().length < 2; q.setAttribute('aria-expanded', !list.hidden); $('none').hidden = !!found.length; $('none').textContent = 'Nothing found. Try the street, or drag the map.'; hits.innerHTML = found.map((p, i) => `<div class="ui-option" role="option" data-i="${i}"><span class="ui-two"><span>${ui.mark(p.n, q.value)}</span><small>${esc(p.d)}</small></span></div>`).join(''); nav.refresh(); });
   q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shut(); } }); q.addEventListener('blur', shut);

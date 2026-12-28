@@ -13,7 +13,7 @@
   /* ---- shared by every option of this type ---- */
   body { background: var(--surface); }
   .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
-  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .top h1:focus { outline: none; } .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
   .top__say { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; margin-right: var(--sp-2); }
   .doc { font-size: var(--fs-13); line-height: 20px; padding: 40px; overflow-wrap: anywhere; }
   .doc p { margin: 0; } .doc__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }
@@ -227,6 +227,11 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
     return { open(line, title, field = 'name') { l = line; by('sheet-t').textContent = title; load(); ui.open('sheet'); const f = line.seen && fault(line); const x = by(f ? 's-' + f.field : 's-' + field); x.focus(); x.select?.(); },
       picked(x, text) { if (x) take(l, x); else { l.name = text; l.code = ''; l.qty ||= '1'; } load(); changed(l); by(x ? 's-qty' : 's-price').focus(); by(x ? 's-qty' : 's-price').select(); } };
   }
+  /* pressing a box that holds a figure or a date takes all of it, so typing replaces it */
+  { let box = null; document.addEventListener('pointerdown', (e) => { const x = e.target; box = x.matches?.('.ui-input--num, [data-ui-date] .ui-input') && x !== document.activeElement ? x : null; });
+    document.addEventListener('click', (e) => { if (box && e.target === box && box.selectionStart === box.selectionEnd) box.select(); box = null; }); }
+  /* after sending, the focus goes to the name of the page, not to a button that starts something new */
+  const land = () => { const h = by('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   /* ---- this option: the page that will be sent is the form ---- */
   CUSTOMERS.splice(CUSTOMERS.findIndex((c) => c.id === 'koru'), 1); // this option bills in one currency
   const doc = by('doc'), pop = by('pop'), small = matchMedia('(max-width: 640px)');
@@ -303,9 +308,9 @@ TRAVEL|Travel|Per kilometre|0.88|gst|Services|car mileage`
   /* ---- preview, send, correct ---- */
   by('plain').onclick = () => { plain = !plain; by('plain').setAttribute('aria-pressed', plain); by('plain').textContent = plain ? 'Edit' : 'Preview'; inv.lines = inv.lines.filter((l) => !blank(l)); draw(); note(); };
   function note() { const c = customer(inv.cust); by('top-note').innerHTML = sent ? `<div class="ui-alert strip"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${c?.mail ? `Sent to ${esc(c.mail)}` : 'Marked as sent'} at 2:41 pm</p><p>${inv.replaces ? `A credit note cancelled ${esc(inv.replaces)}. ` : ''}It can no longer be changed. Correct a copy instead: sending it cancels this one with a credit note.</p></div><button class="ui-btn ui-btn--sm" type="button" id="copy">Correct a copy</button></div>` : `<p class="tip">${plain ? 'This is what your customer gets.' : inv.replaces ? `Replaces ${esc(inv.replaces)}. Press anything on the page to change it.` : 'Press anything on the page to change it.'}</p>`;
-    if (sent) by('copy').onclick = () => { hush(); inv = { ...structuredClone(inv), no: `INV-${+inv.no.slice(4) + 1 || 2047}`, replaces: inv.no }; begin(false); ui.toast(`Draft ${inv.no} replaces ${inv.replaces}`); }; }
+    if (sent) by('copy').onclick = () => { hush(); inv = { ...structuredClone(inv), no: `INV-${+inv.no.slice(4) + 1 || 2047}`, replaces: inv.no }; begin(false); land(); ui.toast(`Draft ${inv.no} replaces ${inv.replaces}`); }; }
   function check() { const c = $('[data-pop="cust"]', doc); if (!inv.cust) { ui.toast('Choose who this invoice is for', { kind: 'warn' }); openPop('cust', c); return false; } if (!inv.no || USED[inv.no]) { draw('no'); return false; } const r = inv.lines.filter((l) => !blank(l)); r.forEach((l) => { l.seen = true; }); const bad = r.find(fault); if (!r.length || bad) { draw(bad ? { name: 'n', qty: 'q', price: 'p', disc: 'p' }[fault(bad).field] + bad.id : `n${inv.lines.at(-1)?.id}`); ui.toast(bad ? 'One line needs fixing first' : 'Add at least one line first', { kind: 'warn' }); return false; } return true; }
-  const openSend = sender({ inv: () => inv, sent() { begin(true); }, undone() { begin(false); } });
+  const openSend = sender({ inv: () => inv, sent() { begin(true); land(); }, undone() { begin(false); } });
   const go = () => { if (sent) { inv = blankInvoice(); inv.no = 'INV-2047'; return begin(false); } if (plain) by('plain').click(); if (check()) openSend(); };
   $$('[data-send]').forEach((b) => { b.onclick = go; });
   function begin(isSent) { sent = isSent; plain = false; by('plain').hidden = sent; by('plain').textContent = 'Preview'; by('plain').setAttribute('aria-pressed', false); by('undo').hidden = by('redo').hidden = sent; by('say').textContent = sent ? '' : 'Saved'; by('h1').textContent = sent ? inv.no : 'New invoice'; by('stat').textContent = sent ? 'Sent' : 'Draft'; by('stat').className = `ui-status${sent ? ' ui-status--part' : ''}`; $$('[data-send]').forEach((b) => { b.textContent = sent ? 'New invoice' : 'Review and send'; }); past = []; ahead = []; draw(); last = snap(); tools(); note(); scrollTo(0, 0); }

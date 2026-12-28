@@ -4,12 +4,12 @@
 The next lesson fills the top with one large button. Everything else is short below it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who learn alone, in short sittings and on a phone, and staff training with one clear next step.
 - Avoid when: A group works towards dates, or people jump between topics.
-- Gains: Nothing to decide: one lesson, one button; Works in a spare ten minutes, also offline; Fits one phone screen
-- Costs: Shows little of the whole course; Skipped lessons stay unseen until you open the list; A due date can lose against the big lesson
+- Gains: Nothing to decide: one lesson, one button; Works in a spare ten minutes, also offline; On a phone the lesson and its button fill the first screen
+- Costs: Shows little of the whole course; Old lessons and later classes need the Lessons tab and a long scroll; A due date can lose against the big lesson
 - Seen in: Open edX
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/continue-where-you-left-off.html (add `?state=first-time`, `?state=offline`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off-phone.jpg)
@@ -20,8 +20,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Tabs: Next, Lessons, Assignments, Messages
 3. The lesson, over the whole width: a still with a progress line at the left. At the right "You were here", the title at 32 px, one sentence with kind and minutes left, the large button
 4. Second button beside it: "Start it from the beginning", only when the lesson was started
-5. "After that": the next three things, and a link to all 29 lessons
-6. Right half: due next, next class, how far you are, latest message
+5. Left half: "After that" with the next three things and a link to all 29 lessons, then the latest message
+6. Right half: due next, next class, how far you are
 
 ## Flow
 
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Still, title and a full-width button of 48 px fill the first screen. The next three things follow, then due date, class, progress and message.
+Up to 860 px one line stands under the course name on every tab: "13 of 29 lessons done. You are up to date with the group.", with the bar below it. Still, title and a full-width button of 48 px fill the rest of the first screen. The next three things follow, with their due dates, then due next, class and message.
 
 ## Accessibility
 
@@ -80,3 +80,11 @@ Still, title and a full-width button of 48 px fill the first screen. The next th
 - [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md): All modules in order; the current one is open and every lesson shows done, next or locked.
 - [Skill path with levels](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/skill-path-with-levels.md): Lessons are stops on one path. Each opens the next, and a check opens the next level.
 - [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+
+## Tested by agents, not by people
+
+- Feel: The easiest start of all. Anything that is not the next step is a tab and a long scroll away.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.3 of 7
+- Easy: One large button, nothing to choose; On a phone the lesson, its button and the first of the next steps fill the first screen
+- Hard: An old lesson or a later class means scrolling through a list of 44 rows
+- Verdict: ship

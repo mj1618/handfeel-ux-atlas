@@ -4,7 +4,7 @@
 Map and travel times to your own places come first, the rooms after.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Homes for living in, offices and student rooms, where the way to work decides
 - Avoid when: The thing moves or is delivered, or the place must stay secret until booking
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The map, 280 px high, comes right after the title, and the travel times below it. One finger scrolls the page, the buttons zoom. Pictures come after the places nearby.
+The map, 280 px high, comes right after the title, and the travel times below it. One finger scrolls the page, the buttons zoom. The box with price and both buttons comes after the travel times, then the places nearby, then the pictures. The bar at the bottom holds price and total on one line and "Book a viewing" and "Request to book" side by side under it. It steps aside while the button in the page is on screen, and says what was requested or booked afterwards.
 
 ## Accessibility
 
@@ -80,3 +80,11 @@ The map, 280 px high, comes right after the title, and the travel times below it
 
 - [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
 - [Must-have checklist listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
+
+## Tested by agents, not by people
+
+- Feel: Very good at "how do I get to work from there", slow at "what does it look like".
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5 of 7
+- Easy: Adding a place gave its time and the way on the map in one go; Noise is named together with the room it reaches; Removing a place can be undone
+- Hard: The first picture is two scrolls down on a desktop and further on a phone; The booking box starts at the lower edge of the first screen
+- Verdict: ship

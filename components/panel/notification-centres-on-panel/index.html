@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm list on a panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="an-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="an-i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.25l2.75 1.75"/></symbol><symbol id="an-i-undo" viewBox="0 0 20 20"><path d="M4 7.5h8a4 4 0 0 1 0 8H7.5M7.25 4 3.75 7.5l3.5 3.5"/></symbol><symbol id="an-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="an-i-eye" viewBox="0 0 20 20"><path d="M2 10c1.75-3.25 4.5-5 8-5s6.25 1.75 8 5c-1.75 3.25-4.5 5-8 5s-6.25-1.75-8-5z"/><circle cx="10" cy="10" r="2.25"/></symbol><symbol id="an-i-arrow-right" viewBox="0 0 20 20"><path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="an-i-horn" viewBox="0 0 20 20"><path d="M3 8v4h3l6 4V4L6 8zM14.5 7.25a4 4 0 0 1 0 5.5M16.5 5a7 7 0 0 1 0 10"/></symbol><symbol id="an-i-mute" viewBox="0 0 20 20"><path d="M3 8v4h3l6 4V4L6 8zM14.5 8l3.5 4M18 8l-3.5 4"/></symbol></svg>
+<style>
+  html, body { overflow: hidden; }
+  .an { display: grid; grid-template-columns: minmax(0, 1fr) 410px; grid-template-rows: 64px minmax(0, 1fr); gap: 8px; width: 100%; height: 100%; padding: 8px; background: color-mix(in srgb, var(--text) 16%, var(--bg)); color: var(--text); font-size: 16px; line-height: 21px; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .an button { border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; text-align: left; touch-action: manipulation; } .an button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .an .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .an-top, .an-left, .an-right { background: var(--surface); border-radius: 4px; } .an-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 18px; } .an-top h1 { margin: 0; font-size: 20px; } .an-top .st { flex: 1; font-size: 16px; color: var(--text-muted); } .an-top .st b { color: var(--bad); } .an-top time { font-size: 24px; font-weight: 700; }
+  .an .an-key { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; background: var(--surface-2); font-weight: 650; } .an .an-key.loud { background: var(--bad); color: var(--bg); } .an .an-key.off { box-shadow: inset 0 0 0 2px var(--bad); color: var(--bad); }
+
+  .an-left { display: grid; grid-template-rows: 60px minmax(0, 1fr); min-height: 0; } .an-tabs { display: flex; align-items: end; gap: 4px; padding: 8px 10px 0; border-bottom: 2px solid var(--text); } .an .an-tabs button { min-height: 50px; padding: 0 20px; border-radius: 4px 4px 0 0; font-weight: 650; font-size: 17px; color: var(--text-muted); } .an .an-tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+  .an-list { overflow-y: auto; padding: 8px; display: grid; gap: 6px; align-content: start; scrollbar-width: thin; }
+  .an .an-row { display: grid; grid-template-columns: 52px 62px minmax(0, 1fr) 104px 150px; align-items: center; gap: 0 12px; width: 100%; min-height: 76px; padding: 8px 12px 8px 10px; background: var(--surface-2); outline-offset: -3px; } .an-row[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); }
+  .an-row strong { display: block; font-size: 18px; line-height: 23px; font-weight: 500; overflow-wrap: anywhere; } .an-row.new strong { font-weight: 750; } .an-row small { font-size: 14px; line-height: 18px; color: var(--text-muted); } .an-row .v { text-align: right; font-size: 20px; font-weight: 650; } .an-row .v small { display: block; font-weight: 400; } .an-row .s { display: flex; align-items: center; gap: 7px; font-size: 15px; line-height: 18px; font-weight: 600; } .an-row .s .ic { width: 20px; height: 20px; }
+  /* priority is a shape, a number and a colour. Filled and blinking: nobody has seen it. Outline: somebody has */
+  .an-p { position: relative; display: grid; place-items: center; width: 46px; height: 46px; } .an-p svg { position: absolute; inset: 0; width: 100%; height: 100%; } .an-p b { position: relative; font-size: 20px; line-height: 1; } .an-p path { fill: none; stroke: var(--p); stroke-width: 3; stroke-linejoin: round; } .an-p b { color: var(--p); } .new .an-p path { fill: var(--p); } .new .an-p b { color: var(--bg); } .new.on .an-p { animation: an-blink 1.1s steps(1) infinite; } .p2 .an-p b { translate: 0 5px; } @keyframes an-blink { 50% { opacity: .35; } } .ok.new .an-p path { fill: none; stroke-dasharray: 5 4; } .ok.new .an-p b { color: var(--p); }
+  .p1 { --p: var(--bad); } .p2 { --p: var(--warn); } .p3 { --p: var(--info); }
+  .an-lost .v, .an-lost .an-now b { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .an-old { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 4px; background: var(--bad); color: var(--bg); font-weight: 650; }
+  .an-none { padding: 90px 40px; text-align: center; color: var(--text-muted); } .an-none .ic { width: 44px; height: 44px; color: var(--good); } .an-none b { display: block; margin: 8px 0 2px; font-size: 24px; line-height: 30px; color: var(--text); }
+
+  .an-right { display: flex; flex-direction: column; min-height: 0; padding: 18px 18px 14px; } .an-right h2 { margin: 0 0 2px; font-size: 25px; line-height: 30px; letter-spacing: -.01em; overflow-wrap: anywhere; } .an-right .sub { margin: 0; color: var(--text-muted); font-size: 15px; }
+  .an-now { display: flex; align-items: flex-end; gap: 14px; margin: 14px 0 8px; } .an-now b { font-size: 46px; line-height: 44px; letter-spacing: -.02em; } .an-now span { font-size: 16px; line-height: 20px; color: var(--text-muted); } .an-chart { display: block; width: 100%; height: 88px; border-radius: 4px; background: var(--surface-2); }
+  .an-do { flex: 1; min-height: 0; overflow-y: auto; margin: 14px 0 10px; } .an-do h3 { margin: 0 0 4px; font-size: 16px; } .an-do ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 25px; } .an .an-link { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 8px; padding: 6px 12px; background: var(--surface-2); font-weight: 600; } .an-link span { flex: 1; } .an-seen { display: flex; gap: 9px; margin: 0 0 10px; font-weight: 600; } .an-seen .ic { color: var(--good); }
+  .an-acts { display: grid; gap: 8px; grid-template-columns: 1.7fr 1fr; } .an .an-big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 0 12px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--text-muted); font-size: 19px; line-height: 23px; font-weight: 700; text-align: center; } .an .an-big.go { background: var(--accent); color: var(--on-accent); box-shadow: none; } .an-big:disabled { opacity: .6; cursor: default; } .an-acts p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 19px; color: var(--text-muted); }
+  .an-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 12px; } .an .an-pick button { min-height: 56px; padding: 4px 6px; background: var(--surface-2); font-weight: 650; text-align: center; line-height: 19px; } .an .an-pick button[aria-pressed="true"] { background: var(--text); color: var(--bg); } .an-pick + h3, .an-do h3 { font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { .new.on .an-p { animation: none; } }
+</style>
+<main class="an" id="an" aria-label="Alarms"></main>
+<script>
+(() => {
+  const root = document.getElementById('an'), $ = (s) => root.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#an-i-${n}"/></svg>`;
+  // A cold store. on: the value is still wrong. seen: somebody has acknowledged it. An alarm leaves the list only when both are over.
+  let list = [
+    { id: 'comp', p: 1, at: '10:36', on: 1, what: 'Compressor 1 has stopped', where: 'Machine room', v: 'Off', lim: 'should run', tr: [9, 9, 9, 9, 9, 9, 1, 1, 1, 1], l: 5, steps: ['Look for smoke or oil at compressor 1.', 'Check the breaker in cabinet C.', 'Press Reset once. If it stops again, call the technician: 0100.'], causes: ['room', 'press'] },
+    { id: 'room', p: 1, at: '10:38', on: 1, what: 'Cold room 2 is too warm', where: 'Dairy, 14 pallets', v: '7.4 °C', lim: 'limit 5.0', tr: [3, 3.1, 3, 3.2, 3.3, 4, 5, 6, 6.8, 7.4], l: 5, steps: ['Keep the door of cold room 2 shut.', 'Start compressor 2 by hand.', 'Above 8 °C for 30 minutes: move the pallets to cold room 4.'], from: 'comp' },
+    { id: 'press', p: 2, at: '10:37', on: 1, what: 'Cooling line 2 pressure is low', where: 'Machine room', v: '1.2 bar', lim: 'limit 2.0', tr: [3, 3, 3.1, 3, 3, 2.9, 2.2, 1.7, 1.4, 1.2], l: 2, steps: ['It should rise once a compressor runs.', 'If it does not, look for a leak on line 2.'], from: 'comp' },
+    { id: 'three', p: 2, at: '9:31', on: 0, what: 'Cold room 3 was too warm', where: 'Vegetables, for 12 minutes', v: '4.1 °C', lim: 'limit 5.0', tr: [4, 4.6, 5.4, 6, 5.8, 5.2, 4.7, 4.3, 4.2, 4.1], l: 5, steps: ['It is back in range since 9:43. Nothing to do.', 'Write down why, if you know.'] },
+    { id: 'door', p: 2, at: '10:12', on: 1, seen: 'Dan, 10:14', what: 'Loading door 5 is open too long', where: 'Loading bay', v: '28 min', lim: 'limit 10', tr: [0, 0, 0, 3, 7, 11, 16, 20, 24, 28], l: 10, steps: ['Close the door between two trucks.'] },
+    { id: 'filter', p: 3, at: '7:55', on: 1, seen: 'Kate, 8:02', what: 'Air filter 4 needs cleaning', where: 'Cold room 4', v: '82 %', lim: 'limit 80', tr: [70, 72, 73, 75, 76, 78, 79, 80, 81, 82], l: 80, steps: ['Clean it on the next round, today.'] },
+  ];
+  const shelf = [{ id: 'light', p: 3, at: 'Sunday', on: 1, seen: 'Kate, Sunday', what: 'Light sensor for the emergency exit beside the staff room and the loading bay office', where: 'Corridor B', v: 'No data', lim: '', tr: [5, 5, 5, 0, 0, 0, 0, 0, 0, 0], l: 3, steps: ['The sensor is broken. A new one comes on Tuesday.'], until: '2:00 pm', why: 'Sensor broken' }];
+  const more = { id: 'water', p: 2, at: '10:41', on: 1, what: 'Water tank 1 is low', where: 'Roof', v: '22 %', lim: 'limit 25', tr: [60, 55, 50, 46, 42, 38, 33, 29, 25, 22], l: 25, steps: ['Open the filling valve on the roof.', 'If the level does not rise in 10 minutes, call the technician: 0100.'] };
+  // After a lost connection many alarms arrive at once. They have one cause, so they can be seen in one go.
+  const flood = Array.from({ length: 12 }, (_, i) => ({ id: `s${i + 5}`, p: 3, at: '10:41', on: 1, set: 'sensors', what: `Temperature sensor ${i + 5} sends no data`, where: `Shelf ${i + 5}`, v: 'No data', lim: '', tr: [4, 4, 4, 4, 4, 4, 4, 4, 0, 0], l: 2, steps: ['Wait a minute. They start again one after another.', 'If one stays silent, change its battery.'] }));
+  let tab = 'all', cur = 'comp', horn = true, link = 'ok', form = null, came = 0, touched = 0, waiting = 0;
+  const unseen = () => list.filter((a) => !a.seen), order = () => list.sort((a, b) => !!a.seen - !!b.seen || a.p - b.p || 0);
+  const rows = () => (tab === 'shelf' ? shelf : tab === 'new' ? list.filter((a) => !a.seen || a.id === cur && a.just) : list), get = (id) => list.concat(shelf).find((a) => a.id === id);
+  const SHAPE = { 1: 'M14 3h18l11 11v18L32 43H14L3 32V14z', 2: 'M23 4 44 41H2z', 3: 'M23 3a20 20 0 1 0 0 40 20 20 0 0 0 0-40z' };
+  const prio = (a) => `<span class="an-p"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="${SHAPE[a.p]}"/></svg><b><span class="sr" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Priority </span>${a.p}</b></span>`;
+  const state = (a) => a.until ? `${ic('clock')}<span>Until ${a.until}</span>` : !a.on ? (a.seen ? `${ic('check')}<span>Normal again</span>` : `${ic('undo')}<span>Normal again, not seen</span>`) : a.seen ? `${ic('eye')}<span>Seen by ${esc(a.seen.split(',')[0])}</span>` : '<span>Nobody has seen it</span>';
+  function chart(a) { const hi = Math.max(...a.tr, a.l) * 1.08, lo = Math.min(...a.tr, a.l) * 0.9, y = (v) => 80 - ((v - lo) / (hi - lo || 1)) * 72; return `<svg class="an-chart" viewBox="0 0 374 88" preserveAspectRatio="none" role="img" aria-label="The last 30 minutes. Now ${esc(a.v)}, ${esc(a.lim)}"><path d="M0 ${y(a.l)}H374" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="7 5" fill="none"/><path d="M${a.tr.map((v, i) => `${(i * 374 / 9).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}" stroke="${a.on ? 'var(--bad)' : 'var(--good)'}" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>`; }
+
+  function show(focusOn) {
+    const old = document.activeElement, had = root.contains(old), y = $('.an-list')?.scrollTop || 0, a = get(cur), n = unseen().length, shown = rows();
+    root.className = `an ${link === 'lost' ? 'an-lost' : ''}`;
+    root.innerHTML = `<header class="an-top"><h1>Alarms</h1><span class="st">${n ? `<b>${n} not seen</b>, ` : 'All seen, '}${list.filter((x) => x.on).length} still active</span><time>10:41</time>
+        <button class="an-key ${horn && n ? 'loud' : ''}" data-do="horn" ${horn && n ? '' : 'disabled'} style="${horn && n ? '' : 'cursor:default'}">${ic(horn && n ? 'horn' : 'mute')}${horn && n ? 'Silence horn' : 'Horn is silent'}</button><button class="an-key ${link === 'lost' ? 'off' : ''}" data-do="link">${ic(link === 'lost' ? 'offline' : 'check')}${{ ok: 'Sensors OK', lost: 'Connect again', wait: 'Connecting' }[link]}</button></header>
+      <section class="an-left"><div class="an-tabs" role="tablist" aria-label="Alarms">${[['all', `All ${list.length}`], ['new', `Not seen ${n}`], ['shelf', `Paused ${shelf.length}`]].map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-tab="${k}">${l}</button>`).join('')}</div>
+        <div class="an-list">${link === 'lost' ? `<div class="an-old" role="alert">${ic('offline')}<span>No data since 10:41. These values are old, and new alarms do not arrive. Check the rooms by eye.</span></div>` : ''}${shown.map((x) => `<button class="an-row p${x.p} ${x.seen ? '' : 'new'} ${x.on ? 'on' : 'ok'}" data-id="${x.id}" aria-pressed="${x.id === cur}">${prio(x)}<span>${x.at}</span><span><strong>${esc(x.what)}</strong><small>${esc(x.where)}${x.causes ? '. Came first' : ''}</small></span><span class="v">${esc(x.v)}<small>${x.lim}</small></span><span class="s">${state(x)}</span></button>`).join('')
+        || (tab === 'new' ? `<div class="an-none">${ic('check')}<b>Everything has been seen</b>${list.filter((x) => x.on).length} alarms are still active. They are under All.</div>` : `<div class="an-none">${ic('clock')}<b>Nothing is paused</b>A paused alarm waits here and comes back by itself.</div>`)}</div></section>
+      <section class="an-right" aria-label="The chosen alarm">${!a ? `<div class="an-none">${ic('check')}<b>No alarm chosen</b>Touch one in the list.</div>` : form ? shelve(a) : detail(a)}</section>`;
+    $('.an-list').scrollTop = y;
+    if (had && !hf.preview) { const k = focusOn || (old.dataset.id ? `[data-id="${old.dataset.id}"]` : old.dataset.do ? `[data-do="${old.dataset.do}"]` : old.dataset.tab ? `[data-tab="${old.dataset.tab}"]` : ''); ((k && $(k + ':not(:disabled)')) || $(`[data-id="${cur}"]`) || $('.an-row') || $('.an-tabs button'))?.focus({ preventScroll: !!k }); }
+  }
+  const mates = (a) => (a.set ? list.filter((x) => x.set === a.set && !x.seen) : [a]);
+  const detail = (a) => `<h2>${esc(a.what)}</h2><p class="sub">${esc(a.where)}. Since ${a.at}</p><div class="an-now"><b>${esc(a.v)}</b><span>${a.lim}<br>last 30 minutes</span></div>${chart(a)}
+    <div class="an-do"><h3>What to do</h3><ol>${a.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>${a.from && get(a.from) ? `<button class="an-link" data-go="${a.from}"><span>Probably because: ${esc(get(a.from).what.toLowerCase())}</span>${ic('arrow-right')}</button>` : ''}</div>
+    ${a.until ? `<p class="an-seen">${ic('clock')}<span>Paused until ${a.until}. ${esc(a.why)}.</span></p><div class="an-acts"><button class="an-big go" data-do="wake" style="grid-column:1/-1">${ic('undo')}Bring it back now</button></div>`
+      : a.seen ? `<p class="an-seen">${ic('check')}<span>Seen by ${esc(a.seen)}. ${a.on ? 'It stays here until the value is normal.' : 'It leaves the list when you go on.'}</span></p><div class="an-acts">${unseen().length ? `<button class="an-big" data-do="next">Next not seen${ic('arrow-right')}</button>` : '<button class="an-big" disabled>All seen</button>'}<button class="an-big" data-do="pause" ${a.p === 1 || !a.on ? 'disabled' : ''}>Pause</button>${a.p === 1 ? '<p>Priority 1 cannot be paused.</p>' : ''}</div>`
+      : `<div class="an-acts"><button class="an-big go" data-do="ack">${ic('eye')}${mates(a).length > 1 ? `I have seen all ${mates(a).length}` : 'I have seen it'}</button><button class="an-big" data-do="pause" ${a.p === 1 || !a.on ? 'disabled' : ''}>Pause</button><p>${a.p === 1 ? 'Priority 1 cannot be paused. ' : ''}Tells the others that you take care of it. It changes nothing at the machine.</p></div>`}`;
+  const shelve = (a) => `<h2>Pause this alarm</h2><p class="sub">${esc(a.what)}</p><div class="an-do"><h3>For how long?</h3><div class="an-pick">${['15 min', '1 hour', '8 hours'].map((t) => `<button data-time="${t}" aria-pressed="${form.t === t}">${t}</button>`).join('')}</div><h3>Why?</h3><div class="an-pick">${['Repair is going on', 'Sensor is broken', 'We know about it'].map((t) => `<button data-why="${t}" aria-pressed="${form.w === t}">${t}</button>`).join('')}</div><p style="margin:0;color:var(--text-muted)">It makes no sound and leaves the list. After that time it comes back by itself, if the value is still wrong.</p></div>
+    <div class="an-acts"><button class="an-big go" data-do="save" ${form.w ? '' : 'disabled'}>${form.w ? `Pause for ${form.t}` : 'Choose a reason'}</button><button class="an-big" data-do="cancel">Cancel</button></div>`;
+
+  function choose(id, f) { const was = get(cur); if (was && id !== cur) { delete was.just; if (was.seen && !was.on) list = list.filter((x) => x !== was); } cur = id; form = null; show(f); const a = get(id); if (a) hf.announce(`Priority ${a.p}. ${a.what}. ${a.v}, ${a.lim}.`); }
+  function arrive() { if (came || link !== 'ok') return; if (performance.now() - touched < 2000 || form) { waiting = setTimeout(arrive, 1000); return; } came = 1; list.push(more); order(); horn = true; hf.announce(`New alarm. Priority 2. ${more.what}.`); show(); }
+  const act = {
+    horn: () => { horn = false; hf.announce('Horn is silent. The alarms are still active.'); show(`[data-id="${cur}"]`); },
+    ack: () => { const a = get(cur); const all = mates(a); all.forEach((x) => { x.seen = 'you, 10:41'; }); a.just = 1; if (!unseen().length) horn = false; hf.announce(`${all.length > 1 ? `${all.length} alarms` : a.what}. Seen by you.${link === 'lost' ? ' Kept here until the connection is back.' : ''}`); show(unseen().length ? '[data-do="next"]' : ''); if (!came && !waiting) waiting = setTimeout(arrive, 5000); },
+    next: () => { const n = unseen().sort((a, b) => a.p - b.p)[0]; if (tab === 'shelf') tab = 'all'; choose(n.id, '[data-do="ack"]'); $(`[data-id="${n.id}"]`)?.scrollIntoView({ block: 'nearest' }); },
+    pause: () => { form = { t: '1 hour', w: '' }; show('[data-time="1 hour"]'); }, cancel: () => { form = null; show('[data-do="pause"]'); },
+    save: () => { const a = get(cur); Object.assign(a, { until: { '15 min': '10:56 am', '1 hour': '11:41 am', '8 hours': '6:41 pm' }[form.t], why: form.w, seen: a.seen || 'you, 10:41' }); list = list.filter((x) => x !== a); shelf.push(a); form = null; hf.announce(`${a.what}. Paused until ${a.until}.`); show('[data-do="wake"]'); },
+    wake: () => { const a = get(cur); shelf.splice(shelf.indexOf(a), 1); delete a.until; list.push(a); order(); if (tab === 'shelf') tab = 'all'; hf.announce(`${a.what} is back in the list`); show('[data-do="pause"]'); },
+    link: () => { if (link === 'wait') return; if (link === 'ok') { link = 'lost'; hf.announce('No data. The values are old.'); return show(); } link = 'wait'; show(); setTimeout(() => { link = 'ok'; if (!came) { clearTimeout(waiting); came = 1; list.push(more); } if (!get('s5')) { list.push(...flood); horn = true; hf.announce('Connected. The values are new again. 12 sensors are still silent.'); } else hf.announce('Connected. The values are new again.'); order(); show(); }, 1300); },
+  };
+  let calm = 0;
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled || e.timeStamp < calm) return; calm = e.timeStamp + 300; touched = performance.now(); const d = b.dataset;
+    if (d.do) act[d.do](); else if (d.go) { if (!rows().some((x) => x.id === d.go)) tab = 'all'; choose(d.go, `[data-id="${d.go}"]`); } else if (d.id) choose(d.id); else if (d.tab) { tab = d.tab; form = null; const c = get(cur); if (c) delete c.just; order(); if (!rows().some((x) => x.id === cur)) cur = rows()[0]?.id || ''; show(); } else if (d.time) { form.t = d.time; show(`[data-time="${d.time}"]`); } else if (d.why) { form.w = d.why; show(`[data-why="${d.why}"]`); }
+  });
+  /* encoder: turning goes through the list, or through the keys on the right once you have pressed */
+  function turnBy(d) { touched = performance.now(); const el = document.activeElement, right = el?.closest?.('.an-right'); if (right) { const all = [...right.querySelectorAll('button:not(:disabled)')], b = all[all.indexOf(el) + d] || (form ? el : $(`[data-id="${cur}"]`)); b?.focus({ focusVisible: true }); return; } const l = rows(); if (!l.length) return; const i = l.findIndex((x) => x.id === cur), n = l[Math.max(0, Math.min(l.length - 1, i < 0 ? 0 : i + d))]; if (n.id === cur && el?.dataset?.id === cur) return; choose(n.id, `[data-id="${n.id}"]`); const r = $(`[data-id="${n.id}"]`); r.focus({ focusVisible: true }); }
+  let turn = 0; addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { turnBy(Math.sign(turn)); turn = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); turnBy(1); } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); turnBy(-1); }
+    else if (e.key === 'Escape') { if (form) act.cancel(); else $(`[data-id="${cur}"]`)?.focus({ focusVisible: true }); }
+    else if (e.key === 'Enter' && !e.repeat && (e.target.dataset?.id || e.target === document.body)) { const b = $('.an-acts .an-big:not(:disabled)'); if (b) { e.preventDefault(); b.focus({ focusVisible: true }); } }
+  });
+
+  order(); show();
+  if (hf.preview) {
+    const steps = [() => choose('room'), () => choose('press'), () => { const a = get('press'); a.seen = 'you, 10:41'; show(); }, () => { get('press').seen = ''; choose('comp'); }];
+    let i = 0, loop; const run = () => { clearInterval(loop); loop = setInterval(() => { steps[i](); i = (i + 1) % steps.length; }, 2600); };
+    hf.on('pause', () => clearInterval(loop)); hf.on('resume', run); if (!hf.paused) run();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

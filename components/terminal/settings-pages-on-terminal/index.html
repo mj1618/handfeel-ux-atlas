@@ -83,17 +83,17 @@
   }
   function say(t, bad) { $('msg').className = bad ? 'spx-bad' : 'spx-ok'; $('msg').textContent = t; hf.announce(t); clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 6000); }
   const put = (s, k, v) => { undo.push([s, { ...s.s }]); if (v === undefined) delete s.s[k]; else s.s[k] = v; };
-  const back = () => { edit = null; err = ''; draw(); if (!hf.preview) $('list').focus({ preventScroll: true }); };
-  function start() { const s = shown[cur]; if (!s) return; if (s.s.lock) return say('Locked by your team. Ask the platform group.', true); edit = { s, v: val(s), old: val(s) }; typed = ''; scope = from(s) === 'you' ? 'you' : 'here'; err = ''; draw(); }
+  const back = () => { edit = null; err = ''; $('msg').textContent = ''; draw(); if (!hf.preview) $('list').focus({ preventScroll: true }); };
+  function start() { const s = shown[cur]; if (!s) return; if (s.s.lock) return say('Locked by your team. Ask the platform group.', true); edit = { s, v: val(s), old: val(s) }; typed = ''; $('msg').textContent = ''; scope = from(s) === 'you' ? 'you' : 'here'; err = ''; draw(); }
   function save() {
     const s = edit.s, v = String(edit.v).trim();
     if (!v) err = 'Type a value, or press Esc and then d to remove it.'; else if (s.o?.min !== undefined && !(/^\d+$/.test(v) && +v >= s.o.min && +v <= s.o.max)) err = `“${esc(v)}” does not fit. Use a whole number from ${s.o.min} to ${s.o.max}.`;
-    if (err) { detail(); hf.announce(err); err = ''; return; }
+    if (err) { $('msg').textContent = ''; detail(); hf.announce(err); err = ''; return; }
     if (s.s[scope] === v) { back(); return say(`${s.key} was already ${v} in ${FILE[scope]}`); }
     put(s, scope, v); const hid = scope === 'you' && s.s.here !== undefined; back(); say(hid ? `Saved, but this project still uses ${val(s)}` : `Saved ${s.key} = ${v} in ${FILE[scope]}`, hid);
   }
   // Going somewhere else while a value is open: nothing typed gets lost or lands on another setting.
-  const busy = () => { if (!edit) return false; if (String(edit.v) !== String(edit.old)) { detail(true); say(`${edit.s.key} is not saved yet. Enter saves, Esc cancels.`, true); return true; } edit = null; err = ''; return false; };
+  const busy = () => { if (!edit) return false; if (String(edit.v) !== String(edit.old)) { detail(true); say(`${edit.s.key} is not saved yet. Enter saves, Esc cancels.`, true); return true; } edit = null; err = ''; $('msg').textContent = ''; return false; };
   $('q').onfocus = () => { if (busy()) return; draw(); };
   document.querySelector('.spx-f').onclick = () => { if (edit && !busy()) $('q').focus(); };
   $('q').onblur = () => setTimeout(keys);

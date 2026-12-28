@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Milestone tracker with dates (`stages-with-dates`)
 
-Named stages in a line: done ones have a date, the next has an expected one. Best for: Orders, repairs, applications, refunds and transfers that always pass the same three to six stages. Avoid when: Stages differ each time, or people wait for a decision by a person: then show the updates or the approval chain. In the test: You know where it is before you have finished reading. There is little else to do.
+Named stages in a line: done ones have a date, the next has an expected one. Best for: Orders, repairs, applications, refunds and transfers that always pass the same three to six stages. Avoid when: Stages differ each time, or people wait for a decision by a person: then show the updates or the approval chain. In the test: The answer is the heading, and the line under it proves it. Then there is nothing left to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/stages-with-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/stages-with-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/stages-with-dates.html)
 
 ### 2. Order list with progress bars (`progress-in-a-list`)
 
-Many orders in one list, a small progress bar in each row, late ones first. Best for: Staff who watch dozens of orders, repairs, applications or shipments and must find the ones in trouble. Avoid when: A customer looks at one order of their own: give them the tracker itself. In the test: You see which orders are in trouble at once. For one order of your own it is too much.
+Many orders in one list, a small progress bar in each row, late ones first. Best for: Staff who watch dozens of orders, repairs, applications or shipments and must find the ones in trouble. Avoid when: A customer looks at one order of their own: give them the tracker itself. In the test: Like a morning list: trouble on top, the rest quiet. For one order of your own you must search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/progress-in-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/progress-in-a-list.html)
 
 ### 3. Delay notice with choices (`it-is-late`)
 
-The new date is on top, with the reason, and you choose to wait, move or cancel. Best for: Deliveries, repairs, trips and appointments that people have planned their day around. Avoid when: The slip is a few hours that nobody planned around, or you cannot carry out any of the choices. In the test: Bad news, but you are never stuck: new date, reason and choices in one screen.
+The new date is on top, with the reason, and you choose to wait, move or cancel. Best for: Deliveries, repairs, trips and appointments that people have planned their day around. Avoid when: The slip is a few hours that nobody planned around, or you cannot carry out any of the choices. In the test: Bad news told straight, with a way out right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/it-is-late.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/it-is-late-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/it-is-late.html)
 
 ### 4. Approval chain tracker (`who-has-it-now`)
 
-The steps are people: who said yes, whose turn it is and how long they have had it. Best for: Purchase orders, expenses, leave, contracts and content that need a yes from several people in turn. Avoid when: One person decides, or a machine does the steps: then a status label or stages with dates are enough. In the test: You know exactly whom to talk to, and one press does it.
+The steps are people: who said yes, whose turn it is and how long they have had it. Best for: Purchase orders, expenses, leave, contracts and content that need a yes from several people in turn. Avoid when: One person decides, or a machine does the steps: then a status label or stages with dates are enough. In the test: It feels like asking a colleague where the paper is, and being told the name.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/who-has-it-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/who-has-it-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/who-has-it-now.html)
 
 ### 5. Live delivery map (`live-until-the-door`)
 
-Minutes left in large type, a moving van on a map, and how old its position is. Best for: The last hour before somebody arrives: food, parcels, technicians, home visits, rides. Avoid when: Arrival is hours or days away, or positions come less than once every few minutes. In the test: The minutes are all you need, and the map makes you believe them.
+Minutes left in large type, a moving van on a map, and how old its position is. Best for: The last hour before somebody arrives: food, parcels, technicians, home visits, rides. Avoid when: Arrival is hours or days away, or positions come less than once every few minutes. In the test: The minutes calm you down. The map is nice, but you do not need it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/live-until-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/live-until-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/live-until-the-door.html)
 
 ### 6. Multi-parcel tracker (`parts-travel-apart`)
 
-One order in several parcels: each has its own date, progress and contents. Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts. Avoid when: Everything comes in one delivery, even in several boxes: then one tracker with "9 boxes" is clearer. In the test: More to read than one tracker, but you can find every chair.
+One order in several parcels: each has its own date, progress and contents. Best for: Orders that leave from different places or on different days: furniture, groceries, wholesale, spare parts. Avoid when: Everything comes in one delivery, even in several boxes: then one tracker with "9 boxes" is clearer. In the test: A bit of reading, but no chair gets lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/parts-travel-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/parts-travel-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/parts-travel-apart.html)
 
 ## Pitfalls
@@ -75,30 +75,30 @@ One order in several parcels: each has its own date, progress and contents. Best
 
 ## Test results
 
-agent-driven browser session in Chromium, same goals on every option, on the final version. Goals 1 to 4 on the normal state, goal 5 on a state where it goes wrong. Presses were placed from a screenshot, later ones in a flow by name. Presses that missed because the tester misread a position were repeated and not counted. Keyboard and dark theme were tried at 1280, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session in Chromium, same goals on every option, on the final version. Goals 1 to 4 on the normal state, goal 5 on a state where it goes wrong. Presses were first placed from a picture, later ones in a flow by name. Keyboard and dark theme were tried at 1280, long text in the fields, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One order, repair or application of your own: **Milestone tracker with dates**. Stage, date and last update were all read without a press, ease 7 at both widths. No other option managed that.
-- Best for Staff who watch many at once: **Order list with progress bars**. The late one and its reason took 2 presses among 12 orders, and late orders stand on top. It is the only option that shows more than one order.
-- Best for The promised day has slipped: **Delay notice with choices**. The only one where the person moved the day alone: 2 presses, ease 7 at 1280 and 6 on a phone. The others only let you write, remind or ask.
-- Best for Waiting for people to say yes: **Approval chain tracker**. Getting it moving took 1 press to remind or 2 to pass it on, and a refusal was changed and sent again in 2.
-- Best for The last hour before the door: **Live delivery map**. Minutes, clock times and the age of the position were read without a press, ease 7. It said so when the signal was lost.
-- Best for One order in several deliveries: **Multi-parcel tracker**. The only one that says which items are here and which are not. It costs more reading: ease 6 where the single tracker got 7.
+- Best for One order, repair or application of your own: **Milestone tracker with dates**. The day, what is finished and how fresh it is were all read without a press, ease 7 at both widths. No other option managed all three.
+- Best for Staff who watch many at once: **Order list with progress bars**. Late orders stand on top of 12, and the courier was asked in 2 presses. For one order of your own it is slower: ease 5 on a phone, with a search.
+- Best for The promised day has slipped: **Delay notice with choices**. The only delivery page where the day was really changed: 3 presses, ease 7 at 1280 and 6 on a phone. The other delivery trackers let you write and wait.
+- Best for Waiting for people to say yes: **Approval chain tracker**. Passing it to somebody else took 2 presses and brought the likely day forward. With the person away, one press sent it to the stand-in, ease 7.
+- Best for The last hour before the door: **Live delivery map**. Minutes and the age of the position without a press, ease 7. It fails for anything else: no history, no other time.
+- Best for One order in several deliveries: **Multi-parcel tracker**. The only one that says which items are here and which are not. It costs more reading: ease 5 or 6 where the single tracker got 7.
 
 Goals:
-1. See how far along my thing is, and what is left
-2. Know which day or time I can count on it
-3. Learn the most recent thing that happened to it, and how fresh that is
-4. That does not suit me: get it moved, or get somebody to look into it
-5. Hard: it has gone wrong. Learn why and what follows for me, and do what can be done
+1. When do I finally get my stuff?
+2. What is behind us already, and when was that?
+3. That is no good for me. Make it sooner or later, without having to talk to anybody
+4. Is this still true, or am I reading something stale?
+5. Hard: it went wrong. What happened, and is anybody on it?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Milestone tracker with dates | 5/5 | 0.4 | 5/5 | 6.4 | 5/5 | 0.4 | 5/5 | 6.4 | 0 |
-| Order list with progress bars | 5/5 | 0.8 | 5/5 | 6.4 | 5/5 | 1 | 5/5 | 6 | 0 |
-| Delay notice with choices | 5/5 | 0.4 | 5/5 | 6.4 | 5/5 | 0.4 | 5/5 | 6 | 0 |
-| Approval chain tracker | 5/5 | 0.6 | 5/5 | 6.6 | 5/5 | 0.8 | 5/5 | 6.6 | 0 |
-| Live delivery map | 5/5 | 0.6 | 5/5 | 6.2 | 5/5 | 0.6 | 5/5 | 6.2 | 0 |
-| Multi-parcel tracker | 5/5 | 0.6 | 5/5 | 5.8 | 5/5 | 0.6 | 5/5 | 5.8 | 0 |
+| Milestone tracker with dates | 4/5 | 0.4 | 5/5 | 6 | 4/5 | 0.4 | 5/5 | 6 | 0 |
+| Order list with progress bars | 4/5 | 1.2 | 5/5 | 5.4 | 4/5 | 1.6 | 5/5 | 4.8 | 0 |
+| Delay notice with choices | 5/5 | 0.6 | 5/5 | 6.6 | 5/5 | 0.6 | 5/5 | 6 | 0 |
+| Approval chain tracker | 4/5 | 0.6 | 5/5 | 5.8 | 4/5 | 0.6 | 5/5 | 5.8 | 0 |
+| Live delivery map | 3/5 | 0.2 | 4/5 | 4.8 | 3/5 | 0.2 | 4/5 | 4.8 | 2 |
+| Multi-parcel tracker | 4/5 | 0.8 | 5/5 | 5.2 | 4/5 | 0.8 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

@@ -17,6 +17,8 @@
   .si .ic { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .si-win { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; border-radius: 34px; background: color-mix(in srgb, var(--surface) 95%, transparent); backdrop-filter: blur(26px) saturate(1.3); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 12%, transparent), 0 34px 60px -22px color-mix(in srgb, #000 48%, transparent); transition: opacity var(--dur-3), scale var(--dur-3) var(--ease-out); animation: si-in var(--dur-3) var(--ease-out); } @keyframes si-in { from { opacity: 0; scale: .88; } }
   .si-win.back { scale: .975; }
+  /* the message that spoken words act on: an edge, and a microphone beside the name */
+  .si-win.on { box-shadow: inset 0 0 0 4px var(--accent), 0 34px 60px -22px color-mix(in srgb, #000 48%, transparent); } .si .si-ear { display: none; vertical-align: -5px; margin: 0 5px 0 -3px; width: 22px; height: 22px; color: var(--accent); } .si .si-win.on .si-ear { display: inline-block; } .si-win.ping { animation: si-ping 500ms var(--ease-out); } @keyframes si-ping { 40% { box-shadow: inset 0 0 0 4px var(--accent), 0 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent); } }
   .si-win > * { min-width: 0; }
   /* the bar under a window moves it, the round button puts it away */
   .si .si-grab { position: absolute; left: 50%; bottom: -122px; translate: -50% 0; display: flex; align-items: center; justify-content: center; width: 200px; height: 60px; cursor: grab; } .si-grab i { width: 130px; height: 8px; border-radius: 4px; background: var(--text); opacity: .5; transition: width var(--dur-2), opacity var(--dur-2); } .si-grab:hover i, .si-grab:focus-visible i { opacity: 1; width: 160px; } .si-win.list .si-grab, .si-win.reply .si-grab { bottom: -60px; } .si-win.side .si-grab { bottom: -94px; }
@@ -83,7 +85,7 @@
   let all = RAW.map(([day, who, sub, text, time, fresh, file, draft], id) => ({ id, day, who, sub, text: text.split('|'), time: day === 'Today' ? time : day, full: `${day}, ${time}`, fresh, draft }));
   const get = (id) => all.find((m) => m.id === id), first = (m) => m.who.split(' ')[0];
   // windows by key: list, main, side messages (m + id) and the reply
-  const W = {}; let z = 1, phase = 'ready', checks = 0, listening = false, undo = null, talk = 0; const drafts = {};
+  const W = {}; let z = 1, phase = 'ready', checks = 0, listening = false, talk = 0, active = 'main', calm = -1e4, pend = null, said = []; const undos = []; const drafts = {};
   const SLOT = { list: [44, 84, 316, 520], main: [384, 62, 440, 480], s0: [840, 20, 336, 266], s1: [840, 390, 336, 266] }, ALONE = 430, UNDER = { list: 60, reply: 60, main: 122 };
 
   function win(key, cls, slot, label) {
@@ -96,20 +98,28 @@
   const sides = () => Object.values(W).filter((w) => w.key[0] === 'm' && w.key !== 'main');
   // one message beside you is tall enough to read whole; two share the height
   function fit() { const all2 = sides(); all2.forEach((w) => { if (w.slot === 's0') { w.h = all2.length === 1 ? ALONE : SLOT.s0[3]; place(w); } }); }
-  function front(key) { Object.values(W).forEach((w) => w.el.classList.toggle('back', w.key !== key && key !== 'list')); W[key].el.style.zIndex = ++z; if (W.reply && key !== 'reply') W.reply.el.style.zIndex = ++z; }
-  function close(key, how = true) { const w = W[key]; if (!w) return; delete W[key]; if (key === 'reply') { stop(); root.querySelectorAll('.answering').forEach((x) => x.classList.remove('answering')); } w.el.remove(); fit(); if (how) { front(W.main ? 'main' : 'list'); if (!hf.preview) (W.main?.el.querySelector('.si-msg') || W.list.el.querySelector('button'))?.focus({ preventScroll: true }); } drawList(); }
+  function front(key) { Object.values(W).forEach((w) => w.el.classList.toggle('back', w.key !== key && key !== 'list')); W[key].el.style.zIndex = ++z; if (W.reply && key !== 'reply') W.reply.el.style.zIndex = ++z; mark(key); }
+  function close(key, how = true) { const w = W[key]; if (!w) return; delete W[key]; if (key === 'reply') { stop(); root.querySelectorAll('.answering').forEach((x) => x.classList.remove('answering')); } w.el.remove(); fit(); mark(); if (how) { const k = (key === 'reply' && keyOf(w.id)) || target()?.key || 'list'; front(k); into(k); } drawList(); }
+  // Spoken words act on one message: the last one that was opened, named, touched or focused
+  const target = () => W[active] || W.main || sides().at(-1);
+  function mark(key) { if (key && W[key] && (key === 'main' || key[0] === 'm')) active = key; const t = target(); if (t) active = t.key; Object.values(W).forEach((w) => { w.el.classList.toggle('on', w === t); w === t ? w.el.setAttribute('aria-current', 'true') : w.el.removeAttribute('aria-current'); }); }
+  function ping(key) { front(key); const el = W[key].el; el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping'); setTimeout(() => el.classList.remove('ping'), 600); }
+  // the keyboard goes where the mark goes
+  const into = (k = target()?.key || 'list') => { if (!hf.preview) ($('.si-msg', W[k].el) || $('button', W[k].el))?.focus({ preventScroll: true }); };
+  const settle = () => { calm = performance.now() + 450; }; // what opens or moves under a pinch ignores the second pinch
+  const keyOf = (id) => (W.main?.id === id ? 'main' : W[`m${id}`] ? `m${id}` : null);
   const grab = '<button class="si-grab" aria-label="Move this window. Arrow keys move it"><i></i></button>';
 
   function drawList() {
-    const w = win2('list'), y = $('.si-list', w.el)?.scrollTop || 0, f = document.activeElement?.dataset?.row;
+    const w = win2('list'), y = $('.si-list', w.el)?.scrollTop || 0, f = document.activeElement?.dataset?.row, again = w.el.contains(document.activeElement) && document.activeElement.dataset.do === 'check';
     const open = new Set(Object.values(W).map((x) => x.id));
     w.el.innerHTML = `<header class="si-head"><h1>Inbox</h1><button class="si-b" data-do="check" aria-label="Check for new messages">${ic('refresh')}</button></header>${phase === 'loading' ? '<div class="si-strip" role="status"><span>Checking for new messages</span></div>' : phase === 'error' ? '<div class="si-strip" role="alert"><span>No connection. New messages did not load.</span><button class="si-b go" data-do="check">Try again</button></div>' : ''}${!all.length ? `<div class="si-note">${ic('check')}<h2>All done</h2><p>New messages will appear here.</p></div>` : `<ul class="si-list">${all.map((m) => `<li><button class="si-row${m.fresh ? ' new' : ''}${open.has(m.id) ? ' open' : ''}" data-row="${m.id}"><b>${esc(m.who)}</b><time>${m.time}</time><span>${esc(m.sub)}</span></button></li>`).join('')}</ul>`}${grab}`;
-    const l = $('.si-list', w.el); if (l) l.scrollTop = y; if (f && !hf.preview) $(`[data-row="${f}"]`, w.el)?.focus({ preventScroll: true });
+    const l = $('.si-list', w.el); if (l) l.scrollTop = y; if (f && !hf.preview) $(`[data-row="${f}"]`, w.el)?.focus({ preventScroll: true }); if (again && !hf.preview) $('[data-do="check"]', w.el).focus({ preventScroll: true });
   }
   const win2 = (k) => W[k] || win(k, 'list', SLOT.list, 'Messages');
   function drawMsg(w) {
     const m = get(w.id), side = w.key !== 'main'; w.el.setAttribute('aria-label', `Message from ${m.who}`);
-    w.el.innerHTML = `<button class="si-x" data-do="close" aria-label="Close ${esc(m.who)}">${ic('x')}</button><article class="si-msg" tabindex="0" aria-label="${esc(m.sub)}"><h2>${esc(m.sub)}</h2><div><b>${esc(m.who)}</b>${side ? ', ' : '<br>'}${m.full}</div>${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}</article>
+    w.el.innerHTML = `<button class="si-x" data-do="close" aria-label="Close ${esc(m.who)}">${ic('x')}</button><article class="si-msg" tabindex="0" aria-label="${esc(m.sub)}"><h2>${esc(m.sub)}</h2><div>${ic('mic').replace('ic"', 'ic si-ear"')}<b>${esc(m.who)}</b>${side ? ', ' : '<br>'}${m.full}</div>${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}</article>
       <div class="si-orn" role="toolbar" aria-label="Message">${[['reply', 'reply', 'Reply', 'Reply'], ['archive', 'archive', 'Archive', 'Archive'], ['later', 'clock', 'Tomorrow', 'Bring back tomorrow'], ['beside', 'external', 'Keep open', 'Keep open beside the others']].slice(0, side ? 3 : 4).map(([d, i, l, a]) => `<button class="si-b big" data-do="${d}" aria-label="${a}">${ic(i)}${l}</button>`).join('')}</div>${grab}`;
   }
   function openMain(id) { const w = win('main', 'msg', SLOT.main, 'Message'); w.id = id; get(id).fresh = 0; const s = W[`m${id}`]; if (s) close(s.key, false); drawMsg(w); drawList(); front('main'); }
@@ -120,28 +130,48 @@
     const w = win(`m${id}`, 'msg side', s, 'Message'); w.id = id; if (x == null) w.slot = k; fit(); get(id).fresh = 0; drawMsg(w); drawList(); hf.announce(`${get(id).who} is open beside the others`);
   }
   function reply(id) {
-    if (W.reply && W.reply.id !== id) close('reply', false); const m = get(id), src = W.main?.id === id ? W.main : W[`m${id}`], H = root.clientHeight, at = [src.x, src.y + (src.key === 'main' ? 394 : src.h + 50), 440, 238], low = at[1] + 298 > H;
-    if (low) { at[0] = src.x > 470 ? src.x - 452 : src.x + src.w + 12; at[1] = Math.min(src.y, H - 302); } else if (src.key !== 'main') at[0] = src.x + src.w - 440;
+    if (W.reply && W.reply.id !== id) close('reply', false); const m = get(id), src = W[keyOf(id)] || (openMain(id), W.main), H = root.clientHeight; front(src.key); said = []; const at = [src.x, src.y + (src.key === 'main' ? 394 : src.h + 50), 440, 238], low = at[1] + 298 > H;
+    if (low) { at[0] = src.x > 470 ? src.x - 452 : src.x + src.w + 12; at[1] = Math.max(84, Math.min(src.y, H - 302)); } else if (src.key !== 'main') at[0] = src.x + src.w - 440;
     const w = win('reply', 'reply', at, `Reply to ${m.who}`); w.id = id; src.el.classList.toggle('answering', !low && src.key === 'main');
     w.el.innerHTML = `<button class="si-x" data-do="close" aria-label="Close the reply">${ic('x')}</button><div class="si-to">To ${esc(m.who)}</div><textarea aria-label="Your reply" placeholder="Speak, or type">${esc(drafts[id] || '')}</textarea><footer><button class="si-b" data-do="mic"></button><button class="si-b go" data-do="send">${ic('send')}Send</button></footer>${grab}`;
-    listen(!drafts[id]); if (!hf.preview) $('textarea', w.el).focus({ preventScroll: true });
+    listen(!drafts[id]); if (!hf.preview) $('textarea', w.el).focus({ preventScroll: true }); settle();
   }
-  function listen(on) { listening = on; const b = W.reply && $('[data-do="mic"]', W.reply.el); if (b) { b.classList.toggle('live', on); b.innerHTML = ic('mic') + (on ? 'Listening' : 'Speak'); b.setAttribute('aria-pressed', on); } sync(); if (on) hf.announce('Listening'); else clearInterval(talk); }
-  const stop = () => { listening = false; clearInterval(talk); };
+  function listen(on) { listening = on; const b = W.reply && $('[data-do="mic"]', W.reply.el); if (b) { b.classList.toggle('live', on); b.innerHTML = ic('mic') + (on ? 'Listening' : 'Speak'); b.setAttribute('aria-pressed', on); } sync(); if (on) hf.announce('Listening'); else flush(); }
+  const stop = () => { flush(); listening = false; clearTimeout(listen.t); };
+  // dictation that is still being written out is written at once, so nothing that was said gets lost
+  function flush() { clearInterval(talk); clearTimeout(listen.t); if (!pend) return; drafts[pend.id] = pend.text; const ta = W.reply?.id === pend.id && $('textarea', W.reply.el); if (ta) ta.value = pend.text; pend = null; sync(); }
   function sync() { if (W.reply) $('[data-do="send"]', W.reply.el).disabled = !(drafts[W.reply.id] || '').trim(); }
-  function hear(text) { if (!W.reply) return; const id = W.reply.id, ta = $('textarea', W.reply.el), base = drafts[id] ? `${drafts[id].trim()} ` : '', words = text.split(' '); let i = 0; clearInterval(talk); talk = setInterval(() => { i++; drafts[id] = base + words.slice(0, i).join(' '); ta.value = drafts[id]; ta.scrollTop = 1e4; sync(); if (i >= words.length) { clearInterval(talk); listen(false); } }, hf.reducedMotion ? 0 : 90); }
-  function toast(text, back) { undo = back; $('#si-toast button').hidden = !back; $('#si-toast').style.paddingRight = back ? '' : '26px'; const t = $('#si-toast'); t.hidden = false; t.firstElementChild.textContent = text; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 8000); hf.announce(text); }
+  function hear(text) {
+    if (!W.reply) return; flush(); const id = W.reply.id, ta = $('textarea', W.reply.el), was = drafts[id] || '', base = was.trim() ? `${was.trim()} ` : '', words = text.split(' '); let i = 0;
+    said.push(was); pend = { id, text: base + text }; clearInterval(talk);
+    talk = setInterval(() => { i++; if (i >= words.length) { flush(); ta.scrollTop = 1e4; listen.t = setTimeout(() => listen(false), 4000); return; } drafts[id] = base + words.slice(0, i).join(' '); ta.value = drafts[id]; ta.scrollTop = 1e4; sync(); }, hf.reducedMotion ? 0 : 90);
+  }
+  // One line at the top. The last undo stays on it whatever else it has to say, and can be spoken for as long as it holds
+  const last = () => undos.filter((u) => u.until > performance.now()).at(-1);
+  function toast(text, back, plain) {
+    if (back) undos.push(back); const u = plain ? null : last(), t = $('#si-toast'), b = $('button', t); b.hidden = !u; if (u) { b.textContent = back ? 'Undo' : `Undo ${u.what}`; b.setAttribute('aria-label', `Undo: ${u.name}`); }
+    t.style.paddingRight = u ? '' : '26px'; t.hidden = false; t.firstElementChild.textContent = text; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 8000); hf.announce(text);
+  }
+  function takeBack(spoken) {
+    if (spoken && undos.at(-1)?.until < performance.now()) return toast(undos.pop().gone); // not an older one by surprise
+    const u = last(); $('#si-toast').hidden = true; if (!u) return toast('Nothing to undo'); undos.length = undos.indexOf(u); settle(); u.run(); toast(u.done, null, true);
+  }
   function away(w, text) {
-    const now = performance.now(); if (now - (away.t || -1e4) < 600) return; away.t = now; // the second press of a double pinch must not take the next message too
+    const now = performance.now(), had = w.el.contains(document.activeElement); if (now - (away.t || -1e4) < 600) return; away.t = now; settle(); // the second press of a double pinch must not take the next message too
     const id = w.id, m = get(id), i = all.indexOf(m), isMain = w.key === 'main', pos = w.slot ? [] : [w.x, w.y]; if (W.reply?.id === id) close('reply', false); all = all.filter((x) => x !== m);
     if (isMain) { const n = all.slice(i).concat(all).find((x) => !W[`m${x.id}`]); if (n) openMain(n.id); else close('main'); } else close(w.key);
-    drawList(); toast(`${m.who} ${text}`, () => { all = [...all.slice(0, i), m, ...all.slice(i)]; drawList(); isMain ? openMain(id) : openSide(id, ...pos); });
+    drawList(); if (had) into();
+    toast(`${m.who} ${text}`, { what: text === 'archived' ? 'archive' : 'Tomorrow', name: `${m.who} ${text}`, done: `${m.who} is back`, until: Infinity, run: () => { all = [...all.slice(0, i), m, ...all.slice(i)]; isMain ? openMain(id) : openSide(id, ...pos); front(keyOf(id)); into(keyOf(id)); } });
   }
   function check() { if (phase === 'loading') return; const n = ++checks; phase = 'loading'; drawList(); setTimeout(() => { phase = n === 1 ? 'error' : 'ready'; if (n === 2) { all = [{ id: 99, day: 'Today', who: 'Yusuf Demir', sub: 'The hinges have arrived', text: ['All 40 pairs are here, soft close. I put them on shelf 3.'], time: '9:41 am', full: 'Today, 9:41 am', fresh: 1 }, ...all]; toast('1 new message'); } if (n > 2) toast('No new messages'); drawList(); }, 1200); }
 
   /* pinch and drag: a window by its bar, a message out of the list into the room */
   let drag = null, ate = false;
+  // the second pinch of a double pinch neither presses, nor focuses, nor chooses what has moved under it
+  const late = (e) => performance.now() < calm && !e.target.closest('.si-row, .si-grab');
+  root.addEventListener('mousedown', (e) => { if (late(e)) e.preventDefault(); });
   root.addEventListener('pointerdown', (e) => {
+    if (late(e)) return;
     const g = e.target.closest('.si-grab'), r = e.target.closest('.si-row'), s = e.target.closest('.si-win'); if (s) front(s.dataset.key);
     if (g) { const w = W[s.dataset.key]; drag = { w, dx: e.clientX - w.x, dy: e.clientY - w.y, p: e.pointerId }; g.setPointerCapture(e.pointerId); } else if (r) drag = { id: +r.dataset.row, x: e.clientX, y: e.clientY, p: e.pointerId };
   });
@@ -157,21 +187,53 @@
   root.addEventListener('dragstart', (e) => e.preventDefault());
 
   root.addEventListener('click', (e) => {
-    if (ate) return; const b = e.target.closest('button'); if (!b) return; const w = W[b.closest('.si-win')?.dataset.key];
-    if (b.dataset.row) { const id = +b.dataset.row; W[`m${id}`] ? front(`m${id}`) : openMain(id); return; }
-    if (b.closest('.si-toast')) { $('#si-toast').hidden = true; const u = undo; undo = null; u?.(); return; }
-    ({ check, close: () => close(w.key), reply: () => reply(w.id), archive: () => away(w, 'archived'), later: () => away(w, 'comes back tomorrow'), beside: () => openSide(w.id), mic: () => { if (listening) { const m = get(w.id); if (!drafts[w.id] && m.draft) hear(m.draft); else listen(false); } else listen(true); },
-      send: () => { const id = w.id, t = drafts[id], m = get(id); delete drafts[id]; close('reply'); toast(`Sent to ${m.who}`, () => { drafts[id] = t; reply(id); }); } })[b.dataset.do]?.();
+    if (ate) return; const b = e.target.closest('button'); if (!b || late(e)) return; const w = W[b.closest('.si-win')?.dataset.key];
+    if (b.dataset.row) { const id = +b.dataset.row; W[`m${id}`] ? ping(`m${id}`) : openMain(id); return; }
+    if (b.closest('.si-toast')) return takeBack();
+    ({ check, close: () => { close(w.key); settle(); }, reply: () => reply(w.id), archive: () => away(w, 'archived'), later: () => away(w, 'comes back tomorrow'), beside: () => { openSide(w.id); into(); settle(); }, mic: () => { if (listening) { const m = get(w.id); if (!drafts[w.id] && m.draft) hear(m.draft); else listen(false); } else listen(true); },
+      send: () => { flush(); const id = w.id, t = drafts[id], m = get(id); delete drafts[id]; close('reply'); settle(); toast(`Sent to ${m.who}`, { what: 'send', name: `reply to ${m.who} sent`, done: `Not sent. The reply to ${m.who} is open again`, gone: `The reply to ${m.who} is already sent`, until: performance.now() + 8000, run: () => { drafts[id] = t; reply(id); } }); } })[b.dataset.do]?.();
   });
-  root.addEventListener('input', (e) => { if (W.reply) { drafts[W.reply.id] = e.target.value; clearInterval(talk); if (listening) listen(false); sync(); } });
+  root.addEventListener('input', (e) => { if (W.reply) { pend = null; said = []; clearInterval(talk); drafts[W.reply.id] = e.target.value; if (listening) listen(false); sync(); } });
+  root.addEventListener('focusin', (e) => { const k = e.target.closest('.si-win')?.dataset.key; if (k && k !== 'list' && k !== 'reply') mark(k); });
   addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat && e.target.closest?.('button')) return e.preventDefault(); // one long press is one press
     const g = e.target.closest?.('.si-grab'), d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key], r = e.target.closest?.('.si-row');
     if (g && d) { e.preventDefault(); const w = W[g.closest('.si-win').dataset.key]; w.x += d[0]; w.y += d[1]; place(w); } else if (r && d && d[1]) { e.preventDefault(); const l = [...root.querySelectorAll('.si-row')], n = l[l.indexOf(r) + Math.sign(d[1])]; n?.focus(); n?.scrollIntoView({ block: 'nearest' }); }
     else if (r && e.key === 'Enter' && e.shiftKey) { e.preventDefault(); openSide(+r.dataset.row); } else if (e.key === 'Escape') { const k = e.target.closest?.('.si-win')?.dataset.key; close(W.reply ? 'reply' : k && k !== 'list' ? k : 'none'); }
   });
-  hf.on('voice', (t) => { const s = t.toLowerCase().trim(); if (W.reply) return /^send( it)?[.!]?$/.test(s) ? $('[data-do="send"]', W.reply.el).click() : hear(t.charAt(0).toUpperCase() + t.slice(1)); if (/^(reply|answer)/.test(s) && W.main) reply(W.main.id); else if (/^archive/.test(s) && W.main) away(W.main, 'archived'); else { const m = all.find((x) => s.includes(first(x).toLowerCase())); if (m) W[`m${m.id}`] ? front(`m${m.id}`) : openMain(m.id); else toast(`Heard “${t}”. Say reply, archive or a name.`); } });
+  // Spoken words. A command is the whole phrase. Anything else changes nothing and says what can be said
+  const IT = '( it| this| that| this one| this message| the message)?', CMD = {
+    reply: RegExp(`^(reply|answer)( to)?${IT}$`), archive: RegExp(`^archive${IT}$`), later: RegExp(`^(tomorrow|(bring|show)${IT} back tomorrow|bring back tomorrow)$`), beside: RegExp(`^keep${IT} open$`), close: RegExp(`^close${IT}$`),
+    undo: /^(undo( that| it)?|take (that|it) back|bring (that|it) back)$/, check: /^(check|refresh|try again|check( again)? for( new)? messages)$/, send: /^send( it| that)?$/, stop: /^(cancel|stop|never mind|close( it| the reply)?)$/, speak: /^(speak|listen)$/,
+  };
+  hf.on('voice', (t) => {
+    const s = t.toLowerCase().replace(/[.,!?“”"]/g, '').replace(/[-\s]+/g, ' ').trim().replace(/^(please|okay|ok) /, '').replace(/ (please|now)$/, ''), is = (k) => CMD[k].test(s), short = t.length > 34 ? `${t.slice(0, 32)}…` : t;
+    if (W.reply) {
+      const id = W.reply.id, m = get(id);
+      if (is('send')) { flush(); return (drafts[id] || '').trim() ? $('[data-do="send"]', W.reply.el).click() : toast('Nothing to send yet. Speak or type first.'); }
+      if (is('stop')) { close('reply'); return toast((drafts[id] || '').trim() ? `Not sent. The reply to ${m.who} is kept` : `No reply to ${m.who}`); }
+      if (is('undo')) { flush(); if (!said.length) return toast('Nothing dictated to undo. Say cancel to close the reply.'); drafts[id] = said.pop(); $('textarea', W.reply.el).value = drafts[id]; sync(); listen(true); return toast('Your last words are taken out'); }
+      if (is('speak')) return listen(true);
+      return listening ? hear(t.charAt(0).toUpperCase() + t.slice(1)) : toast(`Heard “${short}”, not added. Say speak to dictate, send or cancel.`);
+    }
+    if (is('undo')) return takeBack(true); if (is('check')) return check();
+    const w = target();
+    for (const k of ['reply', 'archive', 'later', 'beside', 'close']) if (is(k)) return w ? act(k, w) : toast('No message is open. Say a name.');
+    // a name alone opens or chooses the message. With reply or archive it has to point at one message
+    const names = (m) => { const f = m.who.toLowerCase().replace(/-/g, ' '), p = f.split(' '); return [f, p[0], p.slice(1).join(' ')]; };
+    let rest = ''; const hits = all.filter((m) => names(m).some((n) => { const x = ` ${s} `.replace(` ${n} `, ' @ ').trim(); if (n && x !== s) rest = x; return n && x !== s; }));
+    const verb = hits.length && Object.entries({ open: /^((open|show|read|go to|look at)( the| my)?( new)?( messages?)?( from)? )?@$/, reply: /^(reply to|reply|answer) @$/, archive: /^archive( the message from)? @$/, close: /^close @$/, beside: /^keep @ open$/, later: /^@ tomorrow$/ }).find(([, x]) => x.test(rest))?.[0];
+    if (!verb) return toast(`Heard “${short}”. Nothing changed. Say reply, archive or a name.`);
+    const on = hits.filter((m) => keyOf(m.id)), m = hits.find((x) => x.id === w?.id) || on[0] || hits[0], k = keyOf(m.id);
+    if (!k) { openMain(m.id); into('main'); if (verb === 'open' || verb === 'beside' || verb === 'reply') return verb === 'open' ? toast(`${m.who} is open. Say reply or archive.`) : act(verb, W.main); return toast(`${m.who} is open. Nothing changed. Say ${verb === 'later' ? 'tomorrow' : verb} to go on.`); }
+    ping(k); into(k); if (verb === 'open') return toast(`${m.who} is chosen. Say reply or archive.`); act(verb, W[k]);
+  });
+  function act(k, w) {
+    if (k === 'reply') reply(w.id); else if (k === 'archive') away(w, 'archived'); else if (k === 'later') away(w, 'comes back tomorrow'); else if (k === 'close') { const n = get(w.id).who; close(w.key); toast(`${n} is closed, still in the inbox`); }
+    else if (w.key === 'main') { openSide(w.id); into(); } else { ping(w.key); toast(`${get(w.id).who} stays open`); }
+  }
 
-  drawList(); openMain(0); openSide(2);
+  drawList(); openMain(0); openSide(2); front('main');
   if (hf.preview) { reply(0); const text = get(0).draft; let t; const run = () => { clearInterval(t); const f = () => { drafts[0] = ''; $('textarea', W.reply.el).value = ''; listen(true); hear(text); }; f(); t = setInterval(f, 6500); }; hf.on('pause', () => { clearInterval(t); clearInterval(talk); }); hf.on('resume', run); if (!hf.paused) run(); }
 })();
 </script>

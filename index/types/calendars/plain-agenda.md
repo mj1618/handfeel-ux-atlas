@@ -91,7 +91,7 @@ The same list. The number and weekday stand above each other at the left, and th
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
-- [What’s on pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find something to go to: on a day you can, near enough, that you would like.
+- [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
 
 ## Tested by agents, not by people
 

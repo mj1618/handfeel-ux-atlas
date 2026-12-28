@@ -35,17 +35,18 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Changes are kept for each theme until the page is left
-- Six digits apply while typing, everything else on leaving the field or on Enter: 3 digits, rgb(), three numbers
+- Six digits apply while typing, everything else on leaving the field or on Enter: 3 digits, rgb(), three numbers. The first Enter only takes the code, the second saves the theme
 - A code that is not understood stays in the field with an error, and the theme keeps the last good colour
 - Setting a colour back to its first value removes the word Changed
 - Text on the header and on the button is white where that gives 4.5 to 1, and black where it does not
 - Text on the background is the only pair people can break. Below 4.5 there is a warning, and saving still works
 - Order: the best sellers or the quietest first, never by the alphabet
 - Eight is enough. Above twelve, group them
+- Ctrl or Cmd Z in a code field goes back one colour of that part
 
 ## States
 
-- A theme chosen: ring, tick, name in bold
+- A theme chosen: ring, a tick inside the card, name in bold. The tick is not beside the name, where a long name would wrap and move the page
 - Changed: the word stands in the header of the card, so nothing below moves, and Reset theme appears
 - Text too light: The text is hard to read on this background. Choose a darker text or a lighter background.
 - Saved: Theme saved: Terracotta, with your changes
@@ -86,9 +87,9 @@ The invoice is a low strip that sticks to the top. Cards stand three across, two
 
 ## Tested by agents, not by people
 
-- Feel: The biggest change for one press, and trying costs nothing. The result looks designed every time.
-- Reached 8 of 10 goals, 0.8 presses on average, ease 5.7 of 7
-- Easy: One press changed header, button, background and text together; Changes to a theme are still there when you come back to it; Text on the header and the button looks after itself
-- Hard: You have to know which of the four parts your colour belongs to; Text and background can still be made unreadable. There is a warning, but it saves
-- Still open: On a phone the message after Reset theme covers the colour fields for a few seconds.
+- Feel: The biggest change for one press, and trying costs nothing.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.8 of 7
+- Easy: One press changed header, button, background and text together; Text on the header and the button looks after itself; The changed theme says so, and keeps its changes while you try others
+- Hard: You have to know which of the four parts your colour belongs to; A text that is too light gets a warning but can be saved
+- Still open: On a phone the message after Save or Reset covers the bottom of the form for a few seconds.
 - Verdict: ship

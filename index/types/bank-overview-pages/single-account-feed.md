@@ -4,12 +4,12 @@
 One balance in large type, buttons to pay, and the newest payments right below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One main account, looked at often and briefly: bank apps, wallets, card accounts, sole traders
 - Avoid when: People compare accounts: the others are behind a menu.
 - Gains: Answers "how much?" and "did it arrive?" without a press; The same column on phone and desktop; A line marks where you stopped reading last time; What is coming, waiting and done stand in the order of time
-- Costs: Other accounts are out of sight, and so is trouble in them; A long menu from about six accounts on; Wide screens stay half empty; A single balance invites people to spend what is meant for bills
+- Costs: Other accounts are out of sight, and so is trouble in them; A long menu from about six accounts on; Wide screens stay half empty; A single balance invites people to spend what is meant for bills: what is left after them has to be worked out
 - Seen in: Monzo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/single-account-feed.html (add `?state=overdrawn`, `?state=search`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/single-account-feed-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Waiting payments come first, in grey, and are already off the available amount
 - Money in has a plus sign and bold type, money out a minus sign. No green and red
 - 24 payments, then Show older adds 24
-- Search is by name, note, bank text and amount, and works from the first letter
+- Search is by name, note, bank text and amount, and works from the first letter. Only the list changes, so the field never moves while typing
 - A card shows what you owe in the large type, a loan what is left to pay
 - Payments waiting for approval show payee, amount, invoice, due day, who prepared them, and whether the account number is the usual one. A changed number is said in orange. After an answer the line says Approved or Declined in the same place, with Undo. Nothing moves up under the finger.
 - Transfer and Pay open a small form over the page. It says what the amount leaves in the account while you type. Afterwards every figure on the page is right again, and a message offers Undo.
@@ -86,3 +86,12 @@ Its home. The buttons share one row, the menu comes up from the bottom, the bar 
 - [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - [Safe to spend overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+
+## Tested by agents, not by people
+
+- Feel: The most natural on a phone: how much, then what happened. Everything outside this account is easy to forget.
+- Reached 8 of 10 goals, 0.4 presses on average, ease 5.1 of 7
+- Easy: The amount and the newest payments need no press; The line for the last visit shows at once what is new; Search is in reach on the first screen
+- Hard: Trouble in another account is not visible; The large balance looks free to spend, though most of it was meant for bills
+- Still open: The menu opens from the left edge of its centred button
+- Verdict: ship

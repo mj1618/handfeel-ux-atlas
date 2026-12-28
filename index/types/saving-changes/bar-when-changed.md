@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - A field counts as changed only while its value differs from the saved one. 18 and 18.00 are the same price. Typing the old value back takes it off the count, and at zero the bar goes.
 - Save sends all changes together: all are kept or none.
 - The form stays open while it saves. What is typed in that time stays as a new change afterwards.
-- Checks run on Save. If something is wrong nothing is saved, the first wrong field scrolls to the middle and has the cursor, and the bar says Not saved. 1 answer to fix, with Show me. The message goes with the next key.
+- Checks run on Save. If something is wrong nothing is saved, the first wrong field scrolls to the middle and has the cursor, and the bar says Not saved. 1 field to fix, with Show me. The message goes with the next key.
 - A refusal only the server knows (this SKU is already used) shows beside its field in the same way.
 - If the server does not answer, the bar says Not saved. The server did not answer. Your changes are still here, and Save becomes Try again.
 - After Save and after Discard both buttons disappear and Undo stands at the other end, so a double press cannot hit it.
@@ -55,7 +55,7 @@ Rebuild it with the product's own components.
 - Changed: count, Discard, Save
 - List open: every change with old, new and Undo
 - Saving: spinner in the button, Discard not available
-- Refused: alert icon, number of answers to fix, message at the field
+- Refused: alert icon, number of fields to fix, message at the field
 - Failed: words are safe, Try again
 - Saved or discarded: past tense, time, Undo
 - Leaving: one dialog with the names of up to three changes and how many more
@@ -70,7 +70,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same bar at the bottom, 64 px high, above the keyboard when it is open. It says 3 changes instead of 3 unsaved changes. The list opens upwards to half the screen, with old and new under the name. With a refusal, Show me takes the place of Discard.
+The same bar at the bottom, 64 px high, above the keyboard when it is open. It says 3 changes instead of 3 unsaved changes. The list opens upwards to half the screen, with old and new under the name. With a refusal it says Not saved. 2 to fix, and the number is the link to the first wrong field. Discard and Save stay.
 
 ## Accessibility
 
@@ -103,8 +103,8 @@ The same bar at the bottom, 64 px high, above the keyboard when it is open. It s
 
 ## Tested by agents, not by people
 
-- Feel: Always says how things stand, in one place. The clearest about what is waiting.
+- Feel: You always know how many changes wait, and each can be taken back before or after.
 - Reached 10 of 10 goals, 1.4 presses on average, ease 6.8 of 7
-- Easy: See and undo each change before it is saved; One press takes back a whole save
-- Hard: The Undo after saving is gone after 8 seconds; One more question when leaving; The bar covers a strip on a phone
+- Easy: One change of several can be taken back; A refusal names the number of fields and leads to the first
+- Hard: The Undo after saving goes away again; Leaving asks one more question; The bar takes a strip of a phone screen
 - Verdict: ship

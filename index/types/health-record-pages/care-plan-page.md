@@ -4,12 +4,12 @@
 Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Living with a condition, recovering after an operation, pregnancy, and coaching over months.
 - Avoid when: Single visits, or clinics where nobody looks at the ticks.
 - Gains: Turns results into a few things to do; Shows that the clinic has tasks too; A missed day has an answer instead of a blame
-- Costs: Both sides must keep it up to date; Daily ticks tire people. Three or four tasks at most; Results and history are one press away
+- Costs: Both sides must keep it up to date; Daily ticks tire people. Three or four tasks at most; History is one press away, then a long scroll; An appointment to book stands below the tasks, not in the title
 - Seen in: MyChart Care Companion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/care-plan-page.html (add `?state=behind`, `?state=changed`, `?state=all-done`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/care-plan-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/care-plan-page-phone.jpg)
@@ -36,7 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A second press takes a tick back, with Undo
 - Squares: filled is done, empty is missed or still open, pale is a day without this task
 - The title never scolds. After missed days: “Start again today”, and a safe rule: “Take one today, not two”
-- Readings are checked: upper 70 to 260, lower 40 to 160. From 180/110 a message stays: measure again, then call
+- Readings are checked: upper 70 to 260, lower 40 to 160. From 180/110 the task stays open: the row says to measure again in five minutes, with a phone button and the fields ready. A second one that high says to call now
+- Numbers typed but not saved stay in their fields when another task is ticked
 - Only the care team changes the plan. The page shows who, when and why until the patient confirms
 - Tasks start again at midnight, local time
 - Ask, book and report open in a dialog and return to the same place. Each sends a message with Undo
@@ -90,3 +91,12 @@ One column: tasks, what comes when, goals, when to call. The seven squares move 
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md) in Course home pages: Pick a week and see what to do before class, in class and after. It opens on this week.
+
+## Tested by agents, not by people
+
+- Feel: Feels like a short to-do list, and shows that the clinic has tasks as well.
+- Reached 12 of 12 goals, 1 presses on average, ease 5 of 7
+- Easy: Taking the iron is one tick, and the title counts down; Who reads the open result, and by when, stands under the tasks
+- Hard: The test to book is not in the title and stands lower down; History is the last row of the page
+- Still open: The title counts today's tasks only. The test to book is not part of the count
+- Verdict: ship

@@ -42,13 +42,13 @@
   section.part { padding-top: var(--sp-12); } section.part > h2 { margin-bottom: var(--sp-3); }
   .cmp { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .cmp :is(th, td) { padding: 11px var(--sp-4) 11px 0; text-align: left; font-weight: var(--fw-regular); line-height: 20px; border-bottom: 1px solid var(--line); vertical-align: top; } .cmp thead :is(th, td) { border-color: var(--line-press); vertical-align: bottom; } .cmp thead b { display: block; font-weight: var(--fw-strong); } .cmp thead span { color: var(--text-muted); font-size: var(--fs-13); } .cmp tbody th { color: var(--text-muted); } .cmp .is-on { background: var(--wash-accent); } .cmp :is(th, td):not(:first-child) { padding-left: var(--sp-3); }
   .cmp tbody td b { font-weight: var(--fw-strong); }
-  .read { max-width: 720px; } .read > p { font-size: var(--fs-16); line-height: 26px; } .last { padding-bottom: 64px; } .ui-accordion summary { font-weight: var(--fw-medium); } .steps li { margin-bottom: 6px; list-style: decimal; } .steps { padding-left: 20px; }
+  .read { max-width: 720px; } .read > p { font-size: var(--fs-16); line-height: 26px; } .last { padding-bottom: 64px; } .ui-accordion summary { font-weight: var(--fw-medium); } .steps li { margin-bottom: 6px; list-style: decimal; } .ui-accordion details > ol.steps { padding-left: 24px; }
   @media (max-width: 900px) { .pickd__top { grid-template-columns: minmax(0, 1fr); } .pickd .desk { max-width: 320px; } }
   @media (max-width: 760px) {
     .intro { padding: var(--sp-5) 0 var(--sp-4); } .verdict { display: block; border: 0; border-radius: 0; overflow: visible; } .needs { display: contents; } .verdict { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line-press); }
     .need, .needs .need:last-child { order: calc(var(--i) * 2); padding: 12px 10px; margin-inline: -10px; width: calc(100% + 20px); border-bottom: 1px solid var(--line); border-radius: 0 !important; } .need[aria-pressed="true"] { box-shadow: none; }
     .pickd { order: calc(var(--at) * 2 + 1); padding: var(--sp-3) 0 var(--sp-6); border-bottom: 1px solid var(--line-press); } .pickd h2 { display: none; } .pickd .desk { max-width: none; } .pickd .say { margin: 0; } .act .ui-btn { flex: 1 1 100%; } .why { margin-top: var(--sp-4); }
-    section.part { padding-top: var(--sp-10); } .slide { overflow-x: auto; } .cmp { min-width: 560px; } .cmp tbody th, .cmp thead td { position: sticky; left: 0; background: var(--surface); z-index: 1; min-width: 88px; max-width: 104px; } .cmp th:first-child, .cmp td:first-child { padding-right: var(--sp-2); }
+    section.part { padding-top: var(--sp-10); } .slide { overflow-x: auto; } .cmp { min-width: 560px; } .cmp :is(th, td) { padding-right: var(--sp-2); } .cmp tbody th, .cmp thead td { position: sticky; left: 0; background: var(--surface); z-index: 1; min-width: 88px; max-width: 104px; } .cmp th:first-child, .cmp td:first-child { padding-right: var(--sp-2); }
   }
 </style>
 </head>
@@ -134,7 +134,7 @@ const NEEDS = [
   { need: 'Heavy equipment', id: 'corrin', say: 'Carries 160 kg and stays still. The quietest one too.', why: ['Steadiest of the seven at full height', '41 dB, about as loud as a fridge', '15 years warranty'], not: 'Not for you if you would never load more than 100 kg. Then it is $441 for nothing.' },
   { need: 'Tight budget', id: 'merrow', say: 'The cheapest one with a motor. You feel it sway at full height.', why: ['$260 less than our first choice', 'One motor, so it takes twice as long to go up', 'Fine for a laptop and one screen'], not: 'Not for you if you are under 171 or over 187 cm.' },
 ];
-let at = 0;
+let at = 0; const cart = new Set();
 const picks = NEEDS.map((n) => desk(n.id));
 $('#needs').innerHTML = NEEDS.map((n, i) => `<button class="need" type="button" id="need-${i}" style="--i:${i}"><span>${n.need}</span><b>${picks[i].name}</b><span class="ui-num">${dollars(picks[i].price)}</span></button>`).join('');
 function draw() {
@@ -143,12 +143,12 @@ function draw() {
   $('#pick').style.setProperty('--at', at); $('#pick').setAttribute('aria-labelledby', `need-${at}`);
   $('#pick').innerHTML = `<div class="pickd__top">${deskPic(d, { alt: `${d.name}, ${d.w} cm wide` })}<div><h2>${d.name}</h2><p class="say">${n.say}</p></div></div>
     <ul class="why">${n.why.map((w) => `<li>${ui.icon('check')}<span>${w}</span></li>`).join('')}<li class="not">${ui.icon('info')}<span>${n.not}</span></li></ul>
-    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="buy">Add to cart, ${dollars(d.price)}</button><a class="ui-link" href="#table" style="padding-block:4px">See it next to the others</a></div>`;
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" id="buy">${cart.has(d.id) ? `${ui.icon('check', 'sm')}In your cart` : `Add to cart, ${dollars(d.price)}`}</button><a class="ui-link" href="#table" style="padding-block:4px">See it next to the others</a></div>`;
   $('#cmp').innerHTML = `<thead><tr><td></td>${picks.map((p, i) => `<th scope="col" class="${i === at ? 'is-on' : ''}"><span>${NEEDS[i].need}</span><b>${p.name}</b></th>`).join('')}</tr></thead><tbody><tr><th scope="row">Price</th>${picks.map((p, i) => `<td class="${i === at ? 'is-on' : ''}">${dollars(p.price)}</td>`).join('')}</tr>${['size', 'body', 'load', 'steady', 'noise', 'build', 'years'].map((k) => ALL.find((f) => f.key === k)).map((f) => `<tr><th scope="row">${f.name}</th>${picks.map((p, i) => `<td class="${i === at ? 'is-on' : ''}">${f.show(p) ?? '<span class="none">Not published</span>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 const go = (i, focus) => { at = (i + NEEDS.length) % NEEDS.length; const b = $(`#need-${at}`), y = b.getBoundingClientRect().top; draw(); if (innerWidth <= 760 && focus) scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); if (focus) b.focus({ preventScroll: true }); };
 $('#needs').addEventListener('click', (e) => { const b = e.target.closest('.need'); if (b) go(+b.id.slice(5), true); });
-$('#pick').addEventListener('click', (e) => { if (e.target.closest('#buy')) ui.toast(`${picks[at].name} is in your cart, ${dollars(picks[at].price)}`, { action: 'Undo', onAction() {} }); });
+$('#pick').addEventListener('click', (e) => { if (!e.target.closest('#buy')) return; const d = picks[at], had = cart.has(d.id); cart.add(d.id); draw(); $('#buy').focus({ preventScroll: true }); ui.toast(had ? `${d.name} is already in your cart` : `${d.name} is in your cart, ${dollars(d.price)}`, { action: had ? 'Remove' : 'Undo', onAction() { cart.delete(d.id); draw(); } }); });
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast(`${a.dataset.away} is not part of this demo.`); } });
 document.addEventListener('ui:state', () => { at = ui.state === 'need-chosen' ? 1 : 0; $('#tested').open = ui.state === 'reason-open'; draw(); if (ui.state === 'reason-open') $('#how').scrollIntoView({ behavior: 'instant', block: 'center' }); });
 draw();

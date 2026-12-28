@@ -16,7 +16,7 @@
   .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .sum--in { font-weight: var(--fw-strong); } .sum--wait { color: var(--text-muted); } .is-neg { color: var(--bad); }
   .hid { letter-spacing: 1px; color: var(--text-muted); font-weight: var(--fw-regular); }
   .sign { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); }
-  .note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .note { margin: 0; overflow-wrap: anywhere; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .warn { color: var(--warn); } .bad { color: var(--bad); }
   .plain { margin: 0; padding: 0; list-style: none; }
   .h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .h > span { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); white-space: nowrap; }
@@ -37,7 +37,7 @@
   .skels { display: grid; gap: var(--sp-5); padding-block: var(--sp-4); } .skels > span { display: grid; grid-template-columns: 36px 220px 1fr 96px; gap: 16px; align-items: center; } .skels .ui-skel--circle { width: 36px; height: 36px; }
   .tabmore { font: inherit; }
   @media (max-width: 860px) { html { scroll-padding: 68px 0 76px; } .page { padding-bottom: 96px; } .acts-top .lbl { display: inline; } .ui-pagehead__actions { flex: 1 0 100%; } .ui-pagehead__actions > .ui-btn:not(.ui-btn--icon) { flex: 1; } }
-  @media (max-width: 640px) { .page { gap: var(--sp-5); } .linkish { min-height: 44px; margin-block: -10px; } .needs { flex-wrap: nowrap; padding: 10px 10px 10px 14px; } .needs > .ui-icon { display: none; } .needs span { display: block; } .skels > span { grid-template-columns: 36px 1fr 60px; } .skels > span > :nth-child(3) { display: none; } .ui-dialog--drawer.ui-dialog--drawer:not(.ui-dialog--left) { width: 100vw; } .line { min-height: 60px; } }
+  @media (max-width: 640px) { .page { gap: var(--sp-5); } .linkish { min-height: 44px; margin-block: -10px; } .needs { flex-wrap: nowrap; padding: 10px 10px 10px 14px; } .needs > .ui-icon { display: none; } .needs span { display: block; } .skels > span { grid-template-columns: 36px 1fr 60px; } .skels > span > :nth-child(3) { display: none; } .ui-dialog--drawer.ui-dialog--drawer:not(.ui-dialog--left) { width: 100vw; } .line { min-height: 60px; } .line--date .ui-two > * { white-space: normal; } }
   /* ---- this layout ---- */
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-8) var(--sp-12); align-items: start; }
   .groups { display: grid; gap: var(--sp-8); }
@@ -191,7 +191,7 @@ const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12
 const cut = (s, n = 34) => (s.length > n ? `${s.slice(0, n - 1).trim()}…` : s);
 const total = (list) => list.reduce((n, x) => n + x.amt, 0);
 /* Known payments out until a day, the ones that wait for a yes first */
-const bills = (until) => [...DB.ok.map((p) => ({ id: p.id, date: ISO, name: p.name, note: 'Waiting for your approval', amt: -p.amt, ok: true })), ...DB.next.filter((n) => n.amt < 0 && n.date <= until)];
+const bills = (until) => [...DB.ok.map((p) => ({ id: p.id, date: ISO, name: p.name, note: 'Needs your approval', amt: -p.amt, ok: true })), ...DB.next.filter((n) => n.amt < 0 && n.date <= until)];
 const invoices = (until) => DB.next.filter((n) => n.amt > 0 && n.date <= until);
 
 /* ---------- Parts every layout uses ---------- */
@@ -203,6 +203,8 @@ const staleBox = () => (INFO.stale ? `<div class="ui-alert ui-alert--warn">${I('
 const overBox = () => { const a = acc('everyday'); return a.bal < 0 ? `<div class="ui-alert ui-alert--bad">${I('x-circle', '')}<div class="ui-alert__body"><p class="ui-alert__title">Everyday account is overdrawn by ${cash(-a.bal)}</p><p>${cash(a.over + a.bal - waiting('everyday'))} of your ${round(a.over)} limit is left. It costs 12.4% a year until it is paid back.</p><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-do="move" data-from="reserve" data-sum="${-a.bal + waiting('everyday')}" data-k="fix">Transfer from Reserve savings</button></div></div></div>` : ''; };
 const txSum = (t) => `<span class="sum${t.amt > 0 ? ' sum--in' : ''}${t.wait ? ' sum--wait' : ''}">${cash(t.amt, { sign: true, cur: acc(t.acc)?.cur })}</span>`;
 const txRow = (t, withAcc) => `<li><button type="button" class="line" data-tx="${t.id}" data-k="${t.id}"><span class="sign">${I(t.icon)}</span><span class="ui-two"><span>${esc(t.name)}</span><small>${withAcc ? `${esc(acc(t.acc).name)}, ` : ''}${esc(t.note)}</small></span>${txSum(t)}</button></li>`;
+/* A search changes only the list under the field, so the field keeps its cursor and its undo */
+const hit = (t, q) => ui.matches(`${t.name} ${t.note} ${t.bank} ${(Math.abs(t.amt) / 100).toFixed(2)}`, q); let SAY; const sayHits = (n) => { clearTimeout(SAY); SAY = setTimeout(() => ui.say(plural(n, 'payment')), 600); };
 const newest = (list) => list.slice().sort((a, b) => (a.date + a.time < b.date + b.time ? 1 : -1));
 function days(list, { withAcc, wait = true, split } = {}) {
   const w = wait ? list.filter((t) => t.wait) : [], by = new Map(); newest(list).filter((t) => !(wait && t.wait)).forEach((t) => by.set(t.date, [...(by.get(t.date) ?? []), t]));
@@ -210,7 +212,7 @@ function days(list, { withAcc, wait = true, split } = {}) {
   for (const [d, l] of by) { if (!done && d <= split) { done = true; out += '<p class="seen"><span>You last looked on Sat 26 Dec, 4:10 pm</span></p>'; } out += `<section class="day"><h3 class="day__head">${dayName(d)}</h3><ul class="plain">${l.map((t) => txRow(t, withAcc)).join('')}</ul></section>`; }
   return out;
 }
-const comeRow = (n) => `<li><div class="line line--date"><time datetime="${n.date}">${day(n.date)}</time><span class="ui-two"><span>${esc(n.name)}</span><small>${n.ok ? `<button type="button" class="linkish" data-do="ok">${esc(n.note)}</button>` : esc(n.note)}</small></span><span class="sum${n.amt > 0 ? ' sum--in' : ''}">${cash(n.amt, { sign: true })}</span></div></li>`;
+const comeRow = (n) => `<li><div class="line line--date"><time datetime="${n.date}">${n.ok ? 'Today' : day(n.date)}</time><span class="ui-two"><span>${esc(n.name)}</span><small>${n.ok ? `<button type="button" class="linkish" data-do="ok">${esc(n.note)}</button>` : esc(n.note)}</small></span><span class="sum${n.amt > 0 ? ' sum--in' : ''}">${cash(n.amt, { sign: true })}</span></div></li>`;
 /* What an account says about itself: [label, big figure, line below] */
 function about(a) {
   const u = usable(a), w = waiting(a.id);
@@ -220,10 +222,14 @@ function about(a) {
   if (a.bal < 0) return ['Overdrawn by', cash(-a.bal), `${cash(a.over + u)} of your ${round(a.over)} limit is left`];
   return ['Available', cash(u, { cur: a.cur }), w ? `${cash(a.bal, { cur: a.cur })} in the account, ${cash(w)} waiting` : a.cur ? `About ${cash(aud(a))}` : a.linked ?? 'Nothing is waiting to be taken'];
 }
+let AQ = '', AMORE = 0;
+const accList = (id) => newest(DB.tx.filter((t) => t.acc === id)).filter((t) => hit(t, AQ));
+function accRows(id, limit) { const list = accList(id), n = +limit + AMORE;
+  return (days(list.slice(0, n)) || `<p class="note">${AQ ? `No payment matches “${esc(AQ)}” in ${esc(acc(id).name)}.` : 'No transactions yet.'}</p>`) + (list.length > n ? '<div class="more"><button type="button" class="ui-btn" data-older>Show older</button></div>' : ''); }
 function accFull(id, limit = 14) {
-  const a = acc(id), [l, f, s] = about(a), list = newest(DB.tx.filter((t) => t.acc === id)), next = id === 'everyday' ? [...bills('2027-01-12'), ...invoices('2027-01-12')].sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 3) : [];
+  const a = acc(id), [l, f, s] = about(a), many = DB.tx.filter((t) => t.acc === id).length > 8, next = id === 'everyday' ? [...bills('2027-01-12'), ...invoices('2027-01-12')].sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 3) : [];
   return `<div class="acc"><div class="acc__now"><p>${l}</p><p class="big${a.bal < 0 && !a.limit && a.id !== 'loan' ? ' is-neg' : ''}" style="color:${a.bal < 0 && !a.limit && a.id !== 'loan' ? '' : 'var(--text)'}">${f}</p><p>${s}</p>${a.blocked ? `<p class="bad">Blocked. ${a.blocked}</p>` : ''}</div>
-    ${next.length ? `<section><h3 class="day__head">Next</h3><ul class="plain">${next.map(comeRow).join('')}</ul></section>` : ''}<div>${days(list.slice(0, limit)) || '<p class="note">No transactions yet.</p>'}${list.length > limit ? '<div class="more"><button type="button" class="ui-btn" data-away>All transactions</button></div>' : ''}</div></div>`;
+    ${next.length ? `<section><h3 class="day__head">Next</h3><ul class="plain">${next.map(comeRow).join('')}</ul></section>` : ''}${many ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="aq" type="search" aria-label="Search this account" placeholder="Search name, amount or note" value="${esc(AQ)}" data-ui-key="/"></div>` : ''}<div id="accRows" data-id="${id}" data-limit="${limit}">${accRows(id, limit)}</div></div>`;
 }
 const loading = () => `<div class="skels" role="status" aria-label="Loading accounts">${'<span><span class="ui-skel ui-skel--circle"></span><span class="ui-skel"></span><span></span><span class="ui-skel"></span></span>'.repeat(7)}</div>`;
 const failed = () => `<div class="ui-alert ui-alert--bad">${I('cloud', '')}<div class="ui-alert__body"><p class="ui-alert__title">Your accounts could not be loaded</p><p>Your money is safe and payments go out as planned. It last worked today at 11:45 am.</p><div class="acts"><button type="button" class="ui-btn ui-btn--sm" data-do="retry"><span>Try again</span></button></div></div></div>`;
@@ -239,12 +245,12 @@ function draw() {
   if ($('#accDlg').open) openAccount($('#accDlg').dataset.id, true);
   if (document.activeElement === document.body && (k || id)) { const el = (k && $(`[data-k="${k}"]`)) || (id && document.getElementById(id)) || title(); if (el) { el.focus({ preventScroll: true }); if (at != null && el.setSelectionRange && el.type !== 'number') try { el.setSelectionRange(at, at); } catch { /* not a text field */ } } }
 }
-function openAccount(id, again) { if (Page.open && !again) return Page.open(id); $('#accDlg').dataset.id = id; $('#accT').textContent = acc(id).name; $('#accBody').innerHTML = accFull(id); if (!again) { ui.open('accDlg'); $('#accBody').scrollTop = 0; } }
+function openAccount(id, again) { if (!again) { AQ = ''; AMORE = 0; } if (Page.open && !again) return Page.open(id); $('#accDlg').dataset.id = id; $('#accT').textContent = acc(id).name; $('#accBody').innerHTML = accFull(id); if (!again) { ui.open('accDlg'); $('#accBody').scrollTop = 0; } }
 function openTx(id) { const t = DB.tx.find((x) => x.id === id), a = acc(t.acc); $('#txT').textContent = t.name;
   $('#txBody').innerHTML = `<div class="ui-stack"><p class="txsum">${cash(t.amt, { sign: true, cur: a.cur })}</p><dl class="ui-dl ui-dl--rows"><div><dt>${t.amt > 0 ? 'Came in' : t.wait ? 'Asked for' : 'Went out'}</dt><dd>${dayName(t.date)}, ${clock(t.time)}</dd></div><div><dt>Account</dt><dd>${esc(a.name)}</dd></div><div><dt>For</dt><dd>${esc(t.note)}</dd></div><div><dt>Bank text</dt><dd class="bank">${esc(t.bank)}</dd></div></dl>${t.wait ? '<p class="note">Waiting: the shop has asked for this amount and will take it within 5 days. It is already off your available money.</p>' : ''}</div>`; ui.open('txDlg'); }
 
 /* ---------- Doing things: each can be undone ---------- */
-const keep = () => JSON.stringify(DB); const back = (was) => () => { DB = JSON.parse(was); draw(); fillOk(); ui.say('Undone'); };
+const keep = () => JSON.stringify(DB); const back = (was) => () => { DB = JSON.parse(was); draw(); fillOk(); ui.say('Undone'); setTimeout(() => { if (document.activeElement === document.body) title()?.focus({ preventScroll: true }); }); };
 const nowTx = (o) => DB.tx.push({ id: `x${DB.tx.length}`, date: ISO, time: '14:14', wait: false, icon: 'arrow-right', bank: 'ONLINE BANKING', ...o });
 /* The answer stays where it was pressed, with Undo beside it and nothing new under the finger */
 const DONE = new Map();
@@ -270,11 +276,16 @@ function mvOpen(mode, from = 'everyday', sum = '', to = '') {
 function mvErr(t) { $('#mvErr').hidden = !t; $('#mvErr').textContent = t; $('#mvSum').toggleAttribute('aria-invalid', !!t); if (t) $('#mvSum').setAttribute('aria-invalid', 'true'); }
 function mvHelp() { const a = acc($('#mvFrom').value), n = parse($('#mvSum').value); if (a) $('#mvHelp').innerHTML = n > 0 && spend(a) - n >= 0 ? `Leaves ${cash(spend(a) - n)} in ${esc(a.name)}.` : `${cash(spend(a))} available.`; }
 $('#mvForm').addEventListener('input', () => { mvErr(''); mvHelp(); });
+/* The second half of a double press must not land on what the closed form uncovers */
+let SENT = 0; document.addEventListener('click', (e) => { if (e.detail > 1 && Date.now() - SENT < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 $('#mvForm').addEventListener('submit', (e) => { e.preventDefault(); const a = acc($('#mvFrom').value), n = parse($('#mvSum').value), to = $('#mvTo').value;
   const wrong = !(n > 0) ? 'Enter an amount, such as 250.00.' : n > spend(a) ? `Only ${raw(spend(a))} is available in ${a.name}.` : MV === 'move' && to === a.id ? 'Choose two different accounts.' : '';
   if (wrong) { mvErr(wrong); $('#mvSum').focus(); return; }
   const was = keep(); if (MV === 'pay') { nowTx({ acc: a.id, name: to, note: 'Paid by Priya', amt: -n, wait: true, icon: 'user' }); } else { const b = acc(to); a.bal -= n; b.bal += n; nowTx({ acc: a.id, name: b.name, note: 'Own account', amt: -n }); nowTx({ acc: b.id, name: a.name, note: 'Own account', amt: n }); }
-  ui.close('mvDlg'); draw(); ui.toast(MV === 'pay' ? `Paid ${raw(n)} to ${to.split(',')[0]}` : `Moved ${raw(n)} to ${acc(to).name}`, { action: 'Undo', onAction: back(was) }); });
+  ui.close('mvDlg'); SENT = Date.now(); draw(); ui.toast(MV === 'pay' ? `Paid ${raw(n)} to ${to.split(',')[0]}` : `Moved ${raw(n)} to ${acc(to).name}`, { action: 'Undo', onAction: back(was) }); });
+document.addEventListener('input', (e) => { const r = $('#accRows'); if (e.target.id !== 'aq' || !r) return; AQ = e.target.value; AMORE = 0; r.innerHTML = accRows(r.dataset.id, r.dataset.limit); if (AQ) sayHits(accList(r.dataset.id).length); });
+/* Older ones are added below; the focus goes to the first of them */
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-older]')) return; const r = $('#accRows'), n = $$('.line', r).length; AMORE += 24; r.innerHTML = accRows(r.dataset.id, r.dataset.limit); $$('.line', r)[n]?.focus({ preventScroll: true }); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do], [data-tx], [data-acc], [data-yes], [data-no], [data-un], [data-away], [data-home]'); if (!b) return; const d = b.dataset; if (d.k && !b.closest('dialog')) OPENER = d.k;
   if (b.matches('a[href^="#"]')) e.preventDefault();
@@ -304,10 +315,11 @@ function group([g, name]) {
   const free = total(list.map((a) => ({ amt: usable(a) === null ? 0 : aud({ ...a, bal: spend(a) }) }))), last = g === 'owe' ? ['Together you owe', cash(-bal), '', ''] : list.length > 1 ? [`Together${lim ? ', other currencies at today’s rate' : ''}`, '', cash(bal), cash(free)] : null;
   return `<section class="rows" aria-label="${name}"><div class="rowhead"><h2 class="gname">${name}</h2>${COLS[g].map((c) => `<span aria-hidden="true">${c}</span>`).join('')}</div><ul class="plain">${list.map(rowOf).join('')}</ul>${last ? `<div class="gsum"><span>${last[0]}</span>${last.slice(1).map((c) => `<span class="sum">${c}</span>`).join('')}</div>` : ''}</section>`;
 }
+const foundHtml = () => GROUPS.map(group).join('') || `<p class="note">No account called “${esc(FIND)}”. <button type="button" class="linkish" id="clear">Show all ${DB.acc.length}</button></p>`;
 function listPage() {
-  const coming = [...bills('2027-01-08'), ...invoices('2027-01-08')].filter((n) => !n.ok).sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 6), many = DB.acc.length > 9, html = GROUPS.map(group).join('');
+  const coming = [...bills('2027-01-08'), ...invoices('2027-01-08')].filter((n) => !n.ok).sort((x, y) => (x.date < y.date ? -1 : 1)).slice(0, 6), many = DB.acc.length > 9;
   return `${head('Accounts')}${needs()}${overBox()}${staleBox()}${INFO.fresh ? `<div class="ui-empty">${ui.art('money')}<h3>Your Everyday account is ready</h3><p>Send your account details to a client, or move money in from another bank. The first payment shows here within minutes.</p><div class="ui-empty__actions"><button type="button" class="ui-btn" data-ui-copy="Fernway Design Studio, account 0010 2208">Copy account details</button></div></div>` : ''}
-  <div class="cols"><div class="groups">${many ? `<div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find an account" placeholder="Find an account" value="${esc(FIND)}"></div>` : ''}${html || `<p class="note">No account called “${esc(FIND)}”. <button type="button" class="linkish" id="clear">Show all ${DB.acc.length}</button></p>`}</div>
+  <div class="cols"><div class="groups">${many ? `<div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find an account" placeholder="Find an account" value="${esc(FIND)}"></div>` : ''}<div class="groups" id="found">${foundHtml()}</div></div>
   ${coming.length ? `<aside class="aside" aria-labelledby="cm"><h2 class="h" id="cm" style="margin:0">Coming up<span>Everyday account</span></h2><ul class="plain" style="margin-top:-12px">${coming.map(comeRow).join('')}</ul></aside>` : ''}</div>`;
 }
 const accPage = (id) => `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#page" data-back data-k="back">Accounts</a></li><li aria-current="page">${esc(acc(id).name)}</li></ol></nav>
@@ -317,7 +329,7 @@ let keepY = 0; Page.open = (id) => { keepY = scrollY; OPEN = id; draw(); scrollT
 Page.home = () => { const was = OPEN; if (!was) return; OPEN = ''; draw(); scrollTo(0, keepY); $(`[data-k="a${was}"]`)?.focus({ preventScroll: true }); };
 document.addEventListener('click', (e) => { if (e.target.closest('[data-back]')) { e.preventDefault(); Page.home(); } if (e.target.closest('#clear')) { FIND = ''; draw(); $('#find').focus(); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && OPEN && !$('dialog[open]')) Page.home(); });
-document.addEventListener('input', (e) => { if (e.target.id === 'find') { FIND = e.target.value; draw(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'find') { FIND = e.target.value; $('#found').innerHTML = foundHtml(); } });
 draw();
 </script>
 </body>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List and detail on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lp { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: var(--bg); color: var(--text); font-size: 16px; line-height: 22px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .lp button { border: 0; margin: 0; padding: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .lp svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .lp-list, .lp-item { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .lp-item, .lp-item * { touch-action: pan-y; }
+  .lp-list { padding-top: 46px; }
+  .lp-list h1 { margin: 0 20px 10px; font-size: 32px; line-height: 40px; font-weight: 750; letter-spacing: -.02em; }
+  .lp-find { position: relative; margin: 0 16px; } .lp-find svg { position: absolute; left: 12px; top: 10px; color: var(--text-muted); pointer-events: none; }
+  .lp-find input { width: 100%; height: 44px; padding: 0 12px 0 44px; border: 0; border-radius: 12px; background: var(--surface-2); font-size: 17px; } .lp-find input::placeholder { color: var(--text-muted); opacity: 1; }
+  .lp-tabs { display: flex; gap: 6px; padding: 10px 16px 8px; }
+  .lp-tabs button { height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 550; color: var(--text-muted); } .lp-tabs button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .lp-rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 40px; position: relative; }
+  .lp-rows h2 { margin: 0; padding: 12px 12px 6px; font-size: 14px; line-height: 20px; font-weight: 650; color: var(--text-muted); }
+  .lp .lp-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; width: 100%; padding: 11px 12px 12px 28px; border-radius: 14px; touch-action: pan-y; }
+  .lp-row b { font-size: 17px; line-height: 23px; font-weight: 550; } .lp-row b, .lp-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lp-row time { font-size: 14px; line-height: 23px; color: var(--text-muted); }
+  .lp-row span { grid-column: 1 / -1; color: var(--text-muted); font-size: 15px; } .lp-row em { font-style: normal; color: var(--bad); font-weight: 600; }
+  .lp-row.is-new b { font-weight: 750; } .lp-row.is-new::before { content: ""; position: absolute; left: 11px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .lp-row.is-at { background: color-mix(in oklab, var(--accent) 14%, var(--bg)); } .lp-row.is-at span, .lp-row.is-at time { color: var(--text); } .lp-row.is-held { background: var(--surface-2); transform: scale(.98); transition: transform 300ms; }
+  .lp-none { padding: 48px 28px; text-align: center; color: var(--text-muted); } .lp-none b { display: block; color: var(--text); font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
+  .lp .lp-link { min-height: 44px; padding: 0 16px; color: var(--accent); font-weight: 650; } .lp-none .lp-link { margin-top: 10px; text-align: center; }
+  .lp-item { background: var(--surface); box-shadow: var(--shadow); transform: translateX(110%); visibility: hidden; }
+  .lp.is-open .lp-item { transform: none; visibility: visible; }
+  .lp-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 46px 8px 0; }
+  .lp .lp-back { display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px 0 2px; color: var(--accent); font-weight: 600; font-size: 17px; justify-self: start; border-radius: 12px; } .lp-top span { color: var(--text-muted); font-size: 15px; font-variant-numeric: tabular-nums; } .lp-top .lp-link { justify-self: end; padding: 0 10px; font-weight: 550; }
+  .lp-view { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: pan-y; }
+  .lp-track { position: absolute; inset: 0; }
+  .lp-page { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px 28px; background: var(--surface); }
+  .lp-page[data-side="-1"] { left: calc(-100% - 14px); right: calc(100% + 14px); } .lp-page[data-side="1"] { left: calc(100% + 14px); right: calc(-100% - 14px); } .lp-track { background: var(--surface-2); box-shadow: -14px 0 var(--surface-2), 14px 0 var(--surface-2); }
+  .lp-page h2, .lp-peek h2 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 750; letter-spacing: -.01em; overflow-wrap: anywhere; } .lp-page h2:focus { outline: 0; }
+  .lp-page dl, .lp-peek dl { margin: 14px 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 14px 16px; border-radius: 14px; background: var(--bg); } .lp-page dt, .lp-peek dt { font-size: 14px; line-height: 18px; color: var(--text-muted); } .lp-page dd, .lp-peek dd { margin: 0; font-weight: 600; }
+  .lp-page p, .lp-peek p { margin: 0 0 12px; font-size: 17px; line-height: 26px; overflow-wrap: anywhere; }
+  .lp-mine { margin-top: 20px; padding: 14px 16px 4px; border-radius: 14px; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); white-space: pre-wrap; } .lp-mine small { display: block; font-size: 14px; color: var(--text); font-weight: 650; }
+  .lp-sk { height: 16px; margin: 14px 0; border-radius: 8px; background: var(--surface-2); }
+  .lp-warn { padding: 16px; border-radius: 14px; background: var(--bg); margin-top: 14px; } .lp-warn b { display: block; font-size: 18px; line-height: 26px; } .lp-warn .lp-link { margin: 6px 0 -8px -16px; }
+  .lp-bar { display: grid; grid-template-columns: 64px 1fr 64px; gap: 12px; padding: 10px 16px 30px; border-top: 1px solid var(--border); background: var(--surface); }
+  .lp .lp-step { height: 56px; border-radius: 28px; background: var(--surface-2); display: grid; place-items: center; } .lp .lp-step[aria-disabled=true] { background: none; color: var(--text-muted); opacity: .45; }
+  .lp .lp-main { height: 56px; border-radius: 28px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 650; text-align: center; }
+  .lp-sent { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 108px; display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 20px; min-height: 52px; border-radius: 26px; background: var(--text); color: var(--bg); font-weight: 550; } .lp-sent button { min-height: 44px; padding: 0 16px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; } .lp-sent[hidden] { display: none; }
+  .lp-dim { position: absolute; z-index: 5; inset: 0; background: color-mix(in oklab, var(--text) 45%, transparent); display: flex; flex-direction: column; justify-content: center; padding: 40px 20px; } [data-theme] .lp-dim[hidden], .lp-dim[hidden], .lp-write[hidden] { display: none; }
+  .lp .lp-peek { display: block; width: 100%; max-height: 400px; overflow: hidden; padding: 20px 20px 8px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); animation: lp-pop var(--dur-2) var(--ease-out); position: relative; } .lp-peek h2 { font-size: 22px; line-height: 28px; }
+  .lp-peek::after { content: ""; position: absolute; inset: auto 0 0; height: 56px; background: linear-gradient(transparent, var(--surface)); }
+  .lp-menu { margin-top: 12px; width: 250px; border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); animation: lp-pop var(--dur-2) var(--ease-out); } .lp-menu button { display: block; width: 100%; height: 52px; padding: 0 20px; font-size: 17px; } .lp-menu button + button { border-top: 1px solid var(--border); }
+  .lp-menu button:focus-visible, .lp-row:focus-visible { outline-offset: -3px; }
+  @keyframes lp-pop { from { transform: scale(.92); opacity: 0; } }
+  .lp-write { position: absolute; z-index: 6; inset: 56px 0 0; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; background: var(--surface); box-shadow: 0 0 0 100vh color-mix(in oklab, var(--text) 40%, transparent); animation: lp-up var(--dur-3) var(--ease-out); } @keyframes lp-up { from { transform: translateY(60%); } }
+  .lp-write header { display: flex; align-items: center; justify-content: space-between; padding: 8px; } .lp-write header b { flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lp .lp-send { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-weight: 650; } .lp .lp-send:disabled { background: var(--surface-2); color: var(--text-muted); }
+  .lp-write p { margin: 4px 20px 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 15px; } .lp-write textarea { flex: 1; width: 100%; border: 0; outline: 0; resize: none; background: none; padding: 14px 20px; font-size: 18px; line-height: 27px; user-select: text; -webkit-user-select: text; } .lp-write textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .lp *, .lp { animation: none !important; transition: none !important; } }
+</style>
+<main class="lp" id="lp">
+  <section class="lp-list" id="list" aria-label="Enquiries">
+    <h1>Enquiries</h1>
+    <div class="lp-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Name, cottage or date" aria-label="Search enquiries" autocomplete="off"></div>
+    <div class="lp-tabs" id="tabs" role="group" aria-label="Show"></div>
+    <div class="lp-rows" id="rows"></div>
+  </section>
+  <section class="lp-item" id="item" aria-label="Enquiry" inert>
+    <header class="lp-top"><button class="lp-back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Enquiries</button><span id="pos"></span><button class="lp-link" id="unread">Mark unread</button></header>
+    <div class="lp-view" id="view"><div class="lp-track" id="track"></div></div>
+    <footer class="lp-bar"><button class="lp-step" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><button class="lp-main" id="reply">Reply</button><button class="lp-step" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></footer>
+    <div class="lp-sent" id="sent" hidden><span></span><button>Undo</button></div>
+  </section>
+  <div class="lp-dim" id="dim" hidden></div>
+  <section class="lp-write" id="write" role="dialog" aria-modal="true" aria-labelledby="to" hidden>
+    <header><button class="lp-link" id="later">Close</button><b id="to"></b><button class="lp-send" id="send">Send</button></header>
+    <p id="ask"></p><textarea id="text" aria-label="Your reply" placeholder="Write a reply"></textarea>
+  </section>
+</main>
+<script>
+/* Enquiries for five holiday cottages, the same job as in the web type. The first ten are written out, the rest are made from parts.
+   name | cottage | dates | guests | quote | when | stage | what it is about | message | what happens when it is opened */
+const E = `Priya Raman|Harbour Cottage|10–17 Jul|2 adults, 2 children|£1,240|2:52 pm|new|Is there a cot?|Hello,\\nWe would love to stay at Harbour Cottage in July. Our youngest will be ten months old. Do you have a cot, or shall we bring our own?\\nWe arrive by train, so the less we carry the better.\\nThank you, Priya|
+Theo Brannigan|Harbour Cottage|10–17 Jul|2 adults|£1,240|2:31 pm|new|Can we arrive early?|Hi,\\nIs the cottage free for that week? Our ferry lands at 11 in the morning, so it would help to drop the bags before noon.\\nWe can pay the whole amount today if that makes it easier.\\nTheo|
+Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Mill House|1–15 Aug|6 adults, 3 children|£4,860|2:06 pm|new|Two families, one house|Hello,\\nWe are two families and would like the whole house for two weeks. Is there room for three cars, and may we put up a small tent in the garden for the children?\\nKind regards, Annelise and Tomasz|slow
+Nadia Haddad|Garden Flat|5–8 Mar|2 adults|£390|1:28 pm|new|Is the flat step-free?|Good afternoon,\\nMy mother uses a wheelchair. Is there a step at the front door, and how wide is the bathroom door?\\nBest wishes, Nadia|
+Rowan Achterberg|Lakeside Cabin|12–19 Jul|5 adults, 2 children, 2 dogs|£1,980|12:51 pm|new|Is the garden fenced?|Hello, is the garden fenced? We bring two dogs.\\nRowan|gone
+Sunita Bhandari|Old Bakery|20–23 Feb|2 adults|£420|12:02 pm|waiting|Late arrival on Friday|Hi,\\nWe finish work at six and would arrive around eleven at night. Can we let ourselves in?\\nSunita|
+Callum Strachan|Lakeside Cabin|2–9 May|4 adults|£1,150|11:17 am|new|Do you hire out boats?|Hello,\\nIs there a boat or a canoe we can use, and do we need to bring life jackets?\\nCallum|fail
+Mei-Ling Hsu|Garden Flat|14–16 Feb|2 adults|£260|10:25 am|booked|Parking|Thank you for the booking. Where should we leave the car?\\nMei-Ling|
+Dorothea Quill|Mill House|3–10 Apr|8 adults|£2,480|9:18 am|new|Room for eight|Good morning,\\nWe are eight friends who have met every spring since school. Is there a table where all of us can sit together?\\nDorothea|
+Femi Adebayo|Old Bakery|24–27 Apr|3 adults|£510|5:50 pm|waiting|Three single beds|Hi, can the double bed be made up as two singles?\\nFemi|`.split('\n').map((l) => l.split('|'));
+{
+  const F = 'Hugh Katarzyna Beatrix Joel Gareth Wren Marguerite Sanjay Ailsa Pavel Imani Clara Owen Leila Marcus Ines Tove Daniel Grace Omar'.split(' '), L = 'Osei|Lindgren|Marchetti|Penhallow|Duval|Kulkarni|Drummond|Dvorak|Clarke|Nolan|Farrow|Whitfield|Tran|Carter|Alvarez|Parker|Reid'.split('|');
+  const C = [['Harbour Cottage', 178], ['Mill House', 330], ['Garden Flat', 128], ['Old Bakery', 145], ['Lakeside Cabin', 165]], M = [['Jan', 31], ['Feb', 28], ['Mar', 31], ['Apr', 30], ['May', 31], ['Jun', 30], ['Sep', 30], ['Oct', 31]];
+  const Q = [['Are dogs welcome?', 'We have one small dog who sleeps in his own basket. Is he welcome too?'], ['Is there wifi?', 'I need to join two video calls while we are there. Is the wifi good enough for that?'], ['Can we stay one more night?', 'Would it be possible to add the night before? We could then avoid the Friday traffic.'], ['How far is the beach?', 'How long is the walk to the beach, and is it a path a pushchair can manage?'], ['Is linen included?', 'Do you provide towels and bed linen, or should we bring our own?'], ['A quiet week', 'I am finishing a book and need a quiet place. Is there any building work nearby?']];
+  for (let i = 0; i < 70; i++) {
+    const n = F[i % 20], [c, p] = C[(i * 3 + 1) % 5], [m, len] = M[(i * 5 + 2) % 8], d = 1 + (i * 7) % (len - 9), k = 2 + (i * 5) % 6, a = 1 + (i % 4), [s, t] = Q[(i * 5) % 6];
+    E.push([`${n} ${L[(i * 7 + 3) % 17]}`, c, `${d}–${d + k} ${m}`, a === 1 ? '1 adult' : `${a} adults`, `£${(p * k).toLocaleString('en-GB')}`, i < 6 ? 'Yesterday' : `${27 - Math.floor(i / 4)} Dec`, i % 5 === 1 ? 'waiting' : 'booked', s, `Hello,\\n${t}\\nThank you, ${n}`, '']);
+  }
+}
+const ITEMS = E.map(([name, place, dates, guests, quote, when, stage, about, text, how], id) => ({ id, name, place, dates, guests, quote, when, stage, about, text: text.split('\\n'), how, unread: stage === 'new', group: id < 9 ? 'Today' : id < 16 ? 'Yesterday' : id < 40 ? 'Last week' : 'Earlier' }));
+const STAGE = { new: 'New', waiting: 'Waiting for guest', booked: 'Booked' };
+const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), first = (e) => e.name.split(' ')[0];
+const MS = hf.reducedMotion ? 0 : 280, scrolls = {}, state = {};
+let show = 'all', order = [], at = -1, isOpen = false, moving = null, readT = 0, sentT = 0, lastSent = null;
+const TABS = { all: 'All', new: 'New', booked: 'Booked', closed: 'Closed' };
+
+function pick() { /* An answered enquiry stays in the list until another tab or search is chosen, so nothing moves under the thumb. */
+  const q = $('q').value.trim().toLowerCase();
+  order = ITEMS.filter((e) => e.stage !== 'gone' && (show === 'all' || e.stage === show) && (!q || q.split(/\s+/).every((w) => `${e.name} ${e.place} ${e.dates} ${e.about}`.toLowerCase().includes(w))));
+}
+function paintTabs() { $('tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<button data-t="${k}" aria-pressed="${k === show}">${t}${k === 'new' ? ` ${ITEMS.filter((e) => e.stage === 'new').length}` : ''}</button>`).join(''); }
+const rowHTML = (e) => `<button class="lp-row${e.unread ? ' is-new' : ''}${order[at] === e ? ' is-at' : ''}" data-id="${e.id}"><b>${esc(e.name)}</b><time>${e.when}</time><span>${e.place}, ${e.dates}</span><span>${e.draft && !e.sent ? '<em>Draft</em> ' + esc(e.draft) : e.sent ? 'You answered' : esc(e.about)}</span>${e.unread ? '<i style="position:absolute;opacity:0;font-size:0">Unread</i>' : ''}</button>`;
+function paintRows() {
+  const top = $('rows').scrollTop; let g = '', html = '';
+  for (const e of order) { if (e.group !== g) html += `<h2>${g = e.group}</h2>`; html += rowHTML(e); }
+  const q = $('q').value.trim();
+  $('rows').innerHTML = html || (q ? `<div class="lp-none"><b>Nothing found for “${esc(q)}”</b>${show === 'all' ? 'Try a surname or a cottage.' : `You are looking in ${TABS[show]} only.`}<br><button class="lp-link" data-clear>${show === 'all' ? 'Clear the search' : 'Search in all'}</button></div>` : '<div class="lp-none"><b>No closed enquiries</b>Enquiries that did not lead to a booking are kept here.</div>');
+  $('rows').scrollTop = top; paintTabs();
+}
+const facts = (e) => `<dl><div><dt>Cottage</dt><dd>${e.place}</dd></div><div><dt>Dates</dt><dd>${e.dates}</dd></div><div><dt>Guests</dt><dd>${e.guests}</dd></div><div><dt>Price</dt><dd>${e.quote}</dd></div></dl>`;
+function page(e, side) {
+  if (!e) return '';
+  let body = `${facts(e)}${e.text.map((p) => `<p>${esc(p)}</p>`).join('')}${e.sent ? `<div class="lp-mine"><small>You, just now</small><p>${esc(e.sent)}</p></div>` : ''}`;
+  const s = state[e.id] ?? e.how;
+  if (s === 'gone') body = `<div class="lp-warn"><b>This enquiry is gone</b>Rowan sent it twice, and Idris merged the two at 2:31 pm. Nothing is lost.<br><button class="lp-link" data-drop>Take it off my list</button></div>`;
+  else if (s === 'fail') body = `${facts(e)}<div class="lp-warn"><b>The message did not load</b>There is no connection right now.<br><button class="lp-link" data-again>Try again</button></div>`;
+  else if (s === 'slow') body = `${facts(e)}<div role="status" aria-label="Loading the message"><div class="lp-sk"></div><div class="lp-sk"></div><div class="lp-sk" style="width:60%"></div></div>`;
+  return `<article class="lp-page" data-side="${side}" ${side ? 'aria-hidden="true" inert' : ''}><h2 tabindex="-1">${esc(e.name)}</h2>${body}</article>`;
+}
+function paintItem() {
+  const e = order[at]; if (!e) return;
+  $('track').innerHTML = page(order[at - 1], -1) + page(e, 0) + page(order[at + 1], 1);
+  const now = $('track').querySelector('[data-side="0"]'); now.scrollTop = scrolls[e.id] || 0; now.onscroll = () => { scrolls[e.id] = now.scrollTop; };
+  $('pos').textContent = `${at + 1} of ${order.length}`;
+  for (const [id, d, w] of [['prev', -1, 'Previous'], ['next', 1, 'Next']]) { const n = order[at + d]; $(id).setAttribute('aria-disabled', !n); $(id).setAttribute('aria-label', n ? `${w}: ${n.name}` : `${w}: none`); }
+  $('reply').textContent = e.draft && !e.sent ? 'Finish your reply' : e.sent ? 'Write again' : `Reply to ${first(e)}`; $('reply').disabled = (state[e.id] ?? e.how) === 'gone'; $('reply').style.visibility = $('reply').disabled ? 'hidden' : '';
+}
+function arrived() { /* What happens once an item stands still in front of you. */
+  const e = order[at]; clearTimeout(readT); if (hf.preview) return;
+  readT = setTimeout(() => { if (isOpen && e.unread) { e.unread = false; paintRows(); } }, 800);
+  if ((state[e.id] ?? e.how) === 'slow') setTimeout(() => { state[e.id] = ''; if (order[at] === e) paintItem(); }, 1500);
+}
+function markRow(scroll) { document.querySelectorAll('.lp-row').forEach((r) => r.classList.toggle('is-at', order[at]?.id === +r.dataset.id)); const r = $('rows').querySelector('.is-at'); if (r && scroll) { const b = $('rows'), y = r.offsetTop; if (y < b.scrollTop + 40 || y + 84 > b.scrollTop + b.clientHeight) b.scrollTop = y - b.clientHeight / 2 + 40; } return r; }
+/* The item layer follows the finger; x is how far it is pushed to the right. The list moves a quarter as fast. */
+function layer(x, ms) { const W = $('lp').clientWidth; for (const [el, v] of [[$('item'), x], [$('list'), -(W - x) / 4]]) { el.style.transition = ms ? `transform ${ms}ms var(--ease-out)` : 'none'; el.style.transform = `translateX(${v}px)`; } $('item').style.visibility = 'visible'; }
+function open(i, o = {}) {
+  at = i; isOpen = true; paintItem(); markRow(); $('sent').hidden = true;
+  $('lp').classList.add('is-open'); if (!o.still) { layer($('lp').clientWidth, 0); $('item').offsetWidth; } layer(0, o.still ? 0 : MS);
+  $('list').inert = true; $('item').inert = false; if (!hf.preview) $('track').querySelector('[data-side="0"] h2').focus({ preventScroll: true }); arrived();
+}
+function close() {
+  if (!isOpen) return; flush(); isOpen = false; clearTimeout(readT); $('sent').hidden = true; paintRows(); const r = markRow(true); layer($('lp').clientWidth, MS);
+  $('list').inert = false; $('item').inert = true; if (!hf.preview) r?.focus({ preventScroll: true });
+  setTimeout(() => { if (!isOpen) { $('lp').classList.remove('is-open'); $('item').style.visibility = ''; } }, MS);
+}
+function slide(x, ms) { $('track').style.transition = ms ? `transform ${ms}ms var(--ease-out)` : 'none'; $('track').style.transform = `translateX(${x}px)`; }
+function flush() { if (!moving) return; clearTimeout(moving.t); const d = moving.d; moving = null; at += d; slide(0, 0); paintItem(); markRow(true); arrived(); }
+function go(d, focus) {
+  flush(); if (!order[at + d]) { slide(-d * 28, 90); setTimeout(() => slide(0, 180), 90); return hf.announce(d > 0 ? 'This is the last one' : 'This is the first one'); }
+  $('sent').hidden = true; slide(-d * ($('view').clientWidth + 14), MS); moving = { d, t: setTimeout(() => { flush(); hf.announce(`${order[at].name}, ${at + 1} of ${order.length}`); if (focus) $('track').querySelector('[data-side="0"] h2').focus({ preventScroll: true }); }, MS) };
+}
+
+/* Sideways on the page: next or previous. From the left edge: back to the list. */
+let g = null;
+$('item').addEventListener('pointerdown', (e) => { if (g || !e.isPrimary || e.button || !$('write').hidden) return; flush(); const x = e.clientX - $('lp').getBoundingClientRect().left; g = { id: e.pointerId, x: e.clientX, y: e.clientY, edge: x < 28, on: false, past: [[e.timeStamp, e.clientX]] }; });
+$('item').addEventListener('pointermove', (e) => {
+  if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (!g.on) { if (Math.hypot(dx, dy) < 9) return; if (Math.abs(dx) < Math.abs(dy) || (!g.edge && !e.target.closest('.lp-view'))) { g = null; return; } g.on = true; g.x0 = dx; $('item').setPointerCapture(e.pointerId); if (g.edge) markRow(true); }
+  g.past.push([e.timeStamp, e.clientX]); if (g.past.length > 6) g.past.shift();
+  const x = dx - g.x0; g.dx = x; if (g.edge) layer(Math.max(0, x), 0); else slide(order[at + (x < 0 ? 1 : -1)] ? x : x * .25, 0);
+});
+function letGo(e, cancel) {
+  if (!g || e.pointerId !== g.id) return; const was = g; g = null; if (!was.on) return; was.dx ??= 0;
+  const W = $('lp').clientWidth, [t0, x0] = was.past[0], [t1, x1] = was.past.at(-1), v = (x1 - x0) / Math.max(16, t1 - t0), far = Math.abs(was.dx) > W * .25 || (Math.abs(v) > .45 && Math.sign(v) === Math.sign(was.dx));
+  addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 0);
+  if (was.edge) return !cancel && far && was.dx > 0 ? close() : layer(0, MS);
+  const d = was.dx < 0 ? 1 : -1; if (!cancel && far && order[at + d]) go(d); else slide(0, MS);
+}
+const stop = (e) => { e.stopPropagation(); e.preventDefault(); };
+$('item').addEventListener('pointerup', (e) => letGo(e)); $('item').addEventListener('pointercancel', (e) => letGo(e, true));
+
+/* Hold a row: look at it without opening it. */
+let hold = null, peeked = null;
+$('rows').addEventListener('pointerdown', (e) => { const r = e.target.closest('.lp-row'); if (!r || !e.isPrimary || e.button) return; endHold(); r.classList.add('is-held'); hold = { r, x: e.clientX, y: e.clientY, t: setTimeout(() => { peek(+r.dataset.id); addEventListener('pointerup', () => { addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 30); }, { once: true }); }, 420) }; });
+const endHold = () => { if (hold) { clearTimeout(hold.t); hold.r.classList.remove('is-held'); hold = null; } };
+addEventListener('pointermove', (e) => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 9) endHold(); }); addEventListener('pointerup', endHold); addEventListener('pointercancel', endHold); $('rows').addEventListener('scroll', endHold);
+function peek(id) {
+  endHold(); peeked = ITEMS[id]; if (!hf.preview) navigator.vibrate?.(10); $('dim').hidden = false; $('list').inert = true;
+  $('dim').innerHTML = `<button class="lp-peek" data-do="open" aria-label="Open ${esc(peeked.name)}"><h2>${esc(peeked.name)}</h2>${facts(peeked)}${(state[id] ?? peeked.how) === 'gone' ? '<p>This enquiry is gone. It was sent twice, and the two were merged.</p>' : peeked.text.map((p) => `<p>${esc(p)}</p>`).join('')}</button><div class="lp-menu" role="group" aria-label="Actions"><button data-do="open">Open</button><button data-do="reply">Reply</button><button data-do="read">${peeked.unread ? 'Mark as read' : 'Mark as unread'}</button></div>`;
+  if (!hf.preview) $('dim').querySelector('.lp-menu button').focus({ preventScroll: true });
+}
+function unpeek() { $('dim').hidden = true; $('list').inert = false; if (peeked && !isOpen) $('rows').querySelector(`[data-id="${peeked.id}"]`)?.focus({ preventScroll: true }); }
+$('dim').addEventListener('click', (e) => { const d = e.target.closest('button')?.dataset.do, p = peeked; if (d === 'read') { p.unread = !p.unread; paintRows(); } unpeek(); if (d === 'open' || d === 'reply') { open(order.indexOf(p), { still: d === 'reply' }); if (d === 'reply') write(); } });
+$('rows').addEventListener('contextmenu', (e) => { const r = e.target.closest('.lp-row'); if (r) { e.preventDefault(); if ($('dim').hidden) peek(+r.dataset.id); } });
+
+/* Replying. The text stays with its enquiry, whatever is opened in between. */
+function write() { const e = order[at]; $('to').textContent = first(e); $('ask').textContent = `${first(e)} asks: ${e.about}`; $('text').value = e.sent ? '' : e.draft || ''; $('send').disabled = !$('text').value.trim(); $('write').hidden = false; $('item').inert = true; if (!hf.preview) { $('text').focus({ preventScroll: true }); $('text').setSelectionRange(1e6, 1e6); } }
+function shut() { $('write').hidden = true; $('item').inert = false; paintRows(); paintItem(); $('reply').focus({ preventScroll: true }); }
+$('text').addEventListener('input', () => { order[at].draft = $('text').value; $('send').disabled = !$('text').value.trim(); });
+$('send').addEventListener('click', () => { const e = order[at]; lastSent = { e, stage: e.stage, sent: e.sent, draft: e.draft }; e.sent = $('text').value.trim(); e.draft = ''; e.stage = e.stage === 'new' ? 'waiting' : e.stage; e.unread = false; shut(); const p = $('track').querySelector('[data-side="0"]'); p.scrollTop = 1e6; $('sent').hidden = false; $('sent').firstChild.textContent = `Sent to ${first(e)}`; hf.announce(`Sent to ${first(e)}`); clearTimeout(sentT); sentT = setTimeout(() => { $('sent').hidden = true; }, 8000); });
+$('sent').querySelector('button').addEventListener('click', () => { const { e, stage, sent, draft } = lastSent; e.stage = stage; e.sent = sent; e.draft = draft; $('sent').hidden = true; paintRows(); paintItem(); hf.announce('Taken back. Your text is kept'); write(); });
+$('later').addEventListener('click', shut); $('reply').addEventListener('click', () => { flush(); write(); });
+
+$('prev').addEventListener('click', () => go(-1)); $('next').addEventListener('click', () => go(1)); $('back').addEventListener('click', close);
+$('unread').addEventListener('click', () => { flush(); order[at].unread = true; close(); hf.announce('Marked as unread'); });
+$('track').addEventListener('click', (ev) => {
+  const e = order[at]; if (ev.target.closest('[data-again]')) { state[e.id] = 'slow'; paintItem(); arrived(); $('track').querySelector('[data-side="0"] h2').focus({ preventScroll: true }); }
+  if (ev.target.closest('[data-drop]')) { ITEMS[e.id].stage = 'gone'; order.splice(at, 1); if (!order.length) return close(); at = Math.min(at, order.length - 1); paintItem(); paintRows(); arrived(); $('track').querySelector('[data-side="0"] h2').focus({ preventScroll: true }); }
+});
+$('rows').addEventListener('click', (e) => { const r = e.target.closest('.lp-row'); if (r) return open(order.findIndex((o) => o.id === +r.dataset.id)); if (e.target.closest('[data-clear]')) { if (show === 'all') $('q').value = ''; show = 'all'; at = -1; pick(); paintRows(); $('q').focus(); } });
+$('tabs').addEventListener('click', (e) => { const t = e.target.closest('button')?.dataset.t; if (!t) return; show = t; at = -1; pick(); $('rows').scrollTop = 0; paintRows(); $('tabs').querySelector(`[data-t="${t}"]`).focus(); });
+$('q').addEventListener('input', () => { at = -1; pick(); $('rows').scrollTop = 0; paintRows(); hf.announce(`${order.length} found`); });
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if (!$('write').hidden) shut(); else if (!$('dim').hidden) unpeek(); else close(); return; }
+  if (!$('write').hidden) { if (e.key === 'Tab') { const f = [$('later'), $('send'), $('text')].filter((x) => !x.disabled), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } return; }
+  if (isOpen && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); return go(e.key === 'ArrowRight' ? 1 : -1, true); }
+  const r = document.activeElement?.closest?.('.lp-row');
+  if (r && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const a = [...$('rows').querySelectorAll('.lp-row')]; a[a.indexOf(r) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); }
+  if (r && (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey))) { e.preventDefault(); peek(+r.dataset.id); }
+});
+pick(); paintRows();
+if (hf.preview) { /* Halfway between two enquiries, then on, back to the list, and again. */
+  const show1 = () => { open(0, { still: true }); slide(-84, 0); };
+  show1(); let k = 0; const steps = [() => go(1), () => go(1), close, () => { open(0); }, () => slide(-84, 500)];
+  setInterval(() => { if (!hf.paused && !document.hidden) steps[k++ % steps.length](); }, 1900);
+}
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

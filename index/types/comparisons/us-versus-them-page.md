@@ -4,7 +4,7 @@
 Your product against one named rival, also where the rival is better.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who search for "you or them", and customers who want to leave the other product
 - Avoid when: You cannot check the facts about the other one, or would have to hide where it is better
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The reasons for the other one are real reasons, not weak praise
 - The page shows the date of the last check. After three months without a check it goes offline or says so
 - The sum lists every part: price, credit, delivery and collection, then the total
+- One product in the cart, with or without the trade-in. Both buttons say so afterwards, and the one with the trade-in shows the price paid. Undo goes back to what was there before
 
 ## States
 
@@ -77,3 +78,11 @@ Both columns stay next to each other with smaller pictures and short lists. In t
 - [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+
+## Tested by agents, not by people
+
+- Feel: Advertising that you can believe, because it says when to buy the other one.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 5.3 of 7
+- Easy: Both columns speak to a kind of person; The price with a trade-in is worked out on the page
+- Hard: You know that one side wrote it; On a phone the column that names who is ahead goes, bold is all that is left
+- Verdict: ship

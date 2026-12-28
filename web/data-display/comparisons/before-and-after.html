@@ -25,8 +25,8 @@
   .job { box-sizing: border-box; width: 100%; max-width: 1040px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-3) var(--sp-6); } .top p { color: var(--text-muted); }
   .ba { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 10; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; --x: 50%; }
-  .room { display: block; width: 100%; height: 100%; } .ba .room { position: absolute; inset: 0; } .ba .is-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
-  .ba.is-glide .is-before { transition: clip-path var(--dur-3) var(--ease-out); } .ba.is-glide .edge { transition: left var(--dur-3) var(--ease-out); }
+  .room { display: block; width: 100%; height: 100%; } .ba .room { position: absolute; inset: 0; } .ba .is-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); } .ba .is-after { clip-path: inset(0 0 0 var(--x)); } .lay { position: absolute; inset: 0; pointer-events: none; }
+  .ba.is-glide :is(.is-before, .is-after) { transition: clip-path var(--dur-3) var(--ease-out); } .ba.is-glide .edge { transition: left var(--dur-3) var(--ease-out); }
   .edge { position: absolute; inset-block: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--surface); box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 25%, transparent); pointer-events: none; } .edge > span { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); } .edge svg { margin: 0 -2px; }
   .ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } .ba:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
   .tag { position: absolute; top: 12px; padding: 4px 12px; border-radius: var(--r-md); background: var(--surface); color: var(--text); font-weight: var(--fw-strong); line-height: 20px; transition: opacity var(--dur-2); } .tag small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .tag--b { left: 12px; } .tag--a { right: 12px; } .tag[data-off] { visibility: hidden; }
@@ -134,31 +134,31 @@ function room(after) {
     <ellipse cx="250" cy="772" rx="62" ry="12" fill="${T[5]}" opacity=".4"/>${box('oklch(.5 .07 235)', 192, 636, 116, 32, 14)}${box(ink, 243, 666, 14, 84)}<ellipse cx="250" cy="760" rx="50" ry="10" fill="${ink}"/>`;
 }
 const pic = (after, cls = '') => `<svg class="room ${cls}" viewBox="0 70 1200 775" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${after ? 'After: a standing desk with one flat screen, a cable tray and a plant' : 'Before: an old fixed desk with a large monitor, paper and loose cables'}">${room(after)}</svg>`;
-/* x and y: where to look, in percent of the picture */
+/* b and a: where to look in the picture before and in the picture after, in percent of the drawing */
 const MOVED = [
-  { name: 'Desk height', was: '73 cm, fixed', now: '62 to 128 cm', x: 63, y: 47 },
-  { name: 'Free tabletop', was: '0.4 m²', now: '0.9 m²', x: 43, y: 45.5 },
-  { name: 'Cables', was: '9 on the floor', now: 'All in the tray', x: 60, y: 57 },
-  { name: 'Light on the desk', was: '310 lux', now: '540 lux', x: 58, y: 16.5 },
-  { name: 'Places to sit or stand', was: '1', now: '2, with a stool', x: 21, y: 84 },
+  { name: 'Desk height', was: '73 cm, fixed', now: '62 to 128 cm', b: [81, 74], a: [82, 70] },
+  { name: 'Free tabletop', was: '0.4 m²', now: '0.9 m²', b: [80, 50], a: [79, 42] },
+  { name: 'Cables', was: '9 on the floor', now: 'All in the tray', b: [58, 74], a: [56, 48] },
+  { name: 'Light on the desk', was: '310 lux', now: '540 lux', b: [58, 11], a: [58, 11] },
+  { name: 'Places to sit or stand', was: '1', now: '2, with a stool', b: [42, 64], a: [21, 82] },
 ];
 let mode = 'slider', at = 50, spot = -1;
 function draw() {
-  $('#stage').innerHTML = mode === 'slider' ? `<div class="ba" id="ba" style="--x:${at}%">${pic(true)}${pic(false, 'is-before')}<span class="tag tag--b">Before <small>May</small></span><span class="tag tag--a">After <small>November</small></span><span class="spot" hidden></span><span class="edge"><span>${ui.icon('chevron-left', 'sm')}${ui.icon('chevron-right', 'sm')}</span></span><input type="range" min="0" max="100" value="${at}" aria-label="How much of the before picture shows" id="at"></div>`
-    : `<div class="both"><figure>${pic(false)}<figcaption class="tag">Before <small>May</small></figcaption><span class="spot" hidden></span></figure><figure>${pic(true)}<figcaption class="tag">After <small>November</small></figcaption><span class="spot" hidden></span></figure></div>`;
+  $('#stage').innerHTML = mode === 'slider' ? `<div class="ba" id="ba" style="--x:${at}%">${pic(true)}${pic(false, 'is-before')}<span class="tag tag--b">Before <small>May</small></span><span class="tag tag--a">After <small>November</small></span><span class="lay is-before"><span class="spot" data-on="b" hidden></span></span><span class="lay is-after"><span class="spot" data-on="a" hidden></span></span><span class="edge"><span>${ui.icon('chevron-left', 'sm')}${ui.icon('chevron-right', 'sm')}</span></span><input type="range" min="0" max="100" value="${at}" aria-label="How much of the before picture shows" id="at"></div>`
+    : `<div class="both"><figure>${pic(false)}<figcaption class="tag">Before <small>May</small></figcaption><span class="spot" data-on="b" hidden></span></figure><figure>${pic(true)}<figcaption class="tag">After <small>November</small></figcaption><span class="spot" data-on="a" hidden></span></figure></div>`;
   move(at); mark();
 }
 function move(x) { at = Math.max(0, Math.min(100, x)); const b = $('#ba'); if (!b) return; b.style.setProperty('--x', `${at}%`); $('#at').value = at; $('#at').setAttribute('aria-valuetext', `${Math.round(at)}% before, ${100 - Math.round(at)}% after`); const edge = b.clientWidth < 500 ? 26 : 17; $('.tag--b', b).toggleAttribute('data-off', at < edge); $('.tag--a', b).toggleAttribute('data-off', at > 100 - edge - 2); }
 /* The picture is cut to fit, so a place in the drawing has to be worked out for the frame. */
 function mark() {
-  const m = MOVED[spot]; $$('.spot').forEach((s) => { s.hidden = !m; if (!m) return; const w = s.parentElement.clientWidth, h = s.parentElement.clientHeight, k = Math.max(w / 1200, h / 775); s.style.left = `${w / 2 + (m.x - 50) * 12 * k}px`; s.style.top = `${h / 2 + (m.y * 8.44 - 457.5) * k}px`; });
+  const m = MOVED[spot]; $$('.spot').forEach((s) => { s.hidden = !m; if (!m) return; const f = s.closest('.ba, figure'), w = f.clientWidth, h = f.clientHeight, [x, y] = m[s.dataset.on], k = Math.max(w / 1200, h / 775); s.style.left = `${w / 2 + (x - 50) * 12 * k}px`; s.style.top = `${h / 2 + (y - 50) * 7.75 * k}px`; });
   $$('.find').forEach((b, i) => b.setAttribute('aria-pressed', String(i === spot)));
 }
 $('#moved').innerHTML = MOVED.map((m, i) => `<tr><th scope="row"><button class="find" type="button" data-find="${i}" aria-pressed="false">${ui.icon('search', 'sm')}<span>${m.name}</span></button></th><td class="was" data-l="Before">${m.was}</td><td class="now" data-l="After">${m.now}</td></tr>`).join('');
 /* A line in the list: ring the place, and swing from before to after across it. */
 let swing = 0;
 $('#moved').addEventListener('click', (e) => { const b = e.target.closest('.find'); if (!b) return; const i = +b.dataset.find; clearTimeout(swing); spot = spot === i ? -1 : i; mark(); if (spot < 0 || mode !== 'slider') { ui.say(spot < 0 ? 'Mark removed' : `${MOVED[i].name} is marked in both pictures`); return; }
-  const ba = $('#ba'); if (ba.getBoundingClientRect().top < 0) ba.scrollIntoView({ block: 'start' }); ba.classList.add('is-glide'); move(Math.min(96, MOVED[i].x + 14)); swing = setTimeout(() => { move(Math.max(4, MOVED[i].x - 14)); swing = setTimeout(() => ba.classList.remove('is-glide'), 400); }, 1100); });
+  const ba = $('#ba'); if (ba.getBoundingClientRect().top < 0) ba.scrollIntoView({ block: 'start' }); ba.classList.add('is-glide'); move(Math.min(96, MOVED[i].b[0] + 14)); swing = setTimeout(() => { move(Math.max(4, MOVED[i].a[0] - 14)); swing = setTimeout(() => ba.classList.remove('is-glide'), 400); }, 1100); });
 let held = false; const toX = (e) => { const r = $('#ba').getBoundingClientRect(); move((e.clientX - r.left) / r.width * 100); };
 $('#stage').addEventListener('pointerdown', (e) => { const b = e.target.closest('#ba'); if (!b || e.button) return; clearTimeout(swing); b.classList.remove('is-glide'); held = true; b.setPointerCapture(e.pointerId); toX(e); $('#at').focus({ preventScroll: true }); e.preventDefault(); });
 $('#stage').addEventListener('pointermove', (e) => held && toX(e)); for (const t of ['pointerup', 'pointercancel']) $('#stage').addEventListener(t, () => { held = false; });

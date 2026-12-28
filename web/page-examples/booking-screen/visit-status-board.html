@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit status board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar__brand { white-space: nowrap; }
+  html, body { height: 100%; } body { display: flex; flex-direction: column; } .ui-navbar { flex: none; }
+  .wall { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 24px; } .bar h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .bar p { margin: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; } .bar p b { color: var(--text); font-weight: var(--fw-medium); } .bar p .bad { color: var(--bad); } .bar .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1fr); border-top: 1px solid var(--line-press); }
+  .c { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .c + .c { border-left: 1px solid var(--line); } .c > h2 { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 14px 16px 10px; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .c > h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .c__in { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 20px; } .c.is-over { background: var(--wash-accent); }
+  .k { flex: none; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .k[data-drag] { cursor: grab; } .k h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .k p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .k__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; } .k time { font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 20px; color: var(--text-muted); font-size: var(--fs-13); }
+  .k .clock { font-weight: var(--fw-strong); color: var(--text); font-size: var(--fs-14); } .k .is-warn { color: var(--warn); } .k .is-bad { color: var(--bad); } .k p .is-bad { font-weight: var(--fw-medium); }
+  .k__do { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 8px; } .k__do > :only-child { grid-column: 1 / -1; } .k__do .ui-btn { min-width: 0; } .k__do .ui-btn:not(.ui-btn--icon) { width: 100%; } .k.is-new { animation: in var(--dur-3) var(--ease-out); } @keyframes in { from { background: var(--wash-accent); border-color: var(--accent); } }
+  .room { flex: none; display: grid; gap: 6px; } .room > h3 { display: flex; justify-content: space-between; margin: 6px 2px 0; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .room > h3 span { color: var(--text-muted); font-weight: var(--fw-regular); } .none { display: grid; place-items: center; min-height: 56px; border: 1px dashed var(--line-field); border-radius: var(--r-lg); color: var(--text-muted); font-size: var(--fs-13); text-align: center; } .room.is-over .none { border-color: var(--accent); background: var(--wash-accent); color: var(--text); }
+  .room .ui-progress { width: 100%; margin-top: 6px; }
+  .more { flex: none; padding: 6px 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .more summary { cursor: pointer; padding: 6px 0; } .more ul { list-style: none; margin: 0; padding: 0; } .more li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); color: var(--text); font-variant-numeric: tabular-nums; } .more li span:last-child { color: var(--text-muted); } .void { margin: 12px 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .drag { position: fixed; z-index: 60; pointer-events: none; box-shadow: var(--shadow); } .is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; }
+  .pick { display: none; }
+  /* on a screen in the staff room: larger, nothing to press */
+  .is-screen .ui-navbar, .is-screen .k__do, .is-screen .more { display: none; } .is-screen .c > h2 { font-size: var(--fs-20); line-height: 28px; } .is-screen .k { padding: 14px 16px; } .is-screen .k h3 { font-size: var(--fs-20); line-height: 28px; } .is-screen .k p, .is-screen .k time { font-size: var(--fs-16); line-height: 24px; } .is-screen .k .clock { font-size: var(--fs-20); line-height: 28px; } .is-screen .room > h3 { font-size: var(--fs-16); line-height: 24px; } .is-screen .none { font-size: var(--fs-16); }
+  @media (max-width: 1000px) { .cols { overflow-x: auto; grid-template-columns: repeat(4, minmax(232px, 1fr)); } }
+  @media (max-width: 860px) { .wall { padding-bottom: 64px; } .bar { padding-inline: 16px; } body { height: 100dvh; } }
+  @media (max-width: 640px) {
+    .bar { padding-block: 12px 8px; } .bar p { flex: 0 0 100%; order: 3; } #screen { display: none; }
+    .pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .pick button { display: grid; justify-items: center; min-width: 0; min-height: 56px; padding: 6px 2px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 18px; cursor: pointer; } .pick b { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pick button[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
+    .cols { grid-template-columns: minmax(0, 1fr); overflow: hidden; } .c { display: none; border: 0 !important; } .c.is-shown { display: flex; } .c > h2 { display: none; } .c__in { padding: 12px 16px 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#home">Elm Court Physio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#front" aria-current="page">Front desk</a><a class="ui-tab" href="#schedule">Schedule</a><a class="ui-tab" href="#tomorrow">Tomorrow</a><a class="ui-tab" href="#patients">Patients</a></nav><div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">RM</span><span>Rosa</span></span></div></header>
+<main class="wall">
+  <header class="bar"><h1>Who is where</h1><p id="sum" role="status"></p><div class="end"><button class="ui-btn" data-ui-menu="staff"><span data-ui-label>Everyone</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" id="screen"><i data-ui-icon="maximize"></i>Screen view</button><button class="ui-btn ui-btn--primary" id="leave" hidden>Back to the board</button></div></header>
+  <div class="pick" role="group" aria-label="Step" id="pick"></div>
+  <div class="cols" id="cols"></div>
+  <div id="lost" hidden style="padding:0 24px"><div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The board has lost its connection</p><p>What you last saw was from 10:22 am, so it is hidden. Ask the front desk who is waiting.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div></div>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#front" aria-current="page"><i data-ui-icon="inbox"></i><span>Front desk</span></a><a href="#schedule"><i data-ui-icon="calendar"></i><span>Schedule</span></a><a href="#tomorrow"><i data-ui-icon="calendar-check"></i><span>Tomorrow</span></a><a href="#patients"><i data-ui-icon="users"></i><span>Patients</span></a></nav>
+<div class="ui-menu" id="staff" popover></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<script>
+  // Elm Court Physio, a small clinic: four people, three rooms and a gym. Monday 28 December 2026, 10:40 am.
+  // The same bookings stand behind all the staff pages of this type.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const esc = ui.escape, TODAY = ui.date.today();
+  let NOW = 640;
+  const STAFF = {
+    priya: { name: 'Priya Nair', job: 'Physio', ini: 'PN', c: 1, from: 480, to: 990, room: 'Room 1', does: ['first', 'follow'] },
+    tom: { name: 'Tom Whitlock', job: 'Physio', ini: 'TW', c: 2, from: 510, to: 1020, room: 'Room 2', does: ['first', 'follow'] },
+    elena: { name: 'Elena Rossi', job: 'Massage', ini: 'ER', c: 5, from: 540, to: 990, room: 'Room 3', does: ['massage'] },
+    sam: { name: 'Sam Okoro', job: 'Exercise', ini: 'SO', c: 4, from: 540, to: 960, room: 'Gym', does: ['exercise', 'class'] } };
+  const ROOMS = ['Room 1', 'Room 2', 'Room 3', 'Gym'];
+  const SERVICE = { first: { name: 'First visit', min: 45, price: 128 }, follow: { name: 'Follow-up', min: 30, price: 96 }, massage: { name: 'Massage', min: 60, price: 115 }, exercise: { name: 'Exercise session', min: 45, price: 84 }, class: { name: 'Back care class', min: 45, price: 28 } };
+  const LUNCH = { priya: [735, 780], tom: [735, 780], elena: [720, 780], sam: [735, 780] };
+  const PHONES = ['0491 570 006', '0491 570 156', '0491 570 157', '0491 570 158', '0491 570 159', '0491 570 110', '0491 570 313', '0491 570 737', '0491 570 266', '0491 570 804'];
+  const mins = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+  let nextId = 1;
+  // states: booked, here (waiting), in (with somebody), pay (finished, not gone), left, missed
+  const row = (staff, start, service, name, state = 'booked', more = {}) => { const id = nextId++, s = SERVICE[service], a = mins(start); return { id, staff, service, name, state, room: STAFF[staff].room, start: a, end: a + s.min, phone: PHONES[id % PHONES.length], form: service === 'first' ? 'done' : 'none', deposit: service === 'first' ? 30 : 0, paid: state === 'left', ...more }; };
+  const today = () => [
+    row('priya', '8:00', 'first', 'Daniel Whitcombe', 'left'), row('priya', '9:00', 'follow', 'Aisha Rahman', 'left'), row('priya', '9:30', 'follow', 'Grace Lindqvist', 'left'),
+    row('priya', '10:00', 'first', 'Marcus Oyelaran', 'in', { at: 594, since: 601 }), row('priya', '10:45', 'follow', 'Hannah Kowalczyk', 'here', { at: 631 }), row('priya', '11:15', 'follow', 'Joel Pemberton', 'booked', { paid: true }),
+    row('priya', '11:45', 'follow', 'Nina Castellano'), row('priya', '13:00', 'first', 'Beatrix van der Westhuizen-Carmichael', 'booked', { form: 'missing' }), row('priya', '14:00', 'follow', 'Leo Santos'), row('priya', '14:30', 'follow', 'Ines Moreau'), row('priya', '15:15', 'first', 'Oscar Tan'), row('priya', '16:00', 'follow', 'Ruth Adeyemi'),
+    row('tom', '8:30', 'follow', 'Peter Callahan', 'left'), row('tom', '9:00', 'first', 'Yuki Tanaka', 'left'), row('tom', '10:00', 'follow', 'Nadia Haddad', 'pay', { at: 592, since: 634 }), row('tom', '10:30', 'follow', 'Callum Reid'),
+    row('tom', '11:45', 'follow', 'Imran Qureshi'), row('tom', '13:00', 'first', 'Charlotte Nguyen'), row('tom', '13:45', 'follow', 'Wesley Grant', 'booked', { room: 'Gym' }), row('tom', '14:30', 'first', 'Freya Andersen', 'booked', { form: 'missing' }), row('tom', '16:30', 'follow', 'Hugo Bennett', 'booked', { room: 'Gym' }),
+    row('elena', '9:00', 'massage', 'Victoria Ashworth', 'left'), row('elena', '10:00', 'massage', 'Ben Harrington', 'in', { at: 598, since: 610 }), row('elena', '11:00', 'massage', 'Lucy Fairweather', 'here', { at: 637 }),
+    row('elena', '13:00', 'massage', 'Owen Gallagher'), row('elena', '14:00', 'massage', 'Mei Chua', 'booked', { paid: true }), row('elena', '15:30', 'massage', 'Patrick Doyle', 'booked', { room: 'Room 2' }),
+    row('sam', '9:00', 'exercise', 'Greta Sorensen', 'left'), row('sam', '9:45', 'exercise', 'Tobias Lindholm', 'left'), row('sam', '10:30', 'exercise', 'Mia Robertson', 'in', { at: 622, since: 630 }),
+    row('sam', '11:30', 'class', 'Back care class', 'booked', { group: ['Alan Petrie', 'Denise Fong', 'Kath Murray', 'Stefan Novak', 'Zainab Yusuf'].map((name) => ({ name, here: 0, paid: true })), paid: true }),
+    row('sam', '13:00', 'exercise', 'George Papadakis'), row('sam', '14:30', 'exercise', 'Layla Karim'), row('sam', '15:15', 'exercise', 'Ewan Fraser')];
+  // tomorrow, with what is known about each booking
+  // need: change (asked for another time), none (no answer), link (said yes, something is missing), '' = certain
+  const T = (staff, start, service, name, need = '', more = {}) => row(staff, start, service, name, 'booked', { need, ...more, log: [...(more.log ?? [])].reverse().concat(more.old ? [more.old] : []) });
+  const sat = 'Sat 26 Dec', tod = 'Today, 8:00 am';
+  const tomorrow = () => [
+    T('priya', '9:00', 'follow', 'Alice Moran', 'change', { log: [[sat, 'Reminder text'], [tod, 'Answered: “Could I come later in the day?”']], quote: 'Could I come later in the day?' }),
+    T('tom', '8:30', 'first', 'Jonathan Featherstonehaugh', 'none', { log: [[sat, 'Reminder text, no answer'], [tod, 'Second text, no answer']], risk: 'New patient' }), T('elena', '10:00', 'massage', 'Clara Byrne', 'none', { log: [[sat, 'Reminder text, no answer'], [tod, 'Second text, no answer']], old: ['Tue 24 Nov', 'Did not come'], risk: 'Did not come last time' }),
+    T('priya', '11:15', 'follow', 'Tane Walker', 'none', { log: [[sat, 'Reminder text, no answer'], [tod, 'Second text, no answer']] }), T('sam', '14:00', 'exercise', 'Zoe Papas', 'none', { log: [[sat, 'Text did not arrive'], [tod, 'Text did not arrive']], bad: true, risk: 'Texts do not arrive' }),
+    T('tom', '10:00', 'first', 'Farah Aziz', 'link', { form: 'missing', log: [[sat, 'Said yes'], [sat, 'Link to the form sent']] }), T('priya', '15:15', 'first', 'Mateo Ruiz', 'link', { due: 30, log: [[sat, 'Said yes'], [sat, 'Deposit of $30 not paid']] }),
+    ...[['priya', '8:00', 'first', 'Hugo Marsh'], ['priya', '9:30', 'follow', 'Ingrid Sorby'], ['tom', '9:15', 'follow', 'Noah Fraser'], ['elena', '9:00', 'massage', 'Leila Costa'], ['sam', '9:00', 'exercise', 'Finn Doyle'], ['tom', '11:15', 'follow', 'Ruby Keane'], ['elena', '13:00', 'massage', 'Kofi Mensah'], ['priya', '13:00', 'follow', 'Isla Barker'], ['tom', '13:00', 'follow', 'Theo Winters'], ['priya', '14:00', 'follow', 'Sofia Demir'], ['elena', '14:30', 'massage', 'Elsie Hart']].map(([a, b, c, d], i) => T(a, b, c, d, '', { said: i % 4 === 3 ? 'Said yes by phone' : `Said yes ${i % 3 ? 'Sat 26 Dec' : 'today'}` }))];
+  // people who want to come sooner
+  const WAITING = () => [
+    { id: 'w1', name: 'Margaret Tansley', service: 'follow', wants: 'tom', only: false, from: 480, to: 720, when: 'Mornings', since: 14, phone: '0491 570 491', note: 'Lives five minutes away' },
+    { id: 'w2', name: 'Joan Whitfield', service: 'first', wants: '', only: false, from: 480, to: 1020, when: 'Any time', since: 6, phone: '0491 570 266', note: '' },
+    { id: 'w3', name: 'Robert Hale', service: 'follow', wants: 'priya', only: true, from: 480, to: 720, when: 'Before noon', since: 9, phone: '0491 570 737', note: '' },
+    { id: 'w4', name: 'Dylan Brooks', service: 'first', wants: '', only: false, from: 840, to: 1020, when: 'After 2 pm', since: 4, phone: '0491 570 110', note: 'Comes from work' },
+    { id: 'w5', name: 'Fatima El-Amin', service: 'massage', wants: 'elena', only: true, from: 480, to: 1020, when: 'Any time', since: 3, phone: '0491 570 313', note: '' }];
+  /* words */
+  const clock = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}${half ? (m < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+  const span = (a, b) => `${clock(a, (a < 720) !== (b < 720))} – ${clock(b)}`;
+  const lasts = (m) => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const firstName = (n) => n.split(' ')[0], money = (n) => n % 1 ? ui.money(n) : `$${n.toLocaleString('en-AU')}`;
+  const owes = (b) => b.paid ? 0 : SERVICE[b.service].price - b.deposit;
+  const dayName = (d) => `${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+  const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${STAFF[k].c}" aria-hidden="true">${STAFF[k].ini}</span>`;
+  // the same day at another hour: everything before has happened
+  const wind = (list, now) => list.map((b) => {
+    if (b.state === 'missed') return b;
+    if (b.end <= now - 3) return { ...b, state: 'left', paid: true, group: b.group?.map((g) => ({ ...g, here: b.start - 5 })) };
+    if (b.start <= now) return { ...b, state: 'in', at: b.at ?? b.start - 8, since: b.start, form: b.form === 'missing' ? 'done' : b.form };
+    return b.state === 'here' || b.state === 'in' ? { ...b, state: 'booked' } : b;
+  });
+  // free stretches of one person's day, from a minute on
+  const gapsOf = (list, k, from = NOW, least = 30) => {
+    const s = STAFF[k], busy = [LUNCH[k], ...list.filter((b) => b.staff === k && b.state !== 'missed').map((b) => [b.start, b.end])].sort((a, b) => a[0] - b[0]), out = [];
+    let t = Math.max(s.from, Math.ceil(from / 15) * 15);
+    for (const [a, b] of [...busy, [s.to, s.to]]) { if (a - t >= least) out.push({ staff: k, a: t, b: a }); t = Math.max(t, b); }
+    return out;
+  };
+  /* ---- the board ---- */
+  document.documentElement.dataset.uiToasts = 'left';
+  const STEP = [['come', 'Expected'], ['here', 'Waiting'], ['in', 'In a room'], ['pay', 'To pay']];
+  let list = [], who = '', tab = 'here', screen = false, fresh = 0, active = null;
+  const get = (id) => list.find((b) => b.id === +id), first = (k) => firstName(STAFF[k].name), mineOf = (b) => !who || b.staff === who;
+  const label = (n) => screen ? `${firstName(n)} ${n.split(' ').at(-1)[0]}.` : n;
+  const inRoom = (r) => list.find((b) => b.state === 'in' && b.room === r), soon = (b) => b.state === 'booked' && b.start <= NOW + 60;
+  const col = (b) => b.state === 'booked' ? 'come' : b.state;
+  function card(b) {
+    const s = STAFF[b.staff], late = NOW - b.start, wait = NOW - (b.at ?? NOW), over = NOW - b.end, room = inRoom(b.room);
+    const what = `${SERVICE[b.service].name} with ${first(b.staff)}`;
+    const right = b.state === 'booked' ? `<time>${clock(b.start)}</time>` : b.state === 'here' ? `<time class="clock ${wait >= 20 ? 'is-bad' : wait >= 10 ? 'is-warn' : ''}">${wait} min</time>` : b.state === 'in' ? `<time class="clock ${over > 0 ? 'is-warn' : ''}">${over > 0 ? `${over} min over` : `${-over} min left`}</time>` : `<time class="clock">${money(owes(b))}</time>`;
+    const line = b.state === 'booked' ? `${b.group ? `${b.group.length} people` : late > 0 ? `<span class="is-bad">${late} min late</span>` : `In ${-late} min`}${b.form === 'missing' ? ', form missing' : ''}` : b.state === 'here' ? `Booked for ${clock(b.start)}${room ? `. ${b.room} is busy` : ''}${wait >= 20 ? `, <span class="is-bad">tell them why</span>` : ''}` : b.state === 'pay' ? `Finished ${NOW - b.since < 1 ? 'just now' : `${NOW - b.since} min ago`}` : '';
+    const btn = b.state === 'booked' ? ['here', 'Here'] : b.state === 'here' ? room ? ['', ROOMS.some((r) => !inRoom(r)) ? 'Choose another room' : ''] : ['in', `Take to ${b.room === 'Gym' ? 'the gym' : b.room}`] : b.state === 'in' ? ['pay', 'Finished'] : ['left', `Mark ${money(owes(b))} paid`];
+    const prog = b.state === 'in' ? `<progress class="ui-progress${over > 0 ? ' ui-progress--warn' : ''}" max="${b.end - b.start}" value="${Math.max(1, Math.min(b.end - b.start, NOW - b.since))}" aria-label="Time used"></progress>` : '';
+    return `<article class="k ${b.id === fresh ? 'is-new' : ''}" data-id="${b.id}" ${screen ? '' : 'data-drag'} aria-label="${esc(b.name)}"><div class="k__top"><h3>${esc(b.group ? b.name : label(b.name))}</h3>${right}</div><p>${b.group ? `With ${first(b.staff)}, ${b.room}` : what}</p>${line ? `<p>${line}</p>` : ''}${prog}
+      ${screen ? '' : `<div class="k__do">${btn[0] ? `<button class="ui-btn ui-btn--sm" data-to="${btn[0]}">${btn[1]}</button>` : btn[1] ? `<button class="ui-btn ui-btn--sm" data-other aria-haspopup="menu">${btn[1]}</button>` : '<p style="align-self:center">No room is free yet</p>'}<button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${b.id}" aria-label="More for ${esc(b.name)}">${ui.icon('more', 'sm')}</button></div>`}</article>`;
+  }
+  const inCol = { come: () => list.filter((b) => soon(b) && mineOf(b)).sort((a, b) => a.start - b.start), here: () => list.filter((b) => b.state === 'here' && mineOf(b)).sort((a, b) => a.at - b.at), in: () => list.filter((b) => b.state === 'in' && mineOf(b)), pay: () => list.filter((b) => b.state === 'pay' && mineOf(b)).sort((a, b) => a.since - b.since) };
+  function draw() {
+    const f = document.activeElement?.closest('.k'), was = f && [f.dataset.id, f.closest('.c').dataset.c], tops = Object.fromEntries($$('.c').map((c) => [c.dataset.c, $('.c__in', c).scrollTop]));
+    const wait = inCol.here(), longest = wait.length ? NOW - wait[0].at : 0, free = ROOMS.filter((r) => !inRoom(r)), later = list.filter((b) => b.state === 'booked' && !soon(b) && mineOf(b)).sort((a, b) => a.start - b.start), gone = list.filter((b) => ['left', 'missed'].includes(b.state) && mineOf(b)).sort((a, b) => b.end - a.end);
+    by('sum').innerHTML = `${clock(NOW)}. ${wait.length ? `Longest wait <b class="${longest >= 20 ? 'bad' : ''}">${longest} min</b>` : 'Nobody is waiting'}. ${free.length ? `Free: <b>${free.join(', ')}</b>` : 'No room is free'}`;
+    const rest = (title, rows, right) => rows.length ? `<details class="more"><summary>${title}</summary><ul>${rows.map((b) => `<li><span>${clock(b.start)}</span><span>${esc(label(b.name))}</span><span>${right(b)}</span></li>`).join('')}</ul></details>` : '';
+    by('cols').innerHTML = STEP.map(([k, name]) => { const rows = inCol[k](); let body;
+      if (k === 'in') body = ROOMS.map((r) => { const b = inRoom(r), hide = b && !mineOf(b); return `<section class="room" data-room="${r}"><h3>${r}${hide ? `<span>${first(b.staff)}</span>` : ''}</h3>${b && !hide ? card(b) : `<div class="none">${b ? `Busy until ${clock(b.end)}` : 'Free'}</div>`}</section>`; }).join('');
+      else body = rows.map(card).join('') || `<p class="void">${{ come: later.length ? `Nobody until ${clock(later[0].start)}.` : 'Nobody else today.', here: 'Nobody is waiting.', pay: 'Nobody has to pay.' }[k]}</p>`;
+      if (k === 'come') body += rest(`${later.length} later today`, later, (b) => first(b.staff)); if (k === 'pay') body += rest(`${gone.length} gone`, gone, (b) => b.state === 'missed' ? 'Did not come' : 'Paid');
+      return `<section class="c ${k === tab ? 'is-shown' : ''}" data-c="${k}" aria-label="${name}"><h2>${name}<span>${rows.length}</span></h2><div class="c__in">${body}</div></section>`; }).join('');
+    by('pick').innerHTML = STEP.map(([k, name]) => `<button aria-pressed="${k === tab}" data-tab="${k}"><b>${inCol[k]().length}</b>${name}</button>`).join('');
+    by('staff').innerHTML = ['', ...Object.keys(STAFF)].map((k) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === who}" data-who="${k}">${ui.icon('check')}<span>${k ? STAFF[k].name : 'Everyone'}</span></button>`).join('');
+    document.body.classList.toggle('is-screen', screen); by('screen').hidden = screen; by('leave').hidden = !screen; ui.enhance(by('cols'));
+    for (const c of $$('.c')) $('.c__in', c).scrollTop = tops[c.dataset.c] ?? 0;
+    if (was) { const c = $(`.k[data-id="${was[0]}"]`); const t = c && c.offsetParent ? c : $(`.c[data-c="${was[1]}"] .k`); ($('.k__do button', t ?? document.createElement('i')) ?? $('.pick [aria-pressed=true]'))?.focus({ preventScroll: true }); }
+  }
+  function change(b, patch, text) { const was = { ...b }; Object.assign(b, patch); fresh = b.id; draw(); fresh = 0; $('.is-new')?.scrollIntoView({ block: 'nearest' }); ui.toast(text, { action: 'Undo', onAction() { Object.assign(b, was); draw(); } }); }
+  function to(b, k, room = b.room) {
+    if (k === col(b) && room === b.room) return;
+    if (k === 'in') { const x = inRoom(room); if (x && x !== b) return ui.toast(`${room} is still in use by ${x.name}`, { kind: 'warn' }); return change(b, { state: 'in', since: NOW, at: b.at ?? NOW, room }, `${b.name} is in ${room === 'Gym' ? 'the gym' : room} with ${first(b.staff)}`); }
+    if (k === 'here') return change(b, { state: 'here', at: b.at ?? NOW }, `${b.name} is waiting. ${first(b.staff)} has a message.`);
+    if (k === 'pay') return owes(b) && !b.group ? change(b, { state: 'pay', since: NOW }, `${b.name} is finished. ${b.room} is free.`) : change(b, { state: 'left' }, `${b.name} ${b.group ? 'has finished' : 'is finished and has already paid'}`);
+    if (k === 'left') return change(b, { state: 'left', paid: true }, `${b.name} paid and left`);
+    if (k === 'come') return change(b, { state: 'booked', at: undefined }, `${b.name} is expected again`);
+    if (k === 'missed') return change(b, { state: 'missed' }, `${b.name} did not come`);
+  }
+  by('cols').addEventListener('click', (e) => { const x = e.target.closest('[data-to]'), o = e.target.closest('[data-other]'), c = e.target.closest('.k'); if (!c || e.detail > 1) return; if (x) to(get(c.dataset.id), x.dataset.to); if (o) $('[data-more]', c).click(); });
+  by('pick').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; draw(); $(`[data-tab="${tab}"]`).focus(); } });
+  document.addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); if (!m) return; const b = active = get(m.dataset.more), it = (d, i, t, end = '') => `<button class="ui-menu__item" data-m="${d}">${ui.icon(i)}<span>${t}</span>${end ? `<span class="ui-menu__end">${end}</span>` : ''}</button>`, rooms = (b.state === 'here' || b.state === 'in') && !b.group ? ROOMS.filter((r) => r !== b.room && !inRoom(r)) : [];
+    by('more').innerHTML = `<div class="ui-menu__label">${esc(b.name)}</div>${rooms.map((r) => it(`in/${r}`, 'arrow-right', `Take to ${r === 'Gym' ? 'the gym' : r}`)).join('')}${b.state === 'here' && !rooms.length && inRoom(b.room) ? '<div class="ui-menu__label">No room is free</div>' : ''}${b.state === 'booked' ? it('missed', 'x-circle', 'Did not come') : ''}${it('ring', 'phone', 'Copy phone number', b.phone)}${{ here: it('come', 'undo', 'Back to Expected'), in: it('here', 'undo', 'Back to Waiting') }[b.state] ?? ''}`; }, true);
+  by('more').addEventListener('click', (e) => { const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return; const [k, r] = m.split('/'); if (k === 'ring') { navigator.clipboard?.writeText(active.phone).catch(() => {}); ui.toast(`${active.phone} copied`); } else to(active, k, r); });
+  by('staff').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (!b) return; who = b.dataset.who; $('[data-ui-menu=staff] [data-ui-label]').textContent = who ? STAFF[who].name : 'Everyone'; draw(); });
+  by('screen').onclick = () => { screen = true; draw(); by('leave').focus(); }; by('leave').onclick = () => { screen = false; draw(); by('screen').focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && screen) by('leave').click();
+    const c = e.target.closest?.('.k'); if (!c || !/^Arrow/.test(e.key) || $('.ui-menu:popover-open')) return; e.preventDefault(); const go = (n) => $('.k__do button', n)?.focus(), all = $$('.k', c.closest('.c'));
+    if (e.key === 'ArrowDown') go(all[all.indexOf(c) + 1] ?? c); if (e.key === 'ArrowUp') go(all[all.indexOf(c) - 1] ?? c); let n = c.closest('.c'); while ((n = e.key === 'ArrowRight' ? n.nextElementSibling : e.key === 'ArrowLeft' ? n.previousElementSibling : null)) if ($('.k', n)) { go($('.k', n)); break; } });
+  /* drag a card to another step, or to a room */
+  document.addEventListener('pointerdown', (e) => {
+    const c = e.target.closest('[data-drag]'); if (!c || e.button || e.pointerType === 'touch' || e.target.closest('button') || innerWidth <= 640) return;
+    const b = get(c.dataset.id), r = c.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let g = null, over = null;
+    const move = (m) => { if (!g) { if (Math.hypot(m.clientX - sx, m.clientY - sy) < 5) return; g = c.cloneNode(true); g.classList.add('drag'); g.style.width = `${r.width}px`; g.removeAttribute('data-id'); document.body.append(g); document.body.classList.add('is-dragging'); c.style.opacity = '.45'; }
+      m.preventDefault(); g.style.left = `${m.clientX - sx + r.left}px`; g.style.top = `${m.clientY - sy + r.top}px`; const at = document.elementFromPoint(m.clientX, m.clientY), room = at?.closest('.room'); over?.classList.remove('is-over'); over = room ?? at?.closest('.c'); if (over?.contains(c)) over = null; over?.classList.add('is-over'); };
+    const stop = (u) => { removeEventListener('pointermove', move); removeEventListener('pointerup', stop); removeEventListener('pointercancel', stop); if (!g) return; g.remove(); document.body.classList.remove('is-dragging'); c.style.opacity = ''; over?.classList.remove('is-over'); if (!over || u.type !== 'pointerup') return;
+      const k = over.dataset.room ? 'in' : over.dataset.c; to(b, k, over.dataset.room ?? (k === 'in' && inRoom(b.room) && b.state !== 'in' ? ROOMS.find((q) => !inRoom(q)) : null) ?? b.room); };
+    addEventListener('pointermove', move); addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
+  });
+  function start(state) {
+    nextId = 1; NOW = { 'long-wait': 663, closing: 1016 }[state] ?? 640; list = today(); who = ''; tab = 'here'; screen = state === 'screen'; $('[data-ui-menu=staff] [data-ui-label]').textContent = 'Everyone';
+    if (state === 'long-wait') for (const b of list) { if (b.name === 'Callum Reid') Object.assign(b, { state: 'in', at: 641, since: 642 }); if (b.name === 'Joel Pemberton') Object.assign(b, { state: 'here', at: 655 }); if (b.name === 'Mia Robertson') b.end = 675; }
+    if (state === 'closing') { list = wind(list, NOW); for (const b of list) if (b.name === 'Hugo Bennett') Object.assign(b, { state: 'pay', paid: false, since: 1015 }); }
+    by('cols').hidden = state === 'not-loaded'; by('cols').style.display = state === 'not-loaded' ? 'none' : ''; by('pick').style.display = state === 'not-loaded' ? 'none' : ''; by('lost').hidden = state !== 'not-loaded'; draw(); if (state === 'not-loaded') by('sum').textContent = 'Not up to date';
+  }
+  by('again').onclick = () => { start('default'); };
+  // one minute passes every minute, and the waits grow
+  setInterval(() => { if (hf.paused || !by('lost').hidden || document.body.classList.contains('is-dragging') || $('.ui-menu:popover-open')) return; NOW += 1; draw(); }, 60000);
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

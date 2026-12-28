@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurrence editor with date preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .rep { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-6); }
+  .top { margin-bottom: var(--sp-6); } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top p { margin: 2px 0 0; color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+  .rule { display: grid; gap: var(--sp-5); }
+  .every { display: flex; gap: var(--sp-2); } .every .ui-stepper { flex: 0 0 132px; } .every .ui-select { flex: 1; min-width: 0; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; border: 0; }
+  .days button { height: 40px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); cursor: pointer; } .days button:hover { background: var(--wash-1); }
+  .days button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+  .ends { display: grid; gap: var(--sp-1); margin: 0; padding: 0; border: 0; } .ends legend { margin-bottom: var(--sp-1); padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-14); }
+  .ends > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-2); align-items: center; min-height: 40px; } .ends .ui-stepper { width: 132px; }
+  .out { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .out__head { padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); } .out__head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .out__head p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .dates { max-height: 464px; overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0 0 var(--sp-2); outline-offset: -3px; }
+  .dates h3 { position: sticky; z-index: 1; top: 0; margin: 0; padding: var(--sp-3) var(--sp-5) var(--sp-1); background: var(--surface); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); }
+  .dates ul { margin: 0; padding: 0; list-style: none; }
+  .d { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 2px var(--sp-3) 2px var(--sp-5); }
+  .d > .ui-icon { color: var(--text-muted); } .d b { font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .d small { font-size: var(--fs-13); color: var(--text-muted); } .d p { margin: 0; line-height: 20px; }
+  .d--ask { grid-template-columns: 22px minmax(0, 1fr); padding-block: var(--sp-3); background: color-mix(in oklab, var(--warn) 8%, var(--surface)); } .d--ask > .ui-icon { align-self: start; color: var(--warn); } .d--ask b { font-weight: var(--fw-strong); } .d--ask small { color: var(--text); }
+  .d__do { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .no { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; text-align: right; }
+  .d--off b { color: var(--text-muted); text-decoration: line-through; }
+  .more { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; padding: var(--sp-2) var(--sp-5); color: var(--text-muted); font-size: var(--fs-13); }
+  .end { position: sticky; z-index: 2; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; margin-top: var(--sp-6); padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--surface); } .end p { margin: 0; text-wrap: pretty; } .end button.look { display: none; }
+  .end__do { display: flex; gap: var(--sp-2); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .dates { max-height: none; } }
+  @media (max-width: 640px) {
+    html { scroll-padding-bottom: 120px; } .rep { padding: var(--sp-4) var(--sp-4) 0; } .out { margin-inline: -16px; border-width: 1px 0 0; border-radius: 0; } .out__head, .dates h3, .more { padding-inline: 16px; } .d { min-height: 48px; padding-inline: 16px 8px; }
+    .end { margin: 0 -16px; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); gap: var(--sp-2); grid-template-columns: minmax(0, 1fr); } .end__do { display: grid; grid-template-columns: auto minmax(0, 1fr); } .end p { font-size: var(--fs-13); line-height: 18px; }
+    .days button { height: 44px; } .every .ui-stepper { flex-basis: 150px; } .ends .ui-stepper { width: 150px; }
+  }
+</style>
+</head>
+<body>
+<main class="rep">
+  <header class="top"><h1>Back care class</h1><p>10 – 11 am in the Studio, with Priya</p></header>
+  <form class="two" id="f" novalidate autocomplete="off">
+    <div class="rule">
+      <div class="ui-field"><label class="ui-label" for="start">First class</label><div class="ui-control" data-ui-date id="startb"><input class="ui-input" id="start" data-min="2026-12-28" aria-describedby="start-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="start-h" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="n">Repeat every</label><div class="every"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less often"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n" type="number" min="1" max="52" value="2"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More apart"><i data-ui-icon="plus sm"></i></button></div>
+        <span class="ui-select"><select id="unit" aria-label="Days, weeks, months or years"><option value="day">days</option><option value="week">weeks</option><option value="month">months</option><option value="year">years</option></select></span></div></div>
+      <div class="ui-field" id="on-week"><span class="ui-label" id="on-l">On</span><div class="days" id="days" role="group" aria-labelledby="on-l"></div></div>
+      <div class="ui-field" id="on-month"><label class="ui-label" for="mode">On</label><span class="ui-select"><select id="mode"></select></span></div>
+      <div class="ui-field" id="on-short"><label class="ui-label" for="short">Months with fewer days</label><span class="ui-select"><select id="short"><option value="last">Use the last day of the month</option><option value="skip">Leave that month out</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="hol">Public holidays</label><span class="ui-select"><select id="hol"><option value="ask">Let me decide each time</option><option value="skip">Leave them out</option><option value="next">Move to the next working day</option><option value="keep">Hold the class anyway</option></select></span></div>
+      <fieldset class="ends"><legend>Ends</legend>
+        <div><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="date"><span>On a day</span></label><div class="ui-control" data-ui-date id="untilb"><input class="ui-input" id="until" aria-label="Last day" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="count"><span>After</span></label><div class="ui-row"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One class fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="count" type="number" min="1" max="200" value="10" aria-label="Number of classes"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One class more"><i data-ui-icon="plus sm"></i></button></div><span>classes</span></div></div>
+        <div><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="never"><span>Never</span></label></div>
+      </fieldset>
+    </div>
+    <section class="out" id="out" aria-labelledby="sum"><header class="out__head"><h2 id="sum" aria-live="polite"></h2><p id="sub"></p></header><div class="dates" id="dates" tabindex="0" role="region" aria-label="Dates"></div></section>
+    </form>
+  <footer class="end" data-ui-foot><p id="words" aria-live="polite"></p><div class="end__do"><button class="ui-btn" type="button" id="reset">Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="f" id="save">Save</button></div></footer>
+</main>
+<div class="ui-menu" id="menu" popover><button class="ui-menu__item" data-do="move"><i data-ui-icon="calendar"></i><span>Move to another day</span></button><button class="ui-menu__item" data-do="skip"><i data-ui-icon="x"></i><span>Leave out this one</span></button><button class="ui-menu__item" data-do="stop"><i data-ui-icon="stop"></i><span>End the series here</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="pick" popover role="dialog" aria-label="Move this class to"><p class="ui-strong" id="pick-t" style="margin:0 0 8px"></p><div class="ui-cal" data-ui-calendar data-min="2026-12-28" id="cal"></div></div>
+<script>
+/* ---- shared by all event forms: one clinic, its week, and how times are written ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { iso, fromIso, addDays, addMonths, MONTHS, DAYS } = ui.date, esc = ui.escape;
+const TODAY = ui.date.today(), T = iso(TODAY), NOW = 10 * 60 + 40; // the clock in this demo stands at 10:40 am
+const mins = (t) => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const PEOPLE = { dana: ['Dana Whitlock', 'Practice manager', 1], marcus: ['Marcus Adeyemi', 'Physiotherapist', 2], priya: ['Priya Raghunathan', 'Physiotherapist', 3], jo: ['Jo Castellano', 'Front desk', 4], tim: ['Tim Okonkwo-Reyes', 'Accounts', 5] };
+const nameOf = (id) => PEOPLE[id]?.[0] ?? id, first = (id) => nameOf(id).split(' ')[0];
+const initials = (id) => nameOf(id).split(/[ -]/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const HOLIDAYS = { '2027-01-01': "New Year's Day", '2027-01-26': 'Australia Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-04-26': 'Anzac Day holiday', '2027-06-14': "King's Birthday", '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday', '2028-01-03': "New Year's Day holiday", '2028-01-26': 'Australia Day' };
+let nextId = 1;
+const ev = (title, day, start, end, who, where = '') => ({ id: nextId++, title, day, start: mins(start), end: mins(end), who, where });
+/* words */
+const hm = (m, half = true) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}${half ? (m % 1440 < 720 ? '\u00a0am' : '\u00a0pm') : ''}`;
+const boxTime = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`; // as the time box writes it
+const readTime = (s) => { const m = /^(\d+):(\d\d) (am|pm)$/.exec(s ?? ''); return m ? (m[1] % 12) * 60 + +m[2] + (m[3] === 'pm' ? 720 : 0) : null; };
+const span = (a, b) => `${hm(a, (a < 720) !== (b < 720))} – ${hm(b)}`;
+const dur = (m) => [Math.floor(m / 60) ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+const shortDay = (d) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const longDay = (d, year) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+const small = () => innerWidth <= 640;
+
+/* ---- this option: one rule, the dates it makes, and single dates that differ ---- */
+const TAKEN = { '2027-03-09': 'The Studio is booked for a floor repair' };
+const NEW = { start: '2027-01-12', n: 2, unit: 'week', days: [2], mode: 'date', short: 'last', hol: 'ask', end: 'date', until: '2027-06-30', count: 10, moved: {}, off: [], ok: [] };
+const RUN = { ...NEW, start: '2026-09-22' }, OVER = { ...NEW, start: '2026-07-07', until: '2026-12-22', hol: 'keep' };
+let v, saved, pages = 1, target = null;
+const nth = (n) => `${n}${n % 10 < 4 && ![11, 12, 13].includes(n % 100) ? ['th', 'st', 'nd', 'rd'][n % 10] : 'th'}`;
+const lastOf = (d) => new Date(d.getFullYear(), d.getMonth() + 1, 0, 12).getDate();
+const working = (d) => { let x = addDays(d, 1); while (!(x.getDay() % 6) || HOLIDAYS[iso(x)]) x = addDays(x, 1); return iso(x); };
+
+/* the dates of the rule, before any single one is changed */
+function base(r, cap) {
+  const s = fromIso(r.start), out = [], stop = r.end === 'date' ? r.until : '9999', max = r.end === 'count' ? Math.min(cap, r.count) : cap, mon = addDays(s, -((s.getDay() + 6) % 7));
+  for (let i = 0; out.length < max && i < 3000; i++) {
+    let l = [];
+    if (r.unit === 'day') l = [addDays(s, i * r.n)];
+    else if (r.unit === 'week') l = [...r.days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => addDays(mon, i * 7 * r.n + ((d + 6) % 7))).filter((d) => d >= s);
+    else { const k = i * r.n * (r.unit === 'year' ? 12 : 1), m = new Date(s.getFullYear(), s.getMonth() + k, 1, 12), len = lastOf(m);
+      if (r.mode === 'date') { if (s.getDate() <= len || r.short === 'last') l = [new Date(m.getFullYear(), m.getMonth(), Math.min(len, s.getDate()), 12)]; }
+      else { const f = 1 + ((s.getDay() - m.getDay() + 7) % 7), all = [f, f + 7, f + 14, f + 21, f + 28].filter((x) => x <= len), w = Math.ceil(s.getDate() / 7), pick = r.mode === 'last' ? all.at(-1) : all[w - 1]; if (pick) l = [new Date(m.getFullYear(), m.getMonth(), pick, 12)]; } }
+    for (const d of l) { if (iso(d) > stop) return out; if (out.length < max) out.push(iso(d)); }
+  }
+  return out;
+}
+/* what really happens on each of them */
+function dates() {
+  const cap = v.end === 'never' ? pages * 12 + base({ ...v, end: 'date', until: T }, 400).length : 400;
+  return base(v, cap).map((d) => {
+    const past = d < T, h = HOLIDAYS[d], t = TAKEN[d];
+    if (past) return { d, at: d, kind: 'held' };
+    if (v.moved[d]) return { d, at: v.moved[d], kind: 'moved' };
+    if (v.off.includes(d)) return { d, at: d, kind: 'off' };
+    if (h && v.hol === 'skip') return { d, at: d, kind: 'off', why: h, rule: true };
+    if (h && v.hol === 'next') return { d, at: working(fromIso(d)), kind: 'moved', why: h, rule: true };
+    if (((h && v.hol === 'ask') || t) && !v.ok.includes(d)) return { d, at: d, kind: 'ask', why: h ? `${h}, a public holiday` : t };
+    return { d, at: d, kind: 'on', why: h ?? '' };
+  }).sort((a, b) => a.at.localeCompare(b.at));
+}
+function pattern() {
+  const s = fromIso(v.start), w = DAYS[s.getDay()], days = list([...v.days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => DAYS[d])), every = v.n === 1 ? 'Every' : v.n === 2 ? 'Every second' : `Every ${nth(v.n)}`;
+  if (v.unit === 'day') return `${every} day`;
+  if (v.unit === 'week') return v.days.length === 1 ? `${every} ${days}` : v.n === 1 ? `Every ${days}` : `${every} week on ${days}`;
+  const on = v.mode === 'date' ? `the ${nth(s.getDate())}` : v.mode === 'last' ? `the last ${w}` : `the ${nth(Math.ceil(s.getDate() / 7))} ${w}`;
+  const short = v.mode === 'date' && s.getDate() > 28 ? (v.short === 'last' ? ', or the last day of a shorter month' : ', not in shorter months') : '';
+  return v.unit === 'month' ? `${every} month on ${on}${short}` : `${every} year on ${v.mode === 'date' ? `${s.getDate()} ${MONTHS[s.getMonth()]}` : `${on} of ${MONTHS[s.getMonth()]}`}`;
+}
+
+/* the fields are only set when a whole rule is loaded, never while somebody types in them */
+function fields() {
+  $('#startb').uiSet(v.start); $('#untilb').uiSet(v.until); $('#n').value = v.n; $('#count').value = v.count; $('#unit').value = v.unit; $('#short').value = v.short; $('#hol').value = v.hol; $(`[name="end"][value="${v.end}"]`).checked = true;
+}
+$('#days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<button type="button" data-d="${d}" aria-label="${DAYS[d]}">${DAYS[d].slice(0, 2)}</button>`).join('');
+function draw() {
+  const s = fromIso(v.start), all = dates(), live = all.filter((x) => x.kind !== 'off'), held = all.filter((x) => x.kind === 'held'), coming = live.filter((x) => x.kind !== 'held'), ask = all.filter((x) => x.kind === 'ask'), over = !coming.length && held.length;
+  const w = Math.ceil(s.getDate() / 7), wd = DAYS[s.getDay()], opts = [['date', v.unit === 'year' ? `${s.getDate()} ${MONTHS[s.getMonth()]}` : `Day ${s.getDate()}`], ...(w < 5 ? [['nth', `The ${nth(w)} ${wd}`]] : []), ...(s.getDate() + 7 > lastOf(s) ? [['last', `The last ${wd}`]] : [])]; if (!opts.some((o) => o[0] === v.mode)) v.mode = 'date';
+  $('#mode').innerHTML = opts.map(([k, t]) => `<option value="${k}"${k === v.mode ? ' selected' : ''}>${t}</option>`).join('');
+  $('#on-week').hidden = v.unit !== 'week'; $('#on-month').hidden = !/month|year/.test(v.unit); $('#on-short').hidden = v.unit !== 'month' || v.mode !== 'date' || s.getDate() < 29;
+  $$('#days button').forEach((b) => b.setAttribute('aria-pressed', v.days.includes(+b.dataset.d)));
+  $('#start').readOnly = !!held.length; $('#startb button').hidden = !!held.length; const one1 = all.length ? all.map((x) => x.d).sort()[0] : v.start, late = one1 !== v.start;
+  $('#start-h').hidden = !held.length && !late; $('#start-h').textContent = held.length ? `${many(held.length, 'class', 'classes')} already held. They stay as they were.` : late ? `By this rule the first one is ${longDay(fromIso(one1))}` : '';
+  $('#until').disabled = v.end !== 'date'; $('#untilb button').disabled = v.end !== 'date'; $('#count').disabled = v.end !== 'count'; $$('.ends [data-ui-step]').forEach((b) => { b.disabled = v.end !== 'count'; });
+  const lastDay = live.at(-1)?.at, title = over ? `Ended on ${longDay(fromIso(lastDay), true)}` : !live.length ? 'No dates' : v.end === 'never' ? `No end, first ${coming.length} shown` : `${many(coming.length, held.length ? 'class to come' : 'class', held.length ? 'classes to come' : 'classes')}, last on ${longDay(fromIso(lastDay), true)}`;
+  if ($('#sum').textContent !== title) $('#sum').textContent = title;
+  $('#sub').textContent = over ? `${many(held.length, 'class', 'classes')} held` : !live.length ? 'The last day is before the first class. Choose a later one.' : ask.length ? `${many(ask.length, 'date')} to decide` : [all.filter((x) => x.kind === 'moved').length ? `${all.filter((x) => x.kind === 'moved').length} moved` : '', all.filter((x) => x.kind === 'off').length ? `${all.filter((x) => x.kind === 'off').length} left out` : ''].filter(Boolean).join(', ') || 'Every date is fine';
+  /* the list */
+  let html = '', month = '', no = over ? 0 : held.length; const rows = held.length && !over ? all.filter((x) => x.kind !== 'held') : all;
+  if (held.length && !over) html += `<p class="more"><span>${many(held.length, 'class', 'classes')} held since ${longDay(s, true)}</span></p>`;
+  if (over) html += `<div class="more"><span>Nothing is planned after this.</span><button class="ui-btn ui-btn--sm" type="button" data-do="on">Carry on until 30 June</button></div>`;
+  for (const x of rows) {
+    const d = fromIso(x.at), m = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; if (m !== month) { html += `${month ? '</ul>' : ''}<h3>${m}</h3><ul>`; month = m; }
+    const day = shortDay(d), was = shortDay(fromIso(x.d)); if (x.kind !== 'off') no++;
+    if (x.kind === 'ask') { const to = working(d); html += `<li class="d d--ask" data-d="${x.d}">${ui.icon('alert')}<p><b>${day}</b><br><small>${esc(x.why)}</small></p><div class="d__do"><button class="ui-btn ui-btn--sm" type="button" data-do="skip">Leave out</button><button class="ui-btn ui-btn--sm" type="button" data-do="to" data-to="${to}">Move to ${shortDay(fromIso(to))}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-do="keep">Keep</button></div></li>`; }
+    else if (x.kind === 'held') html += `<li class="d" data-d="${x.d}">${ui.icon('check')}<p><b class="ui-muted">${day}</b></p></li>`;
+    else if (x.kind === 'off') html += `<li class="d d--off" data-d="${x.d}">${ui.icon('minus')}<p><b>${day}</b> <small>${x.why ? `${esc(x.why)}, left out` : 'Left out'}</small></p>${x.rule ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="back" aria-label="Put back ${day}">Put back</button>`}</li>`;
+    else if (x.kind === 'moved') html += `<li class="d" data-d="${x.d}"><span class="no">${no}</span><p><b>${day}</b> <small>Moved from ${was}${x.why ? `, ${esc(x.why)}` : ''}</small></p>${x.rule ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="back" aria-label="Put back to ${was}">Put back</button>`}</li>`;
+    else html += `<li class="d" data-d="${x.d}"><span class="no">${no}</span><p><b>${day}</b>${x.why ? ` <small>${esc(x.why)}</small>` : ''}</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="menu" data-ui-align="end" aria-label="Change ${day}">${ui.icon('more', 'sm')}</button></li>`;
+  }
+  if (month) html += '</ul>'; if (v.end === 'never') html += '<div class="more"><span>And so on, without end</span><button class="ui-btn ui-btn--sm" type="button" data-do="more">Show 12 more</button></div>';
+  const box = $('#dates'), top = box.scrollTop; box.innerHTML = html; box.scrollTop = top;
+  /* in words */
+  const until = v.end === 'never' ? ', with no end' : v.end === 'count' ? `, ${many(v.count, 'time')}` : ` until ${longDay(fromIso(v.until), true).replace(/^\w+ /, '')}`, single = all.filter((x) => (x.kind === 'off' || x.kind === 'moved') && !x.rule);
+  const extra = single.length ? `. ${single.slice(0, 3).map((x) => (x.kind === 'off' ? `Not on ${longDay(fromIso(x.d)).replace(/^\w+ /, '')}` : `${longDay(fromIso(x.d)).replace(/^\w+ /, '')} moves to ${longDay(fromIso(x.at)).replace(/^\w+ /, '')}`)).join('. ')}${single.length > 3 ? `. ${single.length - 3} more changes` : ''}` : '', ruleHol = v.hol === 'skip' ? '. Not on public holidays' : v.hol === 'next' ? '. After a public holiday, the next working day' : '';
+  const words = `${pattern()}, 10 – 11 am, from ${longDay(fromIso(one1), true).replace(/^\w+ /, '')}${until}${ruleHol}${extra}.`; if ($('#words').textContent !== words) $('#words').textContent = words;
+  $('#save').textContent = over ? 'Save' : v.end === 'never' ? 'Save series' : `Save ${many(coming.length, 'class', 'classes')}`; $('#save').setAttribute('aria-disabled', !coming.length);
+}
+
+/* a new rule keeps the single changes that still fit, and says so when one does not */
+function change(patch) {
+  const before = structuredClone(v); Object.assign(v, patch); const all = base(v, 400), lost = [...Object.keys(v.moved), ...v.off].filter((d) => !all.includes(d));
+  if (lost.length) { lost.forEach((d) => delete v.moved[d]); v.off = v.off.filter((d) => all.includes(d)); ui.toast(`${many(lost.length, 'single change')} dropped: ${list(lost.slice(0, 2).map((d) => shortDay(fromIso(d))))} is no longer in the series`, { action: 'Undo', onAction() { v = before; fields(); draw(); } }); }
+  v.ok = v.ok.filter((d) => all.includes(d)); draw();
+}
+$('#startb').addEventListener('ui:change', (e) => { const d = e.detail.value; if (d) change({ start: d, ...(v.days.length === 1 ? { days: [fromIso(d).getDay()] } : {}) }); });
+$('#untilb').addEventListener('ui:change', (e) => { if (e.detail.value) change({ until: e.detail.value }); });
+$('#n').addEventListener('input', (e) => { const n = +e.target.value; if (n >= 1 && n <= 52) change({ n }); }); $('#count').addEventListener('input', (e) => { const n = +e.target.value; if (n >= 1 && n <= 200) change({ count: n }); });
+for (const [id, k] of [['n', 'n'], ['count', 'count']]) $(`#${id}`).addEventListener('blur', (e) => { e.target.value = v[k]; });
+for (const id of ['unit', 'mode', 'short', 'hol']) $(`#${id}`).addEventListener('change', (e) => change({ [id]: e.target.value }));
+$$('[name="end"]').forEach((r) => r.addEventListener('change', () => { pages = 1; change({ end: r.value }); }));
+$('#days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.d, on = v.days.includes(d); if (on && v.days.length === 1) { ui.say('At least one day is needed'); return; } change({ days: on ? v.days.filter((x) => x !== d) : [...v.days, d] }); });
+
+/* one date */
+function one(d, fn, text, undo = true) { const before = structuredClone(v); fn(); draw(); const b = $(`[data-d="${d}"] button`); (b ?? $('#dates')).focus({ preventScroll: true }); if (undo) ui.toast(text, { action: 'Undo', onAction() { v = before; fields(); draw(); } }); else ui.say(text); }
+const name = (d) => shortDay(fromIso(d));
+const skip = (d) => one(d, () => { v.off.push(d); }, `${name(d)} left out`), move = (d, to) => one(d, () => { v.moved[d] = to; }, `${name(d)} moved to ${name(to)}`);
+$('#dates').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.closest('[data-d]')?.dataset.d, k = b.dataset.do; if (b.dataset.uiMenu) { target = d; return; }
+  if (k === 'skip') skip(d); if (k === 'to') move(d, b.dataset.to); if (k === 'keep') one(d, () => { v.ok.push(d); }, `${name(d)} stays`);
+  if (k === 'back') one(d, () => { delete v.moved[d]; v.off = v.off.filter((x) => x !== d); }, `${name(d)} is back`, false);
+  if (k === 'more') { pages++; draw(); $('[data-do="more"]').focus({ preventScroll: true }); } if (k === 'on') { change({ until: '2027-06-30', end: 'date', hol: 'ask' }); fields(); ui.say($('#sum').textContent); $('#dates').focus({ preventScroll: true }); }
+});
+$('#menu').addEventListener('click', (e) => { const k = e.target.closest('[data-do]')?.dataset.do, d = target; if (!k) return;
+  if (k === 'skip') skip(d); if (k === 'stop') one(d, () => { v.end = 'date'; v.until = d; fields(); }, `The series ends on ${name(d)}`);
+  if (k === 'move') setTimeout(() => { $('#pick-t').textContent = `Move ${name(d)} to`; $('#cal').dataset.disabled = Object.keys(HOLIDAYS).join(' '); $('#cal').uiSet(d); ui.show($('#pick'), $(`[data-d="${d}"] button`), { align: 'end' }); $('#pick .ui-cal__day[tabindex="0"]')?.focus({ focusVisible: false }); }); });
+$('#cal').addEventListener('ui:change', (e) => { e.stopPropagation(); const to = e.detail.value; $('#pick').hidePopover(); if (to !== target) move(target, to); });
+
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); if ($('#save').getAttribute('aria-disabled') === 'true') { ui.say($('#sub').textContent); return; }
+  const ask = $('.d--ask'); if (ask) { ask.scrollIntoView({ block: 'center' }); $('button', ask).focus(); ui.toast(`Decide about ${name(ask.dataset.d)} first`, { kind: 'warn' }); return; }
+  saved = structuredClone(v); ui.toast(`Saved. ${$('#sum').textContent}`, { kind: 'good' }); });
+$('#reset').addEventListener('click', () => { const was = v; if (JSON.stringify(v) === JSON.stringify(saved)) { ui.toast('Nothing was changed'); return; } v = structuredClone(saved); fields(); draw(); ui.toast('Back to the saved rule', { action: 'Undo', onAction() { v = was; fields(); draw(); } }); });
+
+document.addEventListener('ui:state', (e) => queueMicrotask(() => {
+  const s = e.detail?.state ?? ui.state; pages = 1;
+  v = structuredClone({ repaired: { ...NEW, moved: { '2027-01-26': '2027-01-27' }, off: ['2027-03-09'] }, 'month-end': { ...NEW, start: '2027-03-31', n: 1, unit: 'month', days: [0], end: 'date', until: '2027-12-31', hol: 'keep' }, 'no-end': { ...NEW, n: 1, days: [2, 4], end: 'never', hol: 'skip', ok: ['2027-03-09'] }, running: RUN, ended: OVER }[s] ?? NEW);
+  saved = structuredClone(v); fields(); draw(); $('#dates').scrollTop = 0;
+}));
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 One text from top to bottom, with a short check between the parts and practice at the end.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Theory, rules, onboarding and policy training, and everything people look up again or print
 - Avoid when: The skill lies in the hands or in the order of movements, or readers are not at ease with long text
@@ -95,3 +95,11 @@ One column of 17 px letters. The list of parts moves to the top of the "Contents
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
+
+## Tested by agents, not by people
+
+- Feel: The quickest to use as a reader: no press to understand it, one to reach any part, and it opens where you stopped.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.1 of 7
+- Easy: The reason and the cure are found by scrolling alone; The list of parts leads to the shortcut or the exercise in one press, in two on a phone; Coming back takes the fewest presses of all: 4 for the whole hard goal
+- Hard: Long on a phone: more than three screens of text before the shortcut without the list; The box to ask is below notes and older questions in the drawer; Nothing slows down somebody who only scrolls
+- Verdict: ship

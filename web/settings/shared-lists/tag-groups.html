@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1160px; margin-inline: auto; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; }
+  .group { padding: var(--sp-4) 0 var(--sp-5); border-top: 1px solid var(--line); } .group:first-child { padding-top: 0; border-top: 0; }
+  .group__head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px var(--sp-2); margin-bottom: var(--sp-2); }
+  .group h2:focus { outline: 0; } .group h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .group__head .ui-btn--icon { margin-left: auto; } .group__head > .ui-muted { flex: 1; min-width: 200px; }
+  .group.is-new { animation: arrive 2s var(--ease-out); } @keyframes arrive { 0%, 40% { background: var(--wash-accent); } }
+  .chips { align-items: flex-start; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 32px; padding: 3px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; }
+  .chip:hover, .chip[aria-expanded="true"] { background: var(--wash-1); } .chip b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .chip span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .chip.is-new { border-color: var(--accent); background: var(--wash-accent); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .chip--quiet { border-color: transparent; color: var(--text-muted); } .chip--quiet:hover { color: var(--text); }
+  .adder { display: grid; gap: 6px; width: 100%; max-width: 420px; } .adder > div { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .adder .ui-input { flex: 1 1 160px; min-width: 0; width: auto; } .adder p { margin: 0; }
+  .two { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .two span { flex: 1 1 220px; }
+  .tray { margin-top: var(--sp-2); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .tray h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .tray > p { margin: 2px 0 var(--sp-3); color: var(--text-muted); }
+  .send { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-3) 0; border-top: 1px solid var(--line-press); background: var(--surface); } .send b { margin-right: var(--sp-2); }
+  .prod { position: sticky; top: var(--sp-4); } .prod h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); }
+  .prod .ui-card { display: grid; gap: var(--sp-4); padding: var(--sp-5); } .prod__name { margin: 0; font-weight: var(--fw-strong); }
+  .prod .ui-field { min-width: 0; } .picks { display: flex; flex-wrap: wrap; gap: 4px; min-height: var(--h-lg); padding: 4px; border: 1px solid var(--line-field); border-radius: var(--r-md); }
+  .prod .ui-token { height: 26px; }
+  #dn form, #dc .ui-dialog__body { display: grid; gap: var(--sp-5); } #dc p { margin: 0; }
+  @media (max-width: 640px) { .group__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .group__head [data-rule-of] { grid-area: 2 / 1; justify-self: start; margin-left: -10px; } }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .prod { position: static; } .chip { min-height: 44px; } .tray { padding: var(--sp-4); } .send { flex-wrap: nowrap; overflow-x: auto; padding-bottom: calc(var(--sp-3) + env(safe-area-inset-bottom)); } .send > * { flex: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Tag groups</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New group</button></div>
+    <p class="ui-pagehead__lead">Each group is one question about a product, and its tags are the answers.</p>
+  </header>
+  <div class="both" id="both">
+    <div><div id="groups"></div><section class="tray" id="tray" aria-labelledby="tray-t"><h2 id="tray-t"></h2><p>Pick some, then choose their group.</p><div class="chips" id="loose"></div></section>
+      <div class="send" id="send" role="group" aria-label="Move the picked tags" data-ui-foot hidden></div></div>
+    <aside class="prod" aria-labelledby="prod-t"><h2 id="prod-t">How it looks on a product</h2><div class="ui-card"><p class="prod__name">Linen cushion cover, sage</p><div class="ui-stack" id="fields"></div></div></aside>
+  </div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>No groups yet</h3><p>Start with one question that every product can answer, such as Material or Room.</p><div class="ui-empty__actions"><button class="ui-btn" id="first">Make the first group</button></div></div>
+</main>
+
+<div class="ui-menu" id="rule" popover>
+  <button class="ui-menu__item" role="menuitemradio" data-rule="one"><i data-ui-icon="check"></i><span>One per product</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-rule="many"><i data-ui-icon="check"></i><span>Several per product</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" role="menuitemcheckbox" data-rule="must"><i data-ui-icon="check"></i><span>Must be filled in</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="gm" popover>
+  <button class="ui-menu__item" data-g="rename"><i data-ui-icon="edit"></i><span>Rename group</span></button>
+  <button class="ui-menu__item" data-g="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button>
+  <button class="ui-menu__item" data-g="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button>
+  <div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-g="delete"><i data-ui-icon="trash"></i><span>Delete group, keep its tags</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="tm" popover><div class="ui-menu__label" id="tm-t"></div>
+  <button class="ui-menu__item" data-t="rename"><i data-ui-icon="edit"></i><span>Rename</span></button>
+  <button class="ui-menu__item" data-ui-menu="to"><i data-ui-icon="folder"></i><span>Move to group</span></button>
+  <div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-t="delete"><i data-ui-icon="trash"></i><span id="tm-del">Delete</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="dn" aria-labelledby="dn-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dn-t">New group</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><form id="make" novalidate>
+    <div class="ui-field"><label class="ui-label" for="g-name">Name</label><input class="ui-input" id="g-name" placeholder="Care, for example" autocomplete="off" maxlength="30" autofocus aria-describedby="g-err"><p class="ui-error" id="g-err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <fieldset class="ui-choices" id="g-rule"><legend>A product can have</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="gr" value="one" checked><span class="ui-choice__text"><span>One tag from this group</span><span class="ui-small ui-muted">Like Style. You choose from a list.</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="gr" value="many"><span class="ui-choice__text"><span>Several tags from this group</span><span class="ui-small ui-muted">Like Room. You add as many as fit.</span></span></label></fieldset></form></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" form="make">Make group</button></div></dialog>
+<dialog class="ui-dialog" id="dc" aria-labelledby="dc-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dc-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="dc-b"></p><fieldset class="ui-choices" id="dc-how"><legend>For these products</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="later" checked autofocus><span class="ui-choice__text"><span>Change nothing now</span><span class="ui-small ui-muted">They keep their tags. Whoever edits one next has to choose.</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="first"><span class="ui-choice__text"><span>Keep the tag that was added first</span><span class="ui-small ui-muted">The others come off now.</span></span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="one">Allow only one</button></div></dialog>
+
+<script>
+/* An online home shop: tags with the number of products, sorted into groups. both: products that have two tags of the group. */
+const T = (text) => text.split(',').map((x) => { const [name, n] = x.split(':'); return { name, n: +n }; });
+const START = { groups: [
+  { name: 'Material', one: true, must: true, both: 0, tags: T('cotton:88,oak:64,ceramic:57,linen:52,glass:46,wool:41,steel:38,walnut:31,velvet:27,stainless steel:26,leather:23,pine:22,stoneware:21,bamboo:19,brass:19,polyester:18,rattan:17,jute:16,marble:15,beech:14,terracotta:13,porcelain:12,iron:12,teak:11') },
+  { name: 'Room', one: false, must: true, both: 164, tags: T('living room:142,bedroom:118,kitchen:97,home office:73,dining room:61,bathroom:44,hallway:29,garden:26,kids room:24,balcony:18') },
+  { name: 'Colour', one: false, must: false, both: 31, tags: T('white:77,black:69,grey:58,natural:53,blue:44,green:39,cream:22,navy:21,off-white:18,pink:17,charcoal:16,sage:14,olive:12,mustard:11,rust:9,yellow:8') },
+  { name: 'Style', one: true, must: false, both: 0, tags: T('modern:46,scandinavian:33,mid-century:28,minimal:24,classic:19,rustic:18,industrial:15,boho:10') },
+], loose: T('dishwasher safe:42,machine washable:37,new:44,bestseller:36,handmade:27,clearance:26,made in australia:22,outdoor safe:19,eco:18,stackable:16,organic:16,foldable:14,staff pick:14,fair trade:12') };
+const MINE = { Material: ['linen'], Room: ['living room', 'bedroom'], Colour: ['sage'], Style: [] };
+const $ = (id) => document.getElementById(id), esc = ui.escape, SHOW = 10;
+const products = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'product' : 'products'}`, words = (n) => `${n} ${n === 1 ? 'tag' : 'tags'}`;
+let data, all = new Set(), picked = new Set(), typing = null, fresh = new Set(), freshGroup = null;
+const clean = (t) => t.trim().replace(/\s+/g, ' ');
+const G = (name) => data.groups.find((g) => g.name === name);
+const homeOf = (name) => data.groups.find((g) => g.tags.some((t) => t.name.toLowerCase() === name.toLowerCase())) || (data.loose.some((t) => t.name.toLowerCase() === name.toLowerCase()) ? { name: '', tags: data.loose } : null);
+const ruleText = (g) => `${g.one ? 'One' : 'Several'} per product${g.must ? ', must be filled in' : ''}`;
+
+const chip = (t, g) => `<button class="chip ${fresh.has(t.name) ? 'is-new' : ''}" type="button" ${g ? `data-ui-menu="tm" data-g-name="${esc(g.name)}"` : `aria-pressed="${picked.has(t.name)}"`} data-tag="${esc(t.name)}">${!g && picked.has(t.name) ? ui.icon('check', 'sm') : ''}<b>${esc(t.name)}</b><span>${t.n.toLocaleString('en-AU')}</span></button>`;
+const box = (kind, value, label, go) => `<form class="adder" data-kind="${kind}" novalidate><div><input class="ui-input" id="word" value="${esc(value)}" aria-label="${esc(label)}" aria-describedby="word-h" autocomplete="off" maxlength="40"><button class="ui-btn ui-btn--lg" id="word-go">${go}</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" data-stop>${kind === 'add' ? 'Done' : 'Cancel'}</button></div><p class="ui-help" id="word-h" role="status"></p></form>`;
+function draw() {
+  const none = !data.groups.length && !data.loose.length; $('empty').hidden = !none; $('both').hidden = none;
+  $('groups').innerHTML = data.groups.map((g) => {
+    const order = [...g.tags].sort((a, b) => fresh.has(b.name) - fresh.has(a.name) || b.n - a.n), open = all.has(g.name), shown = open ? order : order.slice(0, SHOW), more = order.length - SHOW, here = typing?.g === g.name;
+    return `<section class="group ${freshGroup === g.name ? 'is-new' : ''}" data-group="${esc(g.name)}" aria-label="${esc(g.name)}">${here && typing.kind === 'group' ? box('group', g.name, 'Name of the group', 'Rename') : `<div class="group__head"><h2 tabindex="-1">${esc(g.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="rule" data-rule-of="${esc(g.name)}">${ruleText(g)}<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="gm" data-ui-align="end" data-more="${esc(g.name)}" aria-label="More for ${esc(g.name)}"><i data-ui-icon="more"></i></button></div>`}
+      <div class="chips">${shown.map((t) => (here && typing.tag === t.name ? box('rename', t.name, `New name for ${t.name}`, 'Rename') : chip(t, g))).join('')}${more > 0 ? `<button class="chip chip--quiet" type="button" data-all="${esc(g.name)}">${open ? 'Show fewer' : `${more} more`}</button>` : ''}${here && typing.kind === 'add' ? box('add', '', `New tag in ${g.name}`, 'Add') : `<button class="chip chip--quiet" type="button" data-add="${esc(g.name)}" aria-label="Add a tag to ${esc(g.name)}">${ui.icon('plus', 'sm')}Add</button>`}</div>
+      ${g.wait ? `<div class="two"><span>${products(g.wait)} still have more than one ${esc(g.name.toLowerCase())}.</span><button class="ui-btn ui-btn--sm" data-first="${esc(g.name)}">Keep the first on each</button></div>` : ''}</section>`;
+  }).join('');
+  tray(); product();
+}
+function tray() {
+  $('tray').hidden = !data.loose.length; $('tray-t').textContent = `${words(data.loose.length)} in no group`;
+  $('loose').innerHTML = [...data.loose].sort((a, b) => b.n - a.n).map((t) => chip(t)).join('');
+  $('send').hidden = !picked.size;
+  $('send').innerHTML = picked.size ? `<b role="status">${picked.size} picked. Move to</b>${data.groups.map((g) => `<button class="ui-btn ui-btn--sm" data-send="${esc(g.name)}">${esc(g.name)}</button>`).join('')}<button class="ui-btn ui-btn--sm" data-send-new>${ui.icon('plus', 'sm')}New group</button>` : '';
+}
+function product() {
+  $('fields').innerHTML = data.groups.map((g, i) => {
+    const mine = (MINE[g.name] || []).filter((n) => g.tags.some((t) => t.name === n)), need = g.must ? '' : '<span class="ui-label__hint">Optional</span>';
+    return g.one ? `<div class="ui-field"><label class="ui-label" for="f${i}">${esc(g.name)} ${need}</label><span class="ui-select"><select id="f${i}"><option value="">Choose one</option>${g.tags.map((t) => `<option ${t.name === mine[0] ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></span></div>`
+      : `<div class="ui-field"><span class="ui-label" id="f${i}">${esc(g.name)} ${need}</span><div class="picks" role="group" aria-labelledby="f${i}">${mine.map((n) => `<span class="ui-token">${esc(n)}</span>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="pick" data-pick="${esc(g.name)}">Add</button></div></div>`;
+  }).join('') || '<p class="ui-muted">Fields turn up here with the first group.</p>';
+}
+
+const snap = () => structuredClone(data);
+function told(text, was) { ui.toast(text, { action: 'Undo', ms: 10000, onAction() { data = was; picked.clear(); fresh.clear(); typing = null; draw(); ui.say('Undone'); } }); }
+const chipOf = (name) => [...document.querySelectorAll('[data-tag]')].find((c) => c.dataset.tag === name);
+function type(g, kind, tag = '') { typing = { g, kind, tag }; draw(); $('word').focus(); $('word').select(); }
+function stop() { if (!typing) return; const { g, kind, tag } = typing; typing = null; draw(); const s = [...document.querySelectorAll('[data-group]')].find((x) => x.dataset.group === g); (kind === 'add' ? s?.querySelector('[data-add]') : kind === 'rename' ? chipOf(tag) : s?.querySelector('[data-more]'))?.focus(); }
+function submit(name) {
+  const { g, kind, tag } = typing, group = G(g), say = (text) => { $('word-h').innerHTML = text; $('word').setAttribute('aria-invalid', 'true'); $('word').focus(); };
+  if (!name) return say('Type a name first.');
+  if (kind === 'group') { if (name !== g && data.groups.some((x) => x !== group && x.name.toLowerCase() === name.toLowerCase())) return say(`There is already a group called ${esc(name)}.`); const was = snap(); if (MINE[g]) MINE[name] = MINE[g]; group.name = name; typing = null; draw(); if (name !== g) told(`${g} is now ${name}`, was); return; }
+  const home = homeOf(name);
+  if (home && !(kind === 'rename' && name.toLowerCase() === tag.toLowerCase())) return say(home.name === g ? `${esc(name)} is already in this group.` : `${esc(name)} is ${home.name ? `in ${esc(home.name)}` : 'in no group yet'}. ${kind === 'add' ? '<button class="ui-link" type="button" data-bring>Move it here</button>' : 'Choose another name.'}`);
+  const was = snap();
+  if (kind === 'add') { group.tags.push({ name, n: 0 }); fresh = new Set([name]); draw(); $('word').focus(); told(`${name} added to ${g}`, was); }
+  else { const t = group.tags.find((x) => x.name === tag); t.name = name; typing = null; fresh = new Set([name]); draw(); chipOf(name)?.focus(); told(`${tag} is now ${name} on ${products(t.n)}`, was); }
+}
+function send(names, to) {
+  const was = snap(), moved = []; for (const list of [data.loose, ...data.groups.map((g) => g.tags)]) for (let i = list.length - 1; i >= 0; i--) if (names.includes(list[i].name)) moved.unshift(...list.splice(i, 1));
+  (to ? G(to).tags : data.loose).push(...moved); picked.clear(); fresh = new Set(names); draw(); chipOf(names[0])?.focus({ preventScroll: true });
+  told(`${moved.length === 1 ? moved[0].name : words(moved.length)} moved to ${to || 'no group'}`, was);
+}
+let after = [];
+function openNew(names = []) { after = names; $('g-name').value = ''; $('g-err').hidden = true; $('g-name').removeAttribute('aria-invalid'); $('g-rule').querySelector(names.length > 1 ? '[value="many"]' : '[value="one"]').checked = true; $('dn-t').textContent = names.length ? `New group for ${words(names.length)}` : 'New group'; ui.open('dn'); }
+
+let about;
+$('groups').addEventListener('click', (e) => {
+  const b = e.target.closest('button'), d = b?.dataset; if (!b) return;
+  if (d.ruleOf) { about = d.ruleOf; const g = G(about); const on = { one: g.one, many: !g.one, must: g.must }; $('rule').querySelectorAll('[data-rule]').forEach((i) => i.setAttribute('aria-checked', on[i.dataset.rule])); }
+  else if (d.more) { about = d.more; const i = data.groups.indexOf(G(about)); $('gm').querySelector('[data-g="up"]').disabled = !i; $('gm').querySelector('[data-g="down"]').disabled = i === data.groups.length - 1; }
+  else if (d.tag) { about = d.tag; const g = homeOf(about), n = g.tags.find((t) => t.name === about).n; $('tm-t').textContent = `${about}, on ${products(n)}`; $('tm-del').textContent = n ? `Delete from ${products(n)}` : 'Delete'; $('to').innerHTML = [...data.groups.filter((x) => x.name !== g.name).map((x) => x.name), ''].map((x) => `<button class="ui-menu__item" data-to="${esc(x)}"><span>${esc(x) || 'No group'}</span></button>`).join(''); }
+  else if (d.all) { if (!all.delete(d.all)) all.add(d.all); draw(); [...document.querySelectorAll('[data-all]')].find((x) => x.dataset.all === d.all).focus(); }
+  else if (d.add) type(d.add, 'add'); else if ('stop' in d) stop();
+  else if ('bring' in d) { const name = clean($('word').value), g = typing.g, real = homeOf(name).tags.find((t) => t.name.toLowerCase() === name.toLowerCase()).name; typing = null; send([real], g); }
+  else if (d.first) { const was = snap(), g = G(d.first), n = g.wait; g.wait = 0; g.both = 0; draw(); told(`${products(n)} now have one ${g.name.toLowerCase()}`, was); }
+});
+$('groups').addEventListener('submit', (e) => { e.preventDefault(); submit(clean($('word').value)); });
+$('groups').addEventListener('input', () => { $('word').removeAttribute('aria-invalid'); $('word-h').textContent = ''; });
+$('groups').addEventListener('keydown', (e) => { if (e.key === 'Escape' && typing) { e.preventDefault(); stop(); } });
+$('rule').addEventListener('click', (e) => {
+  const what = e.target.closest('[data-rule]')?.dataset.rule, g = G(about); if (!what) return; const was = snap();
+  if (what === 'one' && !g.one && g.both) { requestAnimationFrame(() => askOne(g)); return; }
+  if (what === 'must') g.must = !g.must; else g.one = what === 'one'; if (!g.one) g.wait = 0; if (JSON.stringify(was) === JSON.stringify(data)) return; draw(); told(`${g.name}: ${ruleText(g).toLowerCase()}`, was);
+});
+function askOne(g) { about = g.name; $('dc-t').textContent = `Only one ${g.name.toLowerCase()} per product?`; $('dc-b').textContent = `${products(g.both)} have more than one ${g.name.toLowerCase()} now.`; $('dc-how').querySelector('[value="later"]').checked = true; ui.open('dc'); }
+$('dc').addEventListener('close', () => { if ($('dc').returnValue !== 'one') return; const was = snap(), g = G(about), now = $('dc-how').querySelector(':checked').value === 'first'; g.one = true; g.wait = now ? 0 : g.both; if (now) g.both = 0; draw(); told(`${g.name}: one per product`, was); });
+$('gm').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-g]')?.dataset.g, g = G(about), i = data.groups.indexOf(g); if (!act) return; if (act === 'rename') { requestAnimationFrame(() => type(about, 'group')); return; }
+  const was = snap(); data.groups.splice(i, 1);
+  if (act === 'delete') { data.loose.push(...g.tags); draw(); ($('groups').children[Math.min(i, data.groups.length - 1)]?.querySelector('h2') || $('new')).focus({ preventScroll: true }); told(`${g.name} deleted. Its ${words(g.tags.length)} are in no group`, was); } else { data.groups.splice(i + (act === 'up' ? -1 : 1), 0, g); freshGroup = g.name; draw(); freshGroup = null; told(`${g.name} moved ${act}`, was); }
+});
+$('tm').addEventListener('click', (e) => { const act = e.target.closest('[data-t]')?.dataset.t; if (!act) return; const g = homeOf(about); if (act === 'rename') { requestAnimationFrame(() => type(g.name, 'rename', about)); return; } const was = snap(), i = g.tags.findIndex((t) => t.name === about), [t] = g.tags.splice(i, 1); draw(); told(`${t.name} deleted${t.n ? ` from ${products(t.n)}` : ''}`, was); });
+$('to').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) send([about], b.dataset.to); });
+$('loose').addEventListener('click', (e) => { const name = e.target.closest('[data-tag]')?.dataset.tag; if (!name) return; if (!picked.delete(name)) picked.add(name); tray(); chipOf(name).focus({ preventScroll: true }); });
+$('send').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('sendNew' in b.dataset) openNew([...picked]); else send([...picked], b.dataset.send); });
+$('new').addEventListener('click', () => openNew()); $('first').addEventListener('click', () => openNew());
+$('g-name').addEventListener('input', () => { $('g-err').hidden = true; $('g-name').removeAttribute('aria-invalid'); });
+$('make').addEventListener('submit', (e) => {
+  e.preventDefault(); const name = clean($('g-name').value), no = !name ? 'Give the group a name' : data.groups.some((g) => g.name.toLowerCase() === name.toLowerCase()) ? `There is already a group called ${name}` : '';
+  if (no) { $('g-err').hidden = false; $('g-err').querySelector('span').textContent = no; $('g-name').setAttribute('aria-invalid', 'true'); $('g-name').focus(); return; }
+  const was = snap(); data.groups.push({ name, one: $('g-rule').querySelector(':checked').value === 'one', must: false, both: 0, tags: data.loose.filter((t) => after.includes(t.name)) }); data.loose = data.loose.filter((t) => !after.includes(t.name)); const had = after.length; picked.clear();
+  ui.close('dn'); freshGroup = name; if (had) draw(); else type(name, 'add'); freshGroup = null; $('groups').lastElementChild.scrollIntoView({ block: 'center' }); if (had) $('groups').lastElementChild.querySelector('h2').focus({ preventScroll: true }); told(`${name} made${had ? `, with ${words(had)}` : ''}`, was);
+});
+/* The picture of a product works, so the effect of a rule can be tried. */
+const pick = document.createElement('div'); pick.className = 'ui-menu'; pick.id = 'pick'; pick.setAttribute('popover', ''); document.body.append(pick); let picking;
+$('fields').addEventListener('click', (e) => { const g = e.target.closest('[data-pick]')?.dataset.pick; if (!g) return; picking = g; pick.innerHTML = [...G(g).tags].slice(0, 12).map((t) => `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${(MINE[g] || []).includes(t.name)}" data-on="${esc(t.name)}">${ui.icon('check')}<span>${esc(t.name)}</span></button>`).join('') || '<p class="ui-menu__none">This group has no tags yet</p>'; });
+pick.addEventListener('click', (e) => { const n = e.target.closest('[data-on]')?.dataset.on; if (!n) return; const m = (MINE[picking] ||= []); if (m.includes(n)) m.splice(m.indexOf(n), 1); else m.push(n); product(); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; data = s === 'empty' ? { groups: [], loose: [] } : structuredClone(START); picked.clear(); fresh.clear(); all.clear(); typing = null;
+  if (s === 'sorting') ['dishwasher safe', 'machine washable', 'outdoor safe'].forEach((n) => picked.add(n));
+  if (s === 'to-choose') { const g = G('Colour'); g.one = true; g.wait = g.both; }
+  draw();
+  queueMicrotask(() => requestAnimationFrame(() => { if (s === 'sorting') $('tray').scrollIntoView({ block: 'end' }); if (s === 'only-one') askOne(G('Colour')); if (s === 'new-group') openNew(); }));
+});
+</script>
+</body>
+</html>

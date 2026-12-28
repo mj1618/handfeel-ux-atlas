@@ -3,60 +3,60 @@
 
 Open my course, carry on where I stopped, and see what is due and how far I am.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course page, course outline, syllabus page, LMS course page, class page, learning path, curriculum page, training course page, course dashboard, module list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you do not know yet how people will use the course, or it mixes lessons, classes and tasks: **Course modules list** (`course-modules-list`). Everything is in one list, in order, with one button to carry on. It is the safe default.
-- If people learn alone, in short sittings, often on a phone: **Continue where you left off** (`continue-where-you-left-off`). The next lesson is the page. Nobody has to read an outline to start.
-- If a group moves together and meets on fixed days: **Week-by-week course plan** (`week-by-week-course-plan`). It answers "what do I do before Tuesday?" and shows what to bring.
-- If the course is marked, and missing a date has a cost: **Assignments and due dates page** (`assignments-and-due-dates-page`). What is late or due next is on top, with the lessons needed for it.
+- If you do not know yet how people will use the course, or it mixes lessons, classes and tasks: **Course modules list** (`course-modules-list`). Lessons, classes and tasks stand in one list. The next class and an old lesson were both quick to find.
+- If people learn alone, in short sittings, often on a phone: **Continue where you left off** (`continue-where-you-left-off`). The next lesson is the page. The rest of the course is a tab and a long scroll away.
+- If a group moves together and meets on fixed days: **Week-by-week course plan** (`week-by-week-course-plan`). One press on a week shows what to do before the class, what it is about and what to bring.
+- If the course is marked, and missing a date has a cost: **Assignments and due dates page** (`assignments-and-due-dates-page`). The next task is open on arrival, with its date, the lessons it needs and what is still to do.
 - If the teacher writes every few days and plans change: **Class announcements stream** (`class-announcements-stream`). News and questions are read first. Without a teacher who writes, it is an empty page.
-- If skills build on each other and are practised in small bites: **Skill path with levels** (`skill-path-with-levels`). One open stop at a time, a gate at the end of each level, and extra practice after a miss.
+- If skills build on each other and are practised in small bites: **Skill path with levels** (`skill-path-with-levels`). One open lesson at a time, a check at the end of each level, and extra practice after a miss.
 
 ## Compare
 
-| Option | First thing you see | Presses to carry on | What is due | Whole course at a glance | Catching up after a gap | On a phone |
+| Option | First thing you see | Presses to carry on | What is due | Finding an old lesson | Looking ahead to a later class | On a phone |
 |---|---|---|---|---|---|---|
-| Course modules list | Modules, the current one open | One, button in the header | At the side | Best: all in one list | Good: gaps show in order | Long, due below the list |
-| Continue where you left off | One lesson and its button | One, the largest button | Second, below the lesson | Weak: in its own tab | Easy start, gaps hidden | Best: fits one screen |
-| Week-by-week course plan | This week, before and after class | One, button in the header | In the week it belongs to | Good: ten weeks, one open | Hard: opens on today’s week | Week strip, then the week |
-| Assignments and due dates page | What is due, by date | One, from the side | Best: it is the page | Weak: only graded work | Best: late work on top | Clear, next lesson far down |
-| Class announcements stream | The latest message | One, from the side | Side, and in messages | Weak: in its own tab | Weak: old news to read | Next step first, then messages |
-| Skill path with levels | The path and its open stop | One, from the stop card | Side column | Fair: later levels stay shut | One stop at a time | Good: card near the thumb |
+| Course modules list | Modules, the current one open | One, button in the header | At the side | Two presses: module, lesson | None: it is in the list | Long, but due date in list |
+| Continue where you left off | One lesson and its button | One, the largest button | Below the lesson | Lessons tab, then a long scroll | Lessons tab, then a long scroll | Best start: lesson fills the screen |
+| Week-by-week course plan | This week, before and after class | One, button in the header | In its week, and below | Two presses: week, lesson | Best: one press, with preparation | Week strip, then the week |
+| Assignments and due dates page | What is due, by date | One, from the side | Best: open, with lessons needed | Lessons tab, then a long scroll | Lessons tab, then a long scroll | Clear, but a long page |
+| Class announcements stream | The latest message | One, from the side | At the side | Lessons tab, then a long scroll | Lessons tab, then a long scroll | Next step, due, then messages |
+| Skill path with levels | The path and its open stop | One, from the stop card | Side, and on the path | Three presses: level, stop, open | On the path, one scroll down | Card with button near the thumb |
 
 ## Options
 
 ### 1. Course modules list (`course-modules-list`)
 
-All modules in order; the current one is open and every lesson shows done, next or locked. Best for: Most courses, and the default when lessons, live classes and tasks are mixed. Avoid when: The course has one or two lessons, or everything hangs on dates.
+All modules in order; the current one is open and every lesson shows done, next or locked. Best for: Most courses, and the default when lessons, live classes and tasks are mixed. Avoid when: The course has one or two lessons, or everything hangs on dates. In the test: Calm and complete. Almost every answer is in one list, and the list is long.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/course-modules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/course-modules-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/course-modules-list.html)
 
 ### 2. Continue where you left off (`continue-where-you-left-off`)
 
-The next lesson fills the top with one large button. Everything else is short below it. Best for: People who learn alone, in short sittings and on a phone, and staff training with one clear next step. Avoid when: A group works towards dates, or people jump between topics.
+The next lesson fills the top with one large button. Everything else is short below it. Best for: People who learn alone, in short sittings and on a phone, and staff training with one clear next step. Avoid when: A group works towards dates, or people jump between topics. In the test: The easiest start of all. Anything that is not the next step is a tab and a long scroll away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/continue-where-you-left-off.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/continue-where-you-left-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/continue-where-you-left-off.html)
 
 ### 3. Week-by-week course plan (`week-by-week-course-plan`)
 
-Pick a week and see what to do before class, in class and after. It opens on this week. Best for: Classes that move together and meet on fixed days, online or in a room. Avoid when: People start at any time and go at their own speed.
+Pick a week and see what to do before class, in class and after. It opens on this week. Best for: Classes that move together and meet on fixed days, online or in a room. Avoid when: People start at any time and go at their own speed. In the test: Reads like a good timetable: before, in and after class. The quickest for planning ahead.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/week-by-week-course-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/week-by-week-course-plan.html)
 
 ### 4. Assignments and due dates page (`assignments-and-due-dates-page`)
 
-Work to hand in, by date: late, due, marked. Each task lists the lessons it needs. Best for: Marked courses with several tasks, and people who come mainly to see what is due and what they got. Avoid when: Nothing is handed in, or people should wander and explore.
+Work to hand in, by date: late, due, marked. Each task lists the lessons it needs. Best for: Marked courses with several tasks, and people who come mainly to see what is due and what they got. Avoid when: Nothing is handed in, or people should wander and explore. In the test: Work first. The task, its date and the lessons it needs are open before you press anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/assignments-and-due-dates-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/assignments-and-due-dates-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/assignments-and-due-dates-page.html)
 
 ### 5. Class announcements stream (`class-announcements-stream`)
 
-The newest message from the teacher comes first, with its lessons and questions attached. Best for: School classes and groups with a teacher who writes every few days, and courses where plans change. Avoid when: Nobody posts, or the material has to stand on its own.
+The newest message from the teacher comes first, with its lessons and questions attached. Best for: School classes and groups with a teacher who writes every few days, and courses where plans change. Avoid when: Nobody posts, or the material has to stand on its own. In the test: Feels like a class with a teacher in it. The course itself stays in the background.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/class-announcements-stream.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/class-announcements-stream.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/class-announcements-stream-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/class-announcements-stream.html)
 
 ### 6. Skill path with levels (`skill-path-with-levels`)
 
-Lessons are stops on one path. Each opens the next, and a check opens the next level. Best for: Skills that build on each other and are practised a little every day: languages, music, maths, safety training. Avoid when: Adults with one question and little time, or topics that stand on their own.
+Lessons are stops on one path. Each opens the next, and a check opens the next level. Best for: Skills that build on each other and are practised a little every day: languages, music, maths, safety training. Avoid when: Adults with one question and little time, or topics that stand on their own. In the test: Clear and encouraging for the next small step, slow for looking something up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/skill-path-with-levels.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/skill-path-with-levels.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/previews/skill-path-with-levels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/course-home-pages/skill-path-with-levels.html)
 
 ## Pitfalls
@@ -69,6 +69,35 @@ Lessons are stops on one path. Each opens the next, and a check opens the next l
 - Two courses with the same name in the menu. Add the group, the day and the teacher.
 - The button says "Resume" but nobody knows what opens. Name the lesson.
 - A finished course still says "Carry on". Show the result, the certificate and how long the material stays open.
+- On a phone the side column falls below a long list, and nobody sees how far they are. Put the count and the bar under the course name.
+- Tasks locked behind lessons. Somebody who knows the topic then misses the date. Keep handing in open and name the lessons it needs.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A course that mixes lessons, classes and tasks, or when you are not sure: **Course modules list**. No goal took more than 2 presses or more than one screen of scrolling. An old lesson and a later class were both in the same list.
+- Best for People who learn alone and only want to go on: **Continue where you left off**. One press on the largest button, ease 7 at both widths. It was among the slowest for an old lesson and a later class.
+- Best for A group with fixed class days: **Week-by-week course plan**. The hard goal, planning for a class after the next one, took one press and showed topic, preparation and what to bring. Ease 7, the best of all.
+- Best for Marked courses where a missed date costs something: **Assignments and due dates page**. The only option that answered what is due, by when and what to study first without a press, at both widths.
+- Best for A teacher who writes often, on a phone: **Class announcements stream**. Next lesson, due date and next class were all on the first phone screen, above the messages. No other option had all three there with the date in full.
+- Best for Skills that build on each other, a little every day: **Skill path with levels**. One open lesson and one button, ease 7 for carrying on. It is the slowest way back to an old lesson: three presses.
+
+Goals:
+1. Get back to the video I was halfway through, at the same spot
+2. What do I have to submit next, by when, and what should I study before I can?
+3. How much of it is behind me, and am I keeping up with everybody else?
+4. Read once more how to remind a customer who has not paid, from some time ago
+5. Hard: I will miss the meeting after the coming one. What is it about, and what should I have studied by then?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Course modules list | 5/5 | 0.8 | 5/5 | 6.2 | 5/5 | 0.8 | 5/5 | 5.8 | 0 |
+| Continue where you left off | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Week-by-week course plan | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 6.2 | 0 |
+| Assignments and due dates page | 5/5 | 0.8 | 5/5 | 5.4 | 5/5 | 0.8 | 5/5 | 5.2 | 0 |
+| Class announcements stream | 5/5 | 1 | 5/5 | 5.2 | 5/5 | 1 | 5/5 | 5.2 | 0 |
+| Skill path with levels | 5/5 | 1 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

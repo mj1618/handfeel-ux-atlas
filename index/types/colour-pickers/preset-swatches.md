@@ -87,8 +87,8 @@ Swatches 36 px in targets of at least 44 by 52, still five in a row. A palette o
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. You see ten colours, press one, and its name confirms it.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.6 of 7
-- Easy: Changing and changing back took one press each; A yellow label stays readable, because the words are a dark mix and not white; Making a label: the next unused colour is already chosen
-- Hard: An exact colour is impossible, and nothing says where to go for one; Arrow keys choose at once and Escape does not take that back
+- Feel: Nothing to learn. Press a colour, see its name, done.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 4 of 7
+- Easy: One press to change, one to change back; Opened from a label it closes by itself after the press; The disabled one says who can change it
+- Hard: An exact colour is impossible; Nothing remembers the colour from before
 - Verdict: ship

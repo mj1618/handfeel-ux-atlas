@@ -4,12 +4,12 @@
 A numbered list with scores on top, then a short review of each.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Review sites, shop magazines and lists of tools, with five to fifteen things
 - Avoid when: There are only two or three, or you cannot say why number 2 is not number 1
 - Gains: Skim the list or read it all; Room for many; Good and bad points beside each other; Found by people who search for "best"
-- Costs: The order is an opinion that looks like a fact; Long, and a lot of work to keep current; Two entries far apart are hard to compare
+- Costs: The order is an opinion that looks like a fact; Long, and a lot of work to keep current; Two entries far apart are hard to compare; Sends people away to buy: nothing is chosen on the page
 - Seen in: Reviewed (all picks on top, longer reviews with pros and cons), Which? (contents, best picks, how it was tested, what to avoid)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/ranked-roundup-page.html (add `?state=jumped`, `?state=filtered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/comparisons/previews/ranked-roundup-page-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Places do not change with a filter: number 6 stays 6, and the text says "3 of 7. Places stay the same."
 - Each entry is best for something different. If there is nothing to say, leave it out
 - At least one bad point for each, also for the winner
-- A jump scrolls smoothly and moves the focus to the heading of the review
+- A jump scrolls smoothly and moves the focus to the heading of the review. The contents list keeps that one marked until the reader scrolls, and marks the last one at the end of the page
 - Each review has its own address
 - Earned money is the same for every place, or is stated
 
@@ -81,3 +81,11 @@ The table becomes two-line rows without pictures: name and score, below best for
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
+
+## Tested by agents, not by people
+
+- Feel: Easy to skim, pleasant to read. Good for finding candidates, weak for the last decision.
+- Reached 6 of 10 goals, 0.4 presses on average, ease 4.6 of 7
+- Easy: All seven and their order on one screen; Bad points are written for each, also for the winner; Filters keep the places
+- Hard: Two entries cannot be seen together; Buying happens elsewhere
+- Verdict: ship

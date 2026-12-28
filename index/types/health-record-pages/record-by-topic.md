@@ -4,12 +4,12 @@
 Allergies on top, then a block each for medicines, conditions, results and more.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Showing a record to a new doctor, checking before a treatment, and as the start page of a health record.
 - Avoid when: The visit is about one new result, or about what led to what.
 - Gains: The dangerous facts are read first; Everything that counts today is on one page, also on paper; Easy to keep right: one block at a time can be confirmed
-- Costs: Order in time is lost: the dose change is in one block and its effect in another; A new result is one block among seven; Long on a phone
+- Costs: Order in time is lost: the dose change is in one block and its effect in another; A new result is one block among eight, and its button is in a panel; Long on a phone
 - Seen in: NHS App, Apple Health, My HealtheVet on VA.gov
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/record-by-topic.html (add `?state=to-confirm`, `?state=child`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/record-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/previews/record-by-topic-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Blocks in two columns, 48 px apart, each under a firm line: test results, medicines, conditions, blood pressure, vaccinations, what comes next
 4. Test results start with the one thing to do, then the four that matter most. “All 9” opens the rest
 5. Medicines: name and dose, how to take it, why and since when. “New” on what was added in the last 30 days
-6. Folded at the end of a block: no longer taken, in the past
+6. Folded at the end of a block: no longer taken, in the past. Each past illness has its date and who treated it
 7. Visits and letters over the full width, newest four, with “All 21”
 
 ## Flow
@@ -87,3 +87,12 @@ One column in the same order. The red box stays first. “Not right?” moves un
 - [Test results in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+
+## Tested by agents, not by people
+
+- Feel: Like a good summary sheet. Everything is there, and the danger is first.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.6 of 7
+- Easy: The allergy and what to avoid are read without a press; Whether the higher dose worked stands in one sentence with its line; Past illnesses are folded where one looks for them
+- Hard: The booking button is inside a panel or far down the page; On a phone it is a long page without a way to jump
+- Still open: On a phone there is no list of topics to jump to
+- Verdict: ship

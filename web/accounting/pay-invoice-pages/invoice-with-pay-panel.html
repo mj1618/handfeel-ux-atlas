@@ -70,8 +70,8 @@ const when = (d) => { const n = away(d); return n > 1 ? `in ${n} days` : n === 1
 const due = (d) => (away(d) < 0 ? `<span class="late">Was due ${day(d)}, ${when(d)}</span>` : `Due ${day(d)}, ${when(d)}`);
 const digits = (v) => v.replace(/\D/g, ''), MAIL = 'accounts@northgatedental.example';
 const BANK = { name: 'Alder Joinery Pty Ltd', bsb: '000-412', no: '1044 7218' };
-// One job at a time: the button turns, a second press does nothing, then the answer comes.
-function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); then(); }, 900); }
+// One job at a time: the button turns, nothing around it can change while the money moves, then the answer comes.
+function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; const area = b.closest('dialog') || $('main'); b.setAttribute('aria-busy', 'true'); area.inert = true; ui.say('One moment'); setTimeout(() => { b.removeAttribute('aria-busy'); area.inert = false; then(); }, 900); }
 function land(id, words) { const el = $(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); if (words) ui.say(words); }
 /* ---- ways to pay: fields are checked on leaving them and on Pay, and never redrawn while somebody types ---- */
 const RULES = {
@@ -111,7 +111,7 @@ const paper = (v) => `<article class="ui-paper doc" aria-label="Invoice ${v.no}"
   <ul class="lines">${v.lines.map((l) => `<li><span>${l[0]}<small>${l[1]}</small></span><span class="ui-num">${money(l[2])}</span></li>`).join('')}</ul>
   <dl class="ui-totals"><dt>Subtotal</dt><dd>${money(totalOf(v) / 1.1)}</dd><dt>GST 10%</dt><dd>${money(totalOf(v) / 11)}</dd><dt>Total</dt><dd>${money(totalOf(v))}</dd>${v.paid.map((p) => `<dt>${p[0]}</dt><dd>${money(-p[1])}</dd>`).join('')}<div class="ui-totals__sum"><dt>Left to pay</dt><dd>${money(leftOf(v))}</dd></div></dl></article>`;
 /* ---- a question, or the wrong person ---- */
-const HELP = '<div class="quiet"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="ask">Ask a question</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="wrong">Not for you?</button></div>';
+const HELP = '<div class="quiet"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="ask">Ask a question</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="wrong">Not for you?</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="https://pay.alderjoinery.example/i/7QK4-M2XD">Copy link for a colleague</button></div>';
 $('ask-f').addEventListener('submit', (e) => { e.preventDefault(); const t = $('q').value.trim(); setError('q', t ? '' : 'Write your question first'); if (!t) return $('q').focus(); $('q').value = ''; ui.close('ask'); document.querySelectorAll('[data-ui-dialog="ask"]').forEach((b) => { b.textContent = 'Question sent. Ask another'; }); ui.toast('Question sent to Alder Joinery', { kind: 'good' }); });
 /* ---- this option ---- */
 let v, S;

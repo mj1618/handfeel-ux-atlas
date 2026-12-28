@@ -93,9 +93,8 @@ Columns are 84% wide and snap, one per swipe. It opens on the first column that 
 
 ## Tested by agents, not by people
 
-- Feel: It answers before you ask: the red column names the task that has waited longest. The rest is the familiar board.
-- Reached 10 of 10 goals, 3.4 presses on average, ease 5.8 of 7
-- Easy: "9 days here" is the first thing you read, on a phone too; While you drag, the count already shows what the drop will do; The limit is changed where it is shown
-- Hard: No person filter: Tomas is found by his initials; The taller head costs about one card per column
-- Still open: The note about going over a limit carries the same green tick as an ordinary move.
+- Feel: It answers before you ask: the red column names the job that has waited longest. The rest is the familiar board.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.7 of 7
+- Easy: "9 days here" is on the first screen, on a phone too; The note after a move says when the next column is now over its limit; The limit is changed where it is shown
+- Hard: No search and no person filter; The taller head costs about one card per column; The name behind the initials needs a press
 - Verdict: ship

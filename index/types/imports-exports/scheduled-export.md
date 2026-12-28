@@ -85,3 +85,4 @@ One column with the days as seven equal buttons. Save stays at the bottom; the s
 
 - [Export dialog](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/take-it-out.md): Choose which rows, columns and file type, and see the first lines of the file.
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
+- [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.

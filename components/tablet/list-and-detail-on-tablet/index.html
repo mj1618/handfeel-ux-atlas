@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List and detail on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { display: flex; flex-direction: column; background: var(--surface-2); }
+  #size { height: 56px; flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; color: var(--text-muted); }
+  #size button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: none; color: var(--text); cursor: pointer; } #size button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  #stage { flex: 1; min-height: 0; width: 100%; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- handfeel:component:start -->
+<style>
+  .ld { position: relative; display: flex; width: 100%; height: 100%; overflow: hidden; background: var(--surface); color: var(--text); font-size: 16px; line-height: 23px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .ld button { border: 0; margin: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+  .ld svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ld-list { width: 330px; flex: none; display: flex; flex-direction: column; background: var(--bg); border-right: 1px solid var(--border); }
+  .ld-list h1 { margin: 0; padding: 24px 20px 12px; font-size: 26px; line-height: 32px; font-weight: 750; letter-spacing: -.01em; }
+  .ld-find { position: relative; margin: 0 14px 8px; } .ld-find svg { position: absolute; left: 11px; top: 10px; color: var(--text-muted); pointer-events: none; }
+  .ld-find input { width: 100%; height: 44px; padding: 0 10px 0 42px; border: 0; border-radius: 12px; background: var(--surface-2); font-size: 16px; } .ld-find input::placeholder { color: var(--text-muted); opacity: 1; }
+  .ld-rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 20px; position: relative; }
+  .ld-rows h2 { margin: 0; padding: 12px 12px 4px; font-size: 14px; line-height: 20px; font-weight: 650; color: var(--text-muted); }
+  .ld-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; padding: 10px 12px 11px 27px; border-radius: 12px; cursor: pointer; touch-action: pan-y; line-height: 21px; margin-bottom: 2px; }
+  .ld-row > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ld-row b { font-weight: 550; } .ld-row time { font-size: 14px; color: var(--text-muted); } .ld-row span { grid-column: 1 / -1; font-size: 15px; color: var(--text-muted); } .ld-row em { font-style: normal; font-weight: 650; color: var(--bad); }
+  .ld-row.is-new b { font-weight: 750; } .ld-row.is-new::before { content: ""; position: absolute; left: 10px; top: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .ld-row[aria-selected=true] { background: color-mix(in oklab, var(--accent) 15%, var(--bg)); } .ld-row[aria-selected=true] span, .ld-row[aria-selected=true] time { color: var(--text); }
+  .ld-row:focus-visible { outline-offset: -3px; } .ld-row.is-lifted { opacity: .35; }
+  .ld-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ld-bar { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 14px 0; } .ld .ld-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--accent); font-weight: 600; } .ld .ld-link[hidden] { display: none; }
+  .ld-bar #beside { margin-left: auto; } .ld .ld-link[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+  .ld-both { margin: 4px 24px 0; padding: 10px 16px; border-radius: 12px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); font-weight: 600; } .ld-both[hidden] { display: none; }
+  .ld-panes { flex: 1; min-height: 0; display: flex; }
+  .ld-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ld-pane + .ld-pane { border-left: 1px solid var(--border); }
+  .ld-read { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 26px 20px; }
+  .ld-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; } .ld-head h2 { margin: 0; padding: 4px 0; font-size: 26px; line-height: 33px; font-weight: 750; letter-spacing: -.01em; overflow-wrap: anywhere; } .ld-head h2:focus { outline: 0; } .ld .ld-x { width: 44px; height: 44px; margin-right: -12px; border-radius: 12px; display: grid; place-items: center; color: var(--text-muted); flex: none; }
+  .ld-sub { margin: 0 0 14px; color: var(--text-muted); font-size: 15px; }
+  .ld-pane dl { margin: 0 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(102px, 1fr)); gap: 12px 16px; padding: 16px 18px; border-radius: 14px; background: var(--bg); } .ld-pane dt { font-size: 14px; line-height: 19px; color: var(--text-muted); } .ld-pane dd { margin: 0; font-weight: 600; }
+  .is-two dl { grid-template-columns: 74px minmax(0, 1fr); gap: 0 10px; padding: 6px 14px; } .is-two dl div { display: contents; } .is-two dt, .is-two dd { padding: 7px 0; line-height: 21px; } .is-two dd { font-weight: 450; } .is-two dd.is-diff { font-weight: 750; }
+  .ld-read p { margin: 0 0 12px; max-width: 62ch; font-size: 17px; line-height: 27px; overflow-wrap: anywhere; } .ld-read .ld-sub { font-size: 15px; line-height: 22px; margin-bottom: 14px; }
+  .ld-mine { max-width: 62ch; margin-top: 18px; padding: 12px 16px 1px; border-radius: 14px; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); white-space: pre-wrap; } .ld-mine small { font-size: 14px; font-weight: 650; }
+  .ld-sk { height: 16px; margin: 14px 0; border-radius: 8px; background: var(--surface-2); }
+  .ld-warn { max-width: 460px; padding: 16px 18px 8px; border-radius: 14px; background: var(--bg); } .ld-warn b { display: block; font-size: 18px; line-height: 26px; } .ld-warn .ld-link { margin-left: -12px; }
+  .ld-reply { padding: 10px 20px 18px; display: flex; align-items: flex-end; gap: 10px; } .ld-reply textarea { flex: 1; min-width: 0; height: 52px; padding: 13px 18px; border: 1px solid var(--text-muted); border-radius: 26px; resize: none; background: var(--surface); font-size: 17px; line-height: 24px; user-select: text; -webkit-user-select: text; } .ld-reply textarea::placeholder { color: var(--text-muted); opacity: 1; } .ld-reply textarea:focus, .ld-reply textarea.has { height: 124px; border-radius: 18px; }
+  .ld .ld-send { height: 52px; padding: 0 22px; border-radius: 26px; background: var(--accent); color: var(--on-accent); font-weight: 650; } .ld .ld-send:disabled { background: var(--surface-2); color: var(--text-muted); } .ld-sent { flex: 1; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 8px 0 18px; border-radius: 26px; background: var(--bg); font-weight: 550; }
+  .ld-none { margin: auto; padding: 24px; text-align: center; max-width: 340px; color: var(--text-muted); } .ld-none b { display: block; font-size: 20px; line-height: 28px; color: var(--text); overflow-wrap: anywhere; } .ld-none .ld-link { margin-top: 8px; }
+  .ld-zones { position: absolute; z-index: 4; inset: 0; display: flex; gap: 12px; padding: 14px; background: color-mix(in oklab, var(--surface) 72%, transparent); } .ld-zones[hidden] { display: none; }
+  .ld-zones div { flex: 1; display: grid; place-items: center; padding: 20px; text-align: center; border-radius: 20px; background: var(--surface); border: 3px solid var(--border); font-size: 20px; line-height: 28px; font-weight: 650; } .ld-zones .is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .ld-ghost { position: fixed; z-index: 9; left: 0; top: 0; width: 290px; margin: 0; padding: 12px 18px; border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); pointer-events: none; line-height: 22px; } .ld-ghost * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ld-ghost span { color: var(--text-muted); font-size: 15px; }
+  /* Half of the screen: the list comes over the item from the left. A third: one at a time. */
+  .ld-veil { display: none; } .ld:not([data-mode=wide]) .ld-list { position: absolute; z-index: 6; inset: 0 auto 0 0; box-shadow: var(--shadow); transform: translateX(-105%); visibility: hidden; transition: transform var(--dur-2) var(--ease-out), visibility 0s var(--dur-2); }
+  .ld:not([data-mode=wide]).show-list .ld-list { transform: none; visibility: visible; transition: transform var(--dur-2) var(--ease-out); } .ld[data-mode=mid].show-list .ld-veil { display: block; position: absolute; z-index: 5; inset: 0; background: color-mix(in oklab, var(--text) 35%, transparent); }
+  .ld[data-mode=narrow] .ld-list { width: 100%; border: 0; box-shadow: none !important; } .ld[data-mode=narrow] .is-two { flex-direction: column; } .ld[data-mode=narrow] .ld-pane { min-height: 0; } .ld[data-mode=narrow] .is-two .ld-pane + .ld-pane { border-left: 0; border-top: 1px solid var(--border); } .ld[data-mode=narrow] .ld-read { padding: 8px 20px 14px; } .ld[data-mode=narrow] .ld-zones { flex-direction: column; }
+  @media (prefers-reduced-motion: reduce) { .ld * { transition: none !important; } }
+</style>
+<main class="ld" id="ld" data-mode="wide">
+  <section class="ld-list" id="list" aria-label="Enquiries">
+    <h1>Enquiries</h1>
+    <div class="ld-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Name, cottage or date" aria-label="Search enquiries" autocomplete="off"></div>
+    <div class="ld-rows" id="rows" role="listbox" aria-label="Enquiries" aria-multiselectable="true"></div>
+  </section>
+  <div class="ld-veil" id="veil"></div>
+  <section class="ld-main" id="main" aria-label="Open enquiry">
+    <div class="ld-bar"><button class="ld-link" id="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Enquiries</button><button class="ld-link" id="beside" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg><span>Compare</span></button></div>
+    <div class="ld-both" id="both" role="status" hidden></div>
+    <div class="ld-panes" id="panes"></div>
+    <div class="ld-zones" id="zones" hidden></div>
+  </section>
+</main>
+<script>
+/* Enquiries for five holiday cottages, the same job as in the web type. The first ten are written out, the rest are made from parts.
+   name | cottage | dates | guests | quote | when | stage | what it is about | message | what happens when it is opened */
+const E = `Priya Raman|Harbour Cottage|10–17 Jul|2 adults, 2 children|£1,240|2:52 pm|new|Is there a cot?|Hello,\\nWe would love to stay at Harbour Cottage in July. Our youngest will be ten months old. Do you have a cot, or shall we bring our own?\\nWe arrive by train, so the less we carry the better.\\nThank you, Priya|
+Theo Brannigan|Harbour Cottage|10–17 Jul|2 adults|£1,240|2:31 pm|new|Can we arrive early?|Hi,\\nIs the cottage free for that week? Our ferry lands at 11 in the morning, so it would help to drop the bags before noon.\\nWe can pay the whole amount today if that makes it easier.\\nTheo|
+Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Mill House|1–15 Aug|6 adults, 3 children|£4,860|2:06 pm|new|Two families, one house|Hello,\\nWe are two families and would like the whole house for two weeks. Is there room for three cars, and may we put up a small tent in the garden for the children?\\nKind regards, Annelise and Tomasz|slow
+Nadia Haddad|Garden Flat|5–8 Mar|2 adults|£390|1:28 pm|new|Is the flat step-free?|Good afternoon,\\nMy mother uses a wheelchair. Is there a step at the front door, and how wide is the bathroom door?\\nBest wishes, Nadia|
+Rowan Achterberg|Lakeside Cabin|12–19 Jul|5 adults, 2 children, 2 dogs|£1,980|12:51 pm|new|Is the garden fenced?|Hello, is the garden fenced? We bring two dogs.\\nRowan|gone
+Sunita Bhandari|Old Bakery|20–23 Feb|2 adults|£420|12:02 pm|waiting|Late arrival on Friday|Hi,\\nWe finish work at six and would arrive around eleven at night. Can we let ourselves in?\\nSunita|
+Callum Strachan|Lakeside Cabin|2–9 May|4 adults|£1,150|11:17 am|new|Do you hire out boats?|Hello,\\nIs there a boat or a canoe we can use, and do we need to bring life jackets?\\nCallum|fail
+Mei-Ling Hsu|Garden Flat|14–16 Feb|2 adults|£260|10:25 am|booked|Parking|Thank you for the booking. Where should we leave the car?\\nMei-Ling|
+Dorothea Quill|Mill House|3–10 Apr|8 adults|£2,480|9:18 am|new|Room for eight|Good morning,\\nWe are eight friends who have met every spring since school. Is there a table where all of us can sit together?\\nDorothea|
+Femi Adebayo|Old Bakery|24–27 Apr|3 adults|£510|5:50 pm|waiting|Three single beds|Hi, can the double bed be made up as two singles?\\nFemi|`.split('\n').map((l) => l.split('|'));
+{
+  const F = 'Hugh Katarzyna Beatrix Joel Gareth Wren Marguerite Sanjay Ailsa Pavel Imani Clara Owen Leila Marcus Ines Tove Daniel Grace Omar'.split(' '), L = 'Osei|Lindgren|Marchetti|Penhallow|Duval|Kulkarni|Drummond|Dvorak|Clarke|Nolan|Farrow|Whitfield|Tran|Carter|Alvarez|Parker|Reid'.split('|');
+  const C = [['Harbour Cottage', 178], ['Mill House', 330], ['Garden Flat', 128], ['Old Bakery', 145], ['Lakeside Cabin', 165]], M = [['Jan', 31], ['Feb', 28], ['Mar', 31], ['Apr', 30], ['May', 31], ['Jun', 30], ['Sep', 30], ['Oct', 31]];
+  const Q = [['Are dogs welcome?', 'We have one small dog who sleeps in his own basket. Is he welcome too?'], ['Is there wifi?', 'I need to join two video calls while we are there. Is the wifi good enough for that?'], ['Can we stay one more night?', 'Would it be possible to add the night before? We could then avoid the Friday traffic.'], ['How far is the beach?', 'How long is the walk to the beach, and is it a path a pushchair can manage?'], ['Is linen included?', 'Do you provide towels and bed linen, or should we bring our own?'], ['A quiet week', 'I am finishing a book and need a quiet place. Is there any building work nearby?']];
+  for (let i = 0; i < 70; i++) {
+    const n = F[i % 20], [c, p] = C[(i * 3 + 1) % 5], [m, len] = M[(i * 5 + 2) % 8], d = 1 + (i * 7) % (len - 9), k = 2 + (i * 5) % 6, a = 1 + (i % 4), [s, t] = Q[(i * 5) % 6];
+    E.push([`${n} ${L[(i * 7 + 3) % 17]}`, c, `${d}–${d + k} ${m}`, a === 1 ? '1 adult' : `${a} adults`, `£${(p * k).toLocaleString('en-GB')}`, i < 6 ? 'Yesterday' : `${27 - Math.floor(i / 4)} Dec`, i % 5 === 1 ? 'waiting' : 'booked', s, `Hello,\\n${t}\\nThank you, ${n}`, '']);
+  }
+}
+const ITEMS = E.map(([name, place, dates, guests, quote, when, stage, about, text, how], id) => ({ id, name, place, dates, guests, quote, when, stage, about, text: text.split('\\n'), how, unread: stage === 'new', group: id < 9 ? 'Today' : id < 16 ? 'Yesterday' : id < 40 ? 'Last week' : 'Earlier' }));
+const STAGE = { new: 'New', waiting: 'Waiting for guest', booked: 'Booked' };
+const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), first = (e) => e.name.split(' ')[0], get = (id) => ITEMS[id];
+const state = {}, undo = {}; let shown = ITEMS, open = [0], two = false, at = 0, followT = 0;
+const how = (e) => state[e.id] ?? e.how;
+
+function paintRows() {
+  const had = $('rows').contains(document.activeElement) && document.activeElement.matches('.ld-row');
+  const top = $('rows').scrollTop, q = $('q').value.trim(); let g = '', html = ''; if (!shown.some((e) => e.id === at)) at = shown[0]?.id ?? -1;
+  for (const e of shown) {
+    if (e.group !== g) html += `<h2 role="presentation">${g = e.group}</h2>`; const n = open.indexOf(e.id);
+    html += `<div class="ld-row${e.unread ? ' is-new' : ''}" role="option" data-id="${e.id}" aria-selected="${n >= 0}" tabindex="${e.id === at ? 0 : -1}" aria-label="${esc(e.name)}, ${e.place}, ${e.dates}. ${esc(e.about)}${e.unread ? ', unread' : ''}${two && n >= 0 ? `, open on the ${n ? 'right' : 'left'}` : ''}"><b>${esc(e.name)}</b><time>${two && n >= 0 ? (n ? 'Right' : 'Left') : e.when}</time><span>${e.place}, ${e.dates}</span><span>${e.draft ? `<em>Draft</em> ${esc(e.draft)}` : e.sent ? 'You answered' : esc(e.about)}</span></div>`;
+  }
+  $('rows').innerHTML = html || `<div class="ld-none" role="option" aria-disabled="true"><b>Nothing found for “${esc(q)}”</b>Try a surname or a cottage.<br><button class="ld-link" data-clear>Clear the search</button></div>`; $('rows').scrollTop = top; if (had) $('rows').querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
+}
+const FACTS = [['Cottage', 'place'], ['Dates', 'dates'], ['Guests', 'guests'], ['Price', 'quote'], ['Stage', 'stage']];
+function paneHTML(id, n) {
+  if (id == null) return `<article class="ld-pane"><div class="ld-none"><b>${two ? 'Now choose the second one' : `${ITEMS.filter((e) => e.stage === 'new').length} new enquiries`}</b>${two ? 'Tap an enquiry in the list, or drag it here.' : 'Tap one in the list to read it.'}<br>${two ? '<button class="ld-link" data-close>Stop comparing</button>' : '<button class="ld-link" data-first>Open the first one</button>'}</div></article>`;
+  const e = get(id), other = two && open[1 - n] != null ? get(open[1 - n]) : null, h = how(e);
+  const facts = `<dl>${FACTS.map(([t, k]) => `<div><dt>${t}</dt><dd class="${other && other[k] !== e[k] ? 'is-diff' : ''}">${k === 'stage' ? STAGE[e[k]] : e[k]}</dd></div>`).join('')}</dl>`;
+  const body = h === 'gone' ? '<div class="ld-warn"><b>This enquiry is gone</b>Rowan sent it twice, and Idris merged the two at 2:31 pm. Nothing is lost.<br><button class="ld-link" data-drop>Take it off my list</button></div>'
+    : h === 'fail' ? facts + '<div class="ld-warn"><b>The message did not load</b>There is no connection right now.<br><button class="ld-link" data-again>Try again</button></div>'
+    : h === 'slow' ? facts + '<div role="status" aria-label="Loading the message"><div class="ld-sk"></div><div class="ld-sk"></div><div class="ld-sk" style="width:60%"></div></div>'
+    : facts + e.text.map((p) => `<p>${esc(p)}</p>`).join('') + (e.sent ? `<div class="ld-mine"><small>You, just now</small><p>${esc(e.sent)}</p></div>` : '');
+  const reply = h === 'gone' ? '' : undo[id] ? `<div class="ld-reply"><div class="ld-sent" role="status">Sent to ${esc(first(e))}<button class="ld-link" data-undo>Undo</button></div></div>` : `<div class="ld-reply"><textarea class="${e.draft ? 'has' : ''}" aria-label="Reply to ${esc(first(e))}" placeholder="Reply to ${esc(first(e))}">${esc(e.draft || '')}</textarea><button class="ld-send"${e.draft?.trim() ? '' : ' disabled'}>Send</button></div>`;
+  return `<article class="ld-pane" data-n="${n}" aria-label="${esc(e.name)}"><div class="ld-read"><div class="ld-head"><h2 tabindex="-1">${esc(e.name)}</h2>${two ? `<button class="ld-x" data-close aria-label="Close ${esc(e.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>` : ''}</div><p class="ld-sub">${esc(e.about)}, ${e.when}</p>${body}</div>${reply}</article>`;
+}
+function paint() {
+  const tops = {}; document.querySelectorAll('.ld-pane[data-id]').forEach((p) => { tops[p.dataset.id] = p.querySelector('.ld-read').scrollTop; });
+  $('panes').className = `ld-panes${two ? ' is-two' : ''}`; $('panes').innerHTML = paneHTML(open[0], 0) + (two ? paneHTML(open[1], 1) : '');
+  document.querySelectorAll('.ld-pane[data-n]').forEach((p) => { p.dataset.id = open[+p.dataset.n]; p.querySelector('.ld-read').scrollTop = tops[p.dataset.id] || 0; });
+  const [a, b] = open.map(get), same = two && a && b && a.place === b.place && a.dates === b.dates; $('both').hidden = !same; $('both').textContent = same ? `Both want ${a.place}, ${a.dates}` : '';
+  $('beside').setAttribute('aria-pressed', two); $('beside').lastElementChild.textContent = two ? 'Stop comparing' : 'Compare'; $('beside').hidden = open[0] == null; paintRows(); layout();
+}
+function arrived(id) { const e = get(id); if (!e) return; if (!hf.preview) setTimeout(() => { if (open.includes(id) && e.unread) { e.unread = false; paintRows(); } }, 800); if (how(e) === 'slow') setTimeout(() => { state[id] = ''; if (open.includes(id)) paint(); }, 1500); }
+/* n is the side: 0 left, 1 right. While two are open a tap in the list changes the right one and the left one stays. */
+function show(id, n = two ? 1 : 0) {
+  if (open.includes(id) && open.length > 1) { if (open.indexOf(id) !== n) open.reverse(); } else if (n === 1 && open[0] === id) return hf.announce('Already open on the left'); else open[n] = id;
+  two = open.length > 1 || (two && open.length === 1); at = id; Object.keys(undo).forEach((k) => delete undo[k]); paint(); arrived(id); hf.announce(two ? `${get(id).name}, on the ${n ? 'right' : 'left'}` : get(id).name);
+}
+function shut(n) { const rest = open.filter((_, i) => i !== n); two = false; open = rest.length ? rest : open.slice(0, 1); paint(); if (!hf.preview) $('panes').querySelector('h2')?.focus({ preventScroll: true }); }
+function drawer(on) { $('ld').classList.toggle('show-list', on); layout(); if (hf.preview || $('ld').dataset.mode === 'wide') return; if (on) $('rows').querySelector('[tabindex="0"]')?.focus({ preventScroll: true }); else [...$('panes').querySelectorAll('h2')].at(-1)?.focus({ preventScroll: true }); }
+function layout() { const m = $('ld').dataset.mode, on = $('ld').classList.contains('show-list'); $('menu').hidden = m === 'wide'; $('list').inert = m !== 'wide' && !on; $('main').inert = m !== 'wide' && on; }
+new ResizeObserver(([r]) => { const w = r.contentRect.width; $('ld').dataset.mode = w >= 860 ? 'wide' : w >= 520 ? 'mid' : 'narrow'; layout(); }).observe($('ld'));
+
+/* Lift a row, by holding it or by pulling it sideways, and drop it on a side. */
+let g = null;
+$('rows').addEventListener('pointerdown', (e) => { const r = e.target.closest('.ld-row'); if (!r || !e.isPrimary || e.button) return; g = { id: +r.dataset.id, p: e.pointerId, x: e.clientX, y: e.clientY, t: setTimeout(() => lift(e.clientX, e.clientY), 380) }; });
+function lift(x, y) {
+  clearTimeout(g.t); g.up = true; const e = get(g.id); if (!hf.preview) navigator.vibrate?.(10); try { $('ld').setPointerCapture(g.p); } catch { /* the demo card has no pointer */ }
+  g.el = document.createElement('div'); g.el.className = 'ld-ghost'; g.el.innerHTML = `<b>${esc(e.name)}</b><span>${e.place}, ${e.dates}</span>`; $('ld').append(g.el);
+  $('rows').querySelector(`[data-id="${g.id}"]`)?.classList.add('is-lifted'); const a = get(open[0]);
+  $('zones').innerHTML = !a || (a.id === g.id && !two) ? `<div>Open ${esc(first(e))}</div>` : two && open[1] != null ? open.map((i) => `<div>In place of ${esc(first(get(i)))}</div>`).join('') : `<div>In place of ${esc(first(a))}</div><div>Next to ${esc(first(a))}</div>`;
+  $('zones').hidden = false; drag(x, y);
+}
+function drag(x, y) {
+  g.el.style.transform = `translate(${Math.max(4, Math.min(innerWidth - 296, x - 60))}px, ${y - 74}px) rotate(-1.5deg)`; if ($('ld').dataset.mode !== 'wide' && Math.abs(x - g.x) > 60) $('ld').classList.remove('show-list');
+  const listOpen = $('ld').classList.contains('show-list') && $('ld').dataset.mode !== 'wide'; g.zone = -1; [...$('zones').children].forEach((z, i) => { const b = z.getBoundingClientRect(), on = !listOpen && x > b.left && x < b.right && y > b.top && y < b.bottom; z.classList.toggle('is-on', on); if (on) g.zone = i; });
+}
+addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.p) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (g.up) return drag(e.clientX, e.clientY); if (Math.hypot(dx, dy) < 10) return; if (Math.abs(dx) > Math.abs(dy) * 1.3) lift(e.clientX, e.clientY); else { clearTimeout(g.t); g = null; } });
+addEventListener('touchmove', (e) => { if (g?.up) e.preventDefault(); }, { passive: false });
+function drop(cancel) { if (!g) return; clearTimeout(g.t); const was = g; g = null; if (!was.up) return; was.el.remove(); $('zones').hidden = true; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 30); if (cancel || !(was.zone >= 0)) { paint(); return; } const n = $('zones').children.length; $('ld').classList.remove('show-list'); show(was.id, n > 1 ? was.zone : 0); }
+const stop = (e) => { e.stopPropagation(); e.preventDefault(); };
+addEventListener('pointerup', (e) => { if (e.pointerId === g?.p) drop(); }); addEventListener('pointercancel', (e) => { if (e.pointerId === g?.p) drop(true); }); $('rows').addEventListener('contextmenu', (e) => e.preventDefault());
+
+$('rows').addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) { $('q').value = ''; $('q').dispatchEvent(new Event('input')); return $('q').focus(); } const r = e.target.closest('.ld-row'); if (!r) return; show(+r.dataset.id); $('rows').querySelector('[tabindex="0"]')?.focus({ preventScroll: true }); if ($('ld').dataset.mode !== 'wide') drawer(false); });
+$('rows').addEventListener('keydown', (e) => {
+  const i = shown.findIndex((x) => x.id === at), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: shown.length - 1, PageDown: i + 7, PageUp: i - 7 }[e.key];
+  if (to !== undefined) { e.preventDefault(); const n = shown[Math.max(0, Math.min(shown.length - 1, to))]; at = n.id; paintRows(); const r = $('rows').querySelector('[tabindex="0"]'); r.focus({ preventScroll: true }); r.scrollIntoView({ block: 'nearest' }); clearTimeout(followT); if (!two && $('ld').dataset.mode === 'wide') followT = setTimeout(() => { show(n.id); $('rows').querySelector('[tabindex="0"]').focus({ preventScroll: true }); }, 90); }
+  if (e.key === 'Enter' && e.target.closest('.ld-row')) { e.preventDefault(); clearTimeout(followT); if (e.shiftKey && !two && open[0] != null) { two = true; paint(); return hf.announce('Now choose the second one'); } show(at); if ($('ld').dataset.mode !== 'wide') drawer(false); else $('rows').querySelector('[tabindex="0"]').focus({ preventScroll: true }); }
+});
+$('q').addEventListener('input', () => { const w = $('q').value.trim().toLowerCase().split(/\s+/); shown = ITEMS.filter((e) => e.stage !== 'gone' && w.every((x) => `${e.name} ${e.place} ${e.dates} ${e.about}`.toLowerCase().includes(x))); $('rows').scrollTop = 0; paintRows(); hf.announce(`${shown.length} found`); });
+$('beside').addEventListener('click', () => { if (two) return shut(1); two = true; paint(); hf.announce('Now choose the second one'); if ($('ld').dataset.mode !== 'wide') drawer(true); });
+$('menu').addEventListener('click', () => drawer(true)); $('veil').addEventListener('click', () => drawer(false));
+$('panes').addEventListener('input', (e) => { const p = e.target.closest('.ld-pane'), it = get(+p.dataset.id); it.draft = e.target.value; e.target.classList.toggle('has', !!it.draft); p.querySelector('.ld-send').disabled = !it.draft.trim(); paintRows(); });
+$('panes').addEventListener('click', (ev) => {
+  const p = ev.target.closest('.ld-pane'), b = ev.target.closest('button'); if (!b) return; const n = p.dataset.n === undefined ? 1 : +p.dataset.n, e = get(+p.dataset.id), again = (sel) => $('panes').querySelector(`[data-n="${n}"] ${sel}`)?.focus({ preventScroll: true });
+  if ('first' in b.dataset) return show(shown[0].id); if ('close' in b.dataset) return shut(n);
+  if (b.matches('.ld-send')) { undo[e.id] = { sent: e.sent, stage: e.stage, text: e.draft }; e.sent = e.draft.trim(); e.draft = ''; if (e.stage === 'new') e.stage = 'waiting'; paint(); hf.announce(`Sent to ${first(e)}`); $('panes').querySelector(`[data-n="${n}"] .ld-read`).scrollTop = 1e6; again('[data-undo]'); setTimeout(() => { if (undo[e.id]) { delete undo[e.id]; if (!document.activeElement?.matches('textarea')) paint(); } }, 10000); }
+  if ('undo' in b.dataset) { const u = undo[e.id]; delete undo[e.id]; e.sent = u.sent; e.stage = u.stage; e.draft = u.text; paint(); again('textarea'); const t = $('panes').querySelector(`[data-n="${n}"] textarea`); t.setSelectionRange(1e6, 1e6); }
+  if ('again' in b.dataset) { state[e.id] = 'slow'; paint(); arrived(e.id); again('h2'); }
+  if ('drop' in b.dataset) { e.stage = 'gone'; shown = shown.filter((x) => x !== e); open = open.filter((i) => i !== e.id); two = false; paint(); $('panes').querySelector('button, h2')?.focus(); }
+});
+addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (g) return drop(true); if ($('ld').classList.contains('show-list') && $('ld').dataset.mode !== 'wide') return drawer(false); if (document.activeElement?.matches('textarea')) return document.activeElement.blur(); if (two) shut(1); });
+paint(); arrived(0);
+if (hf.preview) { /* Theo is pulled out of the list and set down next to Priya. */
+  let k = 0; const a = [340, 210], b = [840, 420], pull = () => { g = { id: 1, p: -1, x: 150, y: 210 }; lift(...a); }, move = () => { let i = 0; const t = setInterval(() => { if (!g?.up) return clearInterval(t); i += hf.reducedMotion ? 1 : .04; drag(a[0] + (b[0] - a[0]) * Math.min(1, i), a[1] + (b[1] - a[1]) * Math.min(1, i)); if (i >= 1) clearInterval(t); }, 16); };
+  const steps = [() => shut(1), pull, move, () => drop(), () => {}, () => {}]; show(1, 1);
+  setInterval(() => { if (!hf.paused && !document.hidden) steps[k++ % steps.length](); }, 1500);
+}
+</script>
+<!-- handfeel:component:end -->
+</div>
+<div id="size" role="group" aria-label="Width of the app">App takes<button data-w="100%" aria-pressed="true">the full screen</button><button data-w="640px" aria-pressed="false">about half</button><button data-w="360px" aria-pressed="false">a third</button></div>
+<script>
+  if (hf.preview) document.getElementById('size').remove();
+  else document.getElementById('size').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.getElementById('stage').style.width = `min(100%, ${b.dataset.w})`; document.querySelectorAll('#size button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+</script>
+</body>
+</html>

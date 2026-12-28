@@ -48,7 +48,7 @@
   </main>
 </div>
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="drawer" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Mistral Street Clinic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main, in the drawer"><ul class="ui-nav" data-nav></ul></nav></div></dialog>
-<div class="ui-popover ui-popover--flush" id="menu" popover="manual"><div class="ui-listbox slash" id="hits" role="listbox" aria-label="Put here"></div></div>
+<div class="ui-popover ui-popover--flush" id="menu" popover="manual"><div class="ui-listbox slash" id="hits" role="listbox" aria-label="Insert"></div></div>
 
 <script>
 /* ---- The clinic. The same people, days and screens in every launcher option. ---- */
@@ -91,9 +91,10 @@ function skips(q, words) {
 }
 function score(t, query) {
   const q = fold(query.trim()), name = fold(t.name), parts = name.split(/[\s-]+/), ws = q.split(/\s+/), rest = fold(`${t.sub ?? ''} ${t.words ?? ''}`).split(/[\s,-]+/);
+  const digits = q.replace(/\s/g, ''); if (/^\d{4,}$/.test(digits)) return parts.includes(digits) ? 95 : fold(t.phone ?? '').replace(/\s/g, '').includes(digits) ? 85 : rest.includes(digits) ? 45 : 0; // a phone or invoice number, typed with or without spaces
   if (name === q) return 100; if (name.startsWith(q)) return 90; if (ws.every((w) => parts.some((p) => p.startsWith(w)))) return 80;
   if (q.length > 2 && !/\s/.test(q) && skips(q, parts)) return 70; if (ws.every((w) => [...parts, ...rest].some((p) => p.startsWith(w)))) return 50;
-  return q.replace(/\s/g, '').length > 3 && /^\d/.test(q) && fold(t.phone ?? '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) ? 45 : 0;
+  return 0;
 }
 const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
 
@@ -140,21 +141,22 @@ const BLOCKS = [
   { group: 'About Ondine', cmd: 'details', name: 'Patient details', sub: 'Name, date of birth and phone', icon: 'user', words: 'born dob phone name', put: () => after(`<dl class="ui-dl" contenteditable="false"><dt>Patient</dt><dd>${about.name}</dd><dt>Born</dt><dd>${about.born}</dd><dt>Phone</dt><dd>${about.phone}</dd></dl>`) },
   { cmd: 'next', name: 'Next appointment', sub: () => when(next('ondine')), icon: 'calendar', words: 'visit booking date', put: () => text(`${when(next('ondine')).replace('Today', '28 December')} with ${next('ondine').with}`) },
   { cmd: 'visits', name: 'Visits so far', sub: '6 since 2 November', icon: 'history', words: 'history sessions appointments', put: () => text('6 visits since 2 November 2026') },
-  { group: 'Wording we use often', cmd: 'scan', name: 'Ask for a scan', sub: 'Please arrange an MRI of the ...', icon: 'image', words: 'mri xray imaging request', put: () => text('Please arrange an MRI of the right knee and send the report to this clinic.') },
+  { group: 'Saved text', cmd: 'scan', name: 'Ask for a scan', sub: 'Please arrange an MRI of the ...', icon: 'image', words: 'mri xray imaging request', put: () => text('Please arrange an MRI of the right knee and send the report to this clinic.') },
   { cmd: 'sign', name: 'Sign off', sub: 'Kind regards, and your name', icon: 'edit', words: 'signature regards bye end', put: () => after('<p>Kind regards,<br>Hana Field<br>Physiotherapist, Mistral Street Clinic</p>') },
 ];
 view = { kind: 'draft', id: 'draft', name: 'Referral to Dr Amara Voss', screen: () => `<div class="paper" id="paper">
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Referral to Dr Amara Voss</h1></div></header><p class="ui-small ui-muted" id="saved">About ${about.name}. Type / to put something in.</p>
-  <button class="ui-btn ui-btn--ghost ui-btn--icon plus" id="plus" type="button" aria-label="Put something in" aria-haspopup="listbox"><i data-ui-icon="plus"></i><span class="only-phone">Put something in</span></button>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Referral to Dr Amara Voss</h1></div></header><p class="ui-small ui-muted" id="saved">About ${about.name}. Type / to insert.</p>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon plus" id="plus" type="button" aria-label="Insert" aria-haspopup="listbox"><i data-ui-icon="plus"></i><span class="only-phone">Insert</span></button>
   <div class="letter" id="letter" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Letter" aria-haspopup="listbox" aria-expanded="false" aria-controls="hits" spellcheck="false"><p>Dear Dr Voss,</p><p>Thank you for seeing Ondine, who has had pain in her right knee since a fall on 24 October. Stairs and/or kneeling make it worse.</p><p><br></p></div></div>` };
 draw();
+document.execCommand('defaultParagraphSeparator', false, 'p');
 const letter = $('#letter'), plus = $('#plus');
 
 /* ---- where the cursor is ---- */
 const range = () => { const s = getSelection(); return s.rangeCount && letter.contains(s.anchorNode) ? s.getRangeAt(0) : null; };
 const line = () => { let n = range()?.startContainer; while (n && n.parentNode !== letter) n = n.parentNode; return n?.nodeType === 1 ? n : null; };
 const caret = (node, at = 0) => { const r = document.createRange(); r.setStart(node, at); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-const spot = () => { const r = range()?.cloneRange(); if (!r) return null; let b = r.getClientRects()[0]; if (!b) b = line()?.getBoundingClientRect(); return b && { x: b.left, y: b.top, bottom: b.bottom || b.top + 26 }; };
+const spot = () => { const r = range()?.cloneRange(), t = typed(); if (!r) return null; if (t) r.setStart(t.node, t.from); /* the menu stays under the slash while people type on */ let b = r.getClientRects()[0]; if (!b) b = line()?.getBoundingClientRect(); return b && { x: b.left, y: b.top, bottom: b.bottom || b.top + 26 }; };
 /* "/hea" just before the cursor, at the start of a line or after a space. "and/or" and dates never open the menu. */
 function typed() { const r = range(); if (!r?.collapsed || r.startContainer.nodeType !== 3) return null; const m = /(?:^|\s)\/([\p{L}\d]{0,14})$/u.exec(r.startContainer.data.slice(0, r.startOffset)); return m && { node: r.startContainer, from: r.startOffset - m[1].length - 1, to: r.startOffset, query: m[1] }; }
 
@@ -175,8 +177,16 @@ function shut() { byPlus = false; if (isOpen()) ui.hide(menu); letter.setAttribu
 function look() { hint(); const t = typed(); if (!t) { refused = null; return byPlus ? null : shut(); } if (refused === t.node) return; open(t.query); }
 
 /* ---- putting it in ---- */
-let undo = [];
-const keep = () => { undo.push(letter.innerHTML); };
+/* One history for typing and inserting, so an undo never takes more than the last thing: a run of typing, or one insert. The browser's own history breaks when script changes the text. */
+const path = (n) => { const p = []; while (n !== letter) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; };
+const now = () => { const r = range(); return { html: letter.innerHTML, at: r ? [path(r.startContainer), r.startOffset] : null }; };
+let undo = [], redo = [], last = 0;
+const keep = (typing) => { const t = Date.now(); if (typing && t - last < 700 && undo.length) { last = t; return; } last = typing ? t : 0; undo.push(now()); redo = []; };
+function step(from, to) {
+  if (!from.length) return; to.push(now()); const s = from.pop(); letter.innerHTML = s.html; last = 0;
+  if (s.at) { const n = s.at[0].reduce((x, i) => x?.childNodes[i], letter) ?? letter.lastElementChild; caret(n, Math.min(s.at[1], n.nodeType === 3 ? n.length : n.childNodes.length)); }
+  shut(); refused = typed()?.node; hint();
+}
 function put(b) {
   if (!b) return; letter.focus(); keep(); const t = typed(); if (t) { t.node.deleteData(t.from, t.to - t.from); caret(t.node, t.from); } else if (!range()) caret(letter.lastElementChild);
   shut(); (BLOCKS.find((x) => x.cmd === b.cmd)).put(); hint(); $('#saved').textContent = 'Draft saved'; ui.say(`${b.name} added`);
@@ -186,16 +196,18 @@ function block(tag, inner = '<br>') { const l = line(), el = document.createElem
 function after(markup) { const l = line(), box = document.createElement('div'); box.innerHTML = markup; const el = box.firstChild, p = document.createElement('p'); p.innerHTML = '<br>'; if (bare(l)) l.replaceWith(el); else l.after(el); el.after(p); caret(p); }
 function text(words) { const r = range(); r.deleteContents(); const n = document.createTextNode(words); r.insertNode(n); n.parentNode.querySelector('br')?.remove(); caret(n, words.length); }
 function hint() {
-  $$('.is-blank', letter).forEach((p) => p.classList.remove('is-blank')); const l = line(); if (l?.matches('p') && !l.textContent) { l.classList.add('is-blank'); l.dataset.hint = matchMedia('(pointer: coarse)').matches ? 'Write, or type /' : 'Write, or type / to put something in'; }
+  $$('.is-blank', letter).forEach((p) => p.classList.remove('is-blank')); const l = line(); if (l?.matches('p') && !l.textContent) { l.classList.add('is-blank'); l.dataset.hint = matchMedia('(pointer: coarse)').matches ? 'Write, or type /' : 'Write, or type / to insert'; }
   if (l && !matchMedia('(max-width: 860px)').matches) plus.style.top = `${l.getBoundingClientRect().top - $('#paper').getBoundingClientRect().top + Math.min(26, l.offsetHeight) / 2 - plus.offsetHeight / 2}px`;
 }
 letter.addEventListener('input', look); document.addEventListener('selectionchange', () => { if (!range()) return; if (isOpen() && !typed() && !byPlus) shut(); hint(); });
 letter.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && isOpen()) { e.preventDefault(); refused = typed()?.node; shut(); } // the slash stays, as the plain character it is
   else if (e.key === 'Tab' && isOpen() && nav.active) { e.preventDefault(); put(shown[nav.active.dataset.i]); }
-  else if (ui.isKey(e, 'mod+z') && undo.length) { e.preventDefault(); letter.innerHTML = undo.pop(); caret(letter.lastElementChild); shut(); hint(); }
+  else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); step(undo, redo); } else if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); step(redo, undo); }
 }, true);
-letter.addEventListener('beforeinput', (e) => { if (e.inputType !== 'historyUndo' && e.inputType.startsWith('insert') && e.data !== null) { if (!byPlus) return; shut(); } });
+letter.addEventListener('beforeinput', (e) => {
+  if (/^history/.test(e.inputType)) { e.preventDefault(); return e.inputType === 'historyUndo' ? step(undo, redo) : step(redo, undo); }
+  if (!e.isComposing) keep(e.inputType === 'insertText' || e.inputType === 'deleteContentBackward'); if (e.inputType !== 'historyUndo' && e.inputType.startsWith('insert') && e.data !== null) { if (!byPlus) return; shut(); } });
 letter.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== letter) shut(); }, 0));
 plus.addEventListener('pointerdown', (e) => e.preventDefault());
 plus.addEventListener('click', () => { if (isOpen()) return shut(); letter.focus(); if (!range()) caret(letter.lastElementChild); byPlus = true; open(''); });

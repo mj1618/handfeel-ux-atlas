@@ -4,7 +4,7 @@
 Drag the map under a pin to show the exact gate or door.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Building sites, farms, events, campuses and back entrances
 - Avoid when: The postal address is enough for the person who has to find it
@@ -93,3 +93,12 @@ Search on top, then the map at 340 px so there is page left to scroll with, then
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
+
+## Tested by agents, not by people
+
+- Feel: The only one that can say exactly where. More looking and dragging than an address needs.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.5 of 7
+- Easy: Dragged the map to the back of the building, added a note, saved: four presses; It says how far the pin is from the front door
+- Hard: The search does not forgive a swapped letter; The new house became Near 26 Station Road, so the label still needs a real address
+- Still open: Search has no spelling tolerance; No field for a flat number
+- Verdict: ship-with-caveats

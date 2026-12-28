@@ -7,17 +7,17 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: First set-up of branding, by somebody who has a logo file and no codes
-- Avoid when: People have a brand guide: a code is exact, a picture is close
+- Avoid when: People have a brand guide and no wish to upload anything: a plain code field is shorter
 - Gains: Nobody has to know a code; The page looks like the company after one upload; Works without a server: the picture can be read in the browser
-- Costs: A blurred or photographed logo gives colours that are slightly off; A black logo gives nothing to choose from; The most used colour is not always the brand colour; No field for a code: somebody who has one is stuck
+- Costs: A blurred or photographed logo gives colours that are slightly off; A black logo gives nothing to choose from; The most used colour is not always the brand colour; A code from a designer is one step away, behind a link, and always becomes the main colour first
 - Seen in: Copper (fills in two brand colours from the logo), Duda (up to eight colours from the logo in the theme picker)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/from-logo.html (add `?state=no-logo`, `?state=black-only`, `?state=many-colours`, `?state=wrong-file`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/from-logo.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/colour-pickers/previews/from-logo-phone.jpg)
 
 ## Anatomy
 
-1. Your logo on white, with Replace logo. Before the upload: a drop area
-2. Main colour: the colours found, as swatches with a plain name
+1. Your logo on white, with Replace logo and one line: A colour is missing? Press it in the logo, or enter its code. Before the upload: a drop area
+2. Main colour: the colours found, as swatches with a plain name, up to seven in one row
 3. Button colour: the same swatches again
 4. Beside it the real invoice with the logo, the band and the button
 5. Save colours
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 1. Drop the logo. The colours appear at once, two are already chosen, and the invoice shows them
 2. Press another swatch in either row if the choice is wrong
-3. A colour is missing: press the spot in the logo. It joins both rows and becomes the main colour
+3. A colour is missing: press the spot in the logo, or press enter its code, type it and press Add. It joins both rows and becomes the main colour
 4. Save colours
 
 ## Behaviour
@@ -38,26 +38,28 @@ Rebuild it with the product's own components.
 - The picture is read in the browser and shrunk first, so it takes no noticeable time
 - A new logo replaces the found colours and both choices
 - PNG, JPG and SVG up to 5 MB
+- Two colours with the same name, such as two navies, show their codes in place of the name
 
 ## States
 
 - No logo: drop area, the invoice in grey with the name in place of the logo
 - Found: two to six colours
-- Black only: Your logo is black only. Stay with black, or add a colour. Four ready colours stand next to the black
-- Many colours: the six most used; the rest by pressing the logo
+- Black only: Your logo is black only. Choose another colour below, or enter its code. Four ready colours stand next to the black
+- Many colours: the six most used; the rest by pressing the logo or by code
 - All white: We found no colour in this logo: it is all white. Use the dark version of your logo.
 - Not a picture, too large, cannot be opened: the name of the file, what is wrong, what to do
+- Wrong code: Use 6 letters or numbers, such as #0B7A82.
 
 ## Keyboard
 
 - Enter or Space on the drop area: choose a file
-- Tab: Replace logo, main colour, button colour, Save
+- Tab: enter its code, Replace logo, main colour, button colour, Save
 - Arrow keys in a row: the next colour, chosen at once
-- Pressing a spot in the logo needs a pointer. Offer a code field where the brand must be exact
+- Pressing a spot in the logo needs a pointer. Entering the code does the same from the keyboard: Enter adds it, Escape closes the field
 
 ## On a phone
 
-The result is a low strip that sticks to the top: band, amount, button. The drop area opens photos and files. Swatches are at least 56 px wide and wrap.
+The result is a low strip that sticks to the top: band, amount, button. The drop area opens photos and files. Five swatches fill a row; six or seven get narrower and stay in one row.
 
 ## Accessibility
 
@@ -84,9 +86,9 @@ The result is a low strip that sticks to the top: band, amount, button. The drop
 
 ## Tested by agents, not by people
 
-- Feel: A small wonder on first use: drop the file and the invoice looks like yours.
-- Reached 8 of 10 goals, 0.8 presses on average, ease 5.4 of 7
-- Easy: One upload filled in both colours, and both codes matched the file exactly; A small patch that was left out can be pressed in the logo; A PDF and an all white logo each got a message that says what to do
-- Hard: A code from a designer has nowhere to go; A picture with many tones gives two swatches called Red and two called Blue; Pressing a spot in the logo needs a pointer
-- Still open: Colours that are missing cannot be added with the keyboard.
-- Verdict: ship-with-caveats
+- Feel: Drop the file and the invoice looks like yours. Best on the first day, seldom needed after.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.2 of 7
+- Easy: One upload filled in both colours; A colour that was left out can be pressed in the logo or entered by code; A black logo still gives something to choose from
+- Hard: The code field is behind a link; The most used colour is taken as the main one, right or not
+- Still open: Saving has no Undo in its message.
+- Verdict: ship

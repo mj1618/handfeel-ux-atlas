@@ -126,7 +126,9 @@
       <div class="ui-control${o.ro ? ' ro' : ''}" id="${id}-box"><button type="button" class="chip"${o.small ? ` id="${id}-b"` : ''}${o.ro ? ' disabled' : ''}${o.off ? ' disabled' : ''}${o.open || o.off || o.ro ? '' : ` data-ui-popover="${id}-p" data-ui-anchor="${id}-box"`} aria-label="Open the colour picker"></button><input class="ui-input" id="${id}" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="${o.optional ? 'None' : ''}" aria-describedby="${id}-m"${o.off ? ' disabled' : ''}${o.ro ? ' readonly' : ''}>${dropper ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-drop aria-label="Pick a colour from the screen" data-ui-tip="Pick from the screen"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m11.5 5.5 3 3M12.8 6.8l1.9-1.9a1.8 1.8 0 0 0-2.6-2.6l-1.9 1.9M10.8 5.2 4 12v2.5L3 17l2.5-1H8l6.8-6.8"/></svg></button>` : ''}${o.ro ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="${paint(o.value)}" aria-label="Copy the colour code"><i data-ui-icon="copy sm"></i></button>` : ''}</div>
       <p class="ui-help" id="${id}-m"></p>${o.open ? panel : o.off || o.ro ? '' : `<div class="ui-popover ui-popover--sheet" id="${id}-p" popover aria-label="Pick a colour">${panel}</div>`}`;
     const $ = (s) => box.querySelector(s), input = $(`#${id}`), second = $(`#${id}-2`), chip = $('.chip'), msg = $(`#${id}-m`), area = $('.area'), hue = $('.hue'), live = !!area;
-    const f = fields[o.id] = { code: o.value ?? null, before: o.value ?? null, hsv: { h: 200, s: .7, v: .6 } };
+    /* before: the saved colour. It stays while people try things, also when the panel is closed and opened again */
+    const f = fields[o.id] = { code: o.value ?? null, before: o.value ?? null, hsv: { h: 200, s: .7, v: .6 }, last: o.value ?? null, trail: [], typed: false };
+    f.commit = () => { if (f.code !== f.last) { f.trail.push(f.last); f.last = f.code; } };
     const tell = (text, bad) => { msg.className = bad ? 'ui-error' : 'ui-help'; msg.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; msg.hidden = !text; input.setAttribute('aria-invalid', !!bad); };
     f.draw = () => {
       chip.classList.toggle('is-empty', !f.code); if (f.code) chip.style.setProperty('--c', paint(f.code)); else chip.style.removeProperty('--c');
@@ -145,18 +147,23 @@
     /* from: the box being typed in is left alone */
     f.set = (code, from) => { f.code = code; if (code && from !== 'panel') toHsv(code, f.hsv); for (const el of [input, second]) if (el && el !== from) el.value = code ? paint(code) : ''; if (code || o.optional) tell(o.hint ?? ''); f.draw(); };
     const BAD = 'Use 6 letters or numbers, such as #0B7A82.';
-    f.settle = (el) => {
+    f.settle = (el) => { f.typed = false; f.take(el); f.commit(); };
+    f.take = (el) => {
       const t = el.value.trim(); if (f.code && t === paint(f.code)) return; if (!t) { if (o.optional) return f.set(null); el.value = ''; return tell('Enter a colour, or press the square to pick one.', true); }
       const r = read(t); if (!r) return tell(BAD, true);
       f.set(r.code); if (r.other || r.thin) tell(r.thin ? 'Transparency was left out: this colour is always solid.' : `Read from ${ui.escape(t)}.`);
     };
     for (const el of [input, second]) if (el) {
-      el.addEventListener('input', () => { if (whole(el.value)) { const r = read(el.value); if (r) f.set(r.code, el); } });
+      el.addEventListener('input', () => { f.typed = true; if (whole(el.value)) { const r = read(el.value); if (r) f.set(r.code, el); } });
       el.addEventListener('change', () => f.settle(el));
-      el.addEventListener('focus', () => { f.last = f.code; el.select(); });
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && el === second) { e.preventDefault(); f.settle(el); } if (e.key === 'Escape' && el === input && el.value !== (f.last ? paint(f.last) : '')) { e.preventDefault(); f.set(f.last ?? null); } });
+      el.addEventListener('focus', () => { f.commit(); el.select(); });
+      el.addEventListener('keydown', (e) => { 
+        /* The first Enter takes the code and saves nothing. Writing the code back empties the browser's own undo, so the field keeps its colours itself */
+        if (e.key === 'Enter' && (f.typed || el === second)) { e.preventDefault(); f.settle(el); }
+        if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !f.typed && f.trail.length) { e.preventDefault(); f.last = f.trail.pop(); f.set(f.last); el.select(); }
+        if (e.key === 'Escape' && el === input && el.value !== (f.last ? paint(f.last) : '')) { e.preventDefault(); f.typed = false; f.set(f.last ?? null); } });
     }
-    if (dropper) $('[data-drop]').onclick = async () => { try { const r = await new EyeDropper().open(), got = read(r.sRGBHex); if (got) { f.before = f.code; f.set(got.code); remember(got.code); } } catch { /* Escape leaves the colour as it was */ } };
+    if (dropper) $('[data-drop]').onclick = async () => { try { const r = await new EyeDropper().open(), got = read(r.sRGBHex); if (got) { f.set(got.code); f.commit(); remember(got.code); } } catch { /* Escape leaves the colour as it was */ } };
     if (live) {
       const apply = () => { for (const k of ['s', 'v']) f.hsv[k] = Math.min(1, Math.max(0, f.hsv[k])); f.set(toCode(f.hsv), 'panel'); };
       const at = (e) => { const r = area.getBoundingClientRect(); f.hsv.s = (e.clientX - r.left) / r.width; f.hsv.v = 1 - (e.clientY - r.top) / r.height; apply(); };
@@ -166,7 +173,7 @@
       $('.was button').onclick = () => { f.set(f.before); area.focus({ focusVisible: false }); };
       $('.rec').addEventListener('click', (e) => { const b = e.target.closest('[data-code]'); if (b) f.set(b.dataset.code); });
       const pop = $('[popover]');
-      if (pop) pop.addEventListener('toggle', (e) => { if (e.newState === 'open') { f.before = f.code; f.drawRecent(); f.draw(); } else if (f.code && f.code !== f.before) { if (f.before) remember(f.before); remember(f.code); } });
+      if (pop) pop.addEventListener('toggle', (e) => { if (e.newState === 'open') { f.commit(); f.opened = f.code; f.drawRecent(); f.draw(); } else { f.commit(); if (f.code && f.code !== f.opened) { if (f.opened) remember(f.opened); remember(f.code); } } });
       f.drawRecent();
     }
     f.set(f.code); tell(o.hint ?? '');
@@ -179,7 +186,8 @@
   document.getElementById('form').onsubmit = (e) => {
     e.preventDefault(); const f = fields.g, input = document.getElementById('cf-g'); f.settle(input);
     if (input.getAttribute('aria-invalid') === 'true') { input.focus(); return input.select(); }
-    remember(f.code); ui.toast(`Brand colour saved: ${paint(f.code)}`, { kind: 'good' });
+    const was = f.before; f.before = f.code; f.draw(); remember(f.code);
+    ui.toast(`Brand colour saved: ${paint(f.code)}`, { kind: 'good', ...(was !== f.code && { action: 'Undo', onAction() { f.before = was; f.set(was); f.commit(); } }) });
   };
   const start = () => { if (ui.state === 'pasted-value') { const i = document.getElementById('cf-g'); i.value = ['rgb(190', '52', '117)'].join(', '); fields.g.settle(i); } };
   document.addEventListener('ui:state', start); start();

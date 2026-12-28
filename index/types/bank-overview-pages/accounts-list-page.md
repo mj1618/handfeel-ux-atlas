@@ -4,12 +4,12 @@
 Every account with its balance, in groups. Press one to open its payments.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to twenty accounts, and people who come for different ones: online banking, accounting products, treasury
 - Avoid when: There is one account: the page would be one line and a press in the way.
 - Gains: All balances at once, with nothing to open; Available, waiting and in the account stand in columns, so they are not mixed up; Grows from two accounts to twenty without a new design; Needs only balances, so it is quick and rarely wrong
-- Costs: No payment is in sight: "did it arrive?" takes a press; Going from one account to the next means going back first; Says nothing about whether the money is enough
+- Costs: No payment is in sight: "did it arrive?" takes a press; Going from one account to the next means going back first; Lists the next payments, but does not say whether the money is enough
 - Seen in: CommBank NetBank, Copilot Money
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/accounts-list-page.html (add `?state=many-accounts`, `?state=overdrawn`, `?state=card-blocked`, `?state=bank-not-answering`, `?state=new-account`, `?state=hidden`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-list-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/accounting/bank-overview-pages/previews/accounts-list-page-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The page opens with all balances. Nothing is chosen
-2. Press an account: its own page opens, with the way back on top, the balance, the next three payments and the transactions by day
+2. Press an account: its own page opens, with the way back on top, the balance, the next three payments, a search, and the transactions by day. Show older adds 24
 3. Go back: the list is where it was, and the focus is on the account you came from
 4. Review opens the waiting payments over the page. Answer each, then close it: the line on the page is gone
 
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Other currencies show their own amount. Only the group sum converts them, and says so
 - Locked money has the word Locked in place of an available amount. A blocked card has the word Blocked
 - More than nine accounts: a search box above the groups finds name or number while typing. Groups without a match are gone
+- The search on an account page finds name, note, bank text and amount, from the first letter. Only the list below the field changes
 - Order: by group, then in the order in which people put them
 - Payments waiting for approval show payee, amount, invoice, due day, who prepared them, and whether the account number is the usual one. A changed number is said in orange. After an answer the line says Approved or Declined in the same place, with Undo. Nothing moves up under the finger.
 - Transfer and Pay open a small form over the page. It says what the amount leaves in the account while you type. Afterwards every figure on the page is right again, and a message offers Undo.
@@ -86,3 +87,12 @@ One column. A line keeps the name and one amount with a word under it: available
 - [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+
+## Tested by agents, not by people
+
+- Feel: Calm and clear, like a statement. You see what is there, and work out for yourself what it means.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.5 of 7
+- Easy: Available, waiting and in the account have their own columns, so the right figure is taken at once; Going back lands on the same line, with the focus on it; Twelve accounts read as easily as seven
+- Hard: No total over all groups; Nothing says whether the money lasts; Checking a second account means going back first
+- Still open: On a wide screen the page of one account uses only the left 720 px
+- Verdict: ship

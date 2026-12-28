@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.3 var(--font-ui); }
+  .sbp { position: fixed; inset: 0; overflow: hidden; }
+  .sbp button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .sbp :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .sbp-view { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+  .sbp-view[hidden], .sbp [hidden] { display: none !important; }
+  .sbp-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; }
+  .sbp-scroll.is-low { display: flex; flex-direction: column; justify-content: flex-end; } .is-low > * { flex: none; }
+  .sbp h1 { margin: 22px 0 10px; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+  .sbp h2 { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 2px; min-height: 30px; font-size: 14px; font-weight: 650; color: var(--text-muted); }
+  .sbp h2 button { min-height: 44px; margin: -8px 0; padding: 0 0 0 16px; color: var(--accent); font-weight: 650; }
+  .sbp-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 9px 0 !important; border-bottom: 1px solid var(--border) !important; }
+  .sbp-row > span { flex: 1; min-width: 0; } .sbp-row b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 600; overflow-wrap: anywhere; } .sbp-row small { display: block; margin-top: 2px; font-size: 14px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sbp-row em { flex: none; text-align: right; font-style: normal; font-variant-numeric: tabular-nums; font-weight: 600; } .sbp-row em small { font-weight: 600; } .is-due { color: var(--bad) !important; }
+  .sbp-row svg { flex: none; color: var(--text-muted); }
+  .sbp mark { background: color-mix(in oklab, var(--accent) 20%, transparent); color: inherit; border-radius: 3px; }
+  .sbp-bar { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 12px 10px; background: var(--surface); border-top: 1px solid var(--border); }
+  .sbp-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 0 0 14px !important; border-radius: 24px; background: var(--surface-2) !important; color: var(--text-muted) !important; }
+  .sbp-field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+  .sbp-field input { flex: 1; min-width: 0; height: 48px; border: 0; padding: 0; background: none; color: var(--text); font-size: 17px; outline: none; } .sbp .sbp-field input:focus, .sbp h1:focus { outline: none; } .sbp-field input::placeholder { color: var(--text-muted); opacity: 1; }
+  .sbp-x { flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+  .sbp-close { min-height: 48px; padding: 0 8px !important; color: var(--accent) !important; font-weight: 600 !important; }
+  .sbp-scope { flex: none; display: flex; gap: 6px; padding: 8px 12px 0; background: var(--surface); border-top: 1px solid var(--border); } .sbp-scope + .sbp-bar { border-top: 0; }
+  .sbp-scope button { flex: 1 1 auto; min-height: 44px; padding: 0 6px; border-radius: 22px; text-align: center; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--text-muted); }
+  .sbp-scope button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .sbp-note { margin: 14px 0 0; color: var(--text-muted); } .sbp-note b { color: var(--text); }
+  .sbp-wide { display: block; width: 100%; min-height: 50px; margin-top: 14px; border-radius: 14px; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); text-align: center !important; font-weight: 600 !important; color: var(--accent) !important; }
+  .sbp-kb { flex: none; padding: 6px 2px 10px; background: var(--surface-2); user-select: none; -webkit-user-select: none; }
+  .sbp-kb div { display: flex; justify-content: center; } .sbp-kb button { flex: 0 1 10%; height: 52px; padding: 4px 3px; touch-action: none; } .sbp-kb i { display: grid; place-items: center; height: 100%; border-radius: 7px; background: var(--surface); font-style: normal; font-size: 21px; box-shadow: 0 1px 0 var(--border); } .sbp-kb button:active i, .sbp-kb .is-hit i { background: var(--accent); color: var(--on-accent); }
+  .sbp-kb .w2 { flex-basis: 15%; } .sbp-kb .w5 { flex-basis: 50%; } .sbp-kb .w2 i, .sbp-kb .w5 i { font-size: 16px; }
+  .sbp-kb .go i { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .sbp-back { display: flex; align-items: center; gap: 6px; min-height: 52px; margin: 6px 8px 0; padding: 0 10px !important; color: var(--accent) !important; font-weight: 600 !important; max-width: 100%; } .sbp-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sbp-one h1 { font-size: 27px; margin-top: 8px; overflow-wrap: anywhere; } .sbp-one dl { margin: 12px 0; } .sbp-one dl div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--border); } .sbp-one dt { color: var(--text-muted); } .sbp-one dd { margin: 0; text-align: right; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sbp">
+  <section class="sbp-view" id="home" aria-label="Orders">
+    <div class="sbp-scroll" id="homeList" tabindex="-1"></div>
+    <div class="sbp-bar"><button type="button" class="sbp-field" id="open"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>Search the shop</button></div>
+  </section>
+  <section class="sbp-view" id="search" role="search" aria-label="Search the shop" hidden>
+    <div class="sbp-scroll" id="res" tabindex="-1"></div>
+    <div class="sbp-scope" id="scope" role="group" aria-label="Show"></div>
+    <div class="sbp-bar"><div class="sbp-field"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><input id="q" type="text" inputmode="none" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, order or item" aria-label="Search customers, items and orders"><button type="button" class="sbp-x" id="x" aria-label="Clear the words" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><button type="button" class="sbp-close" id="close">Close</button></div>
+    <div class="sbp-kb" id="kb" aria-hidden="true"></div>
+  </section>
+  <section class="sbp-view sbp-one" id="one" aria-label="Result" hidden><div><button type="button" class="sbp-back" id="back"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9 3 3 9l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backTo"></span></button></div><div class="sbp-scroll" id="oneBody"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const C = [['Harlow & Webb Architects', '12 Mill Lane', '555 0142'], ['Harlow Dental Practice', '3 Station Road', '555 0118'], ['Northgate Primary School', '40 Church Street', '555 0163'], ['Bramley Vets', '7 Orchard Row', '555 0125'], ['Quill & Co Accountants', '88 High Street', '555 0187'], ['Fenwick Street Surgery', '21 Fenwick Street', '555 0131'], ['Marlow Community Library', '2 Market Square', '555 0176'], ['Orchard House Nursery', '15 Orchard Row', '555 0109'], ['Tilbury Print Studio', '60 Canal Street', '555 0154'], ['Upper Wensley and District Volunteer Bookkeepers Association', '9 Chapel Hill', '555 0190']]
+    .map(([name, street, phone]) => ({ name, street, phone }));
+  const P = [['Stapler, heavy duty, 200 sheets', 89, 0], ['Stapler, heavy duty, 100 sheets', 58, 9], ['Stapler, desktop, black', 14.5, 84], ['Stapler, mini, blue', 6.9, 37], ['Staples, 26/6, pack of 5000', 5.8, 240], ['Copy paper, white, A4, 500 sheets', 6.4, 312], ['Recycled paper, A4, 500 sheets', 7.1, 140], ['Gel pen, black, pack of 12', 18.9, 75], ['Highlighter, yellow, pack of 5', 6.5, 60], ['Desk lamp, LED, black', 49, 22], ['Desk lamp, LED, white', 49, 3], ['Office chair, mesh back, grey', 189, 8], ['Lever arch file, blue', 5.1, 90], ['Spiral notebook, A5, ruled', 2.4, 160], ['Envelope, C5, window, pack of 100', 9.2, 48], ['Whiteboard marker, black, pack of 4', 7.6, 55]]
+    .map(([name, price, stock]) => ({ name, price, stock }));
+  const money = (n) => `$${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const order = (no, i, date) => {
+    const c = C[(i * 7 + (i >> 2)) % 10], lines = [];
+    for (let k = 0; k <= (i * 5) % 4; k++) { const p = P[(i * 3 + k * 5 + (i >> 3)) % 16]; lines.push({ p, n: p.price > 40 ? 1 + (i + k) % 3 : 2 + (i * 3 + k) % 9 }); }
+    return { no, c, date, lines, paid: i % 5 !== 0, total: lines.reduce((s, l) => s + l.n * l.p.price, 0) };
+  };
+  const O = Array.from({ length: 60 }, (_, i) => order(1060 - i, i, `${28 - (i % 28)} ${i < 28 ? 'Dec' : i < 56 ? 'Nov' : 'Oct'}`));
+  const OLD = [61, 68, 75, 82, 89, 96, 103, 110].map((i, k) => order(412 - k * 9, i, `${20 - k} Nov 2025`));
+  // Every word must begin a word of the record. One wrong letter is put right, and the screen says so.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const split = (s) => String(s).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const num = (w) => /^\d+$/.test(w);
+  const near = (a, b) => {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const r = a.slice(i), s = b.slice(i);
+    return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
+  };
+  function finder(list, text) {
+    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+    const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
+    return (q) => {
+      const typed = split(q);
+      const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+    };
+  }
+  const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
+  const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const due = (c) => O.filter((o) => o.c === c && !o.paid);
+  const asOrder = (o) => ({ kind: 'Orders', o, title: `Order ${o.no}`, sub: `${o.c.name}, ${o.date}`, end: money(o.total), tag: o.paid ? 'Paid' : 'Unpaid', bad: !o.paid, text: `order ${o.no} ${o.c.name} ${o.date} ${o.paid ? 'paid' : 'unpaid'} ${o.lines.map((l) => l.p.name).join(' ')}` });
+  const ALL = [
+    ...C.map((c) => { const d = due(c); return { kind: 'Customers', c, title: c.name, sub: c.street, end: d.length ? money(d.reduce((s, o) => s + o.total, 0)) : '', tag: d.length ? 'Unpaid' : '', bad: true, text: `${c.name} ${c.street} ${c.phone.replace(' ', '')} ${d.length ? 'unpaid' : ''}` }; }),
+    ...P.map((p) => ({ kind: 'Items', p, title: p.name, sub: p.stock ? `${p.stock} in stock` : 'Out of stock', end: money(p.price), text: `${p.name} ${p.stock ? 'in stock' : 'out of stock'}` })),
+    ...O.map(asOrder)];
+  const KINDS = ['All', 'Customers', 'Items', 'Orders'];
+  let look = finder(ALL, (r) => r.text), found = { hits: [], words: [] }, scope = 'All', kb = true, older = '', recent = ['harlow unpaid', 'stapler 200', 'northgate'], shown = [], swapped = 0, from = null;
+  const busy = () => performance.now() - swapped < 350; // the second tap of a double tap must not land on the new screen
+
+  function rowHtml(r, w = []) {
+    const i = shown.push(r) - 1;
+    const why = r.o && w.length ? r.o.lines.find((l) => w.some((x) => split(l.p.name).some((v) => v.startsWith(stem(x))) && !split(r.o.c.name).some((v) => v.startsWith(stem(x))))) : null;
+    return `<button type="button" class="sbp-row" data-i="${i}"><span><b>${mark(r.title, w)}</b><small>${mark(why ? `${r.o.c.name.split(' ')[0]}, ${why.n} × ${why.p.name}` : r.sub, w)}</small></span>${r.end ? `<em>${r.end}${r.tag ? `<small class="${r.bad ? 'is-due' : ''}">${mark(r.tag, w)}</small>` : ''}</em>` : ''}</button>`;
+  }
+  function draw(keep) {
+    const q = $('q').value.trim(), top = $('res').scrollTop; shown = []; found = look(q);
+    const by = (k) => (k === 'All' ? found.hits : found.hits.filter((r) => r.kind === k)), w = found.words;
+    $('x').hidden = !$('q').value; $('scope').hidden = !q; $('kb').hidden = !kb;
+    $('scope').innerHTML = KINDS.map((k) => `<button type="button" aria-pressed="${k === scope}" data-k="${k}">${k}${k === 'All' ? '' : ` ${by(k).length}`}</button>`).join('');
+    let h = '';
+    if (!q) h = recent.length ? `<h2>Searched before<button type="button" id="forget">Clear</button></h2>${recent.map((r) => `<button type="button" class="sbp-row" data-q="${esc(r)}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4.4l3 1.8"/></svg><span>${esc(r)}</span></button>`).join('')}` : '<p class="sbp-note">Type a name, an order number, or words you remember, such as <b>unpaid</b>.</p>';
+    else {
+      if (found.fixed) h += `<p class="sbp-note">Showing <b>${esc(found.fixed)}</b>. Nothing has “${esc(q)}”.</p>`;
+      if (!by(scope).length) h += `<p class="sbp-note"><b>Nothing for “${esc(q)}”${scope === 'All' ? '' : ` in ${scope.toLowerCase()}`}.</b><br>${found.hits.length ? `${many(found.hits.length, 'result')} elsewhere.` : 'Try one word, or part of a name.'}</p>${found.hits.length ? '<button type="button" class="sbp-wide" data-k="All">Show all kinds</button>' : ''}`;
+      else if (scope !== 'All') h += `<h2>${scope}</h2>${by(scope).map((r) => rowHtml(r, w)).join('')}`;
+      else for (const k of KINDS.slice(1)) { const l = by(k); if (l.length) h += `<h2>${k}${l.length > 3 ? `<button type="button" data-k="${k}">All ${l.length}</button>` : ''}</h2>${l.slice(0, 3).map((r) => rowHtml(r, w)).join('')}`; }
+      if (scope === 'All' || scope === 'Orders') h += { '': '<button type="button" class="sbp-wide" id="older">Search orders from 2025 too</button>', wait: '<p class="sbp-note" role="status">Looking in 2025…</p>', fail: '<p class="sbp-note" role="alert"><b>2025 could not be searched: no connection.</b> The results above are complete for 2026.</p><button type="button" class="sbp-wide" id="older">Try 2025 again</button>', done: '<p class="sbp-note">2025 is included.</p>' }[older];
+    }
+    $('res').innerHTML = h; $('res').classList.toggle('is-low', !q || !by(scope).length); $('res').scrollTop = keep ? top : 0;
+  }
+  function show(id) { for (const v of ['home', 'search', 'one']) $(v).hidden = v !== id; swapped = performance.now(); if (!hf.reducedMotion && !hf.preview) $(id).animate([{ opacity: .4, transform: id === 'one' ? 'translateX(30px)' : 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
+  const focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
+  function start() { kb = true; show('search'); draw(); focus($('q')); }
+  function leave() { $('q').value = ''; scope = 'All'; show('home'); focus($('open')); }
+  function set(v) { $('q').value = v; if (!v) scope = 'All'; draw(); say(); }
+  let t; function say() { clearTimeout(t); t = setTimeout(() => { const q = $('q').value.trim(); if (q) hf.announce(`${many(found.hits.length, 'result')} for ${found.fixed || q}`); }, 600); }
+  function openOne(r, back) {
+    from = back; const q = $('q').value.trim();
+    if (back === 'search' && q) recent = [q, ...recent.filter((x) => x !== q)].slice(0, 5);
+    $('backTo').textContent = back === 'home' ? 'Orders' : `Results for “${q}”`;
+    const line = (a, b, bad) => `<div><dt>${esc(a)}</dt><dd class="${bad ? 'is-due' : ''}">${esc(b)}</dd></div>`;
+    $('oneBody').innerHTML = `<h1 tabindex="-1">${esc(r.title)}</h1><dl>${r.c ? line('Address', r.c.street) + line('Phone', r.c.phone) + (due(r.c).map((o) => line(`Order ${o.no}, unpaid`, money(o.total), true)).join('') || line('To pay', 'Nothing')) : r.p ? line('Price', money(r.p.price)) + line('In stock', r.p.stock || 'None', !r.p.stock) : line('Customer', r.o.c.name) + line('Date', r.o.date) + r.o.lines.map((l) => line(`${l.n} × ${l.p.name}`, money(l.n * l.p.price))).join('') + line(r.o.paid ? 'Paid' : 'Unpaid', money(r.o.total), !r.o.paid)}</dl>`;
+    show('one'); focus($('oneBody').querySelector('h1'));
+  }
+  let last = null;
+  function goBack() { show(from); if (from === 'search') { draw(true); $('res').scrollTop = last.top; } focus(document.querySelector(`#${from} [data-i="${last.i}"]`)); }
+
+  const HOME = O.map(asOrder); $('homeList').innerHTML = `<h1>Orders</h1>${HOME.map((r) => rowHtml(r)).join('')}`;
+  $('homeList').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b && !busy()) { last = { i: b.dataset.i }; openOne(HOME[b.dataset.i], 'home'); } };
+  $('open').onclick = start; $('close').onclick = () => { if (!busy()) leave(); }; $('back').onclick = () => { if (!busy()) goBack(); };
+  $('x').onclick = () => { kb = true; set(''); focus($('q')); };
+  $('q').addEventListener('input', () => { if (!$('q').value) scope = 'All'; draw(); say(); });
+  const raise = () => { if (!kb) { kb = true; $('kb').hidden = false; } };
+  $('q').addEventListener('pointerdown', raise); $('q').addEventListener('beforeinput', raise);
+  $('scope').onclick = (e) => { const b = e.target.closest('button'); if (b) { scope = b.dataset.k; draw(); document.querySelector('#scope [aria-pressed=true]').focus({ preventScroll: true }); } };
+  $('res').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b || busy()) return;
+    if (b.dataset.i) { last = { i: b.dataset.i, top: $('res').scrollTop }; return openOne(shown[b.dataset.i], 'search'); }
+    if (b.dataset.q) { set(b.dataset.q); return focus($('q')); }
+    if (b.dataset.k) { scope = b.dataset.k; draw(); return focus(document.querySelector('#scope [aria-pressed=true]')); }
+    if (b.id === 'forget') { const was = recent; recent = []; draw(); $('res').insertAdjacentHTML('beforeend', '<button type="button" class="sbp-wide">Cleared. Undo</button>'); const u = $('res').lastChild; u.onclick = (ev) => { ev.stopPropagation(); recent = was; draw(); focus($('q')); }; focus(u); return; }
+    if (b.id === 'older') {
+      const again = older === 'fail'; older = 'wait'; draw(true); focus($('q'));
+      setTimeout(() => { older = again ? 'done' : 'fail'; if (again) { ALL.push(...OLD.map(asOrder)); look = finder(ALL, (r) => r.text); } if (!$('search').hidden) { draw(true); if (again) say(); } }, 1100);
+    }
+  };
+  // Reading the results puts the keyboard away, as phones do. A press on the field brings it back.
+  let y0 = null; $('res').addEventListener('pointerdown', (e) => { y0 = e.clientY; });
+  const lower = () => { if (kb && $('q').value.trim()) { kb = false; $('kb').hidden = true; } };
+  $('res').addEventListener('touchmove', lower, { passive: true }); $('res').addEventListener('wheel', lower, { passive: true });
+
+  $('kb').innerHTML = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${[...r].map((k) => `<button type="button" tabindex="-1" data-key="${k}"><i>${k}</i></button>`).join('')}${i === 3 ? '<button type="button" tabindex="-1" class="w2" data-key="del"><i>⌫</i></button>' : ''}</div>`).join('') + '<div><button type="button" tabindex="-1" class="w5" data-key=" "><i>space</i></button><button type="button" tabindex="-1" class="w2" style="flex-basis:25%" data-key="go"><i>Done</i></button></div>';
+  $('kb').addEventListener('pointerdown', (e) => {
+    const k = e.target.closest('button')?.dataset.key; if (!k) return; e.preventDefault(); if (busy()) return;
+    if (k === 'go') { kb = false; $('kb').hidden = true; return; }
+    const q = $('q'), a = q.selectionStart, b = q.selectionEnd, v = q.value; focus(q);
+    if (k === 'del') { const s = a === b ? Math.max(0, a - 1) : a; q.value = v.slice(0, s) + v.slice(b); q.setSelectionRange(s, s); } else { q.value = v.slice(0, a) + k + v.slice(b); q.setSelectionRange(a + 1, a + 1); }
+    if (!q.value) scope = 'All'; draw(); say();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!$('one').hidden) goBack(); else if (!$('search').hidden) { if ($('q').value) { set(''); focus($('q')); } else leave(); } return; }
+    if (e.key === '/' && !$('home').hidden) { e.preventDefault(); return start(); }
+    if ($('search').hidden) return;
+    const l = [...$('res').querySelectorAll('.sbp-row')], at = l.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' && l.length) { e.preventDefault(); (l[at + 1] ?? l[at]).focus(); }
+    else if (e.key === 'ArrowUp' && at >= 0) { e.preventDefault(); (l[at - 1] ?? $('q')).focus(); }
+    else if (e.key === 'Enter' && e.target === $('q') && l.length && $('q').value.trim()) { e.preventDefault(); l[0].click(); }
+  });
+
+  if (hf.preview) {
+    show('search'); const words = ['harlow', 'stapler 200']; let w = 0, n = 6; $('q').value = 'harlow'; draw();
+    let hold = 6; setInterval(() => { if (hf.paused || hf.reducedMotion) return; if (hold-- > 0) return; if (n >= words[w].length) { w = (w + 1) % 2; n = 0; } n++; $('q').value = words[w].slice(0, n); draw(); if (n === words[w].length) hold = 14; }, 240);
+  }
+})();
+</script>
+</body>
+</html>

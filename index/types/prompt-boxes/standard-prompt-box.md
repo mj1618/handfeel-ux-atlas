@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: General chat, and as the base for every other option here
 - Avoid when: The same few requests are made every day: buttons for them are faster than typing
 - Gains: Needs no explaining; Text is never lost: offline, too long or failed, it stays; Simple to build and to extend
-- Costs: An empty box says little about what is possible; People have to name every record and file themselves; You wait or stop; there is no way to add something in between
+- Costs: An empty box says little about what is possible; People name every record and file themselves, and a name shared by two customers is settled for them; You wait or stop; there is no way to add something in between
 - Seen in: AI Elements (growing field, files, send button that follows the state), UI5 Web Components (prompt field with a limit and a label)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/standard-prompt-box.html (add `?state=long-paste`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/standard-prompt-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/standard-prompt-box-phone.jpg)
@@ -35,12 +35,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Grows from 2 to 8 lines, then scrolls inside
 - Send is grey while the box is empty; pressing it then puts the cursor in the box
 - A press on Stop in the first 0.6 s after sending is ignored, so a double press on Send does not stop the answer
-- Stop keeps what was written and adds “You stopped it here. Carry on”
+- Stop keeps what was written and adds “You stopped it here”, with “Carry on” and “Change the question”, which puts the question back into the box
 - While an answer is being written the next question can be typed, but Enter only says to wait or stop
 - A paste of more than 1,500 characters becomes a file token “Pasted text, 84 lines” with Edit, which puts it back into the box
 - Limit 4,000 characters. The count shows from 90%. Above it the extra text is marked, Send is off, and one press turns the text into a file
 - Files up to 20 MB. A larger one shows a red token, and the message names it; the others stay
 - The unsent text is saved for each conversation and is still there after a reload, with the line “Your text from before is still here”
+- A draft names who it is for. A name that is no customer gets “You have no customer called Smith, so I wrote nothing”
+- An answer from an attached file names the file and the page
 
 ## States
 

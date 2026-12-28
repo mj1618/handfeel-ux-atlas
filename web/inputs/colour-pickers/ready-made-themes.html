@@ -23,13 +23,14 @@
   .mini > span:first-child { background: var(--main); }
   .mini > span:last-child { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 10px; } .mini em { height: 14px; width: 34px; border-radius: 3px; background: var(--accent-c); } .mini u { align-self: start; width: 60%; height: 5px; border-radius: 3px; background: var(--words); box-shadow: 0 10px 0 -1px var(--words); }
   .set:hover .mini { box-shadow: 0 0 0 1px var(--text-muted); } .set :checked ~ .mini { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .set :focus-visible ~ .mini { outline: 2px solid var(--accent); outline-offset: 5px; }
-  .set__n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 18px; } .set__n .ui-icon { display: none; } .set :checked ~ .set__n { font-weight: var(--fw-medium); } .set :checked ~ .set__n .ui-icon { display: block; } .set small { position: absolute; top: 5px; right: 8px; font-size: var(--fs-12); line-height: 16px; color: var(--on-main); pointer-events: none; }
+  .set__n { min-height: 18px; } .set :checked ~ .set__n { font-weight: var(--fw-medium); }
+  .tick { position: absolute; left: 8px; top: 58px; display: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--tick); color: var(--on-tick); box-shadow: 0 0 0 1px var(--on-tick); pointer-events: none; } .tick .ui-icon { width: 12px; height: 12px; stroke-width: 2.5; } .set :checked ~ .tick { display: grid; } .set small { position: absolute; top: 5px; right: 8px; font-size: var(--fs-12); line-height: 16px; color: var(--on-main); pointer-events: none; }
 
   .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-md); }
   .role { display: grid; gap: 6px; min-width: 0; padding: 10px; font-size: var(--fs-13); line-height: 18px; } .role + .role { border-left: 1px solid var(--line); }
   .role__p { position: relative; height: 32px; border-radius: 4px; background: var(--r); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, transparent); } .role__p input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .role__p:hover { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); } .role__p:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .role .ui-input { min-width: 0; padding-inline: 8px; font-family: var(--font-mono); font-size: var(--fs-13); }
-  .roles__h { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 32px; margin-bottom: 6px; } .roles__h h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .roles__h { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 32px; margin-bottom: 6px; } .roles__h h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .roles__h .ui-btn { margin-right: -10px; }
 
   .doc { overflow: hidden; padding: 0; max-width: none; border-radius: var(--r-md); background: var(--back); color: var(--words); }
   .doc header { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 24px 28px; background: var(--main); color: var(--on-main); } .doc header b { display: block; font-size: var(--fs-20); line-height: 26px; }
@@ -41,7 +42,7 @@
     .stage { padding: 0 16px 24px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .show { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
     .show .cap, .lines, .doc__who { display: none; } .doc header { padding: 12px 16px; } .doc header b { font-size: var(--fs-16); line-height: 22px; } .doc__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; } .doc .due { font-size: var(--fs-16); line-height: 22px; } .pay { padding: 6px 12px; }
-    form > .ui-btn { width: 100%; } .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .role:nth-child(3) { border-left: 0; } .role:nth-child(n + 3) { border-top: 1px solid var(--line); } .role { grid-template-columns: 44px minmax(0, 1fr); } .role label { grid-column: 1 / -1; } .role__p { height: 44px; }
+    form > .ui-btn { width: 100%; } .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .role:nth-child(3) { border-left: 0; } .role:nth-child(n + 3) { border-top: 1px solid var(--line); } .role { grid-template-columns: 44px minmax(0, 1fr); } .role label { grid-column: 1 / -1; } .role__p { height: 44px; } .roles__h { min-height: 36px; }
   }
 </style>
 </head>
@@ -70,12 +71,12 @@
   const ROLES = ['Header', 'Button', 'Background', 'Text'];
   const lum = (c) => { const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); }, inkOn = (c) => (ratio(c, LIGHT) >= 4.5 ? LIGHT : DARK);
-  let at = 0; const mine = {}; // changes are kept for each theme
+  let at = 0, typed = false; const mine = {}, trails = ROLES.map(() => []); // changes are kept for each theme
   const now = (i = at) => mine[i] ?? SETS[i].c;
   const vars = (c) => ({ '--main': c[0], '--on-main': inkOn(c[0]), '--accent-c': c[1], '--on-accent-c': inkOn(c[1]), '--back': c[2], '--words': c[3] });
   const put = (el, c) => { for (const [k, v] of Object.entries(vars(c))) el.style.setProperty(k, paint(v)); };
 
-  $('#sets').innerHTML = SETS.map((s, i) => `<label class="set"><input type="radio" name="set" value="${i}" aria-label="${s.name}"><span class="mini" aria-hidden="true"><span></span><span><u></u><em></em></span></span><span class="set__n">${ui.icon('check', 'sm')}<span>${s.name}</span></span><small hidden>Changed</small></label>`).join('');
+  $('#sets').innerHTML = SETS.map((s, i) => `<label class="set"><input type="radio" name="set" value="${i}" aria-label="${s.name}"><span class="mini" aria-hidden="true"><span></span><span><u></u><em></em></span></span><span class="tick" aria-hidden="true">${ui.icon('check', 'sm')}</span><span class="set__n">${s.name}</span><small hidden>Changed</small></label>`).join('');
   $('#roles').innerHTML = ROLES.map((r, i) => `<div class="role"><label for="code-${i}">${r}</label><span class="role__p"><input type="color" data-role="${i}" aria-label="Pick the ${r.toLowerCase()} colour"></span><input class="ui-input" id="code-${i}" data-code="${i}" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="${r} colour code" aria-describedby="tip"></div>`).join('');
   function draw(from) {
     const c = now(); put($('.doc'), c);
@@ -84,21 +85,31 @@
     $('#reset').hidden = !mine[at];
     const low = ratio(c[2], c[3]); $('#tip').innerHTML = low < 4.5 ? `${ui.icon('alert', 'sm')} The text is hard to read on this background. Choose a darker text or a lighter background.` : 'Text on the header and the button turns white or dark by itself.'; $('#tip').className = low < 4.5 ? 'ui-error' : 'ui-help';
   }
-  $('#sets').onchange = (e) => { at = +e.target.value; draw(); };
+  $('#sets').onchange = (e) => { at = +e.target.value; fresh(); draw(); };
   const read = (t) => {
     t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = [...t].map((x) => x + x).join('');
     const n = t.match(/^(?:rgb\()?\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*\)?$/i)?.slice(1).map(Number); if (n?.every((x) => x < 256)) t = n.map((x) => x.toString(16).padStart(2, '0')).join('');
     return /^[0-9a-f]{6}$/i.test(t) ? t.toUpperCase() : null;
   };
+  /* Writing a code back in its tidy form empties the browser's own undo, so each field keeps the colours it had */
+  let last = [...now()]; const fresh = () => { typed = false; last = [...now()]; trails.forEach((t) => { t.length = 0; }); };
+  const commit = (i) => { const c = now()[i]; if (c !== last[i]) { trails[i].push(last[i]); last[i] = c; } };
   const change = (i, code, from) => { const c = [...now()]; c[i] = code; if (c.every((x, j) => x === SETS[at].c[j])) delete mine[at]; else mine[at] = c; draw(from); };
   /* Six digits apply while typing, everything else on leaving the field or on Enter */
-  $('#roles').oninput = (e) => { const { role, code } = e.target.dataset; if (role) return change(+role, read(e.target.value)); if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) { e.target.removeAttribute('aria-invalid'); change(+code, read(e.target.value), e.target); } };
-  const settle = (el) => { const c = read(el.value); if (c) { change(+el.dataset.code, c); return true; } el.setAttribute('aria-invalid', 'true'); $('#tip').className = 'ui-error'; $('#tip').innerHTML = `${ui.icon('alert', 'sm')} ${ROLES[el.dataset.code]}: use 6 letters or numbers, such as #0B7A82.`; if (el === document.activeElement) el.select(); return false; };
-  $('#roles').addEventListener('change', (e) => { if (e.target.dataset.code) settle(e.target); });
+  $('#roles').oninput = (e) => { const { role, code } = e.target.dataset; if (role) return change(+role, read(e.target.value)); typed = true; if (/^#?[0-9a-f]{6}$/i.test(e.target.value.trim())) { e.target.removeAttribute('aria-invalid'); change(+code, read(e.target.value), e.target); } };
+  const settle = (el) => { const c = read(el.value); typed = false; if (c) { change(+el.dataset.code, c); commit(+el.dataset.code); return true; } el.setAttribute('aria-invalid', 'true'); $('#tip').className = 'ui-error'; $('#tip').innerHTML = `${ui.icon('alert', 'sm')} ${ROLES[el.dataset.code]}: use 6 letters or numbers, such as #0B7A82.`; if (el === document.activeElement) el.select(); return false; };
+  $('#roles').addEventListener('change', (e) => { if (e.target.dataset.code) settle(e.target); else commit(+e.target.dataset.role); });
+  /* The first Enter takes the code and shows it. Nothing is saved before Save theme, or a second Enter */
+  $('#roles').addEventListener('keydown', (e) => {
+    const el = e.target, i = +el.dataset.code; if (!el.dataset.code) return;
+    if (e.key === 'Enter' && typed) { e.preventDefault(); if (settle(el)) el.select(); }
+    else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typed && trails[i].length) { e.preventDefault(); last[i] = trails[i].pop(); change(i, last[i]); el.select(); }
+  });
   $('#roles').addEventListener('focusin', (e) => { if (e.target.dataset.code) e.target.select(); });
-  $('#reset').onclick = () => { const was = mine[at], i = at; delete mine[at]; draw(); $(`[name="set"][value="${at}"]`).focus({ focusVisible: false }); ui.toast(`${SETS[i].name} is back to its own colours`, { action: 'Undo', onAction() { mine[i] = was; draw(); } }); };
+  $('#reset').onclick = () => { const was = mine[at], i = at; delete mine[at]; fresh(); draw(); $(`[name="set"][value="${at}"]`).focus({ focusVisible: false }); ui.toast(`${SETS[i].name} is back to its own colours`, { action: 'Undo', onAction() { mine[i] = was; fresh(); draw(); } }); };
   $('#form').onsubmit = (e) => { e.preventDefault(); for (const el of document.querySelectorAll('[data-code]')) if (el.value !== paint(now()[el.dataset.code]) && !settle(el)) return el.focus(), el.select(); ui.toast(`Theme saved: ${SETS[at].name}${mine[at] ? ', with your changes' : ''}`, { kind: 'good' }); };
-  const start = () => { for (const k in mine) delete mine[k]; at = 0; if (ui.state === 'one-colour-changed') mine[0] = ['0B6B73', '7A3FA8', 'FFFFFF', '1B2A2E']; if (ui.state === 'text-too-light') { at = 7; mine[7] = ['E8DCC6', '6B4B2A', 'FDFBF6', 'B9A98C']; } draw(); };
+  $('#all').style.setProperty('--tick', paint(DARK)); $('#all').style.setProperty('--on-tick', paint(LIGHT)); // seen on any theme, light or dark
+  const start = () => { for (const k in mine) delete mine[k]; at = 0; if (ui.state === 'one-colour-changed') mine[0] = ['0B6B73', '7A3FA8', 'FFFFFF', '1B2A2E']; if (ui.state === 'text-too-light') { at = 7; mine[7] = ['E8DCC6', '6B4B2A', 'FDFBF6', 'B9A98C']; } fresh(); draw(); };
   document.addEventListener('ui:state', start); start();
 </script>
 </body>

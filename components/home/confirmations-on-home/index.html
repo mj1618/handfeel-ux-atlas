@@ -35,14 +35,20 @@
 (() => {
   const $ = (i) => document.getElementById('coh-' + i), stage = $('stage'), mic = $('mic');
   const FOOD = ['Milk', 'Bread', 'Eggs', 'Coffee', 'Washing powder', 'Apples', 'Rice', 'Olive oil', 'Batteries'];
-  let list = FOOD.slice(), kept = null, alarms = [['6:30', 'Sam'], ['7:15', 'Weekdays'], ['21:00', 'Pills']], gone = [], open = null, timer, done = [], choosing = false; // gone: the alarms deleted last. done: what undo can take back, newest last
-  const n = (k, w) => k === 1 ? `1 ${w}` : `${k} ${w}s`;
-  /* What appears under a finger that is still pressing twice must not be pressed. */
-  let changed = -1e9; $('stage').addEventListener('click', (e) => { if (e.detail && performance.now() - changed < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
-  function show({ heard, title, more = '', gone = '', acts = [], wait = 0, then, asks = false, which = false }) {
-    const held = stage.contains(document.activeElement) || $('says').contains(document.activeElement); changed = performance.now(); clearTimeout(timer); choosing = which; open = asks ? { acts } : null; mic.classList.toggle('is-open', asks);
+  const EVERY = [['6:30', 'Sam'], ['7:15', 'Weekdays'], ['21:00', 'Pills']];
+  let list = FOOD.slice(), kept = null, alarms = EVERY.slice(), gone = [], open = null, timer, done = [], choosing = false, last = null; // kept: what the last clearing took. gone: the alarms deleted last. done: what undo can take back, newest last. last: the result that is still on the screen with its Undo
+  const n = (k, w) => k === 1 ? `1 ${w}` : `${k} ${w}s`, names = (l) => l.length < 3 ? l.join(' and ') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
+  /* What appears under a finger or a key that is still pressing twice must not be pressed. The start of a press counts, not its end. */
+  const WAIT = 600; let changed = -1e9, pressed = 0; const early = () => (pressed > changed ? pressed : performance.now()) - changed < WAIT;
+  addEventListener('pointerdown', () => { pressed = performance.now(); }, true);
+  addEventListener('keydown', (e) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) pressed = performance.now(); }, true);
+  addEventListener('mousedown', (e) => { if (early() || !e.target.closest('button')) e.preventDefault(); }, true); // a miss does not take the focus away
+  addEventListener('click', (e) => { const no = early(); pressed = 0; if (no) { e.preventDefault(); e.stopPropagation(); } }, true);
+  function show(o) {
+    const { heard, missed, title, more = '', gone = '', acts = [], wait = 0, then, asks = false, which = false } = o;
+    const held = stage.contains(document.activeElement) || $('says').contains(document.activeElement); changed = performance.now(); clearTimeout(timer); choosing = which; open = asks ? { acts } : null; last = acts[0]?.[1] === takeBack ? o : null; mic.classList.toggle('is-open', asks);
     stage.innerHTML = (heard ? '<p class="coh-quote"></p>' : '') + '<h2></h2>' + (more ? '<p class="coh-more"></p>' : '') + (gone ? '<p class="coh-gone"></p>' : '') + '<div class="coh-acts"></div>';
-    if (heard) stage.querySelector('.coh-quote').textContent = `“${heard}”`; stage.querySelector('h2').textContent = title;
+    if (heard) stage.querySelector('.coh-quote').textContent = missed ? `I did not get “${heard}”` : `“${heard}”`; stage.querySelector('h2').textContent = title;
     if (more) stage.querySelector('.coh-more').textContent = more; if (gone) stage.querySelector('.coh-gone').textContent = gone;
     acts.forEach(([t, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; b.onclick = fn; stage.querySelector('.coh-acts').append(b); });
     if (!acts.length) stage.querySelector('.coh-acts').remove();
@@ -50,7 +56,7 @@
     says(); if (held && !hf.preview) (stage.querySelector('button') ?? mic).focus({ preventScroll: true });
   }
   function idle() {
-    const held = stage.contains(document.activeElement) || $('says').contains(document.activeElement); clearTimeout(timer); open = null; choosing = false; mic.classList.remove('is-open');
+    const held = stage.contains(document.activeElement) || $('says').contains(document.activeElement); clearTimeout(timer); open = null; choosing = false; last = null; if (!$('says').firstChild) changed = performance.now(); mic.classList.remove('is-open');
     stage.innerHTML = `<div class="coh-clock">18:42</div><p class="coh-day">${list.length ? n(list.length, 'thing') + ' to buy' : 'Nothing to buy'}, ${alarms.length ? n(alarms.length, 'alarm') + ' on' : 'no alarms'}</p>`; says(); if (held && !hf.preview) mic.focus({ preventScroll: true });
   }
   function says() {
@@ -64,59 +70,150 @@
   const time = (a) => { const [h, m] = a[0].split(':').map(Number); return h * 60 + m; }, times = (l) => l.map((a) => a[0]).join(', ');
   const undo = (fn, of) => { fn.of = of; done.push(fn); return [['Undo', takeBack, 'is-main']]; };
   function takeBack() { const fn = done.pop(); if (fn) fn(); else show({ heard: 'undo', title: 'There is nothing to undo', wait: 6000 }); }
+  const prune = () => { done = done.filter((f) => f.of.some((x) => !list.includes(x) && !alarms.includes(x))); }; // what is back needs no undo
+  const short = (l) => l.length === 1 || (l.length === 2 && names(l).length < 17); // more than that is counted, and listed below
+  const onList = () => list.length ? `Still to buy: ${n(list.length, 'thing')}` : 'Nothing left to buy';
 
   function clearList(heard) {
     if (!list.length) return show({ heard, title: 'The list is already empty', wait: 6000 });
     const had = kept = list; list = [];
-    show({ heard, title: 'Shopping list cleared', more: 'Wrong? Say “undo”.', gone: had.join(', '), acts: undo(backList), wait: 15000 });
+    show({ heard, title: 'Shopping list cleared', more: 'Wrong? Say “undo”.', gone: had.join(', '), acts: undo(() => backList('', had), had), wait: 15000 });
   }
-  function backList(heard) { done = done.filter((f) => f !== backList); if (!kept) return show({ heard, title: 'There is nothing to bring back', wait: 6000 }); list = kept.concat(list); kept = null; show({ heard, title: 'The list is back', more: n(list.length, 'thing') + ' to buy', wait: 6000 }); }
-  function one(heard, a) {
-    alarms = alarms.filter((x) => x !== a); gone = [a];
-    show({ heard, title: `${a[0]} alarm deleted`, more: alarms.length ? `Still on: ${alarms.map((x) => x[0]).join(' and ')}` : 'No alarms are on now', acts: undo(() => backAlarms('', [a]), [a]), wait: 15000 });
+  function takeOff(heard, l) {
+    if (l.length === list.length) return clearList(heard);
+    list = list.filter((x) => !l.includes(x));
+    show({ heard, title: short(l) ? `${names(l)} ${l.length === 1 && !/s$/.test(l[0]) ? 'is' : 'are'} off the list` : `${l.length} things are off the list`, more: onList() + '. Wrong? Say “undo”.', gone: l.join(', '), acts: undo(() => backList('', l), l), wait: 15000 });
+  }
+  function backList(heard, l = kept ?? []) {
+    l = l.filter((x) => !list.includes(x)); if (!l.length) return show({ heard, title: 'There is nothing to bring back', wait: 6000 });
+    const whole = !list.length; list = FOOD.filter((x) => list.includes(x) || l.includes(x)); if (kept?.every((x) => list.includes(x))) kept = null; prune();
+    show({ heard, title: whole && l.length > 1 ? 'The list is back' : short(l) ? `${names(l)} ${l.length === 1 && !/s$/.test(l[0]) ? 'is' : 'are'} back on the list` : `${l.length} things are back on the list`, more: n(list.length, 'thing') + ' to buy', wait: 6000 });
+  }
+  function some(heard, l) {
+    alarms = alarms.filter((x) => !l.includes(x)); gone = l;
+    show({ heard, title: l.length === 1 ? `${l[0][0]} alarm deleted` : `${names(l.map((x) => x[0]))} alarms deleted`, more: alarms.length ? `Still on: ${names(alarms.map((x) => x[0]))}` : 'No alarms are on now', acts: undo(() => backAlarms('', l), l), wait: 15000 });
   }
   function backAlarms(heard, l = gone) {
     l = l.filter((a) => !alarms.includes(a)); if (!l.length) return show({ heard, title: 'There is nothing to bring back', wait: 6000 });
-    alarms = [...alarms, ...l].sort((a, b) => time(a) - time(b)); gone = gone.filter((a) => !l.includes(a)); done = done.filter((f) => !f.of || f.of.some((a) => !alarms.includes(a)));
-    show({ heard, title: l.length === 1 ? `The ${l[0][0]} alarm is back on` : `All ${l.length} alarms are back on`, more: `On now: ${times(alarms)}`, wait: 6000 });
+    alarms = [...alarms, ...l].sort((a, b) => time(a) - time(b)); gone = gone.filter((a) => !l.includes(a)); prune();
+    show({ heard, title: l.length === 1 ? `The ${l[0][0]} alarm is back on` : l.length === 2 ? `${l[0][0]} and ${l[1][0]} are back on` : `All ${l.length} alarms are back on`, more: `On now: ${times(alarms)}`, wait: 6000 });
   }
   /* Missing an alarm shows only the next morning, and one of them is somebody else's. So this one is asked. */
   function all(heard, again) {
     if (!alarms.length) return show({ heard, title: 'No alarms are on', wait: 6000 });
     const keep = () => show({ title: 'Kept. Nothing was deleted', more: times(alarms), wait: 6000 });
-    show({ heard, title: alarms.length === 1 ? `Delete the ${alarms[0][0]} alarm?` : `Delete all ${alarms.length} alarms?`, more: again ? 'I did not get that. Say “keep” or “delete all”.' : alarms.map((a) => `${a[0]} ${a[1]}`).join(', '), asks: true,
-      acts: [['Keep them', keep, 'is-main'], ['Delete all', () => { const had = gone = alarms; alarms = []; show({ title: had.length === 1 ? `${had[0][0]} alarm deleted` : `All ${had.length} alarms deleted`, more: 'Nothing will wake you tomorrow.', acts: undo(() => backAlarms('', had), had), wait: 15000 }); }, 'is-bad']],
+    show({ heard, missed: again, title: alarms.length === 1 ? `Delete the ${alarms[0][0]} alarm?` : `Delete ${alarms.length === 2 ? 'both' : 'all ' + alarms.length} alarms?`, more: alarms.map((a) => `${a[0]} ${a[1]}`).join(', ') + (again ? '. Say “keep” or “delete all”.' : ''), asks: true,
+      acts: [['Keep them', keep, 'is-main'], ['Delete all', () => { const had = gone = alarms; alarms = []; show({ title: had.length === 1 ? `${had[0][0]} alarm deleted` : had.length === 2 ? `${had[0][0]} and ${had[1][0]} alarms deleted` : `All ${had.length} alarms deleted`, more: 'Nothing will wake you tomorrow.', acts: undo(() => backAlarms('', had), had), wait: 15000 }); }, 'is-bad']],
       wait: 14000, then: () => show({ title: 'No answer, so I kept them', more: times(alarms), wait: 6000 }) });
   }
-  /* "7:15", "9 pm", "21:00". A time that is not set must never fall back to one that looks like it. */
-  function spoken(w) { const m = w.match(/\b(\d{1,2})(?:[:.](\d\d))?(?:\s*([ap])\.?m\b)?/); if (!m) return null; const h = +m[1] % (m[3] ? 12 : 24) + (m[3] === 'p' ? 12 : 0); return { say: m[0].trim(), is: (a) => time(a) === h * 60 + +(m[2] ?? 0) }; }
+
+  /* ---- What was said ----
+     Only a whole sentence is a command. When one word of it is not understood, nothing changes: it asks back or says so. */
+  const HOURS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], MINUTES = { fifteen: 15, twenty: 20, thirty: 30, forty: 40, 'forty five': 45 };
+  const H = `(${HOURS.join('|')}|\\d{1,2})`, hour = (h) => HOURS.includes(h) ? HOURS.indexOf(h) || 12 : +h, rx = (t) => new RegExp(t, 'g');
+  /* "seven fifteen", "7.15", "quarter past seven", "9 pm" and "nine at night" become 7:15 and 21:00. */
+  function clean(t) {
+    return t.toLowerCase().replace(/’/g, "'").replace(/(\d)\.(\d\d)\b/g, '$1:$2').replace(/\b([ap])\.m\.?/g, '$1m').replace(/[.!?;]+/g, ' ').replace(/,/g, ' , ')
+      .replace(rx(`\\bhalf past ${H}\\b`), (_, h) => hour(h) + ':30').replace(rx(`\\bquarter past ${H}\\b`), (_, h) => hour(h) + ':15')
+      .replace(rx(`\\b${H} (forty five|fifteen|twenty|thirty|forty|\\d\\d)\\b`), (_, h, m) => `${hour(h)}:${MINUTES[m] ?? m}`).replace(rx(`\\b${H} o'?clock\\b`), (_, h) => hour(h) + ':00').replace(/\b(\d{1,2})(\d\d)\b/g, '$1:$2')
+      .replace(rx(`\\b${H}(:\\d\\d)? ?(am|in the morning|pm|in the afternoon|in the evening|at night)\\b`), (_, h, m, p) => (hour(h) % 12 + (/am|morning/.test(p) ? 0 : 12)) + (m ?? ':00'))
+      .replace(/\s+/g, ' ').trim().replace(/^(?:(?:hey|ok|okay|please|can you|could you|would you|will you|i want to|i want you to)(?: ,)? )+/, '').replace(/(?:(?: ,)? (?:please|thanks|thank you|now|for me))+$/, '');
+  }
+  const parts = (t) => t.split(/(?: ,)? and | , /).map((x) => x.trim()).filter(Boolean);
+  const FILL = /^(the|my|our|one|set|for|at|on|of|alarms?)$/, stem = (x) => x.replace(/'s$/, '').replace(/ies$/, 'y').replace(/s$/, '');
+  /* The alarms a phrase names, out of those in l: { hit } or { no: "8:00" }. Null when a word is left over. A time and a name together must be the same alarm. */
+  function pick(t, l) {
+    const hit = []; let no = '';
+    for (const part of parts(t)) {
+      const words = part.split(' ').filter((x) => !FILL.test(x)); if (!words.length) continue;
+      let left = l; const say = [];
+      for (const x of words) {
+        const m = x.match(/^(\d{1,2})(?::(\d\d))?$/) ?? (HOURS.includes(x) ? [x, hour(x)] : null), who = EVERY.find((a) => stem(a[1].toLowerCase()) === stem(x));
+        if (m) { left = left.filter((a) => time(a) === m[1] * 60 + +(m[2] ?? 0)); say.push(m[1] + ':' + (m[2] ?? '00')); } else if (who) { left = left.filter((a) => a === who); say.push(who[1]); } else return null;
+      }
+      if (!left.length) no ||= say.join(' '); else if (!hit.includes(left[0])) hit.push(left[0]);
+    }
+    return { hit, no };
+  }
+  /* The things to buy a phrase names. miss: what is not in l. */
+  function things(t, l) {
+    const hit = [], miss = []; let known = false;
+    for (const part of parts(t)) {
+      const x = part.replace(/^(?:the|my|our|some|a|an) /, ''), f = FOOD.find((y) => stem(y.toLowerCase()) === stem(x)); known ||= !!f;
+      if (f && l.includes(f)) { if (!hit.includes(f)) hit.push(f); } else miss.push(f ?? x);
+    }
+    return { hit, miss, known };
+  }
+  const LIST = '(?:the |my |our )?(?:whole |entire )?(?:shopping list|shopping|list)', DEL = '(?:delete|remove|clear|empty|erase|wipe|take|cross|scratch|drop|cancel|turn off|switch off|stop)';
+  const CLEAR = new RegExp(`^(?:(?:delete|remove|clear|empty|erase|wipe)(?: out)? ${LIST}|${DEL} (?:off )?(?:everything|all things|all the things) (?:on|off|from|in) ${LIST})$`);
+  const ITEMS = new RegExp(`^${DEL} (?:off |out )?(.+?)( (?:from|off|on|in|out of) ${LIST}| off)?$`), ALARM = /^(?:delete|remove|clear|cancel|turn off|switch off|stop|get rid of) (.+)$/;
+  const ALLA = /^(?:(?:all|every|each)(?: of)?(?: (?:the|my|our))?(?: (?:\d+|two|three))? alarms?|(?:(?:the|my|our) )?alarms)$/;
+  const YES = /^(?:(?:yes|yeah|yep)(?: ,)? ?)?(?:do it|(?:delete|remove)(?: (?:it|all|them|them all|all of them|(?:all )?(?:(?:the|my) )?alarms))?)?$/;
+  const NO = /\b(no|nope|not|don'?t|never)\b/, KEEP = /\b(keep|stop|wait|leave)\b|^(?:cancel(?: it| that)?|forget it)$/;
+  const LAST = /^(?:undo(?: (?:it|that|this|again|the last one))?|(?:bring|put|take) (?:it|that|them) back)$/;
+
+  const pickOne = (heard, title, more = '') => show({ heard, title, more, which: true, acts: alarms.map((x) => [x[0], () => some('', [x])]), wait: 14000 });
+  const none = (heard) => show({ heard, title: 'No alarms are on', wait: 6000 });
+  function off(heard, p) {
+    if (p.no) return pickOne(heard, `There is no ${p.no} alarm`, 'Nothing was changed. These are on. Delete one?');
+    p.hit.length > 1 && p.hit.length === alarms.length ? all(heard) : some(heard, p.hit);
+  }
+  /* Carries out a complete command, or asks about one that is half understood. False when it is neither. */
+  function command(heard, w) {
+    if (LAST.test(w)) { takeBack(); return true; }
+    const back = (w.match(/^(?:undo|bring back|put back|restore) (.+)$/) ?? w.match(/^(?:bring|put) (.+) back(?: on)?$/) ?? w.match(new RegExp(`^(?:bring|put) (.+ back (?:on|onto|to|in) ${LIST})$`)))?.[1].replace(new RegExp(` (?:back )?(?:on|onto|to|in) ${LIST}$`), '');
+    if (back) {
+      const lost = EVERY.filter((a) => !alarms.includes(a)), p = pick(back, EVERY), t = things(back, FOOD);
+      if (new RegExp(`^${LIST}$`).test(back)) backList(heard);
+      else if (/^(?:the |my )?alarms?$/.test(back)) backAlarms(heard, gone.length ? gone : lost);
+      else if (ALLA.test(back)) backAlarms(heard, lost);
+      else if (p?.hit.length && !p.no) p.hit.some((a) => lost.includes(a)) ? backAlarms(heard, p.hit) : show({ heard, title: p.hit.length === 1 ? `The ${p.hit[0][0]} alarm is still on` : 'These alarms are still on', more: 'Nothing was changed.', wait: 6000 });
+      else if (t.hit.length && !t.miss.length) t.hit.some((x) => !list.includes(x)) ? backList(heard, t.hit) : show({ heard, title: t.hit.length === 1 ? `${t.hit[0]} is still on the list` : 'These are still on the list', more: 'Nothing was changed.', wait: 6000 });
+      else return false;
+      return true;
+    }
+    if (CLEAR.test(w)) { clearList(heard); return true; }
+    const which = (w.match(ALARM) ?? w.match(/^(?:turn|switch) (.+) off$/))?.[1], p = which && pick(which, alarms), said = /\balarms?\b/.test(which ?? '');
+    if (said || p?.hit.length || p?.no) {
+      if (!alarms.length) none(heard);
+      else if (ALLA.test(which)) all(heard);
+      else if (!p) pickOne(heard, 'I did not get all of that', 'Nothing was changed. Which one?');
+      else if (p.no || p.hit.length) off(heard, p);
+      else pickOne(heard, 'Which alarm?');
+      return true;
+    }
+    const m = w.match(ITEMS), t = m && things(m[1], list);
+    if (t && (/ (?:list|shopping)$/.test(m[2] ?? '') || (t.known && /^(?:delete|remove|cross|scratch)/.test(w)))) { // without the word list, “take the rice off” may be about the stove
+      if (!t.miss.length && t.hit.length) takeOff(heard, t.hit);
+      else { const x = names(t.miss); show({ heard, title: x.length > 26 || /\b(all|every\w*|but|except|than)\b/.test(x) || !x ? 'I did not get all of that' : `${x[0].toUpperCase() + x.slice(1)} is not on the list`, more: 'Nothing was changed.', wait: 6000 }); }
+      return true;
+    }
+    return false;
+  }
   function hear(text) {
-    const w = text.toLowerCase().replace(/’/g, "'").replace(/[.!?]+$/, '').replace(/\ball \d+\b/, 'all'), not = /\b(don't|dont|do not|not|never)\b/.test(w), at = spoken(w), named = at ? null : alarms.find((a) => new RegExp(`\\b${a[1].toLowerCase()}\\b`).test(w));
-    const which = (title, more = '') => show({ heard: text, title, more, which: true, acts: alarms.map((x) => [x[0], () => one('', x)]), wait: 14000 });
-    if (open && !at && !named) {
-      /* Only a plain yes deletes. Anything with a no in it keeps, and anything else is asked once more. */
-      if (not || /\b(keep|no|stop|cancel|wait)\b/.test(w)) return open.acts[0][1]();
-      if (/^(yes|yeah|ok|okay|sure)?,?\s*(please)?,?\s*((delete|remove)( (all|them|all of them|them all|all alarms|all the alarms))?)?,?\s*(please)?$/.test(w) && w) return open.acts[1][1]();
-      if (!/undo|bring back|put back|list/.test(w)) return all(text, true);
+    const w = clean(text), no = NO.test(w), keep = KEEP.test(w), bare = keep && /^\w+( it| that)?$/.test(w);
+    if (open) {
+      /* Only a plain yes deletes. Anything with a no in it keeps, a new command is carried out, and anything else is asked once more. */
+      if (no || keep) return open.acts[0][1]();
+      if (w && YES.test(w)) return open.acts[1][1]();
+      if (!command(text, w)) all(text, true);
+      return;
     }
-    if (not || (choosing && /\b(no|none|cancel|stop|never mind)\b/.test(w) && !at && !named)) return show({ heard: text, title: 'OK, nothing was changed', wait: 6000 });
-    if (/undo/.test(w)) return takeBack();
-    if (/bring back|put back/.test(w)) return /alarm/.test(w) ? backAlarms(text) : backList(text);
-    if (/(clear|delete|empty).*(list|shopping)/.test(w)) return clearList(text);
-    if (choosing || /(delete|cancel|turn off|remove).*alarm/.test(w)) {
-      if (!alarms.length) return show({ heard: text, title: 'No alarms are on', wait: 6000 });
-      const a = at ? alarms.find(at.is) : named;
-      if (/\b(except|but)\b/.test(w)) return which('I can delete one or all', 'Which one?');
-      if (a) return one(text, a);
-      if (at) return which(`There is no ${at.say} alarm`, 'These are on. Delete one?');
-      if (/\ball\b|every/.test(w)) return all(text);
-      return which('Which alarm?', choosing ? 'I did not get that. Say a time.' : '');
+    if (last && (no || bare)) return show({ ...last, heard: text, missed: false, more: 'Wrong? Say “undo”.' });
+    if (no || bare || (keep && choosing)) return show({ heard: text, title: 'OK, nothing was changed', wait: 6000 });
+    if (choosing) {
+      if (/^(none|none of them|cancel)$/.test(w)) return show({ heard: text, title: 'OK, nothing was changed', wait: 6000 });
+      if (/^(all|all of them)$/.test(w)) return all(text);
+      const p = pick(w, alarms); if (p?.no || p?.hit.length) return off(text, p);
     }
+    if (command(text, w)) return;
+    if (choosing) return pickOne(text, 'Which alarm?', 'I did not get that. Say a time.');
+    if (last) return show({ ...last, heard: text, missed: true }); // talk in the kitchen does not take the Undo away
     show({ heard: text, title: 'I did not get that', more: 'Nothing was changed.', wait: 6000 });
   }
   hf.on('voice', hear);
   mic.onclick = () => { mic.classList.add('is-open'); clearTimeout(mic.t); mic.t = setTimeout(() => { if (!open) mic.classList.remove('is-open'); }, 5000); hf.announce('Listening'); };
-  function move(d) { const b = [...stage.querySelectorAll('button'), ...document.querySelectorAll('.coh-bar button')], i = b.indexOf(document.activeElement); b[(i + d + b.length) % b.length]?.focus({ preventScroll: true, focusVisible: true }); }
+  function move(d) { const b = [...stage.querySelectorAll('button'), ...document.querySelectorAll('.coh-bar button')], i = b.indexOf(document.activeElement); b[i < 0 ? 0 : (i + d + b.length) % b.length]?.focus({ preventScroll: true, focusVisible: true }); }
   addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY) move(Math.sign(e.deltaY)); }, { passive: false });
   addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat) return e.preventDefault(); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); move(d); } else if (e.key === 'Escape') open ? open.acts[0][1]() : idle(); });
   idle();

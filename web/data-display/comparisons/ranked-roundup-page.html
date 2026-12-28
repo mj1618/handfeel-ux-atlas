@@ -133,7 +133,7 @@ const RANK = [
   ['pell', 'No power socket', 'Turned by hand, 45 turns from sitting to standing. After two weeks our testers had stopped standing up. For a workshop it is fine.', ['$329', 'Nothing electric that can break'], ['45 turns each time', 'Sways a little when you stand']],
 ].map(([id, best, text, good, bad], i) => ({ ...desk(id), rank: i + 1, best, text, good, bad }));
 const FILTERS = [['all', 'All 7', () => true], ['cheap', 'Under $600', (d) => d.price < 600], ['small', '120 cm wide or less', (d) => d.w <= 120], ['quiet', 'Motor under 47 dB', (d) => d.noise && d.noise <= 46]];
-let filter = 'all', here = 0, still = 0; const list = () => RANK.filter(FILTERS.find((f) => f[0] === filter)[2]);
+let filter = 'all', here = 0, pinned = false; const list = () => RANK.filter(FILTERS.find((f) => f[0] === filter)[2]);
 const buyers = (d) => `<div class="one__do"><button class="ui-btn" data-buy="${d.id}">See the best price, ${dollars(d.price)}</button><span class="meta">Checked on 14 December</span></div>`;
 $('#reviews').innerHTML = RANK.map((d) => `<article class="one" id="d-${d.id}" aria-labelledby="h-${d.id}"><div class="one__top"><div><h2 id="h-${d.id}" tabindex="-1"><span>${d.rank}.</span> ${d.name}</h2><p>Best for ${d.best[0].toLowerCase()}${d.best.slice(1)}</p></div><p class="mark"><b>${d.score.toFixed(1)}</b> <span>of 10</span></p></div>
   <div class="one__in">${deskPic(d, { alt: `${d.name}, ${d.w} cm wide` })}<div><p>${d.text}</p><div class="gb"><div><h3>Good</h3><ul>${d.good.map((g) => `<li>${ui.icon('plus', 'sm')}<span>${g}</span></li>`).join('')}</ul></div><div><h3>Not so good</h3><ul>${d.bad.map((g) => `<li>${ui.icon('minus', 'sm')}<span>${g}</span></li>`).join('')}</ul></div></div>${buyers(d)}</div></div></article>`).join('');
@@ -143,22 +143,24 @@ function draw() {
   $('#all tbody').innerHTML = on.map((d) => `<tr><td class="rank">${d.rank}</td><td class="pic">${deskPic(d)}</td><th class="name" scope="row"><a href="#d-${d.id}">${d.name}</a></th><td class="for">${d.best}</td><td class="is-num score"><b>${d.score.toFixed(1)}</b></td><td class="is-num price">${dollars(d.price)}</td></tr>`).join('');
   const go = (d) => `<a href="#d-${d.id}" data-side="${d.id}"><span>${d.rank}</span><span>${d.name}</span><span>${d.score.toFixed(1)}</span></a>`;
   $('#side').innerHTML = on.map(go).join('');
-  $('#jump-m').innerHTML = on.map((d) => `<button class="ui-menu__item" data-go="${d.id}"><span>${d.rank}. ${d.name}</span><span class="ui-small ui-muted">${d.score.toFixed(1)}</span></button>`).join('');
+  $('#jump-m').innerHTML = on.map((d) => `<button class="ui-menu__item" data-go="${d.id}"><span>${d.rank}. ${d.name}</span><span class="ui-menu__end">${d.score.toFixed(1)}</span></button>`).join('');
   RANK.forEach((d) => { $(`#d-${d.id}`).hidden = !on.includes(d); });
   spy();
 }
 function spy() {
   const on = list(), y = 140; let now = null; for (const d of on) if ($(`#d-${d.id}`).getBoundingClientRect().top < y) now = d;
-  if (Date.now() < still) now = RANK[here];
+  if (pinned) now = RANK[here]; else if (on.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && now) now = on.at(-1);
   $$('[data-side]').forEach((a) => { if (now && a.dataset.side === now.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   $('#jump').hidden = !now; if (now) { $('#jump-n').textContent = `${now.rank} of 7`; $('#jump-t').textContent = now.name; }
 }
 /* A jump moves the focus too, so Tab goes on from the review and not from the table. */
-function go(id, how) { here = RANK.findIndex((d) => d.id === id); still = Date.now() + 900; $(`#d-${id}`).scrollIntoView({ block: 'start', ...(how && { behavior: how }) }); $(`#h-${id}`).focus({ preventScroll: true }); history.replaceState(null, '', `#d-${id}`); spy(); setTimeout(spy, 950); }
+function go(id, how) { here = RANK.findIndex((d) => d.id === id); pinned = true; $(`#d-${id}`).scrollIntoView({ block: 'start', ...(how && { behavior: how }) }); $(`#h-${id}`).focus({ preventScroll: true }); history.replaceState(null, '', `#d-${id}`); spy(); }
+/* After a jump the one you asked for stays marked until you scroll yourself, also when the page is too short to bring it to the top. */
+for (const t of ['wheel', 'touchmove', 'keydown']) addEventListener(t, (e) => { if (t !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(e.key)) pinned = false; }, { passive: true });
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href^="#d-"]'), f = e.target.closest('[data-f]'), j = e.target.closest('[data-go]'), b = e.target.closest('[data-buy]'), away = e.target.closest('[data-away]');
   if (link) { e.preventDefault(); go(link.getAttribute('href').slice(3)); }
-  else if (f) { filter = f.dataset.f; draw(); $(`#f-${filter}`).focus({ preventScroll: true }); }
+  else if (f) { filter = f.dataset.f; pinned = false; draw(); $(`#f-${filter}`).focus({ preventScroll: true }); }
   else if (j) requestAnimationFrame(() => go(j.dataset.go));
   else if (b) ui.toast(`The shop with the best price for ${desk(b.dataset.buy).name} opens here.`);
   else if (away) { e.preventDefault(); ui.toast(`${away.dataset.away} ${/s$/.test(away.dataset.away) ? 'are' : 'is'} not part of this demo.`); }

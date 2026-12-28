@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 15px/1.2 var(--font-ui); overflow: hidden; }
+  .sbw { position: fixed; inset: 0; }
+  .sbw button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: left; }
+  .sbw :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sbw [hidden] { display: none !important; }
+  .sbw-view { position: absolute; inset: 0; overflow-y: auto; padding: 10px 8px 26px; scrollbar-width: none; } .sbw-view::-webkit-scrollbar { display: none; }
+  .sbw-top { display: flex; justify-content: space-between; padding: 2px 10px 8px; font-weight: 650; } .sbw-top time { font-weight: 500; color: var(--text-muted); }
+  .sbw-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .sbw-ways button { height: 62px; border-radius: 18px; background: var(--surface-2); text-align: center; font-weight: 650; font-size: 14px; } .sbw-ways svg { display: block; margin: 0 auto 3px; }
+  .sbw-ways .is-main { background: var(--accent); color: var(--on-accent); }
+  .sbw h2 { margin: 0 10px 5px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .sbw-row { display: block; width: 100%; min-height: 50px; margin-bottom: 5px; padding: 8px 12px !important; border-radius: 15px; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
+  .sbw-row b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 600; } .sbw-row small { display: block; margin-top: 2px; font-size: 13px; color: var(--text-muted); }
+  .sbw-q { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 0 40px 0 8px !important; font-weight: 650 !important; } .sbw-q span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sbw-note { margin: 2px 10px 8px; font-size: 13.5px; line-height: 1.3; color: var(--text-muted); } .sbw-note b { color: var(--text); overflow-wrap: anywhere; }
+  .sbw-wide { display: block; width: 100%; min-height: 42px; margin-top: 5px; border-radius: 21px; background: var(--surface-2) !important; text-align: center !important; font-weight: 600 !important; font-size: 14px !important; } .sbw-wide.is-main { background: var(--accent) !important; color: var(--on-accent); }
+  .sbw-hear { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 12px 16px; }
+  .sbw-hear p { flex: 1; margin: 0; display: grid; place-items: center; font-size: 22px; font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; } .sbw-hear p small { font-size: 14px; font-weight: 500; color: var(--text-muted); line-height: 1.3; }
+  .sbw-wave { display: flex; gap: 5px; align-items: center; height: 54px; } .sbw-wave i { width: 7px; height: 14px; border-radius: 4px; background: var(--accent); animation: sbw 900ms ease-in-out infinite alternate; } .sbw-wave i:nth-child(2n) { animation-delay: -400ms; } .sbw-wave i:nth-child(3n) { animation-delay: -700ms; }
+  @keyframes sbw { to { height: 46px; } }
+  .sbw-spell { overflow: hidden; display: flex; flex-direction: column; padding: 4px 8px 10px; }
+  .sbw-word { margin: 0 10px; font-size: 20px; font-weight: 700; letter-spacing: .06em; min-height: 26px; } .sbw-word em { font-style: normal; color: var(--text-muted); font-weight: 500; font-size: 14px; letter-spacing: 0; }
+  .sbw-wheel { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 2px; touch-action: none; border-radius: 16px; } .sbw .sbw-wheel:focus-visible { outline-offset: -4px; }
+  .sbw-wheel span { width: 38px; text-align: center; font-size: 20px; color: var(--text-muted); font-weight: 600; } .sbw-wheel b { flex: none; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-size: 44px; line-height: 1; }
+  .sbw-spell small { height: 17px; text-align: center; font-size: 13px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sbw-two { display: grid; grid-template-columns: 50px 1fr; gap: 6px; margin-top: 6px; } .sbw-two button { height: 42px; border-radius: 21px; background: var(--surface-2); text-align: center; font-weight: 650; font-size: 14px; } .sbw-two button:disabled { color: var(--text-muted); cursor: default; }
+  .sbw-one h1 { margin: 4px 10px 6px; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { .sbw-wave i { animation: none; height: 28px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sbw">
+  <section class="sbw-view" id="home" aria-label="Find a customer">
+    <div class="sbw-top"><span>Find a customer</span></div>
+    <div class="sbw-ways"><button type="button" class="is-main" id="say"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="1.5" width="7" height="11.5" rx="3.5"/><path d="M3 10.5a7 7 0 0 0 14 0M10 17.5V21"/></svg>Say it</button><button type="button" id="spell"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18 7.5 4 13 18M4 13.5h7"/><path d="M17 4h7l-7 14h7"/></svg>Letters</button></div>
+    <h2>Opened before</h2><div id="recent"></div>
+  </section>
+  <section class="sbw-view sbw-hear" id="hear" aria-label="Listening" hidden><p id="heard" role="status"></p><div class="sbw-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="sbw-wide" id="stop">Stop</button></section>
+  <section class="sbw-view sbw-spell" id="letters" aria-label="Pick letters" hidden>
+    <button type="button" class="sbw-q" data-back><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Letters</span></button>
+    <p class="sbw-word" id="word"></p>
+    <div class="sbw-wheel" id="wheel" role="slider" tabindex="0" aria-label="Letter" aria-valuemin="0"></div>
+    <small id="peek"></small>
+    <div class="sbw-two"><button type="button" id="del" aria-label="Delete the last letter">⌫</button><button type="button" id="see"></button></div>
+  </section>
+  <section class="sbw-view" id="results" aria-label="Results" hidden></section>
+  <section class="sbw-view sbw-one" id="one" aria-label="Customer" hidden></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Every word must begin a word of the record. One wrong letter is put right, and the screen says so.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const split = (s) => String(s).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const stem = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const num = (w) => /^\d+$/.test(w);
+  const near = (a, b) => {
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const r = a.slice(i), s = b.slice(i);
+    return r.slice(1) === s.slice(1) || r.slice(1) === s || r === s.slice(1) || (r[0] === s[1] && r[1] === s[0] && r.slice(2) === s.slice(2));
+  };
+  function finder(list, text) {
+    const hay = list.map((r) => split(text(r))), vocab = [...new Set(hay.flat())];
+    const has = (h, w) => (num(w) && vocab.includes(w) ? h.includes(w) : h.some((v) => v.startsWith(stem(w))));
+    return (q) => {
+      const typed = split(q);
+      const words = typed.map((w) => (w.length < 4 || num(w) || has(vocab, w) ? w : vocab.find((v) => near(w, v)) ?? vocab.find((v) => v.length > w.length && near(w, v.slice(0, w.length))) ?? w));
+      return { words, fixed: words.some((w, i) => w !== typed[i]) ? words.join(' ') : '', hits: words.length ? list.filter((r, i) => words.every((w) => has(hay[i], w))) : [] };
+    };
+  }
+  const mark = (s, words) => words.length ? esc(s).replace(new RegExp(`(?<![a-z0-9&#])(${words.map((w) => (num(w) ? `${w}(?![0-9])` : stem(w) === w ? w : `${stem(w)}s?`)).sort((a, b) => b.length - a.length).join('|')})`, 'gi'), '<mark>$1</mark>') : esc(s);
+  // Nearest first, as the watch knows where you are.
+  const C = [['Harlow & Webb Architects', '12 Mill Lane', 300], ['Northgate Primary School', '40 Church Street', 450], ['Quill & Co Accountants', '88 High Street', 600], ['Harlow Dental Practice', '3 Station Road', 700], ['Marlow Community Library', '2 Market Square', 800], ['St Anne’s School', '9 Priory Road', 900], ['Bramley Vets', '7 Orchard Row', 1200], ['Hillside Primary School', '71 Hill Road', 1400], ['Fenwick Street Surgery', '21 Fenwick Street', 1700], ['Orchard House Nursery', '15 Orchard Row', 1900], ['Tilbury Print Studio', '60 Canal Street', 2100], ['Riverside School of Music', '4 Quay Street', 2400], ['Hartley Bakery', '33 High Street', 2600], ['Westfield High School', '120 Park Avenue', 3100], ['Upper Wensley and District Volunteer Bookkeepers Association', '9 Chapel Hill', 3800], ['Castle Hill School', '1 Castle Hill', 4200], ['Park Avenue Flowers', '12 Park Avenue', 4400], ['Brightwater Swim School', '8 Lido Road', 5200]]
+    .map(([name, street, m]) => ({ name, street, far: m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1)} km` }));
+  const look = finder(C, (c) => `${c.name} ${c.street}`);
+  let view = 'home', q = '', found = null, recent = [C[2], C[6], C[8]], typed = '', at = 0, picks = [], swapped = -999, from = 'home', timers = [];
+  const busy = () => performance.now() - swapped < 400, focus = (el) => { if (!hf.preview) el?.focus({ preventScroll: true }); };
+  const row = (c, w = []) => `<button type="button" class="sbw-row" data-c="${C.indexOf(c)}"><b>${esc(c.name)}</b><small>${esc(c.street)}, ${c.far}</small></button>`;
+  const backBtn = (s) => `<button type="button" class="sbw-q" data-back><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${s}</span></button>`;
+  function show(id, move = true) { timers.forEach(clearTimeout); timers = []; for (const v of ['home', 'hear', 'letters', 'results', 'one']) $(v).hidden = v !== id; view = id; swapped = performance.now(); if (move && !hf.reducedMotion && !hf.preview) $(id).animate([{ opacity: .2, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
+  const home = () => { $('recent').innerHTML = recent.map((c) => row(c)).join(''); show('home'); $('home').scrollTop = 0; };
+
+  /* ---- say it ---- */
+  const SAY = ['harlow', 'school', 'nursery', 'cloudberry']; let said = 0;
+  function listen(more) {
+    show('hear'); $('heard').innerHTML = `<small>${more ? `${esc(q)}, and?` : 'Say a name or a street'}</small>`; focus($('stop'));
+    const phrase = more ? 'church street' : SAY[said++ % SAY.length];
+    timers.push(setTimeout(() => { $('heard').textContent = phrase; }, 1500), setTimeout(() => hear(more ? `${q} ${phrase}` : phrase), 2300));
+  }
+  function hear(t) { q = t.trim().replace(/^(find|search for|search|look for)\s+/i, '').replace(/[.?!]$/, ''); found = look(q); results(); }
+
+  /* ---- letters: only those that still lead to somebody ---- */
+  const starts = (w) => C.filter((c) => split(`${c.name} ${c.street}`).some((v) => v.startsWith(w)));
+  const nexts = (w) => [...new Set(C.flatMap((c) => split(`${c.name} ${c.street}`).filter((v) => v.startsWith(w) && v.length > w.length && !/^\d/.test(v)).map((v) => v[w.length])))].sort();
+  function letters() {
+    const list = typed ? starts(typed) : C; picks = nexts(typed); at = Math.min(at, Math.max(0, picks.length - 1));
+    $('word').innerHTML = typed ? typed.toUpperCase() : '<em>Turn the crown, then tap</em>';
+    const now = picks.length ? starts(typed + picks[at]) : list;
+    $('wheel').innerHTML = picks.length ? `<span>${(picks[at - 2] ?? '').toUpperCase()}</span><span>${(picks[at - 1] ?? '').toUpperCase()}</span><b>${picks[at].toUpperCase()}</b><span>${(picks[at + 1] ?? '').toUpperCase()}</span><span>${(picks[at + 2] ?? '').toUpperCase()}</span>` : '';
+    $('wheel').setAttribute('aria-valuemax', Math.max(0, picks.length - 1)); $('wheel').setAttribute('aria-valuenow', at); $('wheel').setAttribute('aria-valuetext', picks.length ? `${picks[at]}, ${now.length} customer${now.length === 1 ? '' : 's'}` : 'No more letters');
+    $('peek').textContent = now.length === 1 ? now[0].name : `${now[0].name.split(' ')[0]} and ${now.length - 1} more`;
+    $('del').disabled = !typed; $('see').disabled = !typed; $('see').textContent = typed ? `Show ${list.length}` : 'Show'; $('see').style.cssText = typed ? 'background:var(--accent);color:var(--on-accent)' : '';
+  }
+  function add() { if (!picks.length) return; typed += picks[at]; at = 0; const l = starts(typed); if (l.length === 1) return see(); letters(); hf.announce(`${typed.split('').join(' ')}, ${l.length} customers`); }
+  function see() { q = typed; found = { hits: starts(typed), fixed: '', words: [typed] }; from = 'letters'; results(true); }
+  const turn = (d) => { const n = Math.max(0, Math.min(picks.length - 1, at + d)); if (n !== at) { at = n; letters(); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(5); } };
+
+  function results(spelt) {
+    if (!spelt) from = 'home';
+    const h = found.hits, few = h.slice(0, 5);
+    $('results').innerHTML = backBtn(esc(spelt ? q.toUpperCase() : q)) + (h.length ? `<p class="sbw-note">${found.fixed ? `Heard as <b>${esc(found.fixed)}</b>. ` : ''}${h.length > 5 ? `The nearest 5 of ${h.length}` : h.length === 1 ? '1 customer' : `${h.length} customers, nearest first`}</p>${few.map((c) => row(c)).join('')}${h.length > 5 ? '<button type="button" class="sbw-wide is-main" data-do="more">Add a word</button>' : ''}` : `<p class="sbw-note"><b>No customer for “${esc(q)}”.</b> Say one word of the name or the street.</p><button type="button" class="sbw-wide is-main" data-do="again">Say it again</button><button type="button" class="sbw-wide" data-do="spell">Use letters</button>`);
+    show('results'); $('results').scrollTop = 0; focus($('results').querySelector('.sbw-row, .is-main')); hf.announce(h.length ? `${h.length} for ${found.fixed || q}` : `No customer for ${q}`);
+  }
+  let back = 'home', top = 0;
+  function openOne(c) {
+    back = view; top = $(view).scrollTop; recent = [c, ...recent.filter((x) => x !== c)].slice(0, 3);
+    $('one').innerHTML = `${backBtn(back === 'home' ? 'Find' : esc(q))}<h1 tabindex="-1">${esc(c.name)}</h1><p class="sbw-note">${esc(c.street)}, ${c.far} away</p><button type="button" class="sbw-wide is-main" data-do="call">Call</button><button type="button" class="sbw-wide" data-do="way">Directions</button><p class="sbw-note" id="did" role="status" style="margin-top:8px"></p>`;
+    show('one'); $('one').scrollTop = 0; focus($('one').querySelector('.is-main'));
+  }
+  function goBack() {
+    if (view === 'one') { if (back === 'home') home(); else { show('results'); $('results').scrollTop = top; focus($('results').querySelector('.sbw-row')); } }
+    else if (view === 'results' && from === 'letters') { show('letters'); letters(); focus($('wheel')); }
+    else if (view !== 'home') { home(); focus($('say')); }
+  }
+  document.querySelector('.sbw').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || busy()) return;
+    if (b.id === 'say') listen(); else if (b.id === 'spell') { typed = ''; at = 0; show('letters'); letters(); focus($('wheel')); }
+    else if (b.id === 'stop' || 'back' in b.dataset) goBack();
+    else if (b.id === 'del') { typed = typed.slice(0, -1); at = 0; letters(); focus($('wheel')); } else if (b.id === 'see') see();
+    else if (b.dataset.c) openOne(C[b.dataset.c]);
+    else if (b.dataset.do === 'more') listen(true); else if (b.dataset.do === 'again') listen(); else if (b.dataset.do === 'spell') { typed = ''; at = 0; show('letters'); letters(); focus($('wheel')); }
+    else if (b.dataset.do) { $('did').textContent = b.dataset.do === 'call' ? 'Calling on your phone.' : 'The way is on your phone too.'; $('did').scrollIntoView({ block: 'nearest' }); }
+  });
+  hf.on('voice', (t) => { if (view === 'hear' && /and\?$/.test($('heard').textContent)) hear(`${q} ${t}`); else hear(t); });
+  let acc = 0;
+  addEventListener('wheel', (e) => { e.preventDefault(); if (view !== 'letters') { $(view).scrollTop += e.deltaY; return; } acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; turn(d); } }, { passive: false });
+  let x0 = null, moved = false;
+  $('wheel').addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; $('wheel').setPointerCapture(e.pointerId); });
+  $('wheel').addEventListener('pointermove', (e) => { if (x0 === null) return; while (Math.abs(e.clientX - x0) >= 24) { const d = Math.sign(e.clientX - x0); x0 += d * 24; moved = true; turn(-d); } });
+  $('wheel').addEventListener('pointerup', (e) => { if (x0 !== null && !moved && !busy()) { const r = $('wheel').getBoundingClientRect(), d = Math.trunc((e.clientX - r.left - r.width / 2) / 38); if (d) turn(d); else add(); } x0 = null; });
+  $('wheel').addEventListener('pointercancel', () => { x0 = null; });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return goBack();
+    if (view === 'letters') {
+      const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+      if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Enter' && (document.activeElement === $('wheel') || document.activeElement === document.body)) { e.preventDefault(); if (!busy()) add(); }
+      else if (e.key === 'Backspace') { e.preventDefault(); $('del').click(); } else if (/^[a-z]$/i.test(e.key) && picks.includes(e.key.toLowerCase())) { at = picks.indexOf(e.key.toLowerCase()); add(); }
+      return;
+    }
+    const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!d) return; e.preventDefault();
+    const l = [...$(view).querySelectorAll('button')], i = l.indexOf(document.activeElement), n = l[Math.max(0, Math.min(l.length - 1, i + d))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' });
+  });
+
+  home();
+  if (hf.preview) { q = 'harlow'; found = look(q); results(); let k = 0; const loop = [() => { show('hear', false); $('heard').innerHTML = '<small>Say a name or a street</small>'; }, () => { $('heard').textContent = 'harlow'; }, () => { hear('harlow'); }, () => {}]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) loop[k++ % 4](); }, 1500); }
+})();
+</script>
+</body>
+</html>

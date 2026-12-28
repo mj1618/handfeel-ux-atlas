@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Tile head, 56 px, all of it a link: icon, name, and at the right one short fact ("28 to do", "2 new", "Launch Tue 11 May")
 5. Tile body: the three latest or next lines. Each line can be pressed on its own
 6. Tasks also has "4 late in the team"
-7. Status shows health, sentence, name and what is needed. Budget shows the sum spent, a bar and the date of the figures
+7. Status shows health, sentence, name, what is needed and "Read the update". Budget shows the sum spent, a bar, what is still to come, what is left over, the date of the figures and "See each part"
 
 ## Flow
 
@@ -40,11 +40,13 @@ Rebuild it with the product's own components.
 - Switching a tool off hides the tile for everyone and deletes nothing. The last one cannot be switched off
 - Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds. The next tick replaces it, so messages never pile up
 - Every page and filter has its own address, so Back, reload and shared links work
+- Typed text is not lost: closing a window with Escape, Cancel or the cross says "Not saved" and offers "Go on writing" for 10 seconds
+- The whole body of Status and of Budget can be pressed, not only the link in it, because people press the bold sentence
 
 ## States
 
 - New project: every tile says what belongs in it and has one button for the first step
-- Guest: the budget tile is left out, tasks are only their own, and a line at the top says so
+- Guest: the budget tile is left out, no sum of money shows in Status or Calendar, tasks are only their own, and a line at the top says so
 - Finished: notice with the date, tiles stay readable, their buttons are gone
 - One line in a tile: the rest stays empty, tiles do not shrink
 

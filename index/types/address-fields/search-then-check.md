@@ -4,7 +4,7 @@
 Start typing the street, pick a suggestion, and all the fields fill in.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Checkouts, sign-ups and bookings in countries with good address data
 - Avoid when: Most of your addresses are new, rural or have no street, or you cannot pay per search
@@ -93,3 +93,12 @@ The same list under the field, rows 56 px high. The list may cover the fields be
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+
+## Tested by agents, not by people
+
+- Feel: Fast, and you still see every field. A few letters, one press, a flat number, done.
+- Reached 8 of 10 goals, 3 presses on average, ease 5.1 of 7
+- Easy: “14 mill”, one press, “5” and Enter filled four fields; “14 mlil lnae” still found 14 Mill Lane; A new house: no match, one press on Enter the address manually, and the typed street stayed
+- Hard: The new house costs as much typing as the plain form; Two places have a 14 Mill Lane. Only the small second line tells them apart
+- Still open: Typed-in town and postcode are not checked, only what is picked from the list
+- Verdict: ship

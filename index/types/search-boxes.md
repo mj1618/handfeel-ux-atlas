@@ -111,6 +111,10 @@ Goals:
 | Search with filter tokens | 4/4 | 1.5 | 4/4 | 6.3 | 4/4 | 1.5 | 4/4 | 6.3 | 0 |
 | Find in page | 4/4 | 1.5 | 4/4 | 6.3 | 4/4 | 1.5 | 4/4 | 6.3 | 0 |
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/search-boxes-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/search-boxes-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/search-boxes-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/search-boxes-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/search-boxes-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/search-boxes-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/search-boxes-on-home/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/search-boxes-on-eink/component.json)
+
 ## Often used with it
 
 [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Storefront: finding and buying](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md)

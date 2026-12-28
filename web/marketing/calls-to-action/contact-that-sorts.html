@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact form with topic routing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p { text-wrap: pretty; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .big { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .mid { font-size: 18px; line-height: 26px; letter-spacing: -.01em; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .fine .ui-link, .lnk { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .ok { color: var(--good); flex: none; }
+  .there { padding-block: 32px 72px; } .there > div { max-width: 440px; margin-inline: auto; display: grid; gap: var(--sp-4); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; justify-self: start; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); cursor: pointer; } .back:hover { color: var(--text); }
+  .there .ui-form { display: grid; gap: var(--sp-5); } .there .price b { font-size: var(--fs-32); line-height: 40px; }
+  .ticks { display: grid; gap: var(--sp-2); } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; line-height: 20px; } .ticks .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .big { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } .there { padding-block: 8px 40px; } }
+  @media (max-width: 640px) { .fine .ui-link, .lnk { padding: 12px 0; margin-block: -10px; } .fine .ui-link:focus-visible, .lnk:focus-visible { outline-offset: -8px; } .there .ui-btn--primary { width: 100%; } }
+  .ask { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-8) 64px; align-items: start; padding-block: 48px 64px; }
+  .ask .lead { margin-top: var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .ask .other { margin-top: var(--sp-5); display: grid; gap: var(--sp-1); }
+  .box { display: grid; gap: var(--sp-6); } .box form { display: grid; gap: var(--sp-6); }
+  .topics { min-width: 0; margin: 0; padding: 0; border: 0; } .topics legend { padding: 0; margin-bottom: var(--sp-2); font-weight: var(--fw-medium); }
+  .topics > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .topic { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); line-height: 20px; cursor: pointer; } .topic:hover { background: linear-gradient(var(--wash-1), var(--wash-1)) var(--surface); }
+  .topic input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .topic:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); font-weight: var(--fw-medium); } .topic:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .answer { display: grid; gap: var(--sp-2); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .answer p:focus { outline: 0; } .answer h3 { font-size: var(--fs-16); line-height: 24px; } .answer .ui-btn { justify-self: start; margin-top: var(--sp-1); }
+  .send { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-3) var(--sp-4); } .send > .ui-alert { grid-column: 1 / -1; }
+  .box .ui-textarea { min-height: 112px; } #extra { max-width: 280px; }
+  .sent { display: grid; gap: var(--sp-5); justify-items: start; } .sent > * { max-width: 100%; } .sent .head { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); } .sent .head .ok { margin-top: 3px; } .sent p { overflow-wrap: anywhere; line-height: 22px; } .sent .head p { margin-top: var(--sp-1); }
+  .sent blockquote { width: 100%; margin: 0; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 860px) { .ask { grid-template-columns: minmax(0, 1fr); padding-block: 24px 40px; } .ask .other { display: none; } }
+  @media (max-width: 640px) { .topic { min-height: 44px; } .send { grid-template-columns: minmax(0, 1fr); } .send .ui-btn { width: 100%; } .sent .ui-btn, .answer .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap ask"><div><h2 class="big" id="h">Ask us anything</h2><p class="lead">Say what it is about and it goes straight to the person who can answer.</p>
+    <div class="other"><p>Rather talk? <a class="ui-link" href="tel:+61355500142">03 5550 0142</a></p><p class="fine">Monday to Friday, 9 am to 5 pm</p></div></div>
+  <section class="box" aria-labelledby="h">
+    <form id="form" novalidate>
+      <fieldset class="topics"><legend>What is it about?</legend><div id="topics"></div></fieldset>
+      <div class="answer" id="answer" hidden></div>
+      <div class="ui-field" id="extra" hidden><label class="ui-label" for="num">Invoice number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="num" autocomplete="off" placeholder="LW-20418" aria-describedby="num-h"><p class="ui-help" id="num-h">At the top right of the invoice.</p></div>
+      <div class="ui-field"><label class="ui-label" for="msg">Your message</label><textarea class="ui-textarea" id="msg" maxlength="2000"></textarea><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Your email</label><input class="ui-input" id="mail" type="email" autocomplete="email" spellcheck="false" maxlength="254" aria-describedby="mail-h"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="mail-h">Only to answer you.</p></div>
+      <div class="send"><div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Your message was not sent</p><p>We could not be reached. Everything you wrote is still here, so press Send message again.</p></div></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send message</button><p class="fine" id="who"></p></div>
+    </form>
+    <div class="sent" id="sent" hidden></div>
+  </section></main>
+<script>
+  const $ = id => document.getElementById(id), tick = ui.icon('check', 'sm');
+  /* What is wrong with an address, in words that say how to mend it. '' when it can be used. */
+  function mailProblem(v) {
+    v = v.trim();
+    if (!v) return 'Enter your email address';
+    if (/\s/.test(v)) return 'Take out the space';
+    if (!v.includes('@')) return 'Add the part after your name, such as @company.com';
+    if (/^@|@$|@.*@/.test(v)) return 'Enter it in full, like name@company.com';
+    if (!/@[^@]+\.[^.@]{2,}$/.test(v)) return 'Add the ending, such as .com';
+    if (/\.(con|cmo|comm)$/i.test(v)) return 'The ending looks mistyped. Did you mean .com?';
+    return '';
+  }
+  /* Shows or clears one error under a field, without redrawing the field. */
+  function fault(input, text) {
+    const p = $(input.id + '-e'), hint = $(input.id + '-h');
+    p.hidden = !text; p.lastElementChild.textContent = text;
+    if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    input.setAttribute('aria-describedby', [text ? p.id : '', hint ? hint.id : ''].join(' ').trim());
+    return !!text;
+  }
+  /* A mistake is marked on leaving the field, and taken away as soon as it is mended. */
+  function watchMail(input) {
+    input.addEventListener('blur', () => { if (input.value.trim()) fault(input, mailProblem(input.value)); });
+    input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid') && !mailProblem(input.value)) fault(input, ''); });
+  }
+  const topics = {
+    price: { name: 'Prices', team: 'Malik in Sales', when: 'today by 5 pm', q: 'It is $29 a month for everything', a: 'GST is included, up to five people can use it, and the first 30 days are free. There is no contract: you pay by the month.' },
+    move: { name: 'Switching to you', team: 'Odile, who sets up new accounts', when: 'tomorrow by noon', q: 'Bring a spreadsheet, it takes five minutes', a: 'Export your customers and open invoices, then upload the file under Settings, Import. You see every row before anything is saved.' },
+    problem: { name: 'A problem', team: 'the support team', when: 'within two hours, until 5 pm', ask: 'What did you press, and what happened?' },
+    bill: { name: 'A bill from us', team: 'Priya in Accounts', when: 'tomorrow by noon', extra: true, ask: 'What should be different?' },
+    other: { name: 'Something else', team: 'Rosa at the front desk', when: 'tomorrow by noon' }
+  };
+  const form = $('form'), msg = $('msg'), mail = $('mail'), send = $('send'), label = document.querySelector('label[for="msg"]');
+  $('topics').innerHTML = Object.entries(topics).map(([id, t]) => `<label class="topic"><input type="radio" name="topic" value="${id}">${t.name}</label>`).join('');
+  const picked = () => (form.querySelector('[name="topic"]:checked') || {}).value;
+  /* No topic chosen is allowed: the front desk passes it on. */
+  function show() {
+    const t = topics[picked()] || topics.other, box = $('answer');
+    box.hidden = !t.q;
+    if (t.q) { box.innerHTML = `<h3 tabindex="-1">${t.q}</h3><p>${t.a}</p><button class="ui-btn ui-btn--sm" type="button">That answers it</button>`; box.querySelector('button').onclick = answered; }
+    $('extra').hidden = !t.extra;
+    label.textContent = t.ask || (t.q ? 'Still have a question?' : 'Your message');
+    $('who').textContent = `Goes to ${t.team}. Answer ${t.when}.`;
+  }
+  function answered() {
+    $('answer').innerHTML = `<p tabindex="-1">Good. Nothing was sent${msg.value.trim() ? ', and what you wrote is still below' : ''}.</p>`; $('answer').firstChild.focus();
+  }
+  $('topics').addEventListener('change', () => { show(); ui.say($('who').textContent); });
+  watchMail(mail);
+  msg.addEventListener('input', () => { if (msg.value.trim()) fault(msg, ''); });
+  function receipt(focus) {
+    const t = topics[picked()] || topics.other, num = $('extra').hidden ? '' : $('num').value.trim();
+    form.hidden = true; $('sent').hidden = false;
+    $('sent').innerHTML = `<div class="head">${ui.icon('check-circle').replace('ui-icon', 'ui-icon ok')}<div><h3 class="mid" tabindex="-1">Sent to ${t.team}</h3><p>You get an answer ${t.when}, at <b>${ui.escape(mail.value.trim())}</b>. A copy is on its way to you now.</p></div></div><blockquote>${num ? 'Invoice ' + ui.escape(num) + '\n' : ''}${ui.escape(msg.value.trim())}</blockquote><p class="fine">No answer by then? Call 03 5550 0142 and say number 7316.</p><button class="ui-btn" type="button">Ask something else</button>`;
+    $('sent').querySelector('button').onclick = () => { reset(); form.querySelector('[name="topic"]').focus(); };
+    if (focus) $('sent').querySelector('h3').focus();
+  }
+  function reset() { form.querySelectorAll('[name="topic"]').forEach(r => r.checked = false); msg.value = ''; $('num').value = ''; fault(msg, ''); fault(mail, ''); $('failed').hidden = true; form.hidden = false; $('sent').hidden = true; show(); }
+  function check() { const a = fault(msg, msg.value.trim() ? '' : 'Write a line or two, so we can help'), b = fault(mail, mailProblem(mail.value)); return a ? msg : b ? mail : null; }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (send.getAttribute('aria-busy') === 'true') return;
+    const bad = check(); if (bad) return bad.focus();
+    $('failed').hidden = true; send.setAttribute('aria-busy', 'true');
+    setTimeout(() => { send.removeAttribute('aria-busy'); receipt(true); }, 700);
+  });
+  document.addEventListener('ui:state', () => {
+    reset(); mail.value = '';
+    const pick = id => { form.querySelector(`[value="${id}"]`).checked = true; show(); }, s = ui.state;
+    if (s === 'answer-found') pick('move');
+    if (s === 'extra-field') pick('bill');
+    if (s === 'invalid') { pick('problem'); mail.value = 'imogen.harrowstreet.example'; check(); }
+    if (s === 'not-sent' || s === 'sent') { pick('bill'); $('num').value = 'LW-20418'; msg.value = 'You charged us for six people in December. Tomas left on 30 November, so it should be five.'; mail.value = 'imogen@harrowstreet.example'; }
+    if (s === 'not-sent') $('failed').hidden = false;
+    if (s === 'sent') receipt();
+  });
+</script>
+</body>
+</html>

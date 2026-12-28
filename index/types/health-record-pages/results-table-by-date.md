@@ -4,11 +4,11 @@
 One row per test, one column per date. Values outside the usual range say low or high.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People tested several times a year, and pages that patients and doctors read together.
 - Avoid when: Most visitors see their first result, or numbers without words would frighten them.
-- Gains: Every value of every date on one screen; Compares tests with each other, and with what was done; Copies into a letter or a spreadsheet
+- Gains: Nearly every value and date on one wide screen; Compares tests with each other, and with what was done; Copies into a letter or a spreadsheet
 - Costs: Numbers come before their meaning; Harmless “high” looks like harmful “high”; Scrolls sideways on a phone
 - Seen in: MedicalDirector Clinical (cumulative results), TELUS Health CHR, Rupa Health Trends
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/health-record-pages/results-table-by-date.html (add `?state=outside-only`, `?state=first-test`, `?state=child`, `?state=error`)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title, number of tests and dates, and who read the newest ones when
 2. Box above the table with the one thing to do, its button and “What it means”
-3. Rows to show: all, outside the usual range now, ever outside. Copy table at the right
+3. Rows to show: All, Outside now, Ever outside, each with its number. Copy table at the right
 4. Table: test with lab name and unit, usual range, then one column for each date, newest first and tinted
 5. First row: what was done around each date, such as “Blood pressure dose raised to 5 mg”
 6. Rows grouped by body part: blood and iron, thyroid and vitamins, kidneys and liver, heart and sugar
@@ -28,13 +28,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the box. It says if anything in the table needs you.
 2. Go down the tinted column for today, or along a row to see how a test moved.
-3. Press “Outside usual” to keep only those rows.
+3. Press “Outside now” to keep only those rows.
 4. Press the name of a test for its meaning, range bar and earlier values in a panel.
 5. Press Copy table and paste it into a letter or a spreadsheet.
 
 ## Behaviour
 
 - Newest date right after the names, so it is never off screen
+- The row of dates stays at the top of the window while the page scrolls past the table
 - Outside the range: bold value and the word “low” or “high” under it. No colour for good or bad
 - A date where a test was not done shows a small dot, named “Not tested”
 - An unread result says “Not read yet”, one at the lab “At the lab”. Neither counts as inside or outside
@@ -61,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The names stay fixed at the left, 148 px wide, with unit and usual range under them, so two dates fit beside them. Older dates by scrolling sideways. The three row choices fill the width.
+The names stay fixed at the left, 162 px wide, with unit and usual range under them, so two dates fit beside them. Older dates by scrolling sideways, stopping at whole columns. The dates stay on top. The three row choices fill the width.
 
 ## Accessibility
 
@@ -87,3 +88,12 @@ The names stay fixed at the left, 148 px wide, with unit and usual range under t
 - [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
 - [Test results in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+
+## Tested by agents, not by people
+
+- Feel: Dense and exact. Strong for comparing, cold for somebody who fears the answer.
+- Reached 12 of 12 goals, 1 presses on average, ease 4.8 of 7
+- Easy: One press leaves only what was ever outside its range; The treatment stands in the column of its date, above the values it changed
+- Hard: A harmless high and a low that needs treatment look the same; On a phone two dates fit, the other four are sideways; Allergies and old events are below the whole table
+- Still open: Low and high are marked alike whether or not something must be done. The box above and the panel tell them apart
+- Verdict: ship
