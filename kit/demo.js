@@ -57,7 +57,8 @@
   };
   var live, liveTimer;
 
-  hf.setTheme(params.get('theme') || 'paper');
+  /* The address wins, then a theme written on <html> (the web kit writes "plain"), then paper. */
+  hf.setTheme(params.get('theme') || root.getAttribute('data-theme') || 'paper');
   if (hf.preview) root.setAttribute('data-preview', '');
 
   /* pause / resume: the tab is hidden, or the host page says the card is off screen. */
@@ -68,6 +69,76 @@
     emit(paused ? 'pause' : 'resume');
   }
   document.addEventListener('visibilitychange', syncPause);
+
+  /* ---- Inside a host page ----
+     focus() and scrollIntoView() also scroll every page around a same-origin frame, so a demo that focuses its first
+     field moves the gallery. In a frame they are replaced by versions that only scroll what is in here. */
+  function reveal(el, block, inline, behavior) {
+    var movedX = 0, movedY = 0; /* a smooth scroll has not happened yet when the next scroller is worked out */
+    var root = document.scrollingElement || document.documentElement;
+    var own = getComputedStyle(el);
+    for (var p = el; p; p = up(p)) {
+      if (p !== el && (p === root || (p !== document.body && /auto|scroll|hidden/.test(getComputedStyle(p).overflow)))) {
+        var t = el.getBoundingClientRect(), v = p.getBoundingClientRect(), pad = getComputedStyle(p);
+        var top = p === root ? 0 : v.top + p.clientTop, left = p === root ? 0 : v.left + p.clientLeft;
+        var y = delta(block, t.top - movedY - px(own.scrollMarginTop), t.bottom - movedY + px(own.scrollMarginBottom), top + px(pad.scrollPaddingTop), top + p.clientHeight - px(pad.scrollPaddingBottom));
+        var x = delta(inline, t.left - movedX - px(own.scrollMarginLeft), t.right - movedX + px(own.scrollMarginRight), left + px(pad.scrollPaddingLeft), left + p.clientWidth - px(pad.scrollPaddingRight));
+        y = Math.max(-p.scrollTop, Math.min(y, p.scrollHeight - p.clientHeight - p.scrollTop));
+        x = Math.max(-p.scrollLeft, Math.min(x, p.scrollWidth - p.clientWidth - p.scrollLeft));
+        if (Math.abs(x) >= 1 || Math.abs(y) >= 1) { p.scrollBy({ left: x, top: y, behavior: behavior || 'auto' }); movedX += x; movedY += y; }
+      }
+      if (getComputedStyle(p).position === 'fixed') break;
+    }
+  }
+  function up(el) { return el.assignedSlot || el.parentElement || el.getRootNode().host || null; }
+  function px(value) { return parseFloat(value) || 0; }
+  function delta(align, start, end, from, to) {
+    var fits = start >= from && end <= to;
+    if (align === 'start') return start - from;
+    if (align === 'end') return end - to;
+    if (align === 'center' || (align === 'needed' && !fits)) return (start + end) / 2 - (from + to) / 2;
+    if (fits || (start < from && end > to)) return 0;
+    return (start < from) === (end - start <= to - from) ? start - from : end - to;
+  }
+  if (window.parent !== window) {
+    Element.prototype.scrollIntoView = function (o) {
+      if (!this.isConnected || !this.getClientRects().length) return;
+      if (o === undefined || typeof o === 'boolean') o = { block: o === false ? 'end' : 'start' };
+      o = o || {};
+      reveal(this, o.block || 'start', o.inline || 'nearest', o.behavior);
+    };
+    [HTMLElement.prototype, SVGElement.prototype].forEach(function (proto) {
+      var focus = proto.focus;
+      proto.focus = function (o) {
+        var opts = Object.assign({}, o, { preventScroll: true }), before = document.activeElement;
+        focus.call(this, opts);
+        if (!(o && o.preventScroll) && document.activeElement === this && before !== this) reveal(this, 'needed', 'needed');
+      };
+    });
+    /* These two focus something by themselves, sometimes a frame later. Put the pages around us back where they were. */
+    [[window.HTMLDialogElement, 'showModal'], [HTMLElement, 'showPopover']].forEach(function (m) {
+      var native = m[0] && m[0].prototype[m[1]];
+      if (native) m[0].prototype[m[1]] = function () {
+        var still = outerScrollers();
+        native.apply(this, arguments);
+        still();
+        requestAnimationFrame(function () { still(); requestAnimationFrame(still); });
+      };
+    });
+  }
+  function outerScrollers() {
+    var list = [];
+    try {
+      for (var w = window; w.frameElement; w = w.parent) {
+        for (var el = w.frameElement; el; el = up(el)) list.push([el, el.scrollLeft, el.scrollTop]);
+      }
+    } catch (err) { /* the host is another origin, which cannot be scrolled from here */ }
+    return function () {
+      list.forEach(function (s) {
+        if (s[0].scrollLeft !== s[1] || s[0].scrollTop !== s[2]) s[0].scrollTo({ left: s[1], top: s[2], behavior: 'instant' });
+      });
+    };
+  }
 
   /* ---- Simulated hardware ---- */
 

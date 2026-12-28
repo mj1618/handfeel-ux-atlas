@@ -1,4 +1,4 @@
-// The web/ part of build-index.mjs: index/webkit.json, one page per type, and the parts of llms.txt and INDEX.md about types.
+// The web/ part of build-index.mjs: index/webkit.json, a page and a JSON file per type, and the parts of llms.txt and INDEX.md about types.
 import { webkit, listTypes, createRefs } from './web.mjs';
 import { usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
 
@@ -31,8 +31,8 @@ export function readKit(components, warn) {
     if (bad) { warn(`left out ${t.dir}: ${bad}`); return false; }
     if (t.errors.length) warn(`listed as untested ${t.dir}: ${t.errors[0]}`);
     t.variants = t.variants.filter((v) => {
-      if (v.listed && v.hasDemo) return true;
-      warn(`left out ${v.file}: ${v.listed ? 'the file is missing' : 'not listed in type.json'}`);
+      if (v.listed && v.hasDemo && v.meta?.name && v.meta.idea) return true;
+      warn(`left out ${v.file}: ${!v.listed ? 'not listed in type.json' : !v.hasDemo ? 'the file is missing' : 'no name or idea in type.json yet'}`);
       return false;
     });
     if (!t.variants.length) warn(`left out ${t.dir}: no complete option yet`);
@@ -46,18 +46,27 @@ const docUrl = (id) => `${SITE}index/types/${id}.md`;
 const url = (p) => `${SITE}${p}`;
 const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function kitJson({ types }) {
-  const entry = (t) => {
-    const { $schema, ...m } = t.meta;
-    const r = t.review;
-    return {
-      ...m, usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
-      variants: t.variants.map((v) => ({ ...v.meta, usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewPhone: v.hasPhone ? v.phone : null })),
-      // Single results stay in review.json; here they are summed up.
-      review: r ? { ...r, options: Object.fromEntries(Object.entries(obj(r.options)).map(([id, o]) => { const { results, ...rest } = obj(o); return [id, { ...rest, tested: tested(o) }]; })) } : null,
-    };
+/** Everything about one type as data. The site fetches it when somebody opens the type. */
+const entry = (t) => {
+  const { $schema, ...m } = t.meta;
+  const r = t.review;
+  return {
+    ...m, usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
+    variants: t.variants.map((v) => ({ ...v.meta, usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewPhone: v.hasPhone ? v.phone : null })),
+    // Single results stay in review.json; here they are summed up.
+    review: r ? { ...r, options: Object.fromEntries(Object.entries(obj(r.options)).map(([id, o]) => { const { results, ...rest } = obj(o); return [id, { ...rest, tested: tested(o) }]; })) } : null,
   };
-  const sections = webkit.sections.map((s) => ({ id: s.id, name: s.name, description: s.description, types: types.filter((t) => t.section === s.id).map(entry) }));
+};
+export const typeJson = (t) => `${JSON.stringify(entry(t), null, 1)}\n`;
+
+/** Enough to list, search, link and draw every type. The long parts are only in index/types/<type>.json. */
+const brief = (t) => {
+  const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, ...rest } = entry(t);
+  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, height, ...v }) => v) };
+};
+
+export function kitJson({ types }) {
+  const sections = webkit.sections.map((s) => ({ id: s.id, name: s.name, description: s.description, types: types.filter((t) => t.section === s.id).map(brief) }));
   const options = types.flatMap((t) => t.variants);
   const totals = { sections: sections.filter((s) => s.types.length).length, types: types.length, options: options.length, tested: types.filter((t) => t.review).length };
   // One type per line: small enough to load, and a change shows up as one changed line.

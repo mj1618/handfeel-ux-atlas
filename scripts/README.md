@@ -191,8 +191,9 @@ Half-written folders are left out with a warning, so one unfinished component ne
 `--check` writes nothing and exits 1 when the files on disk are stale.
 
 `index/types/<type>.md` is the page to give an agent: decision lines, comparison, the full behaviour of every option, links, test results, pitfalls, sources.
-`index/webkit.json` holds the same for the site, with test results summed up per option in `tested`. `index/catalog.jsonl` has a line per option (`"kind": "web"`)
-and per component (`"kind": "component"`). A component without `tier` counts as everyday; one without `level` is listed as such.
+`index/types/<type>.json` is the same as data, with test results summed up per option in `tested`; the site loads it when a type is opened.
+`index/webkit.json` lists every type and option in short, without the long parts. `index/catalog.jsonl` has a line per option (`"kind": "web"`)
+and per component (`"kind": "component"`). A component without `tier` gets one from its `usefulness` (everyday from 55, experimental under 15, otherwise specialist); one without `level` is listed as such.
 
 ## Talking to a demo from a host page
 

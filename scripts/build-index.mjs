@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, listComponents, taxonomy, devices, TIERS, tierOf, usefulness, byUsefulness, USEFUL_BANDS, writeAtomic, parseArgs, rejectUnknown } from './lib/components.mjs';
-import { readKit, kitJson, kitLines, kitFacets, kitLlms, kitFull, kitTables, typePage } from './lib/web-index.mjs';
+import { readKit, kitJson, kitLines, kitFacets, kitLlms, kitFull, kitTables, typePage, typeJson } from './lib/web-index.mjs';
 
 const opts = parseArgs(process.argv.slice(2), ['check', 'strict']);
 rejectUnknown(opts, ['check', 'strict']);
@@ -146,7 +146,8 @@ const llms = `${intro}${kitLlms(kit)}
 
 - With the repo checked out: \`node scripts/find.mjs "sign in"\` prints the options for a job, \`--json\` everything about them.
 - [index/catalog.jsonl](index/catalog.jsonl): one line per option (kind web) and per component (kind component). Good for grep.
-- [index/webkit.json](index/webkit.json): all types and options, merged. Large.
+- index/types/TYPE.md: everything about one type, to read. index/types/TYPE.json: the same as data.
+- [index/webkit.json](index/webkit.json): all types and options in short.
 - [index/catalog.json](index/catalog.json): all specialist and experimental components, merged.
 - [index/facets.json](index/facets.json): counts per tier, ${levels.length ? 'level, ' : ''}form factor, category, domain, style, interaction.
 - [index/INDEX.md](index/INDEX.md): tables of everything, by section and by usefulness.
@@ -193,6 +194,7 @@ const files = {
   'index/catalog.json': `${JSON.stringify({ name: 'handfeel', total: components.length, components }, null, 1)}\n`,
   'index/webkit.json': kitJson(kit),
   ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.md`, typePage(t, kit)])),
+  ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.json`, typeJson(t)])),
   'index/catalog.jsonl': [...kitLines(kit), ...components.map(compact)].sort(byUsefulness).map((x) => `${JSON.stringify(x)}\n`).join(''),
   'index/facets.json': `${JSON.stringify(facets, null, 2)}\n`,
   'index/INDEX.md': indexMd,
@@ -202,7 +204,7 @@ const files = {
 
 // Pages of types that no longer exist.
 const pages = path.join(ROOT, 'index/types');
-const leftovers = (existsSync(pages) ? readdirSync(pages) : []).filter((f) => f.endsWith('.md') && !files[`index/types/${f}`]).map((f) => `index/types/${f}`);
+const leftovers = (existsSync(pages) ? readdirSync(pages) : []).filter((f) => /\.(md|json)$/.test(f) && !files[`index/types/${f}`]).map((f) => `index/types/${f}`);
 
 warnings.forEach((w) => console.error(`${opts.strict ? 'FAIL' : 'warn'} ${w}`));
 const broken = opts.strict && warnings.length > 0;

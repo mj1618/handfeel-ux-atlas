@@ -9,12 +9,17 @@ export const taxonomy = readJson('schema/taxonomy.json');
 export const devices = readJson('kit/devices.json');
 export const themes = readJson('kit/themes.json');
 
-/** everyday, specialist or experimental, in that order. A component that does not say is everyday. */
+/** everyday, specialist or experimental, in that order. */
 export const TIERS = Object.keys(taxonomy.tiers ?? { everyday: {}, specialist: {}, experimental: {} });
-export const tierOf = (m) => (TIERS.includes(m?.tier) ? m.tier : TIERS[0]);
 
 /** 0-100 on the scale of docs/webkit-spec.md section 0.1, or null when it is missing or wrong. */
 export const usefulness = (m) => (Number.isInteger(m?.usefulness) && m.usefulness >= 0 && m.usefulness <= 100 ? m.usefulness : null);
+/** A component that does not say its tier gets one from its usefulness: everyday from 55, experimental under 15. Without either it is specialist. */
+export const tierOf = (m) => {
+  if (TIERS.includes(m?.tier)) return m.tier;
+  const u = usefulness(m) ?? 15;
+  return u >= 55 ? 'everyday' : u >= 15 ? 'specialist' : 'experimental';
+};
 /** The default order everywhere: most useful first, what has no score last. Takes component.json, type.json or an option. */
 export const byUsefulness = (a, b) => (usefulness(b) ?? -1) - (usefulness(a) ?? -1);
 /** What each range means, for headings and counts. */

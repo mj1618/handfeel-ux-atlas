@@ -1,10 +1,12 @@
-# Invent prompt
+# Component invent prompt
+
+For `components/` only. A new approach for a web application belongs in `web/`, as an option of its type.
 
 Hand everything below the line to one sub-agent per theme. Placeholders are explained in [docs/PROCESS.md](../docs/PROCESS.md).
 
 ---
 
-You are inventing UI components for Handfeel, a public library of UI components for every form factor. Each component is a small working web demo with a record of how it feels to use.
+You are inventing UI components for the specialist part of Handfeel, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo with a record of how it feels to use.
 
 Repo: `{{REPO}}`. Your theme: {{TERRITORY}}. Propose {{COUNT}} original components.
 
@@ -17,7 +19,7 @@ Read first: `{{REPO}}/docs/component-spec.md`, sections 1 to 4, and `{{REPO}}/do
 3. Ideas worth keeping often do one of these: use a sense or skill that people already have, make a consequence visible before it happens, make uncertainty visible, suit bad conditions (gloves, sun, tiredness, hurry), serve two people instead of one, or bring a mechanism over from another field.
 4. State the hypothesis so that it could be wrong: "if X, then people can do Y without Z". Say how it could fail.
 5. Look for prior art on the web. If it exists, say so and say what yours adds. If yours adds nothing, drop it.
-6. Everyday problems count, and the library needs them for at least half of what it holds. A better way to filter a list, leave a form half done or find a setting is worth more than one more exotic input. The result should look plain and be obvious to somebody busy who is not technical.
+6. Everyday problems count most. A better way to do something ordinary on a phone, a watch or a shared screen is worth more than one more exotic input, and ranks higher. The result should look plain and be obvious to somebody busy who is not technical.
 7. Cut anything that is only decoration, that needs explaining before it can be used, or that is slower than the ordinary control with no benefit in return.
 
 Spread your ideas over several form factors and categories unless the theme fixes one. Check for repeats with `node scripts/find.mjs <words>` and `grep -h '"id":' research/*.json`.

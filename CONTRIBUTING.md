@@ -1,36 +1,49 @@
 # Contributing
 
-People and agents follow the same rules. The contract is [docs/component-spec.md](docs/component-spec.md).
+People and agents follow the same rules. Handfeel is a UX index: people and agents come to see the genuinely different ways to do something, choose one and rebuild it themselves.
 
-## Add a component
+| You have | Goes in | Contract |
+|---|---|---|
+| A page, layout or component for web applications, or another way to do one | `web/<section>/<type>/` | [docs/webkit-spec.md](docs/webkit-spec.md) |
+| A piece for another device, one trade, or an unproven idea | `components/<form>/<id>/` | [docs/component-spec.md](docs/component-spec.md) |
 
-1. Search for it first: `node scripts/find.mjs your words here`. If something close exists, improve that.
-2. Create `components/<form>/<id>/` with `component.json` and `index.html`. `components/watch/crown-value-scrubber/` is a good model.
-   For everyday pieces, such as layouts, menus and forms, read [docs/PRINCIPLES.md](docs/PRINCIPLES.md) first. We need these most.
-3. Check it and render the preview:
-   ```
-   npm install
-   npx playwright install chromium
-   node scripts/check.mjs <id>
-   node scripts/shots.mjs <id>
-   ```
-4. Have it tested. `review.json` must be written by someone other than the builder. If you work with an agent, give a fresh one [prompts/test-and-fix.md](prompts/test-and-fix.md) and then another [prompts/final-test.md](prompts/final-test.md). Everyday pieces get [prompts/blind-test.md](prompts/blind-test.md) in between. You can also open the pull request without a review and say so: it is listed as untested until somebody does it.
-5. Regenerate the index and run everything:
-   ```
-   npm run index
-   npm test
-   ```
+Search first: `node scripts/find.mjs your words here`. Improve what is close instead of adding to it.
 
-If the index conflicts after a rebase, do not merge it by hand. Run `npm run index` again.
+## Add an option or a type
+
+1. Ask whether choosing it changes how a person does the job. If it only looks different, add a line to `smallVariations` instead.
+2. Write the demo and describe it in `type.json`. The `spec` has to be exact enough to rebuild the option without seeing our code. [prompts/web-build.md](prompts/web-build.md) has the steps.
+3. Give it a `usefulness` on the shared scale (section 0.1 of the contract), and correct `decide` and `compare` so that they cover it.
+4. Have it tested by somebody other than the builder, with the same goals on every option of the type: [prompts/web-test.md](prompts/web-test.md).
+
+## Add a specialist piece
+
+1. Create `component.json` and `index.html`. `components/watch/crown-value-scrubber/` is a good model. Set `level`, `tier` and `usefulness`.
+2. Have it tested by somebody other than the builder. If you work with an agent, give a fresh one [prompts/test-and-fix.md](prompts/test-and-fix.md) and then another [prompts/final-test.md](prompts/final-test.md). Pieces with the tier `everyday` get [prompts/blind-test.md](prompts/blind-test.md) in between.
+
+You can open a pull request without a test and say so: it is listed as untested until somebody does it.
+
+## Before you open the pull request
+
+```
+npm install
+npx playwright install chromium
+node scripts/check.mjs <id>
+node scripts/shots.mjs <id>
+npm run index
+npm test
+```
+
+`<id>` is a type, `<type>/<option>` or a component. If the index conflicts after a rebase, do not merge it by hand. Run `npm run index` again.
 
 ## Report how something feels
 
-If you have used a component, especially on the real device, open an issue. Say what you tried to do, on what hardware, and where it went wrong. Do not edit an agent's review to include it: `method` says who tested, and that has to stay true.
+If you have used something from here, especially on the real device, open an issue. Say what you tried to do, on what hardware, and where it went wrong. Do not edit an agent's review to include it: `method` says who tested, and that has to stay true.
 
 ## Other changes
 
 - **Themes:** add one to `kit/themes.css` and `kit/themes.json`, then run `npm run themes`.
-- **Taxonomy or spec:** change the spec, `schema/` and `scripts/check.mjs` in one pull request, separate from any component.
+- **Closed lists or a spec:** change the spec, `schema/` and `scripts/` in one pull request, separate from any content.
 - **Kit:** keep it backwards compatible. Every demo loads it.
 
 ## What will not be merged
@@ -38,6 +51,3 @@ If you have used a component, especially on the real device, open an issue. Say 
 - Brand logos, copied artwork, copied source code or pasted marketing text
 - Demos that load anything from the network
 - Sources nobody opened, or measurements nobody made
-- Agent testing described as human testing
-
-By contributing you agree that your work is released under the [MIT licence](LICENSE).

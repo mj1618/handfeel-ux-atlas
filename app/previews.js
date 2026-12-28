@@ -1,6 +1,6 @@
 // Live card previews. Iframes exist only near the viewport, never more than a cap, and are only
 // created while the page is still, so scrolling never waits for a demo to boot.
-export function createPreviews({ theme }) {
+export function createPreviews({ theme, onLoad }) {
   const near = new Map();       // card -> entry, currently near the viewport
   const live = new Map();       // card -> iframe
   const cap = () => (innerWidth < 700 ? 8 : (navigator.hardwareConcurrency ?? 8) < 6 ? 16 : 30);
@@ -48,6 +48,7 @@ export function createPreviews({ theme }) {
       if (!live.has(card)) return;
       post(f, { type: 'hf:theme', theme: theme() });
       if (suspended || !card._seen) post(f, { type: 'hf:pause' });
+      onLoad?.(card, f);
       card.classList.add('is-live');
     });
     setTimeout(done, 4000);

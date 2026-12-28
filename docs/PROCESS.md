@@ -1,6 +1,8 @@
 # The process
 
-How a wave of components gets made. Read [BRIEF.md](BRIEF.md) for the intent, [component-spec.md](component-spec.md) for the rules and [PRINCIPLES.md](PRINCIPLES.md) for how everyday screens should behave.
+How a wave of pieces for `components/` gets made. Types and options for the web index follow [webkit-spec.md](webkit-spec.md) instead: its sections 4 and 5 say how demos are built and how all options of a type are tested side by side with the same goals. The prompts are [web-build.md](../prompts/web-build.md) and [web-test.md](../prompts/web-test.md). The rules below about staying out of each other's way hold for both.
+
+For components: Read [BRIEF.md](BRIEF.md) for the intent, [component-spec.md](component-spec.md) for the rules and [PRINCIPLES.md](PRINCIPLES.md) for how everyday screens should behave.
 
 ```
 research ─┐
@@ -35,11 +37,11 @@ node scripts/find.mjs --list category
 
 `index/facets.json` has the counts per form factor, category, domain, style and interaction. Choose territories where they are low.
 
-**Everyday first.** Breadth means that the ordinary parts are all here and all good. At least half of the library must be everyday parts and layouts; specialist and invented pieces are the other half ([BRIEF.md](BRIEF.md) defines both). Read the split in the last curator's report before you choose territories. If everyday is under half, give most of this wave to layouts, navigation, menus, core controls and business-app patterns.
+**Most useful first.** Ordinary web work belongs in the web index, so look there before you propose a component. Score every candidate for `usefulness` ([webkit-spec.md](webkit-spec.md), section 0.1) and start with the highest.
 
 **1. Research and invent, in parallel.** Give every agent a different territory: a form factor, a domain, or a kind of problem. Overlap costs little here, because the curator removes it.
 
-**2. Curate, one agent.** It counts everyday against specialist, in the wave and in the whole library, and reports the split. It reads all candidates of the wave and the existing library, drops near-duplicates, and cuts the rest into batches. `research/backlog.json` is the first wave's result and shows the format. It needs the whole picture, so do not split this step.
+**2. Curate, one agent.** It scores usefulness and reads all candidates of the wave and the existing library, drops near-duplicates, and cuts the rest into batches. `research/backlog.json` is the first wave's result and shows the format. It needs the whole picture, so do not split this step.
 
 **3. Build, in parallel.** One agent per batch.
 

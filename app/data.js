@@ -1,4 +1,6 @@
 // Catalog loading, filtering, faceting, searching, ordering. No DOM in here.
+import { byUse } from './util.js';
+
 export const REPO = 'https://github.com/mj1618/handfeel';
 export const RAW = 'https://raw.githubusercontent.com/mj1618/handfeel/main';
 
@@ -14,6 +16,7 @@ const titled = (key) => key.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCas
 export const FACETS = [
   { key: 'form', group: 'formFactors', title: 'Form factor', of: (c) => c.formFactors },
   { key: 'level', group: 'levels', title: 'Level', of: (c) => (c.level ? [c.level] : []) }, // one at a time, shown above the grid
+  { key: 'tier', group: 'tiers', title: 'Kind', of: (c) => [c.tier ?? 'specialist'] },
   { key: 'origin', group: 'origins', title: 'Origin', of: (c) => [c.origin] },
   { key: 'cat', group: 'categories', title: 'Category', of: (c) => [c.category] },
   { key: 'input', group: 'interactions', title: 'Interaction', of: (c) => c.interactions },
@@ -21,7 +24,7 @@ export const FACETS = [
   { key: 'style', group: 'styles', title: 'Style', of: (c) => c.styles },
 ];
 
-export const SORTS = { mixed: 'Mixed', device: 'By device', score: 'Best feel', name: 'A to Z', new: 'Newest' };
+export const SORTS = { useful: 'Most useful', device: 'By device', score: 'Best feel', name: 'A to Z', new: 'Newest' };
 
 export async function loadData() {
   const [catalog, themes, devices, taxonomy] = await Promise.all([
@@ -50,7 +53,7 @@ export async function loadData() {
     return item;
   });
 
-  // "Mixed" spreads every device evenly through the whole list, best-scoring pieces first within each device.
+  // Between equally useful pieces: spread every device evenly, best-scoring first within each device.
   const groups = forms.map((f) => items.filter((c) => c.form === f)
     .sort((a, b) => (b.review?.score ?? 0) - (a.review?.score ?? 0) || (a.id < b.id ? -1 : 1)));
   groups.forEach((g, gi) => g.forEach((c, i) => { c.mix = (i + 0.5 + ((gi * 5) % 14) / 60) / g.length; }));
@@ -100,10 +103,10 @@ export function query(data, state) {
 
   // With devices chosen, pieces made for them come before pieces that merely also work there.
   const guest = (c) => (state.form.length && !state.form.includes(c.form) ? 1 : 0);
-  const byMix = (a, b) => guest(a) - guest(b) || a.mix - b.mix;
+  const byMix = (a, b) => guest(a) - guest(b) || byUse(a, b) || a.mix - b.mix;
   const score = (c) => c.review?.score ?? -1;
   const order = {
-    mixed: words.length ? (a, b) => rel.get(b) - rel.get(a) || byMix(a, b) : byMix,
+    useful: words.length ? (a, b) => rel.get(b) - rel.get(a) || byMix(a, b) : byMix,
     device: (a, b) => data.forms.indexOf(a.form) - data.forms.indexOf(b.form) || byMix(a, b),
     score: (a, b) => score(b) - score(a) || byMix(a, b),
     name: (a, b) => a.name.localeCompare(b.name),
@@ -115,8 +118,8 @@ export function query(data, state) {
 
 /* ---- State in the URL ---- */
 
-const DEFAULTS = { sort: 'mixed', size: 'm' };
-export const emptyState = () => ({ q: '', sort: 'mixed', size: 'm', c: '', ...Object.fromEntries(FACETS.map((f) => [f.key, []])) });
+const DEFAULTS = { sort: 'useful', size: 'm' };
+export const emptyState = () => ({ q: '', sort: 'useful', size: 'm', c: '', ...Object.fromEntries(FACETS.map((f) => [f.key, []])) });
 
 export function readUrl(data) {
   const p = new URLSearchParams(location.search);

@@ -2,6 +2,15 @@
 
 This is what the project was asked to be, restated in our own words so that anyone, person or agent, can pick it up. It is not a transcript. If a decision is not covered by [component-spec.md](component-spec.md), decide in the spirit of this page.
 
+## Where it stands now
+
+The owner's later decisions win over anything below that says otherwise.
+
+- **Handfeel is a UX index.** Agents write their own code from scratch and nobody takes our source. What they need is a very fast answer to one question: which genuinely different ways are there to do this page, layout or component, and which one fits? [webkit-spec.md](webkit-spec.md) is the contract.
+- **Web applications come first**, of every category. The pieces for watches, cars, cockpits and games, and the unproven ideas, live in `components/` and come last.
+- **Nothing is cut for being unusual. Everything is ranked** by how useful it is in normal products, and that is the default order everywhere.
+- **An option has to be a different UX**, not a different look.
+
 ## What was asked for
 
 **A very large, well organised set of working UI examples**, for all kinds of jobs and all kinds of devices, built quickly by many sub-agents working in parallel.
@@ -47,15 +56,9 @@ The brief also asked for a better process than the one it described. These are t
 | **Reusable prompts.** Each step has a prompt in [`prompts/`](../prompts/). | The next wave should start from what this one learned. |
 | **Honest labels.** Reviews say that an agent did the testing. | Agents find real problems, but they are not people, and a browser is not a wrist. |
 
-## The balance rule
+## Rank instead of balance
 
-**At least half of the library is everyday parts and layouts.** Specialist and invented pieces are the other half.
-
-- *Everyday* means that an ordinary business app, shop or booking site would need it. A sidebar, a filter menu and a phone list screen are everyday. So is an original idea, if it does an ordinary job better.
-- *Specialist* means that it needs one trade, one device ability or one genre to make sense: a flight instrument, a crown gesture, a game inventory.
-- The curator counts both sides, in the wave and in the whole library, and reports the split. If everyday is under half, the next wave is mostly everyday.
-
-The rule exists because the first waves drifted. Unusual pieces are more fun to propose, so without a count they crowd out the rest.
+An earlier rule kept half of the library for everyday pieces, because unusual ones are more fun to propose and crowd out the rest. The ranking now does that job: each type, option and component has a `usefulness` score on one shared scale ([webkit-spec.md](webkit-spec.md), section 0.1). New work starts at the top of that scale.
 
 ## What this means when you extend it
 

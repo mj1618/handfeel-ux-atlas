@@ -2,16 +2,7 @@
 import { buildFrame } from './frames.js';
 import { deviceGlyph, icon } from './icons.js';
 import { RAW, REPO } from './data.js';
-
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : '');
-
-export function toast(text) {
-  const t = document.getElementById('toast'), host = document.querySelector('dialog[open]') ?? document.body;
-  if (t.parentNode !== host) host.append(t);
-  t.textContent = text;
-  t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
-}
+import { esc, byUse, usedBy, safeUrl, toast, copyText as copy } from './util.js';
 
 /** Six threads, one per quality, longer is better. */
 export function fringe(review, data) {
@@ -21,6 +12,13 @@ export function fringe(review, data) {
 
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 const VERDICT = { ship: 'Ready to use', 'ship-with-caveats': 'Ready, with caveats', 'needs-work': 'Needs work' };
+
+/** Options in the web index that name a piece as their equivalent on another device. */
+let web;
+const webLinks = async (id) => {
+  web ??= fetch('index/webkit.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  return ((await web).sections ?? []).flatMap((s) => s.types.flatMap((t) => t.variants.filter((v) => v.equivalents?.some((e) => e.ref === id)).map((v) => ({ t, v }))));
+};
 
 export function createDetail({ dialog, data, themes, list: siblings, go, close }) {
   let item = null, frame = null, iframe = null, fitMode = true, stage = null, token = 0;
@@ -111,15 +109,6 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     ].filter((l) => l !== false && l != null && l !== undefined).join('\n');
   }
 
-  async function copy(text, done) {
-    try { await navigator.clipboard.writeText(text); } catch {
-      const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0';
-      dialog.append(t); t.select(); const ok = document.execCommand('copy'); t.remove();
-      if (!ok) return toast('Copying is blocked in this browser');
-    }
-    toast(done);
-  }
-
   /** The colour picker and toast visit this dialog. Send them home before its contents are replaced. */
   function evacuate() {
     const t = document.getElementById('toast');
@@ -134,7 +123,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     item = next; fitMode = true;
     evacuate();
     const c = item, device = data.devices[c.form], mine = ++token;
-    let run = siblings(); if (!run.includes(c)) run = [...data.items].sort((a, b) => a.mix - b.mix);
+    let run = siblings(); if (!run.includes(c)) run = [...data.items].sort((a, b) => byUse(a, b) || a.mix - b.mix);
     const at = run.indexOf(c), prev = run[at - 1], after = run[at + 1];
     const hw = hardwareHtml(c), narrow = c.viewport.w / c.viewport.h < 1.12;
     dialog.dataset.shape = narrow ? 'narrow' : c.viewport.w >= 1000 && !hw ? 'screen' : 'wide'; // a whole desktop screen gets the most room
@@ -160,7 +149,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
           </div>
         </div>
         <div class="d-info"><div class="d-read">
-          <p class="d-kind">${c.formFactors.map((f) => `<span>${deviceGlyph(f)}${data.label('formFactors', f)}</span>`).join('')}<span>${c.origin === 'original' ? 'Original' : 'Sourced'}</span></p>
+          <p class="d-kind">${c.formFactors.map((f) => `<span>${deviceGlyph(f)}${data.label('formFactors', f)}</span>`).join('')}<span>${c.origin === 'original' ? 'Original' : 'Sourced'}</span>${usedBy(c) ? `<span>${usedBy(c)}</span>` : ''}</p>
           <h2 id="d-name" tabindex="-1">${esc(c.name)}</h2>
           <p class="d-sum">${esc(c.summary)}</p>
           ${feelHtml(c)}
@@ -172,6 +161,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
           ${c.review ? section(`Test history<span>${c.review.findings} found, ${c.review.fixed} fixed</span>`, `<div class="history">${testedHtml(c)}</div>`) : ''}
           ${section('Building it natively', para(c.portingNotes))}
           ${section('Filed under', `<p class="tags">${[...(c.level ? [data.label('levels', c.level)] : []), data.label('categories', c.category), ...c.domains.map((d) => data.label('domains', d)), ...c.styles.map((s) => data.label('styles', s)), ...c.interactions.map((s) => data.label('interactions', s)), ...c.tags].map((t) => `<span>${esc(t)}</span>`).join('')}</p>${c.aka.length ? `<p>Also called ${c.aka.map(esc).join(', ')}.</p>` : ''}`)}
+          <section id="d-web" hidden></section>
           ${(c.related ?? []).some((id) => data.byId.has(id)) ? `<section><h3>Related</h3><p class="related">${c.related.filter((id) => data.byId.has(id)).map((id) => { const o = data.byId.get(id); return `<a href="?c=${id}" data-c="1">${deviceGlyph(o.form)}${esc(o.name)}</a>`; }).join('')}</p></section>` : ''}
         </div>
           <div class="d-take">
@@ -193,6 +183,10 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     dialog.querySelector('.d-scroll').scrollTop = 0; // showModal() may have scrolled to whatever it focused first
     document.title = `${c.name} | Handfeel`;
 
+    webLinks(c.id).then((links) => {
+      const box = dialog.querySelector('#d-web'); if (mine !== token || !box || !links.length) return;
+      box.innerHTML = `<h3>In the web index</h3><p class="related">${links.map(({ t, v }) => `<a href="./?type=${t.id}#${v.id}">${esc(t.name)}: ${esc(v.name)}</a>`).join('')}</p>`; box.hidden = false;
+    });
     if (c.reviewFile) fetch(c.reviewFile).then((r) => (r.ok ? r.json() : null)).then((full) => {
       if (full && mine === token) {
         dialog.querySelector('.history').innerHTML = testedHtml(c, full);
@@ -236,7 +230,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
 
   /* ---- Events ---- */
   const step = (dir) => dialog.querySelector(`[data-nav=${dir}]:not(:disabled)`) && (() => {
-    let run = siblings(); if (!run.includes(item)) run = [...data.items].sort((a, b) => a.mix - b.mix);
+    let run = siblings(); if (!run.includes(item)) run = [...data.items].sort((a, b) => byUse(a, b) || a.mix - b.mix);
     const to = run[run.indexOf(item) + (dir === 'next' ? 1 : -1)]; if (to) go(to.id);
   })();
   dialog.addEventListener('click', (e) => {

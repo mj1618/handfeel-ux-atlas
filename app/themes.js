@@ -14,7 +14,7 @@ export function createThemes({ themes, button, popover, onChange }) {
   let bag = [];
 
   const plaid = (s) => `--w1:${s[0]};--w2:${s[1]};--w3:${s[2]};--w4:${s[3]};--w5:${s[4]}`;
-  popover.innerHTML = `<div class="dyes-head"><h2>Colour scheme</h2><button type="button" class="btn" data-shuffle aria-keyshortcuts="Shift+T">${icon('shuffle')}Shuffle</button></div>
+  popover.innerHTML = `<div class="dyes-head"><h2>Colour scheme</h2><button type="button" class="btn ui-btn" data-shuffle aria-keyshortcuts="Shift+T">${icon('shuffle')}Shuffle</button></div>
     <div class="dyes-grid" role="radiogroup" aria-label="Colour scheme">${themes.map((t) => `<button type="button" role="radio" data-key="${t.key}" title="${t.description}"><span class="plaid" style="${plaid(t.swatch)}"></span><span class="dye-name">${t.name}</span></button>`).join('')}</div>
     <p class="dyes-note"></p>`;
   const radios = [...popover.querySelectorAll('[role=radio]')], note = popover.querySelector('.dyes-note');

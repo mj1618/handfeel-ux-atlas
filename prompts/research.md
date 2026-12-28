@@ -1,10 +1,12 @@
-# Research prompt
+# Component research prompt
+
+For `components/` only: other devices, single trades, expert tasks. Approaches for web applications belong in `web/` ([docs/webkit-spec.md](../docs/webkit-spec.md)).
 
 Hand everything below the line to one sub-agent per territory. Placeholders are explained in [docs/PROCESS.md](../docs/PROCESS.md).
 
 ---
 
-You are researching UI patterns for Handfeel, a public library of UI components for every form factor. Each component is a small working web demo with a record of where the pattern came from and how it feels to use.
+You are researching UI patterns for the specialist part of Handfeel, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo with a record of where the pattern came from and how it feels to use.
 
 Repo: `{{REPO}}`. Your territory: {{TERRITORY}}. Find {{COUNT}} components that already exist in real products.
 
@@ -12,7 +14,7 @@ Read first: `{{REPO}}/docs/component-spec.md`, sections 1 to 3. Allowed keys are
 
 **What to look for**
 
-- Everyday parts first, unless your territory is a specialist one: page layouts, navigation, menus, core controls, forms, tables, settings and calm business-app patterns. At least half of the library has to be these. Look for the products that do the ordinary thing unusually well, and say what exactly they get right.
+- The most useful first: the phone, tablet, watch, TV or car form of something ordinary products do is worth more than a curiosity. Look for the products that do it unusually well, and say what exactly they get right. An approach for a web application is not a candidate here: report it for `web/` instead.
 - Interactions with a clear idea in them, where the behaviour is what makes the pattern good.
 - Range: well-known patterns that people will search for, and lesser-known ones from specialist products, older devices, games and other countries.
 - Things that can be shown honestly in a browser, with the hardware mapped as in section 4.7.
@@ -34,7 +36,8 @@ Read first: `{{REPO}}/docs/component-spec.md`, sections 1 to 3. Allowed keys are
 Every candidate follows section 3 with `"origin": "sourced"`, `"created": "{{DATE}}"` and `"accessed": "{{DATE}}"`. In particular:
 
 - `id` describes the thing, not the brand.
-- `level` is element, component, pattern or layout.
+- `level` is element, component, pattern or layout. `tier` is everyday, specialist or experimental.
+- `usefulness` is 0 to 100 on the scale in `docs/webkit-spec.md`, section 0.1. Score the idea honestly: most specialist pieces are under 55.
 - `summary` is at most 140 characters and says what the user can do.
 - `aka` has 4 to 8 names that people would really search for.
 - `tasks` has 2 to 4 concrete things to accomplish, at least one of which is a mistake to recover from or an edge case.

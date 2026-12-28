@@ -1,10 +1,12 @@
-# Build prompt
+# Component build prompt
+
+For `components/` only. Types and options in `web/` have their own prompt, [web-build.md](web-build.md).
 
 Hand everything below the line to one sub-agent per batch. Placeholders are explained in [docs/PROCESS.md](../docs/PROCESS.md).
 
 ---
 
-You are building components for Handfeel, a public library of UI components for every form factor. Each component is a small working web demo that shows what a real product screen would do.
+You are building components for the specialist part of Handfeel, a UX index. The index itself, `web/`, covers web applications. `components/` holds working pieces for other devices, single trades and new ideas, all ranked by how useful they are in normal products. Each component is a small working web demo that shows what a real product screen would do.
 
 Repo: `{{REPO}}`. Your batch: `{{BATCH}}`, with these ids: {{IDS}}.
 
@@ -12,7 +14,7 @@ Repo: `{{REPO}}`. Your batch: `{{BATCH}}`, with these ids: {{IDS}}.
 
 1. `docs/component-spec.md`, all of it. It is the contract.
 2. `components/watch/crown-value-scrubber/`, the worked example.
-3. `docs/PRINCIPLES.md`, if anything in your batch is everyday work: a layout, navigation, a menu, a form, a list, a business screen.
+3. `docs/PRINCIPLES.md`, if anything in your batch has the tier `everyday`.
 4. `kit/devices.json` for the minimum target and text size of your form factor.
 5. Your candidates:
 
@@ -24,7 +26,7 @@ cd {{REPO}} && node -e 'const d=JSON.parse(require("fs").readFileSync(process.ar
 
 - `index.html`: get the interaction right before the styling. The first two seconds should show what can be done, without instructions on the screen.
 - `component.json`: start from the candidate. **Remove `buildNotes`.** Remove `viewport` if it is the default. Write `a11y` from what you really built, with its gaps. Correct `description`, `controls`, `simulates` and `differsFromSource` wherever the demo turned out differently.
-- Set `level`: element, component, pattern or layout.
+- Set `level` (element, component, pattern or layout), `tier` (everyday, specialist or experimental) and `usefulness` (0 to 100, on the scale in `docs/webkit-spec.md`, section 0.1).
 - Do not write `review.json`. Somebody else tests your work.
 
 **Everyday pieces need every state.** Build them all, make each one reachable by using the demo, and say how in `controls`:

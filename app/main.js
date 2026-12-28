@@ -4,7 +4,8 @@ import { buildFrame, isWide } from './frames.js';
 import { createPreviews } from './previews.js';
 import { createThemes } from './themes.js';
 import { createNap } from './nap.js';
-import { createDetail, fringe, esc, toast } from './detail.js';
+import { createDetail, fringe } from './detail.js';
+import { esc, toast } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), levels: $('levels'), about: $('about') };
@@ -39,15 +40,14 @@ const detail = createDetail({
 const total = data.items.length, tested = data.items.filter((c) => c.review).length;
 const some = total === 1 ? '1 working component' : `${total} working components`;
 const testing = !tested ? 'AI testers have not been through them yet.' : `${tested === total ? 'Each one was' : `${tested} so far ${tested === 1 ? 'was' : 'were'}`} tried by AI testers who wrote down how it feels.`;
-$('statement').textContent = `${some} for ${data.forms.length} kinds of device. ${testing}`;
-$('mini').textContent = `${some}. ${testing}`;
+$('mini').textContent = `${some} for ${data.forms.length} kinds of device, made for one trade or gadget, or simply an idea worth trying. ${testing}`;
 if (innerWidth < 960) el.q.placeholder = 'Search';
 
 const formFacet = data.facets[0];
 el.lineup.insertAdjacentHTML('beforeend', formFacet.options.map((o) => `
   <label title="${esc(o.hint)}"><input class="vh" type="checkbox" name="form" value="${o.key}">${deviceIcon(o.key)}<span class="ln">${o.label}</span><span class="lc"></span></label>`).join(''));
 
-const OPEN = innerHeight > 860 ? ['cat', 'input'] : ['cat'];
+const OPEN = innerHeight > 860 ? ['tier', 'cat'] : ['tier'];
 el.facets.innerHTML = data.facets.slice(1).filter((f) => f.key !== 'level').map((f) => {
   const rows = f.options.map((o) => `<label title="${esc(o.hint)}"><input type="checkbox" name="${f.key}" value="${o.key}">${f.key === 'origin' ? `<span class="weave ${o.key === 'original' ? 'twill' : 'plain'}"></span>` : ''}<span>${o.label}</span><span class="n"></span></label>`).join('');
   if (f.key === 'origin') return `<fieldset class="origin"><legend class="vh">Origin</legend>${rows}</fieldset>`;
@@ -58,8 +58,6 @@ el.facets.innerHTML = data.facets.slice(1).filter((f) => f.key !== 'level').map(
 el.levels.hidden = !data.hasLevels;
 $('level-tabs').insertAdjacentHTML('beforeend', [{ key: '', label: 'Everything', hint: 'The whole library' }, ...data.facets.find((f) => f.key === 'level').options.map((o) => ({ ...o, label: `${o.label}s` }))].map((o) => `
   <label title="${esc(o.hint)}"><input class="vh" type="radio" name="level" value="${o.key}"><span>${o.label}</span><span class="n"></span></label>`).join(''));
-const JUMPS = { navigation: { cat: ['navigation'], q: '' }, menus: { cat: [], q: 'menu' } };
-const jumped = (j) => state.q === j.q && state.cat.join() === j.cat.join();
 
 el.sort.innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 el.density.insertAdjacentHTML('beforeend', [['s', 'Small', 3], ['m', 'Medium', 2], ['l', 'Large', 1]].map(([k, name, n]) => `
@@ -166,12 +164,11 @@ function paintFilters() {
     label.classList.toggle('none', !n);
     label.lastElementChild.textContent = n;
   }
-  for (const b of el.levels.querySelectorAll('[data-jump]')) b.setAttribute('aria-pressed', jumped(JUMPS[b.dataset.jump]));
   for (const d of el.facets.querySelectorAll('details')) d.querySelector('.on').textContent = state[d.dataset.key].length || '';
   el.lineup.classList.toggle('some', state.form.length > 0);
   if (document.activeElement !== el.q) el.q.value = state.q;
   el.sort.value = state.sort;
-  el.sort.options[0].textContent = state.q ? 'Best match' : SORTS.mixed;
+  el.sort.options[0].textContent = state.q ? 'Best match' : SORTS.useful;
   for (const i of el.density.querySelectorAll('input')) i.checked = i.value === state.size;
 
   const active = activeCount(state), n = results.length, inSheet = active - state.level.length;
@@ -267,13 +264,6 @@ const onFacet = (e) => {
 el.lineup.addEventListener('change', onFacet);
 el.facets.addEventListener('change', onFacet);
 el.levels.addEventListener('change', (e) => commit({ level: e.target.value ? [e.target.value] : [] }));
-el.levels.addEventListener('click', (e) => {
-  const j = JUMPS[e.target.closest('[data-jump]')?.dataset.jump];
-  if (!j) return;
-  const patch = jumped(j) ? { cat: [], q: '' } : j;
-  el.q.value = patch.q;
-  commit(patch);
-});
 el.density.addEventListener('change', (e) => commit({ size: e.target.value }, 'replace'));
 el.sort.addEventListener('change', () => commit({ sort: el.sort.value }));
 
@@ -305,7 +295,6 @@ document.addEventListener('click', (e) => {
     commit({ c: new URLSearchParams(a.search).get('c') }, a.dataset.c ? 'replace' : 'push');
   }
 });
-$('home').addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); clearAll(); scrollTo({ top: 0 }); });
 
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
@@ -335,4 +324,8 @@ render();
 // A link straight to a component: put the gallery under it, so closing has somewhere to go.
 history.replaceState({ inApp: false }, '', toUrl(state));
 syncDetail();
+/* Back and reload return to the same place. The browser tries too early, while the list is still empty. */
+const spot = () => `handfeel:y:${location.pathname}${location.search}`;
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') { try { scrollTo({ top: +sessionStorage.getItem(spot()) || 0, behavior: 'instant' }); } catch {} }
+addEventListener('pagehide', () => { try { sessionStorage.setItem(spot(), Math.round(scrollY)); } catch {} });
 document.documentElement.classList.add('ready');

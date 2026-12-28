@@ -7,7 +7,7 @@ import { validate } from './schema.mjs';
 import { watchPage, assertLoaded } from './browser.mjs';
 import { installAudit } from './audit.mjs';
 
-const THEMES = ['paper', 'ink', 'blueprint', 'phosphor']; // light, dark, mid-tone, near-black
+const THEMES = ['plain', 'plain-dark', 'paper', 'ink', 'blueprint', 'phosphor']; // the site's defaults, then light, dark, mid-tone, near-black
 const WIDTHS = [360, 768, 1600]; // besides 1280, where everything else is looked at
 const KIT = ['tokens.css', 'themes.css', 'ui.css', 'demo.js', 'ui.js'].map((f) => `../../../kit/${f}`);
 const NEEDED = KIT.slice(0, 4);

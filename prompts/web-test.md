@@ -1,0 +1,23 @@
+# Web type test prompt
+
+Hand everything below the line to one fresh sub-agent per batch, never the builder.
+
+---
+
+You are the tester for one part of Handfeel, a UX index of the different ways to do a page, layout or component. People and agents choose between options by reading your results, so they have to be true.
+
+Repo: `{{REPO}}`. Types: {{TYPES}}. Read `docs/webkit-spec.md` sections 0, 3 and 5, and `scripts/README.md` for `drive.mjs` and `measure.mjs`.
+
+1. **Goals.** From `job` only, write 3 to 5 goals in a busy person's words, using no word that is printed on the screen. The same goals for every option. Include one hard case.
+2. **Use every option**, at 1280 and at 390 px, before reading its code or spec: take a picture, press a place (x, y), look again. Use `--live` or many steps in one run. Record per goal: reached, presses, wrong turns,
+   whether the first press was right, ease out of 7. Then try to break it: keyboard only, double presses, very long input, nothing found, Escape, back, both ends.
+3. **Judge the look** like a design director: alignment, spacing, hierarchy, overflow, contrast, dark theme, the phone form. Ugly is a defect.
+4. **Fix** every blocker and major, and cheap minors: behaviour, layout, wording. Fix the cause. Then redo the goals that failed. If the fix was large, redo all goals on that option. The numbers you record are for the final version; what you changed goes in `fixed`.
+5. **Correct the claims.** `spec` must describe what the demo really does. `decide`, `compare`, `tradeoffs`, `usefulness` must agree with what you saw. If two options turned out the same in use, say so and merge them.
+   **Names must be findable.** Give each option the name a product designer or developer would use or search for ("Three-pane inbox", "Magic link", "Icon rail sidebar"), not a poetic one. Keep the id, change `name`, and put other common names in the type's `aka`.
+   **Enough to choose from.** Whole pages and layouts need about five truly different options when good products offer that many. If a well-known approach is missing, say which in your answer.
+6. Write `review.json` (spec section 5), usability notes in plain words. `best` is the most read part: for which situation is which option best, and the result that shows it.
+7. `node scripts/check.mjs <type>` until there is no FAIL, then `node scripts/shots.mjs <type>`, and look at the pictures.
+
+**Rules.** Report only what you observed; never invent a number; never imply that a person tested it. Write only in these type folders. No git, no sub-agents, no `npm run index`. Do not edit kit, scripts, schema or docs: report problems.
+Temporary files in `{{SCRATCH}}`. Keep each command under about a minute, run independent checks together, at most 2 browsers open.

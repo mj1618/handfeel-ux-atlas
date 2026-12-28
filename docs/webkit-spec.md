@@ -55,7 +55,8 @@ web/<section>/<type>/
   previews/<option>.jpg            generated (desktop); <option>-phone.jpg generated at 390 px
 kit/tokens.css themes.css ui.css ui.js demo.js    shared by the demos so they look good and consistent
 index/types/<type>.md    GENERATED: everything about a type on one page, for an agent: read one file, choose, build
-index/webkit.json, llms.txt, INDEX.md    GENERATED
+index/types/<type>.json  GENERATED: the same as data; the site loads it when a type is opened
+index/webkit.json, llms.txt, INDEX.md    GENERATED: everything in short
 ```
 
 Ids are kebab-case; a type id is unique across the index, an option id inside its type and names the idea (`magic-link-first`).
