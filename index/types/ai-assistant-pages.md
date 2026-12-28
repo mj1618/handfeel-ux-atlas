@@ -4,7 +4,7 @@
 Ask an AI for something, follow the answer, and find it again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout.
+6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -25,7 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Chat beside a document canvas | In a document beside it | Ticked sources and the document | Best: type into it yourself | By chat, then by version | Chat or document, not both | Large: versions and comparing |
 | Prompt home with templates | In the chat it opens | Your files, in the blanks | Ask again for all of it | Three unfinished ones, then search | Very good, one column | Small, but examples need care |
 | AI project workspace | In the chat, inside the project | All project files and instructions | Ask again, or change the instructions | Good: few chats, one subject | Good, files in a sheet | Medium: files and sharing |
-| Batch prompt table | In a table cell | Only its own row | Edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
+| Batch prompt table | In a table cell | Only its own row | One press, or edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
 
 ## Options
 
@@ -36,12 +36,12 @@ One conversation fills the page. All earlier ones are in a list at the side. Bes
 
 ### 2. Assistant side panel (`assistant-side-panel`)
 
-A chat panel beside your app knows the open record and can change it. Best for: A product people already work in all day, that is given an assistant. Avoid when: The assistant is the whole product, or its answers are long texts. In the test: It is about the order you see, so you ask in half sentences. The change came as a card first, and Undo was where the button had been.
+A chat panel beside your app knows the open record and can change it. Best for: A product people already work in all day, that is given an assistant. Avoid when: The assistant is the whole product, or its answers are long texts. In the test: It is about the order you see, so half sentences are enough. The change came as a card first, and Undo was where the button had been.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/assistant-side-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/assistant-side-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/assistant-side-panel.html)
 
 ### 3. Chat beside a document canvas (`chat-with-document-canvas`)
 
-The text it writes opens beside the chat, and you can edit it there yourself. Best for: A text, table, page or program that goes through many small changes before it is used. Avoid when: Most questions are short and the answers are read once. In the test: The text has a place of its own. A word was changed by typing it, and Compare showed exactly that word.
+The text it writes opens beside the chat, and you can edit it there yourself. Best for: A text, table, page or program that goes through many small changes before it is used. Avoid when: Most questions are short and the answers are read once. In the test: The text has a place of its own. A word was changed by typing it, and a figure by pressing it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/chat-with-document-canvas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/chat-with-document-canvas.html)
 
 ### 4. Prompt home with templates (`prompt-home-with-templates`)
@@ -56,14 +56,16 @@ One page holds the files, instructions and chats of one project. Best for: Weeks
 
 ### 6. Batch prompt table (`batch-prompt-table`)
 
-A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten. In the test: A slower start, then 120 answers at once. The trial on three rows caught a question the rows cannot answer.
+A table where the AI fills a whole column, one answer for each row. Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses. Avoid when: Each item needs a talk of its own, or there are fewer than about ten. In the test: A slower start, then 120 answers at once. The wrong number was found for me and put right in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/batch-prompt-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/previews/batch-prompt-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/batch-prompt-table.html)
 
 ## Pitfalls
 
 - The page runs along while the answer is written, and nobody can read the beginning. Put the question at the top and let the answer grow.
 - No word on what it can see. People then assume it knows everything, or nothing. One line at the box is enough.
-- Stop that only hides the answer, or throws away what was written.
+- Stop that only hides the answer, or throws away what was written. The same for "Answer again": keep the old answer until the new one is there.
+- A filled Approve under an answer that is marked as doubtful. In a hurry people press it. The correction is the main button.
+- Showing where a number comes from, but not the way to put it right. Both belong in the same place.
 - Stopping scrolls the page, and "Go on writing" lands out of view. Keep the place, and move the focus to Stop when the writing goes on.
 - A Stop button that is drawn again with every new word: the press gets lost. Change the numbers beside it, not the button.
 - It answers from memory when a source is missing. Say which file it could not read.
@@ -79,28 +81,28 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Giving an assistant to a product people already use: **Assistant side panel**. It was the only one that knew what "him" meant, because the order was open. The change showed on the page and came back with Undo.
-- Best for A general assistant asked about many things: **Chat with a history sidebar**. Old chats are always in view: two presses to an old one on a wide screen. Everything else took no more presses than anywhere else.
-- Best for One text that is changed many times: **Chat beside a document canvas**. The only one where a word is changed by typing it, compared with the version before, and taken back. On a phone it took the most presses.
-- Best for Weeks of work on the same files: **AI project workspace**. The answer had 30 days in it at once, from the instructions. In the others the wrong 14 days came first and had to be corrected.
-- Best for The same question for dozens of items: **Batch prompt table**. Three presses for 120 answers, with the doubtful ones marked. For one question it is the slowest.
+- Best for Giving an assistant to a product people already use: **Assistant side panel**. It was the only one that knew who "him" was, because the order was open. The change showed on the page, with Undo on the card.
+- Best for A general assistant asked about many things: **Chat with a history sidebar**. On a wide screen no goal took more presses than in the other chat layouts, and old chats are always in view. On a phone the list is one press further away.
+- Best for One text that is changed many times: **Chat beside a document canvas**. The only one where a word is changed by typing it, one sentence alone can be changed, and any version comes back. On a phone it took the most presses of the chats.
+- Best for Weeks of work on the same files: **AI project workspace**. The figure was right from the first answer, from the instructions. In the others the 14 days had to be corrected.
+- Best for The same question for dozens of items: **Batch prompt table**. Three presses for 120 answers and one press for a wrong number. Changing your mind halfway is the slowest of all.
 - Best for People who come rarely: **Prompt home with templates**. The box, what was left open and the examples are on one page. For regular use the way back to the start page is one step too many.
 
 Goals:
-1. Get the small print about sending goods back put into language anyone understands, in your own words. In the table: ask one thing about all the items.
-2. Cut it off halfway, then let it carry on.
-3. Dig up something it helped with weeks ago. You remember one or two words of it.
-4. One figure it gave looks odd. Find out where it comes from, and tell the people behind it that it is wrong.
-5. There is nothing left for you today. Get your words down all the same, so that they are dealt with once it is possible.
+1. Get something new out of it: how long buyers may keep a thing before bringing it back. In the table: one new thing about all the items.
+2. Cut it off halfway and ask for something else.
+3. One figure looks odd. See where it comes from and get it right in the text.
+4. Dig up what you were told last week about a present that was sent back. In the table: the list from before Christmas.
+5. Your ration for today is used up while a long request is being written. Do not lose it, and know when it goes on.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Chat with a history sidebar | 5/5 | 2.4 | 5/5 | 7 | 5/5 | 2.8 | 5/5 | 6.6 | 19 |
-| Assistant side panel | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.6 | 5/5 | 6.6 | 6 |
-| Chat beside a document canvas | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 3.2 | 5/5 | 5.8 | 17 |
-| Prompt home with templates | 5/5 | 2.4 | 5/5 | 6.8 | 5/5 | 2.6 | 5/5 | 6.6 | 6 |
-| AI project workspace | 5/5 | 2.6 | 5/5 | 6.8 | 5/5 | 2.8 | 5/5 | 6.6 | 20 |
-| Batch prompt table | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 2.4 | 5/5 | 6.4 | 31 |
+| Chat with a history sidebar | 5/5 | 2.6 | 5/5 | 7 | 5/5 | 3 | 5/5 | 6.8 | 0 |
+| Assistant side panel | 5/5 | 3 | 5/5 | 6.8 | 5/5 | 3 | 5/5 | 6.6 | 0 |
+| Chat beside a document canvas | 5/5 | 3 | 5/5 | 6.4 | 5/5 | 3.8 | 5/5 | 5.8 | 0 |
+| Prompt home with templates | 5/5 | 2.8 | 5/5 | 6.8 | 5/5 | 2.8 | 5/5 | 6.8 | 0 |
+| AI project workspace | 5/5 | 2.6 | 5/5 | 7 | 5/5 | 2.6 | 5/5 | 7 | 0 |
+| Batch prompt table | 5/5 | 3.4 | 5/5 | 6 | 5/5 | 3.6 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

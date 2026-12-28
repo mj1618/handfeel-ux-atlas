@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Choosing from reports you do not know yet: analytics, templates, a new team
 - Avoid when: People know the name, or most reports are plain lists that all look alike when small
 - Gains: You see what you will get before you open anything; The preview steps through reports with the arrow keys, so comparing six takes seconds; A picture is remembered when the name is not
-- Costs: Twelve on a screen where the list by category shows forty; The heaviest page: every picture is a query. It needs stored pictures and a waiting state; One press more to reach the full report; Pictures leak figures. They need the same permissions as the report
+- Costs: Eight whole cards on a screen of 800 px, where the list by category shows nineteen; The heaviest page: every picture is a query. It needs stored pictures and a waiting state; One press more to reach the full report; Pictures leak figures. They need the same permissions as the report
 - Seen in: Google Data Studio (a thumbnail is made from the first page of each report), Oracle Site Analyze (tiles or list, description on hover), HubSpot report templates (filter by data source and by kind of chart)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/report-gallery-with-previews.html (add `?state=filtered`, `?state=preview`, `?state=no-figures`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-gallery-with-previews.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/report-gallery-with-previews-phone.jpg)
@@ -30,17 +30,17 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- The picture is drawn from the person’s own data, in the real shape: names and values for bars, the first rows for a table. Never a stock drawing.
+- The picture is drawn from the person’s own data, in the real shape: names and values for bars, the first rows for a table, the latest figure and what it is compared with above a line. Never a stock drawing.
 - Starred first, then the most read. 16 cards, then "Show 42 more".
 - Area and kind of chart work together and with the search.
 - Text in a picture is at least 12 px. What does not fit is left out, not shrunk.
 - Pictures are stored after each nightly run and load after the names, from the top down.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
-- When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. “Who left” finds the reports of a maker whose account is closed. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
+- When a report is found by a word that is not on the screen, its second line says why: "Also known as “debtors”", "Answers “How much stock do we throw away?”" or "Made by Colin Marsh, who left in August".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
 - A report you may not open has a dashed card with a lock in place of the picture. Its figures appear nowhere. The preview says who decides and offers to ask.
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening the preview adds one step to the browser history, and "Open report" takes its place, so Back from the report returns to the cards. Searching adds none.
+- A cross in the search box clears it and keeps the cursor there. Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening the preview adds one step to the browser history, and "Open report" takes its place, so Back from the report returns to the cards. Searching adds none.
 
 ## States
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One card in a row, so about two pictures on a screen. The chips scroll sideways under the search. The preview fills the screen: sentence, chart, facts, and "Open report" at the bottom.
+One card in a row, so about two pictures on a screen. The chips scroll sideways under the search, and the pressed one moves to the middle. The preview fills the screen: sentence, chart, facts, and "Open report" at the bottom.
 
 ## Accessibility
 
@@ -91,7 +91,7 @@ One card in a row, so about two pictures on a screen. The chips scroll sideways 
 ## Tested by agents, not by people
 
 - Feel: Pleasant to look around in, and the preview is often enough. When you know what you want, the pictures are in the way.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.6 of 7
 - Easy: The arrow keys step through previews without closing; Escape and Back both return to the card
-- Hard: About two cards on a phone screen; Small bar charts look much the same
+- Hard: About two cards on a phone screen, so long scrolls; Small bar charts look much the same
 - Verdict: ship

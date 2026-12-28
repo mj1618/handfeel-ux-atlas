@@ -4,7 +4,7 @@
 The wrong figure stays, struck through, beside the new one, with the reason under it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Timesheets, stock counts, cash books, inspections and care notes after approval.
 - Avoid when: Drafts, where people should simply edit, or personal data that the law says must be erased.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title of the sheet, whose it is, and "Approved Mon 21 Dec"
-2. One row per entry: day, times, figure at the right, "Correct" button
+2. One row per entry: day, times, figure at the right, "Fix" button
 3. A corrected row: old figure struck through in grey, new figure in bold, and under it the reason, note, who and when
 4. A struck-out row: the figure struck through, no new one, and the reason
 5. Total with the first total struck through beside the present one
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press Correct. A small form opens under the row, with the figure selected
+1. Press Fix. A small form opens under the row, with the figure selected
 2. Type the right figure, choose a reason, add a note if needed, save
 3. The old figure moves aside with a line through it, the total changes, and a toast offers Undo for 10 seconds
 4. An entry that should not exist: choose a reason, then "Strike out this entry"
@@ -35,7 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Only after approval. Before that, the sheet is an ordinary form
 - A figure can be corrected again. Every earlier one stays, oldest first
 - The newest figure counts in the total. A struck-out entry counts as nothing
-- The reason is required: five to choose from, "Other" among them, and a note of up to 80 characters
+- The reason is required: five to choose from, "Other" among them, and a note of up to 200 characters
+- What is typed stays when another row is opened or Escape is pressed: the row says "Not saved yet" and its button "Finish". Cancel throws it away
 - Undo in the toast removes the slip as if it never was. After that only another correction helps
 - Printing and exporting include the struck figures and reasons
 - A struck-out entry cannot be corrected. Add a new one
@@ -49,24 +50,24 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: from one Correct button to the next
+- Tab: from one Fix button to the next
 - Enter: opens the form with the figure selected, and saves it
-- Escape: closes the form without saving, back to the button
+- Escape: closes the form without saving and keeps what was typed, back to the button
 
 ## On a phone
 
-Day and figure on the first line, times and Correct on the second, the reason below over the full width. The form has one column.
+Day and figure on the first line, times and Fix on the second, the reason below over the full width. The form has one column.
 
 ## Accessibility
 
 - Old figures are read as "was 8 now 6.5", because a line through text is not read out
-- The button is named after the row: "Correct Wed 16 Dec"
+- The button is named after the row: "Fix Wed 16 Dec"
 - Errors stand under the field and say what to do. The focus goes to the first one
 - After saving, the focus is on the corrected row
 
 ## Wording
 
-- "Correct", not "Edit"
+- "Fix", not "Correct", which beside a figure reads as "this is right"
 - Reasons are neutral: "Typed wrongly", "Wrong day", "Break not taken off", "Entered twice"
 - "Choose a reason. It is shown beside the figure"
 
@@ -82,3 +83,11 @@ Day and figure on the first line, times and Correct on the second, the reason be
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
+
+## Tested by agents, not by people
+
+- Feel: Honest like a paper ledger. The correction cannot be overlooked.
+- Reached 4 of 12 goals, 0.7 presses on average, ease 2.8 of 7
+- Easy: Old figure, new figure, reason and name are in the row itself; The total shows what it was and what it is
+- Hard: The reason is required, which adds two presses to each correction; Rows with several corrections get tall
+- Verdict: ship

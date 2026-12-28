@@ -81,7 +81,7 @@
         "Short messages, many a day",
         "You type",
         "Losing text when offline",
-        "Gone at once; can be changed",
+        "Gone at once; can be edited",
         "At home here",
         "Medium: files, mentions, drafts"
       ],
@@ -154,6 +154,7 @@
     "Staying on Reply or on Note by itself in a way people do not expect; go back to Reply after a note, always",
     "Undo that only hides the message in the browser while the server has already sent it",
     "Placeholders such as {{first_name}} that reach the customer",
+    "Undo that puts the old text over what was typed since, or that has the focus, so that a stray Space takes the message back",
     "A question before sending right where the Send button was, so that a double press answers it",
     "Warnings for things that are fine. After a few, nobody reads them",
     "Scheduling without saying in whose time zone",
@@ -356,7 +357,7 @@
           "One row: add button (plus) at the left, the text, emoji button, Send as an arrow at the right. The buttons stay on the bottom line while the text grows",
           "Above the text, only when used: the message you reply to (name and one line of it, cross), then one tile per file (picture or icon, name, size, cross)",
           "List of people above the box while you type @: avatar, name, team. The last entry, “everyone”, says how many people it tells",
-          "One line under the box for a problem and its way out. Empty when all is well"
+          "One line under the box: which key sends, or a problem and its way out. It keeps its height while you type, so the buttons do not move under the pointer"
         ],
         "flow": [
           "Type. The box grows from 1 to 6 lines, then the text scrolls inside it",
@@ -372,10 +373,12 @@
           "Sending while a file still uploads waits: “Sends as soon as the file is ready”",
           "Files up to 20 MB. A larger one gets a red tile with the reason, is not sent, and the rest stays",
           "Limit 2,000 characters. Above it the extra text is marked, Send is off, and “Send it as a file” turns the whole text into one",
-          "Up arrow in an empty box opens your last message for changing. It is shown above the box as “Changing your message”; Escape or the cross stops that. The message then says “changed”",
+          "Edit stands beside your own messages, and the up arrow in an empty box opens the last one. “Editing your message” is shown above the box; Escape or the cross stops that. The message then says “edited”",
           "The unsent text is saved for each conversation and is back after a reload: “Your text from before is still here”",
           "Offline you can go on sending. Messages wait in the conversation in order and go out by themselves",
-          "A new message scrolls the conversation to its end, and so does a box that grows"
+          "A new message scrolls the conversation to its end, and so does a box that grows",
+          "Text you had not sent yet is put aside while you edit an older message, and comes back afterwards",
+          "“@tom ” typed to the end without picking from the list still becomes a mention, when only one person has that name"
         ],
         "states": [
           "Empty: one line, Send grey",
@@ -391,8 +394,8 @@
           "Enter: send. Mod+Enter sends too",
           "Shift+Enter: new line",
           "@ then letters, arrows, Enter or Tab: mention. Escape closes the list and leaves the text",
-          "Up arrow in an empty box: change your last message",
-          "Escape: stop replying or changing",
+          "Up arrow in an empty box: edit your last message",
+          "Escape: stop replying or editing",
           "Backspace in an empty box: remove the last file"
         ],
         "phone": "The box is fixed at the bottom, above the keyboard. Enter on the on-screen keyboard makes a new line and only the arrow sends. The emoji button is left out, because the keyboard has them. The add button opens a sheet. Text is 16 px so that the page does not zoom, buttons are 44 px.",
@@ -404,7 +407,7 @@
           "Each cross says what it removes: “Remove Loading dock.jpg”"
         ],
         "copy": [
-          "Say the key once: “Enter sends. Shift+Enter starts a new line.” It goes away with the first letter",
+          "Say the key once: “Enter sends. Shift+Enter starts a new line.” On a computer it stays under the box; on a phone it is left out, because only the arrow sends there",
           "Problems name the thing and the way out: “Assembly video.mov was not attached. Files can have up to 20 MB.”"
         ]
       },
@@ -491,7 +494,7 @@
         "flow": [
           "“Email Dana” on the order opens the window with her address and the subject filled in, and the cursor in the text",
           "Type a name in To: matches show name and address, Enter takes one. Any typed address becomes a token at a comma, Tab or Enter",
-          "Write. The draft saves itself after each pause",
+          "Write. The draft saves itself after each pause and is back after a reload, open or folded as you left it",
           "Fold the window down to look at another page part, or make it large for a long text",
           "Send. One thing at a time is checked; then the window goes and “Sent to Dana Whitlock” offers Undo for 10 seconds"
         ],
@@ -505,7 +508,8 @@
           "Delete draft acts at once and offers Undo",
           "Opening another email folds the first one down. The bars stand side by side at the bottom, each with its subject",
           "The button on the page changes to “Continue email to Dana” while a draft exists, so no second one is started by mistake",
-          "Large takes the middle of the screen, dims the page and blocks it. Escape makes it small again"
+          "Large takes the middle of the screen, dims the page and blocks it. Escape makes it small again",
+          "Files can be attached with the paperclip or pasted into the text"
         ],
         "states": [
           "Open, folded, large",
@@ -529,7 +533,8 @@
           "The fold button says what it does next (“Fold down”, “Open”) and the title tells whether it is expanded",
           "A question before sending is an alert, and its safe answer has the focus",
           "Each address token has a cross named “Remove Dana Whitlock”; the address is in the tooltip",
-          "“Draft saved” is a status region and does not take the focus"
+          "“Draft saved” is a status region and does not take the focus",
+          "When the window goes away, the focus goes back to the button on the page that opened it"
         ],
         "copy": [
           "Questions say what is wrong, buttons say what happens: “You wrote “attached”, but there is no file.” Attach INV-2046.pdf, Send without a file",
@@ -630,8 +635,13 @@
           "A reply that mentions a colleague asks before it goes: “You mention Tom Arden, who is on the team. Dana would read this.” Make it an internal note, or Send to Dana anyway",
           "While a colleague writes to the same customer it says so above the box. Once she has answered, sending asks: Discard mine, or Send mine as well",
           "The question stands below the Send button, so a double press on Send cannot land on an answer",
-          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were. An undone note opens the note side again",
-          "A note tells the people it mentions only after the 10 seconds"
+          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them. An undone note opens the note side again",
+          "A note tells the people it mentions only after the 10 seconds",
+          "The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”",
+          "Whatever is put into the text for you (a name, a saved reply, a fix) goes in as one step, so Mod+Z takes it out again",
+          "“Make it an internal note” puts the text below a note you had already begun; it never replaces it",
+          "Pressing the side that is already open puts the cursor in the text",
+          "“@tom ” typed to the end without picking from the list still becomes a mention, when only one person has that name"
         ],
         "states": [
           "Reply",
@@ -648,7 +658,7 @@
           "@ then letters, arrows, Enter: mention",
           "Tab reaches the switch first, then the text"
         ],
-        "phone": "The switch takes the full width with two equal halves, the address line goes under it. Tint, button words and questions are the same. In a question the two answers stand under each other when they do not fit side by side.",
+        "phone": "The switch takes the full width with two equal halves, the address line goes under it. Tint, button words and questions are the same. In a question the two answers stand under each other when they do not fit side by side. After sending, the box is scrolled back into view.",
         "a11y": [
           "The switch is a group named “Who is this for?”; the pressed side is announced, and so is “has a draft”",
           "The label of the text field changes with the side: “Reply to Dana”, “Internal note”",
@@ -754,7 +764,9 @@
           "While the list is open, Enter picks and never sends, and Send is grey",
           "Escape closes the list and leaves the slash as text. Typing a new / opens it again",
           "The bookmark opens a small form with name, shortcut and text. Known values are turned back into places like {order}. A shortcut that is taken says by which reply",
-          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were"
+          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them",
+          "The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”",
+          "Whatever is put into the text for you (a name, a saved reply, a fix) goes in as one step, so Mod+Z takes it out again"
         ],
         "states": [
           "List open: groups and preview",
@@ -875,13 +887,14 @@
         ],
         "behaviour": [
           "It is ordinary text in an ordinary field: every word can be changed by hand at any time",
-          "Your own changes are never overwritten. Before a rewrite they are kept as a version of their own",
+          "Your own changes are never overwritten. Before a rewrite they are kept as a version of their own. The new version is written from the records and does not carry them over",
           "What the records do not say is not made up. The draft promises to find out, and the gap is named below",
           "A wish it cannot read changes nothing: “I did not understand “purple”. Say it in other words, or change the text yourself.”",
           "“Write it myself” empties the box and removes everything about the draft; “Bring the draft back” undoes that",
           "No draft is written for an injury, a legal threat or a complaint about a person. It says why and offers the next best step: Call Dana",
           "The sent message has a line only the team sees: “Drafted by AI, sent by you”",
-          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were"
+          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them",
+          "The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”"
         ],
         "states": [
           "Writing: grey lines, what it reads, and Write it myself",
@@ -897,12 +910,14 @@
           "Tab: versions, Write it myself, text, sources, wish, Rewrite, the three wishes, Send",
           "Escape: close a source"
         ],
-        "phone": "The head wraps: label first, versions and “Write it myself” under it. Rewrite goes under its field, the three wishes share a row. The strip scrolls with the text; Send stays the last thing in the box.",
+        "phone": "The head wraps: label first, versions and “Write it myself” under it. Rewrite stands beside its field, the three wishes share a row. The strip scrolls with the text; Send stays the last thing in the box, so with a long draft you scroll to it.",
         "a11y": [
           "“The draft is ready. Read it before you send it.” is announced; the text is not read out by itself",
-          "The arrows are named “Version before” and “Version after”, with the count between them",
+          "The arrows are named “Version before” and “Next version”, with the count between them",
           "Tinted facts are also listed by their sources, so the tint is not needed",
-          "While it writes, the text field is hidden and not just grey, so nobody types into it"
+          "While it writes, the text field is hidden and not just grey, so nobody types into it",
+          "After sending, the focus is on the sent message and Undo is the next Tab stop, so that a stray Space or Enter does not take the message back",
+          "After a rewrite the focus stays on the control you pressed"
         ],
         "copy": [
           "Label it for what it is, “Draft by AI”, and say what to do: “Read it before you send it.” No sparkle, no “magic”",
@@ -994,8 +1009,8 @@
           "A message on its way stands in the conversation, in its normal look, with one line under it: “Sending in 7 s” Undo, Send now; or “Goes out Tue 29 Dec, 8:00 am in Perth, 11:00 am here” Change time, Edit, Send now"
         ],
         "flow": [
-          "Press Send: the message goes into the conversation and counts down from 10. Undo has the focus",
-          "Undo puts text and files back in the box: “Not sent. Here is your text again.”",
+          "Press Send: the message goes into the conversation and counts down from 10",
+          "Undo puts text and files back in the box, above anything you typed since: “Not sent. Here is your text again.”",
           "Or press the arrow and Tomorrow 8:00 am: the message stands there with its time, and the box is free",
           "Change time opens the day and time; Edit takes it off the schedule and back into the box",
           "If Dana writes before it goes out, it is held until you decide"
@@ -1009,7 +1024,8 @@
           "Held: “On hold, because Dana wrote again” with “Still send Tue 29 Dec, 8:00 am in Perth” and Edit",
           "Writing when it is after 8 pm or before 7 am for the other person: one line under the box offers tomorrow at 8:00 am. It does not stop you",
           "Send now ends the countdown",
-          "With an empty box neither half of the button does anything but put the cursor in the text"
+          "With an empty box neither half of the button does anything but put the cursor in the text",
+          "The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”"
         ],
         "states": [
           "Menu open",
@@ -1023,7 +1039,7 @@
         ],
         "keyboard": [
           "Mod+Enter: send",
-          "Enter right after sending: Undo, because it has the focus",
+          "Tab right after sending: Undo, then Send now. The message itself has the focus, so a stray Space or Enter does nothing",
           "Arrows and Enter in the menu; Escape closes it",
           "In the dialog, times can be typed: “2:30 pm”"
         ],
@@ -1106,7 +1122,7 @@
           "One frame, 12 px corners and a field-strength line. Pressing any empty part of it puts the cursor in the text; the focus ring goes round the whole frame",
           "At the right of it, 360 px wide, one list in two parts. “Does not match the order” is there only when needed",
           "A mismatch: “You wrote Thursday 31 December”, below “The order says it arrives on Wednesday 30 December”, and a button “Change to Wednesday 30 December”. The words are underlined in red in the text",
-          "“Dana asked”: each question in her words. Answered: green tick and the sentence of yours that answers it. Open: empty circle, “No answer yet”",
+          "“Dana asked”: each question in her words. Answered: green tick and the sentence of yours that answers it. Answered with a wrong fact: red triangle, “Answered, but not with what the order says”. Open: empty circle, “No answer yet”",
           "An open question has up to three ways on: do it (Attach invoice), Answer later, Leave out",
           "Next to Send: “2 open” or “All answered”"
         ],
@@ -1127,7 +1143,11 @@
           "Leave out strikes a question from the count; “Bring it back” undoes that",
           "Sending is never blocked. With something open it asks once: Go back, or Send anyway. Go back selects the first wrong words",
           "If the checks do not work, one line says so and writing and sending go on as usual",
-          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were"
+          "After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them",
+          "The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”",
+          "Whatever is put into the text for you (a name, a saved reply, a fix) goes in as one step, so Mod+Z takes it out again",
+          "A wrong fact and the question it answers count as one open point",
+          "Solving a point while the question on sending is open closes that question, so it never states something that is no longer true"
         ],
         "states": [
           "Something wrong and something open",
@@ -1148,7 +1168,8 @@
           "The list is a region named “Checks”. Only the count is announced, after a pause: “2 open points”",
           "Tick, circle and triangle always stand next to words that say the same",
           "Red words in the text have their explanation in the list, in the same order",
-          "The question on sending is an alert with the focus on Go back"
+          "The question on sending is an alert with the focus on Go back",
+          "After sending, the focus is on the sent message and Undo is the next Tab stop, so that a stray Space or Enter does not take the message back"
         ],
         "copy": [
           "Put both facts next to each other: “You wrote …”, “The order says …”. Do not say “error”",

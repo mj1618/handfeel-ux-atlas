@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: News, opinion, stories and company blogs, up to about 1,500 words
 - Avoid when: People return for one part of a long guide, or you have a series to lead them through
 - Gains: The least to look past, so people get into the text fastest; Exactly the same order on a phone, and nothing to rebuild for it; Works for 200 words as well as for 1,500; Prints well
-- Costs: No way to jump to a part: the advice in the test was over three screens down; Wide windows stay mostly empty; Other pieces are seen only by those who reach the end
+- Costs: No way to jump to a part: the advice in the test was three and a half screens down; Wide windows stay mostly empty; Other pieces are seen only by those who reach the end
 - Seen in: Medium, Substack, Most company blogs
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/single-column-article.html (add `?state=no-picture`, `?state=limited`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/single-column-article.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/single-column-article-phone.jpg)
@@ -102,7 +102,7 @@ Same order at 390 px. Text at 18 px with 16 px at the sides, picture from edge t
 ## Tested by agents, not by people
 
 - Feel: The calmest page. Nothing pulls at the text, and nothing helps to find a part of it.
-- Reached 10 of 10 goals, 1 presses on average, ease 4.8 of 7
-- Easy: Start reading: nothing beside the text; A note and back to the same line; Same order on both sizes
-- Hard: Any goal about one part means scrolling and reading headings; The next piece is only at the very end
+- Reached 10 of 10 goals, 0.6 presses on average, ease 4.8 of 7
+- Easy: Starting to read: nothing beside the text; A note and back to the same line; Same order on both sizes
+- Hard: Any question about one part means scrolling and reading headings; The next piece is only at the very end
 - Verdict: ship

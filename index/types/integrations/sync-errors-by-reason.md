@@ -91,6 +91,7 @@ Boxes stand below each other. The field and the button are full width. Each orde
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- Alternative to [Fix and replay failed runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
 
 ## Tested by agents, not by people
 

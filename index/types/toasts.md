@@ -101,6 +101,10 @@ Goals:
 | Persistent error toast | 5/5 | 2.4 | 5/5 | 5.8 | 5/5 | 2.4 | 5/5 | 5.8 | 0 |
 | Stacked toasts | 4/5 | 2 | 4/5 | 4.6 | 4/5 | 2.2 | 4/5 | 4.4 | 0 |
 
+## On other devices
+
+[TV](https://mj1618.github.io/handfeel-ui-library/components/tv/toasts-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/toasts-on-kiosk/component.json)
+
 ## Often used with it
 
 [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md)

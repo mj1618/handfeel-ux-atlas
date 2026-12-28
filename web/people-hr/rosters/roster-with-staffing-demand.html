@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster with staffing demand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all roster options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .wrap--mid { max-width: 1080px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top__end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .strip { display: none; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) 104px; } .h1 { font-size: 22px; line-height: 29px; }
+    .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: var(--sp-4) 0 var(--sp-3); }
+    .strip button { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 60px; padding: 4px 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-12); line-height: 16px; cursor: pointer; }
+    .strip b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .strip small { min-height: 16px; font-size: var(--fs-12); line-height: 16px; color: var(--bad); white-space: nowrap; }
+    .strip button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .strip button[aria-pressed="true"] small { color: inherit; }
+  }
+
+  /* ---- this option ---- */
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: var(--sp-4); border-bottom: 1px solid var(--line); } .days button { display: grid; gap: 1px; min-height: 52px; padding: 6px 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .days button:hover { background: var(--wash-1); } .days small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .days small.bad { color: var(--bad); } .days button[aria-pressed="true"] { border-bottom-color: var(--accent); font-weight: var(--fw-strong); } .days small { font-weight: var(--fw-regular); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0 var(--sp-3); } .key { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 18px; height: 12px; border-radius: 2px; } .key .on { background: var(--have); } .key .li { height: 0; border-top: 2px solid var(--text); border-radius: 0; } .key .sh { background: var(--miss); border: 1px solid var(--bad); }
+  :root { --have: color-mix(in oklab, var(--text) 20%, var(--surface)); --miss: color-mix(in oklab, var(--bad) 16%, var(--surface)); --lab: 158px; --half: 44px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); align-items: start; }
+  .line { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center; } .line > :first-child { min-width: 0; padding-right: var(--sp-3); }
+  .chart { position: relative; height: 168px; border-bottom: 1px solid var(--line-field); } .chart .cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(36, minmax(0, 1fr)); } .chart .col { position: relative; } .chart .col i { position: absolute; left: 0; right: 0; } .chart .h { background: var(--have); } .chart .m { background: var(--miss); } .chart .o { background: repeating-linear-gradient(135deg, var(--have) 0 3px, transparent 3px 7px); }
+  .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .chart path { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .tag { position: absolute; transform: translateX(-50%); padding: 1px 8px; min-height: 24px; border: 1px solid var(--bad); border-radius: var(--r-md); background: var(--surface); color: var(--bad); font: inherit; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; } .tag[aria-pressed="true"] { background: var(--bad); color: var(--surface); } .tag.over { border-color: var(--line-field); color: var(--text); } .tag.over[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+  .scale { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); font-size: var(--fs-12); line-height: 18px; font-variant-numeric: tabular-nums; color: var(--text-muted); } .scale span { text-align: center; } .scale .bad { font-weight: var(--fw-strong); } .lab { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hours { padding-top: 4px; } .hours span { text-align: left; transform: translateX(-6px); white-space: nowrap; }
+  .rows { margin-top: var(--sp-4); } .rows .line { min-height: 44px; border-top: 1px solid var(--line); } .rows .line:last-child { border-bottom: 1px solid var(--line); } .rows .ui-two { line-height: 18px; }
+  .track { position: relative; height: 32px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6)); }
+  .sh { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; min-width: 0; padding: 0 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; cursor: grab; text-align: left; } .track .sh span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .sh small { font-size: var(--fs-13); color: var(--text-muted); } .sh:hover { background: var(--wash-1); } .sh:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .sh[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .sh.open { border: 1px dashed var(--warn); }
+  .sh i { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; } .sh i:first-child { left: -2px; } .sh i:last-child { right: -2px; } .sh i::after { content: ''; position: absolute; top: 9px; bottom: 9px; left: 5px; width: 2px; border-radius: 1px; background: var(--line-field); }
+  .p { display: grid; gap: var(--sp-3); } .p h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .p h3 { margin: var(--sp-2) 0 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .p ul { list-style: none; margin: 0; padding: 0; } .p li { border-top: 1px solid var(--line); } .p li:last-child { border-bottom: 1px solid var(--line); }
+  .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); width: 100%; min-height: 54px; padding: 6px 4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .pick:hover { background: var(--wash-1); } .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .pick b { display: block; font-weight: var(--fw-medium); line-height: 20px; } .pick small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .pick small.warn { color: var(--warn); } .pick small.bad { color: var(--bad); } .pick > .ui-icon { color: var(--text-muted); }
+  .times { display: grid; gap: var(--sp-3); } .times .ui-stepper output { min-width: 78px; text-align: center; font-variant-numeric: tabular-nums; } .step { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); } .step > span:last-child { display: inline-flex; align-items: center; gap: 2px; } .step output { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+  .from { margin-top: var(--sp-3); } .none { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-4) 0 0; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .none p { margin: 0; flex: 1 1 300px; }
+  button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } #busy { width: 320px; } .busy { display: grid; gap: var(--sp-3); } .list { display: none; }
+  @media (max-width: 1080px) and (min-width: 861px) { :root { --lab: 130px; } .two { grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-5); } }
+  @media (max-width: 860px) {
+    :root { --lab: 0px; --half: 16px; } .two { display: block; } .days button { padding: 6px 0; justify-items: center; min-height: 60px; text-align: center; font-size: var(--fs-13); } .days small { font-size: var(--fs-12); } .bar .ui-segment { overflow-x: auto; max-width: 100%; } .key { margin-left: 0; } .chart { height: 128px; margin-top: 30px; } .line > :first-child { display: none; } .line { grid-template-columns: minmax(0, 1fr); } .nums, .rows { display: none; } .hours span:not(:nth-child(3n + 1)) { visibility: hidden; } .hours span { transform: none; } .tag { min-width: 32px; min-height: 32px; line-height: 28px; } .tag span { display: none; } .days small { white-space: normal; line-height: 16px; }
+    .side { margin-top: var(--sp-5); } .list { display: block; margin-top: var(--sp-6); } #busy { width: auto; } .step .ui-btn { min-width: 44px; } .from { font-size: var(--fs-13); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 class="h1" id="title" tabindex="-1"></h1><div class="top__end"><button class="ui-btn" data-ui-popover="busy" data-ui-align="end" id="busy-b">How busy?<i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <div class="days" id="days" role="group" aria-label="Day"></div>
+  <section class="none" id="none" hidden><p><b>No sales history yet, so nobody can say how many people you need.</b> Start from the shifts you usually run. The line gets better with every week.</p><button class="ui-btn ui-btn--primary" id="usual">Use my usual shifts</button></section>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Role" id="role"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="lead">Shift lead</button><button aria-pressed="false" data-value="kitchen">Kitchen</button><button aria-pressed="false" data-value="coffee">Coffee</button><button aria-pressed="false" data-value="floor">Floor</button></span>
+    <span class="key" id="key"><span><i class="li"></i>Needed</span><span><i class="on"></i>On shift</span><span><i class="sh" style="position:static;padding:0"></i>Short</span></span></div>
+  <div class="two">
+    <div>
+      <div class="line"><span class="lab">People at once</span><div class="chart" id="chart"></div></div>
+      <div class="line"><span></span><div class="scale hours" id="hours" aria-hidden="true"></div></div>
+      <div class="line nums"><span class="lab">Needed</span><div class="scale" id="n-need"></div></div>
+      <div class="line nums"><span class="lab">On shift</span><div class="scale" id="n-have"></div></div>
+      <div class="rows" id="rows"></div>
+      <p class="quiet from" id="from"></p>
+    </div>
+    <aside class="side" aria-label="Gaps and people"><div class="p" id="side"></div></aside>
+  </div>
+  <section class="list p" id="list"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Who could"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="p" id="sheet-b"></div></div></dialog>
+<div class="ui-popover ui-popover--sheet" id="busy" popover aria-label="How busy"><div class="busy"><b id="busy-t"></b><span class="ui-segment" role="group" aria-label="How busy" id="busy-s"><button data-value="0.65" aria-pressed="false">Quieter</button><button data-value="1" aria-pressed="true">Normal</button><button data-value="1.4" aria-pressed="false">Busier</button></span><p class="quiet">Quieter needs about a third fewer people, busier about a third more. One shift lead stays in any case.</p></div></div>
+<script>
+/* ---- the same cafe, people, week and rules in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, U = ui.date, MON = '2027-01-04';
+const DAYS = [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = U.addDays(U.fromIso(MON), i); return { i, long: U.DAYS[d.getDay()], short: U.DAYS[d.getDay()].slice(0, 3), n: d.getDate(), mon: U.MONTHS[d.getMonth()] }; });
+const ROLES = { lead: 'Shift lead', kitchen: 'Kitchen', coffee: 'Coffee', floor: 'Floor' };
+const PEOPLE = [
+  ['imogen', 'Imogen Kessler', 'lead floor coffee', 36, 37.5, 1], ['malik', 'Malik Osei', 'lead kitchen', 35, 37.5, 2], ['daniel', 'Daniel Kowalczyk', 'lead coffee floor', 33, 37.5, 3],
+  ['priya', 'Priya Raghunathan', 'kitchen', 32, 37.5, 5], ['tomasz', 'Tomasz Wieczorek', 'kitchen', 31, 37.5, 4], ['grace', 'Grace Nakamura', 'kitchen floor', 30, 22.5, 6], ['hana', 'Hana Suzuki', 'kitchen', 26, 15, 1],
+  ['aisha', 'Aisha Bello', 'coffee floor', 30, 30, 3], ['luca', 'Luca Ferrante', 'coffee', 29, 22.5, 2], ['mei', 'Mei-Lin Hartono', 'floor coffee', 28, 20, 4],
+  ['sofia', 'Sofia Papadopoulos-Whitmore', 'floor', 29, 37.5, 5], ['jordan', 'Jordan Ellery', 'floor', 27, 22, 6], ['rosa', 'Rosa Delgado', 'floor kitchen', 28, 18, 1], ['ben', 'Ben Achterberg', 'floor', 25, 19, 2]]
+  .map(([id, name, roles, rate, hours, av]) => ({ id, name, roles: roles.split(' '), rate, hours, av, phone: '' }));
+/* what each person has told the planner for this week: d = days, from and to in hours */
+const AWAY = { grace: [{ d: [5, 6], leave: true, why: 'On leave' }], luca: [{ d: [1], why: 'Barista course' }], mei: [{ d: [2], why: 'Can’t work' }], hana: [{ d: [0, 1, 2, 3, 4], to: 16, why: 'School until 4pm' }], ben: [{ d: [0, 1, 2, 3], to: 16, why: 'Classes until 4pm' }] };
+/* shifts that are needed: role, from, to, then who works it Monday to Sunday ("-" = not needed) */
+const NEEDED = `lead 7 15 imogen imogen malik imogen imogen daniel imogen
+lead 14 22 malik daniel daniel daniel malik malik malik
+kitchen 7 15 priya priya priya priya priya grace grace
+kitchen 10 18 - - - - - hana -
+kitchen 14 22 tomasz tomasz grace tomasz tomasz tomasz hana
+coffee 7 15 aisha luca aisha luca aisha aisha daniel
+coffee 10 18 - - - - - luca mei
+floor 9 17 sofia sofia sofia mei sofia sofia rosa
+floor 10 16 - - - - jordan rosa jordan
+floor 16 22 jordan mei jordan rosa - - ben
+floor 17 24.5 - - - - ben ben -`.split('\n').map((l) => { const [role, from, to, ...who] = l.split(' '); return { role, from: +from, to: +to, who }; });
+/* what the team was sent on 17 December, and the draft with the changes made since */
+const SENT = NEEDED.flatMap((r, k) => r.who.flatMap((who, day) => who === '-' ? [] : [{ id: `${k}-${day}`, row: k, day, role: r.role, from: r.from, to: r.to, who }]));
+const CHANGES = { '2-5': 'rosa', '8-5': null, '2-6': 'hana', '4-6': null, '5-1': 'aisha', '5-2': 'luca', '2-4': 'tomasz', '4-4': 'priya' };
+const DRAFT = SENT.map((s) => s.id in CHANGES ? { ...s, who: CHANGES[s.id] } : { ...s });
+const REST = 10, MOST = 38, EXTRA = [1, 1, 1, 1, 1, 1.25, 1.5];
+const person = (id) => PEOPLE.find((p) => p.id === id), first = (p) => p.name.split(' ')[0];
+const initials = (n) => n.split(' ').filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+/* time and money: 24.5 is half past midnight, and the shift belongs to the day it starts */
+const clock = (h) => { const x = ((h % 24) + 24) % 24, m = Math.round((x % 1) * 60), n = Math.floor(x) % 12 || 12; return `${n}${m ? ':' + String(m).padStart(2, '0') : ''}${x < 12 ? 'am' : 'pm'}`; };
+const span = (s) => `${clock(s.from)}–${clock(s.to)}`, spanTo = (s) => `${clock(s.from)} to ${clock(s.to)}`;
+const paid = (s) => { const n = s.to - s.from; return n > 5 ? n - .5 : n; }; // half an hour unpaid break in shifts over 5 hours
+const hrs = (n) => `${Math.round(n * 100) / 100} h`, dollars = (n) => (n < 0 ? '−' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-AU');
+const shiftsOf = (id, list) => list.filter((s) => s.who === id).sort((a, b) => a.day - b.day || a.from - b.from);
+const hoursOf = (id, list) => shiftsOf(id, list).reduce((t, s) => t + paid(s), 0);
+const wage = (p, s) => paid(s) * p.rate * EXTRA[s.day];
+const total = (list) => list.reduce((t, s) => t + (s.who ? wage(person(s.who), s) : 0), 0);
+const dayName = (i) => DAYS[i].long, dayDate = (i) => `${DAYS[i].short} ${DAYS[i].n} ${DAYS[i].mon.slice(0, 3)}`;
+const and = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* what speaks against a person working a shift: stop = cannot, warn = the planner decides */
+const against = (p, s, list) => {
+  const out = [], mine = shiftsOf(p.id, list).filter((x) => x.id !== s.id), hit = mine.find((x) => x.day === s.day && x.from < s.to && x.to > s.from);
+  if (!p.roles.includes(s.role)) out.push({ k: 'role', stop: true, text: `Not trained for ${ROLES[s.role].toLowerCase()}` });
+  (AWAY[p.id] || []).forEach((a) => { if (a.d.includes(s.day) && s.from < (a.to ?? 48) && s.to > (a.from ?? 0)) out.push({ k: 'away', stop: true, text: a.why }); });
+  if (hit) out.push({ k: 'busy', stop: true, text: `Already works ${spanTo(hit)}` });
+  else { let worst = null; mine.forEach((x) => { const gap = s.day * 24 + s.from >= x.day * 24 + x.to ? s.day * 24 + s.from - x.day * 24 - x.to : x.day * 24 + x.from - s.day * 24 - s.to; if (gap < REST && (!worst || gap < worst.gap)) worst = { gap, x }; });
+    if (worst) out.push({ k: 'rest', gap: worst.gap, x: worst.x, text: worst.x.day === s.day ? `Also works ${spanTo(worst.x)} that day` : `Only ${hrs(worst.gap)} rest ${worst.x.day < s.day ? 'after' : 'before'} ${dayName(worst.x.day)}` }); }
+  const h = mine.reduce((t, x) => t + paid(x), 0) + paid(s);
+  if (h > MOST) out.push({ k: 'hours', over: h - MOST, text: `${hrs(h)} this week, ${hrs(h - MOST)} over` });
+  return out;
+};
+/* the day buttons on a phone */
+const strip = (el, day, note, pick) => { if (!el.children.length) { el.innerHTML = DAYS.map((d) => `<button type="button" data-d="${d.i}"><span>${d.short}</span><b>${d.n}</b><small></small></button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.d); }; }
+  [...el.children].forEach((b, i) => { b.setAttribute('aria-pressed', i === day); b.lastChild.textContent = note(i) || ''; }); };
+/* people for one shift: first those with nothing against them and most hours still to give, then those with a catch, then the rest */
+const ranked = (s, list) => PEOPLE.filter((p) => p.id !== s.who).map((p) => { const h = hoursOf(p.id, list.filter((x) => x.id !== s.id)); return { p, h, then: h + paid(s), a: against(p, s, list), left: p.hours - h - paid(s) }; })
+  .map((o) => ({ ...o, group: o.a.some((x) => x.stop) ? 2 : o.a.length ? 1 : 0 })).sort((a, b) => a.group - b.group || b.left - a.left);
+/* what a shift costs on top of the week a person already has, with overtime at one and a half */
+const extra = (p, s, list) => { const h = hoursOf(p.id, list.filter((x) => x.id !== s.id)), over = Math.max(0, h + paid(s) - Math.max(h, MOST)); return wage(p, s) + over * p.rate * .5; };
+/* the same week with everything settled: rest times kept, Saturday filled, the late Sunday kitchen shift not needed */
+const settled = () => DRAFT.filter((s) => s.id !== '4-6').map((s) => ({ ...s, who: { '2-4': 'priya', '4-4': 'tomasz', '8-5': 'jordan' }[s.id] || s.who }));
+/* the row that opened a sheet is drawn again when something was chosen: if the focus has nowhere to go back to, it goes to the chosen day */
+const back2day = (e) => { if (e.type === 'toggle' && e.newState !== 'closed') return; setTimeout(() => { if (document.activeElement === document.body) [...document.querySelectorAll('#strip [aria-pressed="true"], #days [aria-pressed="true"]')].find((b) => b.offsetParent)?.focus({ preventScroll: true }); }, 350); };
+document.addEventListener('close', back2day, true); document.addEventListener('toggle', back2day, true);
+
+/* ---- this option ---- */
+const STATE = ui.state, A = 7, B = 25, SLOTS = 36, wide = () => innerWidth > 860;
+/* people needed by the hour on Saturday, from 7am, worked out from the sales of the last four Saturdays; other days follow the usual shifts */
+const SAT = { lead: '111111111111111000', kitchen: '111222222221111000', coffee: '111222221110000000', floor: '001123311112211111' };
+let list = DRAFT.map((s) => ({ ...s })), day = 5, role = '', busy = 1, pick = null, stack = [], seq = 0, forecast = true;
+if (STATE === 'enough') day = 0;
+if (STATE === 'too-many') { list = settled(); busy = .65; }
+if (STATE === 'no-forecast') forecast = false;
+const inRow = (n, h) => n.from <= h && n.to > h, slot = (i) => A + i / 2;
+const need = (d, r, h) => { if (!forecast) return 0; let n = d === 5 ? +SAT[r][Math.floor(h) - A] : NEEDED.filter((x) => x.role === r && x.who[d] !== '-' && inRow(x, h)).length; if (h >= 24.5) n = 0; return r === 'lead' || !n ? n : Math.max(1, Math.round(n * busy)); };
+const have = (d, r, h) => list.filter((s) => s.who && s.day === d && s.role === r && inRow(s, h)).length;
+const roles = () => role ? [role] : Object.keys(ROLES), sum = (f, d, h) => roles().reduce((t, r) => t + f(d, r, h), 0);
+/* a gap is one role and one unbroken stretch; too many counts only from two hours, because shifts overlap when people hand over */
+function gaps(d, rs = Object.keys(ROLES)) { const out = []; if (!forecast) return out;
+  rs.forEach((r) => { let g = null; for (let i = 0; i <= SLOTS; i++) { const v = i < SLOTS ? need(d, r, slot(i)) - have(d, r, slot(i)) : 0, k = Math.sign(v); if (g && k !== g.k) { g.to = slot(i); out.push(g); g = null; } if (k) { g ||= { r, k, from: slot(i), most: 0 }; g.most = Math.max(g.most, Math.abs(v)); } } });
+  return out.filter((g) => g.k > 0 || g.to - g.from >= 2).sort((a, b) => b.k - a.k || a.from - b.from); }
+const gid = (g) => `${g.r}${g.k}${g.from}`, words = (g) => `${g.k > 0 && g.most > 1 ? 'up to ' : ''}${g.most} ${g.k > 0 ? 'short' : 'too many'}`;
+const keep = () => stack.push(list.map((s) => ({ ...s }))), undo = () => { if (stack.length) { list = stack.pop(); pick = null; draw(); land(); } };
+/* the button that was pressed is gone: put the focus on the heading of the panel */
+const land = () => { if (wide() && document.activeElement === document.body) { const h = $('side').querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+function chart() {
+  const top = Math.max(4, ...Array.from({ length: SLOTS }, (_, i) => Math.max(sum(need, day, slot(i)), sum(have, day, slot(i))))) + 1.6, pc = (v) => v / top * 100; let path = '', cols = '';
+  for (let i = 0; i < SLOTS; i++) { const n = sum(need, day, slot(i)), h = sum(have, day, slot(i)), low = forecast ? Math.min(n, h) : h; cols += `<div class="col"><i class="h" style="bottom:0;height:${pc(low)}%"></i>${forecast && n > h ? `<i class="m" style="bottom:${pc(h)}%;height:${pc(n - h)}%"></i>` : forecast && h > n ? `<i class="o" style="bottom:${pc(n)}%;height:${pc(h - n)}%"></i>` : ''}</div>`; path += `${i ? 'L' : 'M'}${i} ${100 - pc(n)}L${i + 1} ${100 - pc(n)}`; }
+  /* one mark for each stretch of the whole chart; it opens the role that is short or too many there */
+  const gs = gaps(day, roles()), runs = []; let g = null; for (let i = 0; i <= SLOTS; i++) { const v = i < SLOTS && forecast ? sum(need, day, slot(i)) - sum(have, day, slot(i)) : 0, k = Math.sign(v); if (g && g.k !== k) { g.to = slot(i); runs.push(g); g = null; } if (k) { g ||= { k, from: slot(i), most: 0 }; g.most = Math.max(g.most, Math.abs(v)); } }
+  const tags = runs.map((g) => { const o = gs.filter((x) => x.k === g.k && x.from < g.to && x.to > g.from), m = o.find((x) => gid(x) === pick?.gap) || o[0]; if (!m) return ''; let t = 0; for (let h = g.from; h < g.to; h += .5) t = Math.max(t, sum(need, day, h), sum(have, day, h)); return `<button type="button" class="tag${g.k < 0 ? ' over' : ''}" data-gap="${gid(m)}" aria-pressed="${pick?.gap === gid(m)}" style="left:clamp(var(--half),${((g.from + g.to) / 2 - A) / 18 * 100}%,calc(100% - var(--half)));bottom:calc(${pc(t)}% + 6px)" aria-label="${spanTo(g)}, ${words(g)}, opens ${ROLES[m.r]}">${g.most}<span> ${g.k > 0 ? 'short' : 'too many'}</span></button>`; });
+  $('chart').innerHTML = `<div class="cols" role="img" aria-label="${forecast ? `People needed and on shift by the hour. ${gs.length ? gs.map((g) => `${ROLES[g.r]} ${spanTo(g)}: ${words(g)}`).join('. ') : 'Enough people at all times'}` : 'People on shift by the hour'}">${cols}</div>${forecast ? `<svg viewBox="0 0 36 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}"/></svg>` : ''}${tags.join('')}`;
+  $('hours').innerHTML = Array.from({ length: 18 }, (_, i) => `<span>${clock(A + i)}</span>`).join('');
+  const nums = (f, bad) => Array.from({ length: 18 }, (_, i) => { const a = f(A + i), low = bad && forecast && a < sum(need, day, A + i); return `<span class="${low ? 'bad' : ''}">${a || '–'}</span>`; }).join(''); $('n-need').innerHTML = nums((h) => sum(need, day, h)); $('n-have').innerHTML = nums((h) => sum(have, day, h), true); $('n-need').parentNode.hidden = !forecast;
+}
+const pos = (s) => `left:${(s.from - A) / 18 * 100}%;width:${(s.to - s.from) / 18 * 100}%`;
+const today = () => list.filter((s) => s.day === day && (!role || s.role === role)).sort((a, b) => a.from - b.from || a.to - b.to || a.id.localeCompare(b.id));
+function draw() {
+  $('title').textContent = `${dayName(day)} ${DAYS[day].n} January`; const gs = gaps(day);
+  if (!$('days').children.length) $('days').innerHTML = DAYS.map((d) => `<button type="button" data-d="${d.i}"><span></span><small></small></button>`).join('');
+  [...$('days').children].forEach((b, i) => { const g = gaps(i), s = g.filter((x) => x.k > 0).length; b.setAttribute('aria-pressed', i === day); b.firstChild.innerHTML = `${DAYS[i].short} ${DAYS[i].n}`; b.lastChild.className = s ? 'bad' : ''; b.lastChild.textContent = !forecast ? '' : s ? many(s, 'gap') : g.length ? 'Too many' : 'Enough'; });
+  if (pick?.gap && !gs.some((g) => gid(g) === pick.gap)) pick = null; if (pick?.shift && !list.some((s) => s.id === pick.shift)) pick = null;
+  chart(); $('none').hidden = forecast; $('busy-b').hidden = !forecast; $('key').hidden = !forecast;
+  $('from').innerHTML = forecast ? `Needed comes from ${day === 5 ? 'the sales of the last four Saturdays' : 'your usual shifts'}${busy === 1 ? '' : busy > 1 ? ', set to busier' : ', set to quieter'}. Wages for the day: <b class="ui-num" style="color:var(--text)">${dollars(total(list.filter((s) => s.day === day)))}</b>` : '';
+  $('rows').innerHTML = today().map((s) => { const p = s.who && person(s.who); return `<div class="line"><span class="ui-two"><span>${p ? p.name : 'Open shift'}</span><small>${ROLES[s.role]}</small></span><div class="track"><button type="button" class="sh${p ? '' : ' open'}" data-s="${s.id}" aria-pressed="${pick?.shift === s.id}" style="${pos(s)}" aria-label="${p ? p.name : 'Open shift'}, ${ROLES[s.role]}, ${spanTo(s)}"><i></i><span>${span(s)}</span><i></i></button></div></div>`; }).join('');
+  $('list').innerHTML = `<h2>On shift</h2><ul>${today().map((s) => `<li><button type="button" class="pick" data-s="${s.id}"><span><b>${s.who ? person(s.who).name : 'Open shift'}</b><small>${ROLES[s.role]}, ${span(s)}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul>`;
+  $('side').innerHTML = wide() ? panel() : panel(true); if ($('sheet').open) { if (pick) $('sheet-b').innerHTML = panel(); else ui.close('sheet'); }
+}
+const head = (t, sub) => `<div>${pick ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back style="margin-left:-8px">${ui.icon('arrow-left', 'sm')}All gaps</button>` : ''}<h2>${t}</h2><p class="quiet">${sub}</p></div>`;
+function panel(plain) {
+  const gs = gaps(day); if (!pick || plain) { const was = pick; pick = null; const t = gs.filter((g) => g.k > 0).length, h = !forecast ? `${head('No line to compare with', 'You see who is on shift, hour by hour.')}` : !gs.length ? head('Enough people all day', 'Drag the end of a shift to change it.') : `${head(t ? `${many(t, 'gap')} on ${dayName(day)}` : `Too many on ${dayName(day)}`, t ? 'Choose one to see who could fill it.' : 'Choose a stretch to see which shift could be shorter.')}<ul>${gs.map((g) => `<li><button type="button" class="pick" data-gap="${gid(g)}"><span><b>${ROLES[g.r]}, ${span(g)}</b><small class="${g.k > 0 ? 'bad' : ''}">${words(g)[0].toUpperCase() + words(g).slice(1)}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('')}</ul>`; pick = was; return h; }
+  if (pick.shift) { const s = list.find((x) => x.id === pick.shift), p = s.who && person(s.who), a = p ? against(p, s, list) : [], step = (k, t) => `<div class="step"><span>${t}</span><span><button class="ui-btn ui-btn--icon" type="button" data-t="${k}" data-by="-0.5" aria-label="${t} half an hour earlier">${ui.icon('minus', 'sm')}</button><output>${clock(s[k])}</output><button class="ui-btn ui-btn--icon" type="button" data-t="${k}" data-by="0.5" aria-label="${t} half an hour later">${ui.icon('plus', 'sm')}</button></span></div>`;
+    return `${head(p ? p.name : 'Open shift', `${ROLES[s.role]}, ${hrs(paid(s))} paid${p ? `, ${dollars(wage(p, s))}` : ''}`)}<div class="times">${step('from', 'Starts')}${step('to', 'Ends')}</div>${a.length ? `<p class="quiet warn">${a.map((x) => x.text).join('. ')}</p>` : ''}${p ? '<div><button class="ui-btn ui-btn--sm" type="button" data-off>Take off the shift</button></div>' : people(s)}`; }
+  const g = gs.find((x) => gid(x) === pick.gap);
+  if (g.k < 0) { const l = list.filter((s) => s.who && s.day === day && s.role === g.r && s.from < g.to && s.to > g.from).map((s) => s.to <= g.to + .01 ? { s, from: s.from, to: g.from } : s.from >= g.from ? { s, from: g.to, to: s.to } : { s, from: s.from, to: g.from }).filter((o) => o.to - o.from >= 4);
+    return `${head(`${ROLES[g.r]}, ${span(g)}`, `${g.most} more than you need`)}${l.length ? `<h3>Make a shift shorter</h3><ul>${l.map((o) => { const p = person(o.s.who); return `<li><button type="button" class="pick" data-cut="${o.s.id}" data-f="${o.from}" data-e="${o.to}"><span><b>${p.name}</b><small>${span(o)} instead of ${span(o.s)}</small></span><span>−${dollars(wage(p, o.s) - wage(p, { ...o.s, from: o.from, to: o.to }))}</span></button></li>`; }).join('')}</ul>` : '<p class="quiet">Every shift here would get shorter than 4 hours.</p>'}`; }
+  const open = list.filter((s) => !s.who && s.day === day && s.role === g.r && s.from < g.to && s.to > g.from), over = (a, b) => { let n = 0; for (let h = a; h < b; h += .5) if (have(day, g.r, h) >= need(day, g.r, h)) n++; return n; }, len = Math.max(4, g.to - g.from), late = Math.min(g.from + len, 24.5), one = { from: late - len, to: late }, two = { from: Math.max(A, g.to - len), to: Math.max(A, g.to - len) + len }, best = over(two.from, two.to) < over(one.from, one.to) ? two : one;
+  const ways = [...open.map((s) => ({ ...s, t: 'the open shift' })), { id: 'new', day, role: g.r, ...best, who: null, t: 'a new shift' }].filter((x, i, l) => x.id !== 'new' || !l.some((y) => y !== x && y.from === x.from && y.to === x.to)), w = ways[Math.min(pick.way || 0, ways.length - 1)];
+  return `${head(`${ROLES[g.r]}, ${span(g)}`, words(g)[0].toUpperCase() + words(g).slice(1))}<div class="ui-choices" role="radiogroup" aria-label="Which shift">${ways.map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${i}"${x === w ? ' checked' : ''}><span>${span(x)}, ${x.t}</span></label>`).join('')}</div>${people(w)}`;
+}
+function people(s) { const l = ranked(s, list).filter((o) => o.group < 2), n = PEOPLE.length - l.length; return `<div><h3>Who could work it</h3>${l.length ? `<ul>${l.map((o) => `<li><button type="button" class="pick" data-who="${o.p.id}" data-f="${s.from}" data-e="${s.to}" data-id="${s.id}"><span><b>${o.p.name}</b><small class="${o.a.length ? 'warn' : ''}">${o.a.length ? o.a[0].text : `${hrs(o.then)} this week with it`}</small></span><span>+${dollars(extra(o.p, s, list))}</span></button></li>`).join('')}</ul>` : '<p class="quiet">Nobody trained for it is free.</p>'}<p class="quiet" style="margin-top:8px">${n} others are away, already working or not trained.</p></div>`; }
+const said = (t) => { draw(); land(); ui.toast(t, { action: 'Undo', onAction: undo }); };
+function choose(p) { pick = p; draw(); if (!wide()) { $('sheet-b').innerHTML = panel(); ui.open('sheet'); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || skip) return; const d = b.dataset;
+  if (b.closest('#days')) { day = +d.d; pick = null; draw(); }
+  else if (d.gap) { choose({ gap: d.gap }); if (wide()) $('side').querySelector('input, .pick')?.focus(); }
+  else if (d.s) { choose({ shift: d.s }); if (wide()) document.querySelector(`.sh[data-s="${d.s}"]`)?.focus(); }
+  else if ('back' in d) { pick = null; draw(); if (wide()) $('side').querySelector('button')?.focus(); }
+  else if (d.who) { keep(); const o = list.find((s) => s.id === d.id), p = person(d.who); if (o) o.who = d.who; else list.push({ id: 'n' + seq++, day, role: pick.gap.match(/^[a-z]+/)[0], from: +d.f, to: +d.e, who: d.who }); pick = null; const left = gaps(day).filter((g) => g.k > 0).length; said(`${p.name} works ${spanTo({ from: +d.f, to: +d.e })}. ${left ? many(left, 'gap') + ' left' : 'No gaps left'}.`); }
+  else if (d.cut) { keep(); const s = list.find((x) => x.id === d.cut); s.from = +d.f; s.to = +d.e; pick = null; said(`${person(s.who).name} now works ${spanTo(s)}`); }
+  else if ('off' in d) { keep(); const s = list.find((x) => x.id === pick.shift), p = person(s.who); s.who = null; pick = null; said(`${first(p)} is off. The shift is open.`); }
+  else if (d.t) { const s = list.find((x) => x.id === pick.shift); keep(); shift(s, d.t, +d.by); draw(); document.querySelector(`${wide() ? '#side' : '#sheet-b'} [data-t="${d.t}"][data-by="${d.by}"]`)?.focus(); ui.say(`${first(person(s.who) || { name: 'Open' })}, ${spanTo(s)}`); } });
+document.addEventListener('change', (e) => { if (e.target.name === 'way') { pick.way = +e.target.value; draw(); document.querySelector(`${wide() ? '#side' : '#sheet-b'} input[value="${pick.way}"]`)?.focus(); } });
+$('sheet').addEventListener('close', () => { if (!wide()) { pick = null; draw(); } });
+$('role').addEventListener('ui:change', (e) => { role = e.detail.value === 'all' ? '' : e.detail.value; pick = null; draw(); }); $('busy-s').addEventListener('ui:change', (e) => { busy = +e.detail.value; draw(); });
+$('busy').addEventListener('ui:open', () => { $('busy-t').textContent = `How busy will ${dayName(day)} be?`; }); $('busy-t').textContent = 'How busy will the day be?';
+$('usual').onclick = () => { forecast = true; day === 5 && (SAT.floor = '001222222212211111'); draw(); $('title').focus(); ui.toast('Your usual shifts are the line now'); };
+/* change a shift: at least 3 hours, at most 12, within opening hours, in steps of half an hour */
+function shift(s, k, by) { if (k === 'both') { const n = Math.max(A - s.from, Math.min(24.5 - s.to, by)); s.from += n; s.to += n; } else if (k === 'from') s.from = Math.max(A, s.to - 12, Math.min(s.to - 3, s.from + by)); else s.to = Math.min(24.5, s.from + 12, Math.max(s.from + 3, s.to + by)); }
+let drag = null, skip = false;
+$('rows').addEventListener('pointerdown', (e) => { const b = e.target.closest('.sh'); if (!b || e.button) return; const edge = e.target.tagName === 'I' ? (e.target === b.firstChild ? 'from' : 'to') : 'both'; if (edge === 'both' && e.pointerType === 'touch') return; const s = list.find((x) => x.id === b.dataset.s); drag = { b, s, edge, x: e.clientX, f: s.from, t: s.to, w: b.parentNode.clientWidth / 18 }; if (edge !== 'both') b.setPointerCapture(e.pointerId); });
+addEventListener('pointermove', (e) => { if (!drag) return; const by = Math.round((e.clientX - drag.x) / drag.w * 2) / 2; if (!drag.on) { if (Math.abs(e.clientX - drag.x) < 5) return; drag.on = true; keep(); } const { s, b } = drag; s.from = drag.f; s.to = drag.t; if (by) shift(s, drag.edge, by); b.style.cssText = pos(s); b.querySelector('span').textContent = span(s); chart(); e.preventDefault(); });
+addEventListener('pointerup', () => { const g = drag; drag = null; if (!g?.on) return; skip = true; setTimeout(() => { skip = false; }); if (g.s.from === g.f && g.s.to === g.t) { stack.pop(); return draw(); } pick = { shift: g.s.id }; said(`${g.s.who ? person(g.s.who).name : 'Open shift'}: ${spanTo(g.s)}`); document.querySelector(`.sh[data-s="${g.s.id}"]`)?.focus(); });
+$('rows').addEventListener('keydown', (e) => { const b = e.target.closest('.sh'); if (!b) return; const s = list.find((x) => x.id === b.dataset.s), by = { ArrowLeft: -.5, ArrowRight: .5 }[e.key], go = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+  if (by) { e.preventDefault(); keep(); shift(s, e.shiftKey ? 'to' : e.altKey ? 'from' : 'both', by); pick = { shift: s.id }; draw(); document.querySelector(`.sh[data-s="${s.id}"]`).focus(); ui.say(spanTo(s)); }
+  if (go) { e.preventDefault(); const l = [...$('rows').querySelectorAll('.sh')]; l[l.indexOf(b) + go]?.focus(); } });
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } });
+draw();
+if (STATE === 'who-could') document.addEventListener('ui:state', () => setTimeout(() => choose({ gap: gid(gaps(5)[0]) }), 60));
+if (STATE === 'too-many') document.addEventListener('ui:state', () => $('busy-s').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === '0.65')));
+</script>
+</body>
+</html>

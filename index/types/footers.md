@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Multi-column footer (`named-columns`)
 
-Contact details first, then three to five groups of links under plain headings. Best for: Public websites and shops with 10 to 40 pages worth linking from everywhere. Avoid when: People are signed in and have a sidebar, or are in the middle of a checkout. In the test: Nothing to learn. The eye goes to the right heading and every goal was one press away, two on a phone.
+Contact details first, then three to five groups of links under plain headings. Best for: Public websites and shops with 10 to 40 pages worth linking from everywhere. Avoid when: People are signed in and have a sidebar, or are in the middle of a checkout. In the test: Familiar at once. Read the headings, press one link, done. On a phone one more press opens the group.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/named-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/named-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/named-columns.html)
 
 ### 2. Slim footer (`slim-line`)
 
-One quiet line with five or six small links, and whether everything is working. Best for: Signed-in products, admin pages, sign-in pages and checkouts. Avoid when: Visitors arrive from a search and need the footer to find their way around. In the test: Stays out of the way. It answers "is it broken" at once, and everything else goes through Help.
+One quiet line with five or six small links, and whether everything is working. Best for: Signed-in products, admin pages, sign-in pages and checkouts. Avoid when: Visitors arrive from a search and need the footer to find their way around. In the test: Leaves the page alone. All but the cookie choices goes through Help, which was short and clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/footers/slim-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/slim-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/slim-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/slim-line.html)
 
 ### 3. Contact and opening hours footer (`contact-and-hours`)
 
-Open now or closed, a number to call, this week's hours and a map on every page. Best for: Shops, practices, restaurants, workshops and offices that people call or visit. Avoid when: There is no place to visit and nobody answers the phone. In the test: Reads like the sign on the door: open or not, call, how to get there. The rest is small print.
+Open now or closed, a number to call, this week's hours and a map on every page. Best for: Shops, practices, restaurants, workshops and offices that people call or visit. Avoid when: There is no place to visit and nobody answers the phone. In the test: Answers "are you there, and when" better than any other option. The closed Friday was seen before the trip.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/footers/contact-and-hours.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/contact-and-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/contact-and-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/contact-and-hours.html)
 
 ### 4. Footer with feedback and next steps (`end-that-helps`)
 
-Asks whether the page helped, offers the next page, then a person to ask. Best for: Help articles, documentation, guides and public information. Avoid when: Home pages, product pages, or a team where nobody will read the answers. In the test: Good when the next step is the one you want, a detour when it is not. A person is always near.
+Asks whether the page helped, offers the next page, then a person to ask. Best for: Help articles, documentation, guides and public information. Avoid when: Home pages, product pages, or a team where nobody will read the answers. In the test: Helpful when you want the next step, in the way when you want something else. A person is always one press off.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/end-that-helps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/end-that-helps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/end-that-helps.html)
 
 ### 5. Footer with quick answers (`quick-answers`)
 
-New idea, not seen in a product yet. Shows delivery cost, return time and phone as answers. Press one for the details. Best for: Shops and services where the same five questions decide whether people buy. Avoid when: Terms differ by customer or change often, or there are no questions that everybody asks. In the test: The return period was read before anything was pressed. The number looks ready to call, but opens a panel first.
+New idea, not seen in a product yet. Shows delivery cost, return time and phone as answers. Press one for the details. Best for: Shops and services where the same five questions decide whether people buy. Avoid when: Terms differ by customer or change often, or there are no questions that everybody asks. In the test: Three answers were read before pressing anything. The rest opens in place, and the product stays on the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/quick-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/quick-answers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/quick-answers.html)
 
 ### 6. Sidebar footer (`side-column`)
 
-The footer links stand in the sidebar, in sight while the list keeps loading. Best for: Feeds, search results and shop lists that load more as people scroll. Avoid when: The page ends. Then people look for the footer at the bottom. In the test: Always there while the list runs on. Small and grey, so it is found by people who look for it.
+The footer links stand in the sidebar, in sight while the list keeps loading. Best for: Feeds, search results and shop lists that load more as people scroll. Avoid when: The page ends. Then people look for the footer at the bottom. In the test: The links wait at the side while products keep coming. Quiet: one has to look for them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/footers/side-column.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/side-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/side-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/side-column.html)
 
 ## Pitfalls
@@ -67,7 +67,7 @@ The footer links stand in the sidebar, in sight while the list keeps loading. Be
 - Consent that can be given but not opened again. Keep Cookie settings in every footer, also the slim one.
 - A footer that floats in the middle of a short page. It belongs at the bottom of the window.
 - A band with another background in the middle of the page. It looks like the footer, and people stop there.
-- Opening hours that ignore public holidays, or an "open now" that is worked out in the visitor's time zone.
+- Opening hours that ignore public holidays, also on the contact page the footer links to ("Working days 8 am to 6 pm" in the week of New Year), or an "open now" that is worked out in the visitor's time zone.
 - Folding everything on a phone. Contact and legal links stay open.
 - Pale grey 11 px text. It is the part of the page people squint at already.
 - A different order of help links from page to page.
@@ -76,30 +76,30 @@ The footer links stand in the sidebar, in sight while the list keeps loading. Be
 
 ## Test results
 
-agent-driven browser session, same goals on every option, on the final version. Presses count clicks and taps, not scrolling or typed letters. The place to press was chosen from the screenshot, then found by its visible words and pressed with a real mouse or touch event., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. The place to press was chosen from the screenshot and pressed with a real mouse or touch event. Goals touched by a fix were done again on the final version. Presses count clicks and taps, not scrolling or typed letters. This is the second round, by another tester with new goals., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A public website or shop with many pages to link: **Multi-column footer**. Every goal was reached without a wrong turn: one press on a computer, one or two on a phone, except the consent choices (3).
-- Best for Customers who call or come by: **Contact and opening hours footer**. Weekend hours and the address were read with no press at 1280 px and one on a phone. Calling was one press on the largest button.
-- Best for Shoppers who want to know the terms before they buy: **Footer with quick answers**. The only option where the return period and its cost were read without a press, at both widths.
-- Best for A page that keeps loading: **Sidebar footer**. Links were pressed while more products were loading, and going back kept the place and all 36 products.
-- Best for Signed-in products and checkouts: **Slim footer**. One line. It says what is not working, and in a checkout the terms open over the payment. Public visitors needed 2 or 3 presses for what other options show.
-- Best for Help articles and documentation: **Footer with feedback and next steps**. Calling was one press with the waiting time beside it. Not for general links: two of five goals began with a wrong turn.
+- Best for A public website or shop with many pages to link: **Multi-column footer**. Every goal was reached without a wrong turn: none or one press on a computer, two at most on a phone.
+- Best for Customers who call or come by: **Contact and opening hours footer**. The only option that showed the closed Friday and the Saturday hours without a press at 1280 px, and with one on a phone.
+- Best for Shoppers who want to know the terms before they buy: **Footer with quick answers**. The only option where "also when put together, free" was read without a press, at both widths. Others needed one or two.
+- Best for A page that keeps loading: **Sidebar footer**. Links stayed in reach while more products loaded, one press each. Going back kept the place and all 36 products.
+- Best for Signed-in products and checkouts: **Slim footer**. It takes one line, and in a checkout the terms open over the payment. Visitors pay for it: two presses for four of five goals.
+- Best for Help articles and documentation: **Footer with feedback and next steps**. The number, hours and waiting time were read at once. Not for general links: one of five goals was not reached and one took a detour.
 
 Goals:
-1. I would rather ring somebody than type. Do it now.
-2. This seat hurts my back. How long do I have to give it up, and does that cost me anything?
-3. I clicked away that first box last week. Change what I agreed to about being followed around the web.
-4. I want to sit in it first. Could I come by this weekend, and where is that?
-5. Hard: my parcel has not turned up and I threw the paperwork away. When does it get here?
+1. I'd rather speak to somebody. What do I dial, and is anyone there right now?
+2. I have already assembled it and it does not suit me. Will they take it back, and what does that cost?
+3. Hard: I can only drop by at the end of the week, just after the holidays. Is it worth the trip?
+4. Stop them following me around the web with ads.
+5. My parcel is still not here. When does it come?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Multi-column footer | 5/5 | 1.4 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
-| Slim footer | 5/5 | 2.4 | 5/5 | 4.8 | 5/5 | 2.4 | 5/5 | 4.8 | 0 |
-| Contact and opening hours footer | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.4 | 5/5 | 6.4 | 0 |
-| Footer with feedback and next steps | 5/5 | 1.8 | 3/5 | 4.6 | 5/5 | 1.8 | 3/5 | 4.6 | 4 |
-| Footer with quick answers | 5/5 | 1.8 | 5/5 | 5.8 | 5/5 | 1.8 | 5/5 | 5.8 | 0 |
-| Sidebar footer | 5/5 | 1.4 | 5/5 | 5.6 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
+| Multi-column footer | 5/5 | 0.8 | 5/5 | 6.6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
+| Slim footer | 5/5 | 1.8 | 5/5 | 5 | 5/5 | 1.8 | 5/5 | 5 | 0 |
+| Contact and opening hours footer | 5/5 | 0.6 | 5/5 | 6.4 | 5/5 | 0.8 | 5/5 | 6.4 | 0 |
+| Footer with feedback and next steps | 4/5 | 1.2 | 3/5 | 4.4 | 4/5 | 1.2 | 3/5 | 4.4 | 4 |
+| Footer with quick answers | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 6.2 | 0 |
+| Sidebar footer | 5/5 | 0.8 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 A button with the current language opens a short list, each written in its own words.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to ten languages, where country and currency do not change with them. With a search box it holds about thirty
 - Avoid when: Country, currency or delivery differ too: a language menu that changes prices surprises people
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: names in Latin letters by alphabet, then the other scripts. The order never changes with the language that is on
 - Only the words change, and the way dates and numbers are written. Currency, country, basket and what was typed in a form stay
 - The address changes with it: /en/weekender-bag becomes /de/weekender-bag, so a link keeps its language
+- On a phone the message lands on the last rows of the list, so its button ignores presses for the first half second. A double tap must not undo itself
 - The way back stays for 10 seconds, longer while the pointer or focus is on it. After that, the menu does it
 - The choice is remembered on this device, and in the account of somebody signed in. It wins over the browser’s language from then on
 - First visit: use the browser’s language when you have it. Do not look at the country
@@ -91,3 +92,11 @@ The list comes up from the bottom, with rows of 48 px. The button keeps the full
 - [Country and region page](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+
+## Tested by agents, not by people
+
+- Feel: Quick and safe. Your own language is easy to spot, and the way back is in words you can still read.
+- Reached 4 of 10 goals, 1.4 presses on average, ease 4 of 7
+- Easy: Two presses, and only the words change: the price stayed in Australian dollars in every language; The way back from Arabic was a button in English; With 35 languages the list has a search box and the English name beside each one
+- Hard: It cannot help with country, price or time zone, and nothing in the list says so; On a phone the message covers the last rows of the list for a moment
+- Verdict: ship

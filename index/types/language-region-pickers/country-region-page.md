@@ -4,12 +4,12 @@
 One page lists every country site by continent, with its languages as links.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Brands and services with more than about fifteen country sites, linked from the footer and the banner
 - Avoid when: There are a handful of countries: a menu is faster and keeps people where they are
 - Gains: Shows at a glance where you are and in which languages; Has its own address: links, search engines and support can point to it; Works without any guess, and without script
-- Costs: People leave the page they were on, so you must bring them back; A long page on a phone, even when folded; Continents are not where everybody looks: Turkey, Egypt and Israel need the search
+- Costs: People leave the page they were on, so you must bring them back; The language comes with the country: nobody can have German and stay in the Australian shop; A long page on a phone, even when folded; Continents are not where everybody looks: Turkey, Egypt and Israel need the search
 - Seen in: Revolut, Logitech, Dell
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/country-region-page.html (add `?state=search`, `?state=no-shop`, `?state=no-match`, `?state=chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/country-region-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/country-region-page-phone.jpg)
@@ -86,3 +86,11 @@ One column. Suggested stays open, the continents fold, with the guessed one open
 - [Region suggestion banner](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
 - [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
 - [Language menu](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/language-menu.md): A button with the current language opens a short list, each written in its own words.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. You scan your part of the world and press once, but you left the page to do it.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.7 of 7
+- Easy: One press from the list for the United Kingdom, and one for Belgium in French; Search finds a country by its English name even when the list shows its own name; A country without a shop is named, and the international one is offered
+- Hard: Language is tied to the country: German brought euros and the German shop; Names in their own language are harder to scan: Germany stands under D; On a phone the page is about 2,200 px long although the continents fold
+- Verdict: ship

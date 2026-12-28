@@ -4,7 +4,7 @@
 You ask for a file and leave. An email tells you when it is ready to download.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large exports, year-end reports and archives that take ten minutes to a day.
 - Avoid when: It usually takes under a minute: show the progress and start the download.
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If it is ready while the page is open, the page changes by itself and the email still goes out
 - Longer than twice the usual time: a second email that says it is late
 - The email holds a link to the page, never the file. People must be signed in
-- Asking for the same thing twice points to the file that is being prepared
+- While a file is being prepared the form is gone, so the same thing cannot be asked for twice
 - Files are kept for 7 days. The last day is marked in the list
 - Removed files stay in the list for 30 days, with Prepare again
 - A failure gets an email too, with the reason and another way: two smaller files
@@ -58,14 +58,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column with full-width buttons. In the list the button goes under the file name. Downloads of this size get a note: "312 MB. Best on Wi-Fi."
+One column with full-width buttons. In the list the button stays at the right and the details wrap under the file name. The size is always shown, because of mobile data.
 
 ## Accessibility
 
 - The promise is a heading and gets the focus, so it is read at once
 - Announce when the file is ready while the page is open
 - Download buttons are named with the file
-- A wrong address is explained beside the field
+- A wrong address is explained beside the field, and so is having neither email nor bell chosen
 
 ## Wording
 
@@ -88,3 +88,12 @@ One column with full-width buttons. In the list the button goes under the file n
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - Alternative to [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+
+## Tested by agents, not by people
+
+- Feel: You ask, you leave, it finds you. The only one where the computer can be off.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.8 of 7
+- Easy: Leaving with a clear promise; Finding older files and those of the team; Asking again for a removed file
+- Hard: Telling whether it is still working; Knowing how far it is
+- Still open: The second email for a late file is described, not shown.
+- Verdict: ship

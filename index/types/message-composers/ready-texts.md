@@ -4,7 +4,7 @@
 Type / to put in a ready answer, with the name, order and date already filled in.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that get the same ten questions every day
 - Avoid when: Every message is different, or there are only two or three texts: people type faster than they search
@@ -39,7 +39,9 @@ Rebuild it with the product's own components. Not tested yet.
 - While the list is open, Enter picks and never sends, and Send is grey
 - Escape closes the list and leaves the slash as text. Typing a new / opens it again
 - The bookmark opens a small form with name, shortcut and text. Known values are turned back into places like {order}. A shortcut that is taken says by which reply
-- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were
+- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them
+- The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”
+- Whatever is put into the text for you (a name, a saved reply, a fix) goes in as one step, so Mod+Z takes it out again
 
 ## States
 
@@ -91,3 +93,12 @@ The list takes the full width under the text; the preview becomes one line under
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
 - Alternative to [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.
+
+## Tested by agents, not by people
+
+- Feel: Fast once you know the names. The missing value stops you at the right moment and tells you what to do.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4 of 7
+- Easy: Finding the answer: those that fit the message are on top, with the text beside them; Trusting it: date, number and amount are filled in before you send; Getting past an unknown value: type over it or take the sentence out
+- Hard: A message that asks three things needs several replies put together; The third question is easy to forget; nothing points to it
+- Still open: Two replies one after the other read like two letters joined together
+- Verdict: ship

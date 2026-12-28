@@ -43,7 +43,7 @@ Rebuild it with the product's own components.
 - Last hour: Closes at 4 pm, in 40 minutes
 - Closed: empty ring, when it opens next, writing comes first
 - Public holiday: today's row says so
-- Several places: names to choose from
+- Several places: names to choose from. The pick-up point has its own hours
 
 ## Keyboard
 
@@ -85,9 +85,9 @@ Open state first, then Call and Directions side by side, 48 px high, then Write 
 
 ## Tested by agents, not by people
 
-- Feel: Reads like the sign on the door: open or not, call, how to get there. The rest is small print.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 6.4 of 7
-- Easy: Weekend and holiday hours are read without a press; Call and Directions are large and side by side on a phone
-- Hard: Return terms and order tracking are small links in the last line; On a phone it is taller than the screen when the hours are open
+- Feel: Answers "are you there, and when" better than any other option. The closed Friday was seen before the trip.
+- Reached 10 of 10 goals, 0.7 presses on average, ease 6.4 of 7
+- Easy: The holiday stands in the row of its own day; Call, Directions and Write are the only buttons
+- Hard: Returns and order tracking are small links in the last line; On a phone it is almost a whole screen
 - Still open: The map is a drawing. A real one needs its own keyboard and loading rules
 - Verdict: ship

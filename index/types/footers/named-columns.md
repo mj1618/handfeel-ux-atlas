@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 - Same links in the same order on every page
 - It comes after the content and is never fixed to the window
 - On a page shorter than the window it stands at the bottom edge, not under the text
-- Columns share the width evenly and wrap to a second row when they would get narrower than 130 px
+- Columns share the width evenly and wrap to a second row when they would get narrower than 125 px. Contact keeps the first column to itself, whatever wraps
 - With 40 links: up to seven groups in two rows, contact stays alone in the first column
 - At most two levels: heading and link
 - Saving cookie choices closes the dialog and says so. Closing it another way changes nothing
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Under 640 px of its own width: one column. Contact comes first and is always open, phone, email and address are 44 px high. Each group becomes a 52 px row with a chevron. Several can be open together, and opening one never closes another. Legal links and region stay visible.
+Under 640 px of its own width: one column. Contact comes first and is always open, phone, email and address are 44 px high. Each group becomes a 52 px row with a chevron. Several can be open together, and opening one never closes another. A group opens downwards and its heading stays under the finger, also on a short page. Legal links and region stay visible.
 
 ## Accessibility
 
@@ -92,8 +92,8 @@ Under 640 px of its own width: one column. Contact comes first and is always ope
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. The eye goes to the right heading and every goal was one press away, two on a phone.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.4 of 7
-- Easy: The number is the first thing in it, on a phone too; Headings such as Orders say which group to open
-- Hard: On a phone the return terms sit behind a closed heading; With 40 links it fills more than half a screen
+- Feel: Familiar at once. Read the headings, press one link, done. On a phone one more press opens the group.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 6.3 of 7
+- Easy: Number and today's closing time are read without a press; Orders and Returns and refunds are the words one looks for
+- Hard: On a phone you have to guess that Showroom is under the company name; The hours for later in the week are on another page
 - Verdict: ship

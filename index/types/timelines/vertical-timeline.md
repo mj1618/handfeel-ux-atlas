@@ -88,7 +88,7 @@ The same, from edge to edge with 16 px padding. A left time column of 64 px stil
 - [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
 - Alternative to [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
 - Alternative to [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md): The same event many times in a row becomes one line with a count.
-- Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/visible-corrections.md) in Change history and audit logs: The wrong figure stays, struck through, beside the new one, with the reason under it.
+- Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
 
 ## Tested by agents, not by people
 

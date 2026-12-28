@@ -36,15 +36,18 @@ Rebuild it with the product's own components.
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
 - Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. The half text stays in the document, with "Go on writing" and "Back to version 1" over it.
-- The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
+- The pencil beside a question puts it back into the box. Answer again stands under the newest answer only, so nothing that came later can get lost. The version it made stays in the menu, and the old answer is kept until the new one is ready: stopped before the first word it comes back by itself, stopped halfway there is "Back to the answer before".
+- What is typed and not sent stays with its chat: open another one and the box is empty, come back and the words are there. After Stop, and when an answer is ready, the cursor is in the box again; on a phone the keyboard stays closed.
+- A wish for the text that it does not understand ("make it friendlier") changes nothing. It says so and asks which words should be different, instead of "I could not find an answer".
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
 - Each finished answer that changes the document is one version. A stopped one is none: the half text stays in view with "Go on writing" and "Back to version 1". A failed one brings the last version back.
 - While a new version is written, the old sentences stay in grey until each is replaced, so nothing jumps. Typing is off during that time.
 - Sentences you typed are yours. A change to the whole text leaves them alone and says so: "I left sentence 3 alone, because you wrote it yourself." Asking for that sentence by name does change it.
 - Compare is always against the version before. It is word by word, and off for version 1.
 - Close gives the whole width to the chat; any version card opens the document again.
-- Doubtful facts are tinted in the text (here: 14 days, where the shop settings say 30). Pressing one opens the sentence it was taken from and puts the cursor there; the first letter typed closes it.
+- Doubtful facts are tinted in the text (here: 14 days, where the shop settings say 30). Pressing one shows the sentence it was taken from and "Use 30 days", which makes a new version. The cursor stands there as well; the first letter typed closes the note.
 - Earlier chats come back with their document and its versions.
+- Typing something and taking it all back leaves no version behind.
 
 ## States
 
@@ -54,7 +57,7 @@ Rebuild it with the product's own components.
 - Edited: the version menu says who made each: "Version 3, by you"
 - Compared
 - Older version on show
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then (two lines of it are shown), with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 - At the limit you can still type into the document yourself
@@ -105,9 +108,9 @@ One at a time, with a switch at the top: Chat, Document. Finishing a version nev
 
 ## Tested by agents, not by people
 
-- Feel: The text has a place of its own. A word was changed by typing it, and Compare showed exactly that word.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 6.1 of 7
-- Easy: Typing into a sentence, undo with the keyboard, typing again: the cursor stayed where it was; Compare named one changed sentence of eight; Reopening an old chat brought its document and versions back
-- Hard: Two places to look at while it writes; On a phone checking a figure and reporting it means going back and forth between two views
-- Still open: Typing and then undoing all of it still leaves a new version that is the same as the one before
+- Feel: The text has a place of its own. A word was changed by typing it, and a figure by pressing it.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 6.1 of 7
+- Easy: Typing into a sentence started a version of my own; taking it back left none behind; The number of a sentence opens a small box, and only that sentence is changed; Reopening an old chat brought its document and versions back
+- Hard: Two places to look at while it writes; On a phone every question starts with a change from the document to the chat
+- Still open: On a phone the page opens on the document, so asking costs one press more than anywhere else
 - Verdict: ship-with-caveats

@@ -162,10 +162,18 @@ $('#add').addEventListener('click', () => add());
 
 /* choosing by hand: the answer goes into the sentence */
 let hand = null;
-$('#change').addEventListener('click', () => { const el = $('#pick'); hand = iso(now.day ?? nextWeekday()); $('#k-cal').uiSet?.(hand); $('#k-atb').uiSet(boxTime(now.start ?? 540)); const n = String(now.len ?? 60); if (![...$('#k-len').options].some((o) => o.value === n)) $('#k-len').add(new Option(dur(+n), n)); $('#k-len').value = n; ui.show(el, $('#change'), { align: 'end' }); $('.ui-cal__day[tabindex="0"]', el)?.focus({ focusVisible: false }); });
+$('#change').addEventListener('click', () => { const el = $('#pick'); hand = iso(now.day ?? nextWeekday()); $('#k-cal').uiSet?.(hand); $('#k-atb').uiGap?.remove(); $('#k-atb').uiSet(boxTime(now.start ?? 540)); const n = String(now.len ?? 60); if (![...$('#k-len').options].some((o) => o.value === n)) $('#k-len').add(new Option(dur(+n), n)); $('#k-len').value = n; ui.show(el, $('#change'), { align: 'end' }); $('.ui-cal__day[tabindex="0"]', el)?.focus({ focusVisible: false }); });
 $('#k-cal').addEventListener('ui:change', (e) => { e.stopPropagation(); hand = e.detail.value; });
+/* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+  if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+    i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+  i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
+/* what is wrong with a day or time can push the button away while it is pressed, so the press itself already goes back to the field */
+document.addEventListener('mousedown', (e) => { const i = document.activeElement; if (!i?.matches('[data-ui-date] input, [data-ui-time] input') || !e.target.closest('#k-ok')) return; i.blur(); if (i.getAttribute('aria-invalid') === 'true') { e.preventDefault(); i.focus(); } }, true);
 $('#k-ok').addEventListener('click', () => {
-  const m = readTime($('#k-atb').uiValue) ?? 540, len = +$('#k-len').value, words = `${datePart(fromIso(hand))} ${timePart(m)}-${timePart(m + len)}`; $('#pick').hidePopover();
+  if (lacks($('#k-atb'), 'Choose a time')) return;
+  const m = readTime($('#k-atb').uiValue), len = +$('#k-len').value, words = `${datePart(fromIso(hand))} ${timePart(m)}-${timePart(m + len)}`; $('#pick').hidePopover();
   const text = line.value, gone = now.marks.filter((k) => k === now.dayMark || k === now.timeMark || /^for \d|^for (an|half)/i.test(text.slice(k.a, k.b))).sort((a, b) => b.a - a.a); let out = text; gone.forEach((k) => { out = out.slice(0, k.a) + out.slice(k.b); });
   const spot = gone.length ? gone.at(-1).a : out.trimEnd().length; out = `${out.slice(0, spot).trimEnd()} ${words} ${out.slice(spot).trimStart()}`.replace(/ {2,}/g, ' ').trim(); rewrite(0, text.length, out);
 });

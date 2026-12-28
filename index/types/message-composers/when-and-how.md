@@ -4,7 +4,7 @@
 An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Email-like messages to customers in other time zones or outside working hours
 - Avoid when: Live chat: the other person is waiting, and a delay of 10 seconds is felt
@@ -24,8 +24,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press Send: the message goes into the conversation and counts down from 10. Undo has the focus
-2. Undo puts text and files back in the box: “Not sent. Here is your text again.”
+1. Press Send: the message goes into the conversation and counts down from 10
+2. Undo puts text and files back in the box, above anything you typed since: “Not sent. Here is your text again.”
 3. Or press the arrow and Tomorrow 8:00 am: the message stands there with its time, and the box is free
 4. Change time opens the day and time; Edit takes it off the schedule and back into the box
 5. If Dana writes before it goes out, it is held until you decide
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Writing when it is after 8 pm or before 7 am for the other person: one line under the box offers tomorrow at 8:00 am. It does not stop you
 - Send now ends the countdown
 - With an empty box neither half of the button does anything but put the cursor in the text
+- The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”
 
 ## States
 
@@ -56,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Mod+Enter: send
-- Enter right after sending: Undo, because it has the focus
+- Tab right after sending: Undo, then Send now. The message itself has the focus, so a stray Space or Enter does nothing
 - Arrows and Enter in the menu; Escape closes it
 - In the dialog, times can be typed: “2:30 pm”
 
@@ -92,3 +93,12 @@ The menu and the dialog come up as sheets. The line under a message wraps, with 
 - Alternative to [Campaign checklist setup](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/who-what-when.md) in Email campaigns and sequences: One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - Alternative to [Drip sequence builder](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 - Alternative to [Approve and send](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring. You see when it goes and in whose time, and for ten seconds you can still stop it.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.6 of 7
+- Easy: Tomorrow morning in her time: two presses, nothing to work out; Stopping a message before it has left; Changing or cancelling a scheduled message where it stands
+- Hard: Every ordinary message leaves ten seconds late; Close and remind share the menu with the times, so the menu is long
+- Still open: While a time such as “9pm” is typed in the dialog the list says “No matches”, although the time is accepted
+- Verdict: ship

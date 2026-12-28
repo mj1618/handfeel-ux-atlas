@@ -4,7 +4,7 @@
 The result counts what worked, then lists what failed, by cause, to fix and resend.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The end of any batch over about 20 items: sending, importing, paying, updating.
 - Avoid when: One item, or all or nothing jobs where a part must not go through.
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Line: "12 could not be sent. 5 were skipped."
 3. Three figures that are tabs: Sent, Not sent, Skipped. Not sent is open when it has any
 4. Not sent: one group per cause, largest first, with its count and one line on what to do
-5. Row: customer, number and amount; the field that needs fixing; an x to leave it out
+5. Row: customer, number and amount; the field that needs fixing; Skip
 6. More than 4 in a group: "Show 5 more"
 7. Bar at the bottom: "2 of 12 fixed", Download list, "Send the 2 fixed"
 
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Enter goes to the next field, and to the button after the last one
 4. Send the fixed ones: their rows say "Sending", then "Sent to" and the address. The figures follow
 5. One comes back again: its field returns with the new reason. The others are done
-6. Leave out moves a row to Skipped, with Undo
+6. Skip moves a row to Skipped, with Undo
 7. None left: the title changes to "All 1,245 invoices sent"
 
 ## Behaviour
@@ -60,11 +60,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Arrow left and right: between the three figures
 - Enter in a field: to the next one
-- Tab: field, Leave out, next field
+- Tab: field, Skip, next field
 
 ## On a phone
 
-Each row puts the field under the name at full width. The bar with the button sticks to the bottom edge. The three figures share the width.
+Each row has the name with Skip on the first line and the field under it at full width, so the end of a long address can be read. The bar with the button sticks to the bottom edge. The three figures share the width.
 
 ## Accessibility
 
@@ -72,13 +72,14 @@ Each row puts the field under the name at full width. The bar with the button st
 - Each field is named with its customer: "Email for Harbour Bakery"
 - The error text is tied to its field
 - After sending, announce once: "2 sent, 1 came back again. 10 left to fix."
-- After leaving a row out, the focus goes to the next one
+- After skipping a row, the focus goes to the next one
 
 ## Wording
 
 - Lead with what worked. "1,233 of 1,250 invoices sent", never "Completed with errors"
 - Name the cause in plain words: "No email address", "Address does not exist"
 - The button counts: "Send the 2 fixed", not "Retry"
+- Write "Skip" on the button. An x beside a field reads as clearing it
 
 ## The same job elsewhere
 
@@ -95,3 +96,12 @@ Each row puts the field under the name at full width. The bar with the button st
 - Alternative to [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - Alternative to [Agent result with evidence](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
 - Alternative to [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
+
+## Tested by agents, not by people
+
+- Feel: Bad news made small: what worked comes first, and each failure has its field right there.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3.3 of 7
+- Easy: Seeing who did not get theirs, and why; Fixing several and sending them at once; Trusting that nobody gets two
+- Hard: Many rows on a phone; Nothing here about the wait itself
+- Still open: A cause that hits everybody, and a person without permission to edit customers, are described but not shown.
+- Verdict: ship

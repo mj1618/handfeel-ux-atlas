@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. One bar: "Reports", search over all folders, "New report".
 2. Left, 216 px: All reports, Starred, Made by you. Then Areas (Sales, Customers, Stock, Money, Staff). Then Team folders (Monday meeting, Tax and accountant, Not used any more). Each with its count.
-3. Middle, 348 px: folder name, sort (A to Z, Most opened, Opened last), then rows of name, "Checked", star, maker and last opened.
+3. Middle, 348 px: folder name, sort (A to Z, Most opened, Opened last), then rows of name, "Checked", star, maker and last opened. In a search: maker and area, or the words of the description that matched.
 4. Right: name, what is counted, star, the filled button "Open report", the answer in one sentence, the chart, who made it, when it was checked, how fresh, sent to whom, who reads it.
 
 ## Flow
@@ -36,11 +36,11 @@ Rebuild it with the product's own components.
 - Same name: the pane says "Another report has this name", who made it, what it counts, whether it was checked and both figures: "It says 46.2%, this one says 58.3%". "Show it" goes there.
 - Unstar in the Starred folder: the row stays until you leave the folder, so a slip can be undone.
 - If reports load slowly, wait 150 ms before loading while an arrow key is held, so the pane does not fetch every report on the way.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "2 closest, none has every word".
-- When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. “Who left” finds the reports of a maker whose account is closed. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "2 closest, none has every word".
+- When a report is found by a word that is not on the screen, its second line says why: "Also known as “debtors”", "Answers “How much stock do we throw away?”" or "Made by Colin Marsh, who left in August".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Changing folder and opening a report each add a step to the browser history, so Back goes through the folders you were in. Moving in the list and searching add none.
+- A cross in the search box clears it and keeps the cursor there. Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Changing folder and opening a report each add a step to the browser history, so Back goes through the folders you were in. Moving in the list and searching add none.
 
 ## States
 
@@ -95,8 +95,8 @@ One column at a time. The folder is a button above the list ("Sales (14)") that 
 ## Tested by agents, not by people
 
 - Feel: Calm and quick at a desk: arrow down, look, arrow down. On a phone it is an ordinary list with one step more.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.3 of 7
-- Easy: Best of the six for two reports with one name; Maker and last opened in every row
-- Hard: Everything outside the open folder costs one more press, two on a phone; The report gets only about half of the width
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.8 of 7
+- Easy: The only one that says how two reports with one name differ in figures; Maker and last opened in every row
+- Hard: Another folder is one press more, two on a phone; The report gets only about half of the width
 - Still open: The first folder is Sales. A real product should open the folder used last.
 - Verdict: ship

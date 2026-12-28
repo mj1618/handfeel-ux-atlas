@@ -71,6 +71,7 @@ Rebuild it with the product's own components.
 - Backspace, Delete: empty one place without moving the rest
 - Ctrl or Cmd + V: paste a code in any format
 - Ctrl or Cmd + A: select all, the next digit starts over
+- Ctrl or Cmd + Z: bring back what was there before; again: undo that
 - Enter: check
 
 ## On a phone

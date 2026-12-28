@@ -32,7 +32,7 @@
   .is-job { --k: var(--c1); } .is-meet { --k: var(--c3); } .is-away { --k: var(--c6); }
   .cw-all { margin: 0 12px 6px; padding-left: 9px; border-left: 4px solid var(--k); border-radius: 2px; font-size: 13.5px; line-height: 17px; }
   .cw-more { padding: 8px 10px 0; text-align: center; font-size: 13.5px; color: var(--text-muted); }
-  .cw .cw-btn { display: block; width: 100%; min-height: 44px; margin-top: 6px; border-radius: 22px; background: var(--surface-2); text-align: center; font-weight: 600; } .cw .cw-btn.go { background: var(--accent); color: var(--on-accent); } .cw .cw-btn.go:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
+  .cw .cw-btn { display: block; color: var(--text); width: 100%; min-height: 44px; margin-top: 6px; border-radius: 22px; background: var(--surface-2); text-align: center; font-weight: 600; } .cw .cw-btn.go { background: var(--accent); color: var(--on-accent); } .cw .cw-btn.go:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
   .cw-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 10px 22px; } .cw-body::-webkit-scrollbar { display: none; }
   .cw-body h2 { margin: 2px 4px 6px; font-size: 19px; line-height: 22px; font-weight: 650; overflow-wrap: anywhere; } .cw-body p { margin: 0 4px 5px; } .cw-body p.q { color: var(--text-muted); }
   .cw-body .cw-btn:first-of-type { margin-top: 10px; }
@@ -106,7 +106,7 @@
       if (!list.length && !d) html += '<p class="cw-gap">Nothing more today</p>';
       html += '</div>';
     }
-    $('list').innerHTML = html + (last < 40 ? `<div class="cw-more" id="more"><span id="moretext">Later than ${short(last).slice(4)} is on your phone.</span><button class="cw-btn" id="get">Get January</button></div>` : '<p class="cw-more">That is everything planned.</p>');
+    $('list').innerHTML = html + (last < 40 ? `<div class="cw-more" id="more"><span id="moretext">Later than ${short(last).slice(4)} is on your phone.</span><button class="cw-btn" id="get">Get later events</button></div>` : '<p class="cw-more">That is everything planned.</p>');
   }
   const items = () => [...$('list').querySelectorAll('button')];
   const paintDay = () => { const top = $('list').scrollTop + 40; let d = FIRST; for (const g of $('list').querySelectorAll('[data-d]')) if (g.offsetTop <= top) d = +g.dataset.d; $('dayname').textContent = near(d) || short(d); $('day').setAttribute('aria-label', `${near(d) || short(d)}. Choose another day`); };
@@ -118,7 +118,8 @@
   }
   function show(v) { clearTimeout(timer); view = v; for (const k of ['list', 'one', 'month']) $('v-' + k).hidden = k !== v; }
   const top = (label) => `<header class="cw-top"><button class="cw-day" data-do="back"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2 3 8l6 6"/></svg>${label}</button><time>10:40</time></header>`;
-  function one(html, focus = '.cw-btn') { show('one'); $('v-one').innerHTML = html; if (!hf.preview) ($('v-one').querySelector(focus) || $('v-one').querySelector('button')).focus({ preventScroll: true }); }
+  let risen = -999; /* a press meant for Stop must not close what replaced it unread */
+  function one(html, focus = '.cw-btn') { show('one'); risen = performance.now(); $('v-one').innerHTML = html; if (!hf.preview) ($('v-one').querySelector(focus) || $('v-one').querySelector('button')).focus({ preventScroll: true }); }
   function detail(x, focus) {
     cur = x; const past = x.d * 1440 + x.e <= NOW, who = x.who && x.who !== 'Everyone';
     one(`${top(near(x.d) || short(x.d))}<div class="cw-body"><h2>${esc(x.t)}</h2><p>${clock(x.s)} to ${clock(x.e)}</p><p class="q">${[x.where && esc(x.where), x.who && `With ${esc(x.who === 'Everyone' ? 'everyone' : x.who)}`].filter(Boolean).join('<br>') || span(x.e - x.s)}</p>${past ? '' : (x.tel ? '<button class="cw-btn go" data-do="call">Call</button>' : /\d/.test(x.where) ? '<button class="cw-btn go" data-do="go">Directions</button>' : '') + `<button class="cw-btn" data-do="late">${who ? 'I’m running late' : 'Remind me later'}</button>`}</div>`, focus);
@@ -157,7 +158,7 @@
     $('moretext').textContent = 'Asking your phone…'; b.style.visibility = 'hidden'; $('list').scrollTop = 1e5;
     setTimeout(() => { if (!tries++) { $('moretext').textContent = 'Your phone is out of reach.'; b.textContent = 'Try again'; b.style.visibility = ''; b.focus({ preventScroll: true }); $('list').scrollTop = 1e5; return hf.announce('Your phone is out of reach'); } last = 41; const i = sel; draw(); focusItem(i); }, 900);
   });
-  $('v-one').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](+b.dataset.n); });
+  $('v-one').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && !(e.detail && performance.now() - risen < 400)) DO[b.dataset.do](+b.dataset.n); });
   function turn(n) {
     if (view === 'list') { const el = document.activeElement; const i = items().indexOf(el); focusItem((i < 0 ? sel : i) + n); }
     else if (view === 'month') step(n); else { const b = $('v-one').querySelector('.cw-body'); if (b) b.scrollTop += n * 44; }

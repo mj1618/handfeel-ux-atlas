@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation activity on a record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { width: 100%; max-width: 1120px; margin-inline: auto; } .ui-with-aside { gap: var(--sp-10); grid-template-columns: minmax(0, 1fr) 272px; }
+  .group h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .group > .ui-muted { margin: 0; } .group { display: grid; gap: 4px; }
+  .rows { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .rows > li { border-bottom: 1px solid var(--line); }
+  .ev { display: grid; grid-template-columns: 148px 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 11px 0; } .ev > .ui-num { color: var(--text-muted); } .ev > .ui-icon { color: var(--text-muted); } .ev b { font-weight: var(--fw-medium); } .ev small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; } .ev__act { display: flex; gap: 8px; margin: -2px 0; } .ev.is-bad > .ui-icon, .ev.is-bad b { color: var(--bad); } .ev.is-off b { color: var(--text-muted); font-weight: var(--fw-regular); text-decoration: line-through; }
+  .not > summary { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 0 12px; align-items: center; padding: 10px 0; cursor: pointer; list-style: none; } .not > summary::-webkit-details-marker { display: none; } .not > summary:hover b { text-decoration: underline; } .not b { font-weight: var(--fw-medium); } .not small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .not summary > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .not[open] summary > .ui-icon { rotate: 90deg; }
+  .why { display: grid; gap: 12px; padding: 4px 0 18px; } .why table { width: 100%; max-width: 620px; border-collapse: collapse; } .why th { padding: 4px 12px 6px 0; text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .why td { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); vertical-align: top; } .why td:first-child { width: 28px; } .why td .ui-icon { display: block; margin-top: 2px; color: var(--text-muted); } .why .no td .ui-icon { color: var(--bad); } .why .no { font-weight: var(--fw-medium); }
+  .side dd .ui-link { display: inline-block; padding-block: 3px; margin-block: -3px; }
+  .side h2 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; } .side dl { margin: 0; } .side dl > div { padding: 8px 0; border-top: 1px solid var(--line); } .side dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .side dd { margin: 0; overflow-wrap: anywhere; }
+  .stopbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .stopbar p { flex: 1 1 260px; margin: 0; } .stopbar p:focus { outline: none; }
+  .quiet { margin: 8px 0 0; padding: 14px 0; border-top: 1px solid var(--line-press); color: var(--text-muted); }
+  .mail { display: grid; gap: 12px; } .mail .ui-dl dd { text-align: left; } .mail .paper { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; }
+  @media (max-width: 860px) { .ui-with-aside { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ev { grid-template-columns: 20px minmax(0, 1fr); } .ev > .ui-num { grid-column: 2; grid-row: 2; font-size: var(--fs-13); padding-top: 2px; } .ev > .ui-icon { grid-column: 1; grid-row: 1; } .ev > div:not(.ev__act) { grid-column: 2; grid-row: 1; } .ev__act { grid-column: 2; margin: 10px 0 0; } .ev__act .ui-btn { flex: 1; } .not > summary { min-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">Orders</a></li><li aria-current="page" id="crumb"></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="title"></h1><span id="badge"></span></div>
+  </header>
+  <nav class="ui-tabs" aria-label="Order"><a class="ui-tab" href="#details" data-say="The items, address and payment of this order">Details</a><a class="ui-tab" href="#automations" aria-current="page">Automations</a><a class="ui-tab" href="#notes" data-say="Notes the team wrote about this order">Notes</a></nav>
+  <div class="ui-with-aside">
+    <div class="ui-stack ui-stack--lg" id="main">
+      <div class="stopbar" id="paused" hidden><p tabindex="-1" id="paused-t"></p><button class="ui-btn" id="resume">Turn on again</button></div>
+      <section class="group" aria-labelledby="g1"><div class="ui-spread"><h2 id="g1" tabindex="-1">Coming up</h2><button class="ui-btn ui-btn--sm" id="pause">Pause all for this order</button></div><div id="next"></div></section>
+      <section class="group" aria-labelledby="g2"><h2 id="g2">Done</h2><div id="done"></div></section>
+      <section class="group" aria-labelledby="g3"><h2 id="g3">Did not run</h2><p class="ui-muted ui-small">Open one to see why.</p><ul class="rows" id="not"></ul></section>
+    </div>
+    <aside class="ui-aside side"><div><h2>This order</h2><dl id="facts"></dl></div></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail" aria-labelledby="mail-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="mail-b"></div><div class="ui-dialog__foot" id="mail-f"></div></dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with an online shop. Its books are in Bramble Books. It is Monday 28 December, 10:40 am. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui;
+  const REVIEW = { id: 'review', at: 'Tue 5 Jan, 10:00 am', icon: 'mail', name: 'Review request', text: 'Email to orders@harbour.example. Not sent if something is returned first', mail: ['How are the desk lamps?', 'Hi Rosa,\n\nyou have had your order for ten days now. Would you tell others how it is?\n\nIt takes a minute. Thank you!\nLarkfield Supplies'] };
+  const REMIND = { id: 'remind', at: 'Thu 14 Jan, 8:00 am', icon: 'mail', name: 'Payment reminder', text: 'Only if INV-3089 for $412.50 is still not paid by then', mail: ['A friendly reminder: INV-3089', 'Hi Rosa,\n\ninvoice INV-3089 for $412.50 was due on 7 January. If you have paid it already, please ignore this email.\n\nLarkfield Supplies'] };
+  const DONE = [
+    { at: 'Sat 26 Dec, 9:14 am', icon: 'chat', name: 'Shipping text', text: 'Tracking link sent to 0418 330 275', mail: ['Shipping text', 'Hi, your order 4288 is on its way with Northline. Track it: larkfield.example/t/NL507690'] },
+    { at: 'Thu 24 Dec, 2:15 pm', icon: 'receipt', name: 'Invoice for new orders', text: 'INV-3089 made and emailed to accounts@harbour.example', mail: ['Your invoice INV-3089', 'Hi Rosa,\n\nyour invoice for order 4288 is attached. The total is $412.50, due on 7 January.\n\nLarkfield Supplies'] },
+    { at: 'Thu 24 Dec, 2:14 pm', icon: 'mail', name: 'Order confirmation', text: 'Emailed to orders@harbour.example. Opened at 2:31 pm', mail: ['We have your order 4288', 'Hi Rosa,\n\nthank you for your order. We send you a text when it leaves.\n\nLarkfield Supplies'] },
+  ];
+  const NOT = [
+    { name: 'Free delivery over $500', short: 'The total is $412.50', at: 'Checked Thu 24 Dec, 2:14 pm', rows: [['Total is $500 or more', '$412.50', 0], ['Delivered in Australia', 'Fitzroy, VIC', 1], ['Not a pick-up', 'Northline, road', 1]] },
+    { name: 'Welcome email for new customers', short: 'Harbour Café has ordered before', at: 'Checked Thu 24 Dec, 2:14 pm', rows: [['First order of this customer', '14th order', 0], ['Has an email address', 'orders@harbour.example', 1]] },
+    { name: 'Thank-you voucher', short: 'It was off when the order came in', at: 'Off from 1 to 27 December', rows: [['Automation was on', 'Off, by Imogen on 1 Dec', 0], ['Customer has 10 or more orders', '14 orders', 1], ['No voucher in the last year', 'None', 1]], start: true },
+  ];
+  let next, done, not, paused, fresh;
+  const facts = (o) => o.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const evNext = (e) => `<li data-id="${e.id}"><div class="ev ${e.off || paused ? 'is-off' : ''}"><span class="ui-num">${e.now ? '' : e.at}</span>${icon(e.icon)}<div><b>${e.name}</b><small>${e.off ? 'Skipped by you. It is not sent' : paused ? 'Paused with the others' : e.text}</small></div><div class="ev__act">${paused ? '' : e.off ? `<button class="ui-btn ui-btn--sm" data-back="${e.id}">Put back</button>` : `<button class="ui-btn ui-btn--sm" data-look="${e.id}">Preview</button><button class="ui-btn ui-btn--sm" data-skip="${e.id}">Skip</button>`}</div></div></li>`;
+  const evDone = (e, i) => `<li><div class="ev ${e.bad ? 'is-bad' : ''}"><span class="ui-num">${e.at}</span>${icon(e.bad ? 'alert' : e.icon)}<div><b>${e.name}</b><small>${e.text}</small></div><div class="ev__act">${e.bad ? `<button class="ui-btn ui-btn--sm" data-mend>Open and fix</button>` : e.mail ? `<button class="ui-btn ui-btn--sm" data-see="${i}">${e.icon === 'chat' ? 'View text' : 'View email'}</button>` : ''}</div></div></li>`;
+  const why = (n, i) => `<li><details class="not" data-n="${i}"><summary><span><b>${n.name}</b><small>${n.short}</small></span>${icon('chevron-right', 'sm')}</summary><div class="why"><table><thead><tr><th></th><th scope="col">It runs when</th><th scope="col">On this order</th></tr></thead><tbody>${n.rows.map(([a, b, ok]) => `<tr class="${ok ? '' : 'no'}"><td>${icon(ok ? 'check' : 'x', 'sm')}<span class="ui-sr">${ok ? 'Yes' : 'No'}</span></td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table><div class="ui-row ui-row--wrap"><span class="ui-small ui-muted">${n.at}</span>${n.start ? `<button class="ui-btn ui-btn--sm" data-start="${i}">Run it for this order now</button>` : ''}</div></div></details></li>`;
+  function draw() {
+    $('#next').innerHTML = next.length ? `<ul class="rows">${next.map(evNext).join('')}</ul>` : `<p class="quiet">Nothing is scheduled for this order.</p>`;
+    $('#done').innerHTML = done.length ? `<ul class="rows">${done.map(evDone).join('')}</ul>` : `<p class="quiet">Nothing has run yet.</p>`;
+    $('#pause').hidden = paused || !next.length; $('#paused').hidden = !paused; $('#paused-t').innerHTML = '<b>Automations are paused for this order.</b> Paused by you, today at 10:41 am. The customer hears nothing until you turn them on again.';
+  }
+  const drawNot = () => { $('#not').innerHTML = not.map(why).join(''); $('#g3').parentElement.hidden = !not.length; };
+  function mail(e, by, foot) { $('#mail-t').textContent = e.name; $('#mail-b').innerHTML = `<div class="mail"><dl class="ui-dl"><dt>${foot ? 'Goes out' : 'Sent'}</dt><dd>${e.at}</dd>${e.icon === 'chat' ? '' : `<dt>Subject</dt><dd>${esc(e.mail[0])}</dd>`}</dl><div class="paper">${esc(e.mail[1])}</div></div>`; $('#mail-f').innerHTML = foot || '<button class="ui-btn" data-ui-close>Close</button>'; ui.open('mail', by); }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-look], [data-skip], [data-back], [data-see], [data-mend], [data-start], [data-now], [data-say]'); if (!t) return; const d = t.dataset;
+    if (d.say) { e.preventDefault(); return ui.toast(d.say, { kind: 'info' }); }
+    if (d.look) { const x = next.find((n) => n.id === d.look); return mail(x, t, `<button class="ui-btn is-start" data-ui-close>Close</button><button class="ui-btn" data-now="${x.id}">Send it now</button>`); }
+    if (d.see) return mail(done[+d.see], t);
+    if (d.now) { const x = next.find((n) => n.id === d.now); ui.close('mail'); next = next.filter((n) => n !== x); done.unshift({ ...x, at: 'Today, 10:41 am', text: 'Sent by you, ahead of time, to orders@harbour.example' }); draw(); $('#g1').focus({ focusVisible: false }); return ui.toast(`${x.name} is sent`, { kind: 'good' }); }
+    if (d.skip) { const x = next.find((n) => n.id === d.skip); x.off = true; draw(); $(`[data-back="${x.id}"]`).focus(); return ui.say(`${x.name} is skipped for this order`); }
+    if (d.back) { const x = next.find((n) => n.id === d.back); x.off = false; draw(); $(`[data-skip="${x.id}"]`).focus(); return ui.say(`${x.name} is scheduled again`); }
+    if ('mend' in d) return ui.toast('Opens this run at the step that failed', { kind: 'info' });
+    if (d.start) { const x = not[+d.start]; not = not.filter((n) => n !== x); done.unshift({ at: 'Today, 10:41 am', icon: 'gift', name: x.name, text: 'Started by you. $20 voucher emailed to orders@harbour.example', mail: ['Thank you for 14 orders', 'Hi Rosa,\n\nyou have ordered 14 times. Here is $20 for the next one: THANKS-7K2M\n\nLarkfield Supplies'] }); draw(); drawNot(); $('#g2').tabIndex = -1; $('#g2').focus({ focusVisible: false }); if ($('#g2').getBoundingClientRect().top < 0) $('#g2').scrollIntoView({ block: 'start' }); ui.toast('The voucher is sent', { kind: 'good' }); }
+  });
+  $('#pause').addEventListener('click', () => { paused = true; draw(); $('#paused-t').focus({ preventScroll: true, focusVisible: false }); if ($('#paused').getBoundingClientRect().top < 0) $('#paused').scrollIntoView({ block: 'start' }); });
+  $('#resume').addEventListener('click', () => { paused = false; draw(); $('#pause').focus(); ui.say('Automations are on again for this order'); });
+
+  function start(state) {
+    fresh = state === 'new-order'; paused = state === 'paused'; next = [{ ...REVIEW }, { ...REMIND }]; done = DONE.map((x) => ({ ...x })); not = [...NOT];
+    let n = 4288, who = 'Harbour Café', f = [['Customer', '<a class="ui-link" href="#customer" data-say="Opens the customer, with the automations of all orders">Harbour Café</a>'], ['Placed', 'Thu 24 Dec, 2:14 pm'], ['Total', '$412.50'], ['Email', 'orders@harbour.example']];
+    if (state === 'one-failed') done[0] = { at: 'Sat 26 Dec, 9:14 am', bad: true, name: 'Shipping text was not sent', text: 'The mobile number has 8 digits. It needs 10' };
+    if (fresh) { n = 4327; who = 'Tilda Marsh'; f = [['Customer', '<a class="ui-link" href="#customer" data-say="Opens the customer, with the automations of all orders">Tilda Marsh</a>'], ['Placed', 'Today, 10:40 am'], ['Total', '$86.40'], ['Email', 'tilda@marsh.example']]; done = []; not = []; next = [{ id: 'c', at: 'In a moment', icon: 'mail', name: 'Order confirmation', text: 'Email to tilda@marsh.example', mail: ['We have your order 4327', 'Hi Tilda,\n\nthank you for your order. We send you a text when it leaves.\n\nLarkfield Supplies'] }, { id: 's', at: 'When it is sent', icon: 'chat', name: 'Shipping text', text: 'Text to 0438 220 916', mail: ['', 'Hi, your order 4327 is on its way with Northline. The tracking link is added when the parcel leaves.'] }, { ...REVIEW, at: '10 days after delivery', text: 'Email to tilda@marsh.example. Not sent if something is returned first', mail: ['How are the pens?', REVIEW.mail[1].replace('Rosa', 'Tilda')] }]; }
+    $('#title').textContent = `Order ${n}, ${who}`; $('#crumb').textContent = n; $('#badge').innerHTML = `<span class="ui-status ${fresh ? '' : 'ui-status--done'}">${fresh ? 'To pack' : 'Sent'}</span>`; $('#facts').innerHTML = facts(f);
+    draw(); drawNot(); if (state === 'why-not') $('.not').open = true;
+    if (state === 'why-not') requestAnimationFrame(() => $('#g3').scrollIntoView({ block: 'center' }));
+  }
+  document.addEventListener('ui:state', () => start(ui.state));
+})();
+</script>
+</body>
+</html>

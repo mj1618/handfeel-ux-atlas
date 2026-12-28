@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Yes counts at once. No counts at once too, the reason is extra
 - One reason or some text is enough. Sending with neither asks for one of them
 - The answer is kept for each page. Coming back shows it, with the way to change it
-- Next steps: the two pages most readers open next, or two set by the author. Never the page they came from
+- Next steps: the two pages most readers open next, or two set by the author. Never the page they are on
 - Text up to 500 characters. It says that nobody replies here, and who does
 - It opens in its place and pushes only the small print down, never the article
 
@@ -88,9 +88,9 @@ One column in the same order. Yes and No share the width, 48 px high, next steps
 
 ## Tested by agents, not by people
 
-- Feel: Good when the next step is the one you want, a detour when it is not. A person is always near.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 4.6 of 7
-- Easy: Number, hours and waiting time stand together; No opens the reasons in place, and the answer can be changed
-- Hard: Questions the two next steps do not cover took a wrong turn first; Nothing on it says where to find the shop or the return period
+- Feel: Helpful when you want the next step, in the way when you want something else. A person is always one press off.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4.4 of 7
+- Easy: Number, hours and waiting time stand together; No asks what was missing right there, and an answer can be changed
+- Hard: No link leads to the return conditions: No opens a form nobody replies to, and Terms gives only half the answer; Finding a parcel took a detour through Send a message
 - Still open: Use it with a menu or search in reach: two next steps do not replace links
 - Verdict: ship-with-caveats

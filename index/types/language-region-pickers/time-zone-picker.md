@@ -4,7 +4,7 @@
 Type a city and see the time there now, so you know it is the right one.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Calendars, bookings, reports, shift plans and any account used from more than one place
 - Avoid when: Everyone is in one zone, or the zone follows from an address you already have: show it as text
@@ -96,3 +96,11 @@ The panel fills the screen: a back arrow and the text box on top, the explanatio
 - [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/time-and-place.md) in Date and time fields: One row per person with their city and local time; change one and the other follows.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+
+## Tested by agents, not by people
+
+- Feel: The clock beside each city settles it: you see at once that you have the right one.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.4 of 7
+- Easy: Typing canada listed nine cities, each with the time there now; 4 am and CST work as searches, and CST warns that it means more than one zone; Undo puts the old city back in one press
+- Hard: It does one job only. Language, country and currency need another picker beside it; A town that is not in the list, such as Bendigo, needs the name of a larger city
+- Verdict: ship

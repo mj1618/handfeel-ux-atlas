@@ -4,19 +4,19 @@
 Run 10 first, look at the results, then run the other 1,240 or change something.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns.
 - Avoid when: It can be undone with one press, or there are fewer than about 50 items.
 - Gains: A mistake reaches 10 people, not 1,250; Real results, not a preview; The big button feels safe
-- Costs: One more step each time; Somebody has to look closely; The test ones have really gone out
+- Costs: One more step each time; Somebody has to look closely; The test ones have really gone out and stay wrong
 - Seen in: Sigma AI columns (preview on the first rows)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/try-a-few-first.html (add `?state=start`, `?state=second-test`, `?state=sending`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg)
 
 ## Anatomy
 
-1. Start: "Send 10 first" as the main button, "Send all 1,250" beside it, one line on how the 10 are picked
+1. Start: "Send 10 first" as the main button, "Send all 1,250" beside it, one line on how long all of it takes and how the 10 are picked
 2. After the test: "10 of 1,250 sent. Do they look right?"
 3. Left: the 10, each with the reason it was picked. A problem is marked amber
 4. Right: exactly what that customer got
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Look for faults by itself: empty greeting, zero amount, broken link, text cut off
 - With a problem found, Change is the filled button. Without one, Send is
 - Changes apply to what has not been sent. The ones already sent stay as they are
+- Saving without changing what caused the problem is refused with a line that says so. Otherwise 10 more people get the same mistake
 - Nothing goes on by itself. If nobody answers, the rest waits, and a reminder comes after an hour
 - Remember the test for the same job next month, and offer "Send all" first if nothing changed
 
@@ -91,3 +92,13 @@ The list alone, with the two buttons at the bottom edge. Pressing a row opens th
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
 - Alternative to [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
 - Alternative to [Approve and send](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/standby-then-go.md) in Email campaigns and sequences: Approve first, then send in a separate step that starts slowly and can be stopped.
+- Alternative to [Fix and replay failed runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/fix-and-replay.md) in Automation overviews and runs: Repair the shared cause once, then all runs it stopped go on from the step they had reached.
+
+## Tested by agents, not by people
+
+- Feel: Slower at the start and much calmer at the big button.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: Seeing exactly what a customer got; Spotting the bad one: it is open already; Pressing Send for the other 1,240
+- Hard: Has to be looked at before anything else happens; The test ones cannot be repaired
+- Still open: After three test rounds the demo has no new customers and shows the same ones again.
+- Verdict: ship

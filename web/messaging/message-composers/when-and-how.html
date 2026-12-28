@@ -37,9 +37,11 @@
   .words { min-height: 24px; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
   @media (max-width: 640px) { .stage { padding: 20px 16px; } .mc__in, .mc__back { font-size: var(--fs-16); line-height: 24px; } .words { min-height: 44px; } .mc__tray .ui-token, .mc__tray .ui-token > button { height: 40px; } .mc__tray .ui-token > button { width: 36px; } .mc__ask > div, .mc__ask > div > .ui-btn { flex: 1 1 auto; } }
   /* ---- this option ---- */
+  .msg:focus { outline: 0; }
   .when { width: min(340px, calc(100vw - 16px)); } .when .ui-menu__item { min-height: 36px; } .when .ui-two { flex: 1; } .when .ui-menu__item { padding-block: 6px; line-height: 20px; white-space: normal; } .when .ui-menu__item > .ui-icon { align-self: flex-start; flex: none; margin-top: 0; }
   .count { font-variant-numeric: tabular-nums; } .msg__foot .is-warn { color: var(--text); font-weight: var(--fw-medium); } .msg__foot .is-warn .ui-icon { color: var(--warn); }
   .both { margin: 0; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; }
+  @media (max-width: 640px) { #pickday .ui-segment { display: flex; } #pickday .ui-segment > button { flex: 1; } }
   .again { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 </style>
 </head>
@@ -95,19 +97,23 @@ function composer(host, o) {
     host, form, input, send, tray, files: [], allowed: null, marks: () => [], ready: () => !!(input.value.trim() || box.files.some((f) => !f.bad)),
     get text() { return input.value.trim(); }, get raw() { return input.value; },
     set(text, focus = true) { input.value = text; box.ask(null); if (focus) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); if (focus) input.scrollTop = input.scrollHeight; o.typed?.(box, false); },
-    insert(from, to, text) { input.focus({ preventScroll: true }); input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); },
+    /* Goes in as if it was typed, so that Ctrl+Z takes it out again */
+    insert(from, to, text) { input.focus({ preventScroll: true }); input.setSelectionRange(from, to); if (from === to && !text) return; if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); } },
+    /* Brings a message back. What was typed in the meantime stays, below it. */
+    restore(text, files = []) { const since = box.text, more = box.files.filter((f) => !files.some((x) => x.name === f.name)); box.files = [...files, ...more]; box.drawFiles(); box.set(since ? `${text}\n\n${since}` : text); },
     note(html, kind = '') { const cls = `mc__note${kind ? ` is-${kind}` : ''}`; if (note.className !== cls) note.className = cls; if (note._html !== html) { note._html = html; note.innerHTML = html; } return note; },
+    note_: () => (note.innerHTML ? note._html : ''),
     /* A question below the send button, so that a double press on Send cannot land on an answer. actions: [[label, fn]]. The text goes nowhere until one is pressed. */
     ask(text, actions = []) { askBar.hidden = !text; if (!text) return askBar.replaceChildren(); askBar.innerHTML = `${icon('alert')}<p>${text}</p><div>${actions.map(([label], i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${esc(label)}</button>`).join('')}</div>`; $$('button', askBar).forEach((b) => { b.onclick = () => { box.ask(null); actions[b.dataset.i][1](); }; }); },
     get asking() { return !askBar.hidden; },
     draw() {
       input.style.height = 'auto'; const h = input.scrollHeight, max = parseFloat(getComputedStyle(input).maxHeight); if (h) { input.style.height = `${Math.min(max, h)}px`; input.style.overflowY = h > max ? 'auto' : 'hidden'; }
       let html = '', at = 0; for (const m of box.marks().filter((m) => m.end > m.start).sort((a, b) => a.start - b.start)) { if (m.start < at) continue; html += `${esc(input.value.slice(at, m.start))}<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; }
-      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready());
+      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready()); box.keep?.();
     },
     drawFiles() { tray.hidden = !box.files.length; tray.innerHTML = box.files.map((f) => o.tile?.(f) ?? `<span class="ui-token${f.bad ? ' ui-token--bad' : ''}">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${f.bad ? 'too big' : esc(f.small ?? '')}</small><button type="button" data-off="${f.id}" aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></span>`).join(''); },
-    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
-    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
+    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.ask(null); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
+    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.ask(null); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
     real(f) { box.add({ name: f.name, small: size(f.size), bad: f.size > MAX, img: /^image\//.test(f.type) ? URL.createObjectURL(f) : '' }); },
     clear() { box.files = []; box.drawFiles(); box.set('', false); box.note(''); },
     submit() { if (!box.ready()) { input.focus(); return o.refused?.(box); } if (box.asking) return $('button', askBar).focus(); o.send(input.value.trim(), box); },
@@ -126,6 +132,16 @@ function composer(host, o) {
   for (const t of ['click', 'keydown']) $('[data-attach]', host).addEventListener(t, () => { menuFor = box; }, true);
   let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
   box.draw(); return box;
+}
+/* What is being written survives a reload: kept for this tab until it is sent. start fills the box when nothing was kept. */
+function remember(box, key, start, more = {}) {
+  if (ui.state !== 'default') return; const K = `composer-draft-${key}`, OLD = '<span>Your text from before is still here.</span>'; let old = null, first = '';
+  const look = () => JSON.stringify({ text: box.raw, files: box.files.filter((f) => !f.bad).map(({ name, small }) => ({ name, small })), ...more.get?.() });
+  try { old = JSON.parse(sessionStorage.getItem(K)); } catch { /* no storage: nothing is kept */ }
+  if (old) { more.set?.(old); box.files = old.files.map((f) => ({ id: `f${++serial}`, ...f })); box.drawFiles(); box.set(old.text, false); if (!box.note_()) { box.note(OLD); box.input.addEventListener('input', () => { if (box.note_() === OLD) box.note(''); }, { once: true }); } }
+  else { start(); first = look(); }
+  box.forget = () => { try { sessionStorage.removeItem(K); } catch { /* see below */ } };
+  box.keep = () => { if (!box.input.offsetParent) return; const s = look(); try { if (s === first || (!box.text && !box.files.length && !more.any?.())) sessionStorage.removeItem(K); else sessionStorage.setItem(K, s); } catch { /* see above */ } };
 }
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="attach" popover aria-label="Attach a file"><div class="ui-menu__label">From order #4182</div>${[['INV-2046.pdf', '84 KB'], ['Delivery note 4182.pdf', '61 KB'], ['Assembly video.mov', '64 MB', 1]].map(([n, s, bad]) => `<button class="ui-menu__item" type="button" data-file="${n}|${s}|${bad ?? ''}">${icon(bad ? 'video' : 'file')}<span class="ui-two"><span>${n}</span><small>${s}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" id="browse">${icon('upload')}<span>Choose from this computer</span></button></div><input type="file" id="pick" multiple hidden aria-label="Choose files">`);
 $('#attach').addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) { const [name, small, bad] = b.dataset.file.split('|'); setTimeout(() => menuFor.add({ name, small, bad: !!bad })); } });
@@ -158,15 +174,17 @@ let tick, until;
 const take = () => { const o = { text: box.text, files: box.files.filter((f) => !f.bad) }; box.clear(); return o; };
 function go(text, then) {
   if (!box.ready()) return box.input.focus(); if (out && out.state !== 'sent') finish(); if (out) keepSent();
-  out = { ...take(), text, then, state: 'going', at: now() }; count(); ui.say('Sending in 10 seconds. Undo is possible.');
+  out = { ...take(), text, then, state: 'going', at: now() }; count(); land(); ui.say('Sending in 10 seconds. Undo is possible.');
 }
-function count() { until = Date.now() + 10000; clearInterval(tick); draw(); $('[data-do="undo"]')?.focus(); tick = setInterval(() => { const left = Math.ceil((until - Date.now()) / 1000); if (left <= 0) { finish(); ui.say('Sent to Dana'); } else { const c = $('.count'); if (c) c.textContent = left; } }, 250); }
+function count() { until = Date.now() + 10000; clearInterval(tick); draw(); tick = setInterval(() => { const left = Math.ceil((until - Date.now()) / 1000); if (left <= 0) { finish(); ui.say('Sent to Dana'); } else { const c = $('.count'); if (c) c.textContent = left; } }, 250); }
+/* The focus goes to the message, not to Undo: a space or Enter typed too much must not take it back */
+const land = () => { const el = $$('#thread .msg--mine').at(-1); el.tabIndex = -1; el.focus({ preventScroll: true }); box.form.scrollIntoView({ block: 'nearest' }); };
 function finish() { clearInterval(tick); const had = $('#thread .msg:last-child')?.contains(document.activeElement); out.state = 'sent'; out.at = now(); draw(); if (had) box.input.focus({ preventScroll: true }); }
 const SENT = []; const keepSent = () => { SENT.push(out); out = null; };
-function back(note) { const o = out; clearInterval(tick); out = null; draw(); box.files = o.files; box.drawFiles(); box.set(o.text); box.note(`<span>${note}</span>`); ui.say(note); }
+function back(note) { const o = out; clearInterval(tick); out = null; draw(); box.restore(o.text, o.files); box.note(`<span>${note}</span>`); ui.say(note); }
 /* ---- later ---- */
 let changing = null;
-function later(when) { if (!box.ready()) return box.input.focus(); if (out) { if (out.state !== 'sent') finish(); keepSent(); } out = { ...take(), state: 'later', when }; draw(); const s = spell(when); ui.say(`Goes out ${s.hers}, ${s.mine}`); setTimeout(() => $('[data-do="time"]')?.focus()); }
+function later(when) { if (!box.ready()) return box.input.focus(); if (out) { if (out.state !== 'sent') finish(); keepSent(); } out = { ...take(), state: 'later', when }; draw(); const s = spell(when); ui.say(`Goes out ${s.hers}, ${s.mine}`); setTimeout(land); }
 
 function draw() {
   const mine = (o) => { const s = o.when && spell(o.when), press = (d, t) => `<button class="words" type="button" data-do="${d}">${t}</button>`;
@@ -188,7 +206,8 @@ draw();
 const fillBox = () => { box.add({ ...INVOICE }, false); box.set(TEXT, false); };
 if (ui.state === 'later') { fillBox(); later(MORNING[1]); } else if (ui.state === 'take-back') { fillBox(); go(TEXT); }
 else if (ui.state === 'held') { fillBox(); later(MORNING[1]); out.state = 'held'; draw(); }
-else { fillBox(); if (late) { const n = box.note(`${icon('moon', 'sm')}<span>It is ${time(clockAt - AHEAD)} for Dana.</span> <button class="words" type="button">Send tomorrow at 8:00 am her time</button>`); $('.words', n).onclick = () => { box.note(''); later(MORNING[1]); }; } else addEventListener('load', () => setTimeout(() => ui.show($('#ways'), $('#more'), { align: 'end' }), 60)); }
+else if (!late) remember(box, 'send-later', () => { fillBox(); addEventListener('load', () => setTimeout(() => ui.show($('#ways'), $('#more'), { align: 'end' }), 60)); });
+else { fillBox(); if (late) { const n = box.note(`${icon('moon', 'sm')}<span>It is ${time(clockAt - AHEAD)} for Dana.</span> <button class="words" type="button">Send tomorrow at 8:00 am her time</button>`); $('.words', n).onclick = () => { box.note(''); later(MORNING[1]); }; } }
 </script>
 </body>
 </html>

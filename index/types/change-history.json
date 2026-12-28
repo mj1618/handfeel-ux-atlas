@@ -41,17 +41,17 @@
   {
    "if": "An owner, support or an auditor asks about the whole account, often months later",
    "use": "log-for-everyone",
-   "because": "Only one list with filters for person, kind and period finds an act whose record is unknown."
+   "because": "Only one list for the whole account finds an act whose record is unknown. It answers questions, it does not repair."
   },
   {
    "if": "Two or three values matter most, such as a price, a rate or a due date",
    "use": "field-history-popover",
-   "because": "Two presses answer the question at the value itself."
+   "because": "One press shows the earlier values, a second one brings one back."
   },
   {
    "if": "People edit a page, a document or a set-up many times and break it",
    "use": "restore-previous-version",
-   "because": "They choose a moment, see the thing as it was, and bring back all or part."
+   "because": "They choose a moment, see the thing as it was, and bring back all or part. For one wrong value the history panel is quicker."
   },
   {
    "if": "Several people keep the same record up to date",
@@ -66,7 +66,7 @@
   {
    "if": "People compare terms, prices or set-ups on several dates",
    "use": "compare-versions",
-   "because": "Versions stand side by side, so a value is followed by looking along a row."
+   "because": "Versions stand side by side, so a value is followed by looking along a row. Nothing can be put back."
   },
   {
    "if": "A figure was already approved, sent or signed",
@@ -171,6 +171,8 @@
   "Times without a time zone, or only \"3 days ago\".",
   "The history stops without a word. Say how long entries are kept, or that this is the start.",
   "Showing \"No changes\" when loading failed.",
+  "The name of whoever saved a version shown over values that somebody else set. Name the person at each value.",
+  "Searching for a person finds an import, but not that person's old and new values.",
   "One save with six fields shown as six separate events."
  ],
  "usedIn": [
@@ -342,7 +344,7 @@
      "A rule, an import and an AI assistant have an icon instead of a face, their own name, and a second line that says who set them off",
      "Somebody who left keeps their name, with \"Left on 30 November\"",
      "Putting back never removes entries. The button is missing when the record already has that value",
-     "Sensitive fields (bank account) show only what the record itself shows, and cannot be put back here",
+     "Sensitive fields (bank account) show only what the record itself shows and cannot be put back here. A line under the values says so, and who can",
      "Load 50 saves, then \"Show older\". Remember for each person whether the panel was open"
     ],
     "states": [
@@ -425,7 +427,7 @@
      "as": "alternative"
     },
     {
-     "ref": "writing-help/who-wrote-what",
+     "ref": "automation-runs/record-activity",
      "as": "alternative"
     }
    ],
@@ -451,7 +453,7 @@
      "Goes to an auditor as a file"
     ],
     "costs": [
-     "Far from the record, so everyday users rarely open it",
+     "Far from the record, and nothing can be put back from here",
      "Too much to read without a filter",
      "Storage, speed and access rights need real work"
     ]
@@ -468,11 +470,11 @@
      "Search field, then three menus: Anyone, Any change, Last 30 days",
      "Number of entries, and \"Clear filters\" when something is set",
      "Entries under day headings that stay at the top: time, face or icon with the name, then a sentence: what was done and to whom, with old and new value on a second line",
-     "An open entry: exact time, who and their role, place and device, reason, entry number, and at the right \"Also in this visit\"",
+     "An open entry: exact time, who and their role, place and device, reason, entry number, and at the right \"Also in this visit\". For an import: how many values of which fields",
      "Foot: the time zone, how long entries are kept, that nobody can change them, and \"Show 40 older\""
     ],
     "flow": [
-     "Type a name, a field or a value. The list narrows 0.2 seconds after the last key and marks the words",
+     "Type a name, a field or a value. The list narrows 0.2 seconds after the last key and marks the words. If older entries match too, a button under the list says how many: \"Show 2 older matches\"",
      "Choose a person, a kind or a period. A menu that is set gets a tint and shows its value",
      "Press an entry: it opens in place, the others stay where they are. Only one is open at a time",
      "\"Everything about Hannah\" filters the log to that record since January",
@@ -481,8 +483,8 @@
     "behaviour": [
      "Newest first, grouped by day, starting with the last 30 days",
      "All words must match, in any order, in the name, the act, the record and both values",
-     "Filters add up and are kept in the address, so the view can be sent to somebody",
-     "A mass change is one entry with its size (\"Changed 254 values for 212 staff\"), not 254 entries. It is still found by the name of everybody in it: \"Includes Hannah Whitlock: phone, home address, manager\"",
+     "Filters add up. Keep them in the address, so the view can be sent to somebody",
+     "A mass change is one entry with its size (\"Changed 254 values for 212 staff\"), not 254 entries. It is still found by the name of everybody in it, and then shows the old and new values of that person under \"Includes Hannah Whitlock\"",
      "Failed sign-ins are the only coloured entries",
      "Entries cannot be edited or deleted by anybody, including the owner",
      "Values that a reader may not see show as \"Hidden\", with who and when still there",
@@ -493,7 +495,7 @@
      "Filtered: everything about one person since January",
      "Entry open: details, reason and the rest of that visit",
      "Export: the dialog with the filter repeated",
-     "No match: repeats the filter, offers a longer period and \"Clear filters\""
+     "No match: repeats the filter and offers \"Clear filters\". If something older matches, a button shows it"
     ],
     "keyboard": [
      "Tab: search, the three menus, then the entries",
@@ -558,6 +560,10 @@
      "as": "alternative"
     },
     {
+     "ref": "automation-runs/run-log",
+     "as": "alternative"
+    },
+    {
      "ref": "pipelines/what-changed",
      "as": "alternative"
     }
@@ -584,7 +590,7 @@
      "Takes away the fear of editing"
     ],
     "costs": [
-     "People must guess the right version from a list of dates",
+     "People must work out the right version from a list of dates",
      "Looking at the past can be mistaken for the present",
      "A full copy or replay of every version must be kept"
     ]
@@ -598,21 +604,21 @@
    "spec": {
     "anatomy": [
      "Bar on top that stays: \"Hannah Whitlock on 15 December\", who saved it and when, \"Back to now\", and the restore button",
-     "Count: \"4 fields were different then\", and the switch \"Only what differs\", on by default",
-     "Fields in their usual groups. One that differs has a tick box, the value then in bold, and under it \"Now 36. Owen Baptiste, today\"",
+     "Count: \"4 fields differed then\", with a box that ticks or unticks all of them, and the switch \"Only what differs\", on by default",
+     "Fields in their usual groups. One that differs has a tick box, the value then in bold, and under it \"Now 36. Owen Baptiste, today: finishes early on Fridays from January\"",
      "List of versions at the right, 320 px, newest first: time in bold, who saved it, what they changed",
      "The first version in the list is \"How it is now\""
     ],
     "flow": [
      "Open the versions from the record. Choose one: the page shows the record as it was after that save",
-     "All differing fields are ticked. Untick what should stay as it is now",
+     "All differing fields are ticked. Untick what should stay as it is now. For a single field: untick all with the top box, then tick the one",
      "The button counts along: \"Restore all 4 fields\", then \"Restore 3 of 4 fields\"",
      "Press it: the page goes to the present, with a message naming the restored fields and Undo. The list has a new version on top"
     ],
     "behaviour": [
      "Restoring makes a new version. Nothing in the list disappears, not even what came after",
      "No question before restoring, because Undo and the old version are both there. Ask first only when customers see the change at once",
-     "Each differing field says who set the value of today, because that decides whether it may be overwritten",
+     "Each differing field says who set the value of today and why, because that decides whether it may be overwritten",
      "Fields a person must confirm (bank account) are listed with a lock and stay as they are",
      "Saves by one person within 10 minutes become one version. Named versions are never merged",
      "Editing is not possible while an old version is shown"
@@ -836,7 +842,7 @@
     "costs": [
      "Only the last state against the first: steps in between are not shown",
      "You must store when each person last looked",
-     "A quick glance can count as seen"
+     "Nothing can be put back from here"
     ]
    },
    "seenIn": [
@@ -951,7 +957,7 @@
     "costs": [
      "Every import must store what it replaced",
      "Cannot take back what has already left, such as emails or payslips",
-     "Only possible for a limited time"
+     "All or nothing per field: one record cannot be left out or picked"
     ]
    },
    "seenIn": [
@@ -980,7 +986,7 @@
      "Records that the import added are not deleted here. Say how many there are",
      "The button always counts values, not records, because one record can have several",
      "No extra question: the preview is the check, and the whole step can be undone",
-     "Show the first 8 rows, then 50 more at a time. Always show \"8 of 245\"",
+     "Show the first 8 rows, then 50 more at a time, with \"8 of 245 shown\". One or two left over are shown at once",
      "Possible for 30 days. Undoing is itself written to every record's history",
      "Runs on the server. If some values fail, the result lists them with the reason and offers to try those again"
     ],
@@ -1045,7 +1051,12 @@
     "hr",
     "logistics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-runs/backfill",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/change-history/undo-bulk-change.html",
    "preview": "web/data-display/change-history/previews/undo-bulk-change.jpg",
    "previewSize": [
@@ -1070,7 +1081,7 @@
     "costs": [
      "Four or five versions are the limit",
      "Only two fit on a phone",
-     "Does not say who changed each value"
+     "Gives no reason for a change, and puts nothing back"
     ]
    },
    "seenIn": [
@@ -1081,9 +1092,9 @@
    "spec": {
     "anatomy": [
      "Title, record name, the switch \"Only what differs\" (on), \"Add a version\"",
-     "Head of each column: a menu with the date of the version, a cross to leave it out, and who saved it",
+     "Head of each column: a menu with the date of the version, a cross to leave it out, and \"Saved by Owen Baptiste\"",
      "Rows: the fields in their groups. Oldest version left, \"Now\" at the right",
-     "A cell that differs from the column before has a tint and bold text. A repeated value is grey",
+     "A cell that differs from the column before has a tint, bold text and a small line with who set it and when. A repeated value is grey",
      "Under the table: what the tint means, and how many fields are the same and hidden"
     ],
     "flow": [
@@ -1098,7 +1109,9 @@
      "A version that is already shown cannot be chosen twice",
      "Fields that are the same in every column are hidden and counted",
      "Always compares with the column to the left, never with the first one",
-     "The chosen versions are kept in the address"
+     "The small line names whoever set the value, not whoever saved the version. Several changes between two columns: the last one, and \"Changed 2 times\"",
+     "Typing a date in a column menu waits 0.7 seconds before the columns move, so a whole word can be typed",
+     "Keep the chosen versions in the address"
     ],
     "states": [
      "Default: four versions, only differing fields",
@@ -1178,7 +1191,7 @@
    "preview": "web/data-display/change-history/previews/compare-versions.jpg",
    "previewSize": [
     1104,
-    694
+    702
    ],
    "previewPhone": "web/data-display/change-history/previews/compare-versions-phone.jpg"
   },
@@ -1209,14 +1222,14 @@
    "spec": {
     "anatomy": [
      "Title of the sheet, whose it is, and \"Approved Mon 21 Dec\"",
-     "One row per entry: day, times, figure at the right, \"Correct\" button",
+     "One row per entry: day, times, figure at the right, \"Fix\" button",
      "A corrected row: old figure struck through in grey, new figure in bold, and under it the reason, note, who and when",
      "A struck-out row: the figure struck through, no new one, and the reason",
      "Total with the first total struck through beside the present one",
      "Last line: how many corrections since approval"
     ],
     "flow": [
-     "Press Correct. A small form opens under the row, with the figure selected",
+     "Press Fix. A small form opens under the row, with the figure selected",
      "Type the right figure, choose a reason, add a note if needed, save",
      "The old figure moves aside with a line through it, the total changes, and a toast offers Undo for 10 seconds",
      "An entry that should not exist: choose a reason, then \"Strike out this entry\""
@@ -1225,7 +1238,8 @@
      "Only after approval. Before that, the sheet is an ordinary form",
      "A figure can be corrected again. Every earlier one stays, oldest first",
      "The newest figure counts in the total. A struck-out entry counts as nothing",
-     "The reason is required: five to choose from, \"Other\" among them, and a note of up to 80 characters",
+     "The reason is required: five to choose from, \"Other\" among them, and a note of up to 200 characters",
+     "What is typed stays when another row is opened or Escape is pressed: the row says \"Not saved yet\" and its button \"Finish\". Cancel throws it away",
      "Undo in the toast removes the slip as if it never was. After that only another correction helps",
      "Printing and exporting include the struck figures and reasons",
      "A struck-out entry cannot be corrected. Add a new one"
@@ -1237,19 +1251,19 @@
      "Corrected twice: two struck figures and two reasons in one row"
     ],
     "keyboard": [
-     "Tab: from one Correct button to the next",
+     "Tab: from one Fix button to the next",
      "Enter: opens the form with the figure selected, and saves it",
-     "Escape: closes the form without saving, back to the button"
+     "Escape: closes the form without saving and keeps what was typed, back to the button"
     ],
-    "phone": "Day and figure on the first line, times and Correct on the second, the reason below over the full width. The form has one column.",
+    "phone": "Day and figure on the first line, times and Fix on the second, the reason below over the full width. The form has one column.",
     "a11y": [
      "Old figures are read as \"was 8 now 6.5\", because a line through text is not read out",
-     "The button is named after the row: \"Correct Wed 16 Dec\"",
+     "The button is named after the row: \"Fix Wed 16 Dec\"",
      "Errors stand under the field and say what to do. The focus goes to the first one",
      "After saving, the focus is on the corrected row"
     ],
     "copy": [
-     "\"Correct\", not \"Edit\"",
+     "\"Fix\", not \"Correct\", which beside a figure reads as \"this is right\"",
      "Reasons are neutral: \"Typed wrongly\", \"Wrong day\", \"Break not taken off\", \"Entered twice\"",
      "\"Choose a reason. It is shown beside the figure\""
     ]
@@ -1317,5 +1331,457 @@
  "path": "web/data-display/change-history",
  "doc": "index/types/change-history.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Claude, a fresh agent that did not build it",
+  "goals": [
+   "Her work got cut. Who did it, and why?",
+   "The number we ring her on got mangled. Get the good one in again, and touch nothing more.",
+   "What was she earning in August?",
+   "I was gone for a fortnight. What is new about her?",
+   "Hard: one upload mangled the numbers of some two hundred people. Repair them all, but keep whatever has been repaired by hand.",
+   "One line on a signed sheet is plainly too long. Put it right so that a checker can still read what it said. (Only for options about signed figures, and their nearest neighbours.)"
+  ],
+  "options": {
+   "record-history-panel": {
+    "feel": "The question and the answer are side by side. Nothing to learn.",
+    "easy": [
+     "Who, when, old value and reason without a press",
+     "One wrong value goes back with one press, and Undo follows"
+    ],
+    "hard": [
+     "The put-back arrow is only an icon, so on a phone nothing explains it before the press",
+     "A value on a certain day has to be worked out from the entries"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 8,
+     "presses": 0.5,
+     "wrongTurns": 0,
+     "firstPressRight": 12,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 0.5,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 4,
+       "presses": 0.5,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "log-for-everyone": {
+    "feel": "Strong for asking, useless for repairing. Typing a name does nearly all the work.",
+    "easy": [
+     "A name in the search box brings up everything about that person",
+     "An import with 254 values stays one entry and still shows the values of the person searched for"
+    ],
+    "hard": [
+     "Nothing can be put back, and no link leads to the record",
+     "Sign-ins and leave stand between the changes until you filter"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "An entry has no link to the record it is about. Add one in a product, so that people can go and repair it."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1.4,
+     "wrongTurns": 4,
+     "firstPressRight": 10,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.4,
+       "wrongTurns": 2,
+       "firstPressRight": 5,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1.4,
+       "wrongTurns": 2,
+       "firstPressRight": 5,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "field-history-popover": {
+    "feel": "The shortest way from a doubtful value to its story and back.",
+    "easy": [
+     "Each value says from when to when it applied",
+     "The words \"Use again\" are clearer than an arrow",
+     "On a phone the sheet puts the buttons at the thumb"
+    ],
+    "hard": [
+     "Finding out what is new means opening one clock after the other",
+     "The popover covers the fields below it"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 6,
+     "presses": 1.5,
+     "wrongTurns": 0,
+     "firstPressRight": 12,
+     "ease": 4.2,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 3,
+       "presses": 1.5,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 4.2
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 3,
+       "presses": 1.5,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "restore-previous-version": {
+    "feel": "Safe and clear about then and now, but a lot of page for one wrong value.",
+    "easy": [
+     "Several fields go back in one step",
+     "The date in the title makes it hard to mistake the past for the present",
+     "The button counts what will happen"
+    ],
+    "hard": [
+     "Which version you need is a small puzzle of dates",
+     "One single field takes three presses, against one or two elsewhere"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "After restoring, a screen reader is still told the old button text behind the result."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 4
+      }
+     }
+    }
+   },
+   "changes-since-last-visit": {
+    "feel": "Like a colleague who underlined what is new. Nothing to open, nothing to search.",
+    "easy": [
+     "What is new is on the page without a press",
+     "The arrows go from change to change"
+    ],
+    "hard": [
+     "A wrong value is seen here but must be repaired elsewhere",
+     "Steps in between are only counted, not shown"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.4,
+     "wrongTurns": 2,
+     "firstPressRight": 10,
+     "ease": 3.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 3.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 3.8
+      }
+     }
+    }
+   },
+   "undo-bulk-change": {
+    "feel": "A frightening job made calm: the figures say what goes back and what stays.",
+    "easy": [
+     "Values somebody repaired later stay, and are listed by name",
+     "The button says how many values it changes",
+     "The whole step can be undone as well"
+    ],
+    "hard": [
+     "One person cannot be picked out or left out",
+     "No search among 245 rows"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Rows cannot be searched or unticked one by one. Worth adding where people often want to keep a few."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 2.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 2.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 2.4
+      }
+     }
+    }
+   },
+   "compare-versions": {
+    "feel": "Good to argue over, slow to act on. The eye follows a row without effort.",
+    "easy": [
+     "Several dates at one look",
+     "Only rows that differ are shown"
+    ],
+    "hard": [
+     "No reason for any change",
+     "The columns hide steps in between unless you know which date to add",
+     "On a phone a column can change sides after you choose a date"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 3
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 3
+      }
+     }
+    }
+   },
+   "visible-corrections": {
+    "feel": "Honest like a paper ledger. The correction cannot be overlooked.",
+    "easy": [
+     "Old figure, new figure, reason and name are in the row itself",
+     "The total shows what it was and what it is"
+    ],
+    "hard": [
+     "The reason is required, which adds two presses to each correction",
+     "Rows with several corrections get tall"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 12,
+     "reached": 4,
+     "presses": 0.7,
+     "wrongTurns": 0,
+     "firstPressRight": 12,
+     "ease": 2.8,
+     "byWidth": {
+      "390": {
+       "goals": 6,
+       "reached": 2,
+       "presses": 0.7,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 2.8
+      },
+      "1280": {
+       "goals": 6,
+       "reached": 2,
+       "presses": 0.7,
+       "wrongTurns": 0,
+       "firstPressRight": 6,
+       "ease": 2.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "One record, and people ask who changed it",
+    "option": "record-history-panel",
+    "why": "Who, when, old value and reason without a press, and one press put the phone number back. The best all-round choice for a single record."
+   },
+   {
+    "for": "A price, rate or date that gets questioned",
+    "option": "field-history-popover",
+    "why": "The only one that prints from when to when a value applied, so \"what was it in August\" took one press. Putting a value back took two."
+   },
+   {
+    "for": "People who return to a record after a while",
+    "option": "changes-since-last-visit",
+    "why": "All five changes were on the page without a press. The others needed reading, searching or the right date. It cannot put anything back."
+   },
+   {
+    "for": "A bad import or bulk edit",
+    "option": "undo-bulk-change",
+    "why": "The only one that did it: 245 values back in two presses, with 9 later repairs kept and listed."
+   },
+   {
+    "for": "Questions about the whole account",
+    "option": "log-for-everyone",
+    "why": "Typing a name brought up every act, also what an import did to that person. It is the only one that covers sign-ins and exports. It repairs nothing."
+   },
+   {
+    "for": "Several fields broken at once, or a page or set-up to roll back",
+    "option": "restore-previous-version",
+    "why": "Four fields go back with one press and good later edits can stay. For one field it took three presses, more than the panel or the popover."
+   },
+   {
+    "for": "Figures that are already approved or signed",
+    "option": "visible-corrections",
+    "why": "The only one where the old figure, the new one and the reason stay in view. A correction took four presses."
+   },
+   {
+    "for": "Talking through terms or prices on several dates",
+    "option": "compare-versions",
+    "why": "Four dates at one look. For most other questions it was slower: four presses on a phone for a value in August. It gives no reasons and puts nothing back."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "compare-versions",
+    "severity": "major",
+    "what": "The column head named whoever saved the version, so values looked as if that person had set them. The phone number broken by the import stood under Owen Baptiste.",
+    "fix": "Each changed cell now says who set that value and when, and the head says \"Saved by\"."
+   },
+   {
+    "option": "log-for-everyone",
+    "severity": "major",
+    "what": "Searching for a person found the import, but not the old and new values of that person, not even in the open entry.",
+    "fix": "The entry shows that person's old and new values. Opened without a search, it says how many values of which fields were changed."
+   },
+   {
+    "option": "visible-corrections",
+    "severity": "major",
+    "what": "Pressing the button of another row silently threw away a correction that was typed but not saved.",
+    "fix": "What is typed stays. The row says \"Not saved yet\" and its button \"Finish\"."
+   },
+   {
+    "option": "visible-corrections",
+    "severity": "major",
+    "what": "The button \"Correct\" beside each figure read as \"this figure is right\", also beside the wrong one.",
+    "fix": "The button is called \"Fix\"."
+   },
+   {
+    "option": "log-for-everyone",
+    "severity": "minor",
+    "what": "The list ended after 30 days without saying that older entries match too, and an empty result offered to look further back even when nothing was there.",
+    "fix": "\"Show 2 older matches\" under the list, only when there are any."
+   },
+   {
+    "option": "restore-previous-version",
+    "severity": "minor",
+    "what": "Bringing back one field meant unticking all the others one by one, and the reason for the present value was missing.",
+    "fix": "A box that ticks and unticks all, and the reason behind the name."
+   },
+   {
+    "option": "record-history-panel",
+    "severity": "minor",
+    "what": "The bank account had no put-back button and no word about why.",
+    "fix": "A line under the values says who can confirm it."
+   },
+   {
+    "option": "compare-versions",
+    "severity": "minor",
+    "what": "Typing a date in a column menu failed, because the table was drawn again after the first letter.",
+    "fix": "The columns wait until the word is typed."
+   },
+   {
+    "option": "visible-corrections",
+    "severity": "minor",
+    "what": "The error \"Choose a reason\" stayed after a reason was chosen, and a note was cut off at 80 characters.",
+    "fix": "The error goes at once, and a note may have 200 characters."
+   },
+   {
+    "option": "undo-bulk-change",
+    "severity": "minor",
+    "what": "\"Show 1 more\" for a single row, the number of staff twice in one line, and a vague message after undoing.",
+    "fix": "One or two rows left over are shown, the number stands once, and the message names the import."
+   },
+   {
+    "option": "changes-since-last-visit",
+    "severity": "minor",
+    "what": "Rows showed through above the bar while scrolling.",
+    "fix": "The gap above the bar is covered, and the bar lines up with the tinted rows."
+   },
+   {
+    "option": "log-for-everyone",
+    "severity": "minor",
+    "what": "\"Nothing else\" under a heading in open entries, \"1 days\", and filter buttons lower than the search box.",
+    "fix": "The empty part is left out, the wording is right, and all four controls have one height."
+   }
+  ]
+ }
 }

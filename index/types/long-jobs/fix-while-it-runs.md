@@ -4,22 +4,22 @@
 Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Import and bulk tools report failures at the end, and some block retrying until then. Here the minutes of waiting are used for fixing, so there is no second round. The closest things found are a mailing library that can take failed emails back into a running queue, but has no screen, and upload lists with a retry per file. It fails if new rows push the one being edited, if the job is too short, or if nobody is watching: then it must turn into the partial success result.
 
 - Best for: Batches of some minutes with a few faults that a person can fix in seconds: addresses, choices, missing fields.
 - Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others.
 - Gains: Waiting time is used for fixing; The job ends complete, without a second round; A fault that repeats is seen early
-- Costs: Two things to watch at once; The queue must take items back while it runs; No help for people who leave the page
+- Costs: Two things to watch at once; The queue must take items back while it runs; No gain for people who leave the page
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/fix-while-it-runs.html (add `?state=nothing-yet`, `?state=waiting-for-you`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg)
 
 ## Anatomy
 
 1. Top, always in view: title, Stop, bar, "546 of 1,250 sent", time left
-2. Below: "Fix these while it runs" with a count, and one line that says the others go on
-3. Row: customer, cause in plain words, invoice number; the one field or choice that solves it; Send; an x to leave it out
+2. Below: "Fix these while it runs" with a count, and one line: the others go on, and these wait if you leave
+3. Row: customer, cause in plain words, invoice number; the one field or choice that solves it; Send; Skip
 4. After fixing, the same row says "Next in the queue", then "Sent to" and the address
 
 ## Flow
@@ -29,7 +29,7 @@ A new idea of this library, not seen in a product yet. Import and bulk tools rep
 3. Type the address and press Enter. It goes to the front of the queue, and the focus goes to the next open row
 4. The row reports "Sent" a moment later
 5. The bar reaches the end while some are open: "1,248 sent, 2 wait for you"
-6. The last one is sent or left out: "All 1,250 invoices sent"
+6. The last one is sent or skipped: "All 1,250 invoices sent"
 
 ## Behaviour
 
@@ -40,8 +40,8 @@ A new idea of this library, not seen in a product yet. Import and bulk tools rep
 - Five failures in a row with the same cause: pause the job and ask once for all
 - Over 20 open: show them grouped by cause, as in the partial success result
 - If nobody fixes anything until the end, send a message with the number and a link to this page
-- The job stays open for 7 days, then the rest counts as left out
-- Stop stops sending. Fields can still be fixed, and they go out with "Go on"
+- The job stays open for 7 days, then the rest counts as skipped
+- Stop gives way to "Send the other 672" under the bar, away from where Stop was. Fields can still be fixed: "Goes out with the rest"
 - Two people can fix at the same time. A row somebody is typing in shows their name
 
 ## States
@@ -51,17 +51,17 @@ A new idea of this library, not seen in a product yet. Import and bulk tools rep
 - All fixed while it runs: "Nothing left to fix"
 - Waiting for you: bar almost full, only the open ones matter
 - Stopped
-- Done, or done with some left out
+- Done, or done with some skipped
 
 ## Keyboard
 
 - Enter in a field: sends it and goes to the next open row
-- Tab: field, Send, Leave out
+- Tab: field, Send, Skip
 - A new row never takes the focus
 
 ## On a phone
 
-The bar stays at the top while the list scrolls. Each row has its field and Send under the name at full width.
+The bar stays at the top while the list scrolls. Each row has the name with Skip, then the field, then Send, both at full width.
 
 ## Accessibility
 
@@ -73,7 +73,7 @@ The bar stays at the top while the list scrolls. Each row has its field and Send
 ## Wording
 
 - "Fix these while it runs", then "Fix these to finish"
-- Say that nothing is held up: "The others go on meanwhile."
+- Say that nothing is held up and nobody has to stay: "The others go on meanwhile. If you leave this page, these wait for you here."
 - The cause in the row: "No email address", "Two contacts, choose one"
 
 ## The same job elsewhere
@@ -88,3 +88,12 @@ The bar stays at the top while the list scrolls. Each row has its field and Send
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md): A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
+
+## Tested by agents, not by people
+
+- Feel: The wait becomes useful. When the bar is full, the job really is finished.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 5.7 of 7
+- Easy: Fixing from the keyboard, one after the other; Typing while new rows arrive: nothing moves; Ending with all 1,250 sent
+- Hard: Two things to watch; Of little use to somebody who has left
+- Still open: Grouping when many fail for the same cause is described, not shown.
+- Verdict: ship-with-caveats

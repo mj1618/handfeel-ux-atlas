@@ -4,12 +4,12 @@
 Choose a past import, see what each record goes back to, and put hundreds back at once.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with imports, bulk edits, syncs or automatic rules.
 - Avoid when: A few records are wrong: fix them in their own history.
 - Gains: Repairs hundreds of records in a minute; Later work by people is kept and listed; Can bring back only the field that went wrong
-- Costs: Every import must store what it replaced; Cannot take back what has already left, such as emails or payslips; Only possible for a limited time
+- Costs: Every import must store what it replaced; Cannot take back what has already left, such as emails or payslips; All or nothing per field: one record cannot be left out or picked
 - Seen in: HubSpot Restore CRM changes, HubSpot restore, from a record's property history
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/undo-bulk-change.html (add `?state=choose-change`, `?state=one-field`, `?state=changed-since`, `?state=running`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/undo-bulk-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/undo-bulk-change-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Records that the import added are not deleted here. Say how many there are
 - The button always counts values, not records, because one record can have several
 - No extra question: the preview is the check, and the whole step can be undone
-- Show the first 8 rows, then 50 more at a time. Always show "8 of 245"
+- Show the first 8 rows, then 50 more at a time, with "8 of 245 shown". One or two left over are shown at once
 - Possible for 30 days. Undoing is itself written to every record's history
 - Runs on the server. If some values fail, the result lists them with the reason and offers to try those again
 
@@ -84,3 +84,13 @@ Fields first, then the figures, then one card per value with old and new below e
 - [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.
+
+## Tested by agents, not by people
+
+- Feel: A frightening job made calm: the figures say what goes back and what stays.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.4 of 7
+- Easy: Values somebody repaired later stay, and are listed by name; The button says how many values it changes; The whole step can be undone as well
+- Hard: One person cannot be picked out or left out; No search among 245 rows
+- Still open: Rows cannot be searched or unticked one by one. Worth adding where people often want to keep a few.
+- Verdict: ship

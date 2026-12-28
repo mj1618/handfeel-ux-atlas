@@ -94,7 +94,7 @@ The same column with 16 px at the edges. Notes wrap under the name, the state st
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - Alternative to [Slim footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/slim-line.md) in Footers: One quiet line with five or six small links, and whether everything is working.
-- Alternative to [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md): Each service has a row of 90 daily bars; press a day to read what went wrong.
+- Alternative to [Automation list with status](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/automation-list.md) in Automation overviews and runs: One row per automation: last result, next run and an on switch, broken ones on top.
 
 ## Tested by agents, not by people
 

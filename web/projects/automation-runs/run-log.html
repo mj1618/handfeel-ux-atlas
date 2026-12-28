@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run log with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .log { table-layout: fixed; } .log th:nth-child(1) { width: 104px; } .log th:nth-child(2) { width: 27%; } .log th:nth-child(3) { width: 21%; } .log th:nth-child(5) { width: 92px; }
+  .log tbody tr[data-id] { cursor: pointer; } .log .ui-two small { white-space: normal; }
+  .open { justify-self: start; padding: 4px 0; margin-block: -4px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .open:hover { text-decoration: underline; }
+  .res { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 8px; align-items: start; } .res > .ui-icon { margin-top: 2px; color: var(--text-muted); } .res.is-bad > .ui-icon, .res.is-bad b { color: var(--bad); } .res b { font-weight: var(--fw-medium); } .res span { min-width: 0; overflow-wrap: anywhere; } .res.is-quiet { color: var(--text-muted); }
+  .res small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .log .fold { padding: 4px 0; margin-block: -4px; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-align: left; } .log .fold:hover { text-decoration: underline; }
+  .log tr.is-in td:first-child { box-shadow: inset 2px 0 var(--line-press); }
+  @container ui-table (min-width: 641px) { .log [data-fold] > td { padding-block: 10px; } }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--text-muted); }
+  .fresh { justify-self: center; }
+  .filters { gap: 8px; } .filters .ui-control { width: 300px; }
+  /* the drawer: the run in short, the whole run is a page of its own */
+  .mini { margin: 0; padding: 0; list-style: none; } .mini li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; padding: 9px 0; border-bottom: 1px solid var(--line); } .mini li > .ui-icon { color: var(--text-muted); } .mini li > .ui-num { color: var(--text-muted); font-size: var(--fs-13); } .mini .is-bad > .ui-icon { color: var(--bad); } .mini .is-next { color: var(--text-muted); } .mini small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .mini .is-bad small { color: var(--bad); }
+  @container ui-table (max-width: 640px) {
+    .log.ui-table--reflow tbody tr[data-id], .log.ui-table--reflow tbody tr[data-fold] { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 2px; } .log.ui-table--reflow [data-m="title"] { grid-column: 1; } .log.ui-table--reflow [data-m="end"] { grid-column: 2; grid-row: 1; align-self: start; color: var(--text-muted); font-size: var(--fs-13); } .log.ui-table--reflow [data-m="meta"] { grid-column: 1 / -1; } .log.ui-table--reflow [data-m="status"] { grid-column: 1 / -1; font-size: var(--fs-14); }
+    .log.ui-table--reflow tbody tr.ui-table__group { padding-inline: 12px; }
+  }
+  @media (max-width: 640px) { .filters .ui-control { width: 100%; } .filters > .ui-btn { flex: 1; } .log .open, .log .fold { padding-block: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#automations">Automations</a></li><li aria-current="page">Runs</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Runs</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="export"><i data-ui-icon="download"></i>Export</button></div>
+  </header>
+  <div id="body" class="ui-stack">
+    <div class="ui-figs" role="tablist" aria-label="Result" id="figs"></div>
+    <div id="panel" class="ui-stack">
+      <div class="ui-toolbar filters">
+        <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Order, invoice or customer" aria-label="Find a run by order, invoice or customer" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+        <button class="ui-btn" data-ui-menu="m-auto"><span id="auto-l">Any automation</span><i data-ui-icon="chevron-down sm"></i></button>
+        <button class="ui-btn" data-ui-menu="m-days"><span id="days-l">Last 30 days</span><i data-ui-icon="chevron-down sm"></i></button>
+      </div>
+      <button class="ui-btn ui-btn--sm fresh" id="fresh" hidden><i data-ui-icon="arrow-up sm"></i><span></span></button>
+      <div id="out"></div>
+    </div>
+  </div>
+  <div id="load" hidden><p class="ui-sr">Loading the runs</p></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-auto" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-days" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-ui-copy="https://larkfield.example/runs/18204"><i data-ui-icon="link"></i>Copy link</button><button class="ui-btn" id="one-full">Open the whole run</button></div></dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with an online shop. Its books are in Bramble Books. It is Monday 28 December, 10:40 am. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui, D = ui.date;
+  const WHO = ['Harbour Café', 'Tran Dental', 'Penrose Architects', 'Northcote Library', 'Quince Catering', 'Marlow Physio', 'Aldous and Finch', 'Okafor and Daughters', 'Bellbird Primary School', 'Sunrise Early Learning', 'Fenwick Legal', 'Rosella Veterinary Clinic', 'Kestrel Fitout and Interior Joinery Pty Ltd', 'Tilda Marsh', 'Ferngrove Bowls Club', 'Osei Accounting'];
+  const AUTO = {
+    ship: { name: 'Shipping text', steps: ['Order sent', 'Find the customer', 'Tracking number there?', 'Send the text', 'Note on the order'], ok: 'Text sent', idle: 'Order was picked up, so no text' },
+    confirm: { name: 'Order confirmation', steps: ['Order placed', 'Find the customer', 'Send the email'], ok: 'Email sent', idle: '' },
+    invoice: { name: 'Invoice for new orders', steps: ['Order placed', 'Find the customer', 'Make the invoice in Bramble Books', 'Email the invoice', 'Mark the order as invoiced'], ok: 'Invoice made and emailed', idle: 'Paid by voucher, so no invoice' },
+    review: { name: 'Review request', steps: ['Order delivered', 'Wait 10 days', 'Anything returned?', 'Send the email'], ok: 'Email sent', idle: 'Something was returned, so not asked' },
+    quote: { name: 'Quote follow-up', steps: ['Quote sent', 'Wait 3 days', 'Answered yet?', 'Send the email'], ok: 'Email sent', idle: 'Quote was accepted already' },
+    remind: { name: 'Payment reminder', steps: ['Every day at 8:00 am', 'Find invoices 7 days late', 'Send the emails'], ok: '6 emails sent', idle: '' },
+    stock: { name: 'Low stock list', steps: ['Every weekday at 7:00 am', 'Find what is low', 'Send the list to Marcus'], ok: 'List sent to Marcus', idle: 'Nothing was low' },
+    sales: { name: 'Weekly sales summary', steps: ['Every Monday at 7:00 am', 'Add up the week', 'Email the team'], ok: 'Sent to 5 people', idle: '' },
+  };
+  const KIND = { ok: { icon: 'check', word: 'Done' }, idle: { icon: 'minus', word: 'Nothing to do' }, wait: { icon: 'clock', word: 'Waiting' }, bad: { icon: 'alert', word: 'Failed' } };
+  const FAIL = { login: { at: 2, text: 'Bramble Books signed us out on 27 Dec, 6:12 pm' }, phone: { at: 3, text: 'The mobile number has only 8 digits' }, mail: { at: 2, text: 'The address office@fenwick is not complete' }, busy: { at: 2, text: 'Bramble Books did not answer. Tried 3 times' } };
+  /* thirty days of runs, the same every time: about 1,500 rows, newest first */
+  /* one order has one customer, wherever it turns up */
+  const KNOWN = { 4326: 0, 4325: 1, 4324: 2, 4323: 15, 4322: 9, 4321: 7, 4320: 4, 4319: 11, 4318: 5, 4317: 6, 4316: 13, 4311: 12, 4287: 10, 4120: 3 };
+  const whose = (n) => WHO[KNOWN[n] ?? (n * 7919 + (n >> 3)) % 16];
+  const TODAY = [631, 598, 580, 552, 527, 500, 475, 451, 424, 395];
+  function make() {
+    const out = []; let seed = 7, order = 4326; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let d = 0; d < 30; d++) {
+      const day = [], quiet = [0, 6].includes(D.addDays(D.today(), -d).getDay());
+      const times = d === 0 ? TODAY : d === 1 ? [1220, 1061, 942, 800, 655, 520] : Array.from({ length: quiet ? 6 : 17 }, (_, i) => Math.round(1080 - i * 700 / (quiet ? 6 : 17) - rnd() * 14));
+      times.forEach((at, i) => {
+        const n = order--, login = n >= 4316, add = (auto, kind, min, x = {}) => { const o = x.order ?? n; day.push({ auto, kind, at: Math.max(min, 380 + i % 20), order: o, who: whose(o), took: 2 + Math.floor(rnd() * 5), ...x }); };
+        add('confirm', n === 4287 ? 'bad' : 'ok', at, n === 4287 ? { why: 'mail' } : {});
+        if (login) add('invoice', 'bad', at, { why: 'login' }); else if (n === 4120) add('invoice', 'bad', at, { why: 'busy', took: 94 }); else add('invoice', rnd() < .03 ? 'idle' : 'ok', at);
+        if (n === 4317) add('ship', 'bad', 562, { order: 4311, why: 'phone' }); else add('ship', rnd() < .12 ? 'idle' : 'ok', at - 7, { order: n === 4324 ? 4321 : n - 6 }); // 4318 was cancelled, so it was never sent
+        if (rnd() < .62) add('review', d < 10 && rnd() < .16 ? 'wait' : rnd() < .06 ? 'idle' : 'ok', at - 15, { order: n - 160 });
+        if (d > 5 && rnd() < .3) { const q = 900 - d * 3 - i; add('quote', rnd() < .3 ? 'idle' : 'ok', at - 21, { quote: q, order: q }); }
+      });
+      const wd = D.addDays(D.today(), -d).getDay(), own = (auto, kind, at, who) => day.push({ auto, kind, at, who, sched: true, took: 4 });
+      own('remind', 'ok', 480, 'Every day at 8:00 am'); if (!quiet) own('stock', d % 3 === 0 ? 'idle' : 'ok', 420, 'Every weekday at 7:00 am'); if (wd === 1) own('sales', 'ok', 420, 'Every Monday at 7:00 am');
+      day.sort((a, b) => b.at - a.at); day.forEach((r) => out.push({ ...r, d }));
+    }
+    out.forEach((r, i) => { r.id = i + 1; if (r.kind === 'wait') r.until = D.text(D.addDays(D.today(), 10 - r.d)).replace(/ \d{4}$/, ''); });
+    return out;
+  }
+  const clock = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`;
+  const took = (r) => (r.kind === 'wait' ? '' : r.took < 60 ? `${r.took} s` : `${Math.floor(r.took / 60)} min ${r.took % 60} s`);
+  const thing = (r) => (r.sched ? 'By the clock' : r.quote ? `Quote Q-${r.quote}` : `Order ${r.order}`);
+  const text = (r) => (r.kind === 'bad' ? FAIL[r.why].text : r.kind === 'wait' ? `Goes on ${r.until}` : AUTO[r.auto][r.kind]);
+  const dayName = (d) => (d === 0 ? 'Today' : d === 1 ? 'Yesterday' : (() => { const x = D.addDays(D.today(), -d); return `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}`; })());
+
+  let all = [], kind = 'all', auto = '', days = 30, limit = 40, openFold = false, broken = false, visit = 0;
+  const inRange = (r) => r.d < days && (!auto || r.auto === auto);
+  const hits = () => { const q = $('#q').value.trim(); return all.filter((r) => inRange(r) && (!q || ui.matches(`${thing(r)} ${r.who}`, q))); };
+
+  const res = (r) => `<span class="res ${r.kind === 'bad' ? 'is-bad' : r.kind === 'idle' ? 'is-quiet' : ''}">${icon(KIND[r.kind].icon, 'sm')}<span>${r.kind === 'bad' ? `<b>Failed</b><small>${text(r)}</small>` : text(r)}</span></span>`;
+  const tr = (r, inside) => `<tr data-id="${r.id}" class="${inside ? 'is-in' : ''}"><td class="ui-num" data-m="end">${clock(r.at)}</td><td data-m="title"><span class="ui-two ui-two--wrap"><button class="open" data-open="${r.id}">${ui.mark(thing(r), $('#q').value.trim())}</button><small>${ui.mark(r.who, $('#q').value.trim())}</small></span></td><td data-m="meta">${AUTO[r.auto].name}</td><td data-m="status">${res(r)}</td><td class="is-num ui-muted">${took(r)}</td></tr>`;
+  function draw() {
+    const base = hits(), n = (k) => (k === 'all' ? base.length : base.filter((r) => r.kind === k).length);
+    [['all'], ['bad'], ['wait'], ['idle'], ['ok']].forEach(([k]) => { const f = $(`#figs [data-value="${k}"]`); $('b', f).textContent = n(k).toLocaleString('en-AU'); if (k === 'bad') f.classList.toggle('ui-fig--bad', n(k) > 0); });
+    $('#auto-l').textContent = auto ? AUTO[auto].name : 'Any automation'; $('#days-l').textContent = { 1: 'Today', 7: 'Last 7 days', 30: 'Last 30 days' }[days];
+    const list = base.filter((r) => kind === 'all' || r.kind === kind), q = $('#q').value.trim();
+    if (broken) { $('#out').innerHTML = `<div class="ui-empty">${icon('offline')}<h3>The runs could not be loaded</h3><p>Your automations go on working. Only this list is missing.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>`; return; }
+    if (!all.length) { $('#out').innerHTML = '<div class="ui-empty"><i data-ui-art="calendar"></i><h3>Nothing has run yet</h3><p>Five automations are on since today, 10:20&nbsp;am. The next order starts the first one.</p></div>'; return ui.enhance($('#out')); }
+    if (!list.length) { $('#out').innerHTML = `<div class="ui-empty">${icon('search')}<h3>${kind === 'bad' ? 'Nothing failed' : kind === 'wait' ? 'Nothing is waiting' : 'No runs'}${q ? ` for “${esc(q)}”` : ''}</h3><p>${auto ? `Only “${AUTO[auto].name}” is shown, ` : 'Searched all automations, '}${days === 1 ? 'today' : `last ${days} days`}. ${q ? 'Runs older than 30 days are deleted.' : ''}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all runs</button></div></div>`; return; }
+    /* failures with one cause are one row, at the time of the newest */
+    const same = list.filter((r) => r.why === 'login'), fold = same.length > 2, shown = []; let folded = false;
+    for (const r of list) { if (shown.length >= limit) break; if (fold && r.why === 'login') { if (!folded) { folded = true; shown.push({ fold: same, d: r.d, at: r.at }); if (openFold) same.forEach((x) => shown.push({ row: x, inside: true, d: r.d })); } } else shown.push({ row: r, d: r.d }); }
+    let last = -1, html = '';
+    for (const s of shown) {
+      if (s.d !== last) { last = s.d; const of = list.filter((r) => (fold && r.why === 'login' ? same[0].d : r.d) === s.d); const b = of.filter((r) => r.kind === 'bad').length; html += `<tr class="ui-table__group"><td colspan="5"><b>${dayName(s.d)}</b> ${of.length} ${of.length === 1 ? 'run' : 'runs'}${b && kind !== 'bad' ? `, ${b} failed` : ''}</td></tr>`; }
+      html += s.fold ? `<tr data-fold><td class="ui-num" data-m="end">${clock(s.at)}</td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${same.length} orders, same reason</span><small><button class="fold" aria-expanded="${openFold}" id="fold">${openFold ? 'Hide them' : `Show all ${same.length}`}</button></small></span></td><td data-m="meta">${AUTO.invoice.name}</td><td data-m="status"><span class="res is-bad">${icon('alert', 'sm')}<span><b>Failed</b><small>${FAIL.login.text}</small><button class="ui-btn ui-btn--sm" id="fix" style="margin-top:8px">Fix and replay ${same.length}</button></span></span></td><td></td></tr>` : tr(s.row, s.inside);
+    }
+    const seen = shown.reduce((a, s) => a + (s.fold ? (openFold ? 0 : s.fold.length) : 1), 0);
+    $('#out').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow log"><thead><tr><th scope="col">Started</th><th scope="col">For</th><th scope="col">Automation</th><th scope="col">Result</th><th scope="col" class="is-num">Took</th></tr></thead><tbody>${html}</tbody></table></div><div class="foot" style="padding-top:16px">${seen < list.length ? `<button class="ui-btn" id="older">Show older runs</button><span class="ui-num">${seen.toLocaleString('en-AU')} of ${list.length.toLocaleString('en-AU')}</span>` : '<span>Runs are kept for 30 days.</span>'}</div>`;
+  }
+  $('#figs').innerHTML = [['all', 'All runs'], ['bad', 'Failed'], ['wait', 'Waiting'], ['idle', 'Nothing to do'], ['ok', 'Done']].map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel"><b>0</b><span>${t}</span></button>`).join('');
+  const radio = (id, list, cur) => { $(id).innerHTML = list.map(([v, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${v === cur}" data-v="${v}">${icon('check')}<span>${t}</span></button>`).join(''); };
+  const menus = () => { radio('#m-auto', [['', 'Any automation'], ...Object.entries(AUTO).map(([k, v]) => [k, v.name])], auto); radio('#m-days', [[1, 'Today'], [7, 'Last 7 days'], [30, 'Last 30 days']], days); };
+  const fresh = () => { limit = 40; draw(); };
+  $('#figs').addEventListener('ui:change', (e) => { if (!all.length && !broken) return; kind = e.detail.value; fresh(); });
+  $('#q').addEventListener('input', fresh);
+  $('#m-auto').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { auto = b.dataset.v; tick(b); fresh(); } });
+  $('#m-days').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { days = +b.dataset.v; tick(b); fresh(); } });
+  /* the items stay the same elements, so focus can go back to the button */
+  const tick = (b) => b.parentNode.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-checked', x === b));
+  const pick = (k) => { kind = k; document.querySelectorAll('#figs [role="tab"]').forEach((t) => { const on = t.dataset.value === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); };
+  $('#out').addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (t?.id === 'older') { const at = document.querySelectorAll('.log tbody tr[data-id]').length; limit += 40; draw(); return document.querySelectorAll('.log tbody tr[data-id]')[at]?.querySelector('.open').focus(); }
+    if (t?.id === 'fold') { openFold = !openFold; draw(); return $('#fold').focus(); }
+    if (t?.id === 'fix') return ui.toast('Opens these 11 with their cause, to sign in and replay them', { kind: 'info' });
+    if (t?.id === 'clear') { $('#q').value = ''; auto = ''; days = 30; pick('all'); menus(); fresh(); return $('#q').focus(); }
+    if (t?.id === 'again') { broken = false; $('#figs').hidden = $('.filters').hidden = $('#export').hidden = false; draw(); return $('#q').focus(); }
+    const r = e.target.closest('tr[data-id]'); if (r && !getSelection().toString()) show(+r.dataset.id, $('.open', r));
+  });
+  function show(id, by) {
+    const r = all.find((x) => x.id === id), a = AUTO[r.auto], f = r.kind === 'bad' ? FAIL[r.why] : null, waits = r.kind === 'wait' ? 1 : 99, stop = r.kind === 'idle' ? (['invoice', 'stock'].includes(r.auto) ? 1 : 2) : 99;
+    $('#one-t').textContent = r.sched ? a.name : `${a.name} for ${thing(r).toLowerCase().replace('q-', 'Q-')}`;
+    $('#one-b').innerHTML = `<p class="ui-muted" style="margin:0 0 12px">${esc(r.who)}. Started ${dayName(r.d).toLowerCase().replace(/^(\w)(?=\w\w \d)/, (c) => c.toUpperCase())}, ${clock(r.at)}</p><ol class="mini">${a.steps.map((s, i) => { const bad = f && i === f.at, next = (f && i > f.at) || i > waits || i > stop; return `<li class="${bad ? 'is-bad' : next ? 'is-next' : ''}">${bad ? icon('alert') : next ? icon('circle') : i === waits ? icon('clock') : icon('check')}<span>${s}${bad ? `<small>${f.text}</small>` : i === waits ? `<small>${text(r)}</small>` : i === stop ? `<small>${text(r)}</small>` : ''}${next ? `<small>${f ? 'Not reached' : i > waits ? 'Later' : 'Not needed'}</small>` : ''}</span><span class="ui-num">${bad || next || i === waits ? '' : clock(r.at)}</span></li>`; }).join('')}</ol>`;
+    ui.open('one', by);
+  }
+  $('#one-full').addEventListener('click', () => { ui.close('one'); ui.toast('Opens this run on its own page, with every value', { kind: 'info' }); });
+  $('#export').addEventListener('click', () => ui.toast(`Exports the ${hits().filter((r) => kind === 'all' || r.kind === kind).length.toLocaleString('en-AU')} runs of this filter as a CSV file`, { kind: 'info' }));
+  $('#fresh').addEventListener('click', () => {
+    const base = [{ auto: 'ship', kind: 'ok', order: 4322, who: 'Sunrise Early Learning', took: 3 }, { auto: 'confirm', kind: 'ok', order: 4327, who: 'Tilda Marsh', took: 2 }]; base.forEach((r, i) => all.unshift({ ...r, id: 90000 + i, d: 0, at: 641 })); $('#fresh').hidden = true; fresh(); $('.log .open')?.focus({ preventScroll: true }); });
+
+  function start(state) {
+    const mine = ++visit; all = make(); broken = false; auto = ''; days = 30; limit = 40; openFold = false; $('#q').value = ''; $('#fresh').hidden = true; $('#figs').hidden = false; $('.filters').hidden = false; $('#export').hidden = ['not-loaded', 'no-runs'].includes(state); pick(state === 'only-failed' ? 'bad' : 'all');
+    if (state === 'one-customer') $('#q').value = 'Kestrel';
+    if (state === 'nothing-found') $('#q').value = 'Hollis Printing';
+    if (state === 'not-loaded') { broken = true; $('#figs').hidden = true; $('.filters').hidden = true; }
+    if (state === 'no-runs') { all = []; $('#figs').hidden = true; $('.filters').hidden = true; }
+    menus(); draw();
+    if (state === 'only-failed') queueMicrotask(() => pick('bad'));
+    /* new runs wait behind a button, so the list never moves while somebody reads it */
+    if (all.length && !broken) setTimeout(() => { if (mine !== visit || $('#q').value) return; $('#fresh span').textContent = '2 new runs'; $('#fresh').hidden = false; }, 9000);
+  }
+  document.addEventListener('ui:state', () => start(ui.state));
+})();
+</script>
+</body>
+</html>

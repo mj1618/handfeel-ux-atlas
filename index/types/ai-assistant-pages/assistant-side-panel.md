@@ -37,7 +37,8 @@ Rebuild it with the product's own components.
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
 - Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again". If nothing was written yet it says so, and only "Start again" is offered.
-- The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
+- The pencil beside a question puts it back into the box. Answer again stands under the newest answer only, so nothing that came later can get lost. The old answer is kept until the new one is ready: stopped before the first word it comes back by itself, stopped halfway there is "Back to the answer before".
+- What is typed and not sent stays with its chat: open another one and the box is empty, come back and the words are there. After Stop, and when an answer is ready, the cursor is in the box again; on a phone the keyboard stays closed.
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
 - It never writes into the page by itself. One card is one change, and can be undone from the card for as long as the chat is open.
 - Questions always go to the record that is open now. If a change does not fit it, it says why: "Order 2291 was delivered on 21 December, so there is no delivery left to move."
@@ -46,6 +47,7 @@ Rebuild it with the product's own components.
 - Open or closed is remembered. The page can be used the whole time; the panel does not block it.
 - Between 860 and 1180 px the main menu shrinks to icons to make room.
 - Every talk of the panel is kept under Earlier chats, the clock at its top, with search. Opening one brings it back into the panel.
+- A number that does not agree with another source is tinted. Pressing it shows the sentence it was taken from and offers the other number: "Use 30 days".
 
 ## States
 
@@ -54,7 +56,7 @@ Rebuild it with the product's own components.
 - Proposes a change: the card with two buttons
 - Changed, with Undo. Undone and left alone both say "The order is as it was" or "Not changed", with a way to do it after all
 - Other record: the line in the chat
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then (two lines of it are shown), with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 
@@ -102,9 +104,9 @@ The panel covers the whole screen, opened by "Assistant" in the bar at the top. 
 
 ## Tested by agents, not by people
 
-- Feel: It is about the order you see, so you ask in half sentences. The change came as a card first, and Undo was where the button had been.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 6.6 of 7
-- Easy: "Give him the money back for the kettle" was understood from the open order; Change the order, then Undo: the row on the page changed and changed back in view; Closing takes one key and gives the page its full width
+- Feel: It is about the order you see, so half sentences are enough. The change came as a card first, and Undo was where the button had been.
+- Reached 10 of 10 goals, 3 presses on average, ease 6.7 of 7
+- Easy: "Give him his money back" was understood from the open order; Change the order: the row on the page changed in view, and the card said so; Closing takes one key and gives the page its full width
 - Hard: Eight sentences fill the panel more than once; long texts are cramped; On a phone the order is hidden while you ask
 - Still open: The clock for earlier chats is an icon alone; its name shows only on hover or focus
 - Verdict: ship

@@ -31,6 +31,7 @@
   .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .legal ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; } .legal :is(a, .linkish) { display: inline-flex; align-items: center; min-height: 32px; } .legal .last { margin-left: auto; }
   .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
+  #cookies .ui-dialog__body { gap: 0; padding-block: 16px 12px; }
   @container (max-width: 640px) {
     .wrap { padding-inline: 16px; }
     .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; }
@@ -89,20 +90,22 @@
   const GOODS = [['Standing desk, 140&nbsp;cm', 499, 'desk c4'], ['Desk lamp', 59, 'lamp c2'], ['Filing cabinet', 169, 'cabinet'], ['27-inch monitor', 329, 'screen']];
   const goods = () => `<ul class="goods">${GOODS.map(([name, n, art]) => `<li>${pic(art)}<span class="ui-two"><span>${name}</span><small class="ui-num">${price(n)}</small></span></li>`).join('')}</ul>`;
   const rows = (list) => `<dl class="ui-dl ui-dl--rows">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  // This week by name: a general rule would send somebody to a closed door on New Year's Day
+  const HOURS = [['Today, public holiday', '9 am to 4 pm'], ['Tuesday, Wednesday', '8 am to 6 pm'], ['Thursday 31 Dec', '8 am to 3 pm, New Year’s Eve'], ['Friday 1 Jan', 'Closed, New Year’s Day'], ['Saturday', '9 am to 1 pm']];
   const PAGES = {
     delivery: () => ['Delivery costs and times', 'Order before 4 pm and it leaves the same day.', rows([['Parcels', `${price(9)}, free over ${price(150)}`], ['Carried to the room', `${price(29)} extra`], ['Arrives', 'Two days after you order']])],
     returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
     track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
     invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
-    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
-    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ...HOURS])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ...HOURS])],
     directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
     about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
     business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
     careers: () => ['Careers', 'Two jobs are open.', rows([['Warehouse team lead', 'Westbridge, full time'], ['Customer service', 'From home, part time']])],
-    terms: () => ['Terms of sale', 'What applies when you buy from us. Last changed on 1 October 2026.', ''],
-    privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
-    accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
+    terms: () => ['Terms of sale', 'What applies when you buy from us. Last changed on 1 October 2026.', rows([['Prices', 'Include tax. You pay the price of the day you order'], ['Sending back', 'Within 30 days, for free'], ['If it breaks', 'Repaired or replaced for two years']])],
+    privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', rows([['Orders and invoices', 'Seven years, for the tax office'], ['Your address', 'Until you delete your account'], ['Advertising', 'Only if you allow it in Cookie settings'], ['See or delete it', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>']])],
+    accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', rows([['Works', 'Every page with a keyboard, a screen reader and 200% text'], ['Not yet', 'Assembly drawings have no description'], ['Tell us', '<a class="ui-link" href="tel:55500142">5550 0142</a>']])],
     shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
     help: () => ['Help', 'What people ask most. For anything else, call or write.', rows([['Where is my order?', link('track', 'Track an order')], ['How do I send something back?', link('returns', 'Returns and refunds')], ['Can I talk to somebody?', link('contact', 'Contact us')]].map(([q, a]) => [q, a.replace('<a', '<a class="ui-link"')]))],
   };
@@ -119,6 +122,7 @@
     const main = $('main, .main', root); let here = '';
     const draw = (id, focus) => {
       const p = page(id); here = p ? id : '';
+      main.style.minHeight = '';
       main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
       $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       after(here); if (focus) { if (routed) scrollTo(0, 0); else if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' }); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
@@ -143,7 +147,8 @@
     '': [['label', 'Print a return label', 'Takes a minute, you need the order number'], ['refund', 'When do I get my money back?', 'Within 5 working days']],
     label: [['refund', 'When do I get my money back?', 'Within 5 working days'], ['track', 'Track an order', 'Returns show up there too']],
     refund: [['track', 'Track an order', 'Returns show up there too'], ['invoice', 'Pay by invoice', 'For companies']],
-    other: [['home', 'Send something back', 'Within 30 days'], ['delivery', 'Delivery costs and times', `Free over ${price(150)}`]],
+    track: [['home', 'Send something back', 'Within 30 days'], ['delivery', 'Delivery costs and times', `Free over ${price(150)}`]],
+    other: [['track', 'Track an order', 'See the day it arrives'], ['home', 'Send something back', 'Within 30 days']],
   };
   PAGES.label = () => ['Print a return label', 'Open the order, choose what goes back, and print the label. No printer? The parcel shop prints it from a code.', rows([['You need', 'The order number'], ['Costs', 'Nothing']])];
   PAGES.refund = () => ['When do I get my money back?', 'We pay back within 5 working days after the parcel arrives, the same way you paid.', rows([['Card', '5 working days'], ['Invoice', 'We send a credit note']])];

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backfill past records</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { --bar-bottom: 76px; }
+  body { background: var(--surface); }
+  .ui-page { width: 100%; max-width: 1040px; margin-inline: auto; padding-bottom: 32px; } main { min-height: calc(100dvh - 76px); }
+  .ui-crumbs { flex-wrap: wrap; }
+  .rule { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: end; } .rule > .ui-field { width: 300px; } .change { display: grid; gap: 2px; margin: 0; } .change dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .change dd { margin: 0; min-height: 36px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .change s { color: var(--text-muted); } .change .ui-icon { color: var(--text-muted); }
+  .set { display: grid; gap: 12px; } .set + .set { padding-top: 12px; } .set__head { display: grid; gap: 2px; } .set h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .set h2 span { color: var(--text-muted); font-weight: var(--fw-regular); } .set__head p { margin: 0; color: var(--text-muted); max-width: 80ch; text-wrap: pretty; }
+  .inv { table-layout: fixed; } .inv th:nth-child(1) { width: 44px; } .inv th:nth-child(2) { width: 40%; } .inv th:nth-child(3) { width: 250px; } .inv .ui-two small { white-space: normal; }
+  .due { display: inline-flex; flex-wrap: wrap; gap: 0 8px; align-items: center; font-variant-numeric: tabular-nums; } .due s { color: var(--text-muted); } .due b { font-weight: var(--fw-medium); } .due .ui-icon { color: var(--text-muted); }
+  @container ui-table (min-width: 641px) { .due__w { display: none; } }
+  .inv .is-same td { color: var(--text-muted); } .good { color: var(--good); }
+  .mailto { max-width: 560px; }
+  .foot { position: sticky; bottom: 0; z-index: 3; border-top: 1px solid var(--line-press); background: var(--surface); } .foot__in { display: flex; gap: 12px 16px; align-items: center; max-width: 1040px; min-height: 75px; margin-inline: auto; padding: 12px 32px; } .foot p { flex: 1; min-width: 0; margin: 0; } .foot .ui-progress { flex: 0 1 220px; } .foot b { font-weight: var(--fw-strong); } .foot small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .paper { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-line; }
+  .more { justify-self: start; }
+  @container ui-table (max-width: 640px) { .inv.ui-table--reflow tbody tr { padding-inline: 2px; } .inv.ui-table--reflow [data-m="status"] { grid-column: 2 / -1; } .inv.ui-table--reflow [data-m="meta"] { grid-column: 2 / -1; font-size: var(--fs-14); margin-top: 4px; } .inv.ui-table--reflow tr.no-box > [data-m="check"] { display: none; } .inv.ui-table--reflow tr.no-box > * { grid-column-start: 1 !important; } }
+  @media (max-width: 640px) { html { --bar-bottom: 124px; } .rule > .ui-field { width: 100%; } .foot__in { flex-direction: column; align-items: stretch; padding: 12px 16px; } .foot__in .ui-btn { width: 100%; } .foot .ui-progress { flex: none; } main { min-height: calc(100dvh - 124px); } }
+</style>
+</head>
+<body>
+<main><div class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#automations">Automations</a></li><li><a href="#auto">Invoice for new orders</a></li><li aria-current="page">Past records</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="title" tabindex="-1"></h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div class="rule" id="rule">
+    <dl class="change"><dt>Changed today, 9:05 am, for trade customers</dt><dd><s>14 days to pay</s><i data-ui-icon="arrow-right sm"></i><b>30 days to pay</b></dd></dl>
+    <div class="ui-field"><label class="ui-label" for="span">Look at invoices from</label><div class="ui-control" data-ui-date="range" id="span-box"><input class="ui-input" id="span" data-value="2026-12-01/2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  </div>
+  <div class="ui-stack ui-stack--lg" id="sets"></div>
+</div></main>
+<div class="foot" id="foot" data-ui-foot><div class="foot__in"><p id="sum" role="status"></p><progress class="ui-progress" id="prog" hidden aria-label="Invoices changed"></progress><button class="ui-btn" id="undo" hidden>Undo the dates</button><button class="ui-btn ui-btn--primary" id="go"></button></div></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="mail" aria-labelledby="mail-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="ui-muted" style="margin:0" id="mail-p"></p><div class="paper" id="mail-x"></div></div><div class="ui-dialog__foot" id="mail-f"></div></dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with an online shop. Its books are in Bramble Books. It is Monday 28 December, 10:40 am. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui, D = ui.date, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const short = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+  /* [invoice, customer, day in December, total, what has happened since] */
+  const RAW = [[3093, 'Penrose Architects', 27, 612], [3090, 'Kestrel Fitout and Interior Joinery Pty Ltd', 24, 1840.3], [3086, 'Okafor and Daughters', 23, 168], [3081, 'Tran Dental', 22, 455.9], [3077, 'Bellbird Primary School', 21, 1290], [3070, 'Quince Catering', 18, 372.15], [3066, 'Northcote Library', 17, 2210], [3061, 'Marlow Physio', 16, 310], [3058, 'Fenwick Legal', 15, 95.2], [3049, 'Penrose Architects', 11, 740.3], [3044, 'Ferngrove Bowls Club', 10, 288], [3040, 'Rosella Veterinary Clinic', 9, 519.6],
+    [3034, 'Kestrel Fitout and Interior Joinery Pty Ltd', 7, 930, 'mail'], [3031, 'Sunrise Early Learning', 4, 1120.5, 'mail'], [3027, 'Osei Accounting', 3, 204, 'mail'], [3024, 'Aldous and Finch', 2, 1475, 'mail'], [3021, 'Quince Catering', 1, 660.25, 'mail'],
+    [3073, 'Aldous and Finch', 19, 340, 'paid'], [3055, 'Tran Dental', 14, 128.9, 'paid'], [3047, 'Osei Accounting', 11, 82, 'paid'], [3036, 'Fenwick Legal', 8, 990, 'paid'], [3029, 'Northcote Library', 3, 415, 'paid'], [3052, 'Bellbird Primary School', 14, 2600, 'hand']];
+  const base = () => RAW.map(([n, who, day, sum, since]) => { const at = D.fromIso(`2026-12-${String(day).padStart(2, '0')}`); return { n, who, at, sum, since, on: !since || since === 'mail' }; });
+  const SETS = [
+    { id: 'quiet', has: (r) => !r.since, name: 'The due date changes', text: () => 'These customers have heard nothing from us since the invoice. Nobody is written to.' },
+    { id: 'mail', has: (r) => r.since === 'mail', name: 'Already reminded to pay', text: (n) => `${n === 1 ? 'This customer' : 'These customers'} got a payment reminder too early, because of the wrong date.` },
+    { id: 'left', has: (r) => r.since === 'paid' || r.since === 'hand', name: 'Left as they are', text: () => 'A new date would change nothing here, or would undo what somebody decided.' }];
+  const TEXT = 'Hi {name},\n\nour reminder came too early. As a trade customer you have 30 days to pay, so invoice INV-{n} is due on {due}.\n\nSorry for the mix-up.\nLarkfield Supplies';
+  let R, from, to, write, phase, open, visit = 0;
+  const seen = () => R.filter((r) => r.at >= from && r.at <= to), chosen = () => seen().filter((r) => r.on), mails = () => (write ? chosen().filter((r) => r.since === 'mail') : []);
+  const old = (r) => D.addDays(r.at, 14), fresh = (r) => D.addDays(r.at, 30);
+
+  const since = (r) => (phase === 'done' && r.on ? `<span class="ui-row"><span class="good">${icon('check', 'sm')}</span><span>Changed${r.since === 'mail' && write ? ', email sent' : ''}</span></span>` : phase === 'done' && !r.since ? 'Left as it was' : r.since === 'paid' ? 'Paid' : r.since === 'hand' ? 'Priya set this date by hand' : r.since === 'mail' ? `Reminded on ${short(D.addDays(old(r), 7))}` : old(r) < D.today() ? `Wrongly late since ${short(D.addDays(old(r), 1))}` : 'Not due yet');
+  const row = (r) => { const same = r.since === 'paid' || r.since === 'hand', off = same || (phase !== 'pick' && !r.on); return `<tr class="${same ? 'is-same' : ''} ${same || phase === 'done' ? 'no-box' : ''}" data-n="${r.n}"><td class="is-check" data-m="check">${same || phase !== 'pick' ? '' : `<input class="ui-check" type="checkbox" data-pick="${r.n}" ${r.on ? 'checked' : ''} aria-label="Change INV-${r.n}">`}</td><td data-m="title"><span class="ui-two ui-two--wrap"><span>INV-${r.n}, ${esc(r.who)}</span><small>${ui.money(r.sum)}, made on ${short(r.at)}</small></span></td><td data-m="meta">${off ? `<span class="due"><span class="due__w">Due</span> ${r.since === 'hand' ? '31 Jan' : short(old(r))}</span>` : `<span class="due"><span class="due__w">Due</span> <s>${short(old(r))}</s>${icon('arrow-right', 'sm')}<b>${short(fresh(r))}</b></span>`}</td><td data-m="status">${since(r)}</td></tr>`; };
+  function draw() {
+    const all = seen(), can = all.filter((r) => r.since !== 'paid' && r.since !== 'hand');
+    $('#title').textContent = phase === 'done' ? `${many(chosen().length, 'due date is', 'due dates are')} corrected` : can.length ? `${many(can.length, 'past invoice has', 'past invoices have')} the wrong due date` : 'No wrong due dates in this period';
+    $('#lead').textContent = phase === 'done' ? `${mails().length ? `${many(mails().length, 'customer', 'customers')} got a short correction. ` : 'No customer was written to. '}Payment reminders use the new dates.` : can.length ? 'New invoices are right since this morning. These were made before that.' : 'Choose a longer period to look at more invoices.';
+    $('#rule').hidden = phase !== 'pick';
+    $('#sets').innerHTML = !all.length ? `<div class="ui-empty">${icon('calendar')}<h3>No trade invoices in this period</h3><p>${short(from)} to ${short(to)}. The rule gave 14 days from 1 December on.</p><div class="ui-empty__actions"><button class="ui-btn" id="whole">Look at all of December</button></div></div>` : SETS.map((s) => {
+      const list = all.filter(s.has); if (!list.length) return ''; const more = !open.has(s.id) && list.length > 6, show = more ? list.slice(0, 5) : list, pick = phase === 'pick' && s.id !== 'left', col = s.id === 'left' ? 'Why' : phase === 'done' ? 'Result' : 'Since then';
+      return `<section class="set" aria-labelledby="s-${s.id}"><div class="set__head"><h2 id="s-${s.id}" tabindex="-1">${s.name} <span>${list.length}</span></h2>${phase === 'done' ? '' : `<p>${s.text(list.length)}</p>`}</div>${pick && s.id === 'mail' ? `<div class="ui-choices ui-choices--list mailto" role="radiogroup" aria-label="Write to those already reminded"><label class="ui-choice"><input class="ui-radio" type="radio" name="write" value="no" ${write ? '' : 'checked'}><span class="ui-choice__text"><span>Change the date only</span><span class="ui-small ui-muted">They see it when they open the invoice</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="write" value="yes" ${write ? 'checked' : ''}><span class="ui-choice__text"><span>Also email a short correction</span><span class="ui-small ui-muted">One email each. You see it before it goes out</span></span></label></div>` : ''}<div class="ui-tablewrap"><table class="ui-table ui-table--reflow inv"><thead><tr><th class="is-check">${pick ? `<input class="ui-check" type="checkbox" data-allof="${s.id}" aria-label="Select all: ${s.name}">` : ''}</th><th scope="col">Invoice</th><th scope="col">Due date</th><th scope="col">${col}</th></tr></thead><tbody>${show.map(row).join('')}</tbody></table></div>${more ? `<button class="ui-btn ui-btn--sm more" data-more="${s.id}">Show all ${list.length}</button>` : ''}</section>`;
+    }).join('');
+    sum();
+  }
+  function sum() {
+    const c = chosen().length, m = mails().length, go = $('#go'), done = phase === 'done';
+    $('#foot').hidden = !seen().length && phase === 'pick';
+    document.querySelectorAll('[data-allof]').forEach((b) => { const l = seen().filter(SETS.find((s) => s.id === b.dataset.allof).has), k = l.filter((r) => r.on).length; b.checked = k === l.length; b.indeterminate = k > 0 && k < l.length; });
+    $('#prog').hidden = phase !== 'busy'; $('#undo').hidden = !done; go.hidden = phase !== 'pick';
+    if (phase === 'busy') return;
+    go.textContent = c ? `Change ${many(c, 'due date')}` : 'Change due dates'; go.toggleAttribute('aria-disabled', !c); if (!c) go.setAttribute('aria-disabled', 'true');
+    const html = done ? `<b>Done at 10:41 am</b> <small>${m ? `The dates can go back until midnight. ${m === 1 ? 'The email stays' : `The ${m} emails stay`} sent` : 'The dates can go back until midnight'}</small>` : c ? `<b>${many(c, 'due date changes', 'due dates change')}</b> <small>${m ? `${many(m, 'customer gets', 'customers get')} an email` : 'No customer is written to'}</small>` : '<b>Nothing is chosen</b> <small>Tick the invoices to correct</small>';
+    if ($('#sum').innerHTML !== html) $('#sum').innerHTML = html;
+  }
+  const letter = (r) => TEXT.replace('{name}', r.who === 'Quince Catering' ? 'Dana' : 'Joel').replace('{n}', r.n).replace('{due}', `${fresh(r).getDate()} ${D.MONTHS[fresh(r).getMonth()]}`);
+  async function run() {
+    const mine = visit, list = chosen(); phase = 'busy'; document.querySelectorAll('#sets input, #span, #rule button').forEach((x) => { x.disabled = true; }); $('#prog').max = list.length; $('#prog').value = 0; $('#sum').innerHTML = `<b>Changing <span id="at">0</span> of ${list.length}</b> <small>You can leave this page</small>`; sum(); $('#title').focus({ preventScroll: true, focusVisible: false });
+    for (let i = 1; i <= list.length; i++) { await wait(90); if (mine !== visit) return; $('#at').textContent = i; $('#prog').value = i; }
+    await wait(200); if (mine !== visit) return; finish(); ui.say($('#title').textContent);
+  }
+  const lock = (on) => document.querySelectorAll('#span, #rule button').forEach((x) => { x.disabled = on; });
+  function finish() { phase = 'done'; draw(); $('#title').focus({ preventScroll: true, focusVisible: false }); if ($('#title').getBoundingClientRect().top < 0) $('#title').scrollIntoView({ block: 'center' }); }
+  $('#go').addEventListener('click', (e) => {
+    if (e.currentTarget.getAttribute('aria-disabled') === 'true') return; const m = mails(); if (!m.length) return run();
+    $('#mail-t').textContent = m.length === 1 ? 'Send this email?' : `Send this email to ${m.length} customers?`; $('#mail-p').textContent = `${m.map((r) => r.who.replace(/ and Interior.*/, '')).join(', ').replace(/, ([^,]*)$/, ' and $1')}. An email cannot be taken back.`; $('#mail-x').textContent = letter(m[m.length - 1]);
+    $('#mail-f').innerHTML = `<button class="ui-btn" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Change ${chosen().length} and send ${m.length}</button>`; ui.open('mail', e.currentTarget);
+  });
+  $('#mail').addEventListener('close', () => { if ($('#mail').returnValue === 'go') queueMicrotask(run); });
+  $('#undo').addEventListener('click', () => { const c = chosen().length; phase = 'pick'; lock(false); draw(); $('#title').focus({ preventScroll: true, focusVisible: false }); ui.toast(`${many(c, 'due date is', 'due dates are')} back to 14 days`, { kind: 'good' }); });
+  $('#sets').addEventListener('change', (e) => {
+    const t = e.target; if (t.name === 'write') { write = t.value === 'yes'; return sum(); }
+    if (t.dataset.pick) { R.find((r) => r.n === +t.dataset.pick).on = t.checked; return sum(); }
+    if (t.dataset.allof) { seen().filter(SETS.find((s) => s.id === t.dataset.allof).has).forEach((r) => { r.on = t.checked; const b = $(`[data-pick="${r.n}"]`); if (b) b.checked = t.checked; }); sum(); }
+  });
+  $('#sets').addEventListener('click', (e) => {
+    const m = e.target.closest('[data-more]'); if (m) { open.add(m.dataset.more); draw(); $(`#s-${m.dataset.more}`).parentElement.parentElement.querySelectorAll('tbody tr')[5].querySelector('input')?.focus(); }
+    if (e.target.closest('#whole')) { set('2026-12-01', '2026-12-28'); $('#span-box').uiSet('2026-12-01/2026-12-28'); draw(); $('#title').focus({ focusVisible: false }); }
+  });
+  $('#span-box').addEventListener('ui:change', (e) => { if (e.detail.bad || !e.detail.value?.includes('/')) return; const [a, b] = e.detail.value.split('/'); if (!a || !b) return; set(a, b); draw(); ui.say($('#title').textContent); });
+  function set(a, b) { from = D.fromIso(a); to = D.fromIso(b); }
+  function start(state) {
+    visit++; R = base(); write = state === 'email-them-too'; phase = 'pick'; open = new Set(); let a = '2026-12-01', b = '2026-12-28'; if (state === 'none-in-period') { a = '2026-12-05'; b = '2026-12-06'; } set(a, b); lock(false);
+    if (state === 'corrected') phase = 'done'; draw();
+    queueMicrotask(() => requestAnimationFrame(() => { $('#span-box').uiSet?.(`${a}/${b}`); if (state === 'changing') run(); if (state === 'email-them-too') $('#s-mail').scrollIntoView({ block: 'start' }); }));
+  }
+  document.addEventListener('ui:state', () => start(ui.state));
+})();
+</script>
+</body>
+</html>

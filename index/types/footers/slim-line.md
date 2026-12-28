@@ -80,9 +80,9 @@ Two lines: status or phone number on the first, links on the second. Every link 
 
 ## Tested by agents, not by people
 
-- Feel: Stays out of the way. It answers "is it broken" at once, and everything else goes through Help.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 4.8 of 7
-- Easy: Says what is not working without opening anything; In a checkout, terms open on top and the payment is still there
-- Hard: No address, hours or number in the signed-in line; It stands or falls with a good Help page
+- Feel: Leaves the page alone. All but the cookie choices goes through Help, which was short and clear.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5 of 7
+- Easy: Few links, so the right one is found at once; In a checkout the terms open on top, and Escape brings the payment back
+- Hard: Nothing in the signed-in line says there is a number to call; Two presses for everything a visitor asks
 - Still open: The Help page in the demo is three questions, not a real help centre
 - Verdict: ship

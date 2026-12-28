@@ -47,7 +47,7 @@ Rebuild it with the product's own components.
 - The picture is drawn from shapes, so it is light and follows light and dark. Photographs need their size kept and the next one loaded one step ahead
 - A heading's link button copies the page address with the part in it, and a short message says "Link to “Other busy days” copied"
 - A press on a note or a part adds an entry to the history, so Back returns to the same line
-- Where the window is too narrow for two labels side by side, one of them moves up a row. Labels never cover each other
+- Where the window is too narrow for two labels side by side, one or two of them move up a row. Labels never cover each other
 - On a dark theme ground, roofs and wheels are dimmed, so that no part of the picture is brighter than the text
 
 ## States
@@ -65,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The stage stays. The bar with time, height and numbers goes across the top, the subject of the picture fills the middle in a narrower, taller framing, and the card comes up from below and covers at most the lower third. If a picture only works wide, stack the still version on phones.
+The stage stays. The bar with time, height and numbers goes across the top, the subject of the picture fills the middle in a narrower, taller framing, and the card comes up from below and covers at most the lower third. "Back to the text" in a note returns to the card in that same place. If a picture only works wide, stack the still version on phones.
 
 ## Accessibility
 
@@ -102,8 +102,8 @@ The stage stays. The bar with time, height and numbers goes across the top, the 
 ## Tested by agents, not by people
 
 - Feel: The best at showing how the pile grew, the slowest for anybody who wants one fact.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 4 of 7
-- Easy: Following cause and effect step by step; Going back to one step with its number
+- Reached 10 of 10 goals, 1 presses on average, ease 4.4 of 7
+- Easy: Following cause and effect step by step; Going to one step with its number
 - Hard: Everything after the pictures is far away: 11 windows of page where the plain column has 7; Quick scrolling runs ahead of the picture for about a second
-- Still open: The numbers 1 to 5 do not show what they stand for until pressed; The count in the corner runs behind the card for 1.1 seconds after a step begins
+- Still open: The numbers 1 to 5 do not show what they stand for until pressed; The count in the corner runs behind the card for 1.1 seconds after a step begins; The first step shows the whole warehouse small, with much empty sky in a tall window
 - Verdict: ship-with-caveats

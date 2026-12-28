@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Site header that scrolls away
-2. Contents column, 232 px, left of the article: "In this article", the six headings, a thin line down the left side
+2. Contents column, 232 px, left of the article: "In this article", the six headings and the notes, a thin line down the left side
 3. A 2 px mark in the accent on that line beside the current part, whose name is bold
 4. "Back to the top" under the list, from the second part on
 5. Article column, 72 px further right: the same title, picture, text and notes as the single column, never wider than 660 px
@@ -26,15 +26,15 @@ Rebuild it with the product's own components.
 
 ## Flow
 
-1. Read the list: six parts, one is "Plan your own sale day"
+1. Read the list: seven lines, one is "Plan your own sale day"
 2. Press it: the page glides there, the heading stops near the top and the list marks it
 3. Scroll on: the mark moves to the next part by itself
 4. Press "Back to the top" to return to the title
 
 ## Behaviour
 
-- The list is made from the h2 headings of the piece, here six. With more than ten, show third-level headings only under the current part
-- Being read is the last heading above a line a quarter down the window. Before the first heading nothing is marked. In the notes the last part stays marked
+- The list is made from the h2 headings of the piece, here six, with the notes and sources as the last line. With more than ten, show third-level headings only under the current part
+- Being read is the last heading above a line a quarter down the window. Before the first heading nothing is marked. The notes count a little sooner, because on a tall window they cannot get that high
 - After a press the pressed line stays marked until the person scrolls, so the mark does not run through the parts on the way
 - Targets within two windows glide, others are jumped to. With reduced motion everything jumps
 - A press adds an entry to the history, so Back returns, and the mark goes back with it. Scrolling does not touch the history
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The column goes. Under the title, before the picture, stands the full list, "In this article", 44 px for each part, so everybody sees it once. When it has scrolled away, a line of 52 px sticks to the top: name of the current part, "3 of 6" and a chevron. It opens a sheet from below with the numbered parts, the current one tinted, and "Back to the top". The line goes again at Read next.
+The column goes. Under the title, before the picture, stands the full list, "In this article", 44 px for each part, so everybody sees it once. When it has scrolled away, a line of 52 px sticks to the top: name of the current part, "3 of 7" and a chevron. It opens a sheet from below with the numbered parts, the current one tinted, and "Back to the top". The line goes again at Read next.
 
 ## Accessibility
 
@@ -67,7 +67,7 @@ The column goes. Under the title, before the picture, stands the full list, "In 
 - Headings take the focus by script and are never covered by the sticky line
 - The mark is shape and weight as well as colour
 - Each link button is named after its part: "Copy link to: Other busy days"
-- The sticky line on a phone is read as "In this article: Plan your own sale day, 4 of 6"
+- The sticky line on a phone is read as "In this article: Plan your own sale day, 4 of 7"
 
 ## Wording
 
@@ -94,7 +94,8 @@ The column goes. Under the title, before the picture, stands the full list, "In 
 ## Tested by agents, not by people
 
 - Feel: You see what is inside before you read, and every part is one press away.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6 of 7
-- Easy: Going straight to one part, at both sizes; Knowing where you are: the mark, or "4 of 6" on a phone; Back returns to the part before
-- Hard: The list only helps if the headings say what is inside; On a phone it pushes the picture and the first line below the first screen
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.6 of 7
+- Easy: Going straight to one part, at both sizes; Knowing where you are: the mark, or "4 of 7" on a phone; Getting to the sources from any place
+- Hard: The list is only as good as its headings: one of them sent us to the wrong part; On a phone the list pushes the picture and the first line below the first screen
+- Still open: Nothing on the page says that the browser's Back undoes a press in the list
 - Verdict: ship

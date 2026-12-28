@@ -10,8 +10,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If people come to read one piece and leave: news, opinion, a story, a company blog: **Single-column article** (`single-column-article`). It is the calmest page, it is the same on a phone, and nothing has to be kept up to date beside the text. Start here and only leave it for a reason.
-- If the piece is over about 1,500 words with four or more headings, and people come for one part or come back to it: **Article with sticky table of contents** (`article-with-sticky-contents`). The list shows what is inside before anybody reads, and any part is one press away from anywhere. In the test the advice was one press here and more than three screens of scrolling in a single column.
-- If your pieces belong together in a series or a subject, and a second page read is worth something to you: **Article with sidebar** (`article-with-sidebar`). What to read next stands beside the text all the way and not only after the end. Keep it to things about this subject, and expect some people to press a title there when the answer is in the text.
+- If the piece is over about 1,500 words with four or more headings, and people come for one part or come back to it: **Article with sticky table of contents** (`article-with-sticky-contents`). The list shows what is inside before anybody reads, and any part is one press away from anywhere. In the test the advice was one press here and three and a half screens of scrolling in a single column.
+- If your pieces belong together in a series or a subject, and a second page read is worth something to you: **Article with sidebar** (`article-with-sidebar`). What to read next stands beside the text all the way, and on a phone one line above the title leads to the series. Keep it to things about this subject, and expect some people to press a title there when the answer is in the text.
 - If something is happening now and the facts will be different in an hour: **Live updates page (live blog)** (`live-updates-page`). Each entry can be published in a minute, the state of things stays on top, and nobody has to find out what changed in a rewritten text. Write a normal article once it is over.
 - If the point is a change over time or a place, and you can draw it: **Full-width visual story (scrollytelling)** (`full-width-visual-story`). One picture that changes with the text shows cause and effect better than six pictures between paragraphs. It costs days for each story and is half as long again to scroll, so save it for a few a year.
 - If readers check sources, or the asides are half the pleasure: essays, law, research, annotated guides: **Article with margin notes (sidenotes)** (`article-with-margin-notes`). A note is read with one move of the eye and the place in the text is never lost. With fewer than about four notes, put them at the end of a single column.
@@ -22,9 +22,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|---|
 | Single-column article | 200 to 1,500 words | Scroll or search | Nothing | Press down, press back | After the end | Same page | Text and one picture |
 | Article with sticky table of contents | 1,500 words and up | One press, from anywhere | One quiet list | Press down, press back | After the end | List on top, then sticky line | Clear headings, nothing else |
-| Article with sidebar | 500 to 2,000 words | Scroll or search | Four blocks of links | Press down, press back | Beside every paragraph | Sidebar moves below the text | Related articles to keep up |
+| Article with sidebar | 500 to 2,000 words | Scroll or search | Four blocks of links | Press down, press back | Beside every paragraph | Series link on top, rest below | Related articles to keep up |
 | Full-width visual story (scrollytelling) | 5 to 8 steps, plus text | Skip link, then scroll | The picture carries the text | Press down, press back | After the end | Picture on top, text below | Days of drawing and testing |
-| Live updates page (live blog) | 10 to 100 short entries | By time or key moment | Facts, summary, filters | Hunt for the right entry | The full article, later | Facts stay on top | Someone on duty throughout |
+| Live updates page (live blog) | 10 to 100 short entries | By time or key moment | Facts, summary, filters | Under the newest figure only | The full article, later | Facts stay on top | Someone on duty throughout |
 | Article with margin notes (sidenotes) | 1,000 words and up | Scroll or search | Notes, level with their lines | No press, look right | After the end | Notes open under the paragraph | Short notes to write |
 
 ## Options
@@ -78,28 +78,28 @@ Footnotes stand in the margin, next to the line they belong to. Best for: Essays
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Somebody comes for one part of a long piece: **Article with sticky table of contents**. The advice took one press and no scrolling at both sizes. The other long articles needed 2,500 to 3,000 px of scrolling, or a skip link and more scrolling.
-- Best for Reading one piece from top to bottom: **Single-column article**. Every goal was reached without a wrong turn and nothing stands beside the text. The price was scrolling 4,000 px to collect causes and outcome.
-- Best for The gist, while something is still going on: **Live updates page (live blog)**. Cause and outcome were on the first screen, without a press, at both sizes. Nothing else did that.
-- Best for Checking sources while reading: **Article with margin notes (sidenotes)**. No press on the wide screen and one on the phone, with the line still in view. Notes at the end took two presses and a jump of thousands of pixels. In the live page the explanation had to be hunted for.
-- Best for Leading people to a second piece: **Article with sidebar**. Something similar was picked with two presses and no scrolling. The others needed 3,500 to 8,000 px. This holds for wide screens only.
+- Best for Reading one piece from top to bottom: **Single-column article**. Every goal was reached without a wrong turn and nothing stands beside the text. The price is scrolling 2,800 to 4,600 px to anything that is not at the top.
+- Best for Somebody comes for one part of a long piece: **Article with sticky table of contents**. The advice took one press and no scrolling at both sizes. The plain column needed 2,800 px and more. A vague heading spoils it: the outcome was looked for under the wrong one first.
+- Best for The gist, while something is still going on: **Live updates page (live blog)**. The outcome was on the first screen without a press, at both sizes. The articles needed 3,500 px of scrolling, or two or three presses.
+- Best for Checking sources while reading: **Article with margin notes (sidenotes)**. No press on the wide screen and one on the phone, and there was no place to return to, because the line was never left. Notes at the end cost a press down and a press back, over thousands of pixels.
+- Best for Leading people to a second piece: **Article with sidebar**. One press on the first screen, two on a phone. The others needed 3,400 to 9,000 px of scrolling. The same titles led us away when the answer was in the text.
 - Best for Showing how one thing led to another: **Full-width visual story (scrollytelling)**. The pile, the stopped belt and the half-full truck are seen in one picture. It won none of the five goals, so use it only when the change itself is the story.
 
 Goals:
-1. I have thirty seconds. What caused this, and were the customers let down?
-2. We do something like this ourselves in spring. Get me to the advice I can use.
-3. Somebody will ask how they counted. Check that, then go on from where I was.
-4. Show a workmate the bit about previous peaks, and nothing else.
-5. Keep this for tonight, and pick something similar to go with it.
+1. Will people who ordered get their things on time? I have thirty seconds.
+2. I have a discount week coming up myself. What should I do beforehand?
+3. That first number sounds invented. Who tallied it, and how?
+4. I looked something up further down. Return me to the line I was at.
+5. Good one. Give me something similar for later.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Single-column article | 5/5 | 1 | 5/5 | 4.8 | 5/5 | 1 | 5/5 | 4.8 | 0 |
-| Article with sticky table of contents | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Article with sidebar | 5/5 | 1.2 | 4/5 | 5 | 5/5 | 1 | 5/5 | 4.6 | 1 |
-| Full-width visual story (scrollytelling) | 5/5 | 1.6 | 5/5 | 4 | 5/5 | 1.6 | 5/5 | 4 | 0 |
-| Live updates page (live blog) | 5/5 | 0.8 | 5/5 | 5.6 | 5/5 | 0.6 | 5/5 | 5.4 | 0 |
-| Article with margin notes (sidenotes) | 5/5 | 0.6 | 5/5 | 5 | 5/5 | 0.8 | 5/5 | 5 | 0 |
+| Single-column article | 5/5 | 0.6 | 5/5 | 4.8 | 5/5 | 0.6 | 5/5 | 4.8 | 0 |
+| Article with sticky table of contents | 5/5 | 1.2 | 4/5 | 5.6 | 5/5 | 1.4 | 4/5 | 5.6 | 2 |
+| Article with sidebar | 5/5 | 0.8 | 4/5 | 5.2 | 5/5 | 0.8 | 5/5 | 5.2 | 1 |
+| Full-width visual story (scrollytelling) | 5/5 | 1 | 5/5 | 4.4 | 5/5 | 1 | 5/5 | 4.4 | 0 |
+| Live updates page (live blog) | 5/5 | 0.6 | 5/5 | 6 | 5/5 | 0.4 | 5/5 | 5.6 | 0 |
+| Article with margin notes (sidenotes) | 5/5 | 0.2 | 5/5 | 5.4 | 5/5 | 0.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

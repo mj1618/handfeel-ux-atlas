@@ -86,3 +86,4 @@ One column: form, result, chart, figures, orders as cards with the change at the
 - [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
 - [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md): Every rate is a line in time: plan the next one now, and old orders keep theirs.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- Alternative to [Backfill past records](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/backfill.md) in Automation overviews and runs: After a rule changes, see every older record it got wrong, before and after, and correct them.

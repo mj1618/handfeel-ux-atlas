@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation list with status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-table .name { color: var(--text); font-weight: var(--fw-medium); text-decoration: none; display: inline-block; justify-self: start; padding-block: 4px; margin-block: -4px; } .ui-table .name:hover { text-decoration: underline; }
+  .auto td { vertical-align: middle; } .auto .ui-two small { white-space: normal; }
+  .auto .col-on, .auto .col-more { width: 1%; white-space: nowrap; } .auto .col-more { padding-left: 0; }
+  .auto .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  /* the reason belongs to the row above it: no line between the two */
+  .auto tr:has(+ .why:not([hidden])) > td { border-bottom-color: transparent; } .auto tr:has(+ .why:not([hidden])):hover { background: none; }
+  .auto .why > td { height: auto; padding-top: 0; padding-bottom: 14px; } .auto .why:hover { background: none; }
+  .why__in { display: flex; gap: 12px 16px; align-items: center; } .why__in > .ui-icon { flex: none; color: var(--bad); } .why__in.is-warn > .ui-icon { color: var(--warn); } .why__in.is-good > .ui-icon { color: var(--good); }
+  .why__text:focus { outline: none; } .why__text { flex: 1; min-width: 0; margin: 0; max-width: 76ch; text-wrap: pretty; } .why__in .ui-progress { width: 160px; flex: none; }
+  .none { padding: 24px 0; color: var(--text-muted); }
+  .preset { display: grid; gap: 0; width: min(100%, 560px); margin: 20px auto 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid var(--line); } .preset li { display: flex; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .preset .ui-two { flex: 1; }
+  @container ui-table (max-width: 640px) {
+    .auto.ui-table--reflow tbody tr:not(.why):not(.ui-table__group) { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 2px 12px; }
+    .auto.ui-table--reflow [data-m="title"] { grid-column: 1; } .auto.ui-table--reflow [data-m="end"] { grid-column: 2; grid-row: 1; } .auto.ui-table--reflow [data-m="meta"] { grid-column: 1; grid-row: 2; margin-top: 4px; } .auto.ui-table--reflow [data-m="meta-end"] { grid-column: 2; grid-row: 2; }
+    .auto.ui-table--reflow [data-m="meta"] .ui-two { display: block; } .auto [data-m="meta"] .ui-two > span { display: inline; } .auto [data-m="meta"] .ui-two > small { display: inline; font-size: inherit; } .auto [data-m="meta"] .ui-two > small::before { content: ". "; }
+    .auto.ui-table--reflow tbody tr:has(+ .why:not([hidden])) { border-bottom-color: transparent; padding-bottom: 4px; }
+    .auto.ui-table--reflow tbody tr.why:not([hidden]) { display: block; padding: 4px 2px 16px; } .auto.ui-table--reflow tbody tr.why > td { display: block; padding: 0; } .auto.ui-table--reflow tbody tr[hidden] { display: none; }
+    .why__in { flex-wrap: wrap; align-items: start; } .why__in > .ui-icon { margin-top: 2px; } .why__text { flex: 1 1 calc(100% - 40px); } .why__in .ui-btn, .why__in .ui-progress { width: 100%; }
+    .auto.ui-table--reflow tbody tr.ui-table__group { padding-inline: 12px; }
+  }
+  @media (max-width: 640px) { .ui-toolbar .ui-control { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Automations</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New automation</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div id="have" class="ui-stack">
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find an automation" aria-label="Find an automation" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow auto"><thead><tr><th scope="col">Automation</th><th scope="col">Last run</th><th scope="col">Next run</th><th scope="col" class="is-num">Last 30 days</th><th scope="col" class="col-on">On</th><th scope="col" class="col-more"><span class="ui-sr">More</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="none" id="none" hidden></p>
+  </div>
+  <div id="nothing" hidden><div class="ui-empty"><i data-ui-art="done"></i><h3>No automations yet</h3><p>Let the routine work run by itself. These three suit most shops.</p>
+    <ul class="preset"><li><span class="ui-two ui-two--wrap"><span>Shipping text</span><small>When an order is sent, text the tracking link</small></span><button class="ui-btn ui-btn--sm" data-set="Shipping text">Set up</button></li><li><span class="ui-two ui-two--wrap"><span>Payment reminder</span><small>When an invoice is 7 days late, email the customer</small></span><button class="ui-btn ui-btn--sm" data-set="Payment reminder">Set up</button></li><li><span class="ui-two ui-two--wrap"><span>Review request</span><small>10 days after delivery, ask for a review</small></span><button class="ui-btn ui-btn--sm" data-set="Review request">Set up</button></li></ul></div></div>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="more" popover>
+  <div class="ui-menu__label" id="more-t"></div>
+  <button class="ui-menu__item" data-do="runs"><i data-ui-icon="history"></i><span>See its runs</span></button>
+  <button class="ui-menu__item" data-do="now" id="more-now"><i data-ui-icon="play"></i><span>Run now</span></button>
+  <button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit steps</span></button>
+  <button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Duplicate</span></button>
+</div>
+
+<dialog class="ui-dialog ui-dialog--sm" id="sign" aria-labelledby="sign-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sign-t">Connect Bramble Books again</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p style="margin:0">Bramble Books asks for a new sign-in every 90 days. A window opens where you do that.</p><p style="margin:12px 0 0">9 of the 11 waiting orders then get their invoice by email. Two are left out: one was cancelled, one has an invoice made by hand.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sign-go">Sign in and make 9 invoices</button></div>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sm" id="off" aria-labelledby="off-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="off-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What happens to those already scheduled">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="send" checked autofocus><span class="ui-choice__text"><span id="off-a"></span><span class="ui-small ui-muted">No new ones are added</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="rest" value="stop"><span class="ui-choice__text"><span id="off-b"></span><span class="ui-small ui-muted">You find them in Runs, as cancelled</span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it on</button><button class="ui-btn ui-btn--primary" data-ui-close="off">Turn off</button></div>
+</dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with an online shop. Its books are in Bramble Books. It is Monday 28 December, 10:40 am. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let list, run = 0;
+  const base = () => [
+    { id: 'invoice', name: 'Invoice for new orders', when: 'When an order comes in, make an invoice in Bramble Books and email it', last: 'Today, 10:31 am', note: 'Stopped at step 3 of 5', failedNow: true, next: 'With the next order', runs: 404, failed: 12, on: true,
+      why: { kind: 'bad', text: '<b>Bramble Books signed us out on Sunday at 6:12 pm.</b> 11 orders have no invoice yet.', btn: 'Connect again', act: 'sign' } },
+    { id: 'quote', name: 'Quote follow-up', when: '3 days after a quote is sent, ask if there are questions', last: 'Tue 22 Dec, 4:05 pm', note: 'Email sent', next: 'With the next quote', runs: 97, failed: 0, on: true,
+      why: { kind: 'warn', text: '<b>Nothing for 6 days. Usually about 4 a day.</b> The quote form was renamed on 22 Dec, and this automation still waits for the old one.', btn: 'Use the new form', act: 'form' } },
+    { id: 'ship', name: 'Shipping text', when: 'When an order is sent, text the tracking link', last: 'Today, 10:24 am', note: 'Text sent for order 4320', next: 'With the next parcel', runs: 404, failed: 1, on: true },
+    { id: 'confirm', name: 'Order confirmation', when: 'When an order is placed, email what was bought', last: 'Today, 10:31 am', note: 'Email sent for order 4326', next: 'With the next order', runs: 404, failed: 1, on: true },
+    { id: 'remind', name: 'Payment reminder', when: 'Every day at 8:00 am, email invoices that are 7 days late', last: 'Today, 8:00 am', note: '6 emails sent', next: 'Tomorrow, 8:00 am', runs: 30, failed: 0, on: true, sched: true },
+    { id: 'stock', name: 'Low stock list', when: 'Every weekday at 7:00 am, send Marcus what to reorder', last: 'Today, 7:00 am', note: 'Nothing was low, so nothing was sent', next: 'Tomorrow, 7:00 am', runs: 21, failed: 0, on: true, sched: true },
+    { id: 'review', name: 'Review request', when: '10 days after delivery, ask for a review', last: 'Today, 10:00 am', note: '4 emails sent', next: 'Today, 2:00 pm', runs: 239, failed: 0, on: true, queue: 12, sched: true },
+    { id: 'sales', name: 'Weekly sales summary', when: 'Every Monday at 7:00 am, email the team', last: 'Today, 7:00 am', note: 'Sent to 5 people', next: 'Mon 4 Jan, 7:00 am', runs: 4, failed: 0, on: true, sched: true },
+    { id: 'bday', name: 'Birthday voucher', when: 'On a customer’s birthday, email a $10 voucher', last: '30 Nov, 9:00 am', note: 'Voucher sent', next: 'Not while it is off', runs: 0, failed: 0, on: false, sched: true },
+  ];
+  const isAtt = (a) => a.why && !a.quiet;
+  const none = 'It has not run yet';
+  function start(state) {
+    run++; list = base(); $('#q').value = '';
+    if (state === 'all-well') list.forEach((a) => { if (a.why) { delete a.why; delete a.failedNow; a.failed = 0; a.last = a.id === 'invoice' ? 'Today, 10:31 am' : 'Today, 9:12 am'; a.note = a.id === 'invoice' ? 'Invoice emailed for order 4326' : 'Email sent to Tran Dental'; } if (['ship', 'confirm'].includes(a.id)) a.failed = 0; });
+    if (state === 'never-ran') { const w = base().filter((a) => ['ship', 'remind', 'review'].includes(a.id)); list = w.map((a) => ({ ...a, last: none, note: a.id === 'remind' ? 'First time tomorrow' : 'Turned on today, 10:20 am', runs: 0, failed: 0, queue: 0, next: a.id === 'review' ? '10 days after the next delivery' : a.next })); }
+    if (state === 'no-automations') list = [];
+    draw();
+    if (state === 'turning-off') queueMicrotask(() => requestAnimationFrame(() => askOff(list.find((a) => a.id === 'review'))));
+  }
+  const runs = (a) => `<span class="ui-two" style="justify-items:end"><span>${a.runs.toLocaleString('en-AU')} ${a.runs === 1 ? 'run' : 'runs'}</span>${a.failed ? `<small class="bad">${a.failed} failed</small>` : ''}</span>`;
+  const lastCell = (a) => `<span class="ui-two ui-two--wrap"><span class="${a.failedNow ? 'bad' : ''}">${a.last}</span><small>${a.note}</small></span>`;
+  const whyIn = (a) => { const w = a.why; return `<div class="why__in ${w.kind === 'warn' ? 'is-warn' : w.kind === 'good' ? 'is-good' : ''}">${w.kind === 'busy' ? '<span class="ui-spinner" role="img" aria-label="Working"></span>' : icon(w.kind === 'good' ? 'check-circle' : 'alert')}<p class="why__text" tabindex="-1">${w.text}</p>${w.max ? `<progress class="ui-progress" max="${w.max}" value="${w.n}" aria-label="Invoices made"></progress>` : ''}${w.btn ? `<button class="ui-btn ${w.act === 'sign' ? 'ui-btn--primary' : ''}" data-fix="${a.id}">${w.btn}</button>` : ''}</div>`; };
+  const row = (a) => `<tr data-id="${a.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><a class="name" href="#runs-${a.id}" data-open="${a.id}">${ui.mark(a.name, $('#q').value.trim())}</a><small>${a.when}</small></span></td><td data-m="meta" data-cell="last">${lastCell(a)}</td><td data-cell="next">${a.on ? a.next : '<span class="ui-muted">Not while it is off</span>'}</td><td class="is-num" data-cell="runs">${runs(a)}</td><td class="col-on" data-m="end"><input class="ui-switch" type="checkbox" role="switch" data-switch="${a.id}" aria-label="${esc(a.name)}" ${a.on ? 'checked' : ''}></td><td class="col-more" data-m="meta-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-id="${a.id}" aria-label="More for ${esc(a.name)}">${icon('more')}</button></td></tr><tr class="why" data-why="${a.id}" ${a.why ? '' : 'hidden'}><td colspan="6">${a.why ? whyIn(a) : ''}</td></tr>`;
+  function lead() {
+    const g0 = $('[data-g="0"]'); if (g0) g0.textContent = list.some(isAtt) ? 'Needs you' : 'Repaired just now';
+    const bad = list.filter(isAtt).length, on = list.filter((a) => a.on).length;
+    $('#lead').textContent = !list.length ? '' : bad ? `${bad} of ${on} need${bad === 1 ? 's' : ''} you. The others are working.` : list.every((a) => !a.runs) ? `${on} on. They start with the next order, delivery or invoice.` : `All ${on} are working.`;
+  }
+  /* groups are made once per visit: a repaired row stays where it was, so nothing jumps under the pointer */
+  function draw() {
+    const q = $('#q').value.trim(), hit = list.filter((a) => ui.matches(`${a.name} ${a.when}`, q));
+    list.forEach((a) => { a.group ??= a.why ? 0 : a.on ? 1 : 2; });
+    $('#have').hidden = !list.length; $('#nothing').hidden = !!list.length; $('#new').hidden = !list.length;
+    const parts = [0, 1, 2].map((g) => hit.filter((a) => a.group === g)), names = ['Needs you', 'Working', 'Off'], many = parts.filter((p) => p.length).length > 1;
+    $('#rows').innerHTML = parts.map((p, g) => (p.length ? (many ? `<tr class="ui-table__group"><td colspan="6"><b data-g="${g}">${names[g]}</b> ${p.length}</td></tr>` : '') + p.map(row).join('') : '')).join('');
+    $('.auto').hidden = !hit.length; $('#none').hidden = !!hit.length || !list.length; $('#none').textContent = `No automation matches “${q}”.`;
+    lead();
+  }
+  const setWhy = (a) => { const tr = $(`[data-why="${a.id}"]`); if (!tr) return; tr.hidden = !a.why; tr.firstElementChild.innerHTML = a.why ? whyIn(a) : ''; ui.enhance(tr); };
+  const setCells = (a) => { const tr = $(`tr[data-id="${a.id}"]`); if (!tr) return; $('[data-cell="last"]', tr).innerHTML = lastCell(a); $('[data-cell="runs"]', tr).innerHTML = runs(a); $('[data-cell="next"]', tr).innerHTML = a.on ? a.next : '<span class="ui-muted">Not while it is off</span>'; $('[data-switch]', tr).checked = a.on; };
+
+  $('#q').addEventListener('input', draw);
+  $('#rows').addEventListener('click', (e) => {
+    const f = e.target.closest('[data-fix]'), o = e.target.closest('[data-open]');
+    if (f) { const a = list.find((x) => x.id === f.dataset.fix); if (a.why.act === 'sign') return ui.open('sign', f); return newForm(a); }
+    if (o) { e.preventDefault(); ui.toast(`Opens the runs of “${list.find((x) => x.id === o.dataset.open).name}”`, { kind: 'info' }); }
+  });
+  async function newForm(a) {
+    const old = a.why; a.quiet = true; a.why = { kind: 'good', text: '<b>It waits for the new form now.</b> 19 quotes were sent since 22 Dec without a follow-up. <a class="ui-link" href="#past" data-past>Look at those 19</a>' }; setWhy(a); lead(); $('.why__text', $(`[data-why="${a.id}"]`)).focus({ focusVisible: false });
+    ui.toast('Quote follow-up uses the new form', { kind: 'good', action: 'Undo', onAction() { a.quiet = false; a.why = old; setWhy(a); lead(); } });
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-past]')) { e.preventDefault(); ui.toast('Opens the 19 quotes, to choose who still gets the email', { kind: 'info' }); } const s = e.target.closest('[data-set]'); if (s) ui.toast(`Opens the set-up of “${s.dataset.set}”`, { kind: 'info' }); });
+  $('#new').addEventListener('click', () => ui.toast('Opens the list of templates and the step builder', { kind: 'info' }));
+
+  $('#sign-go').addEventListener('click', async (e) => {
+    const mine = run, b = e.currentTarget, a = list.find((x) => x.id === 'invoice'); if (b.getAttribute('aria-busy')) return;
+    b.setAttribute('aria-busy', 'true'); await wait(1100); b.removeAttribute('aria-busy'); if (mine !== run) return; ui.close('sign');
+    a.why = { kind: 'busy', text: '<b>Connected.</b> Making the invoices that were missing: <span data-n>0 of 9</span>', n: 0, max: 9 }; setWhy(a); $('[data-why="invoice"] .why__text')?.focus({ focusVisible: false });
+    for (let i = 1; i <= 9; i++) { await wait(260); if (mine !== run) return; a.why.n = i; const tr = $('[data-why="invoice"]'); if (tr && $('[data-n]', tr)) { $('[data-n]', tr).textContent = `${i} of 9`; $('progress', tr).value = i; } }
+    a.quiet = true; a.failedNow = false; a.failed = 1; a.last = 'Today, 10:41 am'; a.note = 'Invoice emailed for order 4326'; a.why = { kind: 'good', text: '<b>9 invoices are made and emailed.</b> Two orders were left out: 4318 was cancelled, 4322 has an invoice already.' };
+    setWhy(a); setCells(a); lead(); ui.say('9 invoices are made and emailed. Two orders were left out');
+  });
+
+  /* the switch works at once, but asks when something is already on its way */
+  let asking;
+  function askOff(a) { asking = a; $('#off-t').textContent = `Turn off “${a.name}”?`; $('#off-a').textContent = `Still send the ${a.queue} that are scheduled`; $('#off-b').textContent = `Cancel those ${a.queue} too`; $('[name="rest"]').checked = true; ui.open('off', $(`[data-switch="${a.id}"]`)); }
+  $('#off').addEventListener('close', () => {
+    const a = asking, sw = $(`[data-switch="${a.id}"]`); if ($('#off').returnValue !== 'off') { if (sw) sw.checked = true; return; }
+    const stop = $('[name="rest"]:checked').value === 'stop', was = a.queue; turn(a, false, stop ? `“${a.name}” is off, ${was} cancelled` : `“${a.name}” is off. ${was} are still sent`, () => { a.queue = was; }); if (stop) a.queue = 0;
+  });
+  function turn(a, on, text, back) { a.on = on; setCells(a); lead(); ui.toast(text, { kind: on ? 'good' : undefined, action: 'Undo', onAction() { a.on = !on; back?.(); setCells(a); lead(); } }); }
+  $('#rows').addEventListener('change', (e) => {
+    const s = e.target.closest('[data-switch]'); if (!s) return; const a = list.find((x) => x.id === s.dataset.switch);
+    if (!s.checked && a.queue) { s.checked = true; return askOff(a); }
+    turn(a, s.checked, s.checked ? `“${a.name}” is on. Nothing is sent for the time it was off` : `“${a.name}” is off`);
+  });
+
+  let menuFor;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu="more"]'); if (b) { menuFor = list.find((x) => x.id === b.dataset.id); $('#more-t').textContent = menuFor.name; $('#more-now').hidden = !menuFor.sched || !menuFor.on; } }, true);
+  $('#more').addEventListener('click', async (e) => {
+    const d = e.target.closest('[data-do]')?.dataset.do, a = menuFor; if (!d) return;
+    if (d === 'now') { const mine = run; a.note = 'Running now'; a.last = 'Today, 10:41 am'; setCells(a); await wait(1400); if (mine !== run) return; a.note = 'Done, nothing was due'; a.runs++; setCells(a); return ui.say(`${a.name} has run`); }
+    ui.toast({ runs: `Opens the runs of “${a.name}”`, edit: `Opens the steps of “${a.name}”`, copy: `Made a copy of “${a.name}”. It is off` }[d], { kind: 'info' });
+  });
+  document.addEventListener('ui:state', () => start(ui.state));
+})();
+</script>
+</body>
+</html>

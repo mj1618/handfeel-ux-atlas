@@ -31,6 +31,7 @@
   .legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .legal ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; list-style: none; } .legal :is(a, .linkish) { display: inline-flex; align-items: center; min-height: 32px; } .legal .last { margin-left: auto; }
   .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
+  #cookies .ui-dialog__body { gap: 0; padding-block: 16px 12px; }
   @container (max-width: 640px) {
     .wrap { padding-inline: 16px; }
     .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; }
@@ -41,14 +42,14 @@
   .fact { display: grid; align-content: start; gap: 2px; padding: 12px 16px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; position: relative; }
   .fact:hover { background: var(--wash-1); } .fact small { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .fact .ui-icon { flex: none; transition: rotate var(--dur-2); } .fact b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .fact > span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   .fact[aria-expanded="true"] { background: var(--surface); border-color: var(--line-press); z-index: 1; } .fact[aria-expanded="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--surface); } .fact[aria-expanded="true"] .ui-icon { rotate: 180deg; }
-  .answer { grid-column: 1 / -1; order: 9; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 48px; padding: 20px 24px 22px; border: 1px solid var(--line-press); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface); } .answer[hidden] { display: none; }
+  .answer { grid-column: 1 / -1; order: 9; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 48px; padding: 20px 24px 22px; border: 1px solid var(--line-press); border-radius: 0 0 var(--r-lg) var(--r-lg); background: var(--surface); align-content: start; min-height: 204px; } .answer[hidden] { display: none; }
   .answer h3 { font-size: var(--fs-16); line-height: 24px; } .answer p { margin: 4px 0 0; } .answer .full { margin-top: 8px; } .answer .full a { display: inline-flex; align-items: center; min-height: 28px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .answer .ui-dl { margin: 0; }
   .find { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; } .find .ui-field { flex: 1 1 140px; min-width: 0; } #found { margin-top: 12px; } #found:empty { display: none; }
   .foot .legal { margin-top: 12px; }
   @container (max-width: 900px) {
     .facts { grid-template-columns: minmax(0, 1fr); padding-top: 8px; } .fact { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 0; min-height: 60px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } .fact small { grid-column: 1; } .fact small .ui-icon { position: absolute; right: 0; top: 24px; } .fact > * { padding-right: 28px; }
     .fact[aria-expanded="true"] { background: none; border-bottom-color: transparent; } .fact[aria-expanded="true"]::after { display: none; } .fact:hover { background: none; }
-    .answer { order: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; } .answer h3 { font-size: var(--fs-14); } .answer .full a { display: inline-flex; align-items: center; min-height: 44px; } .answer .full { margin-top: 0; }
+    .answer { order: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; min-height: 0; } .answer h3 { font-size: var(--fs-14); } .answer .full a { display: inline-flex; align-items: center; min-height: 44px; } .answer .full { margin-top: 0; }
   }
 </style>
 </head>
@@ -85,20 +86,22 @@
   const GOODS = [['Standing desk, 140&nbsp;cm', 499, 'desk c4'], ['Desk lamp', 59, 'lamp c2'], ['Filing cabinet', 169, 'cabinet'], ['27-inch monitor', 329, 'screen']];
   const goods = () => `<ul class="goods">${GOODS.map(([name, n, art]) => `<li>${pic(art)}<span class="ui-two"><span>${name}</span><small class="ui-num">${price(n)}</small></span></li>`).join('')}</ul>`;
   const rows = (list) => `<dl class="ui-dl ui-dl--rows">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  // This week by name: a general rule would send somebody to a closed door on New Year's Day
+  const HOURS = [['Today, public holiday', '9 am to 4 pm'], ['Tuesday, Wednesday', '8 am to 6 pm'], ['Thursday 31 Dec', '8 am to 3 pm, New Year’s Eve'], ['Friday 1 Jan', 'Closed, New Year’s Day'], ['Saturday', '9 am to 1 pm']];
   const PAGES = {
     delivery: () => ['Delivery costs and times', 'Order before 4 pm and it leaves the same day.', rows([['Parcels', `${price(9)}, free over ${price(150)}`], ['Carried to the room', `${price(29)} extra`], ['Arrives', 'Two days after you order']])],
     returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
     track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
     invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
-    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
-    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ...HOURS])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ...HOURS])],
     directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
     about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
     business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
     careers: () => ['Careers', 'Two jobs are open.', rows([['Warehouse team lead', 'Westbridge, full time'], ['Customer service', 'From home, part time']])],
-    terms: () => ['Terms of sale', 'What applies when you buy from us. Last changed on 1 October 2026.', ''],
-    privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
-    accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
+    terms: () => ['Terms of sale', 'What applies when you buy from us. Last changed on 1 October 2026.', rows([['Prices', 'Include tax. You pay the price of the day you order'], ['Sending back', 'Within 30 days, for free'], ['If it breaks', 'Repaired or replaced for two years']])],
+    privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', rows([['Orders and invoices', 'Seven years, for the tax office'], ['Your address', 'Until you delete your account'], ['Advertising', 'Only if you allow it in Cookie settings'], ['See or delete it', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>']])],
+    accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', rows([['Works', 'Every page with a keyboard, a screen reader and 200% text'], ['Not yet', 'Assembly drawings have no description'], ['Tell us', '<a class="ui-link" href="tel:55500142">5550 0142</a>']])],
     shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
     help: () => ['Help', 'What people ask most. For anything else, call or write.', rows([['Where is my order?', link('track', 'Track an order')], ['How do I send something back?', link('returns', 'Returns and refunds')], ['Can I talk to somebody?', link('contact', 'Contact us')]].map(([q, a]) => [q, a.replace('<a', '<a class="ui-link"')]))],
   };
@@ -115,6 +118,7 @@
     const main = $('main, .main', root); let here = '';
     const draw = (id, focus) => {
       const p = page(id); here = p ? id : '';
+      main.style.minHeight = '';
       main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
       $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       after(here); if (focus) { if (routed) scrollTo(0, 0); else if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' }); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
@@ -140,7 +144,7 @@
     ['returns', 'Returns', '30 days, free', 'Also when put together', 'You can send this chair back until 29 January', 'That is 30 days after it arrives. Leave it as it is: we pick it up, already put together, for free.', [['Pick-up', 'Free, on a day you choose'], ['Your money', 'Back within 5 working days'], ['Not possible for', 'Opened ink and toner']], 'The full returns policy'],
     ['track', 'Where is my order?', 'Look it up', 'With the order number', 'Look up an order', 'The number is in the email we sent when you ordered.', null, 'No number? Sign in to see your orders'],
     ['invoice', 'Paying', 'Card or invoice', 'Companies: 30 days', 'Pay by card now, or by invoice in 30 days', 'Invoices are for companies. Ask once, we answer within one working day, and it applies to every order.', [['Cards', 'No extra cost'], ['Invoice', 'Up to $2,000 to start with']], 'How paying by invoice works'],
-    ['contact', 'Talk to us', '5550 0142', 'Until 4 pm today', 'Call, or write and get an answer tomorrow', 'A person answers the phone, usually within a minute.', [['Phone', '<a href="tel:55500142">5550 0142</a>'], ['Email', '<a href="mailto:help@northline.example">help@northline.example</a>'], ['Working days', '8 am to 6 pm']], 'Showroom and all contacts'],
+    ['contact', 'Talk to us', '5550 0142', 'Until 4 pm today', 'Call, or write and get an answer tomorrow', 'A person answers the phone, usually within a minute.', [['Phone', '<a href="tel:55500142">5550 0142</a>'], ['Email', '<a href="mailto:help@northline.example">help@northline.example</a>'], ['This week', 'Closed Fri 1&nbsp;Jan. Sat 9&nbsp;am to 1&nbsp;pm']], 'Showroom and all contacts'],
   ];
   const RULES = { delivery: ['Free from $150', 'Below that it costs $9. Order by 4 pm and it leaves the same day.'], returns: ['Send anything back within 30 days', 'The 30 days start when it arrives. We pick up furniture for free, also when it is put together.'] };
   const ORDERS = { 4182: ['Arrives Wednesday 30 December', 'Standing desk, 140 cm. It left Westbridge this morning.'], 4190: ['Arrives Monday 4 January', 'Copy paper, 5 reams. We are packing it.'] };
@@ -150,10 +154,14 @@
   $('#legal').innerHTML = legal();
   /** One answer is open at a time. The row of facts never moves, so another press goes where the eye is. */
   function show(id) { open = id; $$('.fact').forEach((b) => b.setAttribute('aria-expanded', b.dataset.id === id)); $$('.answer').forEach((a) => { a.hidden = a.id !== `a-${id}`; }); }
+  // The second press of a double press must not land on a link in the answer that just opened
+  let pressed = -1000; $('.foot').addEventListener('click', (e) => { if (e.detail && e.timeStamp - pressed < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
   $('#facts').addEventListener('click', (e) => {
-    const b = e.target.closest('.fact'); if (!b) return; const top = b.getBoundingClientRect().top;
+    const b = e.target.closest('.fact'); if (!b) return; const top = b.getBoundingClientRect().top; pressed = e.timeStamp;
     show(open === b.dataset.id ? '' : b.dataset.id);
-    scrollBy(0, b.getBoundingClientRect().top - top); // on a phone the answer above closes: keep the pressed row under the finger
+    // On a phone the answer above closes: keep the pressed row under the finger, with room above it when the page cannot scroll that far
+    const moved = () => b.getBoundingClientRect().top - top, main = $('#one > main'); scrollBy(0, moved());
+    if (open && moved() < -1) main.style.minHeight = `${main.offsetHeight - moved()}px`;
     if (open) document.getElementById(`a-${open}`).scrollIntoView({ block: 'nearest' });
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && e.target.closest?.('.facts')) { const b = $(`.fact[data-id="${open}"]`); show(''); b.focus(); } });

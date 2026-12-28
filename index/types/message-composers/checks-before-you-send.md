@@ -4,7 +4,7 @@
 Beside your text: what does not match the order, and which questions are still open.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Reply boxes look for a missing file or an empty placeholder, and only once you press Send. Here the draft is compared with the order while you write, and each question of the customer ticks itself off with the words that answer it. Closest: Outlook asks about missing attachments on sending; ResQ, a research tool, asks you the questions first and writes the reply. It fails if ordinary wording is marked as wrong, or a question is ticked that was not really answered.
 
@@ -20,7 +20,7 @@ A new idea of this library, not seen in a product yet. Reply boxes look for a mi
 1. One frame, 12 px corners and a field-strength line. Pressing any empty part of it puts the cursor in the text; the focus ring goes round the whole frame
 2. At the right of it, 360 px wide, one list in two parts. “Does not match the order” is there only when needed
 3. A mismatch: “You wrote Thursday 31 December”, below “The order says it arrives on Wednesday 30 December”, and a button “Change to Wednesday 30 December”. The words are underlined in red in the text
-4. “Dana asked”: each question in her words. Answered: green tick and the sentence of yours that answers it. Open: empty circle, “No answer yet”
+4. “Dana asked”: each question in her words. Answered: green tick and the sentence of yours that answers it. Answered with a wrong fact: red triangle, “Answered, but not with what the order says”. Open: empty circle, “No answer yet”
 5. An open question has up to three ways on: do it (Attach invoice), Answer later, Leave out
 6. Next to Send: “2 open” or “All answered”
 
@@ -43,7 +43,11 @@ A new idea of this library, not seen in a product yet. Reply boxes look for a mi
 - Leave out strikes a question from the count; “Bring it back” undoes that
 - Sending is never blocked. With something open it asks once: Go back, or Send anyway. Go back selects the first wrong words
 - If the checks do not work, one line says so and writing and sending go on as usual
-- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were
+- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them
+- The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”
+- Whatever is put into the text for you (a name, a saved reply, a fix) goes in as one step, so Mod+Z takes it out again
+- A wrong fact and the question it answers count as one open point
+- Solving a point while the question on sending is open closes that question, so it never states something that is no longer true
 
 ## States
 
@@ -71,6 +75,7 @@ The list stands under the box at full width. “2 open” next to Send is what y
 - Tick, circle and triangle always stand next to words that say the same
 - Red words in the text have their explanation in the list, in the same order
 - The question on sending is an alert with the focus on Go back
+- After sending, the focus is on the sent message and Undo is the next Tab stop, so that a stray Space or Enter does not take the message back
 
 ## Wording
 
@@ -92,3 +97,12 @@ The list stands under the box at full width. “2 open” next to Send is what y
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.
 - [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
 - Alternative to [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+
+## Tested by agents, not by people
+
+- Feel: Like a colleague reading along: points at the wrong day, says what is right, and lets you decide.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.3 of 7
+- Easy: Correcting the date: both facts side by side and one button; Seeing at a glance which of the three questions is still open; Sending anyway: it asks once and then does it
+- Hard: The list takes a third of the width, and on a phone most of it is below the box; You have to trust that it read the text right; an unusual wording can stay open
+- Still open: The idea held up in this test: it caught a wrong date that no other option noticed, and own wordings such as “they come on 2 January” were read. The rules in the demo know one order; how often it is wrong on real replies is not known
+- Verdict: ship-with-caveats

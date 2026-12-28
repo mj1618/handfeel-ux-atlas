@@ -4,12 +4,12 @@
 Fields that changed since you last opened the record are highlighted, with the old value.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders, staff, projects and tickets that several people keep up to date.
 - Avoid when: People open a record once, or nearly everything changes every day.
 - Gains: Shows changes to people who did not ask; Old and new stand where they are used; Each person sees only what is new to them
-- Costs: Only the last state against the first: steps in between are not shown; You must store when each person last looked; A quick glance can count as seen
+- Costs: Only the last state against the first: steps in between are not shown; You must store when each person last looked; Nothing can be put back from here
 - Seen in: Smartsheet highlight changes, Google Docs, dot for changes since your last view
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/changes-since-last-visit.html (add `?state=since-october`, `?state=seen`, `?state=nothing-new`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/changes-since-last-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/changes-since-last-visit-phone.jpg)
@@ -77,3 +77,11 @@ The same page. The bar has two lines, with "Mark as seen" filling the rest of th
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+
+## Tested by agents, not by people
+
+- Feel: Like a colleague who underlined what is new. Nothing to open, nothing to search.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3.8 of 7
+- Easy: What is new is on the page without a press; The arrows go from change to change
+- Hard: A wrong value is seen here but must be repaired elsewhere; Steps in between are only counted, not shown
+- Verdict: ship

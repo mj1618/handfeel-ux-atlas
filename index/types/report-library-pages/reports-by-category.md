@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Accounting, shop, HR and booking products with a fixed set of 20 to 80 reports
 - Avoid when: Customers make reports themselves and there will be hundreds, with names nobody checks
 - Gains: One look shows everything that exists, without opening or typing; Each report keeps its place, so people find it again by where it stands; The lightest page to build and the quickest to load: only text
-- Costs: A long page: 58 reports are about four screens; Somebody has to choose the headings. Is "Commission" under Sales or Staff?; Says nothing about the figures or, for most reports, who made them. You open one to learn that
+- Costs: A long page: 58 reports are almost three screens at 1280, more on a phone; Somebody has to choose the headings. Is "Commission" under Sales or Staff?; Says nothing about the figures or, for most reports, who made them. You open one to learn that
 - Seen in: Xero report centre (headings that fold, stars, descriptions that can be hidden), QuickBooks Online standard reports (Business overview, Who owes you, What you owe), Delinea Platform report library (grouped by area)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/reports-by-category.html (add `?state=searched`, `?state=no-match`, `?state=no-access`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-category.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/report-library-pages/previews/reports-by-category-phone.jpg)
@@ -36,12 +36,12 @@ Rebuild it with the product's own components.
 - A starred report stands twice: under Starred and in its own area.
 - Starring makes the top group taller. The page scrolls by the same amount, so the row under the pointer stays there.
 - "Descriptions" off: names only, in three columns. The choice is remembered.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
-- When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. “Who left” finds the reports of a maker whose account is closed. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
+- When a report is found by a word that is not on the screen, its second line says why: "Also known as “debtors”", "Answers “How much stock do we throw away?”" or "Made by Colin Marsh, who left in August".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
+- A cross in the search box clears it and keeps the cursor there. Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
 
 ## States
 
@@ -94,7 +94,7 @@ The headings become rows of 52 px with their count and an arrow. Starred is open
 ## Tested by agents, not by people
 
 - Feel: Like a good table of contents: you read, press once and are there. It tells you little about a report until you open it.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 6.2 of 7
-- Easy: Names under plain headings: no wrong turn at either width; Back returns to the same place, with the row in focus
-- Hard: Who made a report is in the list only when two share a name; Four screens long without a search
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: Names under plain headings, no wrong turn in reading; Back returns to the same place, with the row in focus
+- Hard: Who made a report is in the list only when two share a name; Almost three screens at 1280 without a search
 - Verdict: ship

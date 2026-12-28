@@ -132,7 +132,7 @@
     if (key === 'date') $('date-say').hidden = !!text;
   }
   // Due dates lie ahead, so "2 jan" in December means the coming January. This runs before the date field reads the text.
-  dlg.addEventListener('change', (e) => { if (e.target !== f.date) return; const d = date.parse(f.date.value); if (d && d < date.today() && /^\d{1,2}(\s*[a-z]+|[/.-]\d{1,2})$/i.test(f.date.value.trim())) f.date.value = date.iso(date.addMonths(d, 12)); }, true);
+  dlg.addEventListener('change', (e) => { if (e.target !== f.date) return; const d = date.parse(f.date.value); if (d && d < date.today() && /^\d{1,2}(\s*[a-z]+|[/.-]\d{1,2})$/i.test(f.date.value.trim())) ui.write(f.date, date.text(date.addMonths(d, 12))); }, true);
   const number = () => +f.dist.value.trim().replace(',', '.').replace(/\s*h(ours?)?$/i, '');
   const checks = {
     name: () => { const n = f.name.value.trim().length; return !n ? 'Give the task a name' : n > 80 ? `Use at most 80 characters. This is ${n}.` : ''; }, // never cut off silently
@@ -192,7 +192,7 @@
   addEventListener('DOMContentLoaded', () => {
     const s = ui.state, fill = (n, d, k) => { f.name.value = n; f.date.value = ''; if (d) $('datebox').uiSet(d); f.dist.value = k; echo(); };
     drawTasks();
-    if (s === 'default') { overview(fill); clear(); return; }
+    if (s === 'default' || s === 'overview') { overview(fill); clear(); return; }
     $('page').hidden = false; $('states').hidden = true; ui.open(dlg, $('open'));
     if (s === 'filled' || s === 'saving' || s === 'failed' || s === 'unsaved') fill('Write the page texts', '2027-01-15', '8');
     if (s === 'error') { fill('', '2026-12-20', 'ten'); form.requestSubmit(); }

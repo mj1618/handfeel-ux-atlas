@@ -4,7 +4,7 @@
 A window in the corner with To, Subject and text, while the page behind stays usable.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Writing a new email from a record: order, deal, customer. You look things up while you write
 - Avoid when: You answer inside a conversation that is already open: a box under it is one step shorter
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. “Email Dana” on the order opens the window with her address and the subject filled in, and the cursor in the text
 2. Type a name in To: matches show name and address, Enter takes one. Any typed address becomes a token at a comma, Tab or Enter
-3. Write. The draft saves itself after each pause
+3. Write. The draft saves itself after each pause and is back after a reload, open or folded as you left it
 4. Fold the window down to look at another page part, or make it large for a long text
 5. Send. One thing at a time is checked; then the window goes and “Sent to Dana Whitlock” offers Undo for 10 seconds
 
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Opening another email folds the first one down. The bars stand side by side at the bottom, each with its subject
 - The button on the page changes to “Continue email to Dana” while a draft exists, so no second one is started by mistake
 - Large takes the middle of the screen, dims the page and blocks it. Escape makes it small again
+- Files can be attached with the paperclip or pasted into the text
 
 ## States
 
@@ -73,6 +74,7 @@ The window covers the screen: bar at the top, Send at the bottom above the keybo
 - A question before sending is an alert, and its safe answer has the focus
 - Each address token has a cross named “Remove Dana Whitlock”; the address is in the tooltip
 - “Draft saved” is a status region and does not take the focus
+- When the window goes away, the focus goes back to the button on the page that opened it
 
 ## Wording
 
@@ -97,3 +99,12 @@ The window covers the screen: bar at the top, Send at the bottom above the keybo
 - Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 - Alternative to [Block email editor](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns/built-in-blocks.md) in Email campaigns and sequences: Build the email from blocks: add, drag and type right in it, with settings at the side.
 - Alternative to [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.
+
+## Tested by agents, not by people
+
+- Feel: Roomy and calm: the order stays in view, and it speaks up only when a file or a subject is missing.
+- Reached 8 of 10 goals, 2.7 presses on average, ease 4.6 of 7
+- Easy: Looking up a number in the order while writing; The forgotten file: the question offers the right one, and Send has the focus afterwards; Leaving it: folded, closed or reloaded, the email is still there
+- Hard: On a phone it covers the page, so nothing can be looked up without folding; Asking a colleague means a second email that is not linked to the case; The tools in the foot are icons without words
+- Still open: No sending at a later time; combine it with the menu of Send later and undo send
+- Verdict: ship

@@ -4,7 +4,7 @@
 Three choices in one dialog, with a real price and delivery date before you save.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Travel, shops and marketplaces that serve many countries from one site
 - Avoid when: Only the language differs, or every country has its own site with fixed settings
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Prices are set per currency or converted once a day. Say which one is charged, and charge the one that is shown
 - A country whose currency you do not take gets a named fallback, such as US dollars
 - The country list: four suggestions on top, then all by alphabet in the page’s language. It finds UK, USA, Holland and names in their own language. Best match first
-- Text that is no country goes back to the last choice when the person leaves the field
+- Text that was typed but not chosen never passes for a choice. Leaving the field puts the last country back, with a line that says so, and Save is held once so that nobody saves the old country by mistake
 - Dates and numbers follow language and country together: €119.00 in English, 119,00 € in German
 - Remembered on the device, and in the account when signed in. The checkout’s delivery address wins over it, and says so
 
@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changed: currency noted, language offered
 - Something in the basket cannot be sent there: a warning under the country, with what happens to it: We will save it for later
 - Not delivered: We do not deliver to Brazil yet. You can still look around. Saving works, buying is off
-- No match in the list: No country by that name
+- No match in the list: No country by that name. Enter or Save then says Choose a country from the list. It is still Australia. The dialog stays open
 - Saved: the page and the button show the new choice, with a message and the way back
 - Saved without a change: the dialog just closes
 
@@ -91,3 +91,11 @@ A sheet from the bottom, with one field per line, and Cancel and Save always vis
 - [Country and region page](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Region suggestion banner](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+
+## Tested by agents, not by people
+
+- Feel: The only one that could change language, country and money separately. Slower, but no surprises.
+- Reached 8 of 10 goals, 3 presses on average, ease 5 of 7
+- Easy: Belgium, French and euros in five presses, with the price and the delivery date on show before Save; A new country brings its currency and says so, but leaves the language alone; Changing only the language works too
+- Hard: Four presses for the simplest change; The list knows countries, not cities: Brussels finds nothing
+- Verdict: ship

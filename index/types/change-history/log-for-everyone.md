@@ -4,12 +4,12 @@
 One list of everything everybody did, narrowed by name, kind of change and date.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Security, support and audits: questions about people, access and records you cannot name yet.
 - Avoid when: People only want the story of the record they are looking at.
 - Gains: Finds an act when the record is unknown; Also shows sign-ins, exports and access; Goes to an auditor as a file
-- Costs: Far from the record, so everyday users rarely open it; Too much to read without a filter; Storage, speed and access rights need real work
+- Costs: Far from the record, and nothing can be put back from here; Too much to read without a filter; Storage, speed and access rights need real work
 - Seen in: GitHub organisation audit log, Notion workspace audit log, QuickBooks Online audit log
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/log-for-everyone.html (add `?state=filtered`, `?state=entry-open`, `?state=export`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/log-for-everyone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/log-for-everyone-phone.jpg)
@@ -20,12 +20,12 @@ Rebuild it with the product's own components. Not tested yet.
 2. Search field, then three menus: Anyone, Any change, Last 30 days
 3. Number of entries, and "Clear filters" when something is set
 4. Entries under day headings that stay at the top: time, face or icon with the name, then a sentence: what was done and to whom, with old and new value on a second line
-5. An open entry: exact time, who and their role, place and device, reason, entry number, and at the right "Also in this visit"
+5. An open entry: exact time, who and their role, place and device, reason, entry number, and at the right "Also in this visit". For an import: how many values of which fields
 6. Foot: the time zone, how long entries are kept, that nobody can change them, and "Show 40 older"
 
 ## Flow
 
-1. Type a name, a field or a value. The list narrows 0.2 seconds after the last key and marks the words
+1. Type a name, a field or a value. The list narrows 0.2 seconds after the last key and marks the words. If older entries match too, a button under the list says how many: "Show 2 older matches"
 2. Choose a person, a kind or a period. A menu that is set gets a tint and shows its value
 3. Press an entry: it opens in place, the others stay where they are. Only one is open at a time
 4. "Everything about Hannah" filters the log to that record since January
@@ -35,8 +35,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Newest first, grouped by day, starting with the last 30 days
 - All words must match, in any order, in the name, the act, the record and both values
-- Filters add up and are kept in the address, so the view can be sent to somebody
-- A mass change is one entry with its size ("Changed 254 values for 212 staff"), not 254 entries. It is still found by the name of everybody in it: "Includes Hannah Whitlock: phone, home address, manager"
+- Filters add up. Keep them in the address, so the view can be sent to somebody
+- A mass change is one entry with its size ("Changed 254 values for 212 staff"), not 254 entries. It is still found by the name of everybody in it, and then shows the old and new values of that person under "Includes Hannah Whitlock"
 - Failed sign-ins are the only coloured entries
 - Entries cannot be edited or deleted by anybody, including the owner
 - Values that a reader may not see show as "Hidden", with who and when still there
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Filtered: everything about one person since January
 - Entry open: details, reason and the rest of that visit
 - Export: the dialog with the filter repeated
-- No match: repeats the filter, offers a longer period and "Clear filters"
+- No match: repeats the filter and offers "Clear filters". If something older matches, a button shows it
 
 ## Keyboard
 
@@ -85,4 +85,14 @@ Search over the full width, the menus below it. Each entry has name and time on 
 - [Timeline with collapsed repeats](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md) in Activity and timelines: The same event many times in a row becomes one line with a count.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.
+- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
 - Alternative to [Pipeline changes this week](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md) in Sales pipelines: A chart from last week's total to today's. Press a step to see its deals.
+
+## Tested by agents, not by people
+
+- Feel: Strong for asking, useless for repairing. Typing a name does nearly all the work.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.2 of 7
+- Easy: A name in the search box brings up everything about that person; An import with 254 values stays one entry and still shows the values of the person searched for
+- Hard: Nothing can be put back, and no link leads to the record; Sign-ins and leave stand between the changes until you filter
+- Still open: An entry has no link to the record it is about. Add one in a product, so that people can go and repair it.
+- Verdict: ship

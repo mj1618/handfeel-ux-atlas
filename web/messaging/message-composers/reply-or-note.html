@@ -81,19 +81,23 @@ function composer(host, o) {
     host, form, input, send, tray, files: [], allowed: null, marks: () => [], ready: () => !!(input.value.trim() || box.files.some((f) => !f.bad)),
     get text() { return input.value.trim(); }, get raw() { return input.value; },
     set(text, focus = true) { input.value = text; box.ask(null); if (focus) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); if (focus) input.scrollTop = input.scrollHeight; o.typed?.(box, false); },
-    insert(from, to, text) { input.focus({ preventScroll: true }); input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); },
+    /* Goes in as if it was typed, so that Ctrl+Z takes it out again */
+    insert(from, to, text) { input.focus({ preventScroll: true }); input.setSelectionRange(from, to); if (from === to && !text) return; if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); } },
+    /* Brings a message back. What was typed in the meantime stays, below it. */
+    restore(text, files = []) { const since = box.text, more = box.files.filter((f) => !files.some((x) => x.name === f.name)); box.files = [...files, ...more]; box.drawFiles(); box.set(since ? `${text}\n\n${since}` : text); },
     note(html, kind = '') { const cls = `mc__note${kind ? ` is-${kind}` : ''}`; if (note.className !== cls) note.className = cls; if (note._html !== html) { note._html = html; note.innerHTML = html; } return note; },
+    note_: () => (note.innerHTML ? note._html : ''),
     /* A question below the send button, so that a double press on Send cannot land on an answer. actions: [[label, fn]]. The text goes nowhere until one is pressed. */
     ask(text, actions = []) { askBar.hidden = !text; if (!text) return askBar.replaceChildren(); askBar.innerHTML = `${icon('alert')}<p>${text}</p><div>${actions.map(([label], i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${esc(label)}</button>`).join('')}</div>`; $$('button', askBar).forEach((b) => { b.onclick = () => { box.ask(null); actions[b.dataset.i][1](); }; }); },
     get asking() { return !askBar.hidden; },
     draw() {
       input.style.height = 'auto'; const h = input.scrollHeight, max = parseFloat(getComputedStyle(input).maxHeight); if (h) { input.style.height = `${Math.min(max, h)}px`; input.style.overflowY = h > max ? 'auto' : 'hidden'; }
       let html = '', at = 0; for (const m of box.marks().filter((m) => m.end > m.start).sort((a, b) => a.start - b.start)) { if (m.start < at) continue; html += `${esc(input.value.slice(at, m.start))}<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; }
-      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready());
+      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready()); box.keep?.();
     },
     drawFiles() { tray.hidden = !box.files.length; tray.innerHTML = box.files.map((f) => o.tile?.(f) ?? `<span class="ui-token${f.bad ? ' ui-token--bad' : ''}">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${f.bad ? 'too big' : esc(f.small ?? '')}</small><button type="button" data-off="${f.id}" aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></span>`).join(''); },
-    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
-    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
+    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.ask(null); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
+    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.ask(null); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
     real(f) { box.add({ name: f.name, small: size(f.size), bad: f.size > MAX, img: /^image\//.test(f.type) ? URL.createObjectURL(f) : '' }); },
     clear() { box.files = []; box.drawFiles(); box.set('', false); box.note(''); },
     submit() { if (!box.ready()) { input.focus(); return o.refused?.(box); } if (box.asking) return $('button', askBar).focus(); o.send(input.value.trim(), box); },
@@ -112,6 +116,16 @@ function composer(host, o) {
   for (const t of ['click', 'keydown']) $('[data-attach]', host).addEventListener(t, () => { menuFor = box; }, true);
   let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
   box.draw(); return box;
+}
+/* What is being written survives a reload: kept for this tab until it is sent. start fills the box when nothing was kept. */
+function remember(box, key, start, more = {}) {
+  if (ui.state !== 'default') return; const K = `composer-draft-${key}`, OLD = '<span>Your text from before is still here.</span>'; let old = null, first = '';
+  const look = () => JSON.stringify({ text: box.raw, files: box.files.filter((f) => !f.bad).map(({ name, small }) => ({ name, small })), ...more.get?.() });
+  try { old = JSON.parse(sessionStorage.getItem(K)); } catch { /* no storage: nothing is kept */ }
+  if (old) { more.set?.(old); box.files = old.files.map((f) => ({ id: `f${++serial}`, ...f })); box.drawFiles(); box.set(old.text, false); if (!box.note_()) { box.note(OLD); box.input.addEventListener('input', () => { if (box.note_() === OLD) box.note(''); }, { once: true }); } }
+  else { start(); first = look(); }
+  box.forget = () => { try { sessionStorage.removeItem(K); } catch { /* see below */ } };
+  box.keep = () => { if (!box.input.offsetParent) return; const s = look(); try { if (s === first || (!box.text && !box.files.length && !more.any?.())) sessionStorage.removeItem(K); else sessionStorage.setItem(K, s); } catch { /* see above */ } };
 }
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="attach" popover aria-label="Attach a file"><div class="ui-menu__label">From order #4182</div>${[['INV-2046.pdf', '84 KB'], ['Delivery note 4182.pdf', '61 KB'], ['Assembly video.mov', '64 MB', 1]].map(([n, s, bad]) => `<button class="ui-menu__item" type="button" data-file="${n}|${s}|${bad ?? ''}">${icon(bad ? 'video' : 'file')}<span class="ui-two"><span>${n}</span><small>${s}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" id="browse">${icon('upload')}<span>Choose from this computer</span></button></div><input type="file" id="pick" multiple hidden aria-label="Choose files">`);
 $('#attach').addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) { const [name, small, bad] = b.dataset.file.split('|'); setTimeout(() => menuFor.add({ name, small, bad: !!bad })); } });
@@ -142,6 +156,8 @@ function mentions(box, on = () => true) {
   const nav = steer(input, list, { close() { refused = true; shut(); }, pick(x) { const to = input.selectionStart, from = input.value.slice(0, to).lastIndexOf('@'); shut(); box.insert(from, to, `@${x.dataset.name} `); } });
   box.nav = nav;
   const look = () => {
+    /* "@tom " typed to the end without picking: when only one person has that first name, it is meant */
+    const end = input.selectionStart, whole = /(?:^|\s)@(\p{L}+) $/u.exec(input.value.slice(0, end)), one = whole && on() && !refused ? TEAM.filter((p) => p.name.split(' ')[0].toLowerCase() === whole[1].toLowerCase()) : []; if (one.length === 1) { shut(); return box.insert(end - whole[1].length - 1, end, `${one[0].name} `); }
     const q = typed(); if (q === null) { refused = false; return shut(); } if (!q) refused = false; if (refused) return;
     const hits = [...TEAM, { name: 'everyone', job: 'Tells all 6 people here', all: true }].filter((p) => p.name.toLowerCase().split(' ').some((w) => w.startsWith(q)));
     if (!hits.length) return shut(); list.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-name="${p.name}">${p.all ? `<span class="ui-avatar" aria-hidden="true">${icon('users', 'sm')}</span>` : face(p)}<span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${p.job}</small></span></div>`).join(''); list.hidden = false; nav.show(true);
@@ -180,22 +196,24 @@ function tell() {
   if (!box.raw.trim() && kept[other].text.trim()) { const n = box.note(`<span>Your ${other} is kept.</span> <button class="words" type="button">Use its text here</button>`); $('.words', n).onclick = () => { box.set(kept[other].text); }; }
   else box.note('');
 }
-box.form.addEventListener('ui:change', (e) => { if (WORDS[e.detail.value]) turn(e.detail.value); });
+box.form.addEventListener('ui:change', (e) => { if (WORDS[e.detail.value]) turn(e.detail.value); }); for (const k in tabs) tabs[k].addEventListener('click', () => box.input.focus({ preventScroll: true }));
 document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, [contenteditable]')) return; const to = { r: 'reply', n: 'note' }[e.key.toLowerCase()]; if (to) { e.preventDefault(); turn(to); } });
 
 function send(text) {
   const who = named(text).map((m) => text.slice(m.start + 1, m.end));
-  if (mode === 'reply' && who.length && !holdBack) return box.ask(`<b>You mention ${esc(who[0])}, who is on the team.</b> Dana would read this.`, [['Make it an internal note', () => { const f = box.files; box.files = []; box.drawFiles(); box.set('', false); turn('note'); box.files = f; box.drawFiles(); box.set(text); }], ['Send to Dana anyway', () => { holdBack = true; send(text); }]]), $('.mc__ask button', box.form).focus();
+  if (mode === 'reply' && who.length && !holdBack) return box.ask(`<b>You mention ${esc(who[0])}, who is on the team.</b> Dana would read this.`, [['Make it an internal note', () => { const f = box.files; box.files = []; box.drawFiles(); box.set('', false); turn('note'); box.restore(text, f); }], ['Send to Dana anyway', () => { holdBack = true; send(text); }]]), $('.mc__ask button', box.form).focus();
   if (mode === 'reply' && raced) return box.ask('<b>Priya has just answered Dana.</b> Read her reply first, so that Dana does not get two.', [['Discard mine', () => { raced = false; box.clear(); also.hidden = true; box.input.focus(); }], ['Send mine as well', () => { raced = false; also.hidden = true; send(text); }]]), $('.mc__ask button', box.form).focus();
   holdBack = false; const m = { id: `m${++serial}`, who: ME, kind: mode === 'note' ? 'note' : 'mine', sub: mode === 'note' ? '' : 'to Dana', at: now(), text, files: box.files.filter((f) => !f.bad) }, files = box.files, was = mode;
   m.foot = `${was === 'note' ? '' : '<span>Sent to Dana</span>'}<button class="words" type="button" data-undo="${m.id}">Undo</button>`; LOG.push(m); box.clear(); kept[was] = { text: '', files: [] }; draw();
   const timer = setTimeout(() => { m.foot = was === 'note' ? (named(text).length ? `<span>${esc(who.join(', '))} was told</span>` : '') : '<span>Sent to Dana</span>'; m.undo = null; draw(); }, 10000);
-  m.undo = () => { clearTimeout(timer); LOG.splice(LOG.indexOf(m), 1); draw(); if (mode !== was) turn(was, false); box.files = files; box.drawFiles(); box.set(text); ui.say(was === 'note' ? 'Note taken back' : 'Reply taken back. It was not sent.'); };
-  ui.say(was === 'note' ? 'Note added. Only the team sees it.' : 'Sent to Dana'); turn('reply', false); box.input.focus({ preventScroll: true });
+  m.undo = () => { clearTimeout(timer); LOG.splice(LOG.indexOf(m), 1); draw(); if (mode !== was) turn(was, false); box.restore(text, files); ui.say(was === 'note' ? 'Note taken back' : 'Reply taken back. It was not sent.'); };
+  ui.say(was === 'note' ? 'Note added. Only the team sees it.' : 'Sent to Dana'); turn('reply', false); box.input.focus({ preventScroll: true }); box.form.scrollIntoView({ block: 'nearest' });
 }
 
 let raced = false; draw(); turn('reply', false);
-if (ui.state === 'default') box.set('Hi Dana,\n\nYour six chairs arrive on Wednesday 30 December, between 9 am and 1 pm.', false);
+remember(box, 'reply-or-note', () => box.set('Hi Dana,\n\nYour six chairs arrive on Wednesday 30 December, between 9 am and 1 pm.', false), {
+  get: () => { const o = mode === 'note' ? 'reply' : 'note'; return { mode, other: { text: kept[o].text, files: kept[o].files.filter((f) => !f.bad).map(({ name, small }) => ({ name, small })) } }; },
+  set: (old) => { if (old.mode === 'note') turn('note', false); kept[old.mode === 'note' ? 'reply' : 'note'] = old.other; turn(mode, false); }, any: () => !!kept[mode === 'note' ? 'reply' : 'note'].text.trim() });
 if (ui.state === 'note') { turn('note', false); box.set('@Tom Arden is there a lift at Banksia Dental? Dana wants the chairs on level 2.', false); }
 if (ui.state === 'switched') { box.set('Hi Dana,\n\nI am checking the stairs with our driver and', false); turn('note', false); }
 if (ui.state === 'mentions-colleague') { box.set('@Tom Arden can you check the stairs at Banksia Dental? She sounds annoyed.', false); box.submit(); }

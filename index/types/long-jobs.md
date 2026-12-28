@@ -3,8 +3,8 @@
 
 Start something that takes minutes, carry on, and come back to a clear result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -13,8 +13,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a batch of more than about 20 can fail in part: **Partial success result** (`partly-done`). It shows the few that failed, by cause, and sends only those again. Use it as the end of any other option.
 - If people start jobs on several pages and go on working: **Background task tray** (`goes-to-the-tray`). One button on every page shows what runs, what waits and what failed.
 - If it takes ten minutes to hours and ends in a file or a report: **Notify when ready** (`ready-later`). Nobody needs to watch. A message brings them back, and the file is kept in a list.
-- If the job goes through different kinds of work, and one of them cannot be undone: **Staged progress steps** (`stages-with-names`). People see which step is running, what is still safe to stop, and where it got stuck.
-- If it cannot be undone and a mistake would hit everybody: **Test run first** (`try-a-few-first`). Ten people get the mistake, not all 1,250.
+- If the job goes through different kinds of work, and one of them cannot be undone: **Staged progress steps** (`stages-with-names`). People see which step is running, until when stopping is harmless, and what a stuck step needs.
+- If it cannot be undone and a mistake would hit everybody: **Test run first** (`try-a-few-first`). Ten people get the mistake, not all 1,250. It costs one more look each time.
 - If a batch runs for some minutes, and a person can fix each fault in seconds, such as a wrong address: **Fix problems while it runs** (`fix-while-it-runs`). Waiting time is used for fixing. Fixed ones go back into the queue, so the job ends complete.
 
 ## Compare
@@ -26,44 +26,44 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Background task tray | Top bar, on every page | Yes, it follows you | The button says "1 failed" | Try again from the tray | 1 to 30 minutes | A job list on the server |
 | Notify when ready | Email or bell, then a list | Yes, close everything | In the message | Reason and another way | 10 minutes to a day | Email, storage, expiry |
 | Staged progress steps | On the page, step by step | Yes, but come back to look | At the step that stops | Answer there, go on there | 2 to 30 minutes | Every step can resume |
-| Test run first | On the page, in two rounds | Not during the test | After the first 10 | Change it, test 10 others | Any, if hard to undo | A good pick of samples |
+| Test run first | On the page, in two rounds | The rest waits for your yes | After the first 10 | Change it, test 10 others | Any, if hard to undo | A good pick of samples |
 | Fix problems while it runs | On the page, list below | Yes, it waits for you | As they happen | Fix it, back in the queue | 3 to 30 minutes | A queue that takes items back |
 
 ## Options
 
 ### 1. Inline progress bar with count (`count-in-place`)
 
-A bar where you pressed the button, with "340 of 1,250" and the time left. Best for: One kind of work that takes 10 seconds to about 10 minutes and that people like to watch. Avoid when: People start several jobs and move on, or it takes so long that nobody will wait.
+A bar where you pressed the button, with "340 of 1,250" and the time left. Best for: One kind of work that takes 10 seconds to about 10 minutes and that people like to watch. Avoid when: People start several jobs and move on, or it takes so long that nobody will wait. In the test: Calm and complete for one job. All questions about waiting are answered in three lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/count-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/count-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/count-in-place.html)
 
 ### 2. Partial success result (`partly-done`)
 
-The result counts what worked, then lists what failed, by cause, to fix and resend. Best for: The end of any batch over about 20 items: sending, importing, paying, updating. Avoid when: One item, or all or nothing jobs where a part must not go through.
+The result counts what worked, then lists what failed, by cause, to fix and resend. Best for: The end of any batch over about 20 items: sending, importing, paying, updating. Avoid when: One item, or all or nothing jobs where a part must not go through. In the test: Bad news made small: what worked comes first, and each failure has its field right there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/partly-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/partly-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/partly-done.html)
 
 ### 3. Background task tray (`goes-to-the-tray`)
 
-A button in the top bar lists every running job, on whichever page you are. Best for: Products where people start sending, importing and exporting and then work on other pages. Avoid when: There is one kind of job, or it takes under ten seconds: a toast is enough.
+A button in the top bar lists every running job, on whichever page you are. Best for: Products where people start sending, importing and exporting and then work on other pages. Avoid when: There is one kind of job, or it takes under ten seconds: a toast is enough. In the test: The one that really lets you work on. Nothing has to be remembered.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/goes-to-the-tray.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/goes-to-the-tray-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/goes-to-the-tray.html)
 
 ### 4. Notify when ready (`ready-later`)
 
-You ask for a file and leave. An email tells you when it is ready to download. Best for: Large exports, year-end reports and archives that take ten minutes to a day. Avoid when: It usually takes under a minute: show the progress and start the download.
+You ask for a file and leave. An email tells you when it is ready to download. Best for: Large exports, year-end reports and archives that take ten minutes to a day. Avoid when: It usually takes under a minute: show the progress and start the download. In the test: You ask, you leave, it finds you. The only one where the computer can be off.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/ready-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/ready-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/ready-later.html)
 
 ### 5. Staged progress steps (`stages-with-names`)
 
-Named steps, one below the other: done, running now, still to come. Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody. Avoid when: One step repeated many times: a bar with a count says more.
+Named steps, one below the other: done, running now, still to come. Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody. Avoid when: One step repeated many times: a bar with a count says more. In the test: Explains itself. You see what is still harmless to stop, before it is too late.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/stages-with-names.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/stages-with-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/stages-with-names-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/stages-with-names.html)
 
 ### 6. Test run first (`try-a-few-first`)
 
-Run 10 first, look at the results, then run the other 1,240 or change something. Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns. Avoid when: It can be undone with one press, or there are fewer than about 50 items.
+Run 10 first, look at the results, then run the other 1,240 or change something. Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns. Avoid when: It can be undone with one press, or there are fewer than about 50 items. In the test: Slower at the start and much calmer at the big button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/try-a-few-first.html)
 
 ### 7. Fix problems while it runs (`fix-while-it-runs`)
 
-New idea, not seen in a product yet. Failed ones show under the bar at once. Fix one and it goes back into the queue. Best for: Batches of some minutes with a few faults that a person can fix in seconds: addresses, choices, missing fields. Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others.
+New idea, not seen in a product yet. Failed ones show under the bar at once. Fix one and it goes back into the queue. Best for: Batches of some minutes with a few faults that a person can fix in seconds: addresses, choices, missing fields. Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others. In the test: The wait becomes useful. When the bar is full, the job really is finished.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/long-jobs/fix-while-it-runs.html)
 
 ## Pitfalls
@@ -77,9 +77,40 @@ New idea, not seen in a product yet. Failed ones show under the bar at once. Fix
 - A job that only lives in the browser tab and is gone after a reload. Keep it on the server
 - A spinner that turns for ever. After about 30 seconds without movement, say since when and what you are doing about it
 - Reading every number out to screen readers. Announce quarters, problems and the end
+- Go on in the place where Stop was. A double press then stops and starts the job again
+- A start button that is back after Stop and begins from zero. It has to say "Send the other 597"
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One job that people wait for: **Inline progress bar with count**. Waiting, halting and a standstill all reached with one press and ease 7. It has nothing for failed items.
+- Best for A batch where some fail: **Partial success result**. Two presses and an address repaired one, and the 1,233 good ones were left alone. Use it as the end of the other options.
+- Best for Working on while things run: **Background task tray**. The only one that was still in sight on every page, with several jobs and those of colleagues.
+- Best for Files that take ten minutes or more: **Notify when ready**. One press and you can close everything. In return nobody can tell slow from stuck.
+- Best for Several kinds of work, one of them final: **Staged progress steps**. The only one that says before the emails go out that stopping is still harmless. A stuck step was solved with one press.
+- Best for Work that cannot be taken back: **Test run first**. The empty greeting reached 1 customer in the test. It costs one more round and you have to stay for it.
+- Best for Small faults that take seconds to fix: **Fix problems while it runs**. The idea held up: five faults fixed with the keyboard and all 1,250 sent without a second round. It gains nothing if you leave.
+
+Goals:
+1. Set it off, then find out how long I have to wait and whether I may go and do other work.
+2. Oh no, wrong month. Halt it, and tell me how many got one already.
+3. It is over. Did everybody get theirs?
+4. Hard case: a few went wrong. Put them right, and nobody may get theirs twice.
+5. It seems to have hung. What now?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Inline progress bar with count | 4/5 | 0.8 | 5/5 | 6 | 4/5 | 0.8 | 5/5 | 6 | 0 |
+| Partial success result | 2/5 | 0.4 | 5/5 | 3.4 | 2/5 | 0.4 | 5/5 | 3.2 | 0 |
+| Background task tray | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
+| Notify when ready | 4/5 | 0.8 | 5/5 | 5.8 | 4/5 | 0.8 | 5/5 | 5.8 | 0 |
+| Staged progress steps | 5/5 | 0.8 | 5/5 | 6.8 | 5/5 | 0.8 | 5/5 | 6.8 | 0 |
+| Test run first | 4/5 | 1.2 | 5/5 | 5.2 | 4/5 | 1.2 | 5/5 | 5.2 | 0 |
+| Fix problems while it runs | 4/5 | 0.6 | 5/5 | 5.8 | 4/5 | 0.6 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 
-[Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Agents at work](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+[Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ui-library/index/types/campaigns.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md), [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Automation overviews and runs](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs.md), [Agents at work](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=long-jobs. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.json

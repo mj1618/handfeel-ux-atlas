@@ -86,3 +86,4 @@ The same list, with Stop at the right of each row. Stop all of today takes the f
 - [Automation suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.

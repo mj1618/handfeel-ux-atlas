@@ -4,12 +4,12 @@
 A strip on top offers the site for your country and waits for your answer.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops and sites with a version for each country, reached from search, adverts and shared links
 - Avoid when: There is one version for everybody, or a wrong country is against the law: then block, and say why
 - Gains: One press to the right prices, on the same product; Nobody is moved against their will, and search engines can read every version; Leaves the page usable: it can be ignored
-- Costs: It takes room at the top of the first page, most of all on a phone; The guess is wrong for travellers, company networks and VPNs; It only covers the country you guessed: a menu or page for all the others is still needed
+- Costs: It takes room at the top of the first page, most of all on a phone; The guess is wrong for travellers, company networks and VPNs; It only covers the country you guessed: a menu or page for all the others is still needed; Language, currency and delivery change together
 - Seen in: Dyson, Patagonia, Atlassian (language), Shopify stores
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/region-suggestion-banner.html (add `?state=other-language`, `?state=basket`, `?state=not-sold`, `?state=accepted`, `?state=stayed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/region-suggestion-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/region-suggestion-banner-phone.jpg)
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Never move anybody without asking, and never cover the page
 - The text is in the browser’s language if you have it, otherwise in the language of the page. One language, not two
 - Go leads to the same page there, never to the home page
+- After Stay the header moves up to where the pointer is. For half a second the country button ignores a press, so that a double click does not open its list
 - Either answer is remembered for a year on the device and in the account. A new country may ask again, the same one may not
 - A country chosen in the header counts as an answer
 - Tell people before they press what happens to their basket
@@ -86,3 +87,11 @@ Text on top, the two buttons under each other over the full width, about 200 px 
 - [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md): Three choices in one dialog, with a real price and delivery date before you save.
 - [Country and region page](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+
+## Tested by agents, not by people
+
+- Feel: If the guess is right it is done in one press. For anything else you are back at the menu in the header.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 4 of 7
+- Easy: One press to pounds and a delivery date in the UK, on the same product; Both buttons name the shop they lead to; One press back
+- Hard: It offers one country. The menu behind it had four, and Belgium was not one of them; German comes only together with the German shop and euros; On a phone it takes about 190 px above the page
+- Verdict: ship

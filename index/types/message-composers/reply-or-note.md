@@ -4,7 +4,7 @@
 One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help desks and shared inboxes, where the team and the customer meet in one conversation
 - Avoid when: Nobody else works on the conversation, or the team talks elsewhere: the switch is only a way to go wrong
@@ -38,8 +38,13 @@ Rebuild it with the product's own components. Not tested yet.
 - A reply that mentions a colleague asks before it goes: “You mention Tom Arden, who is on the team. Dana would read this.” Make it an internal note, or Send to Dana anyway
 - While a colleague writes to the same customer it says so above the box. Once she has answered, sending asks: Discard mine, or Send mine as well
 - The question stands below the Send button, so a double press on Send cannot land on an answer
-- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were. An undone note opens the note side again
+- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them. An undone note opens the note side again
 - A note tells the people it mentions only after the 10 seconds
+- The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”
+- Whatever is put into the text for you (a name, a saved reply, a fix) goes in as one step, so Mod+Z takes it out again
+- “Make it an internal note” puts the text below a note you had already begun; it never replaces it
+- Pressing the side that is already open puts the cursor in the text
+- “@tom ” typed to the end without picking from the list still becomes a mention, when only one person has that name
 
 ## States
 
@@ -60,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The switch takes the full width with two equal halves, the address line goes under it. Tint, button words and questions are the same. In a question the two answers stand under each other when they do not fit side by side.
+The switch takes the full width with two equal halves, the address line goes under it. Tint, button words and questions are the same. In a question the two answers stand under each other when they do not fit side by side. After sending, the box is scrolled back into view.
 
 ## Accessibility
 
@@ -91,3 +96,12 @@ The switch takes the full width with two equal halves, the address line goes und
 - [Send later and undo send](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 - Alternative to [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.
 - Alternative to [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+
+## Tested by agents, not by people
+
+- Feel: You always know who will read it. Switching sides changes the whole box, and nothing you wrote gets lost.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: Asking a colleague without leaving the case; Seeing who reads it: colour, lock, words and button agree; Going back to the half-written reply after a note
+- Hard: The hint on the other side that a draft waits is only a small dot; Every note makes the conversation longer
+- Still open: A private remark without a name in it is not noticed when it is about to go to the customer; only mentions are
+- Verdict: ship

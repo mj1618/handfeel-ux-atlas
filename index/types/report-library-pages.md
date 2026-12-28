@@ -4,28 +4,28 @@
 Find the right report among many, and know that it can be trusted.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: reports page, report centre, report center, report gallery, reports home, report index, reports list, report catalogue, saved reports, standard reports, report hub, all reports page, report library.
+6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: reports page, report centre, report center, report gallery, reports home, report index, reports list, report catalogue, saved reports, standard reports, report hub, all reports page, report library, report catalog, report directory, reporting page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the product comes with a fixed set of 20 to 80 reports: **Reports by category** (`reports-by-category`). Everything stands in one place: every test goal took one press, at most two on a phone. Not sure? Start here and add stars.
+- If the product comes with a fixed set of 20 to 80 reports: **Reports by category** (`reports-by-category`). Everything stands in one place: four of five test goals took one press, and no goal more than two. Not sure? Start here and add stars.
 - If the same people look at the same few reports every week: **Pinned and recent reports** (`pinned-and-recent-reports`). The figure is already on the page. Keep the full list one press away for the first visit.
-- If customers or colleagues make reports, and there are hundreds: **Report table with owners** (`report-table-with-owners`). Owner, readers and last opened show which ones to trust, whom to ask and which can go, without opening one.
+- If customers or colleagues make reports, and there are hundreds: **Report table with owners** (`report-table-with-owners`). Owner, readers and last opened show which ones to trust, whom to ask and which can go. Reports of somebody who left were one press away.
 - If people choose from reports they have never seen: **Report gallery with previews** (`report-gallery-with-previews`). A picture of their own data says more than a name. Good for templates and new teams.
 - If somebody goes through many reports in one sitting: **Report folders with preview pane** (`report-folders-with-preview-pane`). The next report is one arrow key away, and for two alike the pane says how the figures differ.
 - If readers are owners or staff without training in figures: **Reports by question** (`reports-by-question`). They find it in their own words and get the answer as a sentence.
 
 ## Compare
 
-| Option | Your weekly report | One you never used | Two with the same name | Clearing out old ones | On a phone | Who made it? | With 300 reports |
-|---|---|---|---|---|---|---|---|
-| Reports by category | 1 press, if starred | Read under a heading | Both lines say what counts | No help | Headings fold, 1 press more | Only after opening it | Too long, only search helps |
-| Pinned and recent reports | 0 presses, figure on tile | Search, or open full list | Check mark on the tile | No help, old ones hide | Best: figures in one list | Open it to see | Same page, needs good search |
-| Report table with owners | 1 press, most read on top | Search or sort the rows | Owner and check in the row | Filter, tick, archive together | Cards, owner still in the row | In every row | Made for it |
-| Report gallery with previews | 1 press for the preview | Look at the pictures | Step from one to the other | No help | Two pictures on a screen | In the preview | Too many pictures to look over |
-| Report folders with preview pane | Starred folder, then open | Try some with arrow keys | Pane says how they differ | Unused ones get a folder | Three presses to another folder | In every row | Fine, if folders are kept |
-| Reports by question | 1 press, answer in place | Ask in your own words | Two questions, linked | No help | Nearly the same page | Under the answer | Works only as a search |
+| Option | Your weekly report | One you never used | Two with the same name | Old, or the maker left | On a phone | With 300 reports |
+|---|---|---|---|---|---|---|
+| Reports by category | 1 press, if starred | Read under a heading | Both lines say what counts | Search by the maker’s name | Headings fold, 1 press more | Too long, only search helps |
+| Pinned and recent reports | 0 presses, figure on tile | Search, or open full list | Check mark on the tile | Search by the maker’s name | Best: figures in one list | Same page, needs good search |
+| Report table with owners | 1 press, most read on top | Search or sort the rows | Owner and check in the row | One press, then archive together | Cards, owner still in the row | Made for it |
+| Report gallery with previews | 1 press for the preview | Look at the pictures | Step from one to the other | Only the preview says so | Two pictures on a screen | Too many pictures to look over |
+| Report folders with preview pane | Starred folder, then open | Try some with arrow keys | Pane says how they differ | Maker in row, unused folder | Three presses to another folder | Fine, if folders are kept |
+| Reports by question | 1 press, answer in place | Ask in your own words | Two questions, linked | Small print under the answer | Nearly the same page | Works only as a search |
 
 ## Options
 
@@ -76,28 +76,28 @@ Reports are listed as questions. Press one and the answer opens under it. Best f
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A fixed set of 20 to 80 reports, for everybody: **Reports by category**. One press for all five goals at 1280 and never more than two on a phone, with no search needed. The safe first choice.
-- Best for The same few reports every week: **Pinned and recent reports**. What customers owe and the official margin were on the page as figures before the first press. The web orders report was out of sight and needed a search.
-- Best for Many makers, hundreds of reports, somebody has to tidy up: **Report table with owners**. Whom to ask, and that he has left, was in the row at both widths. Nothing had to be opened.
-- Best for Telling two similar reports apart, or going through many at a desk: **Report folders with preview pane**. The only one that puts both figures and the reason side by side. On a phone other folders take three presses, against one or two elsewhere.
+- Best for A fixed set of 20 to 80 reports, for everybody: **Reports by category**. Four of five goals took one press at 1280, and none more than two at either width. The safe first choice.
+- Best for The same few reports every week: **Pinned and recent reports**. What customers owe and the official margin were on the page as figures before the first press. A report out of sight needed a search.
+- Best for Many makers, hundreds of reports, somebody has to tidy up: **Report table with owners**. Reports of somebody who left took one press, and the row said whose they are and that nobody checked them.
+- Best for Telling two similar reports apart, or going through many at a desk: **Report folders with preview pane**. The only one that gives both figures and the reason. On a phone a report in another folder takes three presses, against one or two elsewhere.
 - Best for People who do not know the names of reports: **Reports by question**. Every goal was answered on the page itself, in a sentence. Browsing was slower than reading names.
-- Best for Looking around in reports you have never seen: **Report gallery with previews**. One press shows the whole result and the arrow keys go on to the next. On a phone every goal but one needed scrolling.
+- Best for Looking around in reports you have never seen: **Report gallery with previews**. One press shows the whole result and the arrow keys go on to the next. On a phone it needs the most scrolling.
 
 Goals:
-1. Check who is behind on paying us.
-2. Hard: get the markup we make on each item, in the official version and not a colleague's own.
-3. See which items have been sitting on the shelves for months.
-4. Keep that one close at hand for next week.
-5. Find out who to ask about web orders by region, and whether they still work here.
+1. See who has not paid us, the worst ones first.
+2. Find what we really make on each thing we sell, choose the version that can be believed, and open it.
+3. Find who used to buy from us and has gone quiet, without knowing what the page calls it.
+4. Keep the one about how long people worked close by, for every week.
+5. Hard: somebody who has since gone made some of these. Find one and see whether it can still be relied on.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Reports by category | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
-| Pinned and recent reports | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
-| Report table with owners | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.2 | 5/5 | 5.8 | 0 |
-| Report gallery with previews | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 5.6 | 0 |
-| Report folders with preview pane | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6 | 0 |
-| Reports by question | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6.2 | 0 |
+| Reports by category | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 6 | 0 |
+| Pinned and recent reports | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6 | 0 |
+| Report table with owners | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.6 | 5/5 | 5.2 | 0 |
+| Report gallery with previews | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
+| Report folders with preview pane | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
+| Reports by question | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

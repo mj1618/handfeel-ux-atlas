@@ -1,0 +1,1046 @@
+{
+  "id": "automation-runs",
+  "name": "Automation overviews and runs",
+  "section": "projects",
+  "job": "See that automations work, find out why one did not, and put it right.",
+  "summary": "Status list, run log, one run by step, replay of failed runs, history on a record, and backfill.",
+  "usefulness": 46,
+  "aka": [
+    "workflow runs",
+    "run history",
+    "automation log",
+    "execution log",
+    "failed runs",
+    "job history",
+    "workflow monitoring",
+    "zap history",
+    "retry failed runs",
+    "backfill",
+    "automation dashboard",
+    "scheduled jobs",
+    "automation status"
+  ],
+  "tags": [
+    "automation",
+    "workflow",
+    "log",
+    "errors",
+    "retry",
+    "history",
+    "schedule",
+    "backfill"
+  ],
+  "decide": [
+    {
+      "if": "People need to know whether their automations work",
+      "use": "automation-list",
+      "because": "It is the first page: one line each, with the last result, the next run and an off switch."
+    },
+    {
+      "if": "There are hundreds of runs a day, or many people ask about them",
+      "use": "run-log",
+      "because": "Search and filters find one run among thousands, across all automations."
+    },
+    {
+      "if": "Somebody has to find out why one run failed",
+      "use": "run-detail",
+      "because": "It opens at the failed step, with the values that went in and the field that repairs it."
+    },
+    {
+      "if": "Support staff ask what a customer got, and what comes next",
+      "use": "record-activity",
+      "because": "They are on the order or customer already, and see it there without knowing the automation."
+    },
+    {
+      "if": "A connection can break and stop many runs at once",
+      "use": "fix-and-replay",
+      "because": "One repair, then all of them go on, except those that no longer should."
+    },
+    {
+      "if": "A rule was wrong for weeks, or is new and older records need it too",
+      "use": "backfill",
+      "because": "It shows every record before and after, and asks before customers are written to."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "You start from",
+      "Copes with volume",
+      "What you can repair",
+      "On a phone",
+      "Work to build"
+    ],
+    "rows": {
+      "automation-list": [
+        "Is everything working?",
+        "All automations",
+        "Up to about 50 automations",
+        "The cause, on or off",
+        "Very good",
+        "Low to medium"
+      ],
+      "run-log": [
+        "What ran, and when?",
+        "A search or filter",
+        "Thousands of runs",
+        "Nothing here, it leads on",
+        "Good, rows become cards",
+        "Medium: fast search needed"
+      ],
+      "run-detail": [
+        "Why did this one fail?",
+        "One run",
+        "One at a time",
+        "One value, one step",
+        "Good, reads downwards",
+        "High: every value is stored"
+      ],
+      "fix-and-replay": [
+        "How do I catch up?",
+        "One shared cause",
+        "Tens to thousands",
+        "All runs with one cause",
+        "Fair, for short lists",
+        "High: goes on from a step"
+      ],
+      "record-activity": [
+        "What did this customer get?",
+        "An order or customer",
+        "One record at a time",
+        "Skip, send early, pause",
+        "Very good",
+        "Medium to high: reasons are stored"
+      ],
+      "backfill": [
+        "Which old ones are wrong?",
+        "A changed or new rule",
+        "Tens to thousands",
+        "Finished runs with wrong results",
+        "Fair, for short lists",
+        "High: before, after, undo"
+      ]
+    }
+  },
+  "smallVariations": [
+    "A row of small bars for the last 14 days beside each automation",
+    "Automations in folders, or by department, or by owner",
+    "Time as “4 minutes ago” or as a clock time. Give the exact time on hover and for screen readers",
+    "A run opens in a drawer, on its own page, or under its row",
+    "The steps as a list, or as the picture from the builder with the path that was taken",
+    "Runs used this month against the plan, as a line above the list",
+    "Who is told about failures: owner, a shared address or a chat channel",
+    "Automatic tries again after 1, 5 and 30 minutes before a run counts as failed",
+    "Colours and icons for the results, if the word stays"
+  ],
+  "pitfalls": [
+    "Only failures are shown. An automation that quietly never starts looks healthy: compare with how often it usually runs.",
+    "Error 422, without words. Say what is wrong, with which value, and what to do. Keep the code for developers.",
+    "Run again repeats emails and invoices. Go on from the failed step, and say what is not repeated.",
+    "Two hundred failures with one cause are two hundred red rows and two hundred emails. Fold them into one.",
+    "Replaying everything blindly. Meanwhile an order is cancelled or was handled by hand: check again, and leave those out.",
+    "“Success” for a run that did nothing. Call it Nothing to do, and say which condition ended it.",
+    "The steps were edited since. Say which version ran, and which one a replay will use.",
+    "Turning off is unclear about what is on its way already. Ask, with the number.",
+    "New runs push the list down while somebody reads it. Hold them back behind “2 new runs”.",
+    "Old runs vanish without a word. Write how long they are kept."
+  ],
+  "usedIn": [
+    "settings-pages",
+    "shop-orders-screen",
+    "crm-screen",
+    "accounting-screen",
+    "help-desk-screen",
+    "projects-screen"
+  ],
+  "goesWith": [
+    "automation-builders",
+    "integrations",
+    "long-jobs",
+    "notification-centres",
+    "table-filters",
+    "record-pages",
+    "change-history",
+    "bulk-actions"
+  ],
+  "sources": [
+    {
+      "title": "Finding and monitoring workflow runs",
+      "url": "https://help.shopify.com/en/manual/shopify-flow/manage/monitor",
+      "publisher": "Shopify",
+      "howUsed": "A runs list with start time, status, results by step and retries, filters for errors and for actions taken, search inside a record’s menu, a run page that shows the path taken with the values of each step, and 14 days of storage. Basis for run-log and run-detail.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Retrying workflow runs in Shopify Flow",
+      "url": "https://help.shopify.com/manual/shopify-flow/manual-retry",
+      "publisher": "Shopify",
+      "howUsed": "One or many runs that hit the same problem are retried after it is fixed. Current data is fetched, the automation must be on, and old and new run are linked. Informed fix-and-replay.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Replay Zap runs",
+      "url": "https://help.zapier.com/hc/en-us/articles/8496241726989-Replay-Zap-runs",
+      "publisher": "Zapier",
+      "howUsed": "A choice between replaying only the failed steps and the whole run, up to 5,000 at a time, with a notice that counts and sums up. Basis for fix-and-replay.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "View and manage your Zap history",
+      "url": "https://help.zapier.com/hc/en-us/articles/8496291148685",
+      "publisher": "Zapier",
+      "howUsed": "Runs of all automations with filters shown as removable buttons, the data each step received and sent, and the version that ran. Informed run-log and run-detail.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Manage incomplete executions",
+      "url": "https://help.make.com/manage-incomplete-executions",
+      "publisher": "Make",
+      "howUsed": "Stopped runs wait in a list of their own. Several are retried from the failing step, or one is opened, repaired and finished with its original input. Informed fix-and-replay and run-detail.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Managing Airtable automations",
+      "url": "https://support.airtable.com/docs/managing-airtable-automations",
+      "publisher": "Airtable",
+      "howUsed": "A list in sections with a yellow dot for slow and a red dot for switched off, emails about failures, and a history that can be searched by date. Informed automation-list.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Using the Workflows page",
+      "url": "https://docs.axonius.com/docs/using-the-workflows-page",
+      "publisher": "Axonius",
+      "howUsed": "A table with trigger, total runs, last run and status, and actions to turn on, run now and see the history. Basis for the columns of automation-list.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Healthchecks.io documentation",
+      "url": "https://healthchecks.io/docs/",
+      "publisher": "Healthchecks.io",
+      "howUsed": "A job that does not report in time becomes late and then down. Basis for the warning about an automation that quietly stopped starting.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Contact, company, deal, ticket or quote not enrolled in workflow",
+      "url": "https://knowledge.hubspot.com/workflows/contact-company-deal-ticket-or-quote-not-enrolled-in-workflow",
+      "publisher": "HubSpot",
+      "howUsed": "A panel where a record and a period are chosen to find out why it did not start, and “Why did this enroll?” with the values at that time. Basis for Did not run in record-activity.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Automation journeys",
+      "url": "https://docs.customer.io/messaging/send/automations/journeys.md",
+      "publisher": "Customer.io",
+      "howUsed": "A person’s profile has a tab with their path through each automation, step by step with times, and a button that ends it. Basis for record-activity.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to backfill data with Time Travel",
+      "url": "https://www.getmesa.com/blog/how-to-backfill-data-time-travel/",
+      "publisher": "MESA",
+      "howUsed": "An automation is run on past records, chosen by number or period, after a preview of the matching ones, with a stop button. Basis for backfill.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Retroactively trigger a workflow",
+      "url": "https://loops.so/docs/guides/retroactively-trigger-workflow.md",
+      "publisher": "Loops",
+      "howUsed": "The work-around where no such screen exists: copy the automation, mark people in a spreadsheet and import them again. Shows what backfill saves.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Do coding rules apply retroactively to past transactions?",
+      "url": "https://ramp.com/blog/gl-coding/retroactive-coding-rules",
+      "publisher": "Ramp",
+      "howUsed": "Closed, exported and approved entries are left alone, and corrections are reviewed before they are booked. Informed the group Left as they are.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Re-running workflows and jobs",
+      "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+      "publisher": "GitHub",
+      "howUsed": "Run all again or only what failed, with the version of the first run, and earlier attempts kept in a menu. Informed the tries and versions in run-detail.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Cancel or resubmit flow runs in bulk",
+      "url": "https://learn.microsoft.com/en-us/power-automate/how-tos-bulk-resubmit",
+      "publisher": "Microsoft",
+      "howUsed": "Runs are ticked in the history and resubmitted 20 at a time, and everything waiting can be cancelled at once. Informed the limits in fix-and-replay.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Workflow automation history",
+      "url": "https://support.pipedrive.com/en/article/workflow-automation-history",
+      "publisher": "Pipedrive",
+      "howUsed": "Runs marked success, failed, pending or cannot be processed. From the survey.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "automation-list",
+      "name": "Automation list with status",
+      "usefulness": 46,
+      "idea": "One row per automation: last result, next run and an on switch, broken ones on top.",
+      "bestFor": "The first page of any product with automations, for the person who looks once a day whether all is well.",
+      "avoidWhen": "You have to find one customer’s run: that needs the log or the record. Above about 50 automations add folders.",
+      "tradeoffs": {
+        "gains": [
+          "Answers “is everything working?” in one look",
+          "Notices an automation that quietly stopped starting",
+          "The repair is in the row, not three pages away"
+        ],
+        "costs": [
+          "Says nothing about a single customer",
+          "Every kind of failure needs a sentence somebody wrote",
+          "“Usually 4 a day” needs a few weeks of history"
+        ]
+      },
+      "seenIn": [
+        "Airtable (list with coloured dots)",
+        "Axonius (total runs, last run, status)",
+        "Healthchecks.io (late and down)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title “Automations”, New automation at the right, and one sentence: “2 of 8 need you. The others are working.”",
+          "Search field, on names and descriptions",
+          "Table in three groups: Needs you, Working, Off. A group without rows is not shown, and one group alone has no heading",
+          "Row: name with one sentence on what it does and when, Last run (time, below it the result in words), Next run, Last 30 days (runs, below it failures in red), On switch, More menu",
+          "Only in Needs you, a second line under the row: icon, the cause in bold, what it means, and one button that repairs it",
+          "More: See its runs, Run now (only for automations that run by the clock), Edit steps, Duplicate"
+        ],
+        "flow": [
+          "Read the sentence at the top. If all work, that is all",
+          "Read the cause under the broken one: “Bramble Books signed us out on Sunday at 6:12 pm. 11 orders have no invoice yet.”",
+          "Press Connect again, sign in, and the line turns into a count: 4 of 9",
+          "It ends with what was done and what was left out: “9 invoices are made and emailed. Two orders were left out”",
+          "Or press a name to see its runs"
+        ],
+        "behaviour": [
+          "Needs you holds two things: the last run failed (red), or it is quiet for much longer than usual (amber)",
+          "Quiet: no run in three times the usual gap, for automations with at least 20 runs. Give the usual number: “Nothing for 6 days. Usually about 4 a day.”",
+          "Within a group: most recent failure first, then by name",
+          "A repaired row stays where it is until the page is opened again, and the group is then called Repaired just now",
+          "The switch works at once, with Undo for six seconds",
+          "If something is already scheduled, turning off asks first: still send the 12, or cancel them too",
+          "Turning on never catches up by itself. Say so, and offer Backfill",
+          "One old failure that is repaired or closed does not put the row in Needs you. It only counts in Last 30 days",
+          "Result in words, also when nothing happened: “Nothing was low, so nothing was sent”"
+        ],
+        "states": [
+          "Some need you: groups, the cause and one button",
+          "All well: no groups but Working and Off, “All 8 are working.”",
+          "Never ran: “It has not run yet”, turned on when, and what starts it",
+          "Turning off with work waiting: a dialog with two choices",
+          "Off: Next run says “Not while it is off”",
+          "No automations: three ready-made ones with Set up",
+          "No permission: the switch is replaced by the word On or Off, and the button by “Ask Priya”"
+        ],
+        "keyboard": [
+          "Tab: search, then in each row name, switch, More",
+          "Space: turns the switch",
+          "Enter on a name: its runs",
+          "Escape: closes the menu or dialog, focus goes back to where it was",
+          "After a repair the focus is on the sentence that says so"
+        ],
+        "phone": "Each row is a card: name and what it does, the switch at the right, last run with its result below, More under the switch. Next run and the 30 days move to its page. The cause and a full-width button stand under the card.",
+        "a11y": [
+          "A real table. The switch has role switch and the automation’s name",
+          "Failed is a word and an icon, not only red",
+          "The count of a repair is not read out step by step, only its end",
+          "The reason stands in the row after the one it belongs to"
+        ],
+        "copy": [
+          "The cause as a fact with a date, never “Error” or “Something went wrong”",
+          "Say the consequence for the business: “11 orders have no invoice yet”",
+          "The button names the repair: “Connect again”, “Use the new form”",
+          "“Keep it on” and “Turn off”, not Yes and No"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "A notification per cause, not per run: “11 invoices are waiting. Connect again”"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "Only the broken ones: name and cause, with Remind me at my desk"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "status-trackers-on-terminal",
+          "how": "One line per automation with last result and next run; r runs it now"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A wall screen with only the names that need somebody, in large type, and “All 8 working” otherwise"
+        }
+      ],
+      "alternatives": [
+        "integrations/health-of-connections",
+        "automation-builders/steps-downwards",
+        "status-pages/overall-status-with-component-list",
+        "attention-insights/speaks-when-it-shifts"
+      ],
+      "states": [
+        "needs-you",
+        "all-well",
+        "turning-off",
+        "never-ran",
+        "no-automations"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
+        "crm",
+        "support",
+        "projects"
+      ]
+    },
+    {
+      "id": "run-log",
+      "name": "Run log with filters",
+      "usefulness": 44,
+      "idea": "Every run of every automation, newest first, with search, filters and equal failures folded.",
+      "bestFor": "Teams with hundreds of runs a day, and anybody who has to prove that something was sent and when.",
+      "avoidWhen": "There are a few runs a day: a history on each automation is enough. For one customer the record is quicker.",
+      "tradeoffs": {
+        "gains": [
+          "Finds one run among thousands in seconds",
+          "Shows what else went wrong at the same hour",
+          "One cause is one row, however many it hit"
+        ],
+        "costs": [
+          "Almost everything in it is fine and never read",
+          "It only shows, repairs happen one step further",
+          "Search over weeks of runs must be built to be fast"
+        ]
+      },
+      "seenIn": [
+        "Zapier (Zap history)",
+        "Shopify Flow (Recent runs)",
+        "Pipedrive",
+        "GitHub Actions"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Way back to Automations, title Runs, Export",
+          "Five figures that are also the filter: All runs, Failed (red when above 0), Waiting, Nothing to do, Done",
+          "Search for an order, invoice or customer. Then two buttons that show their value: Any automation, Last 30 days",
+          "Table grouped by day, each heading with the number of runs and failures",
+          "Row: time, what it was for with the customer below, automation, result in words with an icon, how long it took",
+          "A folded row for equal failures: “11 orders, same reason”, Show all 11, the cause, and Fix and replay 11",
+          "Drawer for a run: all steps in short, Copy link, Open the whole run",
+          "Foot: Show older runs with “40 of 1,604”, or how long runs are kept"
+        ],
+        "flow": [
+          "Type a customer or press Failed. Figures and list follow at once",
+          "Read the result in the row. Most questions end here",
+          "Press the row: the drawer shows which step it reached",
+          "Open the whole run to see values or repair it, or copy the link for a colleague",
+          "For the folded row, press Fix and replay 11"
+        ],
+        "behaviour": [
+          "Newest first by start time, also for runs that ended later",
+          "Search, automation and period also change the five figures, so 0 failed for this customer is an answer",
+          "Three or more failures with the same automation, step and reason fold into one row at the time of the newest. Opened, they stand below it with a line at the side",
+          "40 runs at first, 40 more with each press. The focus goes to the first new one",
+          "New runs do not push in. A button “2 new runs” appears above the list and adds them",
+          "Filters are kept in the address, so a view can be sent to somebody",
+          "Waiting says until when. Nothing to do says which condition ended it",
+          "Runs that the clock starts are called By the clock, with their schedule in place of a customer",
+          "Kept for 30 days here. Say so at the end and when a search finds nothing",
+          "Export takes what the filter shows"
+        ],
+        "states": [
+          "All runs, with folded failures",
+          "Only failed",
+          "One customer",
+          "Nothing found: what was searched, how long runs are kept, Show all runs",
+          "Nothing has run yet: since when they are on, no figures and no filters",
+          "Could not be loaded: automations go on working, only the list is missing. Try again",
+          "Loading: skeleton rows, the figures stay empty, not 0",
+          "Values hidden: without permission the customer is “Hidden”, the result stays"
+        ],
+        "keyboard": [
+          "Left and right between the five figures",
+          "Tab: search, automation, period, then row by row",
+          "Enter on a row: opens the drawer. Escape: back to that row",
+          "Enter on Show all 11: opens and closes the fold"
+        ],
+        "phone": "Rows become cards: what it was for and the time in the first line, customer, automation, then the result. The figures scroll sideways, the two filters share a line below the search and open as sheets. The drawer fills the width.",
+        "a11y": [
+          "The figures are tabs that all rule the same list",
+          "What it was for is a button in the row, the rest of the row is only a larger target",
+          "The fold has aria-expanded",
+          "Icons are hidden from screen readers, the words carry the result",
+          "“2 new runs” does not take the focus"
+        ],
+        "copy": [
+          "Results as things that happened: “Text sent”, “Paid by voucher, so no invoice”",
+          "Four results only: Failed, Waiting, Nothing to do, Done",
+          "“11 orders, same reason”, not “11 occurrences of ERR_AUTH”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list as cards, opened on Failed when it comes from a notification"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "log-histogram-time-hop",
+          "how": "A log that is filtered while typing, with bars over time to jump to the hour it broke"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The list at the left, the steps of the chosen run at the right instead of a drawer"
+        }
+      ],
+      "alternatives": [
+        "automation-builders/run-history",
+        "integrations/what-was-sent",
+        "change-history/log-for-everyone",
+        "data-tables/grouped-rows",
+        "long-jobs/goes-to-the-tray"
+      ],
+      "states": [
+        "all-runs",
+        "only-failed",
+        "one-customer",
+        "nothing-found",
+        "not-loaded",
+        "no-runs"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
+        "crm",
+        "support",
+        "projects"
+      ]
+    },
+    {
+      "id": "run-detail",
+      "name": "Run detail by step",
+      "usefulness": 42,
+      "idea": "One run from top to bottom, opened at the step that failed, with the field to repair it.",
+      "bestFor": "Finding out why one run failed or did something odd, and mending a single wrong value.",
+      "avoidWhen": "Dozens stopped for the same reason, or somebody only wants to know whether it went out.",
+      "tradeoffs": {
+        "gains": [
+          "Cause, value and repair are in one place",
+          "Goes on from the failed step, so nothing is sent twice",
+          "Also explains runs that ended on purpose"
+        ],
+        "costs": [
+          "Needs what went in and came out of every step, stored",
+          "Shows customer data, so it needs permissions and an end date",
+          "One at a time: slow for many"
+        ]
+      },
+      "seenIn": [
+        "Shopify Flow (run details)",
+        "Zapier (data in and data out)",
+        "Make (resolve a stopped run)",
+        "GitHub Actions (attempts)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Way back, title “Shipping text for order 4311”, a badge: Failed at step 4 of 5, Running, Nothing to do or Done. Button Run again from the start",
+          "One sentence with the consequence: “Kestrel Fitout did not get the tracking link.”",
+          "The steps downwards on a line: mark, number and name, result in one line, time, arrow. Each opens",
+          "Open step: Went in and Came out as two short lists of name and value. The wrong value is red",
+          "Failed step, open from the start: a box “Put it right and go on” with the field, Save and go on from here, Go on without the text, and “Steps 1 to 3 are not repeated.”",
+          "For developers: the raw answer, closed, with Copy",
+          "Side column: Tries (after a second one), then This run: for whom, started when and by what, took how long, which version of the steps"
+        ],
+        "flow": [
+          "The page opens with the failed step open: “The mobile number has 8 digits. It needs 10”",
+          "Correct the number in the box. It is changed on the customer too",
+          "Save and go on from here: the step shows it is working, then a green check, then the next step",
+          "The badge turns to Done, the sentence says what the customer got, and Tries lists both attempts",
+          "Or go on without this step. The run then ends as Done, and says what was skipped"
+        ],
+        "behaviour": [
+          "Only the failed step is open. In a run that ended on purpose the step that ended it is open. In a run that is done, none",
+          "The value is checked before anything is saved: “8 digits. A mobile number has 10”",
+          "Going on uses the stored results of the steps before. It never repeats a step that worked",
+          "If the steps were edited since, the box asks which text to send, the new one or that of the run, and shows both",
+          "Run again from the start asks first and names what is repeated: “gets the same text a second time”",
+          "If the failed step is no longer in the automation, only a run from the start is offered",
+          "Steps that were not reached cannot be opened",
+          "Loops: “6 of 6 lines”, open to choose one",
+          "Values are deleted after 30 days, results after a year. The page then says so in the open step",
+          "The address of the run is stable, also after more tries"
+        ],
+        "states": [
+          "Failed: open at the step, with the repair",
+          "Going on: spinner at the step, no second button",
+          "Done after the second try: Tries in the side column",
+          "Done at once: all closed",
+          "Nothing to do: which condition ended it, and “Nothing is broken.”",
+          "Steps changed since: choice of version",
+          "Waiting: until when, with Go on now",
+          "No permission for the values: names of the steps and results, values replaced by “Hidden”"
+        ],
+        "keyboard": [
+          "Tab from step to step, Enter opens and closes",
+          "Enter in the field: saves and goes on",
+          "After going on, the focus is on the title, whose badge tells the result",
+          "Escape closes the question about a full run, with the focus on Cancel at first"
+        ],
+        "phone": "One column: steps first, facts last. The time stands under the result. The repair box takes the full width, its buttons one below the other. Went in and Came out stack.",
+        "a11y": [
+          "An ordered list, the failed step has aria-current",
+          "Each step is a disclosure with name, result and time in its label",
+          "The error belongs to the field and gets the focus when saving fails",
+          "Going on, done and failed again are announced"
+        ],
+        "copy": [
+          "Say the reason with the value: “has 8 digits. It needs 10”",
+          "“Save and go on from here”, not “Retry”",
+          "“Not reached” and “Not needed” are different: the first is a loss, the second is right",
+          "Steps are named by what they do, as in the builder"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "status-trackers-on-phone",
+          "how": "The same line of steps, with the repair as a field under the failed one"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "status-trackers-on-terminal",
+          "how": "Steps with marks and times; the failed one prints its last lines, and a command goes on from there"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "status-trackers-on-watch",
+          "how": "Only the step it stopped at and why; the repair waits for a larger screen"
+        }
+      ],
+      "alternatives": [
+        "fix-and-replay",
+        "automation-builders/try-it-first",
+        "status-trackers",
+        "long-jobs/stages-with-names",
+        "timelines/vertical-timeline"
+      ],
+      "states": [
+        "failed",
+        "carried-on",
+        "finished",
+        "nothing-to-do",
+        "steps-changed-since"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
+        "crm",
+        "support",
+        "projects"
+      ]
+    },
+    {
+      "id": "record-activity",
+      "name": "Automation history on a record",
+      "usefulness": 40,
+      "idea": "On the order itself: what automations will send, what they sent, and why some did not run.",
+      "bestFor": "Support and sales staff who are asked “why did I get this?” or “where is my email?”, and know the customer, not the automation.",
+      "avoidWhen": "Automations never touch single records, such as reports by the clock. It does not replace the list that shows a failure of all.",
+      "tradeoffs": {
+        "gains": [
+          "Answers a customer’s question without leaving the order",
+          "Shows what is still to come, so it can be stopped in time",
+          "Explains a missing email with the condition that was not met"
+        ],
+        "costs": [
+          "The reasons for not starting have to be stored, or worked out again",
+          "One more tab on a page that is often full",
+          "A problem of all orders looks like a problem of this one"
+        ]
+      },
+      "seenIn": [
+        "Customer.io (journeys on a profile)",
+        "HubSpot (why a record did or did not enrol)",
+        "Shopify (search Flow runs from an order)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The page of the order, with a tab Automations between Details and Notes",
+          "Coming up: date and time, icon, name, to whom and on what condition, Preview and Skip. In the heading: Pause all for this order",
+          "Done: newest first, what was sent or made and to whom, View email. A failure is red here, with Open and fix",
+          "Did not run: name and the reason in one line. It opens to a table: the condition, and the value on this order, with the one that failed on top",
+          "Side column with the facts one needs while answering: customer, placed, total, email"
+        ],
+        "flow": [
+          "Open the order, press Automations",
+          "Read whether the email went out, and when it was opened. View it in the words the customer got",
+          "Something will go out that should not: press Skip. The row stays, struck through, with Put back",
+          "The customer misses something: open it under Did not run. “Total is $500 or more: $412.50”",
+          "If it was only switched off then, press Run it for this order now",
+          "In a dispute, press Pause all for this order"
+        ],
+        "behaviour": [
+          "Coming up: soonest first. Conditions are written as they will be checked: “Only if INV-3089 is still not paid by then”",
+          "Preview shows the text with today’s values, and Send it now",
+          "Did not run lists only automations that could have started for this kind of record, checked in its lifetime, at most 5, then Show all",
+          "The values are those of the moment it was checked, with that time below. If they changed since, add “now $520.00”",
+          "An automation that was off or did not exist yet is a reason as well, and the only one that offers to run it now",
+          "Pause stops everything for this record, also what starts later, until somebody turns it on. What was due meanwhile is not sent afterwards",
+          "Every skip, pause and early sending is written in the record’s history with the name of the person",
+          "On the customer’s page the same tab gathers all orders, with the order number in each row"
+        ],
+        "states": [
+          "Usual: three groups",
+          "Why not: one reason open",
+          "One failed: red in Done, leads to the run",
+          "Paused: a bar above says by whom and since when, Turn on again",
+          "New order: Coming up with “When it is sent”, Nothing has run yet, no Did not run",
+          "Nothing scheduled: one line, the heading stays",
+          "No permission for the text: “Email sent”, without View"
+        ],
+        "keyboard": [
+          "Tab through the rows, Enter opens a preview or a reason",
+          "After Skip the focus is on Put back, and the other way round",
+          "After Pause it is on the bar that says so",
+          "Escape closes the preview, back to its button"
+        ],
+        "phone": "One column. Icon and name first, the time below, the buttons in a row under it. The preview comes up from the bottom. The facts go to the end.",
+        "a11y": [
+          "Three headings, each with a list",
+          "Reasons are disclosures. The table has headers, and every row says Yes or No for screen readers",
+          "Skipped is said in words, the line through the name is only an addition",
+          "Skip and Put back are announced with the name of the automation"
+        ],
+        "copy": [
+          "Say what the person got: “Tracking link sent to 0418 330 275”",
+          "Conditions in the words of the business, not field names: “First order of this customer: 14th order”",
+          "“Did not run”, not “Skipped” or “Failed”",
+          "“Not sent if something is returned first”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same three groups in the order; Skip by a button, not by a hidden swipe"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The order at the left, its automations at the right, both in sight"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“What will this customer get next?” One sentence, and “skip it”"
+        }
+      ],
+      "alternatives": [
+        "timelines/next-above-past",
+        "change-history/record-history-panel",
+        "automation-builders/run-history",
+        "attention-insights/runs-unless-stopped",
+        "record-pages/tabbed-record"
+      ],
+      "states": [
+        "usual",
+        "why-not",
+        "one-failed",
+        "paused",
+        "new-order"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm",
+        "support",
+        "booking"
+      ]
+    },
+    {
+      "id": "fix-and-replay",
+      "name": "Fix and replay failed runs",
+      "usefulness": 38,
+      "idea": "Repair the shared cause once, then all runs it stopped go on from the step they had reached.",
+      "bestFor": "Connections that broke, a password that expired, a field that was renamed: one cause, many runs.",
+      "avoidWhen": "A single run failed for its own reason, or the runs finished with a wrong result.",
+      "tradeoffs": {
+        "gains": [
+          "One repair instead of eleven",
+          "Leaves out what was cancelled or done by hand meanwhile",
+          "A trial run first, before customers are emailed"
+        ],
+        "costs": [
+          "Runs must be able to go on from the middle",
+          "Every run has to be checked against today’s data",
+          "Late emails can puzzle customers"
+        ]
+      },
+      "seenIn": [
+        "Zapier (replay failed steps)",
+        "Make (incomplete executions)",
+        "Shopify Flow (bulk retry)",
+        "Power Automate (resubmit)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the consequence: “11 orders have no invoice”. Below: the step where all of them stopped",
+          "1 Fix the cause: what happened, when, why, and one button that repairs it",
+          "2 Choose what to replay: “Each one goes on from step 3. The order confirmation is not sent again.”",
+          "Replay 9 runs, Try the first one only, and how many customers get an email. Above the table, so the row of buttons never moves",
+          "Table: check box, order and when it was placed, total, What will happen. Two rows are not ticked and say why",
+          "While it runs: 5 of 9, a bar, Stop after this one, and the result in each row",
+          "At the end the title says the result, and what still needs somebody stands on top with its own repair"
+        ],
+        "flow": [
+          "Press Sign in to Bramble Books. Part 1 turns to “The cause is fixed”, Replay becomes the main button",
+          "Look at the two that are left out: cancelled today, and an invoice made by hand",
+          "Try the first one only, or replay all 9",
+          "Each row gets its own result, such as “INV-3095 made and emailed”",
+          "“8 of 9 are done, 1 needs you”: correct the email address in that row, press Save and email it",
+          "“Everything has caught up”"
+        ],
+        "behaviour": [
+          "Before the cause is fixed, Replay stands there switched off and says why. A press on it moves to the sign-in",
+          "Runs are checked again when the page opens and just before each one starts. Left out by itself: record deleted or cancelled, the result exists already, the date has passed",
+          "Those left out can be ticked by hand. Select all does not tick them",
+          "Oldest first, one after another, so numbers and dates keep their order. For thousands: in batches, on the server, and the page may be closed",
+          "Stop ends after the run that is going. The rest stay waiting, with Replay the other 5",
+          "A run that fails again for another reason stays in the list and does not stop the rest. Five failures in a row do",
+          "Goes on with the steps as they are now, if the failed step was edited. Say so above the table",
+          "What was left out is closed after 30 days, and can be found in the log until then"
+        ],
+        "states": [
+          "Cause: broken, replay switched off",
+          "Ready to replay: cause fixed, the choice",
+          "Replaying: count, bar, results row by row",
+          "Stopped by the person: how many are done, how many wait",
+          "One still stopped: on top, with its own field",
+          "Caught up: all results, no button left",
+          "Cause came back: the first run fails, nothing else is started, part 1 opens again"
+        ],
+        "keyboard": [
+          "Tab: the repair, Replay, Try the first one, then the boxes",
+          "Space ticks a run",
+          "After the repair the focus is on part 2, at the end on the title",
+          "Enter in the field of a stopped run saves and goes on"
+        ],
+        "phone": "The two parts follow each other without numbers, buttons have the full width. Each run is a card with the box at the left, the total at the right and below it what will happen.",
+        "a11y": [
+          "The switched-off button stays reachable and its reason stands beside it",
+          "Start, end and a run that needs somebody are announced, not each row",
+          "Results are words with an icon",
+          "The bar has a name and values"
+        ],
+        "copy": [
+          "Title about the business, not the system: “11 orders have no invoice”",
+          "“Replay 9 runs”, always with the number",
+          "Why something is left out: “Imogen made INV-3094 by hand at 9:30 am. A second one would bill them twice”",
+          "“Try the first one only”, not “Dry run”: it is real"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "The notification leads to the sign-in; replay offers all or later, the choice of single runs waits for a larger screen"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command that lists the stopped runs with a mark for each that is left out, asks once, then prints a line per run"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "Only the end: “9 invoices sent, 1 needs you”"
+        }
+      ],
+      "alternatives": [
+        "run-detail",
+        "integrations/sync-errors-by-reason",
+        "long-jobs/partly-done",
+        "long-jobs/try-a-few-first",
+        "bulk-actions/some-cannot"
+      ],
+      "states": [
+        "cause",
+        "ready-to-replay",
+        "replaying",
+        "one-still-stopped",
+        "caught-up"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce",
+        "crm"
+      ]
+    },
+    {
+      "id": "backfill",
+      "name": "Backfill past records",
+      "usefulness": 32,
+      "idea": "After a rule changes, see every older record it got wrong, before and after, and correct them.",
+      "bestFor": "A rule that was wrong for weeks, or a new one that should also count for records that exist already.",
+      "avoidWhen": "One wrong record: correct it by hand. If runs stopped instead of doing the wrong thing, replay them.",
+      "tradeoffs": {
+        "gains": [
+          "Finds the wrong ones, so nobody searches by hand",
+          "Old and new value side by side before anything changes",
+          "Asks before a customer is written to a second time"
+        ],
+        "costs": [
+          "The rule has to be worked out again for every old record",
+          "Rarely used, so it has to explain itself",
+          "Emails that went out cannot be taken back"
+        ]
+      },
+      "seenIn": [
+        "MESA (Time Travel)",
+        "Loops (guide for late starts)",
+        "Ramp (reviewed corrections of booked entries)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title with the finding: “17 past invoices have the wrong due date”. Below: new ones are right since this morning",
+          "What changed, old and new: 14 days to pay, 30 days to pay, for whom, when. Beside it the period to look at",
+          "Three groups, each with its number and one sentence. The due date changes: ticked, nobody was written to yet",
+          "Already reminded to pay: ticked, with a choice above the table: Change the date only, or Also email a short correction",
+          "Left as they are: paid, or set by hand. No boxes, the reason in the last column",
+          "Table: box, invoice with customer, amount and date, due date old and new, what has happened since then",
+          "Bar at the bottom that stays in sight: how many change, how many customers get an email, and the button with the number"
+        ],
+        "flow": [
+          "Arrive from the rule: after saving a change it says “17 older invoices got 14 days. Look at them”",
+          "Check the period. A different one searches again at once",
+          "Look through the groups, untick what should stay",
+          "Decide about those who already got a reminder",
+          "Press Change 17 due dates. With emails, a dialog shows the text and who gets it first",
+          "A count, then “17 due dates are corrected”, with Undo the dates"
+        ],
+        "behaviour": [
+          "The period starts when the old rule did, and ends today",
+          "Only records whose result would differ are listed. The rest are not mentioned",
+          "Writing to nobody is the default. Emails need a choice and a look at the text",
+          "Never changed by itself: what somebody set by hand, what is paid, closed or handed to the tax office",
+          "Newest first in each group. More than 6: five and Show all 12",
+          "Ticks and choices stay when the period changes",
+          "Checked again at the press: if an invoice was paid meanwhile, it moves to Left as they are and the result says so",
+          "What hangs on the value follows without a word to the customer: planned reminders move to the new date",
+          "Undo brings the old values back until midnight, except those edited since. Emails stay sent",
+          "Each record’s history says “Corrected by the rule change of 28 Dec”, with the person’s name",
+          "For a new rule the same page has one group: records it would have applied to, with what it would do now"
+        ],
+        "states": [
+          "Found: three groups and the bar",
+          "With an email: the choice, the number in the bar, the text in a dialog",
+          "Changing: count and progress bar, boxes locked, the page may be left",
+          "Corrected: results per row, Undo, no buttons to press twice",
+          "None in this period: says which period, and offers the whole one",
+          "Nothing chosen: the button is off, “Tick the invoices to correct”",
+          "Searching takes longer than a second: skeleton rows and “Looked at 400 of 2,300”"
+        ],
+        "keyboard": [
+          "Tab: period, then group by group: select all, the rows, Show all",
+          "Up and down in the choice about emails",
+          "After Show all the focus is on the first new row",
+          "After the change and after Undo it is on the title"
+        ],
+        "phone": "One column. Each invoice is a card with the box at the left and old and new date below the name. The bar at the bottom has the sentence over a full-width button. The email comes up from the bottom.",
+        "a11y": [
+          "Each group is a section with a heading and a table of its own",
+          "The old value is struck through and also stands before an arrow, and the column head says what it is",
+          "The bar is a status region: a change of the numbers is read out",
+          "Locked boxes while changing, not removed ones"
+        ],
+        "copy": [
+          "The finding, not the tool: “17 past invoices have the wrong due date”",
+          "Name the consequence of each choice: “They see it when they open the invoice”",
+          "The correction is short and says sorry once",
+          "“Left as they are”, with the reason in each row"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The finding and the three numbers, with the rows behind each; the choice about emails stays"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A run that only prints what would change, and the same command with --apply"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same page in a wide window, with the invoice beside the list"
+        }
+      ],
+      "alternatives": [
+        "rates-zones/preview-on-past-orders",
+        "change-history/undo-bulk-change",
+        "bulk-actions/change-many-at-once",
+        "fix-and-replay",
+        "automation-builders/try-it-first"
+      ],
+      "states": [
+        "found",
+        "email-them-too",
+        "changing",
+        "corrected",
+        "none-in-period"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce",
+        "crm"
+      ]
+    }
+  ],
+  "created": "2026-12-28"
+}

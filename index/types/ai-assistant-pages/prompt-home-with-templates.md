@@ -41,8 +41,11 @@ Rebuild it with the product's own components.
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
 - Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again". If nothing was written yet it says so, and only "Start again" is offered.
-- The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
+- The pencil beside a question puts it back into the box. Answer again stands under the newest answer only, so nothing that came later can get lost. The old answer is kept until the new one is ready: stopped before the first word it comes back by itself, stopped halfway there is "Back to the answer before".
+- What is typed and not sent stays with its chat: open another one and the box is empty, come back and the words are there. After Stop, and when an answer is ready, the cursor is in the box again; on a phone the keyboard stays closed.
+- A wish for the text that it does not understand ("make it friendlier") changes nothing. It says so and asks which words should be different, instead of "I could not find an answer".
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
+- A number that does not agree with another source is tinted. Pressing it shows the sentence it was taken from and offers the other number: "Use 30 days".
 
 ## States
 
@@ -50,7 +53,7 @@ Rebuild it with the product's own components.
 - Returning
 - Example open; with blanks missing
 - Answering and answered
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then (two lines of it are shown), with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 - At the limit examples can be filled in; Send says "Free again at 3:10 pm"
@@ -102,7 +105,7 @@ The same order in one column. Cards become rows with lines between them, blanks 
 ## Tested by agents, not by people
 
 - Feel: A calm start: one box, three things left open, six examples. After sending it is an ordinary chat.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 6.7 of 7
-- Easy: The box is the first thing on the page and takes any wording; What was left open is named, "One number to check"; An example opened with the first blank in focus
-- Hard: Each new question starts by going back to the start page; Older chats are only in a search window
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.8 of 7
+- Easy: The box is the first thing on the page and takes any wording; What was left open is named, "One number to check", and was one press away; An example opened with the first blank in focus, and named the blanks that were missed
+- Hard: Each new subject starts by going back to the start page; Older chats are only in a search window
 - Verdict: ship

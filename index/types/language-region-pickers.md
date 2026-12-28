@@ -3,7 +3,7 @@
 
 Let someone read in their language, with the right country, currency and time zone.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: language switcher, language selector, locale picker, country selector, region selector, currency switcher, timezone picker, time zone selector, store selector, global gateway, localisation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -20,7 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | What it sets | Good for how many | Presses to change | When it applies | Shows the effect first |
 |---|---|---|---|---|---|
 | Language menu | Language | 2 to 10, 30 with search | 2 | At once, with a way back | No |
-| Time zone picker by city | Time zone | Hundreds of cities | 3, or type a city | At once, with Undo | Yes: the time there now |
+| Time zone picker by city | Time zone | Hundreds of cities | 2, with a city typed | At once, with Undo | Yes: the time there now |
 | Country, language and currency dialog | Country, language, currency | About 240 countries | 4 or more | On Save | Yes: price, delivery, date |
 | Region suggestion banner | Country site | 1 suggestion | 1 | On accepting | In words only |
 | Country and region page | Country site and language | 15 to 100 sites | 2, or type and Enter | At once, on the same page | No |
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Language menu (`language-menu`)
 
-A button with the current language opens a short list, each written in its own words. Best for: Two to ten languages, where country and currency do not change with them. With a search box it holds about thirty. Avoid when: Country, currency or delivery differ too: a language menu that changes prices surprises people.
+A button with the current language opens a short list, each written in its own words. Best for: Two to ten languages, where country and currency do not change with them. With a search box it holds about thirty. Avoid when: Country, currency or delivery differ too: a language menu that changes prices surprises people. In the test: Quick and safe. Your own language is easy to spot, and the way back is in words you can still read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/language-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/language-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/language-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/language-menu.html)
 
 ### 2. Time zone picker by city (`time-zone-picker`)
 
-Type a city and see the time there now, so you know it is the right one. Best for: Calendars, bookings, reports, shift plans and any account used from more than one place. Avoid when: Everyone is in one zone, or the zone follows from an address you already have: show it as text.
+Type a city and see the time there now, so you know it is the right one. Best for: Calendars, bookings, reports, shift plans and any account used from more than one place. Avoid when: Everyone is in one zone, or the zone follows from an address you already have: show it as text. In the test: The clock beside each city settles it: you see at once that you have the right one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/time-zone-picker.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/time-zone-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/time-zone-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/time-zone-picker.html)
 
 ### 3. Country, language and currency dialog (`region-language-currency-dialog`)
 
-Three choices in one dialog, with a real price and delivery date before you save. Best for: Travel, shops and marketplaces that serve many countries from one site. Avoid when: Only the language differs, or every country has its own site with fixed settings.
+Three choices in one dialog, with a real price and delivery date before you save. Best for: Travel, shops and marketplaces that serve many countries from one site. Avoid when: Only the language differs, or every country has its own site with fixed settings. In the test: The only one that could change language, country and money separately. Slower, but no surprises.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/region-language-currency-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/region-language-currency-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/region-language-currency-dialog.html)
 
 ### 4. Region suggestion banner (`region-suggestion-banner`)
 
-A strip on top offers the site for your country and waits for your answer. Best for: Shops and sites with a version for each country, reached from search, adverts and shared links. Avoid when: There is one version for everybody, or a wrong country is against the law: then block, and say why.
+A strip on top offers the site for your country and waits for your answer. Best for: Shops and sites with a version for each country, reached from search, adverts and shared links. Avoid when: There is one version for everybody, or a wrong country is against the law: then block, and say why. In the test: If the guess is right it is done in one press. For anything else you are back at the menu in the header.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-suggestion-banner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/region-suggestion-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/region-suggestion-banner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/region-suggestion-banner.html)
 
 ### 5. Country and region page (`country-region-page`)
 
-One page lists every country site by continent, with its languages as links. Best for: Brands and services with more than about fifteen country sites, linked from the footer and the banner. Avoid when: There are a handful of countries: a menu is faster and keeps people where they are.
+One page lists every country site by continent, with its languages as links. Best for: Brands and services with more than about fifteen country sites, linked from the footer and the banner. Avoid when: There are a handful of countries: a menu is faster and keeps people where they are. In the test: Calm and complete. You scan your part of the world and press once, but you left the page to do it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/country-region-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/country-region-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/previews/country-region-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/language-region-pickers/country-region-page.html)
 
 ## Pitfalls
@@ -66,6 +66,31 @@ One page lists every country site by continent, with its languages as links. Bes
 - Storing an offset or CST. Store the zone, such as Europe/Berlin
 - Changing the time zone of saved appointments quietly because the laptop travelled
 - Asking again on every page after somebody said no
+
+## Test results
+
+agent-driven browser session, same goals on every option. The agent used each option from pictures before reading its code. Presses are from the final version: clicks, taps, and Enter or a pick in a list. Typed text is not counted. The country page starts on the list itself. Goals that an option does not cover are recorded as not reached., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Only the language differs: **Language menu**. Two presses at both widths, and price and delivery stayed as they were. The banner and the country page changed the shop and the currency as well.
+- Best for People who live in one country and read the language of another: **Country, language and currency dialog**. The only option that reached all four goals about language, country and money. It took four to five presses and showed the price before Save.
+- Best for Bookings, reports and teams in several places: **Time zone picker by city**. The only one that sets a time zone. Two presses and a typed country, and the time there now showed that it was right.
+- Best for Visitors who land on the wrong country site: **Region suggestion banner**. One press to the right shop, on the same product. It could not help with a country it had not guessed, so keep a full list behind it.
+- Best for Many country sites, each with its own languages: **Country and region page**. One press for Belgium in French, against five in the dialog. It cannot separate the language from the country.
+
+Goals:
+1. German is my mother tongue, but I still live here. Let me read this, and change nothing else
+2. I am home in Britain. Charge me what people pay there, and send it there
+3. Our new office is on the west coast of Canada. Run everything by the clock there
+4. I live in Brussels, think in French and pay in euros. Set all of that
+5. That was the wrong one, and now I cannot read it, or it is not mine. Take me back
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Language menu | 2/5 | 1.4 | 3/5 | 4 | 2/5 | 1.4 | 3/5 | 4 | 6 |
+| Time zone picker by city | 2/5 | 0.6 | 2/5 | 3.4 | 2/5 | 0.6 | 2/5 | 3.4 | 0 |
+| Country, language and currency dialog | 4/5 | 3 | 4/5 | 5 | 4/5 | 3 | 4/5 | 5 | 2 |
+| Region suggestion banner | 2/5 | 1.2 | 2/5 | 4 | 2/5 | 1.2 | 2/5 | 4 | 6 |
+| Country and region page | 3/5 | 0.8 | 3/5 | 4.8 | 3/5 | 0.8 | 3/5 | 4.6 | 2 |
 
 ## Often used with it
 

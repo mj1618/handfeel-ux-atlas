@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Magazines, blogs and course notes whose pieces belong to a series or a subject
 - Avoid when: The one thing you want is that the piece gets read to the end
 - Gains: Shows that the piece is part 3 of 5, before and while reading; A second page is found without reaching the end; Room for a sign-up that is not a window over the text
-- Costs: A title in the side column can look like the answer and lead people away from the part they need; Something to click is in view at every line; Many people have learned to ignore side columns; On a phone all of it falls below the text; Somebody has to keep the related pieces good
+- Costs: A title in the side column can look like the answer and lead people away from the part they need; Something to click is in view at every line; Many people have learned to ignore side columns; On a phone all of it falls below the text. Only the line "Part 3 of 5" stays above the title; Somebody has to keep the related pieces good
 - Seen in: Smashing Magazine, NPR, Many WordPress themes
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/article-with-sidebar.html (add `?state=short`, `?state=signed-up`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/article-with-sidebar-phone.jpg)
@@ -93,8 +93,8 @@ Under 860 px one line above the title says "Part 3 of 5: Running a sale" and jum
 ## Tested by agents, not by people
 
 - Feel: Good at offering the next piece, and just as good at taking you away from this one.
-- Reached 10 of 10 goals, 1.1 presses on average, ease 4.8 of 7
-- Easy: Finding something similar: on the first screen; Seeing that this is part 3 of 5
-- Hard: The titles beside the text can look like the answer; On a phone the advantage is gone, everything is at the end
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.2 of 7
+- Easy: Finding something similar: on the first screen, or one jump away on a phone; Seeing that this is part 3 of 5
+- Hard: The titles beside the text can look like the answer; On a phone the other blocks are at the end, where few get to
 - Still open: In a window of 800 px the top of the side column scrolls out of view, so the name of the series is not visible while reading
 - Verdict: ship-with-caveats

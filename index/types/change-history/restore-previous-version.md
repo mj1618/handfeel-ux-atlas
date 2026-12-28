@@ -4,12 +4,12 @@
 Pick a version from a list, see the record as it was, and restore all or some fields.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Pages, documents, products, templates and set-ups that are edited often.
 - Avoid when: Only one value is wrong, or the same mistake is in hundreds of records.
 - Gains: Shows the whole thing as it was on a day; Good later edits survive, because you choose the fields; Takes away the fear of editing
-- Costs: People must guess the right version from a list of dates; Looking at the past can be mistaken for the present; A full copy or replay of every version must be kept
+- Costs: People must work out the right version from a list of dates; Looking at the past can be mistaken for the present; A full copy or replay of every version must be kept
 - Seen in: Google Docs version history, Contentful versions, Figma version history
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/restore-previous-version.html (add `?state=some-fields`, `?state=whole-record`, `?state=restored`, `?state=view-only`, `?state=now`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/restore-previous-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/restore-previous-version-phone.jpg)
@@ -17,15 +17,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Bar on top that stays: "Hannah Whitlock on 15 December", who saved it and when, "Back to now", and the restore button
-2. Count: "4 fields were different then", and the switch "Only what differs", on by default
-3. Fields in their usual groups. One that differs has a tick box, the value then in bold, and under it "Now 36. Owen Baptiste, today"
+2. Count: "4 fields differed then", with a box that ticks or unticks all of them, and the switch "Only what differs", on by default
+3. Fields in their usual groups. One that differs has a tick box, the value then in bold, and under it "Now 36. Owen Baptiste, today: finishes early on Fridays from January"
 4. List of versions at the right, 320 px, newest first: time in bold, who saved it, what they changed
 5. The first version in the list is "How it is now"
 
 ## Flow
 
 1. Open the versions from the record. Choose one: the page shows the record as it was after that save
-2. All differing fields are ticked. Untick what should stay as it is now
+2. All differing fields are ticked. Untick what should stay as it is now. For a single field: untick all with the top box, then tick the one
 3. The button counts along: "Restore all 4 fields", then "Restore 3 of 4 fields"
 4. Press it: the page goes to the present, with a message naming the restored fields and Undo. The list has a new version on top
 
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Restoring makes a new version. Nothing in the list disappears, not even what came after
 - No question before restoring, because Undo and the old version are both there. Ask first only when customers see the change at once
-- Each differing field says who set the value of today, because that decides whether it may be overwritten
+- Each differing field says who set the value of today and why, because that decides whether it may be overwritten
 - Fields a person must confirm (bank account) are listed with a lock and stay as they are
 - Saves by one person within 10 minutes become one version. Named versions are never merged
 - Editing is not possible while an old version is shown
@@ -83,3 +83,12 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
 - Alternative to [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
+
+## Tested by agents, not by people
+
+- Feel: Safe and clear about then and now, but a lot of page for one wrong value.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4 of 7
+- Easy: Several fields go back in one step; The date in the title makes it hard to mistake the past for the present; The button counts what will happen
+- Hard: Which version you need is a small puzzle of dates; One single field takes three presses, against one or two elsewhere
+- Still open: After restoring, a screen reader is still told the old button text behind the result.
+- Verdict: ship

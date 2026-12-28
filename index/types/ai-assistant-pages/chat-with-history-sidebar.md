@@ -37,9 +37,11 @@ Rebuild it with the product's own components.
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
 - Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again". If nothing was written yet it says so, and only "Start again" is offered.
-- The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
+- The pencil beside a question puts it back into the box. Answer again stands under the newest answer only, so nothing that came later can get lost. The old answer is kept until the new one is ready: stopped before the first word it comes back by itself, stopped halfway there is "Back to the answer before".
+- What is typed and not sent stays with its chat: open another one and the box is empty, come back and the words are there. After Stop, and when an answer is ready, the cursor is in the box again; on a phone the keyboard stays closed.
+- A wish for the text that it does not understand ("make it friendlier") changes nothing. It says so and asks which words should be different, instead of "I could not find an answer".
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
-- A number that does not agree with another source is tinted in the answer ("14 days"). Pressing it opens the exact sentence it was taken from.
+- A number that does not agree with another source is tinted in the answer ("14 days"). Pressing it opens the exact sentence it was taken from, and below that what the other source says with the button that puts it right: "Your shop settings say 30 days. Use 30 days".
 - Search looks for every word in titles, order numbers and messages. Title hits come first, then newest first; 60 are shown, with the full count above.
 - New chat clears the search.
 - Delete works at once, with Undo in a toast. Deleting the open chat shows a new one.
@@ -51,7 +53,7 @@ Rebuild it with the product's own components.
 - New, first visit: one sentence on what it reads and three real questions to press. No empty list, no tour
 - Answering: Stop in place of Send
 - Stopped: the half answer with "Go on writing"
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then (two lines of it are shown), with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 - No connection: the question stays, "Nothing was sent", Try again
@@ -105,7 +107,7 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 ## Tested by agents, not by people
 
 - Feel: Nothing to learn. The talk is in the middle, the old ones are at the side, and the answer grows while the page stays still.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.8 of 7
-- Easy: Finding an old chat: two words were enough, title hits came first, and Enter opened the first; The tinted 14 days opened the exact sentence in the terms; A double press on Send sent once and did not stop the answer
-- Hard: "Broken pan" gave four chats with the same title. Only the date and the order number tell them apart; After three questions the first text is far up the page
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.9 of 7
+- Easy: Finding an old chat: one word gave 37, the right one first; two words gave exactly one; The tinted 14 days showed the sentence in the terms and the button to use 30 instead; Half a sentence left in one chat was still there after a look into another
+- Hard: Many old chats have the same title; only the date and the order number tell them apart; After three questions the first text is far up the page
 - Verdict: ship

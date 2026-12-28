@@ -11,7 +11,7 @@ A new idea of this library, not seen in a product yet. Everywhere else the foote
 - Best for: Shops and services where the same five questions decide whether people buy.
 - Avoid when: Terms differ by customer or change often, or there are no questions that everybody asks.
 - Gains: Most answers are read without any press; The product page stays open; Says what the terms mean for this product
-- Costs: Holds five topics, other links need the small print; Facts must come from the shop settings or they go wrong; New to people who expect columns of links; Calling takes two presses, because the cell opens first
+- Costs: Holds five topics. Anything else is behind the small print or a full page; Facts must come from the shop settings or they go wrong; New to people who expect columns of links; Calling takes two presses, because the cell opens first
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/quick-answers.html (add `?state=closed`, `?state=order-found`, `?state=order-not-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/quick-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/quick-answers-phone.jpg)
 
@@ -19,7 +19,7 @@ A new idea of this library, not seen in a product yet. Everywhere else the foote
 
 1. Row of five cells: question in small grey, the answer in 16 px bold, one more fact below, a chevron
 2. Delivery: $9, free over $150. Arrives Wed 30 Dec
-3. Returns: 30 days, free. Where is my order?: Look it up. Paying: Card or invoice. Talk to us: 5550 0142, until 4 pm today
+3. Returns: 30 days, free. Where is my order?: Look it up. Paying: Card or invoice. Talk to us: 5550 0142, until 4 pm today. Its panel has number, email, and the days this week that are not as usual
 4. Opened: a panel as wide as the row, joined to its cell like a tab. On the left what it means for this product and a link to the full page, on the right three facts
 5. Last line: legal links
 
@@ -32,7 +32,8 @@ A new idea of this library, not seen in a product yet. Everywhere else the foote
 
 ## Behaviour
 
-- One panel at a time. The row does not move when panels change
+- One panel at a time. All panels are at least as high as the tallest, so the row does not move when they change
+- For 0.4 seconds after a press the footer takes no other one, so a double press never lands on a link in the answer that just opened
 - The first line is worked out from the page: price against the limit for free delivery, delivery day plus 30 days for returns
 - On pages without a product it gives the general rule instead
 - Numbers come from the settings the checkout uses, never typed a second time
@@ -57,7 +58,7 @@ A new idea of this library, not seen in a product yet. Everywhere else the foote
 
 ## On a phone
 
-The cells become a list: question left, answer right, 60 px or higher. The panel opens under its row. When another one above closes, the pressed row stays under the finger.
+The cells become a list: question left, answer right, 60 px or higher. The panel opens under its row. When another one above closes, the pressed row stays under the finger, and the page scrolls only when the answer would be out of sight.
 
 ## Accessibility
 
@@ -88,9 +89,9 @@ The cells become a list: question left, answer right, 60 px or higher. The panel
 
 ## Tested by agents, not by people
 
-- Feel: The return period was read before anything was pressed. The number looks ready to call, but opens a panel first.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.8 of 7
-- Easy: 30 days, free is in sight, also with everything closed; The order look-up accepts order #4182 and says what to do without a number
-- Hard: Calling takes two presses; Visiting hours are on another page
+- Feel: Three answers were read before pressing anything. The rest opens in place, and the product stays on the page.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.2 of 7
+- Easy: 30 days, free, also when put together: the whole answer in one cell; The two unusual days of the week stand beside the number
+- Hard: To look up an order you need its number, or sign in; Calling takes two presses, because the cell opens first
 - Still open: Signing in is skipped in the demo: the link goes straight to the orders
 - Verdict: ship

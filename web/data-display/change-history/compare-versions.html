@@ -115,7 +115,9 @@
     $('#foot').innerHTML = none ? `<p class="none">These versions are the same in all ${KEYS.length} fields.</p>` : `<p class="key"><span>Different from the column before</span>${hid ? `${hid} fields are the same in all of them and hidden` : ''}</p>`;
     $('#add').disabled = cols.length >= Math.min(5, SAVES.length); $('#add').title = $('#add').disabled ? 'Five versions at most' : ''; };
   document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'diff') { diff = t.checked; draw(); ui.say($('#foot').textContent); }
-    if (t.dataset.col) { const v = +t.value; cols[+t.dataset.col] = v; cols.sort((a, b) => a - b); draw(); $(`[data-col="${cols.indexOf(v)}"]`).focus(); ui.say(`${name(v)} shown. ${$('#foot').textContent}`); } });
+    /* somebody typing "3 Nov" in the menu needs it to stay in place until the word is finished */
+    if (t.dataset.col) { const go = () => { const v = +t.value; cols[+t.dataset.col] = v; cols.sort((a, b) => a - b); draw(); $(`[data-col="${cols.indexOf(v)}"]`).focus(); ui.say(`${name(v)} shown. ${$('#foot').textContent}`); }; clearTimeout(wait); if (Date.now() - typed < 700) wait = setTimeout(go, 700); else go(); } });
+  let typed = 0, wait; document.addEventListener('keydown', (e) => { if (e.target.dataset?.col && e.key.length === 1) typed = Date.now(); });
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.drop) { cols.splice(+b.dataset.drop, 1); draw(); $('#add').focus(); }
     if (b.id === 'add') { const v = SAVES.map((_, i) => i).reverse().find((i) => !cols.includes(i)); cols.push(v); cols.sort((a, c) => a - c); draw(); $(`[data-col="${cols.indexOf(v)}"]`).focus(); } });

@@ -4,12 +4,12 @@
 Each version is a column and each field a row, so differences show along the row.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Quotes, contracts, price lists and set-ups with a handful of versions that people argue about.
 - Avoid when: There are dozens of small saves, or long texts: use a list or marked-up text.
 - Gains: Three or more dates at one look; No old and new in one cell to untangle; Prints well and can be sent as a link
-- Costs: Four or five versions are the limit; Only two fit on a phone; Does not say who changed each value
+- Costs: Four or five versions are the limit; Only two fit on a phone; Gives no reason for a change, and puts nothing back
 - Seen in: QuickBooks Online, Compare in the audit history, Contentful, compare with current version
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/compare-versions.html (add `?state=two-versions`, `?state=whole-record`, `?state=no-difference`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/compare-versions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/change-history/previews/compare-versions-phone.jpg)
@@ -17,9 +17,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title, record name, the switch "Only what differs" (on), "Add a version"
-2. Head of each column: a menu with the date of the version, a cross to leave it out, and who saved it
+2. Head of each column: a menu with the date of the version, a cross to leave it out, and "Saved by Owen Baptiste"
 3. Rows: the fields in their groups. Oldest version left, "Now" at the right
-4. A cell that differs from the column before has a tint and bold text. A repeated value is grey
+4. A cell that differs from the column before has a tint, bold text and a small line with who set it and when. A repeated value is grey
 5. Under the table: what the tint means, and how many fields are the same and hidden
 
 ## Flow
@@ -36,7 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A version that is already shown cannot be chosen twice
 - Fields that are the same in every column are hidden and counted
 - Always compares with the column to the left, never with the first one
-- The chosen versions are kept in the address
+- The small line names whoever set the value, not whoever saved the version. Several changes between two columns: the last one, and "Changed 2 times"
+- Typing a date in a column menu waits 0.7 seconds before the columns move, so a whole word can be typed
+- Keep the chosen versions in the address
 
 ## States
 
@@ -81,3 +83,11 @@ Two versions, with their menus fixed at the top. The field name stands above eac
 - Alternative to [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - Alternative to [Before and after for each comment](https://mj1618.github.io/handfeel-ui-library/index/types/comments/before-and-after-check.md) in Comments and mentions: A new version comes back: each comment shows its spot before and after. Say right or not yet.
 - Alternative to [Summary of changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/summary-of-changes.md) in Versions and suggested changes: Changes as a short list by topic, old and new value side by side, money first.
+
+## Tested by agents, not by people
+
+- Feel: Good to argue over, slow to act on. The eye follows a row without effort.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3 of 7
+- Easy: Several dates at one look; Only rows that differ are shown
+- Hard: No reason for any change; The columns hide steps in between unless you know which date to add; On a phone a column can change sides after you choose a date
+- Verdict: ship

@@ -4,7 +4,7 @@
 A clock button beside a value opens its earlier values, with "Use again".
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Prices, rates, dates and limits that change now and then and get questioned.
 - Avoid when: One save changes many fields together: a single field hides the connection.
@@ -79,3 +79,11 @@ The popover comes up as a sheet from the bottom, so the thumb reaches "Use again
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/visible-corrections.md): The wrong figure stays, struck through, beside the new one, with the reason under it.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way from a doubtful value to its story and back.
+- Reached 6 of 12 goals, 1.5 presses on average, ease 4.2 of 7
+- Easy: Each value says from when to when it applied; The words "Use again" are clearer than an arrow; On a phone the sheet puts the buttons at the thumb
+- Hard: Finding out what is new means opening one clock after the other; The popover covers the fields below it
+- Verdict: ship

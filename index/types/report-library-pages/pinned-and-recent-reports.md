@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Pinned: "Figures from today, 6:00 am", button "Pin another". Tiles of equal size, five in a row at 1280. A tile: name, figure with a check mark if Finance checked the report, what it is compared with, a small chart without axis, and a three-dot menu.
 4. Below, left: Opened lately. Seven rows with name, description, day, pin.
 5. Below, right: New to you. Four reports you have not opened, each with the reason: "New. Priya Nair made it on Tue 22 Dec", "3 others opened it this month".
-6. At the end: "Show all 58 reports", which opens the full list by area in place.
+6. At the end: "Show all 58 reports", which opens the full list by area in place: names only, with "Checked" and, for two alike, the maker. An area never breaks over two columns.
 
 ## Flow
 
@@ -40,16 +40,16 @@ Rebuild it with the product's own components.
 - A figure never stands alone: "$84,920 the week before". Without a comparison, say what it is.
 - A tile for a list shows its first two rows in place of a chart.
 - "Pin another" puts the cursor in the search box and changes the placeholder to "Find a report, then press its pin".
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "Closest reports", with "No report has all those words" beside it.
-- When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. “Who left” finds the reports of a maker whose account is closed. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "Closest reports", with "No report has all those words" beside it.
+- When a report is found by a word that is not on the screen, its second line says why: "Also known as “debtors”", "Answers “How much stock do we throw away?”" or "Made by Colin Marsh, who left in August".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
+- A cross in the search box clears it and keeps the cursor there. Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
 
 ## States
 
 - Nothing pinned: one sentence on what the pin does, and "Used most by others" in place of "Opened lately", so there is something to pin.
-- Old figures: the figure goes grey, and in place of the chart: "From Thu 24 Dec. The bank feed did not answer today." The other tiles are untouched.
+- Old figures: the figure goes grey, the comparison goes, and in place of the chart: "From Thu 24 Dec. The bank feed did not answer today." The other tiles are untouched, and the line above them counts: "Figures from today, 6:00 am. 2 are older".
 - Searched: rows with name, description, figure and pin.
 - Nothing matches: the words in the heading, what was searched, then "Search for “debtors”" if a near word exists, or the part of the words that is known, "Show all reports" and "Make a new one".
 - Loading: tile and name at once, a grey bar for the figure. Each tile fills by itself.
@@ -99,7 +99,7 @@ Tiles become rows: name and comparison at the left, the figure large at the righ
 ## Tested by agents, not by people
 
 - Feel: The quickest page for your own few reports. For anything else it is a search box, so the search has to be good.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 6.3 of 7
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.1 of 7
 - Easy: Two of the five goals were on the page as a figure before the first press; Pinning leaves the row in place, and Undo is offered
 - Hard: A report you never used is out of sight; The maker is not shown until you open the report
 - Verdict: ship

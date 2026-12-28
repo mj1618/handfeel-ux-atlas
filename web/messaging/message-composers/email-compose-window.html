@@ -139,12 +139,13 @@ function mail(o = {}) {
   $('#mails').append(el);
   const sub = $(`#sub${id}`), body = $('.body', el), filesEl = $('.files', el), bar = $('.mc__ask', el), saved = $('.acts small', el), title = $('h2 button', el); let timer, okFile = false, okSub = false, okMany = false;
   const w = { el, body, files: [], order: !!o.order,
-    save() { saved.textContent = 'Saving'; clearTimeout(timer); timer = setTimeout(() => { saved.textContent = `Draft saved ${now()}`; }, 600); name(); w.ask(null); },
+    save() { saved.textContent = 'Saving'; clearTimeout(timer); timer = setTimeout(() => { saved.textContent = `Draft saved ${now()}`; keep(); }, 600); name(); w.ask(null); },
     ask(text, actions = []) { bar.hidden = !text; bar.innerHTML = text ? `${icon('alert')}<p>${text}</p><div>${actions.map(([l], i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${l}</button>`).join('')}</div>` : ''; $$('button', bar).forEach((b) => { b.onclick = () => { w.ask(null); actions[b.dataset.i][1](); }; }); if (text && actions.length) $('button', bar).focus({ preventScroll: true }); },
     size(to) { if (to !== 'min') wins.forEach((x) => x !== w && x.size('min')); el.classList.toggle('is-min', to === 'min'); el.classList.toggle('is-full', to === 'full'); cover(); const f = $('[data-do="full"]', el), m = $('[data-fold]', el); f.setAttribute('aria-pressed', to === 'full'); f.setAttribute('aria-label', to === 'full' ? 'Make small' : 'Make large'); m.innerHTML = icon(to === 'min' ? 'chevron-up' : 'minus', 'sm'); m.setAttribute('aria-label', to === 'min' ? 'Open' : 'Fold down'); title.setAttribute('aria-expanded', to !== 'min'); },
     file(name_, small = '84 KB') { if (!w.files.some((f) => f.name === name_)) w.files.push({ name: name_, small }); drawFiles(); w.save(); },
+    get state() { return { order: w.order, to: to.list, cc: cc.list, bcc: bcc.list, subject: sub.value, text: body.innerHTML, files: w.files, min: el.classList.contains('is-min') }; },
     get empty() { return !body.textContent.trim() && !w.files.length && !sub.value.trim() && !(w.order ? 0 : to.list.length); },
-    gone() { el.remove(); wins.splice(wins.indexOf(w), 1); cover(); label(); }, back() { $('#mails').append(el); wins.push(w); w.size('open'); label(); body.focus({ preventScroll: true }); } };
+    gone() { el.remove(); wins.splice(wins.indexOf(w), 1); cover(); label(); keep(); if (document.activeElement === document.body) $('#write').focus({ preventScroll: true }); }, back() { $('#mails').append(el); wins.push(w); w.size('open'); label(); keep(); body.focus({ preventScroll: true }); } };
   const name = () => { title.textContent = sub.value.trim() || 'New email'; title.setAttribute('aria-label', `${title.textContent}, open or fold down`); };
   const drawFiles = () => { filesEl.innerHTML = w.files.map((f, i) => `<span class="ui-token">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${esc(f.small)}</small><button type="button" data-off="${i}" aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></span>`).join(''); };
   filesEl.onclick = (e) => { const b = e.target.closest('[data-off]'); if (b) { w.files.splice(b.dataset.off, 1); drawFiles(); w.save(); } };
@@ -168,23 +169,29 @@ function mail(o = {}) {
     const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
     if (d === 'min') w.size(el.classList.contains('is-min') ? 'open' : 'min'); else if (d === 'full') w.size(el.classList.contains('is-full') ? 'open' : 'full'); else if (d === 'send') send();
     else if (d === 'format') { const b = $('[data-do="format"]', el), on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('.fmt', el).hidden = !on; }
-    else if (d === 'close') { const e_ = w.empty; w.gone(); if (!e_) { drafts.push(w); label(); ui.toast('Saved in Drafts', { action: 'Open', onAction: () => { if (drafts.includes(w)) { drafts.splice(drafts.indexOf(w), 1); w.back(); } } }); } }
+    else if (d === 'close') { const e_ = w.empty; w.gone(); if (!e_) { drafts.push(w); label(); keep(); ui.toast('Saved in Drafts', { action: 'Open', onAction: () => { if (drafts.includes(w)) { drafts.splice(drafts.indexOf(w), 1); w.back(); } } }); } }
     else if (d === 'bin') { w.gone(); if (!w.empty) ui.toast('Draft deleted', { action: 'Undo', onAction: w.back }); }
   });
   const marks = () => { for (const b of $$('[data-cmd]', el)) b.setAttribute('aria-pressed', document.queryCommandState(b.dataset.cmd)); };
   el.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); send(); } else if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); if (!bar.hidden) { w.ask(null); body.focus(); } else { w.size(el.classList.contains('is-full') ? 'open' : 'min'); if (el.classList.contains('is-min')) title.focus(); } } });
   body.addEventListener('input', () => { if (body.innerHTML === '<br>') body.innerHTML = ''; w.save(); }); body.addEventListener('keyup', marks); body.addEventListener('mouseup', marks); sub.addEventListener('input', w.save);
   for (const t of ['click', 'keydown']) $('[data-ui-menu]', el).addEventListener(t, () => { menuFor = w; }, true);
+  body.addEventListener('paste', (e) => { const got = [...e.clipboardData.files]; if (!got.length) return; e.preventDefault(); got.forEach((f) => w.file(f.name, size(f.size))); });
   el.addEventListener('dragover', (e) => e.preventDefault()); el.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); [...e.dataTransfer.files].forEach((f) => w.file(f.name, size(f.size))); } });
-  if (o.order) { to.list = [BOOK[0]]; sub.value = 'Your order #4182'; } if (o.text) body.innerHTML = o.text; if (o.to) to.list = o.to; if (o.subject) sub.value = o.subject;
+  if (o.order) { to.list = [BOOK[0]]; sub.value = 'Your order #4182'; } if (o.text) body.innerHTML = o.text; if (o.to) to.list = o.to; if (o.subject !== undefined) sub.value = o.subject; for (const [k, l] of [['cc', cc], ['bcc', bcc]]) if (o[k]?.length) { reveal(k); l.list = o[k]; } if (o.files) { w.files = o.files; drawFiles(); }
   name(); if (o.text) saved.textContent = 'Draft saved 4:36 pm'; wins.push(w); w.size('open'); w.send = send; label(); return w;
 }
-const drafts = []; const label = () => { $('#write span').textContent = wins.some((w) => w.order) || drafts.some((w) => w.order) ? 'Continue email to Dana' : 'Email Dana'; };
+const drafts = [];
+/* Drafts survive a reload: kept for this tab until they are sent or deleted */
+const KEY = 'composer-draft-emails', KEPT = (() => { try { return ui.state === 'default' ? JSON.parse(sessionStorage.getItem(KEY)) : null; } catch { return null; } })();
+function keep() { if (ui.state !== 'default') return; const all = [...wins.filter((w) => !w.empty).map((w) => w.state), ...drafts.map((w) => ({ ...w.state, closed: true }))]; try { if (all.length) sessionStorage.setItem(KEY, JSON.stringify(all)); else sessionStorage.removeItem(KEY); } catch { /* no storage: nothing is kept */ } }
+const label = () => { $('#write span').textContent = wins.some((w) => w.order) || drafts.some((w) => w.order) ? 'Continue email to Dana' : 'Email Dana'; };
 $('#write').onclick = () => { const on = wins.find((w) => w.order), d = drafts.find((w) => w.order); if (on) on.size('open'); else if (d) { drafts.splice(drafts.indexOf(d), 1); return d.back(); } else mail({ order: true }); wins.find((w) => w.order).body.focus({ preventScroll: true }); };
 $('#blank').onclick = () => { mail(); $('.win:not(.is-min) [data-line="to"] input').focus({ preventScroll: true }); };
 $('#attach').addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) setTimeout(() => menuFor.file(b.dataset.file, $('small', b).textContent)); }); $('#browse').onclick = () => $('#pick').click(); $('#pick').onchange = (e) => { [...e.target.files].forEach((f) => menuFor.file(f.name, size(f.size))); e.target.value = ''; };
 
 if (ui.state === 'many-recipients') { const w = mail({ to: MANY, subject: 'Closed on Friday 1 January', text: '<p>Hello,</p><p>We are closed on Friday 1 January. Orders placed on that day leave our warehouse on Monday 4 January.</p><p>Kind regards,<br>Sam Okoro<br>Fernhill Office Furniture</p>' }); w.send(); }
+else if (KEPT?.length) { for (const o of KEPT) { const w = mail(o); if (o.closed) { w.gone(); drafts.push(w); } else if (o.min) w.size('min'); } label(); }
 else { const w = mail({ order: true, text: TEXT }); if (ui.state === 'folded') w.size('min'); if (ui.state === 'large') w.size('full'); if (ui.state === 'missing-file') w.send(); }
 </script>
 </body>

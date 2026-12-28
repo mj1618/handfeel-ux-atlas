@@ -113,7 +113,7 @@
   $('share').addEventListener('change', (e) => { if (e.target.id !== 'dayin') return; const d = date.parse(e.target.value); if (d && d < today && /^\d{1,2}(\s*[a-z]+|[/.-]\d{1,2})$/i.test(e.target.value.trim())) e.target.value = date.iso(date.addMonths(d, 12)); }, true);
   $('day').addEventListener('ui:change', (e) => { const d = date.fromIso(e.detail.value); if (d && d >= today) { link.day = d; draw(); saved(); } });
   $('lock').onchange = (e) => { link.pass = e.target.checked ? (link.code[0] === 'k' ? 'river-7402' : 'maple-3816') : ''; draw(); saved(e.target.checked ? 'Password on' : 'Password off'); };
-  $('pass').addEventListener('change', (e) => { const v = e.target.value.trim(); if (v.length < 6) { e.target.value = link.pass; saved('Use at least 6 characters. The old password stays'); } else { link.pass = v; saved('Password changed'); } });
+  $('pass').addEventListener('change', (e) => { const v = e.target.value.trim(); if (v.length < 6) { ui.write(e.target, link.pass); saved('Use at least 6 characters. The old password stays'); } else { link.pass = v; saved('Password changed'); } });
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText(`https://${$('url').value}`); } catch { /* not allowed here */ } $('copy').lastElementChild.textContent = 'Copied'; ui.say('Link copied'); if (link.pass) saved('Copied without the password'); setTimeout(() => { $('copy').lastElementChild.textContent = 'Copy link'; }, 1600); };
   $('url').onfocus = (e) => e.target.select();
 

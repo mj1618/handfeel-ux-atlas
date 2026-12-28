@@ -4,7 +4,7 @@
 A panel beside the record lists each save: who, when, and every old and new value.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers, staff, products, orders and invoices that several people edit.
 - Avoid when: The question is about many records, or nobody knows which record it was: use an audit log.
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A rule, an import and an AI assistant have an icon instead of a face, their own name, and a second line that says who set them off
 - Somebody who left keeps their name, with "Left on 30 November"
 - Putting back never removes entries. The button is missing when the record already has that value
-- Sensitive fields (bank account) show only what the record itself shows, and cannot be put back here
+- Sensitive fields (bank account) show only what the record itself shows and cannot be put back here. A line under the values says so, and who can
 - Load 50 saves, then "Show older". Remember for each person whether the panel was open
 
 ## States
@@ -86,4 +86,12 @@ History becomes a second tab beside Details, using the full width. The filter sp
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
 - Alternative to [Changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md): Fields that changed since you last opened the record are highlighted, with the old value.
-- Alternative to [AI text attribution](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
+- Alternative to [Automation history on a record](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/record-activity.md) in Automation overviews and runs: On the order itself: what automations will send, what they sent, and why some did not run.
+
+## Tested by agents, not by people
+
+- Feel: The question and the answer are side by side. Nothing to learn.
+- Reached 8 of 12 goals, 0.5 presses on average, ease 4.2 of 7
+- Easy: Who, when, old value and reason without a press; One wrong value goes back with one press, and Undo follows
+- Hard: The put-back arrow is only an icon, so on a phone nothing explains it before the press; A value on a certain day has to be worked out from the entries
+- Verdict: ship

@@ -37,6 +37,7 @@
   .words { min-height: 24px; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
   @media (max-width: 640px) { .stage { padding: 20px 16px; } .mc__in, .mc__back { font-size: var(--fs-16); line-height: 24px; } .words { min-height: 44px; } .mc__tray .ui-token, .mc__tray .ui-token > button { height: 40px; } .mc__tray .ui-token > button { width: 36px; } .mc__ask > div, .mc__ask > div > .ui-btn { flex: 1 1 auto; } }
   /* ---- this option ---- */
+  .msg:focus { outline: 0; }
   .stage { max-width: 1040px; } .pair { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
   .mc { --min: 180px; } .mc__back .is-bad { text-decoration: none; box-shadow: 0 2px 0 var(--bad); }
   .chk { min-width: 0; } .chk h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .chk h2 + ul { margin-top: 4px; } .chk ul { margin: 0 0 20px; padding: 0; list-style: none; } .chk ul:last-child { margin-bottom: 0; }
@@ -81,19 +82,23 @@ function composer(host, o) {
     host, form, input, send, tray, files: [], allowed: null, marks: () => [], ready: () => !!(input.value.trim() || box.files.some((f) => !f.bad)),
     get text() { return input.value.trim(); }, get raw() { return input.value; },
     set(text, focus = true) { input.value = text; box.ask(null); if (focus) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); if (focus) input.scrollTop = input.scrollHeight; o.typed?.(box, false); },
-    insert(from, to, text) { input.focus({ preventScroll: true }); input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); },
+    /* Goes in as if it was typed, so that Ctrl+Z takes it out again */
+    insert(from, to, text) { input.focus({ preventScroll: true }); input.setSelectionRange(from, to); if (from === to && !text) return; if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); } },
+    /* Brings a message back. What was typed in the meantime stays, below it. */
+    restore(text, files = []) { const since = box.text, more = box.files.filter((f) => !files.some((x) => x.name === f.name)); box.files = [...files, ...more]; box.drawFiles(); box.set(since ? `${text}\n\n${since}` : text); },
     note(html, kind = '') { const cls = `mc__note${kind ? ` is-${kind}` : ''}`; if (note.className !== cls) note.className = cls; if (note._html !== html) { note._html = html; note.innerHTML = html; } return note; },
+    note_: () => (note.innerHTML ? note._html : ''),
     /* A question below the send button, so that a double press on Send cannot land on an answer. actions: [[label, fn]]. The text goes nowhere until one is pressed. */
     ask(text, actions = []) { askBar.hidden = !text; if (!text) return askBar.replaceChildren(); askBar.innerHTML = `${icon('alert')}<p>${text}</p><div>${actions.map(([label], i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${esc(label)}</button>`).join('')}</div>`; $$('button', askBar).forEach((b) => { b.onclick = () => { box.ask(null); actions[b.dataset.i][1](); }; }); },
     get asking() { return !askBar.hidden; },
     draw() {
       input.style.height = 'auto'; const h = input.scrollHeight, max = parseFloat(getComputedStyle(input).maxHeight); if (h) { input.style.height = `${Math.min(max, h)}px`; input.style.overflowY = h > max ? 'auto' : 'hidden'; }
       let html = '', at = 0; for (const m of box.marks().filter((m) => m.end > m.start).sort((a, b) => a.start - b.start)) { if (m.start < at) continue; html += `${esc(input.value.slice(at, m.start))}<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; }
-      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready());
+      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready()); box.keep?.();
     },
     drawFiles() { tray.hidden = !box.files.length; tray.innerHTML = box.files.map((f) => o.tile?.(f) ?? `<span class="ui-token${f.bad ? ' ui-token--bad' : ''}">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${f.bad ? 'too big' : esc(f.small ?? '')}</small><button type="button" data-off="${f.id}" aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></span>`).join(''); },
-    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
-    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
+    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.ask(null); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
+    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.ask(null); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
     real(f) { box.add({ name: f.name, small: size(f.size), bad: f.size > MAX, img: /^image\//.test(f.type) ? URL.createObjectURL(f) : '' }); },
     clear() { box.files = []; box.drawFiles(); box.set('', false); box.note(''); },
     submit() { if (!box.ready()) { input.focus(); return o.refused?.(box); } if (box.asking) return $('button', askBar).focus(); o.send(input.value.trim(), box); },
@@ -112,6 +117,16 @@ function composer(host, o) {
   for (const t of ['click', 'keydown']) $('[data-attach]', host).addEventListener(t, () => { menuFor = box; }, true);
   let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
   box.draw(); return box;
+}
+/* What is being written survives a reload: kept for this tab until it is sent. start fills the box when nothing was kept. */
+function remember(box, key, start, more = {}) {
+  if (ui.state !== 'default') return; const K = `composer-draft-${key}`, OLD = '<span>Your text from before is still here.</span>'; let old = null, first = '';
+  const look = () => JSON.stringify({ text: box.raw, files: box.files.filter((f) => !f.bad).map(({ name, small }) => ({ name, small })), ...more.get?.() });
+  try { old = JSON.parse(sessionStorage.getItem(K)); } catch { /* no storage: nothing is kept */ }
+  if (old) { more.set?.(old); box.files = old.files.map((f) => ({ id: `f${++serial}`, ...f })); box.drawFiles(); box.set(old.text, false); if (!box.note_()) { box.note(OLD); box.input.addEventListener('input', () => { if (box.note_() === OLD) box.note(''); }, { once: true }); } }
+  else { start(); first = look(); }
+  box.forget = () => { try { sessionStorage.removeItem(K); } catch { /* see below */ } };
+  box.keep = () => { if (!box.input.offsetParent) return; const s = look(); try { if (s === first || (!box.text && !box.files.length && !more.any?.())) sessionStorage.removeItem(K); else sessionStorage.setItem(K, s); } catch { /* see above */ } };
 }
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="attach" popover aria-label="Attach a file"><div class="ui-menu__label">From order #4182</div>${[['INV-2046.pdf', '84 KB'], ['Delivery note 4182.pdf', '61 KB'], ['Assembly video.mov', '64 MB', 1]].map(([n, s, bad]) => `<button class="ui-menu__item" type="button" data-file="${n}|${s}|${bad ?? ''}">${icon(bad ? 'video' : 'file')}<span class="ui-two"><span>${n}</span><small>${s}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" id="browse">${icon('upload')}<span>Choose from this computer</span></button></div><input type="file" id="pick" multiple hidden aria-label="Choose files">`);
 $('#attach').addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) { const [name, small, bad] = b.dataset.file.split('|'); setTimeout(() => menuFor.add({ name, small, bad: !!bad })); } });
@@ -156,7 +171,7 @@ let flash = null;
 function look(at_once) { flash = null; clearTimeout(timer); timer = setTimeout(show, at_once === true ? 0 : 450); }
 function show() {
   if (off) return; const t = box.raw; points = answers(t); wrong = facts(t); box.draw();
-  const row = (p, i) => { const { q } = p; if (p.ok === 'yes' || p.ok === 'later') return `<li class="is-ok">${icon(p.ok === 'yes' ? 'check-circle' : 'clock')}<div><p>${q.short}</p>${p.text ? `<button class="seen" type="button" data-see="${i}">${p.ok === 'later' ? 'Promised for tomorrow. You are reminded' : `“${esc(p.text)}”`}</button>` : `<small>${esc(box.files[0].name)} is attached</small>`}</div></li>`;
+  const row = (p, i) => { const { q } = p; if (p.ok === 'yes' && wrong.some((w) => w.start >= p.start && w.end <= p.end)) return `<li class="is-wrong">${icon('alert')}<div><p>${q.short}</p><small>Answered, but not with what the order says</small></div></li>`; if (p.ok === 'yes' || p.ok === 'later') return `<li class="is-ok">${icon(p.ok === 'yes' ? 'check-circle' : 'clock')}<div><p>${q.short}</p>${p.text ? `<button class="seen" type="button" data-see="${i}">${p.ok === 'later' ? 'Promised for tomorrow. You are reminded' : `“${esc(p.text)}”`}</button>` : `<small>${esc(box.files[0].name)} is attached</small>`}</div></li>`;
     if (p.ok === 'skip') return `<li>${icon('minus')}<div><p>${q.short}</p><small>Left out by you. <button class="seen" type="button" data-unskip="${q.id}">Bring it back</button></small></div></li>`;
     return `<li>${icon('circle')}<div><p>${q.short}</p><small>${p.half ? 'You mention it, but no file is attached' : 'No answer yet'}</small>${q.file ? '<button class="ui-btn ui-btn--sm" type="button" data-file>Attach invoice</button>' : ''}${p.half ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-later="${i}">Answer later</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-skip="${q.id}">Leave out</button>`}</div></li>`; };
   const html = `${wrong.length ? `<h2>Does not match the order</h2><ul>${wrong.map((w, i) => `<li class="is-wrong">${icon('alert')}<div><p>${esc(w.title)}</p><small>${esc(w.why)}</small><button class="ui-btn ui-btn--sm" type="button" data-fix="${i}">Change to ${esc(w.fix)}</button></div></li>`).join('')}</ul>` : ''}<h2>Dana asked</h2><ul>${points.map(row).join('')}</ul>`, el = $('#chk');
@@ -165,7 +180,7 @@ function show() {
 const add = (line) => { const t = box.raw, sign = t.search(/\n\n(Kind regards|Thanks|Best)/); const at = sign < 0 ? t.trimEnd().length : sign, put = `${at && !/\n$/.test(t.slice(0, at)) ? ' ' : ''}${line}`; box.insert(at, sign < 0 ? t.length : sign, put); look(true); };
 $('#chk').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.fix) { const w = wrong[d.fix]; box.insert(w.start, w.end, w.fix); look(true); } else if ('file' in d) { box.add({ ...INVOICE }); look(true); } else if (d.later) add(later(QUESTIONS[d.later])); else if (d.skip) { settled[d.skip] = 'skip'; look(true); box.input.focus(); } else if (d.unskip) { delete settled[d.unskip]; look(true); }
+  if (d.fix) { const w = wrong[d.fix]; box.insert(w.start, w.end, w.fix); look(true); } else if ('file' in d) { box.add({ ...INVOICE }); look(true); } else if (d.later) add(later(QUESTIONS[d.later])); else if (d.skip) { settled[d.skip] = 'skip'; box.ask(null); look(true); box.input.focus(); } else if (d.unskip) { delete settled[d.unskip]; look(true); }
   else if (d.see) { flash = { start: points[d.see].start, end: points[d.see].end }; box.draw(); box.input.focus({ preventScroll: true }); box.input.setSelectionRange(flash.end, flash.end); }
 });
 /* ---- sending: never blocked, but it asks once while something is open ---- */
@@ -176,12 +191,12 @@ function trySend(text) {
   box.ask(said, [['Go back', () => { if (wrong[0]) { box.input.focus(); box.input.setSelectionRange(wrong[0].start, wrong[0].end); } else box.input.focus(); }], ['Send anyway', () => send(text)]]); $('.mc__ask button', box.form).focus();
 }
 function send(text) {
-  const files = box.files, promised = points.filter((p) => p.ok === 'later'); $('#pair').hidden = true;
+  const files = box.files, promised = points.filter((p) => p.ok === 'later'); $('#pair').hidden = true; box.forget?.();
   $('#thread').insertAdjacentHTML('beforeend', message({ who: ME, kind: 'mine', sub: 'to Dana', at: now(), text, files, foot: `<span>Sent to Dana</span>${promised.length ? `<span>${icon('bell', 'sm')}You are reminded tomorrow: ${promised.map((p) => p.q.later).join(', ')}</span>` : ''}<button class="words" type="button">Undo</button>` }));
-  const el = $('#thread').lastElementChild, undo = $('.words', el), t = setTimeout(() => undo.remove(), 10000); undo.focus(); ui.say('Sent to Dana'); undo.onclick = () => { clearTimeout(t); el.remove(); $('#pair').hidden = false; box.set(text); look(true); };
+  const el = $('#thread').lastElementChild, undo = $('.words', el), t = setTimeout(() => undo.remove(), 10000); el.tabIndex = -1; el.focus(); ui.say('Sent to Dana. Undo is possible for 10 seconds.'); undo.onclick = () => { clearTimeout(t); el.remove(); $('#pair').hidden = false; box.set(text); look(true); };
 }
 const HALF = 'Hi Dana,\n\nYour order #4182 arrives on Thursday 31 December, between 9 am and 1 pm. The driver can bring the chairs up to level 2.\n\nKind regards,\nSam Okoro';
-if (ui.state === 'default') box.set(HALF, false);
+remember(box, 'checks', () => box.set(HALF, false), { get: () => ({ settled }), set: (old) => Object.assign(settled, old.settled) });
 if (ui.state === 'asks-once') box.set(HALF, false);
 if (ui.state === 'all-answered') { box.add({ ...INVOICE }, false); box.set(HALF.replace('Thursday 31', 'Wednesday 30').replace('level 2.', 'level 2. The invoice is attached.'), false); }
 if (off) { box.set(HALF, false); $('#chk').innerHTML = `<div class="off">${icon('info')}<p>The checks are not working right now. You can write and send as usual.</p></div>`; }

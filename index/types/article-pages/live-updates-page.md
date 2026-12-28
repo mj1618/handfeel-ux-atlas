@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Outages, delays, elections, matches, launches: anything whose facts change within the hour
 - Avoid when: It is over. Then a normal article explains it better, and the live page only links to it
 - Gains: Always current, and it shows when each thing was known; An entry is written in a minute; The strip answers most visitors without scrolling
-- Costs: Hard to follow from the start, most of all for people who arrive late; What a figure means stands in the entry that first used it, and is hard to find later; Somebody must write, sum up and correct until it ends; Gets long, and later nobody reads it through
+- Costs: Hard to follow from the start, most of all for people who arrive late; Only the newest figure has its source at hand. For an older one people hunt through the entries; Somebody must write, sum up and correct until it ends; Gets long, and later nobody reads it through
 - Seen in: The Guardian, BBC News, The New York Times (live briefings)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/live-updates-page.html (add `?state=new-waiting`, `?state=offline`, `?state=ended`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/article-pages/previews/live-updates-page-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Strip of three facts that sticks to the top: orders packed, last truck, when they arrive. At its right end the button "3 new updates", only when there are any
 3. Left column, 280 px, sticky: "In short, at 6:38 pm" with four points, then the key moments as times with titles, each a link
 4. Right column: heading, a choice between All and Key moments with their counts, a choice between Newest first and Oldest first
-5. Entries: time on the left, then a title that tells the news, one to three sentences or a short list, now and then one chart, table or picture, and Copy link
+5. Entries: time on the left, then a title that tells the news, one to three sentences or a short list, now and then one chart, table or picture, and Copy link. Under a chart: what is counted, and the source
 6. After the entries: Read next
 
 ## Flow
@@ -95,7 +95,8 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 ## Tested by agents, not by people
 
 - Feel: The fastest answer to "what is going on", and a bad place to understand a detail.
-- Reached 10 of 10 goals, 0.7 presses on average, ease 5.5 of 7
+- Reached 10 of 10 goals, 0.5 presses on average, ease 5.8 of 7
 - Easy: The gist: no press, no scrolling; Sending one update to somebody; New updates wait and nothing jumps
-- Hard: Finding where a figure was explained; Reading it from start to end means turning the order round first
+- Hard: Finding where an older figure was explained; Reading it from start to end means turning the order round first
+- Still open: After a press on a key moment nothing on the page leads back
 - Verdict: ship

@@ -4,7 +4,7 @@
 The reply is already written. You read it, say what to change, and send it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Many written answers that follow from your own records: orders, bookings, invoices
 - Avoid when: Injury, legal trouble or anger, or when there is nothing to look things up in: the draft would guess
@@ -34,13 +34,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - It is ordinary text in an ordinary field: every word can be changed by hand at any time
-- Your own changes are never overwritten. Before a rewrite they are kept as a version of their own
+- Your own changes are never overwritten. Before a rewrite they are kept as a version of their own. The new version is written from the records and does not carry them over
 - What the records do not say is not made up. The draft promises to find out, and the gap is named below
 - A wish it cannot read changes nothing: “I did not understand “purple”. Say it in other words, or change the text yourself.”
 - “Write it myself” empties the box and removes everything about the draft; “Bring the draft back” undoes that
 - No draft is written for an injury, a legal threat or a complaint about a person. It says why and offers the next best step: Call Dana
 - The sent message has a line only the team sees: “Drafted by AI, sent by you”
-- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box, exactly as they were
+- After sending, the message stands in the conversation with Undo for 10 seconds. Undo puts text and files back into the box; whatever you typed since stays below them
+- The unsent text and its files are saved for each conversation and are back after a reload: “Your text from before is still here”
 
 ## States
 
@@ -60,14 +61,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The head wraps: label first, versions and “Write it myself” under it. Rewrite goes under its field, the three wishes share a row. The strip scrolls with the text; Send stays the last thing in the box.
+The head wraps: label first, versions and “Write it myself” under it. Rewrite stands beside its field, the three wishes share a row. The strip scrolls with the text; Send stays the last thing in the box, so with a long draft you scroll to it.
 
 ## Accessibility
 
 - “The draft is ready. Read it before you send it.” is announced; the text is not read out by itself
-- The arrows are named “Version before” and “Version after”, with the count between them
+- The arrows are named “Version before” and “Next version”, with the count between them
 - Tinted facts are also listed by their sources, so the tint is not needed
 - While it writes, the text field is hidden and not just grey, so nobody types into it
+- After sending, the focus is on the sent message and Undo is the next Tab stop, so that a stray Space or Enter does not take the message back
+- After a rewrite the focus stays on the control you pressed
 
 ## Wording
 
@@ -91,3 +94,12 @@ The head wraps: label first, versions and “Write it myself” under it. Rewrit
 - Alternative to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Action preview and approval](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/this-act-this-effect.md) in AI approvals and permissions: You see the finished email or change, edit it in place, then send it or not.
 - Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+
+## Tested by agents, not by people
+
+- Feel: The work turns into reading. Marked facts and the line about what was not found keep it honest.
+- Reached 6 of 10 goals, 0.6 presses on average, ease 4.3 of 7
+- Easy: A complete answer with the invoice in one press; Saying what is wrong in your own words, and going back a version; Knowing what it does not know: the gap is named below the text
+- Hard: Nothing makes you read it; Send works at once; On a phone the box is taller than the screen; A rewrite leaves your own changes behind in the version before
+- Still open: A rewrite is written from the records and drops changes made by hand. They are kept one version back, but have to be copied over
+- Verdict: ship-with-caveats

@@ -94,7 +94,7 @@ const WORK = [
 let p, to, when, date, mode, work;
 const first = () => p.name.split(' ')[0];
 const lastDay = () => ui.date.fromIso(date);
-const whenText = () => when === 'now' ? 'now' : when === 'today' ? 'today at 6:00 pm' : `on ${lastDay().getDate()} ${ui.date.MONTHS[lastDay().getMonth()].slice(0, 3)} at 6:00 pm`;
+const whenText = () => when === 'now' ? 'now' : when === 'today' ? 'today at 6:00 pm' : !date ? 'on the last day' : `on ${lastDay().getDate()} ${ui.date.MONTHS[lastDay().getMonth()].slice(0, 3)} at 6:00 pm`;
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const missing = () => work.filter((w) => !to[w.id]);
 const others = () => PEOPLE.filter((x) => x.id !== p.id && x.role !== 'viewer');
@@ -116,11 +116,17 @@ function draw(focus) {
   $('go').querySelector('span').textContent = when === 'now' ? `Remove ${f} now` : `Remove ${f} ${whenText()}`;
   if (focus) $(focus)?.focus();
 }
+/* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+  if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+    i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+  i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
 $('give').addEventListener('change', (e) => { const v = e.target.value; if (!v) return; if (e.target.id === 'w-all') work.forEach((w) => { if (!w.ask) to[w.id] = v; }); else to[e.target.dataset.work] = v; draw(e.target.id); });
 document.querySelector('.when').addEventListener('change', (e) => { if (e.target.name !== 'when') return; when = e.target.value; draw(); document.querySelector(`[value=${when}]`).focus(); });
-document.querySelector('.when').addEventListener('ui:change', (e) => { if (e.detail.value) { date = e.detail.value; draw(); } });
+document.querySelector('.when').addEventListener('ui:change', (e) => { date = e.detail.value; draw(); });
 $('go').onclick = () => {
   const m = missing()[0]; if (m) { const s = $(`w-${m.id}`); s.setAttribute('aria-invalid', 'true'); s.focus(); $('left').innerHTML = `<span class="ui-error">${ui.icon('alert', 'sm')}<span>First choose ${m.ask ? 'whose mailbox sends the order emails' : `who takes the ${m.what}`}</span></span>`; return; }
+  if (when === 'date' && lacks(document.querySelector('#pick [data-ui-date]'), 'Choose the last day of work')) return;
   if ($('go').getAttribute('aria-busy')) return; $('go').setAttribute('aria-busy', 'true');
   setTimeout(() => { $('go').removeAttribute('aria-busy'); mode = when === 'now' ? 'done' : 'later'; after(true); }, 600);
 };

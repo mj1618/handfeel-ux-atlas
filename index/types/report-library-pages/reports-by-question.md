@@ -26,20 +26,20 @@ Rebuild it with the product's own components.
 1. Press a question. The answer opens under it, the one before closes, the question stays where it was.
 2. Read the sentence. Often that is all.
 3. "Open the full report" for the rows behind it.
-4. Or type words: the matching questions, best first, with the report’s name at the right. Enter opens the first answer.
+4. Or type words: the matching questions, first those that have the word in the question itself, with the report’s name at the right. Enter opens the first answer.
 5. Nothing fits: "Send it to Priya" passes the question on, word for word.
 
 ## Behaviour
 
-- One answer is open at a time. The page scrolls only as far as needed to show all of it.
+- One answer is open at a time. A second press within half a second counts as the same press, so a double press does not close it. The page scrolls only as far as needed to show all of it.
 - The sentence is made from the figures by a fixed pattern for each report, not written freely, and it says what period it is about.
 - The most asked questions stand first in a topic. A starred question also stands on top.
 - When two reports answer one question in different ways, each has its own wording, and each links to the other: "Tomas Ruiz answers it another way".
 - Small words such as "what", "do" and "we" are ignored unless there is nothing else, so "what do we owe" finds the bills.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No question has all those words. These come closest."
-- In a search the report name stands at the right of each question, or the other word that was hit: "Also known as “debtors”".
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. “Who left” finds the reports of a maker whose account is closed. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No question has all those words. These come closest."
+- In a search the report name stands at the right of each question, or the reason it was found: "Also known as “debtors”", "Made by Colin Marsh, who left in August".
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
+- A cross in the search box clears it and keeps the cursor there. Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
 
 ## States
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same page, narrower. Questions are 56 px high and wrap to two lines, the topics scroll sideways, the report’s name is left out of the results, and "Open the full report" spans the width beside the star.
+The same page, narrower. Questions are 56 px high and wrap to two lines, the topics scroll sideways, in a search the report’s name, or why it was found, stands under the question, and "Open the full report" spans the width beside the star.
 
 ## Accessibility
 
@@ -91,7 +91,7 @@ The same page, narrower. Questions are 56 px high and wrap to two lines, the top
 ## Tested by agents, not by people
 
 - Feel: The answer is there before you think about reports. Browsing is slow, since every line starts with What or How.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
 - Easy: All five goals were answered without leaving the page; Nearly the same page on a phone
 - Hard: Lines start alike, so you read each one; Only four questions of a topic are shown at first
 - Still open: Loose sentences only work because each report has a list of other words. That list needs an owner.

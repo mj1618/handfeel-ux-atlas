@@ -4,7 +4,7 @@
 One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Team chat, order chat and customer chat: short messages, many a day
 - Avoid when: Messages are letters with paragraphs, a subject or several recipients: Enter would send half of them
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. One row: add button (plus) at the left, the text, emoji button, Send as an arrow at the right. The buttons stay on the bottom line while the text grows
 3. Above the text, only when used: the message you reply to (name and one line of it, cross), then one tile per file (picture or icon, name, size, cross)
 4. List of people above the box while you type @: avatar, name, team. The last entry, “everyone”, says how many people it tells
-5. One line under the box for a problem and its way out. Empty when all is well
+5. One line under the box: which key sends, or a problem and its way out. It keeps its height while you type, so the buttons do not move under the pointer
 
 ## Flow
 
@@ -38,10 +38,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Sending while a file still uploads waits: “Sends as soon as the file is ready”
 - Files up to 20 MB. A larger one gets a red tile with the reason, is not sent, and the rest stays
 - Limit 2,000 characters. Above it the extra text is marked, Send is off, and “Send it as a file” turns the whole text into one
-- Up arrow in an empty box opens your last message for changing. It is shown above the box as “Changing your message”; Escape or the cross stops that. The message then says “changed”
+- Edit stands beside your own messages, and the up arrow in an empty box opens the last one. “Editing your message” is shown above the box; Escape or the cross stops that. The message then says “edited”
 - The unsent text is saved for each conversation and is back after a reload: “Your text from before is still here”
 - Offline you can go on sending. Messages wait in the conversation in order and go out by themselves
 - A new message scrolls the conversation to its end, and so does a box that grows
+- Text you had not sent yet is put aside while you edit an older message, and comes back afterwards
+- “@tom ” typed to the end without picking from the list still becomes a mention, when only one person has that name
 
 ## States
 
@@ -59,8 +61,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter: send. Mod+Enter sends too
 - Shift+Enter: new line
 - @ then letters, arrows, Enter or Tab: mention. Escape closes the list and leaves the text
-- Up arrow in an empty box: change your last message
-- Escape: stop replying or changing
+- Up arrow in an empty box: edit your last message
+- Escape: stop replying or editing
 - Backspace in an empty box: remove the last file
 
 ## On a phone
@@ -77,7 +79,7 @@ The box is fixed at the bottom, above the keyboard. Enter on the on-screen keybo
 
 ## Wording
 
-- Say the key once: “Enter sends. Shift+Enter starts a new line.” It goes away with the first letter
+- Say the key once: “Enter sends. Shift+Enter starts a new line.” On a computer it stays under the box; on a phone it is left out, because only the arrow sends there
 - Problems name the thing and the way out: “Assembly video.mov was not attached. Files can have up to 20 MB.”
 
 ## The same job elsewhere
@@ -94,3 +96,12 @@ The box is fixed at the bottom, above the keyboard. Enter on the on-screen keybo
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - [Reply and internal note composer](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 - [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md): A window in the corner with To, Subject and text, while the page behind stays usable.
+
+## Tested by agents, not by people
+
+- Feel: Quick and quiet. Type, press, gone; the box never asks anything and nothing in it moves while you write.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.2 of 7
+- Easy: Sending: text, Enter, and the cursor is ready for the next message; A file goes in with two presses and text can go on meanwhile; Offline, too long and not sent all keep the text and name the way out
+- Hard: There is no undo: a sent message can be edited, not stopped; No way to choose when it arrives; A long letter is written through a window of six lines
+- Still open: A message cannot be taken back or deleted, only edited
+- Verdict: ship

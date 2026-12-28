@@ -76,6 +76,9 @@
   const money = (n, s) => new Intl.NumberFormat(s.locale, { style: 'currency', currency: s.cur }).format(n);
   let shop = 'au', gone = false; // gone: this product is not sold in the shop we are in
 
+  /* The rows are made once: a row that is replaced while it is pressed would leave the menu open. */
+  at('shops').innerHTML = Object.entries(SHOPS).map(([k, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'au'}" data-shop="${k}">${ui.icon('check')}<span lang="${x.lang}">${esc(x.name)}</span><span class="ui-menu__end">${x.cur}</span></button>`).join('');
+
   const paint = () => {
     const s = SHOPS[shop], w = WORDS[s.lang], el = at('shop'); el.lang = s.lang;
     at('path').textContent = gone ? `${shop}/bags` : `${shop}/weekender-bag`;
@@ -83,13 +86,15 @@
     at('body').innerHTML = gone
       ? `<div class="near"><h1 class="ui-title">Bags</h1><div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>The Weekender bag is not sold in the United Kingdom. These are the closest.</p></div></div><ul class="ui-list ui-list--flush">${[['Overnight bag', 'Waxed cotton, 28 litres', 89], ['Holdall', 'Recycled nylon, 40 litres', 75], ['Cabin case', 'Hard shell, 36 litres', 145]].map(([n, d, p]) => `<li><div class="ui-list__row"><span class="ui-two"><span>${n}</span><small>${d}</small></span><span class="ui-list__end ui-num">${money(p, s)}</span></div></li>`).join('')}</ul></div>`
       : `<div class="shop__body"><div class="shop__pic"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M40 40V24a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v16"/><path d="M20 38h80a8 8 0 0 1 8 7l3 34a7 7 0 0 1-7 8H16a7 7 0 0 1-7-8l3-34a8 8 0 0 1 8-7Z" fill="var(--surface)"/><path d="M12 54h96M34 38v49M86 38v49"/><path d="M52 50h16v9H52z" fill="var(--surface)"/></svg></div><div class="shop__info"><h1 class="ui-title">${esc(w.title)}</h1><p class="shop__price ui-num">${money(s.price, s)}</p><p>${esc(w.text)}</p><p class="ui-small ui-muted">${esc(w.by.replace('{}', new Intl.DateTimeFormat(s.locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(ui.date.addDays(ui.date.today(), s.days))))}</p><button class="ui-btn ui-btn--primary">${esc(w.add)}</button></div></div>`;
-    at('shops').innerHTML = Object.entries(SHOPS).map(([k, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === shop}" data-shop="${k}">${ui.icon('check')}<span lang="${x.lang}">${esc(x.name)}</span><span class="ui-menu__end">${x.cur}</span></button>`).join('');
+    at('shops').querySelectorAll('[data-shop]').forEach((x) => x.setAttribute('aria-checked', x.dataset.shop === shop));
   };
   /** Both answers are final: the offer goes, and it does not come back for the same country. */
-  const answer = () => { at('offer').hidden = true; at('by').focus({ focusVisible: false }); };
+  let answered = -1e9; // the header moves up to where the pointer is: the second press of a double click must not open its menu
+  at('by').addEventListener('click', (e) => { if (e.detail && performance.now() - answered < 500) e.stopPropagation(); });
+  const answer = () => { answered = performance.now(); at('offer').hidden = true; at('by').focus({ focusVisible: false }); };
   const move = (to, here, notSold = false) => {
     const was = shop, wasGone = gone; if (to === was) return; shop = to; gone = notSold; paint(); answer();
-    ui.toast(here ?? { au: 'You are in the Australia shop', ca: 'You are in the Canada shop', ...{ uk: OFFERS.uk.here, de: OFFERS.de.here } }[to], { action: was === 'de' ? 'Zurück zu Deutschland' : `Back to ${SHOPS[was].name}`, ms: 10000, onAction: () => { shop = was; gone = wasGone; paint(); } });
+    ui.toast(here ?? { au: 'You are in the Australian shop', ca: 'You are in the Canadian shop', ...{ uk: OFFERS.uk.here, de: OFFERS.de.here } }[to], { action: was === 'de' ? 'Zurück zu Deutschland' : `Back to ${SHOPS[was].name}`, ms: 10000, onAction: () => { shop = was; gone = wasGone; paint(); } });
   };
   const suggest = (to, more, notSold) => {
     const o = OFFERS[to], el = at('offer'); el.lang = o.lang; el.setAttribute('aria-label', o.label); el.hidden = false;

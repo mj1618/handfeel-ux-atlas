@@ -77,9 +77,9 @@ No side column. The top bar stays in sight with a Menu button. The links are the
 
 ## Tested by agents, not by people
 
-- Feel: Always there while the list runs on. Small and grey, so it is found by people who look for it.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 5.5 of 7
-- Easy: Links could be pressed while the list was still loading; Back returns to the same place in the list
-- Hard: The number is small grey text; On a phone everything is behind Menu
+- Feel: The links wait at the side while products keep coming. Quiet: one has to look for them.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.5 of 7
+- Easy: One press for each thing, at any point of the list; Back returned to the same place, with all 36 products loaded
+- Hard: Number and hours are small grey text under nine links; On a phone all of it is behind Menu
 - Still open: Only as good as the sidebar: without one there is no place for it
 - Verdict: ship

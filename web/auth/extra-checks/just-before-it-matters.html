@@ -132,7 +132,7 @@
   /* ---- the code field: one input, six places. Digits keep their place when one is taken out ---- */
   function codeField(box, { done, edit } = {}) {
     const input = $('input', box), slots = [...box.querySelectorAll('.slot')], N = slots.length;
-    let v = Array(N).fill(''), pos = 0, all = false;
+    let v = Array(N).fill(''), pos = 0, all = false, old = [...v]; // old: what Ctrl+Z brings back
     const full = () => v.every(Boolean), firstGap = () => { const i = v.indexOf(''); return i < 0 ? N - 1 : i; };
     function paint() {
       slots.forEach((s, i) => { s.textContent = v[i]; s.classList.toggle('is-at', all ? !!v[i] : i === pos); });
@@ -141,14 +141,14 @@
     }
     function put(digits, whole) {
       const was = full() && !all;
-      if (all || whole) { v = Array(N).fill(''); pos = 0; all = false; }
+      if (all || whole) { old = [...v]; v = Array(N).fill(''); pos = 0; all = false; }
       for (const c of digits) { if (pos >= N) break; v[pos] = c; if (pos < N - 1) pos++; else break; }
       box.removeAttribute('data-tone'); paint(); edit?.();
       if (full() && (!was || whole)) done?.(v.join(''));
     }
     const read = (text) => { const m = text.match(new RegExp(`\\d(?:[\\s-]?\\d){${N - 1}}`)); const d = (m ? m[0] : text).replace(/\D/g, ''); return [d, d.length >= N]; };
     function erase(back) {
-      if (all) { v = Array(N).fill(''); pos = 0; all = false; }
+      if (all) { old = [...v]; v = Array(N).fill(''); pos = 0; all = false; }
       else if (v[pos]) v[pos] = '';
       else if (back && pos) { pos--; v[pos] = ''; }
       box.removeAttribute('data-tone'); paint(); edit?.();
@@ -165,8 +165,9 @@
       const go = { ArrowLeft: pos - 1, ArrowRight: pos + 1, Home: 0, End: firstGap() }[e.key];
       if (go != null && !e.shiftKey) { e.preventDefault(); pos = all && e.key === 'ArrowLeft' ? N - 1 : Math.max(0, Math.min(go, N - 1)); all = false; paint(); }
       if (ui.isKey(e, 'mod+a')) { e.preventDefault(); all = v.some(Boolean); paint(); }
+      if (ui.isKey(e, 'mod+z') || ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); [v, old] = [old, v]; pos = firstGap(); all = false; box.removeAttribute('data-tone'); paint(); edit?.(); }
     });
-    input.addEventListener('focus', () => { all = full(); if (!all) pos = firstGap(); requestAnimationFrame(paint); });
+    input.addEventListener('focus', () => { old = [...v]; all = full(); if (!all) pos = firstGap(); requestAnimationFrame(paint); });
     input.addEventListener('click', (e) => {
       if (!e.detail) return; let near = 0, best = 1e9;
       slots.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.right) / 2); if (d < best) { best = d; near = i; } });

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix and replay failed runs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { width: 100%; max-width: 1040px; margin-inline: auto; }
+  .ui-crumbs { flex-wrap: wrap; }
+  .part { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 16px; } .part > .no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); font-weight: var(--fw-strong); } .part.is-done > .no { background: var(--surface-2); color: var(--good); } .part.is-later > .no { background: none; box-shadow: inset 0 0 0 1px var(--line-field); color: var(--text-muted); }
+  .part h2 { margin: 0; font-size: var(--fs-16); line-height: 28px; font-weight: var(--fw-strong); } .part h2:focus { outline: none; } .part__in { display: grid; gap: 14px; min-width: 0; } .part__in > p { margin: 0; color: var(--text-muted); max-width: 88ch; text-wrap: pretty; }
+  .part + .part { padding-top: 24px; border-top: 1px solid var(--line); }
+  .cause { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .cause > .ui-two { flex: 1 1 200px; } .cause .bad { color: var(--bad); } .cause .good { color: var(--good); }
+  .act { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .act > .ui-small { flex: 1 1 200px; }
+  .go { display: grid; gap: 8px; } .go .ui-spread > b { font-weight: var(--fw-strong); }
+  .plan { table-layout: fixed; } .plan th:nth-child(1) { width: 44px; } .plan th:nth-child(2) { width: 38%; } .plan th:nth-child(3) { width: 15%; }
+  @container ui-table (min-width: 641px) { .plan tr:has(form) > td { padding-block: 12px; vertical-align: top; } } .plan tr:has(form):hover { background: none; }
+  .plan .ui-two small { white-space: normal; } .plan .is-out { color: var(--text-muted); }
+  .st { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 8px; } .st > .ui-icon, .st > .ui-spinner { margin-top: 2px; color: var(--text-muted); } .st small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .st.is-good > .ui-icon { color: var(--good); } .st.is-bad > .ui-icon, .st.is-bad b { color: var(--bad); } .st.is-warn > .ui-icon { color: var(--warn); } .st b { font-weight: var(--fw-medium); } .st .ui-field { margin-top: 10px; max-width: 280px; } .st .ui-row { margin-top: 10px; }
+  @container ui-table (max-width: 640px) { .plan.ui-table--reflow [data-m="status"] { grid-column: 2 / -1; font-size: var(--fs-14); } .plan.ui-table--reflow tbody tr { padding-inline: 2px; } .plan.ui-table--reflow tbody tr:not(:has(td[data-m="check"] input)) { grid-template-columns: minmax(0, 1fr) auto; } .plan.ui-table--reflow tbody tr:not(:has(td[data-m="check"] input)) > :is([data-m="title"], [data-m="status"]) { grid-column-start: 1; } .plan.ui-table--reflow tbody tr:not(:has(td[data-m="check"] input)) > [data-m="end"] { grid-column: 2; } .plan.ui-table--reflow tbody tr:not(:has(td[data-m="check"] input)) > [data-m="check"] { display: none; } }
+  @media (max-width: 640px) { .part { grid-template-columns: minmax(0, 1fr); gap: 8px; } .part > .no { display: none; } .cause .ui-btn, .act .ui-btn { flex: 1 1 100%; } .act > .ui-small { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#automations">Automations</a></li><li><a href="#runs">Invoice for new orders</a></li><li aria-current="page">Failed runs</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="title" tabindex="-1"></h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <section class="part" id="p1" aria-labelledby="h1"><span class="no" aria-hidden="true"></span><div class="part__in"><h2 id="h1" tabindex="-1">Fix the cause</h2><div class="cause" id="cause"></div></div></section>
+  <section class="part" id="p2" aria-labelledby="h2"><span class="no" aria-hidden="true"></span><div class="part__in"><h2 id="h2" tabindex="-1"></h2><p id="how"></p><div id="bar"></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow plan" id="plan"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all runs"></th><th scope="col">Order</th><th scope="col" class="is-num">Total</th><th scope="col" id="col">What will happen</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+</main>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with an online shop. Its books are in Bramble Books. It is Monday 28 December, 10:40 am. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), { icon, escape: esc } = ui, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const base = () => [[4316, 'Tilda Marsh', 86.4, 'Yesterday, 8:20 pm'], [4317, 'Aldous and Finch', 1290, 'Today, 6:35 am'], [4318, 'Marlow Physio', 310, 'Today, 7:04 am', { left: 'cancel' }], [4319, 'Rosella Veterinary Clinic', 455.9, 'Today, 7:31 am'], [4320, 'Quince Catering', 372.15, 'Today, 7:55 am'], [4321, 'Okafor and Daughters', 168, 'Today, 8:20 am'], [4322, 'Sunrise Early Learning', 2140.5, 'Today, 8:47 am', { left: 'hand' }], [4323, 'Osei Accounting', 740.3, 'Today, 9:12 am', { trouble: true }], [4324, 'Penrose Architects', 612, 'Today, 9:40 am'], [4325, 'Tran Dental', 95.2, 'Today, 9:58 am'], [4326, 'Harbour Café', 412.5, 'Today, 10:31 am']].map(([n, who, sum, at, x = {}]) => ({ n, who, sum, at, on: !x.left, state: 'wait', ...x }));
+  const LEFT = { cancel: ['The order was cancelled today', 'It needs no invoice'], hand: ['It has an invoice already', 'Imogen made INV-3094 by hand at 9:30 am. A second one would bill them twice'] };
+  let R, signed, phase, stop, visit = 0, inv;
+  const chosen = () => R.filter((r) => r.on), n = (k) => R.filter((r) => r.state === k).length;
+  const runs = (c) => `${c} ${c === 1 ? 'run' : 'runs'}`;
+
+  const status = (r) => {
+    if (r.state === 'done') return `<span class="st is-good">${icon('check', 'sm')}<span>${r.inv} made and emailed</span></span>`;
+    if (r.state === 'run') return `<span class="st"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span><span>Making the invoice</span></span>`;
+    if (r.state === 'bad') return `<div class="st is-bad">${icon('alert', 'sm')}<div><b>Stopped at step 4 of 5</b><small>${r.inv} is made, but the email address has no ending. Only the email is still to be sent.</small><form data-mend="${r.n}" novalidate><div class="ui-field"><label class="ui-label" for="m${r.n}">Email of ${esc(r.who)}</label><input class="ui-input" id="m${r.n}" type="email" value="accounts@osei" autocomplete="off" aria-describedby="e${r.n}"><p class="ui-error" id="e${r.n}" hidden>${icon('alert', 'sm')}<span>Add the ending, such as .example</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Save and email it</button></div></form></div></div>`;
+    if (phase === 'end' || phase === 'busy') return r.on ? `<span class="st">${icon('clock', 'sm')}<span>${phase === 'busy' ? 'Next' : 'Still waiting'}</span></span>` : `<span class="st is-out">${icon('minus', 'sm')}<span>Left out${r.left ? `<small>${LEFT[r.left][0]}</small>` : ''}</span></span>`;
+    if (r.left) return `<span class="st is-warn">${icon('alert', 'sm')}<span>${LEFT[r.left][0]}<small>${LEFT[r.left][1]}</small></span></span>`;
+    return `<span class="st">${icon('arrow-right', 'sm')}<span>Make the invoice and email it</span></span>`;
+  };
+  const row = (r) => `<tr data-n="${r.n}"><td class="is-check" data-m="check">${phase === 'busy' || phase === 'end' ? '' : `<input class="ui-check" type="checkbox" data-pick="${r.n}" ${r.on ? 'checked' : ''} aria-label="Replay order ${r.n}">`}</td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${r.n}, ${esc(r.who)}</span><small>Placed ${r.at.replace(/^[TY]/, (c) => c.toLowerCase())}</small></span></td><td class="is-num" data-m="end">${ui.money(r.sum)}</td><td data-m="status">${status(r)}</td></tr>`;
+  const put = (r) => { const old = $(`tr[data-n="${r.n}"]`); old.outerHTML = row(r); };
+
+  function head() {
+    const bad = n('bad'), done = n('done'), rest = chosen().filter((r) => r.state === 'wait').length;
+    $('#title').textContent = phase === 'end' ? (bad ? `${done} of ${done + bad + rest} are done, 1 needs you` : rest ? `${done} done, ${rest} still waiting` : 'Everything has caught up') : '11 orders have no invoice';
+    $('#lead').textContent = phase === 'end' && !bad && !rest ? `${done} invoices were made and emailed. New orders get theirs by themselves again.` : phase === 'end' ? 'New orders get their invoice by themselves again.' : 'All of them stopped at step 3, “Make the invoice in Bramble Books”.';
+    $('#p1').className = `part ${signed ? 'is-done' : ''}`; $('#p1 .no').innerHTML = signed ? icon('check', 'sm') : '1'; $('#h1').textContent = signed ? 'The cause is fixed' : 'Fix the cause';
+    $('#p2').className = `part ${phase === 'end' && !bad && !rest ? 'is-done' : signed ? '' : 'is-later'}`; $('#p2 .no').innerHTML = phase === 'end' && !bad && !rest ? icon('check', 'sm') : '2';
+    $('#h2').textContent = phase === 'busy' ? 'Replaying' : phase === 'end' ? 'Result' : 'Choose what to replay'; $('#col').textContent = phase === 'busy' || phase === 'end' ? 'Result' : 'What will happen';
+    $('#how').hidden = phase === 'busy' || phase === 'end'; $('#how').innerHTML = 'Each one goes on from step 3. The order confirmation is not sent again. Invoices get the date of the order.';
+  }
+  function cause(busy) {
+    const el = $('#cause'); el.innerHTML = signed ? `<span class="good">${icon('check-circle')}</span><span class="ui-two ui-two--wrap"><span>Bramble Books is connected</span><small>Signed in by you, today at 10:41 am. Lasts until 28 March</small></span>` : `<span class="bad">${icon('alert')}</span><span class="ui-two ui-two--wrap"><span>Bramble Books signed us out</span><small>Sunday 27 December, 6:12 pm. It asks for a new sign-in every 90 days</small></span><button class="ui-btn ui-btn--primary" id="sign" ${busy ? 'aria-busy="true"' : ''}>Sign in to Bramble Books</button>`;
+  }
+  /* one row of buttons above the table; it changes only when the phase does, so nothing moves while boxes are ticked */
+  function bar() {
+    const c = chosen().length, el = $('#bar');
+    if (phase === 'busy') { const all = c, at = n('done') + n('bad'); if (!$('#prog')) el.innerHTML = `<div class="go"><div class="ui-spread"><b id="prog-t"></b><button class="ui-btn" id="stop">Stop after this one</button></div><progress class="ui-progress" id="prog" aria-label="Runs replayed"></progress></div>`; $('#prog').max = all; $('#prog').value = at; $('#prog-t').textContent = `${at} of ${all}`; return; }
+    if (phase === 'end') { const rest = R.filter((r) => r.on && r.state === 'wait').length; el.innerHTML = rest ? `<div class="act"><button class="ui-btn ui-btn--primary" id="go">Replay the other ${rest}</button></div>` : ''; el.hidden = !rest; return; }
+    el.hidden = false;
+    if (!$('#go')) el.innerHTML = '<div class="act"><button class="ui-btn" id="go"></button><button class="ui-btn" id="first" hidden>Try the first one only</button><span class="ui-small ui-muted" id="hint"></span></div>';
+    const go = $('#go'); go.classList.toggle('ui-btn--primary', !!signed); go.textContent = c ? `Replay ${runs(c)}` : 'Replay'; go.toggleAttribute('aria-disabled', !signed || !c); if (!signed || !c) go.setAttribute('aria-disabled', 'true'); $('#first').hidden = !signed || c < 2;
+    $('#hint').textContent = !signed ? 'Sign in first. Until then each one would stop at the same step.' : c ? `${c} ${c === 1 ? 'customer gets' : 'customers get'} an email with the invoice` : 'Choose at least one run';
+    const box = $('#all'); box.checked = c === R.length; box.indeterminate = c > 0 && c < R.length;
+  }
+  function draw() { head(); cause(); $('#bar').innerHTML = ''; $('#rows').innerHTML = [...R].sort((a, b) => (phase === 'end' ? (b.state === 'bad') - (a.state === 'bad') : 0)).map(row).join(''); $('#all').hidden = phase === 'busy' || phase === 'end'; bar(); }
+
+  async function sign() {
+    const mine = visit, b = $('#sign'); if (b.getAttribute('aria-busy')) return; cause(true); $('#sign').focus(); await wait(1300); if (mine !== visit) return;
+    signed = true; phase = 'ready'; head(); cause(); bar(); $('#h2').focus({ preventScroll: true, focusVisible: false }); ui.say('Bramble Books is connected. You can replay now.');
+  }
+  async function replay(only) {
+    const mine = visit, list = chosen().filter((r) => r.state === 'wait').slice(0, only || 99); stop = false; phase = 'busy'; draw(); $('#h2').focus({ preventScroll: true, focusVisible: false }); ui.say(`Replaying ${runs(list.length)}`);
+    if (only) $('#stop').hidden = true;
+    for (const r of list) {
+      if (stop) break; r.state = 'run'; put(r); await wait(520); if (mine !== visit) return;
+      r.inv = `INV-${inv++}`; r.state = r.trouble ? 'bad' : 'done'; put(r); bar(); await wait(120); if (mine !== visit) return;
+    }
+    if (only) { const r = list[0]; phase = 'end'; draw(); $('#title').focus({ preventScroll: true, focusVisible: false }); return ui.say(`Order ${r.n} worked. ${chosen().length - 1} are still waiting`); }
+    phase = 'end'; draw(); $('#title').focus({ preventScroll: true, focusVisible: false }); if ($('#title').getBoundingClientRect().top < 0) $('#title').scrollIntoView({ block: 'center' }); ui.say($('#title').textContent);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'sign') sign();
+    if (b.id === 'go' && b.getAttribute('aria-disabled') !== 'true') replay();
+    if (b.id === 'go' && !signed) $('#sign').focus();
+    if (b.id === 'first') replay(1);
+    if (b.id === 'stop') { stop = true; b.textContent = 'Stopping'; b.setAttribute('aria-disabled', 'true'); }
+  });
+  $('#rows').addEventListener('change', (e) => { const c = e.target.closest('[data-pick]'); if (!c) return; R.find((r) => r.n === +c.dataset.pick).on = c.checked; bar(); });
+  $('#all').addEventListener('change', (e) => { R.forEach((r) => { r.on = e.target.checked && !r.left; $(`[data-pick="${r.n}"]`).checked = r.on; }); bar(); });
+  $('#rows').addEventListener('submit', async (e) => {
+    e.preventDefault(); const r = R.find((x) => x.n === +e.target.dataset.mend), box = $('input', e.target), bad = !/^\S+@\S+\.\w{2,}$/.test(box.value.trim()); $('.ui-error', e.target).hidden = !bad; if (bad) { box.setAttribute('aria-invalid', 'true'); return box.focus(); } box.removeAttribute('aria-invalid');
+    const mine = visit, b = $('button', e.target); b.setAttribute('aria-busy', 'true'); await wait(900); if (mine !== visit) return; r.state = 'done'; put(r); head(); $('#title').focus({ focusVisible: false }); ui.say($('#title').textContent);
+  });
+  function start(state) {
+    visit++; R = base(); signed = false; phase = 'cause'; inv = 3095;
+    if (['ready-to-replay', 'replaying', 'one-still-stopped', 'caught-up'].includes(state)) { signed = true; phase = 'ready'; }
+    if (['one-still-stopped', 'caught-up'].includes(state)) { chosen().forEach((r) => { r.inv = `INV-${inv++}`; r.state = r.trouble && state !== 'caught-up' ? 'bad' : 'done'; }); phase = 'end'; }
+    draw(); if (state === 'replaying') replay();
+  }
+  document.addEventListener('ui:state', () => start(ui.state));
+})();
+</script>
+</body>
+</html>

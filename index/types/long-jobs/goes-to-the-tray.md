@@ -4,7 +4,7 @@
 A button in the top bar lists every running job, on whichever page you are.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where people start sending, importing and exporting and then work on other pages.
 - Avoid when: There is one kind of job, or it takes under ten seconds: a toast is enough.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Groups in this order: Needs you, Running, Waiting, Stopped, Finished
 4. Row: icon of the area, name, bar, "546 of 1,250 sent, about 3 minutes left", one button
 5. A job of a colleague has "Started by" and the name, and no Stop
-6. The page where a job began shows the same bar at its top, in place of the button
+6. The page where a job began shows the same bar at its top, in place of the button that started it
 
 ## Flow
 
@@ -37,8 +37,10 @@ Rebuild it with the product's own components. Not tested yet.
 - The button shows the most urgent thing: failed, then running, then finished and not seen
 - Opening the panel marks finished jobs as seen
 - The panel never opens by itself. The toast is skipped when the panel is open
-- Stop keeps what is done: "Stopped at 546 of 1,250", with Go on
-- Finished jobs stay until the end of the day or until cleared. Failed ones stay until solved
+- After Stop, further presses are ignored for 0.6 seconds. Go on lands where Stop was, so a double press would start the job again
+- While a job is stopped or failed, the button on its page goes on with it ("Send the other 704") and never starts from zero
+- Stop keeps what is done: "546 sent, 704 not", with Go on. Cancelling it while it waits to go on keeps that too
+- Finished jobs stay until the end of the day or until cleared. Stopped and failed ones are not cleared with them
 - Everybody with access to an area sees its jobs. Only the person who started one, or an admin, can stop it
 - Works in all open tabs, because the list is on the server
 
@@ -89,3 +91,13 @@ The button is in the top bar beside the search. The panel comes up from the bott
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Agent task list](https://mj1618.github.io/handfeel-ui-library/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
+- Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ui-library/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
+
+## Tested by agents, not by people
+
+- Feel: The one that really lets you work on. Nothing has to be remembered.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: Changing pages while things run; Seeing several jobs, also those of colleagues; Noticing a failure anywhere
+- Hard: Stop is one press further away; Failed items inside a job are out of reach
+- Still open: The rows in the invoice table all change to Sent at the end, not one by one.
+- Verdict: ship

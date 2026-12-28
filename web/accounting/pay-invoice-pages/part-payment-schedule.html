@@ -100,10 +100,10 @@ const waysToPay = (sum, ref, way = 'card', card) => `<div class="ways" role="rad
 const REFUSED = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your bank refused this card</p><p>Nothing was taken. Try another card, or pay by bank transfer.</p></div></div>`;
 const wayNow = () => document.querySelector('[name="way"]:checked')?.value || 'card';
 function setError(id, words) { const e = $(`${id}-e`), f = $(id); if (!e) return; e.hidden = !words; if (words) e.lastElementChild.textContent = words; words ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); }
-function fieldsOk(ids) { let first; for (const id of ids) { const f = $(id); if (!f) continue; if (TIDY[id]) f.value = TIDY[id](f.value); const w = RULES[id](f.value.trim()); setError(id, w); if (w && !first) first = f; } first?.focus(); return !first; }
+function fieldsOk(ids) { let first; for (const id of ids) { const f = $(id); if (!f) continue; if (TIDY[id]) ui.write(f, TIDY[id](f.value)); const w = RULES[id](f.value.trim()); setError(id, w); if (w && !first) first = f; } first?.focus(); return !first; }
 let pressing = null;
 document.addEventListener('pointerdown', (e) => { pressing = e.target.closest('button'); }, true); document.addEventListener('pointerup', () => { pressing = null; }, true);
-document.addEventListener('focusout', (e) => { const f = e.target, id = f.id; if (!RULES[id] || !f.value) return; if (TIDY[id]) f.value = TIDY[id](f.value); if (!pressing) setError(id, RULES[id](f.value.trim())); });
+document.addEventListener('focusout', (e) => { const f = e.target, id = f.id; if (!RULES[id] || !f.value) return; if (TIDY[id]) ui.write(f, TIDY[id](f.value)); if (!pressing) setError(id, RULES[id](f.value.trim())); });
 document.addEventListener('input', (e) => { const id = e.target.id; if (RULES[id] && e.target.hasAttribute('aria-invalid') && !RULES[id](e.target.value.trim())) setError(id, ''); });
 // A card ending in 0002 is refused, so that this can be tried.
 function charge(b, then) { if (!fieldsOk(['c-num', 'c-exp', 'c-cvc', 'c-mail'])) return; const n = digits($('c-num').value); $('no').innerHTML = ''; busy(b, () => { if (n.endsWith('0002')) { $('no').innerHTML = REFUSED; $('c-cvc').value = ''; land('no'); return; } then(`card ending ${n.slice(-4)}`, $('c-mail').value.trim()); }); }

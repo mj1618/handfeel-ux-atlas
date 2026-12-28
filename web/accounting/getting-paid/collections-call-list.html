@@ -103,9 +103,14 @@
           <p class="ui-error" id="err" hidden role="alert">${ui.icon('alert', 'sm')}<span></span></p><p class="res" id="res" hidden></p><button class="ui-btn ui-btn--primary ui-btn--block ui-btn--lg" type="submit" id="save" hidden>Save and next</button></form></section></div>`;
     if (focus) by('d-t').focus({ preventScroll: true });
   }
+  /* A day or time that is missing or cannot be read is never swapped for another one: its field says so, and what was pressed waits. */
+  const lacks = (box, say, focus = true, wrong = '') => { const i = box.querySelector('input'), typed = i.value.trim(); if (box.uiGap) { box.uiGap.remove(); box.uiGap = null; i.removeAttribute('aria-invalid'); } if (box.uiValue && !wrong) return false;
+    if (wrong || !typed) { const p = document.createElement('p'); box.uiGap = p; p.className = 'ui-error'; p.id = `${i.id || box.id}-gap`; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${wrong || say}</span>`; box.after(p);
+      i.setAttribute('aria-describedby', [...new Set([...(i.getAttribute('aria-describedby') ?? '').split(' '), p.id])].join(' ').trim()); const gone = (e) => { if (box.uiGap !== p) return; p.remove(); box.uiGap = null; if (!e.detail?.bad) i.removeAttribute('aria-invalid'); }; i.addEventListener('input', gone, { once: true }); box.addEventListener('ui:change', gone, { once: true }); }
+    i.setAttribute('aria-invalid', true); if (focus) i.focus(); return true; };
   function result() {
-    by('err').hidden = true; const d = by('on-box').uiValue || NEXT, back = (iso) => { let x = plus(iso, 1); while ([0, 6].includes(at(x).getDay())) x = plus(x, 1); return x; };
-    const a = $('[name=again]:checked').value; by('res').textContent = { promise: `Reminders pause. Back on this list on ${weekday(back(d))} if nothing comes.`, question: `Reminders pause until you have answered. Back on ${weekday('2026-12-30')} if nobody has.`, none: `Back on this list on ${weekday(a)}. Reminders go on.`, paid: `Reminders pause for 3 working days while you look for it. Back on ${weekday('2026-12-31')}.` }[out] ?? ''; return back(d);
+    by('err').hidden = true; const d = by('on-box').uiValue ?? NEXT, back = (iso) => { let x = plus(iso, 1); while ([0, 6].includes(at(x).getDay())) x = plus(x, 1); return x; };
+    const a = $('[name=again]:checked').value; by('res').textContent = { promise: d ? `Reminders pause. Back on this list on ${weekday(back(d))} if nothing comes.` : 'Reminders pause. Choose the day to see when this comes back to your list.', question: `Reminders pause until you have answered. Back on ${weekday('2026-12-30')} if nobody has.`, none: `Back on this list on ${weekday(a)}. Reminders go on.`, paid: `Reminders pause for 3 working days while you look for it. Back on ${weekday('2026-12-31')}.` }[out] ?? ''; return d && back(d);
   }
   function pickOut(v) { out = v; $(`[name=out][value=${v}]`).checked = true; $$('.follow').forEach((x) => { x.hidden = x.dataset.f !== v; }); by('res').hidden = by('save').hidden = false; result(); }
   const go = (k, focus) => { cur = k; out = null; side(); detail(focus); if (small.matches) scrollTo(0, 0); else by('det').scrollTop = 0; };
@@ -115,8 +120,8 @@
   const fail = (t, f) => { by('err').hidden = false; $('span', by('err')).textContent = t; f.focus(); };
   by('det').addEventListener('submit', (e) => {
     e.preventDefault(); const r = rec(), was = JSON.parse(JSON.stringify(list)), k = r.k, person = CUSTOMERS[k][1], back = result(); if (!out) return;
-    const a = toCents(by('amt').value), d = by('on-box').uiValue || NEXT, q = by('q').value.trim(); let done;
-    if (out === 'promise') { if (!(a > 0)) return fail('How much did they promise?', by('amt')); r.wait = back; r.hot = false; r.why = `Promised for ${weekday(d).replace(/ \d{4}$/, '')}`; r.past.unshift(['Today', `Called. ${person} promised ${money(a)} for ${weekday(d)}`]); done = `${nameOf(k)} waits until ${weekday(back)}`; }
+    const a = toCents(by('amt').value), d = by('on-box').uiValue, q = by('q').value.trim(); let done;
+    if (out === 'promise') { if (!(a > 0)) return fail('How much did they promise?', by('amt')); if (lacks(by('on-box'), 'Choose the day they promised')) return; r.wait = back; r.hot = false; r.why = `Promised for ${weekday(d).replace(/ \d{4}$/, '')}`; r.past.unshift(['Today', `Called. ${person} promised ${money(a)} for ${weekday(d)}`]); done = `${nameOf(k)} waits until ${weekday(back)}`; }
     if (out === 'question') { if (!q) return fail('Write down what they ask, so somebody can answer.', by('q')); r.wait = '2026-12-30'; r.why = 'Asked a question, to answer'; r.hot = false; r.past.unshift(['Today', `Called. Asks: "${q}"`]); done = `Question from ${nameOf(k)} noted`; }
     if (out === 'none') { r.wait = $('[name=again]:checked').value; r.why = 'No answer today'; r.past.unshift(['Today', 'Called, no answer']); done = `${nameOf(k)} is back on ${weekday(r.wait)}`; }
     if (out === 'paid') { r.wait = '2026-12-31'; const p = by('pd-box').uiValue; r.why = 'Says it is paid, not in the bank yet'; r.past.unshift(['Today', `Called. Says it was paid${p ? ` on ${day(p)}` : ''}`]); done = `${nameOf(k)} is back on ${weekday(r.wait)} if nothing comes`; }

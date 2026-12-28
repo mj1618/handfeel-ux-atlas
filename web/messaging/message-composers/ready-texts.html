@@ -87,19 +87,23 @@ function composer(host, o) {
     host, form, input, send, tray, files: [], allowed: null, marks: () => [], ready: () => !!(input.value.trim() || box.files.some((f) => !f.bad)),
     get text() { return input.value.trim(); }, get raw() { return input.value; },
     set(text, focus = true) { input.value = text; box.ask(null); if (focus) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); if (focus) input.scrollTop = input.scrollHeight; o.typed?.(box, false); },
-    insert(from, to, text) { input.focus({ preventScroll: true }); input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); },
+    /* Goes in as if it was typed, so that Ctrl+Z takes it out again */
+    insert(from, to, text) { input.focus({ preventScroll: true }); input.setSelectionRange(from, to); if (from === to && !text) return; if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { input.setRangeText(text, from, to, 'end'); input.dispatchEvent(new Event('input', { bubbles: true })); } },
+    /* Brings a message back. What was typed in the meantime stays, below it. */
+    restore(text, files = []) { const since = box.text, more = box.files.filter((f) => !files.some((x) => x.name === f.name)); box.files = [...files, ...more]; box.drawFiles(); box.set(since ? `${text}\n\n${since}` : text); },
     note(html, kind = '') { const cls = `mc__note${kind ? ` is-${kind}` : ''}`; if (note.className !== cls) note.className = cls; if (note._html !== html) { note._html = html; note.innerHTML = html; } return note; },
+    note_: () => (note.innerHTML ? note._html : ''),
     /* A question below the send button, so that a double press on Send cannot land on an answer. actions: [[label, fn]]. The text goes nowhere until one is pressed. */
     ask(text, actions = []) { askBar.hidden = !text; if (!text) return askBar.replaceChildren(); askBar.innerHTML = `${icon('alert')}<p>${text}</p><div>${actions.map(([label], i) => `<button class="ui-btn ui-btn--sm" type="button" data-i="${i}">${esc(label)}</button>`).join('')}</div>`; $$('button', askBar).forEach((b) => { b.onclick = () => { box.ask(null); actions[b.dataset.i][1](); }; }); },
     get asking() { return !askBar.hidden; },
     draw() {
       input.style.height = 'auto'; const h = input.scrollHeight, max = parseFloat(getComputedStyle(input).maxHeight); if (h) { input.style.height = `${Math.min(max, h)}px`; input.style.overflowY = h > max ? 'auto' : 'hidden'; }
       let html = '', at = 0; for (const m of box.marks().filter((m) => m.end > m.start).sort((a, b) => a.start - b.start)) { if (m.start < at) continue; html += `${esc(input.value.slice(at, m.start))}<mark class="${m.cls ?? ''}">${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; }
-      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready());
+      back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; send.setAttribute('aria-disabled', !box.ready()); box.keep?.();
     },
     drawFiles() { tray.hidden = !box.files.length; tray.innerHTML = box.files.map((f) => o.tile?.(f) ?? `<span class="ui-token${f.bad ? ' ui-token--bad' : ''}">${icon('file', 'sm')}<span>${esc(f.name)}</span><small>${f.bad ? 'too big' : esc(f.small ?? '')}</small><button type="button" data-off="${f.id}" aria-label="Remove ${esc(f.name)}">${icon('x', 'sm')}</button></span>`).join(''); },
-    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
-    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
+    add(f, focus = true) { box.files = box.files.filter((x) => !x.bad && x.name !== f.name); box.files.push({ id: `f${++serial}`, ...f }); box.ask(null); box.drawFiles(); box.draw(); o.filed?.(box); o.typed?.(box, false); if (focus) input.focus({ preventScroll: true }); if (f.bad) box.note(`${icon('alert', 'sm')}<span>${esc(f.name)} was not attached. Files can have up to 20 MB.</span>`, 'bad'); },
+    drop(id) { box.files = box.files.filter((f) => f.id !== id); box.ask(null); box.drawFiles(); box.draw(); box.note(''); o.typed?.(box, false); input.focus({ preventScroll: true }); },
     real(f) { box.add({ name: f.name, small: size(f.size), bad: f.size > MAX, img: /^image\//.test(f.type) ? URL.createObjectURL(f) : '' }); },
     clear() { box.files = []; box.drawFiles(); box.set('', false); box.note(''); },
     submit() { if (!box.ready()) { input.focus(); return o.refused?.(box); } if (box.asking) return $('button', askBar).focus(); o.send(input.value.trim(), box); },
@@ -118,6 +122,16 @@ function composer(host, o) {
   for (const t of ['click', 'keydown']) $('[data-attach]', host).addEventListener(t, () => { menuFor = box; }, true);
   let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
   box.draw(); return box;
+}
+/* What is being written survives a reload: kept for this tab until it is sent. start fills the box when nothing was kept. */
+function remember(box, key, start, more = {}) {
+  if (ui.state !== 'default') return; const K = `composer-draft-${key}`, OLD = '<span>Your text from before is still here.</span>'; let old = null, first = '';
+  const look = () => JSON.stringify({ text: box.raw, files: box.files.filter((f) => !f.bad).map(({ name, small }) => ({ name, small })), ...more.get?.() });
+  try { old = JSON.parse(sessionStorage.getItem(K)); } catch { /* no storage: nothing is kept */ }
+  if (old) { more.set?.(old); box.files = old.files.map((f) => ({ id: `f${++serial}`, ...f })); box.drawFiles(); box.set(old.text, false); if (!box.note_()) { box.note(OLD); box.input.addEventListener('input', () => { if (box.note_() === OLD) box.note(''); }, { once: true }); } }
+  else { start(); first = look(); }
+  box.forget = () => { try { sessionStorage.removeItem(K); } catch { /* see below */ } };
+  box.keep = () => { if (!box.input.offsetParent) return; const s = look(); try { if (s === first || (!box.text && !box.files.length && !more.any?.())) sessionStorage.removeItem(K); else sessionStorage.setItem(K, s); } catch { /* see above */ } };
 }
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="attach" popover aria-label="Attach a file"><div class="ui-menu__label">From order #4182</div>${[['INV-2046.pdf', '84 KB'], ['Delivery note 4182.pdf', '61 KB'], ['Assembly video.mov', '64 MB', 1]].map(([n, s, bad]) => `<button class="ui-menu__item" type="button" data-file="${n}|${s}|${bad ?? ''}">${icon(bad ? 'video' : 'file')}<span class="ui-two"><span>${n}</span><small>${s}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" id="browse">${icon('upload')}<span>Choose from this computer</span></button></div><input type="file" id="pick" multiple hidden aria-label="Choose files">`);
 $('#attach').addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) { const [name, small, bad] = b.dataset.file.split('|'); setTimeout(() => menuFor.add({ name, small, bad: !!bad })); } });
@@ -191,7 +205,7 @@ $('#open').onclick = () => { if (!pick.hidden) return shut(), input.focus(); ref
 function put(r) {
   const text = whole(r), to = input.selectionStart, q = typed(), from = q === null ? to : to - q.length - 1, before = input.value.slice(0, from);
   used = [...new Set([...used, ...Object.values(KNOWN).filter((v) => v && text.includes(v))])]; shut(); refused = true;
-  input.focus({ preventScroll: true }); input.setRangeText((before.trim() && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '') + text, from, to, 'end'); box.draw(); tell(); refused = false;
+  input.focus({ preventScroll: true }); box.insert(from, to, (before.trim() && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '') + text); box.draw(); tell(); refused = false;
   if (r.file) box.add(r.file); const [b] = blanks(box.raw); if (b) go(b); ui.say(`${r.name} added${b ? `. Fill in ${b.name}.` : ''}`);
 }
 function go(b) { input.focus({ preventScroll: true }); input.setSelectionRange(b.start, b.end); }
@@ -200,22 +214,22 @@ input.addEventListener('keydown', (e) => { if (e.key !== 'Tab' || e.shiftKey || 
 function tell() {
   const l = blanks(box.raw); if (!l.length) return box.note('');
   const n = box.note(`${icon('alert', 'sm')}<span>Not known: ${l.map((b) => b.name).join(', ')}. Fill it in before you send.</span> <button class="words" type="button">Go to it</button><button class="words" type="button">Take that sentence out</button>`, 'warn'), [a, z] = $$('.words', n);
-  a.onclick = () => go(blanks(box.raw)[0]); z.onclick = () => { const b = blanks(box.raw)[0], t = box.raw, from = Math.max(t.lastIndexOf('. ', b.start) + 1, t.lastIndexOf('\n', b.start) + 1), end = t.slice(b.end).search(/\.(\s|$)/), to = end < 0 ? t.length : b.end + end + 1; box.set(t.slice(0, from) + t.slice(to)); };
+  a.onclick = () => go(blanks(box.raw)[0]); z.onclick = () => { const b = blanks(box.raw)[0], t = box.raw, from = Math.max(t.lastIndexOf('. ', b.start) + 1, t.lastIndexOf('\n', b.start) + 1), end = t.slice(b.end).search(/\.(\s|$)/), to = end < 0 ? t.length : b.end + end + 1; box.insert(from, to, ''); };
 }
 
 /* ---- sending, and saving your own ---- */
 const DONE = [];
 function send(text) {
-  const m = { who: ME, kind: 'mine', sub: 'to Dana', at: now(), text, files: box.files.filter((f) => !f.bad), foot: '<span>Sent to Dana</span><button class="words" type="button">Undo</button>' }, files = box.files; box.clear(); used = [];
+  const m = { who: ME, kind: 'mine', sub: 'to Dana', at: now(), text, files: box.files.filter((f) => !f.bad), foot: '<span>Sent to Dana</span><button class="words" type="button">Undo</button>' }, files = box.files, were = used; box.clear(); used = [];
   $('#thread').insertAdjacentHTML('beforeend', message(m)); const el = $('#thread').lastElementChild, undo = $('.msg__foot button', el), t = setTimeout(() => undo.remove(), 10000); ui.say('Sent to Dana');
-  undo.onclick = () => { clearTimeout(t); el.remove(); box.files = files; box.drawFiles(); box.set(text); }; input.focus({ preventScroll: true });
+  undo.onclick = () => { clearTimeout(t); el.remove(); used = [...new Set([...were, ...used])]; box.restore(text, files); }; input.focus({ preventScroll: true }); box.form.scrollIntoView({ block: 'nearest' });
 }
 box.form.querySelector('.mc__start').insertAdjacentHTML('beforeend', `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="keep" data-ui-tip="Save this text as a reply">${icon('bookmark')}</button>`);
 $('#keep').onclick = () => { if (!box.text) return box.note('<span>Write a text first, then save it here.</span>'); let t = box.raw.trim(); for (const [k, v] of Object.entries(KNOWN)) if (v) t = t.replaceAll(v, `{${k}}`); $('#s-text').value = t.replace(BLANK, '{$1}').replace(/^Hi \{first name\},\n\n/, ''); $('#s-name').value = $('#s-key').value = ''; $('#s-err').hidden = true; ui.open('save'); };
 $('#s-name').oninput = () => { $('#s-key').value = $('#s-name').value.toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9]/g, ''); };
 $('#saveform').onsubmit = (e) => { e.preventDefault(); const key = $('#s-key').value.trim().toLowerCase(), name = $('#s-name').value.trim(), bad = !name || !key ? 'Give it a name and a shortcut.' : REPLIES.some((r) => r.key === key) ? `/${key} is taken by “${REPLIES.find((r) => r.key === key).name}”. Choose another.` : ''; $('#s-err').hidden = !bad; if (bad) { $('#s-err').textContent = bad; $('#s-key').setAttribute('aria-invalid', true); return (name ? $('#s-key') : $('#s-name')).focus(); } $('#s-key').removeAttribute('aria-invalid'); REPLIES.push({ key, name, text: $('#s-text').value }); ui.close('save'); ui.toast(`Saved. Type /${key} to use it.`); };
 
-if (ui.state === 'default') { box.set('/', false); show(''); }
+remember(box, 'saved-replies', () => { box.set('/', false); show(''); }, { get: () => ({ used }), set: (old) => { used = old.used; } });
 if (ui.state === 'no-match') { box.set('/warranty', false); show('warranty'); }
 if (ui.state === 'inserted') { box.set('/', false); put(REPLIES[1]); input.blur(); }
 if (ui.state === 'missing-value') { box.set('/', false); put(REPLIES[0]); }

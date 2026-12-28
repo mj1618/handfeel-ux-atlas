@@ -16,7 +16,11 @@
   "bulk operation",
   "long-running operation",
   "import progress",
-  "export ready"
+  "export ready",
+  "stepper progress",
+  "dry run",
+  "partial failure",
+  "retry failed"
  ],
  "tags": [
   "progress",
@@ -52,12 +56,12 @@
   {
    "if": "The job goes through different kinds of work, and one of them cannot be undone",
    "use": "stages-with-names",
-   "because": "People see which step is running, what is still safe to stop, and where it got stuck."
+   "because": "People see which step is running, until when stopping is harmless, and what a stuck step needs."
   },
   {
    "if": "It cannot be undone and a mistake would hit everybody",
    "use": "try-a-few-first",
-   "because": "Ten people get the mistake, not all 1,250."
+   "because": "Ten people get the mistake, not all 1,250. It costs one more look each time."
   },
   {
    "if": "A batch runs for some minutes, and a person can fix each fault in seconds, such as a wrong address",
@@ -117,7 +121,7 @@
    ],
    "try-a-few-first": [
     "On the page, in two rounds",
-    "Not during the test",
+    "The rest waits for your yes",
     "After the first 10",
     "Change it, test 10 others",
     "Any, if hard to undo",
@@ -140,7 +144,8 @@
   "Pause as well as Stop",
   "Tray as a corner panel instead of a menu",
   "Message by email, bell, chat or browser notification",
-  "Test size: 5, 10 or 25"
+  "Test size: 5, 10 or 25",
+  "Test sent to yourself instead of to real customers"
  ],
  "pitfalls": [
   "A percentage nobody can check. \"340 of 1,250 sent\" is a fact, \"27%\" is a feeling",
@@ -151,7 +156,9 @@
   "Retry that runs everything again, so customers get the same email twice",
   "A job that only lives in the browser tab and is gone after a reload. Keep it on the server",
   "A spinner that turns for ever. After about 30 seconds without movement, say since when and what you are doing about it",
-  "Reading every number out to screen readers. Announce quarters, problems and the end"
+  "Reading every number out to screen readers. Announce quarters, problems and the end",
+  "Go on in the place where Stop was. A double press then stops and starts the job again",
+  "A start button that is back after Stop and begins from zero. It has to say \"Send the other 597\""
  ],
  "usedIn": [
   "imports-exports",
@@ -457,7 +464,7 @@
      "Line: \"12 could not be sent. 5 were skipped.\"",
      "Three figures that are tabs: Sent, Not sent, Skipped. Not sent is open when it has any",
      "Not sent: one group per cause, largest first, with its count and one line on what to do",
-     "Row: customer, number and amount; the field that needs fixing; an x to leave it out",
+     "Row: customer, number and amount; the field that needs fixing; Skip",
      "More than 4 in a group: \"Show 5 more\"",
      "Bar at the bottom: \"2 of 12 fixed\", Download list, \"Send the 2 fixed\""
     ],
@@ -467,7 +474,7 @@
      "Enter goes to the next field, and to the button after the last one",
      "Send the fixed ones: their rows say \"Sending\", then \"Sent to\" and the address. The figures follow",
      "One comes back again: its field returns with the new reason. The others are done",
-     "Leave out moves a row to Skipped, with Undo",
+     "Skip moves a row to Skipped, with Undo",
      "None left: the title changes to \"All 1,245 invoices sent\""
     ],
     "behaviour": [
@@ -493,20 +500,21 @@
     "keyboard": [
      "Arrow left and right: between the three figures",
      "Enter in a field: to the next one",
-     "Tab: field, Leave out, next field"
+     "Tab: field, Skip, next field"
     ],
-    "phone": "Each row puts the field under the name at full width. The bar with the button sticks to the bottom edge. The three figures share the width.",
+    "phone": "Each row has the name with Skip on the first line and the field under it at full width, so the end of a long address can be read. The bar with the button sticks to the bottom edge. The three figures share the width.",
     "a11y": [
      "The figures are tabs with their panels",
      "Each field is named with its customer: \"Email for Harbour Bakery\"",
      "The error text is tied to its field",
      "After sending, announce once: \"2 sent, 1 came back again. 10 left to fix.\"",
-     "After leaving a row out, the focus goes to the next one"
+     "After skipping a row, the focus goes to the next one"
     ],
     "copy": [
      "Lead with what worked. \"1,233 of 1,250 invoices sent\", never \"Completed with errors\"",
      "Name the cause in plain words: \"No email address\", \"Address does not exist\"",
-     "The button counts: \"Send the 2 fixed\", not \"Retry\""
+     "The button counts: \"Send the 2 fixed\", not \"Retry\"",
+     "Write \"Skip\" on the button. An x beside a field reads as clearing it"
     ]
    },
    "equivalents": [
@@ -596,7 +604,7 @@
      "Groups in this order: Needs you, Running, Waiting, Stopped, Finished",
      "Row: icon of the area, name, bar, \"546 of 1,250 sent, about 3 minutes left\", one button",
      "A job of a colleague has \"Started by\" and the name, and no Stop",
-     "The page where a job began shows the same bar at its top, in place of the button"
+     "The page where a job began shows the same bar at its top, in place of the button that started it"
     ],
     "flow": [
      "Press Send December invoices. A toast says it started, and the button counts one more",
@@ -610,8 +618,10 @@
      "The button shows the most urgent thing: failed, then running, then finished and not seen",
      "Opening the panel marks finished jobs as seen",
      "The panel never opens by itself. The toast is skipped when the panel is open",
-     "Stop keeps what is done: \"Stopped at 546 of 1,250\", with Go on",
-     "Finished jobs stay until the end of the day or until cleared. Failed ones stay until solved",
+     "After Stop, further presses are ignored for 0.6 seconds. Go on lands where Stop was, so a double press would start the job again",
+     "While a job is stopped or failed, the button on its page goes on with it (\"Send the other 704\") and never starts from zero",
+     "Stop keeps what is done: \"546 sent, 704 not\", with Go on. Cancelling it while it waits to go on keeps that too",
+     "Finished jobs stay until the end of the day or until cleared. Stopped and failed ones are not cleared with them",
      "Everybody with access to an area sees its jobs. Only the person who started one, or an admin, can stop it",
      "Works in all open tabs, because the list is on the server"
     ],
@@ -683,7 +693,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-runs/run-log",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/long-jobs/goes-to-the-tray.html",
    "preview": "web/feedback/long-jobs/previews/goes-to-the-tray.jpg",
    "previewSize": [
@@ -735,7 +750,7 @@
      "If it is ready while the page is open, the page changes by itself and the email still goes out",
      "Longer than twice the usual time: a second email that says it is late",
      "The email holds a link to the page, never the file. People must be signed in",
-     "Asking for the same thing twice points to the file that is being prepared",
+     "While a file is being prepared the form is gone, so the same thing cannot be asked for twice",
      "Files are kept for 7 days. The last day is marked in the list",
      "Removed files stay in the list for 30 days, with Prepare again",
      "A failure gets an email too, with the reason and another way: two smaller files",
@@ -754,12 +769,12 @@
      "Enter in the address field: asks",
      "After asking, the focus goes to the new title"
     ],
-    "phone": "One column with full-width buttons. In the list the button goes under the file name. Downloads of this size get a note: \"312 MB. Best on Wi-Fi.\"",
+    "phone": "One column with full-width buttons. In the list the button stays at the right and the details wrap under the file name. The size is always shown, because of mobile data.",
     "a11y": [
      "The promise is a heading and gets the focus, so it is read at once",
      "Announce when the file is ready while the page is open",
      "Download buttons are named with the file",
-     "A wrong address is explained beside the field"
+     "A wrong address is explained beside the field, and so is having neither email nor bell chosen"
     ],
     "copy": [
      "Promise with the address: \"It goes to imogen@pellrowe.example, usually in 10 to 20 minutes.\"",
@@ -852,7 +867,7 @@
    "origin": "sourced",
    "spec": {
     "anatomy": [
-     "Title and \"Step 2 of 4, about 7 minutes left\", with Stop",
+     "Title and \"Step 2 of 4, about 7 minutes left. You can leave this page.\", with Stop",
      "Steps in a vertical line, each with a round mark: check, number or exclamation mark",
      "Finished step: name, how long it took, one line of result that opens to details",
      "Running step: larger name, bar, \"412 of 1,250\"",
@@ -948,7 +963,12 @@
     "logistics",
     "hr"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "automation-runs/run-detail",
+     "as": "alternative"
+    }
+   ],
    "path": "web/feedback/long-jobs/stages-with-names.html",
    "preview": "web/feedback/long-jobs/previews/stages-with-names.jpg",
    "previewSize": [
@@ -973,7 +993,7 @@
     "costs": [
      "One more step each time",
      "Somebody has to look closely",
-     "The test ones have really gone out"
+     "The test ones have really gone out and stay wrong"
     ]
    },
    "seenIn": [
@@ -982,7 +1002,7 @@
    "origin": "sourced",
    "spec": {
     "anatomy": [
-     "Start: \"Send 10 first\" as the main button, \"Send all 1,250\" beside it, one line on how the 10 are picked",
+     "Start: \"Send 10 first\" as the main button, \"Send all 1,250\" beside it, one line on how long all of it takes and how the 10 are picked",
      "After the test: \"10 of 1,250 sent. Do they look right?\"",
      "Left: the 10, each with the reason it was picked. A problem is marked amber",
      "Right: exactly what that customer got",
@@ -1004,6 +1024,7 @@
      "Look for faults by itself: empty greeting, zero amount, broken link, text cut off",
      "With a problem found, Change is the filled button. Without one, Send is",
      "Changes apply to what has not been sent. The ones already sent stay as they are",
+     "Saving without changing what caused the problem is refused with a line that says so. Otherwise 10 more people get the same mistake",
      "Nothing goes on by itself. If nobody answers, the rest waits, and a reminder comes after an hour",
      "Remember the test for the same job next month, and offer \"Send all\" first if nothing changed"
     ],
@@ -1083,6 +1104,10 @@
     {
      "ref": "campaigns/standby-then-go",
      "as": "alternative"
+    },
+    {
+     "ref": "automation-runs/fix-and-replay",
+     "as": "alternative"
     }
    ],
    "path": "web/feedback/long-jobs/try-a-few-first.html",
@@ -1109,7 +1134,7 @@
     "costs": [
      "Two things to watch at once",
      "The queue must take items back while it runs",
-     "No help for people who leave the page"
+     "No gain for people who leave the page"
     ]
    },
    "origin": "original",
@@ -1117,8 +1142,8 @@
    "spec": {
     "anatomy": [
      "Top, always in view: title, Stop, bar, \"546 of 1,250 sent\", time left",
-     "Below: \"Fix these while it runs\" with a count, and one line that says the others go on",
-     "Row: customer, cause in plain words, invoice number; the one field or choice that solves it; Send; an x to leave it out",
+     "Below: \"Fix these while it runs\" with a count, and one line: the others go on, and these wait if you leave",
+     "Row: customer, cause in plain words, invoice number; the one field or choice that solves it; Send; Skip",
      "After fixing, the same row says \"Next in the queue\", then \"Sent to\" and the address"
     ],
     "flow": [
@@ -1127,7 +1152,7 @@
      "Type the address and press Enter. It goes to the front of the queue, and the focus goes to the next open row",
      "The row reports \"Sent\" a moment later",
      "The bar reaches the end while some are open: \"1,248 sent, 2 wait for you\"",
-     "The last one is sent or left out: \"All 1,250 invoices sent\""
+     "The last one is sent or skipped: \"All 1,250 invoices sent\""
     ],
     "behaviour": [
      "New rows are always added below. Rows never move or go away while the job runs, so nothing shifts under the pointer",
@@ -1137,8 +1162,8 @@
      "Five failures in a row with the same cause: pause the job and ask once for all",
      "Over 20 open: show them grouped by cause, as in the partial success result",
      "If nobody fixes anything until the end, send a message with the number and a link to this page",
-     "The job stays open for 7 days, then the rest counts as left out",
-     "Stop stops sending. Fields can still be fixed, and they go out with \"Go on\"",
+     "The job stays open for 7 days, then the rest counts as skipped",
+     "Stop gives way to \"Send the other 672\" under the bar, away from where Stop was. Fields can still be fixed: \"Goes out with the rest\"",
      "Two people can fix at the same time. A row somebody is typing in shows their name"
     ],
     "states": [
@@ -1147,14 +1172,14 @@
      "All fixed while it runs: \"Nothing left to fix\"",
      "Waiting for you: bar almost full, only the open ones matter",
      "Stopped",
-     "Done, or done with some left out"
+     "Done, or done with some skipped"
     ],
     "keyboard": [
      "Enter in a field: sends it and goes to the next open row",
-     "Tab: field, Send, Leave out",
+     "Tab: field, Send, Skip",
      "A new row never takes the focus"
     ],
-    "phone": "The bar stays at the top while the list scrolls. Each row has its field and Send under the name at full width.",
+    "phone": "The bar stays at the top while the list scrolls. Each row has the name with Skip, then the field, then Send, both at full width.",
     "a11y": [
      "Announce a new row once: \"Tom Lindqvist needs a fix: no email address. 3 to fix.\"",
      "New rows come after the present ones in reading order",
@@ -1163,7 +1188,7 @@
     ],
     "copy": [
      "\"Fix these while it runs\", then \"Fix these to finish\"",
-     "Say that nothing is held up: \"The others go on meanwhile.\"",
+     "Say that nothing is held up and nobody has to stay: \"The others go on meanwhile. If you leave this page, these wait for you here.\"",
      "The cause in the row: \"No email address\", \"Two contacts, choose one\""
     ]
    },
@@ -1223,5 +1248,417 @@
  "path": "web/feedback/long-jobs",
  "doc": "index/types/long-jobs.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Claude agent that did not build this type",
+  "goals": [
+   "Set it off, then find out how long I have to wait and whether I may go and do other work.",
+   "Oh no, wrong month. Halt it, and tell me how many got one already.",
+   "It is over. Did everybody get theirs?",
+   "Hard case: a few went wrong. Put them right, and nobody may get theirs twice.",
+   "It seems to have hung. What now?"
+  ],
+  "options": {
+   "count-in-place": {
+    "feel": "Calm and complete for one job. All questions about waiting are answered in three lines.",
+    "easy": [
+     "Knowing how far it is and how long it takes",
+     "Stopping, and seeing exactly what went out",
+     "Understanding a standstill"
+    ],
+    "hard": [
+     "Doing anything about failed items",
+     "Following it from another page"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The link to the failed ones leads nowhere in this demo. Pair it with the partial success result."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "partly-done": {
+    "feel": "Bad news made small: what worked comes first, and each failure has its field right there.",
+    "easy": [
+     "Seeing who did not get theirs, and why",
+     "Fixing several and sending them at once",
+     "Trusting that nobody gets two"
+    ],
+    "hard": [
+     "Many rows on a phone",
+     "Nothing here about the wait itself"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "A cause that hits everybody, and a person without permission to edit customers, are described but not shown."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 3.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 3.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 3.4
+      }
+     }
+    }
+   },
+   "goes-to-the-tray": {
+    "feel": "The one that really lets you work on. Nothing has to be remembered.",
+    "easy": [
+     "Changing pages while things run",
+     "Seeing several jobs, also those of colleagues",
+     "Noticing a failure anywhere"
+    ],
+    "hard": [
+     "Stop is one press further away",
+     "Failed items inside a job are out of reach"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The rows in the invoice table all change to Sent at the end, not one by one."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "ready-later": {
+    "feel": "You ask, you leave, it finds you. The only one where the computer can be off.",
+    "easy": [
+     "Leaving with a clear promise",
+     "Finding older files and those of the team",
+     "Asking again for a removed file"
+    ],
+    "hard": [
+     "Telling whether it is still working",
+     "Knowing how far it is"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The second email for a late file is described, not shown."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "stages-with-names": {
+    "feel": "Explains itself. You see what is still harmless to stop, before it is too late.",
+    "easy": [
+     "Knowing until when stopping is safe",
+     "Answering a stuck step in its place",
+     "Seeing why it takes so long"
+    ],
+    "hard": [
+     "Takes the height of a phone screen",
+     "Single failures have no place"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "After Stop there is only Go on. A product also needs a way to give the job up."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "try-a-few-first": {
+    "feel": "Slower at the start and much calmer at the big button.",
+    "easy": [
+     "Seeing exactly what a customer got",
+     "Spotting the bad one: it is open already",
+     "Pressing Send for the other 1,240"
+    ],
+    "hard": [
+     "Has to be looked at before anything else happens",
+     "The test ones cannot be repaired"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "After three test rounds the demo has no new customers and shows the same ones again."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      }
+     }
+    }
+   },
+   "fix-while-it-runs": {
+    "feel": "The wait becomes useful. When the bar is full, the job really is finished.",
+    "easy": [
+     "Fixing from the keyboard, one after the other",
+     "Typing while new rows arrive: nothing moves",
+     "Ending with all 1,250 sent"
+    ],
+    "hard": [
+     "Two things to watch",
+     "Of little use to somebody who has left"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Grouping when many fail for the same cause is described, not shown."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "One job that people wait for",
+    "option": "count-in-place",
+    "why": "Waiting, halting and a standstill all reached with one press and ease 7. It has nothing for failed items."
+   },
+   {
+    "for": "A batch where some fail",
+    "option": "partly-done",
+    "why": "Two presses and an address repaired one, and the 1,233 good ones were left alone. Use it as the end of the other options."
+   },
+   {
+    "for": "Working on while things run",
+    "option": "goes-to-the-tray",
+    "why": "The only one that was still in sight on every page, with several jobs and those of colleagues."
+   },
+   {
+    "for": "Files that take ten minutes or more",
+    "option": "ready-later",
+    "why": "One press and you can close everything. In return nobody can tell slow from stuck."
+   },
+   {
+    "for": "Several kinds of work, one of them final",
+    "option": "stages-with-names",
+    "why": "The only one that says before the emails go out that stopping is still harmless. A stuck step was solved with one press."
+   },
+   {
+    "for": "Work that cannot be taken back",
+    "option": "try-a-few-first",
+    "why": "The empty greeting reached 1 customer in the test. It costs one more round and you have to stay for it."
+   },
+   {
+    "for": "Small faults that take seconds to fix",
+    "option": "fix-while-it-runs",
+    "why": "The idea held up: five faults fixed with the keyboard and all 1,250 sent without a second round. It gains nothing if you leave."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "goes-to-the-tray",
+    "severity": "major",
+    "what": "A double press on Stop stopped the sending and started it again, because Go on appeared under the pointer.",
+    "fix": "Presses right after Stop are ignored for 0.6 seconds."
+   },
+   {
+    "option": "goes-to-the-tray",
+    "severity": "major",
+    "what": "After Stop, or after Cancel on a stopped job that was waiting, the page offered \"Send December invoices\" from zero: customers would get two.",
+    "fix": "The page shows the stopped job and its button reads \"Send the other 662\". Cancel keeps what was done. Clear finished leaves stopped jobs alone."
+   },
+   {
+    "option": "fix-while-it-runs",
+    "severity": "major",
+    "what": "A double press on Stop started the sending again, and the page still said that the others go on.",
+    "fix": "Stop gives way to \"Send the other 672\" under the bar, the focus goes to the title, and the lines fit the stopped state."
+   },
+   {
+    "option": "try-a-few-first",
+    "severity": "major",
+    "what": "\"Save and test 10 others\" without a change sent the same empty greeting to two more customers.",
+    "fix": "Saving is refused with a line at the choice until another greeting is picked."
+   },
+   {
+    "option": "stages-with-names",
+    "severity": "major",
+    "what": "It never said whether the page can be left.",
+    "fix": "\"You can leave this page\" follows the minutes left."
+   },
+   {
+    "option": "fix-while-it-runs",
+    "severity": "major",
+    "what": "It did not say what happens to the open ones if you leave.",
+    "fix": "\"If you leave this page, these wait for you here.\""
+   },
+   {
+    "option": "partly-done",
+    "severity": "minor",
+    "what": "The x beside a field could mean clear, delete or leave out.",
+    "fix": "A button that says Skip, the same word as the third figure. Also in fix-while-it-runs."
+   },
+   {
+    "option": "partly-done",
+    "severity": "minor",
+    "what": "On the phone the end of a wrong address was cut off, and the mistake was in the end. While sending again, the line still said that all of them could not be sent.",
+    "fix": "The field has the full width. The line counts the ones being sent apart. Also wider in fix-while-it-runs."
+   },
+   {
+    "option": "count-in-place",
+    "severity": "minor",
+    "what": "The focus was lost when counting gave way to sending, and the counting phase did not say that you may leave.",
+    "fix": "The focus stays on the title, and the line says so."
+   },
+   {
+    "option": "ready-later",
+    "severity": "minor",
+    "what": "With neither email nor bell chosen, the error came up in the far corner.",
+    "fix": "It is written under the two choices, and the focus goes there."
+   },
+   {
+    "option": "try-a-few-first",
+    "severity": "minor",
+    "what": "No total time at the start, arrow keys skipped a row, and the third test had placeholder addresses.",
+    "fix": "\"About 5 minutes\" at the start, arrows go from the focused row, real-looking customers."
+   }
+  ]
+ }
 }

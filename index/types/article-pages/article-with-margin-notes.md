@@ -94,7 +94,7 @@ There is no margin. Numbers have a press area of about 42 px. A press opens the 
 ## Tested by agents, not by people
 
 - Feel: Checking a source costs a glance. For everything else it is a plain column.
-- Reached 10 of 10 goals, 0.7 presses on average, ease 5 of 7
+- Reached 10 of 10 goals, 0.3 presses on average, ease 5.3 of 7
 - Easy: Checking a note without leaving the line, at both sizes; Turning the notes off
 - Hard: Nothing helps to find a part; Turning the notes off moves the text further down, because captions go back into the column
 - Verdict: ship

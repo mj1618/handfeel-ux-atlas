@@ -31,7 +31,7 @@
   .sys { margin: 6px var(--sp-5) 6px calc(var(--sp-5) + 48px); color: var(--text-muted); font-size: var(--fs-13); }
   .msg { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 12px; padding: 7px var(--sp-5) 5px; } .msg.is-more { padding-block: 2px 3px; }
   .msg:hover, .msg:focus-within { background: var(--wash-1); }
-  .msg__gut { font-size: var(--fs-12); line-height: 22px; color: var(--text-muted); text-align: right; white-space: nowrap; } .msg.is-more .msg__gut time { visibility: hidden; } .msg.is-more:hover .msg__gut time { visibility: visible; }
+  .msg__gut { font-size: var(--fs-12); line-height: 22px; color: var(--text-muted); text-align: right; white-space: nowrap; } .msg:has(> div > .re) .msg__gut { padding-top: 25px; } .msg.is-more .msg__gut time { visibility: hidden; } .msg.is-more:hover .msg__gut time { visibility: visible; }
   .msg__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; line-height: 20px; } .msg__head b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .msg__head time, .msg__head small { color: var(--text-muted); font-size: var(--fs-13); }
   .txt { line-height: 22px; max-width: 76ch; overflow-wrap: anywhere; } .txt p { margin: 0; text-wrap: pretty; } .txt p + p { margin-top: 8px; } .txt.is-cut { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .gone { margin: 0; color: var(--text-muted); font-style: italic; line-height: 22px; }
@@ -48,7 +48,7 @@
   .box { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: end; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .box__top { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px 0 12px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .box__top > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .box__top b { color: var(--text); font-weight: var(--fw-medium); } .box__top .ui-btn { height: 28px; width: 28px; min-height: 0; }
   .box__files { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; } .box [hidden] { display: none; }
-  .box textarea { width: 100%; height: 44px; max-height: 180px; padding: 11px 4px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 22px; field-sizing: content; min-height: 44px; }
+  .box textarea { width: 100%; max-height: 180px; padding: 11px 4px; border: 0; outline: 0; background: none; resize: none; color: var(--text); font: inherit; line-height: 22px; field-sizing: content; min-height: 44px; }
   .box > .ui-btn { margin: 0 5px 5px 0; } .attach { position: relative; display: grid; place-items: center; width: 32px; height: 32px; margin: 6px 4px; border-radius: var(--r-md); color: var(--text-muted); cursor: pointer; } .attach:hover { background: var(--wash-2); } .attach input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; } .attach:focus-within { outline: 2px solid var(--accent); }
   .net { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; min-height: 40px; padding: 4px var(--sp-4); border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); font-size: var(--fs-13); } .net[hidden] { display: none; }
   #pic .ui-dialog__body svg { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2); }
@@ -56,7 +56,7 @@
     .day, .newline, .start, .older { margin-inline: var(--sp-4); } .msg { padding-inline: var(--sp-4); gap: 0 10px; } .sys { margin-inline: calc(var(--sp-4) + 46px) var(--sp-4); }
     .foot { padding: 0 var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom)); } .box > .ui-btn { height: 40px; } .box textarea { font-size: 16px; min-height: 50px; padding-block: 14px; } .attach { width: 40px; height: 44px; margin: 3px 0; } .box__top .ui-btn { height: 40px; width: 40px; }
     .msg { padding-right: 52px; } .msg:hover { background: none; } .tools { right: 4px; top: 0; opacity: 1; pointer-events: auto; border: 0; background: none; } .tools .ui-btn { width: 44px; height: 44px; color: var(--text-muted); } .tools .not-phone { display: none; } .msg.is-more .tools { top: -9px; }
-    .like, .re { min-height: 36px; } .hint .not-phone { display: none; }
+    .like, .re { min-height: 36px; } .msg:has(> div > .re) .msg__gut { padding-top: 37px; } .hint .not-phone { display: none; }
   }
   /* ---- this option ---- */
   .two { display: grid; grid-template-columns: 312px minmax(0, 1fr); height: 100dvh; background: var(--surface); } .two > * { min-width: 0; }
@@ -177,19 +177,19 @@ let made = 0;
 function composer(at, { label, place, onSend, keep = {} }) {
   const id = `box${++made}`;
   at.innerHTML = `<form class="box"><div class="box__top" hidden><span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Cancel">${icon('x', 'sm')}</button></div><div class="box__files" hidden></div><label class="attach" title="Add a file">${icon('paperclip')}<input type="file" multiple aria-label="Add a file"></label><textarea rows="1" id="${id}" aria-label="${esc(label)}" placeholder="${esc(place)}"></textarea><button class="ui-btn ui-btn--primary" disabled>Send</button></form>`;
-  const form = at.firstElementChild, input = $('textarea', form), top = $('.box__top', form), send = $('button.ui-btn--primary', form), files = $('.box__files', form); let mode = null, added = [];
-  const check = () => { send.disabled = !input.value.trim() && !added.length; }, showFiles = () => { files.hidden = !added.length; files.innerHTML = added.map((f, i) => `<span class="ui-token">${esc(f.n)}<button type="button" data-off="${i}" aria-label="Remove ${esc(f.n)}">${icon('x', 'sm')}</button></span>`).join(''); check(); };
-  const clear = () => { if (mode?.edit) input.value = ''; mode = null; top.hidden = true; check(); };
+  const form = at.firstElementChild, input = $('textarea', form), top = $('.box__top', form), send = $('button.ui-btn--primary', form), files = $('.box__files', form); let mode = null, added = [], kept = ''; /* kept: what you were writing when you pressed Edit */
+  const grow = () => { if (CSS.supports('field-sizing', 'content')) return; input.style.height = 'auto'; input.style.height = `${input.scrollHeight}px`; }, check = () => { send.disabled = !input.value.trim() && !added.length; send.textContent = mode?.edit ? 'Save' : 'Send'; grow(); }, showFiles = () => { files.hidden = !added.length; files.innerHTML = added.map((f, i) => `<span class="ui-token">${esc(f.n)}<button type="button" data-off="${i}" aria-label="Remove ${esc(f.n)}">${icon('x', 'sm')}</button></span>`).join(''); check(); };
+  const clear = () => { if (mode?.edit) { input.value = kept; kept = ''; } mode = null; top.hidden = true; check(); };
   input.oninput = () => { check(); api.onType?.(input.value); };
   $('input[type=file]', form).onchange = (e) => { added.push(...[...e.target.files].map((f) => ({ n: f.name, s: f.size > 1e6 ? `${(f.size / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(f.size / 1e3))} KB` }))); e.target.value = ''; showFiles(); input.focus(); };
   files.onclick = (e) => { const b = e.target.closest('[data-off]'); if (b) { added.splice(+b.dataset.off, 1); showFiles(); input.focus(); } };
   input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover: hover)').matches) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape' && mode) { e.stopPropagation(); clear(); } };
   $('button', top).onclick = () => { clear(); input.focus(); };
-  form.onsubmit = (e) => { e.preventDefault(); const text = input.value.trim(); if (!text && !added.length) return; if (mode?.edit) { const m = mode.edit; if (m.text !== text) { m.text = text; m.edited = true; } clear(); refresh(m); } else { const m = { id: `s${++made}`, who: 'me', at: now(), text, file: added[0], re: mode?.reply?.id }; input.value = ''; added = []; showFiles(); clear(); onSend(m); } check(); input.focus(); };
+  form.onsubmit = (e) => { e.preventDefault(); const text = input.value.trim(); if (!text && !added.length) return; if (mode?.edit) { const m = mode.edit; if (m.text !== text) { m.text = text; m.edited = true; } clear(); refresh(m); $$(`[data-to="${m.id}"]`).forEach((b) => { const q = view.find(b.closest('[data-id]')?.dataset.id); if (q) refresh(q); }); } else { const m = { id: `s${++made}`, who: 'me', at: now(), text, file: added[0], re: mode?.reply?.id }; input.value = ''; added = []; showFiles(); clear(); onSend(m); } check(); input.focus(); };
   const api = { input, form, focus: () => input.focus(),
-    reply(m) { mode = { reply: m }; top.hidden = false; $('span', top).innerHTML = `Reply to <b>${esc(first(m.who))}</b>: ${esc(snippet(m))}`; input.focus(); },
-    edit(m) { mode = { edit: m }; top.hidden = false; $('span', top).innerHTML = '<b>Edit your message</b>'; input.value = m.text; check(); input.focus(); },
-    set(text) { input.value = text; check(); } };
+    reply(m) { if (mode?.edit) clear(); mode = { reply: m }; top.hidden = false; $('span', top).innerHTML = `Reply to <b>${esc(first(m.who))}</b>: ${esc(snippet(m))}`; input.focus(); },
+    edit(m) { if (!mode?.edit) kept = input.value; mode = { edit: m }; top.hidden = false; $('span', top).innerHTML = '<b>Edit your message</b>'; input.value = m.text; check(); input.focus(); },
+    draft: () => (mode?.edit ? kept : input.value), set(text) { input.value = text; check(); } };
   return api;
 }
 /* ---- stay at the end when you are there; never move somebody who is reading further up ---- */
@@ -262,7 +262,7 @@ Object.entries({ o2: 'lake', o3: 'lake', o4: 'lake', o5: 'lake', o7: 'swap', o8:
 let all = [...OLDER.filter((m) => m.topic), ...M.filter((m) => !m.sys)], fresh = new Set(M.filter(isNew).map((m) => m.id)), open = 'bell', ready = false, tail = null, drafts = {};
 const inTopic = (t) => all.filter((m) => m.topic === t), newIn = (t) => inTopic(t).filter((m) => fresh.has(m.id)), last = (t) => inTopic(t).at(-1), phone = () => matchMedia('(max-width: 860px)').matches;
 const view = {
-  quotes: false, find: (id) => all.find((m) => m.id === id),
+  quotes: true, find: (id) => all.find((m) => m.id === id),
   items: (m, item) => item('move', 'folder', 'Move to another topic'),
   act(what, m) {
     if (what === 'reply') { if (open === 'all') show(m.topic); setTimeout(() => view.box.reply(m), 0); return true; } if (what === 'edit') { view.box.edit(m); return true; }
@@ -273,9 +273,9 @@ $('#move').addEventListener('close', (e) => {
   if (e.target.returnValue !== 'move' || !moving) return; const from = moving.topic, to = $('#move-to').value, l = inTopic(from), set = $('#move input[value=rest]').checked ? l.slice(l.indexOf(moving)) : [moving]; set.forEach((m) => { m.topic = to; }); list(); show(open, true);
   ui.toast(`${many(set.length, 'message')} moved to ${TOPICS[to]}`, { action: 'Undo', onAction() { set.forEach((m) => { m.topic = from; }); list(); show(open, true); } });
 });
-/* topics with something new first, then by the last message; finished ones fold away */
+/* newest message first, and nothing moves because you read it; finished ones fold away */
 function list() {
-  const ids = Object.keys(TOPICS).filter((t) => last(t) || t === open).sort((a, b) => !!newIn(b).length - !!newIn(a).length || (last(b)?.at ?? 0) - (last(a)?.at ?? 0));
+  const ids = Object.keys(TOPICS).filter((t) => last(t) || t === open).sort((a, b) => (last(b)?.at ?? 0) - (last(a)?.at ?? 0));
   const row = (t) => { const n = newIn(t).length, m = last(t); return `<button type="button" class="topic${n ? ' is-new' : ''}${done.has(t) ? ' is-done' : ''}" data-topic="${t}"${open === t ? ' aria-current="true"' : ''}><b>${esc(TOPICS[t])}</b><time>${m ? (ago(m.at) === 0 ? clock(m.at) : WEEK[m.at.getDay()].slice(0, 3)) : ''}</time><small>${m ? `${m.who === 'me' ? 'You' : first(m.who)}: ${esc(m.shown ? m.en : snippet(m))}` : 'No messages yet'}</small>${n ? `<span class="ui-count ui-count--accent">${n}<span class="ui-sr"> new</span></span>` : '<span></span>'}</button>`; };
   const had = document.activeElement?.closest?.('#list [data-topic]')?.dataset.topic, wasOpen = $('#list details')?.open, fin = ids.filter((t) => done.has(t));
   $('#list').innerHTML = `<button type="button" class="topic topic--all" data-topic="all"${open === 'all' ? ' aria-current="true"' : ''}><b>${icon('list', 'sm')}All messages</b><span class="ui-count">${fresh.size || ''}${fresh.size ? ' new' : ''}</span></button><h2>Topics</h2>${ids.filter((t) => !done.has(t)).map(row).join('') || '<p class="ui-small ui-muted" style="margin:4px 10px">None yet</p>'}${fin.length ? `<details${wasOpen || done.has(open) ? ' open' : ''}><summary>${icon('chevron-right', 'sm')}Done (${fin.length})</summary>${fin.map(row).join('')}</details>` : ''}`;
@@ -285,10 +285,11 @@ $('#list').onclick = (e) => { const b = e.target.closest('[data-topic]'); if (b)
 const back = `<button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" id="back" aria-label="Back to topics">${icon('arrow-left')}</button>`;
 function readAll(t) { if (!newIn(t).length) return; newIn(t).forEach((m) => fresh.delete(m.id)); list(); nextBar(); }
 function nextTopic() { return Object.keys(TOPICS).filter((t) => t !== open && newIn(t).length).sort((a, b) => last(b).at - last(a).at)[0]; }
-function nextBar() { const n = nextTopic(), at = $('#next'); if (at) at.innerHTML = n && open !== 'all' ? `<button type="button" class="ui-btn ui-btn--sm" data-ui-key="n">Next: ${esc(TOPICS[n])} (${newIn(n).length} new)${icon('arrow-right', 'sm')}</button>` : open !== 'all' && ready ? '<span class="ui-small ui-muted">You have read every topic</span>' : ''; if (at?.firstElementChild?.onclick === null && n) at.firstElementChild.onclick = () => { show(n); if (phone()) $('#two').dataset.show = 'topic'; }; }
+function nextBar() { const n = nextTopic(), at = $('#next'); if (at) at.innerHTML = n && open !== 'all' ? `<button type="button" class="ui-btn ui-btn--sm" data-ui-key="n">Next: ${esc(TOPICS[n])} (${newIn(n).length} new)${icon('arrow-right', 'sm')}</button>` : open !== 'all' && ready ? '<span class="ui-small ui-muted">You have read every topic</span>' : ''; if (at?.firstElementChild?.onclick === null && n) at.firstElementChild.onclick = () => { show(n); if (phone()) $('#two').dataset.show = 'topic'; $('#head h1').focus({ focusVisible: false }); }; }
+const sizeOf = (l) => (l.length ? `${many(l.length, 'message')} from ${many(new Set(l.map((m) => m.who)).size, 'person', 'people')}` : 'No messages yet');
 function show(t, keep) {
-  if (view.box) drafts[open] = view.box.input.value; const top = keep ? $('#stream')?.scrollTop : null; open = t; list(); const l = t === 'all' ? all : inTopic(t), fn = t === 'all' ? null : newIn(t)[0]?.id, nn = t === 'all' ? 0 : newIn(t).length;
-  $('#head').innerHTML = back + (t === 'all' ? '<div class="talk__name"><h1 tabindex="-1">All messages</h1><p>Every topic, in order of time</p></div>' : `<div class="talk__name"><h1 tabindex="-1">${done.has(t) ? icon('check') : ''}${esc(TOPICS[t])}</h1><p>${l.length ? `${many(l.length, 'message')} from ${many(new Set(l.map((m) => m.who)).size, 'person', 'people')}` : 'No messages yet'}</p></div><button class="ui-btn" id="finish">${done.has(t) ? 'Reopen' : 'Mark as done'}</button>`);
+  if (view.box) drafts[open] = view.box.draft(); const top = keep ? $('#stream')?.scrollTop : null; open = t; list(); const l = t === 'all' ? all : inTopic(t), fn = t === 'all' ? null : newIn(t)[0]?.id, nn = t === 'all' ? 0 : newIn(t).length;
+  $('#head').innerHTML = back + (t === 'all' ? '<div class="talk__name"><h1 tabindex="-1">All messages</h1><p>Every topic, in order of time</p></div>' : `<div class="talk__name"><h1 tabindex="-1">${done.has(t) ? icon('check') : ''}${esc(TOPICS[t])}</h1><p id="size">${sizeOf(l)}</p></div><button class="ui-btn" id="finish">${done.has(t) ? 'Reopen' : 'Mark as done'}</button>`);
   let html = '';
   if (t === 'all') { let i = 0, prev = null; while (i < l.length) { let j = i; while (l[j + 1] && l[j + 1].topic === l[i].topic && ago(l[j + 1].at) === ago(l[i].at)) j++; if (!prev || ago(prev.at) !== ago(l[i].at)) html += `<div class="day">${dayName(l[i].at)}</div>`; html += `<div class="band"><button type="button" data-open="${l[i].topic}">${esc(TOPICS[l[i].topic])}<small>Open topic</small></button></div>${listHtml(l.slice(i, j + 1), { day: false })}`; prev = l[j]; i = j + 1; } } else html = listHtml(l, { newAt: fn, newLabel: `${nn} new since Thursday, 4:10 pm` });
   $('#body').innerHTML = `<div class="hold"><div class="stream" id="stream" tabindex="0" role="region" aria-label="Messages"><div class="col">${html}<div class="next" id="next"></div></div></div></div><div class="foot">${t === 'all' ? `<div class="to"><label for="to">Topic</label><span class="ui-select ui-select--sm"><select id="to">${Object.entries(TOPICS).filter(([x]) => !done.has(x)).map(([x, n]) => `<option value="${x}"${x === last('bell').topic ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></span></div>` : done.has(t) ? '<p class="hint" style="margin-block:0">This topic is done. A new message does not reopen it</p>' : ''}<div id="box"></div></div>`;
@@ -298,7 +299,7 @@ function show(t, keep) {
   $('#back').onclick = () => { $('#two').dataset.show = 'list'; ($(`#list [data-topic="${open}"]`) ?? $('#new')).focus(); };
   if ($('#finish')) $('#finish').onclick = () => { const was = done.has(t); was ? done.delete(t) : done.add(t); newIn(t).forEach((m) => fresh.delete(m.id)); show(t, true); ui.toast(was ? 'The topic is open again' : 'Marked as done', was ? {} : { kind: 'good', action: 'Undo', onAction() { done.delete(t); show(t, true); } }); $('#finish').focus(); };
 }
-function put(m) { const l = open === 'all' ? all : inTopic(open), p = l.at(-2); if (open !== 'all' && open !== m.topic) return; let h = open === 'all' && p?.topic !== m.topic ? `<div class="band"><button type="button" data-open="${m.topic}">${esc(TOPICS[m.topic])}<small>Open topic</small></button></div>` : ''; const day = !p || ago(p.at) !== ago(m.at) ? `<div class="day">${dayName(m.at)}</div>` : ''; $('#next').insertAdjacentHTML('beforebegin', day + h + rowHtml(m, !h && goesOn(m, p))); ui.enhance($('#main')); tail.added(m.who === 'me'); }
+function put(m) { const l = open === 'all' ? all : inTopic(open), p = l.at(-2); if (open !== 'all' && open !== m.topic) return; if ($('#size')) $('#size').textContent = sizeOf(l); m.near = p?.id === m.re; let h = open === 'all' && p?.topic !== m.topic ? `<div class="band"><button type="button" data-open="${m.topic}">${esc(TOPICS[m.topic])}<small>Open topic</small></button></div>` : ''; const day = !p || ago(p.at) !== ago(m.at) ? `<div class="day">${dayName(m.at)}</div>` : ''; $('#next').insertAdjacentHTML('beforebegin', day + h + rowHtml(m, !h && goesOn(m, p))); ui.enhance($('#main')); tail.added(m.who === 'me'); }
 const ANSWERS = [['tom', 'Thank you, that is all I need.'], ['priya', 'Thanks, good to know.']];
 function answer(t) { const a = ANSWERS.shift(); if (a) setTimeout(() => { const m = { id: `a${ANSWERS.length}`, who: a[0], at: now(), text: a[1], topic: t }; all.push(m); if (open !== t && open !== 'all') fresh.add(m.id); put(m); list(); nextBar(); ui.say(`${first(m.who)}: ${m.text}`); }, 2400); }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) show(b.dataset.open); });

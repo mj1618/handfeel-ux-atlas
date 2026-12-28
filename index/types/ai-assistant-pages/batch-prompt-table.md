@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: The same small task for dozens to thousands of items: products, tickets, reviews, addresses
 - Avoid when: Each item needs a talk of its own, or there are fewer than about ten
-- Gains: Hundreds of answers in the time of one chat; Doubtful ones are found for you, so checking is minutes; The result is already a table to export
+- Gains: Hundreds of answers in the time of one chat; Doubtful ones are found for you, and most are put right in one press; The result is already a table to export
 - Costs: A bad question makes hundreds of bad answers: the trial on three rows is not optional; No room for back and forth; A mistake nobody flagged is easy to miss among correct ones
 - Seen in: Airtable (AI fields)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/ai-assistant-pages/batch-prompt-table.html (add `?state=empty`, `?state=running`, `?state=checked`, `?state=limit`)
@@ -16,12 +16,12 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Bar: name of the table with a menu that searches and opens earlier tables, Export
+1. Bar: the name of the table is a button that searches and opens earlier tables; Export
 2. Four figures that are also filters: All products 120, To check 6, No answer 2, Ready 112
 3. While it runs: "Filling Category: 43 of 120", a bar, Stop
 4. Table: the supplier text with the product number, the price, then one column per question (here Title, Category, Material). The head of such a column opens its question
 5. Cell: the answer on two lines. Doubtful: tinted, with the reason in words. No answer: says so. Approved: a tick. Typed by a person: a figure
-6. Pane at the right, 372 px, for one cell: source, reason for the doubt, the answer to edit with its length, the suggested repair, "Approve, next one", "Ask again", Report a mistake
+6. Pane at the right, 372 px, for one cell: source, reason for the doubt, the answer to edit with its length, Ask again, Report a mistake. At the bottom the filled button is what is most likely right: "Use 1.7, next one" with "Keep it as it is" beside it, "Save, next one" once you typed, "Ask again" where there is no answer, "Approve, next one" for all others
 7. The same pane for a column: name, the question, buttons that put in a value from the row ({Supplier text}, {Price}), what it costs, "Try it on 3 rows"
 
 ## Flow
@@ -29,13 +29,14 @@ Rebuild it with the product's own components.
 1. Press "Add a question" and write it once; the column takes its name from it. Values from the row can be put in with braces, or start from an example (Dishwasher safe, Care, Short text).
 2. "Try it on 3 rows" fills the first three. Look at them. The button is now "Fill the other 117".
 3. The rows fill from the top, one after the other. Meanwhile you can check, edit and scroll.
-4. Press To check. Open the first cell: the reason stands above the answer, with one press to repair it.
-5. "Approve, next one" saves and opens the next doubt. If the same doubt is in other rows of the same product, one tick covers them too.
+4. Press To check. Open the first cell: the reason stands above the answer, and "Use 1.7, next one" repairs it and opens the next doubt in one press.
+5. If the same doubt is in other rows of the same product, one tick covers them too.
 6. Export. If something is still open, it says how many and offers to export the rest or to show them.
 
 ## Behaviour
 
 - A cell is doubtful when a rule can say why: longer than fits, a number that changed, two categories that fit. Never only "low confidence".
+- The big button never approves an answer that is in doubt: to keep it takes the second button.
 - What a person typed or approved is never written over, whatever is run again.
 - Changing a question empties nothing until you run it. It then has to be tried on three rows again.
 - If none of the three trial rows gets an answer, it says so ("The rows do not say it") and filling the rest is no longer the main button.
@@ -43,12 +44,14 @@ Rebuild it with the product's own components.
 - Stop ends it after the row being written; filled rows stay, "Go on" continues at the next one.
 - A row without an answer was tried twice. "Ask again" does that row alone.
 - The numbers in the figures count rows, and a row is ready when all its cells are. A column tried on three rows only is left out until the rest is filled.
-- After approving, "Row 1 saved with your text. Undo" stands in the pane, not over the button you press next.
+- After each press the pane says what happened, "Row 1 is now “Kettle, 1.7 litres, grey”. Undo", at its top and not over the button you press next.
 - It reads the row and the category list, nothing else, and says so. Rows do not know each other.
+- Choosing To check, No answer or Ready moves an open pane to the first row of that list. It never shows a row that is not in view.
+- Filling the rest puts the focus on Stop, Stop puts it on "Go on".
 
 ## States
 
-- Empty: rows are there, "Not asked yet" in every cell, the pane open on the question
+- Empty: rows are there, "Not asked yet" in every cell, the pane open on the question, on a phone too
 - Trial done
 - Running
 - Stopped
@@ -61,12 +64,12 @@ Rebuild it with the product's own components.
 
 - Arrow keys: from cell to cell; the table is one stop for Tab
 - Enter: open the cell in the pane
-- Ctrl or Cmd+Enter in the pane: approve and go to the next doubt
+- Ctrl or Cmd+Enter in the pane: the filled button, then the next doubt
 - Escape: close the pane, focus goes back to the cell
 
 ## On a phone
 
-One column at a time with a switch, each row a small block, source above and answer below. A plus beside the switch adds a question; the three trial answers are shown under it, because the table is hidden. Under To check and No answer the switch goes away and each block shows only its doubtful answer with the column named. A cell opens as a full screen with "Approve, next one" at the thumb.
+One column at a time with a switch, each row a small block, source above and answer below; the whole block is the button. Beside the switch a pencil opens what this column asks and a plus adds a question; the three trial answers are shown under the question, because the table is hidden. Under To check and No answer the switch goes away and each block shows only its doubtful answer with the column named. A cell opens as a full screen with "Use 1.7, next one" at the thumb.
 
 ## Accessibility
 
@@ -80,6 +83,7 @@ One column at a time with a switch, each row a small block, source above and ans
 - Reasons are facts: "43 characters, only 40 fit", "The number changed: 1.7 became 1.5"
 - Say the cost before the run: "Every row uses 1 answer: 640 are left this month"
 - The button counts: "Fill the other 117"
+- Buttons name the correction: "Use 1.7", "Use Serving", "Leave out the size", not "Accept suggestion"
 
 ## The same job elsewhere
 
@@ -98,8 +102,8 @@ One column at a time with a switch, each row a small block, source above and ans
 
 ## Tested by agents, not by people
 
-- Feel: A slower start, then 120 answers at once. The trial on three rows caught a question the rows cannot answer.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 6.4 of 7
-- Easy: The doubtful cells say why: the number changed, 1.7 became 1.5; Stop kept what was filled, and Go on carried on at the next row; The first trial shows whether the question works before 117 rows are spent
-- Hard: Nothing for a single question; With a fourth column and the pane open the cells get narrow, and the table scrolls sideways
+- Feel: A slower start, then 120 answers at once. The wrong number was found for me and put right in one press.
+- Reached 10 of 10 goals, 3.5 presses on average, ease 6 of 7
+- Easy: The doubtful cells say why, and the filled button is the correction; Stop kept what was filled, and Go on carried on at the next row; The trial showed that "Who is the president of the moon?" gets no answer before 117 rows were spent
+- Hard: Nothing for a single question; Asking something else halfway is a long way: 9 presses, 5 in the chats; With a fourth column and the pane open the cells get narrow
 - Verdict: ship-with-caveats

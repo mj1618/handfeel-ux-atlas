@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. A strip of counts that are also the filters: All reports 58, Yours 2, Starred 5, Checked by Finance 18, Not opened for a year 8, Owner has left 6, Email failed 1 (red). The last two are missing when they are zero.
 3. Search box.
 4. Table: tick box, star, report (name, "Checked", description), area, owner, last opened by anybody, readers in 30 days, sent by email (when, and to how many), three-dot menu.
-5. "1 to 25 of 58" and two arrows.
+5. "1 to 25 of 58" and two arrows. With one page only the count: "8 reports".
 
 ## Flow
 
@@ -38,13 +38,13 @@ Rebuild it with the product's own components.
 - Tick box in the head takes this page only. Shift takes a stretch. A new filter or search drops the ticks.
 - An owner whose account is closed keeps the name: "Colin Marsh, left in August". Nobody inherits reports without being asked.
 - "Not opened for a year" counts everybody, not only you, and a delivery by email counts as reading.
-- If the search finds nothing inside the filter but something outside it, the filter goes back to All reports.
-- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
-- When a report is found by a word that is not on the screen, its second line says so: "Also known as “debtors”".
+- If the search finds nothing inside the filter but something outside it, the filter goes back to All reports. The other way round, when you press a count and nothing in it has the word: "Nothing in “Email failed” matches “hours”" and "Search all reports (4)".
+- Search looks in the name, the question, the description, the maker, the area and a list of other words people use for each report. “Who left” finds the reports of a maker whose account is closed. Small words such as "the" and "report" are ignored, and word endings do not matter. A report with all the words comes first. If none has them all, the closest are shown and the page says so: "No report has all those words. Closest: 2".
+- When a report is found by a word that is not on the screen, its second line says why: "Also known as “debtors”", "Answers “How much stock do we throw away?”" or "Made by Colin Marsh, who left in August".
 - Two reports with the same name stay two rows. Both show what they count and who made them: "After returns, without GST" and "Before returns, with GST". The one that Finance checked says "Checked".
 - "Checked" is set by one named team and falls off when somebody changes what the report counts. A built-in report does not carry it.
 - A report you may not open is listed with a lock, never hidden. Its figures appear nowhere. Pressing it says who decides and offers one button that asks them; afterwards the row says "Asked today".
-- Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
+- A cross in the search box clears it and keeps the cursor there. Coming back from a report restores the scroll position, the search and the focus on the row that was opened. Opening a report adds a step to the browser history, searching does not.
 
 ## States
 
@@ -66,7 +66,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each row becomes a card: tick box, name with "Checked" and a star if you starred it, description, then owner and last opened on one line, and the email plan only if there is one. Area and readers are gone, starring is in the three-dot menu. The counts scroll sideways. Sorting is a button beside the search. The bar for ticked rows sits at the bottom, by the thumb.
+Each row becomes a card: tick box, name with "Checked" and a star if you starred it, description, then owner and last opened on one line, and the email plan only if there is one. Area and readers are gone, starring is in the three-dot menu. The counts scroll sideways, and the pressed one moves to the middle. Sorting is a button beside the search. The bar for ticked rows sits at the bottom, by the thumb.
 
 ## Accessibility
 
@@ -101,7 +101,7 @@ Each row becomes a card: tick box, name with "Checked" and a star if you starred
 ## Tested by agents, not by people
 
 - Feel: A bit dry, but the row answers questions about the report itself: whose, how fresh, who reads it, who gets it by email.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 6.1 of 7
-- Easy: The owner question was answered without opening anything; The seven counts take you to old, ownerless and failed ones in one press
-- Hard: More to read past when you only want one figure; On a phone about four cards fit on a screen
+- Reached 10 of 10 goals, 1.5 presses on average, ease 5.7 of 7
+- Easy: The hard goal took one press and nothing had to be opened; The seven counts take you to old, ownerless and failed ones
+- Hard: More to read past when you only want one figure; On a phone about four cards fit, and starring takes the menu
 - Verdict: ship

@@ -82,6 +82,10 @@
   const SAY = { de: 'Sprache:', en: 'Language:', es: 'Idioma:', fr: 'Langue :', it: 'Lingua:', 'pt-BR': 'Idioma:', ar: 'اللغة:', ja: '言語:' };
   let lang = 'en', offline = false;
 
+  /* The rows are made once: a row that is replaced while it is pressed would leave the menu open. */
+  at('langs').innerHTML = ORDER.map((x) => item(x, WORDS[x].name, x === 'en')).join('');
+  const mark = (l) => at('langs').querySelectorAll('[data-lang]').forEach((x) => x.setAttribute('aria-checked', x.dataset.lang === l));
+
   /** Everything on the page in language l. `part` is a page that has no translation: the frame changes, the text stays English and a line says so. */
   const paint = (l, part) => {
     const w = WORDS[l], c = WORDS[part ? 'en' : l], shop = at('shop');
@@ -90,7 +94,7 @@
     at('nav').innerHTML = w.nav.map((x) => `<span>${esc(x)}</span>`).join('');
     at('title').textContent = c.title; at('text').textContent = c.text; at('add').textContent = c.add; at('price').textContent = priceIn(part ? 'en' : l); at('price').dir = l === 'ar' ? 'ltr' : '';
     at('when').textContent = c.by.replace('{}', dateIn(part ? 'en' : l));
-    at('langs').innerHTML = ORDER.map((x) => item(x, WORDS[x].name, x === l)).join('');
+    mark(l);
     at('note').innerHTML = part ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>Questa pagina non è ancora in italiano. La vedi in inglese.</p></div></div>` : '';
   };
   /** Asked for by the person: the same page, the same place, and a way back in the words they could read a moment ago. */
@@ -98,12 +102,14 @@
     const was = lang; if (l === was) return;
     if (offline) {
       at('note').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p><span lang="${l}">${esc(WORDS[l].name)}</span> did not load. The page is still in ${esc(WORDS[was].name)}.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`;
-      at('langs').innerHTML = ORDER.map((x) => item(x, WORDS[x].name, x === was)).join('');
+      setTimeout(() => mark(was)); // after the menu has ticked the row that was pressed
       at('again').onclick = () => { offline = false; change(l); at('by').focus(); }; return;
     }
     paint(l, part); at('by').focus({ focusVisible: false });
     const t = ui.toast(WORDS[l].now, { action: WORDS[was].back, onAction: () => paint(was), ms: 10000 }), b = t.querySelector('button');
     t.lang = l; if (b) { b.lang = was; b.dir = 'auto'; }
+    const born = performance.now(); // on a phone the message lands on the last rows: the second tap of a double tap must not undo the first
+    t.addEventListener('click', (e) => { if (e.detail && performance.now() - born < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
   };
   at('langs').addEventListener('click', (e) => { const it = e.target.closest('[data-lang]'); if (it) change(it.dataset.lang, ui.state === 'not-translated' && it.dataset.lang === 'it'); });
 
