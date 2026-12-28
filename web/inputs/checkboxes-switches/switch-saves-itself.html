@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .hall .ui-pagehead__lead { flex-basis: 100%; max-width: none; }
+  .hall { max-width: 920px; margin-inline: auto; width: 100%; }
+  .hall .ui-section:first-of-type { border-top: 0; padding-top: 0; }
+  .hall .ui-section:last-of-type { padding-bottom: 0; }
+  .set { padding: 14px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .set:last-child { border-bottom: 0; }
+  .set__main { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 var(--sp-3); align-items: center; }
+  label.set__main { cursor: pointer; margin: -14px calc(var(--sp-4) * -1); padding: 14px var(--sp-4); }
+  @media (hover: hover) { .set:has(> label:hover) { background: var(--wash-1); } }
+  .hall .ui-card { overflow: clip; }
+  .set__text { display: grid; gap: 1px; min-width: 0; }
+  .set__name { font-weight: var(--fw-medium); }
+  /* The answer has its own place, so nothing moves when it comes and goes */
+  .set__said { display: flex; align-items: center; justify-content: end; gap: 6px; width: 76px; color: var(--text-muted); font-size: var(--fs-13); }
+  .set__said .ui-icon { color: var(--good); }
+  .set__said .ui-spinner { width: 14px; height: 14px; }
+  .set__fixed { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); grid-column: 2 / span 2; }
+  .set__more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-3); margin-top: 14px; }
+  .set__more .ui-error { flex: 1 1 260px; align-items: flex-start; }
+  .set__note { margin: 10px 0 0; font-size: var(--fs-13); display: flex; gap: 6px; line-height: 18px; }
+  .set__note .ui-icon { color: var(--warn); margin-top: 1px; }
+  label.set__main + .set__note { margin-top: 14px; }
+  @media (max-width: 640px) { .set__said { width: 18px; } .set__said > span:not(.ui-spinner) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>
+</head>
+<body>
+<main class="ui-page hall">
+  <header class="ui-pagehead">
+    <h1>Hall settings</h1>
+    <p class="ui-pagehead__lead" id="lead">Each change is saved as you make it.</p>
+  </header>
+  <div id="groups"></div>
+</main>
+<script>
+  const GROUPS = [
+    { name: 'Doors and heating', intro: 'The hall follows a change within a minute.', rows: [
+      { id: 'porch', name: 'Porch light', text: 'On at dusk, off at 10:30 pm.', on: true },
+      { id: 'heat', name: 'Heating before events', text: 'Warms the booked room for 45 minutes before people arrive.', on: false, fails: 1, why: 'The heating controller did not answer' },
+      { id: 'codes', name: 'Door code texts', text: 'Each hirer gets the code an hour before they start.', on: true, off: '4 hirers this week will need the code from you.' },
+      { id: 'alarm', name: 'Weekly smoke alarm test', text: 'Mondays at 9:00 am. The fire certificate asks for it.', fixed: 'Always on' }] },
+    { name: 'Website and news', intro: 'What people outside the committee see.', rows: [
+      { id: 'cal', name: 'Public calendar', text: 'Shows which times are taken, never who booked them.', on: true },
+      { id: 'news', name: 'Monthly newsletter', text: 'Goes to 214 people on the first Monday.', on: false },
+      { id: 'cards', name: 'Card payments', text: 'Only the treasurer can change this.', fixed: 'Off', ask: 'Ask the treasurer' }] }];
+
+  const $ = (s, at = document) => at.querySelector(s), state = ui.state;
+  const all = GROUPS.flatMap((g) => g.rows), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const lock = (word) => `<span class="set__fixed">${ui.icon('lock', 'sm')}${word}</span>`;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    $('#groups').innerHTML = GROUPS.map((g, n) => `<section class="ui-section" aria-labelledby="g${n}"><div class="ui-section__intro"><h2 id="g${n}">${g.name}</h2><p>${g.intro}</p></div><ul class="ui-list ui-card">${g.rows.map(row).join('')}</ul></section>`).join('');
+    if (state === 'view-only') $('#lead').textContent = 'Only hall managers can change these. Ask Dilys or Tomas.';
+    all.filter((r) => !r.fixed).forEach(wire);
+    if (state === 'saving') { const r = all[0]; r.input.checked = false; say(r, 'busy'); }
+    if (state === 'failed') { all[1].fails = 0; failed(all[1], true); }
+  });
+
+  function row(r) {
+    const text = `<span class="set__text"><span class="set__name" id="n-${r.id}">${r.name}</span><span class="ui-help" id="t-${r.id}">${r.text}</span></span>`;
+    if (state === 'loading') return `<li class="set"><div class="set__main">${text}<span></span><span class="ui-skel" style="width:32px;height:20px;border-radius:10px"></span></div></li>`;
+    if (r.fixed || state === 'view-only') return `<li class="set"><div class="set__main">${text}${lock(r.fixed ?? (r.on ? 'On' : 'Off'))}</div>${r.ask && state !== 'view-only' ? `<div class="set__more" style="margin-top:0"><button class="ui-btn ui-btn--sm" type="button" data-ask>${r.ask}</button></div>` : ''}</li>`;
+    return `<li class="set" id="r-${r.id}"><label class="set__main">${text}<span class="set__said" aria-hidden="true"></span><input class="ui-switch" type="checkbox" role="switch" aria-labelledby="n-${r.id}" aria-describedby="t-${r.id} x-${r.id}"${r.on ? ' checked' : ''}></label><div id="x-${r.id}"></div></li>`;
+  }
+
+  /* saved: what the hall has. want: what the person asked for last. Only one request at a time per switch. */
+  function wire(r) {
+    const li = $(`#r-${r.id}`); if (!li) return;
+    r.input = $('input', li); r.said = $('.set__said', li); r.extra = $(`#x-${r.id}`); r.saved = r.on;
+    r.input.addEventListener('change', () => { r.want = r.input.checked; if (!r.busy) save(r); });
+    r.extra.addEventListener('click', (e) => { if (e.target.closest('[data-again]') && !r.busy) { r.input.checked = r.want = !r.saved; save(r); r.input.focus({ focusVisible: false }); } });
+  }
+  async function save(r) {
+    r.busy = true; const asked = r.want, retry = $('[data-again]', r.extra);
+    if (retry) retry.setAttribute('aria-busy', true); else r.extra.innerHTML = '';
+    say(r, ''); const slow = setTimeout(() => say(r, 'busy'), 300);
+    await wait(700); clearTimeout(slow); r.busy = false;
+    if (r.fails > 0) { r.fails--; if (r.want === asked) return failed(r); }
+    else r.saved = asked;
+    if (r.want !== r.saved) return save(r);
+    say(r, 'done'); r.extra.innerHTML = r.off && !r.saved ? `<p class="set__note">${ui.icon('alert', 'sm')}<span>${r.off}</span></p>` : '';
+    hf.announce(`Saved. ${r.name} is ${r.saved ? 'on' : 'off'}. ${!r.saved && r.off || ''}`);
+  }
+  function failed(r, quiet) {
+    r.input.checked = r.want = r.saved; say(r, '');
+    r.extra.innerHTML = `<div class="set__more"><p class="ui-error">${ui.icon('alert', 'sm')}<span>${r.why}, so this is still ${r.saved ? 'on' : 'off'}.</span></p><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div>`;
+    if (!quiet) hf.announce(`${r.name}: ${r.why}, so this is still ${r.saved ? 'on' : 'off'}.`);
+  }
+  function say(r, what) {
+    clearTimeout(r.timer);
+    r.said.innerHTML = { busy: '<span class="ui-spinner"></span><span>Saving</span>', done: `${ui.icon('check', 'sm')}<span>Saved</span>` }[what] ?? '';
+    if (what === 'done') r.timer = setTimeout(() => { r.said.innerHTML = ''; }, 2000);
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (!b) return; const p = document.createElement('p'); p.className = 'set__note'; p.style.margin = 0; p.tabIndex = -1; p.textContent = 'Asked just now. It stays off until they answer.'; b.replaceWith(p); p.focus({ focusVisible: false }); hf.announce(p.textContent); });
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for a plot, Ashgrove Allotments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-12); }
+  .form { padding: var(--sp-6); }
+  .form h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); }
+  .form h2 { margin: var(--sp-8) 0 var(--sp-4); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .form h1 + .lead + h2 { margin-top: var(--sp-6); }
+  /* A message can hold one press that puts the answer right */
+  .ui-error { flex-wrap: wrap; }
+  .ui-error > span { flex: 1; min-width: 0; }
+  .fix { flex-basis: 100%; margin: 2px 0 0 22px; }
+  .fix .ui-btn { color: var(--text); }
+  .okay { display: inline-flex; align-items: center; gap: 4px; color: var(--good); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .ui-label .okay { align-self: center; height: 16px; }
+  .sum { display: flex; align-items: baseline; gap: var(--sp-2); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .sum b { font-weight: var(--fw-strong); }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-6); }
+  .send p { margin: 0; color: var(--bad); }
+  .done { display: grid; gap: var(--sp-5); }
+  .done h1:focus { outline: 0; }
+  .done .ui-dl { padding: var(--sp-4) 0; border-block: 1px solid var(--line); }
+  .done > div:last-child { display: flex; gap: var(--sp-2); }
+  @media (max-width: 640px) { .wrap { padding: 0; } .card { border: 0; border-radius: 0; } .form { padding: var(--sp-5) var(--sp-4) var(--sp-10); } body { background: var(--surface); } .send .ui-btn { width: 100%; } }
+  @media (max-width: 640px) { .ui-navbar { display: flex; padding: 0 var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">A</span>Ashgrove Allotments</a></header>
+<main class="wrap" id="top">
+  <div class="ui-card card">
+    <form class="form" id="form" novalidate autocomplete="off">
+      <h1>Apply for a plot</h1>
+      <p class="lead">Keys are handed out on 1 March. We answer within a week.</p>
+      <h2>You</h2>
+      <div class="ui-fields">
+        <div class="ui-field is-half"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="phone"><span>Phone <span class="ui-label__hint">optional</span></span></label><input class="ui-input" id="phone" inputmode="tel" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" type="text" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="post">Postcode</label><input class="ui-input" id="post" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <h2>The plot</h2>
+      <div class="ui-fields">
+        <div class="ui-field is-half"><label class="ui-label" for="long">Length</label><div class="ui-control"><input class="ui-input" id="long" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">m</span></div><p class="ui-help" id="long-help">5 to 30 m</p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="wide">Width</label><div class="ui-control"><input class="ui-input" id="wide" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">m</span></div><p class="ui-help" id="wide-help">4 to 12 m</p></div>
+        <div class="sum ui-num" id="sum" hidden></div>
+      </div>
+      <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send application</button><p id="left" hidden></p></div>
+    </form>
+    <div class="form done" id="done" hidden></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), el = (id) => document.getElementById(id);
+const num = (v) => { const t = v.trim().toLowerCase().replace(/\s*(m|metres?|meters?)$/, '').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+const digits = (v) => v.replace(/[\s().-]/g, '');
+
+/* Each rule gets what was typed and returns nothing, or a message that says what to do, and sometimes the likely answer. */
+const size = (what, min, max) => (v) => {
+  const n = num(v);
+  if (isNaN(n)) return { text: `Write the ${what} as a number, such as ${what === 'length' ? 20 : 8}.` };
+  if (n > max) { const less = [n / 10, n / 100].find((x) => x >= min && x <= max); return { text: `Plots go up to ${max} m${what === 'width' ? ' wide' : ''}.${less ? ` Did you mean ${less}?` : ''}`, fix: [`Change to ${less ?? max} m`, String(less ?? max)] }; }
+  if (n < min) return { text: `Plots start at ${min} m${what === 'width' ? ' wide' : ''}.`, fix: [`Change to ${min} m`, String(min)] };
+};
+const RULES = {
+  name: { need: 'Enter your name.', check: (v) => (v.trim().length < 2 ? { text: 'Enter your full name, so we can write to you.' } : null) },
+  phone: { check: (v) => { const d = digits(v).replace(/^\+61/, '0'); return /\D/.test(d) ? { text: 'Use digits only, such as 0400 000 000.' } : d.length !== 10 ? { text: `A phone number has 10 digits. This one has ${d.length}.` } : null; } },
+  email: { need: 'Enter your email. We send the answer there.', check: (v) => {
+    const t = v.trim();
+    if (!t.includes('@')) return { text: 'Add the @ and what comes after it.' };
+    if (t.startsWith('@')) return { text: 'Add your name before the @.' };
+    if (/\s/.test(t)) return { text: 'Take out the space.', fix: [`Use ${t.replace(/\s/g, '')}`, t.replace(/\s/g, '')] };
+    if (!/@[^@.]+(\.[^@.]+)+$/.test(t)) return { text: 'Add the ending, such as .com' };
+    if (/\.(con|cmo|ocm)$/.test(t)) return { text: 'That ending does not exist.', fix: [`Use ${t.replace(/\.\w+$/, '.com')}`, t.replace(/\.\w+$/, '.com')] };
+  } },
+  post: { need: 'Enter your postcode.', check: (v) => { const d = digits(v); return /\D/.test(d) ? { text: 'A postcode is 4 digits, no letters.' } : d.length !== 4 ? { text: `A postcode has 4 digits. This one has ${d.length}.` } : null; } },
+  long: { need: 'Enter the length.', check: size('length', 5, 30) },
+  wide: { need: 'Enter the width.', check: size('width', 4, 12) },
+};
+const ORDER = Object.keys(RULES), was = {}; // was: fields that have been wrong at least once
+const problem = (id, all) => { const v = el(id).value, r = RULES[id]; return v.trim() ? r.check(v) || null : all && r.need ? { text: r.need } : null; };
+
+function paint(id, p) {
+  const input = el(id), field = input.closest('.ui-field'), help = $('.ui-help', field);
+  $('.ui-error', field)?.remove(); $('.okay', field)?.remove();
+  if (p) {
+    was[id] = true;
+    input.setAttribute('aria-invalid', 'true');
+    const m = document.createElement('div'); m.className = 'ui-error'; m.id = `${id}-err`;
+    m.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(p.text)}</span>${p.fix ? `<div class="fix"><button type="button" class="ui-btn ui-btn--sm" data-fix="${ui.escape(p.fix[1])}">${ui.escape(p.fix[0])}</button></div>` : ''}`;
+    field.append(m);
+  } else {
+    input.removeAttribute('aria-invalid');
+    if (was[id] && input.value.trim()) $('.ui-label', field).insertAdjacentHTML('beforeend', `<span class="okay">${ui.icon('check', 'sm')}Fixed</span>`);
+  }
+  if (help) help.hidden = !!p;
+  const by = [p && `${id}-err`, help && !p && help.id].filter(Boolean).join(' ');
+  by ? input.setAttribute('aria-describedby', by) : input.removeAttribute('aria-describedby');
+}
+const wrong = () => ORDER.filter((id) => el(id).hasAttribute('aria-invalid'));
+let sentOnce = false;
+function count() { const n = wrong().length, l = el('left'); l.hidden = !sentOnce || !n; l.textContent = n === 1 ? '1 answer still needs fixing' : `${n} answers still need fixing`; }
+function area() { const a = num(el('long').value), b = num(el('wide').value), ok = !problem('long') && !problem('wide') && a && b, n = Math.round(a * b * 10) / 10; el('sum').hidden = !ok; if (ok) el('sum').innerHTML = `<b>${n} m²</b><span class="ui-muted">${ui.money(n * 1.5)} a year</span>`; }
+
+/* Leaving a field checks it. A press on a button must not move that button, so the check then waits for the press to finish. */
+let pressing = false;
+document.addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button'); }, true);
+document.addEventListener('pointerup', () => setTimeout(() => { pressing = false; }), true);
+function leave(id) {
+  const i = el(id); if (['name', 'email', 'post'].includes(id)) i.value = i.value.trim();
+  const had = i.hasAttribute('aria-invalid'), p = problem(id, had);
+  if (!had && !p) return; // right the first time: nothing to say
+  if (p && $(`#${id}-err > span`)?.textContent === p.text) return;
+  paint(id, p); count(); if (p) ui.say(p.text);
+}
+const form = el('form');
+form.addEventListener('focusout', (e) => { const id = e.target.id; if (!RULES[id]) return; if (pressing) document.addEventListener('click', () => setTimeout(() => form.hidden || leave(id)), { once: true }); else leave(id); });
+/* While it is wrong, every key checks again, so the message goes the moment it is right. */
+form.addEventListener('input', (e) => { const id = e.target.id; if (!RULES[id]) return; if (e.target.hasAttribute('aria-invalid') && !problem(id, true)) { paint(id, null); count(); ui.say(`${$('.ui-label', e.target.closest('.ui-field')).firstChild.textContent.trim()} is fixed`); } area(); });
+form.addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const id = b.closest('.ui-error').id.replace('-err', ''), i = el(id); i.value = b.dataset.fix; paint(id, problem(id, true)); count(); area(); i.focus(); ui.say(`Changed to ${b.dataset.fix}`); });
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const b = el('send'); if (b.getAttribute('aria-busy')) return;
+  sentOnce = true; ORDER.forEach((id) => { const p = problem(id, true); if (p || el(id).hasAttribute('aria-invalid')) paint(id, p); }); count();
+  const first = wrong()[0];
+  if (first) { el(first).focus(); el(first).closest('.ui-field').scrollIntoView({ block: 'nearest' }); return ui.say(el('left').textContent); }
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy');
+    /* Only the server knows this one. It lands beside the field like any other. */
+    if (el('email').value.trim().toLowerCase().startsWith('idris@')) { const id = 'email'; paint(id, { text: 'There is already an application from this address. Use another, or ask us to change that one.' }); refused = el(id).value; count(); el(id).focus(); return; }
+    finish();
+  }, 900);
+});
+let refused = null; const base = RULES.email.check; RULES.email.check = (v) => (refused && v.trim() === refused.trim() ? { text: 'There is already an application from this address. Use another, or ask us to change that one.' } : base(v));
+
+function finish() {
+  const v = (id) => ui.escape(el(id).value.trim()), n = Math.round(num(el('long').value) * num(el('wide').value) * 10) / 10;
+  form.hidden = true; const d = el('done'); d.hidden = false;
+  d.innerHTML = `<div><h1 tabindex="-1">Application sent</h1><p class="lead">We answer by 4 January, to ${v('email')}.</p></div><dl class="ui-dl"><dt>Name</dt><dd>${v('name')}</dd><dt>Plot</dt><dd class="ui-num">${v('long').replace(/\s*m$/, '')} by ${v('wide').replace(/\s*m$/, '')} m, ${n} m²</dd><dt>Rent</dt><dd class="ui-num">${ui.money(n * 1.5)} a year</dd></dl><div><button type="button" class="ui-btn" id="again">Change an answer</button></div>`;
+  el('again').onclick = () => { d.hidden = true; form.hidden = false; el('name').focus(); };
+  $('h1', d).focus({ preventScroll: true }); scrollTo(0, 0);
+}
+
+const GOOD = { name: 'Tamsin Okafor', phone: '0400 111 222', email: 'tamsin@oldmill.example', post: '3862', long: '20', wide: '8' };
+const fill = (o) => { ORDER.forEach((id) => { el(id).value = o[id] ?? ''; }); area(); };
+const STATES = {
+  'one-wrong': () => { fill({ ...GOOD, phone: '', wide: '', long: '200' }); paint('long', problem('long')); },
+  clean: () => fill({}),
+  fixed: () => { was.long = true; fill({ ...GOOD, phone: '', wide: '' }); paint('long', null); },
+  'several-wrong': () => { fill({ ...GOOD, phone: '0400 111 22', email: 'tamsin@oldmill', wide: '' }); sentOnce = true; ORDER.forEach((id) => { const p = problem(id, true); if (p) paint(id, p); }); count(); },
+  'server-refused': () => { fill({ ...GOOD, email: 'idris@oldmill.example' }); refused = 'idris@oldmill.example'; sentOnce = true; paint('email', problem('email')); count(); },
+  sent: () => { fill(GOOD); document.readyState === 'loading' ? addEventListener('DOMContentLoaded', finish) : finish(); },
+};
+(STATES[new URLSearchParams(location.search).get('state')] ?? STATES['one-wrong'])();
+</script>
+</body>
+</html>

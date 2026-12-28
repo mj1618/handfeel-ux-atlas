@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text fields: starts from a template</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The same small setting for every option of this type */
+  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
+  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fields { display: grid; gap: 24px; padding: 24px; }
+  .fields .ui-help, .fields .ui-error { min-height: 18px; }
+  .ui-label { justify-content: flex-start; }
+  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
+  .said:empty { display: none; }
+  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
+  @media (max-width: 640px) {
+    body { background: var(--surface); }
+    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
+    .tree, .fields, .actions { padding-inline: 16px; }
+    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
+  }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; } .top > div { display: grid; gap: 6px; min-width: 0; }
+  /* The words sit in a normal text box. A copy behind it sets the height and tints the blanks. */
+  .grow { position: relative; display: grid; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+  .grow:hover { border-color: var(--text-muted); } .grow:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .grow.is-bad { border-color: var(--bad); } .grow.is-bad:focus-within { box-shadow: inset 0 0 0 1px var(--bad); }
+  .grow > * { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 10px 12px; border: 0; font: var(--fw-regular) var(--fs-14)/24px var(--font-ui); letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; }
+  .grow > div { min-height: 188px; visibility: hidden; }
+  .grow mark { all: unset; visibility: visible; color: transparent; border-radius: 3px; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--accent) 55%, var(--surface)); }
+  .grow.is-bad mark { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); box-shadow: inset 0 -2px 0 var(--bad); }
+  .grow > textarea { position: relative; width: 100%; height: 100%; background: none; color: inherit; resize: none; outline: 0; overflow: hidden; }
+  .below { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: var(--h-sm); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .below .ui-btn { font-weight: var(--fw-regular); } .below .ui-kbd { margin-left: 2px; }
+  .ui-menu { width: 320px; } .ui-menu__item > span { display: grid; gap: 1px; padding: 3px 0; } .ui-menu__item small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .top { flex-direction: column; align-items: stretch; } .grow > * { font-size: 16px; } .below { min-height: 40px; } .below .ui-kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+<!-- handfeel:component:start -->
+<form class="ui-card" aria-labelledby="h" novalidate>
+  <header class="tree">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
+    <div><h1 id="h">Visit note for tree 14</h1><p>Adopted by Odile Marsh, who gets this note by email</p></div>
+  </header>
+  <div class="fields">
+    <div class="ui-field">
+      <div class="top"><div><label class="ui-label" for="note">What you did and saw</label><p class="ui-help" id="note-msg"></p></div>
+        <button type="button" class="ui-btn" data-ui-menu="tpl" data-ui-align="end">Start from a template<i data-ui-icon="chevron-down sm"></i></button></div>
+      <div class="grow"><div aria-hidden="true"></div><textarea id="note" name="note" rows="1" spellcheck="true" aria-describedby="note-msg note-left"></textarea></div>
+      <div class="below" id="below"></div><span class="ui-sr" id="note-left"></span>
+    </div>
+  </div>
+  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg">Send to Odile</button><p class="said" id="said"></p></div>
+</form>
+<div class="ui-menu" id="tpl" popover aria-label="Templates"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+/* What is known is written in already: the tree, today's date, who writes. Only the rest is a blank. */
+const DAY = 'Monday 28 December', SIGN = '\n\nKit, for the Larkrise gardeners';
+const TEMPLATES = [
+  ['Routine visit', 'How it looks, what is next', `Hello Odile,\n\nI visited tree 14 on ${DAY}. It looks [state of the tree]. I noticed [what you saw].\n\nNext I will [next job] [when].${SIGN}`],
+  ['Pruned', 'What came off and why', `Hello Odile,\n\nI pruned tree 14 on ${DAY}. I took out [which branches], mostly [reason]. The cuts look raw now and will close over in spring.${SIGN}`],
+  ['Something is wrong', 'What it is and how bad', `Hello Odile,\n\nOn ${DAY} I found [the problem] on tree 14. It is [how bad]. We will [next job] [when], and I will write again after that.${SIGN}`],
+  ['Ready to pick', 'Day, time, what to bring', `Hello Odile,\n\nThe apples on tree 14 are ready. Come on [day] from [time]. Please bring [what to bring].${SIGN}`],
+];
+const CHOICES = { 'state of the tree': ['healthy', 'a little tired', 'ill'], when: ['in January', 'in early spring', 'after the harvest'], reason: ['dead wood', 'crossing branches', 'to let light in'], 'how bad': ['nothing to worry about', 'worth watching', 'serious'] };
+const LABELS = [...new Set(TEMPLATES.flatMap(([, , t]) => [...t.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1])))];
+const BLANK = new RegExp(`\\[(${LABELS.join('|')})\\]`, 'g'); // brackets that somebody types are only brackets
+const HINT = 'Write it yourself or fill in a template.';
+
+const area = $('#note'), copy = $('.grow > div'), box = $('.grow'), below = $('#below'), msg = $('#note-msg');
+let fresh = null, refused = false; // fresh: the text as a template left it, so that another one may replace it
+const blanks = () => [...area.value.matchAll(BLANK)].map((m) => ({ from: m.index, to: m.index + m[0].length, label: m[1] }));
+const current = () => (document.activeElement === area || below.contains(document.activeElement) ? blanks().find((b) => area.selectionStart >= b.from && area.selectionEnd <= b.to) : null);
+/** Through the browser's own typing, so that undo takes it back step by step. */
+function write(text, from, to) { area.focus(); area.setSelectionRange(from, to); if (!document.execCommand('insertText', false, text)) { area.setRangeText(text, from, to, 'end'); paint(); } }
+const go = (b) => { area.focus(); area.setSelectionRange(b.from, b.to); foot(); };
+
+function say(error) {
+  refused = !!error; msg.className = error ? 'ui-error' : 'ui-help'; box.classList.toggle('is-bad', refused);
+  if (error) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(error)}</span>`; area.setAttribute('aria-invalid', 'true'); } else { msg.textContent = HINT; area.removeAttribute('aria-invalid'); }
+}
+const list = (all) => `${all.length} ${all.length === 1 ? 'blank' : 'blanks'} left to fill: ${all.map((b) => b.label).join(', ')}.`;
+function paint() {
+  const v = area.value, all = blanks(); let at = 0; copy.replaceChildren();
+  for (const b of all) { const m = document.createElement('mark'); m.textContent = v.slice(b.from, b.to); copy.append(v.slice(at, b.from), m); at = b.to; }
+  copy.append(v.slice(at), '\u200b');
+  if (refused) { if (all.length) say(list(all)); else if (v.trim()) say(); }
+  shownFor = null; foot();
+}
+/* One line under the box: the answers for the blank you are in, otherwise how many are left */
+let shownFor = null;
+function foot() {
+  const all = blanks(), b = current(), options = b && CHOICES[b.label], key = `${all.length}|${options ? b.from : ''}|${b?.label ?? ''}`;
+  if (key === shownFor) return; shownFor = key;
+  $('#note-left').textContent = all.length ? `${all.length} blanks left. Tab goes to the next one.` : '';
+  if (options) below.innerHTML = `<span>${b.label[0].toUpperCase()}${b.label.slice(1)}</span>${options.map((o) => `<button type="button" class="ui-btn ui-btn--sm" data-say="${o}">${o}</button>`).join('')}`;
+  else if (all.length) below.innerHTML = `<span>${all.length} ${all.length === 1 ? 'blank' : 'blanks'} left</span><button type="button" class="ui-btn ui-btn--sm" data-next>Next blank<kbd class="ui-kbd">Tab</kbd></button>`;
+  else below.innerHTML = '';
+  if (options) hf.announce(`${b.label}: ${options.join(', ')}. Arrow down to choose, or type your own.`);
+}
+function insert(text) {
+  const v = area.value; let from = area.selectionStart, to = area.selectionEnd, add = text;
+  if (!v.trim() || v === fresh) { from = 0; to = v.length; } // empty, or a template nobody has touched: replace it
+  else if (from && v[from - 1] !== '\n') add = `\n\n${text}`;
+  write(add, from, to); if (from === 0 && to === v.length) fresh = area.value; say(); paint();
+  const first = blanks().find((b) => b.from >= from); if (first) go(first);
+}
+area.oninput = () => { $('#said').textContent = ''; paint(); };
+document.addEventListener('selectionchange', foot); area.onfocus = foot; area.onselect = foot; area.onkeyup = foot;
+area.onblur = () => setTimeout(foot); box.onscroll = () => { box.scrollTop = 0; };
+area.onclick = () => { if (area.selectionStart === area.selectionEnd) { const b = blanks().find((x) => area.selectionStart > x.from && area.selectionStart < x.to); if (b) go(b); } };
+area.onkeydown = (e) => {
+  if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) { // on to the next blank; past the last one Tab leaves the box as always
+    const b = e.shiftKey ? blanks().filter((x) => x.to <= area.selectionStart).at(-1) : blanks().find((x) => x.from >= area.selectionEnd); if (b) { e.preventDefault(); go(b); }
+  }
+  if (e.key === 'ArrowDown' && current() && $('[data-say]', below)) { e.preventDefault(); $('[data-say]', below).focus(); }
+};
+below.onkeydown = (e) => {
+  const all = [...below.querySelectorAll('[data-say]')], i = all.indexOf(e.target); if (i < 0) return;
+  if (['ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); all[(i + 1) % all.length].focus(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); all.at(i - 1).focus(); }
+  if (e.key === 'ArrowUp' || e.key === 'Escape') { e.preventDefault(); const b = current(); if (b) go(b); }
+};
+below.onpointerdown = (e) => e.preventDefault(); // the caret stays in its blank
+below.onclick = (e) => {
+  const t = e.target.closest('button'), all = blanks(); if (!t) return;
+  if ('next' in t.dataset) return go(all.find((b) => b.from >= area.selectionEnd && document.activeElement === area) ?? all[0]);
+  const b = current(); if (!b) return; write(t.dataset.say, b.from, b.to); const after = blanks().find((x) => x.from >= b.from); if (after) go(after); else foot();
+};
+$('#tpl').innerHTML = TEMPLATES.map(([name, what], i) => `<button type="button" class="ui-menu__item" data-i="${i}"><span>${name}<small>${what}</small></span></button>`).join('');
+$('#tpl').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui.hide($('#tpl')); setTimeout(() => insert(TEMPLATES[b.dataset.i][2])); } };
+function refuse() { const all = blanks(); say(all.length ? list(all) : 'Write a few words first, or start from a template.'); if (all.length) go(all[0]); else area.focus(); }
+$('form').onsubmit = (e) => {
+  e.preventDefault(); if (blanks().length || !area.value.trim()) return refuse();
+  area.value = ''; fresh = null; say(); paint(); $('#said').innerHTML = `${ui.icon('check-circle')}<span>Sent to Odile Marsh.</span>`; hf.announce('Sent to Odile Marsh.');
+};
+
+/* Demo states */
+say(); const state = new URLSearchParams(location.search).get('state') ?? 'inserted', routine = TEMPLATES[0][2];
+if (state === 'inserted') area.value = fresh = routine;
+if (state === 'missing-value') { area.value = routine.replace('[state of the tree]', 'healthy').replace('[what you saw]', 'fat buds on every branch'); say(list(blanks())); }
+if (state === 'finished') area.value = routine.replace('[state of the tree]', 'healthy').replace('[what you saw]', 'fat buds on every branch').replace('[next job]', 'spread compost').replace('[when]', 'in early spring');
+paint();
+</script>
+</body>
+</html>

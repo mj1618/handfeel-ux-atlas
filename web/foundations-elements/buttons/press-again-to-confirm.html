@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press again to confirm, Fernlight Ceramics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 600px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .ui-list__row { min-height: 64px; } .ui-list__row small { white-space: normal !important; }
+  @media (max-width: 640px) { .ui-list__row { min-height: 76px; } } /* room for the longer line, so the button does not move */
+  .is-bad { color: var(--bad) !important; }
+  .ui-list__row.is-gone { color: var(--text-muted); } .is-gone .ui-avatar { --_c: var(--text-muted); }
+  /* Both labels lie in one cell: the button has the same size before and after the first press */
+  .arm { overflow: hidden; }
+  .arm > span { display: grid; justify-items: center; } .arm > span > span { grid-area: 1 / 1; } .arm:not(.is-armed) .is-ask, .arm.is-armed .is-rest { visibility: hidden; }
+  .arm.is-armed { --_bg: var(--bad); --_fg: var(--surface); --_line: var(--bad); }
+  .arm.is-armed:hover { background: color-mix(in oklab, var(--bad) 88%, var(--text)); }
+  /* Time left, as a line that runs out along the bottom edge */
+  .arm::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: currentColor; opacity: 0; transform-origin: left; }
+  .arm.is-timed::after { opacity: .75; animation: run-out 4s linear forwards; }
+  @keyframes run-out { to { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .arm.is-timed::after { animation: run-out 4s steps(4) forwards !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- handfeel:component:start -->
+<section class="ui-card" aria-labelledby="t">
+  <div class="ui-card__head"><h1 class="ui-card__title" id="t">Glaze firing, Thursday 31 December</h1><span class="ui-small ui-muted ui-num" id="sum" style="padding-right:8px"></span></div>
+  <ul class="ui-list" id="list"></ul>
+</section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const LIVE = 4000, GUARD = 500; // ms it stays armed; ms in which a second press is taken for a double-click
+  const PEOPLE = [['OF', 'Odalys Fenwick', '6 mugs, 2 bowls', .5, 1], ['TM', 'Tobias Marchetti-Okonkwo', '14 dinner plates', 2, 4], ['PL', 'Priya Lindqvist', '3 tall vases', 1, 5], ['BA', 'Bartholomew Achterberg-Delacroix', '1 large platter', 1, 3], ['WC', 'Wren Castellanos', '22 glaze tests', .5, 2], ['JR', 'Juniper Row School', '28 pinch pots', 2, 6, 'Already in the kiln']];
+  const shelves = (n) => (n === .5 ? 'half a shelf' : n === 1 ? '1 shelf' : `${n} shelves`), first = (n) => (n.endsWith('School') ? 'the school' : n.split(' ')[0]);
+  const gone = new Set(); let armed = null, since = 0, timer;
+  $('#list').innerHTML = PEOPLE.map(([mark, name, what, n, c, stays], i) => `<li class="ui-list__row" id="p${i}" tabindex="-1"><span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${mark}</span><span class="ui-two ui-two--wrap"><span>${name}</span><small>${what}, ${shelves(n)}${stays ? `. ${stays}` : ''}</small></span>${stays ? '' : `<button class="ui-btn ui-btn--sm arm" data-i="${i}" aria-label="Remove ${name}"><span><span class="is-rest">Remove</span><span class="is-ask">Remove?</span></span></button>`}</li>`).join('');
+  const sum = () => { const n = PEOPLE.reduce((t, p, i) => t + (gone.has(i) ? 0 : p[3]), 0); $('#sum').textContent = `${n % 1 ? `${Math.floor(n)}½` : n} of 8 shelves taken`; };
+  const text = (i, s, bad) => { const t = $(`#p${i} small`); t.textContent = s; t.classList.toggle('is-bad', !!bad); };
+  let failsOnce = 4; // Wren: the first try does not go through
+
+  function rest(why) {
+    if (!armed) return; const b = armed, i = +b.dataset.i; armed = null; clearTimeout(timer);
+    b.classList.remove('is-armed', 'is-timed'); b.setAttribute('aria-label', `Remove ${PEOPLE[i][1]}`); text(i, `${PEOPLE[i][2]}, ${shelves(PEOPLE[i][3])}`);
+    if (why) ui.say(why);
+  }
+  function arm(b, timed) {
+    rest(); const i = +b.dataset.i, [, name, , n] = PEOPLE[i];
+    armed = b; since = performance.now(); b.classList.add('is-armed'); b.classList.toggle('is-timed', timed);
+    b.setAttribute('aria-label', `Remove? Press again to remove ${name}`); text(i, `Frees ${shelves(n)} and emails ${first(name)} right away`);
+    ui.say(`Press again to remove ${name}. This frees ${shelves(n)} and emails ${first(name)}. Escape keeps it.`);
+    if (timed) timer = setTimeout(() => rest('Kept'), LIVE);
+  }
+  function remove(b) {
+    const i = +b.dataset.i, li = b.closest('li');
+    if (i === failsOnce) { failsOnce = -1; rest(); text(i, 'No connection. Still in the firing, nobody was emailed', true); return ui.say(`${PEOPLE[i][1]} was not removed. No connection`); }
+    armed = null; clearTimeout(timer); gone.add(i); b.remove(); li.classList.add('is-gone');
+    text(i, `Removed. ${first(PEOPLE[i][1]).replace(/^t/, 'T')} was emailed at 2:41 pm`); sum(); li.focus({ focusVisible: false, preventScroll: true }); ui.say(`${PEOPLE[i][1]} removed`);
+  }
+  let repeat = false;
+  document.addEventListener('keydown', (e) => { repeat = e.repeat; if (e.key === 'Escape' && armed) { e.preventDefault(); rest('Kept'); } });
+  $('#list').addEventListener('click', (e) => {
+    const b = e.target.closest('.arm'); if (!b || repeat) return;
+    if (b !== armed) return arm(b, e.detail > 0); // from the keyboard or a screen reader there is no clock: it waits until focus leaves
+    if (performance.now() - since >= GUARD) remove(b);
+  });
+  document.addEventListener('pointerdown', (e) => { if (armed && !armed.contains(e.target)) rest(); });
+  $('#list').addEventListener('focusout', (e) => { if (e.target === armed && document.hasFocus()) rest(); });
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    sum();
+    if (state === 'armed' || (hf.preview && state === 'default')) arm($('[data-i="1"]'), false);
+    if (state === 'done') { remove($('[data-i="1"]')); document.activeElement.blur(); }
+  });
+})();
+</script>
+</body>
+</html>

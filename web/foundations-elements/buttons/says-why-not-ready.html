@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A button that says why it is not ready, Fernlight Ceramics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 520px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .form { padding: var(--sp-5) var(--sp-4); display: grid; gap: var(--sp-6); }
+  .form h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .form header p { margin: 2px 0 0; color: var(--text-muted); }
+  .shelf { flex: 1; display: flex; justify-content: space-between; gap: var(--sp-3); } #shelves { gap: 0; } .shelf small { font-size: var(--fs-13); color: var(--text-muted); }
+  .temp { max-width: 180px; }
+  .foot { display: block; }
+  .bar { user-select: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .tell { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .tell.is-ok { color: var(--text); display: flex; gap: 6px; align-items: center; } .tell.is-ok .ui-icon { color: var(--good); }
+  /* Not ready, but not dead: it can be reached, pressed and read */
+  #go[aria-disabled="true"] { cursor: pointer; border-color: var(--line-press); } #go[aria-disabled="true"]:hover { background: color-mix(in oklab, var(--surface-2) 94%, var(--text)); }
+  #go { min-width: 132px; }
+  .why { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+  .why h2 { margin: 0; padding: var(--sp-1) 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
+  .why ul { margin: 0; padding: 0; list-style: none; }
+  .why li { display: flex; align-items: center; gap: 10px; min-height: 36px; } .why li > .ui-icon { color: var(--text-muted); }
+  .why li.is-met { color: var(--text-muted); } .why li.is-met > .ui-icon { color: var(--good); }
+  .why li > span { flex: 1; } .why a { flex: 1; padding: 8px 0; }
+  .form legend { margin-bottom: 6px; } .needed { margin-left: 4px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { .bar { flex-direction: column; align-items: stretch; } .tell { justify-content: center; text-align: center; } .why li { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- handfeel:component:start -->
+<form class="ui-card" id="form" novalidate aria-labelledby="t">
+  <div class="form">
+    <header><h1 id="t">Confirm Tobias Marchetti-Okonkwo</h1><p>14 dinner plates, glaze firing on Thursday 31 December</p></header>
+    <fieldset class="ui-choices" id="shelves"><legend>Shelf in Kiln 2 <span class="needed" id="shelfNeeded" hidden>Needed to confirm</span></legend><div class="ui-choices ui-choices--list">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="shelf" value="top"><span class="shelf">Top <small>2 free</small></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="shelf" value="middle" disabled><span class="shelf">Middle <small>Full</small></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="shelf" value="bottom"><span class="shelf">Bottom <small>3 free</small></span></label>
+    </div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="temp" style="justify-content:flex-start">Glaze temperature <span class="needed" id="tempNeeded" hidden>Needed to confirm</span></label>
+      <div class="ui-control temp"><input class="ui-input ui-input--num" id="temp" inputmode="numeric" autocomplete="off" aria-describedby="tempHelp"><span class="ui-control__affix">°C</span></div><p class="ui-help" id="tempHelp">Printed on the glaze jar. Kiln 2 goes up to 1,280.</p></div>
+  </div>
+  <div class="ui-card__foot foot">
+    <div class="bar"><p class="tell" id="tell" role="status"></p><button class="ui-btn ui-btn--lg" id="go" type="submit" aria-describedby="tell">Confirm slot</button></div>
+    <div class="why" id="why" hidden><h2 id="whyTitle"></h2><ul id="items" aria-labelledby="whyTitle"></ul></div>
+  </div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  let open = false, cooling = false, told = false, confirmed = false, last = '';
+  const temp = () => { const t = $('#temp').value.replace(/[,\s]/g, ''); return /^\d+$/.test(t) ? +t : NaN; };
+  const NEEDS = [
+    { to: '#shelves input', met: () => !!document.querySelector('[name=shelf]:checked'), ask: () => 'Choose a shelf', got: () => `${document.querySelector('[name=shelf]:checked').closest('label').textContent.trim().split(' ')[0]} shelf` },
+    { to: '#temp', met: () => temp() >= 600 && temp() <= 1280, ask: () => (!$('#temp').value.trim() ? 'Add a glaze temperature' : temp() > 1280 ? 'Lower the temperature to 1,280 or less' : 'Check the temperature, it is usually above 600'), got: () => `${temp().toLocaleString('en-AU')} °C` },
+    { met: () => !cooling, ask: () => 'Kiln 2 is still cooling. It opens about 3:20 pm', got: () => 'Kiln 2 is ready', only: () => cooling }];
+  function draw() {
+    const list = NEEDS.filter((n) => !n.only || n.only()), missing = list.filter((n) => !n.met()), go = $('#go'), tell = $('#tell');
+    const ready = !missing.length;
+    go.classList.toggle('ui-btn--primary', ready); ready && !confirmed ? go.removeAttribute('aria-disabled') : go.setAttribute('aria-disabled', 'true');
+    go.textContent = confirmed ? 'Confirmed' : 'Confirm slot';
+    const text = confirmed ? 'Tobias was emailed at 2:41 pm.' : ready ? 'Ready to confirm' : missing.length === 1 ? (missing[0].to ? '1 thing left' : 'Waiting for the kiln') : `${missing.length} things left`;
+    if (text !== last) { last = text; tell.className = `tell${ready ? ' is-ok' : ''}`; tell.innerHTML = (ready ? ui.icon('check-circle', 'sm') : '') + text; }
+    $('#why').hidden = !open || confirmed; go.toggleAttribute('data-asked', open);
+    if (!open) return;
+    $('#whyTitle').textContent = ready ? 'Everything is there' : 'Before you can confirm';
+    const had = document.activeElement?.closest?.('#items a')?.dataset.i;
+    $('#items').innerHTML = list.map((n, i) => (n.met() ? `<li class="is-met">${ui.icon('check', 'sm')}<span><span class="ui-sr">Done: </span>${n.got()}</span></li>`
+      : n.to ? `<li>${ui.icon('circle', 'sm')}<a class="ui-link" href="${n.to.split(' ')[0]}" data-i="${i}">${n.ask()}</a></li>`
+        : `<li>${ui.icon('clock', 'sm')}<span>${n.ask()}</span>${told ? '<span class="ui-small ui-muted" style="flex:none">We will tell you</span>' : '<button class="ui-btn ui-btn--sm" type="button" id="tellMe">Tell me</button>'}</li>`)).join('');
+    if (had) $(`#items a[data-i="${had}"]`)?.focus();
+    $('#shelfNeeded').hidden = NEEDS[0].met(); $('#tempNeeded').hidden = !!$('#temp').value.trim();
+  }
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault(); if (confirmed) return;
+    const missing = NEEDS.filter((n) => (!n.only || n.only()) && !n.met());
+    if (!missing.length) { confirmed = true; document.querySelectorAll('#form input').forEach((i) => { i.disabled = true; }); draw(); return; }
+    open = true; draw(); $('#why').scrollIntoView({ block: 'nearest' });
+    ui.say(`Not yet. ${missing.map((n) => n.ask()).join('. ')}.`);
+  });
+  $('#items').addEventListener('click', (e) => {
+    if (e.target.id === 'tellMe') { told = true; draw(); $('#go').focus({ focusVisible: false }); return ui.say('We will tell you when Kiln 2 is ready'); }
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+    const to = $(NEEDS[a.dataset.i].to); to.focus({ focusVisible: true }); to.closest('#shelves, .ui-field').scrollIntoView({ block: 'nearest' }); if (to.id === 'temp') to.select();
+  });
+  $('#form').addEventListener('input', draw);
+  $('#temp').addEventListener('change', () => { if (temp()) $('#temp').value = temp().toLocaleString('en-AU'); draw(); });
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    if (hf.preview && state === 'default') { $('[value=bottom]').checked = true; open = true; }
+    if (state === 'explained') open = true;
+    if (state === 'ready' || state === 'waiting') { $('[value=bottom]').checked = true; $('#temp').value = '1,240'; }
+    if (state === 'waiting') cooling = open = true;
+    draw();
+  });
+})();
+</script>
+</body>
+</html>

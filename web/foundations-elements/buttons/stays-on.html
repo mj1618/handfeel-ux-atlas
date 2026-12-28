@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stays on until you press again, Fernlight Ceramics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 600px; margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); }
+  .ui-list__row { min-height: 72px; } .ui-list__row small { white-space: normal !important; }
+  .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .top { padding: var(--sp-3) var(--sp-4); }
+  /* The three labels share one cell, so nothing moves when the word changes */
+  .watch > span { display: grid; justify-items: center; align-items: center; } .watch > span > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; visibility: hidden; }
+  .watch .ui-icon { width: 16px; height: 16px; stroke-width: 1.8; margin-left: -2px; }
+  .watch:not([data-on]) .is-off, .watch[data-on]:not([data-back]) .is-on { visibility: visible; }
+  .watch[data-on] { --_bg: color-mix(in oklab, var(--accent) 10%, var(--surface)); --_line: color-mix(in oklab, var(--accent) 30%, var(--surface)); --_fg: var(--accent); }
+  .watch[data-back] .is-stop { visibility: visible; } .watch[data-back] { --_bg: var(--surface); --_fg: var(--text); --_line: var(--line-press); }
+  .is-bad { color: var(--bad) !important; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- handfeel:component:start -->
+<section class="ui-card" aria-labelledby="t">
+  <div class="top" style="border-bottom:1px solid var(--line)"><h1 class="ui-card__title" id="t">Firings this week</h1><p>Watch one to get a text when the kiln is cool enough to open.</p></div>
+  <ul class="ui-list" id="list"></ul>
+</section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const F = [
+    { name: 'Bisque firing, Tuesday 29 December', opens: 'Opens Wednesday about 9:00 am', n: 2 },
+    { name: 'Glaze firing, Thursday 31 December', opens: 'Opens Friday about 11:00 am', n: 5 },
+    { name: 'Raku firing, Friday 1 January', opens: 'Opens the same day', n: 0 },
+    { name: 'Lustre firing, Saturday 2 January', opens: 'Opens Sunday about 8:00 am', n: 1, fails: true }];
+  $('#list').innerHTML = F.map((f, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${f.name}</span><small id="s${i}"></small></span><button class="ui-btn ui-btn--sm watch" data-i="${i}" aria-describedby="s${i}"><span><span class="is-off">${ui.icon('bell')}Watch</span><span class="is-on">${ui.icon('check')}Watching</span><span class="is-stop">Stop</span></span></button></li>`).join('');
+  const people = (n) => (n === 1 ? '1 other is watching' : `${n} others are watching`);
+  function draw(i, bad) {
+    const f = F[i], b = $(`[data-i="${i}"]`), s = $(`#s${i}`);
+    b.toggleAttribute('data-on', !!f.on); b.setAttribute('aria-label', f.on ? `Watching ${f.name}. Press to stop` : `Watch ${f.name}`);
+    s.classList.toggle('is-bad', !!bad);
+    s.textContent = bad || (f.on ? `${f.opens}. We will text you${f.n ? ` and ${f.n} other${f.n > 1 ? 's' : ''}` : ''}` : `${f.opens}${f.n ? `. ${people(f.n)}` : ''}`);
+  }
+  /* It answers at once and saves once the presses stop, so on-off-on sends one message, or none. */
+  function save(i) {
+    const f = F[i]; clearTimeout(f.t);
+    f.t = setTimeout(() => { if (f.on === f.saved) return; setTimeout(() => { if (f.fails && f.on) { f.fails = false; f.on = false; draw(i, 'Could not save that, so you are not watching it. Try once more.'); ui.say(`Could not save. You are not watching ${f.name}`); } else f.saved = f.on; }, 900); }, 300);
+  }
+  $('#list').addEventListener('click', (e) => {
+    const b = e.target.closest('.watch'); if (!b) return; const i = +b.dataset.i;
+    F[i].on = !F[i].on; delete b.dataset.back; draw(i); save(i); ui.say(F[i].on ? 'Watching. We will text you' : 'Stopped watching');
+  });
+  /* "Stop" shows when the pointer comes back, not straight after the press that turned it on. */
+  $('#list').addEventListener('pointerover', (e) => { const b = e.target.closest('.watch'); if (b && e.pointerType === 'mouse' && b.hasAttribute('data-on') && !b.contains(e.relatedTarget)) b.dataset.back = ''; });
+  $('#list').addEventListener('pointerout', (e) => { const b = e.target.closest('.watch'); if (b && !b.contains(e.relatedTarget)) delete b.dataset.back; });
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    F.forEach((f, i) => { f.saved = f.on = state === 'on' ? i < 2 : false; draw(i); });
+    if (state === 'default') { F[1].on = F[1].saved = true; draw(1); }
+    if (state === 'failed') draw(3, 'Could not save that, so you are not watching it. Try once more.');
+  });
+})();
+</script>
+</body>
+</html>

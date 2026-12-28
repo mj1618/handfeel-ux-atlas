@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards with the facts: which room?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  main { max-width: 1008px; margin-inline: auto; padding: 32px 24px; }
+  .when { margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .rooms { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .rooms > legend { padding: 0; margin-bottom: 16px; }
+  .rooms > .ui-error { margin: -8px 0 16px; }
+  /* Every card shares the same rows, so length sits beside length and price beside price */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 0 16px; }
+  .room { display: grid; grid-row: span 5; grid-template-rows: subgrid; padding: 0 16px 16px; cursor: pointer; }
+  .room > .ui-art { width: calc(100% + 32px); height: auto; margin: 0 -16px 16px; border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; background: var(--a-shade); }
+  .room .ui-choice { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .room .ui-choice > .ui-radio { margin-top: 4px; }
+  .room .ui-choice::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the label covers the card; buttons sit above it */
+  .room:has(:checked) .ui-choice::after { box-shadow: inset 0 0 0 1px var(--accent); } /* the ring stays visible over the picture */
+  .room button { position: relative; z-index: 1; }
+  .room:has(button:focus-visible) { outline: 0; }
+  .room__text { margin: 4px 0 16px; color: var(--text-muted); }
+  .room__text p { margin: 0; text-wrap: pretty; }
+  .room__text .ui-btn { height: 24px; }
+  .is-short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .facts { display: grid; gap: 6px; margin: 0; align-content: start; }
+  .facts > div { display: flex; justify-content: space-between; gap: 12px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-align: right; }
+  .price { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .price b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .price span { color: var(--text-muted); font-size: var(--fs-13); }
+  .is-full { cursor: default; background: none; }
+  .is-full:hover { border-color: var(--line-press); }
+  .is-full .ui-choice { cursor: default; }
+  .is-full > .ui-art { filter: grayscale(1); opacity: .55; }
+  .why { color: var(--text); }
+  .foot { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .foot p { margin: 0; }
+  .result { max-width: 560px; padding: 24px; }
+  .result h1:focus { outline: 0; }
+  .result .ui-spread { flex-wrap: nowrap; align-items: start; }
+  .result p { margin: 0; }
+  @media (max-width: 760px) {
+    main { padding: 16px 16px 0; }
+    #form { display: flex; flex-direction: column; min-height: calc(100dvh - 16px); }
+    .grid { grid-template: none; gap: 12px; margin-bottom: 16px; }
+    .room { grid-template: auto auto auto auto / minmax(0, 1fr) auto; grid-row: auto; padding: 14px; }
+    .room > .ui-art { display: none; }
+    .room .ui-choice > .ui-radio { margin-top: 2px; }
+    .room__text { grid-column: 1 / -1; margin: 2px 0 8px 30px; }
+    .facts { grid-column: 1 / -1; margin-left: 30px; display: flex; flex-wrap: wrap; gap: 0; }
+    .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .facts dd { text-align: left; }
+    .facts > div:nth-child(2) dd::before { content: "·"; margin: 0 6px; color: var(--text-muted); }
+    .facts > div:last-child { flex-basis: 100%; }
+    .price { grid-area: 1 / 2; margin: 0; padding: 0 0 0 12px; border: 0; text-align: right; }
+    .price b { font-size: var(--fs-16); line-height: 24px; }
+    .is-full .price { display: contents; }
+    .is-full .price > div { grid-area: 1 / 2; padding-left: 12px; text-align: right; }
+    .is-full .price > .ui-btn { grid-area: 4 / 1 / auto / -1; justify-self: start; margin: 12px 0 0 30px; }
+    .foot { position: sticky; bottom: 0; z-index: 2; flex-direction: column; align-items: stretch; gap: 8px; margin: auto -16px 0; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+    .foot p { order: -1; display: flex; justify-content: space-between; gap: 12px; }
+    .foot p:empty { display: none; }
+    .result { padding: 20px 16px; margin-bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="s-attic" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="120" fill="var(--a-soft)"/>
+    <path d="M0 78 160 -34 320 78V60L160 -52 0 60z" fill="var(--a-main)"/><path d="M0 104h320v16H0z" fill="var(--a-main)" opacity=".35"/>
+    <g fill="none" stroke="var(--a-main)" opacity=".55"><circle cx="78" cy="82" r="21" stroke-width="9" stroke-dasharray="8.250 8.243"/><circle cx="78" cy="82" r="14" stroke-width="8"/><circle cx="243" cy="72" r="27" stroke-width="10" stroke-dasharray="9.420 9.429"/><circle cx="243" cy="72" r="19" stroke-width="9"/></g>
+    <circle cx="160" cy="62" r="42" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="4"/>
+    <circle cx="160" cy="62" r="33" fill="none" stroke="var(--a-ink)" stroke-width="5" stroke-dasharray="2 15.279" stroke-dashoffset="1"/>
+    <path d="M160 62V38M160 62l-12-12" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="62" r="4" fill="var(--a-warm)"/>
+  </symbol>
+  <symbol id="s-train" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="120" fill="var(--a-ink)"/>
+    <circle cx="262" cy="26" r="11" fill="var(--a-sun)"/><path d="M0 74q52-34 104-12t92-10 124 8v60H0z" fill="var(--a-paper)" opacity=".12"/>
+    <g fill="var(--a-paper)" opacity=".7"><circle cx="40" cy="22" r="1.3"/><circle cx="96" cy="14" r="1.3"/><circle cx="150" cy="26" r="1.3"/><circle cx="206" cy="16" r="1.3"/><circle cx="298" cy="50" r="1.3"/></g>
+    <path d="M0 48h214q26 0 40 22l12 22q2 4-3 4H0z" fill="var(--a-warm)"/><path d="M0 82h262l4 10q1 4-3 4H0z" fill="var(--a-ink)" opacity=".28"/>
+    <g fill="var(--a-sun)"><rect x="14" y="57" width="30" height="18" rx="3"/><rect x="56" y="57" width="30" height="18" rx="3"/><rect x="98" y="57" width="30" height="18" rx="3"/><rect x="140" y="57" width="30" height="18" rx="3"/><path d="M196 57h18q16 0 25 18h-43z"/></g>
+    <g fill="var(--a-line)"><circle cx="30" cy="99" r="7"/><circle cx="52" cy="99" r="7"/><circle cx="120" cy="99" r="7"/><circle cx="142" cy="99" r="7"/><circle cx="214" cy="99" r="7"/><circle cx="236" cy="99" r="7"/></g>
+    <path d="M0 108h320" stroke="var(--a-line)" stroke-width="3"/>
+  </symbol>
+  <symbol id="s-vault" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="120" fill="var(--a-shade)"/>
+    <g fill="none" stroke="var(--a-line)" stroke-width="1.500"><path d="M0 24h320M0 60h320M0 96h320M40 0v120M80 0v120M240 0v120M280 0v120"/></g>
+    <g fill="var(--a-line)"><circle cx="20" cy="42" r="3"/><circle cx="60" cy="42" r="3"/><circle cx="260" cy="42" r="3"/><circle cx="300" cy="42" r="3"/><circle cx="20" cy="78" r="3"/><circle cx="60" cy="78" r="3"/><circle cx="260" cy="78" r="3"/><circle cx="300" cy="78" r="3"/></g>
+    <circle cx="160" cy="60" r="52" fill="var(--a-line)"/><circle cx="160" cy="60" r="44" fill="var(--a-paper)"/><circle cx="160" cy="60" r="37" fill="none" stroke="var(--a-line)" stroke-width="5" stroke-dasharray="4 25.060" stroke-linecap="round"/>
+    <path d="M160 37v46M140 48.500l40 23M180 48.500l-40 23" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="60" r="9" fill="var(--a-sun)" stroke="var(--a-ink)" stroke-width="4"/>
+  </symbol>
+</svg>
+<!-- handfeel:component:start -->
+<main>
+  <form id="form" novalidate>
+    <p class="when" id="when"></p>
+    <fieldset class="rooms" aria-describedby="error">
+      <legend><h1 class="ui-title">Which room would you like?</h1></legend>
+      <p class="ui-error" id="error" hidden><i data-ui-icon="alert sm"></i><span>Choose a room to go on.</span></p>
+      <div class="grid" id="grid"></div>
+    </fieldset>
+    <div class="foot">
+      <button class="ui-btn ui-btn--primary ui-btn--lg">Continue with this room</button>
+      <p id="sum"></p>
+    </div>
+  </form>
+  <section class="ui-card result" id="done" hidden>
+    <div class="ui-spread">
+      <div class="ui-stack ui-stack--sm"><h1 class="ui-title" id="done-title" tabindex="-1"></h1><p id="done-text"></p><p class="ui-muted">Next, what the party is for.</p></div>
+      <button class="ui-btn" type="button" id="change">Change room</button>
+    </div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.querySelector(s);
+  const SAT = 'Saturday 16 January, 2:00 pm', SUN = 'Sunday 17 January, 2:00 pm';
+  const rooms = [
+    { id: 'attic', name: 'The Clockmaker’s Attic', text: 'Stop forty clocks before they strike midnight.', length: '60 minutes', players: '4 to 10 players', level: 'Gentle, age 6 and up', price: 240 },
+    { id: 'train', name: 'Last Train to Harrow Bay', text: 'The driver is gone and the brakes are locked.', length: '75 minutes', players: '6 to 12 players', level: 'Tricky, age 8 and up', price: 288 },
+    { id: 'vault', name: 'The Vault', text: 'Four locks, one alarm, and a very patient guard.', length: '60 minutes', players: '4 to 8 players', level: 'Hard, age 12 and up', price: 272, full: true },
+  ];
+  if (ui.state === 'long') Object.assign(rooms[1], { name: 'Last Train to Harrow Bay, with the extra carriage for bigger parties', text: 'The driver is gone and the brakes are locked. Half of you search the engine while the other half work through the sleeping car, and you can only talk by whistle. There are two short crawls, one dark tunnel with a sudden noise, and a moving floor. Players who would rather sit it out can run the signal box, which has its own puzzles.' });
+
+  let sunday = false, before = null, picked = null;
+  const each = (r) => `$${r.price / 8}`;
+
+  function draw() {
+    $('#when').textContent = `Party for 8, ${sunday ? SUN : SAT}`;
+    $('#grid').innerHTML = rooms.map((r) => {
+      const full = r.full && !sunday;
+      const text = full ? `<p class="why" id="${r.id}-text">Full on Saturday 16 January. Free on Sunday at the same time.</p>`
+        : r.full ? `<p class="why" id="${r.id}-text">Your party moved to Sunday 17 January.</p><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-undo>Undo, back to Saturday</button>`
+        : `<p class="is-short" id="${r.id}-text">${r.text}</p>`;
+      return `<div class="ui-choice--card room${full ? ' is-full' : ''}">
+        <svg class="ui-art" viewBox="0 0 320 120" aria-hidden="true"><use href="#s-${r.id}"/></svg>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="room" value="${r.id}" aria-describedby="${r.id}-text ${r.id}-facts ${r.id}-price"${full ? ' disabled' : ''}${picked === r.id ? ' checked' : ''}><span>${r.name}</span></label>
+        <div class="room__text">${text}</div>
+        <dl class="facts" id="${r.id}-facts"><div><dt>Length</dt><dd>${r.length}</dd></div><div><dt>Group</dt><dd>${r.players}</dd></div><div><dt>Level</dt><dd>${r.level}</dd></div></dl>
+        <div class="price"><div id="${r.id}-price"><b class="ui-num">$${r.price}</b><span class="ui-num">${each(r)} each</span></div>${full ? '<button class="ui-btn" type="button" data-move>Move to Sunday</button>' : ''}</div>
+      </div>`;
+    }).join('');
+    /* Only a text that was really cut gets the button that opens it */
+    document.querySelectorAll('.is-short').forEach((p) => { if (p.scrollHeight > p.clientHeight + 2) p.insertAdjacentHTML('afterend', `<button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-more aria-expanded="false" aria-controls="${p.id}">Read all</button>`); });
+    sum();
+  }
+  function sum() {
+    const r = rooms.find((x) => x.id === picked);
+    $('#sum').innerHTML = r ? `<span>${r.name}</span> <b class="ui-num">$${r.price}</b>` : '';
+  }
+  const radio = (id) => $(`input[value="${id}"]`);
+  const showError = (on) => { $('#error').hidden = !on; };
+
+  $('#grid').addEventListener('change', (e) => { picked = e.target.value; showError(false); sum(); });
+  $('#grid').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if ('move' in b.dataset) { before = picked; sunday = true; picked = 'vault'; showError(false); draw(); radio('vault').focus(); hf.announce('Your party moved to Sunday 17 January, 2:00 pm. The Vault is chosen.'); }
+    else if ('undo' in b.dataset) { sunday = false; if (picked === 'vault') picked = before; draw(); $('[data-move]').focus(); hf.announce('Your party is back on Saturday 16 January, 2:00 pm.'); }
+    else { const p = b.previousElementSibling, open = p.classList.toggle('is-short'); b.textContent = open ? 'Read all' : 'Show less'; b.setAttribute('aria-expanded', !open); }
+  });
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!picked) { showError(true); hf.announce('Choose a room to go on.'); $('.when').scrollIntoView({ block: 'start' }); $('input[name="room"]:enabled').focus({ preventScroll: true }); return; }
+    const r = rooms.find((x) => x.id === picked);
+    $('#done-title').textContent = r.name; $('#done-text').textContent = `${sunday ? SUN : SAT}. ${r.length}, $${r.price} for 8.`;
+    $('#form').hidden = true; $('#done').hidden = false; $('#done-title').focus();
+  });
+  $('#change').addEventListener('click', () => { $('#done').hidden = true; $('#form').hidden = false; radio(picked).focus(); });
+
+  if (ui.state === 'chosen') picked = 'attic';
+  if (ui.state === 'moved') { sunday = true; picked = 'vault'; }
+  if (ui.state === 'error') showError(true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+</script>
+</body>
+</html>

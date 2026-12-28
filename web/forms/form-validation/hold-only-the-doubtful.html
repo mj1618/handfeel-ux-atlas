@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 renewals, Ashgrove Allotments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); }
+  .ui-pagehead__lead { max-width: none; }
+  .run { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .run[hidden] { display: none; }
+  section { margin-top: var(--sp-8); }
+  section > h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .held { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .held > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); align-content: center; padding: var(--sp-4); }
+  .held > li + li { border-top: 1px solid var(--line); }
+  .who { line-height: 20px; } .who b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .ask h3 { margin: 0; display: flex; gap: var(--sp-2); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ask h3 .ui-icon { margin-top: 2px; color: var(--warn); }
+  .ask p { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .ask p b { color: var(--text); font-weight: var(--fw-medium); }
+  .ask .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .ask .ui-input { width: 260px; height: var(--h-md); }
+  .ask .ui-error { flex-basis: 100%; }
+  .said { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-md); }
+  .said .ui-icon { color: var(--text-muted); } .said.is-good .ui-icon { color: var(--good); }
+  .said .ui-btn { margin-left: var(--sp-2); } .said:focus { outline: 0; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .tools h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .tools .ui-control { width: 240px; }
+  .tools h2 .ui-icon { display: inline; vertical-align: -4px; }
+  .more { margin-top: var(--sp-2); }
+  @media (max-width: 640px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .links { display: none; } section { margin-top: var(--sp-6); }
+    .held > li { grid-template-columns: minmax(0, 1fr); } .who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .who b { min-width: 0; }
+    .ask .acts .ui-btn { flex: 1 1 auto; } .ask .ui-input { width: 100%; height: var(--h-lg); } .tools .ui-control { width: 100%; } .ui-pagehead__actions, .ui-pagehead__actions .ui-btn { width: 100%; }
+    .said .ui-btn { margin-left: auto; } .ui-table--reflow tbody tr { padding-inline: 0 !important; column-gap: 0 !important; }
+  }
+  @media (max-width: 640px) { .ui-navbar { display: flex; padding: 0 var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">A</span>Ashgrove Allotments</a>
+  <nav class="ui-navbar__links links" aria-label="Main"><a class="ui-tab" href="#plots">Plots</a><a class="ui-tab" href="#people">People</a><a class="ui-tab" href="#renewals" aria-current="page">Renewals</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Wendeline Marsh">WM</span></div></header>
+<main class="wrap" id="top">
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="title">2027 renewals</h1></div><div class="ui-pagehead__actions" id="actions"></div><p class="ui-pagehead__lead ui-num" id="lead" style="white-space:normal"></p></div>
+  <div class="run" id="run" hidden><progress class="ui-progress" id="bar" max="200" value="0" aria-label="Sending renewals"></progress></div>
+  <section id="held-part" hidden aria-labelledby="held-title"><h2 id="held-title"></h2><ul class="held" id="held"></ul></section>
+  <section id="sent-part" aria-labelledby="sent-title"><div class="tools"><h2 id="sent-title"></h2><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" placeholder="Name or plot" aria-label="Find a renewal by name or plot"></div></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Plot</th><th class="is-num">Rent</th><th class="is-num" id="when">Sent</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm more" id="more"></button></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), el = (id) => document.getElementById(id);
+const FIRST = 'Ada Bram Cosima Dov Edda Farid Greta Hollis Ines Jory Kezia Lorcan Mirela Nils Odile Pell Quilla Rasmus Sunniva Teo'.split(' '), LAST = 'Ferreira Holm Achterberg Quist Marlow Obi Vance Tran Lindgren Pascoe Rowe Haddad'.split(' ');
+const SIZES = [60, 80, 100, 120, 160];
+const money = (n) => `$${n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })}`;
+const all = Array.from({ length: 200 }, (_, i) => ({ id: i, name: `${FIRST[(i * 7) % 20]} ${LAST[(i * 5 + Math.floor(i / 20)) % 12]}`, plot: i + 1, rent: SIZES[(i * 3) % 5] * 1.5, state: 'waiting' }));
+/* Three of the 200 are in doubt. Each says what is odd, shows the two facts to compare, and names its own ways on. */
+const mailOk = (v) => (!v.trim() ? 'Enter an email address.' : !v.includes('@') ? 'Add the @ and what comes after it.' : /@[^@.\s]+(\.[^@.\s]+)+$/.test(v.trim()) ? '' : 'Add the ending, such as .com');
+Object.assign(all[30], { name: 'Idris Vale', rent: 180, doubt: { ask: 'Is this really his new bank account?', facts: 'It was changed yesterday at 17:52, by email. Until then the rent came from the account ending <b>4471</b>. Now it would come from <b>0932</b>.', ways: [['Send with 0932', 'Rent comes from account 0932'], ['Send with 4471', 'Rent comes from account 4471, as before']] } });
+Object.assign(all[101], { name: 'Marguerite Achterberg-Lindqvist', rent: 2400, doubt: { ask: 'Is the rent $2,400?', facts: 'That is ten times last year. Then it was <b>$240</b>, and the plot is the same size.', ways: [['Send with $240', 'Rent is $240', 240], ['Send with $2,400', 'Rent is $2,400']] } });
+Object.assign(all[163], { name: 'Old Station Seed Club', rent: 240, doubt: { ask: 'Where should this one go?', facts: 'There is no email address, and the last letter came back on 14 December.', mail: true } });
+const held = () => all.filter((r) => r.state === 'held'), sent = () => all.filter((r) => r.state === 'sent'), asked = () => all.filter((r) => r.doubt && ['held', 'decided', 'sent', 'out'].includes(r.state));
+let phase = 'ready', showAll = false, timer, clock = '10:42';
+
+function head() {
+  const h = held().length, s = sent().length, out = all.filter((r) => r.state === 'out').length, going = all.filter((r) => r.state === 'decided').length, wait = all.filter((r) => r.state === 'waiting').length;
+  el('run').hidden = phase !== 'running'; el('bar').value = 200 - wait;
+  el('lead').textContent = phase === 'ready' ? 'Letters with the rent for each plot. Any that look wrong are held back for you, and the rest still go.'
+    : phase === 'running' ? `${s} of 200 sent${h ? `, ${h} held for you` : ''}`
+    : phase === 'stopped' ? `Stopped. ${s} sent, ${wait} not sent yet${h ? `, ${h} held for you` : ''}.`
+    : h ? `${s} sent today at ${clock}. ${h} held, because something looks wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
+  el('actions').innerHTML = phase === 'ready' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Send 200 renewals</button>' : phase === 'running' ? '<button type="button" class="ui-btn" id="stop">Stop sending</button>' : phase === 'stopped' ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Send the other ${wait}</button>` : '';
+  el('held-title').textContent = h ? `${h} held for you` : 'Nothing is held any more'; el('held-part').hidden = !asked().length;
+}
+function item(r) {
+  const li = document.createElement('li'), d = r.doubt; li.dataset.id = r.id;
+  const who = `<div class="who"><b>${ui.escape(r.name)}</b><span class="ui-num">Plot ${r.plot}, ${money(r.now ?? r.rent)}</span></div>`;
+  if (r.state === 'held') {
+    li.innerHTML = `${who}<div class="ask"><h3>${ui.icon('pause', 'sm')}<span>${d.ask}</span></h3><p>${d.facts}</p><div class="acts">${d.mail ? `<input class="ui-input" id="mail" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-label="Email address for ${ui.escape(r.name)}"><button type="button" class="ui-btn" data-mail>Save and send</button>` : d.ways.map((w, i) => `<button type="button" class="ui-btn" data-way="${i}">${w[0]}</button>`).join('')}<button type="button" class="ui-btn ui-btn--ghost" data-out>Leave out</button></div></div>`;
+    li.setAttribute('aria-label', `${r.name}, held`);
+  } else {
+    const good = r.state !== 'out';
+    li.innerHTML = `${who}<div class="said${good ? ' is-good' : ''}" tabindex="-1">${ui.icon(good ? 'check' : 'minus')}<span>${r.state === 'out' ? 'Left out. Nothing was sent.' : `${r.state === 'decided' ? 'Goes out in a few seconds.' : `Sent at ${r.at}.`} <span class="ui-muted">${ui.escape(r.how)}</span>`}</span>${r.state === 'sent' ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-back>${r.state === 'out' ? 'Put back' : 'Undo'}</button>`}</div>`;
+    li.removeAttribute('aria-label');
+  }
+  return li;
+}
+function heldList() { el('held').replaceChildren(...asked().map(item)); }
+/* One answer changes one row. The row keeps its height, so the next question does not slide under the pointer. */
+function redraw(r, focus) { const old = $(`#held > [data-id="${r.id}"]`), li = item(r); if (!old) return heldList(); if (r.state !== 'held') li.style.minHeight = `${old.offsetHeight}px`; old.replaceWith(li); if (focus) ($('.said', li) ?? $('button, input', li)).focus({ preventScroll: true }); }
+function decide(r, how, rent) { r.state = 'decided'; r.how = how; r.now = rent; redraw(r, true); head(); ui.say(`${r.name}: goes out in a few seconds. ${held().length} still held`); clearTimeout(r.timer); r.timer = setTimeout(() => { r.state = 'sent'; r.at = '10:44'; const f = $(`#held > [data-id="${r.id}"]`)?.contains(document.activeElement); redraw(r, f); head(); rows(); }, 6000); }
+el('held').addEventListener('click', (e) => {
+  const li = e.target.closest('[data-id]'), r = li && all[li.dataset.id]; if (!r) return;
+  const w = e.target.closest('[data-way]');
+  if (w) { const [, how, rent] = r.doubt.ways[w.dataset.way]; decide(r, how, rent); }
+  if (e.target.closest('[data-out]')) { r.state = 'out'; redraw(r, true); head(); ui.say(`${r.name} left out`); }
+  if (e.target.closest('[data-back]')) { clearTimeout(r.timer); r.state = 'held'; delete r.now; redraw(r, true); head(); ui.say(`${r.name} is held again`); }
+  if (e.target.closest('[data-mail]')) mail(r);
+});
+function mail(r) {
+  const i = el('mail'), bad = mailOk(i.value); $('.ui-error', i.parentNode)?.remove();
+  if (bad) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'mail-err'); i.parentNode.insertAdjacentHTML('beforeend', `<p class="ui-error" id="mail-err">${ui.icon('alert', 'sm')}<span>${bad}</span></p>`); return i.focus(); }
+  decide(r, `To ${i.value.trim()}`);
+}
+el('held').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'mail') mail(all[e.target.closest('[data-id]').dataset.id]); });
+el('held').addEventListener('input', (e) => { if (e.target.id === 'mail' && e.target.hasAttribute('aria-invalid') && !mailOk(e.target.value)) { e.target.removeAttribute('aria-invalid'); el('mail-err')?.remove(); } });
+
+function rows() {
+  const q = el('find').value, ready = phase === 'ready', base = ready ? all : sent(), hit = base.filter((r) => ui.matches(`${r.name} plot ${r.plot}`, q)), n = showAll ? hit.length : 6;
+  el('sent-title').textContent = ready ? '200 letters' : `${base.length} sent`; el('sent-part').hidden = false; el('when').textContent = ready ? 'Goes to' : 'Sent';
+  el('rows').innerHTML = hit.slice(0, n).map((r) => `<tr><td data-m="title">${ui.escape(r.name)}</td><td data-m="meta" class="ui-num">Plot ${r.plot}</td><td data-m="end" class="is-num">${money(r.now ?? r.rent)}</td><td data-m="meta-end" class="is-num">${ready ? (r.doubt?.mail ? 'No address' : 'Email') : r.at ?? clock}</td></tr>`).join('') || `<tr><td colspan="4" class="ui-muted" data-m="title">${q ? `Nobody called “${ui.escape(q)}” ${ready ? 'in the list' : 'among those sent'}${held().some((r) => ui.matches(`${r.name} plot ${r.plot}`, q)) ? '. That one is held, see above' : ''}.` : 'The first one is on its way.'}</td></tr>`;
+  el('more').hidden = hit.length <= 6 || phase === 'running'; el('more').textContent = showAll ? 'Show fewer' : `Show all ${hit.length}`;
+}
+el('find').addEventListener('input', rows); el('more').onclick = () => { showAll = !showAll; rows(); };
+
+/* Sending runs on past a doubtful one: it steps aside, can be answered at once, and the count goes on. */
+function tick() {
+  for (let k = 0; k < 4; k++) { const r = all.find((x) => x.state === 'waiting'); if (!r) break; if (r.doubt) { r.state = 'held'; el('held').append(item(r)); ui.say(`${r.name} is held. The rest go on`); } else r.state = 'sent'; }
+  if (!all.some((x) => x.state === 'waiting')) { phase = 'over'; clearInterval(timer); ui.say(`${sent().length} sent, ${held().length} held for you`); }
+  head(); rows();
+}
+el('actions').addEventListener('click', (e) => {
+  if (e.target.closest('#go')) { phase = 'running'; head(); rows(); el('stop').focus({ preventScroll: true }); timer = setInterval(tick, 110); ui.say('Sending 200 renewals'); }
+  else if (e.target.closest('#stop')) { clearInterval(timer); phase = 'stopped'; head(); rows(); el('go').focus({ preventScroll: true }); ui.say(el('lead').textContent); }
+});
+const upTo = (n) => all.forEach((r, i) => { r.state = i < n ? (r.doubt ? 'held' : 'sent') : 'waiting'; });
+const start = {
+  held: () => { phase = 'over'; upTo(200); },
+  ready: () => {},
+  running: () => { phase = 'running'; upTo(84); if (!hf.preview) timer = setInterval(tick, 110); },
+  stopped: () => { phase = 'stopped'; upTo(120); },
+  'all-dealt-with': () => { phase = 'over'; upTo(200); Object.assign(all[30], { state: 'sent', at: '10:44', how: 'Rent comes from account 4471, as before' }); Object.assign(all[101], { state: 'sent', at: '10:44', now: 240, how: 'Rent is $240' }); all[163].state = 'out'; },
+};
+addEventListener('DOMContentLoaded', () => { (start[ui.state] ?? start.held)(); head(); heldList(); rows(); });
+</script>
+</body>
+</html>

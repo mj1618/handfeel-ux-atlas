@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline messages: note in the section</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 1064px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 24px; align-items: start; }
+  .side { display: grid; gap: 24px; }
+  .ui-card__head { padding-right: 16px; }
+  .ui-card__head small { font-size: var(--fs-13); color: var(--text-muted); }
+  .ui-card__title:focus { outline: 0; } .ui-card__title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .state { color: var(--text-muted); font-size: var(--fs-13); }
+
+  /* The note sits between the heading of the section and its content */
+  .slot { padding: 12px 12px 8px; }
+  .slot:empty { display: none; }
+  .note__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+  .note .ui-alert__body > p:not(.ui-alert__title) { color: var(--text); }
+  .note__list { list-style: none; margin: 6px 0 0; padding: 0; }
+  .note__list li { display: flex; align-items: center; gap: 4px 12px; min-height: 40px; padding: 4px 0; border-top: 1px solid color-mix(in oklab, var(--_c) 22%, var(--surface)); }
+  .note__list li > span { flex: 1; min-width: 0; }
+  .note__list .is-done { color: var(--text-muted); }
+  .note--later { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .note--later .ui-icon { color: var(--warn); } .note--later p { margin: 0; flex: 1; }
+
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    main { padding: 16px 0 32px; gap: 16px; } .ui-pagehead { padding: 0 16px; } .cols, .side { gap: 16px; }
+    .ui-card { border-inline: 0; border-radius: 0; }
+    .note__list li { padding: 8px 0; }
+    .ui-list__row .ui-two > span { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Drills and saws</h1></div></header>
+  <div class="cols">
+    <section class="ui-card" aria-labelledby="h-tools">
+      <div class="ui-card__head"><h2 class="ui-card__title" id="h-tools" tabindex="-1">Tools</h2><small id="shown"></small></div>
+      <div class="slot" id="slot-tools"></div>
+      <ul class="ui-list" id="tools"></ul>
+    </section>
+    <div class="side">
+      <section class="ui-card" aria-labelledby="h-res">
+        <div class="ui-card__head"><h2 class="ui-card__title" id="h-res" tabindex="-1">Reserved next</h2></div>
+        <div class="slot" id="slot-res"></div>
+        <ul class="ui-list" id="res"></ul>
+      </section>
+      <section class="ui-card" aria-labelledby="h-back">
+        <div class="ui-card__head"><h2 class="ui-card__title" id="h-back">Due back today</h2></div>
+        <ul class="ui-list">
+          <li class="ui-list__row"><div class="ui-two"><span>Band saw 1</span><small>Priyanka Raghunathan</small></div></li>
+          <li class="ui-list__row"><div class="ui-two"><span>Demolition hammer 1</span><small>Bartholomew Okonkwo-Lindqvist</small></div></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s) => document.querySelector(s);
+  const TOOLS = [
+    ['Circular saw 3', 'Shelf B1', 'Reserved from Thursday', 'saw'], ['Cordless drill 9', 'Shelf B3', 'On the shelf', 'test'], ['Cordless right-angle drill 12 with two batteries and charger', 'Shelf B3', 'On the shelf', ''],
+    ['Hammer drill 2', 'Shelf B5', 'Out until 4 January', ''], ['Hammer drill 4', 'Shelf B5', 'On the shelf', 'test'], ['Jigsaw 7', 'Shelf C1', 'On the shelf', 'saw blade'],
+    ['Mitre saw 2', 'Shelf C4', 'On the shelf', 'saw'], ['Tile saw 1', 'Shelf C6', 'On the shelf', 'saw'],
+  ];
+  let only = '';
+  function list() {
+    const rows = TOOLS.filter((t) => !only || t[3].split(' ').includes(only));
+    $('#tools').innerHTML = rows.map((t) => `<li class="ui-list__row"><div class="ui-two"><span>${t[0]}</span><small>${t[1]}</small></div><span class="ui-list__end state">${t[2]}</span></li>`).join('');
+    $('#shown').textContent = only ? `${rows.length} of ${TOOLS.length}` : `${TOOLS.length} tools`;
+  }
+  let promised = [['Circular saw 3', 'Margit Halloran', 'Thu 31 Dec'], ['Circular saw 3', 'Dov Marchetti', 'Thu 31 Dec'], ['Mitre saw 2', 'Ailsa Brennan', 'Sat 2 Jan']];
+  const reserved = () => { $('#res').innerHTML = promised.map((r) => `<li class="ui-list__row"><div class="ui-two"><span>${r[0]}</span><small>${r[1]}</small></div><span class="ui-list__end state ui-num">${r[2]}</span></li>`).join(''); };
+
+  /* The note. Title, one line, then what to do. Only one per section. */
+  const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
+  function note(where, n, first) {
+    const slot = $('#slot-' + where), had = slot.contains(document.activeElement); slot.replaceChildren();
+    if (!n) { if (had) $(where === 'tools' ? '#h-tools' : '#h-res').focus(); return; }
+    const el = document.createElement('div'); el.className = `note ui-alert ui-alert--${n.tone}`; el.setAttribute('role', 'group'); el.setAttribute('aria-label', n.title);
+    el.innerHTML = `${ui.icon(ICON[n.tone])}<div class="ui-alert__body"><p class="ui-alert__title">${n.title}</p>${n.text ? `<p>${n.text}</p>` : ''}${n.html ?? ''}${n.actions ? `<div class="note__actions">${n.actions.map((a, i) => `<button class="ui-btn ui-btn--sm${i ? ' ui-btn--link' : ''}" data-i="${i}"${a.menu ? ` data-ui-menu="${a.menu}"` : ''}>${a.label}${a.menu ? ui.icon('chevron-down', 'sm') : ''}</button>`).join('')}</div>` : ''}</div>${n.close ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-close aria-label="Dismiss: ${n.title}">${ui.icon('x', 'sm')}</button>` : ''}`;
+    slot.append(el);
+    const born = performance.now();
+    el.querySelectorAll('[data-i]').forEach((b) => { const a = n.actions[b.dataset.i]; if (a.run) b.onclick = () => { if (first || performance.now() - born > 500) a.run(b); }; });
+    const x = el.querySelector('[data-close]'); if (x) x.onclick = () => { note(where, null); hf.announce('Dismissed'); };
+    n.ready?.(el);
+    if (!first) { hf.announce(`${n.title}. ${n.text ?? ''}`); if (had) (el.querySelector('button') ?? $('#h-' + (where === 'tools' ? 'tools' : 'res'))).focus({ preventScroll: true }); }
+  }
+  const wait = (b, fn) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); fn(); }, 650); };
+  const toggle = (key, show, all) => ({ label: show, run: (b) => { only = only ? '' : key; list(); b.textContent = only ? all : show; hf.announce($('#shown').textContent); } });
+
+  const N = {
+    warning: () => ({ tone: 'warn', title: '2 drills need a safety test before Friday 15 January', text: 'Cordless drill 9 and Hammer drill 4. After that day they cannot be lent.', actions: [
+      { label: 'Book the test', run: (b) => wait(b, () => { only = ''; list(); note('tools', N.booked()); }) }, toggle('test', 'Show them', 'Show all tools'),
+      { label: 'Remind me on 4 January', run: () => { only = ''; list(); later(); } }] }),
+    booked: () => ({ tone: 'good', title: 'The test is booked for Tuesday 12 January', text: 'Both drills, 9 am at the library. You can lend them until then.', close: true, actions: [{ label: 'Cancel the booking', run: () => note('tools', N.warning()) }] }),
+    error: () => ({ tone: 'bad', title: 'This list stopped at 9:40 am', text: 'We lost the connection, so newer loans are missing. Check the shelf before you promise a tool.', actions: [{ label: 'Try again', run: (b) => wait(b, () => note('tools', N.error2())) }] }),
+    error2: () => ({ tone: 'bad', title: 'This list stopped at 9:40 am', text: 'Still no connection at 10:42 am. Newer loans are missing, so check the shelf before you promise a tool.', actions: [{ label: 'Try again', run: (b) => wait(b, () => { TOOLS[6][2] = 'Out until 4 January'; note('tools', null); list(); $('#shown').textContent = 'Up to date, 10:43 am'; hf.announce('The list is up to date again'); }) }] }),
+    info: () => ({ tone: 'info', title: 'Members bring their own saw blades', text: 'New since 1 December. Mention it when you lend a saw.', close: true, actions: [toggle('saw', 'Show the saws', 'Show all tools')] }),
+    success: () => ({ tone: 'good', title: 'All 4 saws passed their safety test', text: 'Tested on Friday 18 December. The next test is in June.', close: true, actions: [toggle('saw', 'Show the saws', 'Show all tools')] }),
+    narrow: () => ({ tone: 'warn', title: 'Circular saw 3 is promised twice', text: 'Margit Halloran and Dov Marchetti both have it for Thursday 31 December.', actions: [{ label: 'Choose who gets it', menu: 'm-who' }] }),
+  };
+  function later() {
+    const slot = $('#slot-tools'); slot.innerHTML = `<div class="note--later">${ui.icon('alert', 'sm')}<p>Safety test for 2 drills, due by 15 January</p><button class="ui-btn ui-btn--link ui-btn--sm">Open</button></div>`;
+    slot.querySelector('button').onclick = () => { note('tools', N.warning()); $('#slot-tools button').focus(); }; slot.querySelector('button').focus({ preventScroll: true });
+    hf.announce('Put away. The full note is back on 4 January.');
+  }
+  /* Several facts at once become one note with a list, the worst first */
+  const FACTS = [
+    { text: 'Loans after 9:40 am are missing from this list', act: 'Try again', done: 'Up to date at 10:43 am' },
+    { text: '2 drills need a safety test before 15 January', act: 'Book the test', done: 'Test booked for 12 January' },
+    { text: 'Jigsaw 7 has no blade', act: 'Blade replaced', done: 'Jigsaw 7 has a blade again' },
+    { text: 'Circular saw 3 is promised twice on Thursday', act: 'Give it to Margit', done: 'Margit gets it, Dov is next' },
+    { text: 'Shelf B3 moves to the back room on Monday', act: 'Got it', done: 'Noted' },
+  ];
+  function several(first, all) {
+    const left = FACTS.filter((f) => !f.ok).length;
+    note('tools', { tone: FACTS[0].ok ? 'warn' : 'bad', title: left ? `${left} ${left === 1 ? 'thing' : 'things'} to sort out with these tools` : 'All sorted out', close: !left, ...(left ? {} : { tone: 'good' }),
+      html: `<ul class="note__list">${FACTS.slice(0, all ? 5 : 3).map((f, i) => `<li class="${f.ok ? 'is-done' : ''}"><span>${f.ok ? f.done : f.text}</span>${f.ok ? ui.icon('check', 'sm') : `<button class="ui-btn ui-btn--sm" data-f="${i}">${f.act}</button>`}</li>`).join('')}</ul>${all ? '' : '<div><button class="ui-btn ui-btn--link ui-btn--sm" data-all>Show 2 more</button></div>'}`,
+      ready: (el) => {
+        el.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => wait(b, () => { FACTS[b.dataset.f].ok = true; several(false, all); ($('#slot-tools [data-f]') ?? $('#h-tools')).focus({ preventScroll: true }); }); });
+        const more = el.querySelector('[data-all]'); if (more) more.onclick = () => { several(false, true); $('#slot-tools [data-f="3"]')?.focus({ preventScroll: true }); };
+      } }, first);
+  }
+  document.addEventListener('click', (e) => {
+    const who = e.target.closest('[data-who]')?.dataset.who; if (!who) return;
+    const before = promised, other = who === 'Margit' ? 'Dov' : 'Margit', full = { Margit: 'Margit Halloran', Dov: 'Dov Marchetti' };
+    promised = [['Circular saw 3', full[who], 'Thu 31 Dec'], ['Mitre saw 2', 'Ailsa Brennan', 'Sat 2 Jan'], ['Circular saw 3', full[other], 'Fri 8 Jan']]; reserved();
+    note('res', { tone: 'good', title: `${who} gets it on Thursday`, text: `${other} is next, from Friday 8 January. We have not told ${other} yet.`, close: true, actions: [{ label: 'Undo', run: () => { promised = before; reserved(); note('res', N.narrow()); } }] });
+    setTimeout(() => $('#slot-res button')?.focus({ preventScroll: true }), 0);
+  });
+
+  list();
+  if (ui.state === 'narrow') note('res', N.narrow(), true); else promised[1] = ['Tile saw 1', 'Dov Marchetti', 'Fri 1 Jan'];
+  reserved();
+  if (ui.state === 'several') several(true); else if (ui.state !== 'narrow') note('tools', (N[ui.state] ?? N.warning)(), true);
+});
+</script>
+<div class="ui-menu" id="m-who" popover aria-label="Who gets Circular saw 3"><button class="ui-menu__item" data-who="Margit"><span class="ui-two"><span>Margit Halloran</span><small>Asked on 14 December</small></span></button><button class="ui-menu__item" data-who="Dov"><span class="ui-two"><span>Dov Marchetti</span><small>Asked on 19 December</small></span></button></div>
+</body>
+</html>

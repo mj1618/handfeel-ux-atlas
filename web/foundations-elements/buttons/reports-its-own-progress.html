@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A button that reports its own progress, Fernlight Ceramics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 560px; margin: 0 auto; padding: var(--sp-8) var(--sp-4); display: grid; gap: var(--sp-6); }
+  .wrap h2 { margin: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top p { margin: 2px 0 0; color: var(--text-muted); }
+  .note { margin-top: var(--sp-4); }
+  .note__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .foot, .ui-list__row { user-select: none; }
+  .foot { justify-content: space-between; gap: var(--sp-3) var(--sp-4); min-height: 60px; }
+  .tell { margin: 0; flex: 1 1 0; min-width: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-wrap: pretty; }
+  .is-bad { color: var(--bad) !important; }
+  .ui-list__row { align-items: center; } .ui-list__row small { white-space: normal; }
+
+  /* Every label lies in the same cell, so the button is as wide as its longest one and never moves. */
+  .says { display: grid; justify-items: center; align-items: center; }
+  .says > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; visibility: hidden; }
+  [data-now="idle"] .is-idle, [data-now="working"] .is-working, [data-now="done"] .is-done, [data-now="failed"] .is-failed, [data-now="other"] .is-other { visibility: visible; }
+  .says .ui-icon { width: 16px; height: 16px; stroke-width: 1.9; }
+  .turn { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ui-spin .7s linear infinite; }
+  .ui-btn[data-now="working"] { cursor: progress; }
+  .ui-btn--primary[data-now="working"] { background: color-mix(in oklab, var(--primary) 86%, var(--primary-mix)); color: var(--on-primary); }
+  .ui-btn[data-now="working"]:not(.ui-btn--primary) { background: var(--surface-2); }
+  .ui-btn[data-now="done"], .ui-btn[data-now="done"]:hover { cursor: default; background: color-mix(in oklab, var(--good) 11%, var(--surface)); border-color: transparent; color: var(--good); }
+  @media (prefers-reduced-motion: reduce) { .turn { animation-duration: 1.6s !important; } }
+  @media (max-width: 640px) { .foot { flex-direction: column; align-items: stretch; } .foot .tell { flex: none; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<!-- handfeel:component:start -->
+<section class="ui-card" aria-labelledby="t1">
+  <div class="ui-card__body top">
+    <h1 id="t1">Glaze firing, Thursday 31 December</h1><p>Kiln 2 loads at 8:00 am. 6 people are waiting to hear.</p>
+    <div class="ui-field note"><label class="ui-label" for="note">Note for everyone</label>
+      <textarea class="ui-textarea" id="note" rows="2" style="min-height:64px">Please wipe the glaze off the base of your pieces by Wednesday night.</textarea>
+      <div class="note__foot"><p class="tell" id="noteTell" role="status"></p><button class="ui-btn ui-btn--sm" id="save" data-now="idle" aria-describedby="noteTell"><span class="says"><span class="is-idle">Save note</span><span class="is-working"><i class="turn"></i>Saving</span><span class="is-done"><i data-ui-icon="check"></i>Saved</span><span class="is-failed">Try again</span></span></button></div>
+    </div>
+  </div>
+  <div class="ui-card__foot foot"><p class="tell" id="mainTell" role="status">Everyone gets an email with the note.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="main" data-now="idle" aria-describedby="mainTell"><span class="says"><span class="is-idle">Confirm firing</span><span class="is-working"><i class="turn"></i>Confirming</span><span class="is-done"><i data-ui-icon="check"></i>Confirmed</span><span class="is-failed">Try again</span></span></button></div>
+</section>
+<section class="ui-card" aria-labelledby="t2">
+  <div class="ui-card__head"><h2 class="ui-card__title" id="t2">Also to confirm this week</h2></div>
+  <ul class="ui-list" id="list"></ul>
+</section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ROWS = [
+    { id: 'bisque', name: 'Bisque firing, Tuesday 29 December', sub: 'Kiln 1, 5 people', done: '5 people emailed at 2:41 pm', does: 'slow' },
+    { id: 'raku', name: 'Raku firing, Friday 1 January', sub: 'Yard kiln, 2 people', done: '2 people emailed at 2:41 pm', does: 'fails-once' },
+    { id: 'lustre', name: 'Lustre firing, Saturday 2 January', sub: 'Kiln 3, 1 person', does: 'refused' }];
+  $('#list').innerHTML = ROWS.map((r) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span id="${r.id}-n">${r.name}</span><small id="${r.id}-t" role="status">${r.sub}</small></span>
+    <button class="ui-btn ui-btn--sm" id="${r.id}" data-now="idle" aria-describedby="${r.id}-n ${r.id}-t"><span class="says"><span class="is-idle">Confirm</span><span class="is-working"><i class="turn"></i>Confirming</span><span class="is-done">${ui.icon('check')}Confirmed</span><span class="is-failed">Try again</span><span class="is-other">Pick a day</span></span></button></li>`).join('');
+
+  /** One button, one job. A press while it works or once it is done does nothing. */
+  function job(btn, tell, { work, done, failed, said, again }) {
+    const first = tell.innerHTML;
+    const set = (now, text, bad) => { btn.dataset.now = now; if (now === 'working' || now === 'done') btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled'); if (text !== undefined) { tell.textContent = text; tell.classList.toggle('is-bad', !!bad); } };
+    let tries = 0, back;
+    const run = async () => {
+      if (/working|done/.test(btn.dataset.now) && !(again && btn.dataset.now === 'done')) return;
+      clearTimeout(back); set('working', first); ui.say(said.working);
+      const slow = setTimeout(() => { tell.textContent = 'Slow today. You can leave this page, it carries on.'; }, 4000);
+      const r = await work(++tries); clearTimeout(slow);
+      if (r.ok) { set('done', done); ui.say(said.done); if (again) back = setTimeout(() => set('idle', ''), 2000); }
+      else { set(r.other ? 'other' : 'failed', r.why, true); }
+    };
+    btn.onclick = () => { if (btn.dataset.now === 'other') return ui.toast('Kiln 3 is free on Monday 4 and Wednesday 6 January', { kind: 'info' }); run(); };
+    return { set, run, reset: () => { clearTimeout(back); if (btn.dataset.now === 'done') set('idle', ''); } };
+  }
+  const T = { hold: false };
+  const main = job($('#main'), $('#mainTell'), { work: async () => { await wait(T.hold ? 6e4 : 1600); return { ok: true }; }, done: 'All 6 people were emailed at 2:41 pm.', said: { working: 'Confirming', done: 'Glaze firing confirmed' } });
+  const save = job($('#save'), $('#noteTell'), { work: async () => { await wait(700); return { ok: true }; }, done: '', again: true, said: { working: 'Saving note', done: 'Note saved' } });
+  $('#note').addEventListener('input', save.reset);
+  const jobs = Object.fromEntries(ROWS.map((r) => [r.id, job($(`#${r.id}`), $(`#${r.id}-t`), {
+    work: async (n) => {
+      await wait(r.does === 'slow' ? 7000 : 1400);
+      if (r.does === 'refused') return { other: true, why: 'Somebody booked Kiln 3 at 2:38 pm. This one needs another day.' };
+      return r.does === 'fails-once' && n === 1 ? { why: 'The kiln did not answer. Nothing was confirmed.' } : { ok: true };
+    }, done: r.done, said: { working: 'Confirming', done: `${r.name} confirmed` } })]));
+  document.addEventListener('ui:state', ({ detail: { state } }) => {
+    if (hf.preview && state === 'default') { state = 'working'; jobs.bisque.set('done', ROWS[0].done); jobs.raku.set('failed', 'The kiln did not answer. Nothing was confirmed.', true); }
+    if (state === 'working') { T.hold = true; main.run(); }
+    if (state === 'done') { main.set('done', 'All 6 people were emailed at 2:41 pm.'); jobs.bisque.set('done', ROWS[0].done); }
+    if (state === 'failed') { main.set('failed', 'No connection, so nothing was sent. Your note is still here.', true); jobs.raku.set('failed', 'The kiln did not answer. Nothing was confirmed.', true); jobs.lustre.set('other', 'Somebody booked Kiln 3 at 2:38 pm. This one needs another day.', true); }
+  });
+})();
+</script>
+</body>
+</html>

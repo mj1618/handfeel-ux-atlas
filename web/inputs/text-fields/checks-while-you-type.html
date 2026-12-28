@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text fields: checks as you type</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The same small setting for every option of this type */
+  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
+  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fields { display: grid; gap: 24px; padding: 24px; }
+  .fields .ui-help, .fields .ui-error { min-height: 18px; }
+  .ui-label { justify-content: flex-start; }
+  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
+  .said:empty { display: none; }
+  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
+  @media (max-width: 640px) {
+    body { background: var(--surface); }
+    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
+    .tree, .fields, .actions { padding-inline: 16px; }
+    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
+  }
+  .answer { min-height: 24px; font-size: var(--fs-13); line-height: 20px; display: grid; gap: 8px; }
+  .answer p { margin: 0; display: flex; gap: 6px; } .answer p .ui-icon { margin-top: 2px; }
+  .is-taken p { color: var(--bad); } .is-free p .ui-icon { color: var(--good); } .is-offline p .ui-icon { color: var(--warn); }
+  .answer .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; } .is-checking p { color: var(--text-muted); }
+  .offers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .offers .ui-btn { font-weight: var(--fw-regular); }
+  .ui-control__addon { font-size: var(--fs-14); }
+  @media (max-width: 640px) {
+    .stem.ui-control { height: auto; flex-wrap: wrap; gap: 0; padding-top: 0; }
+    .stem .ui-control__addon { flex: 0 0 calc(100% + 22px); margin: 0 -11px; padding-block: 7px; border-right: 0; border-bottom: 1px solid var(--line); border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; }
+    .stem > .ui-input.ui-input.ui-input { height: var(--h-xl); }
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+<!-- handfeel:component:start -->
+<form class="ui-card" aria-labelledby="h" novalidate>
+  <header class="tree">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
+    <div><h1 id="h">A page for tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
+  </header>
+  <div class="fields">
+    <div class="ui-field"><label class="ui-label" for="title">Name of the page</label><p class="ui-help" id="title-msg">Shown in large letters at the top.</p>
+      <input class="ui-input" id="title" name="title" aria-describedby="title-msg" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="addr" id="addr-label">Address of the page</label><p class="ui-help" id="addr-msg"></p>
+      <div class="ui-control stem"><label class="ui-control__addon" for="addr" id="stem">larkrise.example/</label><input class="ui-input" id="addr" name="address" aria-labelledby="addr-label" aria-describedby="stem addr-msg addr-answer" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></div>
+      <div class="answer" id="addr-answer"></div></div>
+  </div>
+  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Open the page</button><p class="said" id="said"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const PAUSE = 400, MIN = 3, MAX = 40, HINT = 'People reach it from the code on the tag. Letters, numbers and hyphens.';
+const state = new URLSearchParams(location.search).get('state') ?? 'taken';
+
+/* The pretend server. "first-blossom" is free when you ask and gone when you save, as can happen. */
+const TAKEN = new Set(['grandads-bramley', 'the-old-bramley', 'old-bramley', 'bramley', 'granny-wren', 'tree-14', 'orchard', 'visit', 'map', 'bees', 'grandads-bramley-1968']);
+let reach = state !== 'offline', asked = 0;
+const ask = (name, saving) => new Promise((yes, no) => setTimeout(() => {
+  if (!reach || !navigator.onLine) return no(new Error('no answer'));
+  if (saving && name === 'first-blossom') TAKEN.add(name);
+  const ideas = [`${name}-14`, `${name}-1968`, `${name}-by-the-hives`, `${name}-larkrise`].filter((n) => n.length <= MAX && !TAKEN.has(n)).slice(0, 2);
+  yes({ free: !TAKEN.has(name), ideas });
+}, state === 'checking' ? 1e7 : 650 + (asked++ % 3) * 150));
+
+const title = $('#title'), addr = $('#addr'), msg = $('#addr-msg'), box = $('#addr-answer'), go = $('#go');
+const known = new Map(); // answers of this visit, so going back to a name is instant
+let ticket = 0, timer, slow, now = 'idle', own = false, last = '';
+const clean = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').replace(/[\s_./]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-').replace(/^-/, '').slice(0, MAX);
+
+function rule(error) { msg.className = error ? 'ui-error' : 'ui-help'; if (error) msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; else msg.textContent = HINT; if (error) addr.setAttribute('aria-invalid', 'true'); }
+function answer(kind, name, more = {}) {
+  now = kind; box.className = `answer is-${kind}`; clearTimeout(slow);
+  if (kind === 'taken') addr.setAttribute('aria-invalid', 'true'); else addr.removeAttribute('aria-invalid');
+  const line = (icon, text) => `<p>${icon}<span>${text}</span></p>`, b = `<b>${ui.escape(name)}</b>`;
+  if (kind === 'idle') box.innerHTML = '';
+  if (kind === 'checking') { box.innerHTML = line('<span class="ui-spinner"></span>', 'Checking'); slow = setTimeout(() => { box.innerHTML = line('<span class="ui-spinner"></span>', 'Still checking. You can carry on, we check again when you save.'); }, 5000); }
+  if (kind === 'free') box.innerHTML = line(ui.icon('check', 'sm'), `${b} is free`);
+  if (kind === 'taken') {
+    box.innerHTML = line(ui.icon('x', 'sm'), more.late ? `Somebody took ${b} a moment ago` : `${b} is taken`)
+      + (more.ideas.length ? `<div class="offers"><span class="ui-muted" id="free-now">Free now</span>${more.ideas.map((n) => `<button type="button" class="ui-btn ui-btn--sm" data-name="${n}" aria-label="Use ${n}">${n}</button>`).join('')}</div>` : '');
+  }
+  if (kind === 'offline') box.innerHTML = line(ui.icon('alert', 'sm'), 'We cannot check this right now. Carry on, we check it when you save.') + '<div class="offers"><button type="button" class="ui-btn ui-btn--sm" id="again">Check again</button></div>';
+  // Read aloud: the answer only, not every "Checking"
+  const text = { free: `${name} is free`, taken: `${more.late ? `Somebody took ${name} a moment ago` : `${name} is taken`}. ${more.ideas?.length ?? 0} free ones below.`, offline: 'We cannot check this right now. You can carry on.' }[kind];
+  if (text && text !== last && !more.quiet) hf.announce(text); last = text ?? last;
+}
+async function check(name, { saving, quiet } = {}) {
+  const mine = ++ticket; clearTimeout(timer); const old = known.get(name);
+  if (old && !saving) return answer(old.free ? 'free' : 'taken', name, { ...old, quiet });
+  answer('checking', name);
+  try {
+    const r = await ask(name, saving); if (mine !== ticket) return; // an answer to an older question is dropped
+    known.set(name, r); r.ideas.forEach((n) => known.set(n, { free: true, ideas: [] })); answer(r.free ? 'free' : 'taken', name, { ...r, quiet, late: saving && !r.free && old?.free });
+  } catch { if (mine === ticket) answer('offline', name, { quiet }); }
+}
+function later() {
+  ++ticket; clearTimeout(timer); rule(); answer('idle'); $('#said').textContent = ''; const name = addr.value;
+  if (name.replace(/-$/, '').length >= MIN) timer = setTimeout(() => check(name.replace(/-$/, '')), PAUSE);
+}
+addr.oninput = () => {
+  const at = clean(addr.value.slice(0, addr.selectionStart)).length, v = clean(addr.value); if (v !== addr.value) { addr.value = v; addr.setSelectionRange(at, at); }
+  own = !!v; later();
+};
+addr.onblur = () => { addr.value = addr.value.replace(/-$/, ''); if (addr.value && addr.value.length < MIN) { rule(`Use at least ${MIN} characters.`); hf.announce(`Use at least ${MIN} characters.`); } };
+title.oninput = () => { if (!own) { addr.value = clean(title.value).replace(/-$/, ''); later(); } }; // follows the name until somebody writes their own
+box.onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; addr.focus();
+  if (b.dataset.name) { addr.value = b.dataset.name; own = true; check(addr.value); } else { reach = true; check(addr.value); }
+};
+$('form').onsubmit = async (e) => {
+  e.preventDefault(); if (go.getAttribute('aria-busy') === 'true') return; const name = addr.value.replace(/-$/, ''); addr.value = name;
+  if (name.length < MIN) { rule(name ? `Use at least ${MIN} characters.` : 'Choose an address for the page.'); return addr.focus(); }
+  if (now === 'taken') return addr.focus();
+  go.setAttribute('aria-busy', 'true'); await check(name, { saving: true, quiet: true }); go.removeAttribute('aria-busy');
+  if (now === 'taken') { addr.focus(); return; }
+  const done = now === 'free'; const text = done ? `The page is open at larkrise.example/${name}` : 'Not opened yet, because we cannot be reached. What you typed is still here.';
+  $('#said').innerHTML = `${done ? ui.icon('check-circle') : ''}<span>${text}</span>`; hf.announce(text);
+};
+
+/* Demo states */
+rule(); answer('idle');
+const fill = (t, a) => { title.value = t; addr.value = a ?? clean(t); };
+if (state === 'taken') { fill('Grandad’s Bramley'); known.set(addr.value, { free: false, ideas: ['grandads-bramley-14', 'grandads-bramley-by-the-hives'] }); known.set('grandads-bramley-14', { free: true, ideas: [] }); known.set('grandads-bramley-by-the-hives', { free: true, ideas: [] }); check(addr.value, { quiet: true }); }
+if (state === 'free') { fill('Marsh & Okonedo', 'marsh-okonedo'); known.set('marsh-okonedo', { free: true, ideas: [] }); check(addr.value, { quiet: true }); }
+if (state === 'checking') { fill('Granny Wren’s apple tree'); check(addr.value); }
+if (state === 'offline') { fill('Granny Wren’s apple tree'); answer('offline', addr.value, { quiet: true }); }
+</script>
+</body>
+</html>

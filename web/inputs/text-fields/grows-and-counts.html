@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text fields: grows, counts, never cuts off</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The same small setting for every option of this type */
+  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
+  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fields { display: grid; gap: 24px; padding: 24px; }
+  .fields .ui-help, .fields .ui-error { min-height: 18px; }
+  .ui-label { justify-content: flex-start; }
+  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
+  .said:empty { display: none; }
+  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
+  @media (max-width: 640px) {
+    body { background: var(--surface); }
+    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
+    .tree, .fields, .actions { padding-inline: 16px; }
+    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
+  }
+  /* A copy of the text sits behind the box: it sets the height and carries the mark on what is too much */
+  .grow { position: relative; display: grid; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); --max: 260px; }
+  .grow:hover { border-color: var(--text-muted); }
+  .grow:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .grow.is-over { border-color: var(--bad); } .grow.is-over:focus-within { box-shadow: inset 0 0 0 1px var(--bad); }
+  .grow > * { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 8px 11px; border: 0; font: var(--fw-regular) var(--fs-14)/22px var(--font-ui); letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; }
+  .grow > div { min-height: calc(var(--rows, 3) * 22px + 16px); max-height: var(--max); overflow: hidden; visibility: hidden; }
+  .grow > div > mark { all: unset; visibility: visible; color: transparent; border-radius: 2px; background: color-mix(in oklab, var(--bad) 18%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--bad) 18%, var(--surface)); }
+  .grow > textarea { position: relative; width: 100%; height: 100%; background: none; color: inherit; resize: none; outline: 0; overflow-y: hidden; scrollbar-width: thin; }
+  .fields { padding-bottom: 12px; }
+  .below { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; font-size: var(--fs-13); line-height: 18px; }
+  .below p { margin: 0; display: flex; gap: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .below.is-over p { color: var(--bad); font-weight: var(--fw-medium); }
+  .below .ui-btn { height: 24px; font-size: var(--fs-13); }
+  @media (max-width: 640px) { .grow { --max: 44vh; } .grow > * { font-size: 16px; line-height: 24px; } .grow > div { min-height: calc(var(--rows, 3) * 24px + 16px); } .below { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="frame">
+<!-- handfeel:component:start -->
+<form class="ui-card" aria-labelledby="h" novalidate>
+  <header class="tree">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
+    <div><h1 id="h">Words for tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
+  </header>
+  <div class="fields">
+    <div class="ui-field" data-grow="180" data-hint="On the plaque under the tree. Up to 180 characters.">
+      <label class="ui-label" for="ded">Dedication</label>
+      <p class="ui-help" id="ded-msg"></p>
+      <div class="grow"><div aria-hidden="true"></div><textarea id="ded" name="dedication" aria-describedby="ded-msg" spellcheck="true" rows="1"></textarea></div>
+      <div class="below"><p id="ded-n"></p></div>
+    </div>
+    <div class="ui-field" data-grow="1000" style="--rows:2" data-hint="Allergies, dogs, a ladder you could lend. Up to 1,000 characters.">
+      <label class="ui-label" for="note"><span>Note to the gardeners <span class="opt">(optional)</span></span></label>
+      <p class="ui-help" id="note-msg"></p>
+      <div class="grow"><div aria-hidden="true"></div><textarea id="note" name="note" aria-describedby="note-msg" spellcheck="true" rows="1"></textarea></div>
+      <div class="below"><p id="note-n"></p></div>
+    </div>
+  </div>
+  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg">Save the words</button><p class="said" id="said"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const segments = new Intl.Segmenter('en', { granularity: 'grapheme' });
+const count = (s) => { let n = 0; for (const _ of segments.segment(s)) n++; return n; };
+/** Where the text stops fitting, as a position in the string. An emoji or an accented letter is one character. */
+const cutAt = (s, max) => { let n = 0; for (const g of segments.segment(s)) if (n++ === max) return g.index; return s.length; };
+const num = (n) => n.toLocaleString('en-GB'), chars = (n) => `${num(n)} character${n === 1 ? '' : 's'}`;
+
+const boxes = $$('[data-grow]').map((field) => {
+  const area = $('textarea', field), copy = $('.grow > div', field), box = $('.grow', field), below = $('.below', field), out = $('.below p', field), msg = $('p', field);
+  const max = +field.dataset.grow; let timer, said = '', refused = false;
+  const hint = () => { msg.className = 'ui-help'; msg.textContent = field.dataset.hint; };
+  const refuse = (text) => { refused = true; msg.className = 'ui-error'; msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; area.setAttribute('aria-invalid', 'true'); };
+  const selectExtra = () => { area.focus(); area.setSelectionRange(cutAt(area.value, max), area.value.length); sync(); };
+  const sync = () => { copy.scrollTop = area.scrollTop; };
+
+  function paint() {
+    const v = area.value, cut = cutAt(v, max), left = max - count(v), over = left < 0;
+    copy.replaceChildren(v.slice(0, cut)); if (over) { const m = document.createElement('mark'); m.textContent = v.slice(cut); copy.append(m); }
+    copy.append('\u200b'); // so that an empty last line has a height
+    // It grows with the text up to its limit; only then does it scroll, and the copy keeps the width of the scrollbar free.
+    area.style.overflowY = copy.scrollHeight > copy.clientHeight + 1 ? 'auto' : 'hidden';
+    copy.style.paddingRight = `${11 + area.offsetWidth - area.clientWidth}px`; sync();
+    box.classList.toggle('is-over', over); below.classList.toggle('is-over', over);
+    const text = over ? `${chars(-left)} too many` : left <= max * .2 ? (left ? `${chars(left)} left` : 'Exactly full') : '';
+    if (out.textContent !== text) out.innerHTML = text && (over ? ui.icon('alert', 'sm') : '') + text;
+    if (over && !$('.ui-btn', below)) { below.insertAdjacentHTML('beforeend', '<button type="button" class="ui-btn ui-btn--link">Select the extra</button>'); $('.ui-btn', below).onclick = selectExtra; }
+    if (!over) $('.ui-btn', below)?.remove();
+    if (over) area.setAttribute('aria-invalid', 'true'); else area.removeAttribute('aria-invalid');
+    if (refused) { if (over) refuse(tooLong(-left)); else if (v.trim()) { refused = false; hint(); } }
+    // Read aloud once the typing pauses, never on each key
+    clearTimeout(timer); timer = setTimeout(() => { if (text && text !== said && document.activeElement === area) hf.announce(over ? `${text}. The extra is marked at the end.` : text); said = text; }, 1000);
+  }
+  const tooLong = (n) => `Take out ${chars(n)} to save. The marked part does not fit.`;
+  area.oninput = () => { $('#said').textContent = ''; paint(); }; area.onscroll = sync;
+  new ResizeObserver(paint).observe(box); hint(); paint();
+  return { area, max, paint, selectExtra, set(v) { area.value = v; paint(); },
+    check(required) { const n = count(area.value) - max; if (n > 0) { refuse(tooLong(n)); return true; } if (required && !area.value.trim()) { refuse('Write a few words for the plaque. You can change them until Friday 8 January.'); return true; } } };
+});
+const [ded, note] = boxes;
+$('form').onsubmit = (e) => {
+  e.preventDefault(); const bad = [ded.check(true) && ded, note.check() && note].find(Boolean);
+  if (bad) { if (count(bad.area.value) > bad.max) bad.selectExtra(); else bad.area.focus(); return; }
+  $('#said').innerHTML = `${ui.icon('check-circle')}<span>Saved. The plaque is made on Friday 8 January.</span>`; hf.announce('Saved.');
+};
+
+/* Demo states */
+const LONG = 'For Granny Wren, who said an apple stolen before breakfast never counts. She climbed this tree at seven and again at seventy, both times without asking. Sit down, take one, and tell somebody a story about her.';
+const state = new URLSearchParams(location.search).get('state') ?? 'over-limit';
+if (state === 'over-limit') ded.set(LONG);
+if (state === 'near-limit') ded.set(LONG.slice(0, 151));
+if (state === 'long') {
+  ded.set('For Granny Wren, who said an apple stolen before breakfast never counts.');
+  note.set(`We would like to come on the first dry Saturday in March, if the ground is not too soft for a wheelchair.\n\nThings that may help you:\n- Kit is allergic to bee stings. We carry a pen, but please tell us if the hives have been opened that day.\n- Our dog is old and slow and stays on a lead. She is afraid of the ride-on mower.\n- We have a tripod ladder, 3 metres, that you can borrow from June to October.\n- Two of us have done a day course in winter pruning and would be glad to do more.\n\nThe low branch over the path has a split about as long as a hand. It was dry in November. We tied a blue ribbon next to it so that you can find it.\n\nLast thing: if there is ever too much fruit, the school kitchen on Mill Lane will take three crates a week and can collect them.`);
+}
+</script>
+</body>
+</html>

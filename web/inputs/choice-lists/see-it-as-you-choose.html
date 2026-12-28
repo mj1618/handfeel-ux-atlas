@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See it as you choose: the invitation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  main { max-width: 968px; margin-inline: auto; padding: 32px 24px; }
+  .when { margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .head { margin-bottom: 16px; }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .show { display: grid; justify-items: center; align-content: start; gap: 14px; padding: 28px 24px 20px; border-right: 1px solid var(--line); background: var(--surface-2); border-radius: calc(var(--r-lg) - 1px) 0 0 calc(var(--r-lg) - 1px); }
+  /* The invitation. Its colours are what is being chosen, so they are the same in every theme. */
+  .invite { --paper: transparent; --ink: currentColor; display: grid; grid-template-rows: 1fr auto; width: min(100%, 304px); aspect-ratio: 5 / 7; padding: 24px; background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: var(--shadow); transition: background-color var(--dur-2), color var(--dur-2); }
+  .invite svg { width: 132px; height: 132px; place-self: center; }
+  .invite h2 { margin: 0 0 8px; font-size: 26px; line-height: 30px; font-weight: 650; letter-spacing: -.022em; }
+  .invite p { margin: 0; line-height: 20px; } .invite p + p { margin-top: 10px; font-size: var(--fs-13); line-height: 18px; }
+  .tells { margin: 0; min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; } .tells b { color: var(--text); font-weight: var(--fw-medium); }
+  .pick { display: grid; align-content: start; gap: 24px; padding: 24px; }
+  .pick fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pick legend { padding: 0; margin-bottom: 10px; font-weight: var(--fw-medium); } .pick legend span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; }
+  .sw { position: relative; display: grid; gap: 6px; justify-items: center; font-size: var(--fs-13); line-height: 18px; text-align: center; cursor: pointer; }
+  .sw input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .sw i { display: grid; place-items: center; width: 100%; height: 44px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--wash-3); }
+  .sw i > .ui-icon { opacity: 0; stroke-width: 2.25; }
+  .sw:hover i { box-shadow: inset 0 0 0 1px var(--wash-3), 0 0 0 2px var(--surface), 0 0 0 3px var(--line-field); }
+  .sw :checked ~ i { box-shadow: inset 0 0 0 1px var(--wash-3), 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .sw :checked ~ i > .ui-icon { opacity: 1; }
+  .sw :checked ~ span { font-weight: var(--fw-medium); }
+  .sw :focus-visible ~ i { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .sw--own i { box-shadow: inset 0 0 0 1px var(--line-field); } .sw--own i > .ui-icon { opacity: 1; }
+  .sw--pic i { height: 68px; box-shadow: inset 0 0 0 1px var(--line-press); } .sw--pic i > svg { width: 48px; height: 48px; }
+  .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .own { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 12px 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .area { position: relative; height: 112px; border-radius: var(--r-md); cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 1px var(--wash-3); }
+  .area b { position: absolute; width: 18px; height: 18px; margin: -9px; border: 2px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 1px var(--text); }
+  .hue { grid-column: 1; } .hue::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--hues); } .hue::-moz-range-track { height: 10px; border-radius: 5px; background: var(--hues); } .hue::-webkit-slider-thumb { margin-top: -4px; }
+  .own .ui-field { grid-area: 1 / 2; } .own .ui-control { font-family: var(--font-mono); }
+  .read { margin-top: 16px; min-height: 64px; }
+  .read .ui-alert .ui-btn { justify-self: start; margin-top: 8px; }
+  .foot { display: flex; align-items: center; gap: 12px; margin-top: 20px; } .foot p { margin: 0; }
+  .foot p:focus { outline: 0; }
+  @media (max-width: 760px) {
+    main { padding: 16px; }
+    .work { grid-template-columns: minmax(0, 1fr); }
+    /* The picture stays in sight while the choices scroll under it */
+    .show { position: sticky; top: 0; z-index: 2; gap: 8px; padding: 12px 12px 8px; border-right: 0; border-bottom: 1px solid var(--line); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
+    .invite { grid-template: auto / 84px minmax(0, 1fr); align-items: center; gap: 14px; width: 100%; aspect-ratio: auto; padding: 14px 16px 14px 12px; }
+    .invite svg { width: 84px; height: 84px; } .invite h2 { font-size: 20px; line-height: 24px; margin-bottom: 4px; } .invite p { font-size: var(--fs-13); line-height: 18px; } .invite p + p { margin-top: 4px; }
+    .pick { padding: 16px; }
+    .own { grid-template-columns: minmax(0, 1fr); } .own .ui-field { grid-area: auto; } .area { height: 140px; }
+    .hue::-webkit-slider-thumb { margin-top: -7px; }
+    .foot .ui-btn { width: 100%; } .foot { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<svg hidden><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="p-clock" viewBox="0 0 120 120"><circle cx="60" cy="64" r="42"/><path d="M60 64V38M60 64l17 11"/><path d="M60 30v1M94 64h-1M60 98v-1M26 64h1" stroke-width="6"/><path d="M22 30 36 17M98 30 84 17M32 98l-9 12M88 98l9 12"/></symbol>
+  <symbol id="p-train" viewBox="0 0 120 120"><rect x="26" y="14" width="68" height="78" rx="16"/><path d="M26 54h68M60 32v22"/><path d="M26 32h68"/><path d="M42 73h1M77 73h1" stroke-width="9"/><path d="m40 92-13 17M80 92l13 17M34 102h52"/></symbol>
+  <symbol id="p-key" viewBox="0 0 120 120"><circle cx="38" cy="82" r="24"/><circle cx="38" cy="82" r="8"/><path d="m56 65 46-46M84 37l14 14M71 50l11 11"/></symbol>
+</g></svg>
+<!-- handfeel:component:start -->
+<main>
+  <header class="head"><p class="when">Party for 8, Saturday 16 January, 2:00 pm</p><h1 class="ui-title">How should the invitation look?</h1></header>
+  <form id="form" novalidate>
+    <div class="ui-card work">
+      <div class="show">
+        <div class="invite" id="invite" role="img">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use id="pic" href="#p-clock"/></svg>
+          <div><h2>You are invited to get locked in</h2><p>Saturday 16 January, 2:00 pm<br>Tinderbox Escape Rooms</p><p>Say yes by Sunday 10 January</p></div>
+        </div>
+        <p class="tells" id="tells"></p>
+      </div>
+      <div class="pick">
+        <fieldset><legend>Colour</legend>
+          <div class="grid" id="colours"></div>
+          <div class="own" id="own" hidden>
+            <div class="area" id="area" role="slider" tabindex="0" aria-label="Strength and brightness" aria-valuemin="0" aria-valuemax="100"><b id="dot"></b></div>
+            <input class="ui-range hue" id="hue" type="range" min="0" max="359" aria-label="Hue">
+            <div class="ui-field"><label class="ui-label" for="code">Colour code</label><div class="ui-control"><span class="ui-control__affix">#</span><input class="ui-input" id="code" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="code-error"></div><p class="ui-error" id="code-error" hidden>Use 6 letters or numbers, such as 0D6B74.</p></div>
+          </div>
+          <div class="read" id="read" hidden></div>
+        </fieldset>
+        <fieldset><legend>Picture</legend>
+          <div class="grid grid--3" id="pics"></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Use this invitation</button><p id="saved" tabindex="-1" role="status"></p></div>
+  </form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.querySelector(s);
+  /* The colours on offer are content, like the pictures. Each comes with a text colour that is easy to read on it. */
+  const WHITE = 'FFFFFF', DARK = '0A0A0A';
+  const colours = [['Brick', '9F3526', WHITE], ['Marigold', 'E9A820', DARK], ['Moss', '4F6B2E', WHITE], ['Lagoon', '0D6B74', WHITE], ['Midnight', '1F2A4D', WHITE], ['Plum', '6C2F5D', WHITE], ['Blush', 'F1C9C0', DARK]].map(([name, code, ink]) => ({ name, code, ink }));
+  const pics = [['clock', 'Clock'], ['train', 'Train'], ['key', 'Key']];
+  const paint = (code) => '#' + code;
+
+  let colour = 'Brick', pic = 'clock', tryColour = null, tryPic = null, fixed = null;
+  const own = { name: 'Your own', code: null, ink: WHITE }, hsv = { h: 0, s: 0, v: 0 };
+
+  /* ---- colour sums ---- */
+  const rgb = (c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const light = (c) => { const [r, g, b] = rgb(c).map((x) => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const toCode = ({ h, s, v }) => [5, 3, 1].map((n) => { const k = (n + h / 60) % 6; return Math.round(255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+  function toHsv(code) {
+    const [r, g, b] = rgb(code).map((x) => x / 255), v = Math.max(r, g, b), d = v - Math.min(r, g, b);
+    if (d) hsv.h = Math.round(60 * (v === r ? ((g - b) / d + 6) % 6 : v === g ? (b - r) / d + 2 : (r - g) / d + 4)) % 360;
+    hsv.s = v ? d / v : 0; hsv.v = v;
+  }
+
+  /* ---- the picture follows whatever is under the pointer, or else what is chosen ---- */
+  const find = (name) => name === own.name ? own : colours.find((c) => c.name === name);
+  function show() {
+    const c = find(tryColour ?? colour), p = tryPic ?? pic, box = $('#invite');
+    box.style.setProperty('--paper', paint(c.code)); box.style.setProperty('--ink', paint(c.ink));
+    $('#pic').setAttribute('href', `#p-${p}`);
+    const picName = pics.find((x) => x[0] === p)[1], name = c === own ? `#${own.code}` : c.name;
+    box.setAttribute('aria-label', `Invitation in ${name} with a ${picName.toLowerCase()}. You are invited to get locked in. Saturday 16 January, 2:00 pm, Tinderbox Escape Rooms. Say yes by Sunday 10 January.`);
+    const trying = tryColour && tryColour !== colour ? name : tryPic && tryPic !== pic ? picName : null;
+    $('#tells').innerHTML = trying ? `Trying <b>${trying}</b>. Press to choose it.` : `<b>${name}</b> with the ${picName.toLowerCase()}`;
+    $('#saved').textContent = '';
+  }
+  function readable() {
+    const on = colour === own.name, box = $('#read'); box.hidden = !on; if (!on) { box.innerHTML = ''; return; }
+    const r = ratio(own.code, own.ink), other = own.ink === WHITE ? DARK : WHITE, word = (i) => i === WHITE ? 'white' : 'dark', say = (n) => (Math.floor(n * 10) / 10).toFixed(1);
+    const key = r < 4.5 ? `bad-${own.ink}` : fixed ? `fixed-${own.ink}` : `ok-${own.ink}`;
+    if (box.dataset.key !== key) {
+      box.dataset.key = key;
+      box.innerHTML = r < 4.5 ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${own.ink === WHITE ? 'White' : 'Dark'} text is hard to read here</p><p>Contrast <span class="ui-num" data-r></span>. Small text needs 4.5.</p><button class="ui-btn ui-btn--sm" type="button" data-fix>Use ${word(other)} text</button></div></div>`
+        : `<p class="ui-help">Easy to read: ${word(own.ink)} text, contrast <span class="ui-num" data-r></span>.${fixed ? ' <button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-unfix>Undo</button>' : ''}</p>`;
+      if (r < 4.5) hf.announce(`${word(own.ink)} text is hard to read on this colour. You can switch to ${word(other)} text.`);
+    }
+    box.querySelector('[data-r]').textContent = say(r);
+  }
+  function drawOwn(from) {
+    const pure = toCode({ h: hsv.h, s: 1, v: 1 }), area = $('#area');
+    area.style.background = `linear-gradient(to top, ${paint('000000')}, transparent), linear-gradient(to right, ${paint(WHITE)}, ${paint(pure)})`;
+    $('#dot').style.left = `${hsv.s * 100}%`; $('#dot').style.top = `${(1 - hsv.v) * 100}%`; $('#dot').style.background = paint(own.code);
+    area.setAttribute('aria-valuenow', Math.round(hsv.s * 100)); area.setAttribute('aria-valuetext', `Strength ${Math.round(hsv.s * 100)}%, brightness ${Math.round(hsv.v * 100)}%`);
+    $('#hue').value = hsv.h;
+    if (from !== 'code') { $('#code').value = own.code; codeError(false); }
+  }
+  const codeError = (on) => { $('#code-error').hidden = !on; $('#code').setAttribute('aria-invalid', on); };
+  function setOwn(code, from) { own.code = code; if (from === 'code') toHsv(code); fixed = null; drawOwn(from); show(); readable(); }
+
+  $('#colours').innerHTML = colours.map((c) => `<label class="sw"><input type="radio" name="colour" value="${c.name}"><i style="background:${paint(c.code)};color:${paint(c.ink)}">${ui.icon('check')}</i><span>${c.name}</span></label>`).join('')
+    + `<label class="sw sw--own"><input type="radio" name="colour" value="${own.name}"><i>${ui.icon('plus')}</i><span>${own.name}</span></label>`;
+  $('#pics').innerHTML = pics.map(([id, name]) => `<label class="sw sw--pic"><input type="radio" name="pic" value="${id}"><i><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><use href="#p-${id}"/></svg></i><span>${name}</span></label>`).join('');
+  $('#hue').style.setProperty('--hues', `linear-gradient(to right, ${[0, 60, 120, 180, 240, 300, 359].map((h) => paint(toCode({ h, s: 1, v: 1 }))).join(', ')})`);
+
+  function choose(name) {
+    if (name === own.name && !own.code) { const c = find(colour); own.ink = c.ink; toHsv(c.code); own.code = c.code; }   // start from the colour they were on
+    colour = name; tryColour = null; $(`input[value="${name}"]`).checked = true; $('#own').hidden = name !== own.name;
+    if (name === own.name) drawOwn(); show(); readable();
+  }
+  $('#colours').addEventListener('change', (e) => choose(e.target.value));
+  $('#pics').addEventListener('change', (e) => { pic = e.target.value; tryPic = null; show(); });
+  /* A mouse can try before choosing. A finger chooses at once, and can choose again. */
+  $('#form').addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const i = e.target.closest('.sw')?.querySelector('input'), c = i?.name === 'colour' && !(i.value === own.name && !own.code) ? i.value : null, p = i?.name === 'pic' ? i.value : null;
+    if (c !== tryColour || p !== tryPic) { tryColour = c; tryPic = p; const kept = $('#saved').textContent; show(); if (!c && !p) $('#saved').textContent = kept; }
+  });
+  $('#form').addEventListener('pointerleave', () => { if (tryColour || tryPic) { tryColour = tryPic = null; show(); } });
+
+  const setHsv = () => { hsv.s = Math.min(1, Math.max(0, hsv.s)); hsv.v = Math.min(1, Math.max(0, hsv.v)); setOwn(toCode(hsv), 'area'); };
+  const point = (e) => { const r = $('#area').getBoundingClientRect(); hsv.s = (e.clientX - r.left) / r.width; hsv.v = 1 - (e.clientY - r.top) / r.height; setHsv(); };
+  $('#area').addEventListener('pointerdown', (e) => { e.currentTarget.setPointerCapture(e.pointerId); point(e); });
+  $('#area').addEventListener('pointermove', (e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) point(e); });
+  $('#area').addEventListener('keydown', (e) => {
+    const by = (e.shiftKey ? 10 : 1) / 100, go = { ArrowRight: ['s', by], ArrowLeft: ['s', -by], ArrowUp: ['v', by], ArrowDown: ['v', -by] }[e.key];
+    if (go) { e.preventDefault(); hsv[go[0]] += go[1]; setHsv(); }
+  });
+  $('#hue').addEventListener('input', (e) => { hsv.h = +e.target.value; setHsv(); });
+  const clean = () => { const t = $('#code').value.replace(/[^0-9a-z]/gi, ''), six = t.length === 3 ? [...t].map((x) => x + x).join('') : t; return /^[0-9a-f]{6}$/i.test(six) ? six.toUpperCase() : null; };
+  $('#code').addEventListener('input', () => { const c = clean(); if (c && $('#code').value.replace('#', '').length !== 3) { codeError(false); setOwn(c, 'code'); } });
+  $('#code').addEventListener('change', () => { const c = clean(); codeError(!c); if (c) { setOwn(c, 'code'); $('#code').value = c; } });
+  $('#read').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if ('fix' in b.dataset) { fixed = own.ink; own.ink = own.ink === WHITE ? DARK : WHITE; } else { own.ink = fixed; fixed = null; }
+    show(); readable(); $('#read button')?.focus();
+  });
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (e.submitter !== $('#save')) return;                      // Enter in the code field only commits the code
+    if (!$('#code-error').hidden) { $('#code').focus(); return; }
+    $('#saved').innerHTML = 'Saved. Next, who gets one.'; $('#saved').focus();
+  });
+
+  const s = ui.state;
+  $(`input[value="${pic}"]`).checked = true;
+  if (s === 'preview') { choose('Brick'); tryColour = 'Lagoon'; show(); }
+  else if (s === 'your-own') { choose('Lagoon'); choose(own.name); }
+  else if (s === 'contrast-warning') { choose('Brick'); choose(own.name); setOwn('F2B441', 'code'); $('#code').value = 'F2B441'; }
+  else choose('Brick');
+</script>
+</body>
+</html>

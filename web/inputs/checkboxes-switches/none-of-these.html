@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book the Main Hall</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ask { max-width: 600px; margin-inline: auto; width: 100%; }
+  .ask__q { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .ask__q legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ask__hint { margin: 2px 0 var(--sp-4); color: var(--text-muted); }
+  .ask__list { border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; }
+  .ask__list > .ui-choice { padding: 11px 12px; }
+  .ask__list > .ui-choice + .ui-choice { border-top: 1px solid var(--line); }
+  @media (hover: hover) { .ask__list > .ui-choice:hover:not(:has(:checked)) { background: var(--wash-1); } }
+  .ask__list > .ui-choice:has(:checked) { background: var(--wash-accent); }
+  .ask__list :focus-visible { outline-offset: 2px; }
+  .ask__or { margin: var(--sp-3) 0; }
+  .ask .ui-error { margin-bottom: var(--sp-3); }
+  .ask__foot > p { flex: 1; margin: 0; min-width: 0; }
+  .ask__foot { min-height: 60px; gap: var(--sp-3); }
+  .ask__sum { padding-block: 4px; }
+  @media (max-width: 640px) { .ask__foot { flex-wrap: wrap; } .ask__foot > p { flex-basis: 100%; min-height: 58px; } .ask__foot > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ask">
+  <header class="ui-pagehead">
+    <h1>Book the Main Hall</h1>
+    <p class="ui-pagehead__lead">New Year ceilidh, Friday 1 January, 6:00&nbsp;pm to 11:30&nbsp;pm</p>
+  </header>
+  <form class="ui-card" id="ask" novalidate>
+    <div class="ui-card__body">
+      <fieldset class="ask__q" aria-describedby="hint">
+        <legend>Will any of these be at your event?</legend>
+        <p class="ask__hint" id="hint">Tick all that apply. The fire officer needs an answer, even if it is no.</p>
+        <p class="ui-error" id="error" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg><span>Tick what applies, or tick None of these.</span></p>
+        <div class="ask__list" id="some"></div>
+        <div class="ui-divider--label ask__or">or</div>
+        <div class="ask__list" id="none"><label class="ui-choice"><input class="ui-check" type="checkbox" value="none"><span class="ui-choice__text"><span>None of these</span></span></label></div>
+      </fieldset>
+    </div>
+    <div class="ui-card__foot ask__foot"><p id="line"></p><button class="ui-btn ui-btn--primary">Continue</button></div>
+  </form>
+  <section class="ui-card" id="check" hidden aria-labelledby="ck">
+    <div class="ui-card__head"><h2 class="ui-card__title" id="ck" tabindex="-1">Check your answers</h2></div>
+    <div class="ui-card__body ask__sum"><dl class="ui-dl ui-dl--rows">
+      <div><dt>Event</dt><dd>New Year ceilidh, about 80 people</dd></div>
+      <div><dt>Fire and licences</dt><dd id="answer"></dd><button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="change" aria-label="Change fire and licences">Change</button></div>
+      <div><dt>Insurance</dt><dd><span class="ui-status ui-status--warn">Not answered yet</span></dd></div>
+    </dl></div>
+  </section>
+</main>
+<script>
+  const THINGS = [['Candles or other open flames', 'Sparklers and gas heaters count too', 'Candles'], ['Alcohol, sold or given away', '', 'Alcohol'], ['Animals', 'Leave out assistance dogs', 'Animals'], ['Hot food cooked in the hall', 'Warming up food made elsewhere does not count', 'Hot food'], ['Smoke, haze or dry ice', 'It sets off the alarm unless we change a setting first', 'Smoke']];
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = (s) => document.querySelector(s);
+    $('#some').innerHTML = THINGS.map(([name, help, short], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${short}" aria-labelledby="n${i}"${help ? ` aria-describedby="h${i}"` : ''}><span class="ui-choice__text"><span id="n${i}">${name}</span>${help ? `<span class="ui-help" id="h${i}">${help}</span>` : ''}</span></label>`).join('');
+    const some = [...document.querySelectorAll('#some input')], none = $('#none input');
+    let gone = [], swapped = false;
+    const names = (list) => list.map((i) => i.value).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    const picks = () => some.filter((i) => i.checked);
+
+    function draw(speak) {
+      const n = picks().length;
+      if (n || none.checked) wrong(false);
+      $('#line').innerHTML = none.checked ? gone.length ? `${names(gone)} ${gone.length === 1 ? 'was' : 'were'} unticked. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" id="back">Put ${gone.length === 1 ? 'it' : 'them'} back</button>` : 'Your answer is no to all five.'
+        : n ? `${swapped ? 'None of these was unticked. ' : ''}${n} ticked. We ask about ${n === 1 ? 'it' : 'each one'} next.` : '<span class="ui-muted">Not answered yet</span>';
+      if (speak && (none.checked && gone.length || swapped)) hf.announce(none.checked ? `${names(gone)} unticked.` : 'None of these was unticked.');
+    }
+    function wrong(on) { $('#error').hidden = !on; [...some, none].forEach((i) => { if (on) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); }); }
+
+    none.addEventListener('change', () => { swapped = false; gone = none.checked ? picks() : []; if (none.checked) some.forEach((i) => { i.checked = false; }); draw(true); });
+    some.forEach((i) => i.addEventListener('change', () => { swapped = i.checked && none.checked; if (i.checked) none.checked = false; gone = []; draw(true); }));
+    $('#line').addEventListener('click', (e) => { if (!e.target.closest('#back')) return; const list = gone; gone = []; none.checked = false; list.forEach((i) => { i.checked = true; }); draw(); list[0].focus({ focusVisible: false }); hf.announce(`${names(list)} ticked again.`); });
+    $('#ask').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!picks().length && !none.checked) { wrong(true); some[0].focus(); hf.announce('Tick what applies, or tick None of these.'); return; }
+      done(); $('#ck').focus({ focusVisible: false });
+    });
+    function done() { $('#answer').textContent = none.checked ? 'None of these' : names(picks()); $('#ask').hidden = true; $('#check').hidden = false; }
+    $('#change').addEventListener('click', () => { $('#check').hidden = true; $('#ask').hidden = false; (picks()[0] ?? none).focus({ focusVisible: false }); });
+
+    const s = ui.state;
+    if (['some', 'none', 'answered'].includes(s)) some[0].checked = some[1].checked = true;
+    if (s === 'none' || s === 'answered') { gone = picks(); some.forEach((i) => { i.checked = false; }); none.checked = true; }
+    if (s === 'answered') done();
+    draw(); if (s === 'error') wrong(true);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline messages: on the thing itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { max-width: 864px; margin: 0 auto; padding: 32px; display: grid; gap: 16px; }
+  .ui-pagehead .ui-control { width: 260px; }
+
+  /* The summary only leads to the marks. It stays in view while you go through them. */
+  .sum { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line-press); background: var(--surface); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
+  .sum > .ui-icon { color: var(--warn); } .sum.is-clear > .ui-icon { color: var(--good); }
+  .sum p { margin: 0; flex: 1; min-width: 0; text-wrap: pretty; } .sum b { font-weight: var(--fw-strong); }
+  .sum__at { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; min-width: 44px; text-align: right; }
+  .sum .ui-btn[hidden] { display: none; }
+
+  .thing { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-height: 56px; padding: 8px 16px; border-bottom: 1px solid var(--line); scroll-margin: 68px 0 24px; }
+  #card { overflow: clip; } #tools { margin-bottom: -1px; }
+  .thing[hidden] { display: none; }
+  .state { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  /* The mark: under the name of the thing it is about, with its own way out */
+  .mark { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 4px 4px 4px 10px; min-height: 36px; border-radius: var(--r-md); background: color-mix(in oklab, var(--_c) 8%, var(--surface)); font-size: var(--fs-13); --_c: var(--warn); }
+  .mark > .ui-icon { color: var(--_c); }
+  .mark p { margin: 0; flex: 1; min-width: 0; } .mark b { font-weight: var(--fw-strong); }
+  .mark--bad { --_c: var(--bad); }
+  .mark--done { --_c: var(--good); background: none; padding-left: 0; margin-top: 4px; }
+  .thing.is-now { background: var(--wash-accent); box-shadow: inset 3px 0 var(--accent); }
+  .thing.is-now .mark:not(.mark--done) { background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--_c) 40%, var(--surface)); }
+  .none { padding: 32px 16px; text-align: center; color: var(--text-muted); }
+
+  @media (max-width: 640px) {
+    main { padding: 16px 0 32px; } .ui-pagehead { padding: 0 16px; } .ui-pagehead .ui-control { width: 100%; }
+    .ui-card { border-inline: 0; border-radius: 0; } .sum { border-radius: 0; padding: 8px 12px 8px 16px; } .sum .wide, #prev { display: none; }
+    .sum__at { min-width: 0; } .thing .ui-two > span { white-space: normal; }
+    .thing { scroll-margin-top: 84px; }
+    .mark { flex-wrap: wrap; align-items: flex-start; padding: 8px 8px 8px 10px; } .mark p { flex: 1 1 calc(100% - 28px); } .mark > .ui-btn { margin-left: auto; }
+    .mark > .ui-icon { margin-top: 2px; } .mark--done { flex-wrap: nowrap; align-items: center; padding: 0; } .mark--done p { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Drills and saws</h1></div>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a tool" aria-label="Find a tool"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+  <section class="ui-card" aria-label="Tools" id="card">
+    <div class="sum" id="sum"></div>
+    <ul class="ui-list" id="tools"></ul>
+    <p class="none" id="none" hidden style="margin:0">No tool has that name.</p>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s) => document.querySelector(s);
+  const TEST = { tone: 'warn', what: 'Safety test due by 15 January.', but: 'You can lend it until then.', fix: 'Book the test', done: 'Test booked for Tuesday 12 January.' };
+  const T = [
+    ['Angle grinder 1', 'Shelf A2'], ['Band saw 1', 'Shelf A4', 'Out until 2 January'], ['Circular saw 3', 'Shelf B1', 'Reserved from Thursday'],
+    ['Cordless drill 9', 'Shelf B3', '', TEST], ['Cordless right-angle drill 12 with two batteries and charger', 'Shelf B3'], ['Demolition hammer 1', 'Floor', 'Out until 30 December'],
+    ['Hammer drill 2', 'Shelf B5', 'Out until 4 January'], ['Hammer drill 4', 'Shelf B5', '', TEST],
+    ['Jigsaw 7', 'Shelf C1', 'Held back', { tone: 'bad', what: 'Blade missing.', but: 'It cannot be lent.', fix: 'Blade replaced', done: 'Blade replaced. It can be lent again.' }],
+    ['Mitre saw 2', 'Shelf C4'], ['Reciprocating saw 5', 'Shelf C2', 'Out until 30 December'], ['Rotary hammer 3', 'Shelf C5'], ['Tile saw 1', 'Shelf C6'], ['Track saw 1', 'Shelf C7'],
+  ].map(([name, at, state, trouble], i) => ({ i, name, at, state: state || 'On the shelf', trouble, open: !!trouble }));
+  let now = -1;
+  const row = (t) => $(`#t-${t.i}`), open = () => T.filter((t) => t.open), seen = () => open().filter((t) => !row(t).hidden);
+
+  $('#tools').innerHTML = T.map((t) => `<li class="thing" id="t-${t.i}"><div class="ui-two"><span>${t.name}</span><small>${t.at}</small></div><span class="state"></span></li>`).join('');
+  function paint(t) {
+    const li = row(t); li.querySelector('.mark')?.remove(); li.classList.toggle('is-now', now === t.i);
+    li.querySelector('.state').textContent = t.open || t.state !== 'Held back' ? t.state : 'On the shelf';
+    if (!t.trouble) return;
+    const p = t.trouble, m = document.createElement('div'), born = performance.now();
+    m.className = `mark mark--${t.open ? p.tone : 'done'}`;
+    m.innerHTML = `${ui.icon(t.open ? (p.tone === 'bad' ? 'x-circle' : 'alert') : 'check-circle', 'sm')}<p id="m-${t.i}">${t.open ? `<b>${p.what}</b> ${p.but}` : p.done}</p><button class="ui-btn ui-btn--sm${t.open ? '' : ' ui-btn--link'}" aria-describedby="m-${t.i}" aria-label="${t.open ? p.fix : 'Undo'}, ${t.name}">${t.open ? p.fix : 'Undo'}</button>`;
+    const b = m.querySelector('button');
+    b.onclick = () => {
+      if (performance.now() - born < 500) return; /* the second press of a double-click */
+      b.setAttribute('aria-busy', 'true');
+      setTimeout(() => { t.open = !t.open; now = t.i; T.forEach((x) => row(x).classList.toggle('is-now', x === t)); paint(t); sum(); row(t).querySelector('.mark button').focus({ preventScroll: true }); hf.announce(`${t.name}. ${t.open ? p.what : p.done} ${$('#sum p').textContent}`); }, 400);
+    };
+    li.append(m);
+  }
+  function sum() {
+    const n = open().length, stuck = open().filter((t) => t.trouble.tone === 'bad').length, vis = seen().length, el = $('#sum'), had = el.contains(document.activeElement);
+    el.classList.toggle('is-clear', !n);
+    const one = n === 1 ? open()[0] : null, at = seen().findIndex((t) => t.i === now);
+    const text = !n ? `<b>All ${T.length} tools are fine.</b> Nothing left to put right.`
+      : (one ? `<b>${one.name}:</b> ${one.trouble.what[0].toLowerCase() + one.trouble.what.slice(1)}` : `<b>${n} tools have a problem.</b> ${stuck ? `${stuck} cannot be lent.` : 'All can still be lent.'}`)
+        + (vis < n ? ` <span>${n - vis === 1 ? '1 is' : `${n - vis} are`} hidden by your search.</span> <button class="ui-btn ui-btn--link ui-btn--sm" id="all" style="height:auto;padding:0">Show all</button>` : '');
+    el.innerHTML = `${ui.icon(n ? 'alert' : 'check-circle')}<p>${text}</p>${vis > 1 ? `<span class="sum__at ui-num">${at < 0 ? '' : `${at + 1} of ${vis}`}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Problem before" aria-keyshortcuts="P">${ui.icon('arrow-up', 'sm')}</button>` : ''}${vis ? `<button class="ui-btn" id="next" aria-keyshortcuts="N">${vis > 1 ? '<span>Next<span class="wide"> problem</span></span>' : 'Show it'}${ui.icon('arrow-down', 'sm')}</button>` : ''}`;
+    $('#next')?.addEventListener('click', () => go(1)); $('#prev')?.addEventListener('click', () => go(-1));
+    $('#all')?.addEventListener('click', () => { $('#find').value = ''; $('#find').dispatchEvent(new Event('input', { bubbles: true })); $('#next')?.focus(); });
+    if (had) $('#next')?.focus();
+  }
+  /* In list order, from where you are, round again at the end. Focus lands on the way out of that problem. */
+  function go(step) {
+    const s = seen(); if (!s.length) return;
+    const t = step > 0 ? s.find((x) => x.i > now) ?? s[0] : [...s].reverse().find((x) => now >= 0 && x.i < now) ?? s.at(-1);
+    now = t.i; T.forEach((x) => row(x).classList.toggle('is-now', x === t)); sum();
+    row(t).scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+    row(t).querySelector('.mark button').focus({ preventScroll: true });
+    hf.announce(`${t.name}. ${t.trouble.what} ${t.trouble.but} ${s.indexOf(t) + 1} of ${s.length}.`);
+  }
+  $('#card').addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'n' || k === 'p') { e.preventDefault(); go(k === 'n' ? 1 : -1); } });
+  $('#find').addEventListener('input', () => { const q = $('#find').value; let n = 0; T.forEach((t) => { const hit = ui.matches(t.name, q); row(t).hidden = !hit; n += hit; }); $('#none').hidden = !!n; sum(); });
+
+  const fixed = { one: [3, 7], cleared: [3, 7, 8] }[ui.state] ?? [];
+  fixed.forEach((i) => { T[i].open = false; });
+  if (ui.state === 'cleared') now = -1;
+  T.forEach(paint); sum();
+  if (ui.state === 'hidden') { $('#find').value = 'drill'; $('#find').dispatchEvent(new Event('input', { bubbles: true })); }
+  if (ui.state === 'going') { now = 7; row(T[7]).classList.add('is-now'); sum(); }
+});
+</script>
+</body>
+</html>

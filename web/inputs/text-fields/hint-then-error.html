@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text fields: hint first, error after</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The same small setting for every option of this type */
+  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
+  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fields { display: grid; gap: 24px; padding: 24px; }
+  .fields .ui-help, .fields .ui-error { min-height: 18px; }
+  .ui-label { justify-content: flex-start; }
+  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
+  .said:empty { display: none; }
+  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
+  @media (max-width: 640px) {
+    body { background: var(--surface); }
+    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
+    .tree, .fields, .actions { padding-inline: 16px; }
+    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
+  }
+  /* Hint and error share one place above the box, so nothing jumps and nothing hides under a phone keyboard */
+  .ok { color: var(--good) !important; margin-right: -2px; }
+  .ui-control:has([readonly]) { background: var(--bg); border-color: var(--line); }
+  .ui-control:has([readonly]) .ui-input { font-variant-numeric: tabular-nums; }
+  .short { max-width: 260px; }
+</style>
+</head>
+<body>
+<main class="frame">
+<!-- handfeel:component:start -->
+<form class="ui-card" aria-labelledby="h" novalidate>
+  <header class="tree">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
+    <div><h1 id="h">Adopt tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
+  </header>
+  <div class="fields">
+    <div class="ui-field" data-field="tag">
+      <label class="ui-label" for="tag">Name on the tree tag</label>
+      <p class="ui-help" id="tag-msg"></p>
+      <div class="ui-control"><input class="ui-input" id="tag" name="tag" aria-describedby="tag-msg" required spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="ui-field" data-field="email">
+      <label class="ui-label" for="email">Email</label>
+      <p class="ui-help" id="email-msg"></p>
+      <div class="ui-control"><input class="ui-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" aria-describedby="email-msg" required></div>
+    </div>
+    <div class="ui-field" data-field="ring">
+      <label class="ui-label" for="ring"><span>Who should we ring if the tree is damaged in a storm or has to come down? <span class="opt">(optional)</span></span></label>
+      <p class="ui-help" id="ring-msg"></p>
+      <div class="ui-control"><input class="ui-input" id="ring" name="ring" aria-describedby="ring-msg" autocomplete="off"></div>
+    </div>
+    <div class="ui-field short" data-field="ref">
+      <label class="ui-label" for="ref">Adoption number</label>
+      <p class="ui-help" id="ref-msg"></p>
+      <div class="ui-control"><input class="ui-input" id="ref" value="LCO-2027-0147" readonly aria-describedby="ref-msg"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="copy" aria-label="Copy adoption number"><i data-ui-icon="copy sm"></i></button></div>
+    </div>
+  </div>
+  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Adopt tree 14</button><p class="said" id="said"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const MAX = 24, letters = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* One entry per field: the hint, what it becomes once the form is sent, and a check that returns the way to fix it, or nothing. */
+const FIELDS = {
+  tag: { hint: `Up to ${MAX} letters. We engrave it in brass, exactly as you type it.`, sent: 'At the engraver. Ring us before Friday 8 January to change it.',
+    check(v) {
+      if (!v) return 'Enter the name you want on the tag.';
+      const all = letters(v), odd = [...new Set(all.filter((c) => !/^[\p{L}\p{M}\p{Nd} .,&'’-]+$/u.test(c)))];
+      if (odd.length) return `The engraver cannot cut ${odd.slice(0, 4).join(' ')}. Use letters, numbers and simple signs such as & or -.`;
+      if (all.length > MAX) return `This is ${all.length} letters and the tag holds ${MAX}. Take out ${all.length - MAX}.`;
+    } },
+  email: { hint: 'For visit days and the harvest letter, nothing else.', sent: 'We have sent a confirmation here.',
+    check(v) {
+      if (!v) return 'Enter your email address.';
+      if (/\s/.test(v)) return 'An email address has no spaces. Take out the space in the middle.';
+      if (!v.includes('@')) return 'The @ is missing. An address looks like odile@example.com.';
+      const [name, host, more] = v.split('@');
+      if (more !== undefined) return 'There are two @ signs. An address has one.';
+      if (!name) return 'The part before the @ is missing.';
+      if (!/^[^.]+(\.[^.]+)+$/.test(host)) return `The end is missing after “${host || '@'}”. It should finish like .com or .org.`;
+    } },
+  ring: { hint: 'A name and a number. We only use it for this tree.', sent: 'Tell us at any time if this changes.', check: () => undefined },
+  ref: { hint: 'Quote it when you write to us.', sent: 'Quote it when you write to us.', check: () => undefined },
+};
+const wrong = new Set(); let sent = false;
+
+function show(id, error, fixed) {
+  const el = $(`#${id}`), msg = $(`#${id}-msg`), box = el.parentElement;
+  if (error) { msg.className = 'ui-error'; msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(error)}</span>`; el.setAttribute('aria-invalid', 'true'); }
+  else { msg.className = 'ui-help'; msg.textContent = sent ? FIELDS[id].sent : FIELDS[id].hint; el.removeAttribute('aria-invalid'); }
+  $('.ok', box)?.remove();
+  if (fixed) box.insertAdjacentHTML('beforeend', ui.icon('check').replace('ui-icon', 'ui-icon ok'));
+}
+function judge(id) {
+  const el = $(`#${id}`), was = wrong.has(id), error = FIELDS[id].check(el.value.trim());
+  if (error) wrong.add(id); else wrong.delete(id);
+  show(id, error, !error && (was || el.dataset.fixed)); if (!error && was) { el.dataset.fixed = 1; }
+  return error;
+}
+
+for (const id of ['tag', 'email', 'ring']) {
+  const el = $(`#${id}`); let before = '';
+  el.onfocus = () => { before = el.value; };
+  // Leaving is the first moment to say something, and only when something was typed. An empty box waits for the button.
+  el.onblur = () => {
+    if (sent) return; el.value = el.value.trim();
+    if (!el.value && !wrong.has(id)) return;
+    const had = wrong.has(id), error = judge(id);
+    if (error && !had) hf.announce(`${$(`label[for=${id}]`).textContent.trim()}: ${error}`);
+  };
+  // Once a field is marked, it is looked at again on every key, so the error goes the moment it is right.
+  el.oninput = () => { if (wrong.has(id)) { if (!judge(id)) hf.announce('That is right now.'); } else if (el.dataset.fixed) { delete el.dataset.fixed; show(id); } };
+}
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  if (sent) return lock(false);
+  const bad = ['tag', 'email', 'ring'].filter((id) => { const el = $(`#${id}`); el.value = el.value.trim(); return judge(id); });
+  if (bad.length) { $(`#${bad[0]}`).focus(); return; }
+  lock(true); $('#go').focus();
+  hf.announce('Tree 14 is yours for 2027.');
+};
+/* Sent: the same fields, now for reading. They can still be focused, selected and copied. */
+function lock(is) {
+  sent = is; wrong.clear();
+  for (const id of ['tag', 'email', 'ring']) { const el = $(`#${id}`); el.readOnly = is; delete el.dataset.fixed; show(id); if (is && !el.value) el.value = 'Nobody given'; else if (!is && el.value === 'Nobody given') el.value = ''; }
+  $('#go').textContent = is ? 'Change something' : 'Adopt tree 14'; $('#go').classList.toggle('ui-btn--primary', !is);
+  $('#said').innerHTML = is ? `${ui.icon('check-circle')}<span>Tree 14 is yours for 2027.</span>` : '';
+  if (!is) $('#tag').focus();
+}
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#ref').value); $('#ref-msg').textContent = 'Copied.'; }
+  catch { $('#ref').select(); $('#ref-msg').textContent = 'Selected. Press copy on your keyboard.'; }
+  hf.announce($('#ref-msg').textContent); setTimeout(() => show('ref'), 2500);
+};
+
+/* Demo states */
+Object.keys(FIELDS).forEach((id) => show(id));
+const set = (id, v) => { $(`#${id}`).value = v; };
+const state = new URLSearchParams(location.search).get('state') ?? 'error';
+if (state === 'error') { set('tag', 'The Marsh-Okonedo family, 2027'); judge('tag'); }
+if (state === 'filled') { set('tag', 'Marsh & Okonedo'); set('email', 'odile.marsh@example.com'); set('ring', 'Kit Okonedo, 07700 900123'); }
+if (state === 'fixed') { set('tag', 'The Marsh-Okonedo family, 2027'); judge('tag'); set('tag', 'Marsh-Okonedo, 2027'); judge('tag'); set('email', 'odile.marsh@example'); judge('email'); }
+if (state === 'read-only') { set('tag', 'Marsh & Okonedo'); set('email', 'odile.marsh@example.com'); sent = true; lock(true); }
+</script>
+</body>
+</html>

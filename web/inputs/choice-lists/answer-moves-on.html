@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The answer moves on: find your room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  main { max-width: 592px; margin-inline: auto; padding: 32px 16px; }
+  .ask { padding: 20px 24px 24px; }
+  .top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .top .ui-btn { margin-left: -13px; }
+  .ask h1:focus { outline: 0; }
+  .hint { margin: 4px 0 0; color: var(--text-muted); }
+  .answers { margin: 16px 0 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .answers > li + li { border-top: 1px solid var(--line); }
+  .answers button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px 8px 16px; border: 0; background: none; text-align: left; font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; }
+  .answers > li:first-child button { border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; } .answers > li:last-child button { border-radius: 0 0 calc(var(--r-md) - 1px) calc(var(--r-md) - 1px); }
+  .answers button > span { flex: 1; } .answers .ui-icon { color: var(--text-muted); }
+  .answers button:hover { background: var(--wash-1); } .answers button:active { background: var(--wash-2); }
+  .answers button:focus-visible { outline-offset: -2px; }
+  .answers button.is-chosen { background: var(--wash-accent); } .answers .is-chosen .ui-icon { color: var(--accent); }
+  .was { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); flex: none !important; }
+  .far { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .far > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .far > li:last-child { border: 0; padding-bottom: 0; }
+  .far small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .room { display: grid; gap: 12px; margin-top: 4px; }
+  .room p { margin: 0; text-wrap: pretty; } .room .ui-title { font-size: var(--fs-24); line-height: 32px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; } .facts > li { display: flex; align-items: center; gap: 6px; } .facts .ui-icon { color: var(--text-muted); }
+  .room .ui-row { margin-top: 4px; }
+  @media (max-width: 640px) { main { padding: 16px; } .ask { padding: 16px; } .answers button { min-height: 52px; } .room .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><section class="ui-card ask" id="ask" aria-label="Find your room"></section></main>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s) => document.querySelector(s), icon = ui.icon;
+  const box = $('#ask');
+  const questions = [
+    { id: 'for', short: 'For', ask: 'What is the party for?', hint: 'Three quick questions, then we suggest a room.', answers: ['Birthday', 'School or club', 'Work', 'Before a wedding', 'Just for fun', 'Something else'] },
+    { id: 'age', short: 'Youngest player', ask: 'How old is the youngest player?', hint: 'It decides which rooms are safe and fun.', answers: ['Under 8', '8 to 11', '12 or older'] },
+    { id: 'played', short: 'Played before', ask: 'Has anyone played an escape room before?', hint: 'We pick a level that is hard enough, but not too hard.', answers: ['Nobody', 'One or two of us', 'Most of us', 'I am not sure'] },
+  ];
+  const rooms = {
+    attic: { name: 'The Clockmaker’s Attic', facts: ['60 minutes', '4 to 10 players', 'Gentle'], price: 240, when: 'Free on Saturday 16 January, 2:00 pm' },
+    train: { name: 'Last Train to Harrow Bay', facts: ['75 minutes', '6 to 12 players', 'Tricky'], price: 288, when: 'Free on Saturday 16 January, 2:00 pm' },
+    vault: { name: 'The Vault', facts: ['60 minutes', '4 to 8 players', 'Hard'], price: 272, when: 'Full on Saturday. Free on Sunday 17 January, 2:00 pm' },
+  };
+  function suggest(a) {
+    const fresh = a.played === 'Nobody' || a.played === 'I am not sure';
+    if (a.age === 'Under 8') return ['attic', 'It is our only room for players under 8.'];
+    if (a.age === '8 to 11') return fresh ? ['attic', 'It is our gentlest room, and a good first one.'] : ['train', 'It suits ages 8 and up, and somebody already knows how it works.'];
+    return fresh ? ['train', 'It is a good first room for ages 12 and up, with time to spare.'] : ['vault', 'It is our hardest room, and you have played before.'];
+  }
+
+  const given = {};
+  let step = 0, end = 0, waiting = false;                       // end: how far they had come before going back
+  const next = () => { const i = questions.findIndex((q) => !given[q.id]); return i < 0 ? questions.length : i; };
+
+  const soFar = () => {
+    const list = questions.filter((q, i) => given[q.id] && i !== step);
+    return list.length ? `<ul class="far" aria-label="Your answers">${list.map((q) => `<li><span><small>${q.short}</small>${given[q.id]}</span><button class="ui-btn ui-btn--sm" type="button" data-change="${q.id}" aria-label="Change ${q.short}: ${given[q.id]}">Change</button></li>`).join('')}</ul>` : '';
+  };
+  function draw(focus = true) {
+    if (step < questions.length) {
+      const q = questions[step];
+      box.innerHTML = `<div class="top">${step ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back>${icon('arrow-left')}Back</button>` : '<span>Find your room</span>'}<span class="ui-num">Question ${step + 1} of ${questions.length}</span></div>
+        <h1 class="ui-title" id="q" tabindex="-1">${q.ask}</h1><p class="hint" id="h">${q.hint}</p>
+        <ul class="answers" aria-labelledby="q">${q.answers.map((a) => { const was = given[q.id] === a; return `<li><button type="button" data-answer="${a}"${was ? ' class="is-chosen"' : ''}><span>${a}</span>${was ? `<span class="was">Your answer</span>${icon('check')}` : icon('chevron-right')}</button></li>`; }).join('')}</ul>${soFar()}`;
+    } else {
+      const [id, why] = suggest(given), r = rooms[id];
+      box.innerHTML = `<div class="top"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-back>${icon('arrow-left')}Back</button></div>
+        <div class="room"><div><p class="ui-muted">We suggest</p><h1 class="ui-title" id="q" tabindex="-1">${r.name}</h1></div><p>${why}</p>
+        <ul class="facts">${r.facts.map((f, i) => `<li>${icon(['clock', 'users', 'flag'][i], 'sm')}${f}</li>`).join('')}</ul><p>${r.when}</p>
+        <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-book>Book it for $${r.price}</button></div></div>${soFar()}`;
+    }
+    if (focus) $('#q').focus({ preventScroll: false });
+  }
+  function answer(b) {
+    given[questions[step].id] = b.dataset.answer;
+    /* The press is shown first. Then the next question comes, deaf for a moment, so a double press answers once. */
+    box.querySelectorAll('.is-chosen').forEach((x) => { x.classList.remove('is-chosen'); x.querySelector('.was')?.remove(); x.querySelector('.ui-icon').outerHTML = icon('chevron-right'); });
+    b.classList.add('is-chosen'); b.querySelector('.ui-icon').outerHTML = icon('check');
+    waiting = true;
+    setTimeout(() => { step = next(); draw(); setTimeout(() => { waiting = false; }, 350); }, 180);
+  }
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || waiting) return;
+    if (b.dataset.answer) answer(b);
+    else if ('back' in b.dataset) { step -= 1; draw(); }
+    else if (b.dataset.change) { step = questions.findIndex((q) => q.id === b.dataset.change); draw(); }
+    else if ('book' in b.dataset) { b.outerHTML = `<p class="ui-row" id="booked" tabindex="-1">${icon('check-circle')}<b>Room chosen.</b> Next, the cake.</p>`; $('#booked').focus(); }
+  });
+  /* Up and down walk the answers without choosing. Enter chooses. */
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const all = [...box.querySelectorAll('[data-answer]')], i = all.indexOf(document.activeElement);
+    if (!all.length || (i < 0 && document.activeElement.id !== 'q')) return;
+    e.preventDefault(); all[i < 0 ? (e.key === 'ArrowDown' ? 0 : all.length - 1) : (i + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length].focus();
+  });
+
+  if (ui.state === 'halfway') Object.assign(given, { for: 'Birthday', age: '8 to 11' });
+  if (ui.state === 'changing') { Object.assign(given, { for: 'Birthday', age: '8 to 11' }); step = 1; }
+  if (ui.state === 'answered') Object.assign(given, { for: 'Birthday', age: '8 to 11', played: 'Nobody' });
+  if (ui.state !== 'changing') step = next();
+  draw(false);
+</script>
+</body>
+</html>
